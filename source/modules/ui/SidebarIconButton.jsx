@@ -1,14 +1,12 @@
-import { JoinClassNames } from "./JoinClassNames.jsx";
-import "react/jsx-runtime";
-import "react";
+import { joinClassNames } from "./joinClassNames.jsx";
 import { useResolvedSidebarTheme } from "../state/SidebarThemeHook.jsx";
 import { FOLLOW_APP_THEME } from "../state/ApplicationConstants.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 export function SidebarIconButton(props) {
-  let fill = props.fill || "currentColor",
-    secondaryfill = props.secondaryfill || fill,
-    width = props.width || "1em",
-    height = props.height || "1em";
+  const fill = props.fill || "currentColor";
+  const secondaryfill = props.secondaryfill || fill;
+  const width = props.width || "1em";
+  const height = props.height || "1em";
   return (
     <SvgIcon height={height} width={width} viewBox="0 0 18 18" {...props}>
       <g fill={fill}>
@@ -44,7 +42,7 @@ function SidebarThemedIconButton({
   followSidebarTheme = true,
   ...rest
 }) {
-  let [value] = useResolvedSidebarTheme(FOLLOW_APP_THEME);
+  const [resolvedSidebarTheme] = useResolvedSidebarTheme(FOLLOW_APP_THEME);
   return (
     <button
       {...(tooltipContent && {
@@ -53,8 +51,8 @@ function SidebarThemedIconButton({
       })}
       {...rest}
       onClick={onClick}
-      className={JoinClassNames(
-        followSidebarTheme && value === "always-dark"
+      className={joinClassNames(
+        followSidebarTheme && resolvedSidebarTheme === "always-dark"
           ? "text-white sm:hover:bg-white/20 active:bg-white/25 active:text-white disabled:text-neutral-400"
           : "dark:text-white sm:dark:hover:bg-white/20 dark:active:bg-white/25 text-slate-900 sm:hover:bg-slate-900/20 active:bg-slate-900/25 dark:disabled:text-neutral-400 disabled:text-neutral-500",
         size === "small"
@@ -67,7 +65,7 @@ function SidebarThemedIconButton({
       )}
     >
       <_Viewe
-        className={JoinClassNames(
+        className={joinClassNames(
           iconClassName,
           size === "extra-medium"
             ? "w-6 h-6"

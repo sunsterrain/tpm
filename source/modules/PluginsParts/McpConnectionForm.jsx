@@ -8,8 +8,7 @@ import "../Plugins.jsx";
 import { ImageUploader } from "../attachments/ImageUploader.jsx";
 import { v4 as uuidv4 } from "uuid";
 import { useLingui, Trans } from "@lingui/react";
-import * as React from "react";
-import "react/jsx-runtime";
+import { useEffect, useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
@@ -27,38 +26,38 @@ export function McpConnectionForm({
   connection,
   callbackURL,
 }) {
-  let { _: _10 } = useLingui(),
-    isMissing = !!connection,
-    [value, setValue] = React.useState(""),
-    [value2, setValue2] = React.useState(""),
-    [value3, setValue3] = React.useState(""),
-    [src, setSrc] = React.useState(""),
-    [flag, setFlag] = React.useState(false),
-    [enabled, setEnabled] = React.useState(false),
-    [enabled2, setEnabled2] = React.useState(false),
-    [items, setItems] = React.useState([
-      {
-        id: uuidv4(),
-        key: "",
-        value: "",
-      },
-    ]),
-    [value4, setValue4] = React.useState(""),
-    [value5, setValue5] = React.useState(""),
-    [locked, setLocked] = React.useState(false),
-    [text, setText] = React.useState("");
-  React.useEffect(() => {
+  const { _: _10 } = useLingui();
+  const isMissing = !!connection;
+  const [url, setValue] = useState("");
+  const [connectionName, setValue2] = useState("");
+  const [connectionDescription, setValue3] = useState("");
+  const [src, setSrc] = useState("");
+  const [showChevronDownIcon, setFlag] = useState(false);
+  const [enabled, setEnabled] = useState(false);
+  const [enabled2, setEnabled2] = useState(false);
+  const [items, setItems] = useState([
+    {
+      id: uuidv4(),
+      key: "",
+      value: "",
+    },
+  ]);
+  const [clientID, setValue4] = useState("");
+  const [clientSecret, setValue5] = useState("");
+  const [locked, setLocked] = useState(false);
+  const [text, setText] = useState("");
+  useEffect(() => {
     if (connection) {
       setValue(connection.url || "");
       setValue2(connection.name || "");
       setValue3(connection.description || "");
       setSrc(connection.iconURL || "");
-      let entries = Object.entries(connection.userHeaders || {});
+      const entries = Object.entries(connection.userHeaders || {});
       if (entries.length > 0) {
         setItems(
-          entries.map(([value6, value7]) => ({
-            id: value6,
-            key: value6,
+          entries.map(([key, value7]) => ({
+            id: key,
+            key,
             value: value7,
           })),
         );
@@ -72,7 +71,7 @@ export function McpConnectionForm({
             value: "",
           },
         ]);
-      let userOauthClient = connection.userOauthClient || {};
+      const userOauthClient = connection.userOauthClient || {};
       if (userOauthClient.clientID || userOauthClient.clientSecret) {
         setValue4(userOauthClient.clientID || "");
         setValue5(userOauthClient.clientSecret || "");
@@ -81,68 +80,74 @@ export function McpConnectionForm({
       }
     }
   }, [connection]);
-  let callback = (value6, value7, value8) => {
-      let items2 = [...items];
-      items2[value6][value7] = value8;
-      setItems(items2);
-    },
-    handleSubmit = async (event) => {
-      let options;
-      event.preventDefault();
-      setText("");
-      if (!value.trim())
-        return void setText(
-          _10({
-            id: "HtrFfw",
-          }),
-        );
+  const updateItems = (index, value7, inputValue) => {
+    const items2 = [...items];
+    items2[index][value7] = inputValue;
+    setItems(items2);
+  };
+  const handleSubmit = async (event) => {
+    let options;
+    event.preventDefault();
+    setText("");
+    if (!url.trim()) {
+      setText(
+        _10({
+          id: "HtrFfw" /* URL is required */,
+        }),
+      );
+      return;
+    }
+    try {
+      new URL(url);
+    } catch (error) {
+      setText(
+        _10({
+          id: "dQP_IT" /* Invalid URL format */,
+        }),
+      );
+      return;
+    }
+    const userOauthClient =
+      enabled2 && (clientID.trim() || clientSecret.trim())
+        ? {
+            clientID: clientID.trim() || undefined,
+            clientSecret: clientSecret.trim() || undefined,
+          }
+        : undefined;
+    const options3 = {
+      url: url.trim(),
+      userHeaders:
+        ((options = {}),
+        items.forEach((item) => {
+          if (item.key.trim()) {
+            options[item.key.trim()] = item.value.trim();
+          }
+        }),
+        options),
+      userOauthClient,
+      name: connectionName.trim() || url.trim() || undefined,
+      description: connectionDescription.trim() || undefined,
+      iconURL: src || undefined,
+    };
+    if (isMissing && connection?.id) {
+      options3.id = connection.id;
+    }
+    if (onSubmit) {
+      setLocked(true);
       try {
-        new URL(value);
+        await onSubmit(options3);
       } catch (error) {
         setText(
-          _10({
-            id: "dQP_IT",
-          }),
-        );
-        return;
-      }
-      let options2 =
-          enabled2 && (value4.trim() || value5.trim())
-            ? {
-                clientID: value4.trim() || undefined,
-                clientSecret: value5.trim() || undefined,
-              }
-            : undefined,
-        options3 = {
-          url: value.trim(),
-          userHeaders:
-            ((options = {}),
-            items.forEach((item) => {
-              item.key.trim() && (options[item.key.trim()] = item.value.trim());
+          error.message ||
+            _10({
+              id: "ub2JFW" /* Failed to submit connection */,
             }),
-            options),
-          userOauthClient: options2,
-          name: value2.trim() || value.trim() || undefined,
-          description: value3.trim() || undefined,
-          iconURL: src || undefined,
-        };
-      isMissing && connection?.id && (options3.id = connection.id);
-      if (onSubmit) {
-        setLocked(true);
-        try {
-          await onSubmit(options3);
-        } catch (error) {
-          setText(
-            error.message ||
-              _10({
-                id: "ub2JFW",
-              }),
-          );
-        } finally {
-          setLocked(false);
-        }
+        );
+      } finally {
+        setLocked(false);
       }
-    };
+    }
+  };
   return (
     <Stack space="4" fullWidth className="max-w-xl" mx="auto">
       <Heading
@@ -154,10 +159,10 @@ export function McpConnectionForm({
       >
         {isMissing
           ? _10({
-              id: "d_pX-f",
+              id: "d_pX-f" /* Edit MCP Connection */,
             })
           : _10({
-              id: "V57Qz9",
+              id: "V57Qz9" /* Add Custom MCP Server URL */,
             })}
       </Heading>
       {text ? (
@@ -177,13 +182,13 @@ export function McpConnectionForm({
               <img
                 src={src}
                 alt={_10({
-                  id: "pt2SOV",
+                  id: "pt2SOV" /* Connection icon */,
                 })}
                 className="w-14 h-14 rounded-lg object-cover border border-slate-900/20 dark:border-white/20"
               />
             ) : (
               <div className="p-4 text-sm text-slate-600 dark:text-slate-400 border border-slate-900/20 dark:border-white/20 rounded-lg border-dashed">
-                <Trans id="wwu18a" />
+                <Trans id="wwu18a" /* Icon */ />
               </div>
             )}
             <ImageUploader
@@ -198,7 +203,7 @@ export function McpConnectionForm({
                 className="text-sm text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 focus:outline-none"
                 disabled={locked}
               >
-                <Trans id="t_YqKh" />
+                <Trans id="t_YqKh" /* Remove */ />
               </button>
             )}
           </Row>
@@ -211,7 +216,7 @@ export function McpConnectionForm({
             weight="medium"
             className="mb-1"
           >
-            <Trans id="9rG25a" />
+            <Trans id="9rG25a" /* Server URL */ />
             {" *"}
           </FieldLabel>
           <Field
@@ -219,7 +224,7 @@ export function McpConnectionForm({
             dir="ltr"
             id="mcp-url"
             type="url"
-            value={value}
+            value={url}
             onChange={(event) => setValue(event.target.value)}
             placeholder="https://example.com/mcp"
             variant="inset"
@@ -238,16 +243,16 @@ export function McpConnectionForm({
             weight="medium"
             className="mb-1"
           >
-            <Trans id="JEoqaL" />
+            <Trans id="JEoqaL" /* Connection name */ />
           </FieldLabel>
           <Field
             data-element-id="mcp-new-name-input"
             id="mcp-name"
             type="text"
-            value={value2}
+            value={connectionName}
             onChange={(event) => setValue2(event.target.value)}
             placeholder={_10({
-              id: "JEoqaL",
+              id: "JEoqaL" /* Connection name */,
             })}
             variant="inset"
             scale="tall"
@@ -264,22 +269,24 @@ export function McpConnectionForm({
             weight="medium"
             className="mb-1"
           >
-            <Trans id="m1x-M6" />
+            <Trans id="m1x-M6" /* Description (Markdown supported) */ />
           </FieldLabel>
           <TextAreaField
             data-element-id="mcp-new-description-textarea"
             id="mcp-description"
-            value={value3}
+            value={connectionDescription}
             onChange={(event) => setValue3(event.target.value)}
             onKeyDown={(event) => {
               if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
                 event.preventDefault();
-                let element = event.target.closest("form");
-                element && element.requestSubmit();
+                const element = event.target.closest("form");
+                if (element) {
+                  element.requestSubmit();
+                }
               }
             }}
             placeholder={_10({
-              id: "wDLneH",
+              id: "wDLneH" /* Enter a detailed description for this MCP connection... */,
             })}
             rows={4}
             variant="inset"
@@ -294,22 +301,22 @@ export function McpConnectionForm({
           <Button
             data-element-id="mcp-new-advanced-toggle-button"
             type="button"
-            onClick={() => setFlag(!flag)}
+            onClick={() => setFlag(!showChevronDownIcon)}
             layout="row"
             gap="2"
             scale="sm"
             className="focus:outline-none"
           >
-            {flag ? (
+            {showChevronDownIcon ? (
               <ChevronDownIcon className="w-3 h-3" />
             ) : (
               <ChevronRightIcon className="w-3 h-3" />
             )}
             <span>
-              <Trans id="x4BdSX" />
+              <Trans id="x4BdSX" /* Advanced options */ />
             </span>
           </Button>
-          {flag && (
+          {showChevronDownIcon && (
             <Stack mt="3" space="6" className="ps-7">
               <Stack space="3">
                 <ConfigurableToggleSwitch
@@ -317,10 +324,10 @@ export function McpConnectionForm({
                   enabled={enabled}
                   setEnabled={setEnabled}
                   label={_10({
-                    id: "rH18EA",
+                    id: "rH18EA" /* Custom HTTP headers */,
                   })}
                   description={_10({
-                    id: "OxTGZu",
+                    id: "OxTGZu" /* Add custom HTTP headers to send with requests to the MCP server. */,
                   })}
                   locked={locked}
                   labelOrder="last"
@@ -341,10 +348,10 @@ export function McpConnectionForm({
                           type="text"
                           value={item.key}
                           onChange={(event) =>
-                            callback(index, "key", event.target.value)
+                            updateItems(index, "key", event.target.value)
                           }
                           placeholder={_10({
-                            id: "HUk3sK",
+                            id: "HUk3sK" /* Header name */,
                           })}
                           variant="inset"
                           scale="tall"
@@ -356,9 +363,11 @@ export function McpConnectionForm({
                           data-element-id="mcp-new-header-value-input"
                           type="text"
                           value={item.value}
-                          onChange={(event) => callback(index, "value", event)}
+                          onChange={(event) =>
+                            updateItems(index, "value", event)
+                          }
                           placeholder={_10({
-                            id: "odaos8",
+                            id: "odaos8" /* Header value */,
                           })}
                           className="disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base sm:text-sm dark:placeholder:text-slate-400 px-3 py-2.5 focus:ring-blue-600 focus:ring-2 focus:ring-inset grow w-full border-none rounded-lg"
                           disabled={locked}
@@ -377,7 +386,7 @@ export function McpConnectionForm({
                             className="self-start sm:self-auto px-3 py-2 text-sm text-red-600 dark:text-red-400 hover:text-red-700 dark:hover:text-red-300 focus:outline-none"
                             disabled={locked}
                           >
-                            <Trans id="t_YqKh" />
+                            <Trans id="t_YqKh" /* Remove */ />
                           </button>
                         )}
                       </Column>
@@ -400,7 +409,7 @@ export function McpConnectionForm({
                       className="dark:hover:text-blue-300 focus:outline-none"
                       disabled={locked}
                     >
-                      <Trans id="zB4Ej1" />
+                      <Trans id="zB4Ej1" /* + Add header */ />
                     </LinkButton>
                   </Stack>
                 )}
@@ -411,10 +420,10 @@ export function McpConnectionForm({
                   enabled={enabled2}
                   setEnabled={setEnabled2}
                   label={_10({
-                    id: "UBjp3P",
+                    id: "UBjp3P" /* OAuth Client */,
                   })}
                   description={_10({
-                    id: "kSDYjO",
+                    id: "kSDYjO" /* Some MCP connections require OAuth client credentials to connect. */,
                   })}
                   locked={locked}
                   labelOrder="last"
@@ -424,7 +433,9 @@ export function McpConnectionForm({
                     {callbackURL ? (
                       <>
                         <Paragraph scale="sm" tone="body">
-                          <Trans id="QXR8CD" />
+                          <Trans
+                            id="QXR8CD" /* To use a custom oauth client, enter your oauth client id/secret here. Here is your workspa... */
+                          />
                         </Paragraph>
                         <Row gap="2">
                           <Text
@@ -449,16 +460,16 @@ export function McpConnectionForm({
                         weight="medium"
                         className="mb-1"
                       >
-                        <Trans id="FHJMtd" />
+                        <Trans id="FHJMtd" /* OAuth Client ID */ />
                       </FieldLabel>
                       <Field
                         data-element-id="mcp-new-oauth-client-id-input"
                         id="oauth-client-id"
                         type="text"
-                        value={value4}
+                        value={clientID}
                         onChange={(event) => setValue4(event.target.value)}
                         placeholder={_10({
-                          id: "b9Y4up",
+                          id: "b9Y4up" /* Client ID */,
                         })}
                         variant="inset"
                         scale="tall"
@@ -478,15 +489,15 @@ export function McpConnectionForm({
                         weight="medium"
                         className="mb-1"
                       >
-                        <Trans id="EAEmSC" />
+                        <Trans id="EAEmSC" /* OAuth Client Secret */ />
                       </FieldLabel>
                       <SecretInput
                         data-element-id="mcp-new-oauth-client-secret-input"
                         id="oauth-client-secret"
-                        value={value5}
+                        value={clientSecret}
                         onChange={setValue5}
                         placeholder={_10({
-                          id: "Bdj4LI",
+                          id: "Bdj4LI" /* Client Secret */,
                         })}
                         className="disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base sm:text-sm dark:placeholder:text-slate-400 px-3 py-2.5 focus:ring-blue-600 focus:ring-2 focus:ring-inset grow w-full border-none rounded-lg"
                         disabled={locked}
@@ -506,7 +517,7 @@ export function McpConnectionForm({
             disabled={locked}
             theme="transparent"
           >
-            <Trans id="dEgA5A" />
+            <Trans id="dEgA5A" /* Cancel */ />
           </ThemedButton>
           <ThemedButton
             data-element-id="mcp-new-submit-button"
@@ -516,14 +527,14 @@ export function McpConnectionForm({
           >
             {locked ? (
               isMissing ? (
-                <Trans id="RXbEvi" />
+                <Trans id="RXbEvi" /* Updating... */ />
               ) : (
-                <Trans id="HM56Bx" />
+                <Trans id="HM56Bx" /* Creating... */ />
               )
             ) : isMissing ? (
-              <Trans id="O42pv9" />
+              <Trans id="O42pv9" /* Update connection */ />
             ) : (
-              <Trans id="O7sXbf" />
+              <Trans id="O7sXbf" /* Create connection */ />
             )}
           </ThemedButton>
         </Row>

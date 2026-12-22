@@ -1,11 +1,10 @@
-import "react/jsx-runtime";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 const nanoid = (value = 21) => {
-  let text = "",
-    value2 = crypto.getRandomValues(new Uint8Array((value |= 0)));
+  let text = "";
+  const randomValues = crypto.getRandomValues(new Uint8Array((value |= 0)));
   for (; value--; )
     text += "useandom-26T198340PX75pxJACKVERYMINDBUSHWOLF_GQZbfghjklqvwyzrict"[
-      63 & value2[value]
+      63 & randomValues[value]
     ];
   return text;
 };

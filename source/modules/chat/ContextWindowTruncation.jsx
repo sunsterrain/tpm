@@ -1,20 +1,20 @@
-let isToolMessage = (value) =>
-  value?.role === "tool" || value?.role === "function";
-let callback = (value) =>
-  value.role === "system" || value.type === "training-message";
-let callback2 = (value) =>
-  (value?.role === "assistant" &&
-    (value.tool_calls?.length > 0 || !!value.function_call)) ||
-  isToolMessage(value);
-let getTextParts = (value) =>
-  typeof value.content == "string"
+const isToolMessage = (message) =>
+  message?.role === "tool" || message?.role === "function";
+const isSystem = (message) =>
+  message.role === "system" || message.type === "training-message";
+const shouldCutMessage = (message) =>
+  (message?.role === "assistant" &&
+    (message.tool_calls?.length > 0 || !!message.function_call)) ||
+  isToolMessage(message);
+const getTextParts = (message) =>
+  typeof message.content == "string"
     ? [
         {
-          text: value.content,
+          text: message.content,
         },
       ]
-    : Array.isArray(value.content)
-      ? value.content
+    : Array.isArray(message.content)
+      ? message.content
           .map((item, index) => ({
             block: item,
             blockIndex: index,
@@ -27,16 +27,18 @@ let getTextParts = (value) =>
       : [];
 import "./ContextWindowTruncationParts/handleMessageSlots.jsx";
 import { handleUnitMessagesUnitTokens } from "./ContextWindowTruncationParts/handleUnitMessagesUnitTokens.jsx";
-let callback3 = (value) => {
-  let { tokenBudget, countUnitTokens } = value,
-    handleUnitMessagesUnitTokensResult = handleUnitMessagesUnitTokens({
-      ...value,
-      keepsShortTexts: true,
-    }),
-    countUnitTokensResult = countUnitTokens(handleUnitMessagesUnitTokensResult);
+const callback3 = (value) => {
+  const { tokenBudget, countUnitTokens } = value;
+  const handleUnitMessagesUnitTokensResult = handleUnitMessagesUnitTokens({
+    ...value,
+    keepsShortTexts: true,
+  });
+  const countUnitTokensResult = countUnitTokens(
+    handleUnitMessagesUnitTokensResult,
+  );
   if (countUnitTokensResult <= tokenBudget)
     return handleUnitMessagesUnitTokensResult;
-  let handleUnitMessagesUnitTokensResult2 = handleUnitMessagesUnitTokens({
+  const handleUnitMessagesUnitTokensResult2 = handleUnitMessagesUnitTokens({
     ...value,
     keepsShortTexts: false,
   });
@@ -45,27 +47,27 @@ let callback3 = (value) => {
     ? handleUnitMessagesUnitTokensResult2
     : handleUnitMessagesUnitTokensResult;
 };
-let callback4 = (value) => value >= 48 && value <= 57;
-let callback5 = (value) =>
+const isDigitCode = (value) => value >= 48 && value <= 57;
+const isLetterCode = (value) =>
   (value >= 65 && value <= 90) || (value >= 97 && value <= 122);
-let callback6 = (value) =>
-  callback4(value) ||
-  callback5(value) ||
+const isBase64Code = (value) =>
+  isDigitCode(value) ||
+  isLetterCode(value) ||
   value === 43 ||
   value === 47 ||
   value === 61 ||
   value === 45 ||
   value === 95;
-let CHAR_DIGIT = "digit";
-let _ = "letter";
-let CHAR_SYMBOL = "symbol";
-let CHAR_SPACE = "space";
-let CHAR_NEWLINE = "newline";
-let TOKEN_PER_CHARACTER = "tokenPerCharacter";
-let classifyCharCode = (value) =>
-  callback4(value)
+const CHAR_DIGIT = "digit";
+const _ = "letter";
+const CHAR_SYMBOL = "symbol";
+const CHAR_SPACE = "space";
+const CHAR_NEWLINE = "newline";
+const TOKEN_PER_CHARACTER = "tokenPerCharacter";
+const classifyCharCode = (value) =>
+  isDigitCode(value)
     ? CHAR_DIGIT
-    : callback5(value)
+    : isLetterCode(value)
       ? _
       : value === 10 || value === 13
         ? CHAR_NEWLINE
@@ -85,9 +87,9 @@ let classifyCharCode = (value) =>
               ? TOKEN_PER_CHARACTER
               : "otherScript";
 import { handleTextStart } from "./ContextWindowTruncationParts/handleTextStart.jsx";
-const reserveContextHeadroom = (value) => {
-  let value2 = Math.min(0.15 * value, 2e3);
-  return value - value2;
+const reserveContextHeadroom = (contextLengthOverride) => {
+  const value2 = Math.min(0.15 * contextLengthOverride, 2e3);
+  return contextLengthOverride - value2;
 };
 const truncateMessagesToContext = ({
   messages,
@@ -99,132 +101,145 @@ const truncateMessagesToContext = ({
     getTextContent,
   },
 } = {}) => {
-  let items;
   if (!messages || !messages.length)
     return {
       skipped: 0,
       contextMessages: [],
     };
-  let set = new Set(messages),
-    callback7 = ({ text, isCutCandidate }) =>
-      typeof text == "string" && text
-        ? Math.max(
-            (isCutCandidate ? getUncachedEstimatedTokens : getEstimatedTokens)(
-              text,
-            ),
-            ((text2) => {
-              let number = 0,
-                number2 = 0,
-                value = -1,
-                flag = false,
-                flag2 = false,
-                callback8 = (value2) => {
-                  let amount = value2 - value;
-                  if (amount >= 32 && flag && flag2) {
-                    number += handleTextStart({
-                      text: text2,
-                      start: number2,
-                      end: value,
-                    });
-                    number += amount / 1.4;
-                    number2 = value2;
-                  }
-                  value = -1;
-                  flag = false;
-                  flag2 = false;
-                };
-              for (let index = 0; index < text2.length; index++) {
-                let value2 = text2.charCodeAt(index);
-                if (callback6(value2)) {
-                  -1 === value && (value = index);
-                  flag = flag || callback4(value2);
-                  flag2 = flag2 || callback5(value2);
-                } else -1 !== value && callback8(index);
+  const set = new Set(messages);
+  const callback7 = ({ text, isCutCandidate }) =>
+    typeof text == "string" && text
+      ? Math.max(
+          (isCutCandidate ? getUncachedEstimatedTokens : getEstimatedTokens)(
+            text,
+          ),
+          ((match) => {
+            let number = 0;
+            let start = 0;
+            let end = -1;
+            let flag = false;
+            let hasLetter = false;
+            const callback8 = (index) => {
+              const amount = index - end;
+              if (amount >= 32 && flag && hasLetter) {
+                number += handleTextStart({
+                  text: match,
+                  start,
+                  end,
+                });
+                number += amount / 1.4;
+                start = index;
               }
-              -1 !== value && callback8(text2.length);
-              return Math.ceil(
-                (number += handleTextStart({
-                  text: text2,
-                  start: number2,
-                  end: text2.length,
-                })),
-              );
-            })(text),
-          )
-        : 0,
-    weakMap = new WeakMap(),
-    callback9 = (value) => {
-      weakMap.has(value) ||
-        weakMap.set(
-          value,
+              end = -1;
+              flag = false;
+              hasLetter = false;
+            };
+            for (let index = 0; index < match.length; index++) {
+              const value2 = match.charCodeAt(index);
+              if (isBase64Code(value2)) {
+                if (end === -1) {
+                  end = index;
+                }
+                flag = flag || isDigitCode(value2);
+                hasLetter = hasLetter || isLetterCode(value2);
+              } else if (end !== -1) {
+                callback8(index);
+              }
+            }
+            if (end !== -1) {
+              callback8(match.length);
+            }
+            return Math.ceil(
+              (number += handleTextStart({
+                text: match,
+                start,
+                end: match.length,
+              })),
+            );
+          })(text),
+        )
+      : 0;
+  const weakMap = new WeakMap();
+  const getWeak = (message) => {
+    if (!weakMap.has(message)) {
+      weakMap.set(
+        message,
+        callback7({
+          text: getTextContent(message.content),
+          isCutCandidate: !set.has(message),
+        }) +
           callback7({
-            text: getTextContent(value.content),
-            isCutCandidate: !set.has(value),
-          }) +
-            callback7({
-              text: [
-                ...(value.tool_calls || []).map(
-                  (item) => item?.function?.arguments,
-                ),
-                value.function_call?.arguments,
-              ]
-                .filter((item) => typeof item == "string")
-                .join("\n"),
-              isCutCandidate: false,
-            }),
-        );
-      return weakMap.get(value);
-    },
-    callback10 = (items2) =>
-      items2.reduce((accumulator, item) => accumulator + callback9(item), 0),
-    list =
-      ((items = []),
-      messages.forEach((message) => {
-        let item = items[items.length - 1];
-        isToolMessage(message) && item && callback2(item.messages[0])
-          ? item.messages.push(message)
-          : items.push({
-              messages: [message],
-            });
-      }),
-      items),
-    listEntry = list[list.length - 1],
-    amount2 = messages.length - listEntry.messages.length,
-    callback11 = (value) => {
-      for (let index = value - 1; index >= 0; index--)
-        if (messages[index].role === "user" && !callback(messages[index]))
-          return messages[index];
-      return null;
-    },
-    messages2 = listEntry.messages,
-    value3 = null,
-    flag3 = false;
-  if (callback2(listEntry.messages[0])) {
-    let callback10Result = callback10(messages.filter(callback)),
-      value = callback11(amount2);
-    value3 = value;
-    let callback10Result2 = callback10(messages2),
-      callback9Result = value ? callback9(value) : 0;
+            text: [
+              ...(message.tool_calls || []).map(
+                (item) => item?.function?.arguments,
+              ),
+              message.function_call?.arguments,
+            ]
+              .filter((item) => typeof item == "string")
+              .join("\n"),
+            isCutCandidate: false,
+          }),
+      );
+    }
+    return weakMap.get(message);
+  };
+  const countUnitTokens = (messages) =>
+    messages.reduce(
+      (accumulator, message) => accumulator + getWeak(message),
+      0,
+    );
+  const items = [];
+  messages.forEach((message) => {
+    const item = items[items.length - 1];
+    if (isToolMessage(message) && item && shouldCutMessage(item.messages[0])) {
+      item.messages.push(message);
+    } else {
+      items.push({
+        messages: [message],
+      });
+    }
+  });
+  const list = items;
+  const listEntry = list[list.length - 1];
+  const amount2 = messages.length - listEntry.messages.length;
+  const findLastUserMessage = (value) => {
+    for (let index = value - 1; index >= 0; index--) {
+      if (messages[index].role === "user" && !isSystem(messages[index]))
+        return messages[index];
+    }
+    return null;
+  };
+  let messages2 = listEntry.messages;
+  let lastUserMessage = null;
+  let flag3 = false;
+  if (shouldCutMessage(listEntry.messages[0])) {
+    const callback10Result = countUnitTokens(messages.filter(isSystem));
+    const lastUserMessage2 = findLastUserMessage(amount2);
+    lastUserMessage = lastUserMessage2;
+    const callback10Result2 = countUnitTokens(messages2);
+    const callback9Result = lastUserMessage2 ? getWeak(lastUserMessage2) : 0;
     if (
       callback10Result + callback9Result + callback10Result2 >
       allowedContextLength
     ) {
-      if (value) {
-        let items2 = callback3({
-            unitMessages: messages2,
-            tokenBudget: 0,
-            shouldCutMessage: callback2,
-            countUnitTokens: callback10,
-          }),
-          amount = allowedContextLength - callback10Result - callback10(items2);
-        callback9Result > amount &&
-          (value3 = callback3({
-            unitMessages: [value],
+      if (lastUserMessage2) {
+        const messages = callback3({
+          unitMessages: messages2,
+          tokenBudget: 0,
+          shouldCutMessage,
+          countUnitTokens,
+        });
+        const amount =
+          allowedContextLength - callback10Result - countUnitTokens(messages);
+        if (callback9Result > amount) {
+          lastUserMessage = callback3({
+            unitMessages: [lastUserMessage2],
             unitTokens: callback9Result,
             tokenBudget: amount,
             shouldCutMessage: () => true,
-            countUnitTokens: callback10,
-          })[0]);
+            countUnitTokens,
+          })[0];
+        }
       }
       messages2 = callback3({
         unitMessages: messages2,
@@ -232,116 +247,140 @@ const truncateMessagesToContext = ({
         tokenBudget:
           allowedContextLength -
           callback10Result -
-          (value3 ? callback9(value3) : 0),
-        shouldCutMessage: callback2,
-        countUnitTokens: callback10,
+          (lastUserMessage ? getWeak(lastUserMessage) : 0),
+        shouldCutMessage,
+        countUnitTokens,
       });
       flag3 = true;
     }
   }
-  let items22 = [...messages2],
-    callback10Result3 = callback10(messages2);
-  flag3 &&
-    (items22 = [...messages.slice(0, amount2).filter(callback), ...messages2]);
-  let value4 = amount2,
-    amount3 = flag3 ? -1 : list.length - 2;
+  let contextMessages = [...messages2];
+  let callback10Result = countUnitTokens(messages2);
+  if (flag3) {
+    contextMessages = [
+      ...messages.slice(0, amount2).filter(isSystem),
+      ...messages2,
+    ];
+  }
+  let value4 = amount2;
+  const amount3 = flag3 ? -1 : list.length - 2;
   for (let index = amount3; index >= 0; index--) {
-    let listEntry2 = list[index];
-    value4 -= listEntry2.messages.length;
+    const listEntry = list[index];
+    value4 -= listEntry.messages.length;
     if (
-      (callback10Result3 += callback10(listEntry2.messages)) >
+      (callback10Result += countUnitTokens(listEntry.messages)) >
       allowedContextLength
     ) {
-      let amount = value4 + listEntry2.messages.length - 1;
-      for (let index2 = amount; index2 >= 0; index2--)
-        callback(messages[index2]) && items22.unshift(messages[index2]);
-      if (items22[0].role === "assistant" || isToolMessage(items22[0])) {
-        let messages2Entry = messages2[0];
+      const amount = value4 + listEntry.messages.length - 1;
+      for (let index2 = amount; index2 >= 0; index2--) {
+        if (isSystem(messages[index2])) {
+          contextMessages.unshift(messages[index2]);
+        }
+      }
+      if (
+        contextMessages[0].role === "assistant" ||
+        isToolMessage(contextMessages[0])
+      ) {
+        const messages2Entry = messages2[0];
         for (
           ;
-          items22.length &&
-          items22[0] !== messages2Entry &&
-          items22[0]?.role !== "user";
+          contextMessages.length &&
+          contextMessages[0] !== messages2Entry &&
+          contextMessages[0]?.role !== "user";
 
         )
-          items22.shift();
+          contextMessages.shift();
       }
       break;
     }
-    items22.unshift(...listEntry2.messages);
+    contextMessages.unshift(...listEntry.messages);
   }
   if (contextLimit > 0) {
-    let length = items22.filter((item) => item.role === "system").length,
-      sliced = items22.slice(length),
-      value = Math.max(0, sliced.length - contextLimit);
+    const length = contextMessages.filter(
+      (contextMessage) => contextMessage.role === "system",
+    ).length;
+    const sliced = contextMessages.slice(length);
+    let value = Math.max(0, sliced.length - contextLimit);
     for (; value > 0 && isToolMessage(sliced[value]); ) value--;
-    items22 = [...items22.slice(0, length), ...sliced.slice(value)];
+    contextMessages = [
+      ...contextMessages.slice(0, length),
+      ...sliced.slice(value),
+    ];
   }
-  let callback12 = () => items22.findIndex((item) => !callback(item)),
-    messages2Entry2 = messages2[0],
-    value5 = items22[callback12()];
-  if (callback2(value5)) {
-    let index = messages.indexOf(value5),
-      value = callback11(-1 === index ? amount2 : index);
-    if (value) {
-      let callback9Result = callback9(value),
-        callback10Result = callback10(items22),
-        callback8 = () =>
-          callback10Result + callback9Result > allowedContextLength,
-        callback13 = () => {
-          let callback12Result = callback12(),
-            count = 1;
-          for (; isToolMessage(items22[callback12Result + count]); ) count++;
-          let items2 = items22.splice(callback12Result, count);
-          callback10Result -= callback10(items2);
-        },
-        flag = false,
-        value2 = items22[callback12()];
-      for (; value2 !== messages2Entry2; ) {
-        let callback2Result = callback2(value2) && callback8(),
-          matches = flag && value2?.role === "assistant" && !callback2(value2);
+  const getContextMessageIndex = () =>
+    contextMessages.findIndex((contextMessage) => !isSystem(contextMessage));
+  const messages2Entry = messages2[0];
+  const contextMessage = contextMessages[getContextMessageIndex()];
+  if (shouldCutMessage(contextMessage)) {
+    const index = messages.indexOf(contextMessage);
+    const lastUserMessage2 = findLastUserMessage(
+      index === -1 ? amount2 : index,
+    );
+    if (lastUserMessage2) {
+      const callback9Result = getWeak(lastUserMessage2);
+      let callback10Result = countUnitTokens(contextMessages);
+      const callback8 = () =>
+        callback10Result + callback9Result > allowedContextLength;
+      const callback13 = () => {
+        const callback12Result = getContextMessageIndex();
+        let count = 1;
+        for (; isToolMessage(contextMessages[callback12Result + count]); )
+          count++;
+        const messages = contextMessages.splice(callback12Result, count);
+        callback10Result -= countUnitTokens(messages);
+      };
+      let flag = false;
+      let message = contextMessages[getContextMessageIndex()];
+      for (; message !== messages2Entry; ) {
+        const callback2Result = shouldCutMessage(message) && callback8();
+        const matches =
+          flag && message?.role === "assistant" && !shouldCutMessage(message);
         if (!callback2Result && !matches) break;
         callback13();
         flag = true;
-        value2 = items22[callback12()];
+        message = contextMessages[getContextMessageIndex()];
       }
-      value2 === messages2Entry2 && value3
-        ? items22.splice(callback12(), 0, value3)
-        : callback2(value2) &&
-          !callback8() &&
-          items22.splice(callback12(), 0, value);
+      if (message === messages2Entry && lastUserMessage) {
+        contextMessages.splice(getContextMessageIndex(), 0, lastUserMessage);
+      } else if (shouldCutMessage(message) && !callback8()) {
+        contextMessages.splice(getContextMessageIndex(), 0, lastUserMessage2);
+      }
     }
   }
   return {
-    skipped: Math.max(0, messages.length - items22.length),
-    contextMessages: items22,
+    skipped: Math.max(0, messages.length - contextMessages.length),
+    contextMessages,
   };
 };
-let items3 = [": OPENROUTER PROCESSING"];
-const ContextWindowTruncation = (props, json, callback7, callback8) => {
-  let value2;
-  if (json.trim())
+const IGNORED_STREAM_LINES = [": OPENROUTER PROCESSING"];
+const ContextWindowTruncation = (props, json, callback7, onStreamError) => {
+  let parsedJson;
+  if (json.trim()) {
     try {
-      if (items3.includes(json.trim())) return;
-      if ((value2 = JSON.parse(json)).error) {
+      if (IGNORED_STREAM_LINES.includes(json.trim())) return;
+      parsedJson = JSON.parse(json);
+      if (parsedJson.error) {
         let text = "";
         text =
-          value2.error.type === "server_error"
+          parsedJson.error.type === "server_error"
             ? "OpenAI is currently experiencing a server error. This could be a temporary issue caused by high demand. Please try again. Original error message: " +
-              value2.error.message
-            : `Sorry, the provider of this model has rejected your request (Message: ${value2.error.message || "(Unknown)"}). Please try again or contact support.`;
-        callback8(Error(text));
+              parsedJson.error.message
+            : `Sorry, the provider of this model has rejected your request (Message: ${parsedJson.error.message || "(Unknown)"}). Please try again or contact support.`;
+        onStreamError(Error(text));
         return;
       }
-      let usage = value2?.usage;
-      if (usage)
-        for (let key in usage) {
+      const usage = parsedJson?.usage;
+      if (usage) {
+        for (const key in usage) {
           props.usage = props.usage || {};
-          props.usage[key] = value2.usage[key];
+          props.usage[key] = parsedJson.usage[key];
         }
-      value2?.citations && (props.citations = value2?.citations);
-      if (!value2.choices || !value2.choices.length) return;
-      let delta = value2?.choices?.[0]?.delta;
+      }
+      if (parsedJson?.citations) {
+        props.citations = parsedJson?.citations;
+      }
+      if (!parsedJson.choices || !parsedJson.choices.length) return;
+      const delta = parsedJson?.choices?.[0]?.delta;
       if (!(typeof delta.reasoning != "string" || delta.reasoning_content)) {
         delta.reasoning_content = delta.reasoning;
         delete delta.reasoning;
@@ -352,26 +391,31 @@ const ContextWindowTruncation = (props, json, callback7, callback8) => {
       }
       if (Array.isArray(delta.images)) {
         props.images = props.images || [];
-        let items = [];
-        for (let item of delta.images) {
-          let url = item?.image_url?.url;
+        const items = [];
+        for (const image of delta.images) {
+          const url = image?.image_url?.url;
           if (
             !(
-              item &&
-              !("index" in item) &&
+              image &&
+              !("index" in image) &&
               typeof url == "string" &&
               url.startsWith("data:")
             )
           ) {
-            items.push(item);
+            items.push(image);
             continue;
           }
-          props.images.some((image) => image?.image_url?.url === url) ||
-            props.images.push(item);
+          if (!props.images.some((image) => image?.image_url?.url === url)) {
+            props.images.push(image);
+          }
         }
-        items.length ? (delta.images = items) : delete delta.images;
+        if (items.length) {
+          delta.images = items;
+        } else {
+          delete delta.images;
+        }
       }
-      for (let key2 in ("reasoning_content" in delta &&
+      for (const key in ("reasoning_content" in delta &&
         delta.reasoning_content === null &&
         (delta.content === "<think>"
           ? ((props.reasoning_tag_convert_start = Date.now()),
@@ -405,7 +449,7 @@ const ContextWindowTruncation = (props, json, callback7, callback8) => {
           if (
             (!ignoreKeysIfExist.includes(key) || !target[key]) &&
             value !== null
-          )
+          ) {
             if (typeof value == "string") {
               if (key === "content" && Array.isArray(target.content)) {
                 let value3 = target.content.findLast(
@@ -420,10 +464,10 @@ const ContextWindowTruncation = (props, json, callback7, callback8) => {
                 }
                 value3.text = (value3.text || "") + (value || "");
               } else target[key] = (target[key] || "") + (value || "");
-            } else if (Array.isArray(value))
-              for (let key3 in ((target[key] = target[key] || []), value)) {
-                let object = value[key3],
-                  index = object.index;
+            } else if (Array.isArray(value)) {
+              for (const key3 in ((target[key] = target[key] || []), value)) {
+                const object = value[key3];
+                let index = object.index;
                 for (
                   (typeof object == "object" && ("index" in object)) ||
                   (console.warn(
@@ -444,50 +488,56 @@ const ContextWindowTruncation = (props, json, callback7, callback8) => {
                   ignoreKeysIfExist,
                 });
               }
-            else if (typeof value == "object")
-              for (let key3 in ((target[key] = target[key] || {}), value))
+            } else if (typeof value == "object") {
+              for (const key3 in ((target[key] = target[key] || {}), value))
                 o({
                   target: target[key],
                   key: key3,
                   value: value[key3],
                   ignoreKeysIfExist,
                 });
-            else target[key] = value;
+            } else target[key] = value;
+          }
         })({
           target: props,
-          key: key2,
-          value: delta[key2],
+          key,
+          value: delta[key],
           ignoreKeysIfExist: ["role", "id", "type", "format", "name"],
         });
       if (callback7) {
-        props?.tool_calls?.length === 0 &&
-          props.content &&
+        if (props?.tool_calls?.length === 0 && props.content) {
           delete props.tool_calls;
+        }
         callback7(props);
       }
-      return value2.choices[0]?.finish_reason || value2.choices[0]?.finish;
+      return (
+        parsedJson.choices[0]?.finish_reason || parsedJson.choices[0]?.finish
+      );
     } catch (error) {
       console.error("stream error", error);
     }
+  }
 };
 function mergeAdjacentTextParts(
-  value,
+  content,
   value2 = `
 
 `,
 ) {
-  if (!value || !Array.isArray(value)) return value;
-  let items = [],
-    target = null;
-  for (let item of value)
+  if (!content || !Array.isArray(content)) return content;
+  const items = [];
+  let target = null;
+  for (const item of content) {
     if (item.type === "text") {
       if (target) {
-        let text = target.text,
-          text2 = item.text;
+        const text = target.text;
+        const text2 = item.text;
         Object.assign(target, item);
-        typeof text2 == "string" && text2.trim() !== ""
-          ? (target.text = text + value2 + text2)
-          : (target.text = text);
+        if (typeof text2 == "string" && text2.trim() !== "") {
+          target.text = text + value2 + text2;
+        } else {
+          target.text = text;
+        }
       } else {
         target = item;
         items.push(target);
@@ -496,23 +546,24 @@ function mergeAdjacentTextParts(
       target = null;
       items.push(item);
     }
+  }
   return items;
 }
-function joinTextParts(value, value2 = "\n\n") {
-  if (!value || !Array.isArray(value)) return value;
-  let index = value.findIndex((item) => item.type === "text"),
-    joined = value
-      .filter((item) => item.type === "text")
-      .filter((item) => typeof item.text == "string" && item.text.trim() !== "")
-      .map((item) => item.text)
-      .join(value2),
-    items = [...value.filter((item) => item.type !== "text")];
-  index >= 0 &&
-    joined &&
+function joinTextParts(filtered, value2 = "\n\n") {
+  if (!filtered || !Array.isArray(filtered)) return filtered;
+  const index = filtered.findIndex((item) => item.type === "text");
+  const joined = filtered
+    .filter((item) => item.type === "text")
+    .filter((item) => typeof item.text == "string" && item.text.trim() !== "")
+    .map((item) => item.text)
+    .join(value2);
+  const items = [...filtered.filter((item) => item.type !== "text")];
+  if (index >= 0 && joined) {
     items.splice(index, 0, {
       type: "text",
       text: joined,
     });
+  }
   return items;
 }
 export {

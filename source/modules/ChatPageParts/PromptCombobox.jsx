@@ -1,6 +1,7 @@
 import { EyeIcon } from "../icons/EyeIcon.jsx";
 import { usePromptSettings } from "../ChatPage.jsx";
-import { joinClassNames } from "../ChatUtilities.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+import "../ChatUtilities.jsx";
 import { SearchIcon } from "../icons/ClockSearchAndUtilityIcons.jsx";
 import { useDebouncedValue } from "../ui/InteractionHooks.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
@@ -15,8 +16,7 @@ import {
 } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import * as React from "react";
-import "react/jsx-runtime";
+import { useMemo, useRef, useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
@@ -24,83 +24,87 @@ import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { IconButton } from "../components/ui/IconButton.jsx";
 export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
-  let callback = useOrganizationUsageMetrics(),
-    [items, callback2] = useStoredUserPrompts(null),
-    { user, loading } = useHostedUser(),
-    { chatFeatures } = useChatRuntimeContext().serverHostConfig,
-    [promptSettings, setPromptSettings] = usePromptSettings({}),
-    [text, setText] = React.useState(""),
-    debouncedValue = useDebouncedValue(text, 10),
-    ref = React.useRef(null),
-    items2 = React.useMemo(
-      () =>
-        items
-          ? [
-              ...(orgPrompts || []).map((item) => ({
-                ...item,
-                isOrgPrompt: true,
-                favoritedAt: promptSettings[item.id]?.favoritedAt,
-                lastUsedAt: promptSettings[item.id]?.lastUsedAt,
-              })),
-              ...items,
-            ].sort((left, right) => {
-              let lastUsedAt = left.lastUsedAt || left.createdAt || 0;
-              return (right.lastUsedAt || right.createdAt || 0) - lastUsedAt;
-            })
-          : [],
-      [items, orgPrompts, promptSettings],
-    ),
-    items3 = React.useMemo(
-      () =>
-        debouncedValue
-          ? items2.filter(
-              (item) =>
-                item.title
-                  .toLowerCase()
-                  .includes(debouncedValue.toLowerCase()) ||
-                (item.description || "")
-                  .toLowerCase()
-                  .includes(debouncedValue.toLowerCase()),
-            )
-          : items2,
-      [debouncedValue, items2],
-    ),
-    matches =
-      React.useMemo(
-        () => !!chatFeatures?.systemPromptsForOnlyMembers,
-        [chatFeatures?.systemPromptsForOnlyMembers],
-      ) &&
-      ((user && user?.externalUserID === "anonymous") || !user);
+  const organizationUsageMetrics = useOrganizationUsageMetrics();
+  const [items, setStoredUserPrompts] = useStoredUserPrompts(null);
+  const { user, loading } = useHostedUser();
+  const { chatFeatures } = useChatRuntimeContext().serverHostConfig;
+  const [promptSettings, setPromptSettings] = usePromptSettings({});
+  const [text, setText] = useState("");
+  const debouncedValue = useDebouncedValue(text, 10);
+  const comboboxInputRef = useRef(null);
+  const items2 = useMemo(
+    () =>
+      items
+        ? [
+            ...(orgPrompts || []).map((orgPrompt) => ({
+              ...orgPrompt,
+              isOrgPrompt: true,
+              favoritedAt: promptSettings[orgPrompt.id]?.favoritedAt,
+              lastUsedAt: promptSettings[orgPrompt.id]?.lastUsedAt,
+            })),
+            ...items,
+          ].sort((left, right) => {
+            const lastUsedAt = left.lastUsedAt || left.createdAt || 0;
+            return (right.lastUsedAt || right.createdAt || 0) - lastUsedAt;
+          })
+        : [],
+    [items, orgPrompts, promptSettings],
+  );
+  const items3 = useMemo(
+    () =>
+      debouncedValue
+        ? items2.filter(
+            (item) =>
+              item.title.toLowerCase().includes(debouncedValue.toLowerCase()) ||
+              (item.description || "")
+                .toLowerCase()
+                .includes(debouncedValue.toLowerCase()),
+          )
+        : items2,
+    [debouncedValue, items2],
+  );
+  const matches =
+    useMemo(
+      () => !!chatFeatures?.systemPromptsForOnlyMembers,
+      [chatFeatures?.systemPromptsForOnlyMembers],
+    ) &&
+    ((user && user?.externalUserID === "anonymous") || !user);
   function callback3({ reset } = {}) {
     setText("");
-    onEscape &&
+    if (onEscape) {
       onEscape({
         reset,
       });
+    }
   }
   return (
     <Combobox
       onChange={(event) => {
         if (event) {
-          event?.isOrgPrompt
-            ? setPromptSettings({
-                ...promptSettings,
-                [event.id]: {
-                  ...(promptSettings[event.id] || {}),
-                  lastUsedAt: Date.now(),
-                },
-              })
-            : callback2(
-                items.map((item) => {
-                  item.id === event.id && (item.lastUsedAt = Date.now());
-                  return item;
-                }),
-              );
+          if (event?.isOrgPrompt) {
+            setPromptSettings({
+              ...promptSettings,
+              [event.id]: {
+                ...(promptSettings[event.id] || {}),
+                lastUsedAt: Date.now(),
+              },
+            });
+          } else {
+            setStoredUserPrompts(
+              items.map((item) => {
+                if (item.id === event.id) {
+                  item.lastUsedAt = Date.now();
+                }
+                return item;
+              }),
+            );
+          }
           onApply(event);
-          event.isOrgPrompt &&
-            callback({
+          if (event.isOrgPrompt) {
+            organizationUsageMetrics({
               promptID: event.id,
             });
+          }
           callback3();
           setText("");
         }
@@ -113,11 +117,15 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
             className="text-red-600 dark:text-red-500"
             py="4"
           >
-            <Trans id="m1DS6L" />
+            <Trans
+              id="m1DS6L" /* Please login to see all available prompts */
+            />
           </Paragraph>
         ) : items2?.length < 1 ? (
           <Paragraph scale="sm" layout="center" tone="body" padding="4">
-            <Trans id="10ZdnN" />
+            <Trans
+              id="10ZdnN" /* You have no saved prompts. Go to 'Prompts' tab to add a new prompt. */
+            />
           </Paragraph>
         ) : (
           <>
@@ -137,17 +145,19 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
                   setText(event.target.value);
                 }}
                 placeholder={i18n._({
-                  id: "z-mgCt",
+                  id: "z-mgCt" /* Search prompts... */,
                 })}
                 onKeyDownCapture={(event) => {
-                  event.key === "Escape" && callback3();
-                  event.key === "Backspace" &&
-                    text.length === 0 &&
+                  if (event.key === "Escape") {
+                    callback3();
+                  }
+                  if (event.key === "Backspace" && text.length === 0) {
                     callback3({
                       reset: true,
                     });
+                  }
                 }}
-                ref={ref}
+                ref={comboboxInputRef}
               />
               <SearchIcon
                 className="dark:text-slate-400 text-slate-600 absolute self-center start-2 h-5 w-5 shrink-0"
@@ -163,12 +173,14 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
               >
                 {matches ? (
                   <p className="text-center text-red-600 dark:text-red-500">
-                    <Trans id="m1DS6L" />
+                    <Trans
+                      id="m1DS6L" /* Please login to see all available prompts */
+                    />
                   </p>
                 ) : null}
                 {matches ? null : text.length > 0 && items3.length === 0 ? (
                   <div className="text-center text-slate-600 dark:text-slate-400 p-4">
-                    <Trans id="KaEIDi" />
+                    <Trans id="KaEIDi" /* No prompts found */ />
                   </div>
                 ) : (
                   <div>
@@ -240,7 +252,7 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
                               outlineOffset
                             >
                               <EyeIcon className="w-4 h-4 shrink-0" />
-                              <Trans id="rdUucN" />
+                              <Trans id="rdUucN" /* Preview */ />
                             </IconButton>
                           </div>
                         </SplitRow>

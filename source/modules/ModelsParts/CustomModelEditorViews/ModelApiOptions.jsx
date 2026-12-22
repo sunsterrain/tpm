@@ -14,36 +14,36 @@ import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 import { RequiredLabel } from "../../components/common/RequiredLabel.jsx";
 import { ModelFieldLabel } from "../../components/blocks/ModelFieldLabel.jsx";
 export function ModelApiOptions({
-  eg: eg2,
-  eM: eM2,
-  eI: eI2,
-  ef: ef2,
-  tc: tc2,
-  ti: ti2,
+  apiType,
+  setState,
+  setState2,
+  setState3,
+  setState4,
+  getParameterGroup,
   locked,
   showClaudeBedrockOption,
-  G: G10,
-  ec: ec2,
-  ep: ep2,
+  G10,
+  endpoint,
+  setState5,
   eC: eC2,
-  Z: Z10,
-  eO: eO2,
+  Z10,
+  filtered,
 }) {
   return (
     <Stack space="5">
       <div>
         <RequiredLabel className={formLabelClasses}>
-          <Trans id="KHn76P" />
+          <Trans id="KHn76P" /* API Type */ />
         </RequiredLabel>
         <select
           data-element-id="custom-model-api-type-select"
           className={modelInputClasses}
-          value={eg2}
+          value={apiType}
           onChange={(event) => {
-            let value = event.target.value;
-            if (value === "bedrock-claude") {
-              eM2("aws-credentials");
-              eI2([
+            const inputValue = event.target.value;
+            if (inputValue === "bedrock-claude") {
+              setState("aws-credentials");
+              setState2([
                 {
                   id: uuidv4(),
                   key: "awsAccessKey",
@@ -61,9 +61,9 @@ export function ModelApiOptions({
                 },
               ]);
             }
-            if (value === "gemini") {
-              eM2("api-key-header");
-              eI2([
+            if (inputValue === "gemini") {
+              setState("api-key-header");
+              setState2([
                 {
                   id: uuidv4(),
                   key: "apiKey",
@@ -71,8 +71,8 @@ export function ModelApiOptions({
                 },
               ]);
             }
-            ef2(value);
-            tc2(ti2(value));
+            setState3(inputValue);
+            setState4(getParameterGroup(inputValue));
           }}
           disabled={locked}
           required={true}
@@ -86,28 +86,28 @@ export function ModelApiOptions({
           <option value="gemini">Gemini API</option>
         </select>
       </div>
-      {eg2 !== "bedrock-claude" ? (
+      {apiType !== "bedrock-claude" ? (
         <div>
           <ModelFieldLabel>
-            <Trans id="T3juzf" /> <Text tone="error">*</Text>
+            <Trans id="T3juzf" /* Endpoint URL */ /> <Text tone="error">*</Text>
           </ModelFieldLabel>
           <input
             data-element-id="custom-model-endpoint-input"
             dir="ltr"
             type="text"
             placeholder={G10(
-              eg2 === "gemini"
+              apiType === "gemini"
                 ? "https://generativelanguage.googleapis.com/v1beta/models"
                 : "http://localhost:8080/v1/completions",
             )}
             className={modelInputClasses}
-            value={ec2}
+            value={endpoint}
             autoComplete="off"
-            onChange={(event) => ep2(event.target.value)}
+            onChange={(event) => setState5(event.target.value)}
             disabled={locked}
             required={true}
           />
-          {defaultApiEndpoints[eg2] ? (
+          {defaultApiEndpoints[apiType] ? (
             <Row
               mt="2"
               align="start"
@@ -119,8 +119,8 @@ export function ModelApiOptions({
               <p className="break-all">
                 <Trans
                   id="nE7Ohu"
-                  values={{
-                    0: defaultApiEndpoints[eg2],
+                  /* Endpoint must be compatible with {0} API format */ values={{
+                    0: defaultApiEndpoints[apiType],
                   }}
                 />
               </p>
@@ -130,57 +130,58 @@ export function ModelApiOptions({
       ) : null}
       <div>
         <ModelFieldLabel>
-          <Trans id="K8IGKf" />
+          <Trans id="K8IGKf" /* Authentication Type */ />
         </ModelFieldLabel>
         <select
           data-element-id="custom-model-auth-type-select"
           className={modelInputClasses}
           value={eC2}
           onChange={(event) => {
-            let value = event.target.value;
-            eM2(value);
-            value === "api-key-header"
-              ? eI2([
-                  {
-                    id: uuidv4(),
-                    key: "Authorization",
-                    value: "",
-                  },
-                ])
-              : value === "aws-credentials" &&
-                eI2([
-                  {
-                    id: uuidv4(),
-                    key: "awsAccessKey",
-                    value: "",
-                  },
-                  {
-                    id: uuidv4(),
-                    key: "awsSecretKey",
-                    value: "",
-                  },
-                  {
-                    id: uuidv4(),
-                    key: "awsRegion",
-                    value: "",
-                  },
-                ]);
+            const inputValue = event.target.value;
+            setState(inputValue);
+            if (inputValue === "api-key-header") {
+              setState2([
+                {
+                  id: uuidv4(),
+                  key: "Authorization",
+                  value: "",
+                },
+              ]);
+            } else if (inputValue === "aws-credentials") {
+              setState2([
+                {
+                  id: uuidv4(),
+                  key: "awsAccessKey",
+                  value: "",
+                },
+                {
+                  id: uuidv4(),
+                  key: "awsSecretKey",
+                  value: "",
+                },
+                {
+                  id: uuidv4(),
+                  key: "awsRegion",
+                  value: "",
+                },
+              ]);
+            }
           }}
           disabled={locked}
         >
           <option value="no-auth">
             {Z10({
-              id: "TL52aU",
+              id: "TL52aU" /* No authentication */,
             })}
           </option>
           <option value="api-key-header">
             {Z10({
-              id: "X9UlCG",
+              id: "X9UlCG" /* API Key via HTTP Header */,
             })}
           </option>
           <option value="aws-credentials">
             {Z10({
-              id: "McONsA",
+              id: "McONsA" /* AWS Credentials */,
             })}
           </option>
         </select>
@@ -195,7 +196,7 @@ export function ModelApiOptions({
         >
           <div>
             <ModelFieldLabel>
-              <Trans id="F6Go3M" />
+              <Trans id="F6Go3M" /* Header Key */ />
             </ModelFieldLabel>
             <input
               dir="ltr"
@@ -203,46 +204,50 @@ export function ModelApiOptions({
               type="text"
               placeholder={G10("Authorization")}
               className={modelInputClasses}
-              value={eO2[0]?.key || ""}
+              value={filtered[0]?.key || ""}
               onChange={(event) => {
-                let items = [...eO2];
-                items[0]
-                  ? (items[0] = {
-                      ...items[0],
-                      key: event.target.value,
-                    })
-                  : (items[0] = {
-                      id: uuidv4(),
-                      key: event.target.value,
-                      value: "",
-                    });
-                eI2(items);
+                const items = [...filtered];
+                if (items[0]) {
+                  items[0] = {
+                    ...items[0],
+                    key: event.target.value,
+                  };
+                } else {
+                  items[0] = {
+                    id: uuidv4(),
+                    key: event.target.value,
+                    value: "",
+                  };
+                }
+                setState2(items);
               }}
               disabled={locked}
             />
           </div>
           <div>
             <ModelFieldLabel>
-              <Trans id="BCL8Ot" />
+              <Trans id="BCL8Ot" /* Header Value */ />
             </ModelFieldLabel>
             <SecretInput
               data-element-id="custom-model-auth-header-value-input"
               placeholder={G10("Bearer sk-...")}
               className={modelInputClasses}
-              value={eO2[0]?.value}
+              value={filtered[0]?.value}
               onChange={(event) => {
-                let items = [...eO2];
-                items[0]
-                  ? (items[0] = {
-                      ...items[0],
-                      value: event,
-                    })
-                  : (items[0] = {
-                      id: uuidv4(),
-                      key: "Authorization",
-                      value: event,
-                    });
-                eI2(items);
+                const items = [...filtered];
+                if (items[0]) {
+                  items[0] = {
+                    ...items[0],
+                    value: event,
+                  };
+                } else {
+                  items[0] = {
+                    id: uuidv4(),
+                    key: "Authorization",
+                    value: event,
+                  };
+                }
+                setState2(items);
               }}
               disabled={locked}
             />
@@ -253,17 +258,19 @@ export function ModelApiOptions({
         <Stack space="4">
           <div>
             <ModelFieldLabel>
-              <Trans id="J-3vI0" />
+              <Trans id="J-3vI0" /* AWS Access Key */ />
             </ModelFieldLabel>
             <SecretInput
               data-element-id="custom-model-aws-access-key-input"
               type="text"
               placeholder={G10("AKIAIOSFODNN7EXAMPLE")}
               className={modelInputClasses}
-              value={eO2.find((item) => item.key === "awsAccessKey")?.value}
+              value={
+                filtered.find((item) => item.key === "awsAccessKey")?.value
+              }
               onChange={(event) => {
-                eI2(
-                  eO2.map((item) =>
+                setState2(
+                  filtered.map((item) =>
                     item.key === "awsAccessKey"
                       ? {
                           ...item,
@@ -278,16 +285,18 @@ export function ModelApiOptions({
           </div>
           <div>
             <ModelFieldLabel>
-              <Trans id="e6pKjo" />
+              <Trans id="e6pKjo" /* AWS Secret Key */ />
             </ModelFieldLabel>
             <SecretInput
               data-element-id="custom-model-aws-secret-key-input"
               placeholder={G10("wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY")}
               className={modelInputClasses}
-              value={eO2.find((item) => item.key === "awsSecretKey")?.value}
+              value={
+                filtered.find((item) => item.key === "awsSecretKey")?.value
+              }
               onChange={(event) => {
-                eI2(
-                  eO2.map((item) =>
+                setState2(
+                  filtered.map((item) =>
                     item.key === "awsSecretKey"
                       ? {
                           ...item,
@@ -302,17 +311,17 @@ export function ModelApiOptions({
           </div>
           <div>
             <ModelFieldLabel>
-              <Trans id="EcVjJr" />
+              <Trans id="EcVjJr" /* AWS Region */ />
             </ModelFieldLabel>
             <SecretInput
               data-element-id="custom-model-aws-region-input"
               type="text"
               placeholder={G10("us-east-1")}
               className={modelInputClasses}
-              value={eO2.find((item) => item.key === "awsRegion")?.value}
+              value={filtered.find((item) => item.key === "awsRegion")?.value}
               onChange={(event) => {
-                eI2(
-                  eO2.map((item) =>
+                setState2(
+                  filtered.map((item) =>
                     item.key === "awsRegion"
                       ? {
                           ...item,

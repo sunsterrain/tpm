@@ -14,7 +14,7 @@ import {
   defaultSystemPrompt,
   isAgentPinned,
 } from "../../ChatUtilities.jsx";
-import * as React from "react";
+import { useCallback, useMemo, useState } from "react";
 import { useInstalledModels } from "../../providers/InstalledModelsHook.jsx";
 import { useProviders } from "../../providers/ProviderSettingsHook.jsx";
 import { useDefaultModelParameterSettings } from "../../providers/DefaultModelParametersHook.jsx";
@@ -34,64 +34,66 @@ export function useChatComposerFallbackCharacter({
   preloadUserData,
   systemCharacters,
 }) {
-  let [folderList] = useFolderList([]);
-  let currentFolder =
+  const [folderList] = useFolderList([]);
+  const currentFolder =
     preloadChatData &&
-    folderList.find((item) => item.id === preloadChatData.folderID);
-  let model2 = isChatFeatureEnabled("modelSettings", chatFeatures)
+    folderList.find((folder) => folder.id === preloadChatData.folderID);
+  const model = isChatFeatureEnabled("modelSettings", chatFeatures)
     ? currentFolder?.settings?.model
     : null;
-  let isMissing = isNewChat && !model2;
-  let [defaultModel, setDefaultModel] = useDefaultModel(defaultModelId);
-  let [defaultSystemMessage] = useDefaultSystemMessage(defaultSystemPrompt);
-  let [customModels2] = useCustomModels2([]);
-  let [characterSettings2] = useCharacterSettings2({});
-  let userCharacters = preloadUserData?.userCharacters;
-  let text4 =
-    React.useMemo(
+  const isMissing = isNewChat && !model;
+  const [defaultModel, setDefaultModel] = useDefaultModel(defaultModelId);
+  const [defaultSystemMessage] = useDefaultSystemMessage(defaultSystemPrompt);
+  const [customModels] = useCustomModels2([]);
+  const [characterSettings] = useCharacterSettings2({});
+  const userCharacters = preloadUserData?.userCharacters;
+  const text4 =
+    useMemo(
       () =>
         [...(userCharacters || []), ...(systemCharacters || [])]
           .filter(Boolean)
-          .filter((item) =>
+          .filter((character) =>
             isAgentPinned({
-              character: item,
-              characterSettings: characterSettings2,
+              character,
+              characterSettings,
             }),
           ),
-      [userCharacters, systemCharacters, characterSettings2],
+      [userCharacters, systemCharacters, characterSettings],
     ).length === 0
       ? "center"
       : "top";
-  let findCharacterByID = React.useCallback(
-    (value6) =>
+  const findCharacterByID = useCallback(
+    (id) =>
       [...(userCharacters || []), ...(systemCharacters || [])].find(
-        (item) => item.id === value6,
+        (item) => item.id === id,
       ),
     [userCharacters, systemCharacters],
   );
-  let {
+  const {
     getModelInfo,
     getAvailableDefaultModel,
     installedModels,
     setUserInstalledModelIDs,
   } = useInstalledModels();
-  let {
+  const {
     getProviderInfoByID,
     getProviderWithSettingsByID,
     checkProviderConfigured,
   } = useProviders();
-  let [fallbackCharacter, setFallbackCharacter] = React.useState(() => {
+  const [fallbackCharacter, setFallbackCharacter] = useState(() => {
     if (preloadChatData) {
-      let characterByID = findCharacterByID(preloadChatData.character?.id);
-      return !characterByID && isNewChat
-        ? currentFolder?.settings?.assignedAgentID
-          ? findCharacterByID(currentFolder?.settings?.assignedAgentID)
-          : null
-        : characterByID;
+      const characterByID = findCharacterByID(preloadChatData.character?.id);
+      if (!(!characterByID && isNewChat)) {
+        return characterByID;
+      }
+      if (currentFolder?.settings?.assignedAgentID) {
+        return findCharacterByID(currentFolder?.settings?.assignedAgentID);
+      }
+      return null;
     }
     return defaultSelectedCharacter || null;
   });
-  let callback2 = () =>
+  const callback2 = () =>
     fallbackCharacter?.isEnforceDefaultModel && fallbackCharacter?.defaultModel
       ? {
           model: fallbackCharacter.defaultModel,
@@ -102,9 +104,9 @@ export function useChatComposerFallbackCharacter({
               model: preloadChatData.model,
               multiModels: preloadChatData?.selectedMultimodelIDs,
             }
-          : model2
+          : model
             ? {
-                model: model2,
+                model,
               }
             : {
                 model: getAvailableDefaultModel(),
@@ -113,35 +115,33 @@ export function useChatComposerFallbackCharacter({
         : {
             model: orgDefaultModel,
           };
-  let [fallbackModel, setFallbackModel] = React.useState(
-    () => callback2().model,
+  const [fallbackModel, setFallbackModel] = useState(() => callback2().model);
+  const activeCustomModel = useMemo(
+    () => customModels.find((customModel) => customModel.id === fallbackModel),
+    [customModels, fallbackModel],
   );
-  let value7 = React.useMemo(
-    () => customModels2.find((item) => item.id === fallbackModel),
-    [customModels2, fallbackModel],
-  );
-  let modelInfo = React.useMemo(
+  const modelInfo = useMemo(
     () =>
-      value7 ||
+      activeCustomModel ||
       getModelInfo(fallbackModel) || {
         ...getModelInfo(getAvailableDefaultModel()),
         isUsingFallbackModel: true,
       },
-    [fallbackModel, getModelInfo, value7, getAvailableDefaultModel],
+    [fallbackModel, getModelInfo, activeCustomModel, getAvailableDefaultModel],
   );
-  let [selectedMultimodelIDs, setSelectedMultimodelIDs] = React.useState(() => {
-    let { multiModels } = callback2(),
-      filtered = (Array.isArray(multiModels) ? multiModels : []).filter(
-        (item) => getModelInfo(item),
-      );
+  const [selectedMultimodelIDs, setSelectedMultimodelIDs] = useState(() => {
+    const { multiModels } = callback2();
+    const filtered = (Array.isArray(multiModels) ? multiModels : []).filter(
+      (multiModel) => getModelInfo(multiModel),
+    );
     return filtered.length ? filtered : [modelInfo.id];
   });
-  let { defaultModelParameters, setDefaultModelParameters } =
+  const { defaultModelParameters, setDefaultModelParameters } =
     useDefaultModelParameterSettings();
-  let [streaming] = useStreaming(true);
-  let [modelsSettings2] = useModelsSettings2({});
-  let [thinkingOptions, setThinkingOptions] = useThinkingOptions(null);
-  let value8 = React.useMemo(
+  const [streaming] = useStreaming(true);
+  const [modelsSettings] = useModelsSettings2({});
+  const [thinkingOptions, setThinkingOptions] = useThinkingOptions(null);
+  const value8 = useMemo(
     () => ({
       ...defaultModelParameters,
       streaming,
@@ -160,13 +160,13 @@ export function useChatComposerFallbackCharacter({
       thinkingOptions,
     ],
   );
-  let callback3 = React.useCallback(
-    (value6) => {
-      let modelInfo2 = getModelInfo(value6),
-        reasoningSupported =
-          modelInfo2?.reasoningSupported || modelInfo2?.thinkingSupported;
+  const getModelDefaults = useCallback(
+    (model) => {
+      const modelInfo = getModelInfo(model);
+      const reasoningSupported =
+        modelInfo?.reasoningSupported || modelInfo?.thinkingSupported;
       return {
-        ...(modelInfo2?.streamOutputSupported === false
+        ...(modelInfo?.streamOutputSupported === false
           ? {
               streaming: false,
             }
@@ -176,7 +176,7 @@ export function useChatComposerFallbackCharacter({
               reasoningEffort: null,
             }
           : {}),
-        ...(!modelInfo2?.thinkingSupported
+        ...(!modelInfo?.thinkingSupported
           ? {
               thinkingOptions: null,
             }
@@ -185,31 +185,31 @@ export function useChatComposerFallbackCharacter({
     },
     [getModelInfo],
   );
-  let callback4 = React.useCallback(
-    ({ model: model3, character: character2 }) => {
-      let chatParams = preloadChatData?.chatParams,
-        OpenAIChatCompletionsAdapterResult =
-          OpenAIChatCompletionsAdapter(character2),
-        modelParameters2 = modelsSettings2[model3]?.overrideGlobalParams
-          ? modelsSettings2[model3].modelParameters
-          : null,
-        callback3Result = callback3(model3);
+  const getInitialChatParams = useCallback(
+    ({ model, character }) => {
+      const chatParams = preloadChatData?.chatParams;
+      const OpenAIChatCompletionsAdapterResult =
+        OpenAIChatCompletionsAdapter(character);
+      const modelParameters = modelsSettings[model]?.overrideGlobalParams
+        ? modelsSettings[model].modelParameters
+        : null;
+      const callback3Result = getModelDefaults(model);
       return {
         ...value8,
         ...(chatParams ||
           OpenAIChatCompletionsAdapterResult ||
-          modelParameters2),
+          modelParameters),
         ...callback3Result,
       };
     },
-    [value8, callback3, modelsSettings2, preloadChatData],
+    [value8, getModelDefaults, modelsSettings, preloadChatData],
   );
   return {
-    callback3,
-    callback4,
+    getModelDefaults,
+    getInitialChatParams,
     checkProviderConfigured,
     currentFolder,
-    customModels2,
+    customModels2: customModels,
     defaultModel,
     fallbackCharacter,
     fallbackModel,
@@ -220,7 +220,7 @@ export function useChatComposerFallbackCharacter({
     installedModels,
     isMissing,
     modelInfo,
-    modelsSettings2,
+    modelsSettings2: modelsSettings,
     selectedMultimodelIDs,
     setDefaultModel,
     setDefaultModelParameters,
@@ -231,6 +231,6 @@ export function useChatComposerFallbackCharacter({
     setUserInstalledModelIDs,
     text4,
     userCharacters,
-    value7,
+    activeCustomModel,
   };
 }

@@ -1,5 +1,5 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import * as React from "react";
+import { useCallback, useEffect, useState } from "react";
 import "../ChatPage.jsx";
 import {
   LIMIT_RULE_TYPE,
@@ -8,7 +8,6 @@ import {
 import { AppDialog } from "../Dialog.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import "react/jsx-runtime";
 import { DialogHeading } from "../components/ui/DialogHeading.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
@@ -20,39 +19,41 @@ export function ChatLimitsDialog({
   characterID,
   pluginUUIDs = [],
 }) {
-  let [flag, setFlag] = React.useState(false),
-    [flag2, setFlag2] = React.useState(false),
-    [items, setItems] = React.useState([]),
-    text = pluginUUIDs.length ? pluginUUIDs.join(",") : "",
-    callback = React.useCallback(async () => {
-      try {
-        setFlag(true);
-        setFlag2("");
-        let uRLSearchParams = new URLSearchParams(
-            Object.entries({
-              characterID,
-              modelID,
-              pluginUUIDs: text,
-            })
-              .filter(([, value]) => value != null && value !== "")
-              .map(([value, value2]) => [value, String(value2)]),
-          ),
-          value3 = await fetch(
-            `/api/hosted-users/applicable-limits?${uRLSearchParams.toString()}`,
-          ).then((result) => result.json());
-        setItems(value3?.applicableLimits || []);
-      } catch (error) {
-        setFlag2(
-          i18n._({
-            id: "fWsBTs",
-          }),
-        );
-      } finally {
-        setFlag(false);
-      }
-    }, [modelID, characterID, text]);
-  React.useEffect(() => {
-    open && callback();
+  const [showRow, setFlag] = useState(false);
+  const [flag2, setFlag2] = useState(false);
+  const [items, setItems] = useState([]);
+  const pluginUUIDs2 = pluginUUIDs.length ? pluginUUIDs.join(",") : "";
+  const callback = useCallback(async () => {
+    try {
+      setFlag(true);
+      setFlag2("");
+      const uRLSearchParams = new URLSearchParams(
+        Object.entries({
+          characterID,
+          modelID,
+          pluginUUIDs: pluginUUIDs2,
+        })
+          .filter(([, value]) => value != null && value !== "")
+          .map(([value, value2]) => [value, String(value2)]),
+      );
+      const response = await fetch(
+        `/api/hosted-users/applicable-limits?${uRLSearchParams.toString()}`,
+      ).then((response) => response.json());
+      setItems(response?.applicableLimits || []);
+    } catch (error) {
+      setFlag2(
+        i18n._({
+          id: "fWsBTs" /* Something went wrong. Please try again. */,
+        }),
+      );
+    } finally {
+      setFlag(false);
+    }
+  }, [modelID, characterID, pluginUUIDs2]);
+  useEffect(() => {
+    if (open) {
+      callback();
+    }
   }, [open, callback]);
   return (
     <AppDialog
@@ -62,10 +63,10 @@ export function ChatLimitsDialog({
       showCloseButton={true}
     >
       <DialogHeading weight="bold">
-        <Trans id="6BDqha" />
+        <Trans id="6BDqha" /* Limits */ />
       </DialogHeading>
       <Stack space="8" mt="4">
-        {flag ? (
+        {showRow ? (
           <Row justify="center" align="none">
             <LoadingSpinner />
           </Row>
@@ -75,7 +76,7 @@ export function ChatLimitsDialog({
           </Paragraph>
         ) : items.length === 0 ? (
           <Paragraph layout="center">
-            <Trans id="_8bJTq" />
+            <Trans id="_8bJTq" /* There are no limits for this chat! */ />
           </Paragraph>
         ) : (
           <div>
@@ -86,12 +87,12 @@ export function ChatLimitsDialog({
                     {item.entity === LIMIT_BY.PLUGIN ? (
                       <>
                         <b>
-                          {item.name} <Trans id="eUZysV" />
+                          {item.name} <Trans id="eUZysV" /* plugin */ />
                         </b>
                         {":"}{" "}
                         <Trans
                           id="Tr56w4"
-                          values={{
+                          /* {0} calls */ values={{
                             0: item.quantity,
                           }}
                         />
@@ -99,7 +100,7 @@ export function ChatLimitsDialog({
                     ) : (
                       <Trans
                         id="Cwe7mf"
-                        values={{
+                        /* {0} requests */ values={{
                           0: item.quantity,
                         }}
                       />
@@ -107,21 +108,21 @@ export function ChatLimitsDialog({
                     {item.timeUnit === "hour" ? (
                       <Trans
                         id="6UqxzA"
-                        values={{
+                        /* every {0} hours */ values={{
                           0: item.timeValue,
                         }}
                       />
                     ) : item.timeUnit === "day" ? (
                       <Trans
                         id="Betvyb"
-                        values={{
+                        /* every {0} days */ values={{
                           0: item.timeValue,
                         }}
                       />
                     ) : (
                       <Trans
                         id="BRJBtW"
-                        values={{
+                        /* every {0} months */ values={{
                           0: item.timeValue,
                         }}
                       />
@@ -130,7 +131,7 @@ export function ChatLimitsDialog({
                     <b>
                       <Trans
                         id="2OP12J"
-                        values={{
+                        /* {0}/{1} used. */ values={{
                           0: item.usage,
                           1: item.quantity,
                         }}
@@ -142,28 +143,28 @@ export function ChatLimitsDialog({
                   <li key={index}>
                     <Trans
                       id="IPXOXm"
-                      values={{
+                      /* {0} characters */ values={{
                         0: item.quantity,
                       }}
                     />{" "}
                     {item.timeUnit === "hour" ? (
                       <Trans
                         id="6UqxzA"
-                        values={{
+                        /* every {0} hours */ values={{
                           0: item.timeValue,
                         }}
                       />
                     ) : item.timeUnit === "day" ? (
                       <Trans
                         id="Betvyb"
-                        values={{
+                        /* every {0} days */ values={{
                           0: item.timeValue,
                         }}
                       />
                     ) : (
                       <Trans
                         id="BRJBtW"
-                        values={{
+                        /* every {0} months */ values={{
                           0: item.timeValue,
                         }}
                       />
@@ -172,7 +173,7 @@ export function ChatLimitsDialog({
                     <b>
                       <Trans
                         id="2OP12J"
-                        values={{
+                        /* {0}/{1} used. */ values={{
                           0: item.usage || 0,
                           1: item.quantity,
                         }}
@@ -183,7 +184,7 @@ export function ChatLimitsDialog({
                   <li key={index}>
                     <Trans
                       id="myhHcE"
-                      values={{
+                      /* {0} characters per message. */ values={{
                         0: item.quantity,
                       }}
                     />
@@ -192,28 +193,28 @@ export function ChatLimitsDialog({
                   <li key={index}>
                     <Trans
                       id="5xe2p4"
-                      values={{
+                      /* {0} tokens */ values={{
                         0: item.quantity,
                       }}
                     />{" "}
                     {item.timeUnit === "hour" ? (
                       <Trans
                         id="6UqxzA"
-                        values={{
+                        /* every {0} hours */ values={{
                           0: item.timeValue,
                         }}
                       />
                     ) : item.timeUnit === "day" ? (
                       <Trans
                         id="Betvyb"
-                        values={{
+                        /* every {0} days */ values={{
                           0: item.timeValue,
                         }}
                       />
                     ) : (
                       <Trans
                         id="BRJBtW"
-                        values={{
+                        /* every {0} months */ values={{
                           0: item.timeValue,
                         }}
                       />
@@ -222,7 +223,7 @@ export function ChatLimitsDialog({
                     <b>
                       <Trans
                         id="2OP12J"
-                        values={{
+                        /* {0}/{1} used. */ values={{
                           0: item.usage || 0,
                           1: item.quantity,
                         }}

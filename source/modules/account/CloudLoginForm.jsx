@@ -1,31 +1,32 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { useMountEffect } from "../ui/MountEffectHook.jsx";
-import "react/jsx-runtime";
 import { toast } from "react-hot-toast";
 import { startAuthentication } from "@simplewebauthn/browser";
 import { captureException } from "@sentry/browser";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
-import * as React from "react";
-import JsCookieJsCookie from "js-cookie";
+import {
+  useCallback,
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+} from "react";
+import Cookies from "js-cookie";
 import {
   changeLocale,
   AccountLocaleAndAuthIcons,
   KeyVerticalIcon,
 } from "../i18n/AccountLocaleAndAuthIcons.jsx";
-import {
-  resolveApiOrigin,
-  registerPasskey,
-  joinClassNames,
-} from "../ChatUtilities.jsx";
+import { resolveApiOrigin, registerPasskey } from "../ChatUtilities.jsx";
 import { useCloudToken } from "./CloudTokenHook.jsx";
 import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
 import "react-dom";
 import { getAttributionParams } from "../Localization.jsx";
-import { CloudLoginCaptchaView } from "./CloudLoginFormParts/CloudLoginCaptchaView.jsx";
-let LOGIN_EVENT_REQUEST = "request";
-let LOGIN_EVENT_TOKEN_CHANGED = "tokenChanged";
+import { CloudLoginCaptcha as CloudLoginCaptchaView } from "./CloudLoginFormParts/CloudLoginCaptcha.jsx";
+const LOGIN_EVENT_REQUEST = "request";
+const LOGIN_EVENT_TOKEN_CHANGED = "tokenChanged";
 import "./CloudLoginFormParts/handleIsQueuedIsReady.jsx";
 import { useQueuedSend } from "./CloudLoginFormParts/handleIsReadyIsBusy.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
@@ -35,8 +36,9 @@ import { Field } from "../components/ui/Field.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { SpacedRule } from "../components/common/SpacedRule.jsx";
-let messageFWsBTs = {
-  id: "fWsBTs",
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+const messageFWsBTs = {
+  id: "fWsBTs" /* Something went wrong. Please try again. */,
 };
 function CloudLoginForm({
   onLoggedIn,
@@ -45,50 +47,52 @@ function CloudLoginForm({
   showPasskeyOption = true,
   customLabel,
 }) {
-  let { i18n } = useLingui(),
-    { notifyTokenChanged } = useCloudToken(),
-    [_, callback] = React.useState(null),
-    [value, setValue] = React.useState(defaultEmail),
-    [flag, setFlag] = React.useState(false),
-    [value2, setValue2] = React.useState(""),
-    [isDisabled, setIsDisabled] = React.useState(false),
-    [flag2, setFlag2] = React.useState(false),
-    [text, setText] = React.useState("email"),
-    [flag3, setFlag3] = React.useState(false),
-    ref = React.useRef(false),
-    [text2, setText2] = React.useState(""),
-    [flag4, setFlag4] = React.useState(false),
-    [refreshKey, setRefreshKey] = React.useState(0),
-    [flag5, setFlag5] = React.useState(false),
-    handleOff = React.useCallback(() => setFlag4(true), []),
-    handleVerify = React.useCallback((text22) => {
-      setText2(text22);
-      text22 && setFlag5(false);
-    }, []),
-    value3 = flag4 || !!text2,
-    callback2 = () => {
+  const { i18n } = useLingui();
+  const { notifyTokenChanged } = useCloudToken();
+  const [_, callback] = useState(null);
+  const [defaultEmail2, setValue] = useState(defaultEmail);
+  const [flag, setFlag] = useState(false);
+  const [code, setValue2] = useState("");
+  const [isDisabled, setIsDisabled] = useState(false);
+  const [useAltLogin, setFlag2] = useState(false);
+  const [text, setText] = useState("email");
+  const [flag3, setFlag3] = useState(false);
+  const ref = useRef(false);
+  const [cfToken, setText2] = useState("");
+  const [flag4, setFlag4] = useState(false);
+  const [refreshKey, setRefreshKey] = useState(0);
+  const [flag5, setFlag5] = useState(false);
+  const handleOff = useCallback(() => setFlag4(true), []);
+  const handleVerify = useCallback((text22) => {
+    setText2(text22);
+    if (text22) {
       setFlag5(false);
-      setRefreshKey((previousRefreshKey) => previousRefreshKey + 1);
-    },
-    inputRef = React.useRef(null),
-    inputRef2 = React.useRef(null),
-    handleClick = () => {
-      if (ref.current) {
-        ref.current = false;
-        notifyTokenChanged?.();
-        onLoggedIn?.();
-      }
-    },
-    callback3 = React.useEffectEvent(() => {
-      handleClick();
-    });
-  React.useEffect(
+    }
+  }, []);
+  const isReady = flag4 || !!cfToken;
+  const callback2 = () => {
+    setFlag5(false);
+    setRefreshKey((previousRefreshKey) => previousRefreshKey + 1);
+  };
+  const inputRef = useRef(null);
+  const inputRef2 = useRef(null);
+  const handleClick = () => {
+    if (ref.current) {
+      ref.current = false;
+      notifyTokenChanged?.();
+      onLoggedIn?.();
+    }
+  };
+  const callback3 = useEffectEvent(() => {
+    handleClick();
+  });
+  useEffect(
     () => () => {
       callback3();
     },
     [],
   );
-  React.useEffect(() => {
+  useEffect(() => {
     setValue(defaultEmail);
   }, [defaultEmail]);
   useMountEffect(() => {
@@ -100,259 +104,261 @@ function CloudLoginForm({
       inputRef.current?.focus();
     }, 300);
   });
-  let el = async () => {
-      if (value3 && value) {
-        try {
-          setText("email");
-          setIsDisabled(true);
-          callback("");
-          let response = await fetch(resolveApiOrigin() + "/api/login", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              email: value,
-              useAltLogin: flag2,
-              cfToken: text2,
-            }),
-          });
-          if (response.status >= 400) {
-            let data = await response.json();
-            callback(
-              handleI18nMessage({
-                i18n,
-                message: data.userMessage,
-              }) || i18n._(messageFWsBTs),
-            );
-            callback2();
-            setIsDisabled(false);
-            return;
-          }
-          if (!response.ok) {
-            callback(i18n._(messageFWsBTs));
-            callback2();
-            setIsDisabled(false);
-            return;
-          }
-          setFlag(true);
-          setText2("");
-          setTimeout(() => {
-            inputRef2.current.focus();
-          }, 100);
-        } catch (error) {
-          console.error(error);
-          callback(i18n._(messageFWsBTs));
-        }
-        callback2();
-        setIsDisabled(false);
-      }
-    },
-    ref2 = React.useRef(""),
-    { isQueued, requestSend, cancelQueuedSend } = useQueuedSend({
-      isReady: value3,
-      isBusy: isDisabled || flag5,
-      send: () => {
-        value === ref2.current && el();
-      },
-    }),
-    handleClick2 = () => {
-      ref2.current = value;
-      requestSend();
-    },
-    handleError = React.useCallback(() => {
-      setFlag5(true);
-      cancelQueuedSend();
-    }, [cancelQueuedSend]),
-    handleClick3 = async () => {
+  const el = async () => {
+    if (isReady && defaultEmail2) {
       try {
+        setText("email");
         setIsDisabled(true);
         callback("");
-        let attributionParams = getAttributionParams(),
-          matches = Object.keys(attributionParams).length > 0,
-          response = await fetch(resolveApiOrigin() + "/api/verify", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              email: value,
-              code: value2,
-              ...(matches
-                ? {
-                    attribution: attributionParams,
-                  }
-                : {}),
-            }),
-          });
+        const response = await fetch(resolveApiOrigin() + "/api/login", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            email: defaultEmail2,
+            useAltLogin,
+            cfToken,
+          }),
+        });
         if (response.status >= 400) {
-          let data = await response.json();
+          const responseData = await response.json();
           callback(
             handleI18nMessage({
               i18n,
-              message: data.userMessage,
+              message: responseData.userMessage,
             }) || i18n._(messageFWsBTs),
           );
+          callback2();
           setIsDisabled(false);
           return;
         }
         if (!response.ok) {
           callback(i18n._(messageFWsBTs));
+          callback2();
           setIsDisabled(false);
           return;
         }
-        let data2 = await response.json();
-        JsCookieJsCookie.set("typingmindcloud_token", data2.token, {
-          expires: 180,
-          sameSite: "lax",
-          secure: true,
-        });
-        await changeLocale(data2.locale);
-        ref.current = true;
-        if (data2.suggestPasskey) {
-          setFlag3(true);
-          setIsDisabled(false);
-          return;
-        }
-        handleClick();
+        setFlag(true);
+        setText2("");
+        setTimeout(() => {
+          inputRef2.current.focus();
+        }, 100);
       } catch (error) {
         console.error(error);
         callback(i18n._(messageFWsBTs));
       }
+      callback2();
       setIsDisabled(false);
-    },
-    callback4 = async () => {
-      try {
-        let startAuthenticationResult;
-        setText("passkey");
-        setIsDisabled(true);
-        let response = await fetch(
-          resolveApiOrigin() + "/api/cloud/account/passkeys/login",
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization:
-                "Bearer " + JsCookieJsCookie.get("typingmindcloud_token"),
-            },
-          },
-        );
-        if (!response.ok) {
-          toast.error(
-            CoreI18n._({
-              id: "ayDRyv",
-            }),
-          );
-          setIsDisabled(false);
-          return;
-        }
-        let data = await response.json();
-        try {
-          startAuthenticationResult = await startAuthentication({
-            optionsJSON: data,
-          });
-        } catch (error) {
-          console.error("passkey login failed", error.name);
-          setIsDisabled(false);
-          if (error.name === "InvalidStateError")
-            toast.error(
-              CoreI18n._({
-                id: "EhM3Oo",
-              }),
-            );
-          else if (!(error.name === "NotAllowedError")) {
-            toast.error(
-              CoreI18n._({
-                id: "ajVxC-",
-              }),
-            );
-            captureException(error);
-          }
-          return;
-        }
-        let response2 = await fetch(
-            resolveApiOrigin() + "/api/cloud/account/passkeys/verify-login",
-            {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                Authorization:
-                  "Bearer " + JsCookieJsCookie.get("typingmindcloud_token"),
-              },
-              body: JSON.stringify({
-                credential: startAuthenticationResult,
-                challenge: data.challenge,
-              }),
-            },
-          ),
-          data2 = await response2.json();
-        if (!response2.ok) {
-          toast.error(
-            handleI18nMessage({
-              i18n,
-              message: data2.userMessage,
-            }) ||
-              CoreI18n._({
-                id: "ajVxC-",
-              }),
-          );
-          setIsDisabled(false);
-          return;
-        }
-        JsCookieJsCookie.set("typingmindcloud_token", data2.token, {
-          expires: 180,
-          sameSite: "lax",
-          secure: true,
-        });
-        await changeLocale(data2.locale);
-        onLoggedIn?.();
-      } catch (error) {
-        toast.error(
-          CoreI18n._({
-            id: "ajVxC-",
-          }),
-        );
-        setIsDisabled(false);
-        captureException(error);
+    }
+  };
+  const defaultEmailRef = useRef("");
+  const { isQueued, requestSend, cancelQueuedSend } = useQueuedSend({
+    isReady,
+    isBusy: isDisabled || flag5,
+    send: () => {
+      if (defaultEmail2 === defaultEmailRef.current) {
+        el();
       }
     },
-    handleClick4 = async () => {
-      try {
-        setIsDisabled(true);
-        await registerPasskey();
+  });
+  const handleClick2 = () => {
+    defaultEmailRef.current = defaultEmail2;
+    requestSend();
+  };
+  const handleError = useCallback(() => {
+    setFlag5(true);
+    cancelQueuedSend();
+  }, [cancelQueuedSend]);
+  const handleClick3 = async () => {
+    try {
+      setIsDisabled(true);
+      callback("");
+      const attributionParams = getAttributionParams();
+      const matches = Object.keys(attributionParams).length > 0;
+      const response = await fetch(resolveApiOrigin() + "/api/verify", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          email: defaultEmail2,
+          code,
+          ...(matches
+            ? {
+                attribution: attributionParams,
+              }
+            : {}),
+        }),
+      });
+      if (response.status >= 400) {
+        const responseData = await response.json();
+        callback(
+          handleI18nMessage({
+            i18n,
+            message: responseData.userMessage,
+          }) || i18n._(messageFWsBTs),
+        );
         setIsDisabled(false);
-        toast.success(
+        return;
+      }
+      if (!response.ok) {
+        callback(i18n._(messageFWsBTs));
+        setIsDisabled(false);
+        return;
+      }
+      const responseData = await response.json();
+      Cookies.set("typingmindcloud_token", responseData.token, {
+        expires: 180,
+        sameSite: "lax",
+        secure: true,
+      });
+      await changeLocale(responseData.locale);
+      ref.current = true;
+      if (responseData.suggestPasskey) {
+        setFlag3(true);
+        setIsDisabled(false);
+        return;
+      }
+      handleClick();
+    } catch (error) {
+      console.error(error);
+      callback(i18n._(messageFWsBTs));
+    }
+    setIsDisabled(false);
+  };
+  const handleChangeLocale = async () => {
+    try {
+      let startAuthenticationResult;
+      setText("passkey");
+      setIsDisabled(true);
+      const response = await fetch(
+        resolveApiOrigin() + "/api/cloud/account/passkeys/login",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
+          },
+        },
+      );
+      if (!response.ok) {
+        toast.error(
           CoreI18n._({
-            id: "6S1Z-G",
+            id: "ayDRyv" /* Failed to initiate passkey login. */,
           }),
         );
-        handleClick();
+        setIsDisabled(false);
+        return;
+      }
+      const data = await response.json();
+      try {
+        startAuthenticationResult = await startAuthentication({
+          optionsJSON: data,
+        });
       } catch (error) {
-        console.log("error", error);
+        console.error("passkey login failed", error.name);
+        setIsDisabled(false);
+        if (error.name === "InvalidStateError")
+          toast.error(
+            CoreI18n._({
+              id: "EhM3Oo" /* No passkey found for this account. Please use email login. */,
+            }),
+          );
+        else if (!(error.name === "NotAllowedError")) {
+          toast.error(
+            CoreI18n._({
+              id: "ajVxC-" /* Unable to login with passkey. Please try other options. */,
+            }),
+          );
+          captureException(error);
+        }
+        return;
+      }
+      const response2 = await fetch(
+        resolveApiOrigin() + "/api/cloud/account/passkeys/verify-login",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
+          },
+          body: JSON.stringify({
+            credential: startAuthenticationResult,
+            challenge: data.challenge,
+          }),
+        },
+      );
+      const responseData = await response2.json();
+      if (!response2.ok) {
         toast.error(
           handleI18nMessage({
             i18n,
-            message: error.message,
+            message: responseData.userMessage,
           }) ||
             CoreI18n._({
-              id: "a5ufwY",
+              id: "ajVxC-" /* Unable to login with passkey. Please try other options. */,
             }),
         );
         setIsDisabled(false);
+        return;
       }
-    };
+      Cookies.set("typingmindcloud_token", responseData.token, {
+        expires: 180,
+        sameSite: "lax",
+        secure: true,
+      });
+      await changeLocale(responseData.locale);
+      onLoggedIn?.();
+    } catch (error) {
+      toast.error(
+        CoreI18n._({
+          id: "ajVxC-" /* Unable to login with passkey. Please try other options. */,
+        }),
+      );
+      setIsDisabled(false);
+      captureException(error);
+    }
+  };
+  const handleClick4 = async () => {
+    try {
+      setIsDisabled(true);
+      await registerPasskey();
+      setIsDisabled(false);
+      toast.success(
+        CoreI18n._({
+          id: "6S1Z-G" /* Passkey created successfully. */,
+        }),
+      );
+      handleClick();
+    } catch (error) {
+      console.log("error", error);
+      toast.error(
+        handleI18nMessage({
+          i18n,
+          message: error.message,
+        }) ||
+          CoreI18n._({
+            id: "a5ufwY" /* Failed to create passkey. */,
+          }),
+      );
+      setIsDisabled(false);
+    }
+  };
   return (
     <div>
       {flag3 ? (
         <div>
           <Stack textSize="xl" weight="semibold" textAlign="center" my="4">
-            <Trans id="zCP5Au" />
+            <Trans id="zCP5Au" /* Faster Login with Passkeys */ />
           </Stack>
           <Stack my="4">
             <KeyVerticalIcon className="w-16 h-16 mx-auto text-green-600" />
           </Stack>
           <div className="my-4 text-center text-gray-600 dark:text-gray-300">
-            <Trans id="xSdr2m" />
+            <Trans
+              id="xSdr2m" /* Add a passkey to your account for faster and more secure login. No more waiting for email... */
+            />
           </div>
           <CenteredActions gap="2">
             <ThemedButton
@@ -362,7 +368,7 @@ function CloudLoginForm({
             >
               <KeyVerticalIcon />
               <span>
-                <Trans id="Dhgw41" />
+                <Trans id="Dhgw41" /* Add a Passkey */ />
               </span>
             </ThemedButton>
             <ThemedButton
@@ -371,7 +377,7 @@ function CloudLoginForm({
               theme="transparent"
               disabled={isDisabled}
             >
-              <Trans id="Dd7YLj" />
+              <Trans id="Dd7YLj" /* Maybe later */ />
             </ThemedButton>
           </CenteredActions>
         </div>
@@ -379,7 +385,9 @@ function CloudLoginForm({
         <div>
           <Stack my="4">
             <div>
-              <Trans id="oVltH4" />
+              <Trans
+                id="oVltH4" /* We've sent a code to your email. Please check your inbox (or spam folder) and enter the co... */
+              />
             </div>
             <Stack
               weight="semibold"
@@ -391,10 +399,10 @@ function CloudLoginForm({
               rounded="md"
               extraClassName="dark:bg-gray-700"
             >
-              {value}
+              {defaultEmail2}
             </Stack>
             <Stack my="1" weight="semibold">
-              <Trans id="B9mcRt" />
+              <Trans id="B9mcRt" /* Enter the code here: */ />
             </Stack>
             <Field
               data-element-id="login-code-input"
@@ -408,7 +416,7 @@ function CloudLoginForm({
               padding="y2"
               fullWidth
               className="px-3 text-xl text-center"
-              value={value2}
+              value={code}
               onChange={(event) => setValue2(event.target.value)}
               onKeyDown={(event) => {
                 if (event.key === "Enter") {
@@ -418,11 +426,11 @@ function CloudLoginForm({
               }}
             />
           </Stack>
-          {flag2 ? null : (
+          {useAltLogin ? null : (
             <Stack textSize="xs">
               <Trans
                 id="4-9ATe"
-                components={{
+                /* Don't see the email? Check your spam folder. If you have problem receiving emails from our... */ components={{
                   0: (
                     <LinkButton
                       data-element-id="login-alternative-method-button"
@@ -452,7 +460,7 @@ function CloudLoginForm({
             <Button
               data-element-id="login-verify-code-button"
               onClick={handleClick3}
-              disabled={isDisabled || !value2}
+              disabled={isDisabled || !code}
               variant="primary"
               rounded="md"
               weight="medium"
@@ -465,7 +473,7 @@ function CloudLoginForm({
               disabledCursor
             >
               {isDisabled ? <LoadingSpinner /> : null}
-              <Trans id="hQRttt" />
+              <Trans id="hQRttt" /* Submit */ />
             </Button>
             <Button
               data-element-id="login-cancel-code-button"
@@ -483,7 +491,7 @@ function CloudLoginForm({
               disabledCursor
               className="border-transparent text-black disabled:bg-gray-400 disabled:text-white dark:text-white"
             >
-              <Trans id="dEgA5A" />
+              <Trans id="dEgA5A" /* Cancel */ />
             </Button>
           </CenteredRow>
         </div>
@@ -498,20 +506,22 @@ function CloudLoginForm({
                 : "",
             )}
           >
-            {flag2 ? (
+            {useAltLogin ? (
               <Stack
                 className="text-orange-500"
                 textSize="sm"
                 weight="semibold"
                 my="2"
               >
-                <Trans id="UQfGo_" />
+                <Trans
+                  id="UQfGo_" /* Using alternative email server. Please enter your email and click send login code again. */
+                />
               </Stack>
             ) : null}
             <Stack my="1" weight="semibold">
               {customLabel || (
                 <span>
-                  <Trans id="vUqMKV" />
+                  <Trans id="vUqMKV" /* Enter your email: */ />
                 </span>
               )}
             </Stack>
@@ -526,13 +536,13 @@ function CloudLoginForm({
               rounded="md"
               layout="none"
               className="disabled:text-gray-500 dark:border-zinc-500"
-              value={value}
+              value={defaultEmail2}
               onChange={(event) => {
                 setValue(event.target.value);
                 cancelQueuedSend();
               }}
               onKeyDown={(event) => {
-                if (event.key === "Enter" && value) {
+                if (event.key === "Enter" && defaultEmail2) {
                   event.preventDefault();
                   handleClick2();
                 }
@@ -540,7 +550,9 @@ function CloudLoginForm({
             />
             {allowChangeEmail ? (
               <Stack textSize="xs" className="text-gray-500" mt="1">
-                <Trans id="sJ6OIn" />
+                <Trans
+                  id="sJ6OIn" /* If you already have an account, this will log you in. */
+                />
               </Stack>
             ) : null}
             <Stack mt="2">
@@ -567,7 +579,7 @@ function CloudLoginForm({
                 <Button
                   data-element-id="login-send-email-button"
                   onClick={handleClick2}
-                  disabled={isDisabled || isQueued || flag5 || !value}
+                  disabled={isDisabled || isQueued || flag5 || !defaultEmail2}
                   variant="primary"
                   rounded="md"
                   weight="medium"
@@ -585,7 +597,11 @@ function CloudLoginForm({
                   ) : (
                     <AccountLocaleAndAuthIcons />
                   )}
-                  {isQueued ? <Trans id="QOq-NN" /> : <Trans id="7xHXyX" />}
+                  {isQueued ? (
+                    <Trans id="QOq-NN" /* Verifying… */ />
+                  ) : (
+                    <Trans id="7xHXyX" /* Send Code */ />
+                  )}
                 </Button>
               </CenteredRow>
             )}
@@ -605,7 +621,7 @@ function CloudLoginForm({
                   data-element-id="login-passkey-button"
                   onClick={() => {
                     cancelQueuedSend();
-                    callback4();
+                    handleChangeLocale();
                   }}
                   disabled={isDisabled}
                   variant="primary"
@@ -621,7 +637,7 @@ function CloudLoginForm({
                   disabledCursor
                 >
                   {isDisabled ? <LoadingSpinner /> : <KeyVerticalIcon />}
-                  <Trans id="91gK4_" />
+                  <Trans id="91gK4_" /* Login with Passkey */ />
                 </Button>
               </CenteredRow>
             </div>

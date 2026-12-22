@@ -1,33 +1,38 @@
-export let buildFolderTree = (items, { folderOpenState } = {}) => {
-  let options = {};
+export const buildFolderTree = (items, { folderOpenState } = {}) => {
+  const options = {};
   items.forEach((item) => {
     options[item.id] = {
       ...item,
       children: [],
     };
   });
-  let items2 = [];
+  const children = [];
   items.forEach((item) => {
-    item.parentID && options[item.parentID]
-      ? options[item.parentID].children.push(options[item.id])
-      : items2.push(options[item.id]);
+    if (item.parentID && options[item.parentID]) {
+      options[item.parentID].children.push(options[item.id]);
+    } else {
+      children.push(options[item.id]);
+    }
   });
-  let callback = (items3, value2 = 0) => {
+  const callback = (children, depth = 0) => {
     let items4 = [];
-    for (let item of items3.sort(
+    for (const item of children.sort(
       (left, right) => (left.order || 0) - (right.order || 0),
     )) {
-      let options3 = {
+      const options3 = {
         ...item,
-        depth: value2,
+        depth,
       };
       items4.push(options3);
-      (folderOpenState
-        ? folderOpenState[item.id] && item.children.length > 0
-        : item.children.length > 0) &&
-        (items4 = items4.concat(callback(item.children, value2 + 1)));
+      if (
+        folderOpenState
+          ? folderOpenState[item.id] && item.children.length > 0
+          : item.children.length > 0
+      ) {
+        items4 = items4.concat(callback(item.children, depth + 1));
+      }
     }
     return items4;
   };
-  return callback(items2);
+  return callback(children);
 };

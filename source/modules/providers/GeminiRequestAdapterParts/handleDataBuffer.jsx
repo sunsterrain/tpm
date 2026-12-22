@@ -2,7 +2,7 @@ export const handleDataBuffer = ({ data, buffer = {} }) => {
   switch (data.type) {
     case "response.created":
     case "response.in_progress": {
-      let response = data.response || {};
+      const response = data.response || {};
       return {
         ...buffer,
         ...response,
@@ -23,12 +23,12 @@ export const handleDataBuffer = ({ data, buffer = {} }) => {
         output: (buffer.output || []).concat(data.item ? [data.item] : []),
       };
     case "response.content_part.added": {
-      let { output_index, part } = data;
+      const { output_index, part } = data;
       return {
         ...buffer,
         output: (buffer.output || []).map((item, index) => {
           if (index === output_index) {
-            let content = item.content || [];
+            const content = item.content || [];
             return {
               ...item,
               content: content.concat(part || []),
@@ -39,16 +39,16 @@ export const handleDataBuffer = ({ data, buffer = {} }) => {
       };
     }
     case "response.output_text.delta": {
-      let { output_index, content_index, delta } = data;
+      const { output_index, content_index, delta } = data;
       return {
         ...buffer,
         output: (buffer.output || []).map((item, index) => {
           if (index !== output_index) return item;
-          let items = [...(item.content || [])],
-            item2 = items[content_index] || {
-              type: "output_text",
-              text: "",
-            };
+          const items = [...(item.content || [])];
+          const item2 = items[content_index] || {
+            type: "output_text",
+            text: "",
+          };
           items[content_index] = {
             ...item2,
             text: (item2.text || "") + (delta || ""),
@@ -61,16 +61,16 @@ export const handleDataBuffer = ({ data, buffer = {} }) => {
       };
     }
     case "response.output_text.annotation.added": {
-      let { output_index, content_index, annotation } = data;
+      const { output_index, content_index, annotation } = data;
       return {
         ...buffer,
         output: (buffer.output || []).map((item, index) => {
           if (index !== output_index) return item;
-          let items = [...(item.content || [])],
-            item2 = items[content_index] || {
-              type: "output_text",
-              text: "",
-            };
+          const items = [...(item.content || [])];
+          const item2 = items[content_index] || {
+            type: "output_text",
+            text: "",
+          };
           items[content_index] = {
             ...item2,
             annotations: (item2.annotations || []).concat(annotation || []),
@@ -83,13 +83,13 @@ export const handleDataBuffer = ({ data, buffer = {} }) => {
       };
     }
     case "response.reasoning_summary_part.added": {
-      let { output_index, part } = data;
+      const { output_index, part } = data;
       return {
         ...buffer,
         _reasoning_start: buffer._reasoning_start ?? Date.now(),
         output: (buffer.output || []).map((item, index) => {
           if (index === output_index) {
-            let summary = item.summary || [];
+            const summary = item.summary || [];
             return {
               ...item,
               summary: summary.concat(part || []),
@@ -101,18 +101,18 @@ export const handleDataBuffer = ({ data, buffer = {} }) => {
     }
     case "response.reasoning_summary_text.delta":
     case "response.reasoning_text.delta": {
-      let { output_index, delta } = data,
-        summary_index = data.summary_index ?? data.content_index;
+      const { output_index, delta } = data;
+      const summary_index = data.summary_index ?? data.content_index;
       return {
         ...buffer,
         _reasoning_start: buffer._reasoning_start ?? Date.now(),
         output: (buffer.output || []).map((item, index) => {
           if (index !== output_index) return item;
-          let items = [...(item.summary || [])],
-            item2 = items[summary_index] || {
-              type: "summary_text",
-              text: "",
-            };
+          const items = [...(item.summary || [])];
+          const item2 = items[summary_index] || {
+            type: "summary_text",
+            text: "",
+          };
           items[summary_index] = {
             ...item2,
             text: (item2.text || "") + (delta || ""),
@@ -130,7 +130,7 @@ export const handleDataBuffer = ({ data, buffer = {} }) => {
         _reasoning_finish: Date.now(),
       };
     case "response.function_call_arguments.delta": {
-      let { output_index, delta } = data;
+      const { output_index, delta } = data;
       return {
         ...buffer,
         output: (buffer.output || []).map((item, index) =>
@@ -144,12 +144,12 @@ export const handleDataBuffer = ({ data, buffer = {} }) => {
       };
     }
     case "response.code_interpreter_call_code.delta": {
-      let { output_index, delta } = data;
+      const { output_index, delta } = data;
       return {
         ...buffer,
         output: (buffer.output || []).map((item, index) => {
           if (index === output_index) {
-            let code = item.code || "";
+            const code = item.code || "";
             return {
               ...item,
               code: code + (delta || ""),
@@ -160,7 +160,7 @@ export const handleDataBuffer = ({ data, buffer = {} }) => {
       };
     }
     case "response.code_interpreter_call.completed": {
-      let { output_index } = data;
+      const { output_index } = data;
       return {
         ...buffer,
         output: (buffer.output || []).map((item, index) =>
@@ -174,7 +174,7 @@ export const handleDataBuffer = ({ data, buffer = {} }) => {
       };
     }
     case "response.output_item.done": {
-      let { item } = data;
+      const { item } = data;
       return {
         ...buffer,
         ...(item.type === "reasoning"
@@ -190,7 +190,7 @@ export const handleDataBuffer = ({ data, buffer = {} }) => {
     case "response.completed":
     case "response.incomplete":
     case "response.failed": {
-      let response = data.response || {};
+      const response = data.response || {};
       return {
         ...buffer,
         ...response,

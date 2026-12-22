@@ -1,10 +1,9 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { DialogSectionHeading } from "../ui/DialogSectionHeading.jsx";
-import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
 import { browserSupportsWebAuthnAutofill } from "@simplewebauthn/browser";
-import * as React from "react";
+import { useEffect, useState } from "react";
 import { ERROR_NOTICE_CLASS } from "../ui/AccountFormStyles.jsx";
 import { MutedText } from "../components/ui/MutedText.jsx";
 import {
@@ -13,15 +12,16 @@ import {
   getPasskeyErrorCode,
   detectBrowserName,
 } from "./MfaVerificationForm.jsx";
-import { joinClassNames } from "../ChatUtilities.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+import "../ChatUtilities.jsx";
 import "../ui/StyledTextInput.jsx";
-import { MfaProofCancelButtonView } from "./MfaProofFormParts/MfaProofCancelButtonView.jsx";
-import { UserSecurityPasskeyNameFormView } from "./MfaProofFormParts/UserSecurityPasskeyNameFormView.jsx";
+import { MfaProofCancelButton as MfaProofCancelButtonView } from "./MfaProofFormParts/MfaProofCancelButton.jsx";
+import { UserSecurityPasskeyNameForm as UserSecurityPasskeyNameFormView } from "./MfaProofFormParts/UserSecurityPasskeyNameForm.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { WarningAlert } from "../components/blocks/WarningAlert.jsx";
-let items = [
+const items = [
   "setup_expired",
   "passkey_not_verified",
   "passkey_already_registered",
@@ -39,147 +39,157 @@ function MfaProofForm({
   hasAuthenticator = true,
   canUsePasskeyProof = false,
 }) {
-  let { _: _ } = useLingui(),
-    [state, setState] = React.useState(needsCode ? "code" : "intro"),
-    [loading, setLoading] = React.useState(false),
-    [error, setError] = React.useState(null),
-    [state2, setState2] = React.useState(null),
-    [state3, setState3] = React.useState(null),
-    value = loading || state === "name";
-  React.useEffect(() => {
-    onBusyChange?.(value);
-  }, [value, onBusyChange]);
-  React.useEffect(() => () => onBusyChange?.(false), [onBusyChange]);
-  let callback = ({ json, method }) =>
-      json?.error === "passkey_cancelled"
+  const { _ } = useLingui();
+  const [state, setState] = useState(needsCode ? "code" : "intro");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [credential, setState2] = useState(null);
+  const [setup, setState3] = useState(null);
+  const loading2 = loading || state === "name";
+  useEffect(() => {
+    onBusyChange?.(loading2);
+  }, [loading2, onBusyChange]);
+  useEffect(() => () => onBusyChange?.(false), [onBusyChange]);
+  const getMfaErrorMessage2 = ({ json, method }) =>
+    json?.error === "passkey_cancelled"
+      ? _({
+          id: "K1UwrO" /* Your browser's passkey window was closed or timed out, so no passkey was added. Try again. */,
+        })
+      : json?.error === "passkey_not_verified"
         ? _({
-            id: "K1UwrO",
+            id: "4bJvmQ" /* The passkey couldn't be added. Try again. */,
           })
-        : json?.error === "passkey_not_verified"
+        : json?.error === "setup_expired"
           ? _({
-              id: "4bJvmQ",
+              id: "T4PfLC" /* Adding this passkey took too long. Try again. */,
             })
-          : json?.error === "setup_expired"
-            ? _({
-                id: "T4PfLC",
-              })
-            : getMfaErrorMessage({
-                json,
-                method,
-              }),
-    callback2 = async (value2) => {
-      let { ok: ok, json } = await handlePathBody({
-        path: "/passkeys/setup",
-        body: value2 || {},
-      });
-      if (!ok)
-        return {
-          error: json,
-          method: value2?.method,
-        };
-      let state32 = {
-        options: json.options,
-        expiresAt: Date.now() + 1e3 * json.expiresInSeconds,
-      };
-      setState3(state32);
+          : getMfaErrorMessage({
+              json,
+              method,
+            });
+  const updateState = async (value2) => {
+    const { ok, json } = await handlePathBody({
+      path: "/passkeys/setup",
+      body: value2 || {},
+    });
+    if (!ok)
       return {
-        setup: state32,
+        error: json,
+        method: value2?.method,
       };
-    },
-    handleSubmit = async (value2) => {
-      setLoading(true);
-      setError(null);
-      let options =
-        !value2 && state3 && state3.expiresAt - 15e3 > Date.now()
-          ? {
-              setup: state3,
-            }
-          : await callback2(value2);
-      if (options.error)
-        return (setLoading(false), options.error.error === "code_required")
-          ? void setState("code")
-          : void setError(
-              getMfaErrorMessage({
-                json: options.error,
-                method: options.method,
-              }),
-            );
-      setState("prompt");
-      try {
-        let state22 = await browserSupportsWebAuthnAutofill({
-          optionsJSON: options.setup.options,
-        });
-        setState2(state22);
-        setState("name");
-      } catch (error2) {
-        console.error(error2);
-        setError(
-          callback({
-            json: getPasskeyErrorCode(error2),
-          }),
-        );
-        setState("intro");
-      } finally {
-        setLoading(false);
-      }
-    },
-    handleSubmit2 = async ({ name }) => {
-      setLoading(true);
-      setError(null);
-      isFirstFactor && onConfirmingChange?.(true);
-      let { ok: ok, json } = await handlePathBody({
-        path: "/passkeys/confirm",
-        body: {
-          credential: state2,
-          name,
-        },
-      });
-      setLoading(false);
-      if (!ok) {
-        isFirstFactor && onConfirmingChange?.(false);
-        setError(
-          callback({
-            json,
-          }),
-        );
-        if (items.includes(json?.error)) {
-          setState2(null);
-          setState3(null);
-          setState(needsCode ? "code" : "intro");
-        }
-        return;
-      }
-      onAdded({
-        passkey: json.passkey,
-        recoveryCodes: json.recoveryCodes || null,
-      });
+    const setup = {
+      options: json.options,
+      expiresAt: Date.now() + 1e3 * json.expiresInSeconds,
     };
+    setState3(setup);
+    return {
+      setup,
+    };
+  };
+  const handleSubmit = async (value2) => {
+    setLoading(true);
+    setError(null);
+    const options =
+      !value2 && setup && setup.expiresAt - 15e3 > Date.now()
+        ? {
+            setup,
+          }
+        : await updateState(value2);
+    if (options.error) {
+      setLoading(false);
+      return options.error.error === "code_required"
+        ? void setState("code")
+        : void setError(
+            getMfaErrorMessage({
+              json: options.error,
+              method: options.method,
+            }),
+          );
+    }
+    setState("prompt");
+    try {
+      const state22 = await browserSupportsWebAuthnAutofill({
+        optionsJSON: options.setup.options,
+      });
+      setState2(state22);
+      setState("name");
+    } catch (error) {
+      console.error(error);
+      setError(
+        getMfaErrorMessage2({
+          json: getPasskeyErrorCode(error),
+        }),
+      );
+      setState("intro");
+    } finally {
+      setLoading(false);
+    }
+  };
+  const handleSubmit2 = async ({ name }) => {
+    setLoading(true);
+    setError(null);
+    if (isFirstFactor) {
+      onConfirmingChange?.(true);
+    }
+    const { ok, json } = await handlePathBody({
+      path: "/passkeys/confirm",
+      body: {
+        credential,
+        name,
+      },
+    });
+    setLoading(false);
+    if (!ok) {
+      if (isFirstFactor) {
+        onConfirmingChange?.(false);
+      }
+      setError(
+        getMfaErrorMessage2({
+          json,
+        }),
+      );
+      if (items.includes(json?.error)) {
+        setState2(null);
+        setState3(null);
+        setState(needsCode ? "code" : "intro");
+      }
+      return;
+    }
+    onAdded({
+      passkey: json.passkey,
+      recoveryCodes: json.recoveryCodes || null,
+    });
+  };
   return (
     <div data-element-id="user-security-add-passkey-panel">
       <Stack space="0.5" mb="5">
         <DialogSectionHeading inDialog={inDialog}>
           {state === "name" ? (
-            <Trans id="uc0BGW" />
+            <Trans id="uc0BGW" /* Name your passkey */ />
           ) : isFirstFactor ? (
-            <Trans id="ATqnD6" />
+            <Trans id="ATqnD6" /* Set up a passkey */ />
           ) : (
-            <Trans id="Oa4IM-" />
+            <Trans id="Oa4IM-" /* Add a passkey */ />
           )}
         </DialogSectionHeading>
         <MutedText as="p">
           {state === "name" && isFirstFactor && domain ? (
             <Trans
               id="MYXSnN"
-              values={{
+              /* Name this passkey to turn on 2FA. It works only at {domain}. To log in in the desktop app... */ values={{
                 domain,
               }}
             />
           ) : state === "name" ? (
-            <Trans id="HLyVK-" />
+            <Trans id="HLyVK-" /* Name this passkey to finish adding it. */ />
           ) : state === "code" ? (
-            <Trans id="O_6Ru0" />
+            <Trans
+              id="O_6Ru0" /* Confirm it's you before you add a passkey. */
+            />
           ) : (
-            <Trans id="T0RvWL" />
+            <Trans
+              id="T0RvWL" /* Your browser will ask for your fingerprint, face, screen lock or a security key. */
+            />
           )}
         </MutedText>
       </Stack>
@@ -187,7 +197,7 @@ function MfaProofForm({
         <MfaProofCancelButtonView
           data-element-id="user-security-add-passkey-code-form"
           submitLabel={_({
-            id: "xGVfLh",
+            id: "xGVfLh" /* Continue */,
           })}
           hasAuthenticator={hasAuthenticator}
           canUsePasskey={canUsePasskeyProof}
@@ -219,7 +229,7 @@ function MfaProofForm({
               disabled={loading}
               onClick={onCancel}
             >
-              <Trans id="dEgA5A" />
+              <Trans id="dEgA5A" /* Cancel */ />
             </ThemedButton>
             <ThemedButton
               data-element-id="user-security-add-passkey-continue-button"
@@ -227,7 +237,11 @@ function MfaProofForm({
               onClick={() => handleSubmit()}
             >
               {loading ? <LoadingSpinner /> : null}
-              {error ? <Trans id="KDw4GX" /> : <Trans id="xGVfLh" />}
+              {error ? (
+                <Trans id="KDw4GX" /* Try again */ />
+              ) : (
+                <Trans id="xGVfLh" /* Continue */ />
+              )}
             </ThemedButton>
           </Row>
         </Column>
@@ -238,14 +252,14 @@ function MfaProofForm({
           submitLabel={
             isFirstFactor
               ? _({
-                  id: "Mdgmj2",
+                  id: "Mdgmj2" /* Turn on 2FA */,
                 })
               : _({
-                  id: "lI4Rqk",
+                  id: "lI4Rqk" /* Save passkey */,
                 })
           }
           cancelLabel={_({
-            id: "dEgA5A",
+            id: "dEgA5A" /* Cancel */,
           })}
           onCancel={onCancel}
           loading={loading}

@@ -1,12 +1,9 @@
 import { Row } from "../../components/ui/Row.jsx";
 import { WrappingRow } from "../../components/ui/WrappingRow.jsx";
-import {
-  joinClassNames4,
-  ModelPicker,
-  ConversationActions,
-} from "../../ChatPage.jsx";
+import { ModelPicker, ConversationActions } from "../../ChatPage.jsx";
 import { isChatFeatureEnabled } from "../../ChatUtilities.jsx";
 import { EnabledPlugins } from "../EnabledPlugins.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
 export function ChatComposerStack({
   allowChangeModel,
   appendReplyAndSubmit,
@@ -19,7 +16,7 @@ export function ChatComposerStack({
   handleModelsSelected,
   handleRegenerate,
   inert,
-  isMissing10,
+  isMissing10: isMissing,
   isNewChat,
   loading,
   messages,
@@ -39,7 +36,7 @@ export function ChatComposerStack({
       gapX="4"
       gapY="1"
       pb="1"
-      className={joinClassNames4(inert ? "opacity-50 grayscale" : "")}
+      className={joinClassNames(inert ? "opacity-50 grayscale" : "")}
     >
       {isChatFeatureEnabled("modelSettings", chatFeatures) ||
       isChatFeatureEnabled("usePlugins", chatFeatures) ? (
@@ -81,9 +78,9 @@ export function ChatComposerStack({
         </Row>
       ) : null}
       <div
-        className={joinClassNames4(
+        className={joinClassNames(
           "transition-all ms-auto shrink-0",
-          isMissing10 || loading || -1 !== edittingIndex
+          isMissing || loading || edittingIndex !== -1
             ? "opacity-0 pointer-events-none"
             : "opacity-100",
           selectMode ? "hidden" : "",

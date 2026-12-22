@@ -2,12 +2,12 @@ export function createPlanFeatures() {
   return [
     {
       title: {
-        id: "SGsgDO",
+        id: "SGsgDO" /* Core */,
       },
       features: [
         {
           name: {
-            id: "xpoKGG",
+            id: "xpoKGG" /* Remove ads/popups */,
           },
           standard: true,
           extended: true,
@@ -15,7 +15,7 @@ export function createPlanFeatures() {
         },
         {
           name: {
-            id: "fOApHh",
+            id: "fOApHh" /* Basic chat features */,
           },
           standard: true,
           extended: true,
@@ -23,10 +23,10 @@ export function createPlanFeatures() {
         },
         {
           name: {
-            id: "jkutLw",
+            id: "jkutLw" /* Unlock AI agents */,
           },
           tooltip: {
-            id: "7Yr0Od",
+            id: "7Yr0Od" /* Unlock all 50+ built-in AI agents, plus create and customize your own. */,
           },
           standard: true,
           extended: true,
@@ -34,10 +34,10 @@ export function createPlanFeatures() {
         },
         {
           name: {
-            id: "m_AtJp",
+            id: "m_AtJp" /* Share chats, agents & plugins */,
           },
           tooltip: {
-            id: "Y0XYbn",
+            id: "Y0XYbn" /* Create public share links for your chats, agents, and plugins. */,
           },
           standard: true,
           extended: true,
@@ -45,10 +45,10 @@ export function createPlanFeatures() {
         },
         {
           name: {
-            id: "gPuz_0",
+            id: "gPuz_0" /* Voice input */,
           },
           tooltip: {
-            id: "JCdj88",
+            id: "JCdj88" /* Dictate your messages instead of typing them, using your browser or Whisper. */,
           },
           standard: true,
           extended: true,
@@ -58,15 +58,15 @@ export function createPlanFeatures() {
     },
     {
       title: {
-        id: "8Ez5bC",
+        id: "8Ez5bC" /* Power features */,
       },
       features: [
         {
           name: {
-            id: "AD2cb3",
+            id: "AD2cb3" /* Web search */,
           },
           tooltip: {
-            id: "VuFDmS",
+            id: "VuFDmS" /* Access the Web Search plugin that allows AI assistant to access the internet and look up i... */,
           },
           standard: false,
           extended: true,
@@ -74,10 +74,10 @@ export function createPlanFeatures() {
         },
         {
           name: {
-            id: "pFfOU8",
+            id: "pFfOU8" /* Vision / images */,
           },
           tooltip: {
-            id: "sDyIIU",
+            id: "sDyIIU" /* Attach images and ask questions. Vision models allow the AI assistant to see and understan... */,
           },
           standard: false,
           extended: true,
@@ -85,10 +85,10 @@ export function createPlanFeatures() {
         },
         {
           name: {
-            id: "qrGXFr",
+            id: "qrGXFr" /* Image generation & editing */,
           },
           tooltip: {
-            id: "E4fUJm",
+            id: "E4fUJm" /* Generate or edit images using the GPT Image Editor plugin. Describe a new image or attach... */,
           },
           standard: false,
           extended: true,
@@ -96,10 +96,10 @@ export function createPlanFeatures() {
         },
         {
           name: {
-            id: "TTBVi5",
+            id: "TTBVi5" /* Text-to-speech */,
           },
           tooltip: {
-            id: "stJ7GC",
+            id: "stJ7GC" /* An extension that allows AI assistant to speak out loud using ElevenLabs or Browser Text-t... */,
           },
           standard: false,
           extended: true,
@@ -107,10 +107,10 @@ export function createPlanFeatures() {
         },
         {
           name: {
-            id: "4-jlrW",
+            id: "4-jlrW" /* Upload documents */,
           },
           tooltip: {
-            id: "j_w_y_",
+            id: "j_w_y_" /* Upload pdf, docx, xls, txt, markdown, etc. and ask questions about the content. */,
           },
           standard: false,
           extended: true,
@@ -120,15 +120,15 @@ export function createPlanFeatures() {
     },
     {
       title: {
-        id: "K07oSX",
+        id: "K07oSX" /* Premium-only */,
       },
       features: [
         {
           name: {
-            id: "tYRwZN",
+            id: "tYRwZN" /* Multi-model chats */,
           },
           tooltip: {
-            id: "iSmpHJ",
+            id: "iSmpHJ" /* Chat with multiple models in parallel and compare results */,
           },
           standard: false,
           extended: false,
@@ -136,10 +136,10 @@ export function createPlanFeatures() {
         },
         {
           name: {
-            id: "kgOS87",
+            id: "kgOS87" /* Projects & folders */,
           },
           tooltip: {
-            id: "cM4qMT",
+            id: "cM4qMT" /* Set up projects with relevant context, documents, and specialized agents. Organize your ch... */,
           },
           standard: false,
           extended: false,
@@ -147,10 +147,10 @@ export function createPlanFeatures() {
         },
         {
           name: {
-            id: "JXABrV",
+            id: "JXABrV" /* Artifacts & Canvas */,
           },
           tooltip: {
-            id: "sjq32Z",
+            id: "sjq32Z" /* Display interactive content like charts, animations, and simple apps with HTML/JS/CSS, plu... */,
           },
           standard: false,
           extended: false,
@@ -158,10 +158,10 @@ export function createPlanFeatures() {
         },
         {
           name: {
-            id: "zRLdsP",
+            id: "zRLdsP" /* Add unlimited plugins, MCPs, Skills */,
           },
           tooltip: {
-            id: "azSvm-",
+            id: "azSvm-" /* Use as many plugins as you want at the same time, install external plugins or create your... */,
           },
           standard: false,
           extended: false,
@@ -169,10 +169,10 @@ export function createPlanFeatures() {
         },
         {
           name: {
-            id: "bwps6N",
+            id: "bwps6N" /* Free updates */,
           },
           tooltip: {
-            id: "FrVDaq",
+            id: "FrVDaq" /* Buy once, get all future updates for free. We are committed to continuously improving Typi... */,
           },
           standard: false,
           extended: false,

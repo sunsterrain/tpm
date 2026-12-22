@@ -1,140 +1,144 @@
 import { captureException } from "@sentry/browser";
 import { EventStreamParser } from "./EventStreamParser.jsx";
 import "../LocalState.jsx";
-import * as React from "react";
+import { useCallback, useEffect, useState } from "react";
 import { getAppStorage } from "../Storage.jsx";
-let parseSyncResponse = async (value, { onItem } = {}) => {
-  let value2, value3;
-  if ((value.headers.get("content-type") || "").includes("application/json"))
-    return value.json();
-  let options = {
-      updatedChats: [],
-      updatedFolders: [],
-      updatedPrompts: [],
-      updatedCharacters: [],
-      updatedPlugins: [],
-      updatedMemories: [],
-    },
-    eventStreamParser = new EventStreamParser({
-      response: value,
-    });
-  eventStreamParser.on("data", (value4) => {
-    if (value4.type === "stats")
-      for (let key in value4.data) options[key] = value4.data[key];
-    else
-      value4.type === "chat"
-        ? options.updatedChats.push(value4.data)
-        : value4.type === "character"
-          ? options.updatedCharacters.push(value4.data)
-          : value4.type === "folder"
-            ? options.updatedFolders.push(value4.data)
-            : value4.type === "prompt"
-              ? options.updatedPrompts.push(value4.data)
-              : value4.type === "plugin"
-                ? options.updatedPlugins.push(value4.data)
-                : value4.type === "memory" &&
-                  options.updatedMemories.push(value4.data);
-    onItem?.(value4);
+const parseSyncResponse = async (response, { onItem } = {}) => {
+  let fastResponseEvent;
+  let error;
+  if ((response.headers.get("content-type") || "").includes("application/json"))
+    return response.json();
+  const options = {
+    updatedChats: [],
+    updatedFolders: [],
+    updatedPrompts: [],
+    updatedCharacters: [],
+    updatedPlugins: [],
+    updatedMemories: [],
+  };
+  const eventStreamParser = new EventStreamParser({
+    response,
   });
-  eventStreamParser.on("fast-response", (value4) => {
-    value2 = value4;
+  eventStreamParser.on("data", (dataEvent) => {
+    if (dataEvent.type === "stats") {
+      for (const key in dataEvent.data) options[key] = dataEvent.data[key];
+    } else if (dataEvent.type === "chat") {
+      options.updatedChats.push(dataEvent.data);
+    } else if (dataEvent.type === "character") {
+      options.updatedCharacters.push(dataEvent.data);
+    } else if (dataEvent.type === "folder") {
+      options.updatedFolders.push(dataEvent.data);
+    } else if (dataEvent.type === "prompt") {
+      options.updatedPrompts.push(dataEvent.data);
+    } else if (dataEvent.type === "plugin") {
+      options.updatedPlugins.push(dataEvent.data);
+    } else if (dataEvent.type === "memory") {
+      options.updatedMemories.push(dataEvent.data);
+    }
+    onItem?.(dataEvent);
   });
-  eventStreamParser.on("error", (value4) => {
-    value3 = value4;
-    captureException(value3, {
+  eventStreamParser.on("fast-response", (fastResponseEvent2) => {
+    fastResponseEvent = fastResponseEvent2;
+  });
+  eventStreamParser.on("error", (error2) => {
+    error = error2;
+    captureException(error, {
       extra: {
         source: "parseSyncResponse",
       },
     });
   });
   await eventStreamParser.process();
-  if (value3) throw value3;
-  return value2 || options;
+  if (error) throw error;
+  return fastResponseEvent || options;
 };
-let SYNC_PHASE = {
-    preparing: "preparing",
-    downloading: "downloading",
-    saving: "saving",
-    finishing: "finishing",
-  },
-  callback = (number) => Math.min(Math.max(number, 0), 1);
-const appendProgressSample = (items, value) =>
-  [...items, value].filter((item) => value.at - item.at <= 1e4);
+const SYNC_PHASE = {
+  preparing: "preparing",
+  downloading: "downloading",
+  saving: "saving",
+  finishing: "finishing",
+};
+const clampProgress = (number) => Math.min(Math.max(number, 0), 1);
+const appendProgressSample = (items, listEntry) =>
+  [...items, listEntry].filter((item) => listEntry.at - item.at <= 1e4);
 const createSyncProgressReporter = ({ onProgress }) => {
-  let preparing = SYNC_PHASE.preparing,
-    value = null,
-    number = 0,
-    number2 = 0,
-    number3 = 0,
-    number4 = 0,
-    number5 = 0,
-    callback2 = ({ force = false } = {}) => {
-      let now = Date.now();
-      if (force || !(now - number5 < 200)) {
-        number5 = now;
-        onProgress(
-          preparing === SYNC_PHASE.downloading
+  let preparing = SYNC_PHASE.preparing;
+  let chatsToDownload = null;
+  let number = 0;
+  let totalBytes = 0;
+  let totalChats = 0;
+  let completedChats = 0;
+  let now2 = 0;
+  const callback2 = ({ force = false } = {}) => {
+    const now = Date.now();
+    if (force || !(now - now2 < 200)) {
+      now2 = now;
+      onProgress(
+        preparing === SYNC_PHASE.downloading
+          ? {
+              phase: preparing,
+              fraction: chatsToDownload
+                ? 0.85 *
+                  (chatsToDownload.totalBytes > 0
+                    ? clampProgress(totalBytes / chatsToDownload.totalBytes)
+                    : chatsToDownload.count > 0
+                      ? clampProgress(number / chatsToDownload.count)
+                      : 1)
+                : null,
+              completedChats: number,
+              totalChats: chatsToDownload ? chatsToDownload.count : null,
+            }
+          : preparing === SYNC_PHASE.saving
             ? {
                 phase: preparing,
-                fraction: value
-                  ? 0.85 *
-                    (value.totalBytes > 0
-                      ? callback(number2 / value.totalBytes)
-                      : value.count > 0
-                        ? callback(number / value.count)
-                        : 1)
-                  : null,
-                completedChats: number,
-                totalChats: value ? value.count : null,
+                fraction:
+                  0.85 +
+                  0.1 *
+                    (totalChats > 0
+                      ? clampProgress(completedChats / totalChats)
+                      : 1),
+                completedChats,
+                totalChats,
               }
-            : preparing === SYNC_PHASE.saving
+            : preparing === SYNC_PHASE.finishing
               ? {
                   phase: preparing,
-                  fraction:
-                    0.85 +
-                    0.1 * (number3 > 0 ? callback(number4 / number3) : 1),
-                  completedChats: number4,
-                  totalChats: number3,
+                  fraction: 1,
+                  completedChats,
+                  totalChats,
                 }
-              : preparing === SYNC_PHASE.finishing
-                ? {
-                    phase: preparing,
-                    fraction: 1,
-                    completedChats: number4,
-                    totalChats: number3,
-                  }
-                : {
-                    phase: preparing,
-                    fraction: null,
-                    completedChats: 0,
-                    totalChats: null,
-                  },
-        );
-      }
-    };
+              : {
+                  phase: preparing,
+                  fraction: null,
+                  completedChats: 0,
+                  totalChats: null,
+                },
+      );
+    }
+  };
   return {
     onItemReceived: (value2) => {
       if (value2.type === "stats") {
-        value = value2.data?.chatsToDownload || null;
+        chatsToDownload = value2.data?.chatsToDownload || null;
         preparing = SYNC_PHASE.downloading;
         callback2({
           force: true,
         });
       } else if (value2.type === "chat") {
         number += 1;
-        number2 += Number(value2.data?.size) || 0;
+        totalBytes += Number(value2.data?.size) || 0;
         callback2();
       }
     },
     onSavingStarted: ({ chatsCount }) => {
       preparing = SYNC_PHASE.saving;
-      number3 = chatsCount;
+      totalChats = chatsCount;
       callback2({
         force: true,
       });
     },
     onChatSaved: () => {
-      number4 += 1;
+      completedChats += 1;
       callback2();
     },
     onFinished: () => {
@@ -147,35 +151,37 @@ const createSyncProgressReporter = ({ onProgress }) => {
 };
 const estimateSyncEta = (list) => {
   if (list.length < 2) return null;
-  let listEntry = list[0],
-    listEntry2 = list[list.length - 1],
-    amount = listEntry2.at - listEntry.at,
-    amount2 = listEntry2.fraction - listEntry.fraction;
+  const listEntry = list[0];
+  const listEntry2 = list[list.length - 1];
+  const amount = listEntry2.at - listEntry.at;
+  const amount2 = listEntry2.fraction - listEntry.fraction;
   return amount < 2e3 || amount2 <= 0
     ? null
     : ((1 - listEntry2.fraction) * amount) / amount2 / 1e3;
 };
 const useStoredUserPrompts = (value = []) => {
-  let [state, setState] = React.useState(value);
-  React.useEffect(() => {
-    let callback2 = async () => {
+  const [state, setState] = useState(value);
+  useEffect(() => {
+    const updateState = async () => {
       setState((await getAppStorage().get("TM_useUserPrompts")) || []);
     };
-    callback2();
-    window.addEventListener("update-user-prompts", callback2);
+    updateState();
+    window.addEventListener("update-user-prompts", updateState);
     return () => {
-      window.removeEventListener("update-user-prompts", callback2);
+      window.removeEventListener("update-user-prompts", updateState);
     };
   }, []);
   return [
     state,
-    React.useCallback(async (callback2) => {
-      let value2 = (await getAppStorage().get("TM_useUserPrompts")) || [],
-        state2 = typeof callback2 == "function" ? callback2(value2) : callback2;
+    useCallback(async (callback2) => {
+      const useUserPrompts =
+        (await getAppStorage().get("TM_useUserPrompts")) || [];
+      const state2 =
+        typeof callback2 == "function" ? callback2(useUserPrompts) : callback2;
       setState(state2);
       await getAppStorage().set("TM_useUserPrompts", state2);
       {
-        let event = new Event("update-user-prompts");
+        const event = new Event("update-user-prompts");
         window.dispatchEvent(event);
       }
     }, []),

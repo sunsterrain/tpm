@@ -1,7 +1,7 @@
 import { migrateUserProfileAPIKeys } from "../ChatUtilities.jsx";
 export function sessionProviderMemo({
-  callback10,
-  callback9,
+  updater,
+  setUserMcpConnections: updater2,
   setActionButtonsLabel,
   setAutoArchiveOldChats,
   setAutoDeleteArchivedChats,
@@ -66,9 +66,9 @@ export function sessionProviderMemo({
       localStorageKey: "TM_useActionButtonsLabel",
     },
     userProfiles: {
-      updater: (value10) => {
-        let { userProfiles: userProfiles2 } =
-          migrateUserProfileAPIKeys(value10);
+      updater: (userProfiles) => {
+        const { userProfiles: userProfiles2 } =
+          migrateUserProfileAPIKeys(userProfiles);
         setUserProfiles(userProfiles2);
       },
       section: "profile",
@@ -240,8 +240,10 @@ export function sessionProviderMemo({
       localStorageKey: "TM_useProviderSettings",
     },
     licenseKey: {
-      updater: (licenseKey2) => {
-        licenseKey2 && setLicenseKey(licenseKey2);
+      updater: (licenseKey) => {
+        if (licenseKey) {
+          setLicenseKey(licenseKey);
+        }
       },
       section: "apiKeys",
       localStorageKey: "TM_useLicenseKey",
@@ -282,7 +284,7 @@ export function sessionProviderMemo({
       localStorageKey: "TM_useCustomNumberMessagesToLoad",
     },
     queueDelaySeconds: {
-      updater: callback10,
+      updater,
       section: "preferences",
       localStorageKey: "TM_useQueueDelaySeconds",
     },
@@ -307,7 +309,7 @@ export function sessionProviderMemo({
       localStorageKey: "TM_useContentWidth",
     },
     userMCPConnections: {
-      updater: callback9,
+      updater: updater2,
       section: "pluginSettings",
       indexDBStorageKey: "TM_useUserMCPConnections",
     },

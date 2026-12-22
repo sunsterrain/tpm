@@ -23,17 +23,17 @@ import { Highlight as SharedHighlight } from "../../Highlight.jsx";
 export function ImportDataDialogView({
   open,
   setOpen,
-  ev: ev2,
-  ec: ec2,
-  ex: ex2,
-  er: er2,
-  eo: eo2,
+  matches,
+  ec2,
+  ex2,
+  er2,
+  filtered,
   i18n,
   data,
-  em: em2,
-  eb: eb2,
-  ej: ej2,
-  ef: ef2,
+  em2,
+  containerClassName,
+  themedButtonClassName,
+  handleThemedButtonClick,
 }) {
   return (
     <AppDialog
@@ -50,11 +50,11 @@ export function ImportDataDialogView({
         </div>
         <Stack minZero>
           <Heading scale="lg" weight="semibold" tone="strong">
-            <Trans id="FhMhTR" />
+            <Trans id="FhMhTR" /* Import Data */ />
           </Heading>
-          {ev2 ? (
+          {matches ? (
             <Paragraph scale="sm" tone="soft">
-              <Trans id="AmBtT_" />
+              <Trans id="AmBtT_" /* This file contains the following data. */ />
             </Paragraph>
           ) : null}
         </Stack>
@@ -67,20 +67,20 @@ export function ImportDataDialogView({
         ) : null}
         {(() => {
           if (!er2) return null;
-          let _Viewe4 = null,
-            text = "";
+          let _Viewe4 = null;
+          let className = "";
           if (ec2 === IMPORT_STEP_COMPLETED) {
             _Viewe4 = SidebarIconButton;
-            text = "text-green-600 dark:text-green-400";
+            className = "text-green-600 dark:text-green-400";
           } else if (ec2 === IMPORT_STEP_ERROR) {
             _Viewe4 = AlertCircleIcon;
-            text = "text-red-600 dark:text-red-400";
+            className = "text-red-600 dark:text-red-400";
           }
           return (
             <div className="flex items-start gap-3 text-sm sm:text-base text-slate-700 dark:text-slate-300">
               {_Viewe4 ? (
                 <_Viewe4
-                  className={`w-5 h-5 mt-0.5 flex-shrink-0 ${text}`}
+                  className={`w-5 h-5 mt-0.5 flex-shrink-0 ${className}`}
                   aria-hidden="true"
                 />
               ) : null}
@@ -90,7 +90,7 @@ export function ImportDataDialogView({
             </div>
           );
         })()}
-        {ev2 ? (
+        {matches ? (
           <ResponsiveGrid
             as="ul"
             columns={{
@@ -99,8 +99,8 @@ export function ImportDataDialogView({
             }}
             gap={2}
           >
-            {eo2.map((item) => {
-              let _Viewt4 = item.icon;
+            {filtered.map((item) => {
+              const _Viewt = item.icon;
               return (
                 <Row
                   as="li"
@@ -112,7 +112,7 @@ export function ImportDataDialogView({
                   minZero
                   key={item.key}
                 >
-                  <_Viewt4
+                  <_Viewt
                     className="w-5 h-5 flex-shrink-0 text-slate-500 dark:text-slate-400"
                     aria-hidden="true"
                   />
@@ -129,7 +129,7 @@ export function ImportDataDialogView({
             })}
           </ResponsiveGrid>
         ) : null}
-        {ev2 ? (
+        {matches ? (
           <Row
             role="note"
             gap="2"
@@ -144,7 +144,9 @@ export function ImportDataDialogView({
               aria-hidden="true"
             />
             <p>
-              <Trans id="t6puwr" />
+              <Trans
+                id="t6puwr" /* Imported data will be treated as new and may duplicate data you already have. */
+              />
             </p>
           </Row>
         ) : null}
@@ -159,7 +161,7 @@ export function ImportDataDialogView({
             >
               <Trans
                 id="Ada8m-"
-                values={{
+                /* Skipped {0} chats, see details */ values={{
                   0: data?.fail?.length,
                 }}
               />
@@ -179,7 +181,7 @@ export function ImportDataDialogView({
                     {item.title ||
                       item.id ||
                       CoreI18n._({
-                        id: "e43Ana",
+                        id: "e43Ana" /* (Untitled) */,
                       })}
                   </summary>
                   <LazyRenderContainer minHeight={200} className="mt-1">
@@ -201,60 +203,60 @@ export function ImportDataDialogView({
           switch (ec2) {
             case IMPORT_STEP_COMPLETED:
               return (
-                <div className={eb2}>
+                <div className={containerClassName}>
                   <ThemedButton
                     data-element-id="import-data-done-button"
                     theme="slate"
-                    className={ej2}
+                    className={themedButtonClassName}
                     disabled={ex2}
                     onClick={() => {
                       window.location.reload();
                       setOpen(false);
                     }}
                   >
-                    <Trans id="zga9sT" />
+                    <Trans id="zga9sT" /* OK */ />
                   </ThemedButton>
                 </div>
               );
             case IMPORT_STEP_ERROR:
               return (
-                <div className={eb2}>
+                <div className={containerClassName}>
                   <ThemedButton
                     data-element-id="import-data-close-button"
                     theme="slate"
-                    className={ej2}
+                    className={themedButtonClassName}
                     disabled={ex2}
                     onClick={() => setOpen(false)}
                   >
-                    <Trans id="zga9sT" />
+                    <Trans id="zga9sT" /* OK */ />
                   </ThemedButton>
                 </div>
               );
             case IMPORT_STEP_CONFIRM:
               return (
-                <div className={eb2}>
+                <div className={containerClassName}>
                   <ThemedButton
                     data-element-id="import-data-cancel-button"
                     theme="transparent"
-                    className={ej2}
+                    className={themedButtonClassName}
                     disabled={ex2}
                     onClick={() => setOpen(false)}
                   >
-                    <Trans id="dEgA5A" />
+                    <Trans id="dEgA5A" /* Cancel */ />
                   </ThemedButton>
                   <ThemedButton
                     data-element-id="import-data-confirm-button"
                     theme="slate"
-                    className={ej2}
+                    className={themedButtonClassName}
                     disabled={ex2}
-                    onClick={() => ef2()}
+                    onClick={() => handleThemedButtonClick()}
                   >
                     {ex2 ? (
                       <LoadingSpinner width={16} height={16} />
                     ) : (
                       <UploadIcon width={16} height={16} />
                     )}
-                    <Trans id="l3s5ri" />
+                    <Trans id="l3s5ri" /* Import */ />
                   </ThemedButton>
                 </div>
               );

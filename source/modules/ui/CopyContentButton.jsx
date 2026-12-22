@@ -1,23 +1,22 @@
 import { CopyIcon } from "../icons/CopyIcon.jsx";
-import "react/jsx-runtime";
 import { useLingui } from "@lingui/react";
-import * as React from "react";
+import { useState } from "react";
 export function CopyContentButton({
   content,
   className,
   "data-element-id": value = "copy-content-button",
 }) {
-  let { _: _ } = useLingui(),
-    [flag, setFlag] = React.useState(false),
-    value2 = _(
-      flag
-        ? {
-            id: "PiH3UR",
-          }
-        : {
-            id: "he3ygx",
-          },
-    );
+  const { _ } = useLingui();
+  const [flag, setFlag] = useState(false);
+  const value2 = _(
+    flag
+      ? {
+          id: "PiH3UR" /* Copied! */,
+        }
+      : {
+          id: "he3ygx" /* Copy */,
+        },
+  );
   return (
     <button
       data-element-id={value}

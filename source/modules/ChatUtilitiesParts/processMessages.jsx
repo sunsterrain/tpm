@@ -1,12 +1,12 @@
 import { cloneValue } from "../ChatUtilities.jsx";
 export function processMessages({ messages, mode }) {
-  let list = cloneValue(messages),
-    options = {
-      type: "ephemeral",
-      ttl: mode,
-    };
+  const list = cloneValue(messages);
+  const options = {
+    type: "ephemeral",
+    ttl: mode,
+  };
   for (let index = list.length - 1; index >= 0; index--) {
-    let listEntry = list[index];
+    const listEntry = list[index];
     if (typeof listEntry.content == "string" && listEntry.content.trim()) {
       listEntry.content = [
         {
@@ -17,9 +17,9 @@ export function processMessages({ messages, mode }) {
       ];
       break;
     }
-    if (Array.isArray(listEntry.content))
+    if (Array.isArray(listEntry.content)) {
       for (let index2 = listEntry.content.length - 1; index2 >= 0; index2--) {
-        let value = listEntry.content[index2];
+        const value = listEntry.content[index2];
         if (
           value.type !== "thinking" &&
           (value.type !== "text" ||
@@ -33,6 +33,7 @@ export function processMessages({ messages, mode }) {
           return list;
         }
       }
+    }
   }
   return list;
 }

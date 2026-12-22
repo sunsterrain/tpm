@@ -25,7 +25,7 @@ export function SetappReloadButton() {
         scale="base"
       >
         <span>
-          <Trans id="SkV4Zk" />
+          <Trans id="SkV4Zk" /* Try Reload App */ />
         </span>
       </ActionButton>
       <Button
@@ -33,7 +33,7 @@ export function SetappReloadButton() {
         onClick={(event) => {
           event.currentTarget.disabled = true;
           setTimeout(() => {
-            let uRL = new URL(window.location.href);
+            const uRL = new URL(window.location.href);
             uRL.searchParams.set("fallbackAnonymous", "1");
             window.location.href = uRL.toString();
           }, 100);
@@ -50,7 +50,9 @@ export function SetappReloadButton() {
         className="border-transparent shadow-sm text-gray-800 bg-gray-50 hover:bg-gray-100 focus:ring-blue-500 disabled:bg-gray-300 disabled:text-gray-500"
       >
         <span>
-          <Trans id="2DF-3B" />
+          <Trans
+            id="2DF-3B" /* → Use TypingMind without free Setapp models */
+          />
         </span>
       </Button>
     </CenteredRow>

@@ -1,8 +1,7 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
 import { useFileUploader } from "../ModelResponse.jsx";
-import * as React from "react";
+import { useRef, useState } from "react";
 import { toast } from "react-hot-toast";
 import { createImageThumbnail } from "../ChatUtilities.jsx";
 import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
@@ -56,94 +55,94 @@ function ImageUploader({
   isPublic = false,
   resizeBeforeUpload = true,
 }) {
-  let { i18n, _: _ } = useLingui(),
-    { uploadFileToCurrentUserStorage } = useFileUploader(),
-    inputRef = React.useRef(null),
-    [isDisabled, setIsDisabled] = React.useState(false),
-    callback = (isDisabled2) => {
-      setIsDisabled(isDisabled2);
-      onLoadingStateChanged?.(isDisabled2);
-    },
-    handleChange = async (event) => {
-      let array = Array.from(event.target.files);
-      if (array.length === 0) return;
-      let arrayEntry = array[0];
-      if (
-        ![
-          "image/jpeg",
-          "image/jpg",
-          "image/png",
-          "image/gif",
-          "image/webp",
-        ].includes(arrayEntry.type)
-      )
-        return void toast.error(
+  const { i18n, _ } = useLingui();
+  const { uploadFileToCurrentUserStorage } = useFileUploader();
+  const inputRef = useRef(null);
+  const [isDisabled, setIsDisabled] = useState(false);
+  const handleLoadingStateChanged = (isDisabled) => {
+    setIsDisabled(isDisabled);
+    onLoadingStateChanged?.(isDisabled);
+  };
+  const handleChange = async (event) => {
+    const array = Array.from(event.target.files);
+    if (array.length === 0) return;
+    const arrayEntry = array[0];
+    if (
+      ![
+        "image/jpeg",
+        "image/jpg",
+        "image/png",
+        "image/gif",
+        "image/webp",
+      ].includes(arrayEntry.type)
+    ) {
+      toast.error(
+        _({
+          id: "n2wQ_P" /* Please select a valid image file (JPEG, PNG, GIF, or WebP) */,
+        }),
+      );
+      return;
+    }
+    handleLoadingStateChanged(true);
+    try {
+      let imageThumbnail = arrayEntry;
+      if (resizeBeforeUpload) {
+        try {
+          imageThumbnail = await createImageThumbnail(arrayEntry);
+        } catch (error) {
+          console.error("Image resizing failed, using original image:", error);
+        }
+      }
+      if (imageThumbnail.size > 5242880) {
+        toast.error(
           _({
-            id: "n2wQ_P",
+            id: "Akhk1e" /* Image file size must be less than 5MB */,
           }),
         );
-      callback(true);
-      try {
-        let value = arrayEntry;
-        if (resizeBeforeUpload)
-          try {
-            value = await createImageThumbnail(arrayEntry);
-          } catch (error) {
-            console.error(
-              "Image resizing failed, using original image:",
-              error,
-            );
-          }
-        if (value.size > 5242880) {
-          toast.error(
-            _({
-              id: "Akhk1e",
-            }),
-          );
-          callback(false);
-          return;
-        }
-        let { blobURL, errorMessage } = await uploadFileToCurrentUserStorage({
-          file: value,
-          isPublic,
-        });
-        if (errorMessage) {
-          let handleI18nMessageResult = handleI18nMessage({
-            i18n,
-            message: errorMessage,
-          });
-          toast.error(
-            _({
-              id: "6lj3lA",
-              values: {
-                reason: handleI18nMessageResult,
-              },
-            }),
-          );
-          callback(false);
-          return;
-        }
-        onUploaded(blobURL);
-        callback(false);
-      } catch (error) {
-        console.error("Error preparing image upload:", error);
-        let handleI18nMessageResult = handleI18nMessage({
+        handleLoadingStateChanged(false);
+        return;
+      }
+      const { blobURL, errorMessage } = await uploadFileToCurrentUserStorage({
+        file: imageThumbnail,
+        isPublic,
+      });
+      if (errorMessage) {
+        const handleI18nMessageResult = handleI18nMessage({
           i18n,
-          message: error.message,
+          message: errorMessage,
         });
         toast.error(
           _({
-            id: "qLf5LN",
+            id: "6lj3lA" /* Avatar upload failed: {reason} */,
             values: {
               reason: handleI18nMessageResult,
             },
           }),
         );
-        callback(false);
-      } finally {
-        event.target.value = "";
+        handleLoadingStateChanged(false);
+        return;
       }
-    };
+      onUploaded(blobURL);
+      handleLoadingStateChanged(false);
+    } catch (error) {
+      console.error("Error preparing image upload:", error);
+      const handleI18nMessageResult = handleI18nMessage({
+        i18n,
+        message: error.message,
+      });
+      toast.error(
+        _({
+          id: "qLf5LN" /* Upload failed: {reason} */,
+          values: {
+            reason: handleI18nMessageResult,
+          },
+        }),
+      );
+      handleLoadingStateChanged(false);
+    } finally {
+      event.target.value = "";
+    }
+  };
   return (
     <>
       <Button
@@ -168,14 +167,14 @@ function ImageUploader({
           <>
             <LoadingSpinner />
             <span>
-              <Trans id="GxkJXS" />
+              <Trans id="GxkJXS" /* Uploading... */ />
             </span>
           </>
         ) : (
           <>
             <UploadIcon className="w-5 h-5" />
             <span>
-              <Trans id="6MxxvO" />
+              <Trans id="6MxxvO" /* Upload image */ />
             </span>
           </>
         )}

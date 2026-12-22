@@ -3,12 +3,12 @@ import { StyledTextInput } from "../ui/StyledTextInput.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { WarningTriangleIcon } from "../icons/WarningTriangleIcon.jsx";
-import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
 import { useHostedUser } from "./HostedUserProvider.jsx";
-import * as React from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "react-hot-toast";
-import { joinClassNames } from "../ChatUtilities.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+import "../ChatUtilities.jsx";
 import { ERROR_NOTICE_CLASS } from "../ui/AccountFormStyles.jsx";
 import { ErrorNotice } from "../components/ui/ErrorNotice.jsx";
 import { FormLabel } from "../components/ui/FormLabel.jsx";
@@ -20,103 +20,111 @@ import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { Text } from "../components/ui/Text.jsx";
-let messageE4hqYD = {
-  id: "E4hqYD",
+const messageE4hqYD = {
+  id: "E4hqYD" /* Couldn't save your profile. Try again. */,
 };
-let items = ["firstName", "lastName", "aboutMe"];
-let callback = (profile) => ({
+const items = ["firstName", "lastName", "aboutMe"];
+const toProfileFormValues = (profile) => ({
   firstName: profile?.firstName || "",
   lastName: profile?.lastName || "",
   aboutMe: profile?.aboutMe || "",
 });
 function AccountProfileSection() {
-  let { i18n, _: _10 } = useLingui(),
-    { user, loadUser } = useHostedUser(),
-    [state, setState] = React.useState(() => callback(user?.profile)),
-    [flag, setFlag] = React.useState(false),
-    [state2, setState2] = React.useState(null),
-    [flag2, setFlag2] = React.useState(false),
-    state3 = callback(user?.profile),
-    _ = items.some((item) => state[item] !== state3[item]),
-    isMissing = !!state.firstName.trim() && !!state.lastName.trim(),
-    [flag3, setFlag3] = React.useState(false),
-    [isDisabled, setIsDisabled] = React.useState(false),
-    callback2 = async () => {
-      setFlag3(false);
-      (await loadUser()) || setFlag3(true);
-    },
-    handleClick = async () => {
-      setIsDisabled(true);
-      await callback2();
-      setIsDisabled(false);
-    };
-  React.useEffect(() => {
-    user || callback2();
+  const { i18n, _: _10 } = useLingui();
+  const { user, loadUser } = useHostedUser();
+  const [state, setState] = useState(() => toProfileFormValues(user?.profile));
+  const [showLoadingSpinner, setFlag] = useState(false);
+  const [userMessage, setState2] = useState(null);
+  const [flag2, setFlag2] = useState(false);
+  const profileFormValues = toProfileFormValues(user?.profile);
+  const _ = items.some((item) => state[item] !== profileFormValues[item]);
+  const isMissing = !!state.firstName.trim() && !!state.lastName.trim();
+  const [flag3, setFlag3] = useState(false);
+  const [isDisabled, setIsDisabled] = useState(false);
+  const updateFlag = async () => {
+    setFlag3(false);
+    if (!(await loadUser())) {
+      setFlag3(true);
+    }
+  };
+  const handleClick = async () => {
+    setIsDisabled(true);
+    await updateFlag();
+    setIsDisabled(false);
+  };
+  useEffect(() => {
+    if (!user) {
+      updateFlag();
+    }
   }, []);
-  let isMissing2 = !!user,
-    isDisabled2 = flag || !isMissing2,
-    ref = React.useRef(state3);
-  React.useEffect(() => {
-    let current = ref.current,
-      callbackResult = callback(user?.profile);
+  const isMissing2 = !!user;
+  const isDisabled2 = showLoadingSpinner || !isMissing2;
+  const ref = useRef(profileFormValues);
+  useEffect(() => {
+    const current = ref.current;
+    const callbackResult = toProfileFormValues(user?.profile);
     ref.current = callbackResult;
-    user &&
+    if (user) {
       setState((previousState) =>
         items.some((item) => previousState[item] !== current[item])
           ? previousState
           : callbackResult,
       );
+    }
   }, [user, user?.profile]);
-  let handleChange = (event) => {
-      setState((previousState) => ({
-        ...previousState,
-        [event.target.name]: event.target.value,
-      }));
-    },
-    handleSubmit = async (event) => {
-      event.preventDefault();
-      if (_ && !isDisabled2) {
-        if (!isMissing) return void setFlag2(true);
-        setFlag2(false);
-        setFlag(true);
-        setState2(null);
-        try {
-          let response = await fetch("/api/hosted-users/users/self", {
-            headers: {
-              "Content-Type": "application/json",
-            },
-            method: "PUT",
-            body: JSON.stringify({
-              ...(user?.profile || {}),
-              ...state,
-            }),
-          });
-          if (response.status >= 400) {
-            let value = await response.json().catch(() => null);
-            setState2(value?.userMessage || i18n._(messageE4hqYD));
-            return;
-          }
-          await loadUser();
-          toast.success(
-            _10({
-              id: "HwT181",
-            }),
-          );
-        } catch (error) {
-          console.error("Error on saving account information", error);
-          setState2(i18n._(messageE4hqYD));
-        } finally {
-          setFlag(false);
-        }
+  const handleChange = (event) => {
+    setState((previousState) => ({
+      ...previousState,
+      [event.target.name]: event.target.value,
+    }));
+  };
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (_ && !isDisabled2) {
+      if (!isMissing) {
+        setFlag2(true);
+        return;
       }
-    };
+      setFlag2(false);
+      setFlag(true);
+      setState2(null);
+      try {
+        const response = await fetch("/api/hosted-users/users/self", {
+          headers: {
+            "Content-Type": "application/json",
+          },
+          method: "PUT",
+          body: JSON.stringify({
+            ...(user?.profile || {}),
+            ...state,
+          }),
+        });
+        if (response.status >= 400) {
+          const responseData = await response.json().catch(() => null);
+          setState2(responseData?.userMessage || i18n._(messageE4hqYD));
+          return;
+        }
+        await loadUser();
+        toast.success(
+          _10({
+            id: "HwT181" /* Profile saved. */,
+          }),
+        );
+      } catch (error) {
+        console.error("Error on saving account information", error);
+        setState2(i18n._(messageE4hqYD));
+      } finally {
+        setFlag(false);
+      }
+    }
+  };
   return (
     <section
       data-element-id="account-profile-section"
       aria-labelledby="account-profile-title"
     >
       <FormTitle id="account-profile-title">
-        <Trans id="vERlcd" />
+        <Trans id="vERlcd" /* Profile */ />
       </FormTitle>
       {!user && flag3 ? (
         <Row
@@ -129,7 +137,7 @@ function AccountProfileSection() {
           <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
           <Stack minZero grow>
             <div>
-              <Trans id="Soan3g" />
+              <Trans id="Soan3g" /* Couldn't load your profile. */ />
             </div>
             <ThemedButton
               data-element-id="account-profile-retry-button"
@@ -140,7 +148,7 @@ function AccountProfileSection() {
               onClick={handleClick}
             >
               {isDisabled ? <LoadingSpinner /> : null}
-              <Trans id="KDw4GX" />
+              <Trans id="KDw4GX" /* Try again */ />
             </ThemedButton>
           </Stack>
         </Row>
@@ -161,7 +169,7 @@ function AccountProfileSection() {
         >
           <FieldLabel layout="column" gap="2">
             <FormLabel as="span">
-              <Trans id="V1EGGU" />
+              <Trans id="V1EGGU" /* First name */ />
               <Text aria-hidden="true" tone="danger">
                 {" "}
                 {"*"}
@@ -189,13 +197,13 @@ function AccountProfileSection() {
                 scale="sm"
                 tone="danger"
               >
-                <Trans id="z6E_9b" />
+                <Trans id="z6E_9b" /* Enter your first name. */ />
               </Text>
             ) : null}
           </FieldLabel>
           <FieldLabel layout="column" gap="2">
             <FormLabel as="span">
-              <Trans id="1ZaQUH" />
+              <Trans id="1ZaQUH" /* Last name */ />
               <Text aria-hidden="true" tone="danger">
                 {" "}
                 {"*"}
@@ -223,14 +231,14 @@ function AccountProfileSection() {
                 scale="sm"
                 tone="danger"
               >
-                <Trans id="CTmwwP" />
+                <Trans id="CTmwwP" /* Enter your last name. */ />
               </Text>
             ) : null}
           </FieldLabel>
         </ResponsiveGrid>
         <FieldLabel layout="column" gap="2">
           <FormLabel as="span">
-            <Trans id="IJbwnu" />
+            <Trans id="IJbwnu" /* About me */ />
           </FormLabel>
           <StyledTextarea
             data-element-id="account-profile-about-me-input"
@@ -238,14 +246,16 @@ function AccountProfileSection() {
             rows={2}
             className="py-2.5"
             placeholder={_10({
-              id: "OkNqiK",
+              id: "OkNqiK" /* Product designer, Growth team */,
             })}
             value={state.aboutMe}
             onChange={handleChange}
             disabled={isDisabled2}
           />
         </FieldLabel>
-        {state2 ? <ErrorNotice role="alert">{state2}</ErrorNotice> : null}
+        {userMessage ? (
+          <ErrorNotice role="alert">{userMessage}</ErrorNotice>
+        ) : null}
         <WrappingRow justify="end" gap="2">
           {_ ? (
             <ThemedButton
@@ -255,19 +265,19 @@ function AccountProfileSection() {
               onClick={() => {
                 setState2(null);
                 setFlag2(false);
-                setState(state3);
+                setState(profileFormValues);
               }}
             >
-              <Trans id="3EbjfR" />
+              <Trans id="3EbjfR" /* Discard changes */ />
             </ThemedButton>
           ) : null}
           <ThemedButton
             data-element-id="account-profile-save-button"
             type="submit"
-            disabled={flag || !_}
+            disabled={showLoadingSpinner || !_}
           >
-            {flag ? <LoadingSpinner /> : null}
-            <Trans id="j2PX0f" />
+            {showLoadingSpinner ? <LoadingSpinner /> : null}
+            <Trans id="j2PX0f" /* Save profile */ />
           </ThemedButton>
         </WrappingRow>
       </Column>

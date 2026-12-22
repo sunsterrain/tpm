@@ -1,7 +1,6 @@
 import { Column } from "../../components/ui/Column.jsx";
 import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { Trans } from "@lingui/react";
-import "react/jsx-runtime";
 import { LabeledToggleSwitch } from "../../ui/LabeledToggleSwitch.jsx";
 import { StartBorderedBlock } from "../../components/common/StartBorderedBlock.jsx";
 import { ModelParametersEditor } from "../../providers/ModelParametersEditor.jsx";
@@ -10,17 +9,17 @@ import { AgentsEditorAssignModelCheckbox } from "./AgentsEditorAssignModelCheckb
 export function AgentEditorStack({
   _,
   allowSettingModelParameters,
-  callback11,
-  callback12,
-  enabled2,
+  renderSpan,
+  agentEditorRenderers,
+  enabled2: enabled,
   enabled5,
-  items2,
+  agentEditorStateItems,
   modelParameters,
-  setEnabled2,
+  setEnabled2: setEnabled,
   setEnabled5,
   setModelParameters,
-  setState11,
-  state11,
+  setState11: setState,
+  agentEditorState,
 }) {
   return (
     <Column gap="1">
@@ -31,42 +30,45 @@ export function AgentEditorStack({
         tone="captionGray"
         weight="semibold"
       >
-        <Trans id="MjtRXA" />
+        <Trans id="MjtRXA" /* Base model */ />
       </Paragraph>
-      {callback12({
+      {agentEditorRenderers({
         sectionCode: "model-parameters",
         title: allowSettingModelParameters
           ? _({
-              id: "2_J7Pw",
+              id: "2_J7Pw" /* Model & parameters */,
             })
           : _({
-              id: "scu3wk",
+              id: "scu3wk" /* Model */,
             }),
         indicator: () => {
-          if (enabled2)
-            return callback11(
-              items2?.find((item) => item?.id === state11)?.title,
+          if (enabled)
+            return renderSpan(
+              agentEditorStateItems?.find(
+                (agentEditorStateItem) =>
+                  agentEditorStateItem?.id === agentEditorState,
+              )?.title,
             );
         },
         children: (
           <>
             <AgentsEditorAssignModelCheckbox
               _={_}
-              enabled2={enabled2}
-              items2={items2}
-              setEnabled2={setEnabled2}
+              enabled2={enabled}
+              agentEditorStateItems={agentEditorStateItems}
+              setEnabled2={setEnabled}
               setEnabled5={setEnabled5}
-              setState11={setState11}
-              state11={state11}
+              setState11={setState}
+              agentEditorState={agentEditorState}
             />
-            {enabled2 && allowSettingModelParameters ? (
+            {enabled && allowSettingModelParameters ? (
               <Column gap="2">
                 <div>
                   <LabeledToggleSwitch
                     data-element-id="agents-editor-assign-model-params-checkbox"
                     className="text-gray-200"
                     label={_({
-                      id: "Yokrq5",
+                      id: "Yokrq5" /* Assign custom model parameters for this AI agent */,
                     })}
                     enabled={enabled5}
                     setEnabled={setEnabled5}

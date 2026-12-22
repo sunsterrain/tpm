@@ -1,14 +1,13 @@
 import { SunIcon } from "./icons/SunIcon.jsx";
 import { SlidersIcon } from "./icons/SlidersIcon.jsx";
 import { ModelsTabContent } from "./ModelsViews/ModelsTabContent.jsx";
-import "react/jsx-runtime";
 import { useLingui } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import "./ui/LabeledToggleSwitch.jsx";
 import "./ui/ConfirmationButton.jsx";
 import "./attachments/ImageUploader.jsx";
 import "./icons/LoadingSpinner.jsx";
-import * as React from "react";
+import { useMemo, useState } from "react";
 import "./ui/LabeledCheckbox.jsx";
 import "./ui/SearchInput.jsx";
 import "./ui/SecretInput.jsx";
@@ -22,11 +21,7 @@ import "./ui/TabBar.jsx";
 import "./providers/GeminiRequestAdapter.jsx";
 import "./providers/EndpointReachabilityCheck.jsx";
 import "./providers/OpenAIChatCompletionsAdapter.jsx";
-import {
-  joinClassNames,
-  defaultModelId,
-  isChatFeatureEnabled,
-} from "./ChatUtilities.jsx";
+import { defaultModelId, isChatFeatureEnabled } from "./ChatUtilities.jsx";
 import "./providers/ModelParametersEditor.jsx";
 import "./providers/ModelSelector.jsx";
 import { useChatRuntimeContext } from "./chat/ChatRuntimeContext.jsx";
@@ -76,56 +71,56 @@ import { useGenerator } from "./ModelResponse.jsx";
 import "./icons/ProhibitedAndGridIcons.jsx";
 import "./icons/SettingsGearIcon.jsx";
 import "./ProviderSettings.jsx";
-let ModelsApi;
-import "./ModelsParts/ModelsOpenrouterSearchInputView.jsx";
-let messageFWsBTs = {
-  id: "fWsBTs",
+import "./ModelsParts/ModelsOpenrouterSearchInput.jsx";
+const messageFWsBTs = {
+  id: "fWsBTs" /* Something went wrong. Please try again. */,
 };
-let SAMPLE_PDF_DATA_URL =
+const SAMPLE_PDF_DATA_URL =
   "data:application/pdf;base64,JVBERi0xLjQKMSAwIG9iago8PCAvVHlwZSAvQ2F0YWxvZyAvUGFnZXMgMiAwIFIgPj4KZW5kb2JqCjIgMCBvYmoKPDwgL1R5cGUgL1BhZ2VzIC9LaWRzIFszIDAgUl0gL0NvdW50IDEgPj4KZW5kb2JqCjMgMCBvYmoKPDwgL1R5cGUgL1BhZ2UgL1BhcmVudCAyIDAgUiAvTWVkaWFCb3ggWzAgMCAxMDAgMTAwXSAvQ29udGVudHMgNCAwIFIgPj4KZW5kb2JqCjQgMCBvYmoKPDwgL0xlbmd0aCAxNTYgPj4Kc3RyZWFtCnEKMCAwIDAgcmcKMTAgNDUgNSAyNSByZSBmCjEwIDQyIDI1IDUgcmUgZgozMCA0NSA1IDI1IHJlIGYKMzAgMTUgNSAyNSByZSBmCjUwIDcwIDI1IDUgcmUgZgo3MCA0NSA1IDI1IHJlIGYKNTAgNDIgMjUgNSByZSBmCjUwIDE1IDUgMjUgcmUgZgo1MCAxMCAyNSA1IHJlIGYKUQplbmRzdHJlYW0KZW5kb2JqCnhyZWYKMCA1CjAwMDAwMDAwMDAgNjU1MzUgZiAKMDAwMDAwMDAwOSAwMDAwMCBuIAowMDAwMDAwMDU4IDAwMDAwIG4gCjAwMDAwMDAxMTUgMDAwMDAwIG4gCjAwMDAwMDAyMDIgMDAwMDAwIG4gCnRyYWlsZXIKPDwgL1NpemUgNSAvUm9vdCAxIDAgUiA+PgpzdGFydHhyZWYKNDA5CiUlRU9GCg==";
-let defaultApiEndpoints = {
+const defaultApiEndpoints = {
   openai: "https://api.openai.com/v1/chat/completions",
   "openai-response-api": "https://api.openai.com/v1/responses",
   claude: "https://api.anthropic.com/v1/messages",
   gemini: "https://generativelanguage.googleapis.com/v1beta/models",
 };
-let modelInputClasses =
+const modelInputClasses =
   "px-4 h-11 w-full text-sm bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 dark:placeholder:text-slate-400 placeholder:opacity-50 focus:ring-blue-600 focus:ring-2 focus:ring-inset border-none rounded-xl disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400";
-let formLabelClasses =
+const formLabelClasses =
   "block antialiased text-sm font-semibold text-slate-900 leading-5 dark:text-white mb-2";
-let modelSectionHeadingClasses =
+const modelSectionHeadingClasses =
   "text-sm font-semibold text-slate-900 dark:text-white antialiased";
-let mapOpenRouterModel = (value) => {
-  let options,
-    startsWithPrefix =
-      value.id.startsWith("anthropic/") || value.id.startsWith("~anthropic/"),
-    value2 = value.architecture?.input_modalities?.includes("image"),
-    output_modalities = value.architecture?.output_modalities,
-    matches =
-      value.id !== "openrouter/auto" && output_modalities?.includes("image"),
-    value3 =
-      value.supported_parameters?.includes("tools") ||
-      value.supported_parameters?.includes("tool_choice"),
-    value4 = value.architecture?.input_modalities?.includes("file"),
-    value5 =
-      value.supported_parameters?.includes("reasoning") ||
-      value.supported_parameters?.includes("include_reasoning");
+const mapOpenRouterModel = (value) => {
+  let options;
+  const startsWithPrefix =
+    value.id.startsWith("anthropic/") || value.id.startsWith("~anthropic/");
+  const visionSupported =
+    value.architecture?.input_modalities?.includes("image");
+  const output_modalities = value.architecture?.output_modalities;
+  const matches =
+    value.id !== "openrouter/auto" && output_modalities?.includes("image");
+  const pluginSupported =
+    value.supported_parameters?.includes("tools") ||
+    value.supported_parameters?.includes("tool_choice");
+  const pdfSupported = value.architecture?.input_modalities?.includes("file");
+  const reasoningSupported =
+    value.supported_parameters?.includes("reasoning") ||
+    value.supported_parameters?.includes("include_reasoning");
   if (value.pricing) {
-    let callback = (value6) => {
-      let NumberResult = Number(value6 || 0);
-      return -1 === NumberResult ? -1 : Number((1e6 * NumberResult).toFixed(4));
+    const getFixed = (completion) => {
+      const NumberResult = Number(completion || 0);
+      return NumberResult === -1 ? -1 : Number((1e6 * NumberResult).toFixed(4));
     };
-    (-1 ===
-      (options = {
-        prompt: callback(value.pricing?.prompt),
-        completion: callback(value.pricing?.completion),
-        cache_creation: callback(value.pricing?.input_cache_write),
-        cache_read: callback(value.pricing?.input_cache_read),
-      }).prompt ||
-      -1 === options.completion) &&
-      (options = undefined);
+    options = {
+      prompt: getFixed(value.pricing?.prompt),
+      completion: getFixed(value.pricing?.completion),
+      cache_creation: getFixed(value.pricing?.input_cache_write),
+      cache_read: getFixed(value.pricing?.input_cache_read),
+    };
+    if (options.prompt === -1 || options.completion === -1) {
+      options = undefined;
+    }
   }
-  let result = {
+  const result = {
     modelID: value.id,
     title: value.name,
     contextLength: value.context_length || 128e3,
@@ -135,14 +130,14 @@ let mapOpenRouterModel = (value) => {
       : "https://openrouter.ai/api/v1/chat/completions",
     description: value.description || value.name,
     apiType: startsWithPrefix ? "claude" : "openai",
-    pluginSupported: value3,
-    visionSupported: value2,
-    pdfSupported: value4,
+    pluginSupported,
+    visionSupported,
+    pdfSupported,
     systemMessageSupported: true,
     hasStreamUsageReport: true,
     promptCachingSupported: value.pricing?.input_cache_read !== undefined,
-    reasoningSupported: value5,
-    thinkingSupported: value5,
+    reasoningSupported,
+    thinkingSupported: reasoningSupported,
     streamOutputSupported: true,
     deprecated:
       !!value.expiration_date && new Date(value.expiration_date) < new Date(),
@@ -159,13 +154,16 @@ let mapOpenRouterModel = (value) => {
       : [],
     pricePerMillionTokens: options,
   };
-  value.supported_parameters?.includes("temperature") &&
+  if (value.supported_parameters?.includes("temperature")) {
     result.supportedParameters.push("temperature");
-  value.supported_parameters?.includes("top_p") &&
+  }
+  if (value.supported_parameters?.includes("top_p")) {
     result.supportedParameters.push("topP");
-  value.supported_parameters?.includes("max_tokens") &&
+  }
+  if (value.supported_parameters?.includes("max_tokens")) {
     result.supportedParameters.push("maxTokens", "contextLimit");
-  value5 &&
+  }
+  if (reasoningSupported) {
     result.supportedParameters.push(
       startsWithPrefix
         ? {
@@ -175,25 +173,32 @@ let mapOpenRouterModel = (value) => {
           }
         : "reasoningEffort",
     );
-  value.supported_parameters?.includes("frequency_penalty") &&
+  }
+  if (value.supported_parameters?.includes("frequency_penalty")) {
     result.supportedParameters.push("frequencyPenalty");
-  value.supported_parameters?.includes("presence_penalty") &&
+  }
+  if (value.supported_parameters?.includes("presence_penalty")) {
     result.supportedParameters.push("presencePenalty");
-  startsWithPrefix && result.supportedParameters.push("promptCachingEnabled");
-  value.top_provider?.max_completion_tokens &&
-    (result.maxOutputTokens = value.top_provider.max_completion_tokens);
-  value.created &&
-    (result.releaseDate = new Date(1e3 * value.created)
+  }
+  if (startsWithPrefix) {
+    result.supportedParameters.push("promptCachingEnabled");
+  }
+  if (value.top_provider?.max_completion_tokens) {
+    result.maxOutputTokens = value.top_provider.max_completion_tokens;
+  }
+  if (value.created) {
+    result.releaseDate = new Date(1e3 * value.created)
       .toISOString()
-      .split("T")[0]);
+      .split("T")[0];
+  }
   return result;
 };
-let customParamTypeOptions = ["string", "number", "boolean", "object"];
+const customParamTypeOptions = ["string", "number", "boolean", "object"];
 import "./ModelsParts/CustomModelEditor.jsx";
-let useDefaultModel = createPersistedState("useDefaultModel");
-let useDefaultSystemMessage = createPersistedState("useDefaultSystemMessage");
-let useStreaming = createPersistedState("useStreaming");
-import "./ModelsParts/NewSystemInstructionView.jsx";
+const useDefaultModel = createPersistedState("useDefaultModel");
+const useDefaultSystemMessage = createPersistedState("useDefaultSystemMessage");
+const useStreaming = createPersistedState("useStreaming");
+import "./ModelsParts/GlobalModelSettings.jsx";
 function AddCircleDashedIcon({
   className = "",
   width = "18px",
@@ -276,7 +281,7 @@ function WidthHeightView2({
     </SvgIcon>
   );
 }
-let detailEditButtonClasses =
+const detailEditButtonClasses =
   "focus-visible:outline-slate-900 text-slate-900 dark:text-white disabled:cursor-default disabled:bg-transparent disabled:text-neutral-400 transition-colors hover:bg-slate-900/20 active:bg-slate-900/25 h-10 flex items-center justify-center rounded-xl gap-2";
 import "./ModelsParts/ModelDetails.jsx";
 function SortDescendingIcon({
@@ -319,50 +324,53 @@ function ShowCustomParamsIndicatorShowLimitsIndicatorView({
   showLimitsIndicator,
   className,
 }) {
-  let { _: _ } = useLingui();
-  return showCustomParamsIndicator || showLimitsIndicator ? (
-    <Row gap="2" className={joinClassNames(className)}>
-      {showCustomParamsIndicator ? (
-        <Text
-          layout="inlineFlex"
-          noShrink
-          className="text-orange-600"
-          data-tooltip-id="global"
-          data-tooltip-content={_({
-            id: "x8gUnR",
-          })}
-        >
-          <SlidersIcon className="h-3 w-3" />
-        </Text>
-      ) : null}
-      {showLimitsIndicator ? (
-        <Text
-          layout="inlineFlex"
-          noShrink
-          className="text-slate-400"
-          data-tooltip-id="global"
-          data-tooltip-content={_({
-            id: "FWdNXB",
-          })}
-        >
-          <SunIcon className="h-3 w-3" />
-        </Text>
-      ) : null}
-    </Row>
-  ) : null;
+  const { _ } = useLingui();
+  if (showCustomParamsIndicator || showLimitsIndicator) {
+    return (
+      <Row gap="2" className={joinClassNames(className)}>
+        {showCustomParamsIndicator ? (
+          <Text
+            layout="inlineFlex"
+            noShrink
+            className="text-orange-600"
+            data-tooltip-id="global"
+            data-tooltip-content={_({
+              id: "x8gUnR" /* Custom parameters applied */,
+            })}
+          >
+            <SlidersIcon className="h-3 w-3" />
+          </Text>
+        ) : null}
+        {showLimitsIndicator ? (
+          <Text
+            layout="inlineFlex"
+            noShrink
+            className="text-slate-400"
+            data-tooltip-id="global"
+            data-tooltip-content={_({
+              id: "FWdNXB" /* Access and limits applied */,
+            })}
+          >
+            <SunIcon className="h-3 w-3" />
+          </Text>
+        ) : null}
+      </Row>
+    );
+  }
+  return null;
 }
-let messageFWsBTs2 = {
-  id: "fWsBTs",
+const messageFWsBTs2 = {
+  id: "fWsBTs" /* Something went wrong. Please try again. */,
 };
 import "./ModelsParts/ModelList.jsx";
-import { ModelSettingsOverrideGlobalToggleView } from "./ModelsParts/ModelSettingsOverrideGlobalToggleView.jsx";
-let useModelsSettings = createPersistedState("useModelsSettings");
+import { ModelSettingsOverrideGlobalToggle } from "./ModelsParts/ModelSettingsOverrideGlobalToggle.jsx";
+const useModelsSettings = createPersistedState("useModelsSettings");
 function ModelInfoView({ modelInfo }) {
-  let id = modelInfo.id,
-    [modelsSettings, setModelsSettings] = useModelsSettings({}),
-    modelSettings = modelsSettings?.[id];
+  const id = modelInfo.id;
+  const [modelsSettings, setModelsSettings] = useModelsSettings({});
+  const modelSettings = modelsSettings?.[id];
   return (
-    <ModelSettingsOverrideGlobalToggleView
+    <ModelSettingsOverrideGlobalToggle
       modelInfo={modelInfo}
       modelSettings={modelSettings}
       onUpdate={(event) => {
@@ -378,222 +386,230 @@ function ModelInfoView({ modelInfo }) {
     />
   );
 }
-import "./ModelsParts/ProviderSettingsDialogView.jsx";
-import "./ModelsParts/ProviderSettingsProviderListView.jsx";
+import "./ModelsParts/ProviderSettingsDialog.jsx";
+import "./ModelsParts/ProviderSettingsProviderList.jsx";
 import { Row } from "./components/ui/Row.jsx";
 import { Text } from "./components/ui/Text.jsx";
 import { SvgIcon } from "./components/ui/SvgIcon.jsx";
-let useDefaultModel2 = createPersistedState("useDefaultModel");
-let useCustomModels = createPersistedState("useCustomModels");
-let useModelsSettings2 = createPersistedState("useModelsSettings");
-let useProviderSettings = createPersistedState("useProviderSettings");
+import { joinClassNames } from "./ui/joinClassNames.jsx";
+const useDefaultModel2 = createPersistedState("useDefaultModel");
+const useCustomModels = createPersistedState("useCustomModels");
+const useModelsSettings2 = createPersistedState("useModelsSettings");
+const useProviderSettings = createPersistedState("useProviderSettings");
 function Models({}) {
-  let serverHostConfig = useChatRuntimeContext().serverHostConfig,
-    managed =
-      serverHostConfig.managed &&
-      serverHostConfig.externalAuthConfig?.type !== "setapp",
-    {
-      allModels,
-      installedModels,
-      setUserInstalledModelIDs,
-      getAvailableDefaultModel,
-      getModelInfo,
-    } = useInstalledModels(),
-    {
-      providers,
-      getProviderInfoByID,
-      checkProviderConfigured,
-      getProviderSettingsByID,
-      getProviderWithSettingsByID,
-    } = useProviders(),
-    { createGenerator } = useGenerator(),
-    value = React.useMemo(() => {
-      let items = [
-        {
-          id: "model-list",
-          label: i18n._({
-            id: "__nm2_",
-          }),
-        },
-      ];
-      managed ||
-        items.push({
-          id: "api-keys",
-          label: i18n._({
-            id: "5h8ooz",
-          }),
-        });
-      items.push({
-        id: "global-settings",
+  const serverHostConfig = useChatRuntimeContext().serverHostConfig;
+  const managed =
+    serverHostConfig.managed &&
+    serverHostConfig.externalAuthConfig?.type !== "setapp";
+  const {
+    allModels,
+    installedModels,
+    setUserInstalledModelIDs,
+    getAvailableDefaultModel,
+    getModelInfo,
+  } = useInstalledModels();
+  const {
+    providers,
+    getProviderInfoByID,
+    checkProviderConfigured,
+    getProviderSettingsByID,
+    getProviderWithSettingsByID,
+  } = useProviders();
+  const { createGenerator } = useGenerator();
+  const tabList = useMemo(() => {
+    const items = [
+      {
+        id: "model-list",
         label: i18n._({
-          id: "qENI8q",
+          id: "__nm2_" /* Models */,
+        }),
+      },
+    ];
+    if (!managed) {
+      items.push({
+        id: "api-keys",
+        label: i18n._({
+          id: "5h8ooz" /* API keys */,
         }),
       });
-      return items;
-    }, [managed]),
-    [providerSettings, setProviderSettings] = useProviderSettings({}),
-    [selectedProviderID, setSelectedProviderID] = React.useState("all"),
-    [defaultModel2, setDefaultModel2] = useDefaultModel2(defaultModelId),
-    [modelsSettings2, setModelsSettings2] = useModelsSettings2({}),
-    value2 = React.useMemo(
-      () => getAvailableDefaultModel(),
-      [getAvailableDefaultModel],
-    ),
-    [selectedModelID, setSelectedModelID] = React.useState(value2),
-    [customModels, setCustomModels] = useCustomModels([]),
-    [flag, setFlag] = React.useState(false),
-    [customModel, setCustomModel] = React.useState(null),
-    [selectedTab, setSelectedTab] = React.useState(value[0]),
-    isChatFeatureEnabledResult = isChatFeatureEnabled(
-      "customModels",
-      serverHostConfig.chatFeatures,
-    ),
-    isChatFeatureEnabledResult2 = isChatFeatureEnabled(
-      "modelParametersSettings",
-      serverHostConfig.chatFeatures,
-    ),
-    isMissing = !!serverHostConfig?.useDefaultModelSettings,
-    mapped = Object.entries(modelsSettings2)
-      .filter(([value3, value4]) => value4?.overrideGlobalParams)
-      .map(([value3]) => value3),
-    record = React.useMemo(() => {
-      let filtered = allModels.filter(
-          (allModel) => !allModel.deprecated || allModel.installed,
-        ),
-        total = filtered.reduce((accumulator, item) => {
-          let providerID =
-            item.providerID && getProviderInfoByID(item.providerID)
-              ? item.providerID
-              : CUSTOM_PROVIDER.id;
-          accumulator[providerID] || (accumulator[providerID] = []);
-          accumulator[providerID].push(item);
-          return accumulator;
-        }, {});
-      total.all = filtered;
-      return total;
-    }, [allModels, getProviderInfoByID]),
-    value5 = React.useMemo(
-      () =>
-        Object.fromEntries(
-          Object.entries(record).map(([value3, list]) => [value3, list.length]),
-        ),
-      [record],
-    ),
-    value6 = React.useMemo(() => {
-      let total = installedModels.reduce((accumulator, item) => {
-        let providerID =
-          item.providerID && getProviderInfoByID(item.providerID)
-            ? item.providerID
-            : CUSTOM_PROVIDER.id;
-        accumulator[providerID] = (accumulator[providerID] || 0) + 1;
-        return accumulator;
-      }, {});
-      total.all = installedModels.length;
-      return total;
-    }, [installedModels, getProviderInfoByID]),
-    value7 = React.useMemo(
-      () =>
-        managed
-          ? providers.filter((provider) => record[provider.id]?.length)
-          : providers,
-      [managed, providers, record],
-    ),
-    callback = async ({ providerID, settings = {} }) => {
-      let providerInfoByID = getProviderInfoByID(providerID),
-        providerEndpoints = resolveProviderEndpoints({
-          providerInfo: providerInfoByID,
-          settingValues: getDefaultProviderSettings({
-            settingDefinitions: providerInfoByID.settingDefinitions,
-            settingsValues: {
-              ...(getProviderSettingsByID(providerID) || {}),
-              ...settings,
-            },
-          }),
-        }),
-        generator = createGenerator({
-          getProviderWithSettingsByID: (value3) =>
-            value3 === providerID
-              ? providerEndpoints
-              : getProviderWithSettingsByID(value3),
-        });
-      try {
-        await handleProviderInfoWithSettingsTestModel({
-          providerInfoWithSettings: providerEndpoints,
-          testModel: ({ modelID }) =>
-            generator.getFirstResponseMessage({
-              model: modelID,
-              historyMessages: [
-                {
-                  role: "user",
-                  content: "Hello",
-                },
-              ],
-            }),
-        });
-      } catch (error) {
-        throw Error(
-          error?.message ||
-            i18n._({
-              id: "7zzUYe",
-            }),
-        );
+    }
+    items.push({
+      id: "global-settings",
+      label: i18n._({
+        id: "qENI8q" /* Global settings */,
+      }),
+    });
+    return items;
+  }, [managed]);
+  const [providerSettings, setProviderSettings] = useProviderSettings({});
+  const [selectedProviderID, setSelectedProviderID] = useState("all");
+  const [defaultModel, setDefaultModel] = useDefaultModel2(defaultModelId);
+  const [modelsSettings, setModelsSettings] = useModelsSettings2({});
+  const getAvailableDefaultModel2 = useMemo(
+    () => getAvailableDefaultModel(),
+    [getAvailableDefaultModel],
+  );
+  const [selectedModelID, setSelectedModelID] = useState(
+    getAvailableDefaultModel2,
+  );
+  const [customModels, setCustomModels] = useCustomModels([]);
+  const [isAppDialogOpen, setFlag] = useState(false);
+  const [customModel, setCustomModel] = useState(null);
+  const [selectedTab, setSelectedTab] = useState(tabList[0]);
+  const isChatFeatureEnabledResult = isChatFeatureEnabled(
+    "customModels",
+    serverHostConfig.chatFeatures,
+  );
+  const isChatFeatureEnabledResult2 = isChatFeatureEnabled(
+    "modelParametersSettings",
+    serverHostConfig.chatFeatures,
+  );
+  const isMissing = !!serverHostConfig?.useDefaultModelSettings;
+  const mapped = Object.entries(modelsSettings)
+    .filter(([key, modelsSetting]) => modelsSetting?.overrideGlobalParams)
+    .map(([value3]) => value3);
+  const getTotal = useMemo(() => {
+    const filtered = allModels.filter(
+      (allModel) => !allModel.deprecated || allModel.installed,
+    );
+    const total = filtered.reduce((accumulator, item) => {
+      const providerID =
+        item.providerID && getProviderInfoByID(item.providerID)
+          ? item.providerID
+          : CUSTOM_PROVIDER.id;
+      if (!accumulator[providerID]) {
+        accumulator[providerID] = [];
       }
-    },
-    helper = async ({ providerID, settings, shouldTest }) => {
-      shouldTest &&
-        (await callback({
-          providerID,
-          settings,
-        }));
-      setProviderSettings((previousProviderSettings) => ({
-        ...previousProviderSettings,
-        [providerID]: {
-          ...previousProviderSettings[providerID],
+      accumulator[providerID].push(item);
+      return accumulator;
+    }, {});
+    total.all = filtered;
+    return total;
+  }, [allModels, getProviderInfoByID]);
+  const modelsCountByProviderID = useMemo(
+    () =>
+      Object.fromEntries(
+        Object.entries(getTotal).map(([key, list]) => [key, list.length]),
+      ),
+    [getTotal],
+  );
+  const getTotal2 = useMemo(() => {
+    const total = installedModels.reduce((accumulator, installedModel) => {
+      const providerID =
+        installedModel.providerID &&
+        getProviderInfoByID(installedModel.providerID)
+          ? installedModel.providerID
+          : CUSTOM_PROVIDER.id;
+      accumulator[providerID] = (accumulator[providerID] || 0) + 1;
+      return accumulator;
+    }, {});
+    total.all = installedModels.length;
+    return total;
+  }, [installedModels, getProviderInfoByID]);
+  const getProviders = useMemo(
+    () =>
+      managed
+        ? providers.filter((provider) => getTotal[provider.id]?.length)
+        : providers,
+    [managed, providers, getTotal],
+  );
+  const handleTestSettings = async ({ providerID, settings = {} }) => {
+    const providerInfoByID = getProviderInfoByID(providerID);
+    const providerEndpoints = resolveProviderEndpoints({
+      providerInfo: providerInfoByID,
+      settingValues: getDefaultProviderSettings({
+        settingDefinitions: providerInfoByID.settingDefinitions,
+        settingsValues: {
+          ...(getProviderSettingsByID(providerID) || {}),
           ...settings,
         },
-      }));
-    };
+      }),
+    });
+    const generator = createGenerator({
+      getProviderWithSettingsByID: (value3) =>
+        value3 === providerID
+          ? providerEndpoints
+          : getProviderWithSettingsByID(value3),
+    });
+    try {
+      await handleProviderInfoWithSettingsTestModel({
+        providerInfoWithSettings: providerEndpoints,
+        testModel: ({ modelID }) =>
+          generator.getFirstResponseMessage({
+            model: modelID,
+            historyMessages: [
+              {
+                role: "user",
+                content: "Hello",
+              },
+            ],
+          }),
+      });
+    } catch (error) {
+      throw Error(
+        error?.message ||
+          i18n._({
+            id: "7zzUYe" /* Could not connect to the API. Please check your settings and try again. */,
+          }),
+      );
+    }
+  };
+  const handlePatchSettings = async ({ providerID, settings, shouldTest }) => {
+    if (shouldTest) {
+      await handleTestSettings({
+        providerID,
+        settings,
+      });
+    }
+    setProviderSettings((previousProviderSettings) => ({
+      ...previousProviderSettings,
+      [providerID]: {
+        ...previousProviderSettings[providerID],
+        ...settings,
+      },
+    }));
+  };
   return (
     <ModelsTabContent
-      H={isChatFeatureEnabledResult}
-      _={setFlag}
-      b={value}
+      isChatFeatureEnabledResult={isChatFeatureEnabledResult}
+      setFlag={setFlag}
+      tabList={tabList}
       selectedTab={selectedTab}
       setSelectedTab={setSelectedTab}
       selectedModelID={selectedModelID}
       setSelectedModelID={setSelectedModelID}
-      i={managed}
-      $={value7}
+      managed={managed}
+      getProviders={getProviders}
       selectedProviderID={selectedProviderID}
       setSelectedProviderID={setSelectedProviderID}
-      Q={value5}
-      X={value6}
+      modelsCountByProviderID={modelsCountByProviderID}
+      installedModelsCountByProviderID={getTotal2}
       providerSettings={providerSettings}
       checkProviderConfigured={checkProviderConfigured}
-      et={helper}
-      ee={callback}
-      defaultModel2={defaultModel2}
-      q={record}
+      handlePatchSettings={handlePatchSettings}
+      handleTestSettings={handleTestSettings}
+      defaultModel2={defaultModel}
+      getTotal={getTotal}
       setUserInstalledModelIDs={setUserInstalledModelIDs}
       setCustomModels={setCustomModels}
-      G={mapped}
+      modelsWithCustomParams={mapped}
       setCustomModel={setCustomModel}
       customModels={customModels}
-      setDefaultModel2={setDefaultModel2}
-      modelsSettings2={modelsSettings2}
-      setModelsSettings2={setModelsSettings2}
+      setDefaultModel2={setDefaultModel}
+      modelsSettings2={modelsSettings}
+      setModelsSettings2={setModelsSettings}
       allModels={allModels}
-      J={isMissing}
-      V={isChatFeatureEnabledResult2}
+      enforceDefaultModel={isMissing}
+      isChatFeatureEnabledResult2={isChatFeatureEnabledResult2}
       ModelInfoView={ModelInfoView}
       getModelInfo={getModelInfo}
       serverHostConfig={serverHostConfig}
-      U={flag}
+      isAppDialogOpen={isAppDialogOpen}
       customModel={customModel}
     />
   );
 }
-ModelsApi = {
+const ModelsApi = {
   default: Models,
 };
 export { ModelsApi };

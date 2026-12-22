@@ -17,7 +17,7 @@ import { ErrorNotice } from "../components/ui/ErrorNotice.jsx";
 import { InlineLink } from "../components/ui/InlineLink.jsx";
 import { v4 as uuidv4 } from "uuid";
 import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
-import { validateUserSettings, joinClassNames } from "../ChatUtilities.jsx";
+import { validateUserSettings } from "../ChatUtilities.jsx";
 import { getPluginFunctions } from "../ChatStorage.jsx";
 import { runHTTPAction } from "../ModelResponse.jsx";
 import PluginImportAndValidation from "../plugins/PluginImportAndValidation.jsx";
@@ -25,18 +25,18 @@ import { resolveVariableDefaults } from "../Toolbox.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
-import * as React from "react";
+import { useCallback, useMemo, useState } from "react";
 import stableStringify from "fast-json-stable-stringify";
-import "react/jsx-runtime";
 import "./ParserOverridingErrorMessageView.jsx";
-import "./PluginsOauthDocsLinkView.jsx";
+import "./PluginsOauthDocsLink.jsx";
 import "./PluginFunctions.jsx";
-import "./PluginsJsonDocsLinkView.jsx";
-import { PluginsPreviewSettingsButtonView } from "./PluginsPreviewSettingsButtonView.jsx";
+import "./PluginsJsonDocsLink.jsx";
+import { PluginsPreviewSettingsButton } from "./PluginsPreviewSettingsButton.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
 export function PluginEditor({
   plugin,
   onCanceled,
@@ -51,281 +51,294 @@ export function PluginEditor({
   onDuplicated,
   sharedOAuthConnections,
 }) {
-  let { i18n, _: _ } = useLingui(),
-    mapped = authTypeOptions.map(({ labelMsg, ...rest }) => ({
-      ...rest,
-      label: labelMsg ? i18n._(labelMsg) : rest.label,
-    })),
-    [plugin2, setPlugin2] = React.useState(null),
-    [state, setState] = React.useState(null),
-    items = [
-      {
-        id: "manually",
-        label: _({
-          id: "a9Ogao",
-        }),
-      },
-      {
-        id: "json",
-        label: _({
-          id: "legu7S",
-        }),
-      },
-    ],
-    [text, setText] = React.useState("manually"),
-    [state2, setState2] = React.useState(plugin.pluginFunctions || []),
-    [permissions, setPermissions] = React.useState(plugin.permissions || []),
-    [state3, setState3] = React.useState(plugin.title),
-    [state4, setState4] = React.useState(plugin.iconURL),
-    [state5, setState5] = React.useState(plugin.overviewMarkdown),
-    [state6, setState6] = React.useState(
-      plugin.userSettings ? JSON.stringify(plugin.userSettings, null, 2) : null,
-    ),
-    [dynamicContextEndpoints, setDynamicContextEndpoints] = React.useState(
-      plugin.dynamicContextEndpoints || [],
-    ),
-    [state7, setState7] = React.useState(
-      plugin.authenticationType || "AUTH_TYPE_NONE",
-    ),
-    [oauthConfig, setOauthConfig] = React.useState(plugin.oauthConfig || null),
-    [sharedOAuthConnectionID, setSharedOAuthConnectionID] = React.useState(
-      plugin.sharedOAuthConnectionID || null,
-    ),
-    [error, setError] = React.useState(null),
-    [state8, setState8] = React.useState(null),
-    [state9, setState9] = React.useState(
-      plugin ? JSON.stringify(plugin, null, 2) : "",
-    ),
-    { links } = useChatRuntimeContext().serverHostConfig || {},
-    helper = async (value, value2 = {}) => {
-      let value3;
-      try {
-        value3 = state6 && JSON.parse(state6);
-      } catch (error2) {
-        throw Error(
-          _({
-            id: "D3udar",
-          }),
-        );
-      }
-      let options = {
-        ...resolveVariableDefaults({}, value3 || []),
-        ...value2,
-      };
-      return (PluginImportAndValidation.validateHTTPAction(value),
-      httpActionTestFunction)
-        ? await httpActionTestFunction(value, options)
-        : await runHTTPAction(value, options);
+  const { i18n, _ } = useLingui();
+  const mapped = authTypeOptions.map(({ labelMsg, ...rest }) => ({
+    ...rest,
+    label: labelMsg ? i18n._(labelMsg) : rest.label,
+  }));
+  const [plugin2, setPlugin] = useState(null);
+  const [state, setState] = useState(null);
+  const items = [
+    {
+      id: "manually",
+      label: _({
+        id: "a9Ogao" /* Interactive Editor */,
+      }),
     },
-    value4 = React.useMemo(
-      () =>
-        getPluginFunctions({
-          ...plugin,
-          pluginFunctions: state2,
-        }),
-      [state2, plugin],
-    ),
-    callback = React.useCallback(() => {
-      let id,
-        title,
-        iconURL,
-        overviewMarkdown,
-        userSettings,
-        authenticationType,
-        value,
-        value2,
-        value3,
-        value5,
-        pluginFunctions,
-        value6;
-      if (text === "json")
-        try {
-          let parsed = JSON.parse(state9);
-          ({
-            id: id,
-            title,
-            iconURL,
-            overviewMarkdown,
-            userSettings,
-            authenticationType = "AUTH_TYPE_NONE",
-            oauthConfig: value,
-            dynamicContextEndpoints: value2,
-            permissions: value3,
-            sharedOAuthConnectionID: value5,
-            pluginFunctions,
-            ...value6
-          } = parsed);
-          (pluginFunctions && Array.isArray(pluginFunctions)) ||
-            (pluginFunctions = [
-              {
-                id: "LEGACY_DEFAULT_FUNCTION",
-                name: value6.openaiSpec?.name || "Function",
-                openaiSpec: value6.openaiSpec,
-                code: value6.code,
-                networkAccess: value6.networkAccess,
-                implementationType: value6.implementationType,
-                httpAction: value6.httpAction,
-                outputType: value6.outputType,
-                mcpDetails: value6.mcpDetails,
-              },
-            ]);
-        } catch (error2) {
-          console.error(error2);
-          throw new PluginValidationError(
-            _({
-              id: "w-QKui",
-            }),
-          );
-        }
-      else {
-        title = state3;
-        iconURL = state4;
-        overviewMarkdown = state5;
-        value2 = dynamicContextEndpoints;
-        value3 = permissions;
-        authenticationType = state7;
-        value = oauthConfig;
-        value5 = sharedOAuthConnectionID;
-        pluginFunctions = value4;
-        id = plugin.id || plugin.uuid;
-        plugin.id ||
-          state2?.length !== 1 ||
-          state2[0].id !== "LEGACY_DEFAULT_FUNCTION" ||
-          (id = state2[0].openaiSpec?.name || plugin.uuid);
-        try {
-          if (state6?.trim()) {
-            userSettings = JSON.parse(state6);
-            validateUserSettings(userSettings);
-          }
-        } catch (error2) {
-          console.error(error2);
-          throw new PluginValidationError(
-            _({
-              id: "Tri-cM",
-            }),
-          );
-        }
-      }
-      if (!title)
-        throw new PluginValidationError(
-          _({
-            id: "4od74D",
-          }),
-        );
-      if (
-        PluginImportAndValidation.parsedVariablesFromSpec({}, userSettings)
-          .map((item) => `{${item}}`)
-          .some(
-            (item) =>
-              !item.match(PluginImportAndValidation.PLUGIN_VARIABLES_REGEX),
-          )
-      )
-        throw new PluginValidationError(
-          _({
-            id: "0PQOqS",
-          }),
-        );
-      if (userSettings)
-        try {
-          validateUserSettings(userSettings);
-        } catch (error2) {
-          throw new PluginValidationError(error2.message);
-        }
-      return {
-        ...plugin,
-        ...value6,
-        implementationType: undefined,
-        openaiSpec: undefined,
-        code: undefined,
-        networkAccess: undefined,
-        httpAction: undefined,
-        mcpDetails: undefined,
-        outputType: undefined,
-        uuid: plugin.uuid,
-        id: id,
-        title,
-        iconURL,
-        overviewMarkdown,
-        userSettings: userSettings || null,
-        authenticationType,
-        pluginFunctions,
-        oauthConfig: value,
-        sharedOAuthConnectionID: value5,
-        dynamicContextEndpoints: value2,
-        permissions: value3,
-        syncedAt: null,
-      };
-    }, [
-      text,
-      state3,
-      state4,
-      state5,
-      state6,
-      dynamicContextEndpoints,
-      permissions,
-      state7,
-      oauthConfig,
-      sharedOAuthConnectionID,
-      plugin,
-      state9,
-      state2,
-      value4,
-      _,
-    ]),
-    handleClick = () => {
-      setError("");
-      try {
-        let callbackResult = callback();
-        onSaved(callbackResult);
-      } catch (error2) {
-        if (error2 instanceof PluginValidationError)
-          return void setError(
-            handleI18nMessage({
-              i18n,
-              message: error2.message,
-            }),
-          );
-        throw error2;
-      }
+    {
+      id: "json",
+      label: _({
+        id: "legu7S" /* JSON Editor */,
+      }),
     },
-    items2 = [
-      ...PluginImportAndValidation.parsedVariablesFromSpec(null, state6),
-      ...extraHTTPActionVariables,
-      ...(state7 === "AUTH_TYPE_OAUTH" ? ["OAUTH_PLUGIN_ACCESS_TOKEN"] : []),
-    ],
-    value7 = React.useMemo(() => {
-      try {
-        return callback();
-      } catch (error2) {
-        return null;
-      }
-    }, [callback]),
-    value8 = React.useMemo(
-      () => plugin2 && stableStringify(value7) !== stableStringify(plugin2),
-      [value7, plugin2],
-    ),
-    handleClick2 = () => {
-      let plugin22;
-      try {
-        plugin22 = callback();
-      } catch (error2) {
-        if (error2 instanceof PluginValidationError)
-          return void toast.error(
-            _({
-              id: "rlmIaD",
-              values: {
-                0: handleI18nMessage({
-                  i18n,
-                  message: error2.message,
-                }),
-              },
-            }),
-          );
-        throw error2;
-      }
-      setPlugin2(plugin22);
-      setState(uuidv4());
+  ];
+  const [text, setText] = useState("manually");
+  const [pluginFunctions2, setState2] = useState(plugin.pluginFunctions || []);
+  const [permissions, setPermissions] = useState(plugin.permissions || []);
+  const [pluginTitle, setState3] = useState(plugin.title);
+  const [src, setState4] = useState(plugin.iconURL);
+  const [overviewMarkdown2, setState5] = useState(plugin.overviewMarkdown);
+  const [json, setState6] = useState(
+    plugin.userSettings ? JSON.stringify(plugin.userSettings, null, 2) : null,
+  );
+  const [dynamicContextEndpoints, setDynamicContextEndpoints] = useState(
+    plugin.dynamicContextEndpoints || [],
+  );
+  const [authenticationType2, setState7] = useState(
+    plugin.authenticationType || "AUTH_TYPE_NONE",
+  );
+  const [oauthConfig, setOauthConfig] = useState(plugin.oauthConfig || null);
+  const [sharedOAuthConnectionID, setSharedOAuthConnectionID] = useState(
+    plugin.sharedOAuthConnectionID || null,
+  );
+  const [error, setError] = useState(null);
+  const [pluginFunctionID, setState8] = useState(null);
+  const [pluginJSON, setState9] = useState(
+    plugin ? JSON.stringify(plugin, null, 2) : "",
+  );
+  const { links } = useChatRuntimeContext().serverHostConfig || {};
+  const runTestHttpAction = async (value, value2 = {}) => {
+    let value3;
+    try {
+      value3 = json && JSON.parse(json);
+    } catch (error) {
+      throw Error(
+        _({
+          id: "D3udar" /* User Settings must be a valid JSON. */,
+        }),
+      );
+    }
+    const options = {
+      ...resolveVariableDefaults({}, value3 || []),
+      ...value2,
     };
+    PluginImportAndValidation.validateHTTPAction(value);
+    return httpActionTestFunction
+      ? await httpActionTestFunction(value, options)
+      : await runHTTPAction(value, options);
+  };
+  const getPluginFunctions2 = useMemo(
+    () =>
+      getPluginFunctions({
+        ...plugin,
+        pluginFunctions: pluginFunctions2,
+      }),
+    [pluginFunctions2, plugin],
+  );
+  const callback = useCallback(() => {
+    let id;
+    let title;
+    let iconURL;
+    let overviewMarkdown;
+    let userSettings;
+    let authenticationType;
+    let oauthConfig2;
+    let dynamicContextEndpoints2;
+    let permissions2;
+    let sharedOAuthConnectionID2;
+    let pluginFunctions;
+    let pluginFunction;
+    if (text === "json") {
+      try {
+        const parsed = JSON.parse(pluginJSON);
+        ({
+          id,
+          title,
+          iconURL,
+          overviewMarkdown,
+          userSettings,
+          authenticationType = "AUTH_TYPE_NONE",
+          oauthConfig: oauthConfig2,
+          dynamicContextEndpoints: dynamicContextEndpoints2,
+          permissions: permissions2,
+          sharedOAuthConnectionID: sharedOAuthConnectionID2,
+          pluginFunctions,
+          ...pluginFunction
+        } = parsed);
+        if (!(pluginFunctions && Array.isArray(pluginFunctions))) {
+          pluginFunctions = [
+            {
+              id: "LEGACY_DEFAULT_FUNCTION",
+              name: pluginFunction.openaiSpec?.name || "Function",
+              openaiSpec: pluginFunction.openaiSpec,
+              code: pluginFunction.code,
+              networkAccess: pluginFunction.networkAccess,
+              implementationType: pluginFunction.implementationType,
+              httpAction: pluginFunction.httpAction,
+              outputType: pluginFunction.outputType,
+              mcpDetails: pluginFunction.mcpDetails,
+            },
+          ];
+        }
+      } catch (error) {
+        console.error(error);
+        throw new PluginValidationError(
+          _({
+            id: "w-QKui" /* Invalid plugin definition. Please check your JSON. */,
+          }),
+        );
+      }
+    } else {
+      title = pluginTitle;
+      iconURL = src;
+      overviewMarkdown = overviewMarkdown2;
+      dynamicContextEndpoints2 = dynamicContextEndpoints;
+      permissions2 = permissions;
+      authenticationType = authenticationType2;
+      oauthConfig2 = oauthConfig;
+      sharedOAuthConnectionID2 = sharedOAuthConnectionID;
+      pluginFunctions = getPluginFunctions2;
+      id = plugin.id || plugin.uuid;
+      if (
+        !(
+          plugin.id ||
+          pluginFunctions2?.length !== 1 ||
+          pluginFunctions2[0].id !== "LEGACY_DEFAULT_FUNCTION"
+        )
+      ) {
+        id = pluginFunctions2[0].openaiSpec?.name || plugin.uuid;
+      }
+      try {
+        if (json?.trim()) {
+          userSettings = JSON.parse(json);
+          validateUserSettings(userSettings);
+        }
+      } catch (error) {
+        console.error(error);
+        throw new PluginValidationError(
+          _({
+            id: "Tri-cM" /* Invalid User Settings. Please check your JSON. */,
+          }),
+        );
+      }
+    }
+    if (!title)
+      throw new PluginValidationError(
+        _({
+          id: "4od74D" /* Plugin name is required. */,
+        }),
+      );
+    if (
+      PluginImportAndValidation.parsedVariablesFromSpec({}, userSettings)
+        .map((item) => `{${item}}`)
+        .some(
+          (item) =>
+            !item.match(PluginImportAndValidation.PLUGIN_VARIABLES_REGEX),
+        )
+    )
+      throw new PluginValidationError(
+        _({
+          id: "0PQOqS" /* Variable names in the User Settings must consist of only letters and numbers, without spac... */,
+        }),
+      );
+    if (userSettings) {
+      try {
+        validateUserSettings(userSettings);
+      } catch (error) {
+        throw new PluginValidationError(error.message);
+      }
+    }
+    return {
+      ...plugin,
+      ...pluginFunction,
+      implementationType: undefined,
+      openaiSpec: undefined,
+      code: undefined,
+      networkAccess: undefined,
+      httpAction: undefined,
+      mcpDetails: undefined,
+      outputType: undefined,
+      uuid: plugin.uuid,
+      id,
+      title,
+      iconURL,
+      overviewMarkdown,
+      userSettings: userSettings || null,
+      authenticationType,
+      pluginFunctions,
+      oauthConfig: oauthConfig2,
+      sharedOAuthConnectionID: sharedOAuthConnectionID2,
+      dynamicContextEndpoints: dynamicContextEndpoints2,
+      permissions: permissions2,
+      syncedAt: null,
+    };
+  }, [
+    text,
+    pluginTitle,
+    src,
+    overviewMarkdown2,
+    json,
+    dynamicContextEndpoints,
+    permissions,
+    authenticationType2,
+    oauthConfig,
+    sharedOAuthConnectionID,
+    plugin,
+    pluginJSON,
+    pluginFunctions2,
+    getPluginFunctions2,
+    _,
+  ]);
+  const handleClick = () => {
+    setError("");
+    try {
+      const callbackResult = callback();
+      onSaved(callbackResult);
+    } catch (error) {
+      if (error instanceof PluginValidationError) {
+        setError(
+          handleI18nMessage({
+            i18n,
+            message: error.message,
+          }),
+        );
+        return;
+      }
+      throw error;
+    }
+  };
+  const additionalVariables = [
+    ...PluginImportAndValidation.parsedVariablesFromSpec(null, json),
+    ...extraHTTPActionVariables,
+    ...(authenticationType2 === "AUTH_TYPE_OAUTH"
+      ? ["OAUTH_PLUGIN_ACCESS_TOKEN"]
+      : []),
+  ];
+  const value7 = useMemo(() => {
+    try {
+      return callback();
+    } catch (error) {
+      return null;
+    }
+  }, [callback]);
+  const value8 = useMemo(
+    () => plugin2 && stableStringify(value7) !== stableStringify(plugin2),
+    [value7, plugin2],
+  );
+  const handleClick2 = () => {
+    let plugin;
+    try {
+      plugin = callback();
+    } catch (error) {
+      if (error instanceof PluginValidationError) {
+        toast.error(
+          _({
+            id: "rlmIaD" /* Cannot preview plugin: {0} */,
+            values: {
+              0: handleI18nMessage({
+                i18n,
+                message: error.message,
+              }),
+            },
+          }),
+        );
+        return;
+      }
+      throw error;
+    }
+    setPlugin(plugin);
+    setState(uuidv4());
+  };
   return (
     <Stack space="6" px="0.5">
       <WrappingRow align="center" justify="between" gap="3">
@@ -338,7 +351,7 @@ export function PluginEditor({
         >
           <OpenBookIcon className="w-4 h-4 shrink-0" />
           <span>
-            <Trans id="KwhrYp" />
+            <Trans id="KwhrYp" /* Need help creating plugins? */ />
           </span>
           <InlineLink
             data-element-id="plugins-editor-docs-link"
@@ -346,7 +359,7 @@ export function PluginEditor({
             target="_blank"
             rel="noreferrer"
           >
-            <Trans id="MWCRtg" />
+            <Trans id="MWCRtg" /* Read Developer Documentation */ />
           </InlineLink>
         </WrappingRow>
         {isAdmin ? (
@@ -355,7 +368,9 @@ export function PluginEditor({
             <WrappingRow align="center" gap="2">
               {plugin.system ? (
                 <span className={WARNING_NOTICE_CLASS}>
-                  <Trans id="XmhWD2" />
+                  <Trans
+                    id="XmhWD2" /* This is a built-in system plugin, you can view the details but cannot edit or delete it. */
+                  />
                 </span>
               ) : (
                 <>
@@ -366,7 +381,7 @@ export function PluginEditor({
                   >
                     <CloseIcon className="w-4 h-4" />
                     <span>
-                      <Trans id="dEgA5A" />
+                      <Trans id="dEgA5A" /* Cancel */ />
                     </span>
                   </ThemedButton>
                   <ThemedButton
@@ -383,10 +398,10 @@ export function PluginEditor({
                     <span>
                       {isAdmin === "create"
                         ? _({
-                            id: "tZF1VG",
+                            id: "tZF1VG" /* Add plugin */,
                           })
                         : _({
-                            id: "cGD2Qu",
+                            id: "cGD2Qu" /* Update plugin */,
                           })}
                     </span>
                   </ThemedButton>
@@ -409,7 +424,7 @@ export function PluginEditor({
                     >
                       <OverlappingSquaresIcon className="w-4 h-4" />
                       <span>
-                        <Trans id="Aqw8Kb" />
+                        <Trans id="Aqw8Kb" /* Sure? */ />
                       </span>
                     </ThemedButton>
                   )}
@@ -421,7 +436,7 @@ export function PluginEditor({
                   >
                     <OverlappingSquaresIcon className="w-4 h-4" />
                     <span>
-                      <Trans id="euc6Ns" />
+                      <Trans id="euc6Ns" /* Duplicate */ />
                     </span>
                   </ThemedButton>
                 </ConfirmationButton>
@@ -433,7 +448,7 @@ export function PluginEditor({
               >
                 <CloseIcon className="w-4 h-4" />
                 <span>
-                  <Trans id="dEgA5A" />
+                  <Trans id="dEgA5A" /* Cancel */ />
                 </span>
               </ThemedButton>
               {isSystemPlugin ? null : (
@@ -443,7 +458,7 @@ export function PluginEditor({
                 >
                   <CheckIcon className="w-4 h-4" />
                   <span>
-                    <Trans id="tfDRzk" />
+                    <Trans id="tfDRzk" /* Save */ />
                   </span>
                 </ThemedButton>
               )}
@@ -467,24 +482,24 @@ export function PluginEditor({
         <PluginsEditorModeTab
           isSystemPlugin={isSystemPlugin}
           plugin={plugin}
-          G={items}
-          q={text}
-          V={setText}
+          tabList={items}
+          tabID={text}
+          setText={setText}
           loading={loading}
           readOnly={readOnly}
-          U={_}
-          ex={state3}
-          ep={setState3}
-          eh={state4}
-          eg={setState4}
-          ef={state5}
-          ej={setState5}
-          eb={state6}
+          U10={_}
+          pluginTitle={pluginTitle}
+          setState={setState3}
+          src={src}
+          handleUploaded={setState4}
+          overviewMarkdown={overviewMarkdown2}
+          setState2={setState5}
+          json={json}
           links={links}
-          ev={setState6}
-          D={mapped}
-          ey={state7}
-          eN={setState7}
+          setState3={setState6}
+          mapped={mapped}
+          authenticationType={authenticationType2}
+          setState4={setState7}
           oauthConfig={oauthConfig}
           setOauthConfig={setOauthConfig}
           setSharedOAuthConnectionID={setSharedOAuthConnectionID}
@@ -496,15 +511,15 @@ export function PluginEditor({
           setPermissions={setPermissions}
           dynamicContextEndpoints={dynamicContextEndpoints}
           setDynamicContextEndpoints={setDynamicContextEndpoints}
-          ez={items2}
-          eM={value4}
-          eD={helper}
-          eA={state8}
-          Q={state2}
-          X={setState2}
-          eE={setState8}
-          eL={state9}
-          eI={setState9}
+          additionalVariables={additionalVariables}
+          getPluginFunctions={getPluginFunctions2}
+          runTestHttpAction={runTestHttpAction}
+          pluginFunctionID={pluginFunctionID}
+          pluginFunctions={pluginFunctions2}
+          setState5={setState2}
+          setState6={setState8}
+          pluginJSON={pluginJSON}
+          setState7={setState9}
           error={error}
           setError={setError}
           extraHTTPActionVariables={extraHTTPActionVariables}
@@ -512,7 +527,7 @@ export function PluginEditor({
         <Stack fullWidth className="min-h-[calc(100vh-50px)]" pb="2">
           <Column fullHeight gap="4">
             <div className="text-base font-semibold text-slate-900 dark:text-white">
-              <Trans id="A7RLct" />
+              <Trans id="A7RLct" /* Test & preview */ />
             </div>
             {plugin2 ? (
               <Stack
@@ -532,7 +547,7 @@ export function PluginEditor({
                     textSize="sm"
                   >
                     <span className="font-semibold text-amber-600 dark:text-amber-400">
-                      <Trans id="ZSVW8C" />
+                      <Trans id="ZSVW8C" /* Preview outdated */ />
                     </span>
                     <ThemedButton
                       data-element-id="plugins-editor-refresh-preview-button"
@@ -541,15 +556,12 @@ export function PluginEditor({
                     >
                       <RefreshIcon className="w-4 h-4" />
                       <span>
-                        <Trans id="HpK_8d" />
+                        <Trans id="HpK_8d" /* Reload */ />
                       </span>
                     </ThemedButton>
                   </WrappingRow>
                 ) : null}
-                <PluginsPreviewSettingsButtonView
-                  plugin={plugin2}
-                  key={state}
-                />
+                <PluginsPreviewSettingsButton plugin={plugin2} key={state} />
               </Stack>
             ) : (
               <Stack
@@ -568,7 +580,7 @@ export function PluginEditor({
                   theme="slate"
                   onClick={handleClick2}
                 >
-                  <Trans id="Ytze2W" />
+                  <Trans id="Ytze2W" /* Show plugin preview */ />
                 </ThemedButton>
               </Stack>
             )}

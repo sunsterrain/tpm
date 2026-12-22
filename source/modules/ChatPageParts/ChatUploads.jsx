@@ -21,11 +21,13 @@ export function createChatUploads() {
       this.onProgressCallback = null;
       this.uploadEndpoint = uploadEndpoint;
     }
-    addToPending(value) {
-      this.pendingAttachmentSet.size || this.uploadProgressByAttachment.clear();
-      this.pendingAttachmentSet.add(value.id);
+    addToPending(attachment) {
+      if (!this.pendingAttachmentSet.size) {
+        this.uploadProgressByAttachment.clear();
+      }
+      this.pendingAttachmentSet.add(attachment.id);
       this.updateProgress({
-        attachment: value,
+        attachment,
         progress: 0,
       });
       this.onPendingCallback?.(this.pendingAttachmentSet);
@@ -35,7 +37,7 @@ export function createChatUploads() {
       progress,
       total = attachment.metadata?.size || 0,
     }) {
-      let value = this.uploadProgressByAttachment.get(attachment.id);
+      const value = this.uploadProgressByAttachment.get(attachment.id);
       if (
         value?.total !== total ||
         Math.floor(100 * value.progress) !== Math.floor(100 * progress)
@@ -47,135 +49,138 @@ export function createChatUploads() {
         this.onProgressCallback?.(new Map(this.uploadProgressByAttachment));
       }
     }
-    removeFromPending(value, { completed = false } = {}) {
+    removeFromPending(attachment, { completed = false } = {}) {
       if (completed)
         this.updateProgress({
-          attachment: value,
+          attachment,
           progress: 1,
-          total: this.uploadProgressByAttachment.get(value.id)?.total,
+          total: this.uploadProgressByAttachment.get(attachment.id)?.total,
         });
       else {
-        this.uploadProgressByAttachment.delete(value.id);
+        this.uploadProgressByAttachment.delete(attachment.id);
         this.onProgressCallback?.(new Map(this.uploadProgressByAttachment));
       }
-      this.pendingAttachmentSet.delete(value.id);
+      this.pendingAttachmentSet.delete(attachment.id);
       this.onPendingCallback?.(this.pendingAttachmentSet);
     }
     cancelUpload(value) {
-      let value2 = this.uploadControllers.get(value.id);
-      if (value2) {
-        value2.abort();
+      const uploadController = this.uploadControllers.get(value.id);
+      if (uploadController) {
+        uploadController.abort();
         this.uploadControllers.delete(value.id);
         this.removeFromPending(value);
       }
     }
-    queueUpload(value, value2) {
-      if (this.pendingAttachmentSet.has(value.id)) return;
-      let abortController = new AbortController(),
-        { signal } = abortController;
-      this.uploadControllers.set(value.id, abortController);
-      this.addToPending(value);
+    queueUpload(attachment, value2) {
+      if (this.pendingAttachmentSet.has(attachment.id)) return;
+      const abortController = new AbortController();
+      const { signal } = abortController;
+      this.uploadControllers.set(attachment.id, abortController);
+      this.addToPending(attachment);
       this.queue.add(async () => {
-        if (!signal.aborted)
+        if (!signal.aborted) {
           try {
-            let { url, errorMessage, error, blobID } = await this.uploadFile(
-              value,
+            const { url, errorMessage, error, blobID } = await this.uploadFile(
+              attachment,
               {
                 ...value2,
                 signal,
               },
             );
             if (signal.aborted) return;
-            this.uploadControllers.delete(value.id);
+            this.uploadControllers.delete(attachment.id);
             if (errorMessage) {
               this.onErrorCallback?.(errorMessage, error);
               this.onUploadFailedCallback?.({
-                attachment: value,
+                attachment,
                 errorMessage,
                 error,
               });
-              this.removeFromPending(value);
+              this.removeFromPending(attachment);
               return;
             }
             this.onAttachmentUploadedCallback?.({
-              attachment: value,
+              attachment,
               url,
               blobID,
             });
-            this.removeFromPending(value, {
+            this.removeFromPending(attachment, {
               completed: true,
             });
           } catch (error) {
             if (signal.aborted) return;
-            this.uploadControllers.delete(value.id);
-            let text =
+            this.uploadControllers.delete(attachment.id);
+            const text =
               error instanceof ChatUploadError
-                ? `${value.metadata?.name} is not available on this device.`
+                ? `${attachment.metadata?.name} is not available on this device.`
                 : "Unexpected upload error: " + error.message;
             this.onUploadFailedCallback?.({
-              attachment: value,
+              attachment,
               errorMessage: text,
             });
             this.onErrorCallback?.(text);
-            this.removeFromPending(value);
+            this.removeFromPending(attachment);
             throw error;
           }
+        }
       });
     }
-    async onUploaded(value) {
-      this.onAttachmentUploadedCallback = value;
+    async onUploaded(onAttachmentUploadedCallback) {
+      this.onAttachmentUploadedCallback = onAttachmentUploadedCallback;
     }
-    async onUploadFailed(value) {
-      this.onUploadFailedCallback = value;
+    async onUploadFailed(onUploadFailedCallback) {
+      this.onUploadFailedCallback = onUploadFailedCallback;
     }
-    async onError(value) {
-      this.onErrorCallback = value;
+    async onError(onErrorCallback) {
+      this.onErrorCallback = onErrorCallback;
     }
-    async onPendingAttachmentsChanged(value) {
-      this.onPendingCallback = value;
+    async onPendingAttachmentsChanged(onPendingCallback) {
+      this.onPendingCallback = onPendingCallback;
     }
-    onProgress(value) {
-      this.onProgressCallback = value;
+    onProgress(onProgressCallback) {
+      this.onProgressCallback = onProgressCallback;
     }
-    async uploadFile(value, { temporary, signal } = {}) {
+    async uploadFile(attachment, { temporary, signal } = {}) {
       let handleTextFilenameResult;
-      if (value.type === "tm_text_file")
+      if (attachment.type === "tm_text_file")
         handleTextFilenameResult = handleTextFilename({
-          text: value.text,
-          filename: value.metadata.name + ".txt",
-          type: value.metadata.type,
+          text: attachment.text,
+          filename: attachment.metadata.name + ".txt",
+          type: attachment.metadata.type,
         });
-      else if (value.metadata.base64) {
-        let base64 = value.metadata.base64;
-        handleTextFilenameResult = dataUrlToFile(base64, value.metadata?.name);
-      } else if (value.metadata.localBlobID) {
-        if (
-          !(handleTextFilenameResult = await getBlobAsFile(
-            value.metadata.localBlobID,
-            value.metadata?.name,
-          ))
-        )
-          throw new ChatUploadError();
+      else if (attachment.metadata.base64) {
+        const base64 = attachment.metadata.base64;
+        handleTextFilenameResult = dataUrlToFile(
+          base64,
+          attachment.metadata?.name,
+        );
+      } else if (attachment.metadata.localBlobID) {
+        handleTextFilenameResult = await getBlobAsFile(
+          attachment.metadata.localBlobID,
+          attachment.metadata?.name,
+        );
+        if (!handleTextFilenameResult) throw new ChatUploadError();
       } else throw Error("Invalid attachment");
       if (signal?.aborted) throw Error("Upload aborted");
       this.updateProgress({
-        attachment: value,
+        attachment,
         progress: 0,
         total: handleTextFilenameResult.size,
       });
-      let { blobURL, errorMessage, error, blobID } = await uploadChatFile({
+      const { blobURL, errorMessage, error, blobID } = await uploadChatFile({
         file: handleTextFilenameResult,
         chatID: this.chatID,
         uploadEndpoint: this.uploadEndpoint,
         temporary,
         signal,
         onProgress: (value2) => {
-          signal?.aborted ||
+          if (!signal?.aborted) {
             this.updateProgress({
-              attachment: value,
+              attachment,
               progress: Math.min(0.99, Math.max(0, value2)),
               total: handleTextFilenameResult.size,
             });
+          }
         },
       });
       return errorMessage

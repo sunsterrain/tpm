@@ -1,1 +1,1 @@
-export let DEFAULT_SIDEBAR_COLOR_HUE = 221;
+export const DEFAULT_SIDEBAR_COLOR_HUE = 221;

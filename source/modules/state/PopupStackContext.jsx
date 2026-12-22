@@ -1,17 +1,19 @@
-import "react/jsx-runtime";
-import * as React from "react";
-import { createContext } from "react";
-let value = createContext();
+import { createContext, useContext, useMemo, useState } from "react";
+const PopupStackContext = createContext();
 function PopupStackProvider({ children }) {
-  let [items, setItems] = React.useState([]),
-    value2 = React.useMemo(
-      () => ({
-        openingPopupIDs: items,
-        setOpeningPopupIDs: setItems,
-      }),
-      [items, setItems],
-    );
-  return <value.Provider value={value2}>{children}</value.Provider>;
+  const [items, setItems] = useState([]);
+  const value2 = useMemo(
+    () => ({
+      openingPopupIDs: items,
+      setOpeningPopupIDs: setItems,
+    }),
+    [items, setItems],
+  );
+  return (
+    <PopupStackContext.Provider value={value2}>
+      {children}
+    </PopupStackContext.Provider>
+  );
 }
-const usePopupStack = () => React.useContext(value);
+const usePopupStack = () => useContext(PopupStackContext);
 export { PopupStackProvider, usePopupStack };

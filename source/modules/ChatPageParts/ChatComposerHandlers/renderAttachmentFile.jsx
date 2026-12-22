@@ -1,0 +1,146 @@
+import { AttachmentAndImageViewer } from "../../chat/AttachmentAndImageViewer.jsx";
+import { fetchPresignedText } from "../../attachments/PresignedResourceFetch.jsx";
+import { toast } from "react-hot-toast";
+import { i18n as CoreI18n } from "@lingui/core";
+import { isChatFeatureEnabled } from "../../ChatUtilities.jsx";
+export function renderAttachmentFile(
+  {
+    allowToShowCostEstimation,
+    focusTextInput,
+    chatFeatures,
+    content,
+    edittingIndex,
+    fallbackModel,
+    handleMessageContentUpdate,
+    modelInfo,
+    chatUploadsRef,
+    textInputRef,
+    setDraftAttachments: setState,
+    setPendingUploads: setState4,
+    showEstimatedCost2: showEstimatedCost,
+    draftAttachments,
+    pendingUploads,
+    uploadProgressByFile,
+    state6,
+  },
+  attachmentFile,
+  index,
+) {
+  return (
+    <AttachmentAndImageViewer
+      attachmentFile={attachmentFile}
+      allowPreview={false}
+      loading={attachmentFile.id && pendingUploads.has(attachmentFile.id)}
+      showError={state6.has(attachmentFile.id)}
+      uploadProgress={uploadProgressByFile.get(attachmentFile.id)?.progress}
+      onRemove={() => {
+        chatUploadsRef.current.cancelUpload(attachmentFile);
+        setState(
+          draftAttachments.filter(
+            (draftAttachment, index2) => index2 !== index,
+          ),
+        );
+      }}
+      onPasteAsText={async () => {
+        let attachmentFileText = attachmentFile.text || "";
+        if (!attachmentFileText && attachmentFile.sync?.url) {
+          try {
+            setState4((previousState) => {
+              const set = new Set(previousState);
+              set.add(attachmentFile.id);
+              return set;
+            });
+            attachmentFileText = await fetchPresignedText(
+              attachmentFile.sync.url,
+            );
+          } catch (error) {
+            console.error("error fetching attachment", error);
+            toast.error(
+              CoreI18n._({
+                id: "RR2vNF" /* Error pasting attachment as text */,
+              }),
+            );
+            return;
+          } finally {
+            setState4((previousState) => {
+              const set = new Set(previousState);
+              set.delete(attachmentFile.id);
+              return set;
+            });
+          }
+        }
+        if (
+          textInputRef.current?.selectionStart !== undefined &&
+          textInputRef.current?.selectionEnd !== undefined
+        ) {
+          const selectionStart = textInputRef.current?.selectionStart;
+          const selectionEnd = textInputRef.current?.selectionEnd;
+          handleMessageContentUpdate(
+            content.slice(0, selectionStart) +
+              attachmentFileText +
+              content.slice(selectionEnd),
+          );
+          setState(
+            draftAttachments.filter(
+              (draftAttachment, index2) => index2 !== index,
+            ),
+          );
+          setTimeout(() => {
+            focusTextInput(true);
+            textInputRef.current?.setSelectionRange(
+              selectionStart,
+              selectionStart + attachmentFileText.length,
+            );
+          }, 300);
+          return;
+        }
+        handleMessageContentUpdate(attachmentFileText);
+        setState(
+          draftAttachments.filter(
+            (draftAttachment, index2) => index2 !== index,
+          ),
+        );
+        if (textInputRef.current) {
+          setTimeout(() => {
+            focusTextInput(true);
+            textInputRef.current?.setSelectionRange(
+              textInputRef.current.value.length,
+              textInputRef.current.value.length,
+            );
+            textInputRef.current?.scrollTo?.(
+              0,
+              textInputRef.current.scrollHeight,
+            );
+          }, 300);
+        }
+      }}
+      onRename={
+        edittingIndex === -1
+          ? (name) => {
+              setState(
+                draftAttachments.map((draftAttachment, index2) =>
+                  index2 === index
+                    ? {
+                        ...draftAttachment,
+                        metadata: {
+                          ...draftAttachment.metadata,
+                          name,
+                        },
+                      }
+                    : draftAttachment,
+                ),
+              );
+            }
+          : undefined
+      }
+      model={fallbackModel}
+      showEstimatedCost={
+        isChatFeatureEnabled("showChatInfo", chatFeatures) &&
+        allowToShowCostEstimation &&
+        showEstimatedCost
+      }
+      modelInfo={modelInfo}
+      key={attachmentFile.id || attachmentFile.metadata?.localBlobID || index}
+    />
+  );
+}

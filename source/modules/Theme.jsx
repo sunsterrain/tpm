@@ -1,20 +1,20 @@
-import * as React from "react";
+import { useEffect, useState } from "react";
 import { createPersistedState } from "./LocalState.jsx";
 import { captureException } from "@sentry/browser";
-let useThemeMode = createPersistedState("useThemeMode");
+const useThemeMode = createPersistedState("useThemeMode");
 const useTheme = () => {
-  let [themeMode, setThemeMode] = useThemeMode("system"),
-    [state, setState] = React.useState(
-      typeof window !== "undefined" &&
-        window.matchMedia("(prefers-color-scheme: dark)").matches,
-    );
-  React.useEffect(() => {
-    if (themeMode === "system")
+  const [themeMode, setThemeMode] = useThemeMode("system");
+  const [state, setState] = useState(
+    typeof window !== "undefined" &&
+      window.matchMedia("(prefers-color-scheme: dark)").matches,
+  );
+  useEffect(() => {
+    if (themeMode === "system") {
       try {
-        let handleChange = (value) => {
-            setState(value.matches);
-          },
-          mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
+        const handleChange = (value) => {
+          setState(value.matches);
+        };
+        const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
         if (mediaQuery?.addEventListener) {
           mediaQuery.addEventListener("change", handleChange);
           return () => {
@@ -29,6 +29,7 @@ const useTheme = () => {
         console.error("Error on listening dark mode change event", error);
         captureException(error);
       }
+    }
   }, [themeMode]);
   return {
     isDarkMode: themeMode === "system" ? state : themeMode === "dark",

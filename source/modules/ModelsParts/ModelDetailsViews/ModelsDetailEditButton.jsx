@@ -13,11 +13,11 @@ import { CheckIcon } from "../../icons/CheckIcon.jsx";
 import { detailEditButtonClasses } from "../../Models.jsx";
 import { PlusIcon } from "../../ChatStorage.jsx";
 import { ModelAndProviderIcons } from "../../providers/ModelAndProviderIcons.jsx";
-import { joinClassNames } from "../../ChatUtilities.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
+import "../../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
-import * as React from "react";
-import "react/jsx-runtime";
+import { Fragment } from "react";
 import { ContainerBox } from "../../components/ui/ContainerBox.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Column } from "../../components/ui/Column.jsx";
@@ -35,28 +35,28 @@ export function ModelsDetailEditButton({
   modelInfo,
   isDefault,
   onEdit,
-  b: callback,
-  O: O10,
+  callback,
+  O10,
   updateModelSettingLoading,
-  T: T10,
+  handleGlobal,
   onDelete,
-  U: U10,
+  isMissing,
   onSetDefault,
   showAddMultipleModelsAsDefault,
   multiModelsSelected,
   onToggleMultiDefault,
-  v: value,
+  tabList,
   selectedTab,
   setSelectedTab,
   showModelPricing,
-  D: D10,
-  P: P10,
-  E: E10,
-  L: L10,
-  M: M10,
-  A: A10,
-  S: S10,
-  N: N10,
+  modelPricingEntry,
+  P10,
+  E10,
+  filtered,
+  setFlag,
+  A10,
+  setFlag2,
+  N10,
   extraTabs,
 }) {
   return (
@@ -90,7 +90,7 @@ export function ModelsDetailEditButton({
                 <div className="cursor-default flex items-center gap-1 ps-1.5 pe-2 py-1 bg-green-100 text-green-700 rounded-full dark:bg-green-500/20 dark:text-green-200">
                   <CheckIcon className="w-4 h-4" />
                   <Text scale="xs" weight="semibold">
-                    <Trans id="ovBPCi" />
+                    <Trans id="ovBPCi" /* Default */ />
                   </Text>
                 </div>
               ) : null}
@@ -106,7 +106,7 @@ export function ModelsDetailEditButton({
                   className={joinClassNames("w-10", detailEditButtonClasses)}
                   data-tooltip-id="global"
                   data-tooltip-content={callback({
-                    id: "ePK91l",
+                    id: "ePK91l" /* Edit */,
                   })}
                   disabled={O10 || updateModelSettingLoading}
                 >
@@ -115,11 +115,11 @@ export function ModelsDetailEditButton({
                 <button
                   data-element-id="models-detail-duplicate-button"
                   disabled={O10 || updateModelSettingLoading}
-                  onClick={T10}
+                  onClick={handleGlobal}
                   className={joinClassNames("w-10", detailEditButtonClasses)}
                   data-tooltip-id="global"
                   data-tooltip-content={callback({
-                    id: "euc6Ns",
+                    id: "euc6Ns" /* Duplicate */,
                   })}
                 >
                   <OverlappingSquaresIcon className="w-5 h-5" />
@@ -131,7 +131,7 @@ export function ModelsDetailEditButton({
                   className={joinClassNames("px-2.5", detailEditButtonClasses)}
                   data-tooltip-id="global"
                   data-tooltip-content={callback({
-                    id: "cnGeoo",
+                    id: "cnGeoo" /* Delete */,
                   })}
                   disabled={O10 || updateModelSettingLoading}
                 >
@@ -140,7 +140,7 @@ export function ModelsDetailEditButton({
               </Row>
             )}
             <Row align="none">
-              {U10 ? (
+              {isMissing ? (
                 <ThemedButton
                   data-element-id="models-detail-set-default-button"
                   onClick={onSetDefault}
@@ -155,18 +155,18 @@ export function ModelsDetailEditButton({
                   disabled={O10 || updateModelSettingLoading}
                   data-tooltip-id="global"
                   data-tooltip-content={callback({
-                    id: "5ofznM",
+                    id: "5ofznM" /* Set this as the only default model */,
                   })}
                 >
                   <CheckIcon className="w-5 h-5 shrink-0" />
                   {multiModelsSelected ? (
-                    <Trans id="IRsEme" />
+                    <Trans id="IRsEme" /* Set as single default */ />
                   ) : (
-                    <Trans id="PPcets" />
+                    <Trans id="PPcets" /* Set as default */ />
                   )}
                 </ThemedButton>
               ) : null}
-              {U10 && showAddMultipleModelsAsDefault ? (
+              {isMissing && showAddMultipleModelsAsDefault ? (
                 <Menu
                   data-element-id="models-detail-multi-default-menu"
                   as="div"
@@ -174,7 +174,7 @@ export function ModelsDetailEditButton({
                 >
                   <MenuButton
                     data-element-id="models-detail-multi-default-menu-button"
-                    as={React.Fragment}
+                    as={Fragment}
                   >
                     <ThemedButton
                       data-element-id="models-detail-multi-default-menu-button"
@@ -184,7 +184,7 @@ export function ModelsDetailEditButton({
                       className="w-fit whitespace-nowrap rounded-s-none !px-3"
                     >
                       <ScreenReaderText>
-                        <Trans id="2Tlx3a" />
+                        <Trans id="2Tlx3a" /* Open default model actions */ />
                       </ScreenReaderText>
                       <ChevronDownIcon className="w-5 h-5" />
                     </ThemedButton>
@@ -194,7 +194,7 @@ export function ModelsDetailEditButton({
                     anchor="bottom end"
                     className="z-50 mt-1 ring-1 ring-slate-200 dark:ring-white/[15%] rounded-xl bg-white shadow-lg focus:outline-none p-1 flex flex-col gap-1 dark:bg-[--main-dark-popup-color]"
                   >
-                    <MenuItem as={React.Fragment}>
+                    <MenuItem as={Fragment}>
                       <Button
                         data-element-id="models-detail-multi-default-toggle-menu-item"
                         onClick={onToggleMultiDefault}
@@ -214,14 +214,18 @@ export function ModelsDetailEditButton({
                           <>
                             <MinusIcon className="w-4 h-4" />
                             <span>
-                              <Trans id="nBSNmR" />
+                              <Trans
+                                id="nBSNmR" /* Remove from default multi-model */
+                              />
                             </span>{" "}
                           </>
                         ) : (
                           <>
                             <PlusIcon className="w-4 h-4" />
                             <span>
-                              <Trans id="YWFuGJ" />
+                              <Trans
+                                id="YWFuGJ" /* Add to default multi-model */
+                              />
                             </span>
                           </>
                         )}
@@ -235,7 +239,7 @@ export function ModelsDetailEditButton({
         </WrappingRow>
         <TabBar
           data-element-id="models-detail-tab-list"
-          tabList={value}
+          tabList={tabList}
           selectedTab={selectedTab}
           setSelectedTab={setSelectedTab}
           disabled={O10 || updateModelSettingLoading}
@@ -252,23 +256,23 @@ export function ModelsDetailEditButton({
                 {[
                   {
                     label: callback({
-                      id: "IzB3v0",
+                      id: "IzB3v0" /* Model ID */,
                     }),
                     value: modelInfo.modelID,
                   },
                   {
                     label: callback({
-                      id: "aemBRq",
+                      id: "aemBRq" /* Provider */,
                     }),
                     value:
                       modelInfo.source ||
                       callback({
-                        id: "8Tg_JR",
+                        id: "8Tg_JR" /* Custom */,
                       }),
                   },
                   {
                     label: callback({
-                      id: "KVpqIC",
+                      id: "KVpqIC" /* Context length */,
                     }),
                     value: modelInfo.contextLength
                       ? modelInfo.contextLength.toLocaleString()
@@ -276,7 +280,7 @@ export function ModelsDetailEditButton({
                   },
                   {
                     label: callback({
-                      id: "FWZpK9",
+                      id: "FWZpK9" /* API type */,
                     }),
                     value: modelInfo.apiType,
                   },
@@ -284,7 +288,7 @@ export function ModelsDetailEditButton({
                     ? [
                         {
                           label: callback({
-                            id: "-yA1gj",
+                            id: "-yA1gj" /* Release date */,
                           }),
                           value: modelInfo.releaseDate,
                         },
@@ -294,7 +298,7 @@ export function ModelsDetailEditButton({
                     ? [
                         {
                           label: callback({
-                            id: "t1kI6Z",
+                            id: "t1kI6Z" /* Knowledge cutoff */,
                           }),
                           value: modelInfo.knowledgeCutoffDate,
                         },
@@ -304,7 +308,7 @@ export function ModelsDetailEditButton({
                     ? [
                         {
                           label: callback({
-                            id: "RrAETR",
+                            id: "RrAETR" /* API endpoint */,
                           }),
                           value: modelInfo.endpoint,
                         },
@@ -338,73 +342,79 @@ export function ModelsDetailEditButton({
                     className="w-full max-w-md"
                   >
                     <Paragraph tone="body" className="col-span-1">
-                      <Trans id="aHCEmh" />
+                      <Trans id="aHCEmh" /* Pricing */ />
                       <span className="text-[11px]">
                         {" "}
                         <span dir="auto">
-                          <Trans id="QRzxq5" />
+                          <Trans id="QRzxq5" /* /1M tokens */ />
                         </span>
                       </span>
                     </Paragraph>
                     <MediumBodyText>
                       {modelInfo?.source ? (
-                        D10?.prompt || D10?.completion ? (
+                        modelPricingEntry?.prompt ||
+                        modelPricingEntry?.completion ? (
                           <Row gap="4">
-                            {D10?.prompt
+                            {modelPricingEntry?.prompt
                               ? P10({
-                                  price: (1e3 * D10.prompt).toLocaleString(),
+                                  price: (
+                                    1e3 * modelPricingEntry.prompt
+                                  ).toLocaleString(),
                                   label: callback({
-                                    id: "jEYe4x",
+                                    id: "jEYe4x" /* Input price */,
                                   }),
-                                  tooltip: D10?.prompt_tooltip,
+                                  tooltip: modelPricingEntry?.prompt_tooltip,
                                   id: "input_price",
                                 })
                               : null}
-                            {D10?.completion
+                            {modelPricingEntry?.completion
                               ? P10({
                                   price: (
-                                    1e3 * D10.completion
+                                    1e3 * modelPricingEntry.completion
                                   ).toLocaleString(),
                                   label: callback({
-                                    id: "EgVu-4",
+                                    id: "EgVu-4" /* Output price */,
                                   }),
-                                  tooltip: D10?.completion_tooltip,
+                                  tooltip:
+                                    modelPricingEntry?.completion_tooltip,
                                   id: "output_price",
                                 })
                               : null}
-                            {D10?.cache_creation
+                            {modelPricingEntry?.cache_creation
                               ? P10({
                                   price: (
-                                    1e3 * D10.cache_creation
+                                    1e3 * modelPricingEntry.cache_creation
                                   ).toLocaleString(),
                                   label: callback({
-                                    id: "apmNUd",
+                                    id: "apmNUd" /* Cache creation price */,
                                   }),
-                                  tooltip: D10?.cache_creation_tooltip,
+                                  tooltip:
+                                    modelPricingEntry?.cache_creation_tooltip,
                                   id: "cache_creation_price",
                                 })
                               : null}
-                            {D10?.cache_read
+                            {modelPricingEntry?.cache_read
                               ? P10({
                                   price: (
-                                    1e3 * D10.cache_read
+                                    1e3 * modelPricingEntry.cache_read
                                   ).toLocaleString(),
                                   label: callback({
-                                    id: "YCXpaX",
+                                    id: "YCXpaX" /* Cache read price */,
                                   }),
-                                  tooltip: D10?.cache_read_tooltip,
+                                  tooltip:
+                                    modelPricingEntry?.cache_read_tooltip,
                                   id: "cache_read_price",
                                 })
                               : null}
                           </Row>
                         ) : (
-                          <Trans id="OJx3wK" />
+                          <Trans id="OJx3wK" /* Not available */ />
                         )
                       ) : (
                         <>
                           {modelInfo?.pricePerMillionTokens?.prompt === 0 &&
                           modelInfo?.pricePerMillionTokens?.completion === 0 ? (
-                            <Trans id="2POOFK" />
+                            <Trans id="2POOFK" /* Free */ />
                           ) : modelInfo?.pricePerMillionTokens?.prompt ||
                             modelInfo?.pricePerMillionTokens?.completion ? (
                             <Row gap="4">
@@ -413,7 +423,7 @@ export function ModelsDetailEditButton({
                                     price:
                                       modelInfo?.pricePerMillionTokens.prompt?.toLocaleString(),
                                     label: callback({
-                                      id: "jEYe4x",
+                                      id: "jEYe4x" /* Input price */,
                                     }),
                                     id: "input_price",
                                   })
@@ -423,14 +433,14 @@ export function ModelsDetailEditButton({
                                     price:
                                       modelInfo.pricePerMillionTokens.completion?.toLocaleString(),
                                     label: callback({
-                                      id: "EgVu-4",
+                                      id: "EgVu-4" /* Output price */,
                                     }),
                                     id: "output_price",
                                   })
                                 : null}
                             </Row>
                           ) : (
-                            <Trans id="OJx3wK" />
+                            <Trans id="OJx3wK" /* Not available */ />
                           )}
                         </>
                       )}
@@ -439,7 +449,7 @@ export function ModelsDetailEditButton({
                 ) : null}
                 <Row gap="4" align="none">
                   <Paragraph tone="body" className="w-[139px]">
-                    <Trans id="PpZkda" />
+                    <Trans id="PpZkda" /* Features */ />
                   </Paragraph>
                   <ResponsiveGrid
                     columns={{
@@ -449,7 +459,7 @@ export function ModelsDetailEditButton({
                     gap={2}
                   >
                     {E10.map((item) => {
-                      let _Views = item.icon;
+                      const _Views = item.icon;
                       return (
                         <Row gap="2" cursor="default" key={item.label}>
                           <Text
@@ -463,10 +473,10 @@ export function ModelsDetailEditButton({
                             aria-label={
                               item.isSupported
                                 ? callback({
-                                    id: "LLMkAZ",
+                                    id: "LLMkAZ" /* supported */,
                                   })
                                 : callback({
-                                    id: "Q6cB11",
+                                    id: "Q6cB11" /* not supported */,
                                   })
                             }
                           >
@@ -491,13 +501,13 @@ export function ModelsDetailEditButton({
                     })}
                   </ResponsiveGrid>
                 </Row>
-                {L10.length > 0 ? (
+                {filtered.length > 0 ? (
                   <Row gap="4" align="none">
                     <Paragraph tone="body" className="w-[139px]">
-                      <Trans id="7rAV9D" />
+                      <Trans id="7rAV9D" /* Provider tools */ />
                     </Paragraph>
                     <WrappingRow gap="2">
-                      {L10.map((item) => (
+                      {filtered.map((item) => (
                         <Row gap="2" cursor="default" key={item.id}>
                           <Text
                             padding="1"
@@ -525,16 +535,20 @@ export function ModelsDetailEditButton({
                     className="max-w-md w-full"
                   >
                     <Paragraph tone="body" className="col-span-1">
-                      <Trans id="XDMosx" />
+                      <Trans id="XDMosx" /* JSON source */ />
                     </Paragraph>
                     <div className="col-span-2">
                       <LinkButton
                         data-element-id="models-detail-json-toggle-button"
-                        onClick={() => M10(!A10)}
+                        onClick={() => setFlag(!A10)}
                         variant="linkAuto"
                         weight="semibold"
                       >
-                        {A10 ? <Trans id="OSyEAt" /> : <Trans id="Y6SK9K" />}
+                        {A10 ? (
+                          <Trans id="OSyEAt" /* Hide source */ />
+                        ) : (
+                          <Trans id="Y6SK9K" /* Show source */ />
+                        )}
                       </LinkButton>
                     </div>
                   </ResponsiveGrid>
@@ -545,17 +559,16 @@ export function ModelsDetailEditButton({
                   <button
                     data-element-id="models-detail-copy-json-button"
                     onClick={() => {
-                      var value2;
-                      value2 = JSON.stringify(modelInfo, null, 2);
-                      return void (navigator.clipboard.writeText(value2),
-                      S10(true),
+                      const modelInfoJSON = JSON.stringify(modelInfo, null, 2);
+                      navigator.clipboard.writeText(modelInfoJSON);
+                      setFlag2(true);
                       setTimeout(() => {
-                        S10(false);
-                      }, 2e3));
+                        setFlag2(false);
+                      }, 2e3);
                     }}
                     className="absolute top-2 end-2"
                     aria-label={callback({
-                      id: "kjMqSj",
+                      id: "kjMqSj" /* Copy JSON */,
                     })}
                   >
                     {N10 ? (

@@ -9,24 +9,26 @@ const startOrQueueSync = ({
     rerunRequestedRef.current = true;
     return null;
   }
-  let callback = () => {
-      syncQueueRef.current === value && (syncQueueRef.current = null);
+  const callback = () => {
+    if (syncQueueRef.current === syncQueue) {
+      syncQueueRef.current = null;
+    }
+  };
+  const syncQueue = runSync().then(
+    () => {
+      callback();
+      const current = rerunRequestedRef.current;
+      rerunRequestedRef.current = false;
+      onSettled({
+        rerunRequested: current,
+      });
     },
-    value = runSync().then(
-      () => {
-        callback();
-        let current = rerunRequestedRef.current;
-        rerunRequestedRef.current = false;
-        onSettled({
-          rerunRequested: current,
-        });
-      },
-      (value2) => {
-        callback();
-        throw value2;
-      },
-    );
-  syncQueueRef.current = value;
-  return value;
+    (error) => {
+      callback();
+      throw error;
+    },
+  );
+  syncQueueRef.current = syncQueue;
+  return syncQueue;
 };
 export { startOrQueueSync };

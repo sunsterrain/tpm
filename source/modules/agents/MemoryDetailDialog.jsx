@@ -1,13 +1,12 @@
 import { ChatbotIcon } from "../icons/ChatbotIcon.jsx";
 import { GlobeIcon } from "../icons/GlobeIcon.jsx";
-import "react/jsx-runtime";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { AppDialog } from "../Dialog.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { formatDistanceToNow } from "date-fns";
 import { useUserCharacters } from "./UserCharactersHook.jsx";
-import * as React from "react";
+import { useMemo } from "react";
 import { createPersistedState } from "../LocalState.jsx";
 import { getMemoryTitleAndDescription } from "./MemoryCommandRuntime.jsx";
 import { localizeExamplesFolderTitle } from "../chat/ExamplesFolderLocalization.jsx";
@@ -45,66 +44,68 @@ function FolderFilledIcon({
     </SvgIcon>
   );
 }
-let useFolderList = createPersistedState("useFolderList"),
-  options = {
-    global: {
-      Icon: GlobeIcon,
-      className: "bg-green-50 text-green-500 dark:bg-green-500/10",
-    },
-    agent: {
-      Icon: ChatbotIcon,
-      className:
-        "bg-purple-50 text-purple-600 dark:bg-purple-500/10 dark:text-purple-400",
-    },
-    project: {
-      Icon: FolderFilledIcon,
-      className:
-        "bg-amber-50 text-amber-600 dark:bg-amber-500/10 dark:text-amber-400",
-    },
-  };
+const useFolderList = createPersistedState("useFolderList");
+const options = {
+  global: {
+    Icon: GlobeIcon,
+    className: "bg-green-50 text-green-500 dark:bg-green-500/10",
+  },
+  agent: {
+    Icon: ChatbotIcon,
+    className:
+      "bg-purple-50 text-purple-600 dark:bg-purple-500/10 dark:text-purple-400",
+  },
+  project: {
+    Icon: FolderFilledIcon,
+    className:
+      "bg-amber-50 text-amber-600 dark:bg-amber-500/10 dark:text-amber-400",
+  },
+};
 function MemoryDetailDialog({ memory, open, setOpen }) {
-  let value = React.useMemo(
-      () => getMemoryTitleAndDescription(memory),
-      [memory],
-    ),
-    [value2] = useUserCharacters(null),
-    [folderList] = useFolderList([]),
-    chatRuntimeContext = useChatRuntimeContext(),
-    systemCharacters =
-      chatRuntimeContext?.serverHostConfig?.systemCharacters || [],
-    value3 = ((value4) => {
-      if (!value4) return "";
-      let date = new Date(value4);
-      return Number.isNaN(date.getTime())
-        ? ""
-        : formatDistanceToNow(date, {
-            addSuffix: true,
-          });
-    })(memory?.updatedAt),
-    option = options[memory?.scope] || options.global,
-    _Viewv = option.Icon,
-    text = "";
+  const getMemoryTitleAndDescription2 = useMemo(
+    () => getMemoryTitleAndDescription(memory),
+    [memory],
+  );
+  const [userCharacters] = useUserCharacters(null);
+  const [folderList] = useFolderList([]);
+  const chatRuntimeContext = useChatRuntimeContext();
+  const systemCharacters =
+    chatRuntimeContext?.serverHostConfig?.systemCharacters || [];
+  const updatedLabel = ((value4) => {
+    if (!value4) return "";
+    const date = new Date(value4);
+    return Number.isNaN(date.getTime())
+      ? ""
+      : formatDistanceToNow(date, {
+          addSuffix: true,
+        });
+  })(memory?.updatedAt);
+  const option = options[memory?.scope] || options.global;
+  const _Viewv = option.Icon;
+  let text = "";
   if (memory?.scope === "global")
     text = i18n._({
-      id: "2GT3Hf",
+      id: "2GT3Hf" /* Global */,
     });
   else if (memory?.scope === "agent") {
-    let found = [...(value2 || []), ...systemCharacters].find(
+    const found = [...(userCharacters || []), ...systemCharacters].find(
       (item) => item?.id === memory.entityID,
     );
     text =
       found?.title ||
       found?.id ||
       i18n._({
-        id: "Ef7StM",
+        id: "Ef7StM" /* Unknown */,
       });
   } else if (memory?.scope === "project") {
-    let found = (folderList || []).find((item) => item?.id === memory.entityID);
+    const found = (folderList || []).find(
+      (folder) => folder?.id === memory.entityID,
+    );
     text =
       localizeExamplesFolderTitle(found) ||
       found?.id ||
       i18n._({
-        id: "Ef7StM",
+        id: "Ef7StM" /* Unknown */,
       });
   }
   return (
@@ -130,7 +131,7 @@ function MemoryDetailDialog({ memory, open, setOpen }) {
             className="leading-snug"
             tone="strong"
           >
-            {value.title}
+            {getMemoryTitleAndDescription2.title}
           </Heading>
           <WrappingRow mt="2" align="center" gapX="2" gapY="1">
             {text ? (
@@ -146,12 +147,12 @@ function MemoryDetailDialog({ memory, open, setOpen }) {
                 {text}
               </Text>
             ) : null}
-            {value3 ? (
+            {updatedLabel ? (
               <Text scale="xs" tone="soft">
                 <Trans
                   id="arb7Bd"
-                  values={{
-                    updatedLabel: value3,
+                  /* Updated {updatedLabel} */ values={{
+                    updatedLabel,
                   }}
                 />
               </Text>

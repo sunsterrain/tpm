@@ -1,4 +1,4 @@
-export let exceedsStorageAllowance = ({
+export const exceedsStorageAllowance = ({
   totalUsageBytes,
   limitUsageBytes,
 } = {}) => totalUsageBytes / limitUsageBytes > 1.1;

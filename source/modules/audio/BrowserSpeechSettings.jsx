@@ -1,6 +1,5 @@
-import "react/jsx-runtime";
 import { Trans } from "@lingui/react";
-import * as React from "react";
+import { useEffect, useState } from "react";
 import { createPersistedState } from "../LocalState.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
@@ -9,41 +8,44 @@ import { RangeSlider } from "../components/ui/RangeSlider.jsx";
 import { SelectField } from "../components/ui/SelectField.jsx";
 import { UnderlineButton } from "../components/common/UnderlineButton.jsx";
 import { RangeEndLabels } from "../components/blocks/RangeEndLabels.jsx";
-let useBrowserVoice = createPersistedState("useBrowserVoice"),
-  useBrowserVoiceRate = createPersistedState("useBrowserVoiceRate"),
-  useBrowserVoicePitch = createPersistedState("useBrowserVoicePitch");
+const useBrowserVoice = createPersistedState("useBrowserVoice");
+const useBrowserVoiceRate = createPersistedState("useBrowserVoiceRate");
+const useBrowserVoicePitch = createPersistedState("useBrowserVoicePitch");
 function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSetting }) {
-  let [flag, setFlag] = React.useState(false),
-    [items, setItems] = React.useState([]),
-    [browserVoice, setBrowserVoice] = useBrowserVoice(),
-    [browserVoiceRate, setBrowserVoiceRate] = useBrowserVoiceRate(1),
-    [browserVoicePitch, setBrowserVoicePitch] = useBrowserVoicePitch(1);
-  React.useEffect(() => {
+  const [flag, setFlag] = useState(false);
+  const [items, setItems] = useState([]);
+  const [browserVoice, setBrowserVoice] = useBrowserVoice();
+  const [browserVoiceRate, setBrowserVoiceRate] = useBrowserVoiceRate(1);
+  const [browserVoicePitch, setBrowserVoicePitch] = useBrowserVoicePitch(1);
+  useEffect(() => {
     if ("speechSynthesis" in window) {
       setFlag(true);
       handleVoiceschanged();
-      window.speechSynthesis &&
-        window.speechSynthesis.addEventListener &&
+      if (window.speechSynthesis && window.speechSynthesis.addEventListener) {
         window.speechSynthesis.addEventListener(
           "voiceschanged",
           handleVoiceschanged,
         );
+      }
       return () => {
-        window.speechSynthesis &&
-          window.speechSynthesis.removeEventListener &&
+        if (
+          window.speechSynthesis &&
+          window.speechSynthesis.removeEventListener
+        ) {
           window.speechSynthesis.removeEventListener(
             "voiceschanged",
             handleVoiceschanged,
           );
+        }
       };
     }
   }, []);
-  let handleVoiceschanged = () => {
+  const handleVoiceschanged = () => {
     setItems(
-      speechSynthesis.getVoices().map((item) => ({
-        voiceURI: item.voiceURI,
-        name: item.name,
-        lang: item.lang,
+      speechSynthesis.getVoices().map((voice) => ({
+        voiceURI: voice.voiceURI,
+        name: voice.name,
+        lang: voice.lang,
       })),
     );
   };
@@ -52,7 +54,7 @@ function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSetting }) {
       <Stack space="2">
         <CenteredRow gap="2">
           <FieldLabel weight="semibold" fixed>
-            <Trans id="cKuv8v" />
+            <Trans id="cKuv8v" /* Voice: */ />
           </FieldLabel>
           <SelectField
             data-element-id="settings-browser-speech-voice-select"
@@ -80,7 +82,9 @@ function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSetting }) {
           </SelectField>
         </CenteredRow>
         <Stack textSize="xs">
-          <Trans id="CvvaRA" />
+          <Trans
+            id="CvvaRA" /* Note: some voices have different character limits. */
+          />
         </Stack>
       </Stack>
       <Stack space="2">
@@ -88,7 +92,7 @@ function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSetting }) {
           <div>
             <Trans
               id="TAocpQ"
-              values={{
+              /* Rate: {0} */ values={{
                 0: speechSettings?.browserVoiceRate ?? browserVoiceRate,
               }}
             />
@@ -103,7 +107,7 @@ function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSetting }) {
                 : setBrowserVoiceRate(1)
             }
           >
-            <Trans id="qRsPIT" />
+            <Trans id="qRsPIT" /* Set default */ />
           </UnderlineButton>
         </FieldLabel>
         <Stack fullWidth>
@@ -124,8 +128,8 @@ function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSetting }) {
             }
           />
           <RangeEndLabels
-            start={<Trans id="w625t8" />}
-            end={<Trans id="qmIOJX" />}
+            start={<Trans id="w625t8" /* Slower */ />}
+            end={<Trans id="qmIOJX" /* Faster */ />}
           />
         </Stack>
       </Stack>
@@ -133,7 +137,7 @@ function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSetting }) {
         <FieldLabel weight="semibold" fixed layout="rowBetween" gap="2">
           <Trans
             id="PBh8Vb"
-            values={{
+            /* Pitch: {0} */ values={{
               0: speechSettings?.browserVoicePitch ?? browserVoicePitch,
             }}
           />
@@ -147,7 +151,7 @@ function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSetting }) {
                 : setBrowserVoicePitch(1)
             }
           >
-            <Trans id="qRsPIT" />
+            <Trans id="qRsPIT" /* Set default */ />
           </UnderlineButton>
         </FieldLabel>
         <Stack fullWidth>
@@ -168,15 +172,17 @@ function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSetting }) {
             }
           />
           <RangeEndLabels
-            start={<Trans id="pdO539" />}
-            end={<Trans id="bgYTxy" />}
+            start={<Trans id="pdO539" /* Lower */ />}
+            end={<Trans id="bgYTxy" /* Higher */ />}
           />
         </Stack>
       </Stack>
     </Stack>
   ) : (
     <div className="text-gray-500 p-4 text-center text-red-500">
-      <Trans id="Wzyks2" />
+      <Trans
+        id="Wzyks2" /* Your browser does not support speech synthesis. */
+      />
     </div>
   );
 }

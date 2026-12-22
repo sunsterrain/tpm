@@ -28,7 +28,8 @@ import {
 import { FormLabel } from "../components/ui/FormLabel.jsx";
 import { NeutralButton } from "../components/ui/NeutralButton.jsx";
 import { WarningNotice } from "../components/ui/WarningNotice.jsx";
-import { joinClassNames } from "../ChatUtilities.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+import "../ChatUtilities.jsx";
 import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
 import {
   resolveProviderEndpoints,
@@ -38,11 +39,10 @@ import {
 import { useGenerator } from "../ModelResponse.jsx";
 import { useProviders } from "../providers/ProviderSettingsHook.jsx";
 import { useLingui, Trans } from "@lingui/react";
-import JsCookieJsCookie from "js-cookie";
+import Cookies from "js-cookie";
 import { i18n as CoreI18n } from "@lingui/core";
 import { toast } from "react-hot-toast";
-import * as React from "react";
-import "react/jsx-runtime";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Column } from "../components/ui/Column.jsx";
@@ -55,159 +55,169 @@ import { Button } from "../components/ui/Button.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { FieldHeading } from "../components/common/FieldHeading.jsx";
 export function ProfileSettings({ hostConfig, onDone }) {
-  let { i18n } = useLingui(),
-    [userProfiles5, setUserProfiles5] = useUserProfiles5([]),
-    [flag, setFlag] = React.useState(false),
-    { providers, getProviderInfoByID, getProviderWithSettingsByID } =
-      useProviders(),
-    { createGenerator } = useGenerator(),
-    providers2 = React.useMemo(
-      () =>
-        providers.filter((provider) =>
-          provider.settingDefinitions?.some(
-            (settingDefinition) => settingDefinition.required,
-          ),
+  const { i18n } = useLingui();
+  const [userProfiles, setUserProfiles] = useUserProfiles5([]);
+  const [flag, setFlag] = useState(false);
+  const { providers, getProviderInfoByID, getProviderWithSettingsByID } =
+    useProviders();
+  const { createGenerator } = useGenerator();
+  const providers2 = useMemo(
+    () =>
+      providers.filter((provider) =>
+        provider.settingDefinitions?.some(
+          (settingDefinition) => settingDefinition.required,
         ),
-      [providers],
-    ),
-    found = (userProfiles5 || []).find((item) => item.isCurrent),
-    [selectedProfile, setSelectedProfile] = React.useState(null),
-    [isDisabled, setIsDisabled] = React.useState(false),
-    ref = React.useRef(null),
-    divRef = React.useRef(null),
-    value = React.useId(),
-    value2 = React.useId(),
-    value3 = React.useId(),
-    id = selectedProfile?.id ?? null,
-    _ = React.useRef(id),
-    isMissing = !!(
-      JsCookieJsCookie.get("typingmindcloud_token") ||
-      JsCookieJsCookie.get("org_token")
-    );
-  React.useEffect(() => {
+      ),
+    [providers],
+  );
+  const found = (userProfiles || []).find(
+    (userProfile) => userProfile.isCurrent,
+  );
+  const [selectedProfile, setSelectedProfile] = useState(null);
+  const [isDisabled, setIsDisabled] = useState(false);
+  const styledTextInputRef = useRef(null);
+  const divRef = useRef(null);
+  const id2 = useId();
+  const htmlFor = useId();
+  const htmlFor2 = useId();
+  const id = selectedProfile?.id ?? null;
+  const _ = useRef(id);
+  const isMissing = !!(
+    Cookies.get("typingmindcloud_token") || Cookies.get("org_token")
+  );
+  useEffect(() => {
     if (_.current === id) return;
-    let current = _.current;
+    const current = _.current;
     _.current = id;
-    if (id) return void ref.current?.focus();
+    if (id) {
+      styledTextInputRef.current?.focus();
+      return;
+    }
     if (!current) return;
-    let element = divRef.current?.querySelector(
+    const element = divRef.current?.querySelector(
       `[data-profile-edit-id="${CSS.escape(current)}"]`,
     );
-    element
-      ? element.focus()
-      : divRef.current?.querySelector("button")?.focus();
+    if (element) {
+      element.focus();
+    } else {
+      divRef.current?.querySelector("button")?.focus();
+    }
   }, [id]);
-  let callback = (value4, callback2) => {
-      setUserProfiles5((previousUserProfiles5) =>
-        Array.isArray(previousUserProfiles5)
-          ? previousUserProfiles5.map(callback2)
-          : previousUserProfiles5,
+  const callback = (selectedProfileID, callback2) => {
+    setUserProfiles((previousUserProfiles) =>
+      Array.isArray(previousUserProfiles)
+        ? previousUserProfiles.map(callback2)
+        : previousUserProfiles,
+    );
+    setSelectedProfile((previousSelectedProfile) =>
+      previousSelectedProfile &&
+      previousSelectedProfile.id === selectedProfileID
+        ? callback2(previousSelectedProfile)
+        : previousSelectedProfile,
+    );
+  };
+  const callback3 = (value4, inputValue) => {
+    const selectedProfileID = selectedProfile?.id;
+    if (selectedProfileID) {
+      callback(selectedProfileID, (value6) =>
+        value6.id !== selectedProfileID
+          ? value6
+          : {
+              ...value6,
+              [value4]: inputValue,
+            },
       );
-      setSelectedProfile((previousSelectedProfile) =>
-        previousSelectedProfile && previousSelectedProfile.id === value4
-          ? callback2(previousSelectedProfile)
-          : previousSelectedProfile,
-      );
-    },
-    callback3 = (value4, value5) => {
-      let value42 = selectedProfile?.id;
-      value42 &&
-        callback(value42, (value6) =>
-          value6.id !== value42
-            ? value6
-            : {
-                ...value6,
-                [value4]: value5,
+    }
+  };
+  const handleTestSettings = async ({ providerID, settings = {} }) => {
+    try {
+      const providerInfoByID = getProviderInfoByID(providerID);
+      const providerEndpoints = resolveProviderEndpoints({
+        providerInfo: providerInfoByID,
+        settingValues: getDefaultProviderSettings({
+          settingDefinitions: providerInfoByID.settingDefinitions,
+          settingsValues: {
+            ...(selectedProfile.providerSettings?.[providerID] || {}),
+            ...settings,
+          },
+        }),
+      });
+      const generator = createGenerator({
+        getProviderWithSettingsByID: (value4) =>
+          value4 === providerID
+            ? providerEndpoints
+            : getProviderWithSettingsByID(value4),
+      });
+      await handleProviderInfoWithSettingsTestModel({
+        providerInfoWithSettings: providerEndpoints,
+        testModel: ({ modelID }) =>
+          generator.getFirstResponseMessage({
+            model: modelID,
+            historyMessages: [
+              {
+                role: "user",
+                content: "Hello",
               },
-        );
-    },
-    handleTestSettings = async ({ providerID, settings = {} }) => {
-      try {
-        let providerInfoByID = getProviderInfoByID(providerID),
-          providerEndpoints = resolveProviderEndpoints({
-            providerInfo: providerInfoByID,
-            settingValues: getDefaultProviderSettings({
-              settingDefinitions: providerInfoByID.settingDefinitions,
-              settingsValues: {
-                ...(selectedProfile.providerSettings?.[providerID] || {}),
-                ...settings,
-              },
-            }),
+            ],
           }),
-          generator = createGenerator({
-            getProviderWithSettingsByID: (value4) =>
-              value4 === providerID
-                ? providerEndpoints
-                : getProviderWithSettingsByID(value4),
-          });
-        await handleProviderInfoWithSettingsTestModel({
-          providerInfoWithSettings: providerEndpoints,
-          testModel: ({ modelID }) =>
-            generator.getFirstResponseMessage({
-              model: modelID,
-              historyMessages: [
-                {
-                  role: "user",
-                  content: "Hello",
-                },
-              ],
-            }),
-        });
-      } catch (error) {
-        throw Error(
-          handleI18nMessage({
-            i18n,
-            message: error?.message,
-          }) || i18n._(messageMLMCnb),
-        );
-      }
-    },
-    handlePatchSettings = async ({ providerID, settings, shouldTest }) => {
-      shouldTest &&
-        (await handleTestSettings({
-          providerID,
-          settings,
-        }));
-      let value4 = selectedProfile?.id;
-      value4 &&
-        callback(value4, (value5) =>
-          value5.id !== value4
-            ? value5
-            : {
-                ...value5,
-                providerSettings: {
-                  ...(value5.providerSettings || {}),
-                  [providerID]: {
-                    ...(value5.providerSettings?.[providerID] || {}),
-                    ...settings,
-                  },
+      });
+    } catch (error) {
+      throw Error(
+        handleI18nMessage({
+          i18n,
+          message: error?.message,
+        }) || i18n._(messageMLMCnb),
+      );
+    }
+  };
+  const handlePatchSettings = async ({ providerID, settings, shouldTest }) => {
+    if (shouldTest) {
+      await handleTestSettings({
+        providerID,
+        settings,
+      });
+    }
+    const selectedProfileID = selectedProfile?.id;
+    if (selectedProfileID) {
+      callback(selectedProfileID, (value5) =>
+        value5.id !== selectedProfileID
+          ? value5
+          : {
+              ...value5,
+              providerSettings: {
+                ...(value5.providerSettings || {}),
+                [providerID]: {
+                  ...(value5.providerSettings?.[providerID] || {}),
+                  ...settings,
                 },
               },
-        );
-    },
-    callback4 = (value4) =>
-      Object.values(value4.providerSettings || {}).some((item) =>
-        Object.values(item || {}).some(Boolean),
-      ),
-    handleClick = () => {
-      setUserProfiles5(
-        userProfiles5.map((item) => ({
-          ...item,
-          isCurrent: undefined,
-        })),
+            },
       );
-    };
+    }
+  };
+  const hasMatchingProviderSetting = (selectedProfile) =>
+    Object.values(selectedProfile.providerSettings || {}).some(
+      (providerSetting) => Object.values(providerSetting || {}).some(Boolean),
+    );
+  const handleClick = () => {
+    setUserProfiles(
+      userProfiles.map((userProfile) => ({
+        ...userProfile,
+        isCurrent: undefined,
+      })),
+    );
+  };
   return (
     <Stack antialiased>
       <DialogHeading data-element-id="profile-setting-title" tone="strong">
         {selectedProfile ? (
           flag ? (
-            <Trans id="aoFVdB" />
+            <Trans id="aoFVdB" /* Add profile */ />
           ) : (
-            <Trans id="9OpVZg" />
+            <Trans id="9OpVZg" /* Edit profile */ />
           )
         ) : (
-          <Trans id="rguv_K" />
+          <Trans id="rguv_K" /* Chat profiles */ />
         )}
       </DialogHeading>
       {selectedProfile ? (
@@ -217,7 +227,9 @@ export function ProfileSettings({ hostConfig, onDone }) {
             mt="1"
             className={joinClassNames(MUTED_TEXT_CLASS)}
           >
-            <Trans id="IaRlsW" />
+            <Trans
+              id="IaRlsW" /* The AI will remember your information on all future chats. */
+            />
           </Stack>
           <Stack mt="4" space="4">
             <Button
@@ -233,21 +245,21 @@ export function ProfileSettings({ hostConfig, onDone }) {
             >
               <ChevronLeftIcon className="w-4 h-4" />
               <span>
-                <Trans id="tgg7_2" />
+                <Trans id="tgg7_2" /* Back to profiles */ />
               </span>
             </Button>
             <Stack space="2">
-              <FormLabel data-element-id="profile-setting-name" htmlFor={value}>
-                <Trans id="q8yluz" />
+              <FormLabel data-element-id="profile-setting-name" htmlFor={id2}>
+                <Trans id="q8yluz" /* Your name */ />
               </FormLabel>
               <StyledTextInput
                 data-element-id="profile-setting-name-input"
-                id={value}
-                ref={ref}
+                id={id2}
+                ref={styledTextInputRef}
                 name="name"
                 value={selectedProfile.name || ""}
                 placeholder={CoreI18n._({
-                  id: "Yo1JjQ",
+                  id: "Yo1JjQ" /* e.g., John */,
                 })}
                 onChange={(event) => callback3("name", event.target.value)}
               />
@@ -266,7 +278,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
               </div>
               <Stack minZero grow space="2">
                 <FormLabel data-element-id="profile-setting-image">
-                  <Trans id="evVq27" />
+                  <Trans id="evVq27" /* Profile image */ />
                 </FormLabel>
                 <WrappingRow align="center" gap="2">
                   <ImageUploader
@@ -283,13 +295,15 @@ export function ProfileSettings({ hostConfig, onDone }) {
                       className="disabled:text-neutral-400 disabled:hover:bg-transparent"
                       onClick={() => callback3("picURL", "")}
                     >
-                      <Trans id="t_YqKh" />
+                      <Trans id="t_YqKh" /* Remove */ />
                     </NeutralButton>
                   ) : null}
                 </WrappingRow>
                 {isMissing ? null : (
                   <WarningNotice>
-                    <Trans id="H7F5bT" />
+                    <Trans
+                      id="H7F5bT" /* Sign in to TypingMind Cloud to upload a profile picture. */
+                    />
                   </WarningNotice>
                 )}
               </Stack>
@@ -297,18 +311,22 @@ export function ProfileSettings({ hostConfig, onDone }) {
             <Stack space="2">
               <FieldHeading
                 data-element-id="profile-setting-information"
-                htmlFor={value2}
-                label={<Trans id="4B4RQ4" />}
-                hint={<Trans id="sbk2AF" />}
+                htmlFor={htmlFor}
+                label={<Trans id="4B4RQ4" /* Your information */ />}
+                hint={
+                  <Trans
+                    id="sbk2AF" /* Enter any information you want the AI assistant to remember about you here: */
+                  />
+                }
               />
               <StyledTextarea
                 data-element-id="profile-setting-information-input"
-                id={value2}
+                id={htmlFor}
                 rows={5}
                 name="information"
                 value={selectedProfile.information || ""}
                 placeholder={CoreI18n._({
-                  id: "SO1bqa",
+                  id: "SO1bqa" /* e.g., I am a sales manager, I live in New York, I love playing guitar... */,
                 })}
                 onChange={(event) =>
                   callback3("information", event.target.value)
@@ -318,18 +336,22 @@ export function ProfileSettings({ hostConfig, onDone }) {
             <Stack space="2">
               <FieldHeading
                 data-element-id="profile-setting-custom-instruction"
-                htmlFor={value3}
-                label={<Trans id="_VY1tU" />}
-                hint={<Trans id="A2go2m" />}
+                htmlFor={htmlFor2}
+                label={<Trans id="_VY1tU" /* Custom instruction */ />}
+                hint={
+                  <Trans
+                    id="A2go2m" /* Let the AI know how to respond when this profile is used. */
+                  />
+                }
               />
               <StyledTextarea
                 data-element-id="profile-setting-custom-instruction-input"
-                id={value3}
+                id={htmlFor2}
                 rows={3}
                 name="custom-instruction"
                 value={selectedProfile.customInstruction || ""}
                 placeholder={CoreI18n._({
-                  id: "7VW6TH",
+                  id: "7VW6TH" /* e.g., Respond casually. Use professional tone. Use short responses... */,
                 })}
                 onChange={(event) =>
                   callback3("customInstruction", event.target.value)
@@ -344,17 +366,17 @@ export function ProfileSettings({ hostConfig, onDone }) {
                   labelOrder="last"
                   labelClassName="text-sm font-semibold"
                   label={CoreI18n._({
-                    id: "veO8PQ",
+                    id: "veO8PQ" /* Assign API keys for this profile */,
                   })}
                   description={CoreI18n._({
-                    id: "tkUj2P",
+                    id: "tkUj2P" /* The assigned API keys will be used for the respective features. */,
                   })}
                   enabled={!!selectedProfile.providerSettings}
                   setEnabled={() => {
-                    let value4 = selectedProfile?.id;
-                    value4 &&
-                      callback(value4, (value5) =>
-                        value5.id !== value4
+                    const selectedProfileID = selectedProfile?.id;
+                    if (selectedProfileID) {
+                      callback(selectedProfileID, (value5) =>
+                        value5.id !== selectedProfileID
                           ? value5
                           : {
                               ...value5,
@@ -363,6 +385,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
                                 : {},
                             },
                       );
+                    }
                   }}
                 />
                 {selectedProfile.providerSettings ? (
@@ -373,7 +396,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
                       onPatchSettings={handlePatchSettings}
                       onTestSettings={handleTestSettings}
                     />
-                    {callback4(selectedProfile) ? (
+                    {hasMatchingProviderSetting(selectedProfile) ? (
                       <ApiKeysEncryptCheckboxView
                         selectedProfile={selectedProfile}
                         setSelectedProfile={setSelectedProfile}
@@ -392,7 +415,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
                   setFlag(false);
                 }}
               >
-                <Trans id="DPfwMq" />
+                <Trans id="DPfwMq" /* Done */ />
               </ThemedButton>
             </Row>
           </Stack>
@@ -406,13 +429,17 @@ export function ProfileSettings({ hostConfig, onDone }) {
             className={joinClassNames(MUTED_TEXT_CLASS)}
           >
             <div>
-              <Trans id="2B2riu" />
+              <Trans
+                id="2B2riu" /* Chat profiles help the AI understand more about you. You can create multiple profiles for... */
+              />
             </div>
             <Stack pt="6">
-              {userProfiles5?.length ? (
-                <Trans id="8vh_DW" />
+              {userProfiles?.length ? (
+                <Trans id="8vh_DW" /* Click a profile to use it */ />
               ) : (
-                <Trans id="8nSiib" />
+                <Trans
+                  id="8nSiib" /* You don't have any profiles, click "Add profile" to create a new one. */
+                />
               )}
             </Stack>
           </Stack>
@@ -426,30 +453,30 @@ export function ProfileSettings({ hostConfig, onDone }) {
             gap={4}
             mt="2"
           >
-            {userProfiles5.map((item) => {
-              let name =
-                item.name ||
+            {userProfiles.map((userProfile) => {
+              const name =
+                userProfile.name ||
                 CoreI18n._({
-                  id: "MEIAzV",
+                  id: "MEIAzV" /* Unnamed */,
                 });
               return (
                 <Column
                   data-element-id="profile-setting-profile-item"
-                  data-element-key={item.id}
+                  data-element-key={userProfile.id}
                   gap="2"
-                  key={item.id}
+                  key={userProfile.id}
                 >
                   <Stack position="relative">
-                    {found?.id === item.id ? (
+                    {found?.id === userProfile.id ? (
                       <button
                         data-element-id="profile-setting-deselect-profile-button"
                         type="button"
                         aria-label={CoreI18n._({
-                          id: "kWdFj-",
+                          id: "kWdFj-" /* Active profile. Click to deselect */,
                         })}
                         data-tooltip-id="global"
                         data-tooltip-content={CoreI18n._({
-                          id: "8J70rq",
+                          id: "8J70rq" /* Click to deselect the profile */,
                         })}
                         className="absolute top-2 end-2 z-10 -m-2 rounded-full p-2 text-green-600 hover:text-green-700 dark:text-green-400 dark:hover:text-green-300 focus-visible:outline-blue-600"
                         onClick={handleClick}
@@ -460,9 +487,9 @@ export function ProfileSettings({ hostConfig, onDone }) {
                     <Button
                       data-element-id="profile-setting-select-profile-button"
                       type="button"
-                      aria-pressed={found?.id === item.id}
+                      aria-pressed={found?.id === userProfile.id}
                       aria-label={CoreI18n._({
-                        id: "xv2qIs",
+                        id: "xv2qIs" /* Use profile {profileName} */,
                         values: {
                           profileName: name,
                         },
@@ -480,33 +507,36 @@ export function ProfileSettings({ hostConfig, onDone }) {
                       ring
                       className="border-slate-200 dark:border-slate-700 h-full group hover:bg-slate-900/5 dark:hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-blue-600"
                       onClick={() => {
-                        setUserProfiles5(
-                          userProfiles5.map((item2) => ({
-                            ...item2,
-                            isCurrent: item.id === item2.id,
+                        setUserProfiles(
+                          userProfiles.map((userProfile2) => ({
+                            ...userProfile2,
+                            isCurrent: userProfile.id === userProfile2.id,
                           })),
                         );
                         onDone();
-                        item.id !== found?.id &&
-                          (item.name
-                            ? toast.success(
-                                CoreI18n._({
-                                  id: "kW6uow",
-                                  values: {
-                                    0: item.name,
-                                  },
-                                }),
-                              )
-                            : toast.success(
-                                CoreI18n._({
-                                  id: "qzMmix",
-                                }),
-                              ));
+                        if (userProfile.id !== found?.id) {
+                          if (userProfile.name) {
+                            toast.success(
+                              CoreI18n._({
+                                id: "kW6uow" /* You are now using profile "{0}" */,
+                                values: {
+                                  0: userProfile.name,
+                                },
+                              }),
+                            );
+                          } else {
+                            toast.success(
+                              CoreI18n._({
+                                id: "qzMmix" /* You are now using profile "Unnamed" */,
+                              }),
+                            );
+                          }
+                        }
                       }}
                     >
-                      {item.picURL ? (
+                      {userProfile.picURL ? (
                         <img
-                          src={item.picURL}
+                          src={userProfile.picURL}
                           alt={""}
                           data-element-id="user-profile-image"
                           className="w-full h-full object-cover error-fallback-gray"
@@ -529,15 +559,15 @@ export function ProfileSettings({ hostConfig, onDone }) {
                       fullWidth
                       className="justify-center"
                     >
-                      {callback4(item) ? (
+                      {hasMatchingProviderSetting(userProfile) ? (
                         <span
                           role="img"
                           aria-label={CoreI18n._({
-                            id: "9uPju4",
+                            id: "9uPju4" /* This profile has custom API keys linked */,
                           })}
                           data-tooltip-id="global"
                           data-tooltip-content={CoreI18n._({
-                            id: "9uPju4",
+                            id: "9uPju4" /* This profile has custom API keys linked */,
                           })}
                         >
                           <KeyVerticalIcon className="rotate-45 h-4 w-4 text-orange-600 dark:text-orange-400" />
@@ -549,9 +579,9 @@ export function ProfileSettings({ hostConfig, onDone }) {
                       <Button
                         data-element-id="profile-setting-edit-profile-button"
                         type="button"
-                        data-profile-edit-id={item.id}
+                        data-profile-edit-id={userProfile.id}
                         aria-label={CoreI18n._({
-                          id: "mMR0o_",
+                          id: "mMR0o_" /* Edit {profileName} */,
                           values: {
                             profileName: name,
                           },
@@ -564,7 +594,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
                         ring
                         className="h-9 hover:bg-slate-900/10 dark:hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-blue-600"
                         onClick={() => {
-                          setSelectedProfile(item);
+                          setSelectedProfile(userProfile);
                         }}
                       >
                         <EditPencilIcon className="w-[18px] h-[18px]" />
@@ -572,15 +602,16 @@ export function ProfileSettings({ hostConfig, onDone }) {
                       <ConfirmationButton
                         data-element-id="profile-setting-delete-profile-button"
                         aria-label={CoreI18n._({
-                          id: "EB3Sdu",
+                          id: "EB3Sdu" /* Delete {profileName} */,
                           values: {
                             profileName: name,
                           },
                         })}
                         onConfirmed={() => {
-                          setUserProfiles5(
-                            userProfiles5.filter(
-                              (item2) => item2.id !== item.id,
+                          setUserProfiles(
+                            userProfiles.filter(
+                              (userProfile2) =>
+                                userProfile2.id !== userProfile.id,
                             ),
                           );
                         }}
@@ -589,14 +620,14 @@ export function ProfileSettings({ hostConfig, onDone }) {
                           <Text
                             data-tooltip-id="global"
                             data-tooltip-content={CoreI18n._({
-                              id: "GdhD7H",
+                              id: "GdhD7H" /* Click again to confirm */,
                             })}
                             tone="error"
                             className="dark:text-red-400"
                             weight="semibold"
                             extraClassName="hover:underline"
                           >
-                            <Trans id="Aqw8Kb" />
+                            <Trans id="Aqw8Kb" /* Sure? */ />
                           </Text>
                         )}
                       >
@@ -611,7 +642,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
               <Button
                 data-element-id="profile-setting-add-profile-button"
                 aria-label={CoreI18n._({
-                  id: "aoFVdB",
+                  id: "aoFVdB" /* Add profile */,
                 })}
                 rounded="xl"
                 layout="rowCenter"
@@ -623,18 +654,18 @@ export function ProfileSettings({ hostConfig, onDone }) {
                 border
                 className="border-dashed border-blue-600 dark:border-blue-400 group hover:bg-slate-900/5 dark:hover:bg-white/5"
                 onClick={() => {
-                  let selectedProfile2 = {
+                  const selectedProfile = {
                     id: uuidv4(),
                   };
-                  setUserProfiles5([...userProfiles5, selectedProfile2]);
-                  setSelectedProfile(selectedProfile2);
+                  setUserProfiles([...userProfiles, selectedProfile]);
+                  setSelectedProfile(selectedProfile);
                   setFlag(true);
                 }}
               >
                 <PlusIcon className="h-6 w-6 text-blue-600 dark:text-blue-400" />
               </Button>
               <Paragraph scale="sm" weight="semibold" tone="strong">
-                <Trans id="aoFVdB" />
+                <Trans id="aoFVdB" /* Add profile */ />
               </Paragraph>
             </Column>
           </ResponsiveGrid>
@@ -643,10 +674,12 @@ export function ProfileSettings({ hostConfig, onDone }) {
               data-element-id="profile-setting-save-button"
               theme="slate"
               onClick={() => {
-                onDone && onDone();
+                if (onDone) {
+                  onDone();
+                }
               }}
             >
-              <Trans id="yz7wBu" />
+              <Trans id="yz7wBu" /* Close */ />
             </ThemedButton>
           </Row>
         </>

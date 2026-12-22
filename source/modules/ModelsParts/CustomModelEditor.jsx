@@ -17,24 +17,24 @@ import "../ChatStorage.jsx";
 import "../providers/EndpointReachabilityCheck.jsx";
 import "../providers/OpenAIChatCompletionsAdapter.jsx";
 import "../providers/GeminiRequestAdapter.jsx";
-import { joinClassNames } from "../ChatUtilities.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+import "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
-import * as React from "react";
-import "react/jsx-runtime";
-import "./ModelsOpenrouterSearchInputView.jsx";
+import { useState } from "react";
+import "./ModelsOpenrouterSearchInput.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import "../components/ui/Button.jsx";
 import "../components/ui/ResponsiveGrid.jsx";
-import "./CustomModelEditorHandlers/customModelEditorHandler.jsx";
-import "./CustomModelEditorHandlers/customModelEditorHandler2.jsx";
-import "./CustomModelEditorHandlers/customModelEditorHandler3.jsx";
-import "./CustomModelEditorHandlers/customModelEditorHandler4.jsx";
-import { handleClick22 } from "./CustomModelEditorHandlers/handleClick22.jsx";
+import "./CustomModelEditorHandlers/probeModelCapabilities.jsx";
+import "./CustomModelEditorHandlers/importModelJson.jsx";
+import "./CustomModelEditorHandlers/saveCustomModel.jsx";
+import "./CustomModelEditorHandlers/testCustomModel.jsx";
+import { addSelectedModels } from "./CustomModelEditorHandlers/addSelectedModels.jsx";
 import { component } from "./CustomModelEditorHandlers/component.jsx";
-import "./CustomModelEditorHandlers/customModelEditorHandler5.jsx";
+import "./CustomModelEditorHandlers/resetCustomModelForm.jsx";
 import { CustomModelDocsLink } from "./CustomModelEditorSections/CustomModelDocsLink.jsx";
 import "./CustomModelEditorSections/CustomModelNameInput.jsx";
 import "./CustomModelEditorSections/CustomModelIdInput.jsx";
@@ -60,24 +60,24 @@ export function CustomModelEditor({
   showProxyOptions = true,
   uploadIconAsPublic,
 }) {
-  let { i18n, _: _ } = useLingui();
-  let callback = (value) =>
+  const { i18n, _ } = useLingui();
+  const callback = (example) =>
     _({
-      id: "xTs9ek",
+      id: "xTs9ek" /* e.g., {example} */,
       values: {
-        example: value,
+        example,
       },
     });
   const { items, items2 } = runCustomModelEditorPart({
     _,
   });
-  let [locked, setLocked] = React.useState(false);
-  let [flag, setFlag] = React.useState(false);
+  const [locked, setLocked] = useState(false);
+  const [isFlag, setFlag] = useState(false);
   const {
-    callback11,
+    handleSaveCustomModel: callback11,
     callback14,
     callback2,
-    callback3,
+    getParameterGroup,
     divRef,
     el,
     enabled,
@@ -89,8 +89,8 @@ export function CustomModelEditor({
     isDisabled,
     isMissing,
     models,
-    record,
-    record2,
+    modelPricingEntry,
+    response,
     selectedOrModels,
     setEnabled,
     setEnabled2,
@@ -100,7 +100,7 @@ export function CustomModelEditor({
     setRecord2,
     setSelectedOrModels,
     setSrc,
-    setState10,
+    setState10: setState,
     setState11,
     setState12,
     setState13,
@@ -121,35 +121,35 @@ export function CustomModelEditor({
     setState9,
     setText,
     setText2,
-    setValue2,
+    setValue2: setValue,
     setValue3,
     setValue4,
     setValue5,
     setValue6,
     src,
-    state10,
-    state11,
-    state12,
-    state13,
-    state14,
-    state15,
-    state16,
-    state17,
+    visionSupported,
+    pdfSupported,
+    externalImageURLSupported,
+    systemMessageSupported,
+    streamOutputSupported,
+    thinkingSupported,
+    promptCachingSupported,
+    providerTools,
     state18,
-    state19,
-    state2,
-    state20,
-    state3,
-    state5,
-    state6,
+    id,
+    endpoint,
+    supportedParameters,
+    apiType,
+    filteredHeaderRows,
+    bodyRows,
     state7,
-    state8,
-    state9,
+    filtered,
+    pluginSupported,
     text,
-    text2,
-    value2,
-    value3,
-    value4,
+    id2,
+    customModelDescription,
+    contextLength,
+    modelID,
     value5,
     value6,
   } = useCustomModelEditorHandleClick({
@@ -166,8 +166,8 @@ export function CustomModelEditor({
     showPricingInput,
     showProxyOptions,
   });
-  let handleClick2 = () =>
-    handleClick22({
+  const handleClick2 = () =>
+    addSelectedModels({
       i18n,
       onAdd,
       onClose,
@@ -177,9 +177,9 @@ export function CustomModelEditor({
       showPricingInput,
       value6,
     });
-  let callback15 = ({ id: id, label: label2 }) => (
+  const renderDiv = ({ id, label }) => (
     <div>
-      <ModelFieldLabel>{label2}</ModelFieldLabel>
+      <ModelFieldLabel>{label}</ModelFieldLabel>
       <Stack position="relative">
         <div className="pointer-events-none absolute inset-y-0 start-0 flex items-center ps-3">
           <Text tone="captionGray">$</Text>
@@ -194,7 +194,7 @@ export function CustomModelEditor({
             "!ps-7 !pe-[112px] min-w-[80px]",
           )}
           autoComplete="off"
-          value={record[id]}
+          value={modelPricingEntry[id]}
           onChange={(event) =>
             setRecord((previousRecord) => ({
               ...previousRecord,
@@ -205,19 +205,19 @@ export function CustomModelEditor({
         />
         <div className="pointer-events-none absolute inset-y-0 end-0 flex items-center pe-3">
           <Text tone="captionGray" scale="xs">
-            <Trans id="Ks7fJG" />
+            <Trans id="Ks7fJG" /* / 1M tokens */ />
           </Text>
         </div>
       </Stack>
     </div>
   );
-  let Component = (...args) =>
+  const Component = (...args) =>
     component(
       {
         _,
         enabled2,
         locked,
-        record2,
+        response,
       },
       ...args,
     );
@@ -226,7 +226,7 @@ export function CustomModelEditor({
       <CustomModelDocsLink
         _={_}
         callback2={callback2}
-        callback3={callback3}
+        getParameterGroup={getParameterGroup}
         enabled22={enabled22}
         flag2={flag2}
         isDisabled={isDisabled}
@@ -253,12 +253,12 @@ export function CustomModelEditor({
         setState8={setState8}
         setText={setText}
         setText2={setText2}
-        setValue2={setValue2}
+        setValue2={setValue}
         setValue3={setValue3}
         setValue4={setValue4}
         setValue5={setValue5}
         setValue6={setValue6}
-        state19={state19}
+        id={id}
       />
       <CustomModelManualForm
         Component={Component}
@@ -266,27 +266,27 @@ export function CustomModelEditor({
         callback={callback}
         callback11={callback11}
         callback14={callback14}
-        callback15={callback15}
+        renderDiv={renderDiv}
         callback2={callback2}
-        callback3={callback3}
+        getParameterGroup={getParameterGroup}
         el={el}
         enabled={enabled}
         enabled2={enabled2}
         filtered2={filtered2}
-        flag={flag}
+        isFlag={isFlag}
         handleClick={handleClick}
         isDisabled={isDisabled}
         items2={items2}
         locked={locked}
         models={models}
-        record2={record2}
+        response={response}
         selectedOrModels={selectedOrModels}
         setEnabled={setEnabled}
         setEnabled2={setEnabled2}
         setFlag={setFlag}
         setSelectedOrModels={setSelectedOrModels}
         setSrc={setSrc}
-        setState10={setState10}
+        setState10={setState}
         setState11={setState11}
         setState12={setState12}
         setState13={setState13}
@@ -304,7 +304,7 @@ export function CustomModelEditor({
         setState8={setState8}
         setState9={setState9}
         setText2={setText2}
-        setValue2={setValue2}
+        setValue2={setValue}
         setValue3={setValue3}
         setValue4={setValue4}
         setValue5={setValue5}
@@ -314,29 +314,29 @@ export function CustomModelEditor({
         showIconInput={showIconInput}
         showProxyOptions={showProxyOptions}
         src={src}
-        state10={state10}
-        state11={state11}
-        state12={state12}
-        state13={state13}
-        state14={state14}
-        state15={state15}
-        state16={state16}
-        state17={state17}
+        visionSupported={visionSupported}
+        pdfSupported={pdfSupported}
+        externalImageURLSupported={externalImageURLSupported}
+        systemMessageSupported={systemMessageSupported}
+        streamOutputSupported={streamOutputSupported}
+        thinkingSupported={thinkingSupported}
+        promptCachingSupported={promptCachingSupported}
+        providerTools={providerTools}
         state18={state18}
-        state19={state19}
-        state2={state2}
-        state20={state20}
-        state3={state3}
-        state5={state5}
-        state6={state6}
+        id={id}
+        endpoint={endpoint}
+        supportedParameters={supportedParameters}
+        apiType={apiType}
+        filteredHeaderRows={filteredHeaderRows}
+        bodyRows={bodyRows}
         state7={state7}
-        state8={state8}
-        state9={state9}
-        text2={text2}
+        filtered={filtered}
+        pluginSupported={pluginSupported}
+        id2={id2}
         uploadIconAsPublic={uploadIconAsPublic}
-        value2={value2}
-        value3={value3}
-        value4={value4}
+        customModelDescription={customModelDescription}
+        contextLength={contextLength}
+        modelID={modelID}
         value5={value5}
         value6={value6}
       />
@@ -346,7 +346,9 @@ export function CustomModelEditor({
           scale="sm"
           className="text-blue-700 dark:text-blue-300"
         >
-          <Trans id="lY4_S_" />
+          <Trans
+            id="lY4_S_" /* Requests to the endpoint are sent directly from the browser. Make sure your endpoint is co... */
+          />
         </Paragraph>
       ) : null}
       <div
@@ -365,9 +367,9 @@ export function CustomModelEditor({
             onClick={onClose}
             disabled={locked || loading}
           >
-            <Trans id="dEgA5A" />
+            <Trans id="dEgA5A" /* Cancel */ />
           </ThemedButton>
-          {state19 === "import-openrouter" ? (
+          {id === "import-openrouter" ? (
             <ThemedButton
               data-element-id="custom-model-openrouter-import-button"
               onClick={handleClick2}
@@ -377,7 +379,7 @@ export function CustomModelEditor({
               <span>
                 <Trans
                   id="zB_DkZ"
-                  values={{
+                  /* Import {0} models */ values={{
                     0: selectedOrModels.length,
                   }}
                 />
@@ -388,16 +390,16 @@ export function CustomModelEditor({
               data-element-id="custom-model-save-button"
               type="submit"
               form="manual-form"
-              disabled={locked || loading || flag}
+              disabled={locked || loading || isFlag}
             >
-              {locked || loading || flag ? <LoadingSpinner /> : null}
+              {locked || loading || isFlag ? <LoadingSpinner /> : null}
               <span>
-                {state19 === "input-manually" &&
+                {id === "input-manually" &&
                 enabled2 &&
-                record2.status === "completed" ? (
-                  <Trans id="NH0rQn" />
+                response.status === "completed" ? (
+                  <Trans id="NH0rQn" /* Confirm & Proceed */ />
                 ) : (
-                  <Trans id="S7g7Xb" />
+                  <Trans id="S7g7Xb" /* Test & Save */ />
                 )}
               </span>
             </ThemedButton>

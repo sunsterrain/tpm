@@ -1,22 +1,24 @@
 import "../ModelResponse.jsx";
-import JsCookie from "js-cookie";
+import Cookies from "js-cookie";
 import { captureException } from "@sentry/browser";
 import { resolveApiOrigin } from "../ChatUtilities.jsx";
 import { resourceTypes } from "../ChatUtilitiesParts/data/resourceTypes.jsx";
 export const deleteSyncedBlobsViaCloudStorage = async ({ blobIDs }) => {
-  let list = [...new Set((blobIDs || []).filter(Boolean))];
+  const list = [...new Set((blobIDs || []).filter(Boolean))];
   if (!list.length || typeof fetch != "function") return;
-  let value =
-    JsCookie.get("typingmindcloud_token") || JsCookie.get("org_token");
-  if (!value)
-    return void console.warn("Skipping synced blob delete: not signed in");
-  let value2 = resolveApiOrigin();
+  const cloudToken =
+    Cookies.get("typingmindcloud_token") || Cookies.get("org_token");
+  if (!cloudToken) {
+    console.warn("Skipping synced blob delete: not signed in");
+    return;
+  }
+  const apiOrigin = resolveApiOrigin();
   try {
-    let response = await fetch(`${value2}/api/cloud/storage/delete`, {
+    const response = await fetch(`${apiOrigin}/api/cloud/storage/delete`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: `Bearer ${value}`,
+        Authorization: `Bearer ${cloudToken}`,
       },
       body: JSON.stringify({
         ids: list,
@@ -24,9 +26,9 @@ export const deleteSyncedBlobsViaCloudStorage = async ({ blobIDs }) => {
       }),
     });
     if (!response.ok) throw Error(`HTTP ${response.status}`);
-  } catch (error2) {
-    console.error("Failed to delete synced blobs from cloud storage", error2);
-    captureException(error2, {
+  } catch (error) {
+    console.error("Failed to delete synced blobs from cloud storage", error);
+    captureException(error, {
       extra: {
         source: "delete-synced-blobs",
         blobIDs: list,

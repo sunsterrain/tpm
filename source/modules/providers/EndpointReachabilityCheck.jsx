@@ -5,7 +5,7 @@ async function checkEndpointReachability(url) {
       serverCanReach: false,
       isCORSBlocked: false,
     };
-  let flag = false;
+  let clientCanReach = false;
   try {
     await fetch(url, {
       method: "POST",
@@ -16,19 +16,19 @@ async function checkEndpointReachability(url) {
         test: true,
       }),
     });
-    flag = true;
+    clientCanReach = true;
   } catch (error) {
-    flag = false;
+    clientCanReach = false;
   }
-  if (flag)
+  if (clientCanReach)
     return {
       clientCanReach: true,
       serverCanReach: true,
       isCORSBlocked: false,
     };
-  let flag2 = false;
+  let serverCanReach = false;
   try {
-    let response = await fetch("/api/check-cors", {
+    const response = await fetch("/api/check-cors", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -38,17 +38,17 @@ async function checkEndpointReachability(url) {
       }),
     });
     if (response.ok) {
-      let data = await response.json();
-      flag2 = data.reachable === true;
+      const data = await response.json();
+      serverCanReach = data.reachable === true;
     }
   } catch (error) {
     console.error("Server CORS check failed:", error);
-    flag2 = false;
+    serverCanReach = false;
   }
-  let isMissing = flag2 && !flag;
+  const isMissing = serverCanReach && !clientCanReach;
   return {
-    clientCanReach: flag,
-    serverCanReach: flag2,
+    clientCanReach,
+    serverCanReach,
     isCORSBlocked: isMissing,
   };
 }

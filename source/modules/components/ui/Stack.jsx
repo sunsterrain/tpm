@@ -92,7 +92,7 @@ const WEIGHT = {
   normal: "font-normal",
   semibold: "font-semibold",
 };
-const COLUMNS_AT1000 = {
+const COLUMNS_AT = {
   2: "@[1000px]:grid-cols-2",
   3: "@[1000px]:grid-cols-3",
 };
@@ -102,7 +102,7 @@ const COLUMNS_AT1500 = {
 const COLUMNS_AT288 = {
   2: "@[288px]:grid-cols-2",
 };
-const GAP_AT380 = {
+const GAP_AT = {
   4: "@[380px]:gap-4",
 };
 const GAP_AT400 = {
@@ -123,10 +123,10 @@ const GAP_AT600 = {
 const COLUMNS_AT600 = {
   3: "@[600px]:grid-cols-3",
 };
-const PADDING_AT600 = {
+const PADDING_AT = {
   5: "@[600px]:p-5",
 };
-const SPACE_AT600 = {
+const SPACE_AT = {
   4: "@[600px]:space-y-4",
   8: "@[600px]:space-y-8",
 };
@@ -136,13 +136,13 @@ const COLUMNS_AT700 = {
 const COLUMNS_AT750 = {
   2: "@[750px]:grid-cols-2",
 };
-const PX_AT750 = {
+const PX_AT = {
   2: "@[750px]:px-2",
 };
 const COLUMNS_AT860 = {
   2: "@[860px]:grid-cols-2",
 };
-const MT_AT860 = {
+const MT_AT = {
   16: "@[860px]:mt-16",
 };
 const GAP_X = {
@@ -229,7 +229,7 @@ const PY_MD = {
 const SPACE_MD = {
   12: "md:space-y-12",
 };
-const options2 = {
+const MARGIN_TOP = {
   0.5: "mt-0.5",
   1: "mt-1",
   1.5: "mt-1.5",
@@ -245,14 +245,14 @@ const options2 = {
   6: "mt-6",
   8: "mt-8",
 };
-const options3 = {
+const MARGIN_X = {
   0: "mx-0",
   2: "mx-2",
   3: "mx-3",
   4: "mx-4",
   auto: "mx-auto",
 };
-const options4 = {
+const MARGIN_Y = {
   1: "my-1",
   10: "my-10",
   2: "my-2",
@@ -261,7 +261,7 @@ const options4 = {
   5: "my-5",
   8: "my-8",
 };
-const options5 = {
+const PADDING_BOTTOM = {
   0.5: "pb-0.5",
   1: "pb-1",
   1.5: "pb-1.5",
@@ -276,7 +276,7 @@ const options5 = {
   6: "pb-6",
   8: "pb-8",
 };
-const options6 = {
+const PADDING_TOP = {
   0.5: "pt-0.5",
   1: "pt-1",
   10: "pt-10",
@@ -291,7 +291,7 @@ const options6 = {
   6: "pt-6",
   8: "pt-8",
 };
-const options7 = {
+const PADDING_X = {
   0.5: "px-0.5",
   1: "px-1",
   1.5: "px-1.5",
@@ -304,7 +304,7 @@ const options7 = {
   5: "px-5",
   6: "px-6",
 };
-const options8 = {
+const PADDING_Y = {
   0.5: "py-0.5",
   1: "py-1",
   1.5: "py-1.5",
@@ -421,23 +421,23 @@ const AXES = {
   textSize: TEXT_SIZE,
   textAlign: TEXT_ALIGN,
   weight: WEIGHT,
-  columnsAt1000: COLUMNS_AT1000,
+  columnsAt1000: COLUMNS_AT,
   columnsAt1500: COLUMNS_AT1500,
   columnsAt288: COLUMNS_AT288,
-  gapAt380: GAP_AT380,
+  gapAt380: GAP_AT,
   gapAt400: GAP_AT400,
   columnsAt512: COLUMNS_AT512,
   columnsAt540: COLUMNS_AT540,
   columnsAt550: COLUMNS_AT550,
   gapAt600: GAP_AT600,
   columnsAt600: COLUMNS_AT600,
-  paddingAt600: PADDING_AT600,
-  spaceAt600: SPACE_AT600,
+  paddingAt600: PADDING_AT,
+  spaceAt600: SPACE_AT,
   columnsAt700: COLUMNS_AT700,
   columnsAt750: COLUMNS_AT750,
-  pxAt750: PX_AT750,
+  pxAt750: PX_AT,
   columnsAt860: COLUMNS_AT860,
-  mtAt860: MT_AT860,
+  mtAt860: MT_AT,
   gapX: GAP_X,
   gapY: GAP_Y,
   columns: COLUMNS,
@@ -454,13 +454,13 @@ const AXES = {
   pxMd: PX_MD,
   pyMd: PY_MD,
   spaceMd: SPACE_MD,
-  mt: options2,
-  mx: options3,
-  my: options4,
-  pb: options5,
-  pt: options6,
-  px: options7,
-  py: options8,
+  mt: MARGIN_TOP,
+  mx: MARGIN_X,
+  my: MARGIN_Y,
+  pb: PADDING_BOTTOM,
+  pt: PADDING_TOP,
+  px: PADDING_X,
+  py: PADDING_Y,
   gapSm: GAP_SM,
   gapXSm: GAP_X_SM,
   gapYSm: GAP_Y_SM,

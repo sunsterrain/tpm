@@ -11,78 +11,81 @@ export const handleMessagesCacheController = async ({
   externalPDFURLSupported,
   externalImageURLSupported = true,
 }) => {
-  let { totalSizeInMB } = summarizeAttachmentSizes(messages),
-    _ = pdfSupported && totalSizeInMB <= 50,
-    callback = async (value) => {
-      let url;
-      if (value.metadata?.localBlobID) {
-        if (!blobStorageController)
-          throw Error(
-            "Blob file found but blobStorageController is not provided",
-          );
-        if (
-          !(url = await blobStorageController.getBlobBase64(
-            value.metadata.localBlobID,
-            {
-              metadata: value.metadata,
-            },
-          ))
-        )
-          throw Error(
-            `Unable to access the attachment "${value.metadata.name || ""}". Please try again or check your attachments.`,
-          );
-      } else if (!externalImageURLSupported && value.sync?.url) {
-        let { base64 } = await parseAttachmentWithCache(value, {
-          cacheController,
-          blobStorageController,
-        });
-        url = base64;
-      } else url = value.sync?.url || value.metadata.base64;
-      return {
-        type: "image_url",
-        image_url: {
-          url: url,
-          detail: "high",
+  const { totalSizeInMB } = summarizeAttachmentSizes(messages);
+  const _ = pdfSupported && totalSizeInMB <= 50;
+  const callback = async (attachment) => {
+    let url;
+    if (attachment.metadata?.localBlobID) {
+      if (!blobStorageController)
+        throw Error(
+          "Blob file found but blobStorageController is not provided",
+        );
+      url = await blobStorageController.getBlobBase64(
+        attachment.metadata.localBlobID,
+        {
+          metadata: attachment.metadata,
         },
-      };
+      );
+      if (!url)
+        throw Error(
+          `Unable to access the attachment "${attachment.metadata.name || ""}". Please try again or check your attachments.`,
+        );
+    } else if (!externalImageURLSupported && attachment.sync?.url) {
+      const { base64 } = await parseAttachmentWithCache(attachment, {
+        cacheController,
+        blobStorageController,
+      });
+      url = base64;
+    } else url = attachment.sync?.url || attachment.metadata.base64;
+    return {
+      type: "image_url",
+      image_url: {
+        url,
+        detail: "high",
+      },
     };
+  };
   return await Promise.all(
     messages.map(async (message) => {
       if (!Array.isArray(message.content)) return message;
       if (["user", "tool"].includes(message.role)) {
-        let filtered = (
+        const filtered = (
           await Promise.all(
-            message.content.map(async (item) => {
-              let value = g(item);
+            message.content.map(async (attachment) => {
+              const value = g(attachment);
               if (value) return value;
-              if (item.type === "tm_image_file") return await callback(item);
-              if (["tm_text_file", "tm_blob_file"].includes(item.type)) {
+              if (attachment.type === "tm_image_file")
+                return await callback(attachment);
+              if (["tm_text_file", "tm_blob_file"].includes(attachment.type)) {
                 if (
                   _ &&
                   message.role === "user" &&
-                  item.metadata?.fileFormat === "pdf" &&
-                  item.metadata?.size < 0x3200000
+                  attachment.metadata?.fileFormat === "pdf" &&
+                  attachment.metadata?.size < 0x3200000
                 ) {
                   let url;
-                  if (externalPDFURLSupported && item.sync?.url)
-                    url = item.sync.url;
+                  if (externalPDFURLSupported && attachment.sync?.url)
+                    url = attachment.sync.url;
                   else {
-                    let { base64 } = await parseAttachmentWithCache(item, {
-                      rawPDF: true,
-                      cacheController,
-                      blobStorageController,
-                    });
+                    const { base64 } = await parseAttachmentWithCache(
+                      attachment,
+                      {
+                        rawPDF: true,
+                        cacheController,
+                        blobStorageController,
+                      },
+                    );
                     url = base64;
                   }
                   return {
                     type: "file",
                     file: {
-                      filename: item.metadata?.name || "file.pdf",
+                      filename: attachment.metadata?.name || "file.pdf",
                       file_data: url,
                     },
                   };
                 }
-                let { text } = await parseAttachmentWithCache(item, {
+                const { text } = await parseAttachmentWithCache(attachment, {
                   cacheController,
                   blobStorageController,
                 });
@@ -93,10 +96,10 @@ export const handleMessagesCacheController = async ({
                     }
                   : {
                       type: "text",
-                      text: formatAttachmentDescription(item),
+                      text: formatAttachmentDescription(attachment),
                     };
               }
-              return item;
+              return attachment;
             }),
           )
         ).filter(
@@ -108,18 +111,20 @@ export const handleMessagesCacheController = async ({
         };
       }
       if (message.role === "assistant") {
-        let value = await Promise.all(
-          message.content.map(async (item) => {
-            let value2 = g(item);
+        const content = await Promise.all(
+          message.content.map(async (attachment) => {
+            const value2 = g(attachment);
             return (
               value2 ||
-              (item.type === "tm_image_file" ? await callback(item) : item)
+              (attachment.type === "tm_image_file"
+                ? await callback(attachment)
+                : attachment)
             );
           }),
         );
         return {
           ...message,
-          content: value,
+          content,
         };
       }
       return message;

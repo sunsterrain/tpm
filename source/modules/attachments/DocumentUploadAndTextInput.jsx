@@ -1,15 +1,21 @@
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import "react/jsx-runtime";
 import { AttachmentAndImageViewer } from "../chat/AttachmentAndImageViewer.jsx";
-import ReactTextareaAutosizeReactTextareaAutosize from "react-textarea-autosize";
+import TextareaAutosize from "react-textarea-autosize";
 import { toast } from "react-hot-toast";
 import { useLingui, Trans } from "@lingui/react";
 import { fileToAttachment } from "./AttachmentContentBuilders.jsx";
 import { estimateTokenCountMemoized } from "./TextRangeExtractor.jsx";
 import { saveBlob as ChatStorage_y } from "../ChatStorage.jsx";
-import { joinClassNames } from "../ChatUtilities.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+import "../ChatUtilities.jsx";
 import { v4 as uuidv4 } from "uuid";
-import * as React from "react";
+import {
+  forwardRef,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from "react";
 import "../icons/LoadingSpinner.jsx";
 import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
 function RepeatIcon({
@@ -55,8 +61,8 @@ import { Row } from "../components/ui/Row.jsx";
 import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { StrokePath } from "../components/ui/StrokePath.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
-let UploadDocumentButtonView = createUploadDocumentButtonView();
-let DocumentUploadAndTextInput = React.forwardRef(function (
+const UploadDocumentButtonView = createUploadDocumentButtonView();
+const DocumentUploadAndTextInput = forwardRef(function (
   {
     onSend,
     disabled,
@@ -67,99 +73,99 @@ let DocumentUploadAndTextInput = React.forwardRef(function (
   },
   value,
 ) {
-  let { i18n, _: _10 } = useLingui(),
-    [items, setItems] = React.useState([]),
-    [value2, setValue2] = React.useState(defaultInputText || ""),
-    ref = React.useRef();
-  React.useImperativeHandle(value, () => ({
+  const { i18n, _: _10 } = useLingui();
+  const [items, setItems] = useState([]);
+  const [defaultInputText2, setValue] = useState(defaultInputText || "");
+  const ref = useRef();
+  useImperativeHandle(value, () => ({
     focus: () => {
       ref.current?.focus();
     },
   }));
-  React.useEffect(() => {
+  useEffect(() => {
     if (defaultInputText) {
-      setValue2(defaultInputText);
+      setValue(defaultInputText);
       ref.current?.focus();
-      let length = defaultInputText.length;
+      const length = defaultInputText.length;
       ref.current?.setSelectionRange(length, length);
     }
   }, [defaultInputText]);
-  let callback = () => {
-      let list = [
-        ...(value2.trim()
-          ? [
-              {
-                type: "text",
-                text: value2,
-              },
-            ]
-          : []),
-        ...items,
-      ];
-      if (list.length) {
-        setValue2("");
-        setItems([]);
-        onSend(list);
-      }
-    },
-    handlePaste = async (event) => {
-      if (
-        Array.from(event.clipboardData.items).find(
-          (item) => item.type === "text/plain",
-        )
-      ) {
-        let list = event.clipboardData.getData("text/plain");
-        if (list.length <= 16e3) return;
-        event.preventDefault();
-        event.stopPropagation();
-        setItems([
-          ...items,
-          {
-            type: "tm_text_file",
-            includeFullText: true,
-            text: list,
-            metadata: {
-              name: "clipboard.txt",
-              source: "clipboard",
-              characters: list.length,
-              estimatedTokens: estimateTokenCountMemoized(list),
+  const callback = () => {
+    const list = [
+      ...(defaultInputText2.trim()
+        ? [
+            {
+              type: "text",
+              text: defaultInputText2,
             },
-            id: uuidv4(),
+          ]
+        : []),
+      ...items,
+    ];
+    if (list.length) {
+      setValue("");
+      setItems([]);
+      onSend(list);
+    }
+  };
+  const handlePaste = async (event) => {
+    if (
+      Array.from(event.clipboardData.items).find(
+        (clipboardDataItem) => clipboardDataItem.type === "text/plain",
+      )
+    ) {
+      const list = event.clipboardData.getData("text/plain");
+      if (list.length <= 16e3) return;
+      event.preventDefault();
+      event.stopPropagation();
+      setItems([
+        ...items,
+        {
+          type: "tm_text_file",
+          includeFullText: true,
+          text: list,
+          metadata: {
+            name: "clipboard.txt",
+            source: "clipboard",
+            characters: list.length,
+            estimatedTokens: estimateTokenCountMemoized(list),
           },
-        ]);
-        return;
-      }
-      if (event.clipboardData.files.length) {
-        event.preventDefault();
-        event.stopPropagation();
-        try {
-          let items2 = await Promise.all(
-            Array.from(event.clipboardData.files).map((item) =>
-              fileToAttachment(item, {
-                saveBlob: ChatStorage_y,
-              }),
-            ),
-          );
-          setItems((previousItems) =>
-            [...previousItems, ...items2].filter(Boolean),
-          );
-        } catch (error) {
-          console.error("error while parsing files from clipboard:", error);
-          let handleI18nMessageResult = handleI18nMessage({
-            i18n,
-            message: error.message,
-          });
-          toast.error(
-            _10({
-              id: "Uhcg5w",
-              values: {
-                errorMessage: handleI18nMessageResult,
-              },
+          id: uuidv4(),
+        },
+      ]);
+      return;
+    }
+    if (event.clipboardData.files.length) {
+      event.preventDefault();
+      event.stopPropagation();
+      try {
+        const items2 = await Promise.all(
+          Array.from(event.clipboardData.files).map((file) =>
+            fileToAttachment(file, {
+              saveBlob: ChatStorage_y,
             }),
-          );
-        }
+          ),
+        );
+        setItems((previousItems) =>
+          [...previousItems, ...items2].filter(Boolean),
+        );
+      } catch (error) {
+        console.error("error while parsing files from clipboard:", error);
+        const handleI18nMessageResult = handleI18nMessage({
+          i18n,
+          message: error.message,
+        });
+        toast.error(
+          _10({
+            id: "Uhcg5w" /* Error: {errorMessage} */,
+            values: {
+              errorMessage: handleI18nMessageResult,
+            },
+          }),
+        );
       }
-    };
+    }
+  };
   return (
     <div>
       {items.length ? (
@@ -170,27 +176,29 @@ let DocumentUploadAndTextInput = React.forwardRef(function (
           mb="2"
           className={joinClassNames()}
         >
-          {items.map((item) => (
+          {items.map((attachmentFile) => (
             <AttachmentAndImageViewer
-              attachmentFile={item}
+              attachmentFile={attachmentFile}
               onRemove={() =>
-                setItems(items.filter((item2) => item2.id !== item.id))
+                setItems(
+                  items.filter((item2) => item2.id !== attachmentFile.id),
+                )
               }
               onPasteAsText={() =>
                 ((value3) => {
-                  let text = value3.text || "",
-                    current = ref.current,
-                    selectionStart = current?.selectionStart,
-                    selectionEnd = current?.selectionEnd;
+                  const text = value3.text || "";
+                  const current = ref.current;
+                  const selectionStart = current?.selectionStart;
+                  const selectionEnd = current?.selectionEnd;
                   setItems(items.filter((item2) => item2.id !== value3.id));
                   if (
                     selectionStart !== undefined &&
                     selectionEnd !== undefined
                   ) {
-                    setValue2(
-                      value2.slice(0, selectionStart) +
+                    setValue(
+                      defaultInputText2.slice(0, selectionStart) +
                         text +
-                        value2.slice(selectionEnd),
+                        defaultInputText2.slice(selectionEnd),
                     );
                     setTimeout(() => {
                       ref.current?.focus();
@@ -201,16 +209,16 @@ let DocumentUploadAndTextInput = React.forwardRef(function (
                     }, 300);
                     return;
                   }
-                  setValue2(text);
+                  setValue(text);
                   setTimeout(() => {
                     ref.current?.focus();
-                    let length = ref.current?.value.length || 0;
+                    const length = ref.current?.value.length || 0;
                     ref.current?.setSelectionRange(length, length);
                     ref.current?.scrollTo?.(0, ref.current.scrollHeight);
                   }, 300);
-                })(item)
+                })(attachmentFile)
               }
-              key={item.id}
+              key={attachmentFile.id}
             />
           ))}
         </WrappingRow>
@@ -223,16 +231,16 @@ let DocumentUploadAndTextInput = React.forwardRef(function (
             }}
           />
         </CenteredRow>
-        <ReactTextareaAutosizeReactTextareaAutosize
+        <TextareaAutosize
           data-element-id="simple-chat-message-input"
           className="bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 text-base dark:placeholder:text-slate-400 px-4 focus:ring-blue-600 focus:ring-2 grow border-none rounded-xl w-full resize-none max-h-[200px] sm:text-sm"
           ref={ref}
           autoFocus={true}
           placeholder={_10({
-            id: "Dqo8sL",
+            id: "Dqo8sL" /* Enter message... */,
           })}
-          value={value2}
-          onChange={(event) => setValue2(event.target.value)}
+          value={defaultInputText2}
+          onChange={(event) => setValue(event.target.value)}
           disabled={disabled}
           onPaste={handlePaste}
           onKeyDown={(event) => {
@@ -240,9 +248,9 @@ let DocumentUploadAndTextInput = React.forwardRef(function (
               event.preventDefault();
               callback();
             }
-            event.key === "Escape" &&
-              value2.length === 0 &&
+            if (event.key === "Escape" && defaultInputText2.length === 0) {
               onEscapeWithoutContent?.();
+            }
           }}
         />
         <ThemedButton
@@ -254,7 +262,7 @@ let DocumentUploadAndTextInput = React.forwardRef(function (
             callback();
           }}
         >
-          <Trans id="JlFcis" />
+          <Trans id="JlFcis" /* Send */ />
         </ThemedButton>
         {showRegenerate ? (
           <ThemedButton
@@ -264,7 +272,7 @@ let DocumentUploadAndTextInput = React.forwardRef(function (
             onClick={onRegenerate}
             data-tooltip-id="global"
             data-tooltip-content={_10({
-              id: "6exX-8",
+              id: "6exX-8" /* Regenerate */,
             })}
           >
             <RepeatIcon className="w-5 h-5" />

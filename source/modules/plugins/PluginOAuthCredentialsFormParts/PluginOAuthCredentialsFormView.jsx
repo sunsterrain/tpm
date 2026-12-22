@@ -12,9 +12,9 @@ import { WrappingRow } from "../../components/ui/WrappingRow.jsx";
 import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 export function PluginOAuthCredentialsFormView() {
-  let { i18n, _: _ } = useLingui(),
-    { serverHostConfig } = useChatRuntimeContext(),
-    managed = serverHostConfig?.managed;
+  const { i18n, _ } = useLingui();
+  const { serverHostConfig } = useChatRuntimeContext();
+  const managed = serverHostConfig?.managed;
   return (
     <Stack space="5">
       <div className="flex items-center gap-4 rounded-xl bg-gradient-to-br from-blue-50 to-white p-4 dark:from-blue-500/10 dark:to-white/[0.02]">
@@ -23,10 +23,10 @@ export function PluginOAuthCredentialsFormView() {
         </div>
         <div>
           <h3 className="m-0 text-lg font-semibold text-slate-900 dark:text-slate-100">
-            <Trans id="F-LOPH" />
+            <Trans id="F-LOPH" /* TypingMind Toolbox */ />
           </h3>
           <Paragraph className="m-0" mt="1" scale="sm" tone="soft">
-            <Trans id="-IKaP2" />
+            <Trans id="-IKaP2" /* A powerful toolbox for everyday tasks. */ />
           </Paragraph>
         </div>
       </div>
@@ -36,8 +36,18 @@ export function PluginOAuthCredentialsFormView() {
         extraClassName="leading-6"
         tone="body"
       >
-        <Trans id="XUSmtV" />{" "}
-        {managed ? <Trans id="Srp5ck" /> : <Trans id="-p1zA3" />}
+        <Trans
+          id="XUSmtV" /* Toolbox gives your AI the tools to work with files, analyze data, and create documents, me... */
+        />{" "}
+        {managed ? (
+          <Trans
+            id="Srp5ck" /* Included in TypingMind. Runs in your organization's server sandbox. */
+          />
+        ) : (
+          <Trans
+            id="-p1zA3" /* Runs privately in your browser. No server required. Free with TypingMind. */
+          />
+        )}
       </Paragraph>
       <ResponsiveGrid
         as="ul"
@@ -88,7 +98,7 @@ export function PluginOAuthCredentialsFormView() {
           extraClassName="leading-6"
           tone="soft"
         >
-          <Trans id="2t4RT4" />
+          <Trans id="2t4RT4" /* Network access is disabled by default. */ />
         </Paragraph>
       </Row>
     </Stack>

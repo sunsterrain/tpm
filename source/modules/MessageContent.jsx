@@ -6,7 +6,6 @@ import { CodeFileIcon } from "./icons/CodeFileIcon.jsx";
 import { TrashIcon } from "./icons/TrashIcon.jsx";
 import { PinOutlineIcon } from "./icons/PinOutlineIcon.jsx";
 import { ResponseTimestampButton } from "./MessageContentViews/ResponseTimestampButton.jsx";
-import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
 import {
   ImageContentBlock,
@@ -20,7 +19,7 @@ import "./plugins/PluginIcon.jsx";
 import { RawContentPreview } from "./icons/ReactIconsSingleGlyph.jsx";
 import "./chat/ArtifactPreviewAndToolbar.jsx";
 import { useChatRuntimeContext } from "./chat/ChatRuntimeContext.jsx";
-import * as React from "react";
+import { memo, useEffect, useState } from "react";
 import "react-tooltip";
 import "./icons/OverlappingSquaresIcon.jsx";
 import "./icons/MoreVerticalIcon.jsx";
@@ -62,7 +61,7 @@ import { WarningIcon } from "./icons/ReactIconsMediumPack.jsx";
 import "react-hot-toast";
 import { createPersistedState } from "./LocalState.jsx";
 import "./ui/ConfirmationButton.jsx";
-let items = [
+const items = [
   "edit",
   "delete",
   "copy",
@@ -73,7 +72,7 @@ let items = [
   "regenerate",
   "exclude-context",
 ];
-let MessageItem = React.memo(function ({
+const MessageItem = memo(function ({
   index,
   message,
   onDelete,
@@ -102,12 +101,12 @@ let MessageItem = React.memo(function ({
   selectMode = false,
   onToggleSelectMode,
 }) {
-  let { _: _ } = useLingui(),
-    { inlineStartPlace } = useTextDirection(),
-    { chatFeatures } = useChatRuntimeContext().serverHostConfig || {},
-    [flag, setFlag] = React.useState(false),
-    [flag2, setFlag2] = React.useState(false);
-  React.useEffect(() => {
+  const { _ } = useLingui();
+  const { inlineStartPlace } = useTextDirection();
+  const { chatFeatures } = useChatRuntimeContext().serverHostConfig || {};
+  const [flag, setFlag] = useState(false);
+  const [flag2, setFlag2] = useState(false);
+  useEffect(() => {
     let setTimeoutResult;
     if (flag2) {
       setTimeoutResult = setTimeout(() => {
@@ -118,199 +117,201 @@ let MessageItem = React.memo(function ({
       };
     }
   }, [flag2]);
-  React.useEffect(() => {
+  useEffect(() => {
     if (flag) {
-      let setTimeoutResult = setTimeout(() => {
+      const setTimeoutResult = setTimeout(() => {
         setFlag(false);
       }, 2e3);
       return () => clearTimeout(setTimeoutResult);
     }
   }, [flag]);
   if (!isChatFeatureEnabled("messageActions", chatFeatures)) return null;
-  let filtered = [
-      isChatFeatureEnabled("messageActions.pin", chatFeatures) &&
-      showPin &&
-      onlyShowActions.includes("pin")
-        ? {
-            Icon: PinOutlineIcon,
-            onClick: () => onPin(index),
-            id: "pin-message-button",
-            label: pinned
-              ? _({
-                  id: "nWMRxa",
-                })
-              : _({
-                  id: "qVkGWK",
-                }),
-          }
-        : null,
-      isChatFeatureEnabled("messageActions.delete", chatFeatures) &&
-      showDeleteButton &&
-      onlyShowActions.includes("delete")
-        ? {
-            Icon: TrashIcon,
-            id: "delete-message-button",
-            onClick: (event) => {
-              if (flag2)
-                message.uuid
-                  ? onDelete(message.uuid)
-                  : console.error(
-                      "Fail to delete because message UUID is missing",
-                      message,
-                    );
-              else {
-                event.stopPropagation();
-                setFlag2(true);
-              }
-            },
-            label: flag2
-              ? _({
-                  id: "Aqw8Kb",
-                })
-              : _({
-                  id: "cnGeoo",
-                }),
-            className: flag2 && "!bg-red-500 text-white",
-          }
-        : null,
-      isChatFeatureEnabled("messageActions.show-raw", chatFeatures) &&
-      showRawButton &&
-      onlyShowActions.includes("show-raw")
-        ? {
-            Icon: CodeFileIcon,
-            onClick: () => setShowRaw(!showRaw),
-            id: "show-raw-message-button",
-            label: showRaw
-              ? _({
-                  id: "2PtsU5",
-                })
-              : _({
-                  id: "rlNC9x",
-                }),
-          }
-        : null,
-      isChatFeatureEnabled("messageActions.play", chatFeatures) &&
-      showPlayButton &&
-      onlyShowActions.includes("play")
-        ? {
-            Icon: PlayIcon,
-            onClick: () => onPlay(index),
-            id: "play-message-button",
-            label: _({
-              id: "T91vKp",
-            }),
-          }
-        : null,
-      isChatFeatureEnabled("messageActions.fork", chatFeatures) &&
-      showFork &&
-      onlyShowActions.includes("fork")
-        ? {
-            Icon: BranchSplitIcon,
-            onClick: () => onForkChat(index),
-            id: "fork-chat-message-button",
-            label: _({
-              id: "uNHU5d",
-            }),
-          }
-        : null,
-      isChatFeatureEnabled("messageActions.copy", chatFeatures) &&
-      showCopy &&
-      onlyShowActions.includes("copy")
-        ? {
-            Icon: ClipboardCheckIcon,
-            id: "copy-with-formatting-button",
-            onClick: () => {
-              let list = "";
-              document
-                .querySelectorAll(
-                  `[data-element-id='ai-response'][data-message-uuid='${message.uuid}'] > *:not(${["thinking-block", "citations-block", "additional-actions-of-response-container"].map((item) => `[data-element-id='${item}']`).join(",")})`,
-                )
-                .forEach((item) => {
-                  list += item.outerHTML;
-                });
-              let blob = new Blob([list], {
-                  type: "text/html",
-                }),
-                blob2 = new Blob([textContent], {
-                  type: "text/plain",
-                });
-              navigator.clipboard.write([
-                new ClipboardItem({
-                  ...(list.length
-                    ? {
-                        "text/html": blob,
-                      }
-                    : {}),
-                  "text/plain": blob2,
-                }),
-              ]);
-            },
-            label: _({
-              id: "6SPXYg",
-            }),
-          }
-        : null,
-      isChatFeatureEnabled("messageActions.exclude-context", chatFeatures) &&
-      onlyShowActions.includes("exclude-context")
-        ? {
-            Icon: message.contextClearedAt ? EyeIcon : EyeOffIcon,
-            id: "toggle-exclude-from-context-button",
-            onClick: () =>
-              changeExcludeContextStatus({
-                messageUUID: message.uuid,
-                exclude: !message.contextClearedAt,
+  const filtered = [
+    isChatFeatureEnabled("messageActions.pin", chatFeatures) &&
+    showPin &&
+    onlyShowActions.includes("pin")
+      ? {
+          Icon: PinOutlineIcon,
+          onClick: () => onPin(index),
+          id: "pin-message-button",
+          label: pinned
+            ? _({
+                id: "nWMRxa" /* Unpin */,
+              })
+            : _({
+                id: "qVkGWK" /* Pin */,
               }),
-            label: message.contextClearedAt
-              ? _({
-                  id: "8W_ZNi",
-                })
-              : _({
-                  id: "9q4vMl",
-                }),
-            tooltip: message.contextClearedAt
-              ? _({
-                  id: "G9scfG",
-                })
-              : _({
-                  id: "ljqaqs",
-                }),
-          }
-        : null,
-      onToggleSelectMode
-        ? {
-            Icon: ChecklistIcon,
-            id: "toggle-select-mode-button",
-            onClick: () => onToggleSelectMode(message.uuid),
-            label: selectMode
-              ? _({
-                  id: "fA6s7G",
-                })
-              : _({
-                  id: "XZ1uwK",
-                }),
-          }
-        : null,
-    ].filter(Boolean),
-    formatLocalizedDateResult =
-      showTimestamp && message.createdAt
-        ? formatLocalizedDate(
-            new Date(message.createdAt),
-            "dd MMM yyyy, HH:mm:ss",
-          )
-        : null,
-    el =
-      showTimestamp && message.updatedAt
-        ? formatLocalizedDate(
-            new Date(message.updatedAt),
-            "dd MMM yyyy, HH:mm:ss",
-          )
-        : null;
+        }
+      : null,
+    isChatFeatureEnabled("messageActions.delete", chatFeatures) &&
+    showDeleteButton &&
+    onlyShowActions.includes("delete")
+      ? {
+          Icon: TrashIcon,
+          id: "delete-message-button",
+          onClick: (event) => {
+            if (flag2) {
+              if (message.uuid) {
+                onDelete(message.uuid);
+              } else {
+                console.error(
+                  "Fail to delete because message UUID is missing",
+                  message,
+                );
+              }
+            } else {
+              event.stopPropagation();
+              setFlag2(true);
+            }
+          },
+          label: flag2
+            ? _({
+                id: "Aqw8Kb" /* Sure? */,
+              })
+            : _({
+                id: "cnGeoo" /* Delete */,
+              }),
+          className: flag2 && "!bg-red-500 text-white",
+        }
+      : null,
+    isChatFeatureEnabled("messageActions.show-raw", chatFeatures) &&
+    showRawButton &&
+    onlyShowActions.includes("show-raw")
+      ? {
+          Icon: CodeFileIcon,
+          onClick: () => setShowRaw(!showRaw),
+          id: "show-raw-message-button",
+          label: showRaw
+            ? _({
+                id: "2PtsU5" /* Hide raw */,
+              })
+            : _({
+                id: "rlNC9x" /* Show raw */,
+              }),
+        }
+      : null,
+    isChatFeatureEnabled("messageActions.play", chatFeatures) &&
+    showPlayButton &&
+    onlyShowActions.includes("play")
+      ? {
+          Icon: PlayIcon,
+          onClick: () => onPlay(index),
+          id: "play-message-button",
+          label: _({
+            id: "T91vKp" /* Play */,
+          }),
+        }
+      : null,
+    isChatFeatureEnabled("messageActions.fork", chatFeatures) &&
+    showFork &&
+    onlyShowActions.includes("fork")
+      ? {
+          Icon: BranchSplitIcon,
+          onClick: () => onForkChat(index),
+          id: "fork-chat-message-button",
+          label: _({
+            id: "uNHU5d" /* Fork chat from here */,
+          }),
+        }
+      : null,
+    isChatFeatureEnabled("messageActions.copy", chatFeatures) &&
+    showCopy &&
+    onlyShowActions.includes("copy")
+      ? {
+          Icon: ClipboardCheckIcon,
+          id: "copy-with-formatting-button",
+          onClick: () => {
+            let list = "";
+            document
+              .querySelectorAll(
+                `[data-element-id='ai-response'][data-message-uuid='${message.uuid}'] > *:not(${["thinking-block", "citations-block", "additional-actions-of-response-container"].map((item) => `[data-element-id='${item}']`).join(",")})`,
+              )
+              .forEach((item) => {
+                list += item.outerHTML;
+              });
+            const blob = new Blob([list], {
+              type: "text/html",
+            });
+            const blob2 = new Blob([textContent], {
+              type: "text/plain",
+            });
+            navigator.clipboard.write([
+              new ClipboardItem({
+                ...(list.length
+                  ? {
+                      "text/html": blob,
+                    }
+                  : {}),
+                "text/plain": blob2,
+              }),
+            ]);
+          },
+          label: _({
+            id: "6SPXYg" /* Copy with formatting */,
+          }),
+        }
+      : null,
+    isChatFeatureEnabled("messageActions.exclude-context", chatFeatures) &&
+    onlyShowActions.includes("exclude-context")
+      ? {
+          Icon: message.contextClearedAt ? EyeIcon : EyeOffIcon,
+          id: "toggle-exclude-from-context-button",
+          onClick: () =>
+            changeExcludeContextStatus({
+              messageUUID: message.uuid,
+              exclude: !message.contextClearedAt,
+            }),
+          label: message.contextClearedAt
+            ? _({
+                id: "8W_ZNi" /* Include in context */,
+              })
+            : _({
+                id: "9q4vMl" /* Exclude from context */,
+              }),
+          tooltip: message.contextClearedAt
+            ? _({
+                id: "G9scfG" /* Include this message in the conversation context so the AI can see it in future responses */,
+              })
+            : _({
+                id: "ljqaqs" /* Exclude this message from the conversation context so the AI won't see it in future respon... */,
+              }),
+        }
+      : null,
+    onToggleSelectMode
+      ? {
+          Icon: ChecklistIcon,
+          id: "toggle-select-mode-button",
+          onClick: () => onToggleSelectMode(message.uuid),
+          label: selectMode
+            ? _({
+                id: "fA6s7G" /* Exit select mode */,
+              })
+            : _({
+                id: "XZ1uwK" /* Enter select mode */,
+              }),
+        }
+      : null,
+  ].filter(Boolean);
+  const formatLocalizedDateResult =
+    showTimestamp && message.createdAt
+      ? formatLocalizedDate(
+          new Date(message.createdAt),
+          "dd MMM yyyy, HH:mm:ss",
+        )
+      : null;
+  const el =
+    showTimestamp && message.updatedAt
+      ? formatLocalizedDate(
+          new Date(message.updatedAt),
+          "dd MMM yyyy, HH:mm:ss",
+        )
+      : null;
   return (
     <ResponseTimestampButton
-      J={_}
+      J10={_}
       showTimestamp={showTimestamp}
       message={message}
-      ei={formatLocalizedDateResult}
+      formatLocalizedDateResult={formatLocalizedDateResult}
       el={el}
       pinMessageToUrl={pinMessageToUrl}
       chatFeatures={chatFeatures}
@@ -322,99 +323,104 @@ let MessageItem = React.memo(function ({
       onEditMessage={onEditMessage}
       index={index}
       showCopy={showCopy}
-      ee={flag}
+      ee2={flag}
       textContent={textContent}
-      et={setFlag}
-      ea={filtered}
+      setFlag={setFlag}
+      filtered={filtered}
       inlineStartPlace={inlineStartPlace}
     />
   );
 });
 import "./MessageContentParts/ThinkingBlockView.jsx";
 function BlockView({ block }) {
-  return block.type === "text" ? (
-    <RawContentPreview rawContent={block.text} />
-  ) : block.type === ATTACHMENT_REF_TYPE ? (
-    <ImageContentBlock attachmentID={block.id} />
-  ) : block.type === SKILL_RESOURCE_TYPE ? (
-    <Text
-      layout="inlineFlex"
-      className="items-center"
-      gap="1"
-      tone="grayMuted"
-      scale="xs"
-    >
-      <PaperclipIcon className="w-3 h-3 flex-shrink-0" />
-      <span className="break-all">
-        {block.skill}/{block.path}
-      </span>
-    </Text>
-  ) : ATTACHMENT_BLOCK_TYPES.includes(block.type) ? (
-    <BlockAllowPreviewView block={block} />
-  ) : (
+  if (block.type === "text") {
+    return <RawContentPreview rawContent={block.text} />;
+  }
+  if (block.type === ATTACHMENT_REF_TYPE) {
+    return <ImageContentBlock attachmentID={block.id} />;
+  }
+  if (block.type === SKILL_RESOURCE_TYPE) {
+    return (
+      <Text
+        layout="inlineFlex"
+        className="items-center"
+        gap="1"
+        tone="grayMuted"
+        scale="xs"
+      >
+        <PaperclipIcon className="w-3 h-3 flex-shrink-0" />
+        <span className="break-all">
+          {block.skill}/{block.path}
+        </span>
+      </Text>
+    );
+  }
+  if (ATTACHMENT_BLOCK_TYPES.includes(block.type)) {
+    return <BlockAllowPreviewView block={block} />;
+  }
+  return (
     <GrayItalicNote>
-      <Trans id="Orqrxx" />
+      <Trans id="Orqrxx" /* Unsupported Content Type */ />
     </GrayItalicNote>
   );
 }
-import "./MessageContentParts/ToolUseDetailsButtonView.jsx";
+import "./MessageContentParts/ToolUseDetailsButton.jsx";
 import "./MessageContentParts/UserMessageView.jsx";
 import "./MessageContentParts/WebsearchCallsBlockView.jsx";
-function joinClassNames(...args) {
-  return args.filter(Boolean).join(" ");
-}
-import "./MessageContentParts/WebsearchSourcesButtonView.jsx";
-let createPrefixedUrlKey = ({ prefix, url }) =>
+import "./MessageContentParts/WebsearchSourcesButton.jsx";
+const createPrefixedUrlKey = ({ prefix, url }) =>
   url && typeof url == "string" ? `${prefix}_${md5Hash(url)}` : null;
-let getToolCalls = (value) => {
-  let list = Array.isArray(value?.tool_calls)
-    ? value.tool_calls.filter(Boolean)
+const getToolCalls = (message) => {
+  const list = Array.isArray(message?.tool_calls)
+    ? message.tool_calls.filter(Boolean)
     : [];
-  return list.length > 0
-    ? list
-    : value?.function_call
-      ? [
-          {
-            function: value.function_call,
-          },
-        ]
-      : [];
+  if (list.length > 0) {
+    return list;
+  }
+  if (message?.function_call) {
+    return [
+      {
+        function: message.function_call,
+      },
+    ];
+  }
+  return [];
 };
-let hasTextContent = (value) => {
-  let content = value?.content;
+const hasTextContent = (message) => {
+  const content = message?.content;
   return typeof content == "string"
     ? !!content.trim()
     : !!Array.isArray(content) &&
         content.some((item) => item?.type === "text" && !!item.text?.trim());
 };
-let hasReasoningContent = (value) =>
-  !!value?.reasoning_content ||
-  (!!Array.isArray(value?.content) &&
-    value.content.some((item) => item.type === "thinking" && item.thinking));
-let getTruncationReason = (value) =>
-  value?.finish === "model_context_window_exceeded"
+const hasReasoningContent = (message) =>
+  !!message?.reasoning_content ||
+  (!!Array.isArray(message?.content) &&
+    message.content.some((item) => item.type === "thinking" && item.thinking));
+const getTruncationReason = (message) =>
+  message?.finish === "model_context_window_exceeded"
     ? "context-window"
-    : value?.finish !== "length"
+    : message?.finish !== "length"
       ? null
-      : hasVisibleContent(value) ||
-          hasProviderToolCalls(value) ||
-          getToolCalls(value).length > 0
+      : hasVisibleContent(message) ||
+          hasProviderToolCalls(message) ||
+          getToolCalls(message).length > 0
         ? "answer"
-        : value?.reasoning_content ||
-            (Array.isArray(value?.content) &&
-              value.content.some(
+        : message?.reasoning_content ||
+            (Array.isArray(message?.content) &&
+              message.content.some(
                 (item) =>
                   item?.type === "thinking" ||
                   item?.type === "redacted_thinking",
               ))
           ? "thinking"
           : "no-answer";
-let isMessageIncomplete = (value) =>
-  value.finish === "incomplete" || !!getTruncationReason(value);
-let hasVisibleContent = (value) =>
-  !!hasTextContent(value) ||
-  (Array.isArray(value.content) &&
-    value.content.some(
+const isMessageIncomplete = (message) =>
+  message.finish === "incomplete" || !!getTruncationReason(message);
+const hasVisibleContent = (message) =>
+  !!hasTextContent(message) ||
+  (Array.isArray(message.content) &&
+    message.content.some(
       (item) =>
         ![
           "text",
@@ -430,7 +436,7 @@ let hasVisibleContent = (value) =>
           "redacted_thinking",
         ].includes(item.type),
     ));
-let callback = ({ activityGroup, startedAt, finishedAt }) => {
+const getActivityDuration = ({ activityGroup, startedAt, finishedAt }) => {
   if (
     Number.isFinite(startedAt) &&
     Number.isFinite(finishedAt) &&
@@ -446,13 +452,13 @@ let callback = ({ activityGroup, startedAt, finishedAt }) => {
     );
   }
 };
-let ensureActivityGroup = (value, value2) => {
+const ensureActivityGroup = (value, part) => {
   if (!value.currentActivityGroup) {
-    let options = {
+    const options = {
       kind: "activity-group",
       active: false,
       id: `activity-${value.activityGroupAnchor}`,
-      index: value2.index,
+      index: part.index,
       startedAt: undefined,
       finishedAt: undefined,
       parts: [],
@@ -460,241 +466,257 @@ let ensureActivityGroup = (value, value2) => {
     value.currentActivityGroup = options;
     value.displayPlan.push(options);
   }
-  let currentActivityGroup = value.currentActivityGroup,
-    { message } = value2;
-  (message.role === "tool" || message.role === "function") &&
-    callback({
+  const currentActivityGroup = value.currentActivityGroup;
+  const { message } = part;
+  if (message.role === "tool" || message.role === "function") {
+    getActivityDuration({
       activityGroup: currentActivityGroup,
       ...message.toolExecution,
     });
-  value2.renderOnly === "provider-tools" &&
-    callback({
+  }
+  if (part.renderOnly === "provider-tools") {
+    getActivityDuration({
       activityGroup: currentActivityGroup,
       ...message.providerToolTiming,
     });
+  }
   if (
-    value2.renderOnly === "thinking" &&
+    part.renderOnly === "thinking" &&
     (message.reasoning_content &&
-      callback({
+      getActivityDuration({
         activityGroup: currentActivityGroup,
         startedAt: message._reasoning_start,
         finishedAt: message._reasoning_finish,
       }),
     Array.isArray(message.content))
-  )
-    for (let item of message.content)
-      item.type === "thinking" &&
-        item.thinking &&
-        callback({
+  ) {
+    for (const item of message.content) {
+      if (item.type === "thinking" && item.thinking) {
+        getActivityDuration({
           activityGroup: currentActivityGroup,
           startedAt: item._reasoning_start,
           finishedAt: item._reasoning_finish,
         });
-  currentActivityGroup.parts.push(value2);
+      }
+    }
+  }
+  currentActivityGroup.parts.push(part);
 };
-let pushContentMessage = (value, value2) => {
+const pushContentMessage = (value, part) => {
   value.currentActivityGroup = null;
   value.displayPlan.push({
-    ...value2,
+    ...part,
     kind: "message",
     renderOnly: "content",
   });
   value.activityGroupAnchor += ":content";
 };
-let callback4 = (value, value2) => {
-  let { message } = value2,
-    text = value2.streaming ? "assistant" : message.role,
-    value3 = [
-      "clear-context",
-      "tm_context_summary",
-      "tm_multi_responses",
-    ].includes(message.type),
-    value4 = ["assistant", "tool", "function"].includes(text);
+const getActivityKind = (value, part) => {
+  const { message } = part;
+  const text = part.streaming ? "assistant" : message.role;
+  const value3 = [
+    "clear-context",
+    "tm_context_summary",
+    "tm_multi_responses",
+  ].includes(message.type);
+  const value4 = ["assistant", "tool", "function"].includes(text);
   if (value3 || !value4) {
     value.currentActivityGroup = null;
     value.displayPlan.push({
-      ...value2,
+      ...part,
       kind: "message",
     });
     return;
   }
-  if (text === "tool" || text === "function")
-    return void ensureActivityGroup(value, value2);
-  let hasReasoningContentResult = hasReasoningContent(message),
-    matches = getToolCalls(message).length > 0,
-    hasProviderToolCallsResult = hasProviderToolCalls(message),
-    hasVisibleContentResult =
-      hasVisibleContent(message) ||
-      (!hasReasoningContentResult && !matches && !hasProviderToolCallsResult);
-  hasReasoningContentResult &&
+  if (text === "tool" || text === "function") {
+    ensureActivityGroup(value, part);
+    return;
+  }
+  const hasReasoningContentResult = hasReasoningContent(message);
+  const matches = getToolCalls(message).length > 0;
+  const hasProviderToolCallsResult = hasProviderToolCalls(message);
+  const hasVisibleContentResult =
+    hasVisibleContent(message) ||
+    (!hasReasoningContentResult && !matches && !hasProviderToolCallsResult);
+  if (hasReasoningContentResult) {
     ensureActivityGroup(value, {
-      ...value2,
+      ...part,
       renderOnly: "thinking",
     });
-  hasProviderToolCallsResult &&
+  }
+  if (hasProviderToolCallsResult) {
     ensureActivityGroup(value, {
-      ...value2,
+      ...part,
       renderOnly: "provider-tools",
     });
-  hasVisibleContentResult && pushContentMessage(value, value2);
-  matches &&
+  }
+  if (hasVisibleContentResult) {
+    pushContentMessage(value, part);
+  }
+  if (matches) {
     ensureActivityGroup(value, {
-      ...value2,
+      ...part,
       renderOnly: "tools",
     });
-  !hasVisibleContentResult &&
-    isMessageIncomplete(message) &&
-    pushContentMessage(value, value2);
+  }
+  if (!hasVisibleContentResult && isMessageIncomplete(message)) {
+    pushContentMessage(value, part);
+  }
 };
 const appendDeltaToDisplayPlan = ({ displayPlan, loading, deltaMessage }) => {
   if (!loading) return displayPlan;
-  let entry = displayPlan.at(-1),
-    matches = entry?.kind === "activity-group",
-    value = matches ? entry.parts.at(-1) : entry;
-  if (value?.message.type === "tm_multi_responses") return displayPlan;
-  let amount = (value?.index ?? -1) + 1,
-    text = value ? `message-${value.index}` : "new",
-    uuid = value?.message.uuid || text,
-    value2 = {
-      displayPlan: [...displayPlan],
-      currentActivityGroup: null,
-      activityGroupAnchor: uuid,
-    };
+  const entry = displayPlan.at(-1);
+  const matches = entry?.kind === "activity-group";
+  const error = matches ? entry.parts.at(-1) : entry;
+  if (error?.message.type === "tm_multi_responses") return displayPlan;
+  const amount = (error?.index ?? -1) + 1;
+  const text = error ? `message-${error.index}` : "new";
+  const uuid = error?.message.uuid || text;
+  const value2 = {
+    displayPlan: [...displayPlan],
+    currentActivityGroup: null,
+    activityGroupAnchor: uuid,
+  };
   if (matches) {
-    let options = {
+    const options = {
       ...entry,
       parts: [...entry.parts],
     };
     value2.displayPlan[value2.displayPlan.length - 1] = options;
     value2.currentActivityGroup = options;
   }
-  deltaMessage &&
+  if (
+    deltaMessage &&
     (hasVisibleContent(deltaMessage) ||
       isMessageIncomplete(deltaMessage) ||
       hasReasoningContent(deltaMessage) ||
       hasProviderToolCalls(deltaMessage) ||
-      getToolCalls(deltaMessage).length > 0) &&
-    callback4(value2, {
+      getToolCalls(deltaMessage).length > 0)
+  ) {
+    getActivityKind(value2, {
       message: deltaMessage,
       index: amount,
       streaming: true,
     });
-  let currentActivityGroup = value2.currentActivityGroup,
-    matches2 = value2.displayPlan.length > displayPlan.length,
-    matches3 = entry?.kind === "message" && entry.renderOnly === "content";
+  }
+  const currentActivityGroup = value2.currentActivityGroup;
+  const matches2 = value2.displayPlan.length > displayPlan.length;
+  const matches3 = entry?.kind === "message" && entry.renderOnly === "content";
   if (currentActivityGroup) {
     currentActivityGroup.active = true;
     currentActivityGroup.finishedAt = undefined;
-  } else
-    matches2 ||
-      matches3 ||
-      value2.displayPlan.push({
-        kind: "activity-group",
-        id: `activity-${uuid}`,
-        index: amount,
-        parts: [],
-        active: true,
-      });
+  } else if (!(matches2 || matches3)) {
+    value2.displayPlan.push({
+      kind: "activity-group",
+      id: `activity-${uuid}`,
+      index: amount,
+      parts: [],
+      active: true,
+    });
+  }
   return value2.displayPlan;
 };
 const MessageContent__ = ({ messages }) => {
-  let value = {
+  const value = {
     displayPlan: [],
     currentActivityGroup: null,
   };
   messages.forEach((message, index) => {
-    let amount = index - 1,
-      message2 = messages[amount],
-      text = index > 0 ? `message-${amount}` : "new";
+    const amount = index - 1;
+    const message2 = messages[amount];
+    const text = index > 0 ? `message-${amount}` : "new";
     value.activityGroupAnchor = message2?.uuid || text;
-    callback4(value, {
-      message: message,
-      index: index,
+    getActivityKind(value, {
+      message,
+      index,
     });
   });
   return value.displayPlan;
 };
-let CODE_FENCE_OPEN_PATTERN = /^[ \t]*(`{3,}|~{3,})(.*)$/;
-let CODE_FENCE_CLOSE_PATTERN = /^[ \t]*(`{3,}|~{3,})[ \t]*$/;
-let INLINE_CODE_PATTERN = /(`+)(?!`)[\s\S]*?(?<!`)\1(?!`)/g;
-let BLOCK_MATH_PATTERN = /\\\[(\s*[\s\S]*?)\\\]/g;
-let INLINE_MATH_PATTERN = /\\\((\s*[\s\S]*?)\\\)/g;
+const CODE_FENCE_OPEN_PATTERN = /^[ \t]*(`{3,}|~{3,})(.*)$/;
+const CODE_FENCE_CLOSE_PATTERN = /^[ \t]*(`{3,}|~{3,})[ \t]*$/;
+const INLINE_CODE_PATTERN = /(`+)(?!`)[\s\S]*?(?<!`)\1(?!`)/g;
+const BLOCK_MATH_PATTERN = /\\\[(\s*[\s\S]*?)\\\]/g;
+const INLINE_MATH_PATTERN = /\\\((\s*[\s\S]*?)\\\)/g;
 function toDollarMath(text) {
   return text
-    .replace(BLOCK_MATH_PATTERN, (value, value2) => "$$" + value2 + "$$")
-    .replace(INLINE_MATH_PATTERN, (value, value2) => "$$" + value2 + "$$");
+    .replace(BLOCK_MATH_PATTERN, (match, value2) => "$$" + value2 + "$$")
+    .replace(INLINE_MATH_PATTERN, (match, value2) => "$$" + value2 + "$$");
 }
-import "./MessageContentParts/ResponseCitationsToggleButtonView.jsx";
+import "./MessageContentParts/ResponseCitationsToggleButton.jsx";
 function MessageContentView() {
   return (
     <Stack className="text-yellow-600" textSize="xs" textAlign="start">
       <Row weight="semibold" mb="1">
         <WarningIcon className="inline-block me-1 w-4 h-4" />
-        <Trans id="0OOM9Q" />
+        <Trans id="0OOM9Q" /* Incomplete Response */ />
       </Row>
       <div>
-        <Trans id="5s_HP0" />
+        <Trans
+          id="5s_HP0" /* The AI response could not be completed due to an internal restriction or limit. Please try... */
+        />
       </div>
     </Stack>
   );
 }
-let usePluginOAuthTokens = createPersistedState("usePluginOAuthTokens");
-let messageLkE00_ = {
-  id: "lkE00_",
+const usePluginOAuthTokens = createPersistedState("usePluginOAuthTokens");
+const messageLkE00_ = {
+  id: "lkE00_" /* Something went wrong. Please try again later. */,
 };
-import "./MessageContentParts/PluginOauthDisconnectButtonView.jsx";
-function joinClassNames2(...args) {
-  return args.filter(Boolean).join(" ");
-}
-function wrapJsonInCodeFence(value) {
-  let json = value || "";
+import "./MessageContentParts/PluginOauthDisconnectButton.jsx";
+function wrapJsonInCodeFence(messageText) {
+  let json = messageText || "";
   try {
-    let parsed = JSON.parse(json);
-    (typeof parsed == "object" || Array.isArray(parsed)) &&
-      (json = `\`\`\`json
+    const parsed = JSON.parse(json);
+    if (typeof parsed == "object" || Array.isArray(parsed)) {
+      json = `\`\`\`json
 ${json}
-\`\`\``);
+\`\`\``;
+    }
   } catch (error) {}
   return (function (text) {
-    let items2 = [],
-      parts = text.split(/(?<=\n)/),
-      text2 = "",
-      value2 = null,
-      callback6 = (value3) => {
-        text2 &&
-          items2.push({
-            text: text2,
-            isCode: value3,
-          });
-        text2 = "";
-      };
-    for (let part of parts) {
-      if (value2) {
+    const items2 = [];
+    const parts = text.split(/(?<=\n)/);
+    let text2 = "";
+    let openFence = null;
+    const callback6 = (isCode) => {
+      if (text2) {
+        items2.push({
+          text: text2,
+          isCode,
+        });
+      }
+      text2 = "";
+    };
+    for (const part of parts) {
+      if (openFence) {
         text2 += part;
         if (
           (function ({ line, openFence }) {
-            let match = line
+            const match = line
               .replace(/\r?\n$/, "")
               .match(CODE_FENCE_CLOSE_PATTERN);
             if (!match) return false;
-            let [, list] = match;
+            const [, list] = match;
             return (
               list[0] === openFence.char && list.length >= openFence.length
             );
           })({
             line: part,
-            openFence: value2,
+            openFence,
           })
         ) {
           callback6(true);
-          value2 = null;
+          openFence = null;
         }
         continue;
       }
-      let value3 = (function (text3) {
-        let match = text3.replace(/\r?\n$/, "").match(CODE_FENCE_OPEN_PATTERN);
+      const value3 = (function (text3) {
+        const match = text3
+          .replace(/\r?\n$/, "")
+          .match(CODE_FENCE_OPEN_PATTERN);
         if (!match) return null;
-        let [, list, value4] = match;
+        const [, list, value4] = match;
         return list[0] === "`" && value4.includes("`")
           ? null
           : {
@@ -704,22 +726,22 @@ ${json}
       })(part);
       if (value3) {
         callback6(false);
-        value2 = value3;
+        openFence = value3;
       }
       text2 += part;
     }
-    callback6(value2 !== null);
+    callback6(openFence !== null);
     return items2;
   })(json || "")
     .map((item) => {
       if (item.isCode) return item.text;
-      var text = item.text;
-      let text2 = "",
-        number = 0;
-      for (let item2 of text.matchAll(INLINE_CODE_PATTERN)) {
-        text2 += toDollarMath(text.slice(number, item2.index));
-        text2 += item2[0];
-        number = item2.index + item2[0].length;
+      const text = item.text;
+      let text2 = "";
+      let number = 0;
+      for (const match of text.matchAll(INLINE_CODE_PATTERN)) {
+        text2 += toDollarMath(text.slice(number, match.index));
+        text2 += match[0];
+        number = match.index + match[0].length;
       }
       return text2 + toDollarMath(text.slice(number));
     })
@@ -730,16 +752,14 @@ import { Text } from "./components/ui/Text.jsx";
 import { GrayItalicNote } from "./components/common/GrayItalicNote.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
 import { Row } from "./components/ui/Row.jsx";
-let ConversationMessages = createConversationMessages();
+const ConversationMessages = createConversationMessages();
 export {
-  joinClassNames,
   usePluginOAuthTokens,
   messageLkE00_,
   isMessageIncomplete as eb,
   getTruncationReason,
   createPrefixedUrlKey,
   wrapJsonInCodeFence,
-  joinClassNames2,
   MessageItem,
   BlockView,
   MessageContentView,

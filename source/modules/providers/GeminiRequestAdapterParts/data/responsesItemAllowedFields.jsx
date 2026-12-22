@@ -1,4 +1,4 @@
-export let responsesItemAllowedFields = {
+export const responsesItemAllowedFields = {
   message: ["id", "type", "role", "content", "status"],
   function_call: [
     "id",

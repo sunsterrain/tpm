@@ -1,20 +1,20 @@
-import { chatComposerHandler3 } from "../ChatComposerHandlers/chatComposerHandler3.jsx";
-import * as React from "react";
-import { appendReplyAndSubmit2 } from "../ChatComposerHandlers/appendReplyAndSubmit2.jsx";
+import { submitMessage } from "../ChatComposerHandlers/submitMessage.jsx";
+import { useCallback, useEffect, useEffectEvent } from "react";
+import { persistChatAfterReply } from "../ChatComposerHandlers/persistChatAfterReply.jsx";
 import { resolveStoredLocale } from "../../LocaleCookie.jsx";
 import SupportedLocaleCatalog from "../../data/SupportedLocaleCatalog.jsx";
 import { chatTitlePrompt } from "../../ChatUtilities.jsx";
-import "../ChatComposerHandlers/chatComposerHandler4.jsx";
-import "../ChatComposerHandlers/chatComposerCallback7.jsx";
+import "../ChatComposerHandlers/getPromptSearchRange.jsx";
+import "../ChatComposerHandlers/regenerateFromMessage.jsx";
 export function useChatComposerAppendReplyAndSubmit({
   automaticTitle,
-  callback,
-  callback10,
-  callback13,
-  callback17,
+  persistMessages,
+  scrollChatTo,
+  scrollChatThrottled,
+  focusTextInput,
   callback19,
-  callback21,
-  callback22,
+  getWelcomeMessages,
+  findCharacterByTitle,
   callback23,
   callback30,
   callback31,
@@ -23,8 +23,8 @@ export function useChatComposerAppendReplyAndSubmit({
   callback35,
   callback36,
   callback37,
-  callback5,
-  callback9,
+  cancelWaitingSend,
+  clearDraft,
   character,
   chatController,
   chatID,
@@ -40,35 +40,35 @@ export function useChatComposerAppendReplyAndSubmit({
   inert,
   isTemporaryChat,
   loading,
-  matches4,
-  matches7,
-  matches8,
+  matches4: matches,
+  isMultiModel: matches7,
+  isMultiModelResponseShown: matches8,
   messages,
   metadata,
   modelInfo,
   onNewChatPersisted,
   onTemporaryChatStarted,
   persisted,
-  ref2,
-  ref4,
+  isSendWaitingRef,
+  chatUploadsRef,
   selectedMultimodelIDs,
   setInert,
   setPersisted,
   setShowFirstMsgTooltip,
   setState,
-  setState3,
-  state3,
-  state4,
-  streaming3,
+  setDraftAttachments: setState3,
+  draftAttachments,
+  pendingUploads,
+  isStreaming: streaming,
   titleGenerationSettings,
-  value26,
+  activeModelParameters,
   value28,
   value32,
 }) {
-  let callback38 = () =>
-    chatComposerHandler3({
+  const handleSubmitMessage = () =>
+    submitMessage({
       appendReplyAndSubmit,
-      callback22,
+      findCharacterByTitle,
       callback33,
       callback35,
       callback36,
@@ -81,48 +81,53 @@ export function useChatComposerAppendReplyAndSubmit({
       handleClose,
       handleMessageContentUpdate,
       loading,
-      matches4,
-      ref2,
-      ref4,
+      matches4: matches,
+      isSendWaitingRef,
+      chatUploadsRef,
       setInert,
       setShowFirstMsgTooltip,
-      setState3,
-      state3,
-      state4,
+      setDraftAttachments: setState3,
+      draftAttachments,
+      pendingUploads,
       value32,
     });
-  let callback39 = React.useEffectEvent(() => {
-    if (ref2.current && !ref4.current.pendingAttachmentSet.size) {
-      callback5();
-      callback38();
+  const callback39 = useEffectEvent(() => {
+    if (
+      isSendWaitingRef.current &&
+      !chatUploadsRef.current.pendingAttachmentSet.size
+    ) {
+      cancelWaitingSend();
+      handleSubmitMessage();
     }
   });
-  React.useEffect(() => {
-    inert && state4.size === 0 && callback39();
-  }, [inert, state4.size]);
-  let appendReplyAndSubmit = (...args) =>
-    appendReplyAndSubmit2(
+  useEffect(() => {
+    if (inert && pendingUploads.size === 0) {
+      callback39();
+    }
+  }, [inert, pendingUploads.size]);
+  const appendReplyAndSubmit = (...args) =>
+    persistChatAfterReply(
       {
         automaticTitle,
-        callback,
-        callback10,
-        callback13,
-        callback17,
+        persistMessages,
+        scrollChatTo,
+        scrollChatThrottled,
+        focusTextInput,
         callback19,
-        callback21,
+        getWelcomeMessages,
         callback30,
         callback31,
         callback32,
-        callback40,
-        callback9,
+        getChatTitle,
+        clearDraft,
         chatController,
         chatID,
         chatTitle,
         fallbackCharacter,
         fallbackModel,
         isTemporaryChat,
-        matches7,
-        matches8,
+        isMultiModel: matches7,
+        isMultiModelResponseShown: matches8,
         messages,
         modelInfo,
         onNewChatPersisted,
@@ -131,26 +136,26 @@ export function useChatComposerAppendReplyAndSubmit({
         selectedMultimodelIDs,
         setPersisted,
         setState,
-        streaming3,
-        value26,
+        isStreaming: streaming,
+        activeModelParameters,
       },
       ...args,
     );
-  let callback40 = React.useCallback(
-    async (value6) => {
-      let storedLocale = resolveStoredLocale() || "en",
-        found = SupportedLocaleCatalog.find(
-          (item) => item.locale === storedLocale,
-        ),
-        prompt = titleGenerationSettings?.prompt,
-        isMissing4 = !!prompt && prompt !== chatTitlePrompt,
-        chatTitleGenerationPrompt =
-          metadata?.chatTitleGenerationPrompt || (isMissing4 ? prompt : ""),
-        text5 =
-          chatTitleGenerationPrompt || !found ? "" : `Answer in ${found.name}`;
+  const getChatTitle = useCallback(
+    async (messages) => {
+      const storedLocale = resolveStoredLocale() || "en";
+      const found = SupportedLocaleCatalog.find(
+        (item) => item.locale === storedLocale,
+      );
+      const prompt = titleGenerationSettings?.prompt;
+      const isMissing = !!prompt && prompt !== chatTitlePrompt;
+      const chatTitleGenerationPrompt =
+        metadata?.chatTitleGenerationPrompt || (isMissing ? prompt : "");
+      const text5 =
+        chatTitleGenerationPrompt || !found ? "" : `Answer in ${found.name}`;
       chatController.updateCreateGenerator(callback23);
       return await chatController.generateChatTitle({
-        messages: value6,
+        messages,
         modelID: value28.id,
         prompt: [chatTitleGenerationPrompt || chatTitlePrompt, text5].join(
           "\n",
@@ -161,7 +166,7 @@ export function useChatComposerAppendReplyAndSubmit({
   );
   return {
     appendReplyAndSubmit,
-    callback38,
-    callback40,
+    handleSubmitMessage,
+    getChatTitle,
   };
 }

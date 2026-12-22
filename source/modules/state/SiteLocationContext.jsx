@@ -1,28 +1,30 @@
-import "react/jsx-runtime";
-import * as React from "react";
-import { createContext } from "react";
+import { createContext, useCallback, useContext } from "react";
 import PublicSiteRouting from "../i18n/PublicSiteRouting.jsx";
 import SiteLocaleAndPathUtilities from "../i18n/SiteLocaleAndPathUtilities.jsx";
-let value2 = createContext(null),
-  useSiteLocale = () => React.useContext(value2);
-function SiteLocationProvider({ children, value }) {
-  return <value2.Provider value={value || null}>{children}</value2.Provider>;
+const SiteLocationContext = createContext(null);
+const useSiteLocale = () => useContext(SiteLocationContext);
+function SiteLocationProvider({ children, siteLocale }) {
+  return (
+    <SiteLocationContext.Provider value={siteLocale || null}>
+      {children}
+    </SiteLocationContext.Provider>
+  );
 }
-const buildLocalizedUrl = (url, value) => {
-  let { origin, pathname, search, hash } = new URL(
+const buildLocalizedUrl = (url, siteLocale) => {
+  const { origin, pathname, search, hash } = new URL(
     url,
     PublicSiteRouting.FIRST_PARTY_URL,
   );
   return (
     origin +
-    SiteLocaleAndPathUtilities.getLocalizedPath(pathname, value) +
+    SiteLocaleAndPathUtilities.getLocalizedPath(pathname, siteLocale) +
     search +
     hash
   );
 };
 const useLocalizedPath = () => {
-  let siteLocale = useSiteLocale();
-  return React.useCallback(
+  const siteLocale = useSiteLocale();
+  return useCallback(
     (value) =>
       siteLocale
         ? SiteLocaleAndPathUtilities.getLocalizedPath(value, siteLocale)

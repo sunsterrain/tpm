@@ -1,11 +1,11 @@
-export let changelogLabelMessages = {
+export const changelogLabelMessages = {
   New: {
-    id: "isRobC",
+    id: "isRobC" /* New */,
   },
   Improved: {
-    id: "5j51A1",
+    id: "5j51A1" /* Improved */,
   },
   Fixed: {
-    id: "TpqW74",
+    id: "TpqW74" /* Fixed */,
   },
 };

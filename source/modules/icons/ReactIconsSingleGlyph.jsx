@@ -1,5 +1,4 @@
 import { GenIcon } from "react-icons";
-import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 export function ReactIconsSingleGlyph(props) {
   return GenIcon({

@@ -1,34 +1,34 @@
-import JsCookieJsCookie from "js-cookie";
+import Cookies from "js-cookie";
 import SupportedLocaleCatalog from "../data/SupportedLocaleCatalog.jsx";
 import { setSharedLocaleCookie } from "../LocaleCookie.jsx";
 import { resolveApiOrigin } from "../ChatUtilities.jsx";
 import { loadLocale } from "../Localization.jsx";
-import "react/jsx-runtime";
-import "react";
 import { StrokePath } from "../components/ui/StrokePath.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
-let set = new Set(SupportedLocaleCatalog.map(({ locale }) => locale));
+const set = new Set(SupportedLocaleCatalog.map(({ locale }) => locale));
 function setLocaleCookie(sharedLocaleCookie) {
-  JsCookieJsCookie.set("locale", sharedLocaleCookie, {
+  Cookies.set("locale", sharedLocaleCookie, {
     expires: 365,
   });
   setSharedLocaleCookie(sharedLocaleCookie);
 }
-async function saveAccountLocale(value) {
-  let value2 = JsCookieJsCookie.get("org_token"),
-    value3 = JsCookieJsCookie.get("typingmindcloud_token");
-  if (!value2 && !value3) return;
-  let options = {
+async function saveAccountLocale(localeCookie) {
+  const orgToken = Cookies.get("org_token");
+  const cloudToken = Cookies.get("typingmindcloud_token");
+  if (!orgToken && !cloudToken) return;
+  const headers = {
     "Content-Type": "application/json",
   };
-  value2 || (options.Authorization = "Bearer " + value3);
-  let text = value2 ? "" : resolveApiOrigin();
+  if (!orgToken) {
+    headers.Authorization = "Bearer " + cloudToken;
+  }
+  const text = orgToken ? "" : resolveApiOrigin();
   try {
     await fetch(text + "/api/account/locale", {
       method: "POST",
-      headers: options,
+      headers,
       body: JSON.stringify({
-        locale: value,
+        locale: localeCookie,
       }),
       keepalive: true,
     });
@@ -36,10 +36,10 @@ async function saveAccountLocale(value) {
     console.error("Failed to save the account language", error);
   }
 }
-async function changeLocale(text) {
-  if (typeof text == "string" && set.has(text)) {
-    setLocaleCookie(text);
-    await loadLocale(text);
+async function changeLocale(locale) {
+  if (typeof locale == "string" && set.has(locale)) {
+    setLocaleCookie(locale);
+    await loadLocale(locale);
   }
 }
 function AccountLocaleAndAuthIcons({

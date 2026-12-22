@@ -1,4 +1,3 @@
-import "react/jsx-runtime";
 export function StyledTextInput(props) {
   return (
     <input

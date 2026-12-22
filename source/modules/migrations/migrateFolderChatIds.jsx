@@ -2,13 +2,13 @@ import { tryParseJson } from "../ChatUtilities.jsx";
 import { chatStorage } from "../ChatStorage.jsx";
 import { getLocalStorage } from "../Storage.jsx";
 export const migrateFolderChatIds = async () => {
-  let object = tryParseJson(getLocalStorage().getItem("TM_useChatsInFolder"));
-  if (object && typeof object == "object")
+  const object = tryParseJson(getLocalStorage().getItem("TM_useChatsInFolder"));
+  if (object && typeof object == "object") {
     try {
       await Promise.all(
         Object.keys(object).map(async (item) => {
-          Array.isArray(object[item]) &&
-            (await chatStorage.bulkUpdateChatFields(
+          if (Array.isArray(object[item])) {
+            await chatStorage.bulkUpdateChatFields(
               Object.fromEntries(
                 object[item].map((item2) => [
                   item2,
@@ -20,7 +20,8 @@ export const migrateFolderChatIds = async () => {
                         },
                 ]),
               ),
-            ));
+            );
+          }
         }),
       );
       getLocalStorage().removeItem("TM_useChatsInFolder");
@@ -28,4 +29,5 @@ export const migrateFolderChatIds = async () => {
     } catch (error) {
       console.error("migrate chat folders failed");
     }
+  }
 };

@@ -1,4 +1,4 @@
-export let guidePagePatterns = [
+export const guidePagePatterns = [
   "/guide",
   "/guide/[provider]/[modelID]",
   "/self-hosted-ai",

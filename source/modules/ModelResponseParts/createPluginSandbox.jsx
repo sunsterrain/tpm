@@ -5,99 +5,103 @@ import {
   executionBootstrap,
 } from "../ModelResponse.jsx";
 export function createPluginSandbox({ name, networkAccess, onClose }) {
-  let options,
-    callback,
-    callback2,
-    wrapper = getWrapper(),
-    { port1, port2 } = new MessageChannel(),
-    flag = false,
-    promise = new Promise((resolve, reject) => {
-      callback = resolve;
-      callback2 = reject;
-    }),
-    callback3 = ({ result, error: error2 }) => {
-      if (!options) return;
-      clearTimeout(options.timer);
-      let value = options;
-      options = null;
-      error2 ? value.reject(error2) : value.resolve(result);
-    },
-    _ = {
-      isConnected: () => !flag && wrapper.iframe.isConnected,
-      fail(value) {
-        callback2(value);
-        callback3({
-          error: value,
-        });
-        _.destroy();
-      },
-      destroy() {
-        if (!flag) {
-          flag = true;
-          wrapper.clients.delete(_);
-          port1.postMessage({
-            type: "destroy",
-          });
-          port1.close();
-          port2.close();
-          callback2(sandboxError("Plugin execution frame was removed."));
-          callback3({
-            error: sandboxError("Plugin execution frame was removed."),
-          });
-          onClose?.();
-        }
-      },
-      execute: ({ id: id, untrustedCode, timeout = 12e4 }) =>
-        _.isConnected()
-          ? options
-            ? Promise.reject(Error("Plugin execution frame is already busy."))
-            : new Promise((resolve, reject) => {
-                options = {
-                  id: id,
-                  resolve: resolve,
-                  reject: reject,
-                  timer: setTimeout(() => {
-                    _.fail(
-                      sandboxError(
-                        `Plugin execution timed out after ${timeout}ms.`,
-                      ),
-                    );
-                  }, timeout),
-                };
-                promise
-                  .then(() => {
-                    options &&
-                      !flag &&
-                      port1.postMessage({
-                        type: "execute",
-                        id: id,
-                        code: untrustedCode,
-                      });
-                  })
-                  .catch(_.fail);
-              })
-          : Promise.reject(
-              sandboxError("Plugin execution frame is unavailable."),
-            ),
-    };
-  port1.onmessage = ({ data }) => {
-    data?.type === "ready"
-      ? callback()
-      : data?.type === "closed"
-        ? _.fail(sandboxError(data.message))
-        : data?.type === "result" &&
-          data.result?.id === options?.id &&
-          callback3({
-            result: data.result,
-          });
+  let options;
+  let resolve2;
+  let reject2;
+  const wrapper = getWrapper();
+  const { port1: port, port2 } = new MessageChannel();
+  let flag = false;
+  const promise = new Promise((resolve, reject) => {
+    resolve2 = resolve;
+    reject2 = reject;
+  });
+  const callback3 = ({ result, error }) => {
+    if (!options) return;
+    clearTimeout(options.timer);
+    const pendingSSEResponse = options;
+    options = null;
+    if (error) {
+      pendingSSEResponse.reject(error);
+    } else {
+      pendingSSEResponse.resolve(result);
+    }
   };
-  port1.onmessageerror = () =>
+  const _ = {
+    isConnected: () => !flag && wrapper.iframe.isConnected,
+    fail(error) {
+      reject2(error);
+      callback3({
+        error,
+      });
+      _.destroy();
+    },
+    destroy() {
+      if (!flag) {
+        flag = true;
+        wrapper.clients.delete(_);
+        port.postMessage({
+          type: "destroy",
+        });
+        port.close();
+        port2.close();
+        reject2(sandboxError("Plugin execution frame was removed."));
+        callback3({
+          error: sandboxError("Plugin execution frame was removed."),
+        });
+        onClose?.();
+      }
+    },
+    execute: ({ id, untrustedCode, timeout = 12e4 }) =>
+      _.isConnected()
+        ? options
+          ? Promise.reject(Error("Plugin execution frame is already busy."))
+          : new Promise((resolve, reject) => {
+              options = {
+                id,
+                resolve,
+                reject,
+                timer: setTimeout(() => {
+                  _.fail(
+                    sandboxError(
+                      `Plugin execution timed out after ${timeout}ms.`,
+                    ),
+                  );
+                }, timeout),
+              };
+              promise
+                .then(() => {
+                  if (options && !flag) {
+                    port.postMessage({
+                      type: "execute",
+                      id,
+                      code: untrustedCode,
+                    });
+                  }
+                })
+                .catch(_.fail);
+            })
+        : Promise.reject(
+            sandboxError("Plugin execution frame is unavailable."),
+          ),
+  };
+  port.onmessage = ({ data }) => {
+    if (data?.type === "ready") {
+      resolve2();
+    } else if (data?.type === "closed") {
+      _.fail(sandboxError(data.message));
+    } else if (data?.type === "result" && data.result?.id === options?.id) {
+      callback3({
+        result: data.result,
+      });
+    }
+  };
+  port.onmessageerror = () =>
     _.fail(sandboxError("Invalid plugin sandbox message."));
   wrapper.clients.add(_);
   promise.catch(() => {});
   wrapper.ready
     .then(() => {
-      flag ||
+      if (!flag) {
         wrapper.iframe.contentWindow.postMessage(
           {
             type: "typingmind-plugin-create",
@@ -109,6 +113,7 @@ export function createPluginSandbox({ name, networkAccess, onClose }) {
           "*",
           [port2],
         );
+      }
     })
     .catch(_.fail);
   return _;

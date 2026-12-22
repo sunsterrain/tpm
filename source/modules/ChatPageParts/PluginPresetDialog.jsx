@@ -3,15 +3,12 @@ import { ConfirmationButton } from "../ui/ConfirmationButton.jsx";
 import { LabeledCheckbox } from "../ui/LabeledCheckbox.jsx";
 import { SearchInput } from "../ui/SearchInput.jsx";
 import { StyledTextInput } from "../ui/StyledTextInput.jsx";
-import * as React from "react";
+import { useEffect, useMemo, useState } from "react";
 import "../ChatPage.jsx";
 import { PluginIcon } from "../plugins/PluginIcon.jsx";
 import { v4 as uuidv4 } from "uuid";
 import { AppDialog } from "../Dialog.jsx";
-import {
-  filterByTitleOrDescription,
-  joinClassNames,
-} from "../ChatUtilities.jsx";
+import { filterByTitleOrDescription } from "../ChatUtilities.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
@@ -21,6 +18,7 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
 export function PluginPresetDialog({
   preset,
   onClose,
@@ -28,13 +26,13 @@ export function PluginPresetDialog({
   onSave,
   onDelete,
 }) {
-  let isOpen = preset !== null,
-    isMissing = !preset?.id,
-    [value, setValue] = React.useState(""),
-    [items, setItems] = React.useState([]),
-    [value2, setValue2] = React.useState(""),
-    [items2, setItems2] = React.useState([]);
-  React.useEffect(() => {
+  const isOpen = preset !== null;
+  const isMissing = !preset?.id;
+  const [presetTitle, setValue] = useState("");
+  const [pluginUUIDs, setItems] = useState([]);
+  const [value2, setValue2] = useState("");
+  const [pluginUUIDs2, setItems2] = useState([]);
+  useEffect(() => {
     if (preset) {
       setValue(preset.title);
       setItems(preset.pluginUUIDs);
@@ -42,14 +40,14 @@ export function PluginPresetDialog({
       setValue2("");
     }
   }, [preset]);
-  let items3 = React.useMemo(() => {
-      let items4 = filterByTitleOrDescription(allPlugins, value2);
-      return [
-        ...items4.filter((item) => items2.includes(item.uuid)),
-        ...items4.filter((item) => !items2.includes(item.uuid)),
-      ];
-    }, [allPlugins, value2, items2]),
-    matches = value.trim().length > 0 && items.length > 0;
+  const items3 = useMemo(() => {
+    const items4 = filterByTitleOrDescription(allPlugins, value2);
+    return [
+      ...items4.filter((item) => pluginUUIDs2.includes(item.uuid)),
+      ...items4.filter((item) => !pluginUUIDs2.includes(item.uuid)),
+    ];
+  }, [allPlugins, value2, pluginUUIDs2]);
+  const matches = presetTitle.trim().length > 0 && pluginUUIDs.length > 0;
   return (
     <AppDialog
       data-element-id="plugin-preset-dialog"
@@ -60,15 +58,17 @@ export function PluginPresetDialog({
       title={
         isMissing
           ? i18n._({
-              id: "08JbI8",
+              id: "08JbI8" /* New plugin preset */,
             })
           : i18n._({
-              id: "M5JYR6",
+              id: "M5JYR6" /* Edit plugin preset */,
             })
       }
     >
       <Paragraph mt="2" layout="center" scale="sm" tone="soft">
-        <Trans id="S6mBhI" />
+        <Trans
+          id="S6mBhI" /* Select plugins, skills, or MCPs for this preset. */
+        />
       </Paragraph>
       <Column
         as="form"
@@ -80,14 +80,14 @@ export function PluginPresetDialog({
           if (matches) {
             onSave({
               id: preset.id || "pp-" + uuidv4(),
-              title: value.trim(),
-              pluginUUIDs: items,
+              title: presetTitle.trim(),
+              pluginUUIDs,
             });
             toast.success(
               i18n._({
-                id: "kr-qXe",
+                id: "kr-qXe" /* Preset "{0}" saved */,
                 values: {
-                  0: value.trim(),
+                  0: presetTitle.trim(),
                 },
               }),
             );
@@ -98,10 +98,10 @@ export function PluginPresetDialog({
         <StyledTextInput
           data-element-id="plugin-preset-name-input"
           autoFocus={true}
-          value={value}
+          value={presetTitle}
           onChange={(event) => setValue(event.target.value)}
           placeholder={i18n._({
-            id: "ppWQhV",
+            id: "ppWQhV" /* Preset name, e.g. Research */,
           })}
         />
         <SearchInput
@@ -111,7 +111,7 @@ export function PluginPresetDialog({
           value={value2}
           onChange={(event) => setValue2(event.target.value)}
           placeholder={i18n._({
-            id: "2nEemi",
+            id: "2nEemi" /* Search plugins, skills, MCP... */,
           })}
         />
         <div
@@ -125,30 +125,30 @@ export function PluginPresetDialog({
               className="text-slate-500 dark:text-slate-400"
               py="6"
             >
-              <Trans id="uLNH6C" />
+              <Trans id="uLNH6C" /* No plugins found */ />
             </Stack>
           ) : null}
-          {items3.map((item) => {
-            let isChecked = items.includes(item.uuid);
+          {items3.map((plugin) => {
+            const isChecked = pluginUUIDs.includes(plugin.uuid);
             return (
               <label
                 data-element-id="plugin-preset-plugin-item"
-                data-element-key={item.uuid}
+                data-element-key={plugin.uuid}
                 className={joinClassNames(
                   "flex items-center gap-3 px-3 py-2 cursor-pointer",
                   isChecked
                     ? "bg-blue-50 dark:bg-blue-500/10"
                     : "hover:bg-slate-50 dark:hover:bg-white/5",
                 )}
-                key={item.uuid}
+                key={plugin.uuid}
               >
                 <LabeledCheckbox
                   data-element-id="plugin-preset-plugin-checkbox"
                   checked={isChecked}
                   onChange={() => {
-                    var uuid;
-                    uuid = item.uuid;
-                    return void setItems((previousItems) =>
+                    let uuid;
+                    uuid = plugin.uuid;
+                    setItems((previousItems) =>
                       previousItems.includes(uuid)
                         ? previousItems.filter(
                             (previousItem) => previousItem !== uuid,
@@ -157,9 +157,9 @@ export function PluginPresetDialog({
                     );
                   }}
                 />
-                <PluginIcon plugin={item} size="size6" />
+                <PluginIcon plugin={plugin} size="size6" />
                 <Text truncate scale="sm" tone="strong">
-                  {item.title}
+                  {plugin.title}
                 </Text>
               </label>
             );
@@ -169,8 +169,8 @@ export function PluginPresetDialog({
           <div className="text-sm text-slate-500 dark:text-slate-400">
             <Trans
               id="R_3nkY"
-              values={{
-                0: items.length,
+              /* {0} plugins selected */ values={{
+                0: pluginUUIDs.length,
               }}
             />
           </div>
@@ -179,12 +179,12 @@ export function PluginPresetDialog({
               <ConfirmationButton
                 data-element-id="plugin-preset-delete-button"
                 className="h-10 px-3 rounded-xl text-sm font-semibold text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10"
-                defaultText={() => <Trans id="cnGeoo" />}
+                defaultText={() => <Trans id="cnGeoo" /* Delete */ />}
                 onConfirmed={() => {
                   onDelete(preset.id);
                   toast.success(
                     i18n._({
-                      id: "ZYqZpv",
+                      id: "ZYqZpv" /* Preset "{0}" deleted */,
                       values: {
                         0: preset.title,
                       },
@@ -199,14 +199,14 @@ export function PluginPresetDialog({
               theme="light-slate"
               onClick={onClose}
             >
-              <Trans id="dEgA5A" />
+              <Trans id="dEgA5A" /* Cancel */ />
             </ThemedButton>
             <ThemedButton
               data-element-id="plugin-preset-save-button"
               type="submit"
               disabled={!matches}
             >
-              <Trans id="tfDRzk" />
+              <Trans id="tfDRzk" /* Save */ />
             </ThemedButton>
           </Row>
         </SplitRow>

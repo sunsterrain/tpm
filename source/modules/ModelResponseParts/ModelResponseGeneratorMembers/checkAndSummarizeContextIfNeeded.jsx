@@ -13,88 +13,92 @@ export async function checkAndSummarizeContextIfNeeded({
   characterID,
   contextSummarySettings,
 }) {
-  let value,
-    message = messages[messages.length - 1];
+  let overridehostedcompletionendpoint;
+  const message = messages[messages.length - 1];
   if (!message)
     return {
       result: "no_action_needed",
     };
-  let value2 = messages.findLastIndex(
-      (message2) => message2.usage?.total_tokens,
-    ),
-    message3 = messages[value2];
+  const messageIndex = messages.findLastIndex(
+    (message) => message.usage?.total_tokens,
+  );
+  const message3 = messages[messageIndex];
   if (
     !message3 ||
     message3.usage.total_tokens / modelInfo.contextLength <
       CONTEXT_SUMMARY_PERCENTAGE_THRESHOLD ||
     message.type === "tm_context_summary" ||
     messages
-      .filter((message2) => message2.role === "system")
-      .map((item) => getMessageText(item.content).length)
+      .filter((message) => message.role === "system")
+      .map((message) => getMessageText(message.content).length)
       .reduce((accumulator, item) => accumulator + item, 0) >
       messages
-        .filter((message2) => message2.role !== "system")
-        .map((item) => getMessageText(item.content).length)
+        .filter((message) => message.role !== "system")
+        .map((message) => getMessageText(message.content).length)
         .reduce((accumulator, item) => accumulator + item, 0)
   )
     return {
       result: "no_action_needed",
     };
-  let {
-      messages: messages2,
-      summarizedMessagesCount,
-      endingMessageUUID,
-    } = handleMessagesPercentageToCompress({
-      messages,
-    }),
-    _ = [
-      ...messages2,
-      {
-        role: "user",
-        content: contextSummarySettings?.prompt || CONTEXT_LIMIT_SUMMARY_PROMPT,
-      },
-    ];
+  const {
+    messages: messages2,
+    summarizedMessagesCount,
+    endingMessageUUID,
+  } = handleMessagesPercentageToCompress({
+    messages,
+  });
+  const _ = [
+    ...messages2,
+    {
+      role: "user",
+      content: contextSummarySettings?.prompt || CONTEXT_LIMIT_SUMMARY_PROMPT,
+    },
+  ];
   try {
     await this._checkTokenUsageLimit({
       modelID: modelInfo.id,
       characterID,
     });
-    value = await readOVERRIDEHOSTEDCOMPLETIONENDPOINT({
-      model: modelInfo.modelID,
-      modelInfo,
-      providerInfo,
-      messages: _,
-      customLLMDependencies: this.customLLMDependencies,
-      options: {
-        stream: false,
-        contextLengthOverride: modelInfo.contextLength,
-        signal: this.abortController.signal,
-        cacheController: this.cacheController,
-        runInBackground: false,
-        blobStorageController: this.blobStorageController,
-      },
-    });
-  } catch (error2) {
-    if (error2.name === "AbortError")
+    overridehostedcompletionendpoint =
+      await readOVERRIDEHOSTEDCOMPLETIONENDPOINT({
+        model: modelInfo.modelID,
+        modelInfo,
+        providerInfo,
+        messages: _,
+        customLLMDependencies: this.customLLMDependencies,
+        options: {
+          stream: false,
+          contextLengthOverride: modelInfo.contextLength,
+          signal: this.abortController.signal,
+          cacheController: this.cacheController,
+          runInBackground: false,
+          blobStorageController: this.blobStorageController,
+        },
+      });
+  } catch (error) {
+    if (error.name === "AbortError")
       return {
         result: "aborted",
       };
-    throw error2;
+    throw error;
   }
-  if (!value)
+  if (!overridehostedcompletionendpoint)
     return {
       result: "aborted",
     };
-  if (value.error || value.code)
+  if (
+    overridehostedcompletionendpoint.error ||
+    overridehostedcompletionendpoint.code
+  )
     return {
       result: "error",
-      error: value.error,
-      code: value.code,
-      providerStatus: value.status,
+      error: overridehostedcompletionendpoint.error,
+      code: overridehostedcompletionendpoint.code,
+      providerStatus: overridehostedcompletionendpoint.status,
     };
-  let joined = [
+  const joined = [
     "<CONVERSATION_SUMMARY>",
-    getMessageText(value.response.content)?.replace(
+    getMessageText(overridehostedcompletionendpoint.response.content)?.replace(
       /<\/?CONVERSATION_SUMMARY>/g,
       "",
     ),
@@ -110,7 +114,7 @@ export async function checkAndSummarizeContextIfNeeded({
         contextCutOffAtUUID: endingMessageUUID,
         summarizedMessagesCount,
       },
-      usage: value.response?.usage,
+      usage: overridehostedcompletionendpoint.response?.usage,
       createdAt: new Date(),
     },
   };

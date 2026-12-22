@@ -6,32 +6,32 @@ import {
 } from "../plugins/PluginVariableInterpolation.jsx";
 import { ToolboxPayloads } from "../ToolboxPayloads.jsx";
 export const runHTTPAction = async (
-  value,
-  value2,
+  httpAction,
+  variables,
   { throwOnError, preRunCheck, passwordVariableNames = [] } = {},
 ) => {
-  let options,
-    value3,
-    value4 = Object.fromEntries(
-      Object.entries(value2 || {}).filter(
-        ([value5]) => !passwordVariableNames.includes(value5),
-      ),
+  let options;
+  let value3;
+  const value4 = Object.fromEntries(
+    Object.entries(variables || {}).filter(
+      ([key]) => !passwordVariableNames.includes(key),
     ),
-    {
-      url,
-      method,
-      hasHeaders,
-      hasBody,
-      requestBody,
-      requestBodyFormat = "json",
-      requestHeaders,
-      hasResultTransform,
-      resultTransform,
-    } = value,
-    uRLAndReplaceVariables = parseURLAndReplaceVariables({
-      url,
-      variables: value2,
-    });
+  );
+  const {
+    url,
+    method,
+    hasHeaders,
+    hasBody,
+    requestBody,
+    requestBodyFormat = "json",
+    requestHeaders,
+    hasResultTransform,
+    resultTransform,
+  } = httpAction;
+  const uRLAndReplaceVariables = parseURLAndReplaceVariables({
+    url,
+    variables,
+  });
   if (
     !uRLAndReplaceVariables.startsWith("http://") &&
     !uRLAndReplaceVariables.startsWith("https://")
@@ -44,72 +44,79 @@ export const runHTTPAction = async (
         : {
             "Content-Type": "application/json",
           }),
-      ...(hasHeaders ? parseAndReplaceJSON(requestHeaders, value2) : {}),
+      ...(hasHeaders ? parseAndReplaceJSON(requestHeaders, variables) : {}),
     };
-  } catch (error2) {
-    throw Error("Parsing request headers error:", error2.message);
+  } catch (error) {
+    throw Error("Parsing request headers error:", error.message);
   }
   try {
-    value3 = hasBody ? parseAndReplaceJSON(requestBody, value2) : undefined;
-  } catch (error2) {
-    throw Error("Parsing request body error:", error2.message);
+    value3 = hasBody ? parseAndReplaceJSON(requestBody, variables) : undefined;
+  } catch (error) {
+    throw Error("Parsing request body error:", error.message);
   }
-  let value6 = value3 && JSON.stringify(value3);
+  let formData = value3 && JSON.stringify(value3);
   if (value3 && requestBodyFormat === "form-data") {
-    value6 = new FormData();
+    formData = new FormData();
     Object.keys(value3).forEach((item) => {
-      value6.append(item, value3[item]);
+      formData.append(item, value3[item]);
     });
   }
-  let options2 = {
+  const params = {
     method,
     headers: options,
-    body: value6,
+    body: formData,
   };
   await preRunCheck?.({
     url: uRLAndReplaceVariables,
-    params: options2,
+    params,
   });
-  let url2 = await fetchUrl(uRLAndReplaceVariables, options2);
+  const url2 = await fetchUrl(uRLAndReplaceVariables, params);
   if (!url2.ok) {
-    let value5;
+    let responseText;
     try {
-      value5 = await readResponseText(url2);
-    } catch (error2) {
-      console.error("Error parsing HTTP response", error2);
+      responseText = await readResponseText(url2);
+    } catch (error) {
+      console.error("Error parsing HTTP response", error);
       throw Error(`HTTP Error: ${url2.status} ${url2.statusText}`);
     }
     console.error("HTTP Error:", url2.status, url2.statusText);
-    console.error("HTTP Response:", value5);
+    console.error("HTTP Response:", responseText);
     console.error(
       "HTTP Request:",
       method,
       ToolboxPayloads(uRLAndReplaceVariables),
     );
     throw Error(`Error: ${url2.status} ${url2.statusText}
-Error response: ${value5}`);
+Error response: ${responseText}`);
   }
-  let responseText = await readResponseText(url2);
-  if (hasResultTransform && resultTransform)
+  const responseText = await readResponseText(url2);
+  if (hasResultTransform && resultTransform) {
     try {
       if (resultTransform.engine === "jmes") {
-        let { default: default2 } = await import("jmespath"),
-          parsed = JSON.parse(responseText);
-        typeof parsed == "object" && (parsed.__VARIABLES = value4);
-        let value5 = default2.search(parsed, resultTransform.expression);
-        value5.__VARIABLES && delete value5.__VARIABLES;
-        return JSON.stringify(value5, null, 2);
+        const { default: default2 } = await import("jmespath");
+        const parsed = JSON.parse(responseText);
+        if (typeof parsed == "object") {
+          parsed.__VARIABLES = value4;
+        }
+        const parsed2 = default2.search(parsed, resultTransform.expression);
+        if (parsed2.__VARIABLES) {
+          delete parsed2.__VARIABLES;
+        }
+        return JSON.stringify(parsed2, null, 2);
       }
       if (resultTransform.engine === "handlebars") {
-        let value5 = await import("handlebars"),
-          parsed = JSON.parse(responseText);
-        typeof parsed == "object" && (parsed.__VARIABLES = value4);
+        const value5 = await import("handlebars");
+        const parsed = JSON.parse(responseText);
+        if (typeof parsed == "object") {
+          parsed.__VARIABLES = value4;
+        }
         return value5.compile(resultTransform.templateString)(parsed);
       }
       throw Error(`Unsupported transform engine: ${resultTransform.engine}`);
-    } catch (error2) {
-      console.error("Error transforming HTTP response", error2);
-      if (throwOnError) throw Error("Post-processing error: " + error2.message);
+    } catch (error) {
+      console.error("Error transforming HTTP response", error);
+      if (throwOnError) throw Error("Post-processing error: " + error.message);
     }
+  }
   return responseText;
 };

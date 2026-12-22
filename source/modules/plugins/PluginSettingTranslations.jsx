@@ -1,50 +1,51 @@
 import { createPluginLabels } from "./PluginSettingTranslationsParts/pluginLabels.jsx";
-let pluginLabels = createPluginLabels();
-let options = {
+const pluginLabels = createPluginLabels();
+const options = {
   "toolbox_run_js/networkAccess": {
     label: {
       source: "Network access",
       message: {
-        id: "d02jS3",
+        id: "d02jS3" /* Network access */,
       },
     },
     description: {
       source: "Allow Toolbox to make network requests. Disabled by default.",
       message: {
-        id: "G1qnej",
+        id: "G1qnej" /* Allow Toolbox to make network requests. Disabled by default. */,
       },
     },
     valueLabels: {
       Disabled: {
-        id: "E_QGRL",
+        id: "E_QGRL" /* Disabled */,
       },
       Enabled: {
-        id: "RxzN1M",
+        id: "RxzN1M" /* Enabled */,
       },
     },
   },
 };
-let items = ["label", "description", "placeholder"];
+const items = ["label", "description", "placeholder"];
 function PluginSettingTranslations({ i18n, pluginID, setting }) {
-  let text = `${pluginID}/${setting?.name}`,
-    pluginLabel = pluginLabels[text] || options[text];
+  const text = `${pluginID}/${setting?.name}`;
+  const pluginLabel = pluginLabels[text] || options[text];
   if (!pluginLabel) return setting;
-  let result = {
+  const result = {
     ...setting,
   };
-  for (let item of items) {
-    let pluginLabelEntry = pluginLabel[item];
-    pluginLabelEntry &&
-      setting[item] === pluginLabelEntry.source &&
-      (result[item] = i18n._(pluginLabelEntry.message));
+  for (const item of items) {
+    const pluginLabelEntry = pluginLabel[item];
+    if (pluginLabelEntry && setting[item] === pluginLabelEntry.source) {
+      result[item] = i18n._(pluginLabelEntry.message);
+    }
   }
-  pluginLabel.valueLabels &&
-    (result.valueLabels = Object.fromEntries(
-      Object.entries(pluginLabel.valueLabels).map(([value, value2]) => [
-        value,
-        i18n._(value2),
+  if (pluginLabel.valueLabels) {
+    result.valueLabels = Object.fromEntries(
+      Object.entries(pluginLabel.valueLabels).map(([key, valueLabel]) => [
+        key,
+        i18n._(valueLabel),
       ]),
-    ));
+    );
+  }
   return result;
 }
 export { PluginSettingTranslations };

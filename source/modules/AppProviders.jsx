@@ -1,6 +1,4 @@
-import "react/jsx-runtime";
 import * as StyledJsxStyle from "styled-jsx/style";
-import "js-cookie";
 import superjson from "superjson";
 import {
   loadLocale,
@@ -15,7 +13,7 @@ import { useTextDirection } from "./i18n/TextDirectionHook.jsx";
 import { polyfillFindLastIndex } from "./ChatUtilities.jsx";
 import { i18n } from "@lingui/core";
 import { I18nProvider } from "@lingui/react";
-import * as ea from "react";
+import { useEffect, useMemo } from "react";
 import "@sentry/browser";
 import "./Storage.jsx";
 import { StorageDebug } from "./StorageDebug.jsx";
@@ -31,53 +29,58 @@ import { Toaster } from "react-hot-toast";
 import { IS_SELF_HOSTED_BUILD } from "./ChatStorage.jsx";
 import { ServerHostConfigProvider } from "./state/ServerHostConfigContext.jsx";
 import { SiteLocationProvider } from "./state/SiteLocationContext.jsx";
-let map = new Map([["en", English.messages]]);
-let helper = () => null;
-let registerLocaleMessages = (value) => (value2) => {
+const map = new Map([["en", English.messages]]);
+const renderNothing = () => null;
+const registerLocaleMessages = (locale) => (value2) => {
   (({ locale, messages }) => {
     map.set(locale, messages);
   })({
-    locale: value,
+    locale,
     messages: value2.messages,
   });
-  return helper;
+  return renderNothing;
 };
 import { createLocaleLoaders } from "./AppProvidersParts/localeLoaders.jsx";
-let localeLoaders = createLocaleLoaders();
+const localeLoaders = createLocaleLoaders();
 function Component({ locale }) {
-  let _Viewr = Object.hasOwn(localeLoaders, locale)
+  const _Viewr = Object.hasOwn(localeLoaders, locale)
     ? localeLoaders[locale]
     : null;
-  return _Viewr ? <_Viewr /> : null;
+  if (_Viewr) {
+    return <_Viewr />;
+  }
+  return null;
 }
 function AppProvidersView({ children }) {
-  let { direction } = useTextDirection();
+  const { direction } = useTextDirection();
   return <Provider dir={direction}>{children}</Provider>;
 }
-import "./AppProvidersParts/AppCrashReloadButtonView.jsx";
-let isStorageQuotaError = (value) => {
-  if (!value) return false;
-  let message = value.message || "";
+import "./AppProvidersParts/AppCrashReloadButton.jsx";
+const isStorageQuotaError = (error) => {
+  if (!error) return false;
+  const message = error.message || "";
   return (
-    value.name === "QuotaExceededError" ||
-    value.name === "NS_ERROR_DOM_QUOTA_REACHED" ||
-    value.code === 22 ||
-    value.code === 1014 ||
+    error.name === "QuotaExceededError" ||
+    error.name === "NS_ERROR_DOM_QUOTA_REACHED" ||
+    error.code === 22 ||
+    error.code === 1014 ||
     /quota|exceeded the quota|exceed(ed)?.*storage/i.test(message)
   );
 };
 import { createStorageErrorNotice } from "./AppProvidersParts/StorageErrorNotice.jsx";
 const StorageErrorNotice = createStorageErrorNotice();
-let element = {
+const element = {
   className: Font.default.className,
   style: {
     fontFamily: "'Inter', 'Inter Fallback'",
     fontStyle: "normal",
   },
 };
-Font.default.variable != null && (element.variable = Font.default.variable);
+if (Font.default.variable != null) {
+  element.variable = Font.default.variable;
+}
 polyfillFindLastIndex();
-let LazyStaleVersionReloadDialog = dynamic(
+const LazyStaleVersionReloadDialog = dynamic(
   () =>
     import("./state/StaleVersionReloadDialog.jsx").then(
       (result) => result.StaleVersionReloadDialogApi,
@@ -86,84 +89,92 @@ let LazyStaleVersionReloadDialog = dynamic(
     ssr: false,
   },
 );
-let LazySaleBanner = dynamic(
+const LazySaleBanner = dynamic(
   () =>
     import("./marketing/SaleBanner.jsx").then((result) => result.SaleBannerApi),
   {
     ssr: false,
   },
 );
-let flag = false;
-let set = new Set();
-let set2 = new Set();
+let isServiceWorkerSetUp = false;
+const set = new Set();
+const set2 = new Set();
 function AppProviders2({ Component: _Viewe, pageProps = {} } = {}) {
-  let value = pageProps._superjson
-      ? superjson.deserialize(pageProps)
-      : pageProps,
-    { siteLocale, siteMessages, appLocale } = pageProps,
-    isMissing = !!siteLocale,
-    isMissing2 = !isMissing && !!appLocale,
-    isMissing3 = !isMissing && !isMissing2;
-  ea.useEffect(() => {
+  const chatRuntimeContext = pageProps._superjson
+    ? superjson.deserialize(pageProps)
+    : pageProps;
+  const { siteLocale, siteMessages, appLocale } = pageProps;
+  const isMissing = !!siteLocale;
+  const isMissing2 = !isMissing && !!appLocale;
+  const isMissing3 = !isMissing && !isMissing2;
+  useEffect(() => {
     captureAttributionFromUrl();
   }, []);
-  ea.useEffect(() => {
+  useEffect(() => {
     applyLocaleToDocument(i18n.locale);
-    let value2 = i18n.on("change", () => {
+    const value2 = i18n.on("change", () => {
       applyLocaleToDocument(i18n.locale);
     });
-    isMissing3 && callback();
+    if (isMissing3) {
+      callback();
+    }
     return value2;
   }, [isMissing3]);
-  if (!isMissing) {
-    if (!flag) {
-      flag = true;
-      i18n.load("en", English.messages);
-      i18n.locale || i18n.activate("en");
+  if (!isMissing && !isServiceWorkerSetUp) {
+    isServiceWorkerSetUp = true;
+    i18n.load("en", English.messages);
+    if (!i18n.locale) {
+      i18n.activate("en");
     }
   }
-  isMissing &&
-    (({ siteLocale: siteLocale2, siteMessages: siteMessages2 }) => {
-      if (!(i18n.locale === siteLocale2 && set.has(siteLocale2))) {
-        set.add(siteLocale2);
-        i18n.load(siteLocale2, siteMessages2);
-        i18n.activate(siteLocale2, resolveLocaleAlias(siteLocale2));
+  if (isMissing) {
+    (({ siteLocale, siteMessages }) => {
+      if (!(i18n.locale === siteLocale && set.has(siteLocale))) {
+        set.add(siteLocale);
+        i18n.load(siteLocale, siteMessages);
+        i18n.activate(siteLocale, resolveLocaleAlias(siteLocale));
       }
     })({
       siteLocale,
       siteMessages,
     });
-  isMissing2 &&
-    ((value2) => {
-      if (i18n.locale === value2) return;
-      let value3 = map.get(value2) || null;
+  }
+  if (isMissing2) {
+    ((locale) => {
+      if (i18n.locale === locale) return;
+      const value3 = map.get(locale) || null;
       if (!value3) {
-        if (!set2.has(value2)) {
-          set2.add(value2);
-          loadLocale(value2).finally(() => set2.delete(value2));
+        if (!set2.has(locale)) {
+          set2.add(locale);
+          loadLocale(locale).finally(() => set2.delete(locale));
         }
         return;
       }
-      i18n.load(value2, value3);
-      i18n.activate(value2, resolveLocaleAlias(value2));
+      i18n.load(locale, value3);
+      i18n.activate(locale, resolveLocaleAlias(locale));
     })(appLocale);
-  let value4 = ea.useMemo(() => null, [isMissing, siteLocale, siteMessages]),
-    value5 = ea.useMemo(() => null, [isMissing2, appLocale]),
-    callback = async () => {
-      let storedLocale = resolveStoredLocale();
-      storedLocale && storedLocale !== "en" && (await loadLocale(storedLocale));
-    },
-    value6 = useRouter();
-  if (value6.query?.debugMode === "storage") return <StorageDebug />;
-  let isMissing4 = !!value?.org,
-    isMissing5 =
-      !IS_SELF_HOSTED_BUILD && !isMissing4 && isMarketingRoute(value6.pathname);
-  return value6.pathname === "/sandbox" ? (
-    <_Viewe {...value} />
+  }
+  const value4 = useMemo(() => null, [isMissing, siteLocale, siteMessages]);
+  const value5 = useMemo(() => null, [isMissing2, appLocale]);
+  const callback = async () => {
+    const storedLocale = resolveStoredLocale();
+    if (storedLocale && storedLocale !== "en") {
+      await loadLocale(storedLocale);
+    }
+  };
+  const uRL = useRouter();
+  if (uRL.query?.debugMode === "storage") return <StorageDebug />;
+  const isMissing4 = !!chatRuntimeContext?.org;
+  const isMissing5 =
+    !IS_SELF_HOSTED_BUILD && !isMissing4 && isMarketingRoute(uRL.pathname);
+  return uRL.pathname === "/sandbox" ? (
+    <_Viewe {...chatRuntimeContext} />
   ) : (
     <StorageErrorNotice>
-      <ServerHostConfigProvider value={value.serverHostConfig}>
-        <SiteLocationProvider value={siteLocale}>
+      <ServerHostConfigProvider
+        serverHostConfig={chatRuntimeContext.serverHostConfig}
+      >
+        <SiteLocationProvider siteLocale={siteLocale}>
           <I18nProvider i18n={value4 || value5 || i18n}>
             {isMissing2 ? <Component locale={appLocale} /> : null}
             <AppProvidersView>
@@ -189,7 +200,7 @@ function AppProviders2({ Component: _Viewe, pageProps = {} } = {}) {
                             }
                           >
                             <_Viewe
-                              {...value}
+                              {...chatRuntimeContext}
                               className={
                                 StyledJsxStyle.default.dynamic([
                                   [
@@ -198,9 +209,9 @@ function AppProviders2({ Component: _Viewe, pageProps = {} } = {}) {
                                   ],
                                 ]) +
                                 " " +
-                                ((value &&
-                                  value.className != null &&
-                                  value.className) ||
+                                ((chatRuntimeContext &&
+                                  chatRuntimeContext.className != null &&
+                                  chatRuntimeContext.className) ||
                                   "")
                               }
                             />
@@ -208,20 +219,20 @@ function AppProviders2({ Component: _Viewe, pageProps = {} } = {}) {
                         </>
                       ) : (
                         <_Viewe
-                          {...value}
+                          {...chatRuntimeContext}
                           className={
                             StyledJsxStyle.default.dynamic([
                               ["76792b7607d818f0", [element.style.fontFamily]],
                             ]) +
                             " " +
-                            ((value &&
-                              value.className != null &&
-                              value.className) ||
+                            ((chatRuntimeContext &&
+                              chatRuntimeContext.className != null &&
+                              chatRuntimeContext.className) ||
                               "")
                           }
                         />
                       )}
-                      {value.serverHostConfig?.firstParty ? (
+                      {chatRuntimeContext.serverHostConfig?.firstParty ? (
                         <LazyStaleVersionReloadDialog />
                       ) : null}
                     </PopupStackProvider>

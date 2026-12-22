@@ -8,12 +8,12 @@ import { SidebarLayoutIcon } from "../icons/SidebarLayoutIcon.jsx";
 import { PieChartIcon } from "../icons/PieChartIcon.jsx";
 import { DatabaseIcon } from "../icons/DatabaseIcon.jsx";
 import { UserGroupIcon } from "../icons/UserGroupIcon.jsx";
-import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
-import * as React from "react";
-import { joinClassNames } from "../ChatUtilities.jsx";
+import { useState } from "react";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+import "../ChatUtilities.jsx";
 import { useSiteLocale } from "../i18n/SiteLocaleHook.jsx";
-let trustedBrandLogos = [
+const trustedBrandLogos = [
   {
     name: "Devon Energy",
     src: "/assets/landing-page/trusted-brands/devon.png",
@@ -89,12 +89,12 @@ import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
-let items = [
+const items = [
   {
     icon: UserGroupIcon,
     name: "Admin panel",
     label: {
-      id: "SsHJsm",
+      id: "SsHJsm" /* Admin panel */,
     },
     image: "admin-panel.webp",
   },
@@ -102,7 +102,7 @@ let items = [
     icon: DatabaseIcon,
     name: "Knowledge base",
     label: {
-      id: "x6IJvs",
+      id: "x6IJvs" /* Knowledge base */,
     },
     image: "knowledge-base.webp",
   },
@@ -110,7 +110,7 @@ let items = [
     icon: PieChartIcon,
     name: "Analytics & reports",
     label: {
-      id: "QgcyGp",
+      id: "QgcyGp" /* Analytics & reports */,
     },
     image: "analytics-reports.webp",
   },
@@ -118,7 +118,7 @@ let items = [
     icon: SidebarLayoutIcon,
     name: "Custom branding",
     label: {
-      id: "A42Dqn",
+      id: "A42Dqn" /* Custom branding */,
     },
     image: "custom-branding.webp",
   },
@@ -126,7 +126,7 @@ let items = [
     icon: UserGroupSettingsIcon,
     name: "Roles & permissions",
     label: {
-      id: "RzxgOE",
+      id: "RzxgOE" /* Roles & permissions */,
     },
     image: "roles-permissions.webp",
   },
@@ -134,7 +134,7 @@ let items = [
     icon: ShieldIcon,
     name: "Advanced auth",
     label: {
-      id: "6Be51n",
+      id: "6Be51n" /* Advanced auth */,
     },
     image: "advanced-auth.webp",
   },
@@ -142,7 +142,7 @@ let items = [
     icon: SunIcon,
     name: "Usage limits",
     label: {
-      id: "uFPO5Q",
+      id: "uFPO5Q" /* Usage limits */,
     },
     image: "usage-limits.webp",
   },
@@ -150,15 +150,15 @@ let items = [
     icon: ConnectedSquaresIcon,
     name: "Integrations",
     label: {
-      id: "nbfdhU",
+      id: "nbfdhU" /* Integrations */,
     },
     image: "integrations.webp",
   },
 ];
 function TeamPromotionPanel({ inApp = false }) {
-  let [state, setState] = React.useState(items[0]),
-    { i18n, _: _ } = useLingui(),
-    { localizeHref } = useSiteLocale();
+  const [state, setState] = useState(items[0]);
+  const { i18n, _ } = useLingui();
+  const { localizeHref } = useSiteLocale();
   return (
     <Stack
       as="section"
@@ -176,12 +176,12 @@ function TeamPromotionPanel({ inApp = false }) {
     >
       <Column px="4" pxSm="6" align="center" gap="5" mx="auto">
         <div className="text-white leading-none w-fit flex items-center rounded-xl font-semibold bg-gradient-to-br from-blue-500 to-cyan-500 whitespace-nowrap text-sm px-3 py-1.5">
-          <Trans id="CUhBpp" />
+          <Trans id="CUhBpp" /* ✨ Introducing TypingMind for Teams */ />
         </div>
         <h2 className="max-w-4xl text-center text-4xl sm:text-6xl font-semibold">
           <Trans
             id="UOJwwX"
-            components={{
+            /* Build a unified <0>AI workspace</0> <1> for your team</1> */ components={{
               0: <Text inlineBlock />,
               1: <Text inlineBlock />,
             }}
@@ -195,7 +195,7 @@ function TeamPromotionPanel({ inApp = false }) {
         >
           <Trans
             id="dgEL9C"
-            components={{
+            /* Centralized AI workspaces for any LLM. <0> Secure and private. Save your team hours per we... */ components={{
               0: <Text inlineBlock />,
             }}
           />
@@ -206,7 +206,7 @@ function TeamPromotionPanel({ inApp = false }) {
           target="_blank"
           href={localizeHref("https://custom.typingmind.com/?ref=typingmind")}
         >
-          <Trans id="zwWKhA" />
+          <Trans id="zwWKhA" /* Learn more */ />
           <ArrowRightIcon className="h-4 w-4 shrink-0" />
         </ThemedButton>
       </Column>
@@ -232,7 +232,7 @@ function TeamPromotionPanel({ inApp = false }) {
           align="none"
         >
           {items.map((item) => {
-            let matches = state.name === item.name;
+            const matches = state.name === item.name;
             return (
               <Column
                 as="li"
@@ -398,7 +398,7 @@ function TeamPromotionPanel({ inApp = false }) {
                     width="3160"
                     height="1496"
                     alt={_({
-                      id: "DKZO1B",
+                      id: "DKZO1B" /* The comprehensive AI chat solution for teams */,
                     })}
                     src={`/assets/landing-page/${item.image}`}
                     className={joinClassNames(

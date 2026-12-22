@@ -1,6 +1,6 @@
 import { getModelPrice } from "../getModelPrice.jsx";
-export let accumulateTokenUsage = (
-  value2 = {
+export const accumulateTokenUsage = (
+  modelPrice2 = {
     totalCostUSD: 0,
     totalTokens: 0,
     enhancedTokens: 0,
@@ -11,19 +11,23 @@ export let accumulateTokenUsage = (
   value3,
 ) => {
   try {
-    let modelPrice = getModelPrice(value3);
+    const modelPrice = getModelPrice(value3);
     return {
-      totalCostUSD: modelPrice.totalCostUSD + (value2?.totalCostUSD || 0),
-      totalTokens: modelPrice.totalTokens + (value2?.totalTokens || 0),
+      totalCostUSD: modelPrice.totalCostUSD + (modelPrice2?.totalCostUSD || 0),
+      totalTokens: modelPrice.totalTokens + (modelPrice2?.totalTokens || 0),
       totalCachedTokens:
-        modelPrice.totalCachedTokens + (value2?.totalCachedTokens || 0),
-      enhancedTokens: modelPrice.enhancedTokens + (value2?.enhancedTokens || 0),
+        modelPrice.totalCachedTokens + (modelPrice2?.totalCachedTokens || 0),
+      enhancedTokens:
+        modelPrice.enhancedTokens + (modelPrice2?.enhancedTokens || 0),
       enhancedCostUSD:
-        modelPrice.enhancedCostUSD + (value2?.enhancedCostUSD || 0),
-      messageTokens: modelPrice.messageTokens + (value2?.messageTokens || 0),
-      messageCostUSD: modelPrice.messageCostUSD + (value2?.messageCostUSD || 0),
+        modelPrice.enhancedCostUSD + (modelPrice2?.enhancedCostUSD || 0),
+      messageTokens:
+        modelPrice.messageTokens + (modelPrice2?.messageTokens || 0),
+      messageCostUSD:
+        modelPrice.messageCostUSD + (modelPrice2?.messageCostUSD || 0),
       totalReasoningTokens:
-        modelPrice.totalReasoningTokens + (value2?.totalReasoningTokens || 0),
+        modelPrice.totalReasoningTokens +
+        (modelPrice2?.totalReasoningTokens || 0),
       recordedAt: value3.recordedAt,
     };
   } catch (error) {

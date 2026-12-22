@@ -1,1 +1,1 @@
-export let getChatId = (value) => value.chatID || value.id;
+export const getChatId = (chat) => chat.chatID || chat.id;

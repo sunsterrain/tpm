@@ -1,7 +1,6 @@
-import "react/jsx-runtime";
 import "./chat/ImageContentBlock.jsx";
 import "./account/AdminDomainCheck.jsx";
-import "./MermaidView.jsx";
+import "./CodeBlock.jsx";
 import "./chat/ImageAltTextToggle.jsx";
 import "./Highlight.jsx";
 import "./chat/TableViewerDialog.jsx";
@@ -13,9 +12,9 @@ import { UnderlinePlugin } from "./UnderlinePlugin.jsx";
 import "./icons/DownloadDocumentIcon.jsx";
 import "./state/ApplicationConstants.jsx";
 import { createTopLevelDomains } from "./MessageRenderingParts/topLevelDomains.jsx";
-let topLevelDomains = createTopLevelDomains();
-import { MessageRenderingView } from "./MessageRenderingParts/MessageRenderingView.jsx";
-let REMARK_PLUGINS = [
+const topLevelDomains = createTopLevelDomains();
+import { createMarkdownComponents as MessageRenderingView } from "./MessageRenderingParts/createMarkdownComponents.jsx";
+const REMARK_PLUGINS = [
   RemarkGfmRemarkGfm,
   RemarkBreaksRemarkBreaks,
   [
@@ -43,35 +42,38 @@ let REMARK_PLUGINS = [
   },
   function () {
     return (value) => {
-      let callback = (value2) => {
-        if (value2.type === "tableCell" && value2.children)
+      const callback = (value2) => {
+        if (value2.type === "tableCell" && value2.children) {
           for (let index = value2.children.length - 1; index >= 0; index--) {
-            let value3 = value2.children[index];
+            const value3 = value2.children[index];
             if (value3.type === "html") {
-              let parts = value3.value.split(/(<br\s*\/?>)/gi);
+              const parts = value3.value.split(/(<br\s*\/?>)/gi);
               if (parts.length > 1) {
-                let mapped = parts.filter(Boolean).map((item) =>
-                  /<br\s*\/?>/i.test(item)
+                const mapped = parts.filter(Boolean).map((part) =>
+                  /<br\s*\/?>/i.test(part)
                     ? {
                         type: "break",
                       }
                     : {
                         type: "html",
-                        value: item,
+                        value: part,
                       },
                 );
                 value2.children.splice(index, 1, ...mapped);
               }
             }
           }
-        value2.children && value2.children.forEach(callback);
+        }
+        if (value2.children) {
+          value2.children.forEach(callback);
+        }
       };
       callback(value);
     };
   },
 ];
-let REHYPE_PLUGINS = [MarkdownMathDetector, UnderlinePlugin];
-let MARKDOWN_COMPONENTS = MessageRenderingView({
+const REHYPE_PLUGINS = [MarkdownMathDetector, UnderlinePlugin];
+const MARKDOWN_COMPONENTS = MessageRenderingView({
   showOpenInCodePen: false,
 });
 export { topLevelDomains };

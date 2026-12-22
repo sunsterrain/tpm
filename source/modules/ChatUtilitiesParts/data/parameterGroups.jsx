@@ -1,4 +1,4 @@
-export let parameterGroups = {
+export const parameterGroups = {
   global: [
     "temperature",
     "presencePenalty",

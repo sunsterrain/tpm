@@ -1,6 +1,6 @@
 import { SvgIcon } from "../../components/ui/SvgIcon.jsx";
 import { UserOutlineIcon } from "../../icons/UserOutlineIcon.jsx";
-export let iconEntries = [
+export const iconEntries = [
   {
     icon: function ({
       className = "",
@@ -31,7 +31,7 @@ export let iconEntries = [
     },
     name: "TypingMind for Teams",
     nameMsg: {
-      id: "qKkQ0P",
+      id: "qKkQ0P" /* TypingMind for Teams */,
     },
     link: "https://custom.typingmind.com",
   },
@@ -39,7 +39,7 @@ export let iconEntries = [
     icon: UserOutlineIcon,
     name: "TypingMind for Individuals",
     nameMsg: {
-      id: "4N0C0J",
+      id: "4N0C0J" /* TypingMind for Individuals */,
     },
     link: "/",
   },

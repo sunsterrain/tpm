@@ -4,9 +4,9 @@ const READ_PAGE_PATTERN = /^Read page (\S+)$/;
 const SEARCH_ACTION_PATTERN = /^Search "(.*)"$/s;
 const formatFindInPageLabel = ({ pattern, url }) =>
   `Find "${pattern}" in ${url}`;
-const formatOpenLabel = (value) => `Open ${value}`;
-const formatReadPageLabel = (value) => `Read page ${value}`;
-const formatSearchLabel = (value) => `Search "${value}"`;
+const formatOpenLabel = (url) => `Open ${url}`;
+const formatReadPageLabel = (url) => `Read page ${url}`;
+const formatSearchLabel = (query) => `Search "${query}"`;
 export {
   SEARCH_ACTION_PATTERN,
   FIND_IN_PAGE_PATTERN,

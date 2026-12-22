@@ -4,7 +4,7 @@ import {
   FacebookIcon,
 } from "../../icons/ReactIconsLargeSolidPack.jsx";
 import { YouTubeIcon } from "../../icons/ReactIconsFiveGlyphPack.jsx";
-export let socialLinks = [
+export const socialLinks = [
   {
     name: "Twitter",
     link: "https://twitter.com/TypingMindApp",

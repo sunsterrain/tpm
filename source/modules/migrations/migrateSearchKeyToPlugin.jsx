@@ -2,14 +2,14 @@ import { tryParseJson } from "../ChatUtilities.jsx";
 import { getLocalStorage } from "../Storage.jsx";
 export const migrateSearchKeyToPlugin = async () => {
   try {
-    let tryParseJsonResult = tryParseJson(
-        getLocalStorage().getItem("TM_useCustomSearchAPIKey"),
-      ),
-      tryParseJsonResult2 = tryParseJson(
-        getLocalStorage().getItem("TM_useCustomSearchEngineID"),
-      ),
-      storedValue = getLocalStorage().getItem("TM_useUserPluginSettings"),
-      tryParseJsonResult3 = tryParseJson(storedValue);
+    const tryParseJsonResult = tryParseJson(
+      getLocalStorage().getItem("TM_useCustomSearchAPIKey"),
+    );
+    const tryParseJsonResult2 = tryParseJson(
+      getLocalStorage().getItem("TM_useCustomSearchEngineID"),
+    );
+    const storedValue = getLocalStorage().getItem("TM_useUserPluginSettings");
+    const tryParseJsonResult3 = tryParseJson(storedValue);
     if (tryParseJsonResult && tryParseJsonResult2 && tryParseJsonResult3) {
       getLocalStorage().setItem(
         "TM_useUserPluginSettings",

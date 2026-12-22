@@ -7,18 +7,20 @@ export const handleStoreQuery = ({
   scopes,
   limit = DEFAULT_MEMORY_QUERY_LIMIT,
 }) => {
-  let trimmed = String(query || "").trim();
+  const trimmed = String(query || "").trim();
   if (!trimmed) return [];
   let items = f({
     store,
     scopes,
   });
-  scope && (items = items.filter((item) => item.scope === scope));
-  let lowerCased = trimmed.toLowerCase(),
-    items2 = [];
-  for (let item of items) {
-    let { title, description } = c(item),
-      detail = item.detail;
+  if (scope) {
+    items = items.filter((item) => item.scope === scope);
+  }
+  const lowerCased = trimmed.toLowerCase();
+  const items2 = [];
+  for (const memory of items) {
+    const { title, description } = c(memory);
+    const detail = memory.detail;
     if (
       !`${title}
 ${detail}`
@@ -26,16 +28,16 @@ ${detail}`
         .includes(lowerCased)
     )
       continue;
-    let value = detail.toLowerCase().includes(lowerCased),
-      handleTextQueryResult = handleTextQuery({
-        text: value ? detail : title,
-        query: trimmed,
-      });
+    const value = detail.toLowerCase().includes(lowerCased);
+    const handleTextQueryResult = handleTextQuery({
+      text: value ? detail : title,
+      query: trimmed,
+    });
     items2.push({
-      id: item.id,
+      id: memory.id,
       title,
       description,
-      scope: item.scope,
+      scope: memory.scope,
       ...(value
         ? {
             line: handleTextQueryResult.line,

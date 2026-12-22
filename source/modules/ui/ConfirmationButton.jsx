@@ -1,7 +1,6 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
-import * as React from "react";
+import { useEffect, useRef, useState } from "react";
 import { Text } from "../components/ui/Text.jsx";
 export function ConfirmationButton({
   type = "button",
@@ -14,24 +13,24 @@ export function ConfirmationButton({
   loading,
   ...rest
 } = {}) {
-  let { _: _ } = useLingui(),
-    callback =
-      confirmText ||
-      (() => (
-        <Text
-          data-tooltip-id="global"
-          data-tooltip-content={_({
-            id: "GdhD7H",
-          })}
-          className="hover:underline"
-          weight="semibold"
-        >
-          <Trans id="Aqw8Kb" />
-        </Text>
-      )),
-    [flag, setFlag] = React.useState(false),
-    ref = React.useRef(null);
-  React.useEffect(() => {
+  const { _ } = useLingui();
+  const confirmText2 =
+    confirmText ||
+    (() => (
+      <Text
+        data-tooltip-id="global"
+        data-tooltip-content={_({
+          id: "GdhD7H" /* Click again to confirm */,
+        })}
+        className="hover:underline"
+        weight="semibold"
+      >
+        <Trans id="Aqw8Kb" /* Sure? */ />
+      </Text>
+    ));
+  const [flag, setFlag] = useState(false);
+  const ref = useRef(null);
+  useEffect(() => {
     if (flag) {
       clearTimeout(ref.current);
       ref.current = setTimeout(() => {
@@ -48,7 +47,9 @@ export function ConfirmationButton({
         event.stopPropagation();
         if (!disabled) {
           if (flag) {
-            onConfirmed && onConfirmed();
+            if (onConfirmed) {
+              onConfirmed();
+            }
             setFlag(false);
           } else setFlag(true);
         }
@@ -57,7 +58,7 @@ export function ConfirmationButton({
       {...rest}
     >
       {flag
-        ? callback({
+        ? confirmText2({
             disabled,
             loading,
           })
@@ -66,7 +67,7 @@ export function ConfirmationButton({
             defaultText ||
             (() =>
               _({
-                id: "cnGeoo",
+                id: "cnGeoo" /* Delete */,
               }))
           )({
             disabled,

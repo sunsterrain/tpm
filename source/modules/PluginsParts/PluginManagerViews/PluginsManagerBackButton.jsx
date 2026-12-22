@@ -21,11 +21,10 @@ import {
 } from "../../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import { PluginsStoreSelectMultipleButtonView } from "../PluginsStoreSelectMultipleButtonView.jsx";
-import { SkillsStoreSelectMultipleButtonView } from "../SkillsStoreSelectMultipleButtonView.jsx";
+import { PluginsStoreSelectMultipleButton } from "../PluginsStoreSelectMultipleButton.jsx";
+import { SkillsStoreSelectMultipleButton } from "../SkillsStoreSelectMultipleButton.jsx";
 import { McpStore } from "../McpStore.jsx";
 import { PluginEditor } from "../PluginEditor.jsx";
-import "react/jsx-runtime";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Column } from "../../components/ui/Column.jsx";
 import { Row } from "../../components/ui/Row.jsx";
@@ -39,29 +38,29 @@ export function PluginsManagerBackButton({
   selectedUUID,
   isEditMode,
   preSelectedPlugin,
-  ed: ed2,
+  handleThemedButtonClick,
   showPluginsStore,
-  er: er2,
+  handleSelected,
   allPlugins,
   setSelectedUUID,
   onCreatePlugin,
   onImportPlugin,
-  X: X10,
+  setIsOpen,
   onLoginCloudSync,
   h: callback,
-  en: en2,
-  f: callback2,
+  plugin,
+  setInstalledPlugins,
   setIsEditMode,
   scheduleSync,
   enabledPluginsMap,
-  E: E10,
-  V: V10,
+  chatRuntimeContext,
+  setFlag,
   setEnabledPluginsMap,
   chatFeatures,
   onShare,
-  W: W10,
-  ei: ei2,
-  q: value,
+  W10,
+  handleConfirmed,
+  value,
 }) {
   return (
     <div className="w-full sm:h-full sm:flex sm:flex-col sm:min-h-0">
@@ -69,12 +68,12 @@ export function PluginsManagerBackButton({
         <div className="sm:hidden mb-2">
           <ThemedButton
             data-element-id="plugins-manager-back-button"
-            onClick={ed2}
+            onClick={handleThemedButtonClick}
             theme="transparent"
           >
             <ArrowRightIcon className="w-4 h-4 rotate-180" />
             <span>
-              <Trans id="iH8pgl" />
+              <Trans id="iH8pgl" /* Back */ />
             </span>
           </ThemedButton>
         </div>
@@ -94,13 +93,13 @@ export function PluginsManagerBackButton({
             <img src="/assets/modellist-icon.webp" />
           </div>
           <Paragraph tone="soft" scale="xs" antialiased>
-            <Trans id="DDexfM" />
+            <Trans id="DDexfM" /* Select a plugin to view its settings */ />
           </Paragraph>
         </Stack>
       )}
       {selectedUUID === "STORE" && showPluginsStore ? (
-        <PluginsStoreSelectMultipleButtonView
-          onSelected={er2}
+        <PluginsStoreSelectMultipleButton
+          onSelected={handleSelected}
           installedUUIDs={allPlugins.flatMap((allPlugin) =>
             [allPlugin.uuid, allPlugin.sourceUUID].filter(Boolean),
           )}
@@ -111,14 +110,14 @@ export function PluginsManagerBackButton({
         />
       ) : null}
       {selectedUUID === "SKILL_STORE" && showPluginsStore ? (
-        <SkillsStoreSelectMultipleButtonView
-          onSelected={er2}
+        <SkillsStoreSelectMultipleButton
+          onSelected={handleSelected}
           installedUUIDs={allPlugins.flatMap((allPlugin) =>
             [allPlugin.uuid, allPlugin.sourceUUID].filter(Boolean),
           )}
           onSelectSingleUUID={setSelectedUUID}
           allPlugins={allPlugins}
-          onAddSkill={() => X10(true)}
+          onAddSkill={() => setIsOpen(true)}
           onLoginCloudSync={onLoginCloudSync}
         />
       ) : null}
@@ -126,55 +125,55 @@ export function PluginsManagerBackButton({
         <McpStore
           oauthCallbackURL={getOAuthClientMetadata().redirectURI}
           onAddConnections={(event, { openSettings } = {}) => {
-            let mapped = event.map((item) => ({
+            const mapped = event.map((item) => ({
               id: uuidv4(),
               createdAt: new Date(),
               ...item,
             }));
             callback((items) => [...mapped, ...items]);
-            openSettings &&
-              mapped.length === 1 &&
+            if (openSettings && mapped.length === 1) {
               setSelectedUUID(mapped[0].id);
+            }
           }}
         />
       ) : null}
-      {en2 ? (
+      {plugin ? (
         <Column fullHeight minHeightZero>
           {isEditMode ? (
             <Stack grow minHeightZero overflow="yAuto" scrollbar>
               <PluginEditor
-                plugin={en2}
-                readOnly={en2.system}
-                isSystemPlugin={en2.system}
+                plugin={plugin}
+                readOnly={plugin.system}
+                isSystemPlugin={plugin.system}
                 onDuplicated={() => {
-                  let selectedUUID2 = uuidv4();
-                  callback2((items) => [
-                    ...items,
+                  const selectedUUID = uuidv4();
+                  setInstalledPlugins((previousInstalledPlugins) => [
+                    ...previousInstalledPlugins,
                     {
-                      ...cloneValue(en2),
+                      ...cloneValue(plugin),
                       system: false,
-                      title: `${en2.title} (Copy)`,
+                      title: `${plugin.title} (Copy)`,
                       sourceUUID: null,
-                      uuid: selectedUUID2,
+                      uuid: selectedUUID,
                       syncedAt: null,
                       createdAt: new Date(),
-                      id: selectedUUID2,
+                      id: selectedUUID,
                     },
                   ]);
-                  setSelectedUUID(selectedUUID2);
+                  setSelectedUUID(selectedUUID);
                   setIsEditMode(false);
                   scheduleSync();
                 }}
                 onCanceled={() => setIsEditMode(false)}
                 onSaved={(event) => {
-                  callback2((items) =>
-                    items.map((item) =>
-                      item.uuid === event.uuid
+                  setInstalledPlugins((previousInstalledPlugins) =>
+                    previousInstalledPlugins.map((previousInstalledPlugin) =>
+                      previousInstalledPlugin.uuid === event.uuid
                         ? {
-                            ...item,
+                            ...previousInstalledPlugin,
                             ...event,
                           }
-                        : item,
+                        : previousInstalledPlugin,
                     ),
                   );
                   setIsEditMode(false);
@@ -190,22 +189,22 @@ export function PluginsManagerBackButton({
                 <ConfigurableToggleSwitch
                   data-element-id="plugins-manager-enable-toggle"
                   allowShrink={true}
-                  enabled={!!enabledPluginsMap[en2.id]?.enabled}
-                  setEnabled={(value2) => {
+                  enabled={!!enabledPluginsMap[plugin.id]?.enabled}
+                  setEnabled={(enabled) => {
                     if (
                       !isPluginAllowed(
-                        en2,
-                        E10.userCanUse("unlimitedPlugins"),
+                        plugin,
+                        chatRuntimeContext.userCanUse("unlimitedPlugins"),
                       ) &&
-                      value2
+                      enabled
                     )
-                      V10(true);
+                      setFlag(true);
                     else {
-                      V10(false);
+                      setFlag(false);
                       setEnabledPluginsMap((previousEnabledPluginsMap) => ({
                         ...previousEnabledPluginsMap,
-                        [en2.id]: {
-                          enabled: value2,
+                        [plugin.id]: {
+                          enabled,
                         },
                       }));
                     }
@@ -223,11 +222,12 @@ export function PluginsManagerBackButton({
                         extraClassName="justify-center"
                         noShrink
                       >
-                        <PluginIcon size="medium" plugin={en2} />
+                        <PluginIcon size="medium" plugin={plugin} />
                       </InlineRow>
-                      <Text truncate>{en2.title}</Text>
-                      {getPluginFunctions(en2).find(
-                        (item) => item.implementationType === "mcp",
+                      <Text truncate>{plugin.title}</Text>
+                      {getPluginFunctions(plugin).find(
+                        (pluginFunction) =>
+                          pluginFunction.implementationType === "mcp",
                       ) ? (
                         <Text
                           noShrink
@@ -244,30 +244,30 @@ export function PluginsManagerBackButton({
                     </Heading>
                   }
                   labelOrder="last"
-                  key={en2.id}
+                  key={plugin.id}
                 />
-                {en2.mcpDetails?.generated ||
-                en2.internalPlugin ||
-                en2.isOrgPlugin ||
+                {plugin.mcpDetails?.generated ||
+                plugin.internalPlugin ||
+                plugin.isOrgPlugin ||
                 !isChatFeatureEnabled("addNewPlugins", chatFeatures) ? null : (
                   <Row className="ms-auto" justify="end" gap="2">
-                    {en2.system ||
-                    en2.mcpHttpPlugin ||
-                    isSkillPlugin(en2) ? null : (
+                    {plugin.system ||
+                    plugin.mcpHttpPlugin ||
+                    isSkillPlugin(plugin) ? null : (
                       <Button
                         data-element-id="plugins-manager-share-button"
                         aria-label={i18n._({
-                          id: "xy569a",
+                          id: "xy569a" /* Share {0} */,
                           values: {
-                            0: en2.title,
+                            0: plugin.title,
                           },
                         })}
                         onClick={() => {
-                          onShare(en2);
+                          onShare(plugin);
                         }}
                         data-tooltip-id="global"
                         data-tooltip-content={i18n._({
-                          id: "CB-kHM",
+                          id: "CB-kHM" /* Share plugin */,
                         })}
                         rounded="xl"
                         layout="rowCenter"
@@ -280,13 +280,13 @@ export function PluginsManagerBackButton({
                         <ShareIcon className="w-5 h-5" />
                       </Button>
                     )}
-                    {en2.mcpHttpPlugin || isSkillPlugin(en2) ? null : (
+                    {plugin.mcpHttpPlugin || isSkillPlugin(plugin) ? null : (
                       <Button
                         data-element-id="plugins-manager-edit-button"
                         onClick={() => setIsEditMode(true)}
                         data-tooltip-id="global"
                         data-tooltip-content={i18n._({
-                          id: "CL5Gfb",
+                          id: "CL5Gfb" /* Edit plugin */,
                         })}
                         rounded="xl"
                         layout="rowCenter"
@@ -299,12 +299,12 @@ export function PluginsManagerBackButton({
                         <EditPencilIcon className="w-5 h-5" />
                       </Button>
                     )}
-                    {en2.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL" ||
+                    {plugin.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL" ||
                     W10 ? null : (
                       <ConfirmationButton
                         data-element-id="plugins-manager-uninstall-button"
                         as="div"
-                        onConfirmed={ei2}
+                        onConfirmed={handleConfirmed}
                         confirmText={() => (
                           <ThemedButton
                             data-element-id="plugins-manager-uninstall-confirm-button"
@@ -314,7 +314,7 @@ export function PluginsManagerBackButton({
                           >
                             <TrashIcon className="w-5 h-5" />
                             <span className="hover:underline">
-                              <Trans id="Aqw8Kb" />
+                              <Trans id="Aqw8Kb" /* Sure? */ />
                             </span>
                           </ThemedButton>
                         )}
@@ -327,7 +327,7 @@ export function PluginsManagerBackButton({
                         >
                           <TrashIcon className="w-5 h-5" />
                           <span>
-                            <Trans id="fo0VXg" />
+                            <Trans id="fo0VXg" /* Uninstall */ />
                           </span>
                         </ThemedButton>
                       </ConfirmationButton>
@@ -337,14 +337,17 @@ export function PluginsManagerBackButton({
               </SplitRow>
               {value ? (
                 <Stack my="4" noShrink>
-                  <FeatureUpgradeNotice name={`"${en2.title}" plugin`} />
+                  <FeatureUpgradeNotice name={`"${plugin.title}" plugin`} />
                 </Stack>
               ) : null}
               <Stack grow minHeightZero>
-                {isSkillPlugin(en2) ? (
-                  <SkillResourcesTree plugin={en2} key={selectedUUID} />
+                {isSkillPlugin(plugin) ? (
+                  <SkillResourcesTree plugin={plugin} key={selectedUUID} />
                 ) : (
-                  <PluginDetailsAndSettings plugin={en2} key={selectedUUID} />
+                  <PluginDetailsAndSettings
+                    plugin={plugin}
+                    key={selectedUUID}
+                  />
                 )}
               </Stack>
             </>

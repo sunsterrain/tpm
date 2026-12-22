@@ -8,7 +8,8 @@ import { ChevronLeftIcon } from "../../icons/ChevronLeftIcon.jsx";
 import "../McpConnectorDialog.jsx";
 import { RefreshIcon } from "../../ChatStorage.jsx";
 import { CloudIcon } from "../../icons/ReactIconsLargeSolidPack.jsx";
-import { joinClassNames } from "../../ChatUtilities.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
+import "../../ChatUtilities.jsx";
 import { CloudLoginForm } from "../../account/CloudLoginForm.jsx";
 import { McpSetupPanel } from "../McpSetupPanel.jsx";
 import { AppDialog } from "../../Dialog.jsx";
@@ -17,8 +18,7 @@ import { useMcpConnector } from "../McpConnectorProvider.jsx";
 import { useMcpClients } from "../OAuthClient.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import * as React from "react";
-import "react/jsx-runtime";
+import { useCallback, useEffect, useState } from "react";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
 import { Column } from "../../components/ui/Column.jsx";
@@ -36,59 +36,60 @@ export function ConnectorDialog({
   onSelect,
   currentConnectorID,
 }) {
-  let { getAvailableConnectors } = useMcpClients(),
-    { savedMCPConnectorDetails } = useMcpConnector(),
-    { cloudTokenPayload } = useCloudToken(),
-    availableConnectors = getAvailableConnectors(),
-    [state, setState] = React.useState(currentConnectorID || null),
-    [isChecked, setIsChecked] = React.useState(false),
-    [record, setRecord] = React.useState({}),
-    [record2, setRecord2] = React.useState({}),
-    [flag, setFlag] = React.useState(false),
-    [flag2, setFlag2] = React.useState(false),
-    callback = React.useCallback(async () => {
-      let availableConnectors2 = getAvailableConnectors(),
-        options = {};
-      for (let item of availableConnectors2)
-        try {
-          options[item.id] = "checking";
-          setRecord({
-            ...options,
-          });
-          let value = await item.getReadyStatus();
-          options[item.id] = value ? "ready" : "not-ready";
-          setRecord({
-            ...options,
-          });
-        } catch (error) {
-          console.error(`Error checking status for ${item.id}:`, error);
-          options[item.id] = "not-ready";
-          setRecord({
-            ...options,
-          });
-        }
-    }, [getAvailableConnectors]),
-    callback2 = React.useCallback(async (value) => {
+  const { getAvailableConnectors } = useMcpClients();
+  const { savedMCPConnectorDetails } = useMcpConnector();
+  const { cloudTokenPayload } = useCloudToken();
+  const availableConnectors = getAvailableConnectors();
+  const [availableConnectorID, setState] = useState(currentConnectorID || null);
+  const [isChecked, setIsChecked] = useState(false);
+  const [record, setRecord] = useState({});
+  const [record2, setRecord2] = useState({});
+  const [showMcpSetupPanel, setFlag] = useState(false);
+  const [flag2, setFlag2] = useState(false);
+  const callback = useCallback(async () => {
+    const availableConnectors = getAvailableConnectors();
+    const options = {};
+    for (const connector of availableConnectors) {
       try {
-        setRecord((previousRecord) => ({
-          ...previousRecord,
-          [value.id]: "checking",
-        }));
-        await new Promise((resolve) => setTimeout(resolve, 1e3));
-        let value2 = await value.getReadyStatus();
-        setRecord((previousRecord) => ({
-          ...previousRecord,
-          [value.id]: value2 ? "ready" : "not-ready",
-        }));
+        options[connector.id] = "checking";
+        setRecord({
+          ...options,
+        });
+        const readyStatus = await connector.getReadyStatus();
+        options[connector.id] = readyStatus ? "ready" : "not-ready";
+        setRecord({
+          ...options,
+        });
       } catch (error) {
-        console.error(`Error checking status for ${value.id}:`, error);
-        setRecord((previousRecord) => ({
-          ...previousRecord,
-          [value.id]: "not-ready",
-        }));
+        console.error(`Error checking status for ${connector.id}:`, error);
+        options[connector.id] = "not-ready";
+        setRecord({
+          ...options,
+        });
       }
-    }, []);
-  React.useEffect(() => {
+    }
+  }, [getAvailableConnectors]);
+  const callback2 = useCallback(async (found) => {
+    try {
+      setRecord((previousRecord) => ({
+        ...previousRecord,
+        [found.id]: "checking",
+      }));
+      await new Promise((resolve) => setTimeout(resolve, 1e3));
+      const readyStatus = await found.getReadyStatus();
+      setRecord((previousRecord) => ({
+        ...previousRecord,
+        [found.id]: readyStatus ? "ready" : "not-ready",
+      }));
+    } catch (error) {
+      console.error(`Error checking status for ${found.id}:`, error);
+      setRecord((previousRecord) => ({
+        ...previousRecord,
+        [found.id]: "not-ready",
+      }));
+    }
+  }, []);
+  useEffect(() => {
     if (open) {
       setState(currentConnectorID || null);
       setIsChecked(false);
@@ -102,59 +103,61 @@ export function ConnectorDialog({
       setFlag2(false);
     }
   }, [open, currentConnectorID, callback]);
-  let callback3 = async (event, value) => {
-      event.stopPropagation();
-      setRecord2((previousRecord2) => ({
-        ...previousRecord2,
-        [value.id]: true,
-      }));
-      setRecord((previousRecord) => ({
-        ...previousRecord,
-        [value.id]: "checking",
-      }));
-      let amount = +Math.random() + 0.5;
-      await new Promise((resolve) => setTimeout(resolve, 1e3 * amount));
-      await callback2(value);
-      setRecord2((previousRecord2) => ({
-        ...previousRecord2,
-        [value.id]: false,
-      }));
-    },
-    email = cloudTokenPayload?.user?.email,
-    value3 = (() => {
-      if (!savedMCPConnectorDetails?.url) return null;
-      try {
-        let uRL = new URL(savedMCPConnectorDetails.url),
-          hostname = uRL.hostname,
-          port = uRL.port || (uRL.protocol === "https:" ? "443" : "80");
-        return `${hostname}:${port}`;
-      } catch {
-        return savedMCPConnectorDetails.url;
-      }
-    })(),
-    helper = () => {
-      setOpen(false);
-      setState(null);
-      setIsChecked(false);
-    };
+  const callback3 = async (event, availableConnector) => {
+    event.stopPropagation();
+    setRecord2((previousRecord) => ({
+      ...previousRecord,
+      [availableConnector.id]: true,
+    }));
+    setRecord((previousRecord) => ({
+      ...previousRecord,
+      [availableConnector.id]: "checking",
+    }));
+    const amount = +Math.random() + 0.5;
+    await new Promise((resolve) => setTimeout(resolve, 1e3 * amount));
+    await callback2(availableConnector);
+    setRecord2((previousRecord) => ({
+      ...previousRecord,
+      [availableConnector.id]: false,
+    }));
+  };
+  const email = cloudTokenPayload?.user?.email;
+  const privateConnectorAddress = (() => {
+    if (!savedMCPConnectorDetails?.url) return null;
+    try {
+      const uRL = new URL(savedMCPConnectorDetails.url);
+      const hostname = uRL.hostname;
+      const port = uRL.port || (uRL.protocol === "https:" ? "443" : "80");
+      return `${hostname}:${port}`;
+    } catch {
+      return savedMCPConnectorDetails.url;
+    }
+  })();
+  const setOpen2 = () => {
+    setOpen(false);
+    setState(null);
+    setIsChecked(false);
+  };
   return (
     <AppDialog
       data-element-id="mcp-connector-dialog"
       position="top"
       open={open}
-      setOpen={helper}
+      setOpen={setOpen2}
       wide2={true}
       showCloseButton={false}
     >
-      {flag ? (
+      {showMcpSetupPanel ? (
         <McpSetupPanel
           onDoneClick={async () => {
             setFlag(false);
-            let found = availableConnectors.find(
+            const found = availableConnectors.find(
               (availableConnector) =>
                 availableConnector.id === "MCP_CONNECTOR_PRIVATE",
             );
-            found && (await callback2(found));
+            if (found) {
+              await callback2(found);
+            }
           }}
         />
       ) : flag2 ? (
@@ -167,17 +170,19 @@ export function ConnectorDialog({
             >
               <ChevronLeftIcon className="w-4 h-4" />
               <Text scale="sm">
-                <Trans id="iH8pgl" />
+                <Trans id="iH8pgl" /* Back */ />
               </Text>
             </button>
             <CloudLoginForm
               onLoggedIn={async () => {
                 setFlag2(false);
-                let found = availableConnectors.find(
+                const found = availableConnectors.find(
                   (availableConnector) =>
                     availableConnector.id === "MCP_CONNECTOR_TM_CLOUD",
                 );
-                found && (await callback2(found));
+                if (found) {
+                  await callback2(found);
+                }
               }}
             />
           </div>
@@ -186,7 +191,7 @@ export function ConnectorDialog({
         <div>
           <CenteredRow mb="4">
             <DialogHeading weight="bold">
-              <Trans id="vjLwPu" />
+              <Trans id="vjLwPu" /* Select MCP Connector */ />
             </DialogHeading>
           </CenteredRow>
           <Stack mb="6">
@@ -201,7 +206,7 @@ export function ConnectorDialog({
                   weight="medium"
                   layout="center"
                 >
-                  <Trans id="kv2GrU" />
+                  <Trans id="kv2GrU" /* Your Device */ />
                 </Text>
               </Column>
               <div className="flex items-center text-gray-400 dark:text-gray-500 flex-1 min-w-0 px-2 self-start pt-[28px] sm:pt-[32px]">
@@ -220,7 +225,7 @@ export function ConnectorDialog({
                   weight="medium"
                   layout="center"
                 >
-                  <Trans id="wIGJyX" />
+                  <Trans id="wIGJyX" /* MCP Connector */ />
                 </Text>
               </Column>
               <div className="flex items-center text-gray-400 dark:text-gray-500 flex-1 min-w-0 px-2 self-start pt-[28px] sm:pt-[32px]">
@@ -239,7 +244,7 @@ export function ConnectorDialog({
                   weight="medium"
                   layout="center"
                 >
-                  <Trans id="9NBDhx" />
+                  <Trans id="9NBDhx" /* Remote MCP Servers */ />
                 </Text>
               </Column>
             </Row>
@@ -256,7 +261,7 @@ export function ConnectorDialog({
                 align="start"
                 className={joinClassNames(
                   "p-4 border-2",
-                  state === availableConnector.id
+                  availableConnectorID === availableConnector.id
                     ? "border-blue-500 bg-blue-50 dark:bg-blue-900/20"
                     : "border-gray-200 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600",
                 )}
@@ -269,12 +274,12 @@ export function ConnectorDialog({
                     shrinkNone
                     className={joinClassNames(
                       "w-5 h-5 border-2",
-                      state === availableConnector.id
+                      availableConnectorID === availableConnector.id
                         ? "border-blue-500 bg-blue-500"
                         : "border-gray-400 dark:border-gray-500",
                     )}
                   >
-                    {state === availableConnector.id ? (
+                    {availableConnectorID === availableConnector.id ? (
                       <div className="w-2 h-2 rounded-full bg-white" />
                     ) : null}
                   </CenteredRow>
@@ -311,7 +316,7 @@ export function ConnectorDialog({
                           <>
                             <LoadingSpinner className="w-3 h-3 text-gray-400" />
                             <span className="text-xs text-gray-600 dark:text-gray-400">
-                              <Trans id="pWT04I" />
+                              <Trans id="pWT04I" /* Checking... */ />
                             </span>
                           </>
                         ) : record[availableConnector.id] === "ready" ? (
@@ -332,7 +337,7 @@ export function ConnectorDialog({
                                   "opacity-50 cursor-not-allowed",
                               )}
                               title={i18n._({
-                                id: "pTGa_J",
+                                id: "pTGa_J" /* Refresh status */,
                               })}
                             >
                               <RefreshIcon
@@ -350,7 +355,7 @@ export function ConnectorDialog({
                               className="dark:text-green-400"
                               weight="medium"
                             >
-                              <Trans id="oXOSPE" />
+                              <Trans id="oXOSPE" /* Online */ />
                             </Text>
                           </>
                         ) : record[availableConnector.id] === "not-ready" ? (
@@ -371,7 +376,7 @@ export function ConnectorDialog({
                                   "opacity-50 cursor-not-allowed",
                               )}
                               title={i18n._({
-                                id: "pTGa_J",
+                                id: "pTGa_J" /* Refresh status */,
                               })}
                             >
                               <RefreshIcon
@@ -388,7 +393,7 @@ export function ConnectorDialog({
                               className="text-yellow-600 dark:text-yellow-400"
                               weight="medium"
                             >
-                              <Trans id="rrvhQC" />
+                              <Trans id="rrvhQC" /* Setup Required */ />
                             </Text>
                           </>
                         ) : null}
@@ -399,8 +404,8 @@ export function ConnectorDialog({
               </Button>
             ))}
           </Stack>
-          {state === "MCP_CONNECTOR_TM_CLOUD" &&
-          record[state] === "ready" &&
+          {availableConnectorID === "MCP_CONNECTOR_TM_CLOUD" &&
+          record[availableConnectorID] === "ready" &&
           cloudTokenPayload?.user?.email ? (
             <GreenBanner>
               <div>
@@ -411,7 +416,7 @@ export function ConnectorDialog({
                 >
                   <Trans
                     id="jm8fwM"
-                    values={{
+                    /* Logged in as <0>{cloudUserEmail}</0> */ values={{
                       cloudUserEmail: email,
                     }}
                     components={{
@@ -424,12 +429,14 @@ export function ConnectorDialog({
                   className="text-green-700 dark:text-green-300"
                   mt="1"
                 >
-                  <Trans id="yiqGVh" />
+                  <Trans
+                    id="yiqGVh" /* Your MCP requests will be routed through TypingMind Cloud. */
+                  />
                 </Paragraph>
               </div>
             </GreenBanner>
-          ) : state === "MCP_CONNECTOR_PRIVATE" &&
-            record[state] === "ready" &&
+          ) : availableConnectorID === "MCP_CONNECTOR_PRIVATE" &&
+            record[availableConnectorID] === "ready" &&
             savedMCPConnectorDetails?.url ? (
             <GreenBanner>
               <div>
@@ -440,8 +447,8 @@ export function ConnectorDialog({
                 >
                   <Trans
                     id="esxpva"
-                    values={{
-                      privateConnectorAddress: value3,
+                    /* Connected to <0>{privateConnectorAddress}</0> */ values={{
+                      privateConnectorAddress,
                     }}
                     components={{
                       0: (
@@ -462,11 +469,14 @@ export function ConnectorDialog({
                   className="text-green-700 dark:text-green-300"
                   mt="1"
                 >
-                  <Trans id="Z2tX7W" />
+                  <Trans
+                    id="Z2tX7W" /* Your MCP requests will be routed through your private connector. */
+                  />
                 </Paragraph>
               </div>
             </GreenBanner>
-          ) : state && record[state] === "not-ready" ? (
+          ) : availableConnectorID &&
+            record[availableConnectorID] === "not-ready" ? (
             <div className="mb-6 p-4 bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded-lg">
               <SplitRow gap="4">
                 <Stack grow>
@@ -475,12 +485,12 @@ export function ConnectorDialog({
                     weight="medium"
                     className="text-yellow-900 dark:text-yellow-100"
                   >
-                    {state === "MCP_CONNECTOR_TM_CLOUD"
+                    {availableConnectorID === "MCP_CONNECTOR_TM_CLOUD"
                       ? i18n._({
-                          id: "SYIxS6",
+                          id: "SYIxS6" /* Login Required */,
                         })
                       : i18n._({
-                          id: "rrvhQC",
+                          id: "rrvhQC" /* Setup Required */,
                         })}
                   </Paragraph>
                   <Paragraph
@@ -488,16 +498,16 @@ export function ConnectorDialog({
                     className="text-yellow-700 dark:text-yellow-300"
                     mt="1"
                   >
-                    {state === "MCP_CONNECTOR_TM_CLOUD"
+                    {availableConnectorID === "MCP_CONNECTOR_TM_CLOUD"
                       ? i18n._({
-                          id: "D1RVvv",
+                          id: "D1RVvv" /* Please login to use TypingMind Cloud connector. */,
                         })
                       : i18n._({
-                          id: "iGmdso",
+                          id: "iGmdso" /* Please setup your private MCP connector before connecting. */,
                         })}
                   </Paragraph>
                 </Stack>
-                {state === "MCP_CONNECTOR_TM_CLOUD" ? (
+                {availableConnectorID === "MCP_CONNECTOR_TM_CLOUD" ? (
                   <ThemedButton
                     data-element-id="mcp-connector-login-button"
                     theme="blue"
@@ -510,11 +520,11 @@ export function ConnectorDialog({
                     <Row gap="2">
                       <CloudIcon className="w-4 h-4" />
                       <span>
-                        <Trans id="z0t9bb" />
+                        <Trans id="z0t9bb" /* Login */ />
                       </span>
                     </Row>
                   </ThemedButton>
-                ) : state === "MCP_CONNECTOR_PRIVATE" ? (
+                ) : availableConnectorID === "MCP_CONNECTOR_PRIVATE" ? (
                   <ThemedButton
                     data-element-id="mcp-connector-private-setup-button"
                     theme="slate"
@@ -524,7 +534,7 @@ export function ConnectorDialog({
                     }}
                     className="px-6"
                   >
-                    <Trans id="RDjuBN" />
+                    <Trans id="RDjuBN" /* Setup */ />
                   </ThemedButton>
                 ) : null}
               </SplitRow>
@@ -536,7 +546,7 @@ export function ConnectorDialog({
               checked={isChecked}
               onChange={(event) => setIsChecked(event.target.checked)}
               label={i18n._({
-                id: "18_9zf",
+                id: "18_9zf" /* Remember this choice for all future connections */,
               })}
               labelClassName="text-sm"
             />
@@ -545,18 +555,18 @@ export function ConnectorDialog({
             <ThemedButton
               data-element-id="mcp-connector-cancel-button"
               theme="slate"
-              onClick={helper}
+              onClick={setOpen2}
               className="px-6"
             >
-              <Trans id="dEgA5A" />
+              <Trans id="dEgA5A" /* Cancel */ />
             </ThemedButton>
             <ThemedButton
               data-element-id="mcp-connector-select-button"
               theme="blue"
               onClick={() => {
-                if (state) {
+                if (availableConnectorID) {
                   onSelect({
-                    connectorID: state,
+                    connectorID: availableConnectorID,
                     rememberChoice: isChecked,
                   });
                   setOpen(false);
@@ -564,10 +574,13 @@ export function ConnectorDialog({
                   setIsChecked(false);
                 }
               }}
-              disabled={!state || record[state] !== "ready"}
+              disabled={
+                !availableConnectorID ||
+                record[availableConnectorID] !== "ready"
+              }
               className="px-6"
             >
-              <Trans id="ojBKr2" />
+              <Trans id="ojBKr2" /* Select Connector */ />
             </ThemedButton>
           </Row>
         </div>

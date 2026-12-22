@@ -1,7 +1,7 @@
 import { i18n } from "@lingui/core";
 import { useMcpConnector } from "./McpConnectorProvider.jsx";
 import { useCloudToken } from "../account/CloudTokenHook.jsx";
-import * as React from "react";
+import { useCallback, useMemo } from "react";
 import { NoMCPConnectorError } from "../ModelResponse.jsx";
 import * as Buffer from "buffer";
 import { v4 as uuidv4 } from "uuid";
@@ -13,14 +13,15 @@ import {
   getOAuthClientMetadata,
 } from "../ChatUtilities.jsx";
 import { useUserMcpConnections } from "./UserMcpConnectionsHook.jsx";
-let callback = () => {
-  if ("u" > typeof globalThis && globalThis.crypto) return globalThis.crypto;
+const getCrypto = () => {
+  if (typeof globalThis !== "undefined" && globalThis.crypto)
+    return globalThis.crypto;
   if (window.crypto) return window.crypto;
   throw Error("Crypto API not available");
 };
-function callback2(source) {
+function toBase64Url(source) {
   let text;
-  if ("u" > typeof btoa)
+  if (typeof btoa !== "undefined")
     text = btoa(
       Array.from(source, (item) => String.fromCharCode(item)).join(""),
     );
@@ -29,11 +30,11 @@ function callback2(source) {
   else throw Error("No base64 encoding method available");
   return text.replace(/\+/g, "-").replace(/\//g, "_").replace(/=/g, "");
 }
-async function callback3(value) {
-  let encoded = new TextEncoder().encode(value),
-    callbackResult = callback();
+async function sha256Digest(codeVerifier) {
+  const encoded = new TextEncoder().encode(codeVerifier);
+  const callbackResult = getCrypto();
   if (!callbackResult.subtle) throw Error("Crypto.subtle not available");
-  return callback2(
+  return toBase64Url(
     new Uint8Array(await callbackResult.subtle.digest("SHA-256", encoded)),
   );
 }
@@ -66,128 +67,135 @@ class OAuthFlowClient {
     userOauthClient,
     clientInfo,
   }) => {
-    let options,
-      source,
-      { authorization_endpoint, registration_endpoint, token_endpoint } =
-        oauthInfo,
-      items = scopesSupported ?? oauthInfo.scopes_supported;
-    if (!options)
+    let options;
+    const { authorization_endpoint, registration_endpoint, token_endpoint } =
+      oauthInfo;
+    const items = scopesSupported ?? oauthInfo.scopes_supported;
+    if (!options) {
       if (userOauthClient?.clientID && userOauthClient?.clientSecret)
         options = {
           client_id: userOauthClient.clientID,
           client_secret: userOauthClient.clientSecret,
         };
       else if (registration_endpoint) {
-        let value = {
-            redirect_uris: [clientInfo.redirectURI],
-            token_endpoint_auth_method: "none",
-            grant_types: ["authorization_code", "refresh_token"],
-            response_types: ["code"],
-            client_name: clientInfo.name,
-            logo_uri: "https://www.typingmind.com/logo.png",
+        const value = {
+          redirect_uris: [clientInfo.redirectURI],
+          token_endpoint_auth_method: "none",
+          grant_types: ["authorization_code", "refresh_token"],
+          response_types: ["code"],
+          client_name: clientInfo.name,
+          logo_uri: "https://www.typingmind.com/logo.png",
+        };
+        const response = await this.fetchFn(registration_endpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
           },
-          value2 = await this.fetchFn(registration_endpoint, {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify(value),
-          });
-        if (!value2.ok) {
-          let text = await value2.clone().text();
+          body: JSON.stringify(value),
+        });
+        if (!response.ok) {
+          const text = await response.clone().text();
           console.error(
-            `OAuth client registration failed: ${value2.status} ${text}`,
+            `OAuth client registration failed: ${response.status} ${text}`,
           );
-          let data = await value2.clone().json();
+          const data = await response.clone().json();
           throw new OAuthClientRegistrationError(
             data?.error_description ||
               data?.error?.message ||
               "Unable to register OAuth client with the authorization server.",
           );
         }
-        let data2 = await value2.clone().json();
-        if (data2.error)
-          if (typeof data2.error == "string")
-            throw new OAuthClientRegistrationError(data2.error);
+        const responseData = await response.clone().json();
+        if (responseData.error) {
+          if (typeof responseData.error == "string")
+            throw new OAuthClientRegistrationError(responseData.error);
           else {
-            console.error("OAuth client registration error:", data2.error);
+            console.error(
+              "OAuth client registration error:",
+              responseData.error,
+            );
             throw new OAuthClientRegistrationError(
-              data2.error.message || "OAuth client registration failed.",
+              responseData.error.message || "OAuth client registration failed.",
             );
           }
-        options = data2;
+        }
+        options = responseData;
       } else
         throw new OAuthClientRequiredError(
           "OAuth flow failed: missing registration endpoint. OAuth app credentials required.",
         );
-    let value3 =
-        ((source = new Uint8Array(32)),
-        callback().getRandomValues(source),
-        callback2(source)),
-      callback3Result = await callback3(value3),
-      value4 = options.redirect_uris?.[0] ?? clientInfo.redirectURI,
-      options2 = {
-        tokenEndpoint: token_endpoint,
-        clientID: options.client_id,
-        clientSecret: options.client_secret,
-        codeVerifier: value3,
-        ...(resource
-          ? {
-              resource,
-            }
-          : {}),
-        redirectURI: value4,
-        state: uuidv4(),
-        oauthInfo,
-      },
-      matches =
-        new URL(authorization_endpoint).hostname === "accounts.google.com",
-      record = {
-        response_type: "code",
-        client_id: options.client_id,
-        redirect_uri: value4,
-        ...(resource
-          ? {
-              resource,
-            }
-          : {}),
-        code_challenge: callback3Result,
-        code_challenge_method: "S256",
-        state: options2.state,
-        ...(matches
-          ? {
-              access_type: "offline",
-              prompt: "consent",
-            }
-          : {}),
-      };
-    items && items.length > 0 && (record.scope = items.join(" "));
-    let uRL = new URL(authorization_endpoint);
-    Object.entries(record).forEach(([value, value2]) => {
-      value2 != null && value2 !== "" && uRL.searchParams.set(value, value2);
+    }
+    const source = new Uint8Array(32);
+    getCrypto().getRandomValues(source);
+    const codeVerifier = toBase64Url(source);
+    const callback3Result = await sha256Digest(codeVerifier);
+    const redirectURI = options.redirect_uris?.[0] ?? clientInfo.redirectURI;
+    const oauthConfig = {
+      tokenEndpoint: token_endpoint,
+      clientID: options.client_id,
+      clientSecret: options.client_secret,
+      codeVerifier,
+      ...(resource
+        ? {
+            resource,
+          }
+        : {}),
+      redirectURI,
+      state: uuidv4(),
+      oauthInfo,
+    };
+    const matches =
+      new URL(authorization_endpoint).hostname === "accounts.google.com";
+    const record = {
+      response_type: "code",
+      client_id: options.client_id,
+      redirect_uri: redirectURI,
+      ...(resource
+        ? {
+            resource,
+          }
+        : {}),
+      code_challenge: callback3Result,
+      code_challenge_method: "S256",
+      state: oauthConfig.state,
+      ...(matches
+        ? {
+            access_type: "offline",
+            prompt: "consent",
+          }
+        : {}),
+    };
+    if (items && items.length > 0) {
+      record.scope = items.join(" ");
+    }
+    const uRL = new URL(authorization_endpoint);
+    Object.entries(record).forEach(([key, value2]) => {
+      if (value2 != null && value2 !== "") {
+        uRL.searchParams.set(key, value2);
+      }
     });
     return {
       authURL: uRL.toString(),
-      oauthConfig: options2,
+      oauthConfig,
       oauthClient: options,
     };
   };
   _discoverResourceMetadata = async (url) => {
-    let { origin, pathname, search } = new URL(url),
-      text = pathname === "/" ? "" : pathname + search;
-    for (let item of text ? [text, ""] : [""]) {
-      let value = await this.fetchFn(
+    const { origin, pathname, search } = new URL(url);
+    const text = pathname === "/" ? "" : pathname + search;
+    for (const item of text ? [text, ""] : [""]) {
+      const response = await this.fetchFn(
         `${origin}/.well-known/oauth-protected-resource${item}`,
       ).catch(() => null);
-      if (!value?.ok) continue;
-      let value2 = await value.json().catch(() => null);
+      if (!response?.ok) continue;
+      const responseData = await response.json().catch(() => null);
       if (
         (item ? [origin + item] : [origin, `${origin}/`]).includes(
-          value2?.resource,
+          responseData?.resource,
         ) &&
-        value2.authorization_servers?.length > 0
+        responseData.authorization_servers?.length > 0
       )
-        return value2;
+        return responseData;
     }
     return null;
   };
@@ -198,107 +206,116 @@ class OAuthFlowClient {
     userOauthClient,
     clientInfo,
   }) => {
-    let value,
-      value2,
-      resource,
-      scopes_supported,
-      responseHeader = responseHeaders["www-authenticate"];
-    if (responseHeader)
+    let value;
+    let oauthInfo;
+    let resource;
+    let scopes_supported;
+    const responseHeader = responseHeaders["www-authenticate"];
+    if (responseHeader) {
       try {
         value = AuthHeader.parse(responseHeader);
       } catch (error) {}
-    let resource_metadata = value?.params?.resource_metadata,
-      value3 = resource_metadata
-        ? await this.fetchFn(resource_metadata).then((result) => result.json())
-        : await this._discoverResourceMetadata(mcpURL);
-    if (value3) {
-      resource = value3.resource;
-      scopes_supported = value3.scopes_supported;
+    }
+    const resource_metadata = value?.params?.resource_metadata;
+    const responseData = resource_metadata
+      ? await this.fetchFn(resource_metadata).then((result) => result.json())
+      : await this._discoverResourceMetadata(mcpURL);
+    if (responseData) {
+      resource = responseData.resource;
+      scopes_supported = responseData.scopes_supported;
       if (
-        value3.authorization_endpoint &&
-        value3.token_endpoint &&
-        value3.registration_endpoint
+        responseData.authorization_endpoint &&
+        responseData.token_endpoint &&
+        responseData.registration_endpoint
       )
-        value2 = value3;
+        oauthInfo = responseData;
       else {
-        let replaced = value3.authorization_servers?.[0]?.replace(/\/$/, "");
+        const replaced = responseData.authorization_servers?.[0]?.replace(
+          /\/$/,
+          "",
+        );
         if (!replaced) throw Error("Missing auth server");
-        let { origin, pathname } = new URL(replaced),
-          text = pathname === "/" ? "" : pathname;
-        for (let item of [
+        const { origin, pathname } = new URL(replaced);
+        const text = pathname === "/" ? "" : pathname;
+        for (const item of [
           `${origin}/.well-known/oauth-authorization-server${text}`,
           ...(text
             ? [replaced + "/.well-known/oauth-authorization-server"]
             : []),
         ]) {
-          let value4 = await this.fetchFn(item);
-          if (!value4.ok) continue;
-          let value5 = await value4.json().catch(() => null);
-          if (value5?.authorization_endpoint && value5?.token_endpoint) {
-            value2 = value5;
+          const response = await this.fetchFn(item);
+          if (!response.ok) continue;
+          const responseData = await response.json().catch(() => null);
+          if (
+            responseData?.authorization_endpoint &&
+            responseData?.token_endpoint
+          ) {
+            oauthInfo = responseData;
             break;
           }
         }
       }
     } else {
-      let origin = new URL(mcpURL).origin,
-        text = `${origin}/.well-known/oauth-authorization-server`;
-      value2 = await this.fetchFn(text).then((result) => result.json());
+      const origin = new URL(mcpURL).origin;
+      const text = `${origin}/.well-known/oauth-authorization-server`;
+      oauthInfo = await this.fetchFn(text).then((result) => result.json());
     }
-    if (!value2)
+    if (!oauthInfo)
       throw Error("Unable to retrieve OAuth authorization server information.");
     return await this._startOauthFlow({
-      oauthInfo: value2,
-      resource: resource,
+      oauthInfo,
+      resource,
       scopesSupported: scopes_supported,
       userOauthClient,
       clientInfo,
     });
   };
   handleOauthCallback = async ({ params, oauthConfig }) => {
-    let { code } = params;
+    const { code } = params;
     if (!code)
       throw Error("OAuth redirect failed: missing authorization code or state");
     if (!oauthConfig)
       throw Error(
         "OAuth redirect failed: missing OAuth configuration. Did you start the OAuth flow first?",
       );
-    let {
-        tokenEndpoint,
-        clientID,
-        clientSecret,
-        codeVerifier,
-        resource,
-        redirectURI,
-      } = oauthConfig,
-      options = {
-        grant_type: "authorization_code",
-        code,
-        redirect_uri: redirectURI,
-        client_id: clientID,
-        code_verifier: codeVerifier,
-        ...(resource
-          ? {
-              resource,
-            }
-          : {}),
-      };
-    clientSecret && (options.client_secret = clientSecret);
-    let uRLSearchParams = new URLSearchParams(options),
-      value = await this.fetchFn(tokenEndpoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
-        body: uRLSearchParams.toString(),
-      });
-    if (!value.ok) {
-      let text = await value.text();
-      throw Error(`Token exchange failed: ${value.status} ${text}`);
+    const {
+      tokenEndpoint,
+      clientID,
+      clientSecret,
+      codeVerifier,
+      resource,
+      redirectURI,
+    } = oauthConfig;
+    const options = {
+      grant_type: "authorization_code",
+      code,
+      redirect_uri: redirectURI,
+      client_id: clientID,
+      code_verifier: codeVerifier,
+      ...(resource
+        ? {
+            resource,
+          }
+        : {}),
+    };
+    if (clientSecret) {
+      options.client_secret = clientSecret;
     }
-    let data = await value.json(),
-      value2 = null,
-      oauthInfo = oauthConfig?.oauthInfo;
+    const uRLSearchParams = new URLSearchParams(options);
+    const response = await this.fetchFn(tokenEndpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body: uRLSearchParams.toString(),
+    });
+    if (!response.ok) {
+      const text = await response.text();
+      throw Error(`Token exchange failed: ${response.status} ${text}`);
+    }
+    const data = await response.json();
+    let responseData = null;
+    const oauthInfo = oauthConfig?.oauthInfo;
     if (
       oauthInfo &&
       data.access_token &&
@@ -306,48 +323,51 @@ class OAuthFlowClient {
         oauthInfo.userinfo_endpoint ||
         (oauthInfo.scopes_supported &&
           oauthInfo.scopes_supported.includes("openid")))
-    )
+    ) {
       try {
         let userinfo_endpoint = oauthInfo.userinfo_endpoint;
         if (!userinfo_endpoint && oauthInfo.issuer) {
-          let text = `${oauthInfo.issuer.replace(/\/$/, "")}/.well-known/openid-configuration`;
+          const text = `${oauthInfo.issuer.replace(/\/$/, "")}/.well-known/openid-configuration`;
           try {
-            let value3 = await this.fetchFn(text);
-            value3.ok &&
-              value3.status === 200 &&
-              (userinfo_endpoint = (await value3.json()).userinfo_endpoint);
+            const response = await this.fetchFn(text);
+            if (response.ok && response.status === 200) {
+              userinfo_endpoint = (await response.json()).userinfo_endpoint;
+            }
           } catch (error) {
             console.warn("Failed to fetch OpenID Connect config:", text, error);
           }
         }
         if (userinfo_endpoint) {
-          let value3 = await this.fetchFn(userinfo_endpoint, {
+          const response = await this.fetchFn(userinfo_endpoint, {
             method: "GET",
             headers: {
               Authorization: `Bearer ${data.access_token}`,
               Accept: "application/json",
             },
           });
-          value3.ok && value3.status === 200
-            ? (value2 = await value3.json())
-            : console.warn(
-                "Failed to fetch user profile:",
-                value3.status,
-                value3.statusText,
-              );
+          if (response.ok && response.status === 200) {
+            responseData = await response.json();
+          } else {
+            console.warn(
+              "Failed to fetch user profile:",
+              response.status,
+              response.statusText,
+            );
+          }
         }
       } catch (error) {
         console.warn("Error fetching OpenID user profile:", error);
       }
+    }
     return {
       tokenData: data,
-      openID: value2,
+      openID: responseData,
     };
   };
   getRefreshToken = async ({ refreshToken, oauthConfig }) => {
     if (!oauthConfig.tokenEndpoint)
       throw Error("No token endpoint available for refresh");
-    let options = {
+    const options = {
       grant_type: "refresh_token",
       refresh_token: refreshToken,
       client_id: oauthConfig.clientID,
@@ -357,25 +377,26 @@ class OAuthFlowClient {
           }
         : {}),
     };
-    oauthConfig.clientSecret &&
-      (options.client_secret = oauthConfig.clientSecret);
-    let uRLSearchParams = new URLSearchParams(options),
-      value = await this.fetchFn(oauthConfig.tokenEndpoint, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
-        body: uRLSearchParams.toString(),
-      });
-    if (!value.ok) {
-      let text = await value.text();
+    if (oauthConfig.clientSecret) {
+      options.client_secret = oauthConfig.clientSecret;
+    }
+    const uRLSearchParams = new URLSearchParams(options);
+    const response = await this.fetchFn(oauthConfig.tokenEndpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body: uRLSearchParams.toString(),
+    });
+    if (!response.ok) {
+      const text = await response.text();
       throw new OAuthRefreshTokenError(
-        `Token refresh failed: ${value.status} ${text}`,
+        `Token refresh failed: ${response.status} ${text}`,
       );
     }
     return {
       refresh_token: refreshToken,
-      ...(await value.json()),
+      ...(await response.json()),
     };
   };
 }
@@ -385,121 +406,127 @@ const needsOAuthAuthorization = ({ userOauthClient, tokenData }) =>
     userOauthClient?.clientSecret &&
     !tokenData?.access_token
   );
-let pendingOAuthCalls = new Map();
+const pendingOAuthCalls = new Map();
 import { handleClientInfoMcpConnection } from "./OAuthClientParts/handleClientInfoMcpConnection.jsx";
-let useUserPreferredConnectorID = createPersistedState(
+const useUserPreferredConnectorID = createPersistedState(
   "useUserPreferredConnectorID",
 );
-let _ = {};
+const _ = {};
 function useMcpClients() {
-  let [value, callback4, value2, callback5] = useUserMcpConnections(),
-    [userPreferredConnectorID, setUserPreferredConnectorID] =
-      useUserPreferredConnectorID(""),
-    { mcpConnectFetch, getReadyStatus } = useMcpConnector(),
-    { cloudTokenPayload } = useCloudToken(),
-    callback6 = React.useCallback(
-      () => [
-        {
-          id: "MCP_CONNECTOR_TM_CLOUD",
-          name: "TypingMind Cloud",
-          description: i18n._({
-            id: "TIC0rO",
-          }),
-          fetchFn: ChatUtilities_ju,
-          getReadyStatus: async () => cloudTokenPayload?.user,
-        },
-        {
-          id: "MCP_CONNECTOR_PRIVATE",
-          name: i18n._({
-            id: "DXN96h",
-          }),
-          description: i18n._({
-            id: "gfp0Pp",
-          }),
-          fetchFn: mcpConnectFetch,
-          getReadyStatus: async () => await getReadyStatus(),
-        },
-      ],
-      [mcpConnectFetch, getReadyStatus, cloudTokenPayload],
-    ),
-    callback7 = React.useCallback(
-      (value3) => callback6().find((item) => item.id === value3),
-      [callback6],
-    ),
-    value4 = React.useMemo(
-      () =>
-        userPreferredConnectorID ? callback7(userPreferredConnectorID) : null,
-      [userPreferredConnectorID, callback7],
-    ),
-    callback8 = React.useCallback(
-      (value3) => {
-        let callback7Result = callback7(
-          value3.connectorID || userPreferredConnectorID,
-        );
-        if (!callback7Result)
-          throw new NoMCPConnectorError(
-            i18n._({
-              id: "5hyMKr",
-            }),
-          );
-        return callback7Result.fetchFn;
-      },
-      [callback7, userPreferredConnectorID],
-    ),
-    value5 = React.useCallback(
-      (value3) =>
-        new OAuthFlowClient({
-          fetchFn: callback8(value3),
+  const [mcpConnections, setMCPConnections, value2, callback5] =
+    useUserMcpConnections();
+  const [userPreferredConnectorID, setUserPreferredConnectorID] =
+    useUserPreferredConnectorID("");
+  const { mcpConnectFetch, getReadyStatus } = useMcpConnector();
+  const { cloudTokenPayload } = useCloudToken();
+  const getAvailableConnectors = useCallback(
+    () => [
+      {
+        id: "MCP_CONNECTOR_TM_CLOUD",
+        name: "TypingMind Cloud",
+        description: i18n._({
+          id: "TIC0rO" /* Built-in free cloud connector provided by TypingMind */,
         }),
-      [callback8],
-    );
+        fetchFn: ChatUtilities_ju,
+        getReadyStatus: async () => cloudTokenPayload?.user,
+      },
+      {
+        id: "MCP_CONNECTOR_PRIVATE",
+        name: i18n._({
+          id: "DXN96h" /* Private MCP Connector */,
+        }),
+        description: i18n._({
+          id: "gfp0Pp" /* Your private MCP connector instance */,
+        }),
+        fetchFn: mcpConnectFetch,
+        getReadyStatus: async () => await getReadyStatus(),
+      },
+    ],
+    [mcpConnectFetch, getReadyStatus, cloudTokenPayload],
+  );
+  const getConnectorByID = useCallback(
+    (connectorID) =>
+      getAvailableConnectors().find(
+        (connector) => connector.id === connectorID,
+      ),
+    [getAvailableConnectors],
+  );
+  const userPreferredConnector = useMemo(
+    () =>
+      userPreferredConnectorID
+        ? getConnectorByID(userPreferredConnectorID)
+        : null,
+    [userPreferredConnectorID, getConnectorByID],
+  );
+  const getFetchFn = useCallback(
+    (mcpConnection) => {
+      const callback7Result = getConnectorByID(
+        mcpConnection.connectorID || userPreferredConnectorID,
+      );
+      if (!callback7Result)
+        throw new NoMCPConnectorError(
+          i18n._({
+            id: "5hyMKr" /* No MCP connector found. Please check your MCP connection settings. */,
+          }),
+        );
+      return callback7Result.fetchFn;
+    },
+    [getConnectorByID, userPreferredConnectorID],
+  );
+  const getMCPOAuthUtils = useCallback(
+    (value3) =>
+      new OAuthFlowClient({
+        fetchFn: getFetchFn(value3),
+      }),
+    [getFetchFn],
+  );
   return {
-    getClientSideMCPClient: React.useCallback(
-      async ({ mcpConnection, key, autoDisconnect = true, fn: fn }) => {
-        let text = `k=${key}:c=${mcpConnection.id}`,
-          oAuthClientMetadata = getOAuthClientMetadata(),
-          callback8Result = callback8(mcpConnection),
-          handleClientInfoMcpConnectionResult =
-            await handleClientInfoMcpConnection({
-              mcpConnection,
-              getLatestMCPConnection: async () =>
-                (await callback5()).find(
-                  (item) => item.id === mcpConnection.id,
+    getClientSideMCPClient: useCallback(
+      async ({ mcpConnection, key, autoDisconnect = true, fn }) => {
+        const text = `k=${key}:c=${mcpConnection.id}`;
+        const oAuthClientMetadata = getOAuthClientMetadata();
+        const callback8Result = getFetchFn(mcpConnection);
+        const handleClientInfoMcpConnectionResult =
+          await handleClientInfoMcpConnection({
+            mcpConnection,
+            getLatestMCPConnection: async () =>
+              (await callback5()).find((item) => item.id === mcpConnection.id),
+            clientInfo: oAuthClientMetadata,
+            fetchFn: callback8Result,
+            onTokenRefreshed: async (tokenData) => {
+              const tokenCreatedAt = new Date().toISOString();
+              await setMCPConnections((previousMCPConnections) =>
+                previousMCPConnections.map((previousMCPConnection) =>
+                  previousMCPConnection.id === mcpConnection.id
+                    ? {
+                        ...previousMCPConnection,
+                        tokenData,
+                        tokenCreatedAt,
+                      }
+                    : previousMCPConnection,
                 ),
-              clientInfo: oAuthClientMetadata,
-              fetchFn: callback8Result,
-              onTokenRefreshed: async (value3) => {
-                let value6 = new Date().toISOString();
-                await callback4((items) =>
-                  items.map((item) =>
-                    item.id === mcpConnection.id
-                      ? {
-                          ...item,
-                          tokenData: value3,
-                          tokenCreatedAt: value6,
-                        }
-                      : item,
-                  ),
-                );
-              },
-              saveSessionData: async (value3) => {
-                _[text] = value3;
-              },
-              getSessionData: async () => _[text],
-            }),
-          value7 = await fn(handleClientInfoMcpConnectionResult);
-        autoDisconnect && handleClientInfoMcpConnectionResult.disconnect();
+              );
+            },
+            saveSessionData: async (value3) => {
+              _[text] = value3;
+            },
+            getSessionData: async () => _[text],
+          });
+        const value7 = await fn(handleClientInfoMcpConnectionResult);
+        if (autoDisconnect) {
+          handleClientInfoMcpConnectionResult.disconnect();
+        }
         return value7;
       },
-      [callback8, callback4, callback5],
+      [getFetchFn, setMCPConnections, callback5],
     ),
-    mcpConnections: value,
-    setMCPConnections: callback4,
-    userPreferredConnector: value4,
+    mcpConnections,
+    setMCPConnections,
+    userPreferredConnector,
     setUserPreferredConnectorID,
-    getAvailableConnectors: callback6,
-    getConnectorByID: callback7,
-    getMCPOAuthUtils: value5,
+    getAvailableConnectors,
+    getConnectorByID,
+    getMCPOAuthUtils,
   };
 }
 export { OAuthFlowClient, pendingOAuthCalls, OAuthRefreshTokenError as f };

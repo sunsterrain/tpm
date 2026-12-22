@@ -1,23 +1,23 @@
-export let DATA_TYPE_LABEL_MESSAGES = {
+export const DATA_TYPE_LABEL_MESSAGES = {
   CHAT: {
-    id: "8Q-lLG",
+    id: "8Q-lLG" /* Chats */,
   },
   PROMPT: {
-    id: "Qmr3jO",
+    id: "Qmr3jO" /* Prompts */,
   },
   CHARACTER: {
-    id: "8Uv5e6",
+    id: "8Uv5e6" /* Agents */,
   },
   PLUGIN: {
-    id: "ohUJJM",
+    id: "ohUJJM" /* Plugins */,
   },
   BLOB: {
-    id: "sER-bs",
+    id: "sER-bs" /* Files */,
   },
   KB: {
-    id: "FIkhWn",
+    id: "FIkhWn" /* KB */,
   },
   RECENTLY_DELETED: {
-    id: "lQhbeI",
+    id: "lQhbeI" /* Recently deleted */,
   },
 };

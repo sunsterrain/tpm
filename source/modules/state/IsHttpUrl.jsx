@@ -1,4 +1,4 @@
-let items = ["http:", "https:"];
+const items = ["http:", "https:"];
 function IsHttpUrl(props) {
   if (typeof props != "string") return false;
   try {

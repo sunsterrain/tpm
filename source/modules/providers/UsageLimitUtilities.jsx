@@ -8,12 +8,12 @@ function roundToBillions(value) {
 }
 function maskEmail(text) {
   if (typeof text != "string" || !text.includes("@")) return text;
-  let [value, value2] = text.split("@");
+  const [value, value2] = text.split("@");
   return value.length <= 2
     ? `${value[0] || "*"}***@${value2}`
     : `${value.slice(0, 2)}***@${value2}`;
 }
-let LIMIT_RULE_TYPE = {
+const LIMIT_RULE_TYPE = {
   MESSAGES_BY_TIME: "messagesByTime",
   CHARACTERS_BY_MESSAGE: "charactersByMessage",
   CHARACTERS_BY_MESSAGE_AND_TIME: "charactersByMessageAndTime",
@@ -23,7 +23,7 @@ LIMIT_RULE_TYPE.CHARACTERS_BY_MESSAGE_AND_TIME;
 LIMIT_RULE_TYPE.CHARACTERS_BY_MESSAGE;
 LIMIT_RULE_TYPE.MESSAGES_BY_TIME;
 LIMIT_RULE_TYPE.TOKENS_BY_TIME;
-let isNamedLimitGroup = (value) => !!value?.name;
+const isNamedLimitGroup = (limitGroup) => !!limitGroup?.name;
 const LIMIT_CHECK_IN = {
   PERIOD: "period",
   EVERYTIME: "everytime",
@@ -72,19 +72,19 @@ const buildLimitGroupOptions = ({ limitGroups, limit, i18n }) =>
         limitGroup.id === limit.limitGroupID ||
         limitGroup.id === limit.id,
     )
-    .map((item) => ({
-      value: item.id,
+    .map((limitGroup) => ({
+      value: limitGroup.id,
       label:
-        item.name ||
+        limitGroup.name ||
         i18n._({
-          id: "PDJ-fA",
+          id: "PDJ-fA" /* Custom rules */,
         }),
     }));
 const getNextRulesetName = (items) => {
-  let mapped = items
-      .filter(isNamedLimitGroup)
-      .map((item) => item.name.trim().toLowerCase()),
-    amount = mapped.length + 1;
+  const mapped = items
+    .filter(isNamedLimitGroup)
+    .map((item) => item.name.trim().toLowerCase());
+  let amount = mapped.length + 1;
   for (; mapped.includes(`ruleset ${amount}`); ) amount += 1;
   return `Ruleset ${amount}`;
 };

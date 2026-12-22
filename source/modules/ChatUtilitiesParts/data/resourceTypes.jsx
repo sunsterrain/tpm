@@ -1,4 +1,4 @@
-export let resourceTypes = {
+export const resourceTypes = {
   CHAT: "CHAT",
   PROMPT: "PROMPT",
   CHARACTER: "CHARACTER",

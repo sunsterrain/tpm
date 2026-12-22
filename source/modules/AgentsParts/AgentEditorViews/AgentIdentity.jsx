@@ -1,14 +1,13 @@
 import { LabeledToggleSwitch } from "../../ui/LabeledToggleSwitch.jsx";
 import { ShuffleIcon } from "../../icons/ShuffleIcon.jsx";
 import { RadialSpinnerIcon } from "../../icons/RadialSpinnerIcon.jsx";
-import "react/jsx-runtime";
 import { pickRandomAvatarUrl } from "../../Agents.jsx";
 import { ImageUploader } from "../../attachments/ImageUploader.jsx";
 import { PencilLineIcon } from "../../ChatStorage.jsx";
 import { ResolvedImageAndCharacterAvatar } from "../../attachments/ResolvedImageAndCharacterAvatar.jsx";
 import { PromptTagsInput } from "../../agents/PromptTagsInput.jsx";
 import { Trans } from "@lingui/react";
-import ReactTextareaAutosizeReactTextareaAutosize from "react-textarea-autosize";
+import TextareaAutosize from "react-textarea-autosize";
 import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
@@ -22,32 +21,32 @@ import { GrayCaptionBlock } from "../../components/common/GrayCaptionBlock.jsx";
 import { OrangeNote } from "../../components/common/OrangeNote.jsx";
 import { CaptionedHeading } from "../../components/common/CaptionedHeading.jsx";
 export function AgentIdentity({
-  se: se2,
+  agentEditorRenderers,
   inputRef,
-  D: D10,
-  tZ: tZ2,
-  F: F10,
-  U: U10,
-  en: en2,
+  D10,
+  handleKeyDown,
+  agentEditorState,
+  setState,
+  agentEditorStateFlag,
   isUpdating,
-  t6: callback,
-  Q: Q10,
-  W: W10,
+  renderFieldset,
+  agentEditorState2,
+  setState2,
   tags,
   setTags,
-  t4: value,
-  H: H10,
-  ec: ec2,
-  tS: tS2,
-  tC: tC2,
-  V: V10,
-  eu: eu2,
+  suggestions,
+  agentEditorState3,
+  agentEditorStateFlag2,
+  agentEditorStateFlag3,
+  setFlag,
+  setState3,
+  handleLoadingStateChanged,
   uploadAvatarAsPublic,
   textareaRef,
-  Y: Y10,
-  t3: callback2,
+  agentEditorState4,
+  renderSpan,
   showOrgUserVisibilityLabel,
-  K: K10,
+  setState4,
   isOrgAdmin,
   enabled,
   setEnabled,
@@ -55,62 +54,70 @@ export function AgentIdentity({
   return (
     <Stack as="section" fullHeight py="3">
       <Stack mx="3">
-        {se2({
+        {agentEditorRenderers({
           sectionCode: "general-information",
           autoFocusedRef: inputRef,
           title: D10({
-            id: "a-arkZ",
+            id: "a-arkZ" /* General information */,
           }),
           isOpenByDefault: true,
           children: (
             <>
               <Stack space="2">
                 <Stack data-element-id="ai-characters-title" weight="medium">
-                  <Trans id="6YtxFj" /> <Text tone="error">*</Text>
+                  <Trans id="6YtxFj" /* Name */ /> <Text tone="error">*</Text>
                 </Stack>
                 <Field
                   data-element-id="ai-characters-title-input"
-                  onKeyDown={tZ2}
+                  onKeyDown={handleKeyDown}
                   ref={inputRef}
                   type="text"
                   placeholder={D10({
-                    id: "TzYT6y",
+                    id: "TzYT6y" /* E.g., Life Coach */,
                   })}
                   scale="roomy"
                   rounded="md"
                   layout="animated"
                   className="border border-gray-300 dark:border-gray-500 dark:focus:border-blue-500 focus:ring-blue-500 focus:border-blue-500 dark:bg-zinc-700"
-                  value={F10}
-                  onChange={(event) => U10(event.target.value)}
-                  disabled={en2 || isUpdating}
+                  value={agentEditorState}
+                  onChange={(event) => setState(event.target.value)}
+                  disabled={agentEditorStateFlag || isUpdating}
                 />
               </Stack>
               <Stack space="2">
                 <SplitRow gap="4">
                   <CaptionedHeading
                     data-element-id="ai-characters-description"
-                    title={<Trans id="Nu4oKW" />}
-                    caption={<Trans id="w3qvqD" />}
+                    title={<Trans id="Nu4oKW" /* Description */ />}
+                    caption={
+                      <Trans
+                        id="w3qvqD" /* Describe what the AI agent does for the user. This is for the user's information only and... */
+                      />
+                    }
                   />
-                  <div>{callback("description")}</div>
+                  <div>{renderFieldset("description")}</div>
                 </SplitRow>
-                <ReactTextareaAutosizeReactTextareaAutosize
+                <TextareaAutosize
                   data-element-id="ai-characters-description-input"
-                  disabled={en2 || isUpdating}
+                  disabled={agentEditorStateFlag || isUpdating}
                   className="block w-full border border-gray-300 dark:border-gray-500 dark:focus:border-blue-500 rounded-md py-2 px-3 text-base leading-6 focus:outline-none focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out dark:bg-zinc-700"
                   rows={2}
                   placeholder={D10({
-                    id: "XBquZG",
+                    id: "XBquZG" /* E.g., A life coach who can help you set and achieve personal and professional goals. */,
                   })}
-                  value={Q10}
-                  onChange={(event) => W10(event.target.value)}
+                  value={agentEditorState2}
+                  onChange={(event) => setState2(event.target.value)}
                 />
               </Stack>
               <Stack space="2">
                 <CaptionedHeading
                   data-element-id="ai-characters-description"
-                  title={<Trans id="vweTgW" />}
-                  caption={<Trans id="Hb1otQ" />}
+                  title={<Trans id="vweTgW" /* Categories (Optional) */ />}
+                  caption={
+                    <Trans
+                      id="Hb1otQ" /* Help you organize your AI agents. You can assign an AI agent to multiple categories. */
+                    />
+                  }
                 />
                 <div>
                   <PromptTagsInput
@@ -119,11 +126,11 @@ export function AgentIdentity({
                     setTags={setTags}
                     allowNew={true}
                     newTagText={D10({
-                      id: "Z3mBOA",
+                      id: "Z3mBOA" /* Create new category */,
                     })}
-                    suggestions={value}
+                    suggestions={suggestions}
                     placeholder={D10({
-                      id: "17SKb6",
+                      id: "17SKb6" /* Enter categories or create new one */,
                     })}
                   />
                 </div>
@@ -132,10 +139,10 @@ export function AgentIdentity({
                 <div className="relative group/avatar w-20 h-20 shrink-0">
                   <ResolvedImageAndCharacterAvatar
                     character={{
-                      avatarURL: H10,
+                      avatarURL: agentEditorState3,
                     }}
                   />
-                  {ec2 || tS2 ? (
+                  {agentEditorStateFlag2 || agentEditorStateFlag3 ? (
                     <span className="bg-white/60 flex items-center justify-center w-full h-full absolute top-0 start-0">
                       <RadialSpinnerIcon className="w-5 h-5" />
                     </span>
@@ -143,7 +150,12 @@ export function AgentIdentity({
                   <Menu>
                     <MenuButton
                       data-element-id="agents-editor-avatar-button"
-                      disabled={tS2 || ec2 || en2 || isUpdating}
+                      disabled={
+                        agentEditorStateFlag3 ||
+                        agentEditorStateFlag2 ||
+                        agentEditorStateFlag ||
+                        isUpdating
+                      }
                       className="text-slate-900 disabled:hover:bg-gray-200 disabled:text-neutral-400 dark:disabled:text-neutral-500 -me-1 -mb-1.5 absolute bottom-0 end-0 p-1.5 rounded-full bg-slate-200 hover:bg-slate-300 transition-colors flex items-center justify-center"
                     >
                       <PencilLineIcon className="w-5 h-5" />
@@ -161,14 +173,14 @@ export function AgentIdentity({
                           <button
                             data-element-id="agents-editor-avatar-rotate-menu-item"
                             onClick={() => {
-                              tC2(true);
-                              V10(pickRandomAvatarUrl());
-                              setTimeout(() => tC2(false), 200);
+                              setFlag(true);
+                              setState3(pickRandomAvatarUrl());
+                              setTimeout(() => setFlag(false), 200);
                             }}
                             className="data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 w-full rounded-[10px] flex items-center gap-2 px-2 py-2.5 sm:text-sm font-normal text-base cursor-pointer gap-2 active:bg-slate-900/[15%] dark:active:bg-white/25 dark:hover:bg-white/20 hover:bg-slate-900/10 transition-colors"
                           >
                             <ShuffleIcon className="w-5 h-5" />
-                            <Trans id="inqLC_" />
+                            <Trans id="inqLC_" /* Rotate avatar */ />
                           </button>
                         </MenuItem>
                       </div>
@@ -178,29 +190,38 @@ export function AgentIdentity({
                 <Stack fullWidth space="2">
                   <CaptionedHeading
                     data-element-id="ai-characters-pictureurl"
-                    title={<Trans id="Szskbr" />}
-                    caption={<Trans id="DLjqVh" />}
+                    title={<Trans id="Szskbr" /* Profile Picture */ />}
+                    caption={
+                      <Trans
+                        id="DLjqVh" /* Enter the AI agent's profile picture URL */
+                      />
+                    }
                   />
                   <CenteredRow fullWidth gap="2">
                     <input
                       dir="ltr"
                       data-element-id="ai-characters-pictureurl-input"
-                      disabled={en2 || isUpdating || ec2 || tS2}
+                      disabled={
+                        agentEditorStateFlag ||
+                        isUpdating ||
+                        agentEditorStateFlag2 ||
+                        agentEditorStateFlag3
+                      }
                       className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-500 w-full border border-gray-300 dark:border-gray-500 focus:ring-1 dark:focus:border-blue-500 rounded-md py-2 px-3 text-base leading-6 focus:outline-none dark:focus:ring-blue-500 focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out dark:bg-zinc-700"
                       rows={2}
                       placeholder={D10({
-                        id: "vXtlks",
+                        id: "vXtlks" /* https:// */,
                       })}
                       value={
-                        H10?.startsWith("/assets/ai-characters")
-                          ? window.location.origin + H10
-                          : H10
+                        agentEditorState3?.startsWith("/assets/ai-characters")
+                          ? window.location.origin + agentEditorState3
+                          : agentEditorState3
                       }
-                      onChange={(event) => V10(event.target.value)}
+                      onChange={(event) => setState3(event.target.value)}
                     />
                     <ImageUploader
-                      onLoadingStateChanged={eu2}
-                      onUploaded={(event) => V10(event)}
+                      onLoadingStateChanged={handleLoadingStateChanged}
+                      onUploaded={(event) => setState3(event)}
                       isPublic={uploadAvatarAsPublic}
                     />
                   </CenteredRow>
@@ -209,21 +230,21 @@ export function AgentIdentity({
             </>
           ),
         })}
-        {se2({
+        {agentEditorRenderers({
           sectionCode: "system-instruction",
           autoFocusedRef: textareaRef,
           title: D10({
-            id: "WUMeSt",
+            id: "WUMeSt" /* System instruction */,
           }),
           isRequiredSection: true,
           isOpenByDefault: true,
           indicator: () => {
-            if (Y10?.length > 0)
-              return callback2(
+            if (agentEditorState4?.length > 0)
+              return renderSpan(
                 D10({
-                  id: "G16TnL",
+                  id: "G16TnL" /* {instructionLength} characters */,
                   values: {
-                    instructionLength: Y10.length,
+                    instructionLength: agentEditorState4.length,
                   },
                 }),
               );
@@ -234,33 +255,37 @@ export function AgentIdentity({
                 <SplitRow gap="5" fullWidth>
                   <WrappingRow gap="1">
                     <GrayCaptionBlock>
-                      <Trans id="BHoBQr" />
+                      <Trans
+                        id="BHoBQr" /* This will be used as the system instruction for the AI agent. */
+                      />
                     </GrayCaptionBlock>
                     {showOrgUserVisibilityLabel ? (
                       <OrangeNote>
-                        <Trans id="t03RMp" />
+                        <Trans
+                          id="t03RMp" /* Your users will not see this instruction. */
+                        />
                       </OrangeNote>
                     ) : null}
                   </WrappingRow>
-                  {callback("system-instruction")}
+                  {renderFieldset("system-instruction")}
                 </SplitRow>
                 <TextAreaField
                   ref={textareaRef}
                   data-element-id="ai-characters-system-instruction-input"
-                  disabled={en2 || isUpdating}
+                  disabled={agentEditorStateFlag || isUpdating}
                   scale="roomy"
                   rounded="md"
                   layout="animated"
                   className="block border border-gray-300 dark:border-gray-500 dark:focus:border-blue-500 focus:ring-blue-500 focus:border-blue-500 dark:bg-zinc-700"
                   rows={10}
                   placeholder={D10({
-                    id: "mLbNlk",
+                    id: "mLbNlk" /* E.g., You are a life coach, you help the user identify and achieve their goals, motivate t... */,
                   })}
-                  value={Y10}
-                  onChange={(event) => K10(event.target.value)}
-                  onKeyDown={tZ2}
+                  value={agentEditorState4}
+                  onChange={(event) => setState4(event.target.value)}
+                  onKeyDown={handleKeyDown}
                 />
-                {Y10 ? (
+                {agentEditorState4 ? (
                   <Stack
                     textSize="xs"
                     className="text-gray-500"
@@ -269,8 +294,8 @@ export function AgentIdentity({
                   >
                     <Trans
                       id="bVQ97w"
-                      values={{
-                        0: Y10.length?.toLocaleString(),
+                      /* {0} characters */ values={{
+                        0: agentEditorState4.length?.toLocaleString(),
                       }}
                     />
                   </Stack>
@@ -280,15 +305,15 @@ export function AgentIdentity({
                 data-element-id="agents-editor-override-instructions-checkbox"
                 className="text-gray-200"
                 label={D10({
-                  id: "kzRPrD",
+                  id: "kzRPrD" /* Override system instructions */,
                 })}
                 description={
                   isOrgAdmin
                     ? D10({
-                        id: "DkI3Vf",
+                        id: "DkI3Vf" /* By default, the AI agent's instruction will be appended to the global default system instr... */,
                       })
                     : D10({
-                        id: "nn8KcR",
+                        id: "nn8KcR" /* By default, the AI agent's instruction will be appended to the app's default system instru... */,
                       })
                 }
                 enabled={enabled}

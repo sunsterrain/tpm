@@ -528,18 +528,21 @@ export function createModelPricing() {
           extendedCacheCreation: 0.2,
           cacheRead: 0.01,
         };
-        promptTokens +
-          cacheCreationTokens +
-          extendedCacheCreationTokens +
-          cacheReadTokens >
-          1e5 &&
-          (options = {
+        if (
+          promptTokens +
+            cacheCreationTokens +
+            extendedCacheCreationTokens +
+            cacheReadTokens >
+          1e5
+        ) {
+          options = {
             prompt: 0.5,
             completion: 2.5,
             cacheCreation: 0.625,
             extendedCacheCreation: 1,
             cacheRead: 0.05,
-          });
+          };
+        }
         return (
           (options.prompt * promptTokens +
             options.completion * completionTokens +

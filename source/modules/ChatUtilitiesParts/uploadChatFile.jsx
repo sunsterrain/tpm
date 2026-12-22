@@ -1,6 +1,6 @@
 import "../ChatUtilities.jsx";
 import { fetchSyncEndpoint } from "../Toolbox.jsx";
-import JsCookieJsCookie from "js-cookie";
+import Cookies from "js-cookie";
 export async function uploadChatFile({
   file,
   onProgress = () => {},
@@ -18,23 +18,22 @@ export async function uploadChatFile({
       error: "empty_file",
       errorMessage: `File "${file.name}" is empty (zero bytes). Please select a valid file.`,
     };
-  let value =
-    JsCookieJsCookie.get("typingmindcloud_token") ||
-    JsCookieJsCookie.get("org_token");
-  if (!value)
+  const cloudToken =
+    Cookies.get("typingmindcloud_token") || Cookies.get("org_token");
+  if (!cloudToken)
     return {
       error: "not_authenticated",
       errorMessage:
         "Cloud Sync account not found. Please log in and try again.",
     };
   try {
-    let options = {
+    const init = {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        ...(value
+        ...(cloudToken
           ? {
-              Authorization: `Bearer ${value}`,
+              Authorization: `Bearer ${cloudToken}`,
             }
           : {}),
       },
@@ -50,10 +49,10 @@ export async function uploadChatFile({
       signal,
     };
     fetchResult = uploadEndpoint
-      ? await fetch(uploadEndpoint, options)
+      ? await fetch(uploadEndpoint, init)
       : await fetchSyncEndpoint({
           path: "/api/sync-v2/blobs",
-          init: options,
+          init,
         });
   } catch (error) {
     if (error instanceof TypeError)
@@ -65,33 +64,33 @@ export async function uploadChatFile({
     throw error;
   }
   if (!fetchResult.ok) {
-    let value2;
+    let responseData;
     try {
-      value2 = await fetchResult.clone().json();
+      responseData = await fetchResult.clone().json();
     } catch (error) {
       console.error("Failed to check error msg:", error);
     }
-    if (value2?.userMessage)
+    if (responseData?.userMessage)
       return {
-        error: value2?.error,
-        errorMessage: value2?.userMessage,
+        error: responseData?.error,
+        errorMessage: responseData?.userMessage,
       };
     try {
-      let text = await fetchResult.clone().text();
+      const text = await fetchResult.clone().text();
       console.error("Failed to get pre-signed URL. Response text: ", text);
     } catch (error) {
       console.error("Could not get error text", error);
     }
     throw Error(`Failed to get pre-signed URL (Status: ${fetchResult.status})`);
   }
-  let { putUrl, url, fields, blobURL, blobID, blobKey } =
+  const { putUrl, url, fields, blobURL, blobID, blobKey } =
     await fetchResult.json();
   return await new Promise((resolve, reject) => {
-    let xMLHttpRequest = new XMLHttpRequest();
+    const xMLHttpRequest = new XMLHttpRequest();
     xMLHttpRequest.upload.addEventListener("progress", (event) => {
-      event.lengthComputable &&
-        onProgress &&
+      if (event.lengthComputable && onProgress) {
         onProgress(event.loaded / event.total);
+      }
     });
     xMLHttpRequest.addEventListener("load", async () => {
       if (xMLHttpRequest.status >= 200 && xMLHttpRequest.status < 300)
@@ -101,16 +100,16 @@ export async function uploadChatFile({
           blobKey,
         });
       else {
-        let responseText = xMLHttpRequest.responseText,
-          text = "Upload failed";
+        const responseText = xMLHttpRequest.responseText;
+        let text = "Upload failed";
         try {
-          let element = new DOMParser().parseFromString(
-              responseText,
-              "text/xml",
-            ),
-            textContent = element.querySelector("Code")?.textContent,
-            textContent2 = element.querySelector("Message")?.textContent;
-          if (textContent && textContent2)
+          const element = new DOMParser().parseFromString(
+            responseText,
+            "text/xml",
+          );
+          const textContent = element.querySelector("Code")?.textContent;
+          const textContent2 = element.querySelector("Message")?.textContent;
+          if (textContent && textContent2) {
             switch (textContent) {
               case "EntityTooLarge":
                 text = "File size exceeds the maximum limit";
@@ -133,6 +132,7 @@ export async function uploadChatFile({
               default:
                 text = `Upload failed: ${textContent} - ${textContent2}`;
             }
+          }
         } catch (error) {
           text = `Upload failed (${xMLHttpRequest.status}): ${responseText.substring(0, 200)}`;
         }
@@ -151,9 +151,9 @@ export async function uploadChatFile({
       xMLHttpRequest.setRequestHeader("Content-Type", file.type);
       xMLHttpRequest.send(file);
     } else {
-      let formData = new FormData();
-      Object.entries(fields).forEach(([value2, value3]) => {
-        formData.append(value2, value3);
+      const formData = new FormData();
+      Object.entries(fields).forEach(([key, field]) => {
+        formData.append(key, field);
       });
       formData.append("file", file);
       xMLHttpRequest.open("POST", url);

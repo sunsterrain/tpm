@@ -1,9 +1,11 @@
-import "react/jsx-runtime";
-import * as React from "react";
-import { createContext } from "react";
-let value2 = createContext();
-function ChatRuntimeContextProvider({ value, children }) {
-  return <value2.Provider value={value}>{children}</value2.Provider>;
+import { createContext, useContext } from "react";
+const ChatRuntimeContext = createContext();
+function ChatRuntimeContextProvider({ handleExportChatsResult, children }) {
+  return (
+    <ChatRuntimeContext.Provider value={handleExportChatsResult}>
+      {children}
+    </ChatRuntimeContext.Provider>
+  );
 }
-const useChatRuntimeContext = () => React.useContext(value2) || {};
+const useChatRuntimeContext = () => useContext(ChatRuntimeContext) || {};
 export { useChatRuntimeContext, ChatRuntimeContextProvider };

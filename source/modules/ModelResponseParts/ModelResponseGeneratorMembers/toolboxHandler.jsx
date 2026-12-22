@@ -19,72 +19,76 @@ export async function toolboxHandler({
   modelInfo,
   targetPluginFunction,
 }) {
-  let value, handleFunctionNameParamsResult, describeToolboxSessionResult;
+  let params2;
+  let handleFunctionNameParamsResult;
+  let describeToolboxSessionResult;
   try {
-    value = typeof params == "string" ? JSON.parse(params) : params;
-    if (typeof value?.code != "string" || !value.code.trim())
+    params2 = typeof params == "string" ? JSON.parse(params) : params;
+    if (typeof params2?.code != "string" || !params2.code.trim())
       throw Error("Toolbox requires a non-empty code string.");
     if (
-      value.session_id !== undefined &&
-      (typeof value.session_id != "string" || !value.session_id)
+      params2.session_id !== undefined &&
+      (typeof params2.session_id != "string" || !params2.session_id)
     )
       throw Error("session_id must be a non-empty string.");
     if (!this.pluginRunner?.runPlugin)
       throw Error("Toolbox is unavailable in this environment.");
     if (
-      value.attachmentIDs !== undefined &&
-      (!Array.isArray(value.attachmentIDs) ||
-        value.attachmentIDs.some(
+      params2.attachmentIDs !== undefined &&
+      (!Array.isArray(params2.attachmentIDs) ||
+        params2.attachmentIDs.some(
           (attachmentID) => typeof attachmentID != "string" || !attachmentID,
         ))
     )
       throw Error("attachmentIDs must be an array of attachment IDs.");
-    let value2 = await this.getPluginSettingValuesByUUID?.(TOOLBOX_PLUGIN.uuid),
-      { libraries } = (handleFunctionNameParamsResult =
-        await handleFunctionNameParams({
-          functionName: targetPluginFunction.openaiSpec.name,
-          params: value,
+    const pluginSettingValues = await this.getPluginSettingValuesByUUID?.(
+      TOOLBOX_PLUGIN.uuid,
+    );
+    handleFunctionNameParamsResult = await handleFunctionNameParams({
+      functionName: targetPluginFunction.openaiSpec.name,
+      params: params2,
+    });
+    const { libraries } = handleFunctionNameParamsResult;
+    const estimateExecutionPayloadLengthResult = estimateExecutionPayloadLength(
+      handleFunctionNameParamsResult,
+    );
+    const maxInlinePayloadLength = getMaxInlinePayloadLength({
+      runsOnServer: false,
+    });
+    const attachments = await this._resolveAttachmentParamsForPlugin({
+      parameters: targetPluginFunction.openaiSpec.parameters,
+      params: params2,
+      inlineContent: true,
+      validateInlineContentLength: (attachmentsLength) =>
+        assertInlineContentFits({
+          attachmentsLength,
+          executionLength: estimateExecutionPayloadLengthResult,
+          maxRequestLength: maxInlinePayloadLength,
+        }),
+    });
+    const _ = await this.pluginRunner.runPlugin({
+      id: callID,
+      name: targetPluginFunction.openaiSpec.name,
+      code: handleFunctionNameParamsResult.code,
+      params: JSON.stringify(handleFunctionNameParamsResult.params),
+      userSettings: {},
+      libraries,
+      authorizedResources: {
+        attachments,
+        libraryCode: libraries.map(({ code }) => code).join("\n;\n"),
+        libraryEntries: libraries.map(({ name, hash, code }) => ({
+          name,
+          hash,
+          length: code.length,
         })),
-      estimateExecutionPayloadLengthResult = estimateExecutionPayloadLength(
-        handleFunctionNameParamsResult,
-      ),
-      maxInlinePayloadLength = getMaxInlinePayloadLength({
-        runsOnServer: false,
-      }),
-      value3 = await this._resolveAttachmentParamsForPlugin({
-        parameters: targetPluginFunction.openaiSpec.parameters,
-        params: value,
-        inlineContent: true,
-        validateInlineContentLength: (value4) =>
-          assertInlineContentFits({
-            attachmentsLength: value4,
-            executionLength: estimateExecutionPayloadLengthResult,
-            maxRequestLength: maxInlinePayloadLength,
-          }),
-      }),
-      _ = await this.pluginRunner.runPlugin({
-        id: callID,
-        name: targetPluginFunction.openaiSpec.name,
-        code: handleFunctionNameParamsResult.code,
-        params: JSON.stringify(handleFunctionNameParamsResult.params),
-        userSettings: {},
-        libraries,
-        authorizedResources: {
-          attachments: value3,
-          libraryCode: libraries.map(({ code }) => code).join("\n;\n"),
-          libraryEntries: libraries.map(({ name, hash, code }) => ({
-            name,
-            hash,
-            length: code.length,
-          })),
-        },
-        session: {
-          id: value.session_id,
-          runtime: handleFunctionNameParamsResult.language,
-        },
-        networkAccess: value2?.networkAccess === "Enabled",
-        timeout: this.pluginExecutionTimeout,
-      });
+      },
+      session: {
+        id: params2.session_id,
+        runtime: handleFunctionNameParamsResult.language,
+      },
+      networkAccess: pluginSettingValues?.networkAccess === "Enabled",
+      timeout: this.pluginExecutionTimeout,
+    });
     describeToolboxSessionResult = describeToolboxSession({
       session: _?.session,
       response: _?.response,
@@ -100,7 +104,7 @@ export async function toolboxHandler({
     if (_?.response?.error) throw _.response.error;
     if (!Array.isArray(_?.response?.content))
       throw Error("Toolbox returned invalid content.");
-    let items = await this._processToolContentBlocks({
+    const items = await this._processToolContentBlocks({
       content: Toolbox_W(_.response.content),
       callID,
       pluginItem: TOOLBOX_PLUGIN,
@@ -109,12 +113,13 @@ export async function toolboxHandler({
         model: modelInfo?.id,
       },
     });
-    describeToolboxSessionResult &&
+    if (describeToolboxSessionResult) {
       items.push({
         type: "text",
         text: wrapToolboxSession(describeToolboxSessionResult),
       });
-    let items2 = [];
+    }
+    const files = [];
     return this._toolMessage({
       name: targetPluginFunction.openaiSpec.name,
       callID,
@@ -122,24 +127,25 @@ export async function toolboxHandler({
       pluginUUID: TOOLBOX_PLUGIN.uuid,
       pluginResponse: {
         type: "respond_to_ai",
-        inputParams: value,
-        ...(items2.length
+        inputParams: params2,
+        ...(files.length
           ? {
-              files: items2,
+              files,
             }
           : {}),
       },
     });
-  } catch (error2) {
+  } catch (error) {
     let ErrorCodeViewResult = await ErrorCodeView({
-      error: error2,
-      code: value?.code,
+      error,
+      code: params2?.code,
       language: handleFunctionNameParamsResult?.language,
     });
-    describeToolboxSessionResult &&
-      (ErrorCodeViewResult += `
+    if (describeToolboxSessionResult) {
+      ErrorCodeViewResult += `
 
-${wrapToolboxSession(describeToolboxSessionResult)}`);
+${wrapToolboxSession(describeToolboxSessionResult)}`;
+    }
     return this._toolErrorMessage({
       name: targetPluginFunction.openaiSpec.name,
       callID,

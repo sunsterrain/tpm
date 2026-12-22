@@ -1,6 +1,5 @@
-import "react/jsx-runtime";
 import { i18n } from "@lingui/core";
-import * as React from "react";
+import { useCallback, useEffect, useState } from "react";
 import { format } from "date-fns";
 import "./icons/LoadingSpinner.jsx";
 import { toast } from "react-hot-toast";
@@ -16,156 +15,160 @@ import { Paragraph } from "./components/ui/Paragraph.jsx";
 import { CompactTableHeaderCell } from "./components/common/CompactTableHeaderCell.jsx";
 import { PaddedCellCompact } from "./components/common/PaddedCellCompact.jsx";
 const StorageDebug = () => {
-  let [state, setState] = React.useState(null),
-    [flag, setFlag] = React.useState(true),
-    [state2, setState2] = React.useState(null),
-    [isDisabled, setIsDisabled] = React.useState(null),
-    callback = React.useCallback(async () => {
-      try {
-        let text, text2, text3;
-        setFlag(true);
-        let value =
-            ((text = navigator.userAgent),
-            (text2 = i18n._({
-              id: "Ef7StM",
-            })),
-            (text3 = ""),
-            text.includes("Firefox/")
-              ? ((text2 = "Firefox"),
-                (text3 = text.match(/Firefox\/([\d.]+)/)?.[1] || ""))
-              : text.includes("Edg/")
-                ? ((text2 = "Edge"),
-                  (text3 = text.match(/Edg\/([\d.]+)/)?.[1] || ""))
-                : text.includes("Chrome/")
-                  ? ((text2 = "Chrome"),
-                    (text3 = text.match(/Chrome\/([\d.]+)/)?.[1] || ""))
-                  : text.includes("Safari/") &&
-                    !text.includes("Chrome") &&
-                    ((text2 = "Safari"),
-                    (text3 = text.match(/Version\/([\d.]+)/)?.[1] || "")),
-            {
-              browser: text2,
-              version: text3,
-              platform: navigator.platform,
-            }),
-          value2 = (() => {
-            try {
-              localStorage.setItem("__test__", "__test__");
-              localStorage.removeItem("__test__");
-              return true;
-            } catch (error) {
-              return false;
-            }
-          })(),
-          isIndexedDbAvailableResult = await isIndexedDbAvailable();
-        setState2({
-          browser: `${value.browser} ${value.version}`,
-          platform: value.platform,
-          hostname: window.location.hostname,
-          port: window.location.port,
-          protocol: window.location.protocol,
-          localStorageAvailable: value2,
-          indexedDBAvailable: isIndexedDbAvailableResult,
-        });
-        let items = [];
-        value2 &&
-          Object.keys(localStorage || {}).forEach((item) => {
-            let storedValue = localStorage.getItem(item) || "",
-              size = new Blob([storedValue]).size,
-              startsWithPrefix = item.startsWith("CHAT_"),
-              startsWithPrefix2 = item.startsWith("BLOB_"),
-              tryParseJsonResult = startsWithPrefix
-                ? tryParseJson(storedValue)
-                : null;
-            items.push({
-              key: item,
-              sizeInBytes: size,
-              isChatKey: startsWithPrefix,
-              isBlobKey: startsWithPrefix2,
-              data: tryParseJsonResult,
-              label: startsWithPrefix
-                ? tryParseJsonResult?.chatTitle ||
-                  tryParseJsonResult?.title ||
-                  i18n._({
-                    id: "Ds-arr",
-                  })
-                : startsWithPrefix2
-                  ? i18n._({
-                      id: "gsYOOC",
-                    })
-                  : i18n._({
-                      id: "6v3MGH",
-                    }),
-            });
-          });
-        items.sort((left, right) => right.sizeInBytes - left.sizeInBytes);
-        let total = (items = items.slice(0, 15)).reduce(
-          (accumulator, item) => accumulator + item.sizeInBytes,
-          0,
-        );
-        setState({
-          localItems: items,
-          totalLocalBytes: total,
-        });
-      } catch (error) {
-        console.error("Error analyzing storage:", error);
-        setState(null);
-      } finally {
-        setFlag(false);
+  const [state, setState] = useState(null);
+  const [flag, setFlag] = useState(true);
+  const [uRL, setState2] = useState(null);
+  const [isDisabled, setIsDisabled] = useState(null);
+  const callback = useCallback(async () => {
+    try {
+      setFlag(true);
+      const userAgent = navigator.userAgent;
+      let browser = i18n._({
+        id: "Ef7StM" /* Unknown */,
+      });
+      let version = "";
+      if (userAgent.includes("Firefox/")) {
+        browser = "Firefox";
+        version = userAgent.match(/Firefox\/([\d.]+)/)?.[1] || "";
+      } else if (userAgent.includes("Edg/")) {
+        browser = "Edge";
+        version = userAgent.match(/Edg\/([\d.]+)/)?.[1] || "";
+      } else if (userAgent.includes("Chrome/")) {
+        browser = "Chrome";
+        version = userAgent.match(/Chrome\/([\d.]+)/)?.[1] || "";
+      } else if (
+        userAgent.includes("Safari/") &&
+        !userAgent.includes("Chrome")
+      ) {
+        browser = "Safari";
+        version = userAgent.match(/Version\/([\d.]+)/)?.[1] || "";
       }
-    }, []),
-    callback2 = React.useCallback(async (value) => {
-      if (!value) return;
-      let date = new Date(),
-        text = window.location.hostname ? `_${window.location.hostname}` : "",
-        text2 = `${format(date, "yyyyMMdd_HHmmss")}${text}_chat.json`,
-        blob = new Blob(
-          [
-            JSON.stringify({
-              data: {
-                chats: [value],
-              },
-            }),
-          ],
-          {
-            type: "application/json",
+      const value = {
+        browser,
+        version,
+        platform: navigator.platform,
+      };
+      const localStorageAvailable = (() => {
+        try {
+          localStorage.setItem("__test__", "__test__");
+          localStorage.removeItem("__test__");
+          return true;
+        } catch (error) {
+          return false;
+        }
+      })();
+      const isIndexedDbAvailableResult = await isIndexedDbAvailable();
+      setState2({
+        browser: `${value.browser} ${value.version}`,
+        platform: value.platform,
+        hostname: window.location.hostname,
+        port: window.location.port,
+        protocol: window.location.protocol,
+        localStorageAvailable,
+        indexedDBAvailable: isIndexedDbAvailableResult,
+      });
+      let items = [];
+      if (localStorageAvailable) {
+        Object.keys(localStorage || {}).forEach((key) => {
+          const storedValue = localStorage.getItem(key) || "";
+          const size = new Blob([storedValue]).size;
+          const startsWithPrefix = key.startsWith("CHAT_");
+          const startsWithPrefix2 = key.startsWith("BLOB_");
+          const tryParseJsonResult = startsWithPrefix
+            ? tryParseJson(storedValue)
+            : null;
+          items.push({
+            key,
+            sizeInBytes: size,
+            isChatKey: startsWithPrefix,
+            isBlobKey: startsWithPrefix2,
+            data: tryParseJsonResult,
+            label: startsWithPrefix
+              ? tryParseJsonResult?.chatTitle ||
+                tryParseJsonResult?.title ||
+                i18n._({
+                  id: "Ds-arr" /* Untitled chat */,
+                })
+              : startsWithPrefix2
+                ? i18n._({
+                    id: "gsYOOC" /* File Blob Data */,
+                  })
+                : i18n._({
+                    id: "6v3MGH" /* Required data */,
+                  }),
+          });
+        });
+      }
+      items.sort((left, right) => right.sizeInBytes - left.sizeInBytes);
+      items = items.slice(0, 15);
+      const total = items.reduce(
+        (accumulator, item) => accumulator + item.sizeInBytes,
+        0,
+      );
+      setState({
+        localItems: items,
+        totalLocalBytes: total,
+      });
+    } catch (error) {
+      console.error("Error analyzing storage:", error);
+      setState(null);
+    } finally {
+      setFlag(false);
+    }
+  }, []);
+  const handleAppendChild = useCallback(async (localItemData) => {
+    if (!localItemData) return;
+    const date = new Date();
+    const text = window.location.hostname ? `_${window.location.hostname}` : "";
+    const text2 = `${format(date, "yyyyMMdd_HHmmss")}${text}_chat.json`;
+    const blob = new Blob(
+      [
+        JSON.stringify({
+          data: {
+            chats: [localItemData],
           },
-        ),
-        objectUrl = URL.createObjectURL(blob),
-        element = document.createElement("a");
-      element.setAttribute("href", objectUrl);
-      element.setAttribute("download", text2);
-      document.body.appendChild(element);
-      element.click();
-      element.remove();
-      URL.revokeObjectURL(objectUrl);
-    }, []),
-    callback3 = React.useCallback(
-      async (event) => {
-        if (event?.key)
-          try {
-            setIsDisabled(true);
-            localStorage.removeItem(event.key);
-            toast.success(
-              i18n._({
-                id: "JDsqyg",
-              }),
-            );
-            await callback();
-          } catch (error) {
-            console.error(error);
-            toast.error(
-              i18n._({
-                id: "VGYec1",
-              }),
-            );
-          } finally {
-            setIsDisabled(false);
-          }
+        }),
+      ],
+      {
+        type: "application/json",
       },
-      [callback],
     );
-  React.useEffect(() => {
+    const objectUrl = URL.createObjectURL(blob);
+    const element = document.createElement("a");
+    element.setAttribute("href", objectUrl);
+    element.setAttribute("download", text2);
+    document.body.appendChild(element);
+    element.click();
+    element.remove();
+    URL.revokeObjectURL(objectUrl);
+  }, []);
+  const callback3 = useCallback(
+    async (event) => {
+      if (event?.key) {
+        try {
+          setIsDisabled(true);
+          localStorage.removeItem(event.key);
+          toast.success(
+            i18n._({
+              id: "JDsqyg" /* Item deleted. */,
+            }),
+          );
+          await callback();
+        } catch (error) {
+          console.error(error);
+          toast.error(
+            i18n._({
+              id: "VGYec1" /* Failed to delete item. */,
+            }),
+          );
+        } finally {
+          setIsDisabled(false);
+        }
+      }
+    },
+    [callback],
+  );
+  useEffect(() => {
     callback();
   }, [callback]);
   if (flag)
@@ -178,73 +181,73 @@ const StorageDebug = () => {
     return (
       <div className="p-2 bg-red-100 dark:bg-red-900/30 text-red-700 dark:text-red-400 text-sm rounded">
         {i18n._({
-          id: "3Smluc",
+          id: "3Smluc" /* Error loading localStorage data */,
         })}
       </div>
     );
-  let LocalizedFileSizeFormatterResult = LocalizedFileSizeFormatter(
-      state.totalLocalBytes,
-    ),
-    length = state.localItems.length;
+  const LocalizedFileSizeFormatterResult = LocalizedFileSizeFormatter(
+    state.totalLocalBytes,
+  );
+  const length = state.localItems.length;
   return (
     <Stack className="max-w-4xl" mx="auto" padding="2" space="4">
-      {state2 ? (
+      {uRL ? (
         <div className="bg-gray-100 dark:bg-gray-800 rounded px-3 py-2 text-xs text-gray-600 dark:text-gray-300 flex flex-wrap gap-x-4 gap-y-1">
           <span>
             <Text tone="faintGray">
               {i18n._({
-                id: "jCqIvz",
+                id: "jCqIvz" /* Browser: */,
               })}
             </Text>{" "}
-            {state2.browser}
+            {uRL.browser}
           </span>
           <span>
             <Text tone="faintGray">
               {i18n._({
-                id: "Ub5E2C",
+                id: "Ub5E2C" /* Platform: */,
               })}
             </Text>{" "}
-            {state2.platform}
+            {uRL.platform}
           </span>
           <span>
             <Text tone="faintGray">
               {i18n._({
-                id: "zwE9Td",
+                id: "zwE9Td" /* Host: */,
               })}
             </Text>{" "}
-            {state2.hostname}
-            {state2.port ? `:${state2.port}` : ""}
+            {uRL.hostname}
+            {uRL.port ? `:${uRL.port}` : ""}
           </span>
           <span>
             <Text tone="faintGray">
               {i18n._({
-                id: "eOtMnD",
+                id: "eOtMnD" /* LocalStorage: */,
               })}
             </Text>{" "}
             <span
               className={
-                state2.localStorageAvailable
+                uRL.localStorageAvailable
                   ? "text-green-600 dark:text-green-400"
                   : "text-red-600 dark:text-red-400"
               }
             >
-              {state2.localStorageAvailable ? "✓" : "✗"}
+              {uRL.localStorageAvailable ? "✓" : "✗"}
             </span>
           </span>
           <span>
             <Text tone="faintGray">
               {i18n._({
-                id: "bV4ePT",
+                id: "bV4ePT" /* IndexedDB: */,
               })}
             </Text>{" "}
             <span
               className={
-                state2.indexedDBAvailable
+                uRL.indexedDBAvailable
                   ? "text-green-600 dark:text-green-400"
                   : "text-red-600 dark:text-red-400"
               }
             >
-              {state2.indexedDBAvailable ? "✓" : "✗"}
+              {uRL.indexedDBAvailable ? "✓" : "✗"}
             </span>
           </span>
         </div>
@@ -264,12 +267,12 @@ const StorageDebug = () => {
               className="text-gray-700 dark:text-gray-200"
             >
               {i18n._({
-                id: "E1NZ-o",
+                id: "E1NZ-o" /* Top 15 localStorage Items */,
               })}
             </Heading>
             <Paragraph scale="xs" tone="grayMuted">
               {i18n._({
-                id: "AJZP4o",
+                id: "AJZP4o" /* Total: {totalLocalSize} */,
                 values: {
                   totalLocalSize: LocalizedFileSizeFormatterResult,
                 },
@@ -278,7 +281,7 @@ const StorageDebug = () => {
           </div>
           <div className="text-xs text-gray-500 dark:text-gray-400">
             {i18n._({
-              id: "GFMj49",
+              id: "GFMj49" /* {localItemCount} items */,
               values: {
                 localItemCount: length,
               },
@@ -292,17 +295,17 @@ const StorageDebug = () => {
                 <CompactTableHeaderCell>#</CompactTableHeaderCell>
                 <CompactTableHeaderCell>
                   {i18n._({
-                    id: "7sMeHQ",
+                    id: "7sMeHQ" /* Key */,
                   })}
                 </CompactTableHeaderCell>
                 <CompactTableHeaderCell>
                   {i18n._({
-                    id: "Cj2Gtd",
+                    id: "Cj2Gtd" /* Size */,
                   })}
                 </CompactTableHeaderCell>
                 <CompactTableHeaderCell>
                   {i18n._({
-                    id: "7L01XJ",
+                    id: "7L01XJ" /* Actions */,
                   })}
                 </CompactTableHeaderCell>
               </tr>
@@ -343,10 +346,10 @@ const StorageDebug = () => {
                             data-element-id="storage-report-export-chat-button"
                             type="button"
                             className="text-blue-600 hover:underline text-xs"
-                            onClick={() => callback2(localItem.data)}
+                            onClick={() => handleAppendChild(localItem.data)}
                           >
                             {i18n._({
-                              id: "GS-Mus",
+                              id: "GS-Mus" /* Export */,
                             })}
                           </button>
                         ) : null}
@@ -358,7 +361,7 @@ const StorageDebug = () => {
                           onClick={() => callback3(localItem)}
                         >
                           {i18n._({
-                            id: "cnGeoo",
+                            id: "cnGeoo" /* Delete */,
                           })}
                         </button>
                       </WrappingRow>

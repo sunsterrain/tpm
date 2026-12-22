@@ -7,7 +7,7 @@ import {
   GradientBackdrop,
 } from "../ChatPage.jsx";
 import { useLingui, Trans } from "@lingui/react";
-import { IncludeDarkModeView } from "./IncludeDarkModeView.jsx";
+import { ReviewSiteBadges } from "./ReviewSiteBadges.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
@@ -15,14 +15,14 @@ import { Text } from "../components/ui/Text.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 export function LandingHero({
-  title: title2,
+  title,
   description,
   intro,
   ctaText,
   benefits,
   onBuyLicense,
 }) {
-  let { i18n, _: _ } = useLingui();
+  const { i18n, _ } = useLingui();
   return (
     <Stack
       as="section"
@@ -58,15 +58,15 @@ export function LandingHero({
           <span className="h-2 w-2 shrink-0 rounded-full bg-gradient-to-r from-[#3c4cfb] via-[#a272f4] to-[#79c1f9]" />
           {intro ||
             _({
-              id: "8rNn0K",
+              id: "8rNn0K" /* The AI client you actually own */,
             })}
         </Row>
         <Stack mt="6">
-          {title2 || (
+          {title || (
             <h1 className="text-[length:clamp(2.25rem,11vw,3rem)] leading-[1.1] sm:text-6xl lg:text-7xl font-bold tracking-tight text-slate-900">
               <Trans
                 id="cxx9Mf"
-                components={{
+                /* The best <0>frontend for AI</0> */ components={{
                   0: (
                     <span
                       style={{
@@ -85,7 +85,9 @@ export function LandingHero({
         <Stack mt="5" mtSm="6">
           {description || (
             <p className="mx-auto max-w-2xl text-lg sm:text-xl text-slate-600 text-balance">
-              <Trans id="ppDL3t" />
+              <Trans
+                id="ppDL3t" /* Advanced chat UI for AI. All models in one place. Private and local. */
+              />
             </p>
           )}
         </Stack>
@@ -101,14 +103,14 @@ export function LandingHero({
           >
             {ctaText ||
               _({
-                id: "Wc4YZZ",
+                id: "Wc4YZZ" /* Get a lifetime license */,
               })}
             <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
           </ThemedButton>
           <Paragraph scale="sm" className="text-slate-500">
             <Trans
               id="dgZ_yu"
-              components={{
+              /* <0>50% off today!</0> 14-day money-back guarantee. */ components={{
                 0: <Text weight="semibold" tone="error" />,
               }}
             />
@@ -126,14 +128,14 @@ export function LandingHero({
             decoding="async"
             src="/assets/landing-page/user-avatars.webp"
             alt={_({
-              id: "rQ9ctm",
+              id: "rQ9ctm" /* 20,641+ happy customers use TypingMind daily */,
             })}
             className="w-[180px] aspect-[628/143] mix-blend-multiply"
           />
           <Paragraph scale="sm" className="text-slate-600">
             <Trans
               id="POlfVr"
-              components={{
+              /* <0>20,641+</0> happy customers use TypingMind daily */ components={{
                 0: <b className="text-slate-900" />,
               }}
             />
@@ -155,7 +157,7 @@ export function LandingHero({
           landingBenefitMessages.map((landingBenefitMessage) =>
             i18n._(landingBenefitMessage),
           )
-        ).map((item) => (
+        ).map((benefit) => (
           <Row
             as="li"
             align="start"
@@ -164,19 +166,19 @@ export function LandingHero({
             padding="4"
             paddingSm="5"
             textAlign="start"
-            key={item}
+            key={benefit}
           >
             <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-blue-50 text-blue-600 ring-1 ring-blue-100">
               <CheckIcon thick={true} className="h-3.5 w-3.5" />
             </span>
             <span className="text-[15px] leading-6 font-medium text-slate-700">
-              {item}
+              {benefit}
             </span>
           </Row>
         ))}
       </ResponsiveGrid>
       <Stack mt="14" mtSm="16">
-        <IncludeDarkModeView />
+        <ReviewSiteBadges />
       </Stack>
       <GradientBackdrop className="mt-10 sm:mt-14" />
     </Stack>

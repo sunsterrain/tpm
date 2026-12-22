@@ -1,11 +1,11 @@
-export let dynamicContextSourceLabels = {
+export const dynamicContextSourceLabels = {
   project: {
-    id: "e0NrBM",
+    id: "e0NrBM" /* Project */,
   },
   agent: {
-    id: "iEQQyu",
+    id: "iEQQyu" /* Agent */,
   },
   plugin: {
-    id: "fOuPPd",
+    id: "fOuPPd" /* Plugin */,
   },
 };

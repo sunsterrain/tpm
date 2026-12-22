@@ -4,48 +4,48 @@ import { DownloadIcon } from "../../icons/DownloadIcon.jsx";
 import { EditPencilIcon } from "../../icons/EditPencilIcon.jsx";
 import { WarningTriangleIcon } from "../../icons/WarningTriangleIcon.jsx";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
-import { joinClassNames, formatBytes } from "../../ChatUtilities.jsx";
+import { formatBytes } from "../../ChatUtilities.jsx";
 import { AttachmentTypeIcon } from "../../attachments/AttachmentTypeIcon.jsx";
 import { Trans } from "@lingui/react";
-import "react/jsx-runtime";
 import { Button } from "../../components/ui/Button.jsx";
 import { LinkButton } from "../../components/ui/LinkButton.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Row } from "../../components/ui/Row.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { AttachmentRemoveButton } from "../../components/Attachments/AttachmentRemoveButton.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
 export function AttachmentItem({
   attachmentFile,
-  $: $10,
+  metadata: $10,
   fullWidth,
-  C: C10,
+  isMissing,
   loading,
-  F: F10,
+  F10,
   ProgressNameView,
   uploadProgress,
-  V: V10,
-  R: R10,
+  name,
+  R10,
   onViewAttachment,
   error,
-  j: value,
-  P: P10,
-  D: D10,
+  isMissing2,
+  isImageAttachmentResult,
+  D10,
   inputRef,
-  T: T10,
-  O: O10,
-  G: G10,
-  Z: Z10,
+  metadataName,
+  setText,
+  handleBlur,
+  handleKeyDown,
   onRename,
-  K: K10,
+  handleGlobal,
   showDownload,
-  X: X10,
+  handleAppendChild,
   blobURL,
   showPasteAsText,
   onPasteAsText,
-  z: value2,
-  H: H10,
+  value2,
+  fileTypeLabel,
   showEstimatedCost,
-  Y: Y10,
+  Y10,
   showError,
   onRemove,
 }) {
@@ -56,25 +56,25 @@ export function AttachmentItem({
       className={joinClassNames(
         "group/attachment relative isolate flex max-w-full items-center gap-3 rounded-xl border border-slate-200 bg-white p-2 text-slate-900 transition-colors dark:border-white/15 dark:bg-white/5 dark:text-white",
         fullWidth ? "w-full" : "w-72",
-        C10 &&
+        isMissing &&
           "hover:border-slate-300 hover:bg-slate-50 dark:hover:border-white/25 dark:hover:bg-white/10",
       )}
     >
       {loading && F10 ? (
         <ProgressNameView
           progress={uploadProgress}
-          name={V10}
+          name={name}
           borderRadius={12}
         />
       ) : null}
-      {C10 ? (
+      {isMissing ? (
         <Button
           data-element-id="attachment-view-button"
           type="button"
           aria-label={R10({
-            id: "9_euHO",
+            id: "9_euHO" /* View {name} */,
             values: {
-              name: V10,
+              name,
             },
           })}
           onClick={() =>
@@ -94,13 +94,13 @@ export function AttachmentItem({
           <LoadingSpinner className="h-5 w-5" />
         ) : error ? (
           <WarningTriangleIcon className="h-5 w-5 text-amber-500" />
-        ) : value ? (
+        ) : isMissing2 ? (
           <img
-            src={value}
+            src={isMissing2}
             alt={""}
             className={joinClassNames(
               "h-full w-full",
-              P10 ? "object-cover" : "object-contain p-1",
+              isImageAttachmentResult ? "object-cover" : "object-contain p-1",
             )}
           />
         ) : (
@@ -113,14 +113,14 @@ export function AttachmentItem({
             <input
               data-element-id="attachment-name-input"
               ref={inputRef}
-              value={T10}
+              value={metadataName}
               type="text"
               aria-label={R10({
-                id: "wjocwa",
+                id: "wjocwa" /* Attachment name */,
               })}
-              onChange={(event) => O10(event.target.value)}
-              onBlur={G10}
-              onKeyDown={Z10}
+              onChange={(event) => setText(event.target.value)}
+              onBlur={handleBlur}
+              onKeyDown={handleKeyDown}
               className="min-w-0 w-full rounded border border-slate-300 bg-transparent px-1 py-0.5 text-sm outline-none focus:border-blue-500 dark:border-slate-600"
             />
           ) : (
@@ -129,22 +129,22 @@ export function AttachmentItem({
               scale="sm"
               weight="medium"
               className="leading-5"
-              title={V10}
+              title={name}
             >
-              {V10}
+              {name}
             </Text>
           )}
           {$10.source === "clipboard" && onRename && !D10 ? (
             <button
               data-element-id="attachment-rename-button"
               type="button"
-              onClick={K10}
+              onClick={handleGlobal}
               aria-label={R10({
-                id: "GHIVqM",
+                id: "GHIVqM" /* Rename attachment */,
               })}
               data-tooltip-id="global"
               data-tooltip-content={R10({
-                id: "2wxgft",
+                id: "2wxgft" /* Rename */,
               })}
               className="relative z-20 shrink-0 rounded p-1 text-slate-400 hover:bg-slate-900/10 hover:text-slate-700 dark:hover:bg-white/10 dark:hover:text-white"
             >
@@ -156,16 +156,16 @@ export function AttachmentItem({
               data-element-id="attachment-download-button"
               type="button"
               onClick={() =>
-                X10({
+                handleAppendChild({
                   blobURL,
                 })
               }
               aria-label={R10({
-                id: "ueLv9s",
+                id: "ueLv9s" /* Download attachment */,
               })}
               data-tooltip-id="global"
               data-tooltip-content={R10({
-                id: "mzI_c-",
+                id: "mzI_c-" /* Download */,
               })}
               className="ms-1 shrink-0 text-slate-500 transition-colors hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
             >
@@ -188,7 +188,7 @@ export function AttachmentItem({
               position="relative"
               className="z-20"
             >
-              <Trans id="U42vrt" />
+              <Trans id="U42vrt" /* Paste as text */ />
             </LinkButton>
           ) : null}
         </Row>
@@ -198,13 +198,13 @@ export function AttachmentItem({
           ) : (
             <>
               <span>
-                {H10 ||
-                  (P10
+                {fileTypeLabel ||
+                  (isImageAttachmentResult
                     ? R10({
-                        id: "hG89Ed",
+                        id: "hG89Ed" /* Image */,
                       })
                     : R10({
-                        id: "J2eKUI",
+                        id: "J2eKUI" /* File */,
                       }))}
               </span>
               {$10.size != null ? (
@@ -218,7 +218,7 @@ export function AttachmentItem({
                   {"·"}{" "}
                   <Trans
                     id="IPXOXm"
-                    values={{
+                    /* {0} characters */ values={{
                       0: $10.characters,
                     }}
                   />
@@ -230,7 +230,7 @@ export function AttachmentItem({
                   {"·"}{" "}
                   <Trans
                     id="_9PDMB"
-                    values={{
+                    /* {0} pages */ values={{
                       0: $10.numPages,
                     }}
                   />
@@ -244,7 +244,7 @@ export function AttachmentItem({
               {"·"}{" "}
               <Trans
                 id="G1lxoh"
-                values={{
+                /* ~{0} tokens */ values={{
                   0: $10.estimatedTokens,
                 }}
               />
@@ -266,12 +266,12 @@ export function AttachmentItem({
           extraClassName="text-amber-500"
           data-tooltip-id="global"
           data-tooltip-content={R10({
-            id: "YAbrGo",
+            id: "YAbrGo" /* This attachment is not synced to the cloud */,
           })}
         >
           <WarningTriangleIcon className="h-4 w-4" />
         </Text>
-      ) : C10 ? (
+      ) : isMissing ? (
         <ChevronRightIcon className="h-4 w-4 shrink-0 text-slate-400 dark:text-slate-500" />
       ) : null}
       {onRemove ? (
@@ -279,9 +279,9 @@ export function AttachmentItem({
           type="button"
           onClick={onRemove}
           aria-label={R10({
-            id: "HLazKQ",
+            id: "HLazKQ" /* Remove {name} */,
             values: {
-              name: V10,
+              name,
             },
           })}
         >

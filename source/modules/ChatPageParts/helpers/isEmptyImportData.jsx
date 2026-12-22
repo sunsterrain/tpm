@@ -1,4 +1,6 @@
-export let isEmptyImportData = (record) =>
-  !Object.keys(record).some((item) =>
-    Array.isArray(record[item]) ? !!record[item].length : !!record[item],
+export const isEmptyImportData = (allData) =>
+  !Object.keys(allData).some((dataKey) =>
+    Array.isArray(allData[dataKey])
+      ? !!allData[dataKey].length
+      : !!allData[dataKey],
   );

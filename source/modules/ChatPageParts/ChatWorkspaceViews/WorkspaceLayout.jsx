@@ -4,7 +4,7 @@ import { PageMetadata } from "../PageMetadata.jsx";
 import { Navigation } from "../Navigation.jsx";
 import {
   ChatSidebar,
-  CustomBrandSectionContainerView,
+  CustomBrandSectionContainer,
   ChatController,
   LazyAgents,
   LazyModels,
@@ -16,8 +16,8 @@ import {
   LazySettingsPanel,
   LazySettings,
   BuyLicenseDialogView,
-  BackupSyncDialogView,
-  SpeechSettingsDialogView,
+  BackupSyncDialog,
+  SpeechSettingsDialog,
   setPendingInstallSkillUrl,
   parseGithubSkillUrl,
 } from "../../ChatPage.jsx";
@@ -28,26 +28,26 @@ import { AppDialog } from "../../Dialog.jsx";
 import { isChatFeatureEnabled, isWideViewport } from "../../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import { WorkspaceBar } from "../WorkspaceBar.jsx";
-import { MfaRequiredBannerView } from "../MfaRequiredBannerView.jsx";
-import { ChatIDUserDataStoreRefView } from "../ChatIDUserDataStoreRefView.jsx";
+import { MfaRequiredBanner } from "../MfaRequiredBanner.jsx";
+import { SharedChatMessages } from "../SharedChatMessages.jsx";
 import { ChatComposer } from "../ChatComposer.jsx";
-import { DelayEnterView } from "../DelayEnterView.jsx";
+import { DelayedTransition } from "../DelayedTransition.jsx";
 import { LandingPage } from "../LandingPage.jsx";
 import { PurchaseConfirmation } from "../PurchaseConfirmation.jsx";
-import { CustomLicenseBuyDialogView } from "../CustomLicenseBuyDialogView.jsx";
-import { CustomLicenseReminderDialogView } from "../CustomLicenseReminderDialogView.jsx";
-import { LicenseReminderDialogView } from "../LicenseReminderDialogView.jsx";
-import { MacAppDialogView } from "../MacAppDialogView.jsx";
+import { CustomLicenseBuyDialog } from "../CustomLicenseBuyDialog.jsx";
+import { CustomLicenseReminderDialog } from "../CustomLicenseReminderDialog.jsx";
+import { LicenseReminderDialog } from "../LicenseReminderDialog.jsx";
+import { MacAppDialog } from "../MacAppDialog.jsx";
 import { ManageSharedLinks } from "../ManageSharedLinks.jsx";
 import { ImportDataDialog } from "../ImportDataDialog.jsx";
 import { CloudStorageLimitDialog } from "../CloudStorageLimitDialog.jsx";
-import { OnLoadedView } from "../OnLoadedView.jsx";
+import { ExampleChatsLoader } from "../ExampleChatsLoader.jsx";
 import { InitializeDefaultPlugins } from "../InitializeDefaultPlugins.jsx";
 import { DecryptKeysDialog } from "../DecryptKeysDialog.jsx";
 import { AdminAuthDialog } from "../AdminAuthDialog.jsx";
-import { UnsupportedBrowserDialogView } from "../UnsupportedBrowserDialogView.jsx";
+import { UnsupportedBrowserDialog } from "../UnsupportedBrowserDialog.jsx";
 import { ProfileSettings } from "../ProfileSettings.jsx";
-import { SidebarColorDialogView } from "../SidebarColorDialogView.jsx";
+import { SidebarColorDialog } from "../SidebarColorDialog.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Heading } from "../../components/ui/Heading.jsx";
 import { Paragraph } from "../../components/ui/Paragraph.jsx";
@@ -59,130 +59,130 @@ export function WorkspaceLayout({
   showNotification,
   m: value,
   currentTab,
-  aF: aF2,
-  c: value2,
-  s6: callback,
-  s3: callback2,
+  isChatFeatureEnabledResult: showWorkspaceBar,
+  chatWorkspaceViewFlag,
+  handleNewChatRequested,
+  callback2,
   chatID,
-  ex: ex2,
-  so: so2,
-  tD: tD2,
-  z: callback3,
+  setOpenBackupSync,
+  setOpenCloudLoginPopup,
+  setOpenAccountPopup,
+  setOpenBuy,
   licensePayload,
-  ss: ss2,
-  sn: sn2,
+  setOpenSupportPopup,
+  setOpenAPIKeysPopup,
   hasValidActiveProvider,
-  az: az2,
-  tU: tU2,
+  handleExportChatsResult: orgForcedCharacter,
+  chatWorkspaceViewValue,
   chats,
-  eH: eH2,
-  aE: aE2,
-  aU: aU2,
+  chatWorkspaceViewValue2,
+  handleExportChatsResult2: handleExportChatsResult,
+  handleExportChatsResult3: handleExportChatsResult2,
   chatsLoaded,
-  a_: a_2,
-  s8: value3,
-  aN: aN2,
-  aC: aC2,
-  s9: value4,
-  aj: aj2,
-  av: av2,
-  ai: ai2,
-  s7: value5,
-  ap: ap2,
-  ak: ak2,
+  partValue: a_2,
+  handleArchiveMultipleChats,
+  handleUnarchiveChat,
+  handleUnarchiveMultipleChats,
+  handleDeleteChats,
+  handleEditChatTitle,
+  handleUpdateChatTags,
+  handleDuplicateChat,
+  handleCreateNewChatInFolder,
+  handleChatSelected,
+  handleToggleFavorite,
   globalLoading,
-  ay: ay2,
-  aP: aP2,
-  eM: eM2,
+  handleProfileClick,
+  handleExportChats,
+  setFlag: setOpen,
   licenseVerified,
   setCurrentOpenProjectSettingsPopup,
-  aA: aA2,
-  s$: s$2,
+  handleOpenShareChatPopup,
+  isMissing: s$2,
   viewArchivedChats,
   setViewArchivedChats,
   cloudTokenPayload,
-  aw: aw2,
-  sv: sv2,
-  e6: value6,
-  a: value7,
-  t: value8,
+  handleReviewUnsyncedChats,
+  findCharacterByID,
+  chatWorkspaceViewFlag2,
+  userDataStoreRef,
+  serverHostConfig,
   shouldScrollToMessage,
-  sw: sw2,
-  al: al2,
+  chatWorkspaceViewState,
+  getChatData,
   lastVerifiedToken,
-  aM: aM2,
-  aL: aL2,
-  s5: value9,
-  s4: value10,
-  r: value11,
+  handleExportChatsResult4: handleExportChatsResult3,
+  handleMessagesCountChanged,
+  handleTemporaryChatStarted,
+  handleNewChatPersisted,
+  r: useClientSideModel,
   setShowNotification,
   defaultEdittingIndex,
   user,
-  eV: eV2,
-  ae: ae2,
-  i: callback4,
+  chatWorkspaceViewRef,
+  saveChatData,
+  getChatController,
   createGenerator,
   getModelInfo,
-  sJ: sJ2,
-  n: ref,
-  b: callback5,
+  recordResultValue,
+  chatControllersRef,
+  setText,
   setGlobalLoading,
-  aT: aT2,
-  ag: ag2,
-  aD: aD2,
-  aa: aa2,
-  aI: aI2,
+  handleSpeechSettingClick,
+  partValue2: partValue,
+  handleOpenPluginsSetings,
+  handleForkChat,
+  handleOpenManageSharedLinks,
   showFirstMsgTooltip,
   setShowFirstMsgTooltip,
   initialChatSystemMessage,
-  sT: sT2,
-  an: an2,
+  setKBWelcomePopup,
+  handleRestoreToNewChat,
   setData,
-  af: af2,
+  partValue3: partValue2,
   setCharacter,
-  G: G10,
-  K: K10,
+  isLazySettingsPanelOpen,
+  setFlag2: setFlag,
   setData2,
-  tO: tO2,
+  setFlag3: setOpen2,
   licenseError,
-  am: am2,
-  s1: callback6,
-  e2: text,
-  sO: sO2,
-  sS: sS2,
-  tA: tA2,
-  tP: tP2,
-  e1: callback7,
-  sr: sr2,
-  q: callback8,
-  I: I10,
-  B: B10,
-  et: et2,
-  es: es2,
-  V: V10,
-  Y: Y10,
+  verifyLicenseKey,
+  recordResultCallback: handleImportDone,
+  chatWorkspaceViewList,
+  chatWorkspaceViewFlag3,
+  setFlag4: setFlag2,
+  chatWorkspaceViewFlag4: isLandingPageOpen,
+  setFlag5: setOpen3,
+  setFlag6: setFlag3,
+  setIsOpen,
+  setOpenLicenseKey,
+  chatWorkspaceViewFlag5: open,
+  chatWorkspaceViewFlag6: isAppDialogOpen,
+  chatWorkspaceViewFlag7: open2,
+  setFlag7: setOpen4,
+  isManageSharedLinksOpen,
+  setFlag8: setOpen5,
   initialType,
-  Q: Q10,
-  data2,
-  eh: eh2,
+  count,
+  chatWorkspaceViewData,
+  isBackupSyncDialogOpen,
   data,
-  eP: eP2,
-  eE: eE2,
-  eL: eL2,
-  t4: value12,
-  eO: eO2,
-  eS: eS2,
+  isSpeechSettingsDialogOpen,
+  setFlag9: setOpen6,
+  isDecryptKeysDialogOpen,
+  setDecryptPassword,
+  chatWorkspaceViewFlag8: isAdminAuthDialogOpen,
+  setFlag10: setOpen7,
   initialGithubUrl,
-  e0: value13,
+  chatWorkspaceViewFlag9: chatWorkspaceViewFlag4,
   setInitialGithubUrl,
-  tl: tl2,
-  eJ: eJ2,
-  eZ: eZ2,
-  eT: eT2,
-  eU: eU2,
-  tm: tm2,
-  th: th2,
-  t_: t_2,
+  chatWorkspaceViewText: signInSessionKey,
+  isPluginImportDialogOpen,
+  setFlag11: setOpen8,
+  chatWorkspaceViewFlag10: isAppDialogOpen2,
+  setFlag12: setOpen9,
+  chatWorkspaceViewFlag11: isAppDialogOpen3,
+  setFlag13: setOpen10,
+  chatWorkspaceViewFlag12: t_2,
 }) {
   return (
     <div className="custom-theme">
@@ -211,23 +211,24 @@ export function WorkspaceLayout({
       <Navigation
         currentTab={currentTab}
         showNav={isChatFeatureEnabled("navBar", hostConfig.chatFeatures)}
-        showWorkspaceBar={aF2}
+        showWorkspaceBar={showWorkspaceBar}
         renderWorkspace={
-          value2 && aF2
+          chatWorkspaceViewFlag && showWorkspaceBar
             ? ({ sidebarOpen, setSidebarOpen }) => (
                 <WorkspaceBar
-                  onNewChatRequested={callback}
+                  onNewChatRequested={handleNewChatRequested}
                   expandedMode={sidebarOpen || !isWideViewport()}
                   onOpenSidebar={() => setSidebarOpen(true)}
                   currentTab={currentTab}
                   onClickChat={() => {
                     callback2("chat");
-                    chatID &&
+                    if (chatID) {
                       window.history.replaceState(
                         {},
                         undefined,
                         "#chat=" + chatID,
                       );
+                    }
                   }}
                   setOpenCharacterList={() => callback2("agents")}
                   setOpenGlobalModelSettings={() => callback2("models")}
@@ -238,19 +239,19 @@ export function WorkspaceLayout({
                   onClickMemories={() => callback2("memories")}
                   onClickSettings={() => callback2("settings")}
                   hostConfig={hostConfig}
-                  setOpenBackupSync={ex2}
-                  setOpenCloudLoginPopup={so2}
-                  setOpenAccountPopup={tD2}
-                  setOpenBuy={callback3}
+                  setOpenBackupSync={setOpenBackupSync}
+                  setOpenCloudLoginPopup={setOpenCloudLoginPopup}
+                  setOpenAccountPopup={setOpenAccountPopup}
+                  setOpenBuy={setOpenBuy}
                   licensePayload={licensePayload}
-                  setOpenSupportPopup={ss2}
-                  setOpenAPIKeysPopup={sn2}
+                  setOpenSupportPopup={setOpenSupportPopup}
+                  setOpenAPIKeysPopup={setOpenAPIKeysPopup}
                   hasAPIKey={hasValidActiveProvider}
                   showAgentsTab={
                     isChatFeatureEnabled(
                       "pickCharacters",
                       hostConfig.chatFeatures,
-                    ) && !az2
+                    ) && !orgForcedCharacter
                   }
                   setOpenPrompts={() => callback2("prompts")}
                   onExpand={() => setSidebarOpen(true)}
@@ -262,38 +263,38 @@ export function WorkspaceLayout({
           currentTab === "chat"
             ? ({ setSidebarOpen }) => (
                 <ChatSidebar
-                  setOpenSecurityPopup={tU2}
+                  setOpenSecurityPopup={chatWorkspaceViewValue}
                   chatID={chatID}
                   chats={chats}
-                  syncFailureReasonByChatID={eH2}
-                  searchChats={aE2}
-                  moveChatsToFolder={aU2}
+                  syncFailureReasonByChatID={chatWorkspaceViewValue2}
+                  searchChats={handleExportChatsResult}
+                  moveChatsToFolder={handleExportChatsResult2}
                   chatsLoaded={chatsLoaded}
                   onArchiveChat={a_2}
-                  onArchiveMultipleChats={value3}
-                  onUnarchiveChat={aN2}
-                  onUnarchiveMultipleChats={aC2}
-                  onDeleteChats={value4}
-                  onEditChatTitle={aj2}
-                  onUpdateChatTags={av2}
-                  onDuplicateChat={ai2}
-                  onNewChatRequested={callback}
-                  onCreateNewChatInFolder={value5}
-                  onChatSelected={ap2}
+                  onArchiveMultipleChats={handleArchiveMultipleChats}
+                  onUnarchiveChat={handleUnarchiveChat}
+                  onUnarchiveMultipleChats={handleUnarchiveMultipleChats}
+                  onDeleteChats={handleDeleteChats}
+                  onEditChatTitle={handleEditChatTitle}
+                  onUpdateChatTags={handleUpdateChatTags}
+                  onDuplicateChat={handleDuplicateChat}
+                  onNewChatRequested={handleNewChatRequested}
+                  onCreateNewChatInFolder={handleCreateNewChatInFolder}
+                  onChatSelected={handleChatSelected}
                   setSidebarOpen={setSidebarOpen}
-                  setOpenBuy={callback3}
+                  setOpenBuy={setOpenBuy}
                   hostConfig={hostConfig}
-                  onToggleFavorite={ak2}
+                  onToggleFavorite={handleToggleFavorite}
                   globalLoading={globalLoading}
-                  onProfileClick={ay2}
-                  onExportChats={aP2}
-                  setOpenDecrypt={eM2}
-                  setOpenAPIKeysPopup={sn2}
+                  onProfileClick={handleProfileClick}
+                  onExportChats={handleExportChats}
+                  setOpenDecrypt={setOpen}
+                  setOpenAPIKeysPopup={setOpenAPIKeysPopup}
                   licenseVerified={licenseVerified}
                   licensePlan={licensePayload?.payload?.plan}
-                  setOpenCloudLoginPopup={so2}
+                  setOpenCloudLoginPopup={setOpenCloudLoginPopup}
                   onProjectSettingsClick={setCurrentOpenProjectSettingsPopup}
-                  onOpenShareChatPopup={aA2}
+                  onOpenShareChatPopup={handleOpenShareChatPopup}
                   showBuyButton={s$2}
                   showLicenseUpgradeButton={
                     hostConfig.hosted
@@ -304,8 +305,8 @@ export function WorkspaceLayout({
                   viewArchivedChats={viewArchivedChats}
                   setViewArchivedChats={setViewArchivedChats}
                   cloudTokenPayload={cloudTokenPayload}
-                  onReviewUnsyncedChats={aw2}
-                  getAgentByID={sv2}
+                  onReviewUnsyncedChats={handleReviewUnsyncedChats}
+                  getAgentByID={findCharacterByID}
                 />
               )
             : null
@@ -328,60 +329,62 @@ export function WorkspaceLayout({
             )}
           >
             {hostConfig.mfaRequirement?.state === "upcoming" ? (
-              <MfaRequiredBannerView
+              <MfaRequiredBanner
                 fullWidth={true}
                 requirement={hostConfig.mfaRequirement}
                 orgID={hostConfig.orgID}
                 workspaceName={hostConfig.name}
-                onOpenSecurity={() => tD2("security")}
+                onOpenSecurity={() => setOpenAccountPopup("security")}
               />
             ) : null}
-            {value6 ? (
+            {chatWorkspaceViewFlag2 ? (
               <div className="sticky top-0 z-50 p-2 w-full bg-red-500 text-white font-semibold text-center text-sm">
-                <Trans id="PXyZ44" />
+                <Trans
+                  id="PXyZ44" /* Action Required: This server license has expired. Please contact your server administrator... */
+                />
               </div>
             ) : null}
-            {value2 ? (
+            {chatWorkspaceViewFlag ? (
               currentTab === "chat" ? (
-                <ChatIDUserDataStoreRefView
-                  userDataStoreRef={value7}
+                <SharedChatMessages
+                  userDataStoreRef={userDataStoreRef}
                   chatID={chatID}
-                  systemCharacters={value8?.systemCharacters}
+                  systemCharacters={serverHostConfig?.systemCharacters}
                   shouldScrollToMessage={shouldScrollToMessage}
-                  key={`${chatID}-${sw2?.id || ""}`}
+                  key={`${chatID}-${chatWorkspaceViewState?.id || ""}`}
                 >
                   {({ preloadChatData, preloadUserData, searchTarget }) => (
                     <ChatComposer
-                      getChatData={al2}
+                      getChatData={getChatData}
                       authenticated={
-                        (value8?.orgActive ||
-                          value8?.freeMessagesRemaining > 0) &&
-                        (value8?.licenseToken ||
+                        (serverHostConfig?.orgActive ||
+                          serverHostConfig?.freeMessagesRemaining > 0) &&
+                        (serverHostConfig?.licenseToken ||
                           (lastVerifiedToken && licenseVerified))
                       }
                       onUnauthorized={
                         hostConfig?.managed && !hostConfig?.allowGuests
-                          ? aM2
+                          ? handleExportChatsResult3
                           : null
                       }
-                      setOpenBuy={callback3}
+                      setOpenBuy={setOpenBuy}
                       chatID={chatID}
-                      onMessagesCountChanged={aL2}
-                      onTemporaryChatStarted={value9}
-                      onNewChatPersisted={value10}
-                      onNewChatRequested={callback}
-                      onCreateNewChatInFolder={value5}
+                      onMessagesCountChanged={handleMessagesCountChanged}
+                      onTemporaryChatStarted={handleTemporaryChatStarted}
+                      onNewChatPersisted={handleNewChatPersisted}
+                      onNewChatRequested={handleNewChatRequested}
+                      onCreateNewChatInFolder={handleCreateNewChatInFolder}
                       customBrandSection={
                         hostConfig.hosted
-                          ? (value14) => (
-                              <CustomBrandSectionContainerView
+                          ? (align) => (
+                              <CustomBrandSectionContainer
                                 hostConfig={hostConfig}
-                                align={value14}
+                                align={align}
                               />
                             )
                           : null
                       }
-                      useClientSideModel={!value11}
+                      useClientSideModel={!useClientSideModel}
                       onNotification={setShowNotification}
                       preloadChatData={preloadChatData}
                       preloadUserData={preloadUserData}
@@ -392,10 +395,12 @@ export function WorkspaceLayout({
                       sidebarOpen={sidebarOpen}
                       sidebarWidth={sidebarWidth}
                       onChatSelected={(event, value14) => {
-                        ap2(event, value14);
+                        handleChatSelected(event, value14);
                       }}
-                      allowChangeModel={!value8?.useDefaultModelSettings}
-                      orgDefaultModel={value8?.defaultModel}
+                      allowChangeModel={
+                        !serverHostConfig?.useDefaultModelSettings
+                      }
+                      orgDefaultModel={serverHostConfig?.defaultModel}
                       welcomeMessage={hostConfig?.welcomeMessage}
                       showWelcomeMessage={
                         !(
@@ -403,72 +408,87 @@ export function WorkspaceLayout({
                             "hideWelcomeMessageForLoggedInUsers",
                             hostConfig?.chatFeatures,
                           ) &&
-                          (value8?.requireLicenseKey
+                          (serverHostConfig?.requireLicenseKey
                             ? !!lastVerifiedToken
-                            : (value8?.orgActive ||
-                                value8?.freeMessagesRemaining > 0) &&
-                              value8?.licenseToken &&
+                            : (serverHostConfig?.orgActive ||
+                                serverHostConfig?.freeMessagesRemaining > 0) &&
+                              serverHostConfig?.licenseToken &&
                               user?.externalUserID !== "anonymous")
                         ) && true
                       }
                       chatFeatures={hostConfig?.chatFeatures}
-                      orgPrompts={value8?.systemPrompts}
+                      orgPrompts={serverHostConfig?.systemPrompts}
                       chatController={(({
                         chatID: chatID2,
-                        preloadChatData: preloadChatData2,
+                        preloadChatData,
                       }) => {
-                        eV2.current = eV2.current || {};
-                        let value14 = eV2.current[chatID2];
-                        if (!value14) {
-                          (value14 = new ChatController({
+                        chatWorkspaceViewRef.current =
+                          chatWorkspaceViewRef.current || {};
+                        let chatController =
+                          chatWorkspaceViewRef.current[chatID2];
+                        if (!chatController) {
+                          chatController = new ChatController({
                             chatID: chatID2,
-                            saveChatData: ae2,
+                            saveChatData,
                             getLatestChatWithLock: (value15) =>
-                              callback4(chatID2).getChatDataWithLock(
+                              getChatController(chatID2).getChatDataWithLock(
                                 chatID2,
                                 value15,
                               ),
                             createGenerator,
                             getModelInfo,
-                            updateMemory: sJ2,
+                            updateMemory: recordResultValue,
                             attachmentRegistry:
-                              preloadChatData2?.attachmentRegistry,
-                          })).on("destroyed", () => {
-                            delete eV2.current[chatID2];
-                            ref.current.deleteChatsByIDs([chatID2]);
+                              preloadChatData?.attachmentRegistry,
                           });
-                          value14.on("titleUpdated", (value15) => {
-                            chatID2 === chatID && callback5(value15);
+                          chatController.on("destroyed", () => {
+                            delete chatWorkspaceViewRef.current[chatID2];
+                            chatControllersRef.current.deleteChatsByIDs([
+                              chatID2,
+                            ]);
                           });
-                          value14.on("loadingStateUpdated", (value15) => {
-                            setGlobalLoading((previousGlobalLoading) => {
-                              if (value15)
-                                return {
-                                  ...previousGlobalLoading,
-                                  [chatID2]: true,
-                                };
-                              {
-                                let result = {
-                                  ...previousGlobalLoading,
-                                };
-                                delete result[chatID2];
-                                return result;
+                          chatController.on(
+                            "titleUpdated",
+                            (titleUpdatedEvent) => {
+                              if (chatID2 === chatID) {
+                                setText(titleUpdatedEvent);
                               }
-                            });
-                          });
-                          preloadChatData2?.savedControllerState &&
-                            value14.restore(
-                              preloadChatData2.savedControllerState,
+                            },
+                          );
+                          chatController.on(
+                            "loadingStateUpdated",
+                            (loadingStateUpdatedEvent) => {
+                              setGlobalLoading((previousGlobalLoading) => {
+                                if (loadingStateUpdatedEvent)
+                                  return {
+                                    ...previousGlobalLoading,
+                                    [chatID2]: true,
+                                  };
+                                {
+                                  const result = {
+                                    ...previousGlobalLoading,
+                                  };
+                                  delete result[chatID2];
+                                  return result;
+                                }
+                              });
+                            },
+                          );
+                          if (preloadChatData?.savedControllerState) {
+                            chatController.restore(
+                              preloadChatData.savedControllerState,
                             );
-                          eV2.current[chatID2] = value14;
+                          }
+                          chatWorkspaceViewRef.current[chatID2] =
+                            chatController;
                         }
-                        return value14;
+                        return chatController;
                       })({
                         chatID,
                         preloadChatData,
                       })}
                       footerMessage={hostConfig.footerMessage}
-                      onSpeechSettingClick={aT2}
+                      onSpeechSettingClick={handleSpeechSettingClick}
                       allowCustomModel={isChatFeatureEnabled(
                         "customModels",
                         hostConfig.chatFeatures,
@@ -482,34 +502,38 @@ export function WorkspaceLayout({
                         );
                       }}
                       onCloseDesktopSidebar={closeDesktopSidebar}
-                      orgModelSettings={value8?.modelSettings}
-                      systemCharacters={value8?.systemCharacters}
-                      systemModels={value8?.systemModels}
+                      orgModelSettings={serverHostConfig?.modelSettings}
+                      systemCharacters={serverHostConfig?.systemCharacters}
+                      systemModels={serverHostConfig?.systemModels}
                       searchTarget={searchTarget}
                       onUserProfileClick={
                         isChatFeatureEnabled(
                           "yourProfile",
                           hostConfig.chatFeatures,
                         )
-                          ? ag2
+                          ? partValue
                           : undefined
                       }
-                      defaultSelectedCharacter={sw2 || az2}
-                      allowResetCharacter={!az2}
-                      orgForcedCharacter={az2}
+                      defaultSelectedCharacter={
+                        chatWorkspaceViewState || orgForcedCharacter
+                      }
+                      allowResetCharacter={!orgForcedCharacter}
+                      orgForcedCharacter={orgForcedCharacter}
                       requireSelectCharacterBeforeChat={
                         hostConfig.requireSelectCharacterBeforeChat
                       }
                       onGlobalModelSettingsClick={() => callback2("models")}
-                      onOpenPluginsSetings={aD2}
-                      onForkChat={aa2}
+                      onOpenPluginsSetings={handleOpenPluginsSetings}
+                      onForkChat={handleForkChat}
                       onOpenManageSharedLinks={
-                        licensePayload && cloudTokenPayload ? aI2 : undefined
+                        licensePayload && cloudTokenPayload
+                          ? handleOpenManageSharedLinks
+                          : undefined
                       }
                       shouldScrollToMessage={shouldScrollToMessage}
                       setOpenCharacterList={() => callback2("agents")}
-                      onOpenShareChatPopup={aA2}
-                      onExportChat={(event) => aP2([event])}
+                      onOpenShareChatPopup={handleOpenShareChatPopup}
+                      onExportChat={(event) => handleExportChats([event])}
                       allowToShowCostEstimation={
                         isChatFeatureEnabled(
                           "showCostEstimation",
@@ -519,24 +543,26 @@ export function WorkspaceLayout({
                       showFirstMsgTooltip={showFirstMsgTooltip}
                       setShowFirstMsgTooltip={setShowFirstMsgTooltip}
                       initialChatSystemMessage={initialChatSystemMessage}
-                      setKBWelcomePopup={sT2}
-                      onRequestCloudLogin={() => so2(true)}
-                      onRestoreToNewChat={an2}
+                      setKBWelcomePopup={setKBWelcomePopup}
+                      onRequestCloudLogin={() => setOpenCloudLoginPopup(true)}
+                      onRestoreToNewChat={handleRestoreToNewChat}
                       onOpenProjectSettings={setCurrentOpenProjectSettingsPopup}
-                      onEditChatTitle={aj2}
-                      onDeleteChat={value4}
+                      onEditChatTitle={handleEditChatTitle}
+                      onDeleteChat={handleDeleteChats}
                       setCloudStorageExceedPopupData={setData}
                       key={chatID}
                     />
                   )}
-                </ChatIDUserDataStoreRefView>
+                </SharedChatMessages>
               ) : currentTab === "agents" ? (
                 <LazyAgents
                   onCharacterSelected={(event) => {
-                    af2(event);
-                    sidebarOpen && !isWideViewport() && setSidebarOpen(false);
+                    partValue2(event);
+                    if (sidebarOpen && !isWideViewport()) {
+                      setSidebarOpen(false);
+                    }
                   }}
-                  systemCharacters={value8?.systemCharacters}
+                  systemCharacters={serverHostConfig?.systemCharacters}
                   onShare={(event) => {
                     setCharacter(event);
                   }}
@@ -546,10 +572,12 @@ export function WorkspaceLayout({
               ) : currentTab === "plugins" ? (
                 <LazyPlugins
                   onOpenManageSharedLinks={
-                    licensePayload && cloudTokenPayload ? aI2 : undefined
+                    licensePayload && cloudTokenPayload
+                      ? handleOpenManageSharedLinks
+                      : undefined
                   }
                   onLoginCloudSync={() => {
-                    so2(true);
+                    setOpenCloudLoginPopup(true);
                   }}
                 />
               ) : currentTab === "files" ? (
@@ -558,7 +586,7 @@ export function WorkspaceLayout({
                     callback2("agents");
                   }}
                   onLoginCloudSync={() => {
-                    so2(true);
+                    setOpenCloudLoginPopup(true);
                   }}
                 />
               ) : currentTab === "memories" ? (
@@ -569,18 +597,18 @@ export function WorkspaceLayout({
                 <LazyTestPanel />
               ) : currentTab === "settings" ? (
                 <LazySettingsPanel
-                  userDataStoreRef={value7}
+                  userDataStoreRef={userDataStoreRef}
                   hostConfig={hostConfig}
-                  open={G10}
-                  setOpen={K10}
+                  open={isLazySettingsPanelOpen}
+                  setOpen={setFlag}
                   onImportData={(event) => {
-                    K10(false);
+                    setFlag(false);
                     setData2(event);
                   }}
-                  setOpenSidebarColorPopup={tO2}
+                  setOpenSidebarColorPopup={setOpen2}
                   onOpenManageSharedLinks={() => {
-                    K10(false);
-                    aI2();
+                    setFlag(false);
+                    handleOpenManageSharedLinks();
                   }}
                   showManageSharedLinks={
                     !!(licensePayload && cloudTokenPayload)
@@ -591,17 +619,17 @@ export function WorkspaceLayout({
                     hostConfig?.externalAuthConfig?.type === "setapp"
                   }
                   licenseError={licenseError}
-                  verifyLicenseKey={am2}
+                  verifyLicenseKey={verifyLicenseKey}
                   onBuyOrUpgrade={() => {
-                    callback3(true);
+                    setOpenBuy(true);
                   }}
                   onViewArchivedChats={() => {
                     setViewArchivedChats(true);
                     callback2("chat");
-                    callback6({
+                    handleImportDone({
                       withArchived: true,
                     });
-                    callback();
+                    handleNewChatRequested();
                   }}
                   onPluginShortcutClick={() => {
                     callback2("plugins");
@@ -612,7 +640,7 @@ export function WorkspaceLayout({
                 <LazySettings
                   usePrompt={(value14) => {
                     callback2("chat");
-                    text.replace(
+                    chatWorkspaceViewList.replace(
                       {
                         pathname: "/",
                         query: {
@@ -624,9 +652,11 @@ export function WorkspaceLayout({
                         shallow: true,
                       },
                     );
-                    sidebarOpen && !isWideViewport() && setSidebarOpen(false);
+                    if (sidebarOpen && !isWideViewport()) {
+                      setSidebarOpen(false);
+                    }
                   }}
-                  orgPrompts={value8?.systemPrompts}
+                  orgPrompts={serverHostConfig?.systemPrompts}
                   canUseCommunityPrompts={isChatFeatureEnabled(
                     "communityPrompts",
                     hostConfig.chatFeatures,
@@ -637,8 +667,8 @@ export function WorkspaceLayout({
           </main>
         )}
       </Navigation>
-      {sO2 ? (
-        <DelayEnterView
+      {chatWorkspaceViewFlag3 ? (
+        <DelayedTransition
           delay={2e3}
           enter="ease-out duration-300"
           enterFrom="opacity-0 translate-y-4"
@@ -669,10 +699,12 @@ export function WorkspaceLayout({
                   weight="semibold"
                   className="text-slate-900"
                 >
-                  <Trans id="-6l2KU" />
+                  <Trans id="-6l2KU" /* Well done! */ />
                 </Heading>
                 <Paragraph scale="sm" className="text-slate-600">
-                  <Trans id="KwEfQq" />
+                  <Trans
+                    id="KwEfQq" /* You have sent your first chat message */
+                  />
                 </Paragraph>
               </Stack>
               <ResponsiveGrid
@@ -688,132 +720,132 @@ export function WorkspaceLayout({
                   className="!text-sm"
                   href="/admin/get-started"
                 >
-                  <Trans id="_FK_Xm" />
+                  <Trans id="_FK_Xm" /* Continue workspace setup */ />
                   <ArrowRightIcon className="h-4 w-4 shrink-0" />
                 </ThemedButton>
                 <ThemedButton
                   data-element-id="first-message-stay-button"
-                  onClick={() => sS2(false)}
+                  onClick={() => setFlag2(false)}
                   className="!text-sm border-slate-300 text-slate-900 dark:border-slate-300 dark:text-slate-900"
                   theme="outline"
                 >
-                  <Trans id="DxPu_A" />
+                  <Trans id="DxPu_A" /* Stay here to explore */ />
                 </ThemedButton>
               </ResponsiveGrid>
             </Stack>
           </div>
-        </DelayEnterView>
+        </DelayedTransition>
       ) : null}
       <LandingPage
         withBanner={true}
-        open={tA2}
-        setOpen={tP2}
+        open={isLandingPageOpen}
+        setOpen={setOpen3}
         onTryNow={() => {
-          tP2(false);
+          setOpen3(false);
         }}
-        setOpenBuy={callback3}
-        onClosed={() => callback7(true)}
+        setOpenBuy={setOpenBuy}
+        onClosed={() => setFlag3(true)}
       />
       <PurchaseConfirmation
         licenseVerified={licenseVerified}
-        verifyLicenseKey={am2}
+        verifyLicenseKey={verifyLicenseKey}
         onActivated={() => {
           if (cloudTokenPayload?.user) {
-            let uRL = new URL(window.location.href);
+            const uRL = new URL(window.location.href);
             uRL.searchParams.delete("paddle_transaction_id");
             window.history.replaceState({}, document.title, uRL);
           } else
             setTimeout(() => {
-              sr2(true);
+              setIsOpen(true);
             }, 300);
         }}
       />
-      {value8.requireLicenseKey ? (
-        <CustomLicenseBuyDialogView
+      {serverHostConfig.requireLicenseKey ? (
+        <CustomLicenseBuyDialog
           licensePayload={licensePayload}
-          setOpenLicenseKey={callback8}
-          open={I10}
-          setOpen={callback3}
+          setOpenLicenseKey={setOpenLicenseKey}
+          open={open}
+          setOpen={setOpenBuy}
         />
       ) : (
         <BuyLicenseDialogView
           licensePayload={licensePayload}
-          setOpenLicenseKey={callback8}
-          open={I10}
-          setOpen={callback3}
+          setOpenLicenseKey={setOpenLicenseKey}
+          open={open}
+          setOpen={setOpenBuy}
           showAlreadyHasLicense={true}
         />
       )}
       <AppDialog
         data-element-id="license-key-dialog"
-        open={B10}
-        setOpen={callback8}
+        open={isAppDialogOpen}
+        setOpen={setOpenLicenseKey}
         showCloseButton={false}
         customZ="z-[110]"
       >
         <Heading scale="xl" weight="semibold" tone="strong">
-          <Trans id="x2eJEV" />
+          <Trans id="x2eJEV" /* License key */ />
         </Heading>
-        {B10 ? (
+        {isAppDialogOpen ? (
           <LinkedDeviceManagement
             licenseError={licenseError}
-            verifyLicenseKey={am2}
+            verifyLicenseKey={verifyLicenseKey}
             licensePayload={licensePayload}
             onActivated={() => {
-              callback8(false);
-              tP2(false);
+              setOpenLicenseKey(false);
+              setOpen3(false);
             }}
             onBuyOrUpgrade={() => {
-              callback8(false);
+              setOpenLicenseKey(false);
               setTimeout(() => {
-                callback3(true);
+                setOpenBuy(true);
               }, 500);
             }}
           />
         ) : null}
       </AppDialog>
-      {value8.requireLicenseKey ? (
-        <CustomLicenseReminderDialogView
-          open={et2}
-          setOpen={es2}
-          setOpenLicenseKey={callback8}
-          setOpenBuy={callback3}
+      {serverHostConfig.requireLicenseKey ? (
+        <CustomLicenseReminderDialog
+          open={open2}
+          setOpen={setOpen4}
+          setOpenLicenseKey={setOpenLicenseKey}
+          setOpenBuy={setOpenBuy}
         />
       ) : (
-        <LicenseReminderDialogView
-          open={et2}
-          setOpen={es2}
-          setOpenLicenseKey={callback8}
-          setOpenBuy={callback3}
+        <LicenseReminderDialog
+          open={open2}
+          setOpen={setOpen4}
+          setOpenLicenseKey={setOpenLicenseKey}
+          setOpenBuy={setOpenBuy}
         />
       )}
-      {value2 ? <MacAppDialogView /> : null}
+      {chatWorkspaceViewFlag ? <MacAppDialog /> : null}
       {licensePayload && cloudTokenPayload ? (
         <ManageSharedLinks
-          open={V10}
-          setOpen={Y10}
+          open={isManageSharedLinksOpen}
+          setOpen={setOpen5}
           initialType={initialType}
-          key={initialType ? `${initialType}-${Q10}` : "default"}
+          key={initialType ? `${initialType}-${count}` : "default"}
         />
       ) : null}
       <ImportDataDialog
-        open={!!data2}
+        open={!!chatWorkspaceViewData}
         setOpen={() => {
           setData2(null);
         }}
-        data={data2}
-        onImportDone={callback6}
+        data={chatWorkspaceViewData}
+        onImportDone={handleImportDone}
       />
-      <BackupSyncDialogView
+      <BackupSyncDialog
         allowCloudSubscription={
           !hostConfig.managed ||
           hostConfig?.externalAuthConfig?.type === "setapp"
         }
-        open={eh2}
-        setOpen={ex2}
+        open={isBackupSyncDialogOpen}
+        setOpen={setOpenBackupSync}
         licensePayload={licensePayload}
         onNavigateToKB={() => {
-          ex2(false);
+          setOpenBackupSync(false);
           callback2("files");
         }}
       />
@@ -821,55 +853,58 @@ export function WorkspaceLayout({
         data={data}
         setData={setData}
         onReviewStorage={() => {
-          ex2(true);
+          setOpenBackupSync(true);
         }}
       />
       {isChatFeatureEnabled("textToSpeech", hostConfig.chatFeatures) ? (
-        <SpeechSettingsDialogView open={eP2} setOpen={eE2} />
+        <SpeechSettingsDialog
+          open={isSpeechSettingsDialogOpen}
+          setOpen={setOpen6}
+        />
       ) : null}
-      <OnLoadedView onLoaded={callback6} />
+      <ExampleChatsLoader onLoaded={handleImportDone} />
       <InitializeDefaultPlugins />
       <DecryptKeysDialog
-        open={eL2}
-        setOpen={eM2}
-        setDecryptPassword={value12}
+        open={isDecryptKeysDialogOpen}
+        setOpen={setOpen}
+        setDecryptPassword={setDecryptPassword}
       />
       {hostConfig.managed ? (
         <AdminAuthDialog
-          open={eO2}
-          setOpen={eS2}
+          open={isAdminAuthDialogOpen}
+          setOpen={setOpen7}
           hostConfig={hostConfig}
           orgActive={hostConfig.orgActive}
         />
       ) : null}
       {initialGithubUrl ? (
         <SkillArchiveUploader
-          open={value13 && !tA2}
-          setOpen={(value14) => {
-            if (!value14) {
+          open={chatWorkspaceViewFlag4 && !isLandingPageOpen}
+          setOpen={(open) => {
+            if (!open) {
               setPendingInstallSkillUrl(null);
               setInitialGithubUrl(null);
             }
           }}
           initialGithubUrl={initialGithubUrl}
-          signInSessionKey={tl2}
+          signInSessionKey={signInSessionKey}
           onSignIn={() => {
             setPendingInstallSkillUrl(parseGithubSkillUrl(initialGithubUrl));
-            so2(true);
+            setOpenCloudLoginPopup(true);
           }}
         />
       ) : null}
       <PluginImportDialog
-        open={eJ2}
-        setOpen={eZ2}
-        orgPlugins={value8?.plugins}
+        open={isPluginImportDialogOpen}
+        setOpen={setOpen8}
+        orgPlugins={serverHostConfig?.plugins}
       />
-      <UnsupportedBrowserDialogView />
+      <UnsupportedBrowserDialog />
       <AppDialog
         data-element-id="changelog-dialog"
         wide2={true}
-        open={eT2}
-        setOpen={eU2}
+        open={isAppDialogOpen2}
+        setOpen={setOpen9}
       >
         <Stack mb="4" textAlign="center">
           <Stack
@@ -878,10 +913,12 @@ export function WorkspaceLayout({
             mb="2"
             textAlign="center"
           >
-            <Trans id="CWe7wB" />
+            <Trans id="CWe7wB" /* Changelog */ />
           </Stack>
           <GrayNote>
-            <Trans id="5sQUqJ" />
+            <Trans
+              id="5sQUqJ" /* New features, improvements, and bug fixes. */
+            />
           </GrayNote>
         </Stack>
         <Stack textAlign="end" mb="2">
@@ -892,10 +929,10 @@ export function WorkspaceLayout({
             href="https://www.typingmind.com/changelog"
             variant="link"
           >
-            <Trans id="wc9o2P" />
+            <Trans id="wc9o2P" /* Open Full Page → */ />
           </TextLink>
         </Stack>
-        {eT2 ? (
+        {isAppDialogOpen2 ? (
           <iframe
             src="https://www.typingmind.com/changelog"
             style={{
@@ -908,13 +945,16 @@ export function WorkspaceLayout({
       <AppDialog
         data-element-id="profile-picture-dialog"
         wide2={true}
-        open={tm2}
-        setOpen={th2}
+        open={isAppDialogOpen3}
+        setOpen={setOpen10}
         showCloseButton={false}
       >
-        <ProfileSettings hostConfig={hostConfig} onDone={() => th2(false)} />
+        <ProfileSettings
+          hostConfig={hostConfig}
+          onDone={() => setOpen10(false)}
+        />
       </AppDialog>
-      <SidebarColorDialogView open={t_2} setOpen={tO2} />
+      <SidebarColorDialog open={t_2} setOpen={setOpen2} />
     </div>
   );
 }

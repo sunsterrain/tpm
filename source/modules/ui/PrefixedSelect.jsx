@@ -1,9 +1,9 @@
-import "react/jsx-runtime";
-import { joinClassNames } from "../ChatUtilities.jsx";
+import { joinClassNames } from "./joinClassNames.jsx";
+import "../ChatUtilities.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 export function PrefixedSelect({
-  id: id,
+  id,
   value,
   onChange,
   disabled,
@@ -13,7 +13,7 @@ export function PrefixedSelect({
   containerClassName = "",
   ...rest
 }) {
-  let text = prefix ? `${prefix}: ` : "";
+  const text = prefix ? `${prefix}: ` : "";
   return text ? (
     <label
       className={joinClassNames(
@@ -42,9 +42,9 @@ export function PrefixedSelect({
         disabled={disabled}
         {...rest}
       >
-        {options.map((option2, index) => (
-          <option value={option2.value} key={option2.value + "-" + index}>
-            {option2.label}
+        {options.map((option, index) => (
+          <option value={option.value} key={option.value + "-" + index}>
+            {option.label}
           </option>
         ))}
       </select>
@@ -67,9 +67,9 @@ export function PrefixedSelect({
         disabled={disabled}
         {...rest}
       >
-        {options.map((option2, index) => (
-          <option value={option2.value} key={option2.value + "-" + index}>
-            {option2.label}
+        {options.map((option, index) => (
+          <option value={option.value} key={option.value + "-" + index}>
+            {option.label}
           </option>
         ))}
       </select>

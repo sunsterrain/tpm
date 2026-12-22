@@ -2,9 +2,8 @@ import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { WarningTriangleIcon } from "../icons/WarningTriangleIcon.jsx";
 import { StyledTextInput } from "../ui/StyledTextInput.jsx";
-import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
-import * as React from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { ERROR_NOTICE_CLASS } from "../ui/AccountFormStyles.jsx";
 import { FormLabel } from "../components/ui/FormLabel.jsx";
 import { MutedText } from "../components/ui/MutedText.jsx";
@@ -14,32 +13,35 @@ import {
   browserSupportsWebAuthn,
   startAuthentication,
 } from "@simplewebauthn/browser";
-import { isInIframe, joinClassNames } from "../ChatUtilities.jsx";
-let value = null;
+import { isInIframe } from "../ChatUtilities.jsx";
+let json = null;
 import { handlePathBody } from "./MfaVerificationFormParts/handlePathBody.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
-function callback(text) {
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+function normalizeOtpCode(text) {
   return text.replace(/\D/g, "").slice(0, 6);
 }
-let value2 = /TypingMind|Electron/i;
-let value3 = /; wv\)|FBAN|FBAV|Instagram|Line\//i;
-function getPasskeyErrorCode(value4) {
-  return value4?.name === "NotAllowedError" || value4?.name === "AbortError"
-    ? {
-        error: "passkey_cancelled",
-      }
-    : value4?.name === "InvalidStateError"
-      ? {
-          error: "passkey_already_registered",
-        }
-      : {
-          error: "passkey_not_verified",
-        };
+const APP_USER_AGENT_REGEX = /TypingMind|Electron/i;
+const IN_APP_BROWSER_REGEX = /; wv\)|FBAN|FBAV|Instagram|Line\//i;
+function getPasskeyErrorCode(error) {
+  if (error?.name === "NotAllowedError" || error?.name === "AbortError") {
+    return {
+      error: "passkey_cancelled",
+    };
+  }
+  if (error?.name === "InvalidStateError") {
+    return {
+      error: "passkey_already_registered",
+    };
+  }
+  return {
+    error: "passkey_not_verified",
+  };
 }
 async function authenticateWithPasskey() {
-  let handlePathBodyResult = await handlePathBody({
+  const handlePathBodyResult = await handlePathBody({
     path: "/passkey-options",
   });
   if (!handlePathBodyResult.ok)
@@ -47,7 +49,7 @@ async function authenticateWithPasskey() {
       error: handlePathBodyResult.json,
     };
   try {
-    let startAuthenticationResult = await startAuthentication({
+    const startAuthenticationResult = await startAuthentication({
       optionsJSON: handlePathBodyResult.json.options,
     });
     return {
@@ -69,164 +71,175 @@ const PASSKEY_NAME_MAX_LENGTH = 64;
 const LOW_RECOVERY_CODES_THRESHOLD = 2;
 function isPasskeySupported() {
   if (!browserSupportsWebAuthn()) return false;
-  let userAgent = window.navigator.userAgent || "";
-  return !(isInIframe() || value2.test(userAgent) || value3.test(userAgent));
+  const userAgent = window.navigator.userAgent || "";
+  return !(
+    isInIframe() ||
+    APP_USER_AGENT_REGEX.test(userAgent) ||
+    IN_APP_BROWSER_REGEX.test(userAgent)
+  );
 }
 function detectBrowserName() {
-  let userAgent = window.navigator.userAgent || "",
-    value4 = [
-      ["Edge", /Edg\/|EdgiOS\//],
-      ["Opera", /OPR\//],
-      ["Firefox", /Firefox\/|FxiOS\//],
-      ["Chrome", /Chrome\/|CriOS\//],
-      ["Safari", /Safari\//],
-    ].find(([, value5]) => value5.test(userAgent))?.[0],
-    value6 = [
-      ["iPhone", /iPhone/],
-      ["iPad", /iPad/],
-      ["Android", /Android/],
-      ["Mac", /Macintosh|Mac OS X/],
-      ["Windows", /Windows/],
-      ["ChromeOS", /CrOS/],
-      ["Linux", /Linux/],
-    ].find(([, value5]) => value5.test(userAgent))?.[0];
-  return value4 && value6
+  const userAgent = window.navigator.userAgent || "";
+  const browser = [
+    ["Edge", /Edg\/|EdgiOS\//],
+    ["Opera", /OPR\//],
+    ["Firefox", /Firefox\/|FxiOS\//],
+    ["Chrome", /Chrome\/|CriOS\//],
+    ["Safari", /Safari\//],
+  ].find(([, value5]) => value5.test(userAgent))?.[0];
+  const system = [
+    ["iPhone", /iPhone/],
+    ["iPad", /iPad/],
+    ["Android", /Android/],
+    ["Mac", /Macintosh|Mac OS X/],
+    ["Windows", /Windows/],
+    ["ChromeOS", /CrOS/],
+    ["Linux", /Linux/],
+  ].find(([, value5]) => value5.test(userAgent))?.[0];
+  return browser && system
     ? i18n._({
-        id: "TvSdiT",
+        id: "TvSdiT" /* {browser} on {system} */,
         values: {
-          browser: value4,
-          system: value6,
+          browser,
+          system,
         },
       })
-    : value4 ||
-        value6 ||
+    : browser ||
+        system ||
         i18n._({
-          id: "FGSN4s",
+          id: "FGSN4s" /* Passkey */,
         });
 }
-const MfaVerificationForm = () => value;
+const MfaVerificationForm = () => json;
 function getMfaErrorMessage({ json, method }) {
   switch (json?.error) {
     case "invalid_code":
       return method === "recovery_code"
         ? i18n._({
-            id: "82cEKV",
+            id: "82cEKV" /* That recovery code didn't work. Check it and try again, or use another one. */,
           })
         : i18n._({
-            id: "Mm8NAu",
+            id: "Mm8NAu" /* That code didn't work. Enter the current code from your authenticator app. */,
           });
     case "setup_expired":
       return i18n._({
-        id: "yHIFj7",
+        id: "yHIFj7" /* This setup has expired. Start over to get a new QR code. */,
       });
     case "mfa_challenge_expired":
       return i18n._({
-        id: "eAAYfy",
+        id: "eAAYfy" /* Your login has expired. Start over to get a new email code. */,
       });
     case "rate_limited": {
-      let value4 = Math.max(1, Math.ceil((json.retryAfterSeconds || 900) / 60));
-      return value4 === 1
+      const minutes = Math.max(
+        1,
+        Math.ceil((json.retryAfterSeconds || 900) / 60),
+      );
+      return minutes === 1
         ? i18n._({
-            id: "_k24Ze",
+            id: "_k24Ze" /* There were too many wrong codes. Try again in 1 minute. */,
           })
         : i18n._({
-            id: "j28dae",
+            id: "j28dae" /* There were too many wrong codes. Try again in {minutes} minutes. */,
             values: {
-              minutes: value4,
+              minutes,
             },
           });
     }
     case "mfa_already_enabled":
       return i18n._({
-        id: "m73Kww",
+        id: "m73Kww" /* Your account already has an authenticator app. Refresh the page. */,
       });
     case "code_required":
       return i18n._({
-        id: "Dce2in",
+        id: "Dce2in" /* Confirm it's you with your passkey, a code from your authenticator app or a recovery code. */,
       });
     case "authenticator_code_required":
       return i18n._({
-        id: "sacXeJ",
+        id: "sacXeJ" /* Confirm it's you with your passkey or a code from your authenticator app. You can't turn o... */,
       });
     case "authenticator_not_enabled":
       return i18n._({
-        id: "xEuWX1",
+        id: "xEuWX1" /* The authenticator app was already removed. Refresh the page. */,
       });
     case "last_factor":
       return i18n._({
-        id: "pB6f13",
+        id: "pB6f13" /* This is your only two-factor method. Add another one before you remove it. */,
       });
     case "passkey_limit_reached":
       return i18n._({
-        id: "ZR-0ef",
+        id: "ZR-0ef" /* You can have up to 10 passkeys. Remove one to add another. */,
       });
     case "passkey_unavailable_here":
       return i18n._({
-        id: "BOjwFg",
+        id: "BOjwFg" /* None of your passkeys work at this web address. Use another method. */,
       });
     case "passkey_not_verified":
       return i18n._({
-        id: "jJKrv7",
+        id: "jJKrv7" /* That passkey didn't work. Try again, or use another method. */,
       });
     case "passkey_already_registered":
       return i18n._({
-        id: "AwEveD",
+        id: "AwEveD" /* This device or security key already has a passkey for your account. Use a different device... */,
       });
     case "passkey_not_found":
       return i18n._({
-        id: "juBu7K",
+        id: "juBu7K" /* This passkey was already removed. */,
       });
     case "invalid_passkey_name":
       return i18n._({
-        id: "FLy73o",
+        id: "FLy73o" /* Enter a name, up to 64 characters. */,
       });
     case "passkey_cancelled":
       return i18n._({
-        id: "Nlk2T3",
+        id: "Nlk2T3" /* Your browser's passkey window was closed or timed out. Try again. */,
       });
     case "mfa_not_enabled":
       return i18n._({
-        id: "e-wF4J",
+        id: "e-wF4J" /* Two-factor authentication is off for your account. Refresh the page and set it up again. */,
       });
     case "network_error":
       return i18n._({
-        id: "I842-s",
+        id: "I842-s" /* Couldn't reach TypingMind. Check your connection and try again. */,
       });
     default:
       return (
         json?.userMessage ||
         i18n._({
-          id: "UFv3pa",
+          id: "UFv3pa" /* Something went wrong on our side. Try again in a minute. */,
         })
       );
   }
 }
-function getPasskeyDomains(value4) {
+function getPasskeyDomains(json) {
   return [
-    ...new Set((value4?.passkeys?.items || []).map((item) => item.domain)),
+    ...new Set(
+      (json?.passkeys?.items || []).map((passkeysItem) => passkeysItem.domain),
+    ),
   ];
 }
-function MfaVerificationForm__(props) {
-  return (props?.passkeys?.items || []).filter((item) => item.usableHere);
+function MfaVerificationForm__(json) {
+  return (json?.passkeys?.items || []).filter(
+    (passkeysItem) => passkeysItem.usableHere,
+  );
 }
 function formatRecoveryCodesText({ entryName, codes }) {
   return [
     i18n._({
-      id: "H0yPRM",
+      id: "H0yPRM" /* Recovery codes for {accountName} */,
       values: {
         accountName: entryName || "TypingMind",
       },
     }),
     i18n._({
-      id: "Be4zXU",
+      id: "Be4zXU" /* Each code lets you log in once. */,
     }),
     "",
     ...codes,
     "",
   ].join("\n");
 }
-const setMfaVerificationState = (value4) => {
-  value = value4;
+const setMfaVerificationState = (json2) => {
+  json = json2;
 };
 function MfaCodeForm({
   submitLabel,
@@ -246,25 +259,25 @@ function MfaCodeForm({
   disabled = false,
   "data-element-id": value4,
 }) {
-  let { _: _10 } = useLingui(),
-    [state, setState] = React.useState(
-      allowAuthenticator ? "totp" : "recovery_code",
-    ),
-    value5 = allowRecoveryCode && allowAuthenticator,
-    [value6, setValue6] = React.useState(""),
-    ref = React.useRef(null),
-    value7 = React.useId(),
-    value8 = React.useId(),
-    value9 = React.useId(),
-    matches = state === "recovery_code",
-    matches2 = matches ? value6.trim().length > 0 : value6.length === 6;
-  React.useEffect(() => {
-    ref.current?.focus();
+  const { _: _10 } = useLingui();
+  const [state, setState] = useState(
+    allowAuthenticator ? "totp" : "recovery_code",
+  );
+  const value5 = allowRecoveryCode && allowAuthenticator;
+  const [value6, setValue] = useState("");
+  const styledTextInputRef = useRef(null);
+  const id = useId();
+  const id2 = useId();
+  const id3 = useId();
+  const matches = state === "recovery_code";
+  const matches2 = matches ? value6.trim().length > 0 : value6.length === 6;
+  useEffect(() => {
+    styledTextInputRef.current?.focus();
   }, [state]);
-  React.useEffect(() => {
+  useEffect(() => {
     if (error) {
-      ref.current?.focus();
-      ref.current?.select();
+      styledTextInputRef.current?.focus();
+      styledTextInputRef.current?.select();
     }
   }, [error]);
   return (
@@ -273,29 +286,38 @@ function MfaCodeForm({
       data-element-id={value4}
       onSubmit={(event) => {
         event.preventDefault();
-        !matches2 ||
-          loading ||
-          disabled ||
+        if (!(!matches2 || loading || disabled)) {
           onSubmit({
             method: state,
             code: value6.trim(),
           });
+        }
       }}
       noValidate={true}
       gap="2"
     >
-      <FormLabel htmlFor={value7}>
-        {matches ? <Trans id="K-6_le" /> : <Trans id="6fd56r" />}
+      <FormLabel htmlFor={id}>
+        {matches ? (
+          <Trans id="K-6_le" /* Recovery code */ />
+        ) : (
+          <Trans id="6fd56r" /* Code from your authenticator app */ />
+        )}
       </FormLabel>
       {showHelp ? (
-        <MutedText id={value8}>
-          {matches ? <Trans id="qMF0D3" /> : <Trans id="EoU6br" />}
+        <MutedText id={id2}>
+          {matches ? (
+            <Trans id="qMF0D3" /* Enter one of your recovery codes. */ />
+          ) : (
+            <Trans
+              id="EoU6br" /* Enter the 6-digit code that the app shows now. */
+            />
+          )}
         </MutedText>
       ) : null}
       <StyledTextInput
         data-element-id="mfa-code-input"
-        ref={ref}
-        id={value7}
+        ref={styledTextInputRef}
+        id={id}
         name={matches ? "recovery-code" : "one-time-code"}
         inputMode={matches ? "text" : "numeric"}
         autoComplete={matches ? "off" : "one-time-code"}
@@ -304,7 +326,7 @@ function MfaCodeForm({
         maxLength={matches ? 40 : 6}
         placeholder={matches ? "xxxx-xxxx-xxxx-xxxx" : "123456"}
         aria-describedby={
-          [showHelp ? value8 : null, error ? value9 : null]
+          [showHelp ? id2 : null, error ? id3 : null]
             .filter(Boolean)
             .join(" ") || undefined
         }
@@ -313,7 +335,9 @@ function MfaCodeForm({
         value={value6}
         readOnly={loading || disabled}
         onChange={(event) =>
-          setValue6(matches ? event.target.value : callback(event.target.value))
+          setValue(
+            matches ? event.target.value : normalizeOtpCode(event.target.value),
+          )
         }
       />
       {value5 || extraMethodAction ? (
@@ -325,14 +349,18 @@ function MfaCodeForm({
               data-element-id="mfa-switch-method-button"
               className={extraMethodAction ? "py-1" : "-my-2.5 py-2.5"}
               onClick={() => {
-                let state2 = matches ? "totp" : "recovery_code";
+                const state2 = matches ? "totp" : "recovery_code";
                 setState(state2);
-                setValue6("");
+                setValue("");
                 onMethodChange?.(state2);
               }}
               disabled={loading || disabled}
             >
-              {matches ? <Trans id="ThpfvJ" /> : <Trans id="8wYUzl" />}
+              {matches ? (
+                <Trans id="ThpfvJ" /* Use your authenticator app instead */ />
+              ) : (
+                <Trans id="8wYUzl" /* Use a recovery code instead */ />
+              )}
             </TextLinkButton>
           ) : null}
         </Column>
@@ -340,7 +368,7 @@ function MfaCodeForm({
       <div>
         {error ? (
           <Row
-            id={value9}
+            id={id3}
             role="alert"
             align="start"
             gap="2"
@@ -374,7 +402,7 @@ function MfaCodeForm({
           >
             {cancelLabel ||
               _10({
-                id: "dEgA5A",
+                id: "dEgA5A" /* Cancel */,
               })}
           </ThemedButton>
         ) : null}
@@ -398,7 +426,7 @@ function MfaCodeForm({
           >
             {cancelLabel ||
               _10({
-                id: "dEgA5A",
+                id: "dEgA5A" /* Cancel */,
               })}
           </ThemedButton>
         ) : null}

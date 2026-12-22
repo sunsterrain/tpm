@@ -2,24 +2,24 @@ import { TabBar } from "../ui/TabBar.jsx";
 import { DocumentIcon } from "../icons/DocumentIcon.jsx";
 import { FolderIcon } from "../icons/FolderIcon.jsx";
 import { ChevronRightIcon } from "../icons/ChevronRightIcon.jsx";
-import "react/jsx-runtime";
 import { Trans, useLingui } from "@lingui/react";
 import { PluginSkillInstructions } from "../plugins/PluginDetailsAndSettings.jsx";
 import { PluginSkillOverview } from "../plugins/PluginDetailsAndSettings.jsx";
-import * as React from "react";
-import { joinClassNames, formatBytes } from "../ChatUtilities.jsx";
+import { useMemo, useState } from "react";
+import { formatBytes } from "../ChatUtilities.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
-let callback = (value) => {
-  let length = value.files.length;
-  for (let item of value.dirs.values()) length += callback(item);
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+const countFiles = (node) => {
+  let length = node.files.length;
+  for (const dir of node.dirs.values()) length += countFiles(dir);
   return length;
 };
 function SkillResourcesDirItemView({ name, node, depth, expanded, onToggle }) {
-  let callbackResult = callback(node);
+  const callbackResult = countFiles(node);
   return (
     <li data-element-id="skill-resources-dir-item" data-element-key={node.path}>
       <button
@@ -76,36 +76,36 @@ function FileDepthView({ file, depth }) {
   );
 }
 function NodeDepthView({ node, depth, expandedPaths, toggle }) {
-  let items = React.useMemo(
-      () =>
-        [...node.dirs.entries()].sort(([text], [text2]) =>
-          text.toLowerCase().localeCompare(text2.toLowerCase()),
-        ),
-      [node],
-    ),
-    items2 = React.useMemo(
-      () =>
-        [...node.files].sort((left, right) =>
-          left.name.toLowerCase().localeCompare(right.name.toLowerCase()),
-        ),
-      [node],
-    );
+  const items = useMemo(
+    () =>
+      [...node.dirs.entries()].sort(([text], [text2]) =>
+        text.toLowerCase().localeCompare(text2.toLowerCase()),
+      ),
+    [node],
+  );
+  const items2 = useMemo(
+    () =>
+      [...node.files].sort((left, right) =>
+        left.name.toLowerCase().localeCompare(right.name.toLowerCase()),
+      ),
+    [node],
+  );
   return (
     <>
-      {items.map(([value, value2]) => {
-        let expanded = expandedPaths.has(value2.path);
+      {items.map(([name, node]) => {
+        const expanded = expandedPaths.has(node.path);
         return (
-          <div key={value2.path}>
+          <div key={node.path}>
             <SkillResourcesDirItemView
-              name={value}
-              node={value2}
+              name={name}
+              node={node}
               depth={depth}
               expanded={expanded}
-              onToggle={() => toggle(value2.path)}
+              onToggle={() => toggle(node.path)}
             />
             {expanded ? (
               <NodeDepthView
-                node={value2}
+                node={node}
                 depth={depth + 1}
                 expandedPaths={expandedPaths}
                 toggle={toggle}
@@ -114,46 +114,47 @@ function NodeDepthView({ node, depth, expandedPaths, toggle }) {
           </div>
         );
       })}
-      {items2.map((item) => (
-        <FileDepthView file={item} depth={depth} key={item.path} />
+      {items2.map((file) => (
+        <FileDepthView file={file} depth={depth} key={file.path} />
       ))}
     </>
   );
 }
 function PluginView({ plugin }) {
-  let resourcesIndex = plugin?.skill?.resourcesIndex,
-    node = React.useMemo(
-      () =>
-        ((items) => {
-          let result = {
-            dirs: new Map(),
-            files: [],
-          };
-          for (let item of items) {
-            if (!item?.path) continue;
-            let filtered = item.path.split("/").filter(Boolean);
-            if (filtered.length === 0) continue;
-            let value = result;
-            for (let index = 0; index < filtered.length - 1; index++) {
-              let filteredEntry = filtered[index];
-              value.dirs.has(filteredEntry) ||
-                value.dirs.set(filteredEntry, {
-                  dirs: new Map(),
-                  files: [],
-                  path: filtered.slice(0, index + 1).join("/"),
-                });
-              value = value.dirs.get(filteredEntry);
+  const resourcesIndex = plugin?.skill?.resourcesIndex;
+  const node = useMemo(
+    () =>
+      ((items) => {
+        const result = {
+          dirs: new Map(),
+          files: [],
+        };
+        for (const item of items) {
+          if (!item?.path) continue;
+          const filtered = item.path.split("/").filter(Boolean);
+          if (filtered.length === 0) continue;
+          let dir = result;
+          for (let index = 0; index < filtered.length - 1; index++) {
+            const filteredEntry = filtered[index];
+            if (!dir.dirs.has(filteredEntry)) {
+              dir.dirs.set(filteredEntry, {
+                dirs: new Map(),
+                files: [],
+                path: filtered.slice(0, index + 1).join("/"),
+              });
             }
-            value.files.push({
-              ...item,
-              name: filtered[filtered.length - 1],
-            });
+            dir = dir.dirs.get(filteredEntry);
           }
-          return result;
-        })(Array.isArray(resourcesIndex) ? resourcesIndex : []),
-      [resourcesIndex],
-    ),
-    [expandedPaths, setExpandedPaths] = React.useState(() => new Set());
+          dir.files.push({
+            ...item,
+            name: filtered[filtered.length - 1],
+          });
+        }
+        return result;
+      })(Array.isArray(resourcesIndex) ? resourcesIndex : []),
+    [resourcesIndex],
+  );
+  const [expandedPaths, setExpandedPaths] = useState(() => new Set());
   return Array.isArray(resourcesIndex) && resourcesIndex.length !== 0 ? (
     <Stack
       as="ul"
@@ -171,8 +172,12 @@ function PluginView({ plugin }) {
         expandedPaths={expandedPaths}
         toggle={(value) => {
           setExpandedPaths((previousExpandedPaths) => {
-            let set = new Set(previousExpandedPaths);
-            set.has(value) ? set.delete(value) : set.add(value);
+            const set = new Set(previousExpandedPaths);
+            if (set.has(value)) {
+              set.delete(value);
+            } else {
+              set.add(value);
+            }
             return set;
           });
         }}
@@ -180,42 +185,43 @@ function PluginView({ plugin }) {
     </Stack>
   ) : (
     <Paragraph scale="sm" italic tone="soft" padding="4" layout="center">
-      <Trans id="bYVlQk" />
+      <Trans id="bYVlQk" /* This skill has no bundled files. */ />
     </Paragraph>
   );
 }
 function SkillResourcesTree({ plugin }) {
-  let { _: _ } = useLingui(),
-    length = plugin?.skill?.resourcesIndex?.length || 0,
-    tabList = React.useMemo(() => {
-      let items = [
-        {
-          id: "Overview",
-          label: _({
-            id: "6_dCYd",
-          }),
-        },
-        {
-          id: "Instructions",
-          label: _({
-            id: "NxHkkp",
-          }),
-        },
-      ];
-      length > 0 &&
-        items.push({
-          id: "Resources",
-          label: _({
-            id: "Jis3S5",
-            values: {
-              resourceCount: length,
-            },
-          }),
-        });
-      return items;
-    }, [length, _]),
-    [text, setText] = React.useState("Overview"),
-    found = tabList.find((item) => item.id === text) || tabList[0];
+  const { _ } = useLingui();
+  const length = plugin?.skill?.resourcesIndex?.length || 0;
+  const tabList = useMemo(() => {
+    const items = [
+      {
+        id: "Overview",
+        label: _({
+          id: "6_dCYd" /* Overview */,
+        }),
+      },
+      {
+        id: "Instructions",
+        label: _({
+          id: "NxHkkp" /* Instructions */,
+        }),
+      },
+    ];
+    if (length > 0) {
+      items.push({
+        id: "Resources",
+        label: _({
+          id: "Jis3S5" /* Resources ({resourceCount}) */,
+          values: {
+            resourceCount: length,
+          },
+        }),
+      });
+    }
+    return items;
+  }, [length, _]);
+  const [id, setText] = useState("Overview");
+  const found = tabList.find((tab) => tab.id === id) || tabList[0];
   return (
     <Column fullHeight minHeightZero>
       <Stack noShrink>
@@ -223,7 +229,7 @@ function SkillResourcesTree({ plugin }) {
           data-element-id="skills-detail-tab"
           tabList={tabList}
           selectedTab={found}
-          setSelectedTab={(value) => setText(value.id)}
+          setSelectedTab={(selectedTab) => setText(selectedTab.id)}
         />
       </Stack>
       <Stack mt="4" grow minHeightZero overflow="yAuto" scrollbar>

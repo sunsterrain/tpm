@@ -1,25 +1,25 @@
-export let PLUGIN_TYPE_SKILL = "PLUGIN_TYPE_SKILL";
-let callback2 = (text) =>
+export const PLUGIN_TYPE_SKILL = "PLUGIN_TYPE_SKILL";
+const nonEmptyString = (text) =>
   typeof text == "string" && text.trim() ? text : undefined;
-export let isSkillPlugin = (value2) =>
-  !!value2 && value2.pluginType === PLUGIN_TYPE_SKILL;
+export const isSkillPlugin = (plugin) =>
+  !!plugin && plugin.pluginType === PLUGIN_TYPE_SKILL;
 export const buildSkillCatalogueEntry = ({
   frontmatter,
   body,
   resourcesIndex,
   sourceURL,
 }) => {
-  let name = frontmatter.name,
-    text = callback2(frontmatter.metadata?.title),
-    callback2Result = callback2(frontmatter.license),
-    callback2Result2 = callback2(frontmatter.compatibility);
+  const name = frontmatter.name;
+  const text = nonEmptyString(frontmatter.metadata?.title);
+  const callback2Result = nonEmptyString(frontmatter.license);
+  const callback2Result2 = nonEmptyString(frontmatter.compatibility);
   return {
     id: name,
     title: text
       ? text.trim().slice(0, 200)
       : String(name || "")
           .replace(/-/g, " ")
-          .replace(/\b\w/g, (text5) => text5.toUpperCase()),
+          .replace(/\b\w/g, (match) => match.toUpperCase()),
     overviewMarkdown: String(frontmatter.description || "")
       .split(/\n\n/)[0]
       .trim()
@@ -62,5 +62,5 @@ export const buildSkillCatalogueEntry = ({
     },
   };
 };
-export const filterSkillPlugins = (value2) =>
-  Array.isArray(value2) ? value2.filter(isSkillPlugin) : [];
+export const filterSkillPlugins = (plugins) =>
+  Array.isArray(plugins) ? plugins.filter(isSkillPlugin) : [];

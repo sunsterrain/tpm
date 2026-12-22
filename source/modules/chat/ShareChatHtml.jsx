@@ -1,29 +1,28 @@
-import "react/jsx-runtime";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import * as React from "react";
+import { useState } from "react";
 import { getMessageText } from "../ChatUtilities.jsx";
-import ReactMarkdownReactMarkdown from "react-markdown";
+import ReactMarkdown from "react-markdown";
 import RemarkGfmRemarkGfm from "remark-gfm";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Stack } from "../components/ui/Stack.jsx";
 import { PillButton } from "../components/ui/PillButton.jsx";
 import { BorderedPre } from "../components/common/BorderedPre.jsx";
-let ShareChatHtmlApi;
 function ShareChatHtml({ chatData }) {
-  let [flag, setFlag] = React.useState(false),
-    callback = () =>
-      chatData.messages
-        .filter((message) => message.type !== "clear-context")
-        .map((item) => {
-          var role;
-          return `<b>${(role = item.role).charAt(0).toUpperCase() + role.slice(1)}</b>: ${item.role === "assistant" ? renderToStaticMarkup(<ReactMarkdownReactMarkdown remarkPlugins={[RemarkGfmRemarkGfm]}>{getMessageText(item.content)}</ReactMarkdownReactMarkdown>) : getMessageText(item.content) || ""}<br/>`;
-        })
-        .join("<br/>");
+  const [flag, setFlag] = useState(false);
+  const callback = () =>
+    chatData.messages
+      .filter((message) => message.type !== "clear-context")
+      .map((message) => {
+        let role;
+        role = message.role;
+        return `<b>${role.charAt(0).toUpperCase() + role.slice(1)}</b>: ${message.role === "assistant" ? renderToStaticMarkup(<ReactMarkdown remarkPlugins={[RemarkGfmRemarkGfm]}>{getMessageText(message.content)}</ReactMarkdown>) : getMessageText(message.content) || ""}<br/>`;
+      })
+      .join("<br/>");
   return (
     <div>
       <Stack textAlign="center" weight="semibold" my="5">
-        <Trans id="RFEi9f" />:
+        <Trans id="RFEi9f" /* Here is your chat transcript */ />:
       </Stack>
       <Stack textAlign="center" spaceX="2">
         <PillButton
@@ -38,16 +37,16 @@ function ShareChatHtml({ chatData }) {
         >
           {flag
             ? i18n._({
-                id: "PiH3UR",
+                id: "PiH3UR" /* Copied! */,
               })
             : i18n._({
-                id: "EXTouI",
+                id: "EXTouI" /* Copy Content */,
               })}
         </PillButton>
         <PillButton
           data-element-id="share-html-download-button"
           onClick={() => {
-            let element = window.document.createElement("a");
+            const element = window.document.createElement("a");
             element.setAttribute(
               "href",
               "data:text/plain;charset=utf-8," + encodeURIComponent(callback()),
@@ -56,14 +55,14 @@ function ShareChatHtml({ chatData }) {
             element.click();
           }}
         >
-          <Trans id="7NkkFS" />
+          <Trans id="7NkkFS" /* Download .html */ />
         </PillButton>
       </Stack>
       <BorderedPre>{callback()}</BorderedPre>
     </div>
   );
 }
-ShareChatHtmlApi = {
+const ShareChatHtmlApi = {
   default: ShareChatHtml,
 };
 export { ShareChatHtmlApi };

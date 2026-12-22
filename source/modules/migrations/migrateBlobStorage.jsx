@@ -8,36 +8,36 @@ import { chatStorage } from "../ChatStorage.jsx";
 import { getLocalStorage } from "../Storage.jsx";
 import { captureException } from "@sentry/browser";
 export const migrateBlobStorage = async () => {
-  if (getLocalStorage().getItem("TM_MIGRATE_BLOB") !== "done")
+  if (getLocalStorage().getItem("TM_MIGRATE_BLOB") !== "done") {
     try {
-      let items = await chatStorage.getAllChatIDs(),
-        items2 = [];
-      for (let item of items) {
-        let value = await chatStorage.getChatData(item);
-        if (!value) continue;
-        let items3 = [];
-        for (let { message, path } of listMessageEntries(value)) {
-          if (Array.isArray(message.content))
-            for (let item2 of message.content) {
-              let dataUrlToFileResult,
-                url = item2?.image_url?.url?.startsWith("data:image/")
-                  ? item2.image_url.url
-                  : item2.metadata?.base64;
+      const items = await chatStorage.getAllChatIDs();
+      const items2 = [];
+      for (const item of items) {
+        const chatData = await chatStorage.getChatData(item);
+        if (!chatData) continue;
+        const items3 = [];
+        for (const { message, path } of listMessageEntries(chatData)) {
+          if (Array.isArray(message.content)) {
+            for (const item2 of message.content) {
+              let dataUrlToFileResult;
+              const url = item2?.image_url?.url?.startsWith("data:image/")
+                ? item2.image_url.url
+                : item2.metadata?.base64;
               if (!url) continue;
-              let { mimeType } = Base64DataUrlParser(url),
-                id = item2.id || uuidv4();
+              const { mimeType } = Base64DataUrlParser(url);
+              const id = item2.id || uuidv4();
               try {
                 dataUrlToFileResult = dataUrlToFile(url, item2.metadata?.name);
               } catch (error) {
                 console.warn(
-                  `Error converting base64 to file for chat ${value.chatID}, message path ${path}:`,
+                  `Error converting base64 to file for chat ${chatData.chatID}, message path ${path}:`,
                   error,
                 );
                 captureException(
                   Error("Migration error: base64 to file conversion failed"),
                 );
               }
-              let blob = new Blob([dataUrlToFileResult], {
+              const blob = new Blob([dataUrlToFileResult], {
                 type: mimeType || item2.metadata?.type,
               });
               if (item2?.image_url?.url) {
@@ -47,7 +47,7 @@ export const migrateBlobStorage = async () => {
                   localBlobID: id,
                   type: mimeType,
                 };
-                let found = message.pluginResponse?.data?.content?.find(
+                const found = message.pluginResponse?.data?.content?.find(
                   (item3) => item3?.image_url?.url === url,
                 );
                 if (found) {
@@ -63,25 +63,26 @@ export const migrateBlobStorage = async () => {
                 item2.metadata.base64 = undefined;
               }
               console.log(
-                `Found base64 content in chat ${value.chatID}, message path ${path} (${formatBytes(blob.size || 0)})`,
+                `Found base64 content in chat ${chatData.chatID}, message path ${path} (${formatBytes(blob.size || 0)})`,
                 item2,
               );
-              items2.push(value.chatID);
+              items2.push(chatData.chatID);
               items3.push({
-                id: id,
-                blob: blob,
+                id,
+                blob,
               });
             }
+          }
           if (message.pluginResponse?.data?.cards) {
-            for (let item2 of message.pluginResponse.data.cards)
+            for (const card of message.pluginResponse.data.cards) {
               if (
-                item2.type === "image" &&
-                item2.image?.url?.startsWith("data:image/")
+                card.type === "image" &&
+                card.image?.url?.startsWith("data:image/")
               ) {
-                let dataUrlToFileResult,
-                  url = item2.image.url,
-                  { mimeType } = Base64DataUrlParser(url),
-                  uuidv4Result = uuidv4();
+                let dataUrlToFileResult;
+                const url = card.image.url;
+                const { mimeType } = Base64DataUrlParser(url);
+                const uuidv4Result = uuidv4();
                 try {
                   dataUrlToFileResult = dataUrlToFile(
                     url,
@@ -89,7 +90,7 @@ export const migrateBlobStorage = async () => {
                   );
                 } catch (error) {
                   console.warn(
-                    `Error converting base64 to file for chat ${value.chatID}, message path ${path}, card image:`,
+                    `Error converting base64 to file for chat ${chatData.chatID}, message path ${path}, card image:`,
                     error,
                   );
                   captureException(
@@ -99,40 +100,43 @@ export const migrateBlobStorage = async () => {
                   );
                   continue;
                 }
-                let blob = new Blob([dataUrlToFileResult], {
+                const blob = new Blob([dataUrlToFileResult], {
                   type: mimeType,
                 });
-                item2.image.url = undefined;
-                item2.type = "tm_image_file";
-                item2.metadata = {
+                card.image.url = undefined;
+                card.type = "tm_image_file";
+                card.metadata = {
                   localBlobID: uuidv4Result,
                   type: mimeType,
                 };
                 console.log(
-                  `Found base64 content in pluginResponse card for chat ${value.chatID}, message path ${path} (${formatBytes(blob.size || 0)})`,
-                  item2,
+                  `Found base64 content in pluginResponse card for chat ${chatData.chatID}, message path ${path} (${formatBytes(blob.size || 0)})`,
+                  card,
                 );
-                items2.includes(value.chatID) || items2.push(value.chatID);
+                if (!items2.includes(chatData.chatID)) {
+                  items2.push(chatData.chatID);
+                }
                 items3.push({
                   id: uuidv4Result,
-                  blob: blob,
+                  blob,
                 });
               }
+            }
           }
-          Array.isArray(message.pluginResponse?.data?.content) &&
+          if (Array.isArray(message.pluginResponse?.data?.content)) {
             message.pluginResponse.data.content.forEach((item2, index) => {
-              let dataUrlToFileResult,
-                url = item2?.image_url?.url?.startsWith("data:image/")
-                  ? item2.image_url.url
-                  : item2.metadata?.base64;
+              let dataUrlToFileResult;
+              const url = item2?.image_url?.url?.startsWith("data:image/")
+                ? item2.image_url.url
+                : item2.metadata?.base64;
               if (!url) return;
-              let { mimeType } = Base64DataUrlParser(url),
-                id = item2.id || uuidv4();
+              const { mimeType } = Base64DataUrlParser(url);
+              const id = item2.id || uuidv4();
               try {
                 dataUrlToFileResult = dataUrlToFile(url, item2.metadata?.name);
               } catch (error) {
                 console.warn(
-                  `Error converting base64 to file for chat ${value.chatID}, path ${path.join(".")}.pluginResponse.data.content.${index}:`,
+                  `Error converting base64 to file for chat ${chatData.chatID}, path ${path.join(".")}.pluginResponse.data.content.${index}:`,
                   error,
                 );
                 captureException(
@@ -140,7 +144,7 @@ export const migrateBlobStorage = async () => {
                 );
                 return;
               }
-              let blob = new Blob([dataUrlToFileResult], {
+              const blob = new Blob([dataUrlToFileResult], {
                 type: mimeType || item2.metadata?.type,
               });
               if (item2?.image_url?.url) {
@@ -155,26 +159,29 @@ export const migrateBlobStorage = async () => {
                 item2.metadata.base64 = undefined;
               }
               console.log(
-                `Found base64 content in pluginResponse for chat ${value.chatID}, path ${path.join(".")}.pluginResponse.data.content.${index} (${formatBytes(blob.size || 0)})`,
+                `Found base64 content in pluginResponse for chat ${chatData.chatID}, path ${path.join(".")}.pluginResponse.data.content.${index} (${formatBytes(blob.size || 0)})`,
                 item2,
               );
-              items2.includes(value.chatID) || items2.push(value.chatID);
+              if (!items2.includes(chatData.chatID)) {
+                items2.push(chatData.chatID);
+              }
               items3.push({
-                id: id,
-                blob: blob,
+                id,
+                blob,
               });
             });
-          Array.isArray(message.threads) &&
+          }
+          if (Array.isArray(message.threads)) {
             message.threads.forEach((thread, index) => {
-              Array.isArray(thread.userMessageContent) &&
+              if (Array.isArray(thread.userMessageContent)) {
                 thread.userMessageContent.forEach((item2, index2) => {
-                  let dataUrlToFileResult,
-                    url = item2?.image_url?.url?.startsWith("data:image/")
-                      ? item2.image_url.url
-                      : item2.metadata?.base64;
+                  let dataUrlToFileResult;
+                  const url = item2?.image_url?.url?.startsWith("data:image/")
+                    ? item2.image_url.url
+                    : item2.metadata?.base64;
                   if (!url) return;
-                  let { mimeType } = Base64DataUrlParser(url),
-                    id = item2.id || uuidv4();
+                  const { mimeType } = Base64DataUrlParser(url);
+                  const id = item2.id || uuidv4();
                   try {
                     dataUrlToFileResult = dataUrlToFile(
                       url,
@@ -182,7 +189,7 @@ export const migrateBlobStorage = async () => {
                     );
                   } catch (error) {
                     console.warn(
-                      `Error converting base64 to file for chat ${value.chatID}, path ${path.join(".")}.threads.${index}.userMessageContent.${index2}:`,
+                      `Error converting base64 to file for chat ${chatData.chatID}, path ${path.join(".")}.threads.${index}.userMessageContent.${index2}:`,
                       error,
                     );
                     captureException(
@@ -192,7 +199,7 @@ export const migrateBlobStorage = async () => {
                     );
                     return;
                   }
-                  let blob = new Blob([dataUrlToFileResult], {
+                  const blob = new Blob([dataUrlToFileResult], {
                     type: mimeType || item2.metadata?.type,
                   });
                   if (item2?.image_url?.url) {
@@ -207,86 +214,98 @@ export const migrateBlobStorage = async () => {
                     item2.metadata.base64 = undefined;
                   }
                   console.log(
-                    `Found base64 content in userMessageContent for chat ${value.chatID}, path ${path.join(".")}.threads.${index}.userMessageContent.${index2} (${formatBytes(blob.size || 0)})`,
+                    `Found base64 content in userMessageContent for chat ${chatData.chatID}, path ${path.join(".")}.threads.${index}.userMessageContent.${index2} (${formatBytes(blob.size || 0)})`,
                     item2,
                   );
-                  items2.includes(value.chatID) || items2.push(value.chatID);
+                  if (!items2.includes(chatData.chatID)) {
+                    items2.push(chatData.chatID);
+                  }
                   items3.push({
-                    id: id,
-                    blob: blob,
+                    id,
+                    blob,
                   });
                 });
+              }
             });
+          }
         }
         if (items3.length > 0) {
           await chatStorage.bulkUpdateChatFields({
-            [value.chatID]: {
-              messages: value.messages,
+            [chatData.chatID]: {
+              messages: chatData.messages,
               syncedAt: null,
             },
           });
           await Promise.all(
-            items3.map(({ id: id, blob }) =>
+            items3.map(({ id, blob }) =>
               saveBlob({
-                id: id,
+                id,
                 blob,
               }),
             ),
           );
         }
       }
-      items2.length > 0 && console.log("Updated chats:", items2);
-      let items4 = await chatStorage.getAllAgents(),
-        items5 = [];
-      for (let item of items4)
-        for (let item2 of item.trainingFiles || [])
-          if (item2.metadata?.base64) {
-            let dataUrlToFileResult,
-              id = item2.id || uuidv4();
+      if (items2.length > 0) {
+        console.log("Updated chats:", items2);
+      }
+      const allAgents = await chatStorage.getAllAgents();
+      const items5 = [];
+      for (const agent of allAgents) {
+        for (const trainingFile of agent.trainingFiles || []) {
+          if (trainingFile.metadata?.base64) {
+            let dataUrlToFileResult;
+            const id = trainingFile.id || uuidv4();
             try {
               dataUrlToFileResult = dataUrlToFile(
-                item2.metadata?.base64,
-                item2.metadata.name,
+                trainingFile.metadata?.base64,
+                trainingFile.metadata.name,
               );
             } catch (error) {
               console.warn(
-                `Error converting base64 to file for agent ${item.id}, attachment ${dataUrlToFileResult.id}:`,
+                `Error converting base64 to file for agent ${agent.id}, attachment ${dataUrlToFileResult.id}:`,
                 error,
               );
               captureException(
                 Error("Migration error: base64 to file conversion failed"),
               );
-              item2.metadata.base64 = undefined;
+              trainingFile.metadata.base64 = undefined;
             }
-            let blob = new Blob([dataUrlToFileResult], {
-              type: item2.metadata.type,
+            const blob = new Blob([dataUrlToFileResult], {
+              type: trainingFile.metadata.type,
             });
-            item2.metadata.localBlobID = id;
-            item2.metadata.base64 = undefined;
-            item.syncedAt = null;
-            items5.push(item.id);
+            trainingFile.metadata.localBlobID = id;
+            trainingFile.metadata.base64 = undefined;
+            agent.syncedAt = null;
+            items5.push(agent.id);
             await chatStorage.bulkUpdateAgents({
-              [item.id]: item,
+              [agent.id]: agent,
             });
             await saveBlob({
-              id: id,
-              blob: blob,
+              id,
+              blob,
             });
           }
-      items5.length > 0 && (await chatStorage.bulkUpdateAgents(items5));
-      let value2 = tryParseJson(getLocalStorage().getItem("TM_useFolderList"));
-      if (value2 && Array.isArray(value2))
-        for (let item of value2) {
-          let files = item?.settings?.files || [],
-            items3 = [];
-          for (let file of files)
+        }
+      }
+      if (items5.length > 0) {
+        await chatStorage.bulkUpdateAgents(items5);
+      }
+      const value2 = tryParseJson(
+        getLocalStorage().getItem("TM_useFolderList"),
+      );
+      if (value2 && Array.isArray(value2)) {
+        for (const item of value2) {
+          const files = item?.settings?.files || [];
+          const items3 = [];
+          for (const file of files) {
             if (file.metadata?.base64) {
               let dataUrlToFileResult;
               console.log(
                 `Found base64 content in project ${item.id}, file ${file.id} (${formatBytes(file.metadata.size || 0)})`,
                 file,
               );
-              let id = file.id || uuidv4();
+              const id = file.id || uuidv4();
               try {
                 dataUrlToFileResult = dataUrlToFile(
                   file.metadata.base64,
@@ -303,14 +322,15 @@ export const migrateBlobStorage = async () => {
                 continue;
               }
               file.metadata.localBlobID = id;
-              let blob = new Blob([dataUrlToFileResult], {
+              const blob = new Blob([dataUrlToFileResult], {
                 type: file.metadata.type,
               });
               items3.push({
-                id: id,
-                blob: blob,
+                id,
+                blob,
               });
             }
+          }
           if (items3.length > 0) {
             item.syncedAt = null;
             let items6 =
@@ -322,17 +342,17 @@ export const migrateBlobStorage = async () => {
               ),
             );
             await Promise.all(
-              items3.map(({ id: id, blob }) =>
+              items3.map(({ id, blob }) =>
                 saveBlob({
-                  id: id,
+                  id,
                   blob,
                 }),
               ),
             );
             item.settings.files.forEach((file) => {
-              file.metadata?.localBlobID &&
-                file.metadata?.base64 &&
-                (file.metadata.base64 = undefined);
+              if (file.metadata?.localBlobID && file.metadata?.base64) {
+                file.metadata.base64 = undefined;
+              }
               return file;
             });
             items6 =
@@ -345,9 +365,11 @@ export const migrateBlobStorage = async () => {
             );
           }
         }
+      }
       getLocalStorage().setItem("TM_MIGRATE_BLOB", "done");
     } catch (error) {
       console.error("Error migrating blob storage:", error);
       captureException(error);
     }
+  }
 };

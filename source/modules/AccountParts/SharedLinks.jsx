@@ -4,13 +4,13 @@ import { ConfirmationButton } from "../ui/ConfirmationButton.jsx";
 import { CloseIcon } from "../icons/CloseIcon.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { messageFWsBTs6 } from "../Account.jsx";
-import { shareTypes, getApiOrigin, joinClassNames } from "../ChatUtilities.jsx";
+import { shareTypes, getApiOrigin } from "../ChatUtilities.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
-import JsCookieJsCookie from "js-cookie";
+import Cookies from "js-cookie";
 import { toast } from "react-hot-toast";
 import { i18n as CoreI18n } from "@lingui/core";
-import * as React from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Column } from "../components/ui/Column.jsx";
@@ -32,64 +32,64 @@ import { NarrowTableCell } from "../components/common/NarrowTableCell.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
 import { SortIndicator } from "../components/common/SortIndicator.jsx";
 import { BackButton } from "../components/blocks/BackButton.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
 export function SharedLinks({ onBackButtonClicked }) {
-  let { i18n } = useLingui(),
-    chatRuntimeContext = useChatRuntimeContext(),
-    [isDisabled, setIsDisabled] = React.useState(false),
-    [flag, setFlag] = React.useState(false),
-    [state, setState] = React.useState(null),
-    [record, setRecord] = React.useState({
-      [shareTypes.CHAT]: [],
-      [shareTypes.PLUGIN]: [],
-      [shareTypes.CHARACTER]: [],
-      [shareTypes.ARTIFACT]: [],
-    }),
-    [state2, setState2] = React.useState(null),
-    [record2, setRecord2] = React.useState({}),
-    [record3, setRecord3] = React.useState({
-      sortBy: "createdAt",
-      order: "desc",
-    }),
-    items = [
-      {
-        label: <Trans id="8Q-lLG" />,
-        id: shareTypes.CHAT,
-      },
-      {
-        label: <Trans id="uHkL3b" />,
-        id: shareTypes.CHARACTER,
-      },
-      {
-        label: <Trans id="ohUJJM" />,
-        id: shareTypes.PLUGIN,
-      },
-      {
-        label: <Trans id="4_xiC_" />,
-        id: shareTypes.ARTIFACT,
-      },
-    ],
-    [state3, setState3] = React.useState(shareTypes.CHAT);
-  React.useEffect(() => {
+  const { i18n } = useLingui();
+  const chatRuntimeContext = useChatRuntimeContext();
+  const [isDisabled, setIsDisabled] = useState(false);
+  const [flag, setFlag] = useState(false);
+  const [state, setState] = useState(null);
+  const [record, setRecord] = useState({
+    [shareTypes.CHAT]: [],
+    [shareTypes.PLUGIN]: [],
+    [shareTypes.CHARACTER]: [],
+    [shareTypes.ARTIFACT]: [],
+  });
+  const [id, setState2] = useState(null);
+  const [record2, setRecord2] = useState({});
+  const [sort, setRecord3] = useState({
+    sortBy: "createdAt",
+    order: "desc",
+  });
+  const items = [
+    {
+      label: <Trans id="8Q-lLG" /* Chats */ />,
+      id: shareTypes.CHAT,
+    },
+    {
+      label: <Trans id="uHkL3b" /* AI Agents */ />,
+      id: shareTypes.CHARACTER,
+    },
+    {
+      label: <Trans id="ohUJJM" /* Plugins */ />,
+      id: shareTypes.PLUGIN,
+    },
+    {
+      label: <Trans id="4_xiC_" /* Artifacts */ />,
+      id: shareTypes.ARTIFACT,
+    },
+  ];
+  const [chat, setState3] = useState(shareTypes.CHAT);
+  useEffect(() => {
     (async () => {
       try {
         setIsDisabled(true);
         setState(null);
-        let response = await fetch(
+        const response = await fetch(
           getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
-            `/api/shared-links?type=${state3}`,
+            `/api/shared-links?type=${chat}`,
           {
             headers: {
               "Content-Type": "application/json",
-              Authorization:
-                "Bearer " + JsCookieJsCookie.get("typingmindcloud_token"),
+              Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
             },
           },
         );
         if (!response.ok) throw Error("Error on getting shared links");
-        let data = await response.json();
+        const data = await response.json();
         setRecord((previousRecord) => ({
           ...previousRecord,
-          [state3]: data,
+          [chat]: data,
         }));
       } catch (error) {
         setState(i18n._(messageFWsBTs6));
@@ -107,95 +107,96 @@ export function SharedLinks({ onBackButtonClicked }) {
       });
       setState2(null);
     };
-  }, [state3, chatRuntimeContext.serverHostConfig, i18n]);
-  let callback = (value = true) => {
-      setRecord2(
-        record[state3].reduce(
-          (accumulator, item) => ({
-            ...accumulator,
-            [item.id]: value,
-          }),
-          {},
-        ),
-      );
-    },
-    callback2 = (id) => {
-      setRecord2({
-        ...record2,
-        [id]: !record2[id],
-      });
-    },
-    _ = async ({ ids, isDeleteAll }) => {
-      setFlag(true);
-      setState(null);
-      try {
-        let response = await fetch(
-          getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
-            "/api/shared-links",
-          {
-            headers: {
-              "Content-Type": "application/json",
-              Authorization:
-                "Bearer " + JsCookieJsCookie.get("typingmindcloud_token"),
-            },
-            method: "POST",
-            body: JSON.stringify({
-              ids,
-              type: state3,
-              isDeleteAll,
-            }),
+  }, [chat, chatRuntimeContext.serverHostConfig, i18n]);
+  const updateRecord = (checked = true) => {
+    setRecord2(
+      record[chat].reduce(
+        (accumulator, item) => ({
+          ...accumulator,
+          [item.id]: checked,
+        }),
+        {},
+      ),
+    );
+  };
+  const updateRecord2 = (id) => {
+    setRecord2({
+      ...record2,
+      [id]: !record2[id],
+    });
+  };
+  const _ = async ({ ids, isDeleteAll }) => {
+    setFlag(true);
+    setState(null);
+    try {
+      const response = await fetch(
+        getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
+          "/api/shared-links",
+        {
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
           },
-        );
-        if (!response.ok) return void setState(i18n._(messageFWsBTs6));
-        let data = await response.json();
-        setRecord((previousRecord) => ({
-          ...previousRecord,
-          [state3]: data,
-        }));
-        toast.success(
-          CoreI18n._({
-            id: "uNTuV6",
+          method: "POST",
+          body: JSON.stringify({
+            ids,
+            type: chat,
+            isDeleteAll,
           }),
-        );
-      } catch (error) {
-        setState(i18n._(messageFWsBTs6));
-        console.error(error);
-      } finally {
-        setFlag(false);
-        setRecord2({});
-      }
-    },
-    callback3 = async (value) => {
-      setFlag(true);
-      setRecord3(
-        record3?.sortBy === value
-          ? {
-              sortBy: value,
-              order:
-                record3.order === "asc" ? "desc" : record3.order ? null : "asc",
-            }
-          : {
-              sortBy: value,
-              order: "asc",
-            },
+        },
       );
+      if (!response.ok) {
+        setState(i18n._(messageFWsBTs6));
+        return;
+      }
+      const data = await response.json();
+      setRecord((previousRecord) => ({
+        ...previousRecord,
+        [chat]: data,
+      }));
+      toast.success(
+        CoreI18n._({
+          id: "uNTuV6" /* Deleted successfully! */,
+        }),
+      );
+    } catch (error) {
+      setState(i18n._(messageFWsBTs6));
+      console.error(error);
+    } finally {
       setFlag(false);
-    },
-    length = Object.values(record2).filter(Boolean).length,
-    items2 = React.useMemo(
-      () =>
-        [...record[state3]].sort((left, right) =>
-          record3.sortBy === "createdAt"
-            ? record3.order === "asc"
-              ? new Date(left.createdAt) - new Date(right.createdAt)
-              : new Date(right.createdAt) - new Date(left.createdAt)
-            : record3.order === "asc"
-              ? (right.title || "").localeCompare(left.title || "")
-              : (left.title || "").localeCompare(right.title || ""),
-        ),
-      [record3, record, state3],
-    ),
-    length2 = items2.length;
+      setRecord2({});
+    }
+  };
+  const callback3 = async (sortBy) => {
+    setFlag(true);
+    setRecord3(
+      sort?.sortBy === sortBy
+        ? {
+            sortBy,
+            order: sort.order === "asc" ? "desc" : sort.order ? null : "asc",
+          }
+        : {
+            sortBy,
+            order: "asc",
+          },
+    );
+    setFlag(false);
+  };
+  const length = Object.values(record2).filter(Boolean).length;
+  const items2 = useMemo(
+    () =>
+      [...record[chat]].sort((left, right) =>
+        sort.sortBy === "createdAt"
+          ? sort.order === "asc"
+            ? new Date(left.createdAt) - new Date(right.createdAt)
+            : new Date(right.createdAt) - new Date(left.createdAt)
+          : sort.order === "asc"
+            ? (right.title || "").localeCompare(left.title || "")
+            : (left.title || "").localeCompare(right.title || ""),
+      ),
+    [sort, record, chat],
+  );
+  const length2 = items2.length;
   return (
     <Column gapY="4" className="min-h-[450px]">
       <Column gapY="4">
@@ -205,10 +206,10 @@ export function SharedLinks({ onBackButtonClicked }) {
             onBackButtonClicked();
           }}
         >
-          <Trans id="h4ON-K" />
+          <Trans id="h4ON-K" /* Back to Cloud Sync & Backup */ />
         </BackButton>
         <Heading level={3} scale="xl" weight="bold">
-          <Trans id="4-XAJf" />
+          <Trans id="4-XAJf" /* Shared Links */ />
         </Heading>
       </Column>
       <ul
@@ -232,7 +233,7 @@ export function SharedLinks({ onBackButtonClicked }) {
               disabledCursor
               className={joinClassNames(
                 "py-4 disabled:text-neutral-400",
-                state3 === item.id
+                chat === item.id
                   ? "border-b-2 border-blue-600 text-blue-600 disabled:border-neutral-400 dark:border-blue-500 dark:text-blue-500"
                   : "border-b-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-500",
               )}
@@ -267,7 +268,7 @@ export function SharedLinks({ onBackButtonClicked }) {
           >
             <Row gap="1" className="text-slate-600 dark:text-slate-300">
               <Text weight="semibold">
-                <Trans id="Dil_yn" />
+                <Trans id="Dil_yn" /* Total: */ />
               </Text>{" "}
               {isDisabled ? (
                 <LoadingSpinner />
@@ -275,7 +276,7 @@ export function SharedLinks({ onBackButtonClicked }) {
                 <span>
                   <Trans
                     id="_u-62Z"
-                    values={{
+                    /* {sortedLinksCount} items */ values={{
                       sortedLinksCount: length2,
                     }}
                   />
@@ -287,13 +288,13 @@ export function SharedLinks({ onBackButtonClicked }) {
                 <Row gap="2" className="text-slate-600 dark:text-slate-300">
                   <button
                     data-element-id="shared-links-clear-selection-button"
-                    onClick={() => callback(false)}
+                    onClick={() => updateRecord(false)}
                     className="bg-slate-900/10 hover:bg-slate-900/20 transition-all dark:bg-white/10 dark:hover:bg-white/20 active:bg-slate-900/25 dark:active:bg-white/25 rounded-full p-1"
                   >
                     <CloseIcon className="w-4 h-4 shrink-0" />
                   </button>
                   <span>
-                    {length} <Trans id="-6YAwo" />
+                    {length} <Trans id="-6YAwo" /* selected */ />
                   </span>
                 </Row>
                 <ConfirmationButton
@@ -309,24 +310,24 @@ export function SharedLinks({ onBackButtonClicked }) {
                     <Text
                       data-tooltip-id="global"
                       data-tooltip-content={CoreI18n._({
-                        id: "GdhD7H",
+                        id: "GdhD7H" /* Click again to confirm */,
                       })}
                       className="text-white"
                       weight="medium"
                       px="2.5"
                     >
-                      <Trans id="Aqw8Kb" />
+                      <Trans id="Aqw8Kb" /* Sure? */ />
                     </Text>
                   )}
                 >
-                  {flag && !state2 ? (
+                  {flag && !id ? (
                     <TrailingMutedText>
                       <LoadingSpinner />
                     </TrailingMutedText>
                   ) : (
                     <TrashIcon className="w-4 h-4 shrink-0" />
                   )}
-                  <Trans id="cnGeoo" />
+                  <Trans id="cnGeoo" /* Delete */ />
                 </ConfirmationButton>
               </Row>
             ) : null}
@@ -342,7 +343,7 @@ export function SharedLinks({ onBackButtonClicked }) {
                       className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 bg-slate-100 rounded-lg border border-slate-400 appearance-none focus:outline-none focus:ring-0 focus:ring-offset-0 focus-visible:outline-none focus-visible:ring-0"
                       checked={length === items2.length}
                       onChange={(event) => {
-                        callback(event.target.checked);
+                        updateRecord(event.target.checked);
                       }}
                     />
                   </RelativePaddedHeaderCell>
@@ -354,12 +355,12 @@ export function SharedLinks({ onBackButtonClicked }) {
                       gap="2"
                       onClick={() => callback3("title")}
                     >
-                      <Trans id="MHrjPM" />
+                      <Trans id="MHrjPM" /* Title */ />
                       <SortIndicator
                         className="ms-2 flex-none rounded"
-                        active={record3.sortBy === "title" && record3.order}
+                        active={sort.sortBy === "title" && sort.order}
                         inactiveClassName="invisible"
-                        ascending={record3.order === "asc"}
+                        ascending={sort.order === "asc"}
                       />
                     </Button>
                   </SemiboldHeaderCell>
@@ -371,12 +372,12 @@ export function SharedLinks({ onBackButtonClicked }) {
                       gap="2"
                       onClick={() => callback3("createdAt")}
                     >
-                      <Trans id="4DIWvs" />
+                      <Trans id="4DIWvs" /* Shared At */ />
                       <SortIndicator
                         className="ms-2 flex-none rounded"
-                        active={record3.sortBy === "createdAt" && record3.order}
+                        active={sort.sortBy === "createdAt" && sort.order}
                         inactiveClassName="invisible text-gray-500"
-                        ascending={record3.order === "asc"}
+                        ascending={sort.order === "asc"}
                       />
                     </Button>
                   </SemiboldHeaderCell>
@@ -394,7 +395,7 @@ export function SharedLinks({ onBackButtonClicked }) {
                         ? "bg-slate-900/10 dark:bg-white/10"
                         : "hover:bg-slate-900/5 dark:hover:bg-white/5",
                     )}
-                    onClick={() => callback2(item.id)}
+                    onClick={() => updateRecord2(item.id)}
                     key={item.id}
                   >
                     <RelativePaddedCell>
@@ -405,7 +406,7 @@ export function SharedLinks({ onBackButtonClicked }) {
                         checked={record2[item.id]}
                         onChange={(event) => {
                           event.stopPropagation();
-                          callback2(item.id);
+                          updateRecord2(item.id);
                         }}
                       />
                     </RelativePaddedCell>
@@ -427,11 +428,11 @@ export function SharedLinks({ onBackButtonClicked }) {
                           <TextLink
                             data-element-id="shared-links-item-open-link"
                             href={
-                              state3 === shareTypes.CHAT
+                              chat === shareTypes.CHAT
                                 ? `/share/${item.id}`
-                                : state3 === shareTypes.CHARACTER
+                                : chat === shareTypes.CHARACTER
                                   ? `/characters/${item.id}`
-                                  : state3 === shareTypes.ARTIFACT
+                                  : chat === shareTypes.ARTIFACT
                                     ? `/artifacts/${item.id}`
                                     : `/plugins/${item.id}`
                             }
@@ -441,11 +442,11 @@ export function SharedLinks({ onBackButtonClicked }) {
                             target="_blank"
                             onClick={(event) => event.stopPropagation()}
                           >
-                            <Trans id="LuXP9q" />
+                            <Trans id="LuXP9q" /* Access */ />
                           </TextLink>
                         </div>
                         <Stack position="relative">
-                          {state2 === item.id && (
+                          {id === item.id && (
                             <CenteredRow
                               fullWidth
                               position="absolute"
@@ -459,7 +460,7 @@ export function SharedLinks({ onBackButtonClicked }) {
                             data-element-id="shared-links-item-delete-button"
                             className={joinClassNames(
                               "text-red-600 dark:text-red-400 font-semibold hover:underline disabled:pointer-events-none disabled:text-gray-400",
-                              state2 === item.id ? "opacity-0" : "",
+                              id === item.id ? "opacity-0" : "",
                             )}
                             onConfirmed={async () => {
                               setState2(item.id);
@@ -469,7 +470,7 @@ export function SharedLinks({ onBackButtonClicked }) {
                               setState2(null);
                             }}
                           >
-                            <Trans id="cnGeoo" />
+                            <Trans id="cnGeoo" /* Delete */ />
                           </ConfirmationButton>
                         </Stack>
                       </Row>
@@ -493,7 +494,7 @@ export function SharedLinks({ onBackButtonClicked }) {
           pt="8"
           textAlign="center"
         >
-          <Trans id="Ev2r9A" />
+          <Trans id="Ev2r9A" /* No results */ />
         </Stack>
       )}
     </Column>

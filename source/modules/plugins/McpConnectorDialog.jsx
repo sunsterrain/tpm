@@ -1,10 +1,9 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import "react/jsx-runtime";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { captureException } from "@sentry/browser";
 import { McpConnectionAuthentication } from "./McpConnectionAuthentication.jsx";
-import * as React from "react";
+import { useCallback, useState } from "react";
 import "../Dialog.jsx";
 import "../ui/ThemedButton.jsx";
 import "../ui/LabeledCheckbox.jsx";
@@ -39,246 +38,261 @@ import { ConnectorDialog } from "./McpConnectorDialogParts/ConnectorDialog.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
 function McpConnectorDialog({ connectionID }) {
-  let [authURL, setAuthURL] = React.useState(null),
-    [isOpen, setIsOpen] = React.useState(false),
-    [flag, setFlag] = React.useState(false),
-    {
-      mcpConnections,
-      setMCPConnections,
-      getClientSideMCPClient,
-      getMCPOAuthUtils,
-      userPreferredConnector,
-      getConnectorByID,
-      setUserPreferredConnectorID,
-    } = useMcpClients(),
-    [flag2, setFlag2] = React.useState(false),
-    found = mcpConnections.find(
-      (mcpConnection) => mcpConnection.id === connectionID,
-    ),
-    oAuthClientMetadata = getOAuthClientMetadata(),
-    via = found?.connectorID ? getConnectorByID(found.connectorID)?.name : null,
-    callback = React.useCallback(
-      async (value) => {
-        if (!value.connectorID && !userPreferredConnector)
-          return void setIsOpen(true);
+  const [authURL, setAuthURL] = useState(null);
+  const [isOpen, setIsOpen] = useState(false);
+  const [showRow, setFlag] = useState(false);
+  const {
+    mcpConnections,
+    setMCPConnections,
+    getClientSideMCPClient,
+    getMCPOAuthUtils,
+    userPreferredConnector,
+    getConnectorByID,
+    setUserPreferredConnectorID,
+  } = useMcpClients();
+  const [flag2, setFlag2] = useState(false);
+  const found = mcpConnections.find(
+    (mcpConnection) => mcpConnection.id === connectionID,
+  );
+  const oAuthClientMetadata = getOAuthClientMetadata();
+  const via = found?.connectorID
+    ? getConnectorByID(found.connectorID)?.name
+    : null;
+  const updateFlag = useCallback(
+    async (mcpConnection) => {
+      if (!mcpConnection.connectorID && !userPreferredConnector) {
+        setIsOpen(true);
+        return;
+      }
+      try {
+        setFlag2(true);
         try {
-          setFlag2(true);
-          try {
-            let clientSideMCPClient = await getClientSideMCPClient({
-              mcpConnection: value,
-              key: "test-connection",
-              fn: async (value2) => await value2.getTools(),
+          const clientSideMCPClient = await getClientSideMCPClient({
+            mcpConnection,
+            key: "test-connection",
+            fn: async (value2) => await value2.getTools(),
+          });
+          if (needsOAuthAuthorization(mcpConnection))
+            throw new AuthenticationRequiredError("OAuth sign-in required", {
+              responseHeaders: {},
             });
-            if (needsOAuthAuthorization(value))
-              throw new AuthenticationRequiredError("OAuth sign-in required", {
-                responseHeaders: {},
-              });
-            setMCPConnections((previousMCPConnections) =>
-              previousMCPConnections.map((previousMCPConnection) =>
-                previousMCPConnection.id === value.id
-                  ? {
-                      ...previousMCPConnection,
-                      tools: clientSideMCPClient,
-                      connectorID:
-                        previousMCPConnection.connectorID ||
-                        userPreferredConnector?.id,
-                      connectedAccountName:
-                        previousMCPConnection.tokenData?.access_token?.slice(
-                          -4,
-                        ),
-                      status: "MCP_CONNECTED",
-                      enabled: true,
-                    }
-                  : previousMCPConnection,
-              ),
-            );
-          } catch (error) {
-            if (error instanceof AuthenticationRequiredError) {
-              let {
-                authURL: authURL2,
-                oauthConfig,
-                oauthClient,
-              } = await getMCPOAuthUtils(value).getAuthURL({
-                responseHeaders: error.responseHeaders,
-                responseBodyText: error.responseBodyText,
-                mcpURL: value.url,
-                userOauthClient: value.userOauthClient,
-                clientInfo: oAuthClientMetadata,
-              });
-              setMCPConnections((previousMCPConnections) =>
-                previousMCPConnections.map((previousMCPConnection) =>
-                  previousMCPConnection.id === value.id
-                    ? {
-                        ...previousMCPConnection,
-                        lastUsedOauthConfig: oauthConfig,
-                        oauthClient,
-                      }
-                    : previousMCPConnection,
-                ),
-              );
-              setAuthURL(authURL2);
-              return;
-            }
-            throw error;
-          }
-        } catch (error) {
-          if (error instanceof OAuthClientRequiredError)
-            return void toast.error(
-              i18n._({
-                id: "I1aRhy",
-              }),
-            );
-          if (error instanceof McpConnectorClientNotInitializedError)
-            return void toast.error(
-              i18n._({
-                id: "xKe1CJ",
-              }),
-            );
-          if (error instanceof OAuthClientRegistrationError) {
-            let { url } = value,
-              { message } = error;
-            toast.error(
-              i18n._({
-                id: "KAog8q",
-                values: {
-                  mcpURL: url,
-                  originalErrorMessage: message,
-                },
-              }),
-            );
-            return;
-          } else if (error instanceof OAuthRefreshTokenError)
-            return void toast.error(
-              i18n._({
-                id: "FvM1VE",
-              }),
-            );
-          else if (error instanceof McpConnectorUpgradeRequiredError)
-            return void toast.error(
-              error.message ||
-                i18n._({
-                  id: "xuI-s6",
-                }),
-            );
-          else if (error instanceof MCPClientError)
-            return void toast.error(error.message);
-          console.error("MCP connect error:", error);
-          captureException(error);
-          toast.error(
-            i18n._({
-              id: "DZqMMX",
-            }),
-          );
-        } finally {
-          setFlag2(false);
-        }
-      },
-      [
-        oAuthClientMetadata,
-        setMCPConnections,
-        getClientSideMCPClient,
-        userPreferredConnector,
-        setIsOpen,
-        getMCPOAuthUtils,
-      ],
-    ),
-    handleSelect = React.useCallback(
-      async ({ connectorID, rememberChoice }) => {
-        found?.status === "MCP_CONNECTED" &&
           setMCPConnections((previousMCPConnections) =>
             previousMCPConnections.map((previousMCPConnection) =>
-              previousMCPConnection.id === connectionID
+              previousMCPConnection.id === mcpConnection.id
                 ? {
                     ...previousMCPConnection,
-                    status: "MCP_NOT_CONNECTED",
-                    tools: null,
-                    enabled: false,
+                    tools: clientSideMCPClient,
+                    connectorID:
+                      previousMCPConnection.connectorID ||
+                      userPreferredConnector?.id,
+                    connectedAccountName:
+                      previousMCPConnection.tokenData?.access_token?.slice(-4),
+                    status: "MCP_CONNECTED",
+                    enabled: true,
                   }
                 : previousMCPConnection,
             ),
           );
+        } catch (error) {
+          if (error instanceof AuthenticationRequiredError) {
+            const { authURL, oauthConfig, oauthClient } =
+              await getMCPOAuthUtils(mcpConnection).getAuthURL({
+                responseHeaders: error.responseHeaders,
+                responseBodyText: error.responseBodyText,
+                mcpURL: mcpConnection.url,
+                userOauthClient: mcpConnection.userOauthClient,
+                clientInfo: oAuthClientMetadata,
+              });
+            setMCPConnections((previousMCPConnections) =>
+              previousMCPConnections.map((previousMCPConnection) =>
+                previousMCPConnection.id === mcpConnection.id
+                  ? {
+                      ...previousMCPConnection,
+                      lastUsedOauthConfig: oauthConfig,
+                      oauthClient,
+                    }
+                  : previousMCPConnection,
+              ),
+            );
+            setAuthURL(authURL);
+            return;
+          }
+          throw error;
+        }
+      } catch (error) {
+        if (error instanceof OAuthClientRequiredError) {
+          toast.error(
+            i18n._({
+              id: "I1aRhy" /* This MCP connection requires OAuth client configuration. Please update the connection sett... */,
+            }),
+          );
+          return;
+        }
+        if (error instanceof McpConnectorClientNotInitializedError) {
+          toast.error(
+            i18n._({
+              id: "xKe1CJ" /* MCP Connector client is not initialized. Please set it up or select another connector. */,
+            }),
+          );
+          return;
+        }
+        if (error instanceof OAuthClientRegistrationError) {
+          const { url } = mcpConnection;
+          const { message } = error;
+          toast.error(
+            i18n._({
+              id: "KAog8q" /* The target MCP server ({mcpURL}) has rejected the connection. Original error message: {ori... */,
+              values: {
+                mcpURL: url,
+                originalErrorMessage: message,
+              },
+            }),
+          );
+          return;
+        } else if (error instanceof OAuthRefreshTokenError) {
+          toast.error(
+            i18n._({
+              id: "FvM1VE" /* Your session has expired and needs to be re-authenticated. */,
+            }),
+          );
+          return;
+        } else if (error instanceof McpConnectorUpgradeRequiredError) {
+          toast.error(
+            error.message ||
+              i18n._({
+                id: "xuI-s6" /* Failed to fetch MCP connector. */,
+              }),
+          );
+          return;
+        } else if (error instanceof MCPClientError) {
+          toast.error(error.message);
+          return;
+        }
+        console.error("MCP connect error:", error);
+        captureException(error);
+        toast.error(
+          i18n._({
+            id: "DZqMMX" /* Failed to connect to the MCP server. */,
+          }),
+        );
+      } finally {
+        setFlag2(false);
+      }
+    },
+    [
+      oAuthClientMetadata,
+      setMCPConnections,
+      getClientSideMCPClient,
+      userPreferredConnector,
+      setIsOpen,
+      getMCPOAuthUtils,
+    ],
+  );
+  const handleSelect = useCallback(
+    async ({ connectorID, rememberChoice }) => {
+      if (found?.status === "MCP_CONNECTED") {
         setMCPConnections((previousMCPConnections) =>
           previousMCPConnections.map((previousMCPConnection) =>
             previousMCPConnection.id === connectionID
               ? {
                   ...previousMCPConnection,
-                  connectorID,
+                  status: "MCP_NOT_CONNECTED",
+                  tools: null,
+                  enabled: false,
                 }
               : previousMCPConnection,
           ),
         );
-        rememberChoice
-          ? setUserPreferredConnectorID(connectorID)
-          : setUserPreferredConnectorID("");
-        await callback({
-          ...found,
-          connectorID,
-        });
-      },
-      [
-        connectionID,
-        found,
-        setMCPConnections,
-        setUserPreferredConnectorID,
-        callback,
-      ],
-    ),
-    handleAuthenticated = async (value) => {
-      try {
-        setFlag(true);
-        let mCPOAuthUtils = getMCPOAuthUtils(found),
-          { openID, tokenData } = await mCPOAuthUtils.handleOauthCallback({
-            oauthConfig: found.lastUsedOauthConfig,
-            params: value,
-          }),
-          value2 = new Date().toISOString(),
-          options = {
-            openID,
-            tokenData,
-            tokenCreatedAt: value2,
-            status: "MCP_AUTHENTICATED",
-          },
-          flag3 = true;
-        if (tokenData.refresh_token && found.lastUsedOauthConfig)
-          try {
-            options.tokenData = await mCPOAuthUtils.getRefreshToken({
-              refreshToken: tokenData.refresh_token,
-              oauthConfig: found.lastUsedOauthConfig,
-            });
-            flag3 = false;
-          } catch (error) {
-            console.error("Refresh token test failed:", error);
-          }
-        flag3 &&
-          (options.accessExpiredAt = computeTokenExpiryDate(value2, tokenData));
-        await setMCPConnections((previousMCPConnections) =>
-          previousMCPConnections.map((previousMCPConnection) =>
-            previousMCPConnection.id === found.id
-              ? {
-                  ...previousMCPConnection,
-                  ...options,
-                }
-              : previousMCPConnection,
-          ),
-        );
-        await callback({
-          ...found,
-          tokenData: options.tokenData,
-          tokenCreatedAt: value2,
-          accessExpiredAt: options.accessExpiredAt,
-        });
-      } catch (error) {
-        console.error("Error exchanging token:", error);
-        throw error;
-      } finally {
-        setFlag(false);
       }
-    };
+      setMCPConnections((previousMCPConnections) =>
+        previousMCPConnections.map((previousMCPConnection) =>
+          previousMCPConnection.id === connectionID
+            ? {
+                ...previousMCPConnection,
+                connectorID,
+              }
+            : previousMCPConnection,
+        ),
+      );
+      if (rememberChoice) {
+        setUserPreferredConnectorID(connectorID);
+      } else {
+        setUserPreferredConnectorID("");
+      }
+      await updateFlag({
+        ...found,
+        connectorID,
+      });
+    },
+    [
+      connectionID,
+      found,
+      setMCPConnections,
+      setUserPreferredConnectorID,
+      updateFlag,
+    ],
+  );
+  const handleAuthenticated = async (params) => {
+    try {
+      setFlag(true);
+      const mCPOAuthUtils = getMCPOAuthUtils(found);
+      const { openID, tokenData } = await mCPOAuthUtils.handleOauthCallback({
+        oauthConfig: found.lastUsedOauthConfig,
+        params,
+      });
+      const tokenCreatedAt = new Date().toISOString();
+      const options = {
+        openID,
+        tokenData,
+        tokenCreatedAt,
+        status: "MCP_AUTHENTICATED",
+      };
+      let flag3 = true;
+      if (tokenData.refresh_token && found.lastUsedOauthConfig) {
+        try {
+          options.tokenData = await mCPOAuthUtils.getRefreshToken({
+            refreshToken: tokenData.refresh_token,
+            oauthConfig: found.lastUsedOauthConfig,
+          });
+          flag3 = false;
+        } catch (error) {
+          console.error("Refresh token test failed:", error);
+        }
+      }
+      if (flag3) {
+        options.accessExpiredAt = computeTokenExpiryDate(
+          tokenCreatedAt,
+          tokenData,
+        );
+      }
+      await setMCPConnections((previousMCPConnections) =>
+        previousMCPConnections.map((previousMCPConnection) =>
+          previousMCPConnection.id === found.id
+            ? {
+                ...previousMCPConnection,
+                ...options,
+              }
+            : previousMCPConnection,
+        ),
+      );
+      await updateFlag({
+        ...found,
+        tokenData: options.tokenData,
+        tokenCreatedAt,
+        accessExpiredAt: options.accessExpiredAt,
+      });
+    } catch (error) {
+      console.error("Error exchanging token:", error);
+      throw error;
+    } finally {
+      setFlag(false);
+    }
+  };
   return (
     <>
       {found ? (
         <Stack mt="4">
-          {flag ? (
+          {showRow ? (
             <Row
               justify="end"
               gap="2"
@@ -288,7 +302,7 @@ function McpConnectorDialog({ connectionID }) {
             >
               <LoadingSpinner />
               <span>
-                <Trans id="7AVlR_" />
+                <Trans id="7AVlR_" /* Authenticating, please wait... */ />
               </span>
             </Row>
           ) : null}
@@ -299,9 +313,9 @@ function McpConnectorDialog({ connectionID }) {
             onAuthURLUsed={() => setAuthURL(null)}
             onAuthenticated={handleAuthenticated}
             onConnect={async () => {
-              await callback(found);
+              await updateFlag(found);
             }}
-            disabled={flag2 || flag}
+            disabled={flag2 || showRow}
             via={via}
             onViaTextClicked={() => {
               setIsOpen(true);

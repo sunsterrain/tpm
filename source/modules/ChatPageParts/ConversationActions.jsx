@@ -1,4 +1,4 @@
-import * as React from "react";
+import { memo } from "react";
 import {
   useKeyboardShortcuts4,
   useShortcutRenderer,
@@ -7,35 +7,32 @@ import {
 } from "../ChatPage.jsx";
 import { trackVercelEvent } from "../Account.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
-import {
-  keyboardShortcuts,
-  isChatFeatureEnabled,
-  joinClassNames,
-} from "../ChatUtilities.jsx";
+import { keyboardShortcuts, isChatFeatureEnabled } from "../ChatUtilities.jsx";
 import { useLingui } from "@lingui/react";
 import { useKeyboardShortcut } from "./useKeyboardShortcut.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
 export function createConversationActions() {
-  return React.memo(function ({
+  return memo(function ({
     messages,
     onRegenerate,
     onNewChatRequested,
     appendReplyAndSubmit,
   }) {
-    let [keyboardShortcuts4] = useKeyboardShortcuts4(keyboardShortcuts),
-      { i18n } = useLingui(),
-      { chatFeatures } = useChatRuntimeContext().serverHostConfig,
-      { renderShortcut } = useShortcutRenderer(),
-      options = {
-        ...keyboardShortcuts,
-        ...keyboardShortcuts4,
-      },
-      options2 = {
-        "new-chat": "newChat",
-        regenerate: "regenerate",
-      };
+    const [keyboardShortcuts4] = useKeyboardShortcuts4(keyboardShortcuts);
+    const { i18n } = useLingui();
+    const { chatFeatures } = useChatRuntimeContext().serverHostConfig;
+    const { renderShortcut } = useShortcutRenderer();
+    const options = {
+      ...keyboardShortcuts,
+      ...keyboardShortcuts4,
+    };
+    const options2 = {
+      "new-chat": "newChat",
+      regenerate: "regenerate",
+    };
     useKeyboardShortcut(
       `mod+alt+${options.newChat}`,
       (event) => {
@@ -70,47 +67,51 @@ export function createConversationActions() {
         preventDefault: true,
       },
     );
-    let content = messages[messages.length - 1]?.content,
-      value = ((text) => {
-        if (!text) return false;
-        let value2 = /^((\d+\. )|([\*-] )).+/gm;
-        return text.split("\n").filter((item) => value2.test(item)).length >= 3;
-      })(
-        Array.isArray(content)
-          ? content.find((item) => item.type === "text")?.text
-          : content,
-      ),
-      callback = (value2) =>
-        value2 === "regenerate"
+    const content = messages[messages.length - 1]?.content;
+    const value = ((text) => {
+      if (!text) return false;
+      const value2 = /^((\d+\. )|([\*-] )).+/gm;
+      return text.split("\n").filter((line) => value2.test(line)).length >= 3;
+    })(
+      Array.isArray(content)
+        ? content.find((item) => item.type === "text")?.text
+        : content,
+    );
+    const callback = (id) =>
+      id === "regenerate"
+        ? (trackVercelEvent("action-buttons", {
+            type: "regenerate",
+          }),
+          onRegenerate())
+        : id === "new-chat"
           ? (trackVercelEvent("action-buttons", {
-              type: "regenerate",
+              type: "new-chat",
             }),
-            onRegenerate())
-          : value2 === "new-chat"
+            onNewChatRequested())
+          : id === "list-more" && value
             ? (trackVercelEvent("action-buttons", {
-                type: "new-chat",
+                type: "list-more",
               }),
-              onNewChatRequested())
-            : value2 === "list-more" && value
-              ? (trackVercelEvent("action-buttons", {
-                  type: "list-more",
-                }),
-                appendReplyAndSubmit("List some more"))
-              : undefined,
-      sorted = compactMessageActions
-        .filter(
-          (compactMessageAction) =>
-            !!isChatFeatureEnabled(
-              `actionButtons.${compactMessageAction.id}`,
-              chatFeatures,
-            ) &&
-            (compactMessageAction.id !== "list-more" || !!value),
-        )
-        .sort((left, right) =>
-          left.id === "regenerate" ? 1 : right.id === "regenerate" ? -1 : 0,
-        );
-    return !isChatFeatureEnabled("actionButtons", chatFeatures) ||
-      messages.length <= 1 ? null : (
+              appendReplyAndSubmit("List some more"))
+            : undefined;
+    const sorted = compactMessageActions
+      .filter(
+        (compactMessageAction) =>
+          !!isChatFeatureEnabled(
+            `actionButtons.${compactMessageAction.id}`,
+            chatFeatures,
+          ) &&
+          (compactMessageAction.id !== "list-more" || !!value),
+      )
+      .sort((left, right) =>
+        left.id === "regenerate" ? 1 : right.id === "regenerate" ? -1 : 0,
+      );
+    if (
+      !isChatFeatureEnabled("actionButtons", chatFeatures) ||
+      messages.length <= 1
+    )
+      return null;
+    return (
       <Row
         id="elements-in-action-buttons"
         textAlign="center"

@@ -1,1 +1,1 @@
-export let DYNAMIC_ROUTE_SEGMENT_PATTERN = /^\[[^\]/]+\]$/;
+export const DYNAMIC_ROUTE_SEGMENT_PATTERN = /^\[[^\]/]+\]$/;

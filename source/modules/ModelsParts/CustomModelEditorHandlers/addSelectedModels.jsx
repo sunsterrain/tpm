@@ -1,0 +1,56 @@
+import { v4 as uuidv4 } from "uuid";
+import { messageFWsBTs } from "../../Models.jsx";
+export async function addSelectedModels({
+  i18n,
+  onAdd,
+  onClose,
+  selectedOrModels,
+  setFlag2: setFlag,
+  setText,
+  showPricingInput,
+  value6,
+}) {
+  setFlag(true);
+  setText("");
+  try {
+    await onAdd(
+      selectedOrModels.map((selectedOrModel) => ({
+        ...selectedOrModel,
+        id: uuidv4(),
+        bodyRows: selectedOrModel.bodyRows?.map((bodyRow) => ({
+          ...bodyRow,
+          id: uuidv4(),
+        })),
+        headerRows: [
+          {
+            id: uuidv4(),
+            key: "Authorization",
+            value: `Bearer ${value6}`,
+            isAuthHeader: true,
+          },
+          {
+            id: uuidv4(),
+            key: "X-Title",
+            value: "TypingMind.com",
+          },
+          {
+            id: uuidv4(),
+            key: "HTTP-Referer",
+            value: "https://www.typingmind.com",
+          },
+        ],
+        skipAPIKey: true,
+        pricePerMillionTokens: showPricingInput
+          ? selectedOrModel.pricePerMillionTokens
+          : undefined,
+        createdAt: new Date(),
+      })),
+    );
+    onClose?.();
+  } catch (error) {
+    console.error(error);
+    setText(error.message || i18n._(messageFWsBTs));
+  } finally {
+    setFlag(false);
+  }
+}

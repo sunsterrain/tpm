@@ -1,7 +1,7 @@
 import { tryParseJson } from "../ChatUtilities.jsx";
 import { getLocalStorage } from "../Storage.jsx";
 export const migrateAnthropicEndpoint = async () => {
-  let tryParseJsonResult = tryParseJson(
+  const tryParseJsonResult = tryParseJson(
     getLocalStorage().getItem("TM_useCurrentAnthropicEndpoint"),
   );
   if (

@@ -1,7 +1,7 @@
 import { tryParseJson } from "../ChatUtilities.jsx";
 import { getAppStorage, getLocalStorage } from "../Storage.jsx";
 export const restoreBuiltInAgentTypes = async () => {
-  let items = await getAppStorage().get("TM_useUserCharacters");
+  const items = await getAppStorage().get("TM_useUserCharacters");
   if (
     tryParseJson(
       getLocalStorage().getItem(

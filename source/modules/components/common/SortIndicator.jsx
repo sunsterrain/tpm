@@ -1,6 +1,6 @@
 // The chevron beside a sortable column title: shown on the sorted column, flipped when the order is ascending.
 import { ChevronDownIcon } from "../../icons/ChevronDownIcon.jsx";
-import { joinClassNames } from "../../ChatUtilitiesParts/helpers/joinClassNames.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
 export function SortIndicator({
   className,
   active,

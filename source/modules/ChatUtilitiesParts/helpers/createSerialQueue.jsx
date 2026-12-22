@@ -1,11 +1,11 @@
-export let createSerialQueue = () => {
+export const createSerialQueue = () => {
   let value2;
   return (callback) =>
     (value2 = (async (promise) => {
       if (!promise) return callback();
       try {
-        let value3 = await promise;
-        return callback(value3);
+        const promise2 = await promise;
+        return callback(promise2);
       } catch (error) {
         return callback(undefined, error);
       }

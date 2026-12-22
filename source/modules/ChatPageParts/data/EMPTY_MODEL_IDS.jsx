@@ -1,1 +1,1 @@
-export let EMPTY_MODEL_IDS = [];
+export const EMPTY_MODEL_IDS = [];

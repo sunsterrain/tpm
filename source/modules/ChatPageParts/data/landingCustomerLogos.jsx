@@ -1,4 +1,4 @@
-export let landingCustomerLogos = [
+export const landingCustomerLogos = [
   {
     name: "Devon Energy",
     src: "/assets/brand-logos/devon-energy.webp",

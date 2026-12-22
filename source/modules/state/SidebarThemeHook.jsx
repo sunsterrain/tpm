@@ -1,11 +1,11 @@
 import { useServerHostConfig } from "./ServerHostConfigContext.jsx";
 import { FOLLOW_APP_THEME } from "./ApplicationConstants.jsx";
 import { createPersistedState } from "../LocalState.jsx";
-let useSidebarTheme = createPersistedState("useSidebarTheme");
+const useSidebarTheme = createPersistedState("useSidebarTheme");
 const useResolvedSidebarTheme = (value = FOLLOW_APP_THEME) => {
-  let serverHostConfig = useServerHostConfig(),
-    [sidebarTheme, setSidebarTheme] = useSidebarTheme(value),
-    selected = serverHostConfig?.themeSettings?.selected;
+  const serverHostConfig = useServerHostConfig();
+  const [sidebarTheme, setSidebarTheme] = useSidebarTheme(value);
+  const selected = serverHostConfig?.themeSettings?.selected;
   return selected === "green" || selected === "purple"
     ? ["always-dark", setSidebarTheme]
     : [

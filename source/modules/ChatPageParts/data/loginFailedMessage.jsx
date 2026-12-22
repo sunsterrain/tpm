@@ -1,1 +1,1 @@
-export let loginFailedMessage = "Something went wrong. Please try again.";
+export const loginFailedMessage = "Something went wrong. Please try again.";

@@ -2,7 +2,6 @@ import { ChevronRightIcon } from "../../icons/ChevronRightIcon.jsx";
 import { PinFilledIcon } from "../../icons/PinFilledIcon.jsx";
 import { LabeledCheckbox } from "../../ui/LabeledCheckbox.jsx";
 import {
-  joinClassNames2,
   MessageItem,
   BlockView,
   MessageContentView,
@@ -23,18 +22,18 @@ import { PaperclipIcon } from "../../ChatStorage.jsx";
 import { ArtifactErrorBoundary } from "../../chat/ArtifactCardsAndSearchSources.jsx";
 import { Trans } from "@lingui/react";
 import { Tooltip } from "react-tooltip";
-import "react/jsx-runtime";
 import { UserMessageView } from "../UserMessageView.jsx";
 import { ThinkingBlockView } from "../ThinkingBlockView.jsx";
 import { WebsearchCallsBlockView } from "../WebsearchCallsBlockView.jsx";
-import { ToolUseDetailsButtonView } from "../ToolUseDetailsButtonView.jsx";
-import { ResponseCitationsToggleButtonView } from "../ResponseCitationsToggleButtonView.jsx";
-import { WebsearchSourcesButtonView } from "../WebsearchSourcesButtonView.jsx";
+import { ToolUseDetailsButton } from "../ToolUseDetailsButton.jsx";
+import { ResponseCitationsToggleButton } from "../ResponseCitationsToggleButton.jsx";
+import { WebsearchSourcesButton } from "../WebsearchSourcesButton.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Column } from "../../components/ui/Column.jsx";
 import { Row } from "../../components/ui/Row.jsx";
 import { GrayCaptionBlock } from "../../components/common/GrayCaptionBlock.jsx";
 import { GrayItalicNote } from "../../components/common/GrayItalicNote.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
 export function ResponseBlock({
   message,
   showAvatar,
@@ -50,51 +49,51 @@ export function ResponseBlock({
   showActions,
   inView,
   index,
-  tn: tn2,
-  tx: tx2,
+  rawContent,
+  isMissing,
   onRegenerateMessage,
-  tp: tp2,
+  matches,
   audioEnabled,
-  ts: ts2,
+  isMissing2,
   showRaw,
   setShowRaw,
   onDeleteMessage,
   onEditMessage,
-  e0: callback,
+  setState,
   setPlayOnMount,
-  te: te2,
+  speechPlayerRef,
   onPinMessage,
   onForkChat,
   showTimestamp,
-  tr: tr2,
+  pinMessageToUrl,
   disabled,
   onlyShowActions,
   changeExcludeContextStatus,
   onToggleSelectMode,
-  ref,
+  ref: stackRef,
   fontSize,
   generalInstructions,
-  eV: eV2,
-  th: th2,
+  isMissing3,
+  name,
   divRef,
-  eq: eq2,
+  isMissing4,
   showThinkingBlock,
-  tu: tu2,
+  renderTextContent,
   showPinArtifact,
   artifactsPinned,
-  td: td2,
+  plugin,
   artifactVersion,
   onArtifactSelect,
-  tl: tl2,
-  ti: ti2,
+  components,
+  handlePinArtifact,
   onShareArtifact,
-  eK: eK2,
-  ez: ez2,
-  tt: tt2,
-  tm: tm2,
+  isMissing5,
+  isMissing6,
+  getContent,
+  tm2,
   functionInfo,
-  ta: ta2,
-  to: to2,
+  ta2,
+  to,
   getToolResultMessage,
   lookupPluginByCallParam,
   onToolCallClick,
@@ -102,13 +101,13 @@ export function ResponseBlock({
   onSpeechSettingClick,
   playOnMount,
   speechSettings,
-  e7: list,
+  sources,
   onWebSearchSourcesClick,
   onSetMessageThreadIndex,
-  tf: tf2,
-  eW: eW2,
+  amount: threadIndex,
+  reason,
   eG: eG2,
-  e8: list2,
+  fileAttachments,
 }) {
   return (
     <ArtifactErrorBoundary>
@@ -116,7 +115,7 @@ export function ResponseBlock({
         data-element-id="response-block"
         data-element-key={message.uuid}
         data-message-role={message.role}
-        className={joinClassNames2(
+        className={joinClassNames(
           (showAvatar && !selectMode) || selectMode ? "ps-12" : "ps-2",
           "pe-2 relative response-block scroll-mt-32 py-2 group",
           message.contextClearedAt && !selectMode ? "opacity-50" : "",
@@ -172,7 +171,7 @@ export function ResponseBlock({
         {!showAvatar || invisibleAvatar || selectMode ? null : (
           <div
             data-element-id="chat-avatar-container"
-            className={joinClassNames2("absolute top-2 start-2")}
+            className={joinClassNames("absolute top-2 start-2")}
           >
             {renderAvatar?.(message)}
           </div>
@@ -180,26 +179,28 @@ export function ResponseBlock({
         {!isEditting && showActions && !selectMode && inView ? (
           <MessageItem
             index={index}
-            textContent={tn2}
-            showRegenerate={tx2 && !!onRegenerateMessage}
-            showEdit={tx2}
-            editDisabled={tp2}
+            textContent={rawContent}
+            showRegenerate={isMissing && !!onRegenerateMessage}
+            showEdit={isMissing}
+            editDisabled={matches}
             showCopy={
               message.type !== "attachment" &&
               message.type !== "tool-response" &&
-              tn2.length
+              rawContent.length
             }
             showRawButton={message.role === "assistant"}
-            showPlayButton={message.role === "assistant" && audioEnabled && ts2}
+            showPlayButton={
+              message.role === "assistant" && audioEnabled && isMissing2
+            }
             showRaw={showRaw}
             setShowRaw={setShowRaw}
             showDeleteButton={message.role !== "system"}
             onDelete={onDeleteMessage}
             onEditMessage={onEditMessage}
             onPlay={() => {
-              callback(true);
+              setState(true);
               setPlayOnMount(true);
-              te2.current?.play();
+              speechPlayerRef.current?.play();
             }}
             showPin={message.role !== "system"}
             pinned={isPinned}
@@ -207,7 +208,7 @@ export function ResponseBlock({
             onForkChat={onForkChat}
             message={message}
             showTimestamp={showTimestamp}
-            pinMessageToUrl={tr2}
+            pinMessageToUrl={pinMessageToUrl}
             onlyShowActions={disabled ? ["copy"] : onlyShowActions}
             onRegenerateMessage={onRegenerateMessage}
             changeExcludeContextStatus={changeExcludeContextStatus}
@@ -216,7 +217,7 @@ export function ResponseBlock({
             key={index}
           />
         ) : null}
-        <Stack ref={ref} fullWidth>
+        <Stack ref={stackRef} fullWidth>
           {message.role === "user" ? (
             <>
               {message.type === "attachment" ? (
@@ -237,7 +238,7 @@ export function ResponseBlock({
                           <span>{message.metadata?.name}</span>
                         ) : (
                           <span>
-                            <Trans id="wVeekH" />
+                            <Trans id="wVeekH" /* Document Attached */ />
                           </span>
                         )}
                       </Stack>
@@ -245,14 +246,14 @@ export function ResponseBlock({
                         <GrayCaptionBlock>
                           <Trans
                             id="IPXOXm"
-                            values={{
+                            /* {0} characters */ values={{
                               0: message.metadata.characters,
                             }}
                           />
                           {", "}
                           <Trans
                             id="G1lxoh"
-                            values={{
+                            /* ~{0} tokens */ values={{
                               0: message.metadata.estimatedTokens,
                             }}
                           />
@@ -277,7 +278,9 @@ export function ResponseBlock({
                     textSize="xs"
                     weight="normal"
                   >
-                    <Trans id="1w2Cpf" />
+                    <Trans
+                      id="1w2Cpf" /* If you want to preserve this conversation, you can start a new chat from this point. */
+                    />
                   </Stack>
                   <button
                     data-element-id="fork-chat-button"
@@ -290,11 +293,11 @@ export function ResponseBlock({
                   >
                     <BranchSplitIcon className="w-[18px] h-[18px]" />
                     <span>
-                      <Trans id="JRJf8U" />
+                      <Trans id="JRJf8U" /* Fork Chat */ />
                     </span>
                   </button>
                   <Tooltip anchorSelect=".fork-chat-button" place="top">
-                    <Trans id="d9HU83" />
+                    <Trans id="d9HU83" /* Start a new chat from here */ />
                   </Tooltip>
                 </>
               ) : null}
@@ -304,18 +307,18 @@ export function ResponseBlock({
               {message.content !== null ? (
                 <>
                   <Stack className="text-gray-500" textSize="xs" mb="1">
-                    <Trans id="Fi2lyo" />
+                    <Trans id="Fi2lyo" /* Raw response: */ />
                   </Stack>
-                  <RawContentPreview rawContent={tn2} />
+                  <RawContentPreview rawContent={rawContent} />
                 </>
               ) : null}
-              {eV2 && message.function_call ? (
+              {isMissing3 && message.function_call ? (
                 <>
                   <Stack className="text-gray-500" textSize="xs" mb="1">
                     <Trans
                       id="to1iY8"
-                      values={{
-                        functionCallName: th2,
+                      /* Function Call: <0>{functionCallName}</0> */ values={{
+                        functionCallName: name,
                       }}
                       components={{
                         0: <code className="font-semibold" />,
@@ -327,10 +330,10 @@ export function ResponseBlock({
                   />
                 </>
               ) : null}
-              {eV2 && message.tool_calls ? (
+              {isMissing3 && message.tool_calls ? (
                 <>
                   <Stack className="text-gray-500" textSize="xs" mb="1">
-                    <Trans id="d8cGhk" />
+                    <Trans id="d8cGhk" /* Tool Call: */ />
                   </Stack>
                   <RawContentPreview
                     rawContent={JSON.stringify(message.tool_calls, null, 2)}
@@ -344,7 +347,7 @@ export function ResponseBlock({
               data-element-id="ai-response"
               data-message-uuid={message.uuid}
               dir="auto"
-              className={joinClassNames2(
+              className={joinClassNames(
                 "prose max-w-full dark:prose-invert break-words unicode-plaintext",
                 {
                   small: "prose-sm",
@@ -355,13 +358,13 @@ export function ResponseBlock({
                 }[fontSize] || "",
               )}
             >
-              {eq2 && message.reasoning_content && showThinkingBlock ? (
+              {isMissing4 && message.reasoning_content && showThinkingBlock ? (
                 <ThinkingBlockView
                   durationSeconds={Math.round(
                     (message._reasoning_finish - message._reasoning_start) /
                       1e3,
                   )}
-                  renderTextContent={tu2}
+                  renderTextContent={renderTextContent}
                   content={message.reasoning_content}
                 />
               ) : null}
@@ -370,7 +373,7 @@ export function ResponseBlock({
                 artifactsPinned &&
                 isHtmlOrMarkdownToolMessage(message) ? (
                   <ArtifactCardsAndSearchSources_ArtifactCardsAndSearchSources_f
-                    plugin={td2}
+                    plugin={plugin}
                     version={artifactVersion}
                     onClick={() => onArtifactSelect(message.uuid)}
                   />
@@ -380,7 +383,7 @@ export function ResponseBlock({
                   <MathRenderer
                     remarkPlugins={REMARK_PLUGINS}
                     rehypePlugins={REHYPE_PLUGINS}
-                    components={tl2}
+                    components={components}
                   >
                     {(
                       message.pluginResponse?.data ||
@@ -405,7 +408,9 @@ export function ResponseBlock({
                           }
                         : message.pluginResponse?.data
                     }
-                    onPinArtifact={showPinArtifact ? ti2 : undefined}
+                    onPinArtifact={
+                      showPinArtifact ? handlePinArtifact : undefined
+                    }
                     onShareArtifact={onShareArtifact}
                   />
                 ) : message.pluginResponse?.type === "cards" ? (
@@ -417,7 +422,7 @@ export function ResponseBlock({
                   <details>
                     <summary className="hover:underline cursor-pointer font-semibold text-gray-500 text-sm">
                       <span>
-                        <Trans id="RD6AE9" />
+                        <Trans id="RD6AE9" /* Result */ />
                       </span>
                       <Stack
                         truncate
@@ -433,27 +438,28 @@ export function ResponseBlock({
                     </summary>
                     {Array.isArray(message.content) ? (
                       <Stack my="4" space="2">
-                        {message.content.map((item, index2) => (
-                          <BlockView block={item} key={index2} />
+                        {message.content.map((block, index) => (
+                          <BlockView block={block} key={index} />
                         ))}
                       </Stack>
                     ) : (
                       <RawContentPreview
-                        rawContent={tn2.replace("<<<<<<\n", "").trim()}
+                        rawContent={rawContent.replace("<<<<<<\n", "").trim()}
                       />
                     )}
                   </details>
                 )
               ) : (
                 <>
-                  {eK2 && message.webSearch?.calls?.length ? (
+                  {isMissing5 && message.webSearch?.calls?.length ? (
                     <WebsearchCallsBlockView calls={message.webSearch.calls} />
                   ) : null}
-                  {message.content && (ez2 || eq2 || eK2) ? (
+                  {message.content &&
+                  (isMissing6 || isMissing4 || isMissing5) ? (
                     Array.isArray(message.content) ? (
-                      tt2.map(tm2)
-                    ) : ez2 ? (
-                      tu2(tn2)
+                      getContent.map(tm2)
+                    ) : isMissing6 ? (
+                      renderTextContent(rawContent)
                     ) : null
                   ) : message.function_call || message.tool_calls ? null : (
                     <GrayItalicNote> </GrayItalicNote>
@@ -465,7 +471,7 @@ export function ResponseBlock({
                     gap="4"
                     className="empty:min-h-0 min-h-8"
                   >
-                    {eV2 && message.function_call ? (
+                    {isMissing3 && message.function_call ? (
                       <Row align="start" justify="start" gap="2" fullWidth>
                         <div className="w-9 h-9 bg-gray-200 rounded-md  flex-none flex items-center justify-center text-gray-500 transition-all group active:bg-gray-200 dark:bg-gray-700 overflow-hidden">
                           <PluginIcon size="regular" plugin={functionInfo} />
@@ -479,7 +485,7 @@ export function ResponseBlock({
                           <div>
                             <Trans
                               id="fgipLP"
-                              values={{
+                              /* Using <0>{0}</0>... */ values={{
                                 0: functionInfo?.title,
                               }}
                               components={{
@@ -493,59 +499,60 @@ export function ResponseBlock({
                         </Stack>
                       </Row>
                     ) : null}
-                    {eV2 &&
+                    {isMissing3 &&
                     message.tool_calls &&
                     Array.isArray(message.tool_calls)
                       ? message.tool_calls
-                          .filter((tool_call) => to2(tool_call))
-                          .map((item, index2) => {
-                            let toolResultMessage =
-                                getToolResultMessage?.(item),
-                              hasError = toolResultMessage?.format === "error";
+                          .filter((tool_call) => to(tool_call))
+                          .map((toolCall, index) => {
+                            const toolResultMessage =
+                              getToolResultMessage?.(toolCall);
+                            const hasError =
+                              toolResultMessage?.format === "error";
                             return (
-                              <ToolUseDetailsButtonView
-                                toolCall={item}
+                              <ToolUseDetailsButton
+                                toolCall={toolCall}
                                 hasError={hasError}
                                 lookupPluginByCallParam={
                                   lookupPluginByCallParam
                                 }
                                 onToolCallClick={() => {
                                   onToolCallClick?.({
-                                    toolCall: item,
+                                    toolCall,
                                     message,
                                   });
                                 }}
-                                key={index2}
+                                key={index}
                               />
                             );
                           })
                       : null}
-                    {audioEnabled && eQ2 && ts2 ? (
+                    {audioEnabled && eQ2 && isMissing2 ? (
                       <SpeechPlayer
                         onSettingClick={onSpeechSettingClick}
-                        content={tn2}
+                        content={rawContent}
                         playOnMount={playOnMount}
-                        ref={te2}
+                        ref={speechPlayerRef}
                         speechSettings={speechSettings}
                       />
                     ) : null}
                   </Column>
                 </>
               )}
-              {ez2 && message.citations?.length ? (
+              {isMissing6 && message.citations?.length ? (
                 <Stack data-element-id="citations-block" mt="2">
-                  <ResponseCitationsToggleButtonView
+                  <ResponseCitationsToggleButton
                     citations={message.citations}
                   />
                 </Stack>
               ) : null}
-              {ez2 && list.length && showActions ? (
-                <WebsearchSourcesButtonView
-                  sources={list}
+              {isMissing6 && sources.length && showActions ? (
+                <WebsearchSourcesButton
+                  sources={sources}
                   onClick={() =>
                     onWebSearchSourcesClick
                       ? onWebSearchSourcesClick({
-                          sources: list,
+                          sources,
                         })
                       : null
                   }
@@ -559,7 +566,7 @@ export function ResponseBlock({
               gap="1"
               textSize="sm"
               mt="2"
-              className={joinClassNames2(
+              className={joinClassNames(
                 "text-gray-500 -ms-10 sm:ms-0",
                 disabled || message.contextClearedAt
                   ? "opacity-50 pointer-events-none"
@@ -572,7 +579,7 @@ export function ResponseBlock({
                 onClick={() =>
                   onSetMessageThreadIndex?.({
                     message,
-                    threadIndex: tf2 - 1,
+                    threadIndex: threadIndex - 1,
                   })
                 }
                 disabled={disabled || message.contextClearedAt}
@@ -580,7 +587,7 @@ export function ResponseBlock({
                 <ChevronRightIcon className="w-4 h-4 rotate-180" />
               </button>{" "}
               <span>
-                {tf2 + 1}
+                {threadIndex + 1}
                 {" / "}
                 {message.threads.length + 1}
               </span>
@@ -591,7 +598,7 @@ export function ResponseBlock({
                 onClick={() =>
                   onSetMessageThreadIndex?.({
                     message,
-                    threadIndex: tf2,
+                    threadIndex,
                   })
                 }
               >
@@ -600,14 +607,14 @@ export function ResponseBlock({
             </Row>
           ) : null}
         </Stack>
-        {eW2 ? <ResponseTruncatedNotice reason={eW2} /> : null}
+        {reason ? <ResponseTruncatedNotice reason={reason} /> : null}
         {eG2 && message.finish === "incomplete" ? <MessageContentView /> : null}
       </div>
-      {list.length > 0 || list2.length > 0 ? (
+      {sources.length > 0 || fileAttachments.length > 0 ? (
         <SearchSourcesPopover
           containerRef={divRef}
-          webSearchSources={list}
-          fileAttachments={list2}
+          webSearchSources={sources}
+          fileAttachments={fileAttachments}
         />
       ) : null}
     </ArtifactErrorBoundary>

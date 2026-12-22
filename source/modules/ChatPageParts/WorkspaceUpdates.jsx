@@ -1,14 +1,15 @@
 import { CloudOffIcon } from "../icons/CloudOffAndGridIcons.jsx";
-import * as React from "react";
+import { useRef } from "react";
 import {
   ArrowUpRightIcon,
   NewspaperIcon,
-  NewVersionAlertView,
+  NewVersionAlert,
 } from "../ChatPage.jsx";
-import { joinClassNames } from "../ChatUtilities.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+import "../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
-import { VisibleView } from "./VisibleView.jsx";
-import { WorkspaceChangelogUpdateLinkView } from "./WorkspaceChangelogUpdateLinkView.jsx";
+import { MessageSkeleton } from "./MessageSkeleton.jsx";
+import { WorkspaceChangelogUpdateLink } from "./WorkspaceChangelogUpdateLink.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { Heading } from "../components/ui/Heading.jsx";
@@ -25,30 +26,30 @@ export function WorkspaceUpdates({
   onRetry,
   newVersionAvailable,
 }) {
-  let divRef = React.useRef(null),
-    matches = updates.length > 0,
-    isMissing = loading && !matches,
-    value = (
-      <a
-        data-element-id="workspace-changelog-all-updates-link"
-        href={homeURL ?? undefined}
-        aria-disabled={homeURL ? undefined : "true"}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="group inline-flex items-center gap-1 rounded-md text-sm font-medium text-blue-600 transition-colors hover:text-blue-700 focus-visible:outline-blue-500 focus-visible:outline-offset-2 aria-disabled:cursor-default aria-disabled:opacity-50 dark:text-blue-400 dark:hover:text-blue-300"
-      >
-        <Trans id="z7oe7-" />
-        <ArrowUpRightIcon
-          aria-hidden="true"
-          className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transform-none"
-        />
-      </a>
-    );
+  const divRef = useRef(null);
+  const matches = updates.length > 0;
+  const isMissing = loading && !matches;
+  const aElement = (
+    <a
+      data-element-id="workspace-changelog-all-updates-link"
+      href={homeURL ?? undefined}
+      aria-disabled={homeURL ? undefined : "true"}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group inline-flex items-center gap-1 rounded-md text-sm font-medium text-blue-600 transition-colors hover:text-blue-700 focus-visible:outline-blue-500 focus-visible:outline-offset-2 aria-disabled:cursor-default aria-disabled:opacity-50 dark:text-blue-400 dark:hover:text-blue-300"
+    >
+      <Trans id="z7oe7-" /* See changelog */ />
+      <ArrowUpRightIcon
+        aria-hidden="true"
+        className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transform-none"
+      />
+    </a>
+  );
   return (
     <Column minHeightZero>
       <Stack noShrink px="4" pb="2" pt="3.5">
         <Heading scale="sm" weight="semibold" tone="strong">
-          <Trans id="3ePd3I" />
+          <Trans id="3ePd3I" /* What's new */ />
         </Heading>
       </Stack>
       <Stack
@@ -63,7 +64,7 @@ export function WorkspaceUpdates({
         className="focus:outline-none"
       >
         <ResponsiveGrid columns={1} position="relative">
-          <VisibleView
+          <MessageSkeleton
             visible={isMissing}
             className={
               isMissing
@@ -79,7 +80,7 @@ export function WorkspaceUpdates({
           >
             {isMissing ? (
               <ScreenReaderText role="status">
-                <Trans id="Z3FXyt" />
+                <Trans id="Z3FXyt" /* Loading... */ />
               </ScreenReaderText>
             ) : matches ? (
               <ol
@@ -92,7 +93,7 @@ export function WorkspaceUpdates({
                     data-element-key={update.id}
                     key={update.id}
                   >
-                    <WorkspaceChangelogUpdateLinkView update={update} />
+                    <WorkspaceChangelogUpdateLink update={update} />
                   </li>
                 ))}
               </ol>
@@ -117,7 +118,7 @@ export function WorkspaceUpdates({
                   scale="sm"
                   className="text-slate-600 dark:text-slate-300"
                 >
-                  <Trans id="V0dXB5" />
+                  <Trans id="V0dXB5" /* Unable to load the latest updates. */ />
                 </Paragraph>
                 <Button
                   data-element-id="workspace-changelog-retry-button"
@@ -134,7 +135,7 @@ export function WorkspaceUpdates({
                   cursor="default"
                   className="mt-2 text-blue-600 hover:bg-blue-600/10 focus-visible:outline-blue-500 dark:text-blue-400 dark:hover:bg-blue-400/10"
                 >
-                  <Trans id="6gRgw8" />
+                  <Trans id="6gRgw8" /* Retry */ />
                 </Button>
               </Column>
             ) : (
@@ -153,7 +154,7 @@ export function WorkspaceUpdates({
                   <NewspaperIcon className="h-5 w-5" aria-hidden="true" />
                 </InlineRow>
                 <Paragraph mt="3" scale="sm" tone="soft">
-                  <Trans id="xwh17S" />
+                  <Trans id="xwh17S" /* No updates yet. */ />
                 </Paragraph>
               </Column>
             )}
@@ -168,7 +169,7 @@ export function WorkspaceUpdates({
           padding="1.5"
           extraClassName="dark:border-white/10"
         >
-          <NewVersionAlertView>{value}</NewVersionAlertView>
+          <NewVersionAlert>{aElement}</NewVersionAlert>
         </Stack>
       ) : (
         <Stack
@@ -179,7 +180,7 @@ export function WorkspaceUpdates({
           py="3"
           extraClassName="dark:border-white/10"
         >
-          {value}
+          {aElement}
         </Stack>
       )}
     </Column>

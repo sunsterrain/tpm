@@ -1,4 +1,4 @@
-import { joinClassNames } from "../../ChatUtilitiesParts/helpers/joinClassNames.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
 import { LINK_BUTTON_CLASS } from "../../ui/AccountFormStyles.jsx";
 
 // A button that looks like a blue link.

@@ -3,7 +3,7 @@ import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { CopyIcon } from "../icons/CopyIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { WarningTriangleIcon } from "../icons/WarningTriangleIcon.jsx";
-import * as React from "react";
+import { useState } from "react";
 import { messageFWsBTs3 } from "../ChatPage.jsx";
 import { FeatureUpgradeNotice } from "../account/FeatureUpgradeNotice.jsx";
 import { readFileAsDataURL } from "../attachments/AttachmentContentBuilders.jsx";
@@ -14,8 +14,7 @@ import { useAttachmentViewer } from "../chat/AttachmentAndImageViewer.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
-import JsCookieJsCookie from "js-cookie";
-import "react/jsx-runtime";
+import Cookies from "js-cookie";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
@@ -31,175 +30,203 @@ export function ShareArtifact({
   onOpenManageSharedLinks,
   showManageSharedLinks,
 }) {
-  let [flag, setFlag] = React.useState(false),
-    [text, setText] = React.useState(""),
-    [text2, setText2] = React.useState(""),
-    [flag2, setFlag2] = React.useState(false),
-    { i18n } = useLingui(),
-    chatRuntimeContext = useChatRuntimeContext(),
-    { attachmentRegistry } = useAttachmentViewer(),
-    [value, setValue] = React.useState(""),
-    [flag3, setFlag3] = React.useState(false),
-    [value2, setValue2] = React.useState(
-      title2 ||
-        CoreI18n._({
-          id: "xdkqLV",
-        }),
-    ),
-    [value3, setValue3] = React.useState(""),
-    isMissing = !chatRuntimeContext.userCanUse?.("share"),
-    handleClick = () => onOpenManageSharedLinks?.(shareTypes.ARTIFACT),
-    handleClick2 = () => {
-      navigator.clipboard?.writeText(value);
-      setFlag3(true);
-      setTimeout(() => setFlag3(false), 2e3);
-    },
-    handleClick3 = async () => {
-      setFlag(true);
-      setText("");
-      setFlag2(false);
-      setText2("");
-      try {
-        let options = {};
-        for (let item of extractAttachmentRefIds(source)) {
-          let options2,
-            attachmentRegistryEntry = attachmentRegistry[item],
-            options3 = {
-              name: attachmentRegistryEntry?.metadata?.name,
-              type: attachmentRegistryEntry?.metadata?.type,
-              size: attachmentRegistryEntry?.metadata?.size,
-            };
-          if (attachmentRegistryEntry?.sync?.url) {
-            let uRL = new URL(attachmentRegistryEntry.sync.url);
-            uRL.searchParams.delete("presign_token");
-            options2 = {
-              blobID: attachmentRegistryEntry.sync.blobID,
-              url: uRL.toString(),
-            };
-          } else {
-            options3.base64 = attachmentRegistryEntry?.metadata?.base64;
-            !options3.base64 &&
-              attachmentRegistryEntry?.metadata?.localBlobID &&
-              (options3.base64 = await getBlobAsDataURL(
-                attachmentRegistryEntry.metadata.localBlobID,
-              ).catch((error) => {
-                console.error("Failed to read artifact attachment", error);
-                return null;
-              }));
-            options3.base64 ||
-              typeof attachmentRegistryEntry?.text != "string" ||
-              (options3.base64 = await readFileAsDataURL(
-                new Blob([attachmentRegistryEntry.text], {
-                  type: options3.type || "text/plain",
-                }),
-              ));
-            if (!options3.base64) {
-              setText2(
-                CoreI18n._({
-                  id: "DmQp1t",
-                }),
-              );
-              continue;
-            }
-          }
-          options[item] = {
-            id: item,
-            type: attachmentRegistryEntry.type,
-            metadata: options3,
-            sync: options2,
+  const [showLoadingSpinner, setFlag] = useState(false);
+  const [text, setText] = useState("");
+  const [text2, setText2] = useState("");
+  const [flag2, setFlag2] = useState(false);
+  const { i18n } = useLingui();
+  const chatRuntimeContext = useChatRuntimeContext();
+  const { attachmentRegistry } = useAttachmentViewer();
+  const [value, setValue] = useState("");
+  const [flag3, setFlag3] = useState(false);
+  const [title, setValue2] = useState(
+    title2 ||
+      CoreI18n._({
+        id: "xdkqLV" /* Artifact */,
+      }),
+  );
+  const [value3, setValue3] = useState("");
+  const isMissing = !chatRuntimeContext.userCanUse?.("share");
+  const handleClick = () => onOpenManageSharedLinks?.(shareTypes.ARTIFACT);
+  const handleClick2 = () => {
+    navigator.clipboard?.writeText(value);
+    setFlag3(true);
+    setTimeout(() => setFlag3(false), 2e3);
+  };
+  const handleClick3 = async () => {
+    setFlag(true);
+    setText("");
+    setFlag2(false);
+    setText2("");
+    try {
+      const options = {};
+      for (const attachmentRefId of extractAttachmentRefIds(source)) {
+        let sync;
+        const attachmentRegistryEntry = attachmentRegistry[attachmentRefId];
+        const metadata = {
+          name: attachmentRegistryEntry?.metadata?.name,
+          type: attachmentRegistryEntry?.metadata?.type,
+          size: attachmentRegistryEntry?.metadata?.size,
+        };
+        if (attachmentRegistryEntry?.sync?.url) {
+          const uRL = new URL(attachmentRegistryEntry.sync.url);
+          uRL.searchParams.delete("presign_token");
+          sync = {
+            blobID: attachmentRegistryEntry.sync.blobID,
+            url: uRL.toString(),
           };
+        } else {
+          metadata.base64 = attachmentRegistryEntry?.metadata?.base64;
+          if (
+            !metadata.base64 &&
+            attachmentRegistryEntry?.metadata?.localBlobID
+          ) {
+            metadata.base64 = await getBlobAsDataURL(
+              attachmentRegistryEntry.metadata.localBlobID,
+            ).catch((error) => {
+              console.error("Failed to read artifact attachment", error);
+              return null;
+            });
+          }
+          if (
+            !(
+              metadata.base64 ||
+              typeof attachmentRegistryEntry?.text != "string"
+            )
+          ) {
+            metadata.base64 = await readFileAsDataURL(
+              new Blob([attachmentRegistryEntry.text], {
+                type: metadata.type || "text/plain",
+              }),
+            );
+          }
+          if (!metadata.base64) {
+            setText2(
+              CoreI18n._({
+                id: "DmQp1t" /* Some attachments are not available. The artifact will be shared without them. */,
+              }),
+            );
+            continue;
+          }
         }
-        let response = await fetch(
-          getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
-            "/api/cloud/shared_artifacts",
-          {
-            body: JSON.stringify({
-              source,
-              attachmentRegistry: options,
-              inputParams,
-              title: value2.trim() || title2 || "Artifact",
-              description: value3.trim(),
-            }),
-            headers: {
-              "Content-Type": "application/json",
-              Authorization:
-                "Bearer " + JsCookieJsCookie.get("typingmindcloud_token"),
-            },
-            method: "POST",
+        options[attachmentRefId] = {
+          id: attachmentRefId,
+          type: attachmentRegistryEntry.type,
+          metadata,
+          sync,
+        };
+      }
+      const response = await fetch(
+        getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
+          "/api/cloud/shared_artifacts",
+        {
+          body: JSON.stringify({
+            source,
+            attachmentRegistry: options,
+            inputParams,
+            title: title.trim() || title2 || "Artifact",
+            description: value3.trim(),
+          }),
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
           },
+          method: "POST",
+        },
+      );
+      if (response.status === 413) {
+        setText(
+          CoreI18n._({
+            id: "lt25TS" /* This artifact and its files are too large to share. */,
+          }),
         );
-        if (response.status === 413)
-          return void setText(
+        return;
+      }
+      if (response.status >= 400) {
+        const responseData = await response.json();
+        const NumberResult = Number(responseData.maxShares);
+        if (
+          responseData.error === "artifact_share_daily_limit" &&
+          NumberResult > 0
+        ) {
+          setText(
             CoreI18n._({
-              id: "lt25TS",
+              id: "Uf_P20" /* You can share up to {maxShares} artifacts in 24 hours. Try again later. */,
+              values: {
+                maxShares: NumberResult,
+              },
             }),
           );
-        if (response.status >= 400) {
-          let data = await response.json(),
-            NumberResult = Number(data.maxShares);
-          if (data.error === "artifact_share_daily_limit" && NumberResult > 0)
-            return void setText(
-              CoreI18n._({
-                id: "Uf_P20",
-                values: {
-                  maxShares: NumberResult,
-                },
-              }),
-            );
-          if (data.error === "artifact_share_public_daily_limit")
-            return void setText(
-              CoreI18n._({
-                id: "g-1v0t",
-              }),
-            );
-          if (data.error === "artifact_share_public_storage_full")
-            return void setText(
-              CoreI18n._({
-                id: "4zrChG",
-              }),
-            );
-          if (data.error === "artifact_share_busy")
-            return void setText(
-              CoreI18n._({
-                id: "O8BEhj",
-              }),
-            );
-          data.error === "artifact_storage_limit" && setFlag2(true);
-          let NumberResult2 = Number(data.maxBytes);
-          if (data.error === "artifact_storage_limit" && NumberResult2 > 0) {
-            let formatBytesResult = formatBytes(NumberResult2);
-            setText(
-              CoreI18n._({
-                id: "9Y8dnm",
-                values: {
-                  storageLimit: formatBytesResult,
-                },
-              }),
-            );
-            return;
-          }
-          setText(data.userMessage || i18n._(messageFWsBTs3));
           return;
         }
-        if (!response.ok) return void setText(i18n._(messageFWsBTs3));
-        let data2 = await response.json(),
-          value4 =
-            getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
-            "/artifacts/" +
-            data2.id;
-        setValue(value4);
-      } catch (error) {
-        setText(i18n._(messageFWsBTs3));
-        console.error(error);
-      } finally {
-        setFlag(false);
+        if (responseData.error === "artifact_share_public_daily_limit") {
+          setText(
+            CoreI18n._({
+              id: "g-1v0t" /* This workspace's public sharing has reached its limit for the last 24 hours. Try again lat... */,
+            }),
+          );
+          return;
+        }
+        if (responseData.error === "artifact_share_public_storage_full") {
+          setText(
+            CoreI18n._({
+              id: "4zrChG" /* This workspace's public sharing is full. Ask a workspace admin to make room. */,
+            }),
+          );
+          return;
+        }
+        if (responseData.error === "artifact_share_busy") {
+          setText(
+            CoreI18n._({
+              id: "O8BEhj" /* Another share is still in progress. Try again in a moment. */,
+            }),
+          );
+          return;
+        }
+        if (responseData.error === "artifact_storage_limit") {
+          setFlag2(true);
+        }
+        const NumberResult2 = Number(responseData.maxBytes);
+        if (
+          responseData.error === "artifact_storage_limit" &&
+          NumberResult2 > 0
+        ) {
+          const formatBytesResult = formatBytes(NumberResult2);
+          setText(
+            CoreI18n._({
+              id: "9Y8dnm" /* This artifact doesn't fit in the {storageLimit} of storage for shared artifacts. Delete so... */,
+              values: {
+                storageLimit: formatBytesResult,
+              },
+            }),
+          );
+          return;
+        }
+        setText(responseData.userMessage || i18n._(messageFWsBTs3));
+        return;
       }
-    };
+      if (!response.ok) {
+        setText(i18n._(messageFWsBTs3));
+        return;
+      }
+      const responseData = await response.json();
+      const value4 =
+        getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
+        "/artifacts/" +
+        responseData.id;
+      setValue(value4);
+    } catch (error) {
+      setText(i18n._(messageFWsBTs3));
+      console.error(error);
+    } finally {
+      setFlag(false);
+    }
+  };
   return (
     <Stack space="4">
       <div>
         <Heading layout="row" gap="2" scale="lg" weight="semibold">
-          <Trans id="P11XmC" />
+          <Trans id="P11XmC" /* Share artifact */ />
           {text2 ? (
             <WarningTriangleIcon
               role="img"
@@ -212,7 +239,15 @@ export function ShareArtifact({
           ) : null}
         </Heading>
         <Paragraph mt="1" scale="sm" tone="grayMuted">
-          {value ? <Trans id="zSQM3H" /> : <Trans id="aoLbaE" />}
+          {value ? (
+            <Trans
+              id="zSQM3H" /* Anyone with this link can view a snapshot of the artifact. */
+            />
+          ) : (
+            <Trans
+              id="aoLbaE" /* Create a public link to this snapshot. Later edits in your chat will not update the link. */
+            />
+          )}
         </Paragraph>
       </div>
       {isMissing ? <FeatureUpgradeNotice /> : null}
@@ -225,15 +260,15 @@ export function ShareArtifact({
               scale="sm"
               weight="medium"
             >
-              <Trans id="6YtxFj" />
+              <Trans id="6YtxFj" /* Name */ />
             </FieldLabel>
             <input
               data-element-id="share-artifact-name-input"
               type="text"
-              value={value2}
+              value={title}
               onChange={(event) => setValue2(event.target.value)}
               maxLength={120}
-              disabled={flag || isMissing}
+              disabled={showLoadingSpinner || isMissing}
               className="w-full px-3 py-2 border border-gray-300 dark:border-zinc-600 rounded-xl shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-sm dark:bg-zinc-800"
             />
           </div>
@@ -244,7 +279,7 @@ export function ShareArtifact({
               scale="sm"
               weight="medium"
             >
-              <Trans id="Nu4oKW" />
+              <Trans id="Nu4oKW" /* Description */ />
             </FieldLabel>
             <textarea
               data-element-id="share-artifact-description-textarea"
@@ -252,9 +287,9 @@ export function ShareArtifact({
               onChange={(event) => setValue3(event.target.value)}
               maxLength={500}
               rows={3}
-              disabled={flag || isMissing}
+              disabled={showLoadingSpinner || isMissing}
               placeholder={CoreI18n._({
-                id: "IsDQOH",
+                id: "IsDQOH" /* Optional. Shown on the public page. */,
               })}
               className="w-full px-3 py-2 border border-gray-300 dark:border-zinc-600 rounded-xl shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-sm dark:bg-zinc-800 resize-y"
             />
@@ -266,11 +301,11 @@ export function ShareArtifact({
           <div>
             <SplitRow mb="1.5">
               <FieldLabel scale="sm" weight="medium">
-                <Trans id="UmPgGd" />
+                <Trans id="UmPgGd" /* Public link */ />
               </FieldLabel>
               {flag3 ? (
                 <Text scale="xs" tone="success" className="dark:text-green-400">
-                  <Trans id="6V3Ea3" />
+                  <Trans id="6V3Ea3" /* Copied */ />
                 </Text>
               ) : null}
             </SplitRow>
@@ -289,7 +324,7 @@ export function ShareArtifact({
               >
                 <CopyIcon className="w-4 h-4" width="16px" height="16px" />
                 <span>
-                  <Trans id="he3ygx" />
+                  <Trans id="he3ygx" /* Copy */ />
                 </span>
               </ThemedButton>
             </Row>
@@ -298,7 +333,7 @@ export function ShareArtifact({
             <Paragraph scale="sm" tone="grayMuted">
               <Trans
                 id="n6LZjg"
-                components={{
+                /* Remove this share later in <0>Manage Shared Links</0>. */ components={{
                   0: (
                     <LinkButton
                       data-element-id="share-artifact-manage-shared-links-button"
@@ -316,21 +351,21 @@ export function ShareArtifact({
         <ThemedButton
           data-element-id="share-artifact-create-link-button"
           className="w-full"
-          disabled={flag || isMissing}
+          disabled={showLoadingSpinner || isMissing}
           onClick={handleClick3}
         >
-          {flag ? (
+          {showLoadingSpinner ? (
             <LoadingSpinner />
           ) : (
             <LinkIcon className="w-4 h-4" width="16px" height="16px" />
           )}
           <span>
-            {flag
+            {showLoadingSpinner
               ? CoreI18n._({
-                  id: "EFE1f0",
+                  id: "EFE1f0" /* Creating link… */,
                 })
               : CoreI18n._({
-                  id: "BIKrzb",
+                  id: "BIKrzb" /* Create shareable link */,
                 })}
           </span>
         </ThemedButton>
@@ -352,7 +387,7 @@ export function ShareArtifact({
                 variant="linkSoft"
                 weight="semibold"
               >
-                <Trans id="2Q43sq" />
+                <Trans id="2Q43sq" /* Manage Shared Links */ />
               </LinkButton>
             </>
           ) : null}

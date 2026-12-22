@@ -1,10 +1,9 @@
-import { JoinClassNames } from "./JoinClassNames.jsx";
-import "react/jsx-runtime";
+import { joinClassNames } from "./joinClassNames.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function LabeledCheckbox({
   checked,
   onChange,
-  label: label2,
+  label,
   description,
   disabled,
   labelClassName,
@@ -17,7 +16,7 @@ export function LabeledCheckbox({
     <label
       data-element-id={value}
       data-element-key={value2}
-      className={JoinClassNames(
+      className={joinClassNames(
         "flex items-center gap-x-2",
         containerClassName,
       )}
@@ -31,16 +30,16 @@ export function LabeledCheckbox({
         onChange={onChange}
         {...rest}
       />
-      {label2 ? (
+      {label ? (
         <Text
           tone="strong"
           weight="semibold"
-          className={JoinClassNames(
+          className={joinClassNames(
             labelClassName,
             description ? "flex flex-col gap-0.5" : "",
           )}
         >
-          {label2}
+          {label}
           {description ? (
             <Text tone="body" scale="sm" className="font-normal">
               {description}

@@ -1,4 +1,4 @@
-let options2 = {
+const MIME_TYPES_BY_EXTENSION = {
   md: "text/markdown",
   py: "text/x-python",
   txt: "text/plain",
@@ -22,8 +22,8 @@ let options2 = {
   ts: "application/typescript",
   sh: "application/x-shellscript",
 };
-export let getMimeTypeForPath = (value2) =>
-  options2[
+export const getMimeTypeForPath = (value2) =>
+  MIME_TYPES_BY_EXTENSION[
     String(value2 || "")
       .toLowerCase()
       .split(".")

@@ -1,18 +1,18 @@
 import { SYNCABLE_BLOCK_TYPES } from "../../state/ApplicationConstants.jsx";
-export async function createPresignedURLsForAgentTrainingFiles(value) {
-  if (!this.createPresignedBlobURLs || !value?.trainingFiles?.length)
-    return value;
-  let items = [],
-    items2 = [],
-    items3 = [];
-  if (value.blobSource === "org") {
-    let callback = (value2) =>
-        SYNCABLE_BLOCK_TYPES.includes(value2.type) &&
-        value2.sync?.url &&
-        !value2.sync?.blobID &&
-        value2.blobID,
-      callback2 = (url) => url?.includes("/hosted/blobs/"),
-      filtered = (value.trainingFiles || []).filter(callback);
+export async function createPresignedURLsForAgentTrainingFiles(presignedURLs) {
+  if (!this.createPresignedBlobURLs || !presignedURLs?.trainingFiles?.length)
+    return presignedURLs;
+  let items = [];
+  let items2 = [];
+  let filteredTrainingFiles = [];
+  if (presignedURLs.blobSource === "org") {
+    const callback = (trainingFile) =>
+      SYNCABLE_BLOCK_TYPES.includes(trainingFile.type) &&
+      trainingFile.sync?.url &&
+      !trainingFile.sync?.blobID &&
+      trainingFile.blobID;
+    const callback2 = (url) => url?.includes("/hosted/blobs/");
+    const filtered = (presignedURLs.trainingFiles || []).filter(callback);
     items2 = filtered
       .filter((item) => callback2(item.sync.url))
       .map((item) => ({
@@ -31,21 +31,23 @@ export async function createPresignedURLsForAgentTrainingFiles(value) {
           blobID: item.blobID,
         },
       }));
-    items3 = (value.trainingFiles || []).filter((item) => !callback(item));
-  } else items3 = value.trainingFiles || [];
-  let [items4, items5, items6] = await Promise.all([
+    filteredTrainingFiles = (presignedURLs.trainingFiles || []).filter(
+      (trainingFile) => !callback(trainingFile),
+    );
+  } else filteredTrainingFiles = presignedURLs.trainingFiles || [];
+  const [items4, items5, items6] = await Promise.all([
     this._createPresignedURLsForAttachments(items, {
       blobSource: "org-admin-user",
     }),
     this._createPresignedURLsForAttachments(items2, {
       blobSource: "org",
     }),
-    this._createPresignedURLsForAttachments(items3, {
-      blobSource: value.blobSource,
+    this._createPresignedURLsForAttachments(filteredTrainingFiles, {
+      blobSource: presignedURLs.blobSource,
     }),
   ]);
   return {
-    ...value,
+    ...presignedURLs,
     trainingFiles: [...items4, ...items5, ...items6],
   };
 }

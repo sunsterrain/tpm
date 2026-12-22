@@ -7,7 +7,8 @@ import {
   syncPhaseOrder,
   visibleSyncPhases,
 } from "../ChatPage.jsx";
-import { joinClassNames } from "../ChatUtilities.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+import "../ChatUtilities.jsx";
 import { RefreshIcon } from "../ChatStorage.jsx";
 import {
   appendProgressSample,
@@ -19,8 +20,7 @@ import { useServerHostConfig } from "../state/ServerHostConfigContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { DialogTitle } from "@headlessui/react";
 import { i18n as CoreI18n } from "@lingui/core";
-import * as React from "react";
-import "react/jsx-runtime";
+import { useEffect, useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
@@ -28,68 +28,71 @@ import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { InlineRow } from "../components/ui/InlineRow.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
-export function InitialSync({ active, failedHint, footer: footer2 }) {
-  let { i18n } = useLingui(),
-    serverHostConfig = useServerHostConfig(),
-    { syncEventRef, syncStatus, syncError, scheduleSync } = useSession(),
-    { progress, secondsRemaining, isStalled } = (function ({
-      syncEventRef: syncEventRef2,
-      enabled,
-    }) {
-      let [state, setState] = React.useState(initialSyncProgress),
-        [state2, setState2] = React.useState(null),
-        [flag, setFlag] = React.useState(false);
-      React.useEffect(() => {
-        if (!enabled) return;
-        let current = syncEventRef2.current,
-          items = [],
-          value = null,
-          callback = () => {
-            clearTimeout(value);
-            value = setTimeout(() => setFlag(true), 3e4);
-          },
-          helper = () => {
-            items = [];
-            setState(initialSyncProgress);
-            setState2(null);
-            setFlag(false);
-            callback();
-          },
-          helper2 = (state3) => {
-            state3.fraction !== null &&
-              (items = appendProgressSample(items, {
-                at: Date.now(),
-                fraction: state3.fraction,
-              }));
-            setState(state3);
-            setState2(estimateSyncEta(items));
-            setFlag(false);
-            state3.phase === SYNC_PHASE.finishing
-              ? clearTimeout(value)
-              : callback();
-          };
-        callback();
-        current.on("syncStarted", helper);
-        current.on("syncProgress", helper2);
-        return () => {
-          clearTimeout(value);
-          current.off("syncStarted", helper);
-          current.off("syncProgress", helper2);
-        };
-      }, [enabled, syncEventRef2]);
-      return {
-        progress: state,
-        secondsRemaining: state2,
-        isStalled: flag,
+export function InitialSync({ active, failedHint, footer }) {
+  const { i18n } = useLingui();
+  const serverHostConfig = useServerHostConfig();
+  const { syncEventRef, syncStatus, syncError, scheduleSync } = useSession();
+  const { progress, secondsRemaining, isStalled } = (function ({
+    syncEventRef,
+    enabled,
+  }) {
+    const [state, setState] = useState(initialSyncProgress);
+    const [secondsRemaining, setState2] = useState(null);
+    const [isStalled, setFlag] = useState(false);
+    useEffect(() => {
+      if (!enabled) return;
+      const current = syncEventRef.current;
+      let items = [];
+      let timer = null;
+      const callback = () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => setFlag(true), 3e4);
       };
-    })({
-      syncEventRef,
-      enabled: active,
-    }),
-    matches = progress.phase === SYNC_PHASE.finishing,
-    matches2 = progress.fraction !== null,
-    value2 = matches2 ? Math.floor(100 * progress.fraction) : null,
-    index = syncPhaseOrder.indexOf(progress.phase);
+      const helper = () => {
+        items = [];
+        setState(initialSyncProgress);
+        setState2(null);
+        setFlag(false);
+        callback();
+      };
+      const helper2 = (state3) => {
+        if (state3.fraction !== null) {
+          items = appendProgressSample(items, {
+            at: Date.now(),
+            fraction: state3.fraction,
+          });
+        }
+        setState(state3);
+        setState2(estimateSyncEta(items));
+        setFlag(false);
+        if (state3.phase === SYNC_PHASE.finishing) {
+          clearTimeout(timer);
+        } else {
+          callback();
+        }
+      };
+      callback();
+      current.on("syncStarted", helper);
+      current.on("syncProgress", helper2);
+      return () => {
+        clearTimeout(timer);
+        current.off("syncStarted", helper);
+        current.off("syncProgress", helper2);
+      };
+    }, [enabled, syncEventRef]);
+    return {
+      progress: state,
+      secondsRemaining,
+      isStalled,
+    };
+  })({
+    syncEventRef,
+    enabled: active,
+  });
+  const matches = progress.phase === SYNC_PHASE.finishing;
+  const matches2 = progress.fraction !== null;
+  const value2 = matches2 ? Math.floor(100 * progress.fraction) : null;
+  const index = syncPhaseOrder.indexOf(progress.phase);
   return (
     <>
       {syncStatus === "error" ? (
@@ -101,7 +104,7 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
             as="h2"
             className="mt-5 text-xl font-semibold text-gray-900 dark:text-white"
           >
-            <Trans id="tRRJG0" />
+            <Trans id="tRRJG0" /* We couldn't sync your data */ />
           </DialogTitle>
           <Paragraph
             mt="2"
@@ -126,7 +129,7 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
           >
             <RefreshIcon />
             <span>
-              <Trans id="KDw4GX" />
+              <Trans id="KDw4GX" /* Try again */ />
             </span>
           </ThemedButton>
         </Column>
@@ -142,10 +145,12 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
               as="h2"
               className="mt-5 text-xl font-semibold text-gray-900 dark:text-white"
             >
-              <Trans id="5g8jp2" />
+              <Trans id="5g8jp2" /* Syncing your data */ />
             </DialogTitle>
             <Paragraph mt="2" scale="sm" tone="grayMuted">
-              <Trans id="f3iIx7" />
+              <Trans
+                id="f3iIx7" /* We're downloading your chats and settings to this device. This only happens the first time... */
+              />
             </Paragraph>
           </Column>
           <Stack mt="8">
@@ -159,27 +164,30 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
               </span>
               <Text className="text-end" scale="sm" tone="grayMuted">
                 {(() => {
-                  if (matches) return <Trans id="e8n_SQ" />;
-                  if (!matches2) return <Trans id="JD3In6" />;
-                  if (secondsRemaining === null) return <Trans id="eqG_ck" />;
-                  if (secondsRemaining < 10) return <Trans id="SA5YVz" />;
+                  if (matches)
+                    return <Trans id="e8n_SQ" /* Opening your workspace… */ />;
+                  if (!matches2) return <Trans id="JD3In6" /* Starting… */ />;
+                  if (secondsRemaining === null)
+                    return <Trans id="eqG_ck" /* Estimating time left… */ />;
+                  if (secondsRemaining < 10)
+                    return <Trans id="SA5YVz" /* A few seconds left */ />;
                   if (secondsRemaining < 55) {
-                    let amount = 5 * Math.round(secondsRemaining / 5);
+                    const amount = 5 * Math.round(secondsRemaining / 5);
                     return (
                       <Trans
                         id="hJHiET"
-                        values={{
+                        /* About {roundedSeconds} seconds left */ values={{
                           roundedSeconds: amount,
                         }}
                       />
                     );
                   }
-                  let value = Math.round(secondsRemaining / 60);
+                  const roundedMinutes = Math.round(secondsRemaining / 60);
                   return (
                     <Trans
                       id="qCF04z"
-                      values={{
-                        roundedMinutes: value,
+                      /* About {roundedMinutes} minutes left */ values={{
+                        roundedMinutes,
                       }}
                     />
                   );
@@ -189,7 +197,7 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
             <div
               role="progressbar"
               aria-label={CoreI18n._({
-                id: "MJfnS3",
+                id: "MJfnS3" /* Sync progress */,
               })}
               aria-valuemin={0}
               aria-valuemax={100}
@@ -211,7 +219,7 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
           </Stack>
           <ol data-element-id="first-sync-steps" className="mt-6 space-y-3">
             {visibleSyncPhases.map((visibleSyncPhase, index2) => {
-              let value = (({ stepIndex, currentPhaseIndex }) =>
+              const value = (({ stepIndex, currentPhaseIndex }) =>
                 stepIndex < currentPhaseIndex
                   ? "done"
                   : stepIndex === currentPhaseIndex
@@ -245,32 +253,34 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
                     )}
                   >
                     {visibleSyncPhase === SYNC_PHASE.downloading ? (
-                      <Trans id="xY_EFz" />
+                      <Trans id="xY_EFz" /* Download chats */ />
                     ) : visibleSyncPhase === SYNC_PHASE.saving ? (
-                      <Trans id="zirzVH" />
+                      <Trans id="zirzVH" /* Save to this device */ />
                     ) : (
-                      <Trans id="kjCMjx" />
+                      <Trans id="kjCMjx" /* Connect to your workspace */ />
                     )}
                   </Text>
                   {value === "active" ? (
                     <Text className="tabular-nums" tone="grayMuted">
                       {(() => {
-                        let value3 = i18n.number(progress.completedChats);
+                        const completedChats = i18n.number(
+                          progress.completedChats,
+                        );
                         if (progress.totalChats > 0) {
-                          let value4 = i18n.number(progress.totalChats);
+                          const totalChats = i18n.number(progress.totalChats);
                           return (
                             <Trans
                               id="JzdlLe"
-                              values={{
-                                completedChats: value3,
-                                totalChats: value4,
+                              /* {completedChats} of {totalChats} */ values={{
+                                completedChats,
+                                totalChats,
                               }}
                             />
                           );
                         }
                         return progress.totalChats === null &&
                           progress.completedChats > 0
-                          ? value3
+                          ? completedChats
                           : null;
                       })()}
                     </Text>
@@ -281,20 +291,20 @@ export function InitialSync({ active, failedHint, footer: footer2 }) {
           </ol>
           {isStalled && !matches ? (
             <div className="mt-6 rounded-xl bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:bg-amber-500/10 dark:text-amber-200">
-              <Trans id="6vhi7n" />{" "}
+              <Trans id="6vhi7n" /* This is taking longer than usual. */ />{" "}
               <button
                 data-element-id="first-sync-reload-button"
                 type="button"
                 onClick={() => window.location.reload()}
                 className="font-semibold underline underline-offset-2"
               >
-                <Trans id="U_eBjN" />
+                <Trans id="U_eBjN" /* Reload the page */ />
               </button>
             </div>
           ) : null}
         </>
       )}
-      {footer2}
+      {footer}
     </>
   );
 }

@@ -19,7 +19,7 @@ import {
 import { ModelCapabilityIndicators } from "../providers/ModelCapabilityIndicators.jsx";
 import { ModelAndProviderIcons } from "../providers/ModelAndProviderIcons.jsx";
 import { SidebarThemedIconButton } from "../ui/SidebarIconButton.jsx";
-import { filterByTitleSearch, joinClassNames } from "../ChatUtilities.jsx";
+import { filterByTitleSearch } from "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
@@ -28,8 +28,7 @@ import {
   SortableContext,
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
-import * as React from "react";
-import "react/jsx-runtime";
+import { useEffect, useMemo, useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Column } from "../components/ui/Column.jsx";
@@ -41,6 +40,7 @@ import { ScreenReaderText } from "../components/ui/ScreenReaderText.jsx";
 import { IconButton } from "../components/ui/IconButton.jsx";
 import { MenuItemButton } from "../components/ui/MenuItemButton.jsx";
 import { Dragging as SharedDragging, Handle } from "../Dragging.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
 export function ModelList({
   allModels,
   onToggleModelInstalled,
@@ -59,39 +59,49 @@ export function ModelList({
   modelsWithLimits = [],
   showModelSettingIndicators = true,
 }) {
-  let { i18n, _: _10 } = useLingui(),
-    [flag, setFlag] = React.useState(false),
-    [value, setValue] = React.useState(""),
-    [flag2, setFlag2] = React.useState(false),
-    [state, setState] = React.useState(new Set()),
-    [flag3, setFlag3] = React.useState(false),
-    [state2, setState2] = React.useState(null),
-    [_, callback] = React.useState(false),
-    value2 = React.useMemo(
-      () => allModels.map((allModel) => allModel.id),
-      [flag],
-    ),
-    filtered = allModels.filter(
-      (allModel) => !allModel.source && !allModel.system,
-    ),
-    items = React.useMemo(() => {
-      if (flag2) return filterByTitleSearch(filtered, value);
-      if (flag) {
-        let filtered2 = allModels.filter((allModel) => allModel.installed);
-        state2 &&
-          filtered2.sort(
-            (left, right) => state2.indexOf(left.id) - state2.indexOf(right.id),
-          );
-        return filtered2;
+  const { i18n, _: _10 } = useLingui();
+  const [showHandle, setFlag] = useState(false);
+  const [value, setValue] = useState("");
+  const [showLabeledCheckbox, setFlag2] = useState(false);
+  const [state, setState] = useState(new Set());
+  const [flag3, setFlag3] = useState(false);
+  const [ids, setState2] = useState(null);
+  const [_, callback] = useState(false);
+  const getAllModelIDs = useMemo(
+    () => allModels.map((allModel) => allModel.id),
+    [showHandle],
+  );
+  const filtered = allModels.filter(
+    (allModel) => !allModel.source && !allModel.system,
+  );
+  const items = useMemo(() => {
+    if (showLabeledCheckbox) return filterByTitleSearch(filtered, value);
+    if (showHandle) {
+      const filtered = allModels.filter((allModel) => allModel.installed);
+      if (ids) {
+        filtered.sort(
+          (left, right) => ids.indexOf(left.id) - ids.indexOf(right.id),
+        );
       }
-      return filterByTitleSearch(
-        [...allModels].sort(
-          (left, right) => value2.indexOf(left.id) - value2.indexOf(right.id),
-        ),
-        value,
-      );
-    }, [allModels, value, flag2, filtered, flag, state2, value2]);
-  React.useEffect(() => {
+      return filtered;
+    }
+    return filterByTitleSearch(
+      [...allModels].sort(
+        (left, right) =>
+          getAllModelIDs.indexOf(left.id) - getAllModelIDs.indexOf(right.id),
+      ),
+      value,
+    );
+  }, [
+    allModels,
+    value,
+    showLabeledCheckbox,
+    filtered,
+    showHandle,
+    ids,
+    getAllModelIDs,
+  ]);
+  useEffect(() => {
     let setTimeoutResult;
     if (flag3) {
       setTimeoutResult = setTimeout(() => {
@@ -102,29 +112,29 @@ export function ModelList({
       };
     }
   }, [flag3]);
-  let size = state.size,
-    callback2 = async () => {
-      callback(true);
-      try {
-        await onDeleteModels([...state]);
-        setState(new Set());
-        setFlag2(false);
-        setValue("");
-      } catch (error) {
-        toast.error(i18n._(messageFWsBTs2));
-        console.error("Error while deleting models", error);
-      } finally {
-        callback(false);
-      }
-    },
-    isMissing = !flag,
-    value3 = React.useMemo(
-      () => (Array.isArray(defaultModel) ? defaultModel : [defaultModel]),
-      [defaultModel],
-    );
+  const size = state.size;
+  const handleDeleteModels = async () => {
+    callback(true);
+    try {
+      await onDeleteModels([...state]);
+      setState(new Set());
+      setFlag2(false);
+      setValue("");
+    } catch (error) {
+      toast.error(i18n._(messageFWsBTs2));
+      console.error("Error while deleting models", error);
+    } finally {
+      callback(false);
+    }
+  };
+  const isMissing = !showHandle;
+  const getDefaultModel = useMemo(
+    () => (Array.isArray(defaultModel) ? defaultModel : [defaultModel]),
+    [defaultModel],
+  );
   return (
     <Column fullWidth fullHeight className="max-h-full" gap="4">
-      {flag ? (
+      {showHandle ? (
         <Stack layout="row" align="stretch" justify="end" gap="2">
           <ThemedButton
             data-element-id="models-list-sort-by-name-button"
@@ -150,7 +160,7 @@ export function ModelList({
           >
             <SortDescendingIcon className="w-5 h-5 shrink-0" />
             <Text nowrap>
-              <Trans id="1_ytlt" />
+              <Trans id="1_ytlt" /* Sort A–Z */ />
             </Text>
           </ThemedButton>
           <ConfirmationButton
@@ -164,26 +174,28 @@ export function ModelList({
               <span
                 data-tooltip-id="global"
                 data-tooltip-content={_10({
-                  id: "GdhD7H",
+                  id: "GdhD7H" /* Click again to confirm */,
                 })}
               >
-                <Trans id="Aqw8Kb" />
+                <Trans id="Aqw8Kb" /* Sure? */ />
               </span>
             )}
           >
-            <Trans id="dEgA5A" />
+            <Trans id="dEgA5A" /* Cancel */ />
           </ConfirmationButton>
           <ThemedButton
             data-element-id="models-list-sort-save-button"
             onClick={async () => {
-              state2 && (await onUpdateInstalledModelsOrder(state2));
+              if (ids) {
+                await onUpdateInstalledModelsOrder(ids);
+              }
               setState2(null);
               setFlag(false);
             }}
             theme="slate"
             size="size10"
           >
-            <Trans id="DPfwMq" />
+            <Trans id="DPfwMq" /* Done */ />
           </ThemedButton>
         </Stack>
       ) : (
@@ -193,7 +205,7 @@ export function ModelList({
               data-element-id="models-list-search-input"
               type="search"
               placeholder={_10({
-                id: "YIix5Y",
+                id: "YIix5Y" /* Search... */,
               })}
               containerClassName="w-full"
               value={value}
@@ -218,7 +230,7 @@ export function ModelList({
                       disabled={updateModelSettingLoading}
                     >
                       <ScreenReaderText>
-                        <Trans id="aR3Jrq" />
+                        <Trans id="aR3Jrq" /* Open options */ />
                       </ScreenReaderText>
                       <MoreVerticalIcon className="w-5 h-5 shrink-0" />
                     </MenuButton>
@@ -244,7 +256,7 @@ export function ModelList({
                         >
                           <SortDescendingIcon className="w-5 h-5" />
                           <Text nowrap>
-                            <Trans id="toJdZA" />
+                            <Trans id="toJdZA" /* Reorder */ />
                           </Text>
                         </MenuItemButton>
                       </MenuItem>
@@ -266,7 +278,7 @@ export function ModelList({
                         >
                           <ListLayoutIcon className="w-5 h-5" />
                           <Text nowrap>
-                            <Trans id="knMzjB" />
+                            <Trans id="knMzjB" /* Bulk action */ />
                           </Text>
                         </MenuItemButton>
                       </MenuItem>
@@ -276,15 +288,17 @@ export function ModelList({
               </Menu>
             )}
           </CenteredRow>
-          {flag2 ? (
+          {showLabeledCheckbox ? (
             <Row justify="end" gap="2">
               <LabeledCheckbox
                 data-element-id="models-list-select-all-checkbox"
                 checked={size === items.length}
                 onChange={(event) => {
-                  event.target.checked
-                    ? setState(new Set(items.map((item) => item.id)))
-                    : setState(new Set());
+                  if (event.target.checked) {
+                    setState(new Set(items.map((item) => item.id)));
+                  } else {
+                    setState(new Set());
+                  }
                 }}
                 disabled={_}
               />
@@ -301,7 +315,7 @@ export function ModelList({
                 >
                   <InlineRow gap="2" px="2" minZero>
                     <Text truncate>
-                      <Trans id="knMzjB" />
+                      <Trans id="knMzjB" /* Bulk action */ />
                     </Text>
                     <span className="flex items-center justify-center px-1.5 min-w-5 shrink-0 group-disabled:text-neutral-200 h-5 bg-slate-900/20 dark:bg-white/20 dark:group-disabled:text-neutral-400 rounded-full text-sm">
                       <span>{size}</span>
@@ -320,7 +334,7 @@ export function ModelList({
                       <IconButton
                         data-element-id="models-list-bulk-delete-menu-item"
                         onClickCapture={(event) => {
-                          if (flag3) callback2();
+                          if (flag3) handleDeleteModels();
                           else {
                             event.stopPropagation();
                             setFlag3(true);
@@ -342,9 +356,9 @@ export function ModelList({
                         </span>
                         <span>
                           {flag3 ? (
-                            <Trans id="Aqw8Kb" />
+                            <Trans id="Aqw8Kb" /* Sure? */ />
                           ) : (
-                            <Trans id="cnGeoo" />
+                            <Trans id="cnGeoo" /* Delete */ />
                           )}
                         </span>
                       </IconButton>
@@ -374,23 +388,24 @@ export function ModelList({
           textAlign="center"
           className="text-slate-600 dark:text-slate-400"
         >
-          <Trans id="N89cp7" />
+          <Trans id="N89cp7" /* No models found for */ />
           {' "'}
           {value}"
         </Stack>
       ) : null}
       {items.length > 0 ? (
         <Paragraph tone="body" scale="xs" antialiased className="-mb-1">
-          <Trans id="g7jwTg" /> {items.length} <Trans id="BwJKBw" />{" "}
-          {allModels.length} <Trans id="1SZ1vp" />
+          <Trans id="g7jwTg" /* Showing */ /> {items.length}{" "}
+          <Trans id="BwJKBw" /* of */ /> {allModels.length}{" "}
+          <Trans id="1SZ1vp" /* models */ />
         </Paragraph>
       ) : null}
       <SharedDragging
         onDragEnd={({ active, over }) => {
-          let mapped = items.map((item) => item.id),
-            index = mapped.findIndex((item) => item === active.id),
-            index2 = mapped.findIndex((item) => item === over.id);
-          setState2(arrayMove(mapped, index, index2));
+          const mapped = items.map((item) => item.id);
+          const index = mapped.findIndex((item) => item === active.id);
+          const mappedIndex = mapped.findIndex((item) => item === over.id);
+          setState2(arrayMove(mapped, index, mappedIndex));
         }}
       >
         <SortableContext items={items} strategy={verticalListSortingStrategy}>
@@ -401,33 +416,35 @@ export function ModelList({
             className={joinClassNames(
               "flex-grow",
               className,
-              flag ? "space-y-2" : "",
+              showHandle ? "space-y-2" : "",
             )}
           >
             <Column
               data-element-id="models-list-list"
               fullWidth
               className={joinClassNames(
-                flag ? "gap-2" : " gap-1",
+                showHandle ? "gap-2" : " gap-1",
                 modelListClassName,
               )}
             >
-              {items.map((item) => {
-                let showCustomParamsIndicator = modelsWithCustomParams.includes(
-                    item.id,
-                  ),
-                  showLimitsIndicator = modelsWithLimits.includes(item.id),
-                  matches =
-                    Date.now() - new Date(item.releaseDate).getTime() <= 6048e5;
+              {items.map((modelInfo) => {
+                const showCustomParamsIndicator =
+                  modelsWithCustomParams.includes(modelInfo.id);
+                const showLimitsIndicator = modelsWithLimits.includes(
+                  modelInfo.id,
+                );
+                const matches =
+                  Date.now() - new Date(modelInfo.releaseDate).getTime() <=
+                  6048e5;
                 return (
                   <SortableItem
-                    id={item.id}
+                    id={modelInfo.id}
                     customHandlePosition={true}
-                    key={item.id}
+                    key={modelInfo.id}
                   >
                     {({ listeners, attributes }) => (
                       <div
-                        {...(flag
+                        {...(showHandle
                           ? {
                               ...listeners,
                               ...attributes,
@@ -437,7 +454,7 @@ export function ModelList({
                         <LazyRenderContainer minHeight={56}>
                           <Row
                             data-element-id="models-list-model-item"
-                            data-element-key={item.id}
+                            data-element-key={modelInfo.id}
                             gap="4"
                             position="relative"
                             rounded="xl"
@@ -446,30 +463,32 @@ export function ModelList({
                             className={joinClassNames(
                               "transition-all",
                               itemClassName,
-                              flag2
-                                ? state.has(item.id)
+                              showLabeledCheckbox
+                                ? state.has(modelInfo.id)
                                   ? "bg-slate-900/20 dark:bg-white/20"
                                   : "hover:bg-gray-100 text-gray-900 dark:text-white dark:hover:bg-zinc-900"
-                                : flag
+                                : showHandle
                                   ? "shadow-sm border border-slate-200 dark:border-slate-700 cursor-grab"
-                                  : selectedModelID === item.id
+                                  : selectedModelID === modelInfo.id
                                     ? "bg-slate-900/20 dark:bg-white/20"
                                     : " hover:bg-slate-900/10 dark:hover:bg-white/20",
                             )}
                           >
-                            {flag2 ? (
+                            {showLabeledCheckbox ? (
                               <LabeledCheckbox
                                 data-element-id="models-list-model-checkbox"
-                                id={`checkbox-${item.id}`}
+                                id={`checkbox-${modelInfo.id}`}
                                 type="checkbox"
-                                checked={state.has(item.id)}
+                                checked={state.has(modelInfo.id)}
                                 containerClassName="relative z-10"
                                 onChange={() => {
                                   setState((previousState) => {
-                                    let set = new Set(previousState);
-                                    previousState.has(item.id)
-                                      ? set.delete(item.id)
-                                      : set.add(item.id);
+                                    const set = new Set(previousState);
+                                    if (previousState.has(modelInfo.id)) {
+                                      set.delete(modelInfo.id);
+                                    } else {
+                                      set.add(modelInfo.id);
+                                    }
                                     return set;
                                   });
                                 }}
@@ -479,7 +498,9 @@ export function ModelList({
                               data-element-id="models-list-model-select-button"
                               role="button"
                               onClick={() => {
-                                isMissing && !flag2 && onModelSelected(item);
+                                if (isMissing && !showLabeledCheckbox) {
+                                  onModelSelected(modelInfo);
+                                }
                               }}
                               antialiased
                               py="2"
@@ -491,8 +512,8 @@ export function ModelList({
                             >
                               <Row gap="2">
                                 <ModelAndProviderIcons
-                                  model={item.id}
-                                  defaultURL={item.iconUrl}
+                                  model={modelInfo.id}
+                                  defaultURL={modelInfo.iconUrl}
                                   size="rounded-small"
                                 />
                                 <Column
@@ -503,7 +524,7 @@ export function ModelList({
                                 >
                                   <Row align="start" gap="1">
                                     <Text
-                                      title={item.title}
+                                      title={modelInfo.title}
                                       minZero
                                       className="line-clamp-2 break-words"
                                       scale="sm"
@@ -511,7 +532,7 @@ export function ModelList({
                                       tone="strong"
                                       extraClassName="transition-colors"
                                     >
-                                      {item.title}
+                                      {modelInfo.title}
                                     </Text>
                                     {matches ? (
                                       <Text
@@ -521,10 +542,10 @@ export function ModelList({
                                         weight="semibold"
                                         extraClassName="text-green-500"
                                       >
-                                        <Trans id="p6NueD" />
+                                        <Trans id="p6NueD" /* NEW */ />
                                       </Text>
                                     ) : null}
-                                    {value3.includes(item.id) ? (
+                                    {getDefaultModel.includes(modelInfo.id) ? (
                                       <InlineRow
                                         mt="0.5"
                                         noShrink
@@ -534,7 +555,7 @@ export function ModelList({
                                         extraClassName="justify-center"
                                         data-tooltip-id="global"
                                         data-tooltip-content={_10({
-                                          id: "OtTlfU",
+                                          id: "OtTlfU" /* Default model */,
                                         })}
                                       >
                                         <CheckIcon className="w-2.5 h-2.5" />
@@ -543,7 +564,7 @@ export function ModelList({
                                   </Row>
                                   <Row gap="2">
                                     <ModelCapabilityIndicators
-                                      modelInfo={item}
+                                      modelInfo={modelInfo}
                                     />
                                     {showModelSettingIndicators ? (
                                       <ShowCustomParamsIndicatorShowLimitsIndicatorView
@@ -564,37 +585,42 @@ export function ModelList({
                               spaceX="2"
                               className={joinClassNames(
                                 "ms-auto",
-                                flag2 ? "pointer-events-none" : "",
+                                showLabeledCheckbox
+                                  ? "pointer-events-none"
+                                  : "",
                               )}
                             >
-                              {flag ? (
+                              {showHandle ? (
                                 <Handle className="w-5 h-5" />
                               ) : showToggleInstalled ? (
                                 <ConfigurableToggleSwitch
                                   data-element-id="models-list-model-installed-toggle"
-                                  enabled={item.installed}
+                                  enabled={modelInfo.installed}
                                   setEnabled={() => {
-                                    item.installed
-                                      ? onToggleModelInstalled({
-                                          modelID: item.id,
-                                          enabled: false,
-                                        })
-                                      : onToggleModelInstalled({
-                                          modelID: item.id,
-                                          enabled: true,
-                                        });
+                                    if (modelInfo.installed) {
+                                      onToggleModelInstalled({
+                                        modelID: modelInfo.id,
+                                        enabled: false,
+                                      });
+                                    } else {
+                                      onToggleModelInstalled({
+                                        modelID: modelInfo.id,
+                                        enabled: true,
+                                      });
+                                    }
                                   }}
                                   locked={
-                                    flag2 ||
+                                    showLabeledCheckbox ||
                                     updateModelSettingLoading ||
-                                    (value3.includes(item?.id) &&
-                                      item.installed)
+                                    (getDefaultModel.includes(modelInfo?.id) &&
+                                      modelInfo.installed)
                                   }
                                   data-tooltip-id="global"
                                   data-tooltip-content={
-                                    value3.includes(item?.id) && item.installed
+                                    getDefaultModel.includes(modelInfo?.id) &&
+                                    modelInfo.installed
                                       ? _10({
-                                          id: "t620--",
+                                          id: "t620--" /* You can't disable the default model */,
                                         })
                                       : null
                                   }

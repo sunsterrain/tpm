@@ -1,9 +1,9 @@
 import { getModelPrice } from "../getModelPrice.jsx";
-export let estimatePromptCostUSD = (value2, value3, value4) =>
+export const estimatePromptCostUSD = (estimatedTokens, model, modelInfo) =>
   getModelPrice({
     usage: {
-      prompt_tokens: value2,
+      prompt_tokens: estimatedTokens,
     },
-    model: value3,
-    modelInfo: value4,
+    model,
+    modelInfo,
   }).totalCostUSD;

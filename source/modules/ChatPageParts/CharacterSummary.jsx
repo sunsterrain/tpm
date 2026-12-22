@@ -1,4 +1,4 @@
-import * as React from "react";
+import { useCallback, useMemo, useState } from "react";
 import "../ChatPage.jsx";
 import { AppDialog } from "../Dialog.jsx";
 import { ConversationMessages } from "../MessageContent.jsx";
@@ -13,8 +13,8 @@ import {
 import BuiltInPluginCatalog from "../data/BuiltInPluginCatalog.jsx";
 import { useInstalledModels } from "../providers/InstalledModelsHook.jsx";
 import { Trans } from "@lingui/react";
-import { MessageUserAvatarButtonView } from "./MessageUserAvatarButtonView.jsx";
-import { ChatAvatarContainerView } from "./ChatAvatarContainerView.jsx";
+import { MessageUserAvatarButton } from "./MessageUserAvatarButton.jsx";
+import { ChatAvatarContainer } from "./ChatAvatarContainer.jsx";
 import { MultiResponseGroup } from "./MultiResponseGroup.jsx";
 import { ToolCallDetails } from "./ToolCallDetails.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
@@ -32,106 +32,102 @@ export function CharacterSummary({
   showOpenInCodePen,
   showThinkingBlock,
 }) {
-  let [hideTrainingMessages, setHideTrainingMessages] = React.useState(true),
-    [toolCall, setToolCall] = React.useState(null),
-    [state, setState] = React.useState(() => new Set()),
-    character = chat?.character,
-    { getModelInfo } = useInstalledModels(),
-    found = (chat?.messages || []).find((item) => item.role === "system"),
-    items = React.useMemo(
-      () => chat?.linkedPlugins || found?.plugins || [],
-      [chat, found],
-    ),
-    userProfilePicURL =
-      chat.userProfilePicURL || found?.userProfilePicURL || overrideUserAvatar,
-    value = React.useMemo(
-      () =>
-        (chat?.messages || []).filter(
-          (item) => item.type === "training-message",
-        ).length,
-      [chat],
-    ),
-    value2 = React.useMemo(
-      () =>
-        new Map(
-          (chat.messages || [])
-            .flatMap((item) =>
-              item.type === "tm_multi_responses"
-                ? (item.responses || []).flatMap(
-                    (item2) => item2?.messages || [],
-                  )
-                : item,
-            )
-            .filter((item) => item?.role === "tool" && item.tool_call_id)
-            .map((item) => [item.tool_call_id, item]),
-        ),
-      [chat.messages],
-    ),
-    getToolResultMessage = React.useCallback(
-      (value3) => value2.get(value3?.id),
-      [value2],
-    ),
-    handleToolCallClick = React.useCallback(({ toolCall: toolCall2 }) => {
-      setToolCall(toolCall2);
-    }, []),
-    handleArtifactSelect = React.useCallback((value3) => {
-      setState((previousState) => new Set(previousState).add(value3));
-    }, []),
-    _ = React.useCallback(
-      (value3) => {
-        let items2 = [
-          ...BuiltInPluginCatalog,
-          ...items,
-          SEARCH_KB_PLUGIN,
-          READ_KB_DOCUMENT_PLUGIN,
-          ATTACHMENTS_PLUGIN,
-          TOOLBOX_PLUGIN,
-        ];
-        if (value3.pluginUUID) {
-          let found2 = items2.find((item) => item.uuid === value3.pluginUUID);
-          if (found2) return found2;
-        }
-        if (value3.function)
-          return items2.find((item) =>
-            Array.isArray(item.mcpDetails?.tools)
-              ? item.mcpDetails.tools.some(
-                  (tool) => tool === value3.function.name,
+  const [hideTrainingMessages, setHideTrainingMessages] = useState(true);
+  const [toolCall, setToolCall] = useState(null);
+  const [state, setState] = useState(() => new Set());
+  const character = chat?.character;
+  const { getModelInfo } = useInstalledModels();
+  const found = (chat?.messages || []).find(
+    (message) => message.role === "system",
+  );
+  const items = useMemo(
+    () => chat?.linkedPlugins || found?.plugins || [],
+    [chat, found],
+  );
+  const userProfilePicURL =
+    chat.userProfilePicURL || found?.userProfilePicURL || overrideUserAvatar;
+  const trainingMessagesCount = useMemo(
+    () =>
+      (chat?.messages || []).filter(
+        (message) => message.type === "training-message",
+      ).length,
+    [chat],
+  );
+  const value2 = useMemo(
+    () =>
+      new Map(
+        (chat.messages || [])
+          .flatMap((message) =>
+            message.type === "tm_multi_responses"
+              ? (message.responses || []).flatMap(
+                  (response) => response?.messages || [],
                 )
-              : item.id === value3.function.name ||
-                getPluginFunctions(item).some(
-                  (item2) => item2.openaiSpec?.name === value3.function.name,
-                ),
-          );
-      },
-      [items],
-    ),
-    findCharacterByID = React.useCallback(
-      (value3) => ({
-        id: value3,
-      }),
-      [],
-    ),
-    renderAvatar = React.useCallback(
-      (value3, value4) => (
-        <MessageUserAvatarButtonView
-          message={value3}
-          fallbackCharacter={character}
-          fallbackModel={chat.model}
-          fallbackAvatarURL={value4 || botAvatar}
-          findCharacterByID={findCharacterByID}
-          userProfilePicURL={userProfilePicURL}
-          lookupPluginByCallParam={_}
-        />
+              : message,
+          )
+          .filter((message) => message?.role === "tool" && message.tool_call_id)
+          .map((item) => [item.tool_call_id, item]),
       ),
-      [
-        character,
-        chat.model,
-        botAvatar,
-        findCharacterByID,
-        userProfilePicURL,
-        _,
-      ],
-    );
+    [chat.messages],
+  );
+  const getToolResultMessage = useCallback(
+    (value3) => value2.get(value3?.id),
+    [value2],
+  );
+  const handleToolCallClick = useCallback(({ toolCall }) => {
+    setToolCall(toolCall);
+  }, []);
+  const handleArtifactSelect = useCallback((previousState2) => {
+    setState((previousState) => new Set(previousState).add(previousState2));
+  }, []);
+  const _ = useCallback(
+    (value3) => {
+      const items2 = [
+        ...BuiltInPluginCatalog,
+        ...items,
+        SEARCH_KB_PLUGIN,
+        READ_KB_DOCUMENT_PLUGIN,
+        ATTACHMENTS_PLUGIN,
+        TOOLBOX_PLUGIN,
+      ];
+      if (value3.pluginUUID) {
+        const found = items2.find((item) => item.uuid === value3.pluginUUID);
+        if (found) return found;
+      }
+      if (value3.function)
+        return items2.find((item) =>
+          Array.isArray(item.mcpDetails?.tools)
+            ? item.mcpDetails.tools.some(
+                (tool) => tool === value3.function.name,
+              )
+            : item.id === value3.function.name ||
+              getPluginFunctions(item).some(
+                (pluginFunction) =>
+                  pluginFunction.openaiSpec?.name === value3.function.name,
+              ),
+        );
+    },
+    [items],
+  );
+  const findCharacterByID = useCallback(
+    (id) => ({
+      id,
+    }),
+    [],
+  );
+  const renderAvatar = useCallback(
+    (message, iconUrl) => (
+      <MessageUserAvatarButton
+        message={message}
+        fallbackCharacter={character}
+        fallbackModel={chat.model}
+        fallbackAvatarURL={iconUrl || botAvatar}
+        findCharacterByID={findCharacterByID}
+        userProfilePicURL={userProfilePicURL}
+        lookupPluginByCallParam={_}
+      />
+    ),
+    [character, chat.model, botAvatar, findCharacterByID, userProfilePicURL, _],
+  );
   return (
     <AttachmentViewerProvider attachmentRegistry={chat.attachmentRegistry}>
       <div>
@@ -164,7 +160,7 @@ export function CharacterSummary({
             </Column>
           </CenteredRow>
         ) : null}
-        {value > 0 && hideTrainingMessages ? (
+        {trainingMessagesCount > 0 && hideTrainingMessages ? (
           <CenteredRow
             px="2"
             mt="8"
@@ -176,8 +172,8 @@ export function CharacterSummary({
           >
             <Trans
               id="fmLRjM"
-              values={{
-                trainingMessagesCount: value,
+              /* {trainingMessagesCount} training messages hidden */ values={{
+                trainingMessagesCount,
               }}
             />
             <LinkButton
@@ -185,31 +181,32 @@ export function CharacterSummary({
               weight="semibold"
               onClick={() => setHideTrainingMessages(false)}
             >
-              <Trans id="fNqU0V" />
+              <Trans id="fNqU0V" /* (Show) */ />
             </LinkButton>
           </CenteredRow>
         ) : null}
         <Stack className="chat-messages-container" mx="auto" fullWidth pb="10">
-          <ChatAvatarContainerView
+          <ChatAvatarContainer
             messages={chat.messages}
             showThinkingBlock={showThinkingBlock}
             renderAvatar={renderAvatar}
             activityGroupClassName="px-4 max-w-2xl mx-auto"
             lookupPluginByCallParam={_}
             renderMessage={({ message, index, renderOnly, suppressAvatar }) => {
-              let renderMessage = ({
+              const renderMessage = ({
                 message: message2,
                 responseID,
-                renderOnly: renderOnly2,
-                suppressAvatar: suppressAvatar2,
+                renderOnly,
+                suppressAvatar,
                 showAvatar = true,
               }) => {
-                let found2 = message.responses?.find(
-                    (response) => response?.id === responseID,
-                  ),
-                  model = message2.model || found2?.model || chat.model,
-                  modelInfo = found2?.modelInfo || getModelInfo(model),
-                  isMissing = collapseArtifacts && !state.has(message2.uuid);
+                const found = message.responses?.find(
+                  (response) => response?.id === responseID,
+                );
+                const model = message2.model || found?.model || chat.model;
+                const modelInfo = found?.modelInfo || getModelInfo(model);
+                const isMissing =
+                  collapseArtifacts && !state.has(message2.uuid);
                 return (
                   <Stack mb="2">
                     <ConversationMessages
@@ -218,9 +215,9 @@ export function CharacterSummary({
                       hideTrainingMessages={hideTrainingMessages}
                       modelLabel={modelInfo?.title || model}
                       message={message2}
-                      renderOnlyPart={renderOnly2}
+                      renderOnlyPart={renderOnly}
                       showAvatar={showAvatar}
-                      invisibleAvatar={suppressAvatar2}
+                      invisibleAvatar={suppressAvatar}
                       showActions={false}
                       renderAvatar={(value3) =>
                         renderAvatar(
@@ -289,7 +286,7 @@ export function CharacterSummary({
           textSize="xs"
           className="text-gray-500"
         >
-          <Trans id="oGPAOk" />
+          <Trans id="oGPAOk" /* End of Chat */ />
         </Stack>
         <AppDialog
           data-element-id="simple-chat-tool-call-dialog"

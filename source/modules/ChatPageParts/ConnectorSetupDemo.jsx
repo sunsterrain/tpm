@@ -1,7 +1,8 @@
 import { WifiIcon } from "../icons/WifiIcon.jsx";
 import "../ChatPage.jsx";
 import { SpriteImage } from "../i18n/SiteLocaleHook.jsx";
-import { joinClassNames } from "../ChatUtilities.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+import "../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Row } from "../components/ui/Row.jsx";
@@ -117,7 +118,8 @@ export const ConnectorSetupDemo = () => (
       position="relative"
       className="shadow-2xl bg-slate-900 text-white rounded-xl z-10"
     >
-      <WifiIcon className="w-4 h-4" /> <Trans id="CBXVBx" />
+      <WifiIcon className="w-4 h-4" />{" "}
+      <Trans id="CBXVBx" /* Setup connector */ />
     </InlineRow>
     <span
       style={{

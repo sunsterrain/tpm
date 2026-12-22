@@ -1,33 +1,34 @@
-let PLUGIN_VARIABLES_REGEX = /{(\w+)}/,
-  callback = (text) => {
-    let [text2, ...items] = text.split("?"),
-      joined = items.join("?"),
-      parts = text2.split(/(?<![/])[/](?![/])/),
-      part = parts[0],
-      joined2 = parts.slice(1).join("/");
-    return {
-      domain: part,
-      path: (joined2 ? "/" + joined2 : "") + (joined ? "?" + joined : ""),
-    };
-  },
-  interpolatePluginVariables = (text, value2 = {}, value3) => {
-    if (!text || typeof text != "string") return "";
-    let RegExpResult = RegExp(PLUGIN_VARIABLES_REGEX, "g");
-    return text.replace(RegExpResult, (value4, value5) => {
-      let text2 = value2[value5] !== undefined ? value2[value5] : value4;
-      return value3?.urlEncoding ? encodeURIComponent(text2) : text2;
-    });
+const PLUGIN_VARIABLES_REGEX = /{(\w+)}/;
+const splitUrlTemplate = (text) => {
+  const [text2, ...items] = text.split("?");
+  const joined = items.join("?");
+  const parts = text2.split(/(?<![/])[/](?![/])/);
+  const part = parts[0];
+  const joined2 = parts.slice(1).join("/");
+  return {
+    domain: part,
+    path: (joined2 ? "/" + joined2 : "") + (joined ? "?" + joined : ""),
   };
-function parseAndReplaceJSON(text, value2) {
-  let RegExpResult = RegExp(PLUGIN_VARIABLES_REGEX, "g");
+};
+const interpolatePluginVariables = (text, settingValues = {}, value3) => {
+  if (!text || typeof text != "string") return "";
+  const RegExpResult = RegExp(PLUGIN_VARIABLES_REGEX, "g");
+  return text.replace(RegExpResult, (match, value5) => {
+    const match2 =
+      settingValues[value5] !== undefined ? settingValues[value5] : match;
+    return value3?.urlEncoding ? encodeURIComponent(match2) : match2;
+  });
+};
+function parseAndReplaceJSON(text, variables) {
+  const RegExpResult = RegExp(PLUGIN_VARIABLES_REGEX, "g");
   return JSON.parse(
-    text.replace(RegExpResult, (value3, value4) => {
-      let value2Entry =
-        typeof value2[value4] == "string"
-          ? value2[value4].replace(
+    text.replace(RegExpResult, (match, value4) => {
+      const value2Entry =
+        typeof variables[value4] == "string"
+          ? variables[value4].replace(
               /[\\"\u0000-\u001F\u2028\u2029]/g,
-              function (text2) {
-                switch (text2) {
+              function (match) {
+                switch (match) {
                   case '"':
                     return '\\"';
                   case "\\":
@@ -49,28 +50,29 @@ function parseAndReplaceJSON(text, value2) {
                   default:
                     return (
                       "\\u" +
-                      ("0000" + text2.charCodeAt(0).toString(16)).slice(-4)
+                      ("0000" + match.charCodeAt(0).toString(16)).slice(-4)
                     );
                 }
               },
             )
-          : typeof value2[value4] == "object" ||
-              typeof value2[value4] == "array"
-            ? JSON.stringify(value2[value4])
-            : value2[value4];
-      return value2Entry !== undefined ? value2Entry : value3;
+          : typeof variables[value4] == "object" ||
+              typeof variables[value4] == "array"
+            ? JSON.stringify(variables[value4])
+            : variables[value4];
+      return value2Entry !== undefined ? value2Entry : match;
     }),
   );
 }
 const parseURLAndReplaceVariables = ({ url, variables }) => {
-  let { domain, path } = callback(url),
-    trimmed = interpolatePluginVariables(domain, variables, {
-      urlEncoding: false,
-    }).trim();
-  path &&
-    (trimmed += interpolatePluginVariables(path, variables, {
+  const { domain, path } = splitUrlTemplate(url);
+  let trimmed = interpolatePluginVariables(domain, variables, {
+    urlEncoding: false,
+  }).trim();
+  if (path) {
+    trimmed += interpolatePluginVariables(path, variables, {
       urlEncoding: true,
-    }).trim());
+    }).trim();
+  }
   return trimmed;
 };
 export {

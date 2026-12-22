@@ -1,27 +1,31 @@
-import "react/jsx-runtime";
-import "react";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 export function SortableItem({
-  id: id,
+  id,
   data,
   customHandlePosition,
   children,
   className,
 }) {
-  let { attributes, listeners, setNodeRef, transform, transition, isDragging } =
-      useSortable({
-        id: id,
-        data,
-      }),
-    options = {
-      transform: CSS.Translate.toString(transform),
-      transition,
-      zIndex: isDragging ? 10 : undefined,
-      position: isDragging ? "relative" : undefined,
-      opacity: isDragging ? 0.3 : undefined,
-    },
-    matches = typeof children == "function";
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    transform,
+    transition,
+    isDragging,
+  } = useSortable({
+    id,
+    data,
+  });
+  const options = {
+    transform: CSS.Translate.toString(transform),
+    transition,
+    zIndex: isDragging ? 10 : undefined,
+    position: isDragging ? "relative" : undefined,
+    opacity: isDragging ? 0.3 : undefined,
+  };
+  const matches = typeof children == "function";
   return (
     <div
       className={className}

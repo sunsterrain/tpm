@@ -3,8 +3,8 @@ import {
   defaultExportSelections,
   countOutputSettingsChars,
 } from "../../ChatUtilities.jsx";
-import * as React from "react";
-import JsCookieJsCookie from "js-cookie";
+import { useCallback, useEffect, useMemo } from "react";
+import Cookies from "js-cookie";
 import { ATTACHMENT_REF_TYPE } from "../../chat/AttachmentReferenceResolver.jsx";
 import { LIMIT_BY } from "../../providers/UsageLimitUtilities.jsx";
 import { getProviderApiType } from "../../ProviderCatalog.jsx";
@@ -19,11 +19,11 @@ export function useChatComposerMaxLength({
   attachmentRegistry,
   charactersByMessageLimits,
   chatFeatures,
-  enabledPluginsMap2,
+  enabledPluginsMap2: enabledPluginsMap,
   fallbackCharacter,
   getProviderInfoByID,
-  int,
-  isMissing5,
+  numberOfMessagesToLoad: int,
+  usesManagedKeysOnly: isMissing,
   isNewChat,
   isOpen,
   isTemporaryChat,
@@ -37,68 +37,75 @@ export function useChatComposerMaxLength({
   outputTone,
   overrideBotAvatarURL,
   preloadChatData,
-  ref4,
+  chatUploadsRef,
   searchTarget,
   setDefaultModelParameters,
   setModelParameters,
-  setState9,
+  setActiveThinkingOptions: setState,
   setThinkingOptions,
-  state3,
-  state4,
+  draftAttachments,
+  pendingUploads,
   state6,
-  state9,
-  streaming3,
+  activeThinkingOptions,
+  isStreaming: streaming,
   syncSettingsEnabledMap,
   syncStats,
-  systemMessage2,
+  activeSystemMessage: systemMessage,
 }) {
-  let thinkingSupported =
+  const thinkingSupported =
     modelInfo?.thinkingSupported &&
     isChatFeatureEnabled("showThinkingProcess", chatFeatures);
-  React.useEffect(() => {
-    thinkingSupported || setState9(null);
-  }, [thinkingSupported, setState9]);
-  React.useEffect(() => {
-    !modelParameters.reasoningEffort && state9 && setState9(null);
-  }, [modelParameters.reasoningEffort, state9]);
-  let attachments2 =
+  useEffect(() => {
+    if (!thinkingSupported) {
+      setState(null);
+    }
+  }, [thinkingSupported, setState]);
+  useEffect(() => {
+    if (!modelParameters.reasoningEffort && activeThinkingOptions) {
+      setState(null);
+    }
+  }, [modelParameters.reasoningEffort, activeThinkingOptions]);
+  const attachments =
     syncSettingsEnabledMap.attachments ?? defaultExportSelections.attachments;
-  React.useEffect(() => {
-    (!isTemporaryChat || isMissing5) &&
+  useEffect(() => {
+    if (
+      (!isTemporaryChat || isMissing) &&
       syncStats?.apis?.blobv2 &&
-      attachments2 &&
-      JsCookieJsCookie.get("typingmindcloud_token") &&
-      state3
+      attachments &&
+      Cookies.get("typingmindcloud_token")
+    ) {
+      draftAttachments
         .filter(
-          (item) =>
-            !item.sync &&
-            item.type !== ATTACHMENT_REF_TYPE &&
-            !attachmentRegistry[item.id] &&
-            !state4.has(item.id) &&
-            !state6.has(item.id),
+          (draftAttachment) =>
+            !draftAttachment.sync &&
+            draftAttachment.type !== ATTACHMENT_REF_TYPE &&
+            !attachmentRegistry[draftAttachment.id] &&
+            !pendingUploads.has(draftAttachment.id) &&
+            !state6.has(draftAttachment.id),
         )
-        .forEach((item) => {
-          ref4.current.queueUpload(item, {
+        .forEach((draftAttachment) => {
+          chatUploadsRef.current.queueUpload(draftAttachment, {
             temporary: true,
           });
         });
+    }
   }, [
-    state3,
+    draftAttachments,
     attachmentRegistry,
-    attachments2,
+    attachments,
     syncStats,
-    state4,
+    pendingUploads,
     state6,
     isTemporaryChat,
-    isMissing5,
+    isMissing,
   ]);
-  let messageIndex = searchTarget?.messageIndex ?? -1;
-  React.useEffect(() => {
-    if (int && preloadChatData?.messages && -1 !== messageIndex) {
-      let messages2 = preloadChatData.messages;
+  const messageIndex = searchTarget?.messageIndex ?? -1;
+  useEffect(() => {
+    if (int && preloadChatData?.messages && messageIndex !== -1) {
+      const messages = preloadChatData.messages;
       _ViewlSRef.current?.setVisibleMessagesRange({
         start: Math.max(messageIndex - parseInt(int / 2), 0),
-        end: Math.min(messageIndex + parseInt(int / 2), messages2.length - 1),
+        end: Math.min(messageIndex + parseInt(int / 2), messages.length - 1),
       });
       setTimeout(() => {
         document.getElementById("highlighted-message")?.scrollIntoView({
@@ -107,7 +114,7 @@ export function useChatComposerMaxLength({
       }, 100);
     }
   }, [preloadChatData, messageIndex, int]);
-  let value21 = React.useMemo(
+  const activeBotAvatarURL = useMemo(
     () =>
       fallbackCharacter?.avatarURL ||
       modelInfo.iconUrl ||
@@ -115,44 +122,52 @@ export function useChatComposerMaxLength({
       undefined,
     [fallbackCharacter?.avatarURL, modelInfo.iconUrl, overrideBotAvatarURL],
   );
-  let value22 = React.useMemo(() => {
-    let mapped = charactersByMessageLimits
+  const messageCharacterLimit = useMemo(() => {
+    const mapped = charactersByMessageLimits
+      .filter(
+        (charactersByMessageLimit) =>
+          charactersByMessageLimit.entity === LIMIT_BY.MODEL &&
+          charactersByMessageLimit.entityID === modelInfo.id,
+      )
+      .map(
+        (charactersByMessageLimit) => charactersByMessageLimit.rule.quantity,
+      );
+    const mapped2 = charactersByMessageLimits
+      .filter(
+        (charactersByMessageLimit) =>
+          charactersByMessageLimit.entity === LIMIT_BY.CHARACTER &&
+          charactersByMessageLimit.entityID === fallbackCharacter?.id,
+      )
+      .map(
+        (charactersByMessageLimit) => charactersByMessageLimit.rule.quantity,
+      );
+    const mapped3 = charactersByMessageLimits
+      .filter(
+        (charactersByMessageLimit) =>
+          charactersByMessageLimit.entity === LIMIT_BY.USER,
+      )
+      .map(
+        (charactersByMessageLimit) => charactersByMessageLimit.rule.quantity,
+      );
+    const list = [
+      ...mapped,
+      ...mapped2,
+      ...charactersByMessageLimits
         .filter(
           (charactersByMessageLimit) =>
-            charactersByMessageLimit.entity === LIMIT_BY.MODEL &&
-            charactersByMessageLimit.entityID === modelInfo.id,
+            charactersByMessageLimit.entity === LIMIT_BY.ORG,
         )
-        .map((item) => item.rule.quantity),
-      mapped2 = charactersByMessageLimits
-        .filter(
-          (charactersByMessageLimit) =>
-            charactersByMessageLimit.entity === LIMIT_BY.CHARACTER &&
-            charactersByMessageLimit.entityID === fallbackCharacter?.id,
-        )
-        .map((item) => item.rule.quantity),
-      mapped3 = charactersByMessageLimits
-        .filter(
-          (charactersByMessageLimit) =>
-            charactersByMessageLimit.entity === LIMIT_BY.USER,
-        )
-        .map((item) => item.rule.quantity),
-      list = [
-        ...mapped,
-        ...mapped2,
-        ...charactersByMessageLimits
-          .filter(
-            (charactersByMessageLimit) =>
-              charactersByMessageLimit.entity === LIMIT_BY.ORG,
-          )
-          .map((item) => item.rule.quantity),
-        ...mapped3,
-      ];
+        .map(
+          (charactersByMessageLimit) => charactersByMessageLimit.rule.quantity,
+        ),
+      ...mapped3,
+    ];
     return list.length ? Math.min(...list) : 0;
   }, [fallbackCharacter, charactersByMessageLimits, modelInfo]);
-  let matches9 = value22 > 0;
-  let maxLength = matches9
+  const hasCharacterLimit = messageCharacterLimit > 0;
+  const maxLength = hasCharacterLimit
     ? Math.max(
-        value22 -
+        messageCharacterLimit -
           countOutputSettingsChars({
             outputTone,
             outputLanguage,
@@ -163,61 +178,63 @@ export function useChatComposerMaxLength({
         0,
       )
     : undefined;
-  let value23 = React.useMemo(
+  const enabledPlugins = useMemo(
     () =>
-      Object.keys(enabledPluginsMap2)
-        .filter((item) => enabledPluginsMap2[item]?.enabled)
+      Object.keys(enabledPluginsMap)
+        .filter((pluginKey) => enabledPluginsMap[pluginKey]?.enabled)
         .filter(Boolean)
         .map((item) => allPlugins.find((allPlugin) => allPlugin.id === item))
         .filter(Boolean),
-    [enabledPluginsMap2, allPlugins],
+    [enabledPluginsMap, allPlugins],
   );
-  let items4 = React.useMemo(() => {
-    let providerInfoByID = getProviderInfoByID(modelInfo?.providerID),
-      providerApiType = getProviderApiType({
-        providerInfo: providerInfoByID,
-        apiType: modelInfo?.apiType,
-      }),
-      found = mergeByName(
-        providerApiType?.supportedParameters || [],
-        modelInfo?.supportedParameters || [],
-      ).find((item) => item.name === "reasoningEffort");
+  const getFoundOptions = useMemo(() => {
+    const providerInfoByID = getProviderInfoByID(modelInfo?.providerID);
+    const providerApiType = getProviderApiType({
+      providerInfo: providerInfoByID,
+      apiType: modelInfo?.apiType,
+    });
+    const found = mergeByName(
+      providerApiType?.supportedParameters || [],
+      modelInfo?.supportedParameters || [],
+    ).find((item) => item.name === "reasoningEffort");
     return Array.isArray(found?.options) ? found.options : null;
   }, [getProviderInfoByID, modelInfo]);
-  let isMissing8 =
-    thinkingSupported && (!items4 || items4.some((item) => item !== "none"));
-  let value24 = React.useCallback(
+  const canToggleThinking =
+    thinkingSupported &&
+    (!getFoundOptions ||
+      getFoundOptions.some((getFoundOption) => getFoundOption !== "none"));
+  const updateThinkingOptions = useCallback(
     (value6) => {
-      let reasoningEffort = value6?.reasoningEffort || null,
-        state92 = value6?.enabled
-          ? {
-              enabled: true,
-            }
-          : null;
-      setState9(state92);
+      const reasoningEffort = value6?.reasoningEffort || null;
+      const thinkingOptions = value6?.enabled
+        ? {
+            enabled: true,
+          }
+        : null;
+      setState(thinkingOptions);
       setModelParameters((previousModelParameters) => ({
         ...previousModelParameters,
-        reasoningEffort: reasoningEffort,
+        reasoningEffort,
       }));
       if (isNewChat) {
-        setThinkingOptions(state92);
+        setThinkingOptions(thinkingOptions);
         setDefaultModelParameters((previousDefaultModelParameters) => ({
           ...previousDefaultModelParameters,
-          reasoningEffort: reasoningEffort,
+          reasoningEffort,
         }));
       }
     },
     [isNewChat, setDefaultModelParameters, setThinkingOptions],
   );
-  let items5 = React.useMemo(
-    () => (modelInfo.pluginSupported && activatePlugins ? value23 : []),
-    [modelInfo, activatePlugins, value23],
+  const getEnabledPlugins = useMemo(
+    () => (modelInfo.pluginSupported && activatePlugins ? enabledPlugins : []),
+    [modelInfo, activatePlugins, enabledPlugins],
   );
-  let value25 = React.useMemo(
+  const usedToolNames = useMemo(
     () =>
       messages
         .filter((message) => message.tool_calls?.length)
-        .map((item) => item.tool_calls)
+        .map((message) => message.tool_calls)
         .flat()
         .map((item) => item?.function?.name)
         .filter(Boolean)
@@ -233,43 +250,43 @@ export function useChatComposerMaxLength({
         ),
     [messages, allPlugins],
   );
-  let value26 = React.useMemo(
+  const activeModelParameters = useMemo(
     () => ({
       ...modelParameters,
-      streaming: streaming3,
+      streaming,
       outputTone,
       outputLanguage,
       outputStyle,
       outputFormat,
       outputCustomInstructions,
       showOutputSettings: isOpen,
-      systemMessage: systemMessage2,
-      thinkingOptions: state9,
+      systemMessage,
+      thinkingOptions: activeThinkingOptions,
     }),
     [
       modelParameters,
-      streaming3,
+      streaming,
       outputTone,
       outputLanguage,
       outputStyle,
       outputFormat,
       outputCustomInstructions,
       isOpen,
-      systemMessage2,
-      state9,
+      systemMessage,
+      activeThinkingOptions,
     ],
   );
   return {
-    isMissing8,
-    items4,
-    items5,
-    matches9,
+    canToggleThinking,
+    items4: getFoundOptions,
+    items5: getEnabledPlugins,
+    hasCharacterLimit,
     maxLength,
     messageIndex,
-    value21,
-    value22,
-    value24,
-    value25,
-    value26,
+    activeBotAvatarURL,
+    messageCharacterLimit,
+    updateThinkingOptions,
+    usedToolNames,
+    activeModelParameters,
   };
 }

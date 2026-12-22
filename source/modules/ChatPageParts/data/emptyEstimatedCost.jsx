@@ -1,4 +1,4 @@
-export let emptyEstimatedCost = {
+export const emptyEstimatedCost = {
   totalCostUSD: 0,
   totalTokens: 0,
   totalCachedTokens: 0,

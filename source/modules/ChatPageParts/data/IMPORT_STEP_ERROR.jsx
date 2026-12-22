@@ -1,1 +1,1 @@
-export let IMPORT_STEP_ERROR = "error";
+export const IMPORT_STEP_ERROR = "error";

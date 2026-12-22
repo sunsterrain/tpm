@@ -1,1 +1,1 @@
-export let isWideViewport = () => window.innerWidth > 768;
+export const isWideViewport = () => window.innerWidth > 768;

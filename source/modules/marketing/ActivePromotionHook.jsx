@@ -1,33 +1,34 @@
 import { useLingui } from "@lingui/react";
 import * as React from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   getNextPromotionChangeTime,
   getActivePromotion,
   getPromotionEnd,
   CYBER_MONDAY_PHASE_ID,
 } from "./PromotionPricingRules.jsx";
-let useLayoutEffect = React.useLayoutEffect;
+const useLayoutEffect = React.useLayoutEffect;
 function useActivePromotion() {
-  let { i18n } = useLingui(),
-    [state, setState] = React.useState(null);
+  const { i18n } = useLingui();
+  const [startsAt, setState] = useState(null);
   useLayoutEffect(() => {
     setState(Date.now());
   }, []);
-  React.useEffect(() => {
-    if (state === null) return;
-    let nextPromotionChangeTime = getNextPromotionChangeTime(state);
+  useEffect(() => {
+    if (startsAt === null) return;
+    const nextPromotionChangeTime = getNextPromotionChangeTime(startsAt);
     if (!nextPromotionChangeTime) return;
-    let setTimeoutResult = setTimeout(
+    const setTimeoutResult = setTimeout(
       () => setState(Date.now()),
-      Math.min(nextPromotionChangeTime - state, 864e5),
+      Math.min(nextPromotionChangeTime - startsAt, 864e5),
     );
     return () => clearTimeout(setTimeoutResult);
-  }, [state]);
-  return React.useMemo(() => {
-    if (state === null) return null;
-    let activePromotion = getActivePromotion(state);
+  }, [startsAt]);
+  return useMemo(() => {
+    if (startsAt === null) return null;
+    const activePromotion = getActivePromotion(startsAt);
     if (!activePromotion.phase) return null;
-    let date = new Date(getPromotionEnd(activePromotion, state));
+    const date = new Date(getPromotionEnd(activePromotion, startsAt));
     return {
       promotionId: activePromotion.id,
       isCyberMonday: activePromotion.phase.id === CYBER_MONDAY_PHASE_ID,
@@ -42,6 +43,6 @@ function useActivePromotion() {
         day: "numeric",
       }),
     };
-  }, [state, i18n]);
+  }, [startsAt, i18n]);
 }
 export { useActivePromotion };

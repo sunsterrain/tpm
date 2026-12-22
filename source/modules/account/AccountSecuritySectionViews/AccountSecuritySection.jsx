@@ -2,7 +2,8 @@ import { DialogSectionHeading } from "../../ui/DialogSectionHeading.jsx";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
 import { WarningTriangleIcon } from "../../icons/WarningTriangleIcon.jsx";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
-import { joinClassNames } from "../../ChatUtilities.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
+import "../../ChatUtilities.jsx";
 import {
   CARD_BORDER_CLASS,
   MUTED_TEXT_CLASS,
@@ -34,60 +35,60 @@ import { WarningAlert } from "../../components/blocks/WarningAlert.jsx";
 export function AccountSecuritySectionView({
   sectionRef,
   divRef,
-  e8: value,
-  Z: Z10,
-  ep: ep2,
-  e_: e_2,
-  eh: eh2,
-  e7: value2,
+  activeView,
+  Z10,
+  mfaErrorMessage,
+  refreshStatus: e_2,
+  json,
+  isMissing,
   EnabledView,
-  eF: eF2,
-  eK: eK2,
-  e6: value3,
-  eQ: eQ2,
-  eV: eV2,
-  I: I10,
-  eC: eC2,
-  e0: value4,
-  eT: eT2,
-  eZ: eZ2,
+  isMissing2,
+  hasAuthenticator,
+  addedDate,
+  isMissing3,
+  matches,
+  I10,
+  setFlag,
+  isMissing4,
+  handleUpdateState,
+  passkeysItems,
   canUsePasskeysHere,
-  eB: eB2,
-  e4: value5,
-  e2: value6,
-  e3: value7,
-  e5: value8,
-  Q: Q10,
-  eJ: eJ2,
-  e1: value9,
-  eY: eY2,
-  e$: e$2,
-  eG: eG2,
-  eW: eW2,
-  R: R10,
-  G: G10,
-  ea: ea2,
-  eH: eH2,
-  ek: ek2,
-  F: F10,
-  B: B10,
-  ev: ev2,
+  handleUpdateState2,
+  isMissing5,
+  remaining,
+  matches2,
+  total,
+  isMissing6,
+  isMissing7,
+  isMfaSatisfied,
+  passkeyDomain,
+  matches3: e$2,
+  handleConfirmingChange,
+  handleReleasePending,
+  releasePending,
+  userID,
+  setFlag2,
+  handleRefreshStatus,
+  handleBusyChange,
+  requestIDRef,
+  nextRequestID,
+  passkey,
   loading,
   error,
-  eD: eD2,
+  handleRefreshStatus2,
   eN: eN2,
-  eU: eU2,
-  ez: ez2,
-  eA: eA2,
+  handleMfaProofCancelButtonSubmit,
+  handleMfaProofCancelButtonSubmit2,
+  matches4: matches3,
   codes,
-  eL: eL2,
+  matches5: matches4,
   entryName,
   finishing,
-  eq: eq2,
-  eI: eI2,
+  onDone,
+  handleForEach,
   eP: eP2,
-  eX: eX2,
-  z: value10,
+  passkeyDomains,
+  value10,
   divRef2,
 }) {
   return (
@@ -103,7 +104,7 @@ export function AccountSecuritySectionView({
         tabIndex={-1}
         className="outline-none"
       >
-        <Trans id="a3LDKx" />
+        <Trans id="a3LDKx" /* Security */ />
       </FormTitle>
       <Stack
         ref={divRef}
@@ -112,7 +113,7 @@ export function AccountSecuritySectionView({
         mt="3"
         className={joinClassNames(CARD_BORDER_CLASS)}
       >
-        {value === "overview" ? (
+        {activeView === "overview" ? (
           <div data-element-id="user-security-overview-panel">
             {Z10 ? (
               <Paragraph
@@ -124,10 +125,10 @@ export function AccountSecuritySectionView({
                 className={joinClassNames(MUTED_TEXT_CLASS)}
               >
                 <LoadingSpinner />
-                <Trans id="PbR51_" />
+                <Trans id="PbR51_" /* Finishing your last request… */ />
               </Paragraph>
             ) : null}
-            {ep2 ? (
+            {mfaErrorMessage ? (
               <Stack
                 role="alert"
                 layout="row"
@@ -137,7 +138,7 @@ export function AccountSecuritySectionView({
               >
                 <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
                 <Stack minZero grow>
-                  <div>{ep2}</div>
+                  <div>{mfaErrorMessage}</div>
                   <ThemedButton
                     data-element-id="user-security-retry-button"
                     className="mt-2"
@@ -145,18 +146,20 @@ export function AccountSecuritySectionView({
                     theme="light-slate"
                     onClick={e_2}
                   >
-                    <Trans id="KDw4GX" />
+                    <Trans id="KDw4GX" /* Try again */ />
                   </ThemedButton>
                 </Stack>
               </Stack>
-            ) : eh2 && !value2 ? (
+            ) : json && !isMissing ? (
               <MutedText
                 as="p"
                 data-element-id="account-security-unavailable-note"
               >
-                <Trans id="2qu9VX" />
+                <Trans
+                  id="2qu9VX" /* Two-factor authentication isn't available in this workspace. */
+                />
               </MutedText>
-            ) : eh2 ? (
+            ) : json ? (
               <div>
                 <WrappingRow align="center" gapX="3" gapY="2">
                   <Heading
@@ -169,11 +172,11 @@ export function AccountSecuritySectionView({
                       FIELD_LABEL_CLASS,
                     )}
                   >
-                    <Trans id="EIU345" />
+                    <Trans id="EIU345" /* Two-factor authentication */ />
                   </Heading>
-                  <EnabledView enabled={eF2} />
+                  <EnabledView enabled={isMissing2} />
                 </WrappingRow>
-                {eF2 ? (
+                {isMissing2 ? (
                   <dl className="mt-4 divide-y divide-slate-200 dark:divide-white/10 text-sm">
                     <Column
                       data-element-id="user-security-authenticator-row"
@@ -185,75 +188,77 @@ export function AccountSecuritySectionView({
                     >
                       <Stack minZero grow>
                         <TermLabel>
-                          <Trans id="H7qgYQ" />
+                          <Trans id="H7qgYQ" /* Authenticator app */ />
                         </TermLabel>
                         <TermValue>
-                          {eK2 && value3 ? (
+                          {hasAuthenticator && addedDate ? (
                             <Trans
                               id="-4lEiN"
-                              values={{
-                                addedDate: value3,
+                              /* Added {addedDate} */ values={{
+                                addedDate,
                               }}
                             />
                           ) : null}
-                          {eQ2 ? (
+                          {isMissing3 ? (
                             <p
                               data-element-id="user-security-backup-note"
                               className="break-words"
                             >
-                              <Trans id="riZcoL" />
+                              <Trans
+                                id="riZcoL" /* Not set up. Add one to log in where your passkeys don't work, such as the desktop app. */
+                              />
                             </p>
                           ) : null}
                         </TermValue>
                       </Stack>
-                      {eK2 && eV2 ? (
+                      {hasAuthenticator && matches ? (
                         <button
                           type="button"
                           data-element-id="user-security-remove-authenticator-button"
                           aria-label={I10({
-                            id: "OH33zi",
+                            id: "OH33zi" /* Remove authenticator app */,
                           })}
                           className={joinClassNames(
                             DANGER_LINK_CLASS,
                             "shrink-0 self-start -my-2.5 py-2.5 sm:self-center",
                           )}
                           onClick={() => {
-                            eC2(value4);
-                            eT2("removeAuthenticator");
+                            setFlag(isMissing4);
+                            handleUpdateState("removeAuthenticator");
                           }}
                         >
-                          <Trans id="t_YqKh" />
+                          <Trans id="t_YqKh" /* Remove */ />
                         </button>
                       ) : null}
-                      {eK2 ? null : (
+                      {hasAuthenticator ? null : (
                         <TextLinkButton
                           type="button"
                           data-element-id="user-security-add-authenticator-button"
                           className="shrink-0 self-start -my-2.5 py-2.5 sm:self-center"
-                          onClick={() => eT2("addAuthenticator")}
+                          onClick={() => handleUpdateState("addAuthenticator")}
                         >
-                          <Trans id="ULm7Fz" />
+                          <Trans id="ULm7Fz" /* Add an authenticator app */ />
                         </TextLinkButton>
                       )}
                     </Column>
-                    {eh2.passkeys ? (
+                    {json.passkeys ? (
                       <PasskeyManagement
-                        passkeys={eh2.passkeys}
-                        canRemove={eK2 || eZ2.length > 1}
+                        passkeys={json.passkeys}
+                        canRemove={hasAuthenticator || passkeysItems.length > 1}
                         canUsePasskeysHere={canUsePasskeysHere}
                         onAdd={() =>
-                          eB2({
+                          handleUpdateState2({
                             nextView: "addPasskey",
                           })
                         }
                         onRename={(event) =>
-                          eB2({
+                          handleUpdateState2({
                             nextView: "renamePasskey",
                             passkey: event,
                           })
                         }
                         onRemove={(event) =>
-                          eB2({
+                          handleUpdateState2({
                             nextView: "removePasskey",
                             passkey: event,
                           })
@@ -269,32 +274,35 @@ export function AccountSecuritySectionView({
                     >
                       <div>
                         <TermLabel>
-                          <Trans id="x5rgeJ" />
+                          <Trans id="x5rgeJ" /* Recovery codes */ />
                         </TermLabel>
                         <TermValue>
-                          {value5 && value6 === 0 ? (
-                            <Trans id="pHea0a" />
+                          {isMissing5 && remaining === 0 ? (
+                            <Trans
+                              id="pHea0a" /* None left. Get new codes so that you can still log in without your other methods. */
+                            />
                           ) : null}
-                          {value5 && value7 ? (
+                          {isMissing5 && matches2 ? (
                             <span
                               data-element-id="user-security-low-codes-warning"
                               className="text-amber-700 dark:text-amber-400"
                             >
                               <Trans
                                 id="nX4FfC"
-                                values={{
-                                  remaining: value6,
-                                  total: value8,
+                                /* {remaining} of {total} left. Running low. */ values={{
+                                  remaining,
+                                  total,
                                 }}
                               />
                             </span>
                           ) : null}
-                          {value5 && value6 > LOW_RECOVERY_CODES_THRESHOLD ? (
+                          {isMissing5 &&
+                          remaining > LOW_RECOVERY_CODES_THRESHOLD ? (
                             <Trans
                               id="UWAieZ"
-                              values={{
-                                remaining: value6,
-                                total: value8,
+                              /* {remaining} of {total} left */ values={{
+                                remaining,
+                                total,
                               }}
                             />
                           ) : null}
@@ -304,10 +312,10 @@ export function AccountSecuritySectionView({
                         type="button"
                         data-element-id="user-security-new-codes-button"
                         className="-my-2.5 py-2.5"
-                        disabled={!Q10}
-                        onClick={() => eT2("newCodes")}
+                        disabled={!isMissing6}
+                        onClick={() => handleUpdateState("newCodes")}
                       >
-                        <Trans id="xMp41t" />
+                        <Trans id="xMp41t" /* Get new codes */ />
                       </TextLinkButton>
                     </WrappingRow>
                   </dl>
@@ -316,26 +324,36 @@ export function AccountSecuritySectionView({
                     mt="1"
                     className={joinClassNames(MUTED_TEXT_CLASS)}
                   >
-                    {eJ2 ? <Trans id="Wk2T67" /> : <Trans id="ZyEPYY" />}
+                    {isMissing7 ? (
+                      <Trans
+                        id="Wk2T67" /* Add a second step when you log in: a passkey or a code from an authenticator app. */
+                      />
+                    ) : (
+                      <Trans
+                        id="ZyEPYY" /* Add a second step when you log in: a code from an authenticator app. */
+                      />
+                    )}
                   </Paragraph>
                 )}
                 <WrappingRow
                   align="center"
                   gap="3"
                   className={joinClassNames(
-                    eF2
+                    isMissing2
                       ? "mt-3 border-t border-slate-200 pt-3 dark:border-white/10"
                       : "mt-4",
                   )}
                 >
-                  {eF2 && value9 ? (
+                  {isMissing2 && isMfaSatisfied ? (
                     <MutedText
                       as="p"
                       data-element-id="user-security-required-note"
                     >
-                      <Trans id="t-edqY" />
+                      <Trans
+                        id="t-edqY" /* Your workspace requires 2FA, so it can't be turned off. */
+                      />
                     </MutedText>
-                  ) : eF2 ? (
+                  ) : isMissing2 ? (
                     <button
                       type="button"
                       data-element-id="user-security-turn-off-button"
@@ -343,17 +361,19 @@ export function AccountSecuritySectionView({
                         DANGER_LINK_CLASS,
                         "-my-2.5 py-2.5",
                       )}
-                      onClick={() => eT2("disable")}
+                      onClick={() => handleUpdateState("disable")}
                     >
-                      <Trans id="hY1AcQ" />
+                      <Trans id="hY1AcQ" /* Turn off 2FA */ />
                     </button>
                   ) : (
                     <ThemedButton
                       data-element-id="user-security-set-up-button"
-                      disabled={!Q10}
-                      onClick={() => eT2(eJ2 ? "choose" : "setup")}
+                      disabled={!isMissing6}
+                      onClick={() =>
+                        handleUpdateState(isMissing7 ? "choose" : "setup")
+                      }
                     >
-                      <Trans id="TqD3H5" />
+                      <Trans id="TqD3H5" /* Set up 2FA */ />
                     </ThemedButton>
                   )}
                 </WrappingRow>
@@ -363,7 +383,7 @@ export function AccountSecuritySectionView({
                 data-element-id="account-security-loading"
                 role="status"
                 aria-label={I10({
-                  id: "GMRbKz",
+                  id: "GMRbKz" /* Loading security settings */,
                 })}
                 layout="row"
                 className="min-h-[7.5rem]"
@@ -375,144 +395,148 @@ export function AccountSecuritySectionView({
             )}
           </div>
         ) : null}
-        {value === "choose" ? (
+        {activeView === "choose" ? (
           <MfaMethodChooser
-            passkeyDomain={eY2}
-            onCancel={() => eT2("overview")}
+            passkeyDomain={passkeyDomain}
+            onCancel={() => handleUpdateState("overview")}
             onChoose={(event) =>
-              eT2(event === "passkey" ? "firstPasskey" : "setup")
+              handleUpdateState(event === "passkey" ? "firstPasskey" : "setup")
             }
           />
         ) : null}
-        {value === "setup" || value === "addAuthenticator" ? (
+        {activeView === "setup" || activeView === "addAuthenticator" ? (
           <MfaRecoveryCodesSetupPanel
-            isSecondFactor={value === "addAuthenticator"}
-            needsProof={value === "addAuthenticator" && value4}
+            isSecondFactor={activeView === "addAuthenticator"}
+            needsProof={activeView === "addAuthenticator" && isMissing4}
             canUsePasskeyProof={e$2}
             onCancel={() => {
-              eT2("overview");
+              handleUpdateState("overview");
               e_2();
             }}
-            onConfirmingChange={value === "setup" ? eG2 : undefined}
-            onConfirmed={({ recoveryCodes, entryName: entryName2 }) => {
+            onConfirmingChange={
+              activeView === "setup" ? handleConfirmingChange : undefined
+            }
+            onConfirmed={({ recoveryCodes, entryName }) => {
               if (recoveryCodes)
-                eW2({
+                handleReleasePending({
                   codes: recoveryCodes,
-                  name: entryName2,
+                  name: entryName,
                 });
               else {
-                R10(G10);
-                ea2(false);
-                eH2({
+                releasePending(userID);
+                setFlag2(false);
+                handleRefreshStatus({
                   message: I10({
-                    id: "EkBBhW",
+                    id: "EkBBhW" /* Authenticator app added. */,
                   }),
                 });
               }
             }}
           />
         ) : null}
-        {value === "firstPasskey" ? (
+        {activeView === "firstPasskey" ? (
           <MfaProofForm
             isFirstFactor={true}
-            domain={eY2}
+            domain={passkeyDomain}
             needsCode={false}
-            onBusyChange={ek2}
-            onConfirmingChange={eG2}
+            onBusyChange={handleBusyChange}
+            onConfirmingChange={handleConfirmingChange}
             onCancel={() => {
-              eT2("overview");
+              handleUpdateState("overview");
               e_2();
             }}
             onAdded={({ recoveryCodes }) => {
               if (recoveryCodes)
-                eW2({
+                handleReleasePending({
                   codes: recoveryCodes,
                   name: null,
                 });
               else {
-                R10(G10);
-                ea2(false);
-                eH2({
+                releasePending(userID);
+                setFlag2(false);
+                handleRefreshStatus({
                   message: I10({
-                    id: "vX10em",
+                    id: "vX10em" /* Passkey added. */,
                   }),
                 });
               }
             }}
           />
         ) : null}
-        {value === "addPasskey" ? (
+        {activeView === "addPasskey" ? (
           <MfaProofForm
-            needsCode={!eh2?.canChangePasskeysWithoutCode}
-            hasAuthenticator={eK2}
+            needsCode={!json?.canChangePasskeysWithoutCode}
+            hasAuthenticator={hasAuthenticator}
             canUsePasskeyProof={e$2}
-            onBusyChange={ek2}
-            onCancel={() => eT2("overview")}
+            onBusyChange={handleBusyChange}
+            onCancel={() => handleUpdateState("overview")}
             onAdded={({ recoveryCodes }) => {
               if (recoveryCodes) {
-                F10.current = B10();
-                eW2({
+                requestIDRef.current = nextRequestID();
+                handleReleasePending({
                   codes: recoveryCodes,
                   name: null,
                 });
                 return;
               }
-              eH2({
+              handleRefreshStatus({
                 message: I10({
-                  id: "vX10em",
+                  id: "vX10em" /* Passkey added. */,
                 }),
               });
             }}
           />
         ) : null}
-        {value === "renamePasskey" && ev2 ? (
+        {activeView === "renamePasskey" && passkey ? (
           <div data-element-id="user-security-rename-passkey-panel">
             <Stack space="0.5" mb="4">
               <DialogSectionHeading>
-                <Trans id="0pUIUu" />
+                <Trans id="0pUIUu" /* Rename passkey */ />
               </DialogSectionHeading>
             </Stack>
             <UserSecurityPasskeyNameFormView
-              initialName={ev2.name}
+              initialName={passkey.name}
               submitLabel={I10({
-                id: "Acf6vF",
+                id: "Acf6vF" /* Save name */,
               })}
               cancelLabel={I10({
-                id: "dEgA5A",
+                id: "dEgA5A" /* Cancel */,
               })}
               loading={loading}
               error={error}
-              onSubmit={eD2}
-              onCancel={() => eT2("overview")}
+              onSubmit={handleRefreshStatus2}
+              onCancel={() => handleUpdateState("overview")}
             />
           </div>
         ) : null}
-        {value === "removePasskey" && ev2 ? (
+        {activeView === "removePasskey" && passkey ? (
           <div data-element-id="user-security-remove-passkey-panel">
             <Stack space="0.5" mb="4">
               <DialogSectionHeading className="break-words">
                 <Trans
                   id="wQUy6Y"
-                  values={{
-                    0: ev2.name,
+                  /* Remove "{0}"? */ values={{
+                    0: passkey.name,
                   }}
                 />
               </DialogSectionHeading>
               <MutedText as="p">
-                <Trans id="AqVzP6" />
+                <Trans
+                  id="AqVzP6" /* You won't be able to log in with this passkey. Your other two-factor methods keep working. */
+                />
               </MutedText>
             </Stack>
             {eN2 ? (
               <MfaProofCancelButtonView
                 data-element-id="user-security-remove-passkey-code-form"
                 submitLabel={I10({
-                  id: "IGepJ3",
+                  id: "IGepJ3" /* Remove passkey */,
                 })}
                 submitTheme="red"
-                hasAuthenticator={eK2}
+                hasAuthenticator={hasAuthenticator}
                 canUsePasskey={e$2}
-                onSubmit={eU2}
-                onCancel={() => eT2("overview")}
+                onSubmit={handleMfaProofCancelButtonSubmit}
+                onCancel={() => handleUpdateState("overview")}
                 loading={loading}
                 error={error}
                 key={String(e$2)}
@@ -537,45 +561,47 @@ export function AccountSecuritySectionView({
                     data-element-id="user-security-remove-passkey-cancel-button"
                     theme="light-slate"
                     disabled={loading}
-                    onClick={() => eT2("overview")}
+                    onClick={() => handleUpdateState("overview")}
                   >
-                    <Trans id="dEgA5A" />
+                    <Trans id="dEgA5A" /* Cancel */ />
                   </ThemedButton>
                   <ThemedButton
                     data-element-id="user-security-remove-passkey-confirm-button"
                     theme="red"
                     disabled={loading}
-                    onClick={() => eU2()}
+                    onClick={() => handleMfaProofCancelButtonSubmit()}
                   >
                     {loading ? <LoadingSpinner /> : null}
-                    <Trans id="IGepJ3" />
+                    <Trans id="IGepJ3" /* Remove passkey */ />
                   </ThemedButton>
                 </Row>
               </Column>
             )}
           </div>
         ) : null}
-        {value === "removeAuthenticator" ? (
+        {activeView === "removeAuthenticator" ? (
           <div data-element-id="user-security-remove-authenticator-panel">
             <Stack space="0.5" mb="4">
               <DialogSectionHeading>
-                <Trans id="6cnTsp" />
+                <Trans id="6cnTsp" /* Remove the authenticator app? */ />
               </DialogSectionHeading>
               <MutedText as="p">
-                <Trans id="hHcHgR" />
+                <Trans
+                  id="hHcHgR" /* You won't be able to log in with codes from it. Your passkeys and recovery codes keep work... */
+                />
               </MutedText>
             </Stack>
             {eN2 ? (
               <MfaProofCancelButtonView
                 data-element-id="user-security-remove-authenticator-proof-form"
                 submitLabel={I10({
-                  id: "OH33zi",
+                  id: "OH33zi" /* Remove authenticator app */,
                 })}
                 submitTheme="red"
                 hasAuthenticator={true}
                 canUsePasskey={e$2}
-                onSubmit={ez2}
-                onCancel={() => eT2("overview")}
+                onSubmit={handleMfaProofCancelButtonSubmit2}
+                onCancel={() => handleUpdateState("overview")}
                 loading={loading}
                 error={error}
                 key={String(e$2)}
@@ -600,51 +626,57 @@ export function AccountSecuritySectionView({
                     data-element-id="user-security-remove-authenticator-cancel-button"
                     theme="light-slate"
                     disabled={loading}
-                    onClick={() => eT2("overview")}
+                    onClick={() => handleUpdateState("overview")}
                   >
-                    <Trans id="dEgA5A" />
+                    <Trans id="dEgA5A" /* Cancel */ />
                   </ThemedButton>
                   <ThemedButton
                     data-element-id="user-security-remove-authenticator-confirm-button"
                     theme="red"
                     disabled={loading}
-                    onClick={() => ez2()}
+                    onClick={() => handleMfaProofCancelButtonSubmit2()}
                   >
                     {loading ? <LoadingSpinner /> : null}
-                    <Trans id="OH33zi" />
+                    <Trans id="OH33zi" /* Remove authenticator app */ />
                   </ThemedButton>
                 </Row>
               </Column>
             )}
           </div>
         ) : null}
-        {eA2 && codes && eL2 ? (
+        {matches3 && codes && matches4 ? (
           <MfaRecoveryCodesPanel
             codes={codes}
             entryName={entryName}
             finishing={finishing}
-            onDone={eq2}
+            onDone={onDone}
           />
         ) : null}
-        {value === "newCodes" || value === "disable" ? (
+        {activeView === "newCodes" || activeView === "disable" ? (
           <div data-element-id="user-security-verify-panel">
             <Stack space="0.5" mb="4">
               <DialogSectionHeading>
-                {value === "newCodes" ? (
-                  <Trans id="xMp41t" />
+                {activeView === "newCodes" ? (
+                  <Trans id="xMp41t" /* Get new codes */ />
                 ) : (
-                  <Trans id="bHPcbJ" />
+                  <Trans
+                    id="bHPcbJ" /* Turn off two-factor authentication? */
+                  />
                 )}
               </DialogSectionHeading>
               <MutedText as="p">
-                {value === "newCodes" ? (
-                  <Trans id="lJI2af" />
+                {activeView === "newCodes" ? (
+                  <Trans
+                    id="lJI2af" /* Your current recovery codes stop working as soon as you get new ones. */
+                  />
                 ) : (
-                  <Trans id="eMF4JZ" />
+                  <Trans
+                    id="eMF4JZ" /* TypingMind will stop asking for a second step when you log in. Your two-factor methods and... */
+                  />
                 )}
               </MutedText>
             </Stack>
-            {value === "newCodes" && eh2?.canGetNewCodesWithoutCode ? (
+            {activeView === "newCodes" && json?.canGetNewCodesWithoutCode ? (
               <WrappingRow justify="end" gap="3">
                 {error ? (
                   <Stack
@@ -659,58 +691,58 @@ export function AccountSecuritySectionView({
                   data-element-id="user-security-new-codes-cancel-button"
                   theme="light-slate"
                   disabled={loading}
-                  onClick={() => eT2("overview")}
+                  onClick={() => handleUpdateState("overview")}
                 >
-                  <Trans id="dEgA5A" />
+                  <Trans id="dEgA5A" /* Cancel */ />
                 </ThemedButton>
                 <ThemedButton
                   data-element-id="user-security-new-codes-confirm-button"
-                  disabled={loading || !Q10}
+                  disabled={loading || !isMissing6}
                   onClick={() =>
-                    eI2({
+                    handleForEach({
                       confirmRotation: true,
                     })
                   }
                 >
                   {loading ? <LoadingSpinner /> : null}
-                  <Trans id="xMp41t" />
+                  <Trans id="xMp41t" /* Get new codes */ />
                 </ThemedButton>
               </WrappingRow>
             ) : (
               <MfaProofCancelButtonView
                 data-element-id="user-security-verify-form"
                 submitLabel={
-                  value === "newCodes"
+                  activeView === "newCodes"
                     ? I10({
-                        id: "xMp41t",
+                        id: "xMp41t" /* Get new codes */,
                       })
                     : I10({
-                        id: "hY1AcQ",
+                        id: "hY1AcQ" /* Turn off 2FA */,
                       })
                 }
-                submitTheme={value === "newCodes" ? "blue" : "red"}
-                onSubmit={value === "newCodes" ? eI2 : eP2}
-                hasAuthenticator={eK2}
+                submitTheme={activeView === "newCodes" ? "blue" : "red"}
+                onSubmit={activeView === "newCodes" ? handleForEach : eP2}
+                hasAuthenticator={hasAuthenticator}
                 canUsePasskey={e$2}
                 unavailableMessage={
                   canUsePasskeysHere
                     ? I10({
-                        id: "DlIYAK",
+                        id: "DlIYAK" /* Your passkey doesn't work at this web address. To turn off 2FA, open your workspace at {pa... */,
                         values: {
-                          passkeyDomains: eX2,
+                          passkeyDomains,
                         },
                       })
                     : I10({
-                        id: "fYHT1Q",
+                        id: "fYHT1Q" /* Passkeys don't work in this browser or app. To turn off 2FA, open your workspace at {passk... */,
                         values: {
-                          passkeyDomains: eX2,
+                          passkeyDomains,
                         },
                       })
                 }
-                allowRecoveryCode={value === "newCodes"}
-                onCancel={() => eT2("overview")}
+                allowRecoveryCode={activeView === "newCodes"}
+                onCancel={() => handleUpdateState("overview")}
                 loading={loading}
-                disabled={value === "newCodes" && !Q10}
+                disabled={activeView === "newCodes" && !isMissing6}
                 error={error}
                 key={value10}
               />

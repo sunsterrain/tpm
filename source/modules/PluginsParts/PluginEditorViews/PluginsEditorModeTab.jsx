@@ -8,7 +8,6 @@ import { PluginsPermissionCheckboxView } from "../../Plugins.jsx";
 import { PlusIcon } from "../../ChatStorage.jsx";
 import { DynamicContextEndpointEditor } from "../../agents/DynamicContextEndpointEditor.jsx";
 import {
-  joinClassNames,
   tryParseJson,
   EXAMPLE_USER_SETTINGS,
   validateUserSettings,
@@ -28,9 +27,9 @@ import { TextLinkButton } from "../../components/ui/TextLinkButton.jsx";
 import { WarningNotice } from "../../components/ui/WarningNotice.jsx";
 import { Trans } from "@lingui/react";
 import { ParserOverridingErrorMessageView } from "../ParserOverridingErrorMessageView.jsx";
-import { PluginsOauthDocsLinkView } from "../PluginsOauthDocsLinkView.jsx";
+import { PluginsOauthDocsLink } from "../PluginsOauthDocsLink.jsx";
 import { PluginFunctions } from "../PluginFunctions.jsx";
-import { PluginsJsonDocsLinkView } from "../PluginsJsonDocsLinkView.jsx";
+import { PluginsJsonDocsLink } from "../PluginsJsonDocsLink.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Column } from "../../components/ui/Column.jsx";
 import { Row } from "../../components/ui/Row.jsx";
@@ -42,27 +41,28 @@ import { CoverImage } from "../../components/common/CoverImage.jsx";
 import { HairlineSpan } from "../../components/common/HairlineSpan.jsx";
 import { Button } from "../../components/ui/Button.jsx";
 import { SettingsSectionSummary } from "../../components/blocks/SettingsSectionSummary.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
 export function PluginsEditorModeTab({
   isSystemPlugin,
   plugin,
-  G: G10,
-  q: value,
-  V: V10,
+  tabList,
+  tabID,
+  setText,
   loading,
   readOnly,
-  U: U10,
-  ex: ex2,
-  ep: ep2,
-  eh: eh2,
-  eg: eg2,
-  ef: ef2,
-  ej: ej2,
-  eb: eb2,
+  U10,
+  pluginTitle,
+  setState,
+  src,
+  handleUploaded,
+  overviewMarkdown,
+  setState2,
+  json,
   links,
-  ev: ev2,
-  D: D10,
-  ey: ey2,
-  eN: eN2,
+  setState3,
+  mapped,
+  authenticationType,
+  setState4,
   oauthConfig,
   setOauthConfig,
   setSharedOAuthConnectionID,
@@ -74,15 +74,15 @@ export function PluginsEditorModeTab({
   setPermissions,
   dynamicContextEndpoints,
   setDynamicContextEndpoints,
-  ez: ez2,
-  eM: eM2,
-  eD: eD2,
-  eA: eA2,
-  Q: Q10,
-  X: X10,
-  eE: eE2,
-  eL: eL2,
-  eI: eI2,
+  additionalVariables,
+  getPluginFunctions,
+  runTestHttpAction,
+  pluginFunctionID,
+  pluginFunctions,
+  setState5,
+  setState6,
+  pluginJSON,
+  setState7: setValue,
   error,
   setError,
   extraHTTPActionVariables,
@@ -91,19 +91,21 @@ export function PluginsEditorModeTab({
     <Stack space="6">
       {isSystemPlugin ? (
         <WarningNotice>
-          <Trans id="aLYsEA" />
+          <Trans
+            id="aLYsEA" /* This is a built-in plugin, you can read the details but cannot edit it. If you want to cus... */
+          />
         </WarningNotice>
       ) : null}
       {plugin.system ? null : (
         <TabBar
           data-element-id="plugins-editor-mode-tab"
-          tabList={G10}
-          selectedTab={G10.find((item) => item.id === value)}
-          setSelectedTab={(value2) => V10(value2.id)}
+          tabList={tabList}
+          selectedTab={tabList.find((tab) => tab.id === tabID)}
+          setSelectedTab={(selectedTab) => setText(selectedTab.id)}
           disabled={loading}
         />
       )}
-      {value === "manually" ? (
+      {tabID === "manually" ? (
         <Stack space="4">
           <Column antialiased gap="1">
             <Paragraph
@@ -112,7 +114,7 @@ export function PluginsEditorModeTab({
               weight="semibold"
               className="text-slate-500"
             >
-              <Trans id="a-arkZ" />
+              <Trans id="a-arkZ" /* General information */ />
             </Paragraph>
             <PluginsEditorSectionItem
               data-element-key="name-description"
@@ -121,18 +123,18 @@ export function PluginsEditorModeTab({
               <PluginsEditorSectionToggleButton>
                 <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400 transition-transform group-open:rotate-90 rtl:group-open:-rotate-90" />
                 <span>
-                  <Trans id="vDh3Tu" />
+                  <Trans id="vDh3Tu" /* Plugin name & description */ />
                 </span>
               </PluginsEditorSectionToggleButton>
               <Stack className="ps-7 pe-2" pt="2" pb="2" space="4">
                 <Stack space="2">
                   <WrappingRow className="items-baseline" gapX="2">
                     <FormLabel htmlFor="plugin-name">
-                      <Trans id="OQiR6L" />
+                      <Trans id="OQiR6L" /* Plugin name */ />
                       {" *"}
                     </FormLabel>
                     <MutedText as="span">
-                      (<Trans id="Cq1WP6" />)
+                      (<Trans id="Cq1WP6" /* 4 words or less recommended */ />)
                     </MutedText>
                   </WrappingRow>
                   <StyledTextInput
@@ -140,20 +142,20 @@ export function PluginsEditorModeTab({
                     id="plugin-name"
                     disabled={loading || readOnly}
                     placeholder={U10({
-                      id: "LnnVIT",
+                      id: "LnnVIT" /* Web Search */,
                     })}
                     autoComplete="off"
-                    value={ex2}
-                    onChange={(event) => ep2(event.target.value)}
+                    value={pluginTitle}
+                    onChange={(event) => setState(event.target.value)}
                   />
                 </Stack>
                 <Row align="start" gap="4">
                   <div className="w-[72px] h-[72px] shrink-0 rounded-xl bg-slate-100 dark:bg-white/10 overflow-hidden flex items-center justify-center text-slate-400">
-                    {eh2 ? (
+                    {src ? (
                       <CoverImage
-                        src={eh2}
+                        src={src}
                         alt={U10({
-                          id: "yWuxBW",
+                          id: "yWuxBW" /* Plugin Icon */,
                         })}
                       />
                     ) : (
@@ -163,10 +165,10 @@ export function PluginsEditorModeTab({
                   <Stack minZero grow space="2">
                     <WrappingRow className="items-baseline" gapX="2">
                       <FormLabel htmlFor="plugin-icon-url">
-                        <Trans id="bd1Kuw" />
+                        <Trans id="bd1Kuw" /* Icon URL */ />
                       </FormLabel>
                       <MutedText as="span">
-                        <Trans id="aBx50I" />
+                        <Trans id="aBx50I" /* (128x128 recommended) */ />
                       </MutedText>
                     </WrappingRow>
                     <Column responsiveRow className="sm:items-center" gap="2">
@@ -175,14 +177,14 @@ export function PluginsEditorModeTab({
                         id="plugin-icon-url"
                         disabled={loading || readOnly}
                         placeholder={U10({
-                          id: "0X8rUE",
+                          id: "0X8rUE" /* https://... */,
                         })}
                         autoComplete="off"
-                        value={eh2}
-                        onChange={(event) => eg2(event.target.value)}
+                        value={src}
+                        onChange={(event) => handleUploaded(event.target.value)}
                       />
                       <ImageUploader
-                        onUploaded={eg2}
+                        onUploaded={handleUploaded}
                         disabled={loading || readOnly}
                       />
                     </Column>
@@ -192,14 +194,16 @@ export function PluginsEditorModeTab({
                   <div>
                     <WrappingRow className="items-baseline" gapX="2">
                       <FormLabel htmlFor="plugin-overview">
-                        <Trans id="6_dCYd" />
+                        <Trans id="6_dCYd" /* Overview */ />
                       </FormLabel>
                       <MutedText as="span">
-                        <Trans id="qz2cv8" />
+                        <Trans id="qz2cv8" /* (Markdown supported) */ />
                       </MutedText>
                     </WrappingRow>
                     <Stack mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
-                      <Trans id="i5udnt" />
+                      <Trans
+                        id="i5udnt" /* Describe to the users what your plugin does and how to use it with examples. */
+                      />
                     </Stack>
                   </div>
                   <StyledTextarea
@@ -207,11 +211,11 @@ export function PluginsEditorModeTab({
                     id="plugin-overview"
                     disabled={loading || readOnly}
                     placeholder={U10({
-                      id: "F1uW_d",
+                      id: "F1uW_d" /* This plugin allows you to search the web... */,
                     })}
                     autoComplete="off"
-                    value={ef2}
-                    onChange={(event) => ej2(event.target.value)}
+                    value={overviewMarkdown}
+                    onChange={(event) => setState2(event.target.value)}
                     rows={5}
                   />
                 </Stack>
@@ -226,20 +230,22 @@ export function PluginsEditorModeTab({
               weight="semibold"
               className="text-slate-500"
             >
-              <Trans id="tEYN0-" />
+              <Trans id="tEYN0-" /* Settings & authentication */ />
             </Paragraph>
             <PluginsEditorSectionItem data-element-key="user-settings">
-              <SettingsSectionSummary title={<Trans id="lcDO4m" />}>
-                {tryParseJson(eb2)?.length ? (
+              <SettingsSectionSummary
+                title={<Trans id="lcDO4m" /* User settings */ />}
+              >
+                {tryParseJson(json)?.length ? (
                   <Trans
                     id="OgxyfT"
-                    values={{
-                      0: tryParseJson(eb2).length,
+                    /* {0} settings */ values={{
+                      0: tryParseJson(json).length,
                     }}
                   />
                 ) : (
                   U10({
-                    id: "EdQY6l",
+                    id: "EdQY6l" /* None */,
                   })
                 )}
               </SettingsSectionSummary>
@@ -247,7 +253,7 @@ export function PluginsEditorModeTab({
                 <MutedText>
                   <Trans
                     id="ikLQLQ"
-                    components={{
+                    /* User-specific settings that will be passed to the plugin when it is called. Must be a vali... */ components={{
                       0: (
                         <InlineLink
                           data-element-id="plugins-editor-user-settings-docs-link"
@@ -264,89 +270,97 @@ export function PluginsEditorModeTab({
                     data-element-id="plugins-editor-fill-example-settings-button"
                     type="button"
                     onClick={() => {
-                      (!eb2?.trim() ||
+                      if (
+                        !json?.trim() ||
                         window.confirm(
                           U10({
-                            id: "QhTPx2",
+                            id: "QhTPx2" /* This will replace your existing user settings. Are you sure? */,
                           }),
-                        )) &&
-                        ev2(JSON.stringify(EXAMPLE_USER_SETTINGS, null, 2));
+                        )
+                      ) {
+                        setState3(
+                          JSON.stringify(EXAMPLE_USER_SETTINGS, null, 2),
+                        );
+                      }
                     }}
                     className="ms-auto flex items-end mb-2"
                     disabled={loading || readOnly}
                   >
-                    <Trans id="GSpCHF" />
+                    <Trans id="GSpCHF" /* Fill example user settings */ />
                   </TextLinkButton>
                   <StyledTextarea
                     data-element-id="plugins-editor-user-settings-textarea"
                     id="plugin-user-settings"
                     disabled={loading || readOnly}
                     placeholder={U10({
-                      id: "Yj2_Tk",
+                      id: "Yj2_Tk" /* Add your JSON here... */,
                     })}
                     autoComplete="off"
                     rows={5}
-                    value={eb2}
-                    onChange={(event) => ev2(event.target.value)}
+                    value={json}
+                    onChange={(event) => setState3(event.target.value)}
                   />
                   <ParserOverridingErrorMessageView
-                    value={eb2}
+                    json={json}
                     parser={(json) => validateUserSettings(JSON.parse(json))}
                   />
                 </div>
               </Stack>
             </PluginsEditorSectionItem>
             <PluginsEditorSectionItem data-element-key="authentication">
-              <SettingsSectionSummary title={<Trans id="P8fBlG" />}>
-                {D10.find((item) => item.value === ey2)?.label ||
+              <SettingsSectionSummary
+                title={<Trans id="P8fBlG" /* Authentication */ />}
+              >
+                {mapped.find((item) => item.value === authenticationType)
+                  ?.label ||
                   U10({
-                    id: "EdQY6l",
+                    id: "EdQY6l" /* None */,
                   })}
               </SettingsSectionSummary>
               <Stack className="ps-7 pe-2" pt="2" pb="2" space="4">
                 <PrefixedSelect
                   data-element-id="plugins-editor-auth-type-select"
-                  value={ey2}
-                  onChange={(event) => eN2(event.target.value)}
+                  value={authenticationType}
+                  onChange={(event) => setState4(event.target.value)}
                   disabled={loading || readOnly}
-                  options={D10}
+                  options={mapped}
                 />
-                {ey2 === "AUTH_TYPE_NONE" ? null : (
+                {authenticationType === "AUTH_TYPE_NONE" ? null : (
                   <div className="ms-1.5 border-s border-slate-200 ps-4 dark:border-white/10">
-                    {ey2 === "AUTH_TYPE_OAUTH" ? (
+                    {authenticationType === "AUTH_TYPE_OAUTH" ? (
                       <Stack space="2">
                         <Stack
                           mt="1"
                           className={joinClassNames(MUTED_TEXT_CLASS)}
                         >
-                          <Trans id="p_gs19" />
+                          <Trans
+                            id="p_gs19" /* Set up your OAuth connection for this plugin. The user will need to authenticate before us... */
+                          />
                         </Stack>
-                        <PluginsOauthDocsLinkView
+                        <PluginsOauthDocsLink
                           links={links}
                           oauthConfig={oauthConfig}
-                          onUpdated={(event, sharedOAuthConnectionID2) => {
+                          onUpdated={(event, sharedOAuthConnectionID) => {
                             setOauthConfig(event);
-                            setSharedOAuthConnectionID(
-                              sharedOAuthConnectionID2,
-                            );
+                            setSharedOAuthConnectionID(sharedOAuthConnectionID);
                           }}
                           sharedOAuthConnectionID={sharedOAuthConnectionID}
                           sharedOAuthConnections={sharedOAuthConnections}
                           isAdmin={isAdmin}
                         />
                       </Stack>
-                    ) : ey2 === "AUTH_TYPE_API_KEY" ? (
+                    ) : authenticationType === "AUTH_TYPE_API_KEY" ? (
                       <Stack
                         space="2"
                         className={joinClassNames(WARNING_NOTICE_CLASS)}
                       >
                         <Stack weight="semibold">
-                          <Trans id="CcJuiO" />
+                          <Trans id="CcJuiO" /* API Key Authentication */ />
                         </Stack>
                         <div>
                           <Trans
                             id="ELgLcF"
-                            components={{
+                            /* Use <0>User Settings</0> and <1>Variables</1> to setup API Key for this plugin (<2>learn h... */ components={{
                               0: <b />,
                               1: <b />,
                               2: (
@@ -363,7 +377,7 @@ export function PluginsEditorModeTab({
                             <span>
                               <Trans
                                 id="C15I8F"
-                                components={{
+                                /* The plugin's users (you or someone else) will need to provide the API Key under the Settin... */ components={{
                                   0: (
                                     <InlineLink
                                       data-element-id="plugins-editor-teams-link"
@@ -392,23 +406,27 @@ export function PluginsEditorModeTab({
               </Stack>
             </PluginsEditorSectionItem>
             <PluginsEditorSectionItem data-element-key="permissions">
-              <SettingsSectionSummary title={<Trans id="9cDpsw" />}>
+              <SettingsSectionSummary
+                title={<Trans id="9cDpsw" /* Permissions */ />}
+              >
                 {permissions.length ? (
                   <Trans
                     id="dB_Iw4"
-                    values={{
+                    /* {0} permissions */ values={{
                       0: permissions.length,
                     }}
                   />
                 ) : (
                   U10({
-                    id: "EdQY6l",
+                    id: "EdQY6l" /* None */,
                   })
                 )}
               </SettingsSectionSummary>
               <Stack className="ps-7 pe-2" pt="2" pb="2" space="4">
                 <MutedText>
-                  <Trans id="iYKV2o" />
+                  <Trans
+                    id="iYKV2o" /* Allow plugin code to access some user data during the conversation. You can use this to re... */
+                  />
                 </MutedText>
                 <PluginsPermissionCheckboxView
                   permissions={permissions}
@@ -426,26 +444,30 @@ export function PluginsEditorModeTab({
               weight="semibold"
               className="text-slate-500"
             >
-              <Trans id="TwnPwd" />
+              <Trans id="TwnPwd" /* Context & functions */ />
             </Paragraph>
             <PluginsEditorSectionItem data-element-key="context">
-              <SettingsSectionSummary title={<Trans id="M73whl" />}>
+              <SettingsSectionSummary
+                title={<Trans id="M73whl" /* Context */ />}
+              >
                 {dynamicContextEndpoints.length ? (
                   <Trans
                     id="6ki7F2"
-                    values={{
+                    /* {0} items */ values={{
                       0: dynamicContextEndpoints.length,
                     }}
                   />
                 ) : (
                   U10({
-                    id: "EdQY6l",
+                    id: "EdQY6l" /* None */,
                   })
                 )}
               </SettingsSectionSummary>
               <Stack className="ps-7 pe-2" pt="2" pb="2" space="4">
                 <MutedText>
-                  <Trans id="ChOctX" />
+                  <Trans
+                    id="ChOctX" /* Provide additional context and instructions to the AI's context. This works in combination... */
+                  />
                 </MutedText>
                 <DynamicContextEndpointEditor
                   showTips={false}
@@ -454,51 +476,64 @@ export function PluginsEditorModeTab({
                   setDynamicContextEndpoints={setDynamicContextEndpoints}
                   hasCharacterIDVariable={false}
                   disabled={loading || readOnly}
-                  additionalVariables={ez2}
+                  additionalVariables={additionalVariables}
                 />
               </Stack>
             </PluginsEditorSectionItem>
             <PluginsEditorSectionItem data-element-key="functions">
-              <SettingsSectionSummary title={<Trans id="xbRJgw" />}>
+              <SettingsSectionSummary
+                title={<Trans id="xbRJgw" /* Plugin functions */ />}
+              >
                 <Trans
                   id="EXq5NQ"
-                  values={{
-                    0: eM2.length,
+                  /* {0} functions */ values={{
+                    0: getPluginFunctions.length,
                   }}
                 />
               </SettingsSectionSummary>
               <Stack className="ps-7 pe-2" pt="2" pb="2" space="4">
                 <MutedText>
-                  <Trans id="2xo_Qy" />
+                  <Trans
+                    id="2xo_Qy" /* Define the functions of this plugin. This can be a JavaScript code, HTTP request, or an MC... */
+                  />
                 </MutedText>
                 <Stack space="4">
-                  {eM2.map((item) => (
+                  {getPluginFunctions.map((pluginFunction) => (
                     <PluginFunctions
-                      pluginFunction={item}
+                      pluginFunction={pluginFunction}
                       disabled={loading || readOnly}
-                      availableVariables={ez2}
+                      availableVariables={additionalVariables}
                       links={links}
-                      runTestHttpAction={eD2}
-                      defaultExpanded={item.id === eA2}
+                      runTestHttpAction={runTestHttpAction}
+                      defaultExpanded={pluginFunction.id === pluginFunctionID}
                       onChange={(event) => {
-                        item.id !== "LEGACY_DEFAULT_FUNCTION" ||
-                        Q10.find(
-                          (item2) => item2.id === "LEGACY_DEFAULT_FUNCTION",
-                        )
-                          ? X10((items) =>
-                              items.map((item2) =>
-                                item2.id === event.id ? event : item2,
-                              ),
-                            )
-                          : X10((items) => [...items, event]);
+                        if (
+                          pluginFunction.id !== "LEGACY_DEFAULT_FUNCTION" ||
+                          pluginFunctions.find(
+                            (pluginFunction) =>
+                              pluginFunction.id === "LEGACY_DEFAULT_FUNCTION",
+                          )
+                        ) {
+                          setState5((items) =>
+                            items.map((item2) =>
+                              item2.id === event.id ? event : item2,
+                            ),
+                          );
+                        } else {
+                          setState5((items) => [...items, event]);
+                        }
                       }}
                       onDelete={() => {
-                        X10((items) =>
-                          items.filter((item2) => item2.id !== item.id),
+                        setState5((items) =>
+                          items.filter(
+                            (item2) => item2.id !== pluginFunction.id,
+                          ),
                         );
                       }}
-                      showDeleteButton={eM2.length > 1 && !readOnly}
-                      key={item.id}
+                      showDeleteButton={
+                        getPluginFunctions.length > 1 && !readOnly
+                      }
+                      key={pluginFunction.id}
                     />
                   ))}
                 </Stack>
@@ -506,9 +541,9 @@ export function PluginsEditorModeTab({
                   data-element-id="plugins-editor-add-function-button"
                   type="button"
                   onClick={() => {
-                    let newFunction = createNewFunction();
-                    eE2(newFunction.id);
-                    X10((items) => [...items, newFunction]);
+                    const newFunction = createNewFunction();
+                    setState6(newFunction.id);
+                    setState5((items) => [...items, newFunction]);
                   }}
                   layout="inlineRow"
                   gap="1.5"
@@ -517,25 +552,25 @@ export function PluginsEditorModeTab({
                 >
                   <PlusIcon className="w-4 h-4" />
                   <span>
-                    <Trans id="BNsYjM" />
+                    <Trans id="BNsYjM" /* Add new function */ />
                   </span>
                 </Button>
               </Stack>
             </PluginsEditorSectionItem>
           </Column>
         </Stack>
-      ) : value === "json" ? (
-        <PluginsJsonDocsLinkView
-          value={eL2}
-          setValue={eI2}
+      ) : tabID === "json" ? (
+        <PluginsJsonDocsLink
+          json={pluginJSON}
+          setValue={setValue}
           error={error}
           setError={setError}
           extraHTTPActionVariables={extraHTTPActionVariables}
-          testFunction={eD2}
+          testFunction={runTestHttpAction}
         />
       ) : (
         <div>
-          <Trans id="DuNZOe" />
+          <Trans id="DuNZOe" /* Invalid mode */ />
         </div>
       )}
     </Stack>

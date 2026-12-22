@@ -11,20 +11,20 @@ export function CustomModelIdInput({
   callback,
   callback2,
   el,
-  flag,
+  isFlag,
   locked,
   setFlag,
   setSrc,
-  setValue2,
+  setValue2: setValue,
   setValue3,
   setValue4,
   showDescriptionInput,
   showIconInput,
   src,
   uploadIconAsPublic,
-  value2,
-  value3,
-  value4,
+  customModelDescription,
+  contextLength,
+  modelID,
 }) {
   return (
     <Stack space="3">
@@ -32,7 +32,7 @@ export function CustomModelIdInput({
         callback={callback}
         callback2={callback2}
         el={el}
-        flag={flag}
+        isFlag={isFlag}
         locked={locked}
         setFlag={setFlag}
         setSrc={setSrc}
@@ -49,7 +49,7 @@ export function CustomModelIdInput({
       >
         <div>
           <RequiredLabel className={formLabelClasses}>
-            <Trans id="IzB3v0" />
+            <Trans id="IzB3v0" /* Model ID */ />
           </RequiredLabel>
           <input
             data-element-id="custom-model-id-input"
@@ -58,7 +58,7 @@ export function CustomModelIdInput({
             placeholder={callback("kimi-2.5")}
             className={modelInputClasses}
             autoComplete="off"
-            value={value4}
+            value={modelID}
             onChange={(event) => setValue4(event.target.value)}
             disabled={locked}
             required={true}
@@ -66,7 +66,7 @@ export function CustomModelIdInput({
         </div>
         <div>
           <RequiredLabel className={formLabelClasses}>
-            <Trans id="wmnTZp" />
+            <Trans id="wmnTZp" /* Context Length */ />
           </RequiredLabel>
           <input
             data-element-id="custom-model-context-length-input"
@@ -74,7 +74,7 @@ export function CustomModelIdInput({
             placeholder={callback("128000")}
             className={modelInputClasses}
             autoComplete="off"
-            value={value3}
+            value={contextLength}
             onChange={(event) => setValue3(Number(event.target.value) || 0)}
             disabled={locked}
             required={true}
@@ -84,17 +84,17 @@ export function CustomModelIdInput({
       {showDescriptionInput ? (
         <div>
           <ModelFieldLabel>
-            <Trans id="Nu4oKW" />{" "}
+            <Trans id="Nu4oKW" /* Description */ />{" "}
           </ModelFieldLabel>
           <input
             data-element-id="custom-model-description-input"
             type="text"
             placeholder={_({
-              id: "H9-kKC",
+              id: "H9-kKC" /* e.g., Suitable for simple creative writing tasks */,
             })}
             className={modelInputClasses}
-            value={value2}
-            onChange={(event) => setValue2(event.target.value)}
+            value={customModelDescription}
+            onChange={(event) => setValue(event.target.value)}
             disabled={locked}
           />
         </div>

@@ -1,23 +1,23 @@
-export let RESOURCE_TYPE_LABEL_MESSAGES = {
+export const RESOURCE_TYPE_LABEL_MESSAGES = {
   CHAT: {
-    id: "5j4DOc",
+    id: "5j4DOc" /* chats */,
   },
   PROMPT: {
-    id: "Ad1kG_",
+    id: "Ad1kG_" /* prompts */,
   },
   CHARACTER: {
-    id: "ftfADk",
+    id: "ftfADk" /* agents */,
   },
   PLUGIN: {
-    id: "eTB1Zi",
+    id: "eTB1Zi" /* plugins */,
   },
   BLOB: {
-    id: "49BbAW",
+    id: "49BbAW" /* files */,
   },
   KB: {
-    id: "MwRsd_",
+    id: "MwRsd_" /* kb */,
   },
   RECENTLY_DELETED: {
-    id: "y3o7dq",
+    id: "y3o7dq" /* recently deleted */,
   },
 };

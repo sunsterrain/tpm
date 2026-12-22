@@ -1,5 +1,6 @@
 import { SplitRow } from "../../components/ui/SplitRow.jsx";
-import { joinClassNames4 } from "../../ChatPage.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
+import "../../ChatPage.jsx";
 import { ComposerActions } from "../ChatComposerViews/ComposerActions.jsx";
 import { SendControls } from "../ChatComposerViews/SendControls.jsx";
 export function ChatInputActions({
@@ -8,12 +9,12 @@ export function ChatInputActions({
   appendReplyAndSubmit,
   buttonRef,
   buttonRef2,
-  callback16,
-  callback17,
+  selectModel,
+  focusTextInput,
   callback33,
   callback37,
-  callback38,
-  callback5,
+  handleThemedButtonClick,
+  cancelWaitingSend,
   callback7,
   chatFeatures,
   content,
@@ -23,22 +24,22 @@ export function ChatInputActions({
   enterToSend,
   fallbackCharacter,
   fallbackModel,
-  flag12,
+  isVoiceInputButtonOpen,
   handleMessageContentUpdate,
   helper4,
-  helper5,
-  helper6,
-  helper7,
-  helper8,
+  handleThemedButtonClick2,
+  handleAttachmentsParsed,
+  handleSelected,
+  setEnableKB,
   hiddenInputActions,
   inert,
-  isChatFeatureEnabledResult3,
-  isMissing10,
-  isMissing2,
+  isChatFeatureEnabledResult3: isChatFeatureEnabledResult,
+  isMissing10: isMissing,
+  hasOutputSettings: isMissing2,
   isMissing3,
-  isMissing6,
-  isMissing8,
-  items4,
+  canUseOwnKeys: isMissing6,
+  canToggleThinking: isMissing8,
+  supportedReasoningEfforts,
   loading,
   messages,
   modelInfo,
@@ -47,25 +48,25 @@ export function ChatInputActions({
   orgForcedCharacter,
   orgModelSettings,
   orgPrompts,
-  ref2,
-  ref5,
-  ref6,
+  isSendWaitingRef,
+  uploadDocumentButtonRef,
+  textInputRef,
   renderShortcut,
   setEnableBackgroundMode,
   setEnterToSend,
-  setFlag12,
+  setFlag12: setFlag,
   setFlag3,
   setFlag4,
   setFlag6,
   setIsOpen,
   setOpenEditorClicked,
-  showEstimatedCost2,
-  state3,
-  state9,
+  showEstimatedCost2: showEstimatedCost,
+  draftAttachments,
+  activeThinkingOptions,
   systemCharacters,
   systemModels,
-  value11,
-  value24,
+  attachmentTotals,
+  updateThinkingOptions,
   value32,
   voiceAutoSend,
 }) {
@@ -75,84 +76,84 @@ export function ChatInputActions({
       fullWidth
       px="1"
       py="1"
-      className={joinClassNames4()}
+      className={joinClassNames()}
       data-element-id="chat-input-actions"
     >
       <ComposerActions
         inert={inert}
         edittingIndex={edittingIndex}
-        rS={isChatFeatureEnabledResult3}
-        dk={helper7}
-        sJ={setFlag3}
+        isChatFeatureEnabledResult={isChatFeatureEnabledResult}
+        handleSelected={handleSelected}
+        setFlag={setFlag3}
         systemCharacters={systemCharacters}
         orgPrompts={orgPrompts}
         orgModelSettings={orgModelSettings}
         systemModels={systemModels}
-        rf={callback16}
+        selectModel={selectModel}
         chatFeatures={chatFeatures}
         orgForcedCharacter={orgForcedCharacter}
         allowChangeModel={allowChangeModel}
         fallbackCharacter={fallbackCharacter}
         hiddenInputActions={hiddenInputActions}
         buttonRef2={buttonRef2}
-        sX={setFlag4}
+        setFlag2={setFlag4}
         buttonRef={buttonRef}
-        av={setFlag6}
-        sr={setIsOpen}
-        sC={isMissing2}
-        rr={ref5}
-        dj={helper6}
+        setFlag3={setFlag6}
+        setIsOpen={setIsOpen}
+        isMissing={isMissing2}
+        uploadDocumentButtonRef={uploadDocumentButtonRef}
+        handleAttachmentsParsed={handleAttachmentsParsed}
         messages={messages}
-        az={ref2}
+        isSendWaitingRef={isSendWaitingRef}
         content={content}
         voiceAutoSend={voiceAutoSend}
         loading={loading}
-        rt={handleMessageContentUpdate}
-        rw={ref6}
-        rL={callback17}
-        l1={callback33}
-        l9={appendReplyAndSubmit}
-        iy={setFlag12}
-        iw={flag12}
+        handleMessageContentUpdate={handleMessageContentUpdate}
+        textInputRef={textInputRef}
+        focusTextInput={focusTextInput}
+        callback={callback33}
+        appendReplyAndSubmit={appendReplyAndSubmit}
+        setFlag4={setFlag}
+        isVoiceInputButtonOpen={isVoiceInputButtonOpen}
         renderShortcut={renderShortcut}
-        rA={isMissing6}
+        isMissing2={isMissing6}
         enableKB={enableKB}
-        d0={helper8}
-        lp={isMissing8}
-        nZ={state9}
+        setEnableKB={setEnableKB}
+        isMissing3={isMissing8}
+        activeThinkingOptions={activeThinkingOptions}
         modelParameters={modelParameters}
-        lx={items4}
-        lg={value24}
-        t_={modelInfo}
+        supportedReasoningEfforts={supportedReasoningEfforts}
+        handleUpdateThinkingOptions={updateThinkingOptions}
+        modelInfo={modelInfo}
         enableBackgroundMode={enableBackgroundMode}
         setEnableBackgroundMode={setEnableBackgroundMode}
-        aV={isMissing3}
-        ng={callback7}
+        isMissing4={isMissing3}
+        ng2={callback7}
         setOpenEditorClicked={setOpenEditorClicked}
         openEditorClicked={openEditorClicked}
         fallbackModel={fallbackModel}
         allowToShowCostEstimation={allowToShowCostEstimation}
-        showEstimatedCost2={showEstimatedCost2}
+        showEstimatedCost2={showEstimatedCost}
       />
       <SendControls
         loading={loading}
         edittingIndex={edittingIndex}
-        dF={isMissing10}
-        oi={helper5}
+        isMissing={isMissing}
+        handleThemedButtonClick={handleThemedButtonClick2}
         inert={inert}
-        aD={value11}
-        aF={callback5}
-        rL={callback17}
+        attachmentTotals={attachmentTotals}
+        cancelWaitingSend={cancelWaitingSend}
+        focusTextInput={focusTextInput}
         lF={value32}
-        l6={callback38}
+        handleThemedButtonClick2={handleThemedButtonClick}
         messages={messages}
         enterToSend={enterToSend}
         setEnterToSend={setEnterToSend}
-        rt={handleMessageContentUpdate}
-        rw={ref6}
-        l3={callback37}
+        handleMessageContentUpdate={handleMessageContentUpdate}
+        textInputRef={textInputRef}
+        callback={callback37}
         content={content}
-        a_={state3}
+        draftAttachments={draftAttachments}
         on={helper4}
       />
     </SplitRow>

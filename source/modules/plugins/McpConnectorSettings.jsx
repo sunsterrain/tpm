@@ -3,10 +3,10 @@ import { SecretInput } from "../ui/SecretInput.jsx";
 import { GlobeIcon } from "../icons/GlobeIcon.jsx";
 import { CodeFileIcon } from "../icons/CodeFileIcon.jsx";
 import { HammerIcon } from "../icons/HammerIcon.jsx";
-import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
-import * as React from "react";
-import { joinClassNames } from "../ChatUtilities.jsx";
+import { useState } from "react";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+import "../ChatUtilities.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
@@ -47,50 +47,52 @@ function McpConnectorCredentialsForm({
   disabled,
   connectionTestFunction,
 }) {
-  let { _: _ } = useLingui(),
-    [flag, setFlag] = React.useState(false),
-    [text, setText] = React.useState(""),
-    [value, setValue] = React.useState(credentials?.connectorURL || ""),
-    [value2, setValue2] = React.useState(credentials?.connectorAuthToken || ""),
-    [state, setState] = React.useState(!connectionTestFunction),
-    handleClick = async () => {
-      setFlag(true);
-      setText("");
-      try {
-        await connectionTestFunction?.({
-          url: value,
-          authToken: value2,
-        });
-        setState(true);
-      } catch (error) {
-        console.error("Error testing connection:", error);
-        let { message } = error;
-        setText(
-          _({
-            id: "WeMceQ",
-            values: {
-              message,
-            },
-          }),
-        );
-        setState(false);
-      } finally {
-        setFlag(false);
-      }
-    },
-    callback = () =>
-      value !== (credentials?.connectorURL || "") ||
-      value2 !== (credentials?.connectorAuthToken || "");
+  const { _ } = useLingui();
+  const [showLoadingSpinner, setFlag] = useState(false);
+  const [text, setText] = useState("");
+  const [connectorURL, setValue] = useState(credentials?.connectorURL || "");
+  const [connectorAuthToken, setValue2] = useState(
+    credentials?.connectorAuthToken || "",
+  );
+  const [state, setState] = useState(!connectionTestFunction);
+  const handleClick = async () => {
+    setFlag(true);
+    setText("");
+    try {
+      await connectionTestFunction?.({
+        url: connectorURL,
+        authToken: connectorAuthToken,
+      });
+      setState(true);
+    } catch (error) {
+      console.error("Error testing connection:", error);
+      const { message } = error;
+      setText(
+        _({
+          id: "WeMceQ" /* Connection test failed: {message} */,
+          values: {
+            message,
+          },
+        }),
+      );
+      setState(false);
+    } finally {
+      setFlag(false);
+    }
+  };
+  const callback = () =>
+    connectorURL !== (credentials?.connectorURL || "") ||
+    connectorAuthToken !== (credentials?.connectorAuthToken || "");
   return (
     <Stack space="2">
       <Stack space="1">
         <Stack weight="medium">
-          <Trans id="FDKbTp" />
+          <Trans id="FDKbTp" /* MCP Connector Config */ />
         </Stack>
         <GrayCaption>
           <Trans
             id="syvk9G"
-            components={{
+            /* Learn more about <0>how to use MCP Connector</0> */ components={{
               0: (
                 <TextLink
                   data-element-id="plugins-mcp-connector-learn-more-link"
@@ -112,15 +114,15 @@ function McpConnectorCredentialsForm({
       >
         <Stack fullWidth>
           <FieldLabel weight="semibold">
-            <Trans id="drkIWs" />*
+            <Trans id="drkIWs" /* Connector URL */ />*
           </FieldLabel>
           <Stack fullWidth my="1">
             <Field
               data-element-id="plugins-mcp-connector-url-input"
-              disabled={disabled || flag}
+              disabled={disabled || showLoadingSpinner}
               type="text"
               placeholder={_({
-                id: "SAMK08",
+                id: "SAMK08" /* http://mcp.yourcompany.com:12345 */,
               })}
               variant="raisedLight"
               scale="field"
@@ -128,31 +130,31 @@ function McpConnectorCredentialsForm({
               layout="none"
               className="dark:border-gray-500 dark:focus:border-blue-500"
               autoComplete="off"
-              value={value}
+              value={connectorURL}
               onChange={(event) => setValue(event.target.value)}
             />
           </Stack>
         </Stack>
         <Stack fullWidth>
           <FieldLabel weight="semibold">
-            <Trans id="qk_EkE" />*
+            <Trans id="qk_EkE" /* Auth Token */ />*
           </FieldLabel>
           <Stack fullWidth my="1">
             <SecretInput
               data-element-id="plugins-mcp-connector-token-input"
-              disabled={disabled || flag}
+              disabled={disabled || showLoadingSpinner}
               placeholder={_({
-                id: "WIY4Wi",
+                id: "WIY4Wi" /* Authentication token for MCP Connector */,
               })}
               className="w-full px-3 py-2 border border-gray-300 dark:border-gray-500 dark:focus:border-blue-500 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm dark:bg-zinc-700"
-              value={value2}
+              value={connectorAuthToken}
               onChange={setValue2}
             />
           </Stack>
         </Stack>
         {connectionTestFunction && state ? (
           <GreenSmallBlock>
-            <Trans id="_8WJU7" />
+            <Trans id="_8WJU7" /* MCP servers tested successfully! */ />
           </GreenSmallBlock>
         ) : null}
         {text ? (
@@ -169,11 +171,11 @@ function McpConnectorCredentialsForm({
                   data-tooltip-id="global"
                   gap="2"
                   padding="compact"
-                  disabled={disabled || flag}
+                  disabled={disabled || showLoadingSpinner}
                 >
-                  {flag ? <LoadingSpinner /> : null}
+                  {showLoadingSpinner ? <LoadingSpinner /> : null}
                   <span>
-                    <Trans id="s7uMvM" />
+                    <Trans id="s7uMvM" /* Test Connection */ />
                   </span>
                 </ActionButton>
               ) : null}
@@ -181,8 +183,8 @@ function McpConnectorCredentialsForm({
                 data-element-id="plugins-mcp-connector-save-button"
                 onClick={() => {
                   setCredentials({
-                    connectorURL: value,
-                    connectorAuthToken: value2,
+                    connectorURL,
+                    connectorAuthToken,
                   });
                   setState(!connectionTestFunction);
                 }}
@@ -190,10 +192,10 @@ function McpConnectorCredentialsForm({
                 variant="success"
                 gap="2"
                 padding="compact"
-                disabled={disabled || !state || flag}
+                disabled={disabled || !state || showLoadingSpinner}
               >
                 <span>
-                  <Trans id="tfDRzk" />
+                  <Trans id="tfDRzk" /* Save */ />
                 </span>
               </ActionButton>
             </Row>
@@ -208,10 +210,10 @@ function McpConnectorCredentialsForm({
               variant="danger"
               gap="2"
               padding="compact"
-              disabled={disabled || flag}
+              disabled={disabled || showLoadingSpinner}
             >
               <span>
-                <Trans id="9C6X7Q" />
+                <Trans id="9C6X7Q" /* Discard Changes */ />
               </span>
             </ActionButton>
           </SplitRow>

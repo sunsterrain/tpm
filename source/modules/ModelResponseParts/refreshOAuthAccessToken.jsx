@@ -6,41 +6,42 @@ export const refreshOAuthAccessToken = async ({
   oauthConfig,
   refreshToken,
 }) => {
-  if (oauthCredentials && oauthConfig)
+  if (oauthCredentials && oauthConfig) {
     try {
-      let value = {
-          client_id: oauthCredentials?.clientID,
-          client_secret: oauthCredentials?.clientSecret,
-          grant_type: "refresh_token",
-          refresh_token: refreshToken,
-        },
-        value2 =
-          oauthConfig.contentType === "urlencoded"
-            ? new URLSearchParams(value)
-            : oauthConfig.contentType === "json"
-              ? JSON.stringify(value)
-              : null,
-        value3 = await fetchUrl(oauthConfig.tokenURL, {
-          method: "POST",
-          headers: {
-            ...(oauthConfig.contentType === "json"
+      const value = {
+        client_id: oauthCredentials?.clientID,
+        client_secret: oauthCredentials?.clientSecret,
+        grant_type: "refresh_token",
+        refresh_token: refreshToken,
+      };
+      const searchParams =
+        oauthConfig.contentType === "urlencoded"
+          ? new URLSearchParams(value)
+          : oauthConfig.contentType === "json"
+            ? JSON.stringify(value)
+            : null;
+      const response = await fetchUrl(oauthConfig.tokenURL, {
+        method: "POST",
+        headers: {
+          ...(oauthConfig.contentType === "json"
+            ? {
+                "Content-Type": "application/json",
+              }
+            : oauthConfig.contentType === "urlencoded"
               ? {
-                  "Content-Type": "application/json",
+                  "Content-Type":
+                    "application/x-www-form-urlencoded;charset=UTF-8",
                 }
-              : oauthConfig.contentType === "urlencoded"
-                ? {
-                    "Content-Type":
-                      "application/x-www-form-urlencoded;charset=UTF-8",
-                  }
-                : {}),
-            Accept: "application/json",
-          },
-          body: value2,
-        });
-      if (!value3.ok) return;
-      return await value3.json();
-    } catch (error2) {
-      console.error("Failed to refresh oauth access token", error2);
-      captureException(error2);
+              : {}),
+          Accept: "application/json",
+        },
+        body: searchParams,
+      });
+      if (!response.ok) return;
+      return await response.json();
+    } catch (error) {
+      console.error("Failed to refresh oauth access token", error);
+      captureException(error);
     }
+  }
 };

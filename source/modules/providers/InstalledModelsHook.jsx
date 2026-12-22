@@ -1,114 +1,114 @@
 import { useServerHostConfig } from "../state/ServerHostConfigContext.jsx";
-import * as React from "react";
+import { useCallback, useMemo } from "react";
 import { createPersistedState } from "../LocalState.jsx";
 import { suggestedModelIds, defaultModelId } from "../ChatUtilities.jsx";
 import { SETAPP_HOSTED_MODELS, MODEL_CATALOG } from "../ProviderCatalog.jsx";
-let useCustomModels = createPersistedState("useCustomModels"),
-  useDefaultModel = createPersistedState("useDefaultModel"),
-  useUserInstalledModelIDs = createPersistedState("useUserInstalledModelIDs");
+const useCustomModels = createPersistedState("useCustomModels");
+const useDefaultModel = createPersistedState("useDefaultModel");
+const useUserInstalledModelIDs = createPersistedState(
+  "useUserInstalledModelIDs",
+);
 const useInstalledModels = () => {
-  let serverHostConfig = useServerHostConfig(),
-    [userInstalledModelIDs, setUserInstalledModelIDs] =
-      useUserInstalledModelIDs(suggestedModelIds),
-    [defaultModel] = useDefaultModel(defaultModelId),
-    [customModels] = useCustomModels([]),
-    {
-      systemModels,
-      defaultModel: defaultModel2,
-      installedModelIDs,
-    } = serverHostConfig,
-    managed = serverHostConfig.managed && !serverHostConfig.allowUserAPIKey,
-    managed2 = serverHostConfig.managed && serverHostConfig.allowUserAPIKey,
-    value = React.useMemo(
-      () =>
-        managed
-          ? installedModelIDs.concat(
-              customModels?.map((customModel) => customModel.id) || [],
+  const serverHostConfig = useServerHostConfig();
+  const [userInstalledModelIDs, setUserInstalledModelIDs] =
+    useUserInstalledModelIDs(suggestedModelIds);
+  const [defaultModel] = useDefaultModel(defaultModelId);
+  const [customModels] = useCustomModels([]);
+  const {
+    systemModels,
+    defaultModel: defaultModel2,
+    installedModelIDs,
+  } = serverHostConfig;
+  const managed = serverHostConfig.managed && !serverHostConfig.allowUserAPIKey;
+  const managed2 = serverHostConfig.managed && serverHostConfig.allowUserAPIKey;
+  const getInstalledModelIDs = useMemo(
+    () =>
+      managed
+        ? installedModelIDs.concat(
+            customModels?.map((customModel) => customModel.id) || [],
+          )
+        : managed2 &&
+            JSON.stringify(userInstalledModelIDs) ===
+              JSON.stringify(suggestedModelIds)
+          ? userInstalledModelIDs.concat(
+              SETAPP_HOSTED_MODELS.map((item) => item.id),
             )
-          : managed2 &&
-              JSON.stringify(userInstalledModelIDs) ===
-                JSON.stringify(suggestedModelIds)
-            ? userInstalledModelIDs.concat(
-                SETAPP_HOSTED_MODELS.map((item) => item.id),
-              )
-            : userInstalledModelIDs,
-      [
-        managed,
-        managed2,
-        installedModelIDs,
-        userInstalledModelIDs,
-        customModels,
-      ],
-    ),
-    value2 = React.useMemo(() => new Set(value), [value]),
-    items = React.useMemo(() => {
-      let items2 = managed
-          ? (systemModels || []).map((item) => ({
-              ...item,
-              system: true,
-            }))
-          : managed2
-            ? SETAPP_HOSTED_MODELS.map((item) => ({
-                ...item,
-                system: true,
-              }))
-            : [],
-        combined = MODEL_CATALOG.concat(items2),
-        value3 = Object.fromEntries(combined.map((item) => [item.id, item]));
-      return (
-        managed
-          ? installedModelIDs
-              .map((installedModelID) => value3[installedModelID])
-              .filter((item) => item)
-          : combined
-      ).sort((left, right) =>
-        left.system !== right.system
-          ? left.system
-            ? -1
-            : 1
-          : left.new && !right.new
-            ? -1
-            : 0,
-      );
-    }, [managed, managed2, installedModelIDs, systemModels]),
-    items3 = React.useMemo(
-      () =>
-        [...items, ...customModels]
-          .map((item) => ({
+          : userInstalledModelIDs,
+    [managed, managed2, installedModelIDs, userInstalledModelIDs, customModels],
+  );
+  const getGetInstalledModelIDSet = useMemo(
+    () => new Set(getInstalledModelIDs),
+    [getInstalledModelIDs],
+  );
+  const items = useMemo(() => {
+    const items2 = managed
+      ? (systemModels || []).map((systemModel) => ({
+          ...systemModel,
+          system: true,
+        }))
+      : managed2
+        ? SETAPP_HOSTED_MODELS.map((item) => ({
             ...item,
-            installed: value2.has(item.id),
+            system: true,
           }))
-          .sort((left, right) =>
-            left.installed !== right.installed
-              ? left.installed
-                ? -1
-                : 1
-              : value.indexOf(left.id) - value.indexOf(right.id),
-          ),
-      [items, customModels, value, value2],
-    ),
-    value4 = React.useMemo(
-      () => items3.filter((item) => value2.has(item.id)),
-      [items3, value2],
-    ),
-    callback = React.useCallback(
-      (value3) => items3.find((item) => item.id === value3),
-      [items3],
-    ),
-    value5 = React.useCallback(() => {
-      if (Array.isArray(defaultModel)) {
-        let found = defaultModel.find((item) => callback(item));
-        if (found) return found;
-      } else if (callback(defaultModel)) return defaultModel;
-      return defaultModel2 && callback(defaultModel2)
-        ? defaultModel2
-        : value4[0]?.id;
-    }, [defaultModel, defaultModel2, callback, value4]);
+        : [];
+    const combined = MODEL_CATALOG.concat(items2);
+    const value3 = Object.fromEntries(combined.map((item) => [item.id, item]));
+    return (
+      managed
+        ? installedModelIDs
+            .map((installedModelID) => value3[installedModelID])
+            .filter((item) => item)
+        : combined
+    ).sort((left, right) =>
+      left.system !== right.system
+        ? left.system
+          ? -1
+          : 1
+        : left.new && !right.new
+          ? -1
+          : 0,
+    );
+  }, [managed, managed2, installedModelIDs, systemModels]);
+  const allModels = useMemo(
+    () =>
+      [...items, ...customModels]
+        .map((item) => ({
+          ...item,
+          installed: getGetInstalledModelIDSet.has(item.id),
+        }))
+        .sort((left, right) =>
+          left.installed !== right.installed
+            ? left.installed
+              ? -1
+              : 1
+            : getInstalledModelIDs.indexOf(left.id) -
+              getInstalledModelIDs.indexOf(right.id),
+        ),
+    [items, customModels, getInstalledModelIDs, getGetInstalledModelIDSet],
+  );
+  const installedModels = useMemo(
+    () => allModels.filter((model) => getGetInstalledModelIDSet.has(model.id)),
+    [allModels, getGetInstalledModelIDSet],
+  );
+  const getModelInfo = useCallback(
+    (defaultModel) => allModels.find((model) => model.id === defaultModel),
+    [allModels],
+  );
+  const getAvailableDefaultModel = useCallback(() => {
+    if (Array.isArray(defaultModel)) {
+      const found = defaultModel.find((item) => getModelInfo(item));
+      if (found) return found;
+    } else if (getModelInfo(defaultModel)) return defaultModel;
+    return defaultModel2 && getModelInfo(defaultModel2)
+      ? defaultModel2
+      : installedModels[0]?.id;
+  }, [defaultModel, defaultModel2, getModelInfo, installedModels]);
   return {
-    allModels: items3,
-    installedModels: value4,
-    getModelInfo: callback,
-    getAvailableDefaultModel: value5,
+    allModels,
+    installedModels,
+    getModelInfo,
+    getAvailableDefaultModel,
     setUserInstalledModelIDs,
   };
 };

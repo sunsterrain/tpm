@@ -1,14 +1,15 @@
 import { ClockSearchAndUtilityIcons } from "../icons/ClockSearchAndUtilityIcons.jsx";
 import { ClockHistoryIcon } from "../icons/ClockHistoryIcon.jsx";
-import { useNewBackgroundBadgeClosed, tW } from "../ChatPage.jsx";
+import { useNewBackgroundBadgeClosed } from "../ChatPage.jsx";
 import { i18n } from "@lingui/core";
 import { ScreenReaderText } from "../components/ui/ScreenReaderText.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
 export function BackgroundModeButton({
   enableBackgroundMode,
   setEnableBackgroundMode,
   onTrack,
 }) {
-  let [newBackgroundBadgeClosed, setNewBackgroundBadgeClosed] =
+  const [newBackgroundBadgeClosed, setNewBackgroundBadgeClosed] =
     useNewBackgroundBadgeClosed(false);
   return (
     <button
@@ -20,7 +21,7 @@ export function BackgroundModeButton({
         onTrack?.();
       }}
       data-element-id="toggle-thinking-button"
-      className={tW(
+      className={joinClassNames(
         "relative focus-visible:outline-blue-600 h-9 rounded-lg justify-center items-center gap-1.5 inline-flex disabled:text-neutral-400 dark:disabled:text-neutral-500",
         enableBackgroundMode
           ? "bg-blue-200 dark:bg-blue-800 text-blue-600 dark:text-blue-200 hover:bg-blue-300 active:bg-blue-400 hover:bg-blue-300/80 active:bg-blue-400/80 w-9"
@@ -29,31 +30,33 @@ export function BackgroundModeButton({
       data-tooltip-content={
         enableBackgroundMode
           ? i18n._({
-              id: "ouEPKC",
+              id: "ouEPKC" /* Disable background mode */,
             })
           : i18n._({
-              id: "s6PV49",
+              id: "s6PV49" /* Enable background mode */,
             })
       }
       data-tooltip-id="global"
       aria-pressed={!!enableBackgroundMode}
       aria-label={i18n._({
-        id: "nP2rcq",
+        id: "nP2rcq" /* Toggle background mode */,
       })}
     >
       <ScreenReaderText>
         {enableBackgroundMode
           ? i18n._({
-              id: "ouEPKC",
+              id: "ouEPKC" /* Disable background mode */,
             })
           : i18n._({
-              id: "s6PV49",
+              id: "s6PV49" /* Enable background mode */,
             })}
       </ScreenReaderText>
       {enableBackgroundMode ? (
-        <ClockHistoryIcon className={tW("w-5 h-5 flex-shrink-0")} />
+        <ClockHistoryIcon className={joinClassNames("w-5 h-5 flex-shrink-0")} />
       ) : (
-        <ClockSearchAndUtilityIcons className={tW("w-5 h-5 flex-shrink-0")} />
+        <ClockSearchAndUtilityIcons
+          className={joinClassNames("w-5 h-5 flex-shrink-0")}
+        />
       )}
     </button>
   );

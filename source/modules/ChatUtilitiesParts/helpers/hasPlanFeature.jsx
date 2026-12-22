@@ -1,4 +1,4 @@
-export let hasPlanFeature = (value2, value3) =>
+export const hasPlanFeature = (value2, licensePayload) =>
   ({
     basic: [
       "share",
@@ -34,4 +34,4 @@ export let hasPlanFeature = (value2, value3) =>
       "uploadDocuments",
       "vision",
     ],
-  })[value3?.payload?.plan]?.includes(value2);
+  })[licensePayload?.payload?.plan]?.includes(value2);

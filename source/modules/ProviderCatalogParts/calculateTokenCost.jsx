@@ -25,8 +25,8 @@ export const calculateTokenCost = ({
     model.startsWith("gemini-4-carbon") ||
     model.startsWith("gemini-4-argon")
   ) {
-    let date = new Date("2026-12-01"),
-      matches = new Date() < date;
+    const date = new Date("2026-12-01");
+    const matches = new Date() < date;
     return (
       ((matches ? 2 : 4) * promptTokens +
         (matches ? 10 : 20) * (completionTokens + thinkingTokens) +
@@ -38,8 +38,8 @@ export const calculateTokenCost = ({
     model.startsWith("gemini-3.7-flash") ||
     model.startsWith("gemini-3.8-flash")
   ) {
-    let date = new Date("2027-01-01"),
-      matches = new Date() < date;
+    const date = new Date("2027-01-01");
+    const matches = new Date() < date;
     return (
       ((matches ? 0.75 : 1.5) * promptTokens +
         (matches ? 3.75 : 7.5) * completionTokens +
@@ -82,7 +82,7 @@ export const calculateTokenCost = ({
         +cacheCreationTokens) /
       1e6
     );
-  if (model.startsWith("gemini-3-pro") || model.startsWith("gemini-3.1-pro"))
+  if (model.startsWith("gemini-3-pro") || model.startsWith("gemini-3.1-pro")) {
     if (promptTokens <= 2e5)
       return (
         (2 * promptTokens +
@@ -101,7 +101,8 @@ export const calculateTokenCost = ({
           120 * imageCompletionTokens) /
         1e6
       );
-  if (model.startsWith("gemini-2.5-pro"))
+  }
+  if (model.startsWith("gemini-2.5-pro")) {
     if (promptTokens <= 2e5)
       return (
         (1.25 * promptTokens +
@@ -118,6 +119,7 @@ export const calculateTokenCost = ({
           4.5 * cacheCreationTokens) /
         1e6
       );
+  }
   if (model.startsWith("gemini-2.5-flash-lite"))
     return (
       (0.1 * promptTokens +
@@ -134,7 +136,7 @@ export const calculateTokenCost = ({
         +cacheCreationTokens) /
       1e6
     );
-  if (model.startsWith("gemini-1.5-flash-8b"))
+  if (model.startsWith("gemini-1.5-flash-8b")) {
     if (promptTokens <= 128e3)
       return (
         (0.0375 * promptTokens +
@@ -151,7 +153,8 @@ export const calculateTokenCost = ({
           0.02 * cacheReadTokens) /
         1e6
       );
-  if (model.startsWith("gemini-1.5-flash"))
+  }
+  if (model.startsWith("gemini-1.5-flash")) {
     if (promptTokens <= 128e3)
       return (
         (0.075 * promptTokens +
@@ -168,7 +171,8 @@ export const calculateTokenCost = ({
           0.0375 * cacheReadTokens) /
         1e6
       );
-  if (model.startsWith("gemini-1.5-pro"))
+  }
+  if (model.startsWith("gemini-1.5-pro")) {
     if (promptTokens <= 128e3)
       return (
         (1.25 * promptTokens +
@@ -185,5 +189,6 @@ export const calculateTokenCost = ({
           0.625 * cacheReadTokens) /
         1e6
       );
+  }
   return 0;
 };

@@ -27,7 +27,7 @@ export function TeamPromotionPanelView() {
           >
             <Trans
               id="mH7CzF"
-              components={{
+              /* 5,000+ businesses<0/>worldwide have joined us */ components={{
                 0: <br />,
               }}
             />

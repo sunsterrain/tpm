@@ -71,7 +71,7 @@ import { parseAndReplaceJSON } from "../plugins/PluginVariableInterpolation.jsx"
 export function createModelResponseGenerator() {
   return class ModelResponseGenerator extends EventEmitter {
     constructor({
-      id: id,
+      id,
       metadata = {},
       getPluginByUUID,
       getPluginByFunctionName,
@@ -123,30 +123,34 @@ export function createModelResponseGenerator() {
       this.closed = false;
       this.emitStreamEvent = streamTextDeltas
         ? createModelResponseStreamEmitter({
-            onEvent: ({ event: event2, data }) => this._emitEvent(event2, data),
+            onEvent: ({ event, data }) => this._emitEvent(event, data),
           })
         : null;
       this.getChatAttachmentRegistry = getChatAttachmentRegistry;
       this._savedAttachments = {};
       this.getAttachmentsByIDs = async (items) => {
-        let value = (await this.getChatAttachmentRegistry?.()) || {};
+        const chatAttachmentRegistry =
+          (await this.getChatAttachmentRegistry?.()) || {};
         return items
-          .map((item) => this._savedAttachments[item] || value[item])
+          .map(
+            (item) =>
+              this._savedAttachments[item] || chatAttachmentRegistry[item],
+          )
           .filter(Boolean);
       };
       this.pluginExecutionTimeout = pluginExecutionTimeout;
       this.backgroundRequestTimeout = backgroundRequestTimeout;
       this.backgroundRequest = null;
-      this.getPluginByUUID = async (value) =>
-        value === SEARCH_KB_PLUGIN.uuid
+      this.getPluginByUUID = async (uuid) =>
+        uuid === SEARCH_KB_PLUGIN.uuid
           ? SEARCH_KB_PLUGIN
-          : value === READ_KB_DOCUMENT_PLUGIN.uuid
+          : uuid === READ_KB_DOCUMENT_PLUGIN.uuid
             ? READ_KB_DOCUMENT_PLUGIN
-            : value === ATTACHMENTS_PLUGIN.uuid
+            : uuid === ATTACHMENTS_PLUGIN.uuid
               ? ATTACHMENTS_PLUGIN
-              : value === MEMORY_PLUGIN_UUID
+              : uuid === MEMORY_PLUGIN_UUID
                 ? this._memoryRuntimePlugin
-                : await getPluginByUUID(value);
+                : await getPluginByUUID(uuid);
       this.getPluginByFunctionName = getPluginByFunctionName;
       this.getPluginSettingValuesByUUID = getPluginSettingValuesByUUID;
       this.getPluginUserCredentialsByUUID = getPluginUserCredentialsByUUID;
@@ -199,21 +203,21 @@ export function createModelResponseGenerator() {
     }
     getFirstResponseMessage = async (value) =>
       new Promise((resolve, reject) => {
-        let callback = () => {
-            this.off(INTERNAL_MESSAGES_ADDED, helper);
-            this.off("error", helper2);
-          },
-          helper = (value2) => {
-            callback();
-            this.stop();
-            resolve(value2[0]);
-          },
-          helper2 = (value2) => {
-            callback();
-            reject(value2);
-          };
+        const callback = () => {
+          this.off(INTERNAL_MESSAGES_ADDED, helper);
+          this.off("error", handleReject);
+        };
+        const helper = (value2) => {
+          callback();
+          this.stop();
+          resolve(value2[0]);
+        };
+        const handleReject = (value2) => {
+          callback();
+          reject(value2);
+        };
         this.on(INTERNAL_MESSAGES_ADDED, helper);
-        this.on("error", helper2);
+        this.on("error", handleReject);
         this.run(value);
       });
     stop = () => {
@@ -226,8 +230,8 @@ export function createModelResponseGenerator() {
       this.remainingQueuedMessages = [];
       this._sendEvent("queuedMessagesChanged", this.remainingQueuedMessages);
     };
-    addToQueue = (value) => {
-      this.remainingQueuedMessages.push(value);
+    addToQueue = (queuedMessage) => {
+      this.remainingQueuedMessages.push(queuedMessage);
       this._sendEvent("queuedMessagesChanged", this.remainingQueuedMessages);
     };
     _checkAndExecuteTools = (...args) =>
@@ -240,27 +244,31 @@ export function createModelResponseGenerator() {
       attachmentCmdHandler.call(this, ...args);
     _toolboxHandler = (...args) => toolboxHandler.call(this, ...args);
     _getMemoryStore = async () => {
-      this._memoryStore ||
-        (this._memoryStore = await handleGetMemoriesByEntityScopes({
+      if (!this._memoryStore) {
+        this._memoryStore = await handleGetMemoriesByEntityScopes({
           getMemoriesByEntity: this.getMemoriesByEntity,
           scopes: this._memoryScopes,
-        }));
+        });
+      }
       return this._memoryStore;
     };
     _memoryCmdHandler = (...args) => memoryCmdHandler.call(this, ...args);
     _rehydrateActivatedSkillsFromHistory = (value) => {
-      if (Array.isArray(value))
-        for (let item of value) {
+      if (Array.isArray(value)) {
+        for (const item of value) {
           if (item?.type === "tm_context_summary") {
             this.activatedSkillNames.clear();
             continue;
           }
-          let matches =
+          const matches =
             item?.role === "tool" &&
             item?.name === LOAD_SKILL_FUNCTION &&
             item?.pluginResponse?.inputParams?.name;
-          matches && this.activatedSkillNames.add(matches);
+          if (matches) {
+            this.activatedSkillNames.add(matches);
+          }
         }
+      }
     };
     _toolErrorMessage = ({ name, callID, message, pluginUUID }) => ({
       ...(callID
@@ -309,21 +317,21 @@ export function createModelResponseGenerator() {
       readSkillResourceHandler.call(this, ...args);
     _loadSkillResourceContent = async ({ skillUUID, skill, path }) => {
       try {
-        let value = await this.getPluginByUUID(skillUUID);
-        if (value?.skill && this.loadSkillResource) {
-          let value2 = await this.loadSkillResource({
-            skillPlugin: value,
+        const skillPlugin = await this.getPluginByUUID(skillUUID);
+        if (skillPlugin?.skill && this.loadSkillResource) {
+          const extracted = await this.loadSkillResource({
+            skillPlugin,
             path,
           });
           return buildSkillResourceContent({
-            skillUUID: value.uuid,
+            skillUUID: skillPlugin.uuid,
             skillName: skill,
             resourcePath: path,
-            extracted: value2,
+            extracted,
           });
         }
-      } catch (error2) {
-        console.error(`Failed to read skill resource ${skill}/${path}`, error2);
+      } catch (error) {
+        console.error(`Failed to read skill resource ${skill}/${path}`, error);
       }
       return `[Skill resource not available: ${skill}/${path}]`;
     };
@@ -335,7 +343,7 @@ export function createModelResponseGenerator() {
             !item.content.some((item2) => item2?.type === SKILL_RESOURCE_TYPE)
           )
             return item;
-          let items2 = (
+          const items2 = (
             await Promise.all(
               item.content.map((item2) =>
                 item2?.type === SKILL_RESOURCE_TYPE
@@ -368,98 +376,108 @@ export function createModelResponseGenerator() {
       resolveAttachmentParamsForPlugin.call(this, ...args);
     _processAuthorizedResourcesBeforeExposing = (value) =>
       processAuthorizedResourcesBeforeExposing.call(this, value);
-    getPluginAccessToken = async (value) => {
-      let value2 = await this.getPluginUserCredentialsByUUID(value.uuid),
-        value3 = await this.getPluginSettingValuesByUUID(value.uuid);
+    getPluginAccessToken = async (plugin) => {
+      const pluginCredentials = await this.getPluginUserCredentialsByUUID(
+        plugin.uuid,
+      );
+      const pluginSettingValues = await this.getPluginSettingValuesByUUID(
+        plugin.uuid,
+      );
       return getPluginOAuthAccessToken({
         oauthCredentials: {
-          PLUGIN_OAUTH_CLIENT_ID: value3?.PLUGIN_OAUTH_CLIENT_ID,
-          PLUGIN_OAUTH_CLIENT_SECRET: value3?.PLUGIN_OAUTH_CLIENT_SECRET,
+          PLUGIN_OAUTH_CLIENT_ID: pluginSettingValues?.PLUGIN_OAUTH_CLIENT_ID,
+          PLUGIN_OAUTH_CLIENT_SECRET:
+            pluginSettingValues?.PLUGIN_OAUTH_CLIENT_SECRET,
         },
         oauthConfig: this.getPluginOAuthConfig
-          ? await this.getPluginOAuthConfig(value.uuid)
-          : value.oauthConfig,
-        pluginCredentials: value2,
-        onPluginOAuthTokenRefreshed: async (value4) => {
+          ? await this.getPluginOAuthConfig(plugin.uuid)
+          : plugin.oauthConfig,
+        pluginCredentials,
+        onPluginOAuthTokenRefreshed: async (refreshedTokenPayload) => {
           this._sendEvent("pluginOAuthTokenRefreshed", {
-            pluginUUID: value.uuid,
-            refreshedTokenPayload: value4,
+            pluginUUID: plugin.uuid,
+            refreshedTokenPayload,
           });
         },
       });
     };
-    _getPluginOAuthToken = async (value) => {
-      if (value.authenticationType !== "AUTH_TYPE_OAUTH") return null;
-      let value2 = await this.getPluginAccessToken(value);
-      if (!value2) throw new PluginAuthRequiredError(value);
-      return value2;
+    _getPluginOAuthToken = async (plugin) => {
+      if (plugin.authenticationType !== "AUTH_TYPE_OAUTH") return null;
+      const pluginAccessToken = await this.getPluginAccessToken(plugin);
+      if (!pluginAccessToken) throw new PluginAuthRequiredError(plugin);
+      return pluginAccessToken;
     };
     _appendOutputInstructions = ({
       messages,
       generationParams,
       postMessageReminder,
     }) => {
-      let value = messages.findLastIndex((message) => message.role === "user");
+      const messageIndex = messages.findLastIndex(
+        (message) => message.role === "user",
+      );
       return messages.map((message, index) => {
-        let matches = index === value,
-          matches2 = message.role === "user" && !message.type;
+        const matches = index === messageIndex;
+        const matches2 = message.role === "user" && !message.type;
         if (!matches && !matches2) return message;
-        let outputSettings =
-            message.outputSettings || (matches ? generationParams : null),
-          joined = [
-            this._getOutputInstructions(outputSettings || {}),
-            postMessageReminder,
-          ]
-            .filter(Boolean)
-            .join("\n\n");
+        const outputSettings =
+          message.outputSettings || (matches ? generationParams : null);
+        const joined = [
+          this._getOutputInstructions(outputSettings || {}),
+          postMessageReminder,
+        ]
+          .filter(Boolean)
+          .join("\n\n");
         return appendTextToMessage(message, joined);
       });
     };
-    _getOutputInstructions = (value) => {
-      let text = "",
-        { outputTone, outputLanguage, outputStyle, outputFormat } = value;
-      return ((outputTone || outputLanguage || outputStyle) &&
-        (text += `Please respond in ${[outputLanguage, outputTone ? outputTone + " tone" : "", outputStyle ? outputStyle + " style" : ""].filter(Boolean).join(", ")}.`),
-      outputFormat && (text += ` ${outputFormat}.`),
-      (text = [text.trim(), getOutputCustomInstructions(value)]
+    _getOutputInstructions = (chatParams) => {
+      let text = "";
+      const { outputTone, outputLanguage, outputStyle, outputFormat } =
+        chatParams;
+      if (outputTone || outputLanguage || outputStyle) {
+        text += `Please respond in ${[outputLanguage, outputTone ? outputTone + " tone" : "", outputStyle ? outputStyle + " style" : ""].filter(Boolean).join(", ")}.`;
+      }
+      if (outputFormat) {
+        text += ` ${outputFormat}.`;
+      }
+      text = [text.trim(), getOutputCustomInstructions(chatParams)]
         .filter(Boolean)
-        .join("\n\n")))
-        ? "\n\n" + text
-        : "";
+        .join("\n\n");
+      return text ? "\n\n" + text : "";
     };
     _convertMultiResponseMessages = async (items, { modelID } = {}) =>
       items
         .map((item) => {
           if (item.type === "tm_multi_responses") {
-            let found = item.responses.find(
-                (response) => response.id === item.primaryResponseID,
-              ),
-              found2 = item.responses.find(
-                (response) => response.model === modelID,
-              );
+            const found = item.responses.find(
+              (response) => response.id === item.primaryResponseID,
+            );
+            const found2 = item.responses.find(
+              (response) => response.model === modelID,
+            );
             return (found || found2 || item.responses[0]).messages;
           }
           return item;
         })
         .flat();
-    _resolveAttachmentRefs = async (value) =>
+    _resolveAttachmentRefs = async (messages) =>
       await handleMessagesGetAttachmentsByIDs({
-        messages: value,
+        messages,
         getAttachmentsByIDs: this.getAttachmentsByIDs,
       });
     _subtituteTextFromMessages = async (items) => {
       if (!this.substituteConcealedTexts) return items;
-      let callback = (value) => value.type === "text",
-        value2 = items.flatMap((item) =>
-          typeof item.content == "string"
-            ? [item.content]
-            : Array.isArray(item.content)
-              ? item.content.filter(callback).map((item2) => item2.text)
-              : [],
-        ),
-        value3 = await this.substituteConcealedTexts(value2),
-        count = 0,
-        callback2 = () => value3[count++];
+      const isText = (value) => value.type === "text";
+      const value2 = items.flatMap((item) =>
+        typeof item.content == "string"
+          ? [item.content]
+          : Array.isArray(item.content)
+            ? item.content.filter(isText).map((item2) => item2.text)
+            : [],
+      );
+      const value3 = await this.substituteConcealedTexts(value2);
+      let count = 0;
+      const callback2 = () => value3[count++];
       return items.map((item) =>
         typeof item.content == "string"
           ? {
@@ -470,7 +488,7 @@ export function createModelResponseGenerator() {
             ? {
                 ...item,
                 content: item.content.map((item2) =>
-                  callback(item2)
+                  isText(item2)
                     ? {
                         ...item2,
                         text: callback2(),
@@ -494,18 +512,18 @@ export function createModelResponseGenerator() {
     _createPresignedURLsForMessageAttachments = (items) =>
       createPresignedURLsForMessageAttachments.call(this, items);
     _cutOffContextSummaries = (items) => {
-      let filtered = items.filter((item) => item.role === "system"),
-        filtered2 = items.filter((item) => item.role !== "system"),
-        value = filtered2.findLast(
-          (item) => item.type === "tm_context_summary",
-        );
+      const filtered = items.filter((item) => item.role === "system");
+      const filtered2 = items.filter((item) => item.role !== "system");
+      const value = filtered2.findLast(
+        (item) => item.type === "tm_context_summary",
+      );
       if (!value) return items;
-      let contextCutOffAtUUID = value.contextSummary?.contextCutOffAtUUID;
+      const contextCutOffAtUUID = value.contextSummary?.contextCutOffAtUUID;
       if (!contextCutOffAtUUID) return items;
-      let index = filtered2.findIndex(
+      const index = filtered2.findIndex(
         (item) => item.uuid === contextCutOffAtUUID,
       );
-      return -1 === index
+      return index === -1
         ? items
         : [
             ...filtered,
@@ -521,59 +539,70 @@ export function createModelResponseGenerator() {
     _createPresignedURLsForProjectTrainingFiles = async (value) => {
       if (!this.createPresignedBlobURLs || !value?.settings?.files?.length)
         return value;
-      let value2 = await this._createPresignedURLsForAttachments(
+      const files = await this._createPresignedURLsForAttachments(
         value.settings.files,
       );
       return {
         ...value,
         settings: {
           ...value.settings,
-          files: value2,
+          files,
         },
       };
     };
     _createPresignedURLsForAgentTrainingFiles = (value) =>
       createPresignedURLsForAgentTrainingFiles.call(this, value);
-    _sendEvent = (value, value2) => {
-      this.emitStreamEvent
-        ? this.emitStreamEvent({
-            event: value,
-            data: value2,
-          })
-        : this._emitEvent(value, value2);
-      value === "messagesAdded" && this.emit(INTERNAL_MESSAGES_ADDED, value2);
+    _sendEvent = (event, value2) => {
+      if (this.emitStreamEvent) {
+        this.emitStreamEvent({
+          event,
+          data: value2,
+        });
+      } else {
+        this._emitEvent(event, value2);
+      }
+      if (event === "messagesAdded") {
+        this.emit(INTERNAL_MESSAGES_ADDED, value2);
+      }
     };
     _emitEvent = (value, value2) => {
       this.emit(value, value2);
-      this.onEventSent && this.onEventSent(value, value2);
+      if (this.onEventSent) {
+        this.onEventSent(value, value2);
+      }
     };
     _checkDuplicatePlugins = (items) => {
-      let map = new Map();
-      for (let item of items)
-        for (let item2 of getPluginFunctions(item)) {
-          let id =
-            item2.implementationType === "mcp"
-              ? item2?.mcpDetails?.id
-              : item2?.openaiSpec?.name;
+      const map = new Map();
+      for (const item of items) {
+        for (const pluginFunction of getPluginFunctions(item)) {
+          const id =
+            pluginFunction.implementationType === "mcp"
+              ? pluginFunction?.mcpDetails?.id
+              : pluginFunction?.openaiSpec?.name;
           if (id) {
-            map.has(id) || map.set(id, []);
+            if (!map.has(id)) {
+              map.set(id, []);
+            }
             map.get(id).push(item.title);
           }
         }
-      let items2 = [];
-      for (let [value, list] of map.entries())
-        list.length > 1 &&
+      }
+      const items2 = [];
+      for (const [key, list] of map.entries()) {
+        if (list.length > 1) {
           items2.push({
-            name: value,
+            name: key,
             titles: list,
           });
+        }
+      }
       return items2;
     };
     _extractFunctionsFromPlugin = (...args) =>
       extractFunctionsFromPlugin.call(this, ...args);
     _getPluginMCPConnectorClient = async (value) => {
       if (value.mcpDetails?.generated && value.mcpDetails?.connector) {
-        let { url, authToken } = value.mcpDetails?.connector || {};
+        const { url, authToken } = value.mcpDetails?.connector || {};
         if (!url || !authToken)
           throw new PluginMCPConnectionError(
             `Plugin Error: MCP server not configured. Please check your MCP server configuration and try again. (${value.title})`,
@@ -584,7 +613,7 @@ export function createModelResponseGenerator() {
         });
       }
       {
-        let { MCP_CONNECTOR_URL, MCP_CONNECTOR_AUTH_TOKEN } =
+        const { MCP_CONNECTOR_URL, MCP_CONNECTOR_AUTH_TOKEN } =
           (await this.getPluginSettingValuesByUUID(value.uuid)) || {};
         if (!MCP_CONNECTOR_URL || !MCP_CONNECTOR_AUTH_TOKEN)
           throw new PluginMCPConnectionError(
@@ -606,45 +635,50 @@ export function createModelResponseGenerator() {
         return pluginFunction.mcpDetails?.serverConfig
           ? pluginFunction.mcpDetails.serverConfig
           : null;
-      let value = Object.values(
+      const mcpServer = Object.values(
         pluginFunction.mcpDetails?.serverConfig?.mcpServers || {},
       )[0];
-      if (!value)
+      if (!mcpServer)
         throw new PluginMCPConnectionError(
           `Plugin Error: MCP server not configured. Please check your MCP server configuration and try again. (${plugin.title} / ${plugin.id})`,
         );
-      let value2 = await this.getPluginSettingValuesByUUID(plugin.uuid),
-        options = {
-          ...contextVariables,
-          ...resolveVariableDefaults(value2, plugin.userSettings || []),
-          ...(oauthToken
-            ? {
-                OAUTH_PLUGIN_ACCESS_TOKEN: oauthToken,
-              }
-            : {}),
-        };
-      return parseAndReplaceJSON(JSON.stringify(value), options);
+      const pluginSettingValues = await this.getPluginSettingValuesByUUID(
+        plugin.uuid,
+      );
+      const options = {
+        ...contextVariables,
+        ...resolveVariableDefaults(
+          pluginSettingValues,
+          plugin.userSettings || [],
+        ),
+        ...(oauthToken
+          ? {
+              OAUTH_PLUGIN_ACCESS_TOKEN: oauthToken,
+            }
+          : {}),
+      };
+      return parseAndReplaceJSON(JSON.stringify(mcpServer), options);
     };
     _pollBackgroundMessageResult = () => pollBackgroundMessageResult.call(this);
     _processMessageResult = (...args) =>
       processMessageResult.call(this, ...args);
     _processMCPResponse = async ({ mcpResponse, callID, pluginItem }) => {
-      let content = mcpResponse.content || [],
-        value = content.some(
-          (item) =>
-            item.type === "text" &&
-            typeof item.text == "string" &&
-            item.text.trim() !== "",
-        ),
-        items =
-          mcpResponse.structuredContent && !value
-            ? [
-                {
-                  type: "text",
-                  text: JSON.stringify(mcpResponse.structuredContent),
-                },
-              ]
-            : [];
+      const content = mcpResponse.content || [];
+      const value = content.some(
+        (item) =>
+          item.type === "text" &&
+          typeof item.text == "string" &&
+          item.text.trim() !== "",
+      );
+      const items =
+        mcpResponse.structuredContent && !value
+          ? [
+              {
+                type: "text",
+                text: JSON.stringify(mcpResponse.structuredContent),
+              },
+            ]
+          : [];
       return await this._processToolContentBlocks({
         content: [...content, ...items],
         callID,
@@ -660,11 +694,12 @@ export function createModelResponseGenerator() {
     _processToolContentBlocks = (...args) =>
       processToolContentBlocks.call(this, ...args);
     _checkTokenUsageLimit = async ({ modelID, characterID }) => {
-      this.checkTokenUsageLimit &&
-        (await this.checkTokenUsageLimit({
+      if (this.checkTokenUsageLimit) {
+        await this.checkTokenUsageLimit({
           modelID,
           characterID,
-        }));
+        });
+      }
     };
     _checkAndSummarizeContextIfNeeded = (...args) =>
       checkAndSummarizeContextIfNeeded.call(this, ...args);

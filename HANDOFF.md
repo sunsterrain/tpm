@@ -1,6 +1,6 @@
 # TypingMind reconstruction — engineering handoff
 
-**Checkpoint: 2026-12-21, Linux sandbox (Node 22.22.0). Current tree: regeneration `z` (section 15).** The reviewed candidate `c` was promoted on 2026-12-21 (see section 10). Earlier checkpoint: 2026-12-20, macOS, paused for documentation. This guide supersedes the operational instructions in the [December 17 record](HANDOFF-2026-12-17.md). That record preserves the original investigation, extraction decisions, debugging history and initial test results. Use **this document** for current commands. See the [technology inventory](../TECHNOLOGY-REPORT.md) for the underlying evidence.
+**Checkpoint: 2026-12-22, Linux sandbox (Node 22) and macOS (Node 22.23.5). Current tree: regeneration `bc` (section 22).** The reviewed candidate `c` was promoted on 2026-12-21 (see section 10). Earlier checkpoint: 2026-12-20, macOS, paused for documentation. This guide supersedes the operational instructions in the [December 17 record](HANDOFF-2026-12-17.md). That record preserves the original investigation, extraction decisions, debugging history and initial test results. Use **this document** for current commands. See the [technology inventory](../TECHNOLOGY-REPORT.md) for the underlying evidence.
 
 ## 1. Resume here
 
@@ -306,22 +306,33 @@ Component survey: see `docs/COMPONENT-SURVEY.md`, "Regeneration aw (promoted as 
 
 Results: the active tree is regeneration `ax`, digest `64c73cb5366743f91bcec7c1584d5cd625fc411e00bef687a71bd4f93dfe118a`; regeneration `ay` gave the same digest, and the promoted tree digests to the same value. Regeneration `aw` stopped at the appearance check on the measuring textarea described above; after the fix its parity run matched, and it was not promoted. On the promoted tree: unit tests 247 of 247, audit-source 1487 files and 0 issues, orphans 0 (1487 modules), utility audit 31 entries, 146 table keys, 0 contract errors, `next build source` exit 0, `npm run test-start` (with `npm start` running) no page errors, `npm run test-send -- source/out ../src` passed with identical request payloads, and parity matched (49 33 296, appearance entries 2701 417 2636) on the second and third of three runs. The prerendered page keeps the same preload and script tags as `av` (1 and 40). The first parity run on the promoted tree failed once on the mobile dark look: at element 283 of 2457, a 390-pixel-wide block at y 440 was 102 tall in the original and 56 tall in the rebuilt page, with every following element in the same place. It did not repeat in the next two runs or in the `ax` and `ay` candidate runs, so it is recorded as an open timing flake, not fixed and not explained. Rollbacks outside the project: `modules.pre-ax` and `recovery.pre-ax.json`.
 
-## 22. In progress: readable component names and local calls (not built, not promoted)
+## 22. Reusable components, native imports, readable names (2026-12-22, regenerations `ba`, `bb` and `bc`)
 
-Status: three new passes are written and wired into `scripts/regenerate.mjs` after `ns-calls`. They have only been run on a scratch copy of `source/modules`. They have no unit tests, and check-tree, build, parity and the digest check have not been run on their output. `source/` is still the tree from commit `ed60b47`.
+Ten passes were added after `ns-calls` in `scripts/regenerate.mjs`:
 
-- `scripts/local-calls.mjs` turns `(0, Api.member)(x)` on our own modules into `Api.member(x)` when it can follow the member to a function that never reads `this`. Scratch run: 24 calls converted in 11 files, 33 left alone as unproven. `UuidUtilitiesApiBinding2.f` is 7 of those.
-- `scripts/presets.mjs` gives common prop combinations of `Text`, `Stack`, `Button` and the other `components/ui` primitives a name (`Row`, `Column`, `Heading`, `Paragraph`, `ActionButton`, `SelectField` and others). Each is a small file in `components/ui/` on top of the same primitive. Scratch run: about 1,990 uses in 383 files. 25 were skipped so that alternatives at one position keep one component type.
-- `scripts/class-components.mjs` turns raw elements styled by a shared constant from `ui/AccountFormStyles.jsx` into `FormLabel`, `FormTitle`, `MutedText`, `InlineLink`, `TextLinkButton`, `NeutralButton`, `ErrorNotice` and `WarningNotice`. Scratch run: 120 elements in 30 files.
+| Pass | What it reverses | Result |
+|---|---|---|
+| `local-calls.mjs` | `(0, Api.member)(x)` on our own modules, when the member provably never reads `this` | 26 calls |
+| `presets.mjs` | Recurring option sets of `Text`, `Stack`, `Button` and the other primitives become named components (`Row`, `Column`, `Heading`, `Paragraph`, `ActionButton`, `SelectField` and others) | 383 files; `Text` 1066 to 505 uses, `Stack` 2299 to 1139, `Button` 399 to 187 |
+| `class-components.mjs` | Elements styled by one shared class constant become `FormLabel`, `MutedText`, `InlineLink`, `ErrorNotice` and others | 30 files |
+| `blocks.mjs` | Repeated blocks of markup become 24 components with parameters in `components/blocks/` (`BackButton`, `OrDivider`, `HintedField`, `WarningAlert` and others) | 44 files |
+| `import-tables.mjs` | The bundler's export tables (`const X = { z: Package["useLingui"] }`) become plain imports | 306 files |
+| `bundled-packages.mjs` | npm packages compiled into app files (uuid, jose, use-exit-intent and others) go back to the published package | 14 files removed |
+| `idioms.mjs` | Minifier shorthand: `a && b();` statements, swapped comparisons, `typeof` tricks, comma sequences, `React.useState` | 996 files, 1149 `if` statements, 2212 hook imports |
+| `give-names.mjs` | Stand-in names (`value3`, `callback`, `flag2`) and minified props; hand choices in `scripts/hand-names.json` | 6595 variables renamed, 2864 left generic |
+| `shared-helpers.mjs` | Private copies of the class joiner become `joinClassNames`; hand-inlined icons become the `@heroicons/react` icon with the same path | 18 joiners, 4 icons |
+| `message-comments.mjs` | Writes the English text beside every translation id, as a comment | 500 files, 5221 messages |
 
-`Text`, `Stack`, `Button` and `ContainerBox` (in `components/ui/`) and `LabeledCheckbox` (in `ui/`) are normal React components, not bundler output.
+The passes in this table are covered by the unit tests in `tests/` (some share a file: `presets`, `class-components` and `local-calls` are in `readable-components.test.mjs`). Classes may be reordered, never added or lost, so the appearance is unchanged.
 
-Known gap: the `RangeSlider` preset does not check that `type="range"` is set.
+Rebuild: `npm run recover -- --input ../src --output ../rebuild-4`. The last line must end in `69e676dc1ce69563621b6a0729185e713f128163b04296ad8593d141b5bad402`. The output folder must not exist yet.
 
-Remaining, in order:
+Digests: `ba` `35896abdd1bebd541b89959fab11d3db01075722bc73dca47b8a791766c16532` (rebuilt from the original export on the owner's Mac with the same result), `bb` `621d67ade1dd537035bdded8e4c15e1f3e961686973b3d567b823bd9997eaab0`, `bc` (active) `69e676dc1ce69563621b6a0729185e713f128163b04296ad8593d141b5bad402`.
 
-1. Trace the 33 unproven local calls.
-2. Turn the larger repeated blocks into components: back link with an arrow, "or" divider row, label with a field and caption.
-3. Write tests for the three passes.
-4. Regenerate twice and compare digests, run the verification list, promote with a rollback.
-5. Update README, EVIDENCE, RECONSTRUCTION-PLAN, COMPONENT-SURVEY, NATIVE-ANALYSIS and the module ledger with the results, commit locally and make a new zip.
+Matched on this tree: unit tests 286 of 286, `check-tree` (1517 files, 0 issues), `orphans --strict` 0, `next build`, `npm test` (appearance on landing, trial and mobile dark, landing controls, trial text, multiline input, rich editor), and the mocked send-message check.
+
+Not verified: screens behind a login, live AI providers, cloud sync, licence activation and payments are not opened by any check. Names are inferred, and 2864 local variables keep a generic name because the code gives no clear evidence. The full rebuild from the original export has not been repeated for `bc`: this tree comes from the steps after the module recovery, run on the recovered files of `ba`. The command above settles it.
+
+Fixed on the way: scripts did nothing when the project folder name contained a space or `%20` (they now compare with `pathToFileURL`, enforced by `tests/folder-names.test.mjs`), and the appearance check waits for the page to settle.
+
+To name more variables: add `"file": { "currentName": "newName" }` to `names` in `scripts/hand-names.json`. The pass stops if a name would collide.

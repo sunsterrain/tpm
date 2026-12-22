@@ -1,10 +1,10 @@
 import { i18n } from "@lingui/core";
-export let thinkingEffortOptions = [
+export const thinkingEffortOptions = [
   {
     value: "low",
     label: () =>
       i18n._({
-        id: "nTWWCZ",
+        id: "nTWWCZ" /* Low */,
       }),
     arrowCount: 1,
   },
@@ -12,7 +12,7 @@ export let thinkingEffortOptions = [
     value: "medium",
     label: () =>
       i18n._({
-        id: "agPptk",
+        id: "agPptk" /* Medium */,
       }),
     arrowCount: 2,
   },
@@ -20,7 +20,7 @@ export let thinkingEffortOptions = [
     value: "high",
     label: () =>
       i18n._({
-        id: "yx_fMc",
+        id: "yx_fMc" /* High */,
       }),
     arrowCount: 3,
   },
@@ -28,7 +28,7 @@ export let thinkingEffortOptions = [
     value: "xhigh",
     label: () =>
       i18n._({
-        id: "3Ski8l",
+        id: "3Ski8l" /* Extra High */,
       }),
     icon: "bolt",
   },
@@ -36,7 +36,7 @@ export let thinkingEffortOptions = [
     value: "max",
     label: () =>
       i18n._({
-        id: "CK1KXz",
+        id: "CK1KXz" /* Max */,
       }),
     icon: "bolt-plus",
   },

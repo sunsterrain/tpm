@@ -1,4 +1,4 @@
 import { getLocalStorage } from "../../Storage.jsx";
-export let removeLegacyTokenUsage = async () => {
+export const removeLegacyTokenUsage = async () => {
   getLocalStorage().removeItem("TM_useTokenUsage");
 };

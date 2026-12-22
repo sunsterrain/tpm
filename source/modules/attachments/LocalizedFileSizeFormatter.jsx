@@ -1,10 +1,10 @@
 import { i18n } from "@lingui/core";
 import { formatBytes } from "../ChatUtilities.jsx";
-let list = ["byte", "kilobyte", "megabyte", "gigabyte", "terabyte"];
+const list = ["byte", "kilobyte", "megabyte", "gigabyte", "terabyte"];
 function LocalizedFileSizeFormatter(props, number = 2) {
-  let locale = i18n.locale || "en";
+  const locale = i18n.locale || "en";
   if (locale === "en") return formatBytes(props, number);
-  let number2 =
+  const number2 =
     props >= 1
       ? Math.min(Math.floor(Math.log(props) / Math.log(1e3)), list.length - 1)
       : 0;

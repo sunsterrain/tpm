@@ -2,17 +2,17 @@ import { SettingsGearIcon } from "../icons/SettingsGearIcon.jsx";
 import { MinusIcon } from "../icons/MinusIcon.jsx";
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
 import { CloseIcon } from "../icons/CloseIcon.jsx";
-import * as React from "react";
+import { Fragment, memo, useMemo, useState } from "react";
 import {
   EMPTY_MODEL_IDS,
   useDismissedNewModelIDs,
   useModelPresets,
-  ModelPickerSearchInputView,
+  ModelPickerSearchInput,
 } from "../ChatPage.jsx";
 import { PlusIcon } from "../ChatStorage.jsx";
 import { ModelCapabilityIndicators } from "../providers/ModelCapabilityIndicators.jsx";
 import { ModelAndProviderIcons } from "../providers/ModelAndProviderIcons.jsx";
-import { filterByTitleSearch, joinClassNames } from "../ChatUtilities.jsx";
+import { filterByTitleSearch } from "../ChatUtilities.jsx";
 import { useInstalledModels } from "../providers/InstalledModelsHook.jsx";
 import { i18n } from "@lingui/core";
 import {
@@ -23,8 +23,7 @@ import {
   Transition,
 } from "@headlessui/react";
 import { Trans } from "@lingui/react";
-import "react/jsx-runtime";
-import { ModelSettingsPresetNameInputView } from "./ModelSettingsPresetNameInputView.jsx";
+import { ModelSettingsPresetNameInput } from "./ModelSettingsPresetNameInput.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Column } from "../components/ui/Column.jsx";
@@ -36,8 +35,9 @@ import { Button } from "../components/ui/Button.jsx";
 import { IconButton } from "../components/ui/IconButton.jsx";
 import { MenuSectionLabel } from "../components/common/MenuSectionLabel.jsx";
 import { DividerBlock } from "../components/common/DividerBlock.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
 export function createModelPicker() {
-  return React.memo(function ({
+  return memo(function ({
     fallbackModelIcon,
     allowChangeModel,
     isNewChat,
@@ -47,187 +47,191 @@ export function createModelPicker() {
     showMultiModelSelection = false,
     onModelsSelected,
   }) {
-    let [dismissedNewModelIDs, setDismissedNewModelIDs] =
-        useDismissedNewModelIDs([]),
-      [modelPresets, setModelPresets] = useModelPresets([]),
-      { allModels, setUserInstalledModelIDs } = useInstalledModels(),
-      list = React.useMemo(
-        () => allModels.filter((allModel) => allModel.installed),
-        [allModels],
-      ),
-      items = React.useMemo(
-        () =>
-          allModels.filter(
-            (allModel) =>
-              allModel.new &&
-              !allModel.installed &&
-              !dismissedNewModelIDs.includes(allModel.id),
-          ),
-        [allModels, dismissedNewModelIDs],
-      ),
-      [value, setValue] = React.useState(""),
-      items2 = React.useMemo(
-        () => (Array.isArray(modelPresets) ? modelPresets : []),
-        [modelPresets],
-      ),
-      existingPreset = React.useMemo(() => {
-        let set = new Set(selectedMultimodelIDs);
-        return set.size <= 1
-          ? null
-          : items2.find((item) => {
-              let items3 = Array.isArray(item?.modelIDs) ? item.modelIDs : [];
-              return (
-                items3.length === set.size &&
-                items3.every((item2) => set.has(item2))
-              );
-            });
-      }, [items2, selectedMultimodelIDs]),
-      handleSave = () => {
-        let array = Array.from(new Set(selectedMultimodelIDs));
-        array.length <= 1 ||
-          setModelPresets((previousModelPresets) => {
-            let items3 = Array.isArray(previousModelPresets)
-                ? previousModelPresets
-                : [],
-              amount = items3.length + 1;
-            return [
-              ...items3,
-              {
-                id: `preset_${Date.now()}`,
-                name: i18n._({
-                  id: "eew1Oi",
-                  values: {
-                    nextPresetNumber: amount,
-                  },
-                }),
-                modelIDs: array,
-              },
-            ];
+    const [dismissedNewModelIDs, setDismissedNewModelIDs] =
+      useDismissedNewModelIDs([]);
+    const [modelPresets, setModelPresets] = useModelPresets([]);
+    const { allModels, setUserInstalledModelIDs } = useInstalledModels();
+    const list = useMemo(
+      () => allModels.filter((allModel) => allModel.installed),
+      [allModels],
+    );
+    const items = useMemo(
+      () =>
+        allModels.filter(
+          (allModel) =>
+            allModel.new &&
+            !allModel.installed &&
+            !dismissedNewModelIDs.includes(allModel.id),
+        ),
+      [allModels, dismissedNewModelIDs],
+    );
+    const [searchKeyword, setValue] = useState("");
+    const getModelPresets = useMemo(
+      () => (Array.isArray(modelPresets) ? modelPresets : []),
+      [modelPresets],
+    );
+    const existingPreset = useMemo(() => {
+      const set = new Set(selectedMultimodelIDs);
+      return set.size <= 1
+        ? null
+        : getModelPresets.find((getModelPreset) => {
+            const modelIDs = Array.isArray(getModelPreset?.modelIDs)
+              ? getModelPreset.modelIDs
+              : [];
+            return (
+              modelIDs.length === set.size &&
+              modelIDs.every((modelID) => set.has(modelID))
+            );
           });
-      },
-      items4 = React.useMemo(
-        () => filterByTitleSearch(list, value),
-        [list, value],
-      ),
-      items5 = React.useMemo(
-        () =>
-          allModels.filter((allModel) =>
-            selectedMultimodelIDs.includes(allModel.id),
-          ),
-        [allModels, selectedMultimodelIDs],
-      ),
-      _ = (value2, { showNewBadge, showDismiss } = {}) => (
-        <MenuItem key={value2.id}>
-          <div
-            data-element-id="model-picker-menu-item"
-            data-element-key={value2.id}
-            onClick={() => {
-              onModelsSelected?.([value2.id]);
-            }}
-            className="group data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 w-full rounded-[10px] flex items-center justify-between px-2 py-2.5 sm:text-sm font-normal text-base cursor-pointer gap-2 active:bg-slate-900/[15%] dark:active:bg-white/25 dark:hover:bg-white/20 hover:bg-slate-900/10 transition-colors"
-          >
-            <Row justify="start" gap="2" minZero>
-              <Row title={value2.title} justify="start" gap="2" minZero>
-                <ModelAndProviderIcons
-                  model={value2.id}
-                  defaultURL={value2.iconUrl}
-                  size="size6"
-                />
-                <Paragraph title={value2.title} truncate>
-                  {value2.title}
-                </Paragraph>
-                {value2.new && showNewBadge ? (
-                  <Text scale="xs" weight="semibold" className="text-green-500">
-                    <Trans id="p6NueD" />
-                  </Text>
-                ) : null}
-              </Row>
+    }, [getModelPresets, selectedMultimodelIDs]);
+    const handleSave = () => {
+      const array = Array.from(new Set(selectedMultimodelIDs));
+      if (!(array.length <= 1)) {
+        setModelPresets((previousModelPresets) => {
+          const previousModelPresets2 = Array.isArray(previousModelPresets)
+            ? previousModelPresets
+            : [];
+          const amount = previousModelPresets2.length + 1;
+          return [
+            ...previousModelPresets2,
+            {
+              id: `preset_${Date.now()}`,
+              name: i18n._({
+                id: "eew1Oi" /* Preset {nextPresetNumber} */,
+                values: {
+                  nextPresetNumber: amount,
+                },
+              }),
+              modelIDs: array,
+            },
+          ];
+        });
+      }
+    };
+    const handleFilterByTitleSearch = useMemo(
+      () => filterByTitleSearch(list, searchKeyword),
+      [list, searchKeyword],
+    );
+    const getAllModels = useMemo(
+      () =>
+        allModels.filter((allModel) =>
+          selectedMultimodelIDs.includes(allModel.id),
+        ),
+      [allModels, selectedMultimodelIDs],
+    );
+    const _ = (modelInfo, { showNewBadge, showDismiss } = {}) => (
+      <MenuItem key={modelInfo.id}>
+        <div
+          data-element-id="model-picker-menu-item"
+          data-element-key={modelInfo.id}
+          onClick={() => {
+            onModelsSelected?.([modelInfo.id]);
+          }}
+          className="group data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 w-full rounded-[10px] flex items-center justify-between px-2 py-2.5 sm:text-sm font-normal text-base cursor-pointer gap-2 active:bg-slate-900/[15%] dark:active:bg-white/25 dark:hover:bg-white/20 hover:bg-slate-900/10 transition-colors"
+        >
+          <Row justify="start" gap="2" minZero>
+            <Row title={modelInfo.title} justify="start" gap="2" minZero>
+              <ModelAndProviderIcons
+                model={modelInfo.id}
+                defaultURL={modelInfo.iconUrl}
+                size="size6"
+              />
+              <Paragraph title={modelInfo.title} truncate>
+                {modelInfo.title}
+              </Paragraph>
+              {modelInfo.new && showNewBadge ? (
+                <Text scale="xs" weight="semibold" className="text-green-500">
+                  <Trans id="p6NueD" /* NEW */ />
+                </Text>
+              ) : null}
             </Row>
-            <CenteredRow group gap="3">
-              {showDismiss ? (
-                <Row
-                  position="relative"
-                  data-tooltip-id="global"
-                  data-tooltip-content={i18n._({
-                    id: "oGCy-V",
-                  })}
-                  align="none"
-                >
-                  <button
-                    data-element-id="model-picker-dismiss-model-button"
-                    aria-label={i18n._({
-                      id: "LHvIwl",
-                      values: {
-                        0: value2.title,
-                      },
-                    })}
-                    className="peer absolute end-0 top-0 flex opacity-0 pointer-events-none [@media(hover:none)]:static [@media(hover:none)]:opacity-100 [@media(hover:none)]:pointer-events-auto pointer-fine:group-hover:static pointer-fine:group-hover:opacity-100 pointer-fine:group-hover:pointer-events-auto focus:static focus:opacity-100 focus:pointer-events-auto justify-center items-center focus-visible:outline-blue-600 aspect-square transition-colors p-2 md:p-1 rounded-lg md:rounded-md active:bg-slate-900/25 hover:bg-slate-900/20  text-slate-900 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25"
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      value2.new &&
-                        setDismissedNewModelIDs(
-                          (previousDismissedNewModelIDs) =>
-                            Array.from(
-                              new Set([
-                                ...(previousDismissedNewModelIDs || []),
-                                value2.id,
-                              ]),
-                            ),
-                        );
-                      value2.installed &&
-                        setUserInstalledModelIDs(
-                          (previousUserInstalledModelIDs) =>
-                            previousUserInstalledModelIDs.filter(
-                              (previousUserInstalledModelID) =>
-                                previousUserInstalledModelID !== value2.id,
-                            ),
-                        );
-                    }}
-                  >
-                    <CloseIcon className="w-4 h-4" />
-                  </button>
-                  <div className="[@media(hover:none)]:hidden pointer-fine:group-hover:hidden peer-focus:hidden">
-                    <ModelCapabilityIndicators modelInfo={value2} />
-                  </div>
-                </Row>
-              ) : (
-                <ModelCapabilityIndicators modelInfo={value2} />
-              )}
-              {showMultiModelSelection ? (
-                <IconButton
-                  data-element-id="model-picker-add-to-selection-button"
+          </Row>
+          <CenteredRow group gap="3">
+            {showDismiss ? (
+              <Row
+                position="relative"
+                data-tooltip-id="global"
+                data-tooltip-content={i18n._({
+                  id: "oGCy-V" /* Dismiss this model */,
+                })}
+                align="none"
+              >
+                <button
+                  data-element-id="model-picker-dismiss-model-button"
                   aria-label={i18n._({
-                    id: "idM8Hu",
+                    id: "LHvIwl" /* Dismiss {0} */,
                     values: {
-                      0: value2.title,
+                      0: modelInfo.title,
                     },
                   })}
-                  data-tooltip-id="global"
-                  data-tooltip-content={
-                    selectedMultimodelIDs.length > 1
-                      ? undefined
-                      : i18n._({
-                          id: "PGA9Wi",
-                        })
-                  }
-                  variant="menu"
-                  rounded="lg"
-                  layout="inlineCenter"
-                  transition="colors"
-                  box="square"
-                  className="ring-1 ring-slate-400 dark:ring-slate-600 focus-visible:outline-blue-600 md:p-1 md:rounded-md"
+                  className="peer absolute end-0 top-0 flex opacity-0 pointer-events-none [@media(hover:none)]:static [@media(hover:none)]:opacity-100 [@media(hover:none)]:pointer-events-auto pointer-fine:group-hover:static pointer-fine:group-hover:opacity-100 pointer-fine:group-hover:pointer-events-auto focus:static focus:opacity-100 focus:pointer-events-auto justify-center items-center focus-visible:outline-blue-600 aspect-square transition-colors p-2 md:p-1 rounded-lg md:rounded-md active:bg-slate-900/25 hover:bg-slate-900/20  text-slate-900 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25"
                   onClick={(event) => {
                     event.stopPropagation();
-                    onModelsSelected?.([...selectedMultimodelIDs, value2.id]);
+                    if (modelInfo.new) {
+                      setDismissedNewModelIDs((previousDismissedNewModelIDs) =>
+                        Array.from(
+                          new Set([
+                            ...(previousDismissedNewModelIDs || []),
+                            modelInfo.id,
+                          ]),
+                        ),
+                      );
+                    }
+                    if (modelInfo.installed) {
+                      setUserInstalledModelIDs(
+                        (previousUserInstalledModelIDs) =>
+                          previousUserInstalledModelIDs.filter(
+                            (previousUserInstalledModelID) =>
+                              previousUserInstalledModelID !== modelInfo.id,
+                          ),
+                      );
+                    }
                   }}
                 >
-                  <PlusIcon className="w-4 h-4" />
-                </IconButton>
-              ) : null}
-            </CenteredRow>
-          </div>
-        </MenuItem>
-      );
+                  <CloseIcon className="w-4 h-4" />
+                </button>
+                <div className="[@media(hover:none)]:hidden pointer-fine:group-hover:hidden peer-focus:hidden">
+                  <ModelCapabilityIndicators modelInfo={modelInfo} />
+                </div>
+              </Row>
+            ) : (
+              <ModelCapabilityIndicators modelInfo={modelInfo} />
+            )}
+            {showMultiModelSelection ? (
+              <IconButton
+                data-element-id="model-picker-add-to-selection-button"
+                aria-label={i18n._({
+                  id: "idM8Hu" /* Add {0} to selection */,
+                  values: {
+                    0: modelInfo.title,
+                  },
+                })}
+                data-tooltip-id="global"
+                data-tooltip-content={
+                  selectedMultimodelIDs.length > 1
+                    ? undefined
+                    : i18n._({
+                        id: "PGA9Wi" /* Activate multi-model */,
+                      })
+                }
+                variant="menu"
+                rounded="lg"
+                layout="inlineCenter"
+                transition="colors"
+                box="square"
+                className="ring-1 ring-slate-400 dark:ring-slate-600 focus-visible:outline-blue-600 md:p-1 md:rounded-md"
+                onClick={(event) => {
+                  event.stopPropagation();
+                  onModelsSelected?.([...selectedMultimodelIDs, modelInfo.id]);
+                }}
+              >
+                <PlusIcon className="w-4 h-4" />
+              </IconButton>
+            ) : null}
+          </CenteredRow>
+        </div>
+      </MenuItem>
+    );
     return (
       <Menu as="div" className="sm:relative">
         {({ open }) => (
@@ -235,7 +239,7 @@ export function createModelPicker() {
             <MenuButton
               data-element-id="model-picker-menu-button"
               aria-label={i18n._({
-                id: "tZk12G",
+                id: "tZk12G" /* Choose model */,
               })}
               className={joinClassNames(
                 open
@@ -244,14 +248,14 @@ export function createModelPicker() {
                 "dark:disabled:text-neutral-500 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 gap-x-1.5 cursor-default inline-flex items-center justify-center p-2 rounded-lg transition-colors",
               )}
             >
-              {items5.length <= 1 ? (
+              {getAllModels.length <= 1 ? (
                 <>
                   <ModelAndProviderIcons
                     size="size6"
-                    model={items5[0]?.id}
-                    defaultURL={items5[0]?.iconUrl || fallbackModelIcon}
+                    model={getAllModels[0]?.id}
+                    defaultURL={getAllModels[0]?.iconUrl || fallbackModelIcon}
                   />
-                  {items5[0]?.title ? (
+                  {getAllModels[0]?.title ? (
                     <Text
                       tone="strong"
                       scale="sm"
@@ -259,25 +263,25 @@ export function createModelPicker() {
                       hidden
                       className="leading-tight @[430px]/chat-composer:block @[430px]/chat-composer:max-w-[110px] @[500px]/chat-composer:max-w-[150px] @[1500px]/chat-composer:max-w-[200px]"
                     >
-                      {items5[0].title}
+                      {getAllModels[0].title}
                     </Text>
                   ) : null}
                   <ChevronDownIcon className="w-[18px] h-[18px] dark:text-slate-400 text-slate-600" />
                 </>
               ) : (
                 <CenteredRow className="ps-4" gapX="1.5">
-                  {items5.slice(0, 3).map((item) => (
-                    <div className="-ms-4" key={item.id}>
+                  {getAllModels.slice(0, 3).map((getAllModel) => (
+                    <div className="-ms-4" key={getAllModel.id}>
                       <ModelAndProviderIcons
                         size="size6"
-                        model={item.id}
-                        defaultURL={item.iconUrl || fallbackModelIcon}
+                        model={getAllModel.id}
+                        defaultURL={getAllModel.iconUrl || fallbackModelIcon}
                       />
                     </div>
                   ))}
-                  {items5.length > 3 ? (
+                  {getAllModels.length > 3 ? (
                     <Text className="font-normal" scale="sm">
-                      +{items5.length - 3}
+                      +{getAllModels.length - 3}
                     </Text>
                   ) : null}
                   <ChevronDownIcon className="w-[18px] h-[18px] dark:text-slate-400 text-slate-600" />
@@ -285,7 +289,7 @@ export function createModelPicker() {
               )}
             </MenuButton>
             <Transition
-              as={React.Fragment}
+              as={Fragment}
               enter="transition ease-out duration-100"
               enterFrom="transform opacity-0 scale-95"
               enterTo="transform opacity-100 scale-100"
@@ -309,7 +313,7 @@ export function createModelPicker() {
                   fullHeight
                   gap="2"
                 >
-                  {items5?.length > 0 ? (
+                  {getAllModels?.length > 0 ? (
                     <Column
                       pt="2"
                       pb="3"
@@ -322,66 +326,68 @@ export function createModelPicker() {
                     >
                       {selectedMultimodelIDs.length > 1 ? (
                         <Stack px="2">
-                          <ModelSettingsPresetNameInputView
+                          <ModelSettingsPresetNameInput
                             existingPreset={existingPreset}
                             onSave={handleSave}
                             onRename={(event) => {
-                              var id;
-                              let value2;
+                              let id;
+                              let trimmedEvent;
                               if (existingPreset) {
                                 id = existingPreset.id;
-                                (value2 = event.trim()) &&
+                                trimmedEvent = event.trim();
+                                if (trimmedEvent) {
                                   setModelPresets((previousModelPresets) =>
                                     (Array.isArray(previousModelPresets)
                                       ? previousModelPresets
                                       : []
-                                    ).map((item) =>
-                                      item.id === id
+                                    ).map((previousModelPreset) =>
+                                      previousModelPreset.id === id
                                         ? {
-                                            ...item,
-                                            name: value2,
+                                            ...previousModelPreset,
+                                            name: trimmedEvent,
                                           }
-                                        : item,
+                                        : previousModelPreset,
                                     ),
                                   );
+                                }
                               }
                             }}
                           />
                         </Stack>
                       ) : null}
-                      {items5.map((item) => (
-                        <SplitRow gap="2" key={item.id}>
+                      {getAllModels.map((modelInfo) => (
+                        <SplitRow gap="2" key={modelInfo.id}>
                           <Row
-                            title={item.title}
+                            title={modelInfo.title}
                             className="ps-2"
                             justify="start"
                             gap="2"
                             minZero
                             cursor="default"
                             data-tooltip-id="global"
-                            data-tooltip-content={item.title}
+                            data-tooltip-content={modelInfo.title}
                           >
                             <ModelAndProviderIcons
-                              model={item.id}
-                              defaultURL={item.iconUrl}
+                              model={modelInfo.id}
+                              defaultURL={modelInfo.iconUrl}
                               size="size6"
                             />
                             <Paragraph
-                              title={item.title}
+                              title={modelInfo.title}
                               scale="base"
                               truncate
                               weight="semibold"
                               className="leading-tight"
                             >
-                              {item.title}
+                              {modelInfo.title}
                             </Paragraph>
                           </Row>
                           <Row className="pe-2" gap="3">
-                            <ModelCapabilityIndicators modelInfo={item} />
-                            {items5.length > 1 ? (
+                            <ModelCapabilityIndicators modelInfo={modelInfo} />
+                            {getAllModels.length > 1 ? (
                               <IconButton
                                 data-element-id="model-picker-selected-model-remove-button"
-                                data-element-key={item.id}
+                                data-element-key={modelInfo.id}
                                 variant="menu"
                                 rounded="lg"
                                 transition="colors"
@@ -391,14 +397,14 @@ export function createModelPicker() {
                                   onModelsSelected?.(
                                     selectedMultimodelIDs.filter(
                                       (selectedMultimodelID) =>
-                                        selectedMultimodelID !== item.id,
+                                        selectedMultimodelID !== modelInfo.id,
                                     ),
                                   );
                                 }}
                                 aria-label={i18n._({
-                                  id: "w61W3L",
+                                  id: "w61W3L" /* Remove {0} */,
                                   values: {
-                                    0: item.title,
+                                    0: modelInfo.title,
                                   },
                                 })}
                               >
@@ -421,27 +427,29 @@ export function createModelPicker() {
                     >
                       {list?.length > 7 ? (
                         <div className="flex-none">
-                          <ModelPickerSearchInputView
-                            value={value}
+                          <ModelPickerSearchInput
+                            searchKeyword={searchKeyword}
                             onChange={setValue}
                           />
                         </div>
                       ) : null}
                       <Stack overflow="yAuto" scrollbar grow>
-                        {!value && items2.length > 0 ? (
+                        {!searchKeyword && getModelPresets.length > 0 ? (
                           <div>
                             <MenuSectionLabel>
-                              <Trans id="cE194A" />
+                              <Trans id="cE194A" /* Model presets */ />
                             </MenuSectionLabel>
-                            {items2.map((item) => (
-                              <MenuItem key={item.id}>
+                            {getModelPresets.map((getModelPreset) => (
+                              <MenuItem key={getModelPreset.id}>
                                 {({ close }) => (
                                   <div
                                     data-element-id="model-picker-preset-item"
-                                    data-element-key={item.id}
+                                    data-element-key={getModelPreset.id}
                                     className="group data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 w-full rounded-[10px] flex items-center justify-between px-2 py-2.5 sm:text-sm font-normal text-base cursor-pointer gap-2 active:bg-slate-900/[15%] dark:active:bg-white/25 dark:hover:bg-white/20 hover:bg-slate-900/10 transition-colors"
                                     onClick={() => {
-                                      onModelsSelected?.(item.modelIDs);
+                                      onModelsSelected?.(
+                                        getModelPreset.modelIDs,
+                                      );
                                       close();
                                     }}
                                   >
@@ -453,43 +461,46 @@ export function createModelPicker() {
                                       grow
                                     >
                                       <Row className="flex-none">
-                                        {(item.modelIDs || [])
-                                          .map((item2) =>
+                                        {(getModelPreset.modelIDs || [])
+                                          .map((modelID) =>
                                             allModels.find(
                                               (allModel) =>
-                                                allModel.id === item2,
+                                                allModel.id === modelID,
                                             ),
                                           )
                                           .filter(Boolean)
                                           .slice(0, 8)
-                                          .map((item2, index) => (
+                                          .map((modelInfo, index) => (
                                             <span
                                               data-tooltip-id="global"
-                                              data-tooltip-content={item2.title}
+                                              data-tooltip-content={
+                                                modelInfo.title
+                                              }
                                               className={
                                                 index > 0 ? "-ms-2" : ""
                                               }
-                                              key={item2.id}
+                                              key={modelInfo.id}
                                             >
                                               <ModelAndProviderIcons
-                                                model={item2.id}
-                                                defaultURL={item2.iconUrl}
+                                                model={modelInfo.id}
+                                                defaultURL={modelInfo.iconUrl}
                                                 size="size6"
                                               />
                                             </span>
                                           ))}
-                                        {item.modelIDs?.length > 8 ? (
+                                        {getModelPreset.modelIDs?.length > 8 ? (
                                           <Text
                                             scale="xs"
                                             tone="body"
                                             className="ms-1"
                                           >
-                                            +{item.modelIDs.length - 8}
+                                            +
+                                            {getModelPreset.modelIDs.length - 8}
                                           </Text>
                                         ) : null}
                                       </Row>
                                       <Text truncate layout="start">
-                                        {item.name}
+                                        {getModelPreset.name}
                                       </Text>
                                     </Row>
                                     <IconButton
@@ -503,24 +514,25 @@ export function createModelPicker() {
                                       className="focus-visible:outline-blue-600 md:p-1 md:rounded-md"
                                       data-tooltip-id="global"
                                       data-tooltip-content={i18n._({
-                                        id: "BcUx6b",
+                                        id: "BcUx6b" /* Remove preset */,
                                       })}
                                       onClick={(event) => {
-                                        var id;
+                                        let id;
                                         event.stopPropagation();
-                                        id = item.id;
+                                        id = getModelPreset.id;
                                         setModelPresets(
                                           (previousModelPresets) =>
                                             (Array.isArray(previousModelPresets)
                                               ? previousModelPresets
                                               : []
                                             ).filter(
-                                              (item2) => item2.id !== id,
+                                              (previousModelPreset) =>
+                                                previousModelPreset.id !== id,
                                             ),
                                         );
                                       }}
                                       aria-label={i18n._({
-                                        id: "BcUx6b",
+                                        id: "BcUx6b" /* Remove preset */,
                                       })}
                                     >
                                       <CloseIcon className="w-4 h-4" />
@@ -532,10 +544,10 @@ export function createModelPicker() {
                             <DividerBlock />
                           </div>
                         ) : null}
-                        {items.length > 0 && !value && (
+                        {items.length > 0 && !searchKeyword && (
                           <div>
                             <MenuSectionLabel>
-                              <Trans id="LxJO-r" />
+                              <Trans id="LxJO-r" /* New Models */ />
                             </MenuSectionLabel>
                             {items.map((item) =>
                               _(item, {
@@ -546,12 +558,13 @@ export function createModelPicker() {
                             <DividerBlock />
                           </div>
                         )}
-                        {items4
+                        {handleFilterByTitleSearch
                           .filter(
                             (item) => !selectedMultimodelIDs.includes(item.id),
                           )
                           .map((item) => _(item))}
-                        {value && items4.length === 0 ? (
+                        {searchKeyword &&
+                        handleFilterByTitleSearch.length === 0 ? (
                           <Stack
                             textSize="sm"
                             textAlign="center"
@@ -560,8 +573,8 @@ export function createModelPicker() {
                           >
                             <Trans
                               id="Yntv37"
-                              values={{
-                                searchKeyword: value,
+                              /* No models found for "{searchKeyword}" */ values={{
+                                searchKeyword,
                               }}
                             />
                           </Stack>
@@ -576,17 +589,19 @@ export function createModelPicker() {
                               py="2"
                               onClick={() => {}}
                             >
-                              <Trans id="6mBsKp" />
+                              <Trans
+                                id="6mBsKp" /* No models available. Navigate to the 'Models' page to enable more. */
+                              />
                             </Stack>
                           </MenuItem>
-                        ) : items5?.length === list?.length ? (
+                        ) : getAllModels?.length === list?.length ? (
                           <Stack
                             textSize="sm"
                             textAlign="center"
                             className="text-slate-600 dark:text-slate-400"
                             py="2"
                           >
-                            <Trans id="5oRr4Y" />
+                            <Trans id="5oRr4Y" /* End of models list */ />
                           </Stack>
                         ) : null}
                       </Stack>
@@ -607,9 +622,11 @@ export function createModelPicker() {
                       antialiased
                       className="flex-none sm:text-sm py-2.5 hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25"
                       onClick={() => {
-                        isNewChat
-                          ? onGlobalModelSettingsClick()
-                          : onModelSettingsClick();
+                        if (isNewChat) {
+                          onGlobalModelSettingsClick();
+                        } else {
+                          onModelSettingsClick();
+                        }
                       }}
                     >
                       <span className="flex items-center justify-center w-[24px] h-[24px]">
@@ -617,11 +634,11 @@ export function createModelPicker() {
                       </span>
                       {isNewChat ? (
                         <Stack truncate>
-                          <Trans id="ILNnQb" />
+                          <Trans id="ILNnQb" /* Manage models */ />
                         </Stack>
                       ) : (
                         <Stack truncate>
-                          <Trans id="JIuCwL" />
+                          <Trans id="JIuCwL" /* Change chat parameters */ />
                         </Stack>
                       )}
                     </Button>

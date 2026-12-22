@@ -1,14 +1,14 @@
-import * as React from "react";
+import { useMemo } from "react";
 import { createPersistedState } from "../LocalState.jsx";
 import { defaultModelParameters as ChatUtilities_defaultModelParameters } from "../ChatUtilities.jsx";
-let useDefaultModelParameters = createPersistedState(
+const useDefaultModelParameters = createPersistedState(
   "useDefaultModelParameters",
 );
 function useDefaultModelParameterSettings() {
-  let [defaultModelParameters, setDefaultModelParameters] =
+  const [defaultModelParameters, setDefaultModelParameters] =
     useDefaultModelParameters(ChatUtilities_defaultModelParameters);
   return {
-    defaultModelParameters: React.useMemo(
+    defaultModelParameters: useMemo(
       () => ({
         ...ChatUtilities_defaultModelParameters,
         ...defaultModelParameters,

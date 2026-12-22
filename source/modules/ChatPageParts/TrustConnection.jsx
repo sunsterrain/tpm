@@ -7,7 +7,8 @@ import {
   TRUST_CONNECTION_EXPIRED_ERRORS,
   handlePathBody,
 } from "../ChatPage.jsx";
-import { joinClassNames } from "../ChatUtilities.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+import "../ChatUtilities.jsx";
 import {
   WARNING_NOTICE_CLASS,
   MUTED_TEXT_CLASS,
@@ -17,7 +18,7 @@ import { FormLabel } from "../components/ui/FormLabel.jsx";
 import { FormTitle } from "../components/ui/FormTitle.jsx";
 import { TextLinkButton } from "../components/ui/TextLinkButton.jsx";
 import { useLingui, Trans } from "@lingui/react";
-import * as React from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
@@ -30,91 +31,95 @@ export function TrustConnection({
   onVerified,
   onStartOver,
 }) {
-  let { _: _10 } = useLingui(),
-    [value, setValue] = React.useState(""),
-    [readOnly, setReadOnly] = React.useState(false),
-    [flag, setFlag] = React.useState(false),
-    [text, setText] = React.useState(""),
-    [text2, setText2] = React.useState(""),
-    [flag2, setFlag2] = React.useState(false),
-    ref = React.useRef(null),
-    value2 = React.useId(),
-    value3 = React.useId(),
-    value4 = React.useId(),
-    text3 = _10({
-      id: "fWsBTs",
-    }),
-    _10Result =
-      connectionType === "sso"
-        ? _10({
-            id: "YEOVrT",
-          })
-        : _10({
-            id: "b_j06W",
-          }),
-    _ = value.length === 8 && !readOnly && !flag;
-  React.useEffect(() => {
-    ref.current?.focus();
+  const { _: _10 } = useLingui();
+  const [code, setValue] = useState("");
+  const [readOnly, setReadOnly] = useState(false);
+  const [flag, setFlag] = useState(false);
+  const [text, setText] = useState("");
+  const [text2, setText2] = useState("");
+  const [flag2, setFlag2] = useState(false);
+  const styledTextInputRef = useRef(null);
+  const id = useId();
+  const id2 = useId();
+  const id3 = useId();
+  const text3 = _10({
+    id: "fWsBTs" /* Something went wrong. Please try again. */,
+  });
+  const _10Result =
+    connectionType === "sso"
+      ? _10({
+          id: "YEOVrT" /* SAML SSO */,
+        })
+      : _10({
+          id: "b_j06W" /* OAuth */,
+        });
+  const _ = code.length === 8 && !readOnly && !flag;
+  useEffect(() => {
+    styledTextInputRef.current?.focus();
   }, []);
-  let callback = ({ json }) => {
-      TRUST_CONNECTION_EXPIRED_ERRORS.includes(json?.error) && setFlag2(true);
-      setText(json?.userMessage || text3);
-    },
-    handleSubmit = async (event) => {
-      event.preventDefault();
-      if (_) {
-        setReadOnly(true);
-        setText("");
-        setText2("");
-        try {
-          let handlePathBodyResult = await handlePathBody({
-            path: "/verify",
-            body: {
-              code: value,
-            },
-          });
-          if (!handlePathBodyResult.ok) {
-            callback(handlePathBodyResult);
-            ref.current?.select();
-            setReadOnly(false);
-            return;
-          }
-          onVerified({
-            redirectPath: handlePathBodyResult.json.redirectPath || null,
-            mfaRequired: !!handlePathBodyResult.json.mfaRequired,
-          });
-        } catch (error) {
-          console.error(error);
-          setText(text3);
-          setReadOnly(false);
-        }
-      }
-    },
-    handleClick = async () => {
-      setFlag(true);
+  const updateText = ({ json }) => {
+    if (TRUST_CONNECTION_EXPIRED_ERRORS.includes(json?.error)) {
+      setFlag2(true);
+    }
+    setText(json?.userMessage || text3);
+  };
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (_) {
+      setReadOnly(true);
       setText("");
       setText2("");
       try {
-        let handlePathBodyResult = await handlePathBody({
-          path: "/send",
-          body: {},
+        const handlePathBodyResult = await handlePathBody({
+          path: "/verify",
+          body: {
+            code,
+          },
         });
-        if (!handlePathBodyResult.ok)
-          return void callback(handlePathBodyResult);
-        setValue("");
-        setText2(
-          _10({
-            id: "ATIgpm",
-          }),
-        );
-        ref.current?.focus();
+        if (!handlePathBodyResult.ok) {
+          updateText(handlePathBodyResult);
+          styledTextInputRef.current?.select();
+          setReadOnly(false);
+          return;
+        }
+        onVerified({
+          redirectPath: handlePathBodyResult.json.redirectPath || null,
+          mfaRequired: !!handlePathBodyResult.json.mfaRequired,
+        });
       } catch (error) {
         console.error(error);
         setText(text3);
-      } finally {
-        setFlag(false);
+        setReadOnly(false);
       }
-    };
+    }
+  };
+  const handleClick = async () => {
+    setFlag(true);
+    setText("");
+    setText2("");
+    try {
+      const handlePathBodyResult = await handlePathBody({
+        path: "/send",
+        body: {},
+      });
+      if (!handlePathBodyResult.ok) {
+        updateText(handlePathBodyResult);
+        return;
+      }
+      setValue("");
+      setText2(
+        _10({
+          id: "ATIgpm" /* We sent a new code. The previous code no longer works. */,
+        }),
+      );
+      styledTextInputRef.current?.focus();
+    } catch (error) {
+      console.error(error);
+      setText(text3);
+    } finally {
+      setFlag(false);
+    }
+  };
   return (
     <Stack data-element-id="login-connection-trust-panel" my="4">
       <Row mb="4" align="start" gap="3">
@@ -123,7 +128,7 @@ export function TrustConnection({
           aria-hidden="true"
         />
         <FormTitle>
-          <Trans id="6uNoaV" />
+          <Trans id="6uNoaV" /* Confirm it's you */ />
         </FormTitle>
       </Row>
       {flag2 ? (
@@ -137,7 +142,7 @@ export function TrustConnection({
             theme="slate"
             onClick={onStartOver}
           >
-            <Trans id="i88wdJ" />
+            <Trans id="i88wdJ" /* Start over */ />
           </ThemedButton>
         </div>
       ) : (
@@ -149,13 +154,13 @@ export function TrustConnection({
           gap="2"
         >
           <Paragraph
-            id={value3}
+            id={id2}
             mb="2"
             className={joinClassNames(MUTED_TEXT_CLASS)}
           >
             <Trans
               id="Q_P2Af"
-              values={{
+              /* This is your first sign-in with <0>{connectionName}</0> ({connectionKind}). To keep your a... */ values={{
                 connectionName,
                 connectionKind: _10Result,
                 maskedEmail,
@@ -170,23 +175,23 @@ export function TrustConnection({
               }}
             />
           </Paragraph>
-          <FormLabel htmlFor={value2}>
-            <Trans id="4rEOLU" />
+          <FormLabel htmlFor={id}>
+            <Trans id="4rEOLU" /* Code from the email */ />
           </FormLabel>
           <StyledTextInput
             data-element-id="login-connection-trust-code-input"
-            ref={ref}
-            id={value2}
+            ref={styledTextInputRef}
+            id={id}
             name="one-time-code"
             inputMode="numeric"
             autoComplete="one-time-code"
             autoCapitalize="off"
             spellCheck={false}
             placeholder="12345678"
-            aria-describedby={text ? `${value3} ${value4}` : value3}
+            aria-describedby={text ? `${id2} ${id3}` : id2}
             aria-invalid={!!text || undefined}
             className="font-mono tracking-widest"
-            value={value}
+            value={code}
             readOnly={readOnly}
             onChange={(event) =>
               setValue(event.target.value.replace(/\D/g, "").slice(0, 8))
@@ -200,13 +205,13 @@ export function TrustConnection({
               onClick={handleClick}
               disabled={flag || readOnly}
             >
-              <Trans id="YQG-gM" />
+              <Trans id="YQG-gM" /* Send a new code */ />
             </TextLinkButton>
           </Column>
           <div aria-live="polite">
             {text ? (
               <Row
-                id={value4}
+                id={id3}
                 role="alert"
                 align="start"
                 gap="2"
@@ -234,7 +239,7 @@ export function TrustConnection({
               disabled={!_}
             >
               {readOnly ? <LoadingSpinner /> : null}
-              <Trans id="xGVfLh" />
+              <Trans id="xGVfLh" /* Continue */ />
             </ThemedButton>
             <ThemedButton
               data-element-id="login-connection-trust-cancel-button"
@@ -243,7 +248,7 @@ export function TrustConnection({
               onClick={onStartOver}
               disabled={readOnly}
             >
-              <Trans id="dEgA5A" />
+              <Trans id="dEgA5A" /* Cancel */ />
             </ThemedButton>
           </Column>
         </Column>

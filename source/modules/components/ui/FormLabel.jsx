@@ -1,4 +1,4 @@
-import { joinClassNames } from "../../ChatUtilitiesParts/helpers/joinClassNames.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
 import { FIELD_LABEL_CLASS } from "../../ui/AccountFormStyles.jsx";
 
 // The bold name of a form field.

@@ -1,8 +1,8 @@
-export let escapeJsonString = (text) =>
+export const escapeJsonString = (text) =>
   typeof text != "string"
     ? text
-    : text.replace(/[\\"\u0000-\u001F\u2028\u2029]/g, function (text5) {
-        switch (text5) {
+    : text.replace(/[\\"\u0000-\u001F\u2028\u2029]/g, function (match) {
+        switch (match) {
           case '"':
             return '\\"';
           case "\\":
@@ -23,7 +23,7 @@ export let escapeJsonString = (text) =>
             return "\\u2029";
           default:
             return (
-              "\\u" + ("0000" + text5.charCodeAt(0).toString(16)).slice(-4)
+              "\\u" + ("0000" + match.charCodeAt(0).toString(16)).slice(-4)
             );
         }
       });

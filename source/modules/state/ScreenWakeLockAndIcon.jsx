@@ -1,37 +1,38 @@
-import * as React from "react";
-import "react/jsx-runtime";
+import { useEffect } from "react";
 import { StrokePath } from "../components/ui/StrokePath.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 function useScreenWakeLock(props) {
-  React.useEffect(() => {
+  useEffect(() => {
     if (!props || !navigator.wakeLock) return;
-    let flag = true,
-      flag2 = false,
-      value = null,
-      callback = async () => {
-        if (
-          flag &&
-          !flag2 &&
-          !value &&
-          document.visibilityState === "visible"
-        ) {
-          flag2 = true;
-          try {
-            let element = await navigator.wakeLock.request("screen");
-            if (!flag) return void (await element.release());
-            value = element;
-            element.addEventListener("release", () => {
-              value === element && (value = null);
-            });
-          } catch {
-          } finally {
-            flag2 = false;
+    let flag = true;
+    let flag2 = false;
+    let value = null;
+    const callback = async () => {
+      if (flag && !flag2 && !value && document.visibilityState === "visible") {
+        flag2 = true;
+        try {
+          const element = await navigator.wakeLock.request("screen");
+          if (!flag) {
+            await element.release();
+            return;
           }
+          value = element;
+          element.addEventListener("release", () => {
+            if (value === element) {
+              value = null;
+            }
+          });
+        } catch {
+        } finally {
+          flag2 = false;
         }
-      },
-      handleVisibilitychange = () => {
-        document.visibilityState === "visible" && callback();
-      };
+      }
+    };
+    const handleVisibilitychange = () => {
+      if (document.visibilityState === "visible") {
+        callback();
+      }
+    };
     callback();
     document.addEventListener("visibilitychange", handleVisibilitychange);
     return () => {

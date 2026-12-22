@@ -12,300 +12,314 @@ import {
   getFileFormat,
 } from "./FileFormatAndMimeUtilities.jsx";
 import { extractTextRange } from "./TextRangeExtractor.jsx";
-let AttachmentTextExtractionApi;
-let set = new Set([
-    DOCUMENT_FILE_FORMAT.PPTX,
-    DOCUMENT_FILE_FORMAT.DOCX,
-    DOCUMENT_FILE_FORMAT.XLSX,
-  ]),
-  AttachmentTextExtractionView = (
-    props,
-    {
+const set = new Set([
+  DOCUMENT_FILE_FORMAT.PPTX,
+  DOCUMENT_FILE_FORMAT.DOCX,
+  DOCUMENT_FILE_FORMAT.XLSX,
+]);
+const AttachmentTextExtractionView = (
+  props,
+  {
+    metadata,
+    id,
+    range,
+    command,
+    includeLineNumbers = false,
+    includeFullText = false,
+  } = {},
+) => {
+  const text = set.has(
+    getFileFormat({
       metadata,
-      id: id,
-      range,
+    }),
+  )
+    ? "Text extraction only. Use other available tools to inspect the original file for images, charts, or layout."
+    : null;
+  const textRange = extractTextRange({
+    text: String(props ?? ""),
+    ...range,
+    ...(includeFullText && {
+      maxLines: 1 / 0,
+      maxCharacters: 1 / 0,
+    }),
+    numbered: includeLineNumbers,
+  });
+  const line = textRange.lines[0];
+  const line2 = textRange.lines.at(-1);
+  const joined = Object.entries({
+    name: metadata?.name || id || "(Empty)",
+    ...(id && {
+      attachmentID: id,
+    }),
+    ...(command && {
       command,
-      includeLineNumbers = false,
-      includeFullText = false,
-    } = {},
-  ) => {
-    let text = set.has(
-        getFileFormat({
-          metadata,
-        }),
-      )
-        ? "Text extraction only. Use other available tools to inspect the original file for images, charts, or layout."
-        : null,
-      textRange = extractTextRange({
-        text: String(props ?? ""),
-        ...range,
-        ...(includeFullText && {
-          maxLines: 1 / 0,
-          maxCharacters: 1 / 0,
-        }),
-        numbered: includeLineNumbers,
-      }),
-      value = textRange.lines[0],
-      entry = textRange.lines.at(-1),
-      joined = Object.entries({
-        name: metadata?.name || id || "(Empty)",
-        ...(id && {
-          attachmentID: id,
-        }),
-        ...(command && {
-          command,
-        }),
-        ...(text && {
-          note: text,
-        }),
-        totalLines: textRange.totalLines,
-        lineCount: textRange.lines.length,
-        ...(value && {
-          startLine: value.lineNumber,
-          startColumn: value.startColumn || 1,
-          endLine: entry.lineNumber,
-          endColumn: (entry.startColumn || 1) + entry.text.length,
-        }),
-        ...(includeLineNumbers && {
-          format: "line:column: text",
-        }),
-        truncated: textRange.truncated,
-        ...(textRange.nextStartLine && {
-          nextStartLine: textRange.nextStartLine,
-          nextStartColumn: textRange.nextStartColumn,
-        }),
-      })
-        .map(
-          ([value2, value3]) =>
-            `${value2}="${String(value3).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;")}"`,
-        )
-        .join(" "),
-      joined2 = textRange.lines
-        .map((line) =>
-          includeLineNumbers
-            ? `${line.lineNumber}:${line.startColumn || 1}: ${line.text}`
-            : line.text,
-        )
-        .join("\n");
-    return `
+    }),
+    ...(text && {
+      note: text,
+    }),
+    totalLines: textRange.totalLines,
+    lineCount: textRange.lines.length,
+    ...(line && {
+      startLine: line.lineNumber,
+      startColumn: line.startColumn || 1,
+      endLine: line2.lineNumber,
+      endColumn: (line2.startColumn || 1) + line2.text.length,
+    }),
+    ...(includeLineNumbers && {
+      format: "line:column: text",
+    }),
+    truncated: textRange.truncated,
+    ...(textRange.nextStartLine && {
+      nextStartLine: textRange.nextStartLine,
+      nextStartColumn: textRange.nextStartColumn,
+    }),
+  })
+    .map(
+      ([key, value3]) =>
+        `${key}="${String(value3).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;")}"`,
+    )
+    .join(" ");
+  const joined2 = textRange.lines
+    .map((line) =>
+      includeLineNumbers
+        ? `${line.lineNumber}:${line.startColumn || 1}: ${line.text}`
+        : line.text,
+    )
+    .join("\n");
+  return `
 <FILE_CONTENT ${joined}>
 ${joined2.replaceAll("</FILE_CONTENT>", "&lt;/FILE_CONTENT>")}
 </FILE_CONTENT>
 `;
-  };
+};
 class AttachmentExtractionError extends Error {}
-async function callback(value, { blobStorageController, rawPDF = false } = {}) {
-  let base64 = value.metadata?.base64;
-  if (value.metadata?.localBlobID) {
+async function extractDocumentText(
+  attachment,
+  { blobStorageController, rawPDF = false } = {},
+) {
+  let base64 = attachment.metadata?.base64;
+  if (attachment.metadata?.localBlobID) {
     if (!blobStorageController)
       throw new AttachmentExtractionError(
         "Blob file found but blobStorageController is not provided",
       );
-    if (
-      !(base64 = await blobStorageController.getBlobBase64(
-        value.metadata.localBlobID,
-        {
-          metadata: value.metadata,
-        },
-      ))
-    )
+    base64 = await blobStorageController.getBlobBase64(
+      attachment.metadata.localBlobID,
+      {
+        metadata: attachment.metadata,
+      },
+    );
+    if (!base64)
       throw new AttachmentExtractionError(
-        `Unable to access the attachment "${value.metadata.name || ""}". Please try again or check your attachments.`,
+        `Unable to access the attachment "${attachment.metadata.name || ""}". Please try again or check your attachments.`,
       );
   }
-  switch (value.type) {
+  switch (attachment.type) {
     case "tm_image_file":
-      value.sync?.url && (base64 = await fetchResourceBlob(value.sync?.url));
+      if (attachment.sync?.url) {
+        base64 = await fetchResourceBlob(attachment.sync?.url);
+      }
       return {
-        base64: base64,
+        base64,
       };
     case "tm_text_file": {
-      let text = value.text;
-      if (!text && value.sync?.url)
+      let text = attachment.text;
+      if (!text && attachment.sync?.url) {
         try {
-          text = await fetchPresignedText(value.sync.url);
+          text = await fetchPresignedText(attachment.sync.url);
         } catch (error) {
           console.error("error fetching attachment", error);
           throw new AttachmentExtractionError(
-            `Unable to access the attachment "${value.metadata?.name || value.sync.url}", it may have been deleted or became unaccessible. Please try again or remove the attachments to continue the chat.`,
+            `Unable to access the attachment "${attachment.metadata?.name || attachment.sync.url}", it may have been deleted or became unaccessible. Please try again or remove the attachments to continue the chat.`,
           );
         }
+      }
       return {
-        text: AttachmentTextExtractionView(text, value),
+        text: AttachmentTextExtractionView(text, attachment),
         rawText: text,
       };
     }
     case "tm_blob_file": {
-      if (!base64 && value.sync?.url)
+      if (!base64 && attachment.sync?.url) {
         try {
-          base64 = await fetchResourceBlob(value.sync?.url);
+          base64 = await fetchResourceBlob(attachment.sync?.url);
         } catch (error) {
           console.error("error fetching attachment", error);
           throw new AttachmentExtractionError(
-            `Unable to retrieve the attachment "${value.metadata?.name || value.sync.url}". Please try again or check your attachments.`,
+            `Unable to retrieve the attachment "${attachment.metadata?.name || attachment.sync.url}". Please try again or check your attachments.`,
           );
         }
-      let fileFormat = getFileFormat(value);
+      }
+      const fileFormat = getFileFormat(attachment);
       if (fileFormat === DOCUMENT_FILE_FORMAT.PPTX) {
-        let { pptxToText } = await import("../PowerPoint.js"),
-          props = await pptxToText(
-            await dataUrlToFile(base64, value.metadata?.name).arrayBuffer(),
-          );
+        const { pptxToText } = await import("../PowerPoint.js");
+        const props = await pptxToText(
+          await dataUrlToFile(base64, attachment.metadata?.name).arrayBuffer(),
+        );
         return {
-          text: AttachmentTextExtractionView(props, value),
+          text: AttachmentTextExtractionView(props, attachment),
           rawText: props,
-          base64: base64,
+          base64,
         };
       }
       if (fileFormat === DOCUMENT_FILE_FORMAT.PDF) {
         if (rawPDF)
           return {
-            base64: base64,
+            base64,
           };
-        let pdfText = await extractPdfText(
-            dataUrlToFile(base64, value.metadata?.name),
-          ),
-          props = "";
+        const pdfText = await extractPdfText(
+          dataUrlToFile(base64, attachment.metadata?.name),
+        );
+        let props = "";
+        props =
+          pdfText.state === "success"
+            ? pdfText.content
+            : "[Could not read PDF text content]";
         return {
-          ...((props =
-            pdfText.state === "success"
-              ? pdfText.content
-              : "[Could not read PDF text content]")
+          ...(props
             ? {
-                text: AttachmentTextExtractionView(props, value),
+                text: AttachmentTextExtractionView(props, attachment),
                 rawText: props,
               }
             : {}),
-          base64: base64,
+          base64,
         };
       }
       if (fileFormat === DOCUMENT_FILE_FORMAT.XLSX) {
-        let { read, utils } = await import("xlsx"),
-          dataUrlToFileResult = dataUrlToFile(base64, value.metadata?.name),
-          readResult = read(await dataUrlToFileResult.arrayBuffer()),
-          props = "";
+        const { read, utils } = await import("xlsx");
+        const dataUrlToFileResult = dataUrlToFile(
+          base64,
+          attachment.metadata?.name,
+        );
+        const readResult = read(await dataUrlToFileResult.arrayBuffer());
+        let props = "";
         readResult.SheetNames.forEach((SheetName) => {
-          let value2 = readResult.Sheets[SheetName],
-            value3 = utils.sheet_to_txt(value2);
+          const sheet = readResult.Sheets[SheetName];
+          const value3 = utils.sheet_to_txt(sheet);
           props += value3;
         });
         return {
-          text: AttachmentTextExtractionView(props, value),
+          text: AttachmentTextExtractionView(props, attachment),
           rawText: props,
-          base64: base64,
+          base64,
         };
       }
       if (fileFormat === DOCUMENT_FILE_FORMAT.DOCX) {
-        let { extractRawText } = await import("mammoth/mammoth.browser"),
-          buffer = await dataUrlToFile(
-            base64,
-            value.metadata?.name,
-          ).arrayBuffer(),
-          rawText = await extractRawText({
-            arrayBuffer: buffer,
-          });
+        const { extractRawText } = await import("mammoth/mammoth.browser");
+        const buffer = await dataUrlToFile(
+          base64,
+          attachment.metadata?.name,
+        ).arrayBuffer();
+        const rawText = await extractRawText({
+          arrayBuffer: buffer,
+        });
         if (rawText?.value)
           return {
-            text: AttachmentTextExtractionView(rawText.value, value),
+            text: AttachmentTextExtractionView(rawText.value, attachment),
             rawText: rawText.value,
-            base64: base64,
+            base64,
           };
         throw new AttachmentExtractionError("Could not read the file.");
       }
       if (fileFormat === DOCUMENT_FILE_FORMAT.TEXT) {
-        let dataUrlToFileResult = dataUrlToFile(base64, value.metadata?.name),
-          fileContent = await readFileContent(dataUrlToFileResult);
+        const dataUrlToFileResult = dataUrlToFile(
+          base64,
+          attachment.metadata?.name,
+        );
+        const fileContent = await readFileContent(dataUrlToFileResult);
         if (typeof fileContent == "string")
           return {
-            text: AttachmentTextExtractionView(fileContent, value),
+            text: AttachmentTextExtractionView(fileContent, attachment),
             rawText: fileContent,
-            base64: base64,
+            base64,
           };
         throw new AttachmentExtractionError("Could not read the file.");
       }
       return {
-        base64: base64,
+        base64,
       };
     }
     default:
       throw new AttachmentExtractionError(
-        `Unsupported attachment type: ${value}`,
+        `Unsupported attachment type: ${attachment}`,
       );
   }
 }
-let text2 = "attachment_parser",
-  callback2 = (value) => {
-    let fileFormat = getFileFormat(value);
-    return [
-      DOCUMENT_FILE_FORMAT.PPTX,
-      DOCUMENT_FILE_FORMAT.DOCX,
-      DOCUMENT_FILE_FORMAT.XLSX,
-    ].includes(fileFormat)
-      ? `-${fileFormat}-v3`
-      : "";
-  },
-  x = async (
-    value,
-    { cacheController, blobStorageController, rawPDF = false } = {},
-  ) => {
-    if (
-      value.type === "tm_blob_file" &&
-      getFileFormat(value) === DOCUMENT_FILE_FORMAT.PDF
-    ) {
-      if (rawPDF)
-        return callback(value, {
-          blobStorageController,
-          rawPDF,
-        });
-      let callback3 = async () => {
-          let { rawText } = await callback(value, {
+const cacheGroup = "attachment_parser";
+const isParsableDocument = (attachment) => {
+  const fileFormat = getFileFormat(attachment);
+  return [
+    DOCUMENT_FILE_FORMAT.PPTX,
+    DOCUMENT_FILE_FORMAT.DOCX,
+    DOCUMENT_FILE_FORMAT.XLSX,
+  ].includes(fileFormat)
+    ? `-${fileFormat}-v3`
+    : "";
+};
+const x = async (
+  attachment,
+  { cacheController, blobStorageController, rawPDF = false } = {},
+) => {
+  if (
+    attachment.type === "tm_blob_file" &&
+    getFileFormat(attachment) === DOCUMENT_FILE_FORMAT.PDF
+  ) {
+    if (rawPDF)
+      return extractDocumentText(attachment, {
+        blobStorageController,
+        rawPDF,
+      });
+    const getRawText = async () => {
+      const { rawText } = await extractDocumentText(attachment, {
+        blobStorageController,
+      });
+      return rawText || "";
+    };
+    const rawText =
+      typeof cacheController == "function" && attachment.id
+        ? await cacheController({
+            cacheKey: `attachment-pdf-text-${attachment.id}`,
+            cacheGroup,
+            fn: getRawText,
+            expireInSeconds: 864e4,
+          })
+        : await getRawText();
+    return {
+      rawText,
+      text: AttachmentTextExtractionView(rawText, attachment),
+    };
+  }
+  return cacheController &&
+    typeof cacheController == "function" &&
+    attachment.id
+    ? cacheController({
+        cacheKey: `attachment-${attachment.id}${isParsableDocument(attachment)}${attachment.includeFullText ? "-full-text" : ""}`,
+        cacheGroup,
+        fn: () =>
+          extractDocumentText(attachment, {
             blobStorageController,
-          });
-          return rawText || "";
-        },
-        props =
-          typeof cacheController == "function" && value.id
-            ? await cacheController({
-                cacheKey: `attachment-pdf-text-${value.id}`,
-                cacheGroup: text2,
-                fn: callback3,
-                expireInSeconds: 864e4,
-              })
-            : await callback3();
-      return {
-        rawText: props,
-        text: AttachmentTextExtractionView(props, value),
-      };
-    }
-    return cacheController && typeof cacheController == "function" && value.id
-      ? cacheController({
-          cacheKey: `attachment-${value.id}${callback2(value)}${value.includeFullText ? "-full-text" : ""}`,
-          cacheGroup: text2,
-          fn: () =>
-            callback(value, {
-              blobStorageController,
-            }),
-          expireInSeconds: 864e4,
-        })
-      : (cacheController ||
-          console.warn(
-            "parseAttachmentWithCache called without cache controller provided. Skipping cache.",
-          ),
-        typeof cacheController != "function" &&
-          console.warn(
-            "parseAttachmentWithCache called with invalid cache controller. Skipping cache.",
-          ),
-        value.id || console.warn("Attachment without id, skipping cache."),
-        callback(value, {
-          blobStorageController,
-        }));
-  };
+          }),
+        expireInSeconds: 864e4,
+      })
+    : (cacheController ||
+        console.warn(
+          "parseAttachmentWithCache called without cache controller provided. Skipping cache.",
+        ),
+      typeof cacheController != "function" &&
+        console.warn(
+          "parseAttachmentWithCache called with invalid cache controller. Skipping cache.",
+        ),
+      attachment.id || console.warn("Attachment without id, skipping cache."),
+      extractDocumentText(attachment, {
+        blobStorageController,
+      }));
+};
 const parseAttachmentTextWithCache = (
-  value,
+  attachment,
   { cacheController, blobStorageController } = {},
 ) => {
-  let callback3 = async () => {
-    let { rawText } = await x(value, {
+  const callback3 = async () => {
+    const { rawText } = await x(attachment, {
       cacheController,
       blobStorageController,
     });
@@ -313,16 +327,17 @@ const parseAttachmentTextWithCache = (
       rawText,
     };
   };
-  return typeof cacheController == "function" && value.id
+  return typeof cacheController == "function" && attachment.id
     ? cacheController({
-        cacheKey: "attachment-text-" + value.id + callback2(value),
-        cacheGroup: text2,
+        cacheKey:
+          "attachment-text-" + attachment.id + isParsableDocument(attachment),
+        cacheGroup,
         fn: callback3,
         expireInSeconds: 864e4,
       })
     : callback3();
 };
-AttachmentTextExtractionApi = {
+const AttachmentTextExtractionApi = {
   parseAttachmentTextWithCache,
   parseAttachmentWithCache: x,
 };

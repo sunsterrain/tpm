@@ -1,4 +1,3 @@
-import "react/jsx-runtime";
 import { Trans } from "@lingui/react";
 import capitalize from "lodash/capitalize";
 import { createPersistedState } from "../LocalState.jsx";
@@ -11,23 +10,23 @@ import { SelectField } from "../components/ui/SelectField.jsx";
 import { LinkIconButton } from "../components/common/LinkIconButton.jsx";
 import { UnderlineButton } from "../components/common/UnderlineButton.jsx";
 import { RangeEndLabels } from "../components/blocks/RangeEndLabels.jsx";
-let useOpenAISpeechVoice = createPersistedState("useOpenAISpeechVoice"),
-  useOpenAISpeechModel = createPersistedState("useOpenAISpeechModel"),
-  useOpenAISpeechSpeed = createPersistedState("useOpenAISpeechSpeed");
+const useOpenAISpeechVoice = createPersistedState("useOpenAISpeechVoice");
+const useOpenAISpeechModel = createPersistedState("useOpenAISpeechModel");
+const useOpenAISpeechSpeed = createPersistedState("useOpenAISpeechSpeed");
 function OpenAISpeechSettings({
   showAdvanced,
   setShowAdvanced,
   speechSettings,
   handleChangeSpeechSetting,
 }) {
-  let [openAISpeechVoice, setOpenAISpeechVoice] = useOpenAISpeechVoice(),
-    [openAISpeechModel, setOpenAISpeechModel] = useOpenAISpeechModel(),
-    [openAISpeechSpeed, setOpenAISpeechSpeed] = useOpenAISpeechSpeed(1);
+  const [openAISpeechVoice, setOpenAISpeechVoice] = useOpenAISpeechVoice();
+  const [openAISpeechModel, setOpenAISpeechModel] = useOpenAISpeechModel();
+  const [openAISpeechSpeed, setOpenAISpeechSpeed] = useOpenAISpeechSpeed(1);
   return (
     <Stack space="4">
       <CenteredRow gap="2">
         <FieldLabel weight="semibold" fixed>
-          <Trans id="cKuv8v" />
+          <Trans id="cKuv8v" /* Voice: */ />
         </FieldLabel>
         <SelectField
           data-element-id="settings-openai-speech-voice-select"
@@ -56,14 +55,14 @@ function OpenAISpeechSettings({
             data-element-id="settings-openai-speech-hide-advanced-button"
             onClick={() => setShowAdvanced(false)}
           >
-            <Trans id="A-GCyx" />
+            <Trans id="A-GCyx" /* Hide Advanced */ />
           </LinkIconButton>
         ) : (
           <LinkIconButton
             data-element-id="settings-openai-speech-show-advanced-button"
             onClick={() => setShowAdvanced(true)}
           >
-            <Trans id="NFIOKv" />
+            <Trans id="NFIOKv" /* Advanced Options */ />
           </LinkIconButton>
         )}
       </CenteredRow>
@@ -71,7 +70,7 @@ function OpenAISpeechSettings({
         <>
           <Stack space="2">
             <FieldLabel weight="semibold" fixed>
-              <Trans id="hDkkvu" />
+              <Trans id="hDkkvu" /* Model: */ />
             </FieldLabel>
             <SelectField
               data-element-id="settings-openai-speech-model-select"
@@ -98,7 +97,7 @@ function OpenAISpeechSettings({
               <div>
                 <Trans
                   id="UHgcpG"
-                  values={{
+                  /* Speed: {0} */ values={{
                     0: speechSettings?.openAISpeechSpeed ?? openAISpeechSpeed,
                   }}
                 />
@@ -113,7 +112,7 @@ function OpenAISpeechSettings({
                     : setOpenAISpeechSpeed(1)
                 }
               >
-                <Trans id="qRsPIT" />
+                <Trans id="qRsPIT" /* Set default */ />
               </UnderlineButton>
             </FieldLabel>
             <Stack fullWidth>
@@ -134,8 +133,8 @@ function OpenAISpeechSettings({
                 }
               />
               <RangeEndLabels
-                start={<Trans id="w625t8" />}
-                end={<Trans id="qmIOJX" />}
+                start={<Trans id="w625t8" /* Slower */ />}
+                end={<Trans id="qmIOJX" /* Faster */ />}
               />
             </Stack>
           </Stack>

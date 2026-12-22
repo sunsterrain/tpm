@@ -1,65 +1,65 @@
-export let loadJSZip = async () => (await import("jszip")).default;
-export let readZipEntryAsString = async (value2, value3) => {
+export const loadJSZip = async () => (await import("jszip")).default;
+export const readZipEntryAsString = async (attachmentsFile, chunk) => {
   try {
-    let value4 = new (await loadJSZip())(),
-      value5 = await value4.loadAsync(value2);
-    return await value5.file(value3).async("string");
+    const jSZip = new (await loadJSZip())();
+    const value5 = await jSZip.loadAsync(attachmentsFile);
+    return await value5.file(chunk).async("string");
   } catch (error) {
     console.error("Error reading file from zip:", error);
-    throw Error(`Could not read the file: ${value3}`);
+    throw Error(`Could not read the file: ${chunk}`);
   }
 };
-export let loadExportArchive = async (value2, callback) => {
-  let value3 = new (await loadJSZip())();
+export const loadExportArchive = async (attachmentsFile, callback) => {
+  const jSZip = new (await loadJSZip())();
   try {
-    let files = (await value3.loadAsync(value2)).files,
-      options = {};
-    if (files["metadata.json"])
+    const files = (await jSZip.loadAsync(attachmentsFile)).files;
+    let options = {};
+    if (files["metadata.json"]) {
       try {
-        let json = await files["metadata.json"].async("string");
+        const json = await files["metadata.json"].async("string");
         options = JSON.parse(json);
       } catch (error) {
         console.warn("Could not parse metadata file:", error);
       }
-    for (let key in files) {
-      let file = files[key];
+    }
+    for (const key in files) {
+      const file = files[key];
       if (!file.dir && key !== "metadata.json" && callback) {
-        let value4 = await file.async("blob"),
-          option = options[key] || {},
-          type =
-            option.type ||
-            {
-              txt: "text/plain",
-              html: "text/html",
-              css: "text/css",
-              js: "application/javascript",
-              json: "application/json",
-              xml: "text/xml",
-              csv: "text/csv",
-              jpg: "image/jpeg",
-              jpeg: "image/jpeg",
-              png: "image/png",
-              gif: "image/gif",
-              webp: "image/webp",
-              svg: "image/svg+xml",
-              pdf: "application/pdf",
-              doc: "application/msword",
-              docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-              mp3: "audio/mpeg",
-              mp4: "video/mp4",
-              webm: "video/webm",
-              zip: "application/zip",
-              tar: "application/x-tar",
-              gz: "application/gzip",
-            }[key.split(".").pop().toLowerCase()] ||
-            "application/octet-stream",
-          lastModified =
-            option.lastModified ||
-            (file.date ? file.date.getTime() : Date.now()),
-          file2 = new File([value4], key, {
-            type: type,
-            lastModified: lastModified,
-          });
+        const value4 = await file.async("blob");
+        const option = options[key] || {};
+        const type =
+          option.type ||
+          {
+            txt: "text/plain",
+            html: "text/html",
+            css: "text/css",
+            js: "application/javascript",
+            json: "application/json",
+            xml: "text/xml",
+            csv: "text/csv",
+            jpg: "image/jpeg",
+            jpeg: "image/jpeg",
+            png: "image/png",
+            gif: "image/gif",
+            webp: "image/webp",
+            svg: "image/svg+xml",
+            pdf: "application/pdf",
+            doc: "application/msword",
+            docx: "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+            mp3: "audio/mpeg",
+            mp4: "video/mp4",
+            webm: "video/webm",
+            zip: "application/zip",
+            tar: "application/x-tar",
+            gz: "application/gzip",
+          }[key.split(".").pop().toLowerCase()] ||
+          "application/octet-stream";
+        const lastModified =
+          option.lastModified || (file.date ? file.date.getTime() : Date.now());
+        const file2 = new File([value4], key, {
+          type,
+          lastModified,
+        });
         await callback(key, file2);
       }
     }

@@ -9,13 +9,13 @@ import { HistoryRefreshIcon } from "../icons/HistoryRefreshIcon.jsx";
 import { ArrowUpIcon } from "../icons/ArrowUpIcon.jsx";
 import { ModelsDetailEditButton } from "./ModelDetailsViews/ModelsDetailEditButton.jsx";
 import { WidthHeightView2, AddCircleDashedIcon } from "../Models.jsx";
-import { joinClassNames, providerToolDefinitions } from "../ChatUtilities.jsx";
+import { providerToolDefinitions } from "../ChatUtilities.jsx";
 import { modelPricing } from "../ProviderCatalog.jsx";
 import { useLingui } from "@lingui/react";
-import * as React from "react";
-import "react/jsx-runtime";
+import { useState } from "react";
 import { InlineRow } from "../components/ui/InlineRow.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
 export function ModelDetails({
   onEdit,
   onDelete,
@@ -31,147 +31,148 @@ export function ModelDetails({
   multiModelsSelected,
   showAddMultipleModelsAsDefault = true,
 }) {
-  let { _: _ } = useLingui(),
-    items = [
-      {
-        id: "overview",
-        label: _({
-          id: "6_dCYd",
-        }),
-      },
-      ...extraTabs.map(({ id: id, label: label2, hasIndicator }) => ({
-        id: id,
-        label: label2,
-        hasIndicator,
-      })),
-    ],
-    [selectedTab, setSelectedTab] = React.useState(items[0]),
-    [flag, setFlag] = React.useState(false),
-    [flag2, setFlag2] = React.useState(false),
-    [flag3, setFlag3] = React.useState(false);
-  if (!modelInfo) return null;
-  let helper = async () => {
-      setFlag3(true);
-      await onDuplicate();
-      setFlag3(false);
+  const { _ } = useLingui();
+  const items = [
+    {
+      id: "overview",
+      label: _({
+        id: "6_dCYd" /* Overview */,
+      }),
     },
-    modelPricingEntry = modelPricing[modelInfo?.id] || {},
-    Component = ({ price, label: label2, tooltip, id: id }) => (
-      <InlineRow
-        gap="1"
-        className={joinClassNames(
-          "cursor-default",
-          tooltip
-            ? "underline underline-offset-2 decoration-dashed decoration-slate-400"
-            : "",
-        )}
-        data-tooltip-id="global"
-        data-tooltip-content={label2 + (tooltip ? ` (${tooltip})` : "")}
-      >
-        {id === "input_price" ? (
-          <WidthHeightView2 className="rotate-180 w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
-        ) : id === "output_price" ? (
-          <ArrowUpIcon className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
-        ) : id === "cache_read_price" ? (
-          <HistoryRefreshIcon className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
-        ) : id === "cache_creation_price" ? (
-          <AddCircleDashedIcon className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
-        ) : null}
-        <span>${price}</span>
-      </InlineRow>
-    ),
-    items2 = [
-      {
-        label: _({
-          id: "ohUJJM",
-        }),
-        isSupported: modelInfo?.pluginSupported,
-        icon: PuzzlePieceIcon,
-      },
-      {
-        label: _({
-          id: "KMO2YP",
-        }),
-        isSupported: modelInfo?.visionSupported,
-        icon: EyeIcon,
-      },
-      {
-        label: _({
-          id: "g0_9nA",
-        }),
-        isSupported: modelInfo?.promptCachingSupported,
-        icon: HistoryRefreshIcon,
-      },
-      {
-        label: _({
-          id: "n39nZ6",
-        }),
-        isSupported: modelInfo?.systemMessageSupported !== false,
-        icon: UserOutlineIcon,
-      },
-      {
-        label: _({
-          id: "_vJase",
-        }),
-        isSupported: modelInfo?.streamOutputSupported !== false,
-        icon: PlayIcon,
-      },
-      {
-        label: _({
-          id: "Uxo4-G",
-        }),
-        isSupported: modelInfo?.thinkingSupported,
-        icon: RadialIndicatorIcon,
-      },
-      {
-        label: _({
-          id: "rWBNca",
-        }),
-        isSupported: modelInfo?.backgroundSupported,
-        icon: ClockHistoryIcon,
-      },
-    ],
-    filtered = (modelInfo?.providerTools || [])
-      .map((item) =>
-        providerToolDefinitions.find(
-          (providerToolDefinition) => providerToolDefinition.id === item,
-        ),
-      )
-      .filter(Boolean);
+    ...extraTabs.map(({ id, label, hasIndicator }) => ({
+      id,
+      label,
+      hasIndicator,
+    })),
+  ];
+  const [selectedTab, setSelectedTab] = useState(items[0]);
+  const [flag, setFlag] = useState(false);
+  const [flag2, setFlag2] = useState(false);
+  const [flag3, setFlag3] = useState(false);
+  if (!modelInfo) return null;
+  const handleGlobal = async () => {
+    setFlag3(true);
+    await onDuplicate();
+    setFlag3(false);
+  };
+  const modelPricingEntry = modelPricing[modelInfo?.id] || {};
+  const Component = ({ price, label, tooltip, id }) => (
+    <InlineRow
+      gap="1"
+      className={joinClassNames(
+        "cursor-default",
+        tooltip
+          ? "underline underline-offset-2 decoration-dashed decoration-slate-400"
+          : "",
+      )}
+      data-tooltip-id="global"
+      data-tooltip-content={label + (tooltip ? ` (${tooltip})` : "")}
+    >
+      {id === "input_price" ? (
+        <WidthHeightView2 className="rotate-180 w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
+      ) : id === "output_price" ? (
+        <ArrowUpIcon className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
+      ) : id === "cache_read_price" ? (
+        <HistoryRefreshIcon className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
+      ) : id === "cache_creation_price" ? (
+        <AddCircleDashedIcon className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
+      ) : null}
+      <span>${price}</span>
+    </InlineRow>
+  );
+  const items2 = [
+    {
+      label: _({
+        id: "ohUJJM" /* Plugins */,
+      }),
+      isSupported: modelInfo?.pluginSupported,
+      icon: PuzzlePieceIcon,
+    },
+    {
+      label: _({
+        id: "KMO2YP" /* Vision */,
+      }),
+      isSupported: modelInfo?.visionSupported,
+      icon: EyeIcon,
+    },
+    {
+      label: _({
+        id: "g0_9nA" /* Prompt caching */,
+      }),
+      isSupported: modelInfo?.promptCachingSupported,
+      icon: HistoryRefreshIcon,
+    },
+    {
+      label: _({
+        id: "n39nZ6" /* System role */,
+      }),
+      isSupported: modelInfo?.systemMessageSupported !== false,
+      icon: UserOutlineIcon,
+    },
+    {
+      label: _({
+        id: "_vJase" /* Streaming */,
+      }),
+      isSupported: modelInfo?.streamOutputSupported !== false,
+      icon: PlayIcon,
+    },
+    {
+      label: _({
+        id: "Uxo4-G" /* Thinking mode */,
+      }),
+      isSupported: modelInfo?.thinkingSupported,
+      icon: RadialIndicatorIcon,
+    },
+    {
+      label: _({
+        id: "rWBNca" /* Background mode */,
+      }),
+      isSupported: modelInfo?.backgroundSupported,
+      icon: ClockHistoryIcon,
+    },
+  ];
+  const filtered = (modelInfo?.providerTools || [])
+    .map((providerTool) =>
+      providerToolDefinitions.find(
+        (providerToolDefinition) => providerToolDefinition.id === providerTool,
+      ),
+    )
+    .filter(Boolean);
   if (flag3)
     return (
       <CenteredRow fullWidth fullHeight>
         <LoadingSpinner />
       </CenteredRow>
     );
-  let isMissing = !enforceDefaultModel && !(isDefault && !multiModelsSelected);
+  const isMissing =
+    !enforceDefaultModel && !(isDefault && !multiModelsSelected);
   return (
     <ModelsDetailEditButton
       modelInfo={modelInfo}
       isDefault={isDefault}
       onEdit={onEdit}
-      b={_}
-      O={flag3}
+      callback={_}
+      O10={flag3}
       updateModelSettingLoading={updateModelSettingLoading}
-      T={helper}
+      handleGlobal={handleGlobal}
       onDelete={onDelete}
-      U={isMissing}
+      isMissing={isMissing}
       onSetDefault={onSetDefault}
       showAddMultipleModelsAsDefault={showAddMultipleModelsAsDefault}
       multiModelsSelected={multiModelsSelected}
       onToggleMultiDefault={onToggleMultiDefault}
-      v={items}
+      tabList={items}
       selectedTab={selectedTab}
       setSelectedTab={setSelectedTab}
       showModelPricing={showModelPricing}
-      D={modelPricingEntry}
-      P={Component}
-      E={items2}
-      L={filtered}
-      M={setFlag2}
-      A={flag2}
-      S={setFlag}
-      N={flag}
+      modelPricingEntry={modelPricingEntry}
+      P10={Component}
+      E10={items2}
+      filtered={filtered}
+      setFlag={setFlag2}
+      A10={flag2}
+      setFlag2={setFlag}
+      N10={flag}
       extraTabs={extraTabs}
     />
   );

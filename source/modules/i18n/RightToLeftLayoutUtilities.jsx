@@ -1,6 +1,6 @@
-let set = new Set(["ar", "fa", "he", "ur"]);
-function getTextDirection(value) {
-  let value2 = String(value || "")
+const set = new Set(["ar", "fa", "he", "ur"]);
+function getTextDirection(locale) {
+  const value2 = String(locale || "")
     .toLowerCase()
     .split(/[-_]/)[0];
   return set.has(value2) ? "rtl" : "ltr";
@@ -8,19 +8,19 @@ function getTextDirection(value) {
 function isRtlDocument() {
   return document.documentElement.getAttribute("dir") === "rtl";
 }
-function applyLocaleToDocument(value) {
-  let documentElement = document.documentElement;
-  documentElement.setAttribute("lang", value);
-  documentElement.setAttribute("dir", getTextDirection(value));
-  document.body.setAttribute("lang", value);
+function applyLocaleToDocument(locale) {
+  const documentElement = document.documentElement;
+  documentElement.setAttribute("lang", locale);
+  documentElement.setAttribute("dir", getTextDirection(locale));
+  document.body.setAttribute("lang", locale);
 }
 function getDirectionalClientX({ clientX }) {
   return isRtlDocument()
     ? document.documentElement.clientWidth - clientX
     : clientX;
 }
-function getAbsoluteScrollLeft(value) {
-  return Math.abs(value.scrollLeft);
+function getAbsoluteScrollLeft(current) {
+  return Math.abs(current.scrollLeft);
 }
 function RightToLeftLayoutUtilities(props) {
   return isRtlDocument() ? -props : props;

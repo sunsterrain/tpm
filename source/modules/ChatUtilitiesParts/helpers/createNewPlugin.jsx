@@ -1,6 +1,6 @@
 import { v4 as uuidv4 } from "uuid";
-export let createNewPlugin = () => {
-  let text = "new_plugin_id_" + Math.floor(1e8 * Math.random());
+export const createNewPlugin = () => {
+  const text = "new_plugin_id_" + Math.floor(1e8 * Math.random());
   return {
     uuid: uuidv4(),
     id: text,
@@ -14,7 +14,7 @@ Describe your plugin here`,
     pluginFunctions: [createNewFunction()],
   };
 };
-export let DEFAULT_FUNCTION_SPEC = {
+export const DEFAULT_FUNCTION_SPEC = {
   type: "function",
   name: "get_weather",
   description: "Retrieves current weather for the given location.",
@@ -36,7 +36,7 @@ export let DEFAULT_FUNCTION_SPEC = {
   },
   strict: true,
 };
-export let createNewFunction = () => ({
+export const createNewFunction = () => ({
   id: uuidv4(),
   name: "New function",
   implementationType: "javascript",

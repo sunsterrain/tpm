@@ -1,4 +1,3 @@
-import "react/jsx-runtime";
 import { useLingui } from "@lingui/react";
 import { formatTokenCount } from "../ChatUtilities.jsx";
 import { Row } from "../components/ui/Row.jsx";
@@ -88,14 +87,14 @@ function PuzzleOffIcon({
   );
 }
 function ModelCapabilityIndicators({ modelInfo }) {
-  let { _: _ } = useLingui();
+  const { _ } = useLingui();
   return (
     <Row justify="start" gap="2">
       {modelInfo.pluginSupported ? null : (
         <PuzzleOffIcon
           data-tooltip-id="global"
           data-tooltip-content={_({
-            id: "gfxEEw",
+            id: "gfxEEw" /* Plugin not supported */,
           })}
           className="text-slate-400 w-[15px] h-[15px]"
         />
@@ -104,7 +103,7 @@ function ModelCapabilityIndicators({ modelInfo }) {
         <EyeOffIcon
           data-tooltip-id="global"
           data-tooltip-content={_({
-            id: "AUmn7e",
+            id: "AUmn7e" /* Vision not supported */,
           })}
           className="text-slate-400 w-4 h-4"
         />
@@ -112,7 +111,7 @@ function ModelCapabilityIndicators({ modelInfo }) {
       <Row
         data-tooltip-id="global"
         data-tooltip-content={_({
-          id: "DsE_2T",
+          id: "DsE_2T" /* {0} context length */,
           values: {
             0: formatTokenCount(modelInfo.contextLength),
           },

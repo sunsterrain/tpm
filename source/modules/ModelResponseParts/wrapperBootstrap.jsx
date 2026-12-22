@@ -1,41 +1,43 @@
 export function wrapperBootstrap() {
-  let map = new Map();
+  const map = new Map();
   window.addEventListener("message", (event) => {
-    let value;
+    let parsedEventData;
     if (event.source === window.parent) {
       if (
         event.data?.type !== "typingmind-plugin-create" ||
         event.ports.length !== 1
       )
         return;
-      let value2 = event.ports[0],
-        element = document.createElement("iframe");
-      element.name = event.data.name;
-      element.title = event.data.name;
-      element.sandbox = "allow-scripts allow-modals";
-      event.data.networkAccess ||
-        element.setAttribute("connectionallowlist", "()");
-      element.style.display = "none";
-      let options = {
-          iframe: element,
-          port: value2,
-          loaded: false,
-          activeID: null,
-        },
-        callback = (value3) => {
-          map.delete(element.contentWindow);
-          element.onload = null;
-          element.onerror = null;
-          value3 &&
-            value2.postMessage({
-              type: "closed",
-              message: value3,
-            });
-          value2.close();
-          element.remove();
-        };
-      value2.onmessage = ({ data }) => {
-        if (data?.type === "destroy") callback();
+      const port = event.ports[0];
+      const iframe = document.createElement("iframe");
+      iframe.name = event.data.name;
+      iframe.title = event.data.name;
+      iframe.sandbox = "allow-scripts allow-modals";
+      if (!event.data.networkAccess) {
+        iframe.setAttribute("connectionallowlist", "()");
+      }
+      iframe.style.display = "none";
+      const options = {
+        iframe,
+        port,
+        loaded: false,
+        activeID: null,
+      };
+      const handleClosePort = (message) => {
+        map.delete(iframe.contentWindow);
+        iframe.onload = null;
+        iframe.onerror = null;
+        if (message) {
+          port.postMessage({
+            type: "closed",
+            message,
+          });
+        }
+        port.close();
+        iframe.remove();
+      };
+      port.onmessage = ({ data }) => {
+        if (data?.type === "destroy") handleClosePort();
         else if (
           data?.type === "execute" &&
           options.loaded &&
@@ -44,7 +46,7 @@ export function wrapperBootstrap() {
           typeof data.code == "string"
         ) {
           options.activeID = data.id;
-          element.contentWindow.postMessage(
+          iframe.contentWindow.postMessage(
             {
               type: "typingmind-plugin-execute",
               id: data.id,
@@ -55,35 +57,37 @@ export function wrapperBootstrap() {
           );
         }
       };
-      element.onload = () => {
+      iframe.onload = () => {
         if (options.loaded)
-          callback("Plugin execution frame navigated and was terminated.");
+          handleClosePort(
+            "Plugin execution frame navigated and was terminated.",
+          );
         else {
           options.loaded = true;
-          value2.postMessage({
+          port.postMessage({
             type: "ready",
           });
         }
       };
-      element.onerror = () =>
-        callback("Failed to load plugin execution frame.");
-      element.srcdoc = event.data.html;
-      document.body.appendChild(element);
-      map.set(element.contentWindow, options);
+      iframe.onerror = () =>
+        handleClosePort("Failed to load plugin execution frame.");
+      iframe.srcdoc = event.data.html;
+      document.body.appendChild(iframe);
+      map.set(iframe.contentWindow, options);
       return;
     }
-    let value4 = map.get(event.source);
-    if (value4 && value4.activeID !== null) {
+    const uRL = map.get(event.source);
+    if (uRL && uRL.activeID !== null) {
       try {
-        value = JSON.parse(event.data);
+        parsedEventData = JSON.parse(event.data);
       } catch {
         return;
       }
-      if (value && value.id === value4.activeID) {
-        value4.activeID = null;
-        value4.port.postMessage({
+      if (parsedEventData && parsedEventData.id === uRL.activeID) {
+        uRL.activeID = null;
+        uRL.port.postMessage({
           type: "result",
-          result: value,
+          result: parsedEventData,
         });
       }
     }

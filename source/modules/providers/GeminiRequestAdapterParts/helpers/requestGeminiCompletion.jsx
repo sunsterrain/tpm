@@ -30,19 +30,23 @@ import {
 } from "../../../state/ApplicationConstants.jsx";
 import { fetchUrl } from "../../../state/PublicNetworkAddressValidation.jsx";
 import { handleGroundingMetadataTextContent } from "../handleGroundingMetadataTextContent.jsx";
-let text =
+const text =
   "Something went wrong. This could be a temporary network connection issue. Please try again or contact support. Opening the console might help clarifying the issue.";
-let value2 = /^data\: (.*)(?:\n\n|\r\r|\r\n\r\n)/;
-let callback = (object) => {
+const SSE_DATA_REGEX = /^data\: (.*)(?:\n\n|\r\r|\r\n\r\n)/;
+const buildGroundingToolCalls = (groundingMetadata) => {
   try {
-    if (!object || typeof object != "object") return null;
-    let mapped = (
-      Array.isArray(object.webSearchQueries) ? object.webSearchQueries : []
-    ).map((item, index) => {
-      let text2 = `gws_call_${md5Hash(`gemini:${index}:${item}`)}`,
-        formatSearchLabelResult = item ? formatSearchLabel(item) : undefined;
+    if (!groundingMetadata || typeof groundingMetadata != "object") return null;
+    const mapped = (
+      Array.isArray(groundingMetadata.webSearchQueries)
+        ? groundingMetadata.webSearchQueries
+        : []
+    ).map((webSearchQuery, index) => {
+      const id = `gws_call_${md5Hash(`gemini:${index}:${webSearchQuery}`)}`;
+      const formatSearchLabelResult = webSearchQuery
+        ? formatSearchLabel(webSearchQuery)
+        : undefined;
       return {
-        id: text2,
+        id,
         provider: "gemini",
         toolName: "web_search",
         ...(formatSearchLabelResult
@@ -64,7 +68,7 @@ let callback = (object) => {
     return null;
   }
 };
-let items = [
+const items = [
   {
     name: "temperature",
     keyName: "generationConfig.temperature",
@@ -100,7 +104,7 @@ let items = [
 ];
 export async function requestGeminiCompletion({
   endpoint = "https://generativelanguage.googleapis.com/v1beta/models",
-  model: model2,
+  model,
   modelInfo,
   temperature,
   reasoningEffort,
@@ -134,24 +138,24 @@ export async function requestGeminiCompletion({
   blobStorageController,
   thinkingOptions,
 } = {}) {
-  let value3,
-    contents,
-    tools,
-    systemInstruction,
-    items2 = ["system", "user", "assistant", "function", "tool"],
-    { contextMessages, skipped } = truncateMessagesToContext({
-      model: model2,
-      messages: messages.filter((message) => items2.includes(message.role)),
-      contextLimit,
-      allowedContextLength: reserveContextHeadroom(
-        contextLengthOverride || modelInfo?.contextLength,
-      ),
-      dependencies: {
-        getEstimatedTokens: estimateTokenCountMemoized,
-        getUncachedEstimatedTokens: estimateTokenCount,
-        getTextContent: getMessageText,
-      },
-    });
+  let response;
+  let contents;
+  let tools;
+  let systemInstruction;
+  const items2 = ["system", "user", "assistant", "function", "tool"];
+  const { contextMessages, skipped } = truncateMessagesToContext({
+    model,
+    messages: messages.filter((message) => items2.includes(message.role)),
+    contextLimit,
+    allowedContextLength: reserveContextHeadroom(
+      contextLengthOverride || modelInfo?.contextLength,
+    ),
+    dependencies: {
+      getEstimatedTokens: estimateTokenCountMemoized,
+      getUncachedEstimatedTokens: estimateTokenCount,
+      getTextContent: getMessageText,
+    },
+  });
   onContextSkipped?.(skipped);
   try {
     ({ contents, tools, systemInstruction } = await handleMessagesFunctions({
@@ -171,9 +175,8 @@ export async function requestGeminiCompletion({
       error: error.message || text,
     };
   }
-  let el = modelInfo.modelID !== "gemini-pro";
-  !el &&
-    systemInstruction &&
+  const el = modelInfo.modelID !== "gemini-pro";
+  if (!el && systemInstruction) {
     contents.unshift(
       {
         role: "user",
@@ -188,45 +191,48 @@ export async function requestGeminiCompletion({
         ],
       },
     );
-  let value4 = el ? systemInstruction : undefined,
-    tryParseJsonResult =
-      (extraModelParamsEnabled && tryParseJson(extraModelParamsJSON)) || {},
-    value5 = {
-      system_instruction:
-        modelInfo.systemMessageSupported !== false ? value4 : undefined,
-      contents,
-      tools,
-      toolConfig:
-        tools?.length && modelInfo?.mixedToolsSupported
-          ? {
-              includeServerSideToolInvocations: true,
-            }
-          : undefined,
-      generationConfig: {
-        ...(modelInfo.responseModalitiesSupported
-          ? {
-              responseModalities: ["Text", "Image"],
-            }
-          : {}),
-        ...(modelInfo.thinkingSupported
-          ? {
-              thinkingConfig: {
-                includeThoughts: !!thinkingOptions?.enabled,
-              },
-            }
-          : {}),
-      },
-      safetySettings: safetySettings
-        ? Object.entries(safetySettings).map(([value, value6]) => ({
-            category: value,
-            threshold: value6,
-          }))
+  }
+  const systemInstruction2 = el ? systemInstruction : undefined;
+  const tryParseJsonResult =
+    (extraModelParamsEnabled && tryParseJson(extraModelParamsJSON)) || {};
+  const body = {
+    system_instruction:
+      modelInfo.systemMessageSupported !== false
+        ? systemInstruction2
         : undefined,
-      ...tryParseJsonResult,
-      ...extras,
-    };
+    contents,
+    tools,
+    toolConfig:
+      tools?.length && modelInfo?.mixedToolsSupported
+        ? {
+            includeServerSideToolInvocations: true,
+          }
+        : undefined,
+    generationConfig: {
+      ...(modelInfo.responseModalitiesSupported
+        ? {
+            responseModalities: ["Text", "Image"],
+          }
+        : {}),
+      ...(modelInfo.thinkingSupported
+        ? {
+            thinkingConfig: {
+              includeThoughts: !!thinkingOptions?.enabled,
+            },
+          }
+        : {}),
+    },
+    safetySettings: safetySettings
+      ? Object.entries(safetySettings).map(([category, safetySetting]) => ({
+          category,
+          threshold: safetySetting,
+        }))
+      : undefined,
+    ...tryParseJsonResult,
+    ...extras,
+  };
   handleBodyModelParameters({
-    body: value5,
+    body,
     modelParameters: {
       temperature,
       topP,
@@ -238,12 +244,12 @@ export async function requestGeminiCompletion({
     parameterDefinitions: mergeByName(items, parameterDefinitions),
     parameterTransformers: {
       geminiThinkingBugdet: ({ parameterDefinition }) => {
-        let number = (() => {
-          let REASONING_EFFORT_RATIOSEntry = reasoningEffort
+        const number = (() => {
+          const REASONING_EFFORT_RATIOSEntry = reasoningEffort
             ? REASONING_EFFORT_RATIOS[reasoningEffort]
             : 0;
           if (REASONING_EFFORT_RATIOSEntry === 0) return 0;
-          let int = parseInt(maxTokens) || modelInfo.maxOutputTokens;
+          const int = parseInt(maxTokens) || modelInfo.maxOutputTokens;
           return int && REASONING_EFFORT_RATIOSEntry
             ? Math.max(
                 Math.min(
@@ -266,38 +272,43 @@ export async function requestGeminiCompletion({
     },
   });
   try {
-    let { apiKey, ...value } = headers,
-      text2 = `${modelInfo.modelID}:${stream ? "streamGenerateContent?alt=sse" : "generateContent"}`,
-      options = {
-        "Content-Type": "application/json",
-        ...value,
-        ...(apiKey
-          ? {
-              "x-goog-api-key": apiKey,
-            }
-          : {}),
-      },
-      text3 = endpoint;
-    proxyEnabled && options["x-target-endpoint"]
-      ? (options["x-target-endpoint"] = options["x-target-endpoint"].endsWith(
-          "/",
-        )
-          ? options["x-target-endpoint"] + text2
-          : options["x-target-endpoint"] + "/" + text2)
-      : (text3 = text3.endsWith("/") ? text3 + text2 : text3 + "/" + text2);
-    onRequestPrepared &&
+    const { apiKey, ...rest } = headers;
+    const text2 = `${modelInfo.modelID}:${stream ? "streamGenerateContent?alt=sse" : "generateContent"}`;
+    const headers2 = {
+      "Content-Type": "application/json",
+      ...rest,
+      ...(apiKey
+        ? {
+            "x-goog-api-key": apiKey,
+          }
+        : {}),
+    };
+    let endpoint2 = endpoint;
+    if (proxyEnabled && headers2["x-target-endpoint"]) {
+      headers2["x-target-endpoint"] = headers2["x-target-endpoint"].endsWith(
+        "/",
+      )
+        ? headers2["x-target-endpoint"] + text2
+        : headers2["x-target-endpoint"] + "/" + text2;
+    } else {
+      endpoint2 = endpoint2.endsWith("/")
+        ? endpoint2 + text2
+        : endpoint2 + "/" + text2;
+    }
+    if (onRequestPrepared) {
       onRequestPrepared({
-        endpoint: text3,
-        headers: options,
-        body: value5,
+        endpoint: endpoint2,
+        headers: headers2,
+        body,
       });
+    }
     performance.now();
     try {
-      value3 = await fetchUrl(text3, {
+      response = await fetchUrl(endpoint2, {
         method: "POST",
         signal,
-        body: JSON.stringify(value5),
-        headers: options,
+        body: JSON.stringify(body),
+        headers: headers2,
       });
     } catch (error) {
       if (error instanceof TypeError)
@@ -309,61 +320,65 @@ export async function requestGeminiCompletion({
       throw error;
     }
   } catch (error) {
-    if (error.name === "AbortError") return void onAborted();
+    if (error.name === "AbortError") {
+      onAborted();
+      return;
+    }
     throw error;
   }
-  if (value3.status === 500)
+  if (response.status === 500)
     return {
-      status: value3.status,
+      status: response.status,
       error:
         "Could not connect to API server. Usually this is a temporary problem. Please try again. If the problem persist, please contact support.",
     };
-  if (value3.status >= 400) {
-    let value;
+  if (response.status >= 400) {
+    let responseData;
     try {
-      value = (await value3.clone().json()) || {};
+      responseData = (await response.clone().json()) || {};
     } catch {
       console.error(
         "Could not parse JSON response from Gemini API, status",
-        value3.status,
+        response.status,
       );
       return {
-        status: value3.status,
+        status: response.status,
         error:
           "Sorry, this model is currently experiencing a problem from the server side. Please try again later or select another model.",
       };
     }
-    if (value.userMessage)
+    if (responseData.userMessage)
       return {
-        status: value3.status,
-        error: value.userMessage,
+        status: response.status,
+        error: responseData.userMessage,
       };
-    if (value.code === "tm_not_authorized")
+    if (responseData.code === "tm_not_authorized")
       return {
-        status: value3.status,
+        status: response.status,
         error: "Your session has expired. Please reload the app and try again.",
       };
-    let message = value.error?.message || value[0]?.error?.message;
+    const message =
+      responseData.error?.message || responseData[0]?.error?.message;
     return typeof message == "string" &&
       message.includes("not supported for StreamGenerateContent")
       ? {
-          status: value3.status,
+          status: response.status,
           error: `Sorry, your API Key does not have access to the model ${modelInfo.title} (${modelInfo.id}). Please select another model.`,
         }
       : {
-          status: value3.status,
+          status: response.status,
           error: `Sorry, the provider of this model has rejected your request (Message: ${message || "(Unknown)"}). Please try again or contact support.`,
         };
   }
-  if (!value3.ok)
+  if (!response.ok)
     return {
-      status: value3.status,
+      status: response.status,
       error: text,
     };
-  let value7 = null,
-    flag = false;
+  let message = null;
+  let flag = false;
   if (stream) {
-    let reader = value3.body
+    const reader = response.body
       .pipeThrough(
         new TextDecoderStream("utf8", {
           fatal: true,
@@ -374,84 +389,85 @@ export async function requestGeminiCompletion({
     try {
       let text2 = "";
       for (;;) {
-        let { value, done } = await reader.read();
+        const { value, done } = await reader.read();
         if (done) break;
-        let match = (text2 += value).match(value2);
+        let match = (text2 += value).match(SSE_DATA_REGEX);
         for (; match; ) {
-          let value6;
+          let parsed;
           try {
-            value6 = JSON.parse(match[1]);
+            parsed = JSON.parse(match[1]);
           } catch (error) {
             console.log(error.message);
             throw error;
           }
-          let {
-              content,
-              tool_calls,
-              usage,
-              reasoning_content,
-              finish,
-              metaBlobs,
-              groundingMetadata,
-              otherGeminiOutputs,
-              geminiOutputOrder,
-            } = parseGeminiCandidates(value6),
-            object = groundingMetadata || value7?.groundingMetadata,
-            list = handleGroundingMetadataTextContent({
-              groundingMetadata,
-              textContent: getMessageText(content),
-            }),
-            mapped = mergeAdjacentTextParts(
-              (value7?.content || []).concat(content || []),
-              "",
-            ).map((item) =>
-              item.type === "text" && list?.length
-                ? {
-                    ...item,
-                    textAnnotations: list,
-                  }
-                : item,
-            ),
-            callbackResult = callback(object);
-          value7 = {
-            ...value7,
+          const {
+            content,
+            tool_calls,
+            usage,
+            reasoning_content,
+            finish,
+            metaBlobs,
+            groundingMetadata,
+            otherGeminiOutputs,
+            geminiOutputOrder,
+          } = parseGeminiCandidates(parsed);
+          const groundingMetadata2 =
+            groundingMetadata || message?.groundingMetadata;
+          const list = handleGroundingMetadataTextContent({
+            groundingMetadata,
+            textContent: getMessageText(content),
+          });
+          const mapped = mergeAdjacentTextParts(
+            (message?.content || []).concat(content || []),
+            "",
+          ).map((adjacentTextPart) =>
+            adjacentTextPart.type === "text" && list?.length
+              ? {
+                  ...adjacentTextPart,
+                  textAnnotations: list,
+                }
+              : adjacentTextPart,
+          );
+          const callbackResult = buildGroundingToolCalls(groundingMetadata2);
+          message = {
+            ...message,
             finish,
             usage,
             role: "assistant",
             content: mapped,
             reasoning_content:
-              (value7?.reasoning_content || "") + (reasoning_content || ""),
+              (message?.reasoning_content || "") + (reasoning_content || ""),
             ...(tool_calls
               ? {
-                  tool_calls: (value7?.tool_calls || []).concat(tool_calls),
+                  tool_calls: (message?.tool_calls || []).concat(tool_calls),
                 }
               : {}),
             ...(otherGeminiOutputs?.length
               ? {
-                  otherGeminiOutputs: (value7?.otherGeminiOutputs || []).concat(
-                    otherGeminiOutputs,
-                  ),
+                  otherGeminiOutputs: (
+                    message?.otherGeminiOutputs || []
+                  ).concat(otherGeminiOutputs),
                 }
               : {}),
             ...(geminiOutputOrder?.length
               ? {
-                  geminiOutputOrder: (value7?.geminiOutputOrder || []).concat(
+                  geminiOutputOrder: (message?.geminiOutputOrder || []).concat(
                     geminiOutputOrder.map((item) => ({
                       ...item,
                       index:
-                        (value7?.geminiOutputOrder?.length || 0) + item.index,
+                        (message?.geminiOutputOrder?.length || 0) + item.index,
                     })),
                   ),
                 }
               : {}),
             ...(metaBlobs?.length
               ? {
-                  metaBlobs: (value7?.metaBlobs || []).concat(metaBlobs),
+                  metaBlobs: (message?.metaBlobs || []).concat(metaBlobs),
                 }
               : {}),
-            ...(object
+            ...(groundingMetadata2
               ? {
-                  groundingMetadata: object,
+                  groundingMetadata: groundingMetadata2,
                 }
               : {}),
             ...(callbackResult
@@ -460,15 +476,22 @@ export async function requestGeminiCompletion({
                 }
               : {}),
           };
-          reasoning_content &&
-            !value7._reasoning_start &&
-            (value7._reasoning_start = Date.now());
-          !value7._reasoning_start ||
-            reasoning_content ||
-            value7._reasoning_finish ||
-            (value7._reasoning_finish = Date.now());
-          onStreamTextChunk(value7);
-          match = (text2 = text2.substring(match[0].length)).match(value2);
+          if (reasoning_content && !message._reasoning_start) {
+            message._reasoning_start = Date.now();
+          }
+          if (
+            !(
+              !message._reasoning_start ||
+              reasoning_content ||
+              message._reasoning_finish
+            )
+          ) {
+            message._reasoning_finish = Date.now();
+          }
+          onStreamTextChunk(message);
+          match = (text2 = text2.substring(match[0].length)).match(
+            SSE_DATA_REGEX,
+          );
         }
       }
     } catch (error) {
@@ -480,56 +503,61 @@ export async function requestGeminiCompletion({
         onStreamError(error);
       }
     } finally {
-      if (value7?.geminiOutputOrder?.length) {
-        let set = new Set(
-            []
-              .concat(
-                value7.content || [],
-                value7.tool_calls || [],
-                value7.otherGeminiOutputs || [],
-              )
-              .map((item) => item?.id)
-              .filter(Boolean),
-          ),
-          filtered = value7.geminiOutputOrder.filter(
-            (item) => item?.id && set.has(item.id),
-          );
-        filtered.length
-          ? (value7.geminiOutputOrder = filtered)
-          : delete value7.geminiOutputOrder;
+      if (message?.geminiOutputOrder?.length) {
+        const set = new Set(
+          []
+            .concat(
+              message.content || [],
+              message.tool_calls || [],
+              message.otherGeminiOutputs || [],
+            )
+            .map((item) => item?.id)
+            .filter(Boolean),
+        );
+        const filtered = message.geminiOutputOrder.filter(
+          (item) => item?.id && set.has(item.id),
+        );
+        if (filtered.length) {
+          message.geminiOutputOrder = filtered;
+        } else {
+          delete message.geminiOutputOrder;
+        }
       }
     }
   } else {
-    let data = await value3.json();
-    value7 = {
+    const data = await response.json();
+    message = {
       role: "assistant",
       ...parseGeminiCandidates(data),
     };
   }
-  let list2 = handleGroundingMetadataTextContent({
-    groundingMetadata: value7.groundingMetadata,
-    textContent: getMessageText(value7.content),
+  const textAnnotations = handleGroundingMetadataTextContent({
+    groundingMetadata: message.groundingMetadata,
+    textContent: getMessageText(message.content),
   });
-  Array.isArray(value7?.content) &&
-    (value7.content = value7.content.map((item) =>
-      item.type === "text" && list2?.length
+  if (Array.isArray(message?.content)) {
+    message.content = message.content.map((item) =>
+      item.type === "text" && textAnnotations?.length
         ? {
             ...item,
-            textAnnotations: list2,
+            textAnnotations,
           }
         : item,
-    ));
-  let callbackResult2 = callback(value7?.groundingMetadata);
-  callbackResult2 && (value7.webSearch = callbackResult2);
-  let usage2 = value7?.usage;
-  if (!usage2) {
-    let estimateTokenCountMemoizedResult = estimateTokenCountMemoized(
-        value7?.content,
-      ),
-      estimateTokenCountMemoizedResult2 = estimateTokenCountMemoized(
-        messages.map((message) => message.content).join("\n"),
-      );
-    usage2 = {
+    );
+  }
+  const callbackResult = buildGroundingToolCalls(message?.groundingMetadata);
+  if (callbackResult) {
+    message.webSearch = callbackResult;
+  }
+  let usage = message?.usage;
+  if (!usage) {
+    const estimateTokenCountMemoizedResult = estimateTokenCountMemoized(
+      message?.content,
+    );
+    const estimateTokenCountMemoizedResult2 = estimateTokenCountMemoized(
+      messages.map((message) => message.content).join("\n"),
+    );
+    usage = {
       completion_tokens: estimateTokenCountMemoizedResult,
       prompt_tokens: estimateTokenCountMemoizedResult2,
       total_tokens:
@@ -538,7 +566,7 @@ export async function requestGeminiCompletion({
   }
   return {
     response: {
-      ...value7,
+      ...message,
       ...(flag
         ? {
             tmMetadata: {
@@ -546,12 +574,12 @@ export async function requestGeminiCompletion({
             },
           }
         : {}),
-      model: model2,
-      usage: usage2,
-      finish: value7?.finish,
-      ...(value7?.reasoning_content
+      model,
+      usage,
+      finish: message?.finish,
+      ...(message?.reasoning_content
         ? {
-            _reasoning_finish: value7._reasoning_finish || Date.now(),
+            _reasoning_finish: message._reasoning_finish || Date.now(),
           }
         : {}),
     },

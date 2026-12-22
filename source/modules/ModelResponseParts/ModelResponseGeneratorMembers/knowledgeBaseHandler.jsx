@@ -4,7 +4,7 @@ import {
 } from "../../state/ApplicationConstants.jsx";
 import { getTrainingDataQuery, handleQueryData } from "../../ChatUtilities.jsx";
 export async function knowledgeBaseHandler({ callID, params, agent }) {
-  let callback = (value) =>
+  const callback = (value) =>
     this._toolErrorMessage({
       name: SEARCH_KB_PLUGIN.id,
       callID,
@@ -13,23 +13,23 @@ export async function knowledgeBaseHandler({ callID, params, agent }) {
         "Unable to search for training data. Please try again or contact support.",
     });
   try {
-    let query = JSON.parse(params).query,
-      { tags } = getTrainingDataQuery(agent),
-      value = await this.getKnowledgeBaseQueryResult({
-        query,
-        tags,
-      });
+    const query = JSON.parse(params).query;
+    const { tags } = getTrainingDataQuery(agent);
+    const knowledgeBaseQueryResult = await this.getKnowledgeBaseQueryResult({
+      query,
+      tags,
+    });
     return this._toolMessage({
       name: SEARCH_KB_PLUGIN_ID,
       callID,
-      content: value,
+      content: knowledgeBaseQueryResult,
       pluginResponse: handleQueryData({
         query,
-        data: value,
+        data: knowledgeBaseQueryResult,
       }),
     });
-  } catch (error2) {
-    console.error("knowledge base error", error2);
+  } catch (error) {
+    console.error("knowledge base error", error);
     return callback();
   }
 }

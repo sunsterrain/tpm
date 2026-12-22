@@ -1,13 +1,12 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { useMountEffect } from "../ui/MountEffectHook.jsx";
 import { ResponseBlock } from "./ConversationMessagesViews/ResponseBlock.jsx";
-import * as React from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   eb,
   getTruncationReason,
   createPrefixedUrlKey,
   wrapJsonInCodeFence,
-  joinClassNames2,
   MessageItem,
 } from "../MessageContent.jsx";
 import {
@@ -51,17 +50,17 @@ import {
   ATTACHMENT_BLOCK_TYPES,
 } from "../state/ApplicationConstants.jsx";
 import { useLingui, Trans } from "@lingui/react";
-import { PluginOauthDisconnectButtonView } from "./PluginOauthDisconnectButtonView.jsx";
-import "react/jsx-runtime";
+import { PluginOauthDisconnectButton } from "./PluginOauthDisconnectButton.jsx";
 import { ThinkingBlockView } from "./ThinkingBlockView.jsx";
 import "./UserMessageView.jsx";
 import "./WebsearchCallsBlockView.jsx";
-import "./ToolUseDetailsButtonView.jsx";
-import "./ResponseCitationsToggleButtonView.jsx";
-import "./WebsearchSourcesButtonView.jsx";
+import "./ToolUseDetailsButton.jsx";
+import "./ResponseCitationsToggleButton.jsx";
+import "./WebsearchSourcesButton.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
 export function createConversationMessages() {
-  return React.memo(function ({
+  return memo(function ({
     index,
     message,
     renderOnlyPart,
@@ -110,184 +109,201 @@ export function createConversationMessages() {
     onWebSearchSourcesClick,
     onShareArtifact,
   }) {
-    let { _: _ } = useLingui(),
-      isMissing = !renderOnlyPart || renderOnlyPart === "content",
-      value = isMissing && eb(message),
-      value2 = value ? getTruncationReason(message) : null,
-      isMissing2 = !renderOnlyPart || renderOnlyPart === "thinking",
-      isMissing3 = !renderOnlyPart || renderOnlyPart === "tools",
-      isMissing4 = !renderOnlyPart || renderOnlyPart === "provider-tools",
-      { attachmentRegistry } = useAttachmentViewer(),
-      { getImageProps } = useViewableImageProps(),
-      [showRaw, setShowRaw] = React.useState(false),
-      [state, setState] = React.useState(defaultShowAudio),
-      [playOnMount, setPlayOnMount] = React.useState(false),
-      [state2, setState2] = React.useState(animateCharacters ? "" : null),
-      divRef = React.useRef(null);
-    React.useEffect(() => {
-      defaultShowAudio && setState(true);
+    const { _ } = useLingui();
+    const isMissing = !renderOnlyPart || renderOnlyPart === "content";
+    const value = isMissing && eb(message);
+    const truncationReason = value ? getTruncationReason(message) : null;
+    const isMissing2 = !renderOnlyPart || renderOnlyPart === "thinking";
+    const isMissing3 = !renderOnlyPart || renderOnlyPart === "tools";
+    const isMissing4 = !renderOnlyPart || renderOnlyPart === "provider-tools";
+    const { attachmentRegistry } = useAttachmentViewer();
+    const { getImageProps } = useViewableImageProps();
+    const [showRaw, setShowRaw] = useState(false);
+    const [state, setState] = useState(defaultShowAudio);
+    const [playOnMount, setPlayOnMount] = useState(false);
+    const [state2, setState2] = useState(animateCharacters ? "" : null);
+    const divRef = useRef(null);
+    useEffect(() => {
+      if (defaultShowAudio) {
+        setState(true);
+      }
     }, [defaultShowAudio]);
-    let value3 = React.useMemo(
-        () =>
-          (function ({ contentBlocks }) {
-            let items = Array.isArray(contentBlocks) ? contentBlocks : [],
-              map = new Map();
-            for (let item of items)
-              if (item?.type === "text") {
-                for (let item2 of Array.isArray(item?.textAnnotations)
-                  ? item.textAnnotations
-                  : [])
-                  if (item2?.type === "tm_web_search_source")
-                    for (let item3 of Array.isArray(item2?.sources)
-                      ? item2.sources
-                      : []) {
-                      let url = typeof item3?.url == "string" ? item3.url : "";
-                      if (!url) continue;
-                      let title =
-                          typeof item3?.title == "string"
-                            ? item3.title
-                            : undefined,
-                        snippet =
-                          typeof item3?.snippet == "string"
-                            ? item3.snippet
-                            : undefined,
-                        faviconDomain =
-                          typeof item3?.faviconDomain == "string"
-                            ? item3.faviconDomain
-                            : undefined,
-                        text = `${url}::${snippet || ""}`;
-                      if (map.has(text)) continue;
-                      let prefixedUrlKey = createPrefixedUrlKey({
-                        prefix: "ws_src",
-                        url: text,
-                      });
-                      map.set(text, {
-                        id: prefixedUrlKey || url,
-                        url: url,
-                        ...(title
-                          ? {
-                              title: title,
-                            }
-                          : {}),
-                        ...(snippet
-                          ? {
-                              snippet: snippet,
-                            }
-                          : {}),
-                        ...(faviconDomain
-                          ? {
-                              faviconDomain: faviconDomain,
-                            }
-                          : {}),
-                        ...(item2?.apiType
-                          ? {
-                              provider: item2.apiType,
-                            }
-                          : {}),
-                      });
-                    }
-              }
-            return Array.from(map.values());
-          })({
-            contentBlocks: message?.content,
-          }),
-        [message.content],
-      ),
-      value4 = React.useMemo(
-        () =>
-          (function ({ contentBlocks }) {
-            let items = Array.isArray(contentBlocks) ? contentBlocks : [],
-              map = new Map(),
-              filtered = items.filter((item) => !!item?.metadata?.fileID);
-            for (let item of items)
-              if (item?.type === "text")
-                for (let item2 of Array.isArray(item?.textAnnotations)
-                  ? item.textAnnotations
-                  : []) {
-                  if (item2?.type !== "tm_file_attachment") continue;
-                  let fileID =
-                      typeof item2?.fileID == "string" ? item2.fileID : "",
-                    fileName =
-                      typeof item2?.fileName == "string" ? item2.fileName : "",
-                    apiType =
-                      typeof item2?.apiType == "string" ? item2.apiType : "",
-                    text = `${apiType}:${fileID || fileName}`;
-                  if (text.trim())
-                    if (map.has(text)) {
-                      let value5 = map.get(text);
-                      map.set(text, {
-                        ...value5,
-                        fileID: value5?.fileID || fileID,
-                        fileName: value5?.fileName || fileName,
-                        apiType: value5?.apiType || apiType,
-                      });
-                    } else {
-                      let found = filtered.find(
-                        (item3) =>
-                          item3?.metadata?.fileID === fileID ||
-                          (fileName && item3?.metadata?.name === fileName),
-                      );
-                      map.set(text, {
-                        id: `tm_file_${md5Hash(text)}`,
-                        fileID: fileID,
-                        fileName: fileName,
-                        apiType: apiType,
-                        originalAnnotation: item2?.originalAnnotation,
-                        attachmentFile: found || null,
-                      });
-                    }
+    const webSearchSources = useMemo(
+      () =>
+        (function ({ contentBlocks }) {
+          const items = Array.isArray(contentBlocks) ? contentBlocks : [];
+          const map = new Map();
+          for (const item of items) {
+            if (item?.type === "text") {
+              for (const textAnnotation of Array.isArray(item?.textAnnotations)
+                ? item.textAnnotations
+                : []) {
+                if (textAnnotation?.type === "tm_web_search_source") {
+                  for (const source of Array.isArray(textAnnotation?.sources)
+                    ? textAnnotation.sources
+                    : []) {
+                    const url =
+                      typeof source?.url == "string" ? source.url : "";
+                    if (!url) continue;
+                    const title =
+                      typeof source?.title == "string"
+                        ? source.title
+                        : undefined;
+                    const snippet =
+                      typeof source?.snippet == "string"
+                        ? source.snippet
+                        : undefined;
+                    const faviconDomain =
+                      typeof source?.faviconDomain == "string"
+                        ? source.faviconDomain
+                        : undefined;
+                    const text = `${url}::${snippet || ""}`;
+                    if (map.has(text)) continue;
+                    const prefixedUrlKey = createPrefixedUrlKey({
+                      prefix: "ws_src",
+                      url: text,
+                    });
+                    map.set(text, {
+                      id: prefixedUrlKey || url,
+                      url,
+                      ...(title
+                        ? {
+                            title,
+                          }
+                        : {}),
+                      ...(snippet
+                        ? {
+                            snippet,
+                          }
+                        : {}),
+                      ...(faviconDomain
+                        ? {
+                            faviconDomain,
+                          }
+                        : {}),
+                      ...(textAnnotation?.apiType
+                        ? {
+                            provider: textAnnotation.apiType,
+                          }
+                        : {}),
+                    });
+                  }
                 }
-            return Array.from(map.values());
-          })({
-            contentBlocks: handleContentAttachments({
-              content: message?.content,
-              attachments: attachmentRegistry,
-            }),
+              }
+            }
+          }
+          return Array.from(map.values());
+        })({
+          contentBlocks: message?.content,
+        }),
+      [message.content],
+    );
+    const fileAttachments = useMemo(
+      () =>
+        (function ({ contentBlocks }) {
+          const items = Array.isArray(contentBlocks) ? contentBlocks : [];
+          const map = new Map();
+          const filtered = items.filter((item) => !!item?.metadata?.fileID);
+          for (const item of items) {
+            if (item?.type === "text") {
+              for (const textAnnotation of Array.isArray(item?.textAnnotations)
+                ? item.textAnnotations
+                : []) {
+                if (textAnnotation?.type !== "tm_file_attachment") continue;
+                const fileID =
+                  typeof textAnnotation?.fileID == "string"
+                    ? textAnnotation.fileID
+                    : "";
+                const fileName =
+                  typeof textAnnotation?.fileName == "string"
+                    ? textAnnotation.fileName
+                    : "";
+                const apiType =
+                  typeof textAnnotation?.apiType == "string"
+                    ? textAnnotation.apiType
+                    : "";
+                const text = `${apiType}:${fileID || fileName}`;
+                if (text.trim()) {
+                  if (map.has(text)) {
+                    const value5 = map.get(text);
+                    map.set(text, {
+                      ...value5,
+                      fileID: value5?.fileID || fileID,
+                      fileName: value5?.fileName || fileName,
+                      apiType: value5?.apiType || apiType,
+                    });
+                  } else {
+                    const found = filtered.find(
+                      (item3) =>
+                        item3?.metadata?.fileID === fileID ||
+                        (fileName && item3?.metadata?.name === fileName),
+                    );
+                    map.set(text, {
+                      id: `tm_file_${md5Hash(text)}`,
+                      fileID,
+                      fileName,
+                      apiType,
+                      originalAnnotation: textAnnotation?.originalAnnotation,
+                      attachmentFile: found || null,
+                    });
+                  }
+                }
+              }
+            }
+          }
+          return Array.from(map.values());
+        })({
+          contentBlocks: handleContentAttachments({
+            content: message?.content,
+            attachments: attachmentRegistry,
           }),
-        [message.content, attachmentRegistry],
-      ),
-      { ref, inView } = useInView(),
-      ref2 = React.useRef(null),
-      value6 = React.useMemo(
-        () =>
-          Array.isArray(message.content)
-            ? message.content.filter((item) =>
-                item.type === "thinking"
-                  ? isMissing2
-                  : item.type === PROVIDER_TOOL_CALL_TYPE
-                    ? isMissing4
-                    : !(
-                        item.type === PROVIDER_TOOL_CALL_RESULT_TYPE ||
-                        !isMissing ||
-                        [
-                          "server_tool_use",
-                          "web_search_tool_result",
-                          "web_fetch_tool_result",
-                          "text_editor_code_execution_tool_result",
-                          "bash_code_execution_tool_result",
-                          "redacted_thinking",
-                        ].includes(item.type)
-                      ),
-              )
-            : message.content,
-        [message.content, isMissing, isMissing2, isMissing4],
-      ),
-      text2 = isMissing ? getMessageText(message.content) : "";
-    message.role === "assistant" && (text2 = wrapJsonInCodeFence(text2));
+        }),
+      [message.content, attachmentRegistry],
+    );
+    const { ref: inViewRef, inView } = useInView();
+    const speechPlayerRef = useRef(null);
+    const getContent = useMemo(
+      () =>
+        Array.isArray(message.content)
+          ? message.content.filter((item) =>
+              item.type === "thinking"
+                ? isMissing2
+                : item.type === PROVIDER_TOOL_CALL_TYPE
+                  ? isMissing4
+                  : !(
+                      item.type === PROVIDER_TOOL_CALL_RESULT_TYPE ||
+                      !isMissing ||
+                      [
+                        "server_tool_use",
+                        "web_search_tool_result",
+                        "web_fetch_tool_result",
+                        "text_editor_code_execution_tool_result",
+                        "bash_code_execution_tool_result",
+                        "redacted_thinking",
+                      ].includes(item.type)
+                    ),
+            )
+          : message.content,
+      [message.content, isMissing, isMissing2, isMissing4],
+    );
+    let messageText = isMissing ? getMessageText(message.content) : "";
+    if (message.role === "assistant") {
+      messageText = wrapJsonInCodeFence(messageText);
+    }
     useMountEffect(() => {
       if (!animateCharacters) return;
-      let setIntervalResult = setInterval(() => {
-        setState2((previousState2) => {
+      const setIntervalResult = setInterval(() => {
+        setState2((previousState) => {
           if (
-            previousState2 === null ||
-            !(previousState2.length < text2.length)
+            previousState === null ||
+            !(previousState.length < messageText.length)
           ) {
             clearInterval(setIntervalResult);
             return null;
           }
           {
-            let amount = Math.floor(8 * Math.random()) + 3;
-            return text2.substring(0, previousState2.length + amount);
+            const amount = Math.floor(8 * Math.random()) + 3;
+            return messageText.substring(0, previousState.length + amount);
           }
         });
       }, 50);
@@ -295,62 +311,61 @@ export function createConversationMessages() {
         clearInterval(setIntervalResult);
       };
     });
-    let isMissing5 = !!text2,
-      value7 = React.useMemo(
-        () =>
-          message.function_call?.arguments
-            ? handleArgsToolInfo({
-                args: message.function_call.arguments,
-                toolInfo: functionInfo,
-              })
-            : "",
-        [functionInfo, message],
-      ),
-      value8 = React.useCallback(() => {
-        onPinArtifact(message.uuid);
-      }, [message.uuid, onPinArtifact]),
-      components = React.useMemo(
-        () =>
-          MessageRenderingView({
-            showTableActions: true,
-            showOpenInCodePen,
-          }),
-        [showOpenInCodePen],
-      ),
-      value9 = React.useCallback(() => {
-        let { chatId } = parseChatHash(window.location.href);
-        window.location.href = `${window.location.origin}/#chat=${chatId}&messageId=${message.uuid}`;
-      }, [message]);
+    const isMissing5 = !!messageText;
+    const value7 = useMemo(
+      () =>
+        message.function_call?.arguments
+          ? handleArgsToolInfo({
+              args: message.function_call.arguments,
+              toolInfo: functionInfo,
+            })
+          : "",
+      [functionInfo, message],
+    );
+    const handlePinArtifact = useCallback(() => {
+      onPinArtifact(message.uuid);
+    }, [message.uuid, onPinArtifact]);
+    const components = useMemo(
+      () =>
+        MessageRenderingView({
+          showTableActions: true,
+          showOpenInCodePen,
+        }),
+      [showOpenInCodePen],
+    );
+    const pinMessageToUrl = useCallback(() => {
+      const { chatId } = parseChatHash(window.location.href);
+      window.location.href = `${window.location.origin}/#chat=${chatId}&messageId=${message.uuid}`;
+    }, [message]);
     if (
       (message.role === "system" && !showSystemMessage) ||
       message.type === "training-message"
     )
       return null;
-    let callback = (value5, { alwaysShowRichContent } = {}) => {
-        if (!value5) return false;
-        let lookupPluginByCallParamResult = value5?.uuid
-          ? value5
-          : lookupPluginByCallParam?.(value5);
-        return (
-          ((lookupPluginByCallParamResult?.id !== SEARCH_KB_PLUGIN.id &&
-            lookupPluginByCallParamResult?.id !== READ_KB_DOCUMENT_PLUGIN.id) ||
-            !!showKnowledgeBaseResults) &&
-          ((!!alwaysShowRichContent &&
-            lookupPluginByCallParamResult?.outputType !== "respond_to_ai") ||
-            !lookupPluginByCallParamResult?.hideUsageInUserConversation)
-        );
-      },
-      plugin =
-        message.role === "tool" &&
-        lookupPluginByCallParam?.({
-          pluginUUID: message.pluginUUID,
-          function: {
-            name: message.name,
-          },
-        }),
-      matches =
-        plugin?.authenticationType === "AUTH_TYPE_OAUTH" &&
-        callback(plugin) === false;
+    const to = (plugin, { alwaysShowRichContent } = {}) => {
+      if (!plugin) return false;
+      const lookupPluginByCallParamResult = plugin?.uuid
+        ? plugin
+        : lookupPluginByCallParam?.(plugin);
+      return (
+        ((lookupPluginByCallParamResult?.id !== SEARCH_KB_PLUGIN.id &&
+          lookupPluginByCallParamResult?.id !== READ_KB_DOCUMENT_PLUGIN.id) ||
+          !!showKnowledgeBaseResults) &&
+        ((!!alwaysShowRichContent &&
+          lookupPluginByCallParamResult?.outputType !== "respond_to_ai") ||
+          !lookupPluginByCallParamResult?.hideUsageInUserConversation)
+      );
+    };
+    const plugin =
+      message.role === "tool" &&
+      lookupPluginByCallParam?.({
+        pluginUUID: message.pluginUUID,
+        function: {
+          name: message.name,
+        },
+      });
+    const matches =
+      plugin?.authenticationType === "AUTH_TYPE_OAUTH" && to(plugin) === false;
     if (message.type === "tool-response" && message.format === "error")
       return null;
     if (matches)
@@ -359,11 +374,11 @@ export function createConversationMessages() {
           <div className="text-start text-xs italic px-2 ps-[56px] bg-white dark:bg-gray-950 text-gray-500 [box-shadow:--shadow] dark:[box-shadow:--shadow-dark]">
             <Trans
               id="mo4Tok"
-              values={{
+              /* Answered using your connected account data via {0} <0/> */ values={{
                 0: plugin.title,
               }}
               components={{
-                0: <PluginOauthDisconnectButtonView plugin={plugin} />,
+                0: <PluginOauthDisconnectButton plugin={plugin} />,
               }}
             />
           </div>
@@ -374,7 +389,7 @@ export function createConversationMessages() {
         (!message.content ||
           message.content.startsWith?.(`<${TM_PLUGIN_OUTPUT_TYPE}`) ||
           (plugin &&
-            callback(plugin, {
+            to(plugin, {
               alwaysShowRichContent: true,
             }) === false) ||
           message?.pluginResponse?.type === "hidden")) ||
@@ -385,9 +400,7 @@ export function createConversationMessages() {
         !(isMissing && getMessageText(message.content)) &&
         !(isMissing4 && hasProviderToolCalls(message)) &&
         message.tool_calls &&
-        message.tool_calls
-          .filter(Boolean)
-          .every((item) => callback(item) === false))
+        message.tool_calls.filter(Boolean).every((item) => to(item) === false))
     )
       return null;
     if (message.type === "clear-context")
@@ -395,7 +408,7 @@ export function createConversationMessages() {
         <div
           data-element-id="clear-context-divider"
           data-element-key={message.uuid}
-          className={joinClassNames2(
+          className={joinClassNames(
             "relative group response-block text-xs text-gray-400 text-center my-10 border-b border-gray-300 p-2 dark:border-zinc-700 dark:text-zinc-500 hover:bg-gray-50 dark:hover:bg-gray-900 mx-auto",
           )}
           style={{
@@ -403,7 +416,7 @@ export function createConversationMessages() {
           }}
         >
           <Stack weight="semibold">
-            <Trans id="CBvQ0G" />
+            <Trans id="CBvQ0G" /* Context cleared */ />
           </Stack>
           <MessageItem
             showCopy={false}
@@ -427,12 +440,12 @@ export function createConversationMessages() {
       );
     if (message.type === "tm_context_summary") {
       if (!showContextSummary) return null;
-      let isMissing6 = !message.contextSummary?.content;
+      const isMissing = !message.contextSummary?.content;
       return (
         <div
           data-element-id="context-summary-divider"
           data-element-key={message.uuid}
-          className={joinClassNames2(
+          className={joinClassNames(
             "relative group response-block text-xs text-gray-400 text-start p-2 dark:border-zinc-700 dark:text-zinc-500 hover:bg-gray-50 dark:hover:bg-gray-900 mx-auto my-2",
           )}
           style={{
@@ -440,10 +453,10 @@ export function createConversationMessages() {
           }}
         >
           <Stack weight="semibold">
-            {isMissing6 ? (
+            {isMissing ? (
               <>
                 <LoadingSpinner className="w-4 h-4 inline-block me-1 mb-0.5 text-gray-400 dark:text-gray-500" />
-                <Trans id="y9yTo2" />
+                <Trans id="y9yTo2" /* Summarizing context... */ />
               </>
             ) : (
               <span>
@@ -451,7 +464,7 @@ export function createConversationMessages() {
                 <span
                   data-tooltip-id="global"
                   data-tooltip-content={_({
-                    id: "QodY4d",
+                    id: "QodY4d" /* {0} messages from the begining of the conversation has been condensed into a summary. You... */,
                     values: {
                       0:
                         message.contextSummary?.summarizedMessagesCount ||
@@ -459,7 +472,7 @@ export function createConversationMessages() {
                     },
                   })}
                 >
-                  <Trans id="Gn62Xj" />{" "}
+                  <Trans id="Gn62Xj" /* Context summarized */ />{" "}
                 </span>
                 {showRaw ? (
                   <button
@@ -467,23 +480,25 @@ export function createConversationMessages() {
                     onClick={() => setShowRaw(false)}
                     className="underline font-normal"
                   >
-                    <Trans id="-53zPu" />
+                    <Trans id="-53zPu" /* (Collapse) */ />
                   </button>
                 ) : null}
               </span>
             )}
           </Stack>
-          {showRaw && !isMissing6 ? (
+          {showRaw && !isMissing ? (
             <div>
               <div className="text-gray-500 mt-2 p-2 mx-2 border border-gray-200 rounded-md bg-gray-50 dark:bg-gray-800 dark:border-zinc-600 text-xs italic">
-                <Trans id="cJPJA9" />
+                <Trans
+                  id="cJPJA9" /* This is a summary of the early part of the conversation (note: some recent messages above... */
+                />
               </div>
               <div className="mt-2 text-xs text-gray-500 dark:text-gray-400 whitespace-pre-line text-start p-4">
                 {message.contextSummary?.content}
               </div>
             </div>
           ) : null}
-          {isMissing6 ? null : (
+          {isMissing ? null : (
             <MessageItem
               showCopy={false}
               index={index}
@@ -506,204 +521,209 @@ export function createConversationMessages() {
         </div>
       );
     }
-    let renderTextContent = (value5, value10) => (
-        <MathRenderer
-          remarkPlugins={REMARK_PLUGINS}
-          rehypePlugins={REHYPE_PLUGINS}
-          components={components}
-          key={value10}
-        >
-          {state2 !== null ? state2 : wrapJsonInCodeFence(value5)}
-        </MathRenderer>
-      ),
-      Component = (props, value5) =>
-        props.type === "text" ? (
-          renderTextContent(
-            props.textAnnotations
-              ? (function ({ block, webSearchSources, fileAttachments }) {
-                  let text = block.text,
-                    textAnnotations = block.textAnnotations || [];
-                  if (!textAnnotations.length) return text;
-                  let sorted = [...textAnnotations].sort(
-                      (left, right) => right.endIndex - left.endIndex,
-                    ),
-                    value10 = text;
-                  for (let item of sorted) {
-                    let startIndex = item.startIndex,
-                      endIndex = item.endIndex;
-                    if (
-                      typeof endIndex == "number" &&
-                      !(endIndex < 0) &&
-                      !(endIndex > value10.length)
-                    ) {
-                      if (item.type === "tm_file_attachment") {
-                        let fileName = item.fileName || "file",
-                          fileID = item.fileID || "",
-                          value11 =
-                            Array.isArray(fileAttachments) &&
-                            fileAttachments.length > 0
-                              ? fileAttachments.findIndex(
-                                  (fileAttachment) =>
-                                    fileAttachment.fileID === fileID ||
-                                    fileAttachment.fileName === fileName,
-                                )
-                              : -1,
-                          value12 = value10.slice(0, startIndex).endsWith("]("),
-                          value13 = endIndex;
-                        value12 &&
-                          value10[endIndex] === ")" &&
-                          (value13 = endIndex + 1);
-                        let text3 = `[file](#tm-file:${value11}%7C${encodeURIComponent(fileName)})`;
-                        value10 =
-                          value10.slice(0, value13) +
-                          text3 +
-                          value10.slice(value13);
-                        continue;
+    const renderTextContent = (blockText, value10) => (
+      <MathRenderer
+        remarkPlugins={REMARK_PLUGINS}
+        rehypePlugins={REHYPE_PLUGINS}
+        components={components}
+        key={value10}
+      >
+        {state2 !== null ? state2 : wrapJsonInCodeFence(blockText)}
+      </MathRenderer>
+    );
+    const Component = (block, value5) =>
+      block.type === "text" ? (
+        renderTextContent(
+          block.textAnnotations
+            ? (function ({ block, webSearchSources, fileAttachments }) {
+                const text = block.text;
+                const textAnnotations = block.textAnnotations || [];
+                if (!textAnnotations.length) return text;
+                const sorted = [...textAnnotations].sort(
+                  (left, right) => right.endIndex - left.endIndex,
+                );
+                let value10 = text;
+                for (const item of sorted) {
+                  const startIndex = item.startIndex;
+                  const endIndex = item.endIndex;
+                  if (
+                    typeof endIndex == "number" &&
+                    !(endIndex < 0) &&
+                    !(endIndex > value10.length)
+                  ) {
+                    if (item.type === "tm_file_attachment") {
+                      const fileName = item.fileName || "file";
+                      const fileID = item.fileID || "";
+                      const fileAttachmentIndex =
+                        Array.isArray(fileAttachments) &&
+                        fileAttachments.length > 0
+                          ? fileAttachments.findIndex(
+                              (fileAttachment) =>
+                                fileAttachment.fileID === fileID ||
+                                fileAttachment.fileName === fileName,
+                            )
+                          : -1;
+                      const value12 = value10
+                        .slice(0, startIndex)
+                        .endsWith("](");
+                      let endIndex2 = endIndex;
+                      if (value12 && value10[endIndex] === ")") {
+                        endIndex2 = endIndex + 1;
                       }
-                      if (item.type === "tm_web_search_source") {
-                        let filtered = (
-                          Array.isArray(item.sources) ? item.sources : []
-                        )
-                          .map((item2) => {
-                            let snippet = item2.snippet || "",
-                              index2 = (webSearchSources || []).findIndex(
-                                (item3) =>
-                                  item3.url === item2.url &&
-                                  (item3.snippet || "") === snippet,
-                              );
-                            return index2 >= 0 ? index2 : null;
-                          })
-                          .filter((item2) => item2 !== null);
-                        if (!filtered.length) continue;
-                        let items = [
-                            ...new Set(
-                              filtered
-                                .map((item2) => {
-                                  let webSearchSource = webSearchSources[item2];
-                                  if (webSearchSource?.faviconDomain)
-                                    return webSearchSource.faviconDomain;
-                                  try {
-                                    return new URL(webSearchSource.url)
-                                      .hostname;
-                                  } catch {
-                                    return null;
-                                  }
-                                })
-                                .filter(Boolean),
-                            ),
-                          ],
-                          joined = filtered.join(","),
-                          joined2 = items.join(","),
-                          text3 = `[cite](#tm-cite:${joined}%7C${joined2})`,
-                          text4 =
-                            value10.slice(
-                              Math.max(0, endIndex - 3),
-                              endIndex,
-                            ) === "```"
-                              ? "\n"
-                              : "";
-                        value10 =
-                          value10.slice(0, endIndex) +
-                          text4 +
-                          text3 +
-                          value10.slice(endIndex);
-                      }
+                      const text3 = `[file](#tm-file:${fileAttachmentIndex}%7C${encodeURIComponent(fileName)})`;
+                      value10 =
+                        value10.slice(0, endIndex2) +
+                        text3 +
+                        value10.slice(endIndex2);
+                      continue;
+                    }
+                    if (item.type === "tm_web_search_source") {
+                      const filtered = (
+                        Array.isArray(item.sources) ? item.sources : []
+                      )
+                        .map((source) => {
+                          const snippet = source.snippet || "";
+                          const webSearchSourceIndex = (
+                            webSearchSources || []
+                          ).findIndex(
+                            (webSearchSource) =>
+                              webSearchSource.url === source.url &&
+                              (webSearchSource.snippet || "") === snippet,
+                          );
+                          return webSearchSourceIndex >= 0
+                            ? webSearchSourceIndex
+                            : null;
+                        })
+                        .filter(
+                          (webSearchSourceIndex) =>
+                            webSearchSourceIndex !== null,
+                        );
+                      if (!filtered.length) continue;
+                      const items = [
+                        ...new Set(
+                          filtered
+                            .map((item2) => {
+                              const webSearchSource = webSearchSources[item2];
+                              if (webSearchSource?.faviconDomain)
+                                return webSearchSource.faviconDomain;
+                              try {
+                                return new URL(webSearchSource.url).hostname;
+                              } catch {
+                                return null;
+                              }
+                            })
+                            .filter(Boolean),
+                        ),
+                      ];
+                      const joined = filtered.join(",");
+                      const joined2 = items.join(",");
+                      const text3 = `[cite](#tm-cite:${joined}%7C${joined2})`;
+                      const text4 =
+                        value10.slice(Math.max(0, endIndex - 3), endIndex) ===
+                        "```"
+                          ? "\n"
+                          : "";
+                      value10 =
+                        value10.slice(0, endIndex) +
+                        text4 +
+                        text3 +
+                        value10.slice(endIndex);
                     }
                   }
-                  return value10;
-                })({
-                  block: props,
-                  webSearchSources: value3,
-                  fileAttachments: value4,
-                })
-              : props.text,
-            value5,
-          )
-        ) : props.type === "thinking" ? (
-          showThinkingBlock && props.thinking ? (
-            <ThinkingBlockView
-              durationSeconds={Math.round(
-                (props._reasoning_finish - props._reasoning_start) / 1e3,
-              )}
-              renderTextContent={renderTextContent}
-              content={props.thinking}
-              key={value5}
-            />
-          ) : null
-        ) : props.type === "tool_use" ? null : props.type ===
-          ATTACHMENT_REF_TYPE ? (
-          <ImageContentBlock attachmentID={props.id} key={props.id || value5} />
-        ) : props.type === "image_url" ? (
-          <Stack fullWidth>
-            <img
-              src={props.image_url?.url}
-              {...getImageProps({
-                src: props.image_url?.url,
-                className: "max-w-full rounded-md !my-0",
-              })}
-            />
-          </Stack>
-        ) : props.type === "tm_image_file" ? (
-          <Stack fullWidth>
-            <AttachmentBlobUrlHook attachment={props}>
-              {({ blobURL }) => (
-                <img
-                  src={blobURL || props.metadata?.base64}
-                  {...getImageProps({
-                    src: blobURL || props.metadata?.base64,
-                    alt: props.metadata?.alt,
-                    name: props.metadata?.name,
-                    className: "max-w-full rounded-md !my-0",
-                  })}
-                />
-              )}
-            </AttachmentBlobUrlHook>
-          </Stack>
-        ) : props.type === PROVIDER_TOOL_CALL_TYPE ? (
-          <ToolCodeBlock
-            block={props}
-            content={message.content}
-            key={props.id || value5}
-          />
-        ) : props.type ===
-          PROVIDER_TOOL_CALL_RESULT_TYPE ? null : ATTACHMENT_BLOCK_TYPES.includes(
-            props.type,
-          ) ? (
-          <Stack
-            layout="column"
-            align="start"
-            justify="start"
-            gap="2"
-            fullWidth
-            mb="2"
-            mt="1"
-          >
-            <BlockAllowPreviewView block={props} />
-          </Stack>
-        ) : (
-          <div
-            className="text-gray-500 text-xs my-2 italic p-2 bg-gray-100 dark:bg-gray-800 rounded-md w-fit"
+                }
+                return value10;
+              })({
+                block,
+                webSearchSources,
+                fileAttachments,
+              })
+            : block.text,
+          value5,
+        )
+      ) : block.type === "thinking" ? (
+        showThinkingBlock && block.thinking ? (
+          <ThinkingBlockView
+            durationSeconds={Math.round(
+              (block._reasoning_finish - block._reasoning_start) / 1e3,
+            )}
+            renderTextContent={renderTextContent}
+            content={block.thinking}
             key={value5}
-          >
-            <Trans id="Orqrxx" />
-          </div>
-        ),
-      isMissing7 =
-        !(isMissing3 && (message.function_call || message.tool_calls)) &&
-        message.type !== "attachment" &&
-        message.type !== "tool-response" &&
-        message.content,
-      matches2 =
-        message.role === "assistant" &&
-        Array.isArray(message.content) &&
-        message.content.filter((item) => item.type === "text").length !== 1,
-      name = message.function_call?.name,
-      amount2 = message.threads?.length
-        ? message.threads.findLastIndex(
-            (thread) =>
-              new Date(thread.createdAt) <= new Date(message.createdAt),
-          ) + 1
-        : 0;
+          />
+        ) : null
+      ) : block.type === "tool_use" ? null : block.type ===
+        ATTACHMENT_REF_TYPE ? (
+        <ImageContentBlock attachmentID={block.id} key={block.id || value5} />
+      ) : block.type === "image_url" ? (
+        <Stack fullWidth>
+          <img
+            src={block.image_url?.url}
+            {...getImageProps({
+              src: block.image_url?.url,
+              className: "max-w-full rounded-md !my-0",
+            })}
+          />
+        </Stack>
+      ) : block.type === "tm_image_file" ? (
+        <Stack fullWidth>
+          <AttachmentBlobUrlHook attachment={block}>
+            {({ blobURL }) => (
+              <img
+                src={blobURL || block.metadata?.base64}
+                {...getImageProps({
+                  src: blobURL || block.metadata?.base64,
+                  alt: block.metadata?.alt,
+                  name: block.metadata?.name,
+                  className: "max-w-full rounded-md !my-0",
+                })}
+              />
+            )}
+          </AttachmentBlobUrlHook>
+        </Stack>
+      ) : block.type === PROVIDER_TOOL_CALL_TYPE ? (
+        <ToolCodeBlock
+          block={block}
+          content={message.content}
+          key={block.id || value5}
+        />
+      ) : block.type ===
+        PROVIDER_TOOL_CALL_RESULT_TYPE ? null : ATTACHMENT_BLOCK_TYPES.includes(
+          block.type,
+        ) ? (
+        <Stack
+          layout="column"
+          align="start"
+          justify="start"
+          gap="2"
+          fullWidth
+          mb="2"
+          mt="1"
+        >
+          <BlockAllowPreviewView block={block} />
+        </Stack>
+      ) : (
+        <div
+          className="text-gray-500 text-xs my-2 italic p-2 bg-gray-100 dark:bg-gray-800 rounded-md w-fit"
+          key={value5}
+        >
+          <Trans id="Orqrxx" /* Unsupported Content Type */ />
+        </div>
+      );
+    const isMissing7 =
+      !(isMissing3 && (message.function_call || message.tool_calls)) &&
+      message.type !== "attachment" &&
+      message.type !== "tool-response" &&
+      message.content;
+    const matches2 =
+      message.role === "assistant" &&
+      Array.isArray(message.content) &&
+      message.content.filter((item) => item.type === "text").length !== 1;
+    const name = message.function_call?.name;
+    const amount2 = message.threads?.length
+      ? message.threads.findLastIndex(
+          (thread) => new Date(thread.createdAt) <= new Date(message.createdAt),
+        ) + 1
+      : 0;
     return (
       <ResponseBlock
         message={message}
@@ -720,51 +740,51 @@ export function createConversationMessages() {
         showActions={showActions}
         inView={inView}
         index={index}
-        tn={text2}
-        tx={isMissing7}
+        rawContent={messageText}
+        isMissing={isMissing7}
         onRegenerateMessage={onRegenerateMessage}
-        tp={matches2}
+        matches={matches2}
         audioEnabled={audioEnabled}
-        ts={isMissing5}
+        isMissing2={isMissing5}
         showRaw={showRaw}
         setShowRaw={setShowRaw}
         onDeleteMessage={onDeleteMessage}
         onEditMessage={onEditMessage}
-        e0={setState}
+        setState={setState}
         setPlayOnMount={setPlayOnMount}
-        te={ref2}
+        speechPlayerRef={speechPlayerRef}
         onPinMessage={onPinMessage}
         onForkChat={onForkChat}
         showTimestamp={showTimestamp}
-        tr={value9}
+        pinMessageToUrl={pinMessageToUrl}
         disabled={disabled}
         onlyShowActions={onlyShowActions}
         changeExcludeContextStatus={changeExcludeContextStatus}
         onToggleSelectMode={onToggleSelectMode}
-        ref={ref}
+        ref={inViewRef}
         fontSize={fontSize}
         generalInstructions={generalInstructions}
-        eV={isMissing3}
-        th={name}
+        isMissing3={isMissing3}
+        name={name}
         divRef={divRef}
-        eq={isMissing2}
+        isMissing4={isMissing2}
         showThinkingBlock={showThinkingBlock}
-        tu={renderTextContent}
+        renderTextContent={renderTextContent}
         showPinArtifact={showPinArtifact}
         artifactsPinned={artifactsPinned}
-        td={plugin}
+        plugin={plugin}
         artifactVersion={artifactVersion}
         onArtifactSelect={onArtifactSelect}
-        tl={components}
-        ti={value8}
+        components={components}
+        handlePinArtifact={handlePinArtifact}
         onShareArtifact={onShareArtifact}
-        eK={isMissing4}
-        ez={isMissing}
-        tt={value6}
-        tm={Component}
+        isMissing5={isMissing4}
+        isMissing6={isMissing}
+        getContent={getContent}
+        tm2={Component}
         functionInfo={functionInfo}
-        ta={value7}
-        to={callback}
+        ta2={value7}
+        to={to}
         getToolResultMessage={getToolResultMessage}
         lookupPluginByCallParam={lookupPluginByCallParam}
         onToolCallClick={onToolCallClick}
@@ -772,13 +792,13 @@ export function createConversationMessages() {
         onSpeechSettingClick={onSpeechSettingClick}
         playOnMount={playOnMount}
         speechSettings={speechSettings}
-        e7={value3}
+        sources={webSearchSources}
         onWebSearchSourcesClick={onWebSearchSourcesClick}
         onSetMessageThreadIndex={onSetMessageThreadIndex}
-        tf={amount2}
-        eW={value2}
+        amount={amount2}
+        reason={truncationReason}
         eG={value}
-        e8={value4}
+        fileAttachments={fileAttachments}
       />
     );
   });

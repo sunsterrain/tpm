@@ -18,8 +18,8 @@ import { SidebarThemedIconButton } from "../../ui/SidebarIconButton.jsx";
 import { WarningTriangleIcon } from "../../Account.jsx";
 import { ModelAndProviderIcons } from "../../providers/ModelAndProviderIcons.jsx";
 import { ResolvedImageAndCharacterAvatar } from "../../attachments/ResolvedImageAndCharacterAvatar.jsx";
-import { joinClassNames, nameToHexColor } from "../../ChatUtilities.jsx";
-import ReactTextareaAutosizeReactTextareaAutosize from "react-textarea-autosize";
+import { nameToHexColor } from "../../ChatUtilities.jsx";
+import TextareaAutosize from "react-textarea-autosize";
 import { i18n } from "@lingui/core";
 import {
   Menu,
@@ -29,8 +29,7 @@ import {
   Transition,
 } from "@headlessui/react";
 import { Trans } from "@lingui/react";
-import * as React from "react";
-import "react/jsx-runtime";
+import { Fragment } from "react";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
 import { Column } from "../../components/ui/Column.jsx";
@@ -41,30 +40,31 @@ import { Text } from "../../components/ui/Text.jsx";
 import { InlineRow } from "../../components/ui/InlineRow.jsx";
 import { Button } from "../../components/ui/Button.jsx";
 import { IconButton } from "../../components/ui/IconButton.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
 export function ChatItemSelectPanel({
   selected,
   chat,
-  S: S10,
+  S10,
   onSelect,
-  z: value,
+  resolvedSidebarTheme,
   thin,
   loading,
   onCheck,
   checked,
   overrideBotAvatarURL,
   fallbackAvatarURL,
-  A: A10,
-  M: M10,
-  R: R10,
-  U: U10,
-  I: I10,
+  A10,
+  chatTitle,
+  R10,
+  U10,
+  setState,
   highlightedTitle,
   syncFailureReason,
-  F: F10,
+  F10,
   onDelete,
-  P: P10,
+  handleGlobal,
   onUnarchive,
-  D: D10,
+  updateFlag,
   onOpenTagsPopup,
   onMoveToFolder,
   onDuplicate,
@@ -80,7 +80,9 @@ export function ChatItemSelectPanel({
       data-element-id={`${selected ? "selected" : "custom"}-chat-item`}
       data-element-key={chat.id}
       onClick={() => {
-        S10 || onSelect?.(chat);
+        if (!S10) {
+          onSelect?.(chat);
+        }
       }}
       justify="start"
       fullWidth
@@ -91,12 +93,12 @@ export function ChatItemSelectPanel({
       group
       cursor="default"
       className={joinClassNames(
-        (({ selected: selected2 }) =>
-          value === "always-dark"
-            ? selected2
+        (({ selected }) =>
+          resolvedSidebarTheme === "always-dark"
+            ? selected
               ? "bg-white/20 text-white"
               : "text-white pointer-fine:hover:bg-white/10 sm:active:bg-white/20"
-            : selected2
+            : selected
               ? "bg-slate-900/15 text-slate-900 dark:bg-white/20 dark:text-white"
               : "pointer-fine:hover:bg-slate-900/10 sm:active:bg-slate-900/15 dark:text-white pointer-fine:dark:hover:bg-white/10 sm:dark:active:bg-white/20")(
           {
@@ -170,12 +172,12 @@ export function ChatItemSelectPanel({
       <Column gapY="1" textAlign="start" fullWidth minZero>
         <CenteredRow gap="2.5">
           {S10 ? (
-            <ReactTextareaAutosizeReactTextareaAutosize
+            <TextareaAutosize
               data-element-id="chat-item-title-textarea"
               dir="auto"
               type="text"
               ref={A10}
-              value={M10}
+              value={chatTitle}
               onMouseDown={(event) => {
                 event.stopPropagation();
               }}
@@ -193,9 +195,9 @@ export function ChatItemSelectPanel({
                   U10();
                 }
               }}
-              onChange={(event) => I10(event.target.value)}
+              onChange={(event) => setState(event.target.value)}
               className={joinClassNames(
-                value === "always-dark"
+                resolvedSidebarTheme === "always-dark"
                   ? "text-white bg-gray-900"
                   : "selection:bg-blue-300 dark:selection:bg-blue-800 text-slate-900 bg-white dark:text-white dark:bg-gray-900",
                 "text-base sm:text-sm font-medium rounded px-0.5 py-px border-0 ring-2 ring-blue-600 focus:ring-2 w-full",
@@ -213,9 +215,9 @@ export function ChatItemSelectPanel({
               )}
             >
               {highlightedTitle ||
-                M10 ||
+                chatTitle ||
                 i18n._({
-                  id: "q2-WzE",
+                  id: "q2-WzE" /* New Chat */,
                 })}
             </Stack>
           )}
@@ -240,7 +242,7 @@ export function ChatItemSelectPanel({
                   onClick={R10}
                   size="small"
                   aria-label={i18n._({
-                    id: "WADQsp",
+                    id: "WADQsp" /* Confirm changes */,
                   })}
                 />
                 <SidebarThemedIconButton
@@ -249,7 +251,7 @@ export function ChatItemSelectPanel({
                   onClick={U10}
                   size="small"
                   aria-label={i18n._({
-                    id: "ifkrYE",
+                    id: "ifkrYE" /* Cancel changes */,
                   })}
                 />
               </CenteredRow>
@@ -258,24 +260,24 @@ export function ChatItemSelectPanel({
                 data-element-id="chat-item-actions-panel"
                 onClick={(event) => event.stopPropagation()}
               >
-                <Menu as={React.Fragment}>
+                <Menu as={Fragment}>
                   {({ open }) => (
                     <CenteredRow data-open={open} group>
                       <ConfirmationButton
                         data-element-id="chat-item-delete-button"
                         onConfirmed={() => onDelete(chat.id)}
                         className={joinClassNames(
-                          value === "always-dark"
+                          resolvedSidebarTheme === "always-dark"
                             ? "text-white sm:hover:bg-white/20 active:bg-white/25 active:text-white disabled:text-neutral-400"
                             : "dark:text-white sm:dark:hover:bg-white/20 dark:active:bg-white/25 text-slate-900 sm:hover:bg-slate-900/15 active:bg-slate-900/25 dark:disabled:text-neutral-400 disabled:text-neutral-50",
                           "pointer-fine:opacity-0 pointer-fine:w-0 flex items-center justify-center p-1 rounded-md text-sm leading-none cursor-default transition-all pointer-fine:group-hover:opacity-100 pointer-fine:group-hover:w-auto group-[&[data-open=true]]:opacity-100 group-[&[data-open=true]]:w-auto",
                         )}
                         aria-label={i18n._({
-                          id: "pKnsVf",
+                          id: "pKnsVf" /* Delete Chat */,
                         })}
                         data-tooltip-id="global"
                         data-tooltip-content={i18n._({
-                          id: "pKnsVf",
+                          id: "pKnsVf" /* Delete Chat */,
                         })}
                       >
                         <TrashIcon className="w-5 h-5 md:w-4 md:h-4" />
@@ -286,23 +288,23 @@ export function ChatItemSelectPanel({
                           aria-label={
                             chat.favoritedAt
                               ? i18n._({
-                                  id: "MlM6IH",
+                                  id: "MlM6IH" /* Unfavorite Chat */,
                                 })
                               : i18n._({
-                                  id: "Uh3UT-",
+                                  id: "Uh3UT-" /* Favorite Chat */,
                                 })
                           }
                           data-tooltip-id="global"
                           data-tooltip-content={
                             chat.favoritedAt
                               ? i18n._({
-                                  id: "MlM6IH",
+                                  id: "MlM6IH" /* Unfavorite Chat */,
                                 })
                               : i18n._({
-                                  id: "Uh3UT-",
+                                  id: "Uh3UT-" /* Favorite Chat */,
                                 })
                           }
-                          onClick={P10}
+                          onClick={handleGlobal}
                           rounded="md"
                           layout="rowCenter"
                           padding="icon"
@@ -310,7 +312,7 @@ export function ChatItemSelectPanel({
                           cursor="default"
                           className={joinClassNames(
                             "hover:bg-white/20 flex-shrink-0",
-                            value === "always-dark"
+                            resolvedSidebarTheme === "always-dark"
                               ? "text-white sm:hover:bg-white/20 active:bg-white/25 active:text-white disabled:text-neutral-400"
                               : "dark:text-white sm:dark:hover:bg-white/20 dark:active:bg-white/25 text-slate-900 sm:hover:bg-slate-900/15 active:bg-slate-900/25 dark:disabled:text-neutral-400 disabled:text-neutral-50",
                             chat.favoritedAt
@@ -328,10 +330,10 @@ export function ChatItemSelectPanel({
                       <MenuButton
                         data-element-id="chat-item-menu-button"
                         aria-label={i18n._({
-                          id: "t-yDOf",
+                          id: "t-yDOf" /* Chat settings */,
                         })}
                         className={joinClassNames(
-                          value === "always-dark"
+                          resolvedSidebarTheme === "always-dark"
                             ? "text-white sm:hover:bg-white/20 active:bg-white/25 active:text-white disabled:text-neutral-400"
                             : "dark:text-white sm:dark:hover:bg-white/20 dark:active:bg-white/25 text-slate-900 sm:hover:bg-slate-900/15 active:bg-slate-900/25 dark:disabled:text-neutral-400 disabled:text-neutral-50",
                           "pointer-fine:opacity-0 pointer-fine:w-0 flex items-center justify-center aspect-square p-1 rounded-md cursor-default transition-all pointer-fine:group-hover:opacity-100 pointer-fine:group-hover:w-auto group-[&[data-open=true]]:opacity-100 group-[&[data-open=true]]:w-auto",
@@ -340,7 +342,7 @@ export function ChatItemSelectPanel({
                         <MoreVerticalIcon className="w-5 h-5 md:w-4 md:h-4" />
                       </MenuButton>
                       <Transition
-                        as={React.Fragment}
+                        as={Fragment}
                         enter="transition ease-out duration-100"
                         enterFrom="transform opacity-0 scale-95"
                         enterTo="transform opacity-100 scale-100"
@@ -372,12 +374,12 @@ export function ChatItemSelectPanel({
                                 )}
                                 onClick={() => onUnarchive(chat.id)}
                                 aria-label={i18n._({
-                                  id: "rOtf7B",
+                                  id: "rOtf7B" /* Unarchive Chat */,
                                 })}
                               >
                                 <ArchiveBoxIcon className="w-4 h-4" />
                                 <span>
-                                  <Trans id="5JOLV9" />
+                                  <Trans id="5JOLV9" /* Unarchive */ />
                                 </span>
                               </Button>
                             </MenuItem>
@@ -386,7 +388,7 @@ export function ChatItemSelectPanel({
                               <MenuItem>
                                 <Button
                                   data-element-id="edit-title-button"
-                                  onClick={D10}
+                                  onClick={updateFlag}
                                   menuFocus
                                   rounded="md"
                                   layout="row"
@@ -402,7 +404,7 @@ export function ChatItemSelectPanel({
                                 >
                                   <EditPencilIcon className="w-4 h-4" />
                                   <span>
-                                    <Trans id="8V61zL" />
+                                    <Trans id="8V61zL" /* Edit Title */ />
                                   </span>
                                 </Button>
                               </MenuItem>
@@ -426,9 +428,9 @@ export function ChatItemSelectPanel({
                                   <TagIcon className="w-4 h-4" />
                                   <span>
                                     {chat.tags?.length ? (
-                                      <Trans id="ZRx6Ce" />
+                                      <Trans id="ZRx6Ce" /* Update Tags */ />
                                     ) : (
-                                      <Trans id="IKoyMv" />
+                                      <Trans id="IKoyMv" /* Add Tags */ />
                                     )}
                                   </span>
                                 </Button>
@@ -454,7 +456,7 @@ export function ChatItemSelectPanel({
                                 >
                                   <FolderMoveIcon className="w-4 h-4" />
                                   <span>
-                                    <Trans id="_DMBqC" />
+                                    <Trans id="_DMBqC" /* Move To Folder */ />
                                   </span>
                                 </Button>
                               </MenuItem>
@@ -477,7 +479,7 @@ export function ChatItemSelectPanel({
                                 >
                                   <OverlappingSquaresIcon className="w-4 h-4" />
                                   <span>
-                                    <Trans id="euc6Ns" />
+                                    <Trans id="euc6Ns" /* Duplicate */ />
                                   </span>
                                 </Button>
                               </MenuItem>
@@ -500,7 +502,7 @@ export function ChatItemSelectPanel({
                                 >
                                   <ArchiveDownloadIcon className="w-4 h-4" />
                                   <span>
-                                    <Trans id="B495Gs" />
+                                    <Trans id="B495Gs" /* Archive */ />
                                   </span>
                                 </Button>
                               </MenuItem>
@@ -525,7 +527,7 @@ export function ChatItemSelectPanel({
                             >
                               <DocumentExportIcon className="w-4 h-4" />
                               <span>
-                                <Trans id="GS-Mus" />
+                                <Trans id="GS-Mus" /* Export */ />
                               </span>
                             </Button>
                           </MenuItem>
@@ -549,7 +551,7 @@ export function ChatItemSelectPanel({
                               >
                                 <ShareIcon className="w-4 h-4" />
                                 <span>
-                                  <Trans id="Z8lGw6" />
+                                  <Trans id="Z8lGw6" /* Share */ />
                                 </span>
                               </Button>
                             </MenuItem>
@@ -580,7 +582,7 @@ export function ChatItemSelectPanel({
                   overflow="xAuto"
                 >
                   {chat.tags.map((tag, index) => (
-                    <React.Fragment key={tag.id}>
+                    <Fragment key={tag.id}>
                       <Button
                         data-element-id="chat-item-tag-button"
                         data-element-key={tag.id}
@@ -599,7 +601,7 @@ export function ChatItemSelectPanel({
                       >
                         {tag.name}
                       </Button>
-                    </React.Fragment>
+                    </Fragment>
                   ))}
                 </Row>
               </Stack>
@@ -610,7 +612,7 @@ export function ChatItemSelectPanel({
               weight="normal"
               gapX="0.5"
               className={joinClassNames(
-                value === "always-dark"
+                resolvedSidebarTheme === "always-dark"
                   ? "text-white/70"
                   : "text-slate-900/70 dark:text-white/70",
               )}
@@ -619,7 +621,7 @@ export function ChatItemSelectPanel({
                 <div className="truncate [unicode-bidi:plaintext]">
                   {highlightedPreview || chat?.preview?.substring?.(0, 100) || (
                     <i>
-                      <Trans id="LU6cPE" />
+                      <Trans id="LU6cPE" /* No messages */ />
                     </i>
                   )}
                 </div>

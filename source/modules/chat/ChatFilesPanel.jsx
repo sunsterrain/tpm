@@ -1,8 +1,7 @@
 import { ChatInfoPanel } from "./ChatFilesPanelViews/ChatInfoPanel.jsx";
-import "react/jsx-runtime";
 import { useLingui } from "@lingui/react";
 import { i18n as sharedI18n } from "@lingui/core";
-import * as React from "react";
+import { useEffect, useMemo, useState } from "react";
 import { toast } from "react-hot-toast";
 import "@headlessui/react";
 import "../attachments/AttachmentTypeIcon.jsx";
@@ -22,7 +21,6 @@ import "../attachments/FileFormatAndMimeUtilities.jsx";
 import { createPersistedState } from "../LocalState.jsx";
 import "../ChatUtilities.jsx";
 import "../account/HostedUserProvider.jsx";
-import "js-cookie";
 import "../i18n/SnapshotErrorTranslations.jsx";
 import "../Toolbox.jsx";
 import "./ChatTitleRegeneration.jsx";
@@ -42,7 +40,6 @@ import { getAppStorage } from "../Storage.jsx";
 import { ContextUsageCalculator } from "./ContextUsageCalculator.jsx";
 import "../providers/ModelAndProviderIcons.jsx";
 import "./ExamplesFolderLocalization.jsx";
-let ChatFilesPanelApi;
 function ChatBubbleIcon({
   className = "",
   width = "18px",
@@ -63,40 +60,41 @@ function ChatBubbleIcon({
     </SvgIcon>
   );
 }
-let useSyncSettingsEnabledMap = createPersistedState(
+const useSyncSettingsEnabledMap = createPersistedState(
   "useSyncSettingsEnabledMap",
 );
-let FILE_FILTER = {
+const FILE_FILTER = {
   ALL: "all",
   MEDIA: "media",
   DOCUMENTS: "documents",
 };
-let VIEW_GRID = "grid";
-let VIEW_LIST = "list";
-let isMediaMimeType = (text) =>
+const VIEW_GRID = "grid";
+const VIEW_LIST = "list";
+const isMediaMimeType = (text) =>
   text?.startsWith("image/") || text?.startsWith("video/");
-let toTimestamp = (value) => {
-  let amount = value ? new Date(value).getTime() : 0 / 0;
+const toTimestamp = (createdAt) => {
+  const amount = createdAt ? new Date(createdAt).getTime() : 0 / 0;
   return Number.isNaN(amount) ? 0 : amount;
 };
 import "./ChatFilesPanelParts/ChatFileActions.jsx";
-let messageFWsBTs = {
-  id: "fWsBTs",
+const messageFWsBTs = {
+  id: "fWsBTs" /* Something went wrong. Please try again. */,
 };
-import "./ChatFilesPanelParts/ChatSnapshotsListView.jsx";
+import "./ChatFilesPanelParts/ChatSnapshotsList.jsx";
 import { StrokePath } from "../components/ui/StrokePath.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
-let callback = createPersistedState("useShowEstimatedCost");
-let useShowContextLengthIndicator = createPersistedState(
+const persistedState = createPersistedState("useShowEstimatedCost");
+const useShowContextLengthIndicator = createPersistedState(
   "useShowContextLengthIndicator",
 );
-let useShowNextMessageContentTokens = createPersistedState(
+const useShowNextMessageContentTokens = createPersistedState(
   "useShowNextMessageContentTokens",
 );
-let messageFWsBTs2 = {
-  id: "fWsBTs",
+const messageFWsBTs2 = {
+  id: "fWsBTs" /* Something went wrong. Please try again. */,
 };
-let helper = (value) => (value == null ? "0" : value.toLocaleString("en-US"));
+const getLocaleString = (value) =>
+  value == null ? "0" : value.toLocaleString("en-US");
 function ChatFilesPanel({
   chatID,
   modelInfo,
@@ -116,199 +114,211 @@ function ChatFilesPanel({
   onViewSnapshot,
   onClose,
 }) {
-  let { i18n } = useLingui(),
-    { getModelInfo } = useInstalledModels(),
-    [enabled, setEnabled] = callback(false),
-    [showContextLengthIndicator, setShowContextLengthIndicator] =
-      useShowContextLengthIndicator(true),
-    [showNextMessageContentTokens, setShowNextMessageContentTokens] =
-      useShowNextMessageContentTokens(false),
+  const { i18n } = useLingui();
+  const { getModelInfo } = useInstalledModels();
+  const [enabled, setEnabled] = persistedState(false);
+  const [showContextLengthIndicator, setShowContextLengthIndicator] =
+    useShowContextLengthIndicator(true);
+  const [showNextMessageContentTokens, setShowNextMessageContentTokens] =
+    useShowNextMessageContentTokens(false);
+  const {
+    lastAssistantMessage,
+    currentContextLength,
+    currentContextLengthPercent,
+    contextLengthImage,
+  } = ContextUsageCalculator({
+    messages,
+    modelInfo,
+    selectedMultimodelIDs,
+  });
+  const totalTokens = estimatedCost?.totalTokens || 0;
+  const createdAt = messages.find(
+    (message) => message.role === "user",
+  )?.createdAt;
+  const el = [
     {
-      lastAssistantMessage,
-      currentContextLength,
-      currentContextLengthPercent,
-      contextLengthImage,
-    } = ContextUsageCalculator({
-      messages,
-      modelInfo,
-      selectedMultimodelIDs,
-    }),
-    totalTokens = estimatedCost?.totalTokens || 0,
-    createdAt = messages.find((message) => message.role === "user")?.createdAt,
-    el = [
-      {
-        label: sharedI18n._({
-          id: "URmyfc",
-        }),
-        id: "about-this-chat",
-      },
-      {
-        label: sharedI18n._({
-          id: "sER-bs",
-        }),
-        id: "files",
-      },
-      {
-        label: sharedI18n._({
-          id: "Tz0i8g",
-        }),
-        id: "settings",
-      },
-      {
-        label: sharedI18n._({
-          id: "0caMy7",
-        }),
-        id: "history",
-      },
-    ],
-    [selectedTab, setSelectedTab] = React.useState(el[0]),
-    [downloading, setDownloading] = React.useState(false),
-    [count, setCount] = React.useState(0);
-  React.useEffect(() => {
-    chatID &&
+      label: sharedI18n._({
+        id: "URmyfc" /* Details */,
+      }),
+      id: "about-this-chat",
+    },
+    {
+      label: sharedI18n._({
+        id: "sER-bs" /* Files */,
+      }),
+      id: "files",
+    },
+    {
+      label: sharedI18n._({
+        id: "Tz0i8g" /* Settings */,
+      }),
+      id: "settings",
+    },
+    {
+      label: sharedI18n._({
+        id: "0caMy7" /* History */,
+      }),
+      id: "history",
+    },
+  ];
+  const [selectedTab, setSelectedTab] = useState(el[0]);
+  const [downloading, setDownloading] = useState(false);
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    if (chatID) {
       getAppStorage()
         .get("CHAT_" + chatID)
         .then((result) => {
-          result && setCount(JSON.stringify(result).length);
-        });
-  }, [chatID]);
-  let items = React.useMemo(
-      () =>
-        messages
-          .map((message) =>
-            message.type === "tm_multi_responses"
-              ? message.responses.map((response) => response.messages).flat()
-              : message,
-          )
-          .flat(),
-      [messages],
-    ),
-    value = React.useMemo(
-      () =>
-        items
-          .map((item) => item.model)
-          .filter(Boolean)
-          .filter((item, index, list) => list.indexOf(item) === index)
-          .map((item) => getModelInfo(item))
-          .filter(Boolean),
-      [items, getModelInfo],
-    ),
-    { attachments, internalDataSize } = React.useMemo(() => {
-      let map = new Map(),
-        items2 = [],
-        options = {
-          messages,
-        };
-      Object.entries(attachmentRegistry || {}).forEach(([value2, value3]) => {
-        if (value3.source?.kind === BLOCK_SOURCE.INTERNAL)
-          return void items2.push(value3);
-        let blobID = value3.sync?.blobID || value3.metadata?.localBlobID;
-        blobID &&
-          !map.has(blobID) &&
-          map.set(blobID, {
-            attachmentID: value2,
-            createdAt: value3.createdAt,
-            ...(value3.sync?.blobID && {
-              blobID: value3.sync.blobID,
-            }),
-            ...(value3.metadata?.localBlobID && {
-              localBlobID: value3.metadata.localBlobID,
-            }),
-            metadata: value3.metadata,
-            syncURL: value3.sync?.url,
-          });
-      });
-      collectLocalBlobAttachments(options).forEach((item) => {
-        let { localBlobID, metadata, messageUUID } = item;
-        messageUUID &&
-          localBlobID &&
-          !map.has(localBlobID) &&
-          map.set(localBlobID, {
-            localBlobID,
-            metadata,
-            messageUUID,
-          });
-      });
-      collectSyncedBlobs(options).forEach((item) => {
-        let { blobID, metadata, messageUUID, url } = item;
-        blobID &&
-          messageUUID &&
-          !map.has(blobID) &&
-          map.set(blobID, {
-            blobID,
-            ...(metadata?.localBlobID && {
-              localBlobID: metadata.localBlobID,
-            }),
-            metadata,
-            syncURL: url,
-            messageUUID,
-          });
-      });
-      let callback2 = (value2) =>
-          !!(
-            value2.metadata?.name?.match(/^thought-signature-.*\.txt$/) ||
-            value2.metadata?.name?.match(/^reasoning_details_.*\.txt$/) ||
-            value2.internalBlob
-          ),
-        array = Array.from(map.values());
-      items2.push(...array.filter(callback2));
-      return {
-        attachments: array.filter((item) => !callback2(item)),
-        internalDataSize: items2.length
-          ? items2.reduce(
-              (accumulator, item) => accumulator + (item.metadata?.size || 0),
-              0,
-            )
-          : null,
-      };
-    }, [messages, attachmentRegistry]),
-    helper2 = async (value2) => {
-      try {
-        let text;
-        setDownloading(true);
-        let name = value2.metadata?.name || "attachment";
-        if (value2?.syncURL) {
-          let fetchResult;
-          try {
-            fetchResult = await fetch(value2.syncURL);
-          } catch (error) {
-            toast.error(
-              i18n._(
-                sharedI18n._({
-                  id: "fCIzix",
-                }),
-              ),
-            );
-            return;
+          if (result) {
+            setCount(JSON.stringify(result).length);
           }
-          let blob = await fetchResult.blob();
-          text = URL.createObjectURL(blob);
-        } else
-          value2?.localBlobID &&
-            (text = await getBlobObjectURL(value2.localBlobID));
-        if (!text)
-          return void toast.error(
+        });
+    }
+  }, [chatID]);
+  const items = useMemo(
+    () =>
+      messages
+        .map((message) =>
+          message.type === "tm_multi_responses"
+            ? message.responses.map((response) => response.messages).flat()
+            : message,
+        )
+        .flat(),
+    [messages],
+  );
+  const value = useMemo(
+    () =>
+      items
+        .map((item) => item.model)
+        .filter(Boolean)
+        .filter((item, index, list) => list.indexOf(item) === index)
+        .map((item) => getModelInfo(item))
+        .filter(Boolean),
+    [items, getModelInfo],
+  );
+  const { attachments, internalDataSize } = useMemo(() => {
+    const map = new Map();
+    const items2 = [];
+    const chat = {
+      messages,
+    };
+    Object.entries(attachmentRegistry || {}).forEach(
+      ([attachmentID, attachmentRegistryEntry]) => {
+        if (attachmentRegistryEntry.source?.kind === BLOCK_SOURCE.INTERNAL) {
+          items2.push(attachmentRegistryEntry);
+          return;
+        }
+        const blobID =
+          attachmentRegistryEntry.sync?.blobID ||
+          attachmentRegistryEntry.metadata?.localBlobID;
+        if (blobID && !map.has(blobID)) {
+          map.set(blobID, {
+            attachmentID,
+            createdAt: attachmentRegistryEntry.createdAt,
+            ...(attachmentRegistryEntry.sync?.blobID && {
+              blobID: attachmentRegistryEntry.sync.blobID,
+            }),
+            ...(attachmentRegistryEntry.metadata?.localBlobID && {
+              localBlobID: attachmentRegistryEntry.metadata.localBlobID,
+            }),
+            metadata: attachmentRegistryEntry.metadata,
+            syncURL: attachmentRegistryEntry.sync?.url,
+          });
+        }
+      },
+    );
+    collectLocalBlobAttachments(chat).forEach((localBlobAttachment) => {
+      const { localBlobID, metadata, messageUUID } = localBlobAttachment;
+      if (messageUUID && localBlobID && !map.has(localBlobID)) {
+        map.set(localBlobID, {
+          localBlobID,
+          metadata,
+          messageUUID,
+        });
+      }
+    });
+    collectSyncedBlobs(chat).forEach((syncedBlob) => {
+      const { blobID, metadata, messageUUID, url } = syncedBlob;
+      if (blobID && messageUUID && !map.has(blobID)) {
+        map.set(blobID, {
+          blobID,
+          ...(metadata?.localBlobID && {
+            localBlobID: metadata.localBlobID,
+          }),
+          metadata,
+          syncURL: url,
+          messageUUID,
+        });
+      }
+    });
+    const hasInternalBlob = (value2) =>
+      !!(
+        value2.metadata?.name?.match(/^thought-signature-.*\.txt$/) ||
+        value2.metadata?.name?.match(/^reasoning_details_.*\.txt$/) ||
+        value2.internalBlob
+      );
+    const array = Array.from(map.values());
+    items2.push(...array.filter(hasInternalBlob));
+    return {
+      attachments: array.filter((item) => !hasInternalBlob(item)),
+      internalDataSize: items2.length
+        ? items2.reduce(
+            (accumulator, item) => accumulator + (item.metadata?.size || 0),
+            0,
+          )
+        : null,
+    };
+  }, [messages, attachmentRegistry]);
+  const handleDownload = async (attachment) => {
+    try {
+      let objectURL;
+      setDownloading(true);
+      const name = attachment.metadata?.name || "attachment";
+      if (attachment?.syncURL) {
+        let fetchResult;
+        try {
+          fetchResult = await fetch(attachment.syncURL);
+        } catch (error) {
+          toast.error(
             i18n._(
               sharedI18n._({
-                id: "IQJp7q",
+                id: "fCIzix" /* Failed to fetch attachment. Please try again. */,
               }),
             ),
           );
-        let element = document.createElement("a");
-        element.setAttribute("href", text);
-        element.setAttribute("download", name);
-        document.body.appendChild(element);
-        element.click();
-        element.remove();
-        text.startsWith("blob:") &&
-          setTimeout(() => URL.revokeObjectURL(text), 100);
-      } catch (error) {
-        console.error("Failed to download attachment", error);
-        toast.error(i18n._(messageFWsBTs2));
-      } finally {
-        setDownloading(false);
+          return;
+        }
+        const blob = await fetchResult.blob();
+        objectURL = URL.createObjectURL(blob);
+      } else if (attachment?.localBlobID) {
+        objectURL = await getBlobObjectURL(attachment.localBlobID);
       }
-    };
+      if (!objectURL) {
+        toast.error(
+          i18n._(
+            sharedI18n._({
+              id: "IQJp7q" /* No attachment available for download */,
+            }),
+          ),
+        );
+        return;
+      }
+      const element = document.createElement("a");
+      element.setAttribute("href", objectURL);
+      element.setAttribute("download", name);
+      document.body.appendChild(element);
+      element.click();
+      element.remove();
+      if (objectURL.startsWith("blob:")) {
+        setTimeout(() => URL.revokeObjectURL(objectURL), 100);
+      }
+    } catch (error) {
+      console.error("Failed to download attachment", error);
+      toast.error(i18n._(messageFWsBTs2));
+    } finally {
+      setDownloading(false);
+    }
+  };
   return (
     <ChatInfoPanel
       el={el}
@@ -321,7 +331,7 @@ function ChatFilesPanel({
       attachments={attachments}
       internalDataSize={internalDataSize}
       downloading={downloading}
-      eu={helper2}
+      handleDownload={handleDownload}
       onDeleteAttachment={onDeleteAttachment}
       messages={messages}
       onMessageSelected={onMessageSelected}
@@ -329,23 +339,23 @@ function ChatFilesPanel({
       chatTitle={chatTitle}
       onRegenerateTitleClicked={onRegenerateTitleClicked}
       currentFolder={currentFolder}
-      U={createdAt}
+      createdAt={createdAt}
       lastAssistantMessage={lastAssistantMessage}
       selectedMultimodelIDs={selectedMultimodelIDs}
       showContextLengthIndicator={showContextLengthIndicator}
       contextLengthImage={contextLengthImage}
       currentContextLength={currentContextLength}
       currentContextLengthPercent={currentContextLengthPercent}
-      ex={items}
-      es={helper}
-      B={totalTokens}
+      ex2={items}
+      getLocaleString={getLocaleString}
+      totalTokens={totalTokens}
       estimatedCost={estimatedCost}
       modelInfo={modelInfo}
       promptCachingEnabled={promptCachingEnabled}
       isTemporaryChat={isTemporaryChat}
-      ec={count}
+      count={count}
       showCostEstimation={showCostEstimation}
-      em={value}
+      em2={value}
       setShowContextLengthIndicator={setShowContextLengthIndicator}
       showNextMessageContentTokens={showNextMessageContentTokens}
       setShowNextMessageContentTokens={setShowNextMessageContentTokens}
@@ -354,7 +364,7 @@ function ChatFilesPanel({
     />
   );
 }
-ChatFilesPanelApi = {
+const ChatFilesPanelApi = {
   default: ChatFilesPanel,
 };
 export { ChatFilesPanelApi };

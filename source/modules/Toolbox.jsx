@@ -4,11 +4,11 @@ import {
   TYPINGMIND_ATTACHMENT_TYPE,
   SYNC_FALLBACK_HEADER,
 } from "./state/ApplicationConstants.jsx";
-import JsCookieJsCookie from "js-cookie";
+import Cookies from "js-cookie";
 import { decodeJwt } from "jose";
 import "./state/RuntimeEnvironment.jsx";
 import "./state/SharedEnvironment.jsx";
-let TOOLBOX_BUILTIN_LIBRARIES = [
+const TOOLBOX_BUILTIN_LIBRARIES = [
   "papaparse",
   "xlsx",
   "lodash",
@@ -19,20 +19,20 @@ let TOOLBOX_BUILTIN_LIBRARIES = [
   "jimp",
   "ffmpeg",
 ];
-let text =
+const text =
   "Always try to reuse an existing session_id for related work. If the response says sessions are unavailable, each call starts fresh; include all required inputs in every call.";
-let options = {
+const options = {
   type: "string",
   description: `${text} Omit when no suitable session exists. If SESSION_UNAVAILABLE or SESSION_UNSUPPORTED is returned, omit session_id and recreate required state.`,
 };
-let value = String.raw`
+const JS_SESSION_SOURCE = String.raw`
   const session = globalThis.__toolboxSession ||= {
     state: Object.create(null),
     libraries: new Map(),
     variables: [],
   };
 `;
-let value2 = String.raw`
+const JS_LIBRARY_LOADER_SOURCE = String.raw`
     let libraryOffset = 0;
     for (const library of resources.libraryEntries || []) {
       const source = (resources.libraryCode || '').slice(libraryOffset, libraryOffset + library.length);
@@ -42,9 +42,9 @@ let value2 = String.raw`
       session.libraries.set(library.hash, library.name);
     }
 `;
-function wrapToolboxSession(value3) {
+function wrapToolboxSession(describeToolboxSessionResult) {
   return `<TOOLBOX_SESSION>
-${JSON.stringify(value3)}
+${JSON.stringify(describeToolboxSessionResult)}
 </TOOLBOX_SESSION>`;
 }
 function describeToolboxSession({ session, response, language }) {
@@ -70,56 +70,60 @@ function describeToolboxSession({ session, response, language }) {
           "Persistent sessions are unavailable. Each call starts fresh. Omit session_id; include all required attachments, libraries or packages, and code to recreate the state in every call.",
       };
 }
-let number = 2e4;
-let text2 = `${number.toLocaleString("en-US")} characters`;
-let text3 = "Use output.file to hand over large data.";
-let text4 = `Text output (returned values, printed text and logs together) is capped at ${text2}: the start and the end are kept and the middle is cut. ${text3}`;
-let callback = (text5, value3) => {
-  let value4 = text5.charCodeAt(value3);
+const number = 2e4;
+const OUTPUT_LIMIT_LABEL = `${number.toLocaleString("en-US")} characters`;
+const OUTPUT_FILE_HINT = "Use output.file to hand over large data.";
+const OUTPUT_LIMIT_NOTE = `Text output (returned values, printed text and logs together) is capped at ${OUTPUT_LIMIT_LABEL}: the start and the end are kept and the middle is cut. ${OUTPUT_FILE_HINT}`;
+const isLowSurrogate = (match, value3) => {
+  const value4 = match.charCodeAt(value3);
   return value4 >= 56320 && value4 <= 57343;
 };
-let truncateTextsToBudget = (items) => {
+const truncateTextsToBudget = (items) => {
   if (
     items.reduce((accumulator, item) => accumulator + item.length, 0) <= number
   )
     return items;
-  let map = new Map(),
-    value3 = number,
-    sorted = items
-      .map((item, index) => index)
-      .sort((left, right) => items[left].length - items[right].length);
+  const map = new Map();
+  let value3 = number;
+  const sorted = items
+    .map((item, index) => index)
+    .sort((left, right) => items[left].length - items[right].length);
   sorted.forEach((item, index) => {
-    let value4 = Math.floor(value3 / (sorted.length - index)),
-      value5 = Math.min(items[item].length, value4);
+    const value4 = Math.floor(value3 / (sorted.length - index));
+    const value5 = Math.min(items[item].length, value4);
     map.set(item, value5);
     value3 -= value5;
   });
   return items.map((item, index) =>
-    ((text5, value4 = number) => {
-      if (typeof text5 != "string" || text5.length <= value4) return text5;
+    ((match, value4 = number) => {
+      if (typeof match != "string" || match.length <= value4) return match;
       let value5 = Math.floor(value4 / 2);
-      callback(text5, value5) && value5--;
-      let amount = text5.length - (value4 - value5);
-      callback(text5, amount) && amount++;
-      let amount2 = amount - value5;
+      if (isLowSurrogate(match, value5)) {
+        value5--;
+      }
+      let amount = match.length - (value4 - value5);
+      if (isLowSurrogate(match, amount)) {
+        amount++;
+      }
+      const amount2 = amount - value5;
       return [
-        text5.slice(0, value5),
-        `[Toolbox cut ${amount2.toLocaleString("en-US")} of ${text5.length.toLocaleString("en-US")} characters from the middle of this output: text output is capped at ${text2}. ${text3}]`,
-        text5.slice(amount),
+        match.slice(0, value5),
+        `[Toolbox cut ${amount2.toLocaleString("en-US")} of ${match.length.toLocaleString("en-US")} characters from the middle of this output: text output is capped at ${OUTPUT_LIMIT_LABEL}. ${OUTPUT_FILE_HINT}]`,
+        match.slice(amount),
       ].join("\n\n");
     })(item, map.get(index)),
   );
 };
 const Toolbox_W = (props) => {
-  let filtered = props.filter((prop) => prop?.type === "text"),
-    mapped = filtered.map((item) => String(item.text ?? "")),
-    truncateTextsToBudgetResult = truncateTextsToBudget(mapped);
+  const filtered = props.filter((prop) => prop?.type === "text");
+  const mapped = filtered.map((item) => String(item.text ?? ""));
+  const truncateTextsToBudgetResult = truncateTextsToBudget(mapped);
   if (truncateTextsToBudgetResult === mapped) return props;
-  let map = new Map(
+  const map = new Map(
     filtered.map((item, index) => [item, truncateTextsToBudgetResult[index]]),
   );
   return props.map((prop) => {
-    let value3 = map.get(prop);
+    const value3 = map.get(prop);
     return value3 === undefined || value3 === prop.text
       ? prop
       : {
@@ -128,7 +132,7 @@ const Toolbox_W = (props) => {
         };
   });
 };
-let TOOLBOX_RUN_JS_FUNCTION = {
+const TOOLBOX_RUN_JS_FUNCTION = {
   id: "toolbox_run_js",
   name: "Run JavaScript",
   openaiSpec: {
@@ -170,7 +174,7 @@ Revoke the Blob URL after drawing.
 Export PNG with await canvas.convertToBlob({ type: "image/png" }) on an OffscreenCanvas.
 When network access is disabled, only blob: and data: image sources are allowed.
 Return a value to produce text output; objects and arrays are serialized as JSON.
-${text4}
+${OUTPUT_LIMIT_NOTE}
 Create chat attachments with output.file({ filename, data, mimeType }); data accepts a string, Blob, File, ArrayBuffer,
 or typed array.
 Use a filename without paths. mimeType is optional and defaults to text/plain for strings, the Blob type when available,
@@ -219,8 +223,8 @@ Network access is disabled by default and controlled by the Toolbox setting.
   implementationType: "tm_internal",
   outputType: "respond_to_ai",
 };
-let TOOLBOX_RUN_JS_SOURCE = String.raw`async function toolbox_run_js({ code }, settings, resources = {}) {
-${value}
+const TOOLBOX_RUN_JS_SOURCE = String.raw`async function toolbox_run_js({ code }, settings, resources = {}) {
+${JS_SESSION_SOURCE}
   const getLibraries = () => [...new Set(session.libraries.values())]
     .filter(name => ${JSON.stringify(TOOLBOX_BUILTIN_LIBRARIES)}.includes(name));
   const getVariables = () => Object.entries(Object.getOwnPropertyDescriptors(session.state))
@@ -252,7 +256,7 @@ ${value}
   ));
   let stage = 'library initialization';
   try {
-${value2}
+${JS_LIBRARY_LOADER_SOURCE}
     stage = 'attachment preparation';
     const files = (resources.attachments || []).map(({ id, name, type, url }) => {
       const [header, base64] = url.split(';base64,');
@@ -350,7 +354,7 @@ ${value2}
     };
   }
 }`;
-let PYTHON_PACKAGES = [
+const PYTHON_PACKAGES = [
   "numpy",
   "pandas",
   "matplotlib",
@@ -366,7 +370,7 @@ let PYTHON_PACKAGES = [
   "jinja2",
   "jsonschema",
 ];
-let value7 = String.raw`
+const PYTHON_EXECUTE_SOURCE = String.raw`
 async def _toolbox_execute(source, files_json, namespace, output_files):
     import base64
     import contextlib
@@ -460,7 +464,7 @@ if "_toolbox_namespace" not in globals():
 
 await _toolbox_execute(_toolbox_source, _toolbox_files_json, _toolbox_namespace, _toolbox_output_files)
 `;
-let TOOLBOX_RUN_PYTHON_TOOL = {
+const TOOLBOX_RUN_PYTHON_TOOL = {
   id: "toolbox_run_python",
   name: "Run Python",
   openaiSpec: {
@@ -499,7 +503,7 @@ Their bytes are available in the virtual filesystem at files[0]["path"].
 Read text with pathlib.Path(files[0]["path"]).read_text(), bytes with .read_bytes(), or CSV with
 pd.read_csv(files[0]["path"]).
 Use print() or a final expression for text output; values use their Python string representation.
-${text4}
+${OUTPUT_LIMIT_NOTE}
 Create chat attachments with output.file(filename, data, mime_type=None).
 Data must be a string, bytes, bytearray, or memoryview; filenames must not contain paths.
 Text defaults to text/plain and bytes to application/octet-stream.
@@ -551,11 +555,11 @@ Network access is disabled by default and controlled by the Toolbox setting.
   implementationType: "tm_internal",
   outputType: "respond_to_ai",
 };
-let TOOLBOX_RUN_PYTHON_SOURCE = String.raw`async function toolbox_run_python({ code, packages = [] }, settings, resources = {}) {
-${value}
+const TOOLBOX_RUN_PYTHON_SOURCE = String.raw`async function toolbox_run_python({ code, packages = [] }, settings, resources = {}) {
+${JS_SESSION_SOURCE}
   let stage = 'library initialization';
   try {
-${value2}
+${JS_LIBRARY_LOADER_SOURCE}
     const python = session.python ||= await ToolboxPythonRuntime.createRuntime({
       stdout: () => {},
       stderr: () => {},
@@ -579,7 +583,7 @@ ${value2}
     python.globals.set('_toolbox_source', code);
     python.globals.set('_toolbox_files_json', JSON.stringify(files));
     stage = 'code execution';
-    const serialized = await python.runPythonAsync(${JSON.stringify(value7)});
+    const serialized = await python.runPythonAsync(${JSON.stringify(PYTHON_EXECUTE_SOURCE)});
     const result = JSON.parse(serialized);
     session.variables = result.variables;
     return { ...result, packages: [...session.packages] };
@@ -593,28 +597,28 @@ ${value2}
 }`;
 import { handleCodeFunctionBody } from "./ToolboxParts/handleCodeFunctionBody.jsx";
 function handleCodeLine({ code, line, column }) {
-  let parts = code.split(/\r\n|[\r\n\u2028\u2029]/),
-    value3 = Math.max(0, line - 2);
+  const parts = code.split(/\r\n|[\r\n\u2028\u2029]/);
+  const value3 = Math.max(0, line - 2);
   return parts
     .slice(value3, line + 1)
-    .flatMap((item, index) => {
-      let amount = value3 + index + 1,
-        number2 = amount === line ? Math.max(0, column - 101) : 0,
-        list = `${amount} | ${number2 ? "…" : ""}`,
-        text5 = `${list}${item.slice(number2, number2 + 300)}${item.length > number2 + 300 ? "…" : ""}`;
+    .flatMap((part, index) => {
+      const amount = value3 + index + 1;
+      const number2 = amount === line ? Math.max(0, column - 101) : 0;
+      const list = `${amount} | ${number2 ? "…" : ""}`;
+      const text5 = `${list}${part.slice(number2, number2 + 300)}${part.length > number2 + 300 ? "…" : ""}`;
       return amount === line
         ? [
             text5,
             " ".repeat(list.length) +
-              item.slice(number2, column - 1).replace(/[^\t]/g, " ") +
+              part.slice(number2, column - 1).replace(/[^\t]/g, " ") +
               "^",
           ]
         : [text5];
     })
     .join("\n");
 }
-import { ErrorCodeView } from "./ToolboxParts/ErrorCodeView.jsx";
-let TOOLBOX_PLUGIN = {
+import { formatExecutionError as ErrorCodeView } from "./ToolboxParts/formatExecutionError.jsx";
+const TOOLBOX_PLUGIN = {
   uuid: "43999a74-c4df-4e64-a1ea-c16d22b7a607",
   id: "toolbox_run_js",
   title: "Toolbox",
@@ -653,7 +657,7 @@ Network access is disabled by default.`,
   system: true,
   internalPlugin: true,
 };
-let items2 = [
+const MCP_CREDENTIAL_FIELDS = [
   {
     name: "MCP_CONNECTOR_URL",
     type: "text",
@@ -667,7 +671,7 @@ let items2 = [
     type: "password",
   },
 ];
-let items3 = [
+const PLUGIN_OAUTH_CREDENTIAL_FIELDS = [
   {
     name: "PLUGIN_OAUTH_CLIENT_ID",
     type: "text",
@@ -677,80 +681,88 @@ let items3 = [
     type: "password",
   },
 ];
-const resolveVariableDefaults = (value3, value4 = []) => {
-  let result = {},
-    mapped = items3.map((item) => item.name);
-  for (let item of [...(value4 || []), ...items2].filter(
+const resolveVariableDefaults = (pluginSettingValues, userSettings = []) => {
+  const result = {};
+  const mapped = PLUGIN_OAUTH_CREDENTIAL_FIELDS.map((item) => item.name);
+  for (const item of [...(userSettings || []), ...MCP_CREDENTIAL_FIELDS].filter(
     (item2) => !mapped.includes(item2?.name),
-  ))
-    item.name in value3 && value3[item.name] !== ""
-      ? (result[item.name] = value3[item.name])
-      : "defaultValue" in item
-        ? (result[item.name] = item.defaultValue)
-        : item.type === "enum"
-          ? (result[item.name] = item.values?.[0])
-          : item.type === "number"
-            ? (result[item.name] = 0)
-            : (item.type === "text" || item.type === "password") &&
-              (result[item.name] = "");
+  )) {
+    if (
+      item.name in pluginSettingValues &&
+      pluginSettingValues[item.name] !== ""
+    ) {
+      result[item.name] = pluginSettingValues[item.name];
+    } else if ("defaultValue" in item) {
+      result[item.name] = item.defaultValue;
+    } else if (item.type === "enum") {
+      result[item.name] = item.values?.[0];
+    } else if (item.type === "number") {
+      result[item.name] = 0;
+    } else if (item.type === "text" || item.type === "password") {
+      result[item.name] = "";
+    }
+  }
   return result;
 };
-const getPasswordVariableNames = (value3 = []) =>
-  [...(value3 || []), ...items2]
+const getPasswordVariableNames = (userSettings = []) =>
+  [...(userSettings || []), ...MCP_CREDENTIAL_FIELDS]
     .filter((item) => item?.type === "password")
     .map((item) => item.name);
-let MASKED_SECRET_PREFIX = "__TM_MASKED_SECRET__";
-let maskSecret = (value3) => {
+const MASKED_SECRET_PREFIX = "__TM_MASKED_SECRET__";
+const maskSecret = (value3) => {
   if (!value3) return value3;
-  let StringResult = String(value3);
+  const StringResult = String(value3);
   return (
     MASKED_SECRET_PREFIX +
     (StringResult.length > 3 ? StringResult.slice(-3) : "")
   );
 };
-let isMaskedSecret = (text5) =>
-  typeof text5 == "string" && text5.startsWith(MASKED_SECRET_PREFIX);
-new Set(items3.map((item) => item.name));
-const getMaskedSecretSuffix = (text5) =>
-  isMaskedSecret(text5) ? text5.slice(MASKED_SECRET_PREFIX.length) : "";
-let decodeJwtOrNull = (value3) => {
-  if (!value3) return null;
+const isMaskedSecret = (lastSentValue) =>
+  typeof lastSentValue == "string" &&
+  lastSentValue.startsWith(MASKED_SECRET_PREFIX);
+new Set(PLUGIN_OAUTH_CREDENTIAL_FIELDS.map((item) => item.name));
+const getMaskedSecretSuffix = (lastSentValue) =>
+  isMaskedSecret(lastSentValue)
+    ? lastSentValue.slice(MASKED_SECRET_PREFIX.length)
+    : "";
+const decodeJwtOrNull = (cloudToken) => {
+  if (!cloudToken) return null;
   try {
-    return decodeJwt(value3);
+    return decodeJwt(cloudToken);
   } catch {
     return null;
   }
 };
-let clampPercent = (value3) => {
-  let NumberResult = Number(value3);
+const clampPercent = (value3) => {
+  const NumberResult = Number(value3);
   return Number.isFinite(NumberResult)
     ? Math.min(100, Math.max(0, NumberResult))
     : 0;
 };
-let readCloudUserFromCookie = (value3) => {
-  let value32 = JsCookieJsCookie.get(value3);
-  if (!value32) return null;
-  let user = decodeJwtOrNull(value32)?.user;
+const readCloudUserFromCookie = (value3) => {
+  const cloudToken = Cookies.get(value3);
+  if (!cloudToken) return null;
+  const user = decodeJwtOrNull(cloudToken)?.user;
   return user?.id ? user : null;
 };
-let isAnonymousCloudUser = () =>
+const isAnonymousCloudUser = () =>
   readCloudUserFromCookie("typingmindcloud_token")?.externalUserID ===
   "anonymous";
 import { readOVERRIDESYNCENDPOINT } from "./ToolboxParts/readOVERRIDESYNCENDPOINT.jsx";
 const getOverrideSyncEndpoint = () => readOVERRIDESYNCENDPOINT().endpoint;
-let set = new Set([502, 503, 504]);
-let number3 = 0;
+const set = new Set([502, 503, 504]);
+let connectionAttempt = 0;
 class RequestFailureError extends Error {
-  constructor(value3) {
-    super(value3);
-    this.reason = value3;
+  constructor(reason) {
+    super(reason);
+    this.reason = reason;
   }
 }
-let callback5 = async (value3) => {
-  let abortController = new AbortController(),
-    setTimeoutResult = setTimeout(() => abortController.abort(), 5e3);
+const pingMcpServer = async (endpoint) => {
+  const abortController = new AbortController();
+  const setTimeoutResult = setTimeout(() => abortController.abort(), 5e3);
   try {
-    let response = await fetch(value3 + "/api/ping", {
+    const response = await fetch(endpoint + "/api/ping", {
       cache: "no-store",
       signal: abortController.signal,
     });
@@ -762,111 +774,116 @@ let callback5 = async (value3) => {
     clearTimeout(setTimeoutResult);
   }
 };
-let fetchSyncFallback = ({ path, init, reason }) => {
-  let headers = new Headers(init.headers);
+const fetchSyncFallback = ({ path, init, reason }) => {
+  const headers = new Headers(init.headers);
   headers.set(SYNC_FALLBACK_HEADER, reason);
   return fetch(path, {
     ...init,
-    headers: headers,
+    headers,
   });
 };
-let fetchSyncEndpoint = async ({ path, init = {} }) => {
-  let text5,
-    { endpoint, canFallBack } = readOVERRIDESYNCENDPOINT();
+const fetchSyncEndpoint = async ({ path, init = {} }) => {
+  let reason;
+  const { endpoint, canFallBack } = readOVERRIDESYNCENDPOINT();
   if (!canFallBack) return fetch(endpoint + path, init);
-  if (Date.now() < number3)
+  if (Date.now() < connectionAttempt)
     return fetchSyncFallback({
       path,
       init,
       reason: "remembered",
     });
   try {
-    let value3 = await (({ endpoint: endpoint2, path: path2, init: init2 }) =>
+    const response = await (({ endpoint, path, init }) =>
       new Promise((resolve, reject) => {
-        let abortController = new AbortController(),
-          signal = init2.signal,
-          flag = false,
-          value4 = null,
-          value5 = null,
-          callback6 = (callback7, value9) => {
-            if (!flag) {
-              flag = true;
-              clearTimeout(value4);
-              clearTimeout(value5);
-              signal?.removeEventListener("abort", helper);
-              callback7(value9);
-            }
-          };
-        function helper() {
+        const abortController = new AbortController();
+        const signal = init.signal;
+        let flag = false;
+        let timer = null;
+        let timer2 = null;
+        const callback6 = (reject, requestFailureError) => {
+          if (!flag) {
+            flag = true;
+            clearTimeout(timer);
+            clearTimeout(timer2);
+            signal?.removeEventListener("abort", handleEvent);
+            reject(requestFailureError);
+          }
+        };
+        function handleEvent() {
           abortController.abort(signal.reason);
         }
-        signal?.aborted
-          ? abortController.abort(signal.reason)
-          : signal?.addEventListener("abort", helper);
-        let callback8 = (value9) => {
-            callback6(reject, new RequestFailureError(value9));
-            abortController.abort();
-          },
-          callback9 = () => {
-            value4 = setTimeout(async () => {
-              let callback5Result = await callback5(endpoint2);
-              if (!flag) {
-                if (callback5Result) return void callback9();
-                callback8("timeout");
+        if (signal?.aborted) {
+          abortController.abort(signal.reason);
+        } else {
+          signal?.addEventListener("abort", handleEvent);
+        }
+        const handleAbortAbortController = (value9) => {
+          callback6(reject, new RequestFailureError(value9));
+          abortController.abort();
+        };
+        const callback9 = () => {
+          timer = setTimeout(async () => {
+            const callback5Result = await pingMcpServer(endpoint);
+            if (!flag) {
+              if (callback5Result) {
+                callback9();
+                return;
               }
-            }, 2e4);
-          };
+              handleAbortAbortController("timeout");
+            }
+          }, 2e4);
+        };
         callback9();
-        value5 = setTimeout(() => callback8("max_wait"), 6e5);
-        fetch(endpoint2 + path2, {
-          ...init2,
+        timer2 = setTimeout(() => handleAbortAbortController("max_wait"), 6e5);
+        fetch(endpoint + path, {
+          ...init,
           signal: abortController.signal,
         }).then(
           (result) => callback6(resolve, result),
-          (value9) => callback6(reject, value9),
+          (error) => callback6(reject, error),
         );
       }))({
       endpoint,
       path,
       init,
     });
-    if (!set.has(value3.status)) return value3;
-    text5 = `status_${value3.status}`;
-    value3.body?.cancel().catch(() => {});
+    if (!set.has(response.status)) return response;
+    reason = `status_${response.status}`;
+    response.body?.cancel().catch(() => {});
   } catch (error) {
-    if (error instanceof RequestFailureError) text5 = error.reason;
-    else if (error instanceof TypeError) text5 = "network";
+    if (error instanceof RequestFailureError) reason = error.reason;
+    else if (error instanceof TypeError) reason = "network";
     else throw error;
   }
-  number3 = Date.now() + 3e5;
+  connectionAttempt = Date.now() + 3e5;
   console.warn(
-    `Sync host ${endpoint} failed (${text5}): using the current origin for 5 minutes`,
+    `Sync host ${endpoint} failed (${reason}): using the current origin for 5 minutes`,
   );
   return fetchSyncFallback({
     path,
     init,
-    reason: text5,
+    reason,
   });
 };
-function helper2(value3, value4) {
+function rotateRight(value3, value4) {
   return (value3 << value4) | (value3 >>> (32 - value4));
 }
 const Toolbox = class {
   constructor() {
     this.ids = [];
   }
-  addItemID(value3) {
-    this.ids.push(value3);
+  addItemID(id) {
+    this.ids.push(id);
   }
   getShortIDs() {
-    return this.ids.filter(Boolean).map((item) => item.substring(0, 18));
+    return this.ids.filter(Boolean).map((id) => id.substring(0, 18));
   }
   getChecksum() {
     return this.getShortIDs().sort().join("\n");
   }
   getChecksumDiff(text5) {
-    let parts = text5.split("\n"),
-      items = this.getShortIDs();
+    const parts = text5.split("\n");
+    const items = this.getShortIDs();
     return {
       extra: items.filter((item) => !parts.includes(item)),
       missing: parts.filter((part) => !items.includes(part)),

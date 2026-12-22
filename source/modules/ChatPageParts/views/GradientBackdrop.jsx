@@ -1,9 +1,10 @@
 import { Stack } from "../../components/ui/Stack.jsx";
 import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
 import { Column } from "../../components/ui/Column.jsx";
-import { joinClassNames } from "../../ChatUtilities.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
+import "../../ChatUtilities.jsx";
 import { Text } from "../../components/ui/Text.jsx";
-let alt2 = "Mirel Vasile";
+const alt = "Mirel Vasile";
 export function GradientBackdrop({ className }) {
   return (
     <Column
@@ -39,7 +40,7 @@ export function GradientBackdrop({ className }) {
           <img
             decoding="async"
             src="/assets/landing-page/mirel-vasile.webp"
-            alt={alt2}
+            alt={alt}
           />
         </Stack>
         <Column
@@ -48,7 +49,7 @@ export function GradientBackdrop({ className }) {
           textAlign="start"
           extraClassName="text-slate-900"
         >
-          <b>{alt2}</b>
+          <b>{alt}</b>
           <Text scale="xs" className="sm:text-base">
             Co-founder Nextasee and Anticipal
           </Text>

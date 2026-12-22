@@ -131,6 +131,14 @@ step("presets", "source/modules");
 step("class-components", "source/modules");
 // Groups of elements that repeat across screens become components in components/blocks (scripts/blocks.mjs).
 step("blocks", "source/modules");
+// What the compiler wrote back into what people write: useState instead of React.useState, if instead of && chains, early constants (scripts/idioms.mjs).
+step("idioms", "source/modules");
+// Readable names for variables, props, components and files, partly from scripts/hand-names.json (scripts/give-names.mjs).
+step("give-names", "source/modules", "source/pages");
+// One joinClassNames, icons from @heroicons/react, no leftover empty imports (scripts/shared-helpers.mjs).
+step("shared-helpers", "source/modules");
+// The English text next to each message id, as a comment (scripts/message-comments.mjs).
+step("message-comments", "source/modules");
 run(
   "node_modules/prettier/bin/prettier.cjs",
   "--write",

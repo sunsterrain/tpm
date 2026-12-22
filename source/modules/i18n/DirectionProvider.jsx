@@ -1,12 +1,15 @@
-import * as React from "react";
-import "react/jsx-runtime";
-var value = React.createContext(undefined);
+import { createContext, useContext } from "react";
+const DirectionContext = createContext(undefined);
 const Provider = (props) => {
-  let { dir, children } = props;
-  return <value.Provider value={dir}>{children}</value.Provider>;
+  const { dir, children } = props;
+  return (
+    <DirectionContext.Provider value={dir}>
+      {children}
+    </DirectionContext.Provider>
+  );
 };
 function useDirection(value2) {
-  let value3 = React.useContext(value);
+  const value3 = useContext(DirectionContext);
   return value2 || value3 || "ltr";
 }
 export { Provider };

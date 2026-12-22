@@ -3,12 +3,12 @@ import { LabeledToggleSwitch } from "../../ui/LabeledToggleSwitch.jsx";
 import { SelectField } from "../../components/ui/SelectField.jsx";
 export function AgentsEditorAssignModelCheckbox({
   _,
-  enabled2,
-  items2,
-  setEnabled2,
+  enabled2: enabled,
+  agentEditorStateItems,
+  setEnabled2: setEnabled,
   setEnabled5,
-  setState11,
-  state11,
+  setState11: setState,
+  agentEditorState,
 }) {
   return (
     <Column gap="2">
@@ -17,23 +17,23 @@ export function AgentsEditorAssignModelCheckbox({
           data-element-id="agents-editor-assign-model-checkbox"
           className="text-gray-200"
           label={_({
-            id: "0CRwo2",
+            id: "0CRwo2" /* Assign a specific model to this AI agent */,
           })}
           description={_({
-            id: "4aBfTf",
+            id: "4aBfTf" /* Users can't change the model when using this AI agent. */,
           })}
-          enabled={enabled2}
-          setEnabled={(enabled22) => {
-            setEnabled2(enabled22);
-            if (enabled22) setState11(items2[0].id);
+          enabled={enabled}
+          setEnabled={(enabled) => {
+            setEnabled(enabled);
+            if (enabled) setState(agentEditorStateItems[0].id);
             else {
-              setState11(null);
+              setState(null);
               setEnabled5(false);
             }
           }}
         />
       </div>
-      {enabled2 ? (
+      {enabled ? (
         <SelectField
           data-element-id="agents-editor-model-select"
           variant="ringGrayPlain"
@@ -41,23 +41,27 @@ export function AgentsEditorAssignModelCheckbox({
           rounded="md"
           layout="borderless"
           className="dark:ring-gray-500 dark:focus:ring-blue-500"
-          value={state11 || ""}
+          value={agentEditorState || ""}
           onChange={(event) => {
-            let value = event.target.value || null;
-            setState11(value);
-            value || setEnabled2(false);
+            const inputValue = event.target.value || null;
+            setState(inputValue);
+            if (!inputValue) {
+              setEnabled(false);
+            }
           }}
         >
           {[
-            ...(state11 !== null &&
-            !items2.map((item) => item.id).includes(state11)
+            ...(agentEditorState !== null &&
+            !agentEditorStateItems
+              .map((agentEditorStateItem) => agentEditorStateItem.id)
+              .includes(agentEditorState)
               ? [
                   {
-                    id: state11,
+                    id: agentEditorState,
                     title:
                       "⚠️ " +
                       _({
-                        id: "UUd8gD",
+                        id: "UUd8gD" /* The selected model is unavailable. Please select another option */,
                       }),
                   },
                 ]
@@ -65,10 +69,10 @@ export function AgentsEditorAssignModelCheckbox({
             {
               id: "",
               title: _({
-                id: "EdQY6l",
+                id: "EdQY6l" /* None */,
               }),
             },
-            ...items2,
+            ...agentEditorStateItems,
           ].map((item) => (
             <option value={item.id} key={item.id}>
               {item.title}

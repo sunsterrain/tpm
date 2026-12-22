@@ -7,7 +7,7 @@ import "../../components/ui/Text.jsx";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import { HelpCircleOutlineIcon } from "../../icons/ReactIconsLargeSolidPack.jsx";
-import { ModelsOpenrouterSearchInputView } from "../ModelsOpenrouterSearchInputView.jsx";
+import { ModelsOpenrouterSearchInput } from "../ModelsOpenrouterSearchInput.jsx";
 import { RequiredLabel } from "../../components/common/RequiredLabel.jsx";
 export function CustomModelOpenrouterApiKeyInput({
   _,
@@ -16,14 +16,14 @@ export function CustomModelOpenrouterApiKeyInput({
   models,
   selectedOrModels,
   setSelectedOrModels,
-  setValue6,
+  setValue6: setValue,
   value6,
 }) {
   return (
     <Stack space="5">
       <div>
         <RequiredLabel className={formLabelClasses}>
-          <Trans id="gIGMO1" />
+          <Trans id="gIGMO1" /* Open Router API Key */ />
         </RequiredLabel>
         <Column responsiveRow gap="2">
           <input
@@ -32,9 +32,9 @@ export function CustomModelOpenrouterApiKeyInput({
             type="password"
             disabled={isDisabled}
             value={value6}
-            onChange={(event) => setValue6(event.target.value)}
+            onChange={(event) => setValue(event.target.value)}
             placeholder={_({
-              id: "hITuUq",
+              id: "hITuUq" /* Enter Open Router API Key */,
             })}
             className={modelInputClasses}
             onKeyDown={(event) => {
@@ -52,7 +52,7 @@ export function CustomModelOpenrouterApiKeyInput({
           >
             {isDisabled ? <LoadingSpinner /> : null}
             <span>
-              <Trans id="q9j23-" />
+              <Trans id="q9j23-" /* Check API Key */ />
             </span>
           </ThemedButton>
         </Column>
@@ -65,12 +65,14 @@ export function CustomModelOpenrouterApiKeyInput({
         >
           <HelpCircleOutlineIcon className="h-3.5 w-3.5 mt-[1px] flex-shrink-0" />
           <p>
-            <Trans id="FfhpVw" />
+            <Trans
+              id="FfhpVw" /* Your API key is used to authenticate model requests and stays in your browser. */
+            />
           </p>
         </Row>
       </div>
       {models.length ? (
-        <ModelsOpenrouterSearchInputView
+        <ModelsOpenrouterSearchInput
           models={models}
           selectedOrModels={selectedOrModels}
           setSelectedOrModels={setSelectedOrModels}

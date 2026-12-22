@@ -1,31 +1,29 @@
 import { pointerWithin } from "@dnd-kit/core";
-export let folderCollisionDetection = (value) => {
-  let matches = value.active.data.current?.type === "FOLDER",
-    value2 = pointerWithin({
-      ...value,
-      droppableContainers: value.droppableContainers.filter(
-        (droppableContainer2) => {
-          let current = droppableContainer2.data.current;
-          return (
-            current?.folderID && (matches || current.position === "inside")
-          );
-        },
-      ),
-    }).sort((left, right) => {
-      let current = left.data.droppableContainer.data.current,
-        current2 = right.data.droppableContainer.data.current;
-      return (
-        current2.depth - current.depth ||
-        Number(current.position === "inside") -
-          Number(current2.position === "inside")
-      );
-    })[0];
+export const folderCollisionDetection = (value) => {
+  const matches = value.active.data.current?.type === "FOLDER";
+  const value2 = pointerWithin({
+    ...value,
+    droppableContainers: value.droppableContainers.filter(
+      (droppableContainer) => {
+        const current = droppableContainer.data.current;
+        return current?.folderID && (matches || current.position === "inside");
+      },
+    ),
+  }).sort((left, right) => {
+    const current = left.data.droppableContainer.data.current;
+    const current2 = right.data.droppableContainer.data.current;
+    return (
+      current2.depth - current.depth ||
+      Number(current.position === "inside") -
+        Number(current2.position === "inside")
+    );
+  })[0];
   if (!value2) return [];
-  let droppableContainer = value2.data.droppableContainer;
+  const droppableContainer = value2.data.droppableContainer;
   if (matches) {
-    let items = [value.active.data.current.folder];
+    const items = [value.active.data.current.folder];
     for (; items.length; ) {
-      let last = items.pop();
+      const last = items.pop();
       if (last.id === droppableContainer.data.current.folderID) return [];
       items.push(...(last.children || []));
     }

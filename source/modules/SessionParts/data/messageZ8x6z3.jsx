@@ -1,3 +1,3 @@
-export let messageZ8x6z3 = {
-  id: "Z8x6z3",
+export const messageZ8x6z3 = {
+  id: "Z8x6z3" /* This sync has too much data to upload at once. Your data is still on this device. Contact... */,
 };

@@ -1,5 +1,5 @@
 import { isChatFeatureEnabled } from "../../ChatUtilities.jsx";
-import * as React from "react";
+import { useCallback, useEffect, useMemo } from "react";
 import { mergeIntoMessageField } from "../../ChatPage.jsx";
 import "../../ui/InteractionHooks.jsx";
 export function useChatComposerHandleMessageContentUpdate({
@@ -14,84 +14,104 @@ export function useChatComposerHandleMessageContentUpdate({
   persisted,
   setContent,
   setDraftContent,
-  state,
-  state3,
+  state: draftKey,
+  draftAttachments,
 }) {
-  let isChatFeatureEnabledResult2 = isChatFeatureEnabled(
+  const isChatFeatureEnabledResult = isChatFeatureEnabled(
     "useMemory",
     chatFeatures,
   );
-  let memories = React.useMemo(
+  const memories = useMemo(
     () =>
-      isChatFeatureEnabledResult2 && fallbackCharacter
+      isChatFeatureEnabledResult && fallbackCharacter
         ? getMemoriesByEntity({
             entity: "agent",
             entityID: fallbackCharacter.id,
           })
         : [],
-    [isChatFeatureEnabledResult2, fallbackCharacter, getMemoriesByEntity],
+    [isChatFeatureEnabledResult, fallbackCharacter, getMemoriesByEntity],
   );
-  let memories2 = React.useMemo(
+  const memories2 = useMemo(
     () =>
-      isChatFeatureEnabledResult2 && flag10?.id
+      isChatFeatureEnabledResult && flag10?.id
         ? getMemoriesByEntity({
             entity: "agent",
             entityID: flag10.id,
           })
         : [],
-    [isChatFeatureEnabledResult2, flag10?.id, getMemoriesByEntity],
+    [isChatFeatureEnabledResult, flag10?.id, getMemoriesByEntity],
   );
-  let value20 = isChatFeatureEnabledResult2 ? memorySettings : null;
-  let callback9 = React.useCallback(() => {
+  const activeMemorySettings = isChatFeatureEnabledResult
+    ? memorySettings
+    : null;
+  const clearDraft = useCallback(() => {
     setDraftContent((previousDraftContent) => {
-      if (!previousDraftContent || !(state in previousDraftContent))
+      if (!previousDraftContent || !(draftKey in previousDraftContent))
         return previousDraftContent || {};
-      let { [state]: value6, ...value14 } = previousDraftContent;
-      return value14;
+      const { [draftKey]: value6, ...rest } = previousDraftContent;
+      return rest;
     });
-  }, [state, setDraftContent]);
-  let handleMessageContentUpdate = React.useCallback(
-    (callback6) => {
-      if (typeof callback6 == "function")
+  }, [draftKey, setDraftContent]);
+  const handleMessageContentUpdate = useCallback(
+    (content) => {
+      if (typeof content == "function")
         setContent((previousContent) => {
-          let text5 = callback6(previousContent);
-          typeof text5 != "string" ||
-            -1 !== edittingIndex ||
-            isTemporaryChat ||
+          const content2 = content(previousContent);
+          if (
+            !(
+              typeof content2 != "string" ||
+              edittingIndex !== -1 ||
+              isTemporaryChat
+            )
+          ) {
             setDraftContent((previousDraftContent) =>
-              mergeIntoMessageField(previousDraftContent, state, {
-                content: text5,
+              mergeIntoMessageField(previousDraftContent, draftKey, {
+                content: content2,
               }),
             );
-          return text5;
+          }
+          return content2;
         });
       else {
-        setContent(callback6);
-        typeof callback6 != "string" ||
-          -1 !== edittingIndex ||
-          isTemporaryChat ||
+        setContent(content);
+        if (
+          !(
+            typeof content != "string" ||
+            edittingIndex !== -1 ||
+            isTemporaryChat
+          )
+        ) {
           setDraftContent((previousDraftContent) =>
-            mergeIntoMessageField(previousDraftContent, state, {
-              content: callback6,
+            mergeIntoMessageField(previousDraftContent, draftKey, {
+              content,
             }),
           );
+        }
       }
     },
-    [state, edittingIndex, isTemporaryChat, setDraftContent, setContent],
+    [draftKey, edittingIndex, isTemporaryChat, setDraftContent, setContent],
   );
-  React.useEffect(() => {
-    -1 !== edittingIndex ||
-      isTemporaryChat ||
+  useEffect(() => {
+    if (!(edittingIndex !== -1 || isTemporaryChat)) {
       setDraftContent((previousDraftContent) =>
-        mergeIntoMessageField(previousDraftContent, state, {
-          attachmentFiles: state3,
+        mergeIntoMessageField(previousDraftContent, draftKey, {
+          attachmentFiles: draftAttachments,
         }),
       );
-  }, [state, state3, edittingIndex, isTemporaryChat, setDraftContent]);
-  React.useEffect(() => {
-    isTemporaryChat && callback9();
-  }, [callback9, isTemporaryChat]);
-  React.useEffect(() => {
+    }
+  }, [
+    draftKey,
+    draftAttachments,
+    edittingIndex,
+    isTemporaryChat,
+    setDraftContent,
+  ]);
+  useEffect(() => {
+    if (isTemporaryChat) {
+      clearDraft();
+    }
+  }, [clearDraft, isTemporaryChat]);
+  useEffect(() => {
     if (isTemporaryChat && persisted)
       return () => {
         chatController.stopAllGenerators();
@@ -99,11 +119,11 @@ export function useChatComposerHandleMessageContentUpdate({
       };
   }, [chatController, isTemporaryChat, persisted]);
   return {
-    callback9,
+    clearDraft,
     handleMessageContentUpdate,
-    isChatFeatureEnabledResult2,
+    isChatFeatureEnabledResult2: isChatFeatureEnabledResult,
     memories,
     memories2,
-    value20,
+    activeMemorySettings,
   };
 }

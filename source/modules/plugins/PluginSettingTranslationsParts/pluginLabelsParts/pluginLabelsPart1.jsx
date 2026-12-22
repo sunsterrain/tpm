@@ -4,14 +4,14 @@ export function pluginLabelsPart1() {
       label: {
         source: "Serp API Key",
         message: {
-          id: "ughSFr",
+          id: "ughSFr" /* Serp API Key */,
         },
       },
       description: {
         source:
           "Serp API is used for the Web Search tool. Sign up from serpapi.com to get an API key.",
         message: {
-          id: "UUBsqZ",
+          id: "UUBsqZ" /* Serp API is used for the Web Search tool. Sign up from serpapi.com to get an API key. */,
         },
       },
     },
@@ -19,14 +19,14 @@ export function pluginLabelsPart1() {
       label: {
         source: "Firecrawl API Key",
         message: {
-          id: "NFCgeT",
+          id: "NFCgeT" /* Firecrawl API Key */,
         },
       },
       description: {
         source:
           "Firecrawl API is used for the Read Web Page tool. Get your API key at https://www.firecrawl.dev/app/api-keys",
         message: {
-          id: "osvxGU",
+          id: "osvxGU" /* Firecrawl API is used for the Read Web Page tool. Get your API key at https://www.firecraw... */,
         },
       },
     },
@@ -34,25 +34,25 @@ export function pluginLabelsPart1() {
       label: {
         source: "Research Mode",
         message: {
-          id: "jaCtXp",
+          id: "jaCtXp" /* Research Mode */,
         },
       },
       description: {
         source:
           'Select "Comprehensive mode" if you prefer to have more accurate result (consume more tokens). Default: "Lightweight mode".',
         message: {
-          id: "ihtw-S",
+          id: "ihtw-S" /* Select "Comprehensive mode" if you prefer to have more accurate result (consume more token... */,
         },
       },
       valueLabels: {
         "Lightweight mode": {
-          id: "QaqY0M",
+          id: "QaqY0M" /* Lightweight mode */,
         },
         "Comprehensive mode": {
-          id: "-a8AyY",
+          id: "-a8AyY" /* Comprehensive mode */,
         },
         "Dynamic mode": {
-          id: "u9qO-t",
+          id: "u9qO-t" /* Dynamic mode */,
         },
       },
     },
@@ -60,14 +60,14 @@ export function pluginLabelsPart1() {
       label: {
         source: "OpenAI API Key (Required)",
         message: {
-          id: "yEm2zr",
+          id: "yEm2zr" /* OpenAI API Key (Required) */,
         },
       },
       description: {
         source:
           "The images will be generated using this OpenAI API. Get your API key from https://platform.openai.com/account/api-keys",
         message: {
-          id: "ugG-tZ",
+          id: "ugG-tZ" /* The images will be generated using this OpenAI API. Get your API key from https://platform... */,
         },
       },
     },
@@ -75,13 +75,13 @@ export function pluginLabelsPart1() {
       label: {
         source: "Model",
         message: {
-          id: "scu3wk",
+          id: "scu3wk" /* Model */,
         },
       },
       description: {
         source: 'Optional, default: "gpt-image-2.6-flare"',
         message: {
-          id: "m4nqWG",
+          id: "m4nqWG" /* Optional, default: "gpt-image-2.6-flare" */,
         },
       },
     },
@@ -89,18 +89,18 @@ export function pluginLabelsPart1() {
       label: {
         source: "Resolution",
         message: {
-          id: "FmN5me",
+          id: "FmN5me" /* Resolution */,
         },
       },
       description: {
         source: 'Optional, default: "auto"',
         message: {
-          id: "wmaesL",
+          id: "wmaesL" /* Optional, default: "auto" */,
         },
       },
       valueLabels: {
         auto: {
-          id: "VS9ghV",
+          id: "VS9ghV" /* auto */,
         },
       },
     },
@@ -108,27 +108,27 @@ export function pluginLabelsPart1() {
       label: {
         source: "Quality",
         message: {
-          id: "d3IqDh",
+          id: "d3IqDh" /* Quality */,
         },
       },
       description: {
         source: 'Optional, default: "auto"',
         message: {
-          id: "wmaesL",
+          id: "wmaesL" /* Optional, default: "auto" */,
         },
       },
       valueLabels: {
         auto: {
-          id: "VS9ghV",
+          id: "VS9ghV" /* auto */,
         },
         low: {
-          id: "XmuGDE",
+          id: "XmuGDE" /* low */,
         },
         medium: {
-          id: "c5dsJx",
+          id: "c5dsJx" /* medium */,
         },
         high: {
-          id: "pD5dba",
+          id: "pD5dba" /* high */,
         },
       },
     },
@@ -136,20 +136,20 @@ export function pluginLabelsPart1() {
       label: {
         source: "SVG Model",
         message: {
-          id: "kmKnjI",
+          id: "kmKnjI" /* SVG Model */,
         },
       },
       description: {
         source:
           "Optional model ID used to author SVG output, separate from the image model. Leave blank when SVG model selection is disabled for your account.",
         message: {
-          id: "5p-hNa",
+          id: "5p-hNa" /* Optional model ID used to author SVG output, separate from the image model. Leave blank wh... */,
         },
       },
       placeholder: {
         source: "SVG-authoring model ID",
         message: {
-          id: "WIIBA1",
+          id: "WIIBA1" /* SVG-authoring model ID */,
         },
       },
     },
@@ -157,13 +157,13 @@ export function pluginLabelsPart1() {
       label: {
         source: "Gemini API Key (Required)",
         message: {
-          id: "-ZwI6C",
+          id: "-ZwI6C" /* Gemini API Key (Required) */,
         },
       },
       description: {
         source: "Get an API key from Google AI Studio.",
         message: {
-          id: "j4g2dV",
+          id: "j4g2dV" /* Get an API key from Google AI Studio. */,
         },
       },
     },
@@ -171,12 +171,12 @@ export function pluginLabelsPart1() {
       label: {
         source: "Aspect ratio",
         message: {
-          id: "iKM2jY",
+          id: "iKM2jY" /* Aspect ratio */,
         },
       },
       valueLabels: {
         auto: {
-          id: "VS9ghV",
+          id: "VS9ghV" /* auto */,
         },
       },
     },
@@ -184,12 +184,12 @@ export function pluginLabelsPart1() {
       label: {
         source: "Image size",
         message: {
-          id: "8J92vb",
+          id: "8J92vb" /* Image size */,
         },
       },
       valueLabels: {
         auto: {
-          id: "VS9ghV",
+          id: "VS9ghV" /* auto */,
         },
       },
     },
@@ -197,24 +197,24 @@ export function pluginLabelsPart1() {
       label: {
         source: "Thinking level",
         message: {
-          id: "TBEboO",
+          id: "TBEboO" /* Thinking level */,
         },
       },
       description: {
         source: "Controls Gemini reasoning effort and latency.",
         message: {
-          id: "9HvMGa",
+          id: "9HvMGa" /* Controls Gemini reasoning effort and latency. */,
         },
       },
       valueLabels: {
         minimal: {
-          id: "-Sxb24",
+          id: "-Sxb24" /* minimal */,
         },
         medium: {
-          id: "c5dsJx",
+          id: "c5dsJx" /* medium */,
         },
         high: {
-          id: "pD5dba",
+          id: "pD5dba" /* high */,
         },
       },
     },
@@ -222,13 +222,13 @@ export function pluginLabelsPart1() {
       label: {
         source: "Gemini API Key (Required)",
         message: {
-          id: "-ZwI6C",
+          id: "-ZwI6C" /* Gemini API Key (Required) */,
         },
       },
       description: {
         source: "Get an API key from Google AI Studio.",
         message: {
-          id: "j4g2dV",
+          id: "j4g2dV" /* Get an API key from Google AI Studio. */,
         },
       },
     },
@@ -236,12 +236,12 @@ export function pluginLabelsPart1() {
       label: {
         source: "Aspect ratio",
         message: {
-          id: "iKM2jY",
+          id: "iKM2jY" /* Aspect ratio */,
         },
       },
       valueLabels: {
         auto: {
-          id: "VS9ghV",
+          id: "VS9ghV" /* auto */,
         },
       },
     },
@@ -249,12 +249,12 @@ export function pluginLabelsPart1() {
       label: {
         source: "Image size",
         message: {
-          id: "8J92vb",
+          id: "8J92vb" /* Image size */,
         },
       },
       valueLabels: {
         auto: {
-          id: "VS9ghV",
+          id: "VS9ghV" /* auto */,
         },
       },
     },
@@ -262,14 +262,14 @@ export function pluginLabelsPart1() {
       label: {
         source: "OpenAI API Key (Required)",
         message: {
-          id: "yEm2zr",
+          id: "yEm2zr" /* OpenAI API Key (Required) */,
         },
       },
       description: {
         source:
           "The images will be generated using this OpenAI API. Get your API key from https://platform.openai.com/account/api-keys",
         message: {
-          id: "ugG-tZ",
+          id: "ugG-tZ" /* The images will be generated using this OpenAI API. Get your API key from https://platform... */,
         },
       },
     },
@@ -277,13 +277,13 @@ export function pluginLabelsPart1() {
       label: {
         source: "Model",
         message: {
-          id: "scu3wk",
+          id: "scu3wk" /* Model */,
         },
       },
       description: {
         source: 'Optional, default: "gpt-image-2.5-flare"',
         message: {
-          id: "nYe_0U",
+          id: "nYe_0U" /* Optional, default: "gpt-image-2.5-flare" */,
         },
       },
     },
@@ -291,18 +291,18 @@ export function pluginLabelsPart1() {
       label: {
         source: "Resolution",
         message: {
-          id: "FmN5me",
+          id: "FmN5me" /* Resolution */,
         },
       },
       description: {
         source: 'Optional, default: "auto"',
         message: {
-          id: "wmaesL",
+          id: "wmaesL" /* Optional, default: "auto" */,
         },
       },
       valueLabels: {
         auto: {
-          id: "VS9ghV",
+          id: "VS9ghV" /* auto */,
         },
       },
     },
@@ -310,27 +310,27 @@ export function pluginLabelsPart1() {
       label: {
         source: "Quality",
         message: {
-          id: "d3IqDh",
+          id: "d3IqDh" /* Quality */,
         },
       },
       description: {
         source: 'Optional, default: "auto"',
         message: {
-          id: "wmaesL",
+          id: "wmaesL" /* Optional, default: "auto" */,
         },
       },
       valueLabels: {
         auto: {
-          id: "VS9ghV",
+          id: "VS9ghV" /* auto */,
         },
         high: {
-          id: "pD5dba",
+          id: "pD5dba" /* high */,
         },
         medium: {
-          id: "c5dsJx",
+          id: "c5dsJx" /* medium */,
         },
         low: {
-          id: "XmuGDE",
+          id: "XmuGDE" /* low */,
         },
       },
     },
@@ -338,14 +338,14 @@ export function pluginLabelsPart1() {
       label: {
         source: "Perplexity API Key",
         message: {
-          id: "dr3xWk",
+          id: "dr3xWk" /* Perplexity API Key */,
         },
       },
       description: {
         source:
           "Get your API Key from Perplexity: https://console.perplexity.ai/",
         message: {
-          id: "wMp1F9",
+          id: "wMp1F9" /* Get your API Key from Perplexity: https://console.perplexity.ai/ */,
         },
       },
     },
@@ -353,13 +353,13 @@ export function pluginLabelsPart1() {
       label: {
         source: "Model",
         message: {
-          id: "scu3wk",
+          id: "scu3wk" /* Model */,
         },
       },
       description: {
         source: 'Optional, default: "perplexity/sonar"',
         message: {
-          id: "IbX8o-",
+          id: "IbX8o-" /* Optional, default: "perplexity/sonar" */,
         },
       },
     },
@@ -367,13 +367,13 @@ export function pluginLabelsPart1() {
       label: {
         source: "System Message",
         message: {
-          id: "-VWx5k",
+          id: "-VWx5k" /* System Message */,
         },
       },
       description: {
         source: 'Optional, default: "Be precise and concise"',
         message: {
-          id: "NJVc8_",
+          id: "NJVc8_" /* Optional, default: "Be precise and concise" */,
         },
       },
     },
@@ -381,13 +381,13 @@ export function pluginLabelsPart1() {
       label: {
         source: "Max Results",
         message: {
-          id: "ZW3iuS",
+          id: "ZW3iuS" /* Max Results */,
         },
       },
       description: {
         source: "Optional, default: 10 (max 50)",
         message: {
-          id: "ib51vX",
+          id: "ib51vX" /* Optional, default: 10 (max 50) */,
         },
       },
     },
@@ -395,14 +395,14 @@ export function pluginLabelsPart1() {
       label: {
         source: "StabilityAI API Key",
         message: {
-          id: "G4Hbxt",
+          id: "G4Hbxt" /* StabilityAI API Key */,
         },
       },
       description: {
         source:
           "Get your free API Key from StabilityAI: https://platform.stability.ai/account/keys",
         message: {
-          id: "5tjKTN",
+          id: "5tjKTN" /* Get your free API Key from StabilityAI: https://platform.stability.ai/account/keys */,
         },
       },
     },
@@ -410,13 +410,13 @@ export function pluginLabelsPart1() {
       label: {
         source: "Width of the image (min: 320, max: 1536)",
         message: {
-          id: "ykZG9I",
+          id: "ykZG9I" /* Width of the image (min: 320, max: 1536) */,
         },
       },
       description: {
         source: "Must be specified in increments of 64. (e.g. 512, 1024)",
         message: {
-          id: "7hI_B7",
+          id: "7hI_B7" /* Must be specified in increments of 64. (e.g. 512, 1024) */,
         },
       },
     },
@@ -424,13 +424,13 @@ export function pluginLabelsPart1() {
       label: {
         source: "Height of the image (min: 320, max: 1536)",
         message: {
-          id: "bsr62v",
+          id: "bsr62v" /* Height of the image (min: 320, max: 1536) */,
         },
       },
       description: {
         source: "Must be specified in increments of 64. (e.g. 512, 1024)",
         message: {
-          id: "7hI_B7",
+          id: "7hI_B7" /* Must be specified in increments of 64. (e.g. 512, 1024) */,
         },
       },
     },
@@ -438,14 +438,14 @@ export function pluginLabelsPart1() {
       label: {
         source: "StabilityAI API Key",
         message: {
-          id: "G4Hbxt",
+          id: "G4Hbxt" /* StabilityAI API Key */,
         },
       },
       description: {
         source:
           "Get your free API Key from StabilityAI: https://platform.stability.ai/account/keys",
         message: {
-          id: "5tjKTN",
+          id: "5tjKTN" /* Get your free API Key from StabilityAI: https://platform.stability.ai/account/keys */,
         },
       },
     },

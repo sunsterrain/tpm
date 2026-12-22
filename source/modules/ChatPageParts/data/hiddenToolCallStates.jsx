@@ -1,1 +1,1 @@
-export let hiddenToolCallStates = ["respond_to_ai", "hidden"];
+export const hiddenToolCallStates = ["respond_to_ai", "hidden"];

@@ -3,46 +3,50 @@ import { chatStorage } from "../ChatStorage.jsx";
 import { MODEL_CATALOG, builtInModels } from "../ProviderCatalog.jsx";
 import { getLocalStorage } from "../Storage.jsx";
 export const migrateInstalledModelIds = async () => {
-  let value = await rY(),
-    list =
-      tryParseJson(getLocalStorage().getItem("TM_useUserInstalledModelIDs")) ||
-      [];
+  const value = await rY();
+  const list =
+    tryParseJson(getLocalStorage().getItem("TM_useUserInstalledModelIDs")) ||
+    [];
   if (!value || list.length) return;
-  let value2 = tryParseJson(getLocalStorage().getItem("TM_useDefaultModel")),
-    tryParseJsonResult =
-      tryParseJson(getLocalStorage().getItem("TM_useHiddenModelIDs")) || [],
-    tryParseJsonResult2 =
-      tryParseJson(getLocalStorage().getItem("TM_useModelIDsOrder")) ||
-      MODEL_CATALOG.map((item) => item.id),
-    items = value2 ? (Array.isArray(value2) ? value2 : [value2]) : [],
-    items2 = [...items];
-  for (let item of await chatStorage.getAllChatIDs()) {
-    let value3 = await chatStorage.getChatData(item);
-    if (!value3) continue;
-    let selectedMultimodelIDs = value3.selectedMultimodelIDs || [value3.model];
+  const value2 = tryParseJson(getLocalStorage().getItem("TM_useDefaultModel"));
+  const tryParseJsonResult =
+    tryParseJson(getLocalStorage().getItem("TM_useHiddenModelIDs")) || [];
+  const tryParseJsonResult2 =
+    tryParseJson(getLocalStorage().getItem("TM_useModelIDsOrder")) ||
+    MODEL_CATALOG.map((item) => item.id);
+  const items = value2 ? (Array.isArray(value2) ? value2 : [value2]) : [];
+  const items2 = [...items];
+  for (const chatID of await chatStorage.getAllChatIDs()) {
+    const chatData = await chatStorage.getChatData(chatID);
+    if (!chatData) continue;
+    const selectedMultimodelIDs = chatData.selectedMultimodelIDs || [
+      chatData.model,
+    ];
     items2.push(...selectedMultimodelIDs);
   }
   if (items2.length > 0) {
-    let sorted = Array.from(new Set(items2))
+    const sorted = Array.from(new Set(items2))
       .filter(
         (item) =>
           item && (items.includes(item) || !tryParseJsonResult.includes(item)),
       )
       .sort((left, right) => {
-        let builtInModel = builtInModels[left],
-          builtInModel2 = builtInModels[right];
-        return builtInModel?.new !== builtInModel2?.new
-          ? builtInModel?.new
-            ? -1
-            : 1
-          : (tryParseJsonResult2.indexOf(left) + 1 || 1e4) -
-              (tryParseJsonResult2.indexOf(right) + 1 || 1e4);
+        const builtInModel = builtInModels[left];
+        const builtInModel2 = builtInModels[right];
+        if (builtInModel?.new === builtInModel2?.new) {
+          return (
+            (tryParseJsonResult2.indexOf(left) + 1 || 1e4) -
+            (tryParseJsonResult2.indexOf(right) + 1 || 1e4)
+          );
+        }
+        if (builtInModel?.new) return -1;
+        return 1;
       });
     getLocalStorage().setItem(
       "TM_useUserInstalledModelIDs",
       JSON.stringify(sorted),
     );
-    let event = new Event("storage");
+    const event = new Event("storage");
     event.key = "TM_useUserInstalledModelIDs";
     event.newValue = JSON.stringify(sorted);
     window.dispatchEvent(event);

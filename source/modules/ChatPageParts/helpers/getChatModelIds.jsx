@@ -1,4 +1,4 @@
-export let getChatModelIds = (value) =>
-  value.selectedMultimodelIDs?.length > 1
-    ? value.selectedMultimodelIDs
-    : [value.model];
+export const getChatModelIds = (filteredChat) =>
+  filteredChat.selectedMultimodelIDs?.length > 1
+    ? filteredChat.selectedMultimodelIDs
+    : [filteredChat.model];

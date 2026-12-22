@@ -1,20 +1,20 @@
 import { EyeIcon } from "../icons/EyeIcon.jsx";
 import { EyeOffIcon } from "../icons/EyeOffIcon.jsx";
 import { TrashIcon } from "../icons/TrashIcon.jsx";
-import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
-import * as React from "react";
+import { useState } from "react";
 import { isMaskedSecret, getMaskedSecretSuffix } from "../Toolbox.jsx";
-import { joinClassNames } from "../ChatUtilities.jsx";
+import { joinClassNames } from "./joinClassNames.jsx";
+import "../ChatUtilities.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
-let text =
-    "-my-1 p-1 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 disabled:opacity-50",
-  text2 =
-    "text-sm font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 disabled:opacity-50";
+const buttonClassName =
+  "-my-1 p-1 text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 disabled:opacity-50";
+const buttonClassName2 =
+  "text-sm font-medium text-blue-600 hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300 disabled:opacity-50";
 export function SecretInput({
-  value,
+  value: lastSentValue,
   onChange,
   type = "password",
   placeholder,
@@ -23,12 +23,12 @@ export function SecretInput({
   disabled,
   ...rest
 }) {
-  let { _: _ } = useLingui(),
-    [flag, setFlag] = React.useState(false),
-    [state, setState] = React.useState(null),
-    value2 = isMaskedSecret(value),
-    autoFocus = state !== null && state.lastSentValue === value,
-    matches = type === "password" && !!value && !value2;
+  const { _ } = useLingui();
+  const [showEyeOffIcon, setFlag] = useState(false);
+  const [state, setState] = useState(null);
+  const value2 = isMaskedSecret(lastSentValue);
+  const autoFocus = state !== null && state.lastSentValue === lastSentValue;
+  const matches = type === "password" && !!lastSentValue && !value2;
   return value2 && !autoFocus ? (
     <Stack
       data-element-id={rest["data-element-id"]}
@@ -38,35 +38,35 @@ export function SecretInput({
       className={joinClassNames(className)}
     >
       <Text className="grow" truncate>
-        ••••••••{getMaskedSecretSuffix(value)}
+        ••••••••{getMaskedSecretSuffix(lastSentValue)}
       </Text>
       <button
         data-element-id="secret-input-change-button"
         type="button"
-        className={text2}
+        className={buttonClassName2}
         onClick={() =>
           setState({
-            storedValue: value,
-            lastSentValue: value,
+            storedValue: lastSentValue,
+            lastSentValue,
           })
         }
         disabled={disabled}
       >
-        <Trans id="o-XJ9D" />
+        <Trans id="o-XJ9D" /* Change */ />
       </button>
       {required ? null : (
         <button
           data-element-id="secret-input-remove-button"
           type="button"
-          className={text}
+          className={buttonClassName}
           onClick={() => onChange("")}
           disabled={disabled}
           aria-label={_({
-            id: "y2FLm7",
+            id: "y2FLm7" /* Remove saved value */,
           })}
           data-tooltip-id="global"
           data-tooltip-content={_({
-            id: "y2FLm7",
+            id: "y2FLm7" /* Remove saved value */,
           })}
         >
           <TrashIcon width="16px" height="16px" />
@@ -84,7 +84,7 @@ export function SecretInput({
       <input
         {...rest}
         autoFocus={autoFocus}
-        type={matches && flag ? "text" : type}
+        type={matches && showEyeOffIcon ? "text" : type}
         autoComplete="new-password"
         data-1p-ignore={true}
         data-lpignore="true"
@@ -95,16 +95,19 @@ export function SecretInput({
         placeholder={placeholder}
         required={!value2 && required}
         disabled={disabled}
-        value={value2 ? "" : value || ""}
+        value={value2 ? "" : lastSentValue || ""}
         onChange={(event) =>
           ((value3) => {
-            if (!autoFocus) return void onChange(value3);
-            let value4 = value3 || state.storedValue;
+            if (!autoFocus) {
+              onChange(value3);
+              return;
+            }
+            const lastSentValue = value3 || state.storedValue;
             setState({
               ...state,
-              lastSentValue: value4,
+              lastSentValue,
             });
-            onChange(value4);
+            onChange(lastSentValue);
           })(event.target.value)
         }
       />
@@ -113,20 +116,20 @@ export function SecretInput({
           <button
             data-element-id="secret-input-reveal-button"
             type="button"
-            className={text}
-            onClick={() => setFlag(!flag)}
+            className={buttonClassName}
+            onClick={() => setFlag(!showEyeOffIcon)}
             data-tooltip-id="global"
             data-tooltip-content={_(
-              flag
+              showEyeOffIcon
                 ? {
-                    id: "vLyv1R",
+                    id: "vLyv1R" /* Hide */,
                   }
                 : {
-                    id: "8vETh9",
+                    id: "8vETh9" /* Show */,
                   },
             )}
           >
-            {flag ? (
+            {showEyeOffIcon ? (
               <EyeOffIcon width="16px" height="16px" />
             ) : (
               <EyeIcon width="16px" height="16px" />
@@ -137,14 +140,14 @@ export function SecretInput({
           <button
             data-element-id="secret-input-cancel-button"
             type="button"
-            className={text2}
+            className={buttonClassName2}
             onClick={() => {
               setState(null);
               onChange(state.storedValue);
             }}
             disabled={disabled}
           >
-            <Trans id="dEgA5A" />
+            <Trans id="dEgA5A" /* Cancel */ />
           </button>
         ) : null}
       </Row>

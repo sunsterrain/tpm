@@ -2,26 +2,27 @@ import { Stack } from "../../components/ui/Stack.jsx";
 import { CenteredActions } from "../../components/ui/CenteredActions.jsx";
 import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
 import { Trans } from "@lingui/react";
-import { PencilFilledIcon, joinClassNames4 } from "../../ChatPage.jsx";
+import { PencilFilledIcon } from "../../ChatPage.jsx";
 import { CaretDownIcon } from "../../icons/ReactIconsMediumPack.jsx";
 import { isChatFeatureEnabled } from "../../ChatUtilities.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { InputRow } from "./InputRow.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
 export function ChatSpaceEndPart({
   allowChangeModel,
   allowToShowCostEstimation,
   appendReplyAndSubmit,
   buttonRef,
   buttonRef2,
-  callback16,
-  callback17,
+  selectModel,
+  focusTextInput,
   callback33,
   callback37,
-  callback38,
+  handleThemedButtonClick,
   callback42,
   callback43,
-  callback45,
-  callback5,
+  handleEditMessage,
+  cancelWaitingSend,
   callback7,
   character,
   chatFeatures,
@@ -35,33 +36,33 @@ export function ChatSpaceEndPart({
   enterToSend,
   fallbackCharacter,
   fallbackModel,
-  flag12,
+  isVoiceInputButtonOpen,
   flag3,
   flag4,
   flag6,
   flag8,
-  fontSize2,
+  fontSize2: fontSize,
   footerMessage,
   getRootProps,
   handleMessageContentUpdate,
   hasUsageLimits,
   helper4,
-  helper5,
-  helper6,
-  helper7,
-  helper8,
+  handleThemedButtonClick2,
+  handleAttachmentsParsed,
+  handleSelected,
+  setEnabled,
   hiddenInputActions,
   inert,
-  isChatFeatureEnabledResult3,
+  isChatFeatureEnabledResult3: isChatFeatureEnabledResult,
   isChatFeatureEnabledResult4,
   isDragActive,
-  isMissing10,
-  isMissing2,
+  isMissing10: isMissing,
+  hasOutputSettings: isMissing2,
   isMissing3,
-  isMissing6,
-  isMissing8,
+  canUseOwnKeys: isMissing6,
+  canToggleThinking: isMissing8,
   isNewChat,
-  items4,
+  supportedReasoningEfforts,
   loading,
   maxLength,
   messages,
@@ -73,14 +74,14 @@ export function ChatSpaceEndPart({
   orgForcedCharacter,
   orgModelSettings,
   orgPrompts,
-  ref2,
-  ref5,
-  ref6,
+  isSendWaitingRef,
+  uploadDocumentButtonRef,
+  textInputRef,
   renderShortcut,
   setCharacter,
   setEnableBackgroundMode,
   setEnterToSend,
-  setFlag12,
+  setFlag12: setFlag,
   setFlag3,
   setFlag4,
   setFlag6,
@@ -91,18 +92,18 @@ export function ChatSpaceEndPart({
   setIsOpen4,
   setIsOpen6,
   setOpenEditorClicked,
-  setState10,
-  setState3,
-  showEstimatedCost2,
+  setState10: setState,
+  setDraftAttachments: setState3,
+  showEstimatedCost2: showEstimatedCost,
   showFirstMsgTooltip,
   sidebarOpen,
-  state3,
-  state9,
+  draftAttachments,
+  activeThinkingOptions,
   systemCharacters,
   systemModels,
-  value11,
-  value22,
-  value24,
+  attachmentTotals,
+  messageCharacterLimit,
+  updateThinkingOptions,
   value32,
   voiceAutoSend,
 }) {
@@ -124,14 +125,14 @@ export function ChatSpaceEndPart({
           className="text-white bg-blue-600 rounded-ss-lg rounded-se-lg leading-4"
         >
           <span>
-            <Trans id="QjH-ZX" />
+            <Trans id="QjH-ZX" /* Edit message */ />
           </span>
           <PencilFilledIcon className="w-3 h-3 shrink-0" />
         </Stack>
       ) : null}
       <div
         {...getRootProps()}
-        className={joinClassNames4(
+        className={joinClassNames(
           "transition-colors rounded-xl pt-0 mb-4",
           inert
             ? "bg-gray-200 dark:bg-neutral-900"
@@ -151,7 +152,7 @@ export function ChatSpaceEndPart({
           >
             <CaretDownIcon className="w-6 h-6 animate-bounce" />
             <span>
-              <Trans id="jZbL7w" />
+              <Trans id="jZbL7w" /* Drop files here... */ />
             </span>
           </CenteredActions>
         ) : null}
@@ -162,15 +163,15 @@ export function ChatSpaceEndPart({
             appendReplyAndSubmit={appendReplyAndSubmit}
             buttonRef={buttonRef}
             buttonRef2={buttonRef2}
-            callback16={callback16}
-            callback17={callback17}
+            selectModel={selectModel}
+            focusTextInput={focusTextInput}
             callback33={callback33}
             callback37={callback37}
-            callback38={callback38}
+            handleThemedButtonClick={handleThemedButtonClick}
             callback42={callback42}
             callback43={callback43}
-            callback45={callback45}
-            callback5={callback5}
+            handleEditMessage={handleEditMessage}
+            cancelWaitingSend={cancelWaitingSend}
             callback7={callback7}
             character={character}
             chatFeatures={chatFeatures}
@@ -184,29 +185,29 @@ export function ChatSpaceEndPart({
             enterToSend={enterToSend}
             fallbackCharacter={fallbackCharacter}
             fallbackModel={fallbackModel}
-            flag12={flag12}
+            isVoiceInputButtonOpen={isVoiceInputButtonOpen}
             flag3={flag3}
             flag4={flag4}
             flag6={flag6}
             flag8={flag8}
-            fontSize2={fontSize2}
+            fontSize2={fontSize}
             handleMessageContentUpdate={handleMessageContentUpdate}
             helper4={helper4}
-            helper5={helper5}
-            helper6={helper6}
-            helper7={helper7}
-            helper8={helper8}
+            handleThemedButtonClick2={handleThemedButtonClick2}
+            handleAttachmentsParsed={handleAttachmentsParsed}
+            handleSelected={handleSelected}
+            setEnabled={setEnabled}
             hiddenInputActions={hiddenInputActions}
             inert={inert}
-            isChatFeatureEnabledResult3={isChatFeatureEnabledResult3}
+            isChatFeatureEnabledResult3={isChatFeatureEnabledResult}
             isChatFeatureEnabledResult4={isChatFeatureEnabledResult4}
-            isMissing10={isMissing10}
-            isMissing2={isMissing2}
+            isMissing10={isMissing}
+            hasOutputSettings={isMissing2}
             isMissing3={isMissing3}
-            isMissing6={isMissing6}
-            isMissing8={isMissing8}
+            canUseOwnKeys={isMissing6}
+            canToggleThinking={isMissing8}
             isNewChat={isNewChat}
-            items4={items4}
+            supportedReasoningEfforts={supportedReasoningEfforts}
             loading={loading}
             maxLength={maxLength}
             messages={messages}
@@ -218,14 +219,14 @@ export function ChatSpaceEndPart({
             orgForcedCharacter={orgForcedCharacter}
             orgModelSettings={orgModelSettings}
             orgPrompts={orgPrompts}
-            ref2={ref2}
-            ref5={ref5}
-            ref6={ref6}
+            isSendWaitingRef={isSendWaitingRef}
+            uploadDocumentButtonRef={uploadDocumentButtonRef}
+            textInputRef={textInputRef}
             renderShortcut={renderShortcut}
             setCharacter={setCharacter}
             setEnableBackgroundMode={setEnableBackgroundMode}
             setEnterToSend={setEnterToSend}
-            setFlag12={setFlag12}
+            setFlag12={setFlag}
             setFlag3={setFlag3}
             setFlag4={setFlag4}
             setFlag6={setFlag6}
@@ -235,43 +236,46 @@ export function ChatSpaceEndPart({
             setIsOpen={setIsOpen}
             setIsOpen6={setIsOpen6}
             setOpenEditorClicked={setOpenEditorClicked}
-            setState10={setState10}
-            setState3={setState3}
-            showEstimatedCost2={showEstimatedCost2}
+            setState10={setState}
+            setDraftAttachments={setState3}
+            showEstimatedCost2={showEstimatedCost}
             showFirstMsgTooltip={showFirstMsgTooltip}
             sidebarOpen={sidebarOpen}
-            state3={state3}
-            state9={state9}
+            draftAttachments={draftAttachments}
+            activeThinkingOptions={activeThinkingOptions}
             systemCharacters={systemCharacters}
             systemModels={systemModels}
-            value11={value11}
-            value24={value24}
+            attachmentTotals={attachmentTotals}
+            updateThinkingOptions={updateThinkingOptions}
             value32={value32}
             voiceAutoSend={voiceAutoSend}
           />
         </Stack>
-        {isMissing10 &&
+        {isMissing &&
         ((text5) => {
-          let text7 =
+          const text7 =
             typeof text5 == "string"
               ? text5
               : Array.isArray(text5)
                 ? text5.find((item) => item.type === "text")?.text
                 : "";
           if (!text7) return false;
-          let match = text7.match(/{{(.*?)}}/g);
+          const match = text7.match(/{{(.*?)}}/g);
           return !!match && !!(match.length > 1);
         })(content) ? (
           <Stack textSize="xs" padding="2">
-            {"💡"} <Trans id="PeRQRx" />
+            {"💡"}{" "}
+            <Trans
+              id="PeRQRx" /* Press [Tab] to move to the next fill-in-the-blank position. */
+            />
           </Stack>
         ) : null}
       </div>
-      {value22 ||
+      {messageCharacterLimit ||
       footerMessage ||
       isChatFeatureEnabled("showUsageLimitsMessage", chatFeatures) ? (
         <CenteredRow wrapItems className="text-gray-500" gap="2" px="4" pb="2">
-          {isMissing10 && value22 ? (
+          {isMissing && messageCharacterLimit ? (
             <Stack textSize="xs" textAlign="center">
               ({content?.length || 0}/{maxLength})
             </Stack>
@@ -285,7 +289,7 @@ export function ChatSpaceEndPart({
             <Text scale="xs" layout="center">
               <Trans
                 id="SaOL3y"
-                components={{
+                /* The current chat may come with limits. <0>See details</0> */ components={{
                   0: (
                     <button
                       data-element-id="chat-input-usage-limits-details-button"

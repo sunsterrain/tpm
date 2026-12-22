@@ -1,1 +1,1 @@
-export let EMPTY_PINNED_MESSAGES = [];
+export const EMPTY_PINNED_MESSAGES = [];

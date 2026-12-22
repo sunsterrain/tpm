@@ -10,7 +10,8 @@ import { MoreVerticalIcon } from "../../icons/MoreVerticalIcon.jsx";
 import { SearchInput } from "../../ui/SearchInput.jsx";
 import "../../Plugins.jsx";
 import { SidebarThemedIconButton } from "../../ui/SidebarIconButton.jsx";
-import { joinClassNames } from "../../ChatUtilities.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
+import "../../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import {
@@ -21,8 +22,7 @@ import {
   Disclosure,
   DisclosurePanel,
 } from "@headlessui/react";
-import "react/jsx-runtime";
-import { PluginsListItemView } from "../PluginsListItemView.jsx";
+import { PluginsListItem } from "../PluginsListItem.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Column } from "../../components/ui/Column.jsx";
 import { Row } from "../../components/ui/Row.jsx";
@@ -37,31 +37,31 @@ export function PluginsManagerStoreTab({
   preSelectedPlugin,
   isEditMode,
   showPluginsStore,
-  ek: ek2,
+  ek2,
   setSelectedUUID,
-  Y: Y10,
-  H: H10,
+  Y10,
+  setText,
   setIsBulkActionMode,
   isBulkActionMode,
-  ef: ef2,
-  G: G10,
-  B: B10,
+  filtered,
+  G10,
+  setState,
   allPlugins,
   setEnabledPluginsMap,
-  ew: ew2,
+  ew2,
   scheduleSync,
-  z: value,
-  W: W10,
-  ej: ej2,
-  ee: ee2,
+  managed,
+  W10,
+  handleConfirmed,
+  ee2,
   el,
   enabledPluginsMap,
-  ec: ec2,
+  getMCPConnectionByPluginID,
   userPluginSettings,
-  eu: eu2,
-  es: es2,
-  ea: ea2,
-  et: et2,
+  handleToggleSelection,
+  es2,
+  ea2,
+  et2,
 }) {
   return (
     <Column
@@ -80,7 +80,7 @@ export function PluginsManagerStoreTab({
           gap="1"
         >
           <div className="dark:text-slate-400 text-sm text-slate-500 font-medium">
-            <Trans id="mZhteu" />
+            <Trans id="mZhteu" /* Store */ />
           </div>
           {ek2.map((item) => (
             <Button
@@ -110,7 +110,7 @@ export function PluginsManagerStoreTab({
               {item.icon}
               <Trans
                 id="J_hVSQ"
-                values={{
+                /* {0} */ values={{
                   0: item.title,
                 }}
               />
@@ -120,16 +120,16 @@ export function PluginsManagerStoreTab({
       ) : null}
       <Column my="2" gap="2" className="sm:flex-shrink-0">
         <Paragraph tone="soft" scale="sm" weight="medium">
-          <Trans id="eQkgKV" />
+          <Trans id="eQkgKV" /* Installed */ />
         </Paragraph>
         <Row gap="1">
           <Stack grow>
             <SearchInput
               data-element-id="plugins-manager-search-input"
               value={Y10}
-              onChange={(event) => H10(event.target.value)}
+              onChange={(event) => setText(event.target.value)}
               placeholder={i18n._({
-                id: "YIix5Y",
+                id: "YIix5Y" /* Search... */,
               })}
               type="search"
             />
@@ -158,7 +158,7 @@ export function PluginsManagerStoreTab({
                   onClick={() => setIsBulkActionMode(true)}
                 >
                   <ListLayoutIcon className="w-4 h-4" />
-                  <Trans id="knMzjB" />
+                  <Trans id="knMzjB" /* Bulk action */ />
                 </MenuItemButton>
               </MenuItem>
             </MenuItems>
@@ -168,11 +168,13 @@ export function PluginsManagerStoreTab({
           <Row justify="end" gap="2">
             <LabeledCheckbox
               data-element-id="plugins-manager-select-all-checkbox"
-              checked={ef2.length > 0 && G10.size === ef2.length}
+              checked={filtered.length > 0 && G10.size === filtered.length}
               onChange={(event) => {
-                event.target.checked
-                  ? B10(new Set(ef2.map((item) => item.uuid)))
-                  : B10(new Set());
+                if (event.target.checked) {
+                  setState(new Set(filtered.map((item) => item.uuid)));
+                } else {
+                  setState(new Set());
+                }
               }}
             />
             <Menu
@@ -186,7 +188,7 @@ export function PluginsManagerStoreTab({
                 className="group focus-visible:outline-blue-600 w-full truncate rounded-xl bg-slate-100 text-slate-900 whitespace-nowrap py-2.5 p-2 gap-2 inline-flex justify-between items-center disabled:cursor-default disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-500 dark:bg-white/20 dark:text-white"
               >
                 <InlineRow gap="2" px="2">
-                  <Trans id="knMzjB" />
+                  <Trans id="knMzjB" /* Bulk action */ />
                   <span className="flex items-center justify-center px-1.5 min-w-5 group-disabled:text-neutral-200 h-5 bg-slate-900/20 dark:bg-white/20 dark:group-disabled:text-neutral-400 rounded-full text-sm">
                     <span>{G10.size}</span>
                   </span>
@@ -210,11 +212,11 @@ export function PluginsManagerStoreTab({
                     padding="md"
                     className="disabled:hover:bg-transparent"
                     onClick={() => {
-                      let filtered = allPlugins.filter((allPlugin) =>
+                      const filtered = allPlugins.filter((allPlugin) =>
                         G10.has(allPlugin.uuid),
                       );
                       setEnabledPluginsMap((previousEnabledPluginsMap) => {
-                        let result = {
+                        const result = {
                           ...previousEnabledPluginsMap,
                         };
                         filtered.forEach((item) => {
@@ -229,7 +231,7 @@ export function PluginsManagerStoreTab({
                     }}
                   >
                     <CheckIcon className="w-4 h-4" />
-                    <Trans id="PaQ3df" />
+                    <Trans id="PaQ3df" /* Enable */ />
                   </MenuItemButton>
                 </MenuItem>
                 <MenuItem>
@@ -243,11 +245,11 @@ export function PluginsManagerStoreTab({
                     padding="md"
                     className="disabled:hover:bg-transparent"
                     onClick={() => {
-                      let filtered = allPlugins.filter((allPlugin) =>
+                      const filtered = allPlugins.filter((allPlugin) =>
                         G10.has(allPlugin.uuid),
                       );
                       setEnabledPluginsMap((previousEnabledPluginsMap) => {
-                        let result = {
+                        const result = {
                           ...previousEnabledPluginsMap,
                         };
                         filtered.forEach((item) => {
@@ -262,10 +264,10 @@ export function PluginsManagerStoreTab({
                     }}
                   >
                     <ProhibitedAndGridIcons className="w-4 h-4" />
-                    <Trans id="cO9-2L" />
+                    <Trans id="cO9-2L" /* Disable */ />
                   </MenuItemButton>
                 </MenuItem>
-                {value ||
+                {managed ||
                 W10 ||
                 !allPlugins.some(
                   (allPlugin) =>
@@ -276,7 +278,7 @@ export function PluginsManagerStoreTab({
                   <ConfirmationButton
                     data-element-id="plugins-manager-bulk-uninstall-menu-item"
                     as="div"
-                    onConfirmed={ej2}
+                    onConfirmed={handleConfirmed}
                     className="w-full"
                     confirmText={() => (
                       <InlineRow
@@ -287,7 +289,7 @@ export function PluginsManagerStoreTab({
                         className="text-start rounded-lg bg-red-600 text-white cursor-pointer"
                       >
                         <TrashIcon className="w-4 h-4" />
-                        <Trans id="Aqw8Kb" />
+                        <Trans id="Aqw8Kb" /* Sure? */ />
                       </InlineRow>
                     )}
                   >
@@ -300,7 +302,7 @@ export function PluginsManagerStoreTab({
                       className="hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25 text-start rounded-lg cursor-pointer transition-colors"
                     >
                       <TrashIcon className="w-4 h-4" />
-                      <Trans id="fo0VXg" />
+                      <Trans id="fo0VXg" /* Uninstall */ />
                     </InlineRow>
                   </ConfirmationButton>
                 )}
@@ -323,7 +325,7 @@ export function PluginsManagerStoreTab({
             padding="2"
             textAlign="center"
           >
-            <Trans id="u2eIHw" />
+            <Trans id="u2eIHw" /* No installed plugins */ />
           </Stack>
         ) : ee2.length === 0 && Y10 ? (
           <Stack
@@ -332,7 +334,7 @@ export function PluginsManagerStoreTab({
             padding="2"
             textAlign="center"
           >
-            <Trans id="1bv7rW" />
+            <Trans id="1bv7rW" /* No items found for */ />
             {' "'}
             {Y10}"
           </Stack>
@@ -343,24 +345,24 @@ export function PluginsManagerStoreTab({
               <>
                 <ListSectionToggle
                   data-element-id="plugins-manager-plugins-section-button"
-                  title={<Trans id="ohUJJM" />}
+                  title={<Trans id="ohUJJM" /* Plugins */ />}
                   count={el.length}
                   open={open}
                 />
                 <DisclosurePanel className="flex flex-col gap-1">
-                  {el.map((item) => (
-                    <PluginsListItemView
-                      plugin={item}
+                  {el.map((plugin) => (
+                    <PluginsListItem
+                      plugin={plugin}
                       isEditMode={isEditMode}
                       selectedUUID={selectedUUID}
                       onSelect={setSelectedUUID}
                       enabledPluginsMap={enabledPluginsMap}
-                      getMCPConnectionByPluginID={ec2}
+                      getMCPConnectionByPluginID={getMCPConnectionByPluginID}
                       userPluginSettings={userPluginSettings}
                       isBulkActionMode={isBulkActionMode}
-                      isSelected={G10.has(item.uuid)}
-                      onToggleSelection={eu2}
-                      key={item.uuid}
+                      isSelected={G10.has(plugin.uuid)}
+                      onToggleSelection={handleToggleSelection}
+                      key={plugin.uuid}
                     />
                   ))}
                 </DisclosurePanel>
@@ -374,24 +376,24 @@ export function PluginsManagerStoreTab({
               <>
                 <ListSectionToggle
                   data-element-id="plugins-manager-mcp-section-button"
-                  title={<Trans id="nA8kxD" />}
+                  title={<Trans id="nA8kxD" /* MCP */ />}
                   count={es2.length}
                   open={open}
                 />
                 <DisclosurePanel className="flex flex-col gap-1">
-                  {es2.map((item) => (
-                    <PluginsListItemView
-                      plugin={item}
+                  {es2.map((plugin) => (
+                    <PluginsListItem
+                      plugin={plugin}
                       isEditMode={isEditMode}
                       selectedUUID={selectedUUID}
                       onSelect={setSelectedUUID}
                       enabledPluginsMap={enabledPluginsMap}
-                      getMCPConnectionByPluginID={ec2}
+                      getMCPConnectionByPluginID={getMCPConnectionByPluginID}
                       userPluginSettings={userPluginSettings}
                       isBulkActionMode={isBulkActionMode}
-                      isSelected={G10.has(item.uuid)}
-                      onToggleSelection={eu2}
-                      key={item.uuid}
+                      isSelected={G10.has(plugin.uuid)}
+                      onToggleSelection={handleToggleSelection}
+                      key={plugin.uuid}
                     />
                   ))}
                 </DisclosurePanel>
@@ -405,24 +407,24 @@ export function PluginsManagerStoreTab({
               <>
                 <ListSectionToggle
                   data-element-id="plugins-manager-skills-section-button"
-                  title={<Trans id="PCSkw2" />}
+                  title={<Trans id="PCSkw2" /* Skills */ />}
                   count={ea2.length}
                   open={open}
                 />
                 <DisclosurePanel className="flex flex-col gap-1">
-                  {ea2.map((item) => (
-                    <PluginsListItemView
-                      plugin={item}
+                  {ea2.map((plugin) => (
+                    <PluginsListItem
+                      plugin={plugin}
                       isEditMode={isEditMode}
                       selectedUUID={selectedUUID}
                       onSelect={setSelectedUUID}
                       enabledPluginsMap={enabledPluginsMap}
-                      getMCPConnectionByPluginID={ec2}
+                      getMCPConnectionByPluginID={getMCPConnectionByPluginID}
                       userPluginSettings={userPluginSettings}
                       isBulkActionMode={isBulkActionMode}
-                      isSelected={G10.has(item.uuid)}
-                      onToggleSelection={eu2}
-                      key={item.uuid}
+                      isSelected={G10.has(plugin.uuid)}
+                      onToggleSelection={handleToggleSelection}
+                      key={plugin.uuid}
                     />
                   ))}
                 </DisclosurePanel>
@@ -436,24 +438,24 @@ export function PluginsManagerStoreTab({
               <>
                 <ListSectionToggle
                   data-element-id="plugins-manager-model-tools-section-button"
-                  title={<Trans id="7vG7kF" />}
+                  title={<Trans id="7vG7kF" /* Model tools */ />}
                   count={et2.length}
                   open={open}
                 />
                 <DisclosurePanel className="flex flex-col gap-1">
-                  {et2.map((item) => (
-                    <PluginsListItemView
-                      plugin={item}
+                  {et2.map((plugin) => (
+                    <PluginsListItem
+                      plugin={plugin}
                       isEditMode={isEditMode}
                       selectedUUID={selectedUUID}
                       onSelect={setSelectedUUID}
                       enabledPluginsMap={enabledPluginsMap}
-                      getMCPConnectionByPluginID={ec2}
+                      getMCPConnectionByPluginID={getMCPConnectionByPluginID}
                       userPluginSettings={userPluginSettings}
                       isBulkActionMode={isBulkActionMode}
-                      isSelected={G10.has(item.uuid)}
-                      onToggleSelection={eu2}
-                      key={item.uuid}
+                      isSelected={G10.has(plugin.uuid)}
+                      onToggleSelection={handleToggleSelection}
+                      key={plugin.uuid}
                     />
                   ))}
                 </DisclosurePanel>

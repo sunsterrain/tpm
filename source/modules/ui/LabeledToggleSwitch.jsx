@@ -1,14 +1,10 @@
-import "react/jsx-runtime";
-import "react";
 import { Switch } from "@headlessui/react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
-function callback(...args) {
-  return args.filter(Boolean).join(" ");
-}
+import { joinClassNames } from "./joinClassNames.jsx";
 export function LabeledToggleSwitch({
   locked,
-  label: label2,
+  label,
   description,
   enabled,
   setEnabled,
@@ -27,7 +23,7 @@ export function LabeledToggleSwitch({
           data-element-id={
             enabled ? "plugins-switch-enabled" : "plugins-switch-disabled"
           }
-          className={callback(
+          className={joinClassNames(
             locked ? "opacity-50" : "",
             enabled
               ? "bg-blue-600"
@@ -38,7 +34,7 @@ export function LabeledToggleSwitch({
         >
           <span
             aria-hidden="true"
-            className={callback(
+            className={joinClassNames(
               enabled
                 ? small
                   ? "translate-x-3"
@@ -49,9 +45,9 @@ export function LabeledToggleSwitch({
             )}
           />
         </Switch>
-        {label2 ? (
+        {label ? (
           <Stack fullWidth>
-            <div className="ms-2">{label2}</div>
+            <div className="ms-2">{label}</div>
             <div className="ms-2 text-gray-500 text-xs w-full">
               {description}
             </div>

@@ -1,5 +1,3 @@
-import "react/jsx-runtime";
-import "react";
 import { InView } from "react-intersection-observer";
 const LazyInViewContainer = ({
   minHeight,
@@ -12,12 +10,12 @@ const LazyInViewContainer = ({
     children
   ) : (
     <InView initialInView={initialInView} rootMargin="200px 0px 0px 0px">
-      {({ ref, inView }) => (
+      {({ ref: containerRef, inView }) => (
         <div
           style={{
             minHeight,
           }}
-          ref={ref}
+          ref={containerRef}
           className={className}
         >
           {inView && children}

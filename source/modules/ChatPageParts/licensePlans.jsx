@@ -1,4 +1,3 @@
-import "react/jsx-runtime";
 import "../ChatPage.jsx";
 import SharedEnvironment from "../state/SharedEnvironment.jsx";
 import { StrokePath } from "../components/ui/StrokePath.jsx";
@@ -111,10 +110,10 @@ export function createLicensePlans() {
       id: "standard",
       name: "Standard",
       subtitle: {
-        id: "Bl5yTT",
+        id: "Bl5yTT" /* Start with the basics */,
       },
       featuresHeading: {
-        id: "qbgW-C",
+        id: "qbgW-C" /* Highlights */,
       },
       icon: (
         <StandardIcon className="w-6 h-6 shrink-0 text-purple-500 dark:text-purple-400" />
@@ -125,36 +124,36 @@ export function createLicensePlans() {
       features: [
         {
           name: {
-            id: "xpoKGG",
+            id: "xpoKGG" /* Remove ads/popups */,
           },
         },
         {
           name: {
-            id: "fOApHh",
+            id: "fOApHh" /* Basic chat features */,
           },
         },
         {
           name: {
-            id: "jkutLw",
+            id: "jkutLw" /* Unlock AI agents */,
           },
           tooltip: {
-            id: "7Yr0Od",
+            id: "7Yr0Od" /* Unlock all 50+ built-in AI agents, plus create and customize your own. */,
           },
         },
         {
           name: {
-            id: "Mj9U2E",
+            id: "Mj9U2E" /* Share chats, plugins */,
           },
           tooltip: {
-            id: "Y0XYbn",
+            id: "Y0XYbn" /* Create public share links for your chats, agents, and plugins. */,
           },
         },
         {
           name: {
-            id: "gPuz_0",
+            id: "gPuz_0" /* Voice input */,
           },
           tooltip: {
-            id: "JCdj88",
+            id: "JCdj88" /* Dictate your messages instead of typing them, using your browser or Whisper. */,
           },
         },
       ],
@@ -163,10 +162,10 @@ export function createLicensePlans() {
       id: "extended",
       name: "Extended",
       subtitle: {
-        id: "aMpa5e",
+        id: "aMpa5e" /* More features */,
       },
       featuresHeading: {
-        id: "rlIAuV",
+        id: "rlIAuV" /* Everything from Standard, plus */,
       },
       icon: (
         <ExtendedIcon className="w-6 h-6 shrink-0 text-yellow-500 dark:text-yellow-400" />
@@ -177,42 +176,42 @@ export function createLicensePlans() {
       features: [
         {
           name: {
-            id: "AD2cb3",
+            id: "AD2cb3" /* Web search */,
           },
           tooltip: {
-            id: "VuFDmS",
+            id: "VuFDmS" /* Access the Web Search plugin that allows AI assistant to access the internet and look up i... */,
           },
         },
         {
           name: {
-            id: "pFfOU8",
+            id: "pFfOU8" /* Vision / images */,
           },
           tooltip: {
-            id: "sDyIIU",
+            id: "sDyIIU" /* Attach images and ask questions. Vision models allow the AI assistant to see and understan... */,
           },
         },
         {
           name: {
-            id: "H2gY7X",
+            id: "H2gY7X" /* Image generation */,
           },
           tooltip: {
-            id: "n1FV9W",
+            id: "n1FV9W" /* Generate or edit images using the GPT Image Editor plugin. Describe a new image or attach... */,
           },
         },
         {
           name: {
-            id: "TTBVi5",
+            id: "TTBVi5" /* Text-to-speech */,
           },
           tooltip: {
-            id: "stJ7GC",
+            id: "stJ7GC" /* An extension that allows AI assistant to speak out loud using ElevenLabs or Browser Text-t... */,
           },
         },
         {
           name: {
-            id: "4-jlrW",
+            id: "4-jlrW" /* Upload documents */,
           },
           tooltip: {
-            id: "j_w_y_",
+            id: "j_w_y_" /* Upload pdf, docx, xls, txt, markdown, etc. and ask questions about the content. */,
           },
         },
       ],
@@ -221,7 +220,7 @@ export function createLicensePlans() {
       id: "premium",
       name: "Premium",
       featuresHeading: {
-        id: "Uawwp7",
+        id: "Uawwp7" /* Everything from Extended, plus */,
       },
       icon: (
         <PremiumIcon className="w-6 h-6 shrink-0 text-sky-500 dark:text-sky-400" />
@@ -231,13 +230,13 @@ export function createLicensePlans() {
       features: [
         {
           name: {
-            id: "G18e0q",
+            id: "G18e0q" /* Multi-model parallel chats */,
           },
           shortName: {
-            id: "tYRwZN",
+            id: "tYRwZN" /* Multi-model chats */,
           },
           tooltip: {
-            id: "m1uVvQ",
+            id: "m1uVvQ" /* Chat with multiple models in parallel and compare results. */,
           },
           logos: [
             {
@@ -276,37 +275,37 @@ export function createLicensePlans() {
         },
         {
           name: {
-            id: "kgOS87",
+            id: "kgOS87" /* Projects & folders */,
           },
           tooltip: {
-            id: "aPBpF6",
+            id: "aPBpF6" /* Setup projects with relevant context, documents, and specialized agents. Organize your cha... */,
           },
         },
         {
           name: {
-            id: "JXABrV",
+            id: "JXABrV" /* Artifacts & Canvas */,
           },
           tooltip: {
-            id: "sjq32Z",
+            id: "sjq32Z" /* Display interactive content like charts, animations, and simple apps with HTML/JS/CSS, plu... */,
           },
         },
         {
           name: {
-            id: "h9yjLC",
+            id: "h9yjLC" /* Unlimited plugins & MCPs */,
           },
           shortName: {
-            id: "WMrPrH",
+            id: "WMrPrH" /* Unlimited plugins */,
           },
           tooltip: {
-            id: "azSvm-",
+            id: "azSvm-" /* Use as many plugins as you want at the same time, install external plugins or create your... */,
           },
         },
         {
           name: {
-            id: "bwps6N",
+            id: "bwps6N" /* Free updates */,
           },
           tooltip: {
-            id: "FrVDaq",
+            id: "FrVDaq" /* Buy once, get all future updates for free. We are committed to continuously improving Typi... */,
           },
         },
       ],

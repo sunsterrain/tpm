@@ -8,21 +8,21 @@ import { v4 as uuidv4 } from "uuid";
 import { PlusIcon } from "../../icons/ReactIconsLargeSolidPack.jsx";
 export function AgentsEditorConversationStarterAddButton({
   _,
-  flag,
+  agentEditorStateFlag,
   isUpdating,
-  setState6,
-  state6,
+  setState6: setState,
+  agentEditorState,
 }) {
   return (
     <Stack space="4">
-      {state6.map((item, index) => (
+      {agentEditorState.map((item, index) => (
         <SplitRow gap="2" key={item.id}>
           <Field
             data-element-id="agents-editor-conversation-starter-input"
             data-element-key={item.id}
             type="text"
             placeholder={_({
-              id: "Xuxz6A",
+              id: "Xuxz6A" /* E.g., Hello assistant, what can you help me with? */,
             })}
             variant="raisedLight"
             scale="roomy"
@@ -31,35 +31,35 @@ export function AgentsEditorConversationStarterAddButton({
             className="dark:border-gray-500 dark:focus:border-blue-500"
             value={item.text}
             onChange={(event) => {
-              setState6((previousState6) => {
-                let items = [...previousState6];
+              setState((previousState) => {
+                const items = [...previousState];
                 items[index].text = event.target.value;
                 return items;
               });
             }}
-            disabled={flag || isUpdating}
+            disabled={agentEditorStateFlag || isUpdating}
           />
           <ConfirmationButton
             data-element-id="agents-editor-conversation-starter-delete-button"
             data-element-key={item.id}
             onConfirmed={() => {
-              setState6((previousState6) => {
-                let items = [...previousState6];
+              setState((previousState) => {
+                const items = [...previousState];
                 items.splice(index, 1);
                 return items;
               });
             }}
             className="text-red-500 font-semibold hover:underline"
           >
-            <Trans id="t_YqKh" />
+            <Trans id="t_YqKh" /* Remove */ />
           </ConfirmationButton>
         </SplitRow>
       ))}
       <LinkButton
         data-element-id="agents-editor-conversation-starter-add-button"
         onClick={() => {
-          setState6((previousState6) => [
-            ...previousState6,
+          setState((previousState) => [
+            ...previousState,
             {
               id: uuidv4(),
               text: "",
@@ -72,7 +72,7 @@ export function AgentsEditorConversationStarterAddButton({
       >
         <PlusIcon className="w-4 h-4" />
         <span>
-          <Trans id="-7MTQz" />
+          <Trans id="-7MTQz" /* Add Conversation Starters */ />
         </span>
       </LinkButton>
     </Stack>

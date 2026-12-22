@@ -1,9 +1,13 @@
-import * as React from "react";
+import { useEffect, useState } from "react";
 export function AnimatedEllipsis() {
-  let [text, setText] = React.useState("...");
-  React.useEffect(() => {
-    let setIntervalResult = setInterval(() => {
-      text.length === 3 ? setText("") : setText(text + ".");
+  const [text, setText] = useState("...");
+  useEffect(() => {
+    const setIntervalResult = setInterval(() => {
+      if (text.length === 3) {
+        setText("");
+      } else {
+        setText(text + ".");
+      }
     }, 200);
     return () => clearInterval(setIntervalResult);
   }, [text]);

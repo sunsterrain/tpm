@@ -2,11 +2,11 @@ import {
   ReactIconsSingleGlyph,
   RawContentPreview,
 } from "./icons/ReactIconsSingleGlyph.jsx";
-import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
-import ReactMarkdownReactMarkdown from "react-markdown";
-import * as React from "react";
-import { joinClassNames } from "./ChatUtilities.jsx";
+import ReactMarkdown from "react-markdown";
+import { useEffect, useMemo, useState } from "react";
+import { joinClassNames } from "./ui/joinClassNames.jsx";
+import "./ChatUtilities.jsx";
 import { EyeIcon } from "./icons/ReactIconsMediumPack.jsx";
 import { CodeSlashIcon } from "./icons/ReactIconsThreeGlyphPack.jsx";
 import { CopyIcon } from "./icons/ReactIconsLargeSolidPack.jsx";
@@ -17,108 +17,104 @@ import { Column } from "./components/ui/Column.jsx";
 import { Button } from "./components/ui/Button.jsx";
 let value;
 const MathRenderer = (props) => {
-  let { _: _ } = useLingui(),
-    components = React.useMemo(
-      () => ({
-        code: ({ className, ...rest }) => (
-          <code
-            dir="ltr"
-            {...rest}
-            className={joinClassNames(
-              className,
-              "whitespace-pre-wrap break-words",
-            )}
-          />
-        ),
-        pre: ({ node, ...rest }) => <pre dir="ltr" {...rest} />,
-        ...props.components,
-      }),
-      [props.components],
-    ),
-    {
-      navbarItem,
-      navbarTrailingActions,
-      onPinArtifact,
-      onUnpinArtifacts,
-      contentHeight,
-      children,
-      showNavbar,
-      markdownClassName,
-      remarkPlugins,
-      rehypePlugins,
-    } = props,
-    value2 = (function ({
-      children: children2,
-      remarkPlugins: remarkPlugins2,
-      rehypePlugins: rehypePlugins2,
-    }) {
-      let [state, setState] = React.useState(null),
-        value3 = React.useMemo(() => {
-          let result = {
-            containsMath: false,
-            options: {
-              children: children2,
-              remarkPlugins: remarkPlugins2,
-            },
-          };
-          result.options.rehypePlugins = rehypePlugins2?.map((item) =>
-            item !== MarkdownMathDetector
-              ? item
-              : state || [
-                  MarkdownMathDetector,
-                  {
-                    onMath: () => (result.containsMath = true),
-                  },
-                ],
-          );
-          return result;
-        }, [children2, remarkPlugins2, rehypePlugins2, state]);
-      React.useEffect(() => {
-        if (!value3.containsMath || state) return;
-        let flag = true;
-        (!value &&
-          (value = Promise.all([
-            import("rehype-katex"),
-            import("./MathStyles.js"),
-          ])
-            .then(([value4]) => value4.default)
-            .catch((error) => {
-              value = undefined;
-              throw error;
-            })),
-        value).then(
-          (result) => {
-            flag && setState(() => result);
-          },
-          (value4) => console.error("Failed to load math renderer", value4),
-        );
-        return () => {
-          flag = false;
-        };
-      });
-      return value3.options;
-    })({
-      children,
-      remarkPlugins,
-      rehypePlugins,
-    }),
-    [flag2, setFlag2] = React.useState(false),
-    [flag3, setFlag3] = React.useState(false),
-    value5 = React.useMemo(
-      () => <ReactMarkdownReactMarkdown {...value2} components={components} />,
-      [value2, components],
-    ),
-    value6 = React.useMemo(
-      () => (
-        <RawContentPreview
-          style={{
-            height: contentHeight,
-          }}
-          rawContent={children}
+  const { _ } = useLingui();
+  const components = useMemo(
+    () => ({
+      code: ({ className, ...rest }) => (
+        <code
+          dir="ltr"
+          {...rest}
+          className={joinClassNames(
+            className,
+            "whitespace-pre-wrap break-words",
+          )}
         />
       ),
-      [contentHeight, children],
-    );
+      pre: ({ node, ...rest }) => <pre dir="ltr" {...rest} />,
+      ...props.components,
+    }),
+    [props.components],
+  );
+  const {
+    navbarItem,
+    navbarTrailingActions,
+    onPinArtifact,
+    onUnpinArtifacts,
+    contentHeight,
+    children,
+    showNavbar,
+    markdownClassName,
+    remarkPlugins,
+    rehypePlugins,
+  } = props;
+  const value2 = (function ({ children, remarkPlugins, rehypePlugins }) {
+    const [state, setState] = useState(null);
+    const value3 = useMemo(() => {
+      const result = {
+        containsMath: false,
+        options: {
+          children,
+          remarkPlugins,
+        },
+      };
+      result.options.rehypePlugins = rehypePlugins?.map((rehypePlugin) =>
+        rehypePlugin !== MarkdownMathDetector
+          ? rehypePlugin
+          : state || [
+              MarkdownMathDetector,
+              {
+                onMath: () => (result.containsMath = true),
+              },
+            ],
+      );
+      return result;
+    }, [children, remarkPlugins, rehypePlugins, state]);
+    useEffect(() => {
+      if (!value3.containsMath || state) return;
+      let flag = true;
+      if (!value) {
+        value = Promise.all([import("rehype-katex"), import("./MathStyles.js")])
+          .then(([parameters]) => parameters.default)
+          .catch((error) => {
+            value = undefined;
+            throw error;
+          });
+      }
+      value.then(
+        (result) => {
+          if (flag) {
+            setState(() => result);
+          }
+        },
+        (error) => console.error("Failed to load math renderer", error),
+      );
+      return () => {
+        flag = false;
+      };
+    });
+    return value3.options;
+  })({
+    children,
+    remarkPlugins,
+    rehypePlugins,
+  });
+  const [flag2, setFlag] = useState(false);
+  const [flag3, setFlag3] = useState(false);
+  const renderReactMarkdownReactMarkdown = useMemo(
+    () => <ReactMarkdown {...value2} components={components} />,
+    [value2, components],
+  );
+  const renderRawContentPreview = useMemo(
+    () => (
+      <RawContentPreview
+        style={{
+          height: contentHeight,
+        }}
+        rawContent={children}
+      />
+    ),
+    [contentHeight, children],
+  );
   return showNavbar ? (
     <Stack mt="4">
       <Column
@@ -150,7 +146,7 @@ const MathRenderer = (props) => {
           >
             <EyeIcon className="w-4 h-4" />
             <span>
-              <Trans id="rdUucN" />
+              <Trans id="rdUucN" /* Preview */ />
             </span>
           </Button>
           <Button
@@ -172,7 +168,7 @@ const MathRenderer = (props) => {
           >
             <CodeSlashIcon className="w-4 h-4" />
             <span>
-              <Trans id="wdxz7K" />
+              <Trans id="wdxz7K" /* Source */ />
             </span>
           </Button>
           <Button
@@ -188,18 +184,18 @@ const MathRenderer = (props) => {
               "ring-1 ring-inset focus:z-10 bg-white dark:bg-gray-700 ring-gray-300 dark:ring-gray-600",
             )}
             onClick={() => {
-              setFlag2(true);
-              setTimeout(() => setFlag2(false), 2e3);
+              setFlag(true);
+              setTimeout(() => setFlag(false), 2e3);
               navigator.clipboard.writeText(children);
             }}
             data-tooltip-id="global"
             data-tooltip-content={_(
               flag2
                 ? {
-                    id: "PiH3UR",
+                    id: "PiH3UR" /* Copied! */,
                   }
                 : {
-                    id: "NmPNJJ",
+                    id: "NmPNJJ" /* Copy code */,
                   },
             )}
             data-tooltip-place="top"
@@ -222,7 +218,7 @@ const MathRenderer = (props) => {
               onClick={onPinArtifact}
               data-tooltip-id="global"
               data-tooltip-content={_({
-                id: "xgss0e",
+                id: "xgss0e" /* Show in artifacts panel */,
               })}
               data-tooltip-place="top"
             >
@@ -245,7 +241,7 @@ const MathRenderer = (props) => {
               onClick={onUnpinArtifacts}
               data-tooltip-id="global"
               data-tooltip-content={_({
-                id: "enkk1U",
+                id: "enkk1U" /* View inline in chat */,
               })}
               data-tooltip-place="top"
             >
@@ -256,11 +252,17 @@ const MathRenderer = (props) => {
         </div>
       </Column>
       <div>
-        {flag3 ? value6 : <div className={markdownClassName}>{value5}</div>}
+        {flag3 ? (
+          renderRawContentPreview
+        ) : (
+          <div className={markdownClassName}>
+            {renderReactMarkdownReactMarkdown}
+          </div>
+        )}
       </div>
     </Stack>
   ) : (
-    value5
+    renderReactMarkdownReactMarkdown
   );
 };
 export { MathRenderer };

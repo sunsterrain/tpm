@@ -9,7 +9,7 @@ export async function resolveAttachmentParamsForPlugin({
   inlineContent = false,
   validateInlineContentLength,
 }) {
-  let items = [
+  const items = [
     ...new Set(
       collectAttachmentParameterIDs({
         parameters,
@@ -18,68 +18,72 @@ export async function resolveAttachmentParamsForPlugin({
     ),
   ];
   if (!items.length) return [];
-  let items2 = (await this.getAttachmentsByIDs?.(items)) || [],
-    filtered = items.filter(
-      (item) => !items2.some((item2) => item2.id === item),
-    );
+  const attachments = (await this.getAttachmentsByIDs?.(items)) || [];
+  const filtered = items.filter(
+    (item) => !attachments.some((attachment) => attachment.id === item),
+  );
   if (filtered.length)
     throw Error(
       `Attachment not found: ${filtered.join(", ")}. Use an attachment id from the <CHAT_ATTACHMENTS> list.`,
     );
-  inlineContent &&
-    validateInlineContentLength &&
+  if (inlineContent && validateInlineContentLength) {
     validateInlineContentLength(
-      items2.reduce(
-        (accumulator, item) =>
-          accumulator + estimateBase64Length(item.metadata?.size || 0),
+      attachments.reduce(
+        (accumulator, attachment) =>
+          accumulator + estimateBase64Length(attachment.metadata?.size || 0),
         0,
       ),
     );
-  let items3 = await this._createPresignedURLsForAttachments(items2),
-    items4 = await Promise.all(
-      items3.map(async (item) => {
-        let matches =
-            item.type === "tm_text_file" && typeof item.text == "string",
-          url = item.sync?.url || item.metadata?.base64;
-        if (!url && item.metadata?.localBlobID) {
-          if (!this.blobStorageController)
-            throw Error(
-              "Blob file found but blobStorageController is not provided.",
-            );
-          url = await this.blobStorageController.getBlobBase64(
-            item.metadata.localBlobID,
+  }
+  const items3 = await this._createPresignedURLsForAttachments(attachments);
+  const attachmentParams = await Promise.all(
+    items3.map(async (item) => {
+      const matches =
+        item.type === "tm_text_file" && typeof item.text == "string";
+      let url = item.sync?.url || item.metadata?.base64;
+      if (!url && item.metadata?.localBlobID) {
+        if (!this.blobStorageController)
+          throw Error(
+            "Blob file found but blobStorageController is not provided.",
           );
+        url = await this.blobStorageController.getBlobBase64(
+          item.metadata.localBlobID,
+        );
+      }
+      if (!url && matches) {
+        url =
+          item.text === ""
+            ? "data:text/plain;base64,"
+            : textToBase64(item.text);
+      }
+      if (inlineContent) {
+        if (!url) throw Error(`Unable to load attachment: ${item.id}`);
+        if (!url.startsWith("data:")) {
+          if (!(await isPublicUrl(url)))
+            throw Error(`Attachment URL is not allowed: ${item.id}`);
+          url = await fetchResourceBlob(url, {
+            signal: this.abortController.signal,
+            redirect: "error",
+          });
         }
-        !url &&
-          matches &&
-          (url =
-            item.text === ""
-              ? "data:text/plain;base64,"
-              : textToBase64(item.text));
-        if (inlineContent) {
-          if (!url) throw Error(`Unable to load attachment: ${item.id}`);
-          if (!url.startsWith("data:")) {
-            if (!(await isPublicUrl(url)))
-              throw Error(`Attachment URL is not allowed: ${item.id}`);
-            url = await fetchResourceBlob(url, {
-              signal: this.abortController.signal,
-              redirect: "error",
-            });
-          }
-        }
-        return {
-          id: item.id,
-          type: item.metadata?.type || (matches ? "text/plain" : ""),
-          name: item.metadata?.name || "Unknown",
-          size: item.metadata?.size || 0,
-          url: url,
-        };
-      }),
-    );
-  inlineContent &&
-    validateInlineContentLength &&
+      }
+      return {
+        id: item.id,
+        type: item.metadata?.type || (matches ? "text/plain" : ""),
+        name: item.metadata?.name || "Unknown",
+        size: item.metadata?.size || 0,
+        url,
+      };
+    }),
+  );
+  if (inlineContent && validateInlineContentLength) {
     validateInlineContentLength(
-      items4.reduce((accumulator, item) => accumulator + item.url.length, 0),
+      attachmentParams.reduce(
+        (accumulator, attachmentParam) =>
+          accumulator + attachmentParam.url.length,
+        0,
+      ),
     );
-  return items4;
+  }
+  return attachmentParams;
 }

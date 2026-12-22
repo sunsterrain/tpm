@@ -1,9 +1,9 @@
 import EventEmitter from "eventemitter3";
-let eventEmitter = new EventEmitter(),
-  set = new Set(),
-  flag = false;
+const eventEmitter = new EventEmitter();
+const set = new Set();
+let staleVersion = false;
 const hasActiveGenerations = () => set.size > 0;
-const isStaleVersion = () => flag;
+const isStaleVersion = () => staleVersion;
 const ChatGenerationEvents__ = (props) => {
   eventEmitter.on("generating", props);
   return () => eventEmitter.off("generating", props);
@@ -14,13 +14,17 @@ const onStaleVersionBanner = (value) => {
 };
 const setChatGenerating = ({ chatID, isGenerating }) => {
   if (isGenerating !== set.has(chatID)) {
-    isGenerating ? set.add(chatID) : set.delete(chatID);
+    if (isGenerating) {
+      set.add(chatID);
+    } else {
+      set.delete(chatID);
+    }
     eventEmitter.emit("generating");
   }
 };
 const emitStaleVersionBanner = () => {
-  if (!flag) {
-    flag = true;
+  if (!staleVersion) {
+    staleVersion = true;
     eventEmitter.emit("staleVersionBanner");
   }
 };

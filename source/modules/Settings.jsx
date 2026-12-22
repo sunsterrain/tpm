@@ -6,14 +6,13 @@ import { StarFilledIcon } from "./icons/StarFilledIcon.jsx";
 import { TagIcon } from "./icons/TagIcon.jsx";
 import { ChatbotIcon } from "./icons/ChatbotIcon.jsx";
 import { AddPromptButton } from "./SettingsViews/AddPromptButton.jsx";
-import "react/jsx-runtime";
 import { Trans, useLingui } from "@lingui/react";
 import { i18n as sharedI18n } from "@lingui/core";
 import "@headlessui/react";
 import "./ui/ThemedButton.jsx";
 import "./icons/LoadingSpinner.jsx";
 import "./agents/PromptTagsInput.jsx";
-import * as React from "react";
+import { useEffect, useMemo, useState } from "react";
 import { toast } from "react-hot-toast";
 import "react-textarea-autosize";
 import "./icons/ChevronRightIcon.jsx";
@@ -21,7 +20,8 @@ import "./icons/SettingsGearIcon.jsx";
 import "./icons/MinusIcon.jsx";
 import "./ChatStorage.jsx";
 import "./icons/StarOutlineIcon.jsx";
-import { joinClassNames } from "./ChatUtilities.jsx";
+import { joinClassNames } from "./ui/joinClassNames.jsx";
+import "./ChatUtilities.jsx";
 import { useChatRuntimeContext } from "./chat/ChatRuntimeContext.jsx";
 import { useSession } from "./Session.jsx";
 import { useHostedUser } from "./account/HostedUserProvider.jsx";
@@ -41,7 +41,6 @@ import "./ui/LabeledCheckbox.jsx";
 import "./icons/ChecklistIcon.jsx";
 import "./agents/BuiltInAgentRegistry.jsx";
 import "./ui/InteractionHooks.jsx";
-let SettingsApi;
 function PencilSparkleIcon({
   className = "",
   width = "18px",
@@ -82,26 +81,26 @@ function PencilSparkleIcon({
     </SvgIcon>
   );
 }
-let EMPTY_TAGS = [];
-let EMPTY_USER_TAGS = [];
-let text2 = "{local_date}";
-let promptEditorExamples = [
+const EMPTY_TAGS = [];
+const EMPTY_USER_TAGS = [];
+const LOCAL_DATE_VARIABLE = "{local_date}";
+const promptEditorExamples = [
   {
     id: "queue",
     title: {
-      id: "XBxqtW",
+      id: "XBxqtW" /* How to Use Queue for Prompt Chaining */,
     },
     content: [
       <span key="1">
         <Trans
           id="PP85h2"
-          components={{
+          /* Use <0>----</0> (four dashes) to separate different sections of a queue */ components={{
             0: <Text tone="success" />,
           }}
         />
       </span>,
       <>
-        <Trans id="frYjym" />
+        <Trans id="frYjym" /* Example: */ />
         <Text
           mt="2"
           className="border-s-2 ps-3"
@@ -110,11 +109,11 @@ let promptEditorExamples = [
           italic
         >
           <span>
-            <Trans id="6cmFaV" />
+            <Trans id="6cmFaV" /* Task 1: Complete the report */ />
           </span>
           ----
           <span>
-            <Trans id="Bl_oSd" />
+            <Trans id="Bl_oSd" /* Task 2: Schedule a meeting */ />
           </span>
         </Text>
       </>,
@@ -123,19 +122,19 @@ let promptEditorExamples = [
   {
     id: "agents",
     title: {
-      id: "BaiIe5",
+      id: "BaiIe5" /* How to Mention AI Agents */,
     },
     content: [
       <>
         <Trans
           id="xZQmAy"
-          components={{
+          /* Use <0>@[Agent Name]</0> to add a specific AI agent into the conversation */ components={{
             0: <Text tone="success" />,
           }}
         />
       </>,
       <>
-        <Trans id="frYjym" />
+        <Trans id="frYjym" /* Example: */ />
         <Text
           mt="2"
           className="border-s-2 ps-3"
@@ -143,11 +142,15 @@ let promptEditorExamples = [
           extraClassName="flex-col"
           italic
         >
-          <Trans id="nsvL1-" />
+          <Trans
+            id="nsvL1-" /* Hey @[Marketing Expert], can you help create a business plan for this quarter? */
+          />
         </Text>
       </>,
       <>
-        <Trans id="pj8DgC" />
+        <Trans
+          id="pj8DgC" /* You can mention multiple agents using queue syntax: */
+        />
         <Text
           mt="2"
           className="border-s-2 ps-3"
@@ -156,11 +159,15 @@ let promptEditorExamples = [
           italic
         >
           <span>
-            <Trans id="vDaD-J" />
+            <Trans
+              id="vDaD-J" /* @[Research Analyst], what is the recent data on smartphone sales? */
+            />
           </span>
           ----
           <span>
-            <Trans id="Kl0972" />
+            <Trans
+              id="Kl0972" /* @[Marketing Expert], based on the data, propose a marketing strategy. */
+            />
           </span>
         </Text>
       </>,
@@ -169,17 +176,17 @@ let promptEditorExamples = [
   {
     id: "variables",
     title: {
-      id: "y-RYZ1",
+      id: "y-RYZ1" /* Template Variables */,
     },
     content: [
       <>
         <span>
-          <Trans id="KNAO8j" />
+          <Trans id="KNAO8j" /* Your custom variables: */ />
         </span>
         <Text className="ps-3" block>
           <Trans
             id="vA-O22"
-            values={{
+            /* Use <0>{CUSTOM_VARIABLE_SAMPLE}</0> for dynamic content in templates */ values={{
               CUSTOM_VARIABLE_SAMPLE: "{{variable name}}",
             }}
             components={{
@@ -188,7 +195,7 @@ let promptEditorExamples = [
           />
         </Text>
         <Text className="ps-3" block>
-          <Trans id="frYjym" />
+          <Trans id="frYjym" /* Example: */ />
           <Text
             mt="2"
             className="border-s-2 ps-3"
@@ -198,7 +205,7 @@ let promptEditorExamples = [
           >
             <Trans
               id="fy8YiF"
-              values={{
+              /* I want you to act as an English pronunciation assistant. My first sentence is: <0>{CUSTOM_... */ values={{
                 CUSTOM_VARIABLE_EXAMPLE: "{{your content}}",
               }}
               components={{
@@ -210,13 +217,13 @@ let promptEditorExamples = [
       </>,
       <>
         <span>
-          <Trans id="LUtQ1M" />
+          <Trans id="LUtQ1M" /* System variables: */ />
         </span>
         <Text className="ps-3" block>
           <Trans
             id="Zi1WCC"
-            values={{
-              LOCAL_DATE_VARIABLE: text2,
+            /* Use the exact variable <0>{LOCAL_DATE_VARIABLE}</0> to allow the AI to retrieve the curren... */ values={{
+              LOCAL_DATE_VARIABLE,
             }}
             components={{
               0: <Text tone="success" />,
@@ -224,7 +231,7 @@ let promptEditorExamples = [
           />
         </Text>
         <Text className="ps-3" block>
-          <Trans id="frYjym" />
+          <Trans id="frYjym" /* Example: */ />
           <Text
             mt="2"
             className="border-s-2 ps-3"
@@ -234,8 +241,8 @@ let promptEditorExamples = [
           >
             <Trans
               id="CWoc--"
-              values={{
-                LOCAL_DATE_VARIABLE: text2,
+              /* Get all my meetings this week from Google Calendar. Today's date is: <0>{LOCAL_DATE_VARIAB... */ values={{
+                LOCAL_DATE_VARIABLE,
               }}
               components={{
                 0: <Text tone="success" />,
@@ -278,7 +285,7 @@ function HexagonCircleIcon({
     </SvgIcon>
   );
 }
-function WidthHeightView3({
+function WidthHeightView({
   className = "",
   width = "18px",
   height = "18px",
@@ -332,12 +339,12 @@ function WidthHeightView3({
     </SvgIcon>
   );
 }
-let options = {
+const options = {
   en: BuiltInPromptCatalog,
 };
-let getLocalePromptStore = (value) => options[value] || options.en;
-import "./SettingsParts/TagFilterMenuButtonView.jsx";
-import { PromptStoreSelectAllCheckboxView } from "./SettingsParts/PromptStoreSelectAllCheckboxView.jsx";
+const getLocalePromptStore = (locale) => options[locale] || options.en;
+import "./SettingsParts/TagFilterMenuButton.jsx";
+import { PromptStoreSelectAllCheckbox } from "./SettingsParts/PromptStoreSelectAllCheckbox.jsx";
 function PromptStoreDialogView({ open, setOpen, onSelected }) {
   return (
     <AppDialog
@@ -348,7 +355,7 @@ function PromptStoreDialogView({ open, setOpen, onSelected }) {
       showCloseButton={false}
       position="top"
     >
-      <PromptStoreSelectAllCheckboxView
+      <PromptStoreSelectAllCheckbox
         onSelected={(event) => {
           onSelected(event);
           setOpen(false);
@@ -357,38 +364,38 @@ function PromptStoreDialogView({ open, setOpen, onSelected }) {
     </AppDialog>
   );
 }
-let promptLibraryEmptyActions = [
+const promptLibraryEmptyActions = [
   {
-    icon: WidthHeightView3,
-    label: <Trans id="0BhNkX" />,
+    icon: WidthHeightView,
+    label: <Trans id="0BhNkX" /* Reusable Prompts */ />,
     gradient: "from-blue-500 to-indigo-600",
   },
   {
     icon: ChatbotIcon,
-    label: <Trans id="0vfjkE" />,
+    label: <Trans id="0vfjkE" /* Variables Support */ />,
     gradient: "from-violet-500 to-purple-600",
   },
   {
     icon: TagIcon,
-    label: <Trans id="V6NfNx" />,
+    label: <Trans id="V6NfNx" /* Organize with Tags */ />,
     gradient: "from-emerald-500 to-teal-600",
   },
   {
     icon: StarFilledIcon,
-    label: <Trans id="1y5cY9" />,
+    label: <Trans id="1y5cY9" /* Quick Favorites */ />,
     gradient: "from-amber-400 to-orange-500",
   },
 ];
-import "./SettingsParts/PromptLibraryEmptyCreateButtonView.jsx";
+import "./SettingsParts/PromptLibraryEmptyCreateButton.jsx";
 import { Text } from "./components/ui/Text.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
 import { StrokePath } from "./components/ui/StrokePath.jsx";
 import { SvgIcon } from "./components/ui/SvgIcon.jsx";
-let useDeletedPromptIDs = createPersistedState("useDeletedPromptIDs");
-let usePromptSettings = createPersistedState("usePromptSettings");
-let usePromptLibrarySortBy = createPersistedState("usePromptLibrarySortBy");
-let usePromptListLayout = createPersistedState("usePromptListLayout");
-let helper = (items, text) =>
+const useDeletedPromptIDs = createPersistedState("useDeletedPromptIDs");
+const usePromptSettings = createPersistedState("usePromptSettings");
+const usePromptLibrarySortBy = createPersistedState("usePromptLibrarySortBy");
+const usePromptListLayout = createPersistedState("usePromptListLayout");
+const filterPrompts = (items, text) =>
   text === ""
     ? items
     : items.filter(
@@ -398,312 +405,325 @@ let helper = (items, text) =>
           item.title?.toLowerCase()?.includes(text.toLowerCase()),
       );
 function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
-  let { scheduleSync } = useSession(),
-    callback = useOrganizationUsageMetrics(),
-    [items, callback2] = useStoredUserPrompts(null),
-    [promptItem, setPromptItem] = React.useState(null),
-    [value, setValue] = React.useState(""),
-    [show, setShow] = React.useState(false),
-    [deletedPromptIDs, setDeletedPromptIDs] = useDeletedPromptIDs([]),
-    { user, loading } = useHostedUser(),
-    { chatFeatures } = useChatRuntimeContext().serverHostConfig,
-    { i18n } = useLingui(),
-    [promptLibrarySortBy, setPromptLibrarySortBy] =
-      usePromptLibrarySortBy("title"),
-    [promptSettings, setPromptSettings] = usePromptSettings({}),
-    [promptListLayout, setPromptListLayout] = usePromptListLayout("grid"),
-    [flag, setFlag] = React.useState(false),
-    [items2, setItems2] = React.useState([]),
-    [flag2, setFlag2] = React.useState(false),
-    localePromptStore = getLocalePromptStore(i18n.locale);
-  React.useEffect(() => {
-    let setTimeoutResult = setTimeout(() => {
+  const { scheduleSync } = useSession();
+  const organizationUsageMetrics = useOrganizationUsageMetrics();
+  const [items, setStoredUserPrompts] = useStoredUserPrompts(null);
+  const [promptItem, setPromptItem] = useState(null);
+  const [value, setValue] = useState("");
+  const [show, setShow] = useState(false);
+  const [deletedPromptIDs, setDeletedPromptIDs] = useDeletedPromptIDs([]);
+  const { user, loading } = useHostedUser();
+  const { chatFeatures } = useChatRuntimeContext().serverHostConfig;
+  const { i18n } = useLingui();
+  const [promptLibrarySortBy, setPromptLibrarySortBy] =
+    usePromptLibrarySortBy("title");
+  const [promptSettings, setPromptSettings] = usePromptSettings({});
+  const [promptListLayout, setPromptListLayout] = usePromptListLayout("grid");
+  const [isPromptStoreDialogOpen, setFlag] = useState(false);
+  const [items2, setItems] = useState([]);
+  const [flag2, setFlag2] = useState(false);
+  const localePromptStore = getLocalePromptStore(i18n.locale);
+  useEffect(() => {
+    const setTimeoutResult = setTimeout(() => {
       setFlag2(true);
     }, 50);
     return () => clearTimeout(setTimeoutResult);
   }, []);
-  let items3 = React.useMemo(
-      () =>
-        items
-          ? [
-              ...(orgPrompts || []).map((item) => ({
-                ...item,
-                isOrgPrompt: true,
-                favoritedAt: promptSettings[item.id]?.favoritedAt,
-                lastUsedAt: promptSettings[item.id]?.lastUsedAt,
-              })),
-              ...items,
-            ]
-          : [],
-      [items, orgPrompts, promptSettings],
-    ),
-    helper2 = (value2) => {
-      value2.isOrgPrompt
-        ? setPromptSettings({
+  const items3 = useMemo(
+    () =>
+      items
+        ? [
+            ...(orgPrompts || []).map((orgPrompt) => ({
+              ...orgPrompt,
+              isOrgPrompt: true,
+              favoritedAt: promptSettings[orgPrompt.id]?.favoritedAt,
+              lastUsedAt: promptSettings[orgPrompt.id]?.lastUsedAt,
+            })),
+            ...items,
+          ]
+        : [],
+    [items, orgPrompts, promptSettings],
+  );
+  const helper2 = (value2) => {
+    if (value2.isOrgPrompt) {
+      setPromptSettings({
+        ...promptSettings,
+        [value2.id]: {
+          ...(promptSettings[value2.id] || {}),
+          favoritedAt: value2.favoritedAt ? undefined : new Date(),
+        },
+      });
+    } else {
+      setStoredUserPrompts(
+        items.map((item) => {
+          if (item.id === value2.id) {
+            if (item.favoritedAt) {
+              delete item.favoritedAt;
+            } else {
+              item.favoritedAt = new Date();
+            }
+          }
+          return item;
+        }),
+      );
+    }
+  };
+  const tagSuggestions = useMemo(() => {
+    const map = new Map();
+    items3.forEach(({ tags }) => {
+      if (tags) {
+        tags.forEach((tag) => {
+          if (!map.has(tag.id)) {
+            map.set(tag.id, tag);
+          }
+        });
+      }
+    });
+    return Array.from(map.values());
+  }, [items3]);
+  const value4 = useMemo(
+    () =>
+      items2.length === 0
+        ? items3
+        : items3.filter((item) =>
+            item.tags?.some((tag) =>
+              items2.find((item2) => item2.id === tag.id),
+            ),
+          ),
+    [items3, items2],
+  );
+  const hasSystemPromptsForOnlyMembers = useMemo(
+    () => !!chatFeatures?.systemPromptsForOnlyMembers,
+    [chatFeatures?.systemPromptsForOnlyMembers],
+  );
+  const renderButton = ({
+    elementId,
+    disabled,
+    onClick,
+    disabledContent,
+    tooltipContent,
+    icon: _Viewn,
+    text,
+    className,
+    iconClassName,
+  }) => (
+    <button
+      data-element-id={elementId}
+      disabled={disabled}
+      onClick={onClick}
+      data-tooltip-content={disabled ? disabledContent : tooltipContent}
+      {...(tooltipContent && {
+        "data-tooltip-id": "global",
+      })}
+      className={joinClassNames(
+        className,
+        "text-gray-400 hover:text-black relative group/button font-medium flex items-center justify-center gap-1 text-sm p-1.5 focus-visible:outline-blue-500 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:text-gray-200 dark:disabled:text-gray-600 disabled:select-none",
+      )}
+      aria-label={text || tooltipContent}
+    >
+      <_Viewn
+        className={joinClassNames(
+          iconClassName,
+          "h-[18px] w-[18px] shrink-0 dark:group-hover/button:text-white transition-all group-disabled/button:text-gray-200 dark:group-disabled/button:text-gray-600 group-disabled/button:select-none",
+        )}
+      />
+      {text ? (
+        <span className="text-gray-600 dark:text-gray-200 group-hover/button:text-black dark:group-hover/button:text-white transition-all">
+          {text}
+        </span>
+      ) : null}
+    </button>
+  );
+  const Component = ({ prompt }) => (
+    <button
+      data-element-id="prompt-library-use-button"
+      onClick={() => {
+        if (prompt.isOrgPrompt) {
+          setPromptSettings({
             ...promptSettings,
-            [value2.id]: {
-              ...(promptSettings[value2.id] || {}),
-              favoritedAt: value2.favoritedAt ? undefined : new Date(),
+            [prompt.id]: {
+              ...(promptSettings[prompt.id] || {}),
+              lastUsedAt: Date.now(),
             },
-          })
-        : callback2(
+          });
+        } else {
+          setStoredUserPrompts(
             items.map((item) => {
-              item.id === value2.id &&
-                (item.favoritedAt
-                  ? delete item.favoritedAt
-                  : (item.favoritedAt = new Date()));
+              if (item.id === prompt.id) {
+                item.lastUsedAt = Date.now();
+              }
               return item;
             }),
           );
-    },
-    value3 = React.useMemo(() => {
-      let map = new Map();
-      items3.forEach(({ tags }) => {
-        tags &&
-          tags.forEach((tag) => {
-            map.has(tag.id) || map.set(tag.id, tag);
+        }
+        usePrompt(prompt);
+        if (prompt.isOrgPrompt) {
+          organizationUsageMetrics({
+            promptID: prompt.id,
           });
-      });
-      return Array.from(map.values());
-    }, [items3]),
-    value4 = React.useMemo(
-      () =>
-        items2.length === 0
-          ? items3
-          : items3.filter((item) =>
-              item.tags?.some((tag) =>
-                items2.find((item2) => item2.id === tag.id),
-              ),
-            ),
-      [items3, items2],
-    ),
-    value5 = React.useMemo(
-      () => !!chatFeatures?.systemPromptsForOnlyMembers,
-      [chatFeatures?.systemPromptsForOnlyMembers],
-    ),
-    callback3 = ({
-      elementId,
-      disabled,
-      onClick,
-      disabledContent,
-      tooltipContent,
-      icon: _Viewn,
-      text,
-      className,
-      iconClassName,
-    }) => (
-      <button
-        data-element-id={elementId}
-        disabled={disabled}
-        onClick={onClick}
-        data-tooltip-content={disabled ? disabledContent : tooltipContent}
-        {...(tooltipContent && {
-          "data-tooltip-id": "global",
-        })}
-        className={joinClassNames(
-          className,
-          "text-gray-400 hover:text-black relative group/button font-medium flex items-center justify-center gap-1 text-sm p-1.5 focus-visible:outline-blue-500 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:text-gray-200 dark:disabled:text-gray-600 disabled:select-none",
-        )}
-        aria-label={text || tooltipContent}
-      >
-        <_Viewn
-          className={joinClassNames(
-            iconClassName,
-            "h-[18px] w-[18px] shrink-0 dark:group-hover/button:text-white transition-all group-disabled/button:text-gray-200 dark:group-disabled/button:text-gray-600 group-disabled/button:select-none",
-          )}
-        />
-        {text ? (
-          <span className="text-gray-600 dark:text-gray-200 group-hover/button:text-black dark:group-hover/button:text-white transition-all">
-            {text}
-          </span>
-        ) : null}
-      </button>
-    ),
-    Component = ({ prompt }) => (
-      <button
-        data-element-id="prompt-library-use-button"
-        onClick={() => {
-          prompt.isOrgPrompt
-            ? setPromptSettings({
-                ...promptSettings,
-                [prompt.id]: {
-                  ...(promptSettings[prompt.id] || {}),
-                  lastUsedAt: Date.now(),
-                },
-              })
-            : callback2(
-                items.map((item) => {
-                  item.id === prompt.id && (item.lastUsedAt = Date.now());
-                  return item;
-                }),
-              );
-          usePrompt(prompt);
-          prompt.isOrgPrompt &&
-            callback({
-              promptID: prompt.id,
-            });
-        }}
-        disabled={!prompt.prompt}
-        style={{
-          boxShadow: "rgba(0, 0, 0, 0.10) 0px 1px 1px 0px",
-        }}
-        className="whitespace-nowrap ms-auto text-xs font-medium text-gray-600 hover:text-black px-2.5 py-1 bg-gray-100 hover:bg-gray-200 transition-all dark:text-gray-200 dark:hover:text-white dark:hover:bg-gray-600 dark:bg-gray-700 rounded-full focus-visible:outline-blue-500 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:text-gray-200 disabled:select-none"
-      >
-        <Trans id="v5uSXR" />
-      </button>
-    ),
-    helper3 = ({ prompt }) =>
-      callback3({
-        elementId: "prompt-library-clone-button",
-        icon: CopyIcon,
-        tooltipContent: sharedI18n._({
-          id: "9UQ730",
-        }),
-        onClick: () => {
-          ((value2) => {
-            let { title } = value2,
-              options2 = {
-                ...value2,
-                id: "pr-" + uuidv4(),
-                title: sharedI18n._({
-                  id: "d3xB1J",
-                  values: {
-                    originalTitle: title,
-                  },
-                }),
-                createdAt: new Date(),
-                lastUsedAt: new Date(),
-                syncedAt: null,
-              };
-            toast.success(
-              sharedI18n._({
-                id: "-ZJAD0",
-              }),
-            );
-            callback2([...items, options2]);
-            scheduleSync();
-          })(prompt);
-        },
+        }
+      }}
+      disabled={!prompt.prompt}
+      style={{
+        boxShadow: "rgba(0, 0, 0, 0.10) 0px 1px 1px 0px",
+      }}
+      className="whitespace-nowrap ms-auto text-xs font-medium text-gray-600 hover:text-black px-2.5 py-1 bg-gray-100 hover:bg-gray-200 transition-all dark:text-gray-200 dark:hover:text-white dark:hover:bg-gray-600 dark:bg-gray-700 rounded-full focus-visible:outline-blue-500 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:text-gray-200 disabled:select-none"
+    >
+      <Trans id="v5uSXR" /* Use now */ />
+    </button>
+  );
+  const getButton = ({ prompt }) =>
+    renderButton({
+      elementId: "prompt-library-clone-button",
+      icon: CopyIcon,
+      tooltipContent: sharedI18n._({
+        id: "9UQ730" /* Clone */,
       }),
-    helper4 = ({ prompt }) =>
-      callback3({
-        elementId: "prompt-library-edit-button",
-        icon: EditPencilIcon,
-        tooltipContent: sharedI18n._({
-          id: "ePK91l",
-        }),
-        onClick: () => {
-          setPromptItem(prompt);
-        },
+      onClick: () => {
+        ((value2) => {
+          const { title } = value2;
+          const options2 = {
+            ...value2,
+            id: "pr-" + uuidv4(),
+            title: sharedI18n._({
+              id: "d3xB1J" /* {originalTitle} (New Copy) */,
+              values: {
+                originalTitle: title,
+              },
+            }),
+            createdAt: new Date(),
+            lastUsedAt: new Date(),
+            syncedAt: null,
+          };
+          toast.success(
+            sharedI18n._({
+              id: "-ZJAD0" /* Prompt cloned successfully */,
+            }),
+          );
+          setStoredUserPrompts([...items, options2]);
+          scheduleSync();
+        })(prompt);
+      },
+    });
+  const getButton2 = ({ prompt }) =>
+    renderButton({
+      elementId: "prompt-library-edit-button",
+      icon: EditPencilIcon,
+      tooltipContent: sharedI18n._({
+        id: "ePK91l" /* Edit */,
       }),
-    Component2 = ({ prompt }) => (
-      <ConfirmationButton
-        data-element-id="prompt-library-delete-button"
-        data-element-key={prompt.id}
-        onConfirmed={() => {
-          callback2(items.filter((item) => item.id !== prompt.id));
-          setDeletedPromptIDs((previousDeletedPromptIDs) => [
-            ...previousDeletedPromptIDs,
-            prompt.id,
-          ]);
-        }}
-        className="text-red-500 p-1.5 focus-visible:outline-red-500"
-        confirmText={() => (
-          <Text
-            aria-label={sharedI18n._({
-              id: "BTpdhg",
-            })}
-            data-tooltip-content={sharedI18n._({
-              id: "BTpdhg",
-            })}
-            data-tooltip-id="global"
-            padding="1.5"
-            className="-m-1.5"
-            scale="sm"
-            weight="medium"
-            block
-            extraClassName="leading-4"
-          >
-            <Trans id="Aqw8Kb" />
-          </Text>
-        )}
-      >
-        <span
-          data-tooltip-id="global"
+      onClick: () => {
+        setPromptItem(prompt);
+      },
+    });
+  const renderConfirmationButton = ({ prompt }) => (
+    <ConfirmationButton
+      data-element-id="prompt-library-delete-button"
+      data-element-key={prompt.id}
+      onConfirmed={() => {
+        setStoredUserPrompts(items.filter((item) => item.id !== prompt.id));
+        setDeletedPromptIDs((previousDeletedPromptIDs) => [
+          ...previousDeletedPromptIDs,
+          prompt.id,
+        ]);
+      }}
+      className="text-red-500 p-1.5 focus-visible:outline-red-500"
+      confirmText={() => (
+        <Text
+          aria-label={sharedI18n._({
+            id: "BTpdhg" /* Click to confirm */,
+          })}
           data-tooltip-content={sharedI18n._({
-            id: "cnGeoo",
+            id: "BTpdhg" /* Click to confirm */,
           })}
-          className="p-1.5 -m-1.5 block text-gray-400 hover:text-red-500 dark:hover:text-red-500"
+          data-tooltip-id="global"
+          padding="1.5"
+          className="-m-1.5"
+          scale="sm"
+          weight="medium"
+          block
+          extraClassName="leading-4"
         >
-          <TrashIcon className="h-[18px] w-[18px]" />
-        </span>
-      </ConfirmationButton>
-    ),
-    Component3 = () => (
-      <Stack position="relative" fullWidth>
-        <input
-          data-element-id="prompt-library-search-input"
-          type="text"
-          placeholder={sharedI18n._({
-            id: "9Bfco2",
-          })}
-          className="sm:text-sm text-base w-full border border-gray-300 dark:border-gray-700 rounded-lg ps-9 pe-3 py-2 dark:bg-zinc-800"
-          value={value}
-          onChange={(event) => setValue(event.target.value)}
-          onKeyDown={(event) => {
-            if (event.key === "Escape" && value !== "") {
-              event.preventDefault();
-              setValue("");
-            }
-          }}
-        />
-        <span className="flex items-center justify-center absolute self-center start-0 inset-y-0 text-gray-500 ps-3">
-          <SearchIcon className="w-4 h-4 shrink-0" />
-        </span>
-      </Stack>
-    );
+          <Trans id="Aqw8Kb" /* Sure? */ />
+        </Text>
+      )}
+    >
+      <span
+        data-tooltip-id="global"
+        data-tooltip-content={sharedI18n._({
+          id: "cnGeoo" /* Delete */,
+        })}
+        className="p-1.5 -m-1.5 block text-gray-400 hover:text-red-500 dark:hover:text-red-500"
+      >
+        <TrashIcon className="h-[18px] w-[18px]" />
+      </span>
+    </ConfirmationButton>
+  );
+  const renderStack = () => (
+    <Stack position="relative" fullWidth>
+      <input
+        data-element-id="prompt-library-search-input"
+        type="text"
+        placeholder={sharedI18n._({
+          id: "9Bfco2" /* Search your prompts */,
+        })}
+        className="sm:text-sm text-base w-full border border-gray-300 dark:border-gray-700 rounded-lg ps-9 pe-3 py-2 dark:bg-zinc-800"
+        value={value}
+        onChange={(event) => setValue(event.target.value)}
+        onKeyDown={(event) => {
+          if (event.key === "Escape" && value !== "") {
+            event.preventDefault();
+            setValue("");
+          }
+        }}
+      />
+      <span className="flex items-center justify-center absolute self-center start-0 inset-y-0 text-gray-500 ps-3">
+        <SearchIcon className="w-4 h-4 shrink-0" />
+      </span>
+    </Stack>
+  );
   return (
     <AddPromptButton
       promptItem={promptItem}
       show={show}
-      em={flag2}
-      ef={items3}
-      eN={Component3}
+      em2={flag2}
+      ef2={items3}
+      renderStack={renderStack}
       setShow={setShow}
       canUseCommunityPrompts={canUseCommunityPrompts}
-      eu={setFlag}
-      v={value}
-      eb={value3}
-      eh={setItems2}
-      ep={items2}
+      setFlag={setFlag}
+      value={value}
+      tagSuggestions={tagSuggestions}
+      setItems={setItems}
+      ep2={items2}
       promptLibrarySortBy={promptLibrarySortBy}
       setPromptLibrarySortBy={setPromptLibrarySortBy}
       setPromptListLayout={setPromptListLayout}
       promptListLayout={promptListLayout}
-      ex={value5}
+      hasSystemPromptsForOnlyMembers={hasSystemPromptsForOnlyMembers}
       user={user}
-      er={helper}
-      ev={value4}
+      filterPrompts={filterPrompts}
+      ev2={value4}
       setPromptItem={setPromptItem}
       i18n={i18n}
       WidthHeightView2={HexagonCircleIcon}
-      WidthHeightView3={WidthHeightView3}
-      ek={callback3}
-      ew={helper2}
-      ej={helper3}
-      eA={helper4}
-      eM={Component2}
+      WidthHeightView3={WidthHeightView}
+      renderButton={renderButton}
+      ew2={helper2}
+      getButton={getButton}
+      getButton2={getButton2}
+      renderConfirmationButton={renderConfirmationButton}
       eI={Component}
-      m={callback2}
+      m={setStoredUserPrompts}
       scheduleSync={scheduleSync}
       h={items}
       PromptStoreDialogView={PromptStoreDialogView}
-      ed={flag}
-      ey={localePromptStore}
+      isPromptStoreDialogOpen={isPromptStoreDialogOpen}
+      localePromptStore={localePromptStore}
     />
   );
 }
-SettingsApi = {
+const SettingsApi = {
   default: Settings,
 };
 export { SettingsApi };

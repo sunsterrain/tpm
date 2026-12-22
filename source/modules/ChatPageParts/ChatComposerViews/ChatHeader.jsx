@@ -1,9 +1,5 @@
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
-import {
-  joinClassNames4,
-  MirrorInRtlWidthView,
-  ConversationStart,
-} from "../../ChatPage.jsx";
+import { IndentListIcon, ConversationStart } from "../../ChatPage.jsx";
 import { SaleCouponButton } from "../../marketing/SaleCouponButton.jsx";
 import { GiftIcon } from "../../Account.jsx";
 import { RefreshIcon } from "../../ChatStorage.jsx";
@@ -12,68 +8,68 @@ import { isChatFeatureEnabled, isWideViewport } from "../../ChatUtilities.jsx";
 import { i18n } from "@lingui/core";
 import { toast } from "react-hot-toast";
 import { Trans } from "@lingui/react";
-import "react/jsx-runtime";
 import { ProjectInfo } from "../ProjectInfo.jsx";
-import { ChatTitleMenuContainerView } from "../ChatTitleMenuContainerView.jsx";
+import { ChatTitleMenuContainer } from "../ChatTitleMenuContainer.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
 import { Column } from "../../components/ui/Column.jsx";
 import { Row } from "../../components/ui/Row.jsx";
 import { Field } from "../../components/ui/Field.jsx";
 import { IconButton } from "../../components/ui/IconButton.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
 export function ChatHeader({
   chatFeatures,
   onSidebarMenuClick,
   sidebarOpen,
-  e8: value,
-  i6: value2,
-  tc: tc2,
+  currentFolder: folder,
+  isChatFeatureEnabledResult: showMemories,
+  findCharacterByID,
   onOpenProjectSettings,
   onCreateNewChatInFolder,
-  e3: value3,
+  isNewChat,
   persisted,
   chatTitle,
-  eQ: eQ2,
+  setFlag,
   onDeleteChat,
   chatID,
   onOpenShareChatPopup,
   onExportChat,
-  eX: eX2,
+  isAppDialogOpen,
   setChatTitle,
   preloadChatData,
   onEditChatTitle,
-  e2: value4,
-  e5: callback,
-  oe: oe2,
+  value4,
+  setFlag2,
+  oe2,
   messages,
   showBuyButton,
-  eS: eS2,
+  campaign,
   setOpenBuy,
-  ag: ag2,
-  af: af2,
+  setFlag3,
+  af2,
   percentOff,
   endDateShort,
   showNavBar,
-  ny: ny2,
-  nk: nk2,
-  dV: dV2,
-  t_: t_2,
+  matches,
+  handleToggleChatInfo,
+  handleRegenerateTitleClicked,
+  modelInfo: t_2,
   allowToShowCostEstimation,
-  dK: dK2,
-  d$: d$2,
+  pinnedMessages,
+  d$2,
   estimatedCost,
-  dG: dG2,
-  st: st2,
+  handleMessageSelected,
+  currentUserProfile,
   selectedMultimodelIDs,
-  dY: dY2,
-  dn: dn2,
-  or: or2,
+  handleShareChat,
+  handleResetChat,
+  handleClearContext,
   isTemporaryChat,
-  dZ: dZ2,
-  ni: ni2,
+  setIsTemporaryChat,
+  canUseTemporaryChats,
   selectMode,
-  iA: iA2,
-  dm: dm2,
+  matches2,
+  handleExit,
 }) {
   return (
     <div className="hide-when-print z-50 bg-white/30 dark:bg-[--main-dark-color] relative">
@@ -82,9 +78,9 @@ export function ChatHeader({
           <button
             data-element-id="chat-open-sidebar-button"
             aria-label={i18n._({
-              id: "OdnLE4",
+              id: "OdnLE4" /* Open sidebar */,
             })}
-            className={joinClassNames4(
+            className={joinClassNames(
               isChatFeatureEnabled("showWorkspaceBar", chatFeatures)
                 ? "inline-flex md:hidden"
                 : "inline-flex",
@@ -93,29 +89,31 @@ export function ChatHeader({
             onClick={onSidebarMenuClick}
             onTouchEnd={onSidebarMenuClick}
           >
-            <MirrorInRtlWidthView
-              className={joinClassNames4(
+            <IndentListIcon
+              className={joinClassNames(
                 sidebarOpen ? "" : "rotate-180",
                 "w-6 h-6 shrink-0",
               )}
             />
           </button>
         ) : null}
-        {value && isWideViewport() ? (
+        {folder && isWideViewport() ? (
           <>
             <ProjectInfo
-              folder={value}
-              showMemories={value2}
+              folder={folder}
+              showMemories={showMemories}
               showSettingsAndDetails={isChatFeatureEnabled(
                 "useProjectSettings",
                 chatFeatures,
               )}
-              findCharacterByID={tc2}
+              findCharacterByID={findCharacterByID}
               onEditFolderName={() => {
-                onOpenProjectSettings && onOpenProjectSettings(value.id);
+                if (onOpenProjectSettings) {
+                  onOpenProjectSettings(folder.id);
+                }
               }}
               onNewChatInFolder={() => {
-                onCreateNewChatInFolder(value);
+                onCreateNewChatInFolder(folder);
               }}
             />
             <Text
@@ -127,12 +125,12 @@ export function ChatHeader({
             </Text>
           </>
         ) : null}
-        {isWideViewport() && (!value3 || persisted) ? (
+        {isWideViewport() && (!isNewChat || persisted) ? (
           <>
-            <ChatTitleMenuContainerView
+            <ChatTitleMenuContainer
               chatTitle={chatTitle}
               onEditChatTitle={() => {
-                eQ2(true);
+                setFlag(true);
               }}
               onDeleteChat={() => {
                 onDeleteChat?.([chatID]);
@@ -147,17 +145,18 @@ export function ChatHeader({
             <AppDialog
               data-element-id="chat-edit-title-dialog"
               wide={true}
-              open={eX2}
-              setOpen={(value5) => {
-                eQ2(value5);
-                value5 ||
+              open={isAppDialogOpen}
+              setOpen={(open) => {
+                setFlag(open);
+                if (!open) {
                   setChatTitle(
                     (previousChatTitle) =>
                       preloadChatData?.chatTitle || previousChatTitle,
                   );
+                }
               }}
               title={i18n._({
-                id: "7ttSAw",
+                id: "7ttSAw" /* Edit chat title */,
               })}
               showCloseButton={false}
             >
@@ -166,7 +165,7 @@ export function ChatHeader({
                 data-element-id="chat-edit-title-form"
                 onSubmit={(event) => {
                   event.preventDefault();
-                  eQ2(false);
+                  setFlag(false);
                   onEditChatTitle?.(chatID, chatTitle);
                 }}
                 mt="4"
@@ -193,29 +192,31 @@ export function ChatHeader({
                     data-element-id="chat-edit-title-regenerate-button"
                     type="button"
                     aria-label={i18n._({
-                      id: "X6WaFo",
+                      id: "X6WaFo" /* Regenerate title */,
                     })}
                     onClick={async (event) => {
                       event.preventDefault();
-                      callback(true);
+                      setFlag2(true);
                       try {
-                        let chatTitle2 = await oe2(messages);
-                        chatTitle2 && setChatTitle(chatTitle2);
+                        const chatTitle = await oe2(messages);
+                        if (chatTitle) {
+                          setChatTitle(chatTitle);
+                        }
                       } catch (error) {
                         console.error("Error regenerating title:", error);
                         toast.error(
                           i18n._({
-                            id: "9mDtZ6",
+                            id: "9mDtZ6" /* Failed to regenerate title. */,
                           }),
                         );
                       } finally {
-                        callback(false);
+                        setFlag2(false);
                       }
                     }}
                     disabled={value4}
                     data-tooltip-id="global"
                     data-tooltip-content={i18n._({
-                      id: "X6WaFo",
+                      id: "X6WaFo" /* Regenerate title */,
                     })}
                     className="disabled:bg-transparent disabled:animate-spin disabled:opacity-50 disabled:cursor-not-allowed"
                     box="square"
@@ -234,13 +235,13 @@ export function ChatHeader({
                     type="submit"
                     disabled={value4}
                   >
-                    <Trans id="tfDRzk" />
+                    <Trans id="tfDRzk" /* Save */ />
                   </ThemedButton>
                   <ThemedButton
                     data-element-id="chat-edit-title-cancel-button"
                     theme="white"
                     onClick={() => {
-                      eQ2(false);
+                      setFlag(false);
                       setChatTitle(
                         (previousChatTitle) =>
                           preloadChatData?.chatTitle || previousChatTitle,
@@ -248,7 +249,7 @@ export function ChatHeader({
                     }}
                     disabled={value4}
                   >
-                    <Trans id="dEgA5A" />
+                    <Trans id="dEgA5A" /* Cancel */ />
                   </ThemedButton>
                 </CenteredRow>
               </Column>
@@ -262,15 +263,15 @@ export function ChatHeader({
             data-element-id="chat-buy-license-button"
             type="button"
             id="nav-buy-button"
-            className={joinClassNames4(
-              eS2
+            className={joinClassNames(
+              campaign
                 ? "border border-pink-300/70 bg-gradient-to-r from-pink-500 to-red-600"
                 : "border border-red-300/70 bg-gradient-to-r from-red-600 via-rose-600 to-orange-500",
               "group relative isolate h-11 sm:h-12 overflow-hidden rounded-2xl ps-1.5 pe-2.5 sm:ps-2 sm:pe-3 text-white shadow-lg shadow-red-500/25 transition-all hover:-translate-y-0.5 hover:shadow-red-500/35 active:translate-y-0 active:shadow-red-500/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-500 inline-flex items-center justify-center gap-1.5",
             )}
             onClick={() => {
               setOpenBuy(true);
-              ag2(true);
+              setFlag3(true);
             }}
           >
             <span
@@ -286,7 +287,7 @@ export function ChatHeader({
                 />
               )}
             </span>
-            {eS2 ? (
+            {campaign ? (
               <span className="relative flex flex-col items-start justify-center text-start leading-none">
                 <Text
                   nowrap
@@ -295,7 +296,7 @@ export function ChatHeader({
                   weight="bold"
                   extraClassName="leading-3 sm:leading-4"
                 >
-                  <SaleCouponButton campaign={eS2} />
+                  <SaleCouponButton campaign={campaign} />
                 </Text>
                 <Text
                   mt="0.5"
@@ -307,7 +308,7 @@ export function ChatHeader({
                 >
                   <Trans
                     id="rhBYAY"
-                    values={{
+                    /* {percentOff}% off · Ends {endDateShort} */ values={{
                       percentOff,
                       endDateShort,
                     }}
@@ -316,7 +317,7 @@ export function ChatHeader({
                 <span className="mt-0.5 whitespace-nowrap text-[10px] font-semibold uppercase text-white/85 sm:hidden">
                   <Trans
                     id="Z2PtAw"
-                    values={{
+                    /* Ends {endDateShort} */ values={{
                       endDateShort,
                     }}
                   />
@@ -331,16 +332,16 @@ export function ChatHeader({
                   weight="bold"
                   extraClassName="leading-4"
                 >
-                  <Trans id="kVsn23" />
+                  <Trans id="kVsn23" /* Buy a license */ />
                 </Text>
                 <Text scale="xs" weight="bold" className="leading-3 sm:hidden">
-                  <Trans id="bKEbYm" />
+                  <Trans id="bKEbYm" /* Buy now */ />
                 </Text>
                 <span className="mt-0.5 hidden text-[11px] font-semibold uppercase text-white/85 sm:block">
-                  <Trans id="PLtu8V" />
+                  <Trans id="PLtu8V" /* 50% OFF this week */ />
                 </span>
                 <span className="mt-0.5 text-[10px] font-semibold uppercase text-white/85 sm:hidden">
-                  <Trans id="m-_qiC" />
+                  <Trans id="m-_qiC" /* 50% OFF */ />
                 </span>
               </span>
             )}
@@ -349,31 +350,31 @@ export function ChatHeader({
       ) : null}
       {showNavBar ? (
         <ConversationStart
-          isChatInfoOpen={ny2}
-          onToggleChatInfo={nk2}
-          onRegenerateTitleClicked={dV2}
+          isChatInfoOpen={matches}
+          onToggleChatInfo={handleToggleChatInfo}
+          onRegenerateTitleClicked={handleRegenerateTitleClicked}
           modelInfo={t_2}
           showCostEstimation={allowToShowCostEstimation}
           messages={messages}
-          pinnedMessages={dK2}
+          pinnedMessages={pinnedMessages}
           onOpenPinnedMessages={d$2}
           showBuyButton={showBuyButton}
-          hasSaleBuyButton={!!eS2}
+          hasSaleBuyButton={!!campaign}
           estimatedCost={estimatedCost}
-          onMessageSelected={dG2}
+          onMessageSelected={handleMessageSelected}
           chatTitle={chatTitle}
-          userProfilePicURL={st2?.picURL}
+          userProfilePicURL={currentUserProfile?.picURL}
           selectedMultimodelIDs={selectedMultimodelIDs}
-          onShareChat={dY2}
-          onResetChat={dn2}
-          onClearContext={or2}
+          onShareChat={handleShareChat}
+          onResetChat={handleResetChat}
+          onClearContext={handleClearContext}
           isTemporaryChat={isTemporaryChat}
-          setIsTemporaryChat={dZ2}
-          showTemporaryChatToggle={ni2}
+          setIsTemporaryChat={setIsTemporaryChat}
+          showTemporaryChatToggle={canUseTemporaryChats}
           persisted={persisted}
-          currentFolder={value}
+          currentFolder={folder}
           selectMode={selectMode}
-          onToggleSelectMode={iA2 ? dm2 : undefined}
+          onToggleSelectMode={matches2 ? handleExit : undefined}
         />
       ) : null}
     </div>

@@ -1,4 +1,4 @@
-export let pricingLocaleMap = {
+export const pricingLocaleMap = {
   ar: "ar",
   de: "de",
   dx: "de",

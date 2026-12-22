@@ -1,6 +1,7 @@
 import { CheckIcon } from "../icons/CheckIcon.jsx";
-import * as React from "react";
-import { joinClassNames6 } from "../ChatPage.jsx";
+import { useMemo, useState } from "react";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+import "../ChatPage.jsx";
 import { WidthHeightView } from "../providers/ModelSelector.jsx";
 import { ResolvedImageAndCharacterAvatar } from "../attachments/ResolvedImageAndCharacterAvatar.jsx";
 import {
@@ -12,7 +13,6 @@ import {
 } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
@@ -24,19 +24,19 @@ export function AgentSelector({
   disabled,
   size,
 }) {
-  let [text, setText] = React.useState(""),
-    found =
-      allAgents.find((allAgent) => allAgent.id === selectedAgentID) ||
-      allAgents[0],
-    items = React.useMemo(
-      () =>
-        text === ""
-          ? allAgents
-          : allAgents.filter((allAgent) =>
-              allAgent?.title?.toLowerCase().includes(text.toLowerCase()),
-            ),
-      [allAgents, text],
-    );
+  const [text, setText] = useState("");
+  const found =
+    allAgents.find((allAgent) => allAgent.id === selectedAgentID) ||
+    allAgents[0];
+  const items = useMemo(
+    () =>
+      text === ""
+        ? allAgents
+        : allAgents.filter((allAgent) =>
+            allAgent?.title?.toLowerCase().includes(text.toLowerCase()),
+          ),
+    [allAgents, text],
+  );
   return (
     <Combobox
       value={found}
@@ -68,7 +68,7 @@ export function AgentSelector({
           className="absolute end-2 top-1/2 transform -translate-y-1/2 disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-500"
         >
           <ScreenReaderText>
-            <Trans id="xJVrVC" />
+            <Trans id="xJVrVC" /* Open agent selection menu */ />
           </ScreenReaderText>
           <WidthHeightView className="w-5 h-5" />
         </ComboboxButton>
@@ -80,13 +80,13 @@ export function AgentSelector({
           placeholder={
             allAgents.length === 0
               ? i18n._({
-                  id: "s97dY9",
+                  id: "s97dY9" /* There are no agents to select */,
                 })
               : i18n._({
-                  id: "-7s4fw",
+                  id: "-7s4fw" /* Search agents */,
                 })
           }
-          className={joinClassNames6(
+          className={joinClassNames(
             found?.id === "" ? "italic" : "",
             "flex-grow disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-500 border-none focus:ring-2 focus:ring-blue-600 bg-slate-100 dark:bg-white/15 rounded-xl ps-[45px] pe-2 text-slate-900 dark:text-white dark:placeholder:text-slate-400 placeholder:text-slate-600 font-normal leading-normal",
             size === "small" ? "text-base sm:text-sm py-3" : "text-base py-2.5",
@@ -106,25 +106,25 @@ export function AgentSelector({
         }}
       >
         <Stack overflow="auto" scrollbar>
-          {items.map((item) => (
+          {items.map((character) => (
             <ComboboxOption
               data-element-id="agents-picker-option"
-              data-element-key={item.id}
+              data-element-key={character.id}
               className="group text-slate-900 dark:text-white relative cursor-default select-none p-2 rounded-xl"
-              value={item}
-              key={item.id}
+              value={character}
+              key={character.id}
             >
               {({ selected, focus }) => (
                 <>
                   <span
-                    className={joinClassNames6(
+                    className={joinClassNames(
                       focus ? "bg-slate-900/10 dark:bg-white/20" : "",
                       "group-hover:bg-slate-900/10 group-active:bg-slate-900/20 dark:group-hover:bg-white/20 dark:group-active:bg-white/25 rounded-xl -z-0 w-full absolute inset-y-0 end-0 flex items-center pe-2",
                     )}
                   />
                   <Row gap="2">
                     <ResolvedImageAndCharacterAvatar
-                      character={item}
+                      character={character}
                       size="size7"
                     />
                     <Text
@@ -132,13 +132,13 @@ export function AgentSelector({
                       truncate
                       block
                       antialiased
-                      className={joinClassNames6(
-                        item.id === "" ? "italic" : "",
+                      className={joinClassNames(
+                        character.id === "" ? "italic" : "",
                         selected ? "font-semibold" : "font-normal",
                         size === "small" ? "text-base sm:text-sm" : "text-base",
                       )}
                     >
-                      {item.title}
+                      {character.title}
                     </Text>
                   </Row>
                   {selected ? (
@@ -156,14 +156,14 @@ export function AgentSelector({
               textAlign="center"
               antialiased
               cursor="default"
-              className={joinClassNames6(
+              className={joinClassNames(
                 "text-slate-600 dark:text-slate-400",
                 size === "small" ? "text-base sm:text-sm" : "text-base",
               )}
             >
               <Trans
                 id="28GBZq"
-                values={{
+                /* Nothing found for "{query}" */ values={{
                   query: text,
                 }}
               />

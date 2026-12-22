@@ -1,1 +1,1 @@
-export let genericErrorMessage = "Something went wrong. Please try again.";
+export const genericErrorMessage = "Something went wrong. Please try again.";

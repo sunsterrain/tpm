@@ -5,10 +5,8 @@ import { SidebarIconButton } from "../ui/SidebarIconButton.jsx";
 import { StyledTextInput } from "../ui/StyledTextInput.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import "react/jsx-runtime";
 import { Trans, useLingui } from "@lingui/react";
 import { PlusIcon } from "../ChatStorage.jsx";
-import "react";
 import "../icons/ReactIconsLargeSolidPack.jsx";
 import { formatBytes } from "../ChatUtilities.jsx";
 function SkillInstallationDialog({
@@ -23,8 +21,8 @@ function SkillInstallationDialog({
   onInstall,
   onSignIn,
 }) {
-  let matches = totalCount > 1,
-    value = Math.min((completedCount || 0) + 1, installCount);
+  const matches = totalCount > 1;
+  const installCurrent = Math.min((completedCount || 0) + 1, installCount);
   return (
     <div className="flex flex-col-reverse sm:flex-row sm:justify-end gap-2 pt-4 border-t border-slate-200 dark:border-white/10">
       <ThemedButton
@@ -34,7 +32,7 @@ function SkillInstallationDialog({
         onClick={onCancel}
         disabled={installing}
       >
-        <Trans id="dEgA5A" />
+        <Trans id="dEgA5A" /* Cancel */ />
       </ThemedButton>
       {onSignIn ? (
         <ThemedButton
@@ -44,7 +42,7 @@ function SkillInstallationDialog({
           onClick={onSignIn}
         >
           <Text nowrap>
-            <Trans id="5lWFkC" />
+            <Trans id="5lWFkC" /* Sign in */ />
           </Text>
         </ThemedButton>
       ) : hasPreviews ? (
@@ -65,23 +63,23 @@ function SkillInstallationDialog({
               matches ? (
                 <Trans
                   id="3yMqUG"
-                  values={{
-                    installCurrent: value,
+                  /* Installing {installCurrent} of {installCount}… */ values={{
+                    installCurrent,
                     installCount,
                   }}
                 />
               ) : (
-                <Trans id="ETSnTt" />
+                <Trans id="ETSnTt" /* Installing skill… */ />
               )
             ) : matches ? (
               <Trans
                 id="nGrYXR"
-                values={{
+                /* Install {installCount} skills */ values={{
                   installCount,
                 }}
               />
             ) : (
-              <Trans id="3qDsdf" />
+              <Trans id="3qDsdf" /* Install skill */ />
             )}
           </Text>
         </ThemedButton>
@@ -94,7 +92,7 @@ function SkillInstallationDialog({
         >
           {validating ? <LoadingSpinner className="text-white" /> : null}
           <Text nowrap>
-            <Trans id="xGVfLh" />
+            <Trans id="xGVfLh" /* Continue */ />
           </Text>
         </ThemedButton>
       )}
@@ -109,7 +107,7 @@ function SkillInstallationDialogView({ children }) {
   );
 }
 function SkillUrlInput({ url, setUrl, disabled }) {
-  let { _: _ } = useLingui();
+  const { _ } = useLingui();
   return (
     <Column gap="1.5">
       <FieldLabel
@@ -118,7 +116,7 @@ function SkillUrlInput({ url, setUrl, disabled }) {
         weight="medium"
         className="text-slate-800 dark:text-slate-200"
       >
-        <Trans id="tVCa6I" />
+        <Trans id="tVCa6I" /* GitHub repo or folder */ />
       </FieldLabel>
       <StyledTextInput
         data-element-id="skills-add-github-url-input"
@@ -129,7 +127,7 @@ function SkillUrlInput({ url, setUrl, disabled }) {
         onChange={(event) => setUrl(event.target.value)}
         disabled={disabled}
         placeholder={_({
-          id: "AN14Dp",
+          id: "AN14Dp" /* username/repo or https://github.com/... */,
         })}
         autoComplete="off"
         autoFocus={true}
@@ -137,7 +135,7 @@ function SkillUrlInput({ url, setUrl, disabled }) {
       <Paragraph scale="xs" tone="soft">
         <Trans
           id="6KNVO8"
-          components={{
+          /* Paste a GitHub URL or use the <0><owner>/<repo></0> shorthand. Points to a single skill fo... */ components={{
             0: <code />,
             1: <code />,
           }}
@@ -146,7 +144,7 @@ function SkillUrlInput({ url, setUrl, disabled }) {
     </Column>
   );
 }
-import { SkillsSourceLinkView } from "./SkillInstallationDialogParts/SkillsSourceLinkView.jsx";
+import { SkillsSourceLink as SkillsSourceLinkView } from "./SkillInstallationDialogParts/SkillsSourceLink.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
@@ -161,11 +159,11 @@ import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { StrokePath } from "../components/ui/StrokePath.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 function SkillPreview({ preview }) {
-  let { catalogueEntry, repackagedBlob, resourceZipSize } = preview,
-    skill = catalogueEntry?.skill || {},
-    size = Number.isFinite(resourceZipSize)
-      ? resourceZipSize
-      : repackagedBlob?.size;
+  const { catalogueEntry, repackagedBlob, resourceZipSize } = preview;
+  const skill = catalogueEntry?.skill || {};
+  const size = Number.isFinite(resourceZipSize)
+    ? resourceZipSize
+    : repackagedBlob?.size;
   return (
     <GreenCard>
       <Row
@@ -176,7 +174,7 @@ function SkillPreview({ preview }) {
         mb="3"
       >
         <SidebarIconButton className="w-4 h-4" />
-        <Trans id="33bEjA" />
+        <Trans id="33bEjA" /* Ready to install */ />
       </Row>
       <Row gap="3" align="none">
         <SparkleHexagonIcon className="w-9 h-9 shrink-0 text-slate-600 dark:text-slate-300 mt-0.5" />
@@ -199,7 +197,7 @@ function SkillPreview({ preview }) {
           {size ? (
             <WrappingRow gap="1.5" pt="1">
               <SkillInstallationDialogView>
-                <Trans id="7zcrGU" /> {formatBytes(size)}
+                <Trans id="7zcrGU" /* Bundle: */ /> {formatBytes(size)}
               </SkillInstallationDialogView>
             </WrappingRow>
           ) : null}
@@ -222,14 +220,14 @@ function SkillPreviewList({
   completedNames,
   failedName,
 }) {
-  let { _: _10 } = useLingui(),
-    value = completedNames || new Set(),
-    filtered = previews
-      .map((preview) => preview.catalogueEntry?.skill?.name)
-      .filter(Boolean),
-    matches =
-      filtered.length > 0 && filtered.every((item) => selectedNames.has(item)),
-    value2 = filtered.every((item) => !selectedNames.has(item));
+  const { _: _10 } = useLingui();
+  const completedNames2 = completedNames || new Set();
+  const filtered = previews
+    .map((preview) => preview.catalogueEntry?.skill?.name)
+    .filter(Boolean);
+  const matches =
+    filtered.length > 0 && filtered.every((item) => selectedNames.has(item));
+  const allFilteredMatch = filtered.every((item) => !selectedNames.has(item));
   return (
     <GreenCard>
       <SplitRow gap="3" mb="3">
@@ -237,7 +235,7 @@ function SkillPreviewList({
           <SidebarIconButton className="w-4 h-4" />
           <Trans
             id="cydPNE"
-            values={{
+            /* Found {0} skills — select which to install */ values={{
               0: previews.length,
             }}
           />
@@ -246,9 +244,11 @@ function SkillPreviewList({
           data-element-id="skills-selection-toggle-all-button"
           type="button"
           onClick={() => {
-            matches
-              ? setSelectedNames(new Set())
-              : setSelectedNames(new Set(filtered));
+            if (matches) {
+              setSelectedNames(new Set());
+            } else {
+              setSelectedNames(new Set(filtered));
+            }
           }}
           disabled={disabled}
           variant="linkSoft"
@@ -257,20 +257,24 @@ function SkillPreviewList({
           noShrink
           className="disabled:opacity-50"
         >
-          {matches ? <Trans id="U-R4tW" /> : <Trans id="wgNoIs" />}
+          {matches ? (
+            <Trans id="U-R4tW" /* Deselect all */ />
+          ) : (
+            <Trans id="wgNoIs" /* Select all */ />
+          )}
         </LinkButton>
       </SplitRow>
       <Column as="ul" gap="2">
         {previews.map((preview) => {
-          let { catalogueEntry, repackagedBlob, resourceZipSize } = preview,
-            skill = catalogueEntry?.skill || {},
-            size = Number.isFinite(resourceZipSize)
-              ? resourceZipSize
-              : repackagedBlob?.size,
-            isChecked = selectedNames.has(skill.name),
-            name = skill.name && installingName === skill.name,
-            _ = skill.name && value.has(skill.name),
-            name2 = skill.name && failedName === skill.name;
+          const { catalogueEntry, repackagedBlob, resourceZipSize } = preview;
+          const skill = catalogueEntry?.skill || {};
+          const size = Number.isFinite(resourceZipSize)
+            ? resourceZipSize
+            : repackagedBlob?.size;
+          const isChecked = selectedNames.has(skill.name);
+          const name = skill.name && installingName === skill.name;
+          const _ = skill.name && completedNames2.has(skill.name);
+          const name2 = skill.name && failedName === skill.name;
           return (
             <Row
               as="li"
@@ -290,7 +294,7 @@ function SkillPreviewList({
                     className="w-5 h-5 text-green-600 dark:text-green-400"
                     data-tooltip-id="global"
                     data-tooltip-content={_10({
-                      id: "eQkgKV",
+                      id: "eQkgKV" /* Installed */,
                     })}
                   />
                 ) : name ? (
@@ -300,7 +304,7 @@ function SkillPreviewList({
                     className="w-5 h-5 text-red-600 dark:text-red-400"
                     data-tooltip-id="global"
                     data-tooltip-content={_10({
-                      id: "Eje-qh",
+                      id: "Eje-qh" /* Install failed */,
                     })}
                   />
                 ) : (
@@ -308,11 +312,14 @@ function SkillPreviewList({
                     data-element-id="skills-selection-item-checkbox"
                     checked={isChecked}
                     onChange={() => {
-                      var name3;
-                      name3 = skill.name;
-                      return void setSelectedNames((previousSelectedNames) => {
-                        let set = new Set(previousSelectedNames);
-                        set.has(name3) ? set.delete(name3) : set.add(name3);
+                      const name = skill.name;
+                      setSelectedNames((previousSelectedNames) => {
+                        const set = new Set(previousSelectedNames);
+                        if (set.has(name)) {
+                          set.delete(name);
+                        } else {
+                          set.add(name);
+                        }
                         return set;
                       });
                     }}
@@ -344,7 +351,7 @@ function SkillPreviewList({
                 {size ? (
                   <WrappingRow gap="1.5" pt="0.5">
                     <SkillInstallationDialogView>
-                      <Trans id="7zcrGU" /> {formatBytes(size)}
+                      <Trans id="7zcrGU" /* Bundle: */ /> {formatBytes(size)}
                     </SkillInstallationDialogView>
                   </WrappingRow>
                 ) : null}
@@ -353,9 +360,9 @@ function SkillPreviewList({
           );
         })}
       </Column>
-      {value2 ? (
+      {allFilteredMatch ? (
         <Paragraph mt="3" scale="xs" tone="soft" italic>
-          <Trans id="Ff_C9G" />
+          <Trans id="Ff_C9G" /* Select at least one skill to continue. */ />
         </Paragraph>
       ) : null}
     </GreenCard>

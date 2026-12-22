@@ -1,5 +1,4 @@
-import { JoinClassNames } from "./ui/JoinClassNames.jsx";
-import "react/jsx-runtime";
+import { joinClassNames } from "./ui/joinClassNames.jsx";
 import { Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import "@headlessui/react";
@@ -19,8 +18,6 @@ import { resolveLocaleAlias } from "./Localization.jsx";
 import "./account/CloudLoginForm.jsx";
 import "./chat/ChatRuntimeContext.jsx";
 import "./account/HostedUserProvider.jsx";
-import "js-cookie";
-import "react";
 import "react-hot-toast";
 import "./icons/ChevronLeftIcon.jsx";
 import "./icons/WarningTriangleIcon.jsx";
@@ -65,21 +62,21 @@ function StorageBreakdownLimitUsageBytesView({
   limitUsageBytes,
   syncLoading,
 }) {
-  let total = Object.values(storageBreakdown).reduce(
-      (accumulator, item) => accumulator + item,
-      0,
-    ),
-    number = limitUsageBytes > 0 ? (total / limitUsageBytes) * 100 : 0;
+  const total = Object.values(storageBreakdown).reduce(
+    (accumulator, storageBreakdown) => accumulator + storageBreakdown,
+    0,
+  );
+  const number = limitUsageBytes > 0 ? (total / limitUsageBytes) * 100 : 0;
   return (
     <Stack
       fullWidth
-      className={JoinClassNames(syncLoading ? "opacity-50" : "")}
+      className={joinClassNames(syncLoading ? "opacity-50" : "")}
     >
       <div className="w-full h-2.5 bg-white ring-1 ring-inset ring-slate-200 dark:ring-white/10 dark:bg-white/20 rounded-lg overflow-hidden">
         <Stack
           rounded="lg"
           fullHeight
-          className={JoinClassNames(
+          className={joinClassNames(
             number > 90
               ? "bg-red-500"
               : number > 60
@@ -220,96 +217,98 @@ function WarningTriangleIcon({
     </SvgIcon>
   );
 }
-let options = {
+const options = {
   day: {
-    id: "jhzPKy",
+    id: "jhzPKy" /* / {count} days */,
   },
   week: {
-    id: "Ve0d9u",
+    id: "Ve0d9u" /* / {count} weeks */,
   },
   month: {
-    id: "vmg-Vl",
+    id: "vmg-Vl" /* / {count} months */,
   },
   year: {
-    id: "9gtzQe",
+    id: "9gtzQe" /* / {count} years */,
   },
 };
-let billingIntervalLabels = {
+const billingIntervalLabels = {
   day: {
-    id: "JkyZo0",
+    id: "JkyZo0" /* every {count} days */,
   },
   week: {
-    id: "TRkqBr",
+    id: "TRkqBr" /* every {count} weeks */,
   },
   month: {
-    id: "dx9mue",
+    id: "dx9mue" /* every {count} months */,
   },
   year: {
-    id: "3UgkCz",
+    id: "3UgkCz" /* every {count} years */,
   },
 };
-let _ = {
+const _ = {
   active: {
-    id: "F6pfE9",
+    id: "F6pfE9" /* Active */,
   },
   trialing: {
-    id: "nDGpcY",
+    id: "nDGpcY" /* Trialing */,
   },
   past_due: {
-    id: "BFjW8X",
+    id: "BFjW8X" /* Past due */,
   },
   canceled: {
-    id: "GGWsTU",
+    id: "GGWsTU" /* Canceled */,
   },
   cancelled: {
-    id: "GGWsTU",
+    id: "GGWsTU" /* Canceled */,
   },
   unpaid: {
-    id: "7yiFvZ",
+    id: "7yiFvZ" /* Unpaid */,
   },
   incomplete: {
-    id: "mtGDyy",
+    id: "mtGDyy" /* Incomplete */,
   },
   incomplete_expired: {
-    id: "M1RnFv",
+    id: "M1RnFv" /* Expired */,
   },
   paused: {
-    id: "URAE3q",
+    id: "URAE3q" /* Paused */,
   },
 };
-let planIntervalLabels = {
+const planIntervalLabels = {
   month: {
-    id: "4yIVFc",
+    id: "4yIVFc" /* {storageGB} GB Monthly */,
   },
   year: {
-    id: "gak-iS",
+    id: "gak-iS" /* {storageGB} GB Yearly */,
   },
 };
-let planIntervalPerLabels = {
+const planIntervalPerLabels = {
   month: {
-    id: "cWiydO",
+    id: "cWiydO" /* {price}/month */,
   },
   year: {
-    id: "6qfyUG",
+    id: "6qfyUG" /* {price}/year */,
   },
 };
 function handleI18nInterval({ i18n, interval, count = 1 }) {
   if (!interval) return "";
-  let option = options[interval];
-  return option
-    ? ` ${i18n._(option, {
-        count,
-      })}`
-    : count === 1
-      ? ` / ${interval}`
-      : ` / ${count} ${interval}s`;
+  const option = options[interval];
+  if (option) {
+    return ` ${i18n._(option, {
+      count,
+    })}`;
+  }
+  if (count === 1) {
+    return ` / ${interval}`;
+  }
+  return ` / ${count} ${interval}s`;
 }
 function translateSubscriptionStatus({ i18n, status }) {
-  let value = _[status];
+  const value = _[status];
   return value ? i18n._(value) : status;
 }
-function resolveI18nLocale(value) {
-  return resolveLocaleAlias(value.locale);
+function resolveI18nLocale(i18n) {
+  return resolveLocaleAlias(i18n.locale);
 }
 import "./AccountParts/CloudSyncSettings.jsx";
 function DoubleChevronLeftIcon({
@@ -362,7 +361,7 @@ function DoubleChevronRightIcon({
     </SvgIcon>
   );
 }
-let FillSecondaryfillView = function ({
+const FillSecondaryfillView = function ({
   fill = "currentColor",
   secondaryfill,
   width = "1em",
@@ -389,10 +388,10 @@ let FillSecondaryfillView = function ({
     </SvgIcon>
   );
 };
-let messageFWsBTs = {
-  id: "fWsBTs",
+const messageFWsBTs = {
+  id: "fWsBTs" /* Something went wrong. Please try again. */,
 };
-let defaultCloudFilesSection = "chat";
+const defaultCloudFilesSection = "chat";
 import "./AccountParts/CloudFiles.jsx";
 function SignOutIcon({
   className = "",
@@ -464,143 +463,143 @@ function RocketIcon({
     </SvgIcon>
   );
 }
-let messageFWsBTs2 = {
-  id: "fWsBTs",
+const messageFWsBTs2 = {
+  id: "fWsBTs" /* Something went wrong. Please try again. */,
 };
-let messageWR9573 = {
-  id: "WR9573",
+const messageWR9573 = {
+  id: "WR9573" /* Your Cloud plan is billed through Stripe. Cancel it in Settings > Cloud Sync & Backup firs... */,
 };
-let messageB5sUkO = {
-  id: "b5sUkO",
+const messageB5sUkO = {
+  id: "b5sUkO" /* Your Stripe Cloud plan ends at the end of its billing period. You can buy storage here aft... */,
 };
-import { CloudStorageTitleButtonView } from "./AccountParts/CloudStorageTitleButtonView.jsx";
-let messageFWsBTs3 = {
-  id: "fWsBTs",
+import { CloudStorageTitleButton as CloudStorageTitleButtonView } from "./AccountParts/CloudStorageTitleButton.jsx";
+const messageFWsBTs3 = {
+  id: "fWsBTs" /* Something went wrong. Please try again. */,
 };
-function formatPaddleAmount(value, value2) {
-  let fixed = (Number(value) / 100).toFixed(2);
-  return `${value2 || "USD"} ${fixed}`;
+function formatPaddleAmount(total, currencyCode) {
+  const fixed = (Number(total) / 100).toFixed(2);
+  return `${currencyCode || "USD"} ${fixed}`;
 }
 import "./AccountParts/CloudSubscription.jsx";
-let messageFWsBTs4 = {
-  id: "fWsBTs",
+const messageFWsBTs4 = {
+  id: "fWsBTs" /* Something went wrong. Please try again. */,
 };
-function formatStripeAmount(value, value2) {
-  let fixed = (Number(value) / 100).toFixed(2);
-  return `${(value2 || "USD").toUpperCase()} ${fixed}`;
+function formatStripeAmount(subscriptionItemAmount, subscriptionItemCurrency) {
+  const fixed = (Number(subscriptionItemAmount) / 100).toFixed(2);
+  return `${(subscriptionItemCurrency || "USD").toUpperCase()} ${fixed}`;
 }
-function getCloudStoragePlanName(value) {
-  return CLOUD_STORAGE_1GB_PRODUCT_IDS.includes(value)
-    ? CoreI18n._({
-        id: "8Y3p3U",
-      })
-    : CLOUD_STORAGE_5GB_PRODUCT_IDS.includes(value)
-      ? CoreI18n._({
-          id: "cZ63sX",
-        })
-      : CoreI18n._({
-          id: "Ef7StM",
-        });
+function getCloudStoragePlanName(subscriptionItemProduct) {
+  if (CLOUD_STORAGE_1GB_PRODUCT_IDS.includes(subscriptionItemProduct)) {
+    return CoreI18n._({
+      id: "8Y3p3U" /* Add-on: TypingMind Cloud (1 GB) */,
+    });
+  }
+  if (CLOUD_STORAGE_5GB_PRODUCT_IDS.includes(subscriptionItemProduct)) {
+    return CoreI18n._({
+      id: "cZ63sX" /* Add-on: TypingMind Cloud (5 GB) */,
+    });
+  }
+  return CoreI18n._({
+    id: "Ef7StM" /* Unknown */,
+  });
 }
-function getSubscriptionItemProduct(value) {
-  return value?.price?.product || value?.plan?.product || null;
+function getSubscriptionItemProduct(dataEntry) {
+  return dataEntry?.price?.product || dataEntry?.plan?.product || null;
 }
-function getSubscriptionItemAmount(value) {
-  return Number(value?.price?.unit_amount ?? value?.plan?.amount ?? 0);
+function getSubscriptionItemAmount(dataEntry) {
+  return Number(dataEntry?.price?.unit_amount ?? dataEntry?.plan?.amount ?? 0);
 }
-function getSubscriptionItemCurrency(value) {
-  return value?.price?.currency || value?.plan?.currency || null;
+function getSubscriptionItemCurrency(dataEntry) {
+  return dataEntry?.price?.currency || dataEntry?.plan?.currency || null;
 }
-import "./AccountParts/CloudSyncStripeSubscriptionItemView.jsx";
-import { createAccountView } from "./AccountParts/AccountView.jsx";
-let AccountView = createAccountView();
-let messageFWsBTs5 = {
-  id: "fWsBTs",
+import "./AccountParts/CloudSyncStripeSubscriptionItem.jsx";
+const messageFWsBTs5 = {
+  id: "fWsBTs" /* Something went wrong. Please try again. */,
 };
-import "./AccountParts/DeleteCloudSyncAccountDialogView.jsx";
-let useSyncSettingsEnabledMap = createPersistedState(
+import "./AccountParts/DeleteCloudSyncAccountDialog.jsx";
+const useSyncSettingsEnabledMap = createPersistedState(
   "useSyncSettingsEnabledMap",
 );
-let useSyncSettingsEnabledMapOpen = createPersistedState(
+const useSyncSettingsEnabledMapOpen = createPersistedState(
   "useSyncSettingsEnabledMapOpen",
 );
-let syncOptionSections = [
+const syncOptionSections = [
   {
     id: "chats",
     label: {
-      id: "8Q-lLG",
+      id: "8Q-lLG" /* Chats */,
     },
   },
   {
     id: "prompts",
     label: {
-      id: "Qmr3jO",
+      id: "Qmr3jO" /* Prompts */,
     },
   },
   {
     id: "characters",
     label: {
-      id: "uHkL3b",
+      id: "uHkL3b" /* AI Agents */,
     },
   },
   {
     id: "plugins",
     label: {
-      id: "ohUJJM",
+      id: "ohUJJM" /* Plugins */,
     },
   },
   {
     id: "profile",
     label: {
-      id: "vrQQgz",
+      id: "vrQQgz" /* Profiles */,
     },
   },
   {
     id: "preferences",
     label: {
-      id: "Q6hhn8",
+      id: "Q6hhn8" /* Preferences */,
     },
   },
   {
     id: "modelSettings",
     label: {
-      id: "VdtyvK",
+      id: "VdtyvK" /* Model Settings */,
     },
   },
   {
     id: "keyboardShortcuts",
     label: {
-      id: "h7MgpO",
+      id: "h7MgpO" /* Keyboard Shortcuts */,
     },
   },
   {
     id: "customModels",
     label: {
-      id: "4OzRwX",
+      id: "4OzRwX" /* Custom Models */,
     },
   },
   {
     id: "pluginSettings",
     label: {
-      id: "eKHY3W",
+      id: "eKHY3W" /* Plugin Settings */,
     },
   },
   {
     id: "attachments",
     label: {
-      id: "8xZzPt",
+      id: "8xZzPt" /* Attachments (Images, Files, etc.) */,
     },
     fullWidth: true,
   },
   {
     id: "apiKeys",
     label: {
-      id: "5ghbeJ",
+      id: "5ghbeJ" /* API Keys & License Key */,
     },
   },
 ];
-import "./AccountParts/SettingsSyncOptionCheckboxView.jsx";
-import "./AccountParts/SettingsCloudAccountSyncButtonView.jsx";
+import "./AccountParts/SettingsSyncOptionCheckbox.jsx";
+import "./AccountParts/SettingsCloudAccountSyncButton.jsx";
 function AccountView2(props) {
   return GenIcon({
     tag: "svg",
@@ -686,7 +685,7 @@ function XSocialIcon(props) {
     ],
   })(props);
 }
-import "./AccountParts/TextIsDisabledView.jsx";
+import "./AccountParts/AccountActionButton.jsx";
 function MailIcon({
   className = "",
   width = "18px",
@@ -752,16 +751,16 @@ function GiftIcon({
     </SvgIcon>
   );
 }
-function callback() {
-  return "u" > typeof window;
+function isBrowser() {
+  return typeof window !== "undefined";
 }
-function callback2() {
-  return (callback() ? window.vam : "production") || "production";
+function getAnalyticsMode() {
+  return (isBrowser() ? window.vam : "production") || "production";
 }
-function callback3() {
-  return callback2() === "production";
+function isProductionMode() {
+  return getAnalyticsMode() === "production";
 }
-let record = {
+const TRACKING_EVENT_CODES = {
   "show-landing-page": "a0",
   "show-pricing-page": "a1",
   "license-purchased": "a2",
@@ -794,7 +793,7 @@ let record = {
   "sidebar-buttons": "c9",
   "marketing-arrival": "d0",
 };
-let record2 = {
+const TRACKING_FIELD_CODES = {
   data: "d",
   client: "t",
   origin: "o",
@@ -802,47 +801,47 @@ let record2 = {
   referrer: "f",
 };
 Object.fromEntries(
-  Object.entries(record).map(([value, value2]) => [value2, value]),
+  Object.entries(TRACKING_EVENT_CODES).map(([key, value2]) => [value2, key]),
 );
 Object.fromEntries(
-  Object.entries(record2).map(([value, value2]) => [value2, value]),
+  Object.entries(TRACKING_FIELD_CODES).map(([key, value2]) => [value2, key]),
 );
-let callback4 = (object, value) => {
+const renameKeysDeep = (object, value) => {
   if (object == null || typeof object != "object") return object;
   if (Array.isArray(object))
-    return object.map((item) => callback4(item, value));
-  let result = {};
-  for (let [value2, object2] of Object.entries(object))
-    result[value[value2] || value2] = callback4(object2, value);
+    return object.map((item) => renameKeysDeep(item, value));
+  const result = {};
+  for (const [key, object2] of Object.entries(object))
+    result[value[key] || key] = renameKeysDeep(object2, value);
   return result;
 };
-let helper = (object) => {
+const encodeTrackingEvent = (object) => {
   if (!object || typeof object != "object") return null;
-  let recordEntry = record[object.eventName];
+  const recordEntry = TRACKING_EVENT_CODES[object.eventName];
   if (!recordEntry) {
     object.eventName;
     return null;
   }
   return {
     n: recordEntry,
-    p: callback4(object.props, record2),
+    p: renameKeysDeep(object.props, TRACKING_FIELD_CODES),
   };
 };
-let text = "tm_tracking_client_id";
-let callback5 = () => `${getTrackingApiOrigin()}/api/track/event`;
+const text = "tm_tracking_client_id";
+const getUrl = () => `${getTrackingApiOrigin()}/api/track/event`;
 let items = [];
-let value3 = null;
-let handlePagehide = () => {
-  if (value3) {
-    clearTimeout(value3);
-    value3 = null;
+let timer = null;
+const handlePagehide = () => {
+  if (timer) {
+    clearTimeout(timer);
+    timer = null;
   }
   if (items.length === 0) return;
-  let value = items;
+  const events = items;
   items = [];
-  let value2 = (() => {
+  const clientID = (() => {
     try {
-      let storedValue = window.localStorage.getItem(text);
+      const storedValue = window.localStorage.getItem(text);
       if (
         storedValue &&
         /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
@@ -850,111 +849,113 @@ let handlePagehide = () => {
         )
       )
         return storedValue;
-      let uuidv4Result = uuidv4();
+      const uuidv4Result = uuidv4();
       window.localStorage.setItem(text, uuidv4Result);
       return uuidv4Result;
     } catch {
       return null;
     }
   })();
-  if (!value2) return;
-  let value4 = (({ clientID, events }) => ({
+  if (!clientID) return;
+  const value4 = (({ clientID, events }) => ({
     c: clientID,
-    e: (events || []).map(helper).filter(Boolean),
+    e: (events || []).map(encodeTrackingEvent).filter(Boolean),
   }))({
-    clientID: value2,
-    events: value,
+    clientID,
+    events,
   });
-  value4.e.length !== 0 &&
-    ((value5) => {
+  if (value4.e.length !== 0) {
+    ((body) => {
       try {
-        if (navigator.sendBeacon(callback5(), value5)) return;
+        if (navigator.sendBeacon(getUrl(), body)) return;
       } catch {}
-      fetch(callback5(), {
+      fetch(getUrl(), {
         method: "POST",
-        body: value5,
+        body,
         keepalive: true,
       }).catch(() => {});
     })(JSON.stringify(value4));
+  }
 };
 if (typeof window !== "undefined") {
   window.addEventListener("pagehide", handlePagehide);
   document.addEventListener("visibilitychange", () => {
-    document.visibilityState === "hidden" && handlePagehide();
+    if (document.visibilityState === "hidden") {
+      handlePagehide();
+    }
   });
 }
-let trackVercelEvent = (value, value2) => {
+const trackVercelEvent = (eventName, captureAttributionFromUrlResult) => {
   if (!IS_SELF_HOSTED_BUILD) {
-    !(function (value4, value5) {
-      var va2, va3;
-      if (!callback()) {
-        let text2 =
+    !(function (name, value5) {
+      if (!isBrowser()) {
+        const text2 =
           "[Vercel Web Analytics] Please import `track` from `@vercel/analytics/server` when using this function in a server environment";
-        if (callback3()) console.warn(text2);
+        if (isProductionMode()) console.warn(text2);
         else throw Error(text2);
         return;
       }
       if (!value5) {
-        (va2 = window.va) == null ||
-          va2.call(window, "event", {
-            name: value4,
-            options: undefined,
-          });
+        window.va?.("event", {
+          name,
+          options: undefined,
+        });
         return;
       }
       try {
-        let value6 = (function (record3, value7) {
+        const value6 = (function (record3, value7) {
           if (!record3) return;
-          let value8 = record3,
-            items2 = [];
-          for (let [value9, object] of Object.entries(record3))
-            typeof object == "object" &&
-              object !== null &&
-              (value7.strip
-                ? (value8 = (function (
-                    value10,
-                    { [value10]: value11, ...rest },
-                  ) {
-                    return rest;
-                  })(value9, value8))
-                : items2.push(value9));
+          let value8 = record3;
+          const items2 = [];
+          for (const [key, object] of Object.entries(record3)) {
+            if (typeof object == "object" && object !== null) {
+              if (value7.strip) {
+                value8 = (function (value10, { [value10]: value11, ...rest }) {
+                  return rest;
+                })(key, value8);
+              } else {
+                items2.push(key);
+              }
+            }
+          }
           if (items2.length > 0 && !value7.strip)
             throw Error(
               `The following properties are not valid: ${items2.join(", ")}. Only strings, numbers, booleans, and null are allowed.`,
             );
           return value8;
         })(value5, {
-          strip: callback3(),
+          strip: isProductionMode(),
         });
-        (va3 = window.va) == null ||
-          va3.call(window, "event", {
-            name: value4,
-            data: value6,
-            options: undefined,
-          });
+        window.va?.("event", {
+          name,
+          data: value6,
+          options: undefined,
+        });
       } catch (error) {
-        error instanceof Error &&
-          callback2() === "development" &&
+        if (error instanceof Error && getAnalyticsMode() === "development") {
           console.error(error);
+        }
       }
-    })(value, value2);
-    (items.push({
-      eventName: value,
+    })(eventName, captureAttributionFromUrlResult);
+    items.push({
+      eventName,
       props: {
-        data: value2 || {},
+        data: captureAttributionFromUrlResult || {},
         client: {
           origin: window.location.hostname,
           path: window.location.pathname,
           referrer: document.referrer,
         },
       },
-    }),
-    items.length >= 20)
-      ? handlePagehide()
-      : value3 || (value3 = setTimeout(handlePagehide, 500));
+    });
+    if (items.length >= 20) {
+      handlePagehide();
+    } else if (!timer) {
+      timer = setTimeout(handlePagehide, 500);
+    }
   }
 };
-let referralBonusHardCapGB = roundToBillions(UsageLimitUtilities_w);
+const referralBonusHardCapGB = roundToBillions(UsageLimitUtilities_w);
 function AccountView4() {
   return (
     <Row align="start" gap="4" mb="6">
@@ -969,7 +970,7 @@ function AccountView4() {
           className="tracking-tight"
           tone="strong"
         >
-          <Trans id="LZs-zg" />
+          <Trans id="LZs-zg" /* Earn 0.5 GB for every friend. */ />
         </Heading>
         <Paragraph
           mt="1"
@@ -978,7 +979,7 @@ function AccountView4() {
         >
           <Trans
             id="MKp0K0"
-            components={{
+            /* Share your invite link. When a friend buys a TypingMind license, both of you unlock <0>0.5... */ components={{
               0: <Text weight="semibold" tone="strong" />,
             }}
           />
@@ -987,27 +988,27 @@ function AccountView4() {
     </Row>
   );
 }
-function LabelView({ label: label2, value }) {
+function LabelView({ label, friendsPurchased }) {
   return (
     <div className="rounded-2xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 px-5 py-4">
       <div className="text-xs uppercase tracking-wide font-semibold text-slate-500 dark:text-slate-400">
-        {label2}
+        {label}
       </div>
       <div className="mt-1 text-2xl font-bold text-slate-900 dark:text-white">
-        {value}
+        {friendsPurchased}
       </div>
     </div>
   );
 }
-import "./AccountParts/SettingsReferralLinkInputView.jsx";
-let messageFWsBTs6 = {
-  id: "fWsBTs",
+import "./AccountParts/SettingsReferralLinkInput.jsx";
+const messageFWsBTs6 = {
+  id: "fWsBTs" /* Something went wrong. Please try again. */,
 };
 import "./AccountParts/SharedLinks.jsx";
-let messageFWsBTs7 = {
-  id: "fWsBTs",
+const messageFWsBTs7 = {
+  id: "fWsBTs" /* Something went wrong. Please try again. */,
 };
-import { CloudSyncTabListView } from "./AccountParts/CloudSyncTabListView.jsx";
+import { CloudSyncTabList } from "./AccountParts/CloudSyncTabList.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
 import { Row } from "./components/ui/Row.jsx";
 import { Text } from "./components/ui/Text.jsx";
@@ -1017,7 +1018,7 @@ import { StrokePath } from "./components/ui/StrokePath.jsx";
 import { SvgIcon } from "./components/ui/SvgIcon.jsx";
 function Account({ licensePayload, allowCloudSubscription, onNavigateToKB }) {
   return (
-    <CloudSyncTabListView
+    <CloudSyncTabList
       licensePayload={licensePayload}
       allowCloudSubscription={allowCloudSubscription}
       onNavigateToKB={onNavigateToKB}
@@ -1055,7 +1056,6 @@ export {
   messageFWsBTs4,
   formatStripeAmount,
   messageFWsBTs5,
-  AccountView,
   useSyncSettingsEnabledMap,
   useSyncSettingsEnabledMapOpen,
   syncOptionSections,

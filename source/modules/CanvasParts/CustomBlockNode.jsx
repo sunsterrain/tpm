@@ -11,8 +11,8 @@ export function createCustomBlockNode() {
     static getType() {
       return "mark";
     }
-    static clone(value) {
-      return new CustomBlockNode(value.__ids, value.__key);
+    static clone(writable) {
+      return new CustomBlockNode(writable.__ids, writable.__key);
     }
     static importDOM() {
       return null;
@@ -34,51 +34,57 @@ export function createCustomBlockNode() {
       this.__ids = value;
     }
     createDOM(value) {
-      let element = document.createElement("mark");
+      const element = document.createElement("mark");
       addClassNamesToElement(element, value.theme.mark);
-      this.__ids.length > 1 &&
+      if (this.__ids.length > 1) {
         addClassNamesToElement(element, value.theme.markOverlap);
+      }
       return element;
     }
-    updateDOM(value, value2, value3) {
-      let __ids = value.__ids,
-        __ids2 = this.__ids,
-        length = __ids.length,
-        length2 = __ids2.length,
-        markOverlap = value3.theme.markOverlap;
-      length !== length2 &&
-        (length === 1
-          ? length2 === 2 && addClassNamesToElement(value2, markOverlap)
-          : length2 === 1 && removeClassNamesFromElement(value2, markOverlap));
+    updateDOM(writable, value2, value3) {
+      const __ids = writable.__ids;
+      const __ids2 = this.__ids;
+      const length = __ids.length;
+      const length2 = __ids2.length;
+      const markOverlap = value3.theme.markOverlap;
+      if (length !== length2) {
+        if (length === 1) {
+          if (length2 === 2) {
+            addClassNamesToElement(value2, markOverlap);
+          }
+        } else if (length2 === 1) {
+          removeClassNamesFromElement(value2, markOverlap);
+        }
+      }
       return false;
     }
-    hasID(value) {
-      return this.getIDs().includes(value);
+    hasID(id) {
+      return this.getIDs().includes(id);
     }
     getIDs() {
       return Array.from(this.getLatest().__ids);
     }
-    setIDs(value) {
-      let value2 = this.getWritable();
-      value2.__ids = value;
-      return value2;
+    setIDs(ids) {
+      const writable = this.getWritable();
+      writable.__ids = ids;
+      return writable;
     }
-    addID(value) {
-      let value2 = this.getWritable();
-      return value2.__ids.includes(value)
-        ? value2
-        : value2.setIDs([...value2.__ids, value]);
+    addID(id) {
+      const writable = this.getWritable();
+      return writable.__ids.includes(id)
+        ? writable
+        : writable.setIDs([...writable.__ids, id]);
     }
     deleteID(value) {
-      let value2 = this.getWritable(),
-        index = value2.__ids.indexOf(value);
-      if (-1 === index) return value2;
-      let array = Array.from(value2.__ids);
+      const writable = this.getWritable();
+      const index = writable.__ids.indexOf(value);
+      if (index === -1) return writable;
+      const array = Array.from(writable.__ids);
       array.splice(index, 1);
-      return value2.setIDs(array);
+      return writable.setIDs(array);
     }
     insertNewAfter(value, value2 = true) {
-      let $createCustomBlockNodeResult = $createCustomBlockNode(this.__ids);
+      const $createCustomBlockNodeResult = $createCustomBlockNode(this.__ids);
       this.insertAfter($createCustomBlockNodeResult, value2);
       return $createCustomBlockNodeResult;
     }
@@ -96,16 +102,16 @@ export function createCustomBlockNode() {
     }
     extractWithChild(value, element, value2) {
       if (!$isRangeSelection(element) || value2 === "html") return false;
-      let anchor = element.anchor,
-        focus = element.focus,
-        value3 = anchor.getNode(),
-        value4 = focus.getNode(),
-        amount = element.isBackward()
-          ? anchor.offset - focus.offset
-          : focus.offset - anchor.offset;
+      const anchor = element.anchor;
+      const focus = element.focus;
+      const node = anchor.getNode();
+      const node2 = focus.getNode();
+      const amount = element.isBackward()
+        ? anchor.offset - focus.offset
+        : focus.offset - anchor.offset;
       return (
-        this.isParentOf(value3) &&
-        this.isParentOf(value4) &&
+        this.isParentOf(node) &&
+        this.isParentOf(node2) &&
         this.getTextContent().length === amount
       );
     }

@@ -5,6 +5,8 @@ Counts come from `node scripts/survey.mjs <modules dir>` and from plain greps on
 
 ## The rule that governed every merge
 
+This rule held up to regeneration `ax`. After that the owner allowed classes to change order, so later merges keep the same set of classes but not always their order; see the last section.
+
 The rendered `class` string stays **byte for byte identical** to the original, including token order.
 A component option is used only where its tokens sit next to each other in that option's own order.
 `components/ui/ordered.js` joins props in the order the call site passes them, so the order is kept by the call site and not by the component.
@@ -114,3 +116,14 @@ Still open (not merged, listed for a manual pass):
 - a yellow warning column with a triangle icon: 2 uses (CloudFiles, CloudSyncTabListView).
 
 Each of these appears only twice, so a shared component would mostly move markup around. They are left inline.
+
+## Regenerations `ba` to `bc`: named components instead of option lists
+
+`Text`, `Stack`, `Button`, `ContainerBox` and `LabeledCheckbox` are normal React components from this project, not bundler output. They were hard to read because each use listed its styling. Now:
+
+- `components/ui/`: `ActionButton`, `Button`, `CenteredActions`, `CenteredRow`, `Column`, `ContainerBox`, `DialogHeading`, `ErrorMessage`, `ErrorNotice`, `Field`, `FieldLabel`, `FormLabel`, `FormTitle`, `GlassMenuButton`, `Heading`, `HighlightedText`, `IconButton`, `InlineLink`, `InlineRow`, `LinkButton`, `MenuItemButton`, `MutedText`, `NeutralButton`, `Panel`, `Paragraph`, `PillButton`, `RangeSlider`, `ResponsiveGrid`, `Row`, `ScreenReaderText`, `SelectField`, `SplitRow`, `Stack`, `StrokePath`, `SvgIcon`, `Text`, `TextAreaField`, `TextLink`, `TextLinkButton`, `WarningNotice`, `WrappingRow`.
+- `components/blocks/`: `BackButton`, `CenteredTitle`, `CheckedItem`, `FeatureBlurb`, `FeatureItem`, `FieldCaption`, `FieldTitle`, `GradientDotBadge`, `HintedField`, `LabeledText`, `ListSectionToggle`, `MenuSectionToggle`, `ModelFieldLabel`, `ModelSectionHeading`, `NameFieldLabel`, `OrDivider`, `ParameterField`, `RangeEndLabels`, `ResultGroup`, `SettingsSectionSummary`, `StatPanel`, `TitledParagraph`, `TotalRow`, `WarningAlert`.
+
+Uses of the bare primitives fell from 1066 to 505 (`Text`), 2299 to 1139 (`Stack`) and 399 to 187 (`Button`). The rest are one-off combinations, where a name would say less than the options do.
+
+The earlier rule "nothing is reordered" was relaxed by the owner: class order may change when the look does not. The set of classes on an element is still checked to be the same.

@@ -1,7 +1,5 @@
-import "react/jsx-runtime";
 import { TeamPromotionPanel } from "./marketing/TeamPromotionPanel.jsx";
 import { ScreenScroller } from "./components/common/ScreenScroller.jsx";
-let TeamsApi;
 function Teams({}) {
   return (
     <ScreenScroller>
@@ -9,7 +7,7 @@ function Teams({}) {
     </ScreenScroller>
   );
 }
-TeamsApi = {
+const TeamsApi = {
   default: Teams,
 };
 export { TeamsApi };

@@ -1,11 +1,11 @@
-import * as React from "react";
+import { useCallback, useEffect } from "react";
 import { parseChatHash } from "../../ChatUtilities.jsx";
-import "../ChatWorkspaceHandlers/chatWorkspaceCallback5.jsx";
+import "../ChatWorkspaceHandlers/exportChats.jsx";
 export function useChatWorkspacePart({
   callback11,
   callback21,
-  callback3,
-  callback4,
+  recordResultCallback: callback3,
+  recordResultCallback2: callback4,
   chatID,
   chatStoreRef,
   chats,
@@ -13,70 +13,73 @@ export function useChatWorkspacePart({
   handleNewChatRequested,
   ref,
   scheduleSync,
-  setFlag12,
+  setFlag12: setFlag,
   setFlag18,
-  setIsOpen10,
+  setIsOpen10: setIsOpen,
 }) {
-  let value19 = React.useCallback(
-    async (value) => {
-      let value3 = await chatStoreRef.current.getChatData(chatID);
-      if (value3?.folderID && !value3.messages?.length) {
-        await callback11(value3.id, {
+  const value19 = useCallback(
+    async (character) => {
+      const chatData = await chatStoreRef.current.getChatData(chatID);
+      if (chatData?.folderID && !chatData.messages?.length) {
+        await callback11(chatData.id, {
           character: {
-            id: value.id,
-            title: value.title,
-            avatarURL: value.avatarURL,
+            id: character.id,
+            title: character.title,
+            avatarURL: character.avatarURL,
           },
           chatParams: null,
           updatedAt: new Date(),
           syncedAt: null,
         });
         callback21({
-          id: value3.id,
-          title: value3.chatTitle,
+          id: chatData.id,
+          title: chatData.chatTitle,
         });
       } else
         handleNewChatRequested({
-          character: value,
+          character,
         });
     },
     [chatID, handleNewChatRequested, callback11, callback21],
   );
-  React.useEffect(() => {
+  useEffect(() => {
     if (
       chats.length &&
       !flag12 &&
-      (setFlag12(true), window.location.hash.startsWith("#chat="))
+      (setFlag(true), window.location.hash.startsWith("#chat="))
     ) {
-      let { chatId } = parseChatHash(window.location.href),
-        found = chats.find((chat) => chat.id === chatId);
-      found &&
+      const { chatId } = parseChatHash(window.location.href);
+      const found = chats.find((chat) => chat.id === chatId);
+      if (found) {
         callback21(found, undefined, {
           replaceURL: false,
         });
+      }
     }
   }, [chats, flag12, callback21]);
-  let value20 = React.useCallback(() => {
+  const updateFlag = useCallback(() => {
     setFlag18(true);
   }, []);
-  let value21 = React.useCallback(
-    async (value, value3) => {
-      let value4 = ref.current[value];
-      value4
-        ? value4?.updateChatTitle(value3)
-        : callback11(value, {
-            chatTitle: value3,
-            syncedAt: null,
-          });
+  const value21 = useCallback(
+    async (value, chatTitle) => {
+      const value4 = ref.current[value];
+      if (value4) {
+        value4?.updateChatTitle(chatTitle);
+      } else {
+        callback11(value, {
+          chatTitle,
+          syncedAt: null,
+        });
+      }
     },
     [callback11],
   );
-  let value22 = React.useCallback(
-    async (value, value3) => {
+  const handleScheduleSync = useCallback(
+    async (value, tags) => {
       callback3(
         await chatStoreRef.current.bulkUpdateChatFields({
           [value]: {
-            tags: value3,
+            tags,
             syncedAt: null,
           },
         }),
@@ -85,15 +88,15 @@ export function useChatWorkspacePart({
     },
     [scheduleSync, callback3],
   );
-  let value23 = React.useCallback(() => {
-    setIsOpen10(true);
+  const updateIsOpen = useCallback(() => {
+    setIsOpen(true);
   }, []);
-  let value24 = React.useCallback(() => {
+  const updateFlag2 = useCallback(() => {
     setFlag18(true);
   }, []);
-  let value25 = React.useCallback(
+  const handleScheduleSync2 = useCallback(
     async (value) => {
-      let id = value.id;
+      const id = value.id;
       callback3(
         await chatStoreRef.current.bulkUpdateChatFields({
           [id]: {
@@ -106,19 +109,19 @@ export function useChatWorkspacePart({
     },
     [scheduleSync, callback3],
   );
-  let value26 = React.useCallback(
+  const value26 = useCallback(
     async (value) => {
       callback4([value], false);
     },
     [callback4],
   );
-  let value27 = React.useCallback(
+  const value27 = useCallback(
     async (value) => {
       callback4(value, false);
     },
     [callback4],
   );
-  let value28 = React.useCallback(
+  const value28 = useCallback(
     async (value) => {
       callback4([value], true);
     },
@@ -126,12 +129,12 @@ export function useChatWorkspacePart({
   );
   return {
     value19,
-    value20,
+    value20: updateFlag,
     value21,
-    value22,
-    value23,
-    value24,
-    value25,
+    value22: handleScheduleSync,
+    value23: updateIsOpen,
+    value24: updateFlag2,
+    value25: handleScheduleSync2,
     value26,
     value27,
     value28,

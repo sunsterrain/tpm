@@ -1,9 +1,10 @@
 import { ArrowRightIcon } from "../icons/ArrowRightIcon.jsx";
 import { testimonials, HandleAltView } from "../ChatPage.jsx";
 import { SpriteImage } from "../i18n/SiteLocaleHook.jsx";
-import { joinClassNames } from "../ChatUtilities.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+import "../ChatUtilities.jsx";
 import { useLingui } from "@lingui/react";
-import * as React from "react";
+import { useEffect, useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Row } from "../components/ui/Row.jsx";
@@ -12,12 +13,12 @@ import { Button } from "../components/ui/Button.jsx";
 import { Heading } from "../components/ui/Heading.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 export function TestimonialsCarousel() {
-  let { _: _ } = useLingui(),
-    [count, setCount] = React.useState(0),
-    [count2, setCount2] = React.useState(6),
-    value = Math.ceil(testimonials.length / count2);
-  React.useEffect(() => {
-    let handleResize = () => {
+  const { _ } = useLingui();
+  const [count, setCount] = useState(0);
+  const [count2, setCount2] = useState(6);
+  const value = Math.ceil(testimonials.length / count2);
+  useEffect(() => {
+    const handleResize = () => {
       setCount2(
         window.innerWidth <= 650 ? 1 : window.innerWidth <= 1024 ? 4 : 6,
       );
@@ -44,7 +45,7 @@ export function TestimonialsCarousel() {
               : "hover:bg-slate-900/5 active:bg-slate-900/10 px-7 hover:opacity-75",
           )}
           aria-label={_({
-            id: "pRjlio",
+            id: "pRjlio" /* Previous testimonials */,
           })}
           disabled={count === 0}
         >
@@ -65,7 +66,7 @@ export function TestimonialsCarousel() {
               : "hover:bg-slate-900/5 active:bg-slate-900/10 px-7 hover:opacity-75",
           )}
           aria-label={_({
-            id: "AK0FOm",
+            id: "AK0FOm" /* Next testimonials */,
           })}
           disabled={count === value - 1}
         >
@@ -75,10 +76,10 @@ export function TestimonialsCarousel() {
       <div className="min-h-[404px] sm:min-h-0 columns-1 sm:columns-2 lg:columns-3 gap-4">
         {testimonials
           .slice(count * count2, (count + 1) * count2)
-          .map((item, index) => (
+          .map((testimonial, index) => (
             <Stack
               data-element-id="testimonials-item"
-              data-element-key={item.sourceLink}
+              data-element-key={testimonial.sourceLink}
               padding="6"
               rounded="3xl"
               textAlign="start"
@@ -97,11 +98,11 @@ export function TestimonialsCarousel() {
                     bordered
                     squareAspect
                   >
-                    {item.author.avatar ? (
+                    {testimonial.author.avatar ? (
                       <div className="h-12 w-12 rounded-full block shrink-0">
                         <HandleAltView
-                          handle={item.author.avatar}
-                          alt={item.author.name}
+                          handle={testimonial.author.avatar}
+                          alt={testimonial.author.name}
                           className="block h-12 w-12 rounded-full bg-gray-50"
                         />
                       </div>
@@ -113,29 +114,29 @@ export function TestimonialsCarousel() {
                         weight="semibold"
                         squareAspect
                       >
-                        {item.author.name.slice(0, 2)}
+                        {testimonial.author.name.slice(0, 2)}
                       </CenteredRow>
                     )}
                     <a
                       data-element-id="testimonials-source-link"
-                      href={item.sourceLink}
+                      href={testimonial.sourceLink}
                       target="_blank"
                       className="absolute -end-1 -bottom-1 w-fit bg-white border border-white p-0.5 flex items-center justify-center aspect-square rounded-full"
                     >
                       <SpriteImage
                         className="block w-3 h-3 rounded-full"
                         src={
-                          item.source === "g2"
+                          testimonial.source === "g2"
                             ? "/assets/landing-page/g2-logo.svg"
-                            : item.source === "capterra"
+                            : testimonial.source === "capterra"
                               ? "/assets/landing-page/capterra-small-logo.png"
-                              : item.source === "setapp"
+                              : testimonial.source === "setapp"
                                 ? "/assets/landing-page/setapp-small-logo.svg"
-                                : item.source === "producthunt"
+                                : testimonial.source === "producthunt"
                                   ? "/assets/landing-page/product-hunt-small-logo.png"
-                                  : item.source === "trustpilot"
+                                  : testimonial.source === "trustpilot"
                                     ? "/assets/landing-page/trustpilot-logo.svg"
-                                    : item.source === "twitter"
+                                    : testimonial.source === "twitter"
                                       ? "/assets/landing-page/twitter-logo.webp"
                                       : null
                         }
@@ -144,15 +145,15 @@ export function TestimonialsCarousel() {
                   </CenteredRow>
                   <div>
                     <Heading level={3} weight="medium" scale="base">
-                      {item.author.name}
+                      {testimonial.author.name}
                     </Heading>
                     <Paragraph className="text-slate-600" scale="xs">
-                      {item.author.username}
+                      {testimonial.author.username}
                     </Paragraph>
                   </div>
                 </Row>
               </SplitRow>
-              <div className="text-slate-600">{item.quote}</div>
+              <div className="text-slate-600">{testimonial.quote}</div>
             </Stack>
           ))}
       </div>

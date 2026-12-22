@@ -13,7 +13,7 @@ export function createMessageActions() {
       id: "list-more",
       label: "List More",
       note: {
-        id: "wppqhq",
+        id: "wppqhq" /* This will only appear if the AI response includes a list of items. */,
       },
       icon: EqualsIcon,
       dataElementID: "list-more-button",
@@ -30,7 +30,7 @@ export function createMessageActions() {
       id: "minimap",
       label: "Search In Chat",
       note: {
-        id: "DKi2BK",
+        id: "DKi2BK" /* Open a panel to quickly browse old messages in a conversation */,
       },
       icon: SearchIcon,
       dataElementID: "minimap-button",
@@ -45,7 +45,7 @@ export function createMessageActions() {
       id: "reset-chat",
       label: "Reset Chat",
       note: {
-        id: "6BoYGs",
+        id: "6BoYGs" /* Revert to the start of the chat and edit the message without creating a new one */,
       },
       icon: ReturnArrowIcon,
       dataElementID: "reset-chat-button",
@@ -55,7 +55,7 @@ export function createMessageActions() {
       id: "clear-context",
       label: "Clear Context",
       note: {
-        id: "YCWpuE",
+        id: "YCWpuE" /* Make the AI forget all the previous messages in the current chat, you can chat with it lik... */,
       },
       icon: EraserIcon,
       dataElementID: "clear-context-button",

@@ -10,22 +10,21 @@ import {
   Transition,
 } from "@headlessui/react";
 import {
-  joinClassNames,
   formatLocalizedDate,
   isChatFeatureEnabled,
 } from "../ChatUtilities.jsx";
 import { Tooltip } from "react-tooltip";
 import { Trans } from "@lingui/react";
-import "react/jsx-runtime";
 import { RefreshIcon } from "../ChatStorage.jsx";
-import * as React from "react";
+import { Fragment } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Button } from "../components/ui/Button.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
 export function ResponseTimestampButton({
-  J: J10,
+  J10,
   showTimestamp,
   message,
-  ei: ei2,
+  formatLocalizedDateResult,
   el,
   pinMessageToUrl,
   chatFeatures,
@@ -37,10 +36,10 @@ export function ResponseTimestampButton({
   onEditMessage,
   index,
   showCopy,
-  ee: ee2,
+  ee2,
   textContent,
-  et: et2,
-  ea: ea2,
+  setFlag,
+  filtered,
   inlineStartPlace,
 }) {
   return (
@@ -49,7 +48,7 @@ export function ResponseTimestampButton({
         <div
           role="group"
           aria-label={J10({
-            id: "-nYs0G",
+            id: "-nYs0G" /* Message actions */,
           })}
           className={joinClassNames(
             "dark:bg-slate-950 px-1 py-1 bg-white rounded-[9px] shadow z-10",
@@ -71,8 +70,8 @@ export function ResponseTimestampButton({
                     <div>
                       <Trans
                         id="SgsNps"
-                        values={{
-                          sentAt: ei2,
+                        /* Sent at {sentAt} */ values={{
+                          sentAt: formatLocalizedDateResult,
                         }}
                       />
                     </div>
@@ -81,7 +80,7 @@ export function ResponseTimestampButton({
                     <div>
                       <Trans
                         id="F0M4Lo"
-                        values={{
+                        /* Edited at {editedAt} */ values={{
                           editedAt: el,
                         }}
                       />
@@ -112,12 +111,12 @@ export function ResponseTimestampButton({
             <Button
               type="button"
               aria-label={J10({
-                id: "MGQhyW",
+                id: "MGQhyW" /* Regenerate message */,
               })}
               data-element-id="regenerate-message-button"
               data-tooltip-id="global"
               data-tooltip-content={J10({
-                id: "6exX-8",
+                id: "6exX-8" /* Regenerate */,
               })}
               data-tooltip-place="top"
               onClick={() => {
@@ -139,17 +138,17 @@ export function ResponseTimestampButton({
           onlyShowActions.includes("edit") ? (
             <Button
               aria-label={J10({
-                id: "QjH-ZX",
+                id: "QjH-ZX" /* Edit message */,
               })}
               data-element-id="edit-message-button"
               data-tooltip-id="global"
               data-tooltip-content={
                 editDisabled
                   ? J10({
-                      id: "SEDPsr",
+                      id: "SEDPsr" /* Edit is not supported */,
                     })
                   : J10({
-                      id: "ePK91l",
+                      id: "ePK91l" /* Edit */,
                     })
               }
               data-tooltip-place="top"
@@ -172,21 +171,23 @@ export function ResponseTimestampButton({
               aria-label={
                 ee2
                   ? J10({
-                      id: "oXMJEz",
+                      id: "oXMJEz" /* Copied message */,
                     })
                   : J10({
-                      id: "kPOw9O",
+                      id: "kPOw9O" /* Copy message */,
                     })
               }
               data-element-id="copy-message-button"
               data-tooltip-id="global"
               data-tooltip-content={J10({
-                id: "he3ygx",
+                id: "he3ygx" /* Copy */,
               })}
               data-tooltip-place="top"
               onClick={() => {
-                textContent && navigator.clipboard.writeText(textContent);
-                et2(true);
+                if (textContent) {
+                  navigator.clipboard.writeText(textContent);
+                }
+                setFlag(true);
               }}
               variant="menu"
               rounded="lg"
@@ -200,15 +201,15 @@ export function ResponseTimestampButton({
               <OverlappingSquaresIcon className="w-5 h-5 shrink-0" />
               {ee2 ? (
                 <span>
-                  <Trans id="PiH3UR" />
+                  <Trans id="PiH3UR" /* Copied! */ />
                 </span>
               ) : null}
             </Button>
           ) : null}
-          {ea2.length > 0 && (
+          {filtered.length > 0 && (
             <MenuButton
               aria-label={J10({
-                id: "3x-XhI",
+                id: "3x-XhI" /* More message actions */,
               })}
               data-element-id="more-actions-menu-button"
               className="w-9 h-9 rounded-lg text-slate-900 dark:text-white hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25 transition-all flex overflow-hidden items-center justify-center"
@@ -217,7 +218,7 @@ export function ResponseTimestampButton({
             </MenuButton>
           )}
           <Transition
-            as={React.Fragment}
+            as={Fragment}
             enter="transition ease-out duration-100"
             enterFrom="transform opacity-0 scale-95"
             enterTo="transform opacity-100 scale-100"
@@ -237,7 +238,7 @@ export function ResponseTimestampButton({
               className="absolute z-50 mt-2 pb-4 focus:outline-none !overflow-visible"
             >
               <div className="px-2 py-2 rounded-xl bg-white dark:bg-[--main-dark-popup-color] shadow-md ring-1 ring-black/5 dark:ring-white/[15%] ">
-                {ea2.map((item) => (
+                {filtered.map((item) => (
                   <MenuItem key={item.id}>
                     {({ focus }) => (
                       <Button
@@ -245,7 +246,9 @@ export function ResponseTimestampButton({
                         data-element-key={item.id}
                         onClickCapture={(event) => {
                           item.onClick(event);
-                          item.closeOnClick && close();
+                          if (item.closeOnClick) {
+                            close();
+                          }
                         }}
                         data-tooltip-id={item.tooltip ? "global" : undefined}
                         data-tooltip-content={item.tooltip}

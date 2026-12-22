@@ -1,14 +1,13 @@
 import { k, readResponseUserMessage } from "../SkillArchiveUtilities.jsx";
 import { resolveApiOrigin } from "../../ChatUtilities.jsx";
-import JsCookieJsCookie from "js-cookie";
+import Cookies from "js-cookie";
 import { i18n } from "@lingui/core";
 const fetchSkillsFromGithub = async ({ urls }) => {
-  let fetchResult,
-    list = Array.isArray(urls) ? urls : [urls];
-  if (list.length === 0) throw Error("At least one GitHub URL is required.");
-  let value =
-    JsCookieJsCookie.get("typingmindcloud_token") ||
-    JsCookieJsCookie.get("org_token");
+  let fetchResult;
+  const urls2 = Array.isArray(urls) ? urls : [urls];
+  if (urls2.length === 0) throw Error("At least one GitHub URL is required.");
+  const cloudToken =
+    Cookies.get("typingmindcloud_token") || Cookies.get("org_token");
   try {
     fetchResult = await fetch(
       `${resolveApiOrigin()}/api/cloud/skills/from-github`,
@@ -16,21 +15,21 @@ const fetchSkillsFromGithub = async ({ urls }) => {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          ...(value
+          ...(cloudToken
             ? {
-                Authorization: `Bearer ${value}`,
+                Authorization: `Bearer ${cloudToken}`,
               }
             : {}),
         },
         body: JSON.stringify({
-          urls: list,
+          urls: urls2,
         }),
       },
     );
   } catch (error) {
     throw Error(
       i18n._({
-        id: "zMpv2N",
+        id: "zMpv2N" /* Could not reach the skill server. Check your connection and try again, or upload the skill... */,
       }),
     );
   }
@@ -38,7 +37,7 @@ const fetchSkillsFromGithub = async ({ urls }) => {
     let ErrorResult;
     (ErrorResult = Error(
       i18n._({
-        id: "M5GKoe",
+        id: "M5GKoe" /* You need to sign in to install skills from GitHub. Alternatively, upload the skill as a .z... */,
       }),
     )).code = k;
     throw ErrorResult;
@@ -48,7 +47,7 @@ const fetchSkillsFromGithub = async ({ urls }) => {
       await readResponseUserMessage(
         fetchResult,
         i18n._({
-          id: "TPr8U_",
+          id: "TPr8U_" /* Failed to fetch the skill bundle (HTTP {0}). */,
           values: {
             0: fetchResult.status,
           },

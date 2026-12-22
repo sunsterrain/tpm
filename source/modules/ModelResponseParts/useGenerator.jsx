@@ -20,100 +20,100 @@ import { v4 as uuidv4 } from "uuid";
 import { isSkillPlugin } from "../ChatUtilitiesParts/helpers/buildSkillCatalogueEntry.jsx";
 import { MODEL_CATALOG } from "../ProviderCatalog.jsx";
 export const useGenerator = () => {
-  let serverHostConfig = useServerHostConfig(),
-    chatRuntimeContext = useChatRuntimeContext(),
-    { getModelInfo, allModels } = useInstalledModels(),
-    { uploadFileToCurrentUserStorage } = useFileUploader(),
-    { getProviderWithSettingsByID } = useProviders(),
-    [items] = useInstalledPlugins(),
-    value = useMemo(
-      () => serverHostConfig.managed && !serverHostConfig.allowUserAPIKey,
-      [serverHostConfig],
-    ),
-    callback = useCallback(
-      ({
-        chatID,
-        plugins = [],
-        pluginsUserSettings = {},
-        getChatAttachmentRegistry,
-        saveChatAttachments,
-        getProviderWithSettingsByID:
-          getProviderWithSettingsByID2 = getProviderWithSettingsByID,
-      } = {}) => {
-        let value2 = uuidv4();
-        return value
-          ? new RemoteModelResponseGenerator({
-              id: value2,
-              getChatAttachmentRegistry,
-              saveChatAttachments,
-              ...(plugins.length
-                ? {
-                    getClientPluginSettings: () => pluginsUserSettings,
-                    getClientPluginsData: () => plugins,
-                  }
-                : {}),
-              blobUploader: {
-                uploadFileToCurrentUserStorage,
-              },
-              blobStorageController: {
-                getBlobAsFile: ChatStorage_A,
-              },
-            })
-          : new ModelResponseGenerator({
-              id: value2,
-              getChatAttachmentRegistry,
-              saveChatAttachments,
-              getSystemPrompt: () => "",
-              getModelByID: (value3) => getModelInfo(value3),
-              getProviderWithSettingsByID: (value3) =>
-                getProviderWithSettingsByID2(value3, {
-                  chatID: chatID || value2,
-                }),
-              getContextSummarySettings: async () => ({
-                enabled: false,
+  const serverHostConfig = useServerHostConfig();
+  const chatRuntimeContext = useChatRuntimeContext();
+  const { getModelInfo, allModels } = useInstalledModels();
+  const { uploadFileToCurrentUserStorage } = useFileUploader();
+  const { getProviderWithSettingsByID } = useProviders();
+  const [items] = useInstalledPlugins();
+  const value = useMemo(
+    () => serverHostConfig.managed && !serverHostConfig.allowUserAPIKey,
+    [serverHostConfig],
+  );
+  const createGenerator = useCallback(
+    ({
+      chatID,
+      plugins = [],
+      pluginsUserSettings = {},
+      getChatAttachmentRegistry,
+      saveChatAttachments,
+      getProviderWithSettingsByID:
+        getProviderWithSettingsByID2 = getProviderWithSettingsByID,
+    } = {}) => {
+      const uuid = uuidv4();
+      return value
+        ? new RemoteModelResponseGenerator({
+            id: uuid,
+            getChatAttachmentRegistry,
+            saveChatAttachments,
+            ...(plugins.length
+              ? {
+                  getClientPluginSettings: () => pluginsUserSettings,
+                  getClientPluginsData: () => plugins,
+                }
+              : {}),
+            blobUploader: {
+              uploadFileToCurrentUserStorage,
+            },
+            blobStorageController: {
+              getBlobAsFile: ChatStorage_A,
+            },
+          })
+        : new ModelResponseGenerator({
+            id: uuid,
+            getChatAttachmentRegistry,
+            saveChatAttachments,
+            getSystemPrompt: () => "",
+            getModelByID: (value3) => getModelInfo(value3),
+            getProviderWithSettingsByID: (value3) =>
+              getProviderWithSettingsByID2(value3, {
+                chatID: chatID || uuid,
               }),
-              getPluginByUUID: (value3) =>
-                plugins.find((plugin) => plugin.uuid === value3) ||
-                items.find(
-                  (item) => item.uuid === value3 && isSkillPlugin(item),
-                ),
-              loadSkillResource: loadSkillResourceFromLocalBlob,
-              ...(plugins.length
-                ? {
-                    getPluginByFunctionName: (value3) =>
-                      plugins.find((plugin) => plugin.id === value3),
-                    getPluginSettingValuesByUUID: (value3) =>
-                      pluginsUserSettings[value3] || {},
-                    pluginRunner: {
-                      runPlugin,
-                    },
-                  }
-                : {}),
-              cacheController: getOrCreateCachedValue,
-              blobStorageController: {
-                getBlobBase64: getBlobAsDataURL,
-              },
-            });
-      },
-      [
-        getModelInfo,
-        items,
-        value,
-        uploadFileToCurrentUserStorage,
-        getProviderWithSettingsByID,
-      ],
-    ),
-    value4 = useCallback(
-      async ({ modelID, messages, onGeneratorCreated }) => {
-        let callbackResult = callback();
-        onGeneratorCreated?.(callbackResult);
-        return await callbackResult.getFirstResponseMessage({
-          model: modelID,
-          historyMessages: messages,
-        });
-      },
-      [callback],
-    );
+            getContextSummarySettings: async () => ({
+              enabled: false,
+            }),
+            getPluginByUUID: (pluginUUID) =>
+              plugins.find((plugin) => plugin.uuid === pluginUUID) ||
+              items.find(
+                (item) => item.uuid === pluginUUID && isSkillPlugin(item),
+              ),
+            loadSkillResource: loadSkillResourceFromLocalBlob,
+            ...(plugins.length
+              ? {
+                  getPluginByFunctionName: (pluginID) =>
+                    plugins.find((plugin) => plugin.id === pluginID),
+                  getPluginSettingValuesByUUID: (value3) =>
+                    pluginsUserSettings[value3] || {},
+                  pluginRunner: {
+                    runPlugin,
+                  },
+                }
+              : {}),
+            cacheController: getOrCreateCachedValue,
+            blobStorageController: {
+              getBlobBase64: getBlobAsDataURL,
+            },
+          });
+    },
+    [
+      getModelInfo,
+      items,
+      value,
+      uploadFileToCurrentUserStorage,
+      getProviderWithSettingsByID,
+    ],
+  );
+  const getSimpleCompletion = useCallback(
+    async ({ modelID, messages, onGeneratorCreated }) => {
+      const callbackResult = createGenerator();
+      onGeneratorCreated?.(callbackResult);
+      return await callbackResult.getFirstResponseMessage({
+        model: modelID,
+        historyMessages: messages,
+      });
+    },
+    [createGenerator],
+  );
   return {
     availableModels: useMemo(
       () =>
@@ -125,7 +125,7 @@ export const useGenerator = () => {
           : allModels.filter((allModel) => allModel.installed),
       [allModels, chatRuntimeContext],
     ),
-    getSimpleCompletion: value4,
-    createGenerator: callback,
+    getSimpleCompletion,
+    createGenerator,
   };
 };

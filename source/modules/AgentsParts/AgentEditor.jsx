@@ -16,20 +16,19 @@ import "../icons/ReactIconsStrokePack.jsx";
 import "../state/ApplicationConstants.jsx";
 import "../ChatStorage.jsx";
 import "../chat/ChatRuntimeContext.jsx";
-import { joinClassNames } from "../ChatUtilities.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+import "../ChatUtilities.jsx";
 import "../ChatUtilities.jsx";
 import "../ModelResponse.jsx";
 import { Trans } from "@lingui/react";
 import "react-hot-toast";
-import ReactTextareaAutosizeReactTextareaAutosize from "react-textarea-autosize";
-import "react";
+import TextareaAutosize from "react-textarea-autosize";
 import "./MagicWandIcon.jsx";
 import "@headlessui/react";
 import "@headlessui/react";
-import "react/jsx-runtime";
-import "./SettingsCharacterSpeechSourceSelectView.jsx";
-import "./AdminLimitsAssignedLimitItemView.jsx";
-import "./AgentsWidgetDirectUrlLinkView.jsx";
+import "./SettingsCharacterSpeechSourceSelect.jsx";
+import "./AdminLimitsAssignedLimitItem.jsx";
+import "./AgentsWidgetDirectUrlLink.jsx";
 import "../components/ui/Button.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
@@ -43,17 +42,17 @@ import { ContainerBox } from "../components/ui/ContainerBox.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import "../components/ui/Field.jsx";
 import "../components/common/StartBorderedBlock.jsx";
-import "./AgentEditorHandlers/agentEditorHandler.jsx";
-import "./AgentEditorHandlers/agentEditorHandler2.jsx";
-import "./AgentEditorHandlers/agentEditorHandler3.jsx";
+import "./AgentEditorHandlers/prepareTrainingFiles.jsx";
+import "./AgentEditorHandlers/saveAgent.jsx";
+import "./AgentEditorHandlers/generateAgentFields.jsx";
 import "./AgentEditorSections/AgentsEditorAutoFillModelButton.jsx";
 import "./AgentEditorSections/AgentsEditorAssignModelCheckbox.jsx";
 import { AgentEditorStack } from "./AgentEditorSections/AgentEditorStack.jsx";
 import { AgentsEditorConversationStarterAddButton } from "./AgentEditorSections/AgentsEditorConversationStarterAddButton.jsx";
 import "./AgentEditorSections/AgentsEditorVisibilitySelect.jsx";
-import { AgentEditorStack2 } from "./AgentEditorSections/AgentEditorStack2.jsx";
-import { runAgentEditorComponent } from "./AgentEditorHooks/runAgentEditorComponent.jsx";
-import { useAgentEditorHandleKeyDown } from "./AgentEditorHooks/useAgentEditorHandleKeyDown.jsx";
+import { AgentEditorVisibilitySection } from "./AgentEditorSections/AgentEditorVisibilitySection.jsx";
+import { createAgentEditorRenderers } from "./AgentEditorHooks/createAgentEditorRenderers.jsx";
+import { useAgentEditorState } from "./AgentEditorHooks/useAgentEditorState.jsx";
 export function AgentEditor({
   editorClassName = "",
   editorHeaderClassName = "",
@@ -94,7 +93,7 @@ export function AgentEditor({
     callback4,
     callback5,
     callback8,
-    callback9,
+    renderFieldset,
     dynamicContextEndpoints,
     enabled,
     enabled2,
@@ -103,18 +102,18 @@ export function AgentEditor({
     enabled5,
     enabled6,
     enabled7,
-    flag,
-    flag2,
-    flag3,
-    flag4,
+    agentEditorStateFlag,
+    agentEditorStateFlag2,
+    agentEditorStateFlag3,
+    agentEditorStateFlag4,
     handleKeyDown,
     inputRef,
     isMissing,
-    items2,
+    agentEditorActionsItems: agentEditorStateItems,
     limits,
     mapped,
     modelParameters,
-    ref,
+    ref: agentEditorStateRef,
     setDynamicContextEndpoints,
     setEnabled,
     setEnabled2,
@@ -123,7 +122,7 @@ export function AgentEditor({
     setEnabled5,
     setEnabled6,
     setEnabled7,
-    setFlag2,
+    setFlag2: setFlag,
     setFlag3,
     setFlag4,
     setLimits,
@@ -145,30 +144,30 @@ export function AgentEditor({
     setState9,
     setTags,
     setTags2,
-    setValue2,
+    setValue2: setValue,
     speechSettings,
-    state,
-    state10,
-    state11,
-    state12,
-    state13,
-    state14,
-    state2,
-    state3,
-    state4,
-    state5,
-    state6,
-    state7,
-    state8,
-    state9,
+    state: agentEditorState,
+    isExcludedForUserTags: agentEditorState2,
+    agentEditorState: agentEditorState3,
+    agentEditorState2: agentEditorState4,
+    trainingDataAcessibility: agentEditorState5,
+    agentEditorState3: agentEditorState6,
+    agentEditorState4: agentEditorState7,
+    agentEditorState5: agentEditorState8,
+    agentEditorState6: agentEditorState9,
+    agentEditorState7: agentEditorState10,
+    agentEditorState8: agentEditorState11,
+    agentEditorState9: agentEditorState12,
+    agentEditorState10: agentEditorState13,
+    agentEditorState11: agentEditorState14,
     tags,
     tags2,
     textareaRef,
-    value2,
-    value3,
-    value4,
-    value8,
-  } = useAgentEditorHandleKeyDown({
+    agentEditorStateValue,
+    agentEditorStateValue2,
+    agentEditorStateValue3,
+    agentEditorStateValue4,
+  } = useAgentEditorState({
     allPlugins,
     allowSelectModelAutoFill,
     availableModels,
@@ -181,17 +180,17 @@ export function AgentEditor({
     showUserTags,
     userCategories,
   });
-  let callback10 = () => (
+  const renderSpan = () => (
     <span className="bg-gray-100 dark:bg-zinc-700 w-full h-px mb-2.5" />
   );
-  let callback11 = (value) => (
+  const renderSpan2 = (value) => (
     <span className="ms-1 sm:ms-2 inline-flex items-center rounded-md bg-gray-500/10 px-2 py-0.5 text-xs font-medium text-gray-600 dark:bg-gray-700 dark:text-gray-300">
       {value}
     </span>
   );
-  const { Component2, callback12 } = runAgentEditorComponent({
+  const { component, agentEditorRenderers } = createAgentEditorRenderers({
     setState12,
-    state12,
+    agentEditorState: agentEditorState4,
   });
   return (
     <Stack fullHeight>
@@ -210,16 +209,16 @@ export function AgentEditor({
             >
               <UserIcon className="w-4 h-4" />
               <span>
-                {state ||
+                {agentEditorState ||
                   _({
-                    id: "abiI8L",
+                    id: "abiI8L" /* Your character title */,
                   })}
               </span>
             </CenteredRow>
             <GrayCaptionBlock>
-              {state3 ||
+              {agentEditorState8 ||
                 _({
-                  id: "BS31Ou",
+                  id: "BS31Ou" /* Your character description */,
                 })}
             </GrayCaptionBlock>
           </button>
@@ -233,22 +232,22 @@ export function AgentEditor({
       >
         <AgentHeader
           editorHeaderClassName={editorHeaderClassName}
-          H={state2}
-          F={state}
-          D={_}
-          ty={setState14}
-          tj={state14}
-          B={isMissing}
+          agentEditorState={agentEditorState7}
+          agentEditorState2={agentEditorState}
+          D10={_}
+          setState={setState14}
+          agentEditorState3={agentEditorState6}
+          isMissing={isMissing}
           showUpdateHistory={showUpdateHistory}
           historyVersions={historyVersions}
           onSelectHistoryVersion={onSelectHistoryVersion}
-          tJ={callback5}
-          en={flag}
+          handleThemedButtonClick={callback5}
+          agentEditorStateFlag={agentEditorStateFlag}
           isUpdating={isUpdating}
-          ec={flag2}
-          tP={flag4}
-          tq={callback4}
-          t2={callback8}
+          agentEditorStateFlag2={agentEditorStateFlag2}
+          agentEditorStateFlag3={agentEditorStateFlag4}
+          handleThemedButtonClick2={callback4}
+          handleThemedButtonClick3={callback8}
         />
         <ContainerBox>
           <ResponsiveGrid
@@ -258,32 +257,32 @@ export function AgentEditor({
             className="@[700px]:divide-y-0 @[700px]:divide-x flex-1 dark:divide-zinc-700 divide-y divide-x-0 h-auto sm:h-full pt-16 sm:pt-0"
           >
             <AgentIdentity
-              se={callback12}
+              agentEditorRenderers={agentEditorRenderers}
               inputRef={inputRef}
-              D={_}
-              tZ={handleKeyDown}
-              F={state}
-              U={setState}
-              en={flag}
+              D10={_}
+              handleKeyDown={handleKeyDown}
+              agentEditorState={agentEditorState}
+              setState={setState}
+              agentEditorStateFlag={agentEditorStateFlag}
               isUpdating={isUpdating}
-              t6={callback9}
-              Q={state3}
-              W={setState3}
+              renderFieldset={renderFieldset}
+              agentEditorState2={agentEditorState8}
+              setState2={setState3}
               tags={tags}
               setTags={setTags}
-              t4={mapped}
-              H={state2}
-              ec={flag2}
-              tS={flag3}
-              tC={setFlag3}
-              V={setState2}
-              eu={setFlag2}
+              suggestions={mapped}
+              agentEditorState3={agentEditorState7}
+              agentEditorStateFlag2={agentEditorStateFlag2}
+              agentEditorStateFlag3={agentEditorStateFlag3}
+              setFlag={setFlag3}
+              setState3={setState2}
+              handleLoadingStateChanged={setFlag}
               uploadAvatarAsPublic={uploadAvatarAsPublic}
               textareaRef={textareaRef}
-              Y={state4}
-              t3={callback11}
+              agentEditorState4={agentEditorState9}
+              renderSpan={renderSpan2}
               showOrgUserVisibilityLabel={showOrgUserVisibilityLabel}
-              K={setState4}
+              setState4={setState4}
               isOrgAdmin={isOrgAdmin}
               enabled={enabled}
               setEnabled={setEnabled}
@@ -295,61 +294,61 @@ export function AgentEditor({
                     <AgentEditorStack
                       _={_}
                       allowSettingModelParameters={allowSettingModelParameters}
-                      callback11={callback11}
-                      callback12={callback12}
+                      renderSpan={renderSpan2}
+                      agentEditorRenderers={agentEditorRenderers}
                       enabled2={enabled2}
                       enabled5={enabled5}
-                      items2={items2}
+                      agentEditorStateItems={agentEditorStateItems}
                       modelParameters={modelParameters}
                       setEnabled2={setEnabled2}
                       setEnabled5={setEnabled5}
                       setModelParameters={setModelParameters}
                       setState11={setState11}
-                      state11={state11}
+                      agentEditorState={agentEditorState3}
                     />
-                    {callback10()}
+                    {renderSpan()}
                   </>
                 ) : null}
                 <AgentsEditorAssignPluginsCheckbox
-                  se={callback12}
-                  D={_}
+                  agentEditorRenderers={agentEditorRenderers}
+                  D10={_}
                   enabled3={enabled3}
-                  t3={callback11}
-                  eN={state12}
+                  renderSpan={renderSpan2}
+                  agentEditorState={agentEditorState4}
                   setEnabled3={setEnabled3}
-                  ew={setState12}
-                  eC={value3}
+                  setState={setState12}
+                  agentEditorStateValue={agentEditorStateValue2}
                   allPlugins={allPlugins}
-                  t9={Component2}
-                  eQ={value4}
+                  component={component}
+                  agentEditorStateValue2={agentEditorStateValue3}
                   enabled4={enabled4}
                   speechSettings={speechSettings}
                   setEnabled4={setEnabled4}
                   isOrgAdmin={isOrgAdmin}
                   setSpeechSettings={setSpeechSettings}
                 />
-                {callback10()}
+                {renderSpan()}
                 <AgentMemory
                   showMemorySection={showMemorySection}
-                  se={callback12}
-                  D={_}
+                  agentEditorRenderers={agentEditorRenderers}
+                  D10={_}
                   enabled6={enabled6}
-                  t3={callback11}
+                  renderSpan={renderSpan2}
                   setEnabled6={setEnabled6}
                   showMemoryDisabledWarning={showMemoryDisabledWarning}
-                  tW={value8}
-                  es={state7}
+                  agentEditorStateValue={agentEditorStateValue4}
+                  agentEditorState={agentEditorState12}
                   showOrgUserVisibilityLabel={showOrgUserVisibilityLabel}
-                  eb={state11}
+                  agentEditorState2={agentEditorState3}
                   enabled2={enabled2}
                   shouldSyncTrainingFiles={shouldSyncTrainingFiles}
-                  t1={amount}
-                  ei={setState7}
+                  amount={amount}
+                  setState={setState7}
                   tG={callback3}
                   knowledgeBaseTags={knowledgeBaseTags}
                   showKnowledgeBaseSection={showKnowledgeBaseSection}
-                  tg={state13}
-                  tf={setState13}
+                  agentEditorState3={agentEditorState5}
+                  setState2={setState13}
                   setTags2={setTags2}
                   tags2={tags2}
                   showDynamicContextSection={showDynamicContextSection}
@@ -357,12 +356,12 @@ export function AgentEditor({
                   setDynamicContextEndpoints={setDynamicContextEndpoints}
                   isUpdating={isUpdating}
                   isOrgAdmin={isOrgAdmin}
-                  J={state5}
-                  Z={setState5}
-                  en={flag}
-                  tZ={handleKeyDown}
+                  agentEditorState4={agentEditorState10}
+                  setState3={setState5}
+                  agentEditorStateFlag={agentEditorStateFlag}
+                  handleTextAreaFieldKeyDown={handleKeyDown}
                 />
-                {callback10()}
+                {renderSpan()}
                 <Column gap="1">
                   <Paragraph
                     px="2"
@@ -371,19 +370,19 @@ export function AgentEditor({
                     tone="captionGray"
                     weight="semibold"
                   >
-                    <Trans id="TFf1iY" />
+                    <Trans id="TFf1iY" /* Chat experience */ />
                   </Paragraph>
                   {showTemporaryChatSection
-                    ? callback12({
+                    ? agentEditorRenderers({
                         sectionCode: "temporary-chat",
                         title: _({
-                          id: "Sng7u2",
+                          id: "Sng7u2" /* Temporary chat */,
                         }),
                         indicator: () => {
                           if (enabled7)
-                            return callback11(
+                            return renderSpan2(
                               _({
-                                id: "RxzN1M",
+                                id: "RxzN1M" /* Enabled */,
                               }),
                             );
                         },
@@ -392,10 +391,10 @@ export function AgentEditor({
                             data-element-id="agents-editor-temporary-chat-checkbox"
                             className="text-gray-200"
                             label={_({
-                              id: "nvFwrl",
+                              id: "nvFwrl" /* Enable temporary chat by default */,
                             })}
                             description={_({
-                              id: "7BpEuY",
+                              id: "7BpEuY" /* New chats with this AI agent will start as temporary chats. Temporary chats are not saved... */,
                             })}
                             enabled={enabled7}
                             setEnabled={setEnabled7}
@@ -403,19 +402,20 @@ export function AgentEditor({
                         ),
                       })
                     : null}
-                  {callback12({
+                  {agentEditorRenderers({
                     sectionCode: "welcome-message",
                     title: _({
-                      id: "_IAPcI",
+                      id: "_IAPcI" /* Welcome message */,
                     }),
-                    autoFocusedRef: ref,
+                    autoFocusedRef: agentEditorStateRef,
                     indicator: () => {
-                      if (value2?.length > 0)
-                        return callback11(
+                      if (agentEditorStateValue?.length > 0)
+                        return renderSpan2(
                           _({
-                            id: "0s2GxV",
+                            id: "0s2GxV" /* {welcomeMessageLength} characters */,
                             values: {
-                              welcomeMessageLength: value2.length,
+                              welcomeMessageLength:
+                                agentEditorStateValue.length,
                             },
                           }),
                         );
@@ -424,46 +424,51 @@ export function AgentEditor({
                       <Stack space="2">
                         <SplitRow gap="3">
                           <GrayCaptionBlock>
-                            <Trans id="jherDw" />
+                            <Trans
+                              id="jherDw" /* The first message to send to the user when start a new chat. */
+                            />
                           </GrayCaptionBlock>
-                          {callback9("welcome-message")}
+                          {renderFieldset("welcome-message")}
                         </SplitRow>
-                        <ReactTextareaAutosizeReactTextareaAutosize
-                          ref={ref}
+                        <TextareaAutosize
+                          ref={agentEditorStateRef}
                           data-element-id="ai-characters-welcome-message-input"
-                          disabled={flag || isUpdating}
+                          disabled={agentEditorStateFlag || isUpdating}
                           className="block w-full border border-gray-300 dark:border-gray-500 dark:focus:border-blue-500 rounded-md py-2 px-3 text-base leading-6 focus:outline-none focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out dark:bg-zinc-700"
                           rows={3}
                           placeholder={_({
-                            id: "C9r-t2",
+                            id: "C9r-t2" /* Hello, I'm a life coach. How can I help you today? */,
                           })}
-                          value={value2}
-                          onChange={(event) => setValue2(event.target.value)}
+                          value={agentEditorStateValue}
+                          onChange={(event) => setValue(event.target.value)}
                           onKeyDown={handleKeyDown}
                         />
                       </Stack>
                     ),
                   })}
-                  {callback12({
+                  {agentEditorRenderers({
                     sectionCode: "conversation-starters",
                     title: _({
-                      id: "sogJwa",
+                      id: "sogJwa" /* Conversation starters */,
                     }),
                     indicator: () => {
-                      if (state6?.length > 0) return callback11(state6.length);
+                      if (agentEditorState11?.length > 0)
+                        return renderSpan2(agentEditorState11.length);
                     },
                     dataElementId: "ai-characters-conversation-starters",
                     children: (
                       <>
                         <GrayCaptionBlock>
-                          <Trans id="yAyOUJ" />
+                          <Trans
+                            id="yAyOUJ" /* Suggest some first messages for the user to select from in the beginning of the conversati... */
+                          />
                         </GrayCaptionBlock>
                         <AgentsEditorConversationStarterAddButton
                           _={_}
-                          flag={flag}
+                          agentEditorStateFlag={agentEditorStateFlag}
                           isUpdating={isUpdating}
                           setState6={setState6}
-                          state6={state6}
+                          agentEditorState={agentEditorState11}
                         />
                       </>
                     ),
@@ -474,14 +479,14 @@ export function AgentEditor({
                 (character?.id && instanceBaseURL) ||
                 historyVersions?.length > 0 ? (
                   <>
-                    {callback10()}
-                    <AgentEditorStack2
+                    {renderSpan()}
+                    <AgentEditorVisibilitySection
                       _={_}
-                      callback11={callback11}
-                      callback12={callback12}
+                      renderSpan={renderSpan2}
+                      agentEditorRenderers={agentEditorRenderers}
                       character={character}
-                      flag={flag}
-                      flag4={flag4}
+                      agentEditorStateFlag={agentEditorStateFlag}
+                      agentEditorStateFlag2={agentEditorStateFlag4}
                       instanceBaseURL={instanceBaseURL}
                       isOrgAdmin={isOrgAdmin}
                       isUpdating={isUpdating}
@@ -494,9 +499,9 @@ export function AgentEditor({
                       setState9={setState9}
                       showUsageLimits={showUsageLimits}
                       showUserTags={showUserTags}
-                      state10={state10}
-                      state8={state8}
-                      state9={state9}
+                      agentEditorState={agentEditorState2}
+                      agentEditorState2={agentEditorState13}
+                      agentEditorState3={agentEditorState14}
                     />
                   </>
                 ) : null}

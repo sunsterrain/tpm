@@ -1,7 +1,8 @@
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
-import * as React from "react";
-import { FillSecondaryfillView3 } from "../ChatPage.jsx";
-import { joinClassNames } from "../ChatUtilities.jsx";
+import { useEffect, useState } from "react";
+import { ArrowRightFromFrameIcon } from "../ChatPage.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+import "../ChatUtilities.jsx";
 import { SpriteImage } from "../i18n/SiteLocaleHook.jsx";
 import { Trans } from "@lingui/react";
 import { Column } from "../components/ui/Column.jsx";
@@ -10,32 +11,32 @@ import { InlineRow } from "../components/ui/InlineRow.jsx";
 import { RoundAvatar } from "../components/common/RoundAvatar.jsx";
 import { CoverImage } from "../components/common/CoverImage.jsx";
 export function ModelComparisonDemo() {
-  let items = [
-      {
-        model: "GPT 5",
-        logo: "https://custom.typingmind.com/assets/models/gpt-4.webp",
-        bars: ["w-2/3", "w-full", "w-1/2"],
-      },
-      {
-        model: "Grok 4",
-        logo: "https://custom.typingmind.com/assets/models/grok.png",
-        bars: ["w-1/2", "w-3/4", "w-full"],
-      },
-      {
-        model: "Claude 4 Sonnet",
-        logo: "https://custom.typingmind.com/assets/models/claude.webp",
-        bars: ["w-full", "w-1/2", "w-2/3"],
-      },
-      {
-        model: "Gemini 2.5 Pro",
-        logo: "https://custom.typingmind.com/assets/models/gemini.png",
-        bars: ["w-3/4", "w-full", "w-1/3"],
-      },
-    ],
-    [count, setCount] = React.useState(0),
-    [flag, setFlag] = React.useState(true);
-  React.useEffect(() => {
-    let setIntervalResult = setInterval(() => {
+  const items = [
+    {
+      model: "GPT 5",
+      logo: "https://custom.typingmind.com/assets/models/gpt-4.webp",
+      bars: ["w-2/3", "w-full", "w-1/2"],
+    },
+    {
+      model: "Grok 4",
+      logo: "https://custom.typingmind.com/assets/models/grok.png",
+      bars: ["w-1/2", "w-3/4", "w-full"],
+    },
+    {
+      model: "Claude 4 Sonnet",
+      logo: "https://custom.typingmind.com/assets/models/claude.webp",
+      bars: ["w-full", "w-1/2", "w-2/3"],
+    },
+    {
+      model: "Gemini 2.5 Pro",
+      logo: "https://custom.typingmind.com/assets/models/gemini.png",
+      bars: ["w-3/4", "w-full", "w-1/3"],
+    },
+  ];
+  const [count, setCount] = useState(0);
+  const [flag, setFlag] = useState(true);
+  useEffect(() => {
+    const setIntervalResult = setInterval(() => {
       setFlag(false);
       setTimeout(() => {
         setCount((previousCount) => (previousCount + 1) % items.length);
@@ -64,11 +65,12 @@ export function ModelComparisonDemo() {
           rounded="full"
           scale="xs"
         >
-          <Trans id="38qqRe" />
+          <Trans id="38qqRe" /* build an MVP for this idea */ />
         </Text>
       </InlineRow>
       <InlineRow gap="2" scale="xs" className="text-slate-600">
-        <Trans id="4naYOx" /> <ChevronDownIcon className="w-3 h-3" />
+        <Trans id="4naYOx" /* Multi-model response */ />{" "}
+        <ChevronDownIcon className="w-3 h-3" />
       </InlineRow>
       <InlineRow gap="3">
         {items.map((item, index) => (
@@ -103,7 +105,7 @@ export function ModelComparisonDemo() {
         ))}
         <span className="block w-px h-full bg-slate-900/10" />
         <span className="w-8 h-8 flex items-center justify-center rounded-full ring-1 ring-slate-900/10">
-          <FillSecondaryfillView3 className="w-4 h-4 shrink-0" />
+          <ArrowRightFromFrameIcon className="w-4 h-4 shrink-0" />
         </span>
       </InlineRow>
       <Text

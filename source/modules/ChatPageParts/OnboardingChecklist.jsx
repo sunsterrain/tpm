@@ -7,7 +7,7 @@ import {
   joinClassNames5,
   ConfettiExplosion,
 } from "../ChatPage.jsx";
-import { ExpandDiagonalIcon as MermaidView_WidthHeightView } from "../MermaidView.jsx";
+import { ExpandDiagonalIcon as MermaidView_WidthHeightView } from "../CodeBlock.jsx";
 import { CollapseDiagonalIcon } from "../chat/AttachmentAndImageViewer.jsx";
 import { SidebarThemedIconButton } from "../ui/SidebarIconButton.jsx";
 import { isWideViewport } from "../ChatUtilities.jsx";
@@ -18,7 +18,7 @@ import { useHostedUser } from "../account/HostedUserProvider.jsx";
 import { useProviders } from "../providers/ProviderSettingsHook.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import * as React from "react";
+import { useEffect, useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Column } from "../components/ui/Column.jsx";
@@ -33,64 +33,65 @@ export function OnboardingChecklist({
   licenseVerified,
   setSidebarOpen,
 }) {
-  let { hasValidActiveProvider } = useProviders(),
-    [sentFirstMessage, setSentFirstMessage] = useSentFirstMessage(false),
-    [dismissedOnboarding, setDismissedOnboarding] =
-      useDismissedOnboarding(false),
-    { cloudTokenPayload } = useHostedUser(),
-    [flag, setFlag] = React.useState(false),
-    [value] = useResolvedSidebarTheme(FOLLOW_APP_THEME),
-    isMissing = !!cloudTokenPayload?.user,
-    [flag2, setFlag2] = React.useState(false),
-    isFirstRender = useIsFirstRender(),
-    value2 = Math.round(new Date("2024-09-03").getTime() / 1e3),
-    items = [
-      {
-        id: "API_KEY",
-        value: hasValidActiveProvider,
-        name: i18n._({
-          id: "Eki_-i",
-        }),
-        action: () => setOpenAPIKeysPopup(true),
+  const { hasValidActiveProvider } = useProviders();
+  const [sentFirstMessage, setSentFirstMessage] = useSentFirstMessage(false);
+  const [dismissedOnboarding, setDismissedOnboarding] =
+    useDismissedOnboarding(false);
+  const { cloudTokenPayload } = useHostedUser();
+  const [showSidebarThemedIconButton, setFlag] = useState(false);
+  const [resolvedSidebarTheme] = useResolvedSidebarTheme(FOLLOW_APP_THEME);
+  const isMissing = !!cloudTokenPayload?.user;
+  const [showCenteredRow, setFlag2] = useState(false);
+  const isFirstRender = useIsFirstRender();
+  const iat = Math.round(new Date("2024-09-03").getTime() / 1e3);
+  const items = [
+    {
+      id: "API_KEY",
+      value: hasValidActiveProvider,
+      name: i18n._({
+        id: "Eki_-i" /* Enter API key to chat */,
+      }),
+      action: () => setOpenAPIKeysPopup(true),
+    },
+    {
+      id: "FIRST_MESSAGE",
+      value:
+        sentFirstMessage || (cloudTokenPayload && cloudTokenPayload.iat < iat),
+      name: i18n._({
+        id: "QEQlnV" /* Send your first message */,
+      }),
+      action: () => {
+        if (!isWideViewport()) {
+          setSidebarOpen(false);
+        }
+        setTimeout(() => {
+          window.document.querySelector("#chat-input-textbox")?.focus();
+        }, 500);
       },
-      {
-        id: "FIRST_MESSAGE",
-        value:
-          sentFirstMessage ||
-          (cloudTokenPayload && cloudTokenPayload.iat < value2),
-        name: i18n._({
-          id: "QEQlnV",
-        }),
-        action: () => {
-          isWideViewport() || setSidebarOpen(false);
-          setTimeout(() => {
-            window.document.querySelector("#chat-input-textbox")?.focus();
-          }, 500);
-        },
-      },
-      {
-        id: "LOGIN",
-        value: isMissing,
-        name: i18n._({
-          id: "UjFbj1",
-        }),
-        action: () => setOpenCloudLoginPopup(true),
-      },
-      {
-        id: "LICENSE_KEY",
-        value: licenseVerified !== false,
-        name: i18n._({
-          id: "FKZXRo",
-        }),
-        action: () => setOpenBuy(true),
-      },
-    ];
+    },
+    {
+      id: "LOGIN",
+      value: isMissing,
+      name: i18n._({
+        id: "UjFbj1" /* Login to sync your data */,
+      }),
+      action: () => setOpenCloudLoginPopup(true),
+    },
+    {
+      id: "LICENSE_KEY",
+      value: licenseVerified !== false,
+      name: i18n._({
+        id: "FKZXRo" /* Unlock all premium features */,
+      }),
+      action: () => setOpenBuy(true),
+    },
+  ];
   items.sort((left, right) =>
     left.value && !right.value ? -1 : !left.value && right.value ? 1 : 0,
   );
-  let amount = items.length + 1,
-    amount2 = 1 + items.filter((item) => item.value).length;
-  React.useEffect(() => {
+  const amount = items.length + 1;
+  const amount2 = 1 + items.filter((item) => item.value).length;
+  useEffect(() => {
     if (!isFirstRender) {
       setFlag2(true);
       setTimeout(() => {
@@ -98,80 +99,86 @@ export function OnboardingChecklist({
       }, 4e3);
     }
   }, [amount2]);
-  let value3 = Math.round((100 * amount2) / amount),
-    _ = value === FOLLOW_APP_THEME;
-  return dismissedOnboarding ? null : value3 >= 100 ? (
-    <Stack padding="2">
-      <div
-        className={joinClassNames5(
-          "rounded-xl p-4 space-y-4",
-          _
-            ? "text-slate-900 dark:text-white bg-slate-200 dark:bg-[--workspace-color]"
-            : "text-white bg-[--workspace-color]",
-        )}
-      >
-        <Column align="center" justify="start" gap="2">
-          <span className="rounded-full h-12 w-12 flex items-center justify-center bg-green-500">
-            <CheckIcon className="w-8 h-8 text-white" />
-          </span>
-          <Text scale="base" weight="bold">
-            <Trans id="Ooe1lZ" />
-          </Text>
-        </Column>
+  const value3 = Math.round((100 * amount2) / amount);
+  const _ = resolvedSidebarTheme === FOLLOW_APP_THEME;
+  if (dismissedOnboarding) return null;
+  if (value3 >= 100) {
+    return (
+      <Stack padding="2">
         <div
           className={joinClassNames5(
-            "text-sm text-center my-2",
-            _ ? "text-slate-600 dark:text-slate-400" : "text-slate-400",
+            "rounded-xl p-4 space-y-4",
+            _
+              ? "text-slate-900 dark:text-white bg-slate-200 dark:bg-[--workspace-color]"
+              : "text-white bg-[--workspace-color]",
           )}
         >
-          <Trans id="pcGj5q" />
+          <Column align="center" justify="start" gap="2">
+            <span className="rounded-full h-12 w-12 flex items-center justify-center bg-green-500">
+              <CheckIcon className="w-8 h-8 text-white" />
+            </span>
+            <Text scale="base" weight="bold">
+              <Trans id="Ooe1lZ" /* Great job! You are now all set! */ />
+            </Text>
+          </Column>
+          <div
+            className={joinClassNames5(
+              "text-sm text-center my-2",
+              _ ? "text-slate-600 dark:text-slate-400" : "text-slate-400",
+            )}
+          >
+            <Trans
+              id="pcGj5q" /* Read our documentations to explore more awesome features of TypingMind, or click "Finish"... */
+            />
+          </div>
+          <ResponsiveGrid columns={2} gap={2} mt="4">
+            <a
+              data-element-id="onboarding-checklist-docs-link"
+              href="https://docs.typingmind.com"
+              target="_blank"
+              type="submit"
+              className="flex justify-center items-center px-3 py-1.5 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"
+            >
+              <span>
+                <Trans id="NgeSlx" /* Learn More */ />
+              </span>
+              ↗
+            </a>
+            <Button
+              data-element-id="onboarding-checklist-dismiss-button"
+              onClick={() => setDismissedOnboarding(true)}
+              type="submit"
+              variant="primary"
+              rounded="md"
+              weight="medium"
+              layout="rowCenter"
+              gap="2"
+              focusRing
+              scale="sm"
+              padding="compact"
+              cursor="default"
+            >
+              <span>
+                <Trans id="JmZ_-d" /* Finish */ />
+              </span>
+            </Button>
+          </ResponsiveGrid>
         </div>
-        <ResponsiveGrid columns={2} gap={2} mt="4">
-          <a
-            data-element-id="onboarding-checklist-docs-link"
-            href="https://docs.typingmind.com"
-            target="_blank"
-            type="submit"
-            className="flex justify-center items-center px-3 py-1.5 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"
-          >
-            <span>
-              <Trans id="NgeSlx" />
-            </span>
-            ↗
-          </a>
-          <Button
-            data-element-id="onboarding-checklist-dismiss-button"
-            onClick={() => setDismissedOnboarding(true)}
-            type="submit"
-            variant="primary"
-            rounded="md"
-            weight="medium"
-            layout="rowCenter"
-            gap="2"
-            focusRing
-            scale="sm"
-            padding="compact"
-            cursor="default"
-          >
-            <span>
-              <Trans id="JmZ_-d" />
-            </span>
-          </Button>
-        </ResponsiveGrid>
-      </div>
-    </Stack>
-  ) : (
+      </Stack>
+    );
+  }
+  return (
     <Stack padding="2">
       <div
         className={joinClassNames5(
-          flag ? "px-4 py-2" : "p-4",
+          showSidebarThemedIconButton ? "px-4 py-2" : "p-4",
           "rounded-xl p-4 space-y-4",
           _
             ? "text-slate-900 dark:text-white bg-slate-200 dark:bg-[--workspace-color]"
             : "text-white bg-[--workspace-color]",
         )}
       >
-        {flag ? null : (
+        {showSidebarThemedIconButton ? null : (
           <Stack
             fullWidth
             justify="between"
@@ -189,7 +196,7 @@ export function OnboardingChecklist({
                     _ ? "text-slate-900 dark:text-white" : "text-white",
                   )}
                 >
-                  <Trans id="goIoni" />
+                  <Trans id="goIoni" /* Welcome to TypingMind! */ />
                 </div>
                 <div
                   className={joinClassNames5(
@@ -197,24 +204,24 @@ export function OnboardingChecklist({
                     _ ? "text-slate-600 dark:text-slate-400" : "text-slate-400",
                   )}
                 >
-                  <Trans id="EYsqrj" />
+                  <Trans id="EYsqrj" /* Start your journey here */ />
                 </div>
               </Stack>
             </Row>
             <CenteredRow gapX="0.5" shrinkNone className="overflow-visible">
               <SidebarThemedIconButton
                 data-element-id="onboarding-checklist-minimize-button"
-                onClick={() => setFlag(!flag)}
+                onClick={() => setFlag(!showSidebarThemedIconButton)}
                 icon={CollapseDiagonalIcon}
                 size="small"
                 aria-label={i18n._({
-                  id: "3TSz9S",
+                  id: "3TSz9S" /* Minimize */,
                 })}
               />
               <ConfirmationButton
                 data-element-id="onboarding-checklist-close-button"
                 aria-label={i18n._({
-                  id: "gmid3w",
+                  id: "gmid3w" /* Close the onboarding checklist */,
                 })}
                 onConfirmed={() => setDismissedOnboarding(true)}
                 className={joinClassNames5(
@@ -242,27 +249,27 @@ export function OnboardingChecklist({
               }}
               className="bg-green-600 rounded-full h-2 transition-all duration-[4000ms]"
             >
-              {flag2 ? (
+              {showCenteredRow ? (
                 <CenteredRow fullWidth className="h-0">
                   <ConfettiExplosion zIndex="1000" />
                 </CenteredRow>
               ) : null}
             </div>
           </div>
-          {flag ? (
+          {showSidebarThemedIconButton ? (
             <SidebarThemedIconButton
               data-element-id="onboarding-checklist-expand-button"
-              onClick={() => setFlag(!flag)}
+              onClick={() => setFlag(!showSidebarThemedIconButton)}
               icon={MermaidView_WidthHeightView}
               size="small"
               aria-label={i18n._({
-                id: "1A3EXy",
+                id: "1A3EXy" /* Expand */,
               })}
               className="cursor-default"
             />
           ) : null}
         </CenteredRow>
-        {flag ? null : (
+        {showSidebarThemedIconButton ? null : (
           <div>
             {items.map((item, index) => (
               <button
@@ -296,10 +303,10 @@ export function OnboardingChecklist({
                       aria-label={
                         item.value
                           ? i18n._({
-                              id: "qqWcBV",
+                              id: "qqWcBV" /* Completed */,
                             })
                           : i18n._({
-                              id: "tHgS4B",
+                              id: "tHgS4B" /* Not completed yet */,
                             })
                       }
                     />
@@ -322,7 +329,7 @@ export function OnboardingChecklist({
                 >
                   <Trans
                     id="J_hVSQ"
-                    values={{
+                    /* {0} */ values={{
                       0: item.name,
                     }}
                   />

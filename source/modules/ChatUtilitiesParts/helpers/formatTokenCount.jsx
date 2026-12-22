@@ -1,6 +1,6 @@
-export let formatTokenCount = (value2) =>
-  value2 >= 1e6
-    ? `${(value2 / 1e6).toFixed(0)}M`
-    : value2 >= 1e3
-      ? `${(value2 / 1e3).toFixed(0)}K`
-      : value2;
+export const formatTokenCount = (contextLength) =>
+  contextLength >= 1e6
+    ? `${(contextLength / 1e6).toFixed(0)}M`
+    : contextLength >= 1e3
+      ? `${(contextLength / 1e3).toFixed(0)}K`
+      : contextLength;

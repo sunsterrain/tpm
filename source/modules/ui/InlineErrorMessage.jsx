@@ -1,5 +1,4 @@
 import { AlertCircleIcon } from "../icons/AlertCircleIcon.jsx";
-import "react/jsx-runtime";
 export function InlineErrorMessage({ message }) {
   return (
     <div className="flex items-start gap-2 rounded-lg border border-red-200 dark:border-red-700/50 bg-red-50 dark:bg-red-900/30 px-3 py-2 text-sm text-red-700 dark:text-red-300">

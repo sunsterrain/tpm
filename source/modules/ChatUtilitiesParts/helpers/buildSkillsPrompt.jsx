@@ -1,11 +1,11 @@
 export const buildSkillsPrompt = (value2) => {
   if (!Array.isArray(value2) || value2.length === 0) return "";
-  let filtered = value2
+  const filtered = value2
     .map((item) => {
-      let name = item?.skill?.name,
-        trimmed = String(item?.skill?.description || "")
-          .replace(/\s+/g, " ")
-          .trim();
+      const name = item?.skill?.name;
+      const trimmed = String(item?.skill?.description || "")
+        .replace(/\s+/g, " ")
+        .trim();
       return name && trimmed
         ? `<skill name="${String(name || "")
             .replace(/&/g, "&amp;")

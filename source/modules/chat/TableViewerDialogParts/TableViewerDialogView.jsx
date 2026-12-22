@@ -13,18 +13,18 @@ import {
   DialogPanel,
   DialogTitle,
 } from "@headlessui/react";
-import * as React from "react";
+import { useCallback, useRef, useState } from "react";
 import { Row } from "../../components/ui/Row.jsx";
 export function TableViewerDialogView({ children, onClose }) {
-  let { _: _ } = useLingui(),
-    tableRef = React.useRef(null),
-    ref = React.useRef(false),
-    { copied, copyTable } = useCopyTable(),
-    [show, setShow] = React.useState(true),
-    callback = React.useCallback(() => setShow(false), []);
+  const { _ } = useLingui();
+  const tableRef = useRef(null);
+  const ref = useRef(false);
+  const { copied, copyTable } = useCopyTable();
+  const [show, setShow] = useState(true);
+  const handleDialogClose = useCallback(() => setShow(false), []);
   return (
     <Transition appear={true} show={show} afterLeave={onClose}>
-      <Dialog onClose={callback} className="relative z-[90]">
+      <Dialog onClose={handleDialogClose} className="relative z-[90]">
         <DialogPanel
           data-element-id="table-viewer-dialog"
           transition={true}
@@ -40,7 +40,7 @@ export function TableViewerDialogView({ children, onClose }) {
             pxSm="4"
           >
             <DialogTitle className="min-w-0 flex-1 truncate px-1 text-sm font-medium">
-              <Trans id="4hJhzz" />
+              <Trans id="4hJhzz" /* Table */ />
             </DialogTitle>
             <Row noShrink gap="1">
               <button
@@ -50,10 +50,10 @@ export function TableViewerDialogView({ children, onClose }) {
                 aria-label={_(
                   copied
                     ? {
-                        id: "PiH3UR",
+                        id: "PiH3UR" /* Copied! */,
                       }
                     : {
-                        id: "Q-T9qu",
+                        id: "Q-T9qu" /* Copy table */,
                       },
                 )}
                 className={VIEWER_BUTTON_CLASS}
@@ -67,9 +67,9 @@ export function TableViewerDialogView({ children, onClose }) {
               <button
                 data-element-id="table-viewer-close-button"
                 type="button"
-                onClick={callback}
+                onClick={handleDialogClose}
                 aria-label={_({
-                  id: "f3PdaA",
+                  id: "f3PdaA" /* Close table viewer */,
                 })}
                 data-autofocus={true}
                 className={VIEWER_BUTTON_CLASS}
@@ -84,7 +84,9 @@ export function TableViewerDialogView({ children, onClose }) {
               ref.current = event.target === event.currentTarget;
             }}
             onClick={(event) => {
-              event.target === event.currentTarget && ref.current && callback();
+              if (event.target === event.currentTarget && ref.current) {
+                handleDialogClose();
+              }
             }}
             className="flex min-h-0 flex-1 p-2 pb-[calc(env(safe-area-inset-bottom)+0.5rem)] transition-transform duration-200 ease-out group-data-[closed]:scale-95 motion-reduce:duration-0 sm:p-6"
           >

@@ -1,15 +1,15 @@
-export let footerLegalLinks = [
+export const footerLegalLinks = [
   {
     name: "Privacy Policy",
     nameMsg: {
-      id: "LcET2C",
+      id: "LcET2C" /* Privacy Policy */,
     },
     link: "/privacy",
   },
   {
     name: "Terms of Service",
     nameMsg: {
-      id: "xowcRf",
+      id: "xowcRf" /* Terms of Service */,
     },
     link: "/terms",
   },
@@ -21,14 +21,14 @@ export let footerLegalLinks = [
   {
     name: "Data Processing Agreement",
     nameMsg: {
-      id: "_qrjU8",
+      id: "_qrjU8" /* Data Processing Agreement */,
     },
     link: "https://custom.typingmind.com/data-processing-agreement",
   },
   {
     name: "Trust Center",
     nameMsg: {
-      id: "tdZpCd",
+      id: "tdZpCd" /* Trust Center */,
     },
     link: "https://trust.typingmind.com",
     newTab: true,
@@ -36,7 +36,7 @@ export let footerLegalLinks = [
   {
     name: "Vulnerability Disclosure Policy",
     nameMsg: {
-      id: "v003rO",
+      id: "v003rO" /* Vulnerability Disclosure Policy */,
     },
     link: "/security",
   },

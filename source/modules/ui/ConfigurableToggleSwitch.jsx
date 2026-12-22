@@ -1,5 +1,4 @@
-import { JoinClassNames } from "./JoinClassNames.jsx";
-import "react/jsx-runtime";
+import { joinClassNames } from "./joinClassNames.jsx";
 import { Field, Label, Switch } from "@headlessui/react";
 import { Text } from "../components/ui/Text.jsx";
 export function ConfigurableToggleSwitch({
@@ -18,7 +17,7 @@ export function ConfigurableToggleSwitch({
 }) {
   return (
     <Field
-      className={JoinClassNames(
+      className={joinClassNames(
         className,
         "flex items-center gap-x-2",
         allowShrink ? "min-w-0" : "flex-shrink-0",
@@ -30,7 +29,7 @@ export function ConfigurableToggleSwitch({
     >
       {label ? (
         <Label
-          className={JoinClassNames(
+          className={joinClassNames(
             labelClassName,
             locked ? "opacity-50" : "",
             "flex flex-col gap-0.5 w-full text-slate-900 leading-5 dark:text-white",
@@ -60,7 +59,7 @@ export function ConfigurableToggleSwitch({
         data-element-id={
           enabled ? "plugins-switch-enabled" : "plugins-switch-disabled"
         }
-        className={JoinClassNames(
+        className={joinClassNames(
           locked ? "opacity-50" : "",
           enabled
             ? "bg-[color:var(--brand-color,#2563eb)] border-transparent"
@@ -74,7 +73,7 @@ export function ConfigurableToggleSwitch({
           style={{
             transform: enabled ? "translateX(19px)" : "translateX(3px)",
           }}
-          className={JoinClassNames(
+          className={joinClassNames(
             enabled ? "bg-white" : "bg-slate-600 dark:bg-slate-400",
             size === "small" ? "h-4 w-4" : "h-6 w-6",
             "pointer-events-none inline-block transition-all transform rounded-full ring-0 duration-200 ease-in-out",

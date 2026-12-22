@@ -4,17 +4,17 @@ import { SidebarIconButton } from "../ui/SidebarIconButton.jsx";
 import { ArrowRightIcon } from "../icons/ArrowRightIcon.jsx";
 import { ArrowUpRightIcon } from "../icons/ArrowUpRightIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import "react/jsx-runtime";
 import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
 import { useLingui, Trans } from "@lingui/react";
-import * as React from "react";
+import { useEffect, useMemo, useState } from "react";
 import { toast } from "react-hot-toast";
 import { SidebarThemedIconButton } from "../ui/SidebarIconButton.jsx";
 import { RefreshIcon } from "../ChatStorage.jsx";
 import "../icons/WarningTriangleIcon.jsx";
 import { initiateOAuthAndWaitForCallback } from "../ModelResponse.jsx";
-import { joinClassNames } from "../ChatUtilities.jsx";
-import { ExpirationInfoView } from "./McpConnectionAuthenticationParts/ExpirationInfoView.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+import "../ChatUtilities.jsx";
+import { TokenExpirationStatus } from "./McpConnectionAuthenticationParts/TokenExpirationStatus.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
@@ -33,132 +33,134 @@ function McpConnectionAuthentication({
   via,
   onViaTextClicked,
 }) {
-  let { _: _ } = useLingui(),
-    [flag, setFlag] = React.useState(false),
-    [flag2, setFlag2] = React.useState(false),
-    [flag3, setFlag3] = React.useState(false),
-    [state, setState] = React.useState(new Date());
-  React.useEffect(() => {
+  const { _ } = useLingui();
+  const [flag, setFlag] = useState(false);
+  const [flag2, setFlag2] = useState(false);
+  const [flag3, setFlag3] = useState(false);
+  const [date, setState] = useState(new Date());
+  useEffect(() => {
     if (!connection.accessExpiredAt) return;
-    let setIntervalResult = setInterval(() => {
+    const setIntervalResult = setInterval(() => {
       setState(new Date());
     }, 3e4);
     return () => clearInterval(setIntervalResult);
   }, [connection.accessExpiredAt]);
-  let expirationInfo = React.useMemo(() => {
-      if (!connection.accessExpiredAt) return null;
-      let amount =
-          new Date(connection.accessExpiredAt).getTime() - state.getTime(),
-        matches = amount <= 0,
-        value = _({
-          id: "M1RnFv",
-        });
-      if (!matches) {
-        let value2 = Math.floor(amount / 1e3),
-          value3 = Math.floor(value2 / 60),
-          value4 = Math.floor(value3 / 60),
-          value5 = Math.floor(value4 / 24);
-        value =
-          value5 > 0
+  const expirationInfo = useMemo(() => {
+    if (!connection.accessExpiredAt) return null;
+    const amount =
+      new Date(connection.accessExpiredAt).getTime() - date.getTime();
+    const matches = amount <= 0;
+    let remainingTime = _({
+      id: "M1RnFv" /* Expired */,
+    });
+    if (!matches) {
+      const diffSeconds = Math.floor(amount / 1e3);
+      const diffMinutes = Math.floor(diffSeconds / 60);
+      const diffHours = Math.floor(diffMinutes / 60);
+      const diffDays = Math.floor(diffHours / 24);
+      remainingTime =
+        diffDays > 0
+          ? _({
+              id: "-wcF9q" /* {diffDays} days */,
+              values: {
+                diffDays,
+              },
+            })
+          : diffHours > 0
             ? _({
-                id: "-wcF9q",
+                id: "JWtoDd" /* {diffHours} hours */,
                 values: {
-                  diffDays: value5,
+                  diffHours,
                 },
               })
-            : value4 > 0
+            : diffMinutes > 0
               ? _({
-                  id: "JWtoDd",
+                  id: "OVa5p3" /* {diffMinutes} minutes */,
                   values: {
-                    diffHours: value4,
+                    diffMinutes,
                   },
                 })
-              : value3 > 0
-                ? _({
-                    id: "OVa5p3",
-                    values: {
-                      diffMinutes: value3,
-                    },
-                  })
-                : _({
-                    id: "YwrWkS",
-                    values: {
-                      diffSeconds: value2,
-                    },
-                  });
-      }
-      return {
-        isExpired: matches,
-        remainingTime: value,
-      };
-    }, [connection.accessExpiredAt, state, _]),
-    value6 =
-      via ||
-      _({
-        id: "ojBKr2",
-      }),
-    { connectedAccountName } = connection,
-    { name, email, preferred_username, sub } = connection.openID || {},
-    handleClick = async () => {
-      if (authURL && !flag) {
-        setFlag(true);
-        try {
-          let initiateOAuthAndWaitForCallbackResult =
-            await initiateOAuthAndWaitForCallback(authURL);
-          if (initiateOAuthAndWaitForCallbackResult.error) {
-            let error_description =
-              initiateOAuthAndWaitForCallbackResult.error_description ||
-              initiateOAuthAndWaitForCallbackResult.error ||
-              _({
-                id: "8rlI7E",
-              });
-            console.error("MCP OAuth Error:", error_description);
-            toast.error(error_description);
-            return;
-          }
-          if (
-            initiateOAuthAndWaitForCallbackResult.code &&
-            initiateOAuthAndWaitForCallbackResult.state
-          )
-            onAuthenticated(initiateOAuthAndWaitForCallbackResult);
-          else {
-            let value = _({
-              id: "xpeG98",
-            });
-            console.error("MCP OAuth Error:", value);
-            toast.error(value);
-          }
-        } catch (error) {
-          toast.error(error.message);
-        } finally {
-          onAuthURLUsed?.();
-          setFlag(false);
-        }
-      }
-    },
-    handleClick2 = async (event) => {
-      event.stopPropagation();
-      if (onConnect && !flag2 && !disabled)
-        try {
-          setFlag2(true);
-          await onConnect();
-        } catch (error) {
-          console.error("Refresh error:", error);
-        } finally {
-          setFlag2(false);
-        }
-    },
-    callback = async () => {
-      if (onDisconnect && !flag3 && !disabled)
-        try {
-          setFlag3(true);
-          await onDisconnect();
-        } catch (error) {
-          console.error("Disconnect error:", error);
-        } finally {
-          setFlag3(false);
-        }
+              : _({
+                  id: "YwrWkS" /* {diffSeconds} seconds */,
+                  values: {
+                    diffSeconds,
+                  },
+                });
+    }
+    return {
+      isExpired: matches,
+      remainingTime,
     };
+  }, [connection.accessExpiredAt, date, _]);
+  const viaLabel =
+    via ||
+    _({
+      id: "ojBKr2" /* Select Connector */,
+    });
+  const { connectedAccountName } = connection;
+  const { name, email, preferred_username, sub } = connection.openID || {};
+  const handleClick = async () => {
+    if (authURL && !flag) {
+      setFlag(true);
+      try {
+        const initiateOAuthAndWaitForCallbackResult =
+          await initiateOAuthAndWaitForCallback(authURL);
+        if (initiateOAuthAndWaitForCallbackResult.error) {
+          const error_description =
+            initiateOAuthAndWaitForCallbackResult.error_description ||
+            initiateOAuthAndWaitForCallbackResult.error ||
+            _({
+              id: "8rlI7E" /* OAuth authentication failed */,
+            });
+          console.error("MCP OAuth Error:", error_description);
+          toast.error(error_description);
+          return;
+        }
+        if (
+          initiateOAuthAndWaitForCallbackResult.code &&
+          initiateOAuthAndWaitForCallbackResult.state
+        )
+          onAuthenticated(initiateOAuthAndWaitForCallbackResult);
+        else {
+          const value = _({
+            id: "xpeG98" /* Missing OAuth parameters */,
+          });
+          console.error("MCP OAuth Error:", value);
+          toast.error(value);
+        }
+      } catch (error) {
+        toast.error(error.message);
+      } finally {
+        onAuthURLUsed?.();
+        setFlag(false);
+      }
+    }
+  };
+  const handleClick2 = async (event) => {
+    event.stopPropagation();
+    if (onConnect && !flag2 && !disabled) {
+      try {
+        setFlag2(true);
+        await onConnect();
+      } catch (error) {
+        console.error("Refresh error:", error);
+      } finally {
+        setFlag2(false);
+      }
+    }
+  };
+  const callback = async () => {
+    if (onDisconnect && !flag3 && !disabled) {
+      try {
+        setFlag3(true);
+        await onDisconnect();
+      } catch (error) {
+        console.error("Disconnect error:", error);
+      } finally {
+        setFlag3(false);
+      }
+    }
+  };
   return (
     <>
       {!isConnected || authURL ? (
@@ -176,14 +178,16 @@ function McpConnectionAuthentication({
             {authURL ? (
               <Stack textSize="sm">
                 <p className="text-yellow-900 dark:text-yellow-200 font-medium">
-                  <Trans id="TOWTDS" />
+                  <Trans id="TOWTDS" /* Authentication Required */ />
                 </p>
                 <Paragraph
                   className="text-yellow-800 dark:text-yellow-200"
                   scale="xs"
                   mt="1"
                 >
-                  <Trans id="zoFe7D" />
+                  <Trans
+                    id="zoFe7D" /* This connection requires OAuth authentication. */
+                  />
                 </Paragraph>
               </Stack>
             ) : isConnected ? null : (
@@ -192,8 +196,8 @@ function McpConnectionAuthentication({
                   {onViaTextClicked ? (
                     <Trans
                       id="3Q-hC7"
-                      values={{
-                        viaLabel: value6,
+                      /* Connection Required via <0>{viaLabel}</0> */ values={{
+                        viaLabel,
                       }}
                       components={{
                         0: (
@@ -208,7 +212,7 @@ function McpConnectionAuthentication({
                   ) : via ? (
                     <Trans
                       id="rkB_2V"
-                      values={{
+                      /* Connection Required via <0>{via}</0> */ values={{
                         via,
                       }}
                       components={{
@@ -218,7 +222,7 @@ function McpConnectionAuthentication({
                       }}
                     />
                   ) : (
-                    <Trans id="uy_Hat" />
+                    <Trans id="uy_Hat" /* Connection Required */ />
                   )}
                 </p>
                 <Paragraph
@@ -226,7 +230,9 @@ function McpConnectionAuthentication({
                   scale="xs"
                   mt="1"
                 >
-                  <Trans id="iF3hpY" />
+                  <Trans
+                    id="iF3hpY" /* Connect to discover available tools. */
+                  />
                 </Paragraph>
               </Stack>
             )}
@@ -242,12 +248,12 @@ function McpConnectionAuthentication({
               {flag ? (
                 <>
                   <RefreshIcon className="w-5 h-5 animate-spin" />
-                  <Trans id="2FwEm8" />
+                  <Trans id="2FwEm8" /* Authenticating... */ />
                 </>
               ) : (
                 <>
                   <ArrowUpRightIcon className="w-5 h-5" />
-                  <Trans id="OX6vme" />
+                  <Trans id="OX6vme" /* Authenticate */ />
                 </>
               )}
             </ThemedButton>
@@ -262,12 +268,12 @@ function McpConnectionAuthentication({
               {flag2 ? (
                 <>
                   <RefreshIcon className="w-5 h-5 animate-spin" />
-                  <Trans id="J28zul" />
+                  <Trans id="J28zul" /* Connecting... */ />
                 </>
               ) : (
                 <>
                   <ArrowRightIcon className="w-5 h-5" />
-                  <Trans id="iSLIjg" />
+                  <Trans id="iSLIjg" /* Connect */ />
                 </>
               )}
             </ThemedButton>
@@ -288,7 +294,7 @@ function McpConnectionAuthentication({
                 alt={
                   connection.openID.name ||
                   _({
-                    id: "vERlcd",
+                    id: "vERlcd" /* Profile */,
                   })
                 }
                 className="w-12 h-12 rounded-full object-cover border-2 border-green-200 dark:border-green-800"
@@ -304,7 +310,7 @@ function McpConnectionAuthentication({
                   onViaTextClicked ? (
                     <Trans
                       id="34Ytzl"
-                      values={{
+                      /* Connected via <0>{via}</0> */ values={{
                         via,
                       }}
                       components={{
@@ -322,7 +328,7 @@ function McpConnectionAuthentication({
                   ) : (
                     <Trans
                       id="34Ytzl"
-                      values={{
+                      /* Connected via <0>{via}</0> */ values={{
                         via,
                       }}
                       components={{
@@ -333,7 +339,7 @@ function McpConnectionAuthentication({
                     />
                   )
                 ) : (
-                  <Trans id="QHcLEN" />
+                  <Trans id="QHcLEN" /* Connected */ />
                 )}
               </Paragraph>
               {connection.openID ? (
@@ -343,7 +349,7 @@ function McpConnectionAuthentication({
                       <span key="name">
                         <Trans
                           id="Cm4XhN"
-                          values={{
+                          /* Name: <0>{openIDName}</0> */ values={{
                             openIDName: name,
                           }}
                           components={{
@@ -356,7 +362,7 @@ function McpConnectionAuthentication({
                       <span key="email">
                         <Trans
                           id="ZTjkx1"
-                          values={{
+                          /* Email: {openIDEmail} */ values={{
                             openIDEmail: email,
                           }}
                         />
@@ -366,7 +372,7 @@ function McpConnectionAuthentication({
                       <span key="username">
                         <Trans
                           id="mylc__"
-                          values={{
+                          /* Username: <0>{openIDUsername}</0> */ values={{
                             openIDUsername: preferred_username,
                           }}
                           components={{
@@ -379,7 +385,7 @@ function McpConnectionAuthentication({
                       <span key="id">
                         <Trans
                           id="InpekH"
-                          values={{
+                          /* ID: <0>{openIDSub}</0> */ values={{
                             openIDSub: sub,
                           }}
                           components={{
@@ -396,17 +402,17 @@ function McpConnectionAuthentication({
                         {index < list.length - 1 ? " • " : null}
                       </span>
                     ))}
-                  <ExpirationInfoView expirationInfo={expirationInfo} />
+                  <TokenExpirationStatus expirationInfo={expirationInfo} />
                 </Paragraph>
               ) : connection.connectedAccountName ? (
                 <Paragraph scale="xs" mt="1">
                   <Trans
                     id="HWWO9J"
-                    values={{
+                    /* Access ID: ...{connectedAccountName} */ values={{
                       connectedAccountName,
                     }}
                   />
-                  <ExpirationInfoView expirationInfo={expirationInfo} />
+                  <TokenExpirationStatus expirationInfo={expirationInfo} />
                 </Paragraph>
               ) : null}
             </div>
@@ -418,7 +424,7 @@ function McpConnectionAuthentication({
               disabled={flag2 || disabled}
               icon={RefreshIcon}
               tooltipContent={_({
-                id: "sEw0Tv",
+                id: "sEw0Tv" /* Refresh connection */,
               })}
               size="medium"
               iconClassName={flag2 && "animate-spin"}
@@ -432,7 +438,7 @@ function McpConnectionAuthentication({
                     className="dark:text-white sm:dark:hover:bg-white/20 dark:active:bg-white/25 text-slate-900 sm:hover:bg-slate-900/20 active:bg-slate-900/25 dark:disabled:text-neutral-400 disabled:text-neutral-500 p-2 rounded-lg cursor-default justify-center items-center inline-flex focus-visible:outline-blue-600 aspect-square transition-colors"
                     disabled={disabled}
                     aria-label={_({
-                      id: "JcD7qf",
+                      id: "JcD7qf" /* More actions */,
                     })}
                   >
                     <MoreVerticalIcon className="w-5 h-5" />
@@ -460,12 +466,12 @@ function McpConnectionAuthentication({
                           <>
                             <RefreshIcon className="w-4 h-4 animate-spin" />
                             <span>
-                              <Trans id="P1i39T" />
+                              <Trans id="P1i39T" /* Disconnecting... */ />
                             </span>
                           </>
                         ) : (
                           <span>
-                            <Trans id="-K0AvT" />
+                            <Trans id="-K0AvT" /* Disconnect */ />
                           </span>
                         )}
                       </ConfirmationButton>

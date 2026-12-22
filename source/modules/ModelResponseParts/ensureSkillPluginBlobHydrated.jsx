@@ -5,36 +5,37 @@ import {
   persistHydratedBlobID,
 } from "../ModelResponse.jsx";
 import { captureException } from "@sentry/browser";
-export const ensureSkillPluginBlobHydrated = async (value) => {
-  if (!(await skillPluginNeedsBlobHydration(value))) return value;
-  if (!value?.uuid) return hydrateSkillPluginBlob(value);
-  let value2 = inflightHydrations.get(value.uuid);
-  if (value2) return value2;
-  let value3 = (async () => {
+export const ensureSkillPluginBlobHydrated = async (skillPlugin) => {
+  if (!(await skillPluginNeedsBlobHydration(skillPlugin))) return skillPlugin;
+  if (!skillPlugin?.uuid) return hydrateSkillPluginBlob(skillPlugin);
+  const inflightHydration = inflightHydrations.get(skillPlugin.uuid);
+  if (inflightHydration) return inflightHydration;
+  const value3 = (async () => {
     try {
-      let hydrateSkillPluginBlobResult = await hydrateSkillPluginBlob(value),
-        localBlobID = hydrateSkillPluginBlobResult?.skill?.localBlobID;
-      localBlobID &&
-        localBlobID !== value?.skill?.localBlobID &&
-        (await persistHydratedBlobID({
-          pluginUUID: value.uuid,
-          localBlobID: localBlobID,
-        }));
+      const hydrateSkillPluginBlobResult =
+        await hydrateSkillPluginBlob(skillPlugin);
+      const localBlobID = hydrateSkillPluginBlobResult?.skill?.localBlobID;
+      if (localBlobID && localBlobID !== skillPlugin?.skill?.localBlobID) {
+        await persistHydratedBlobID({
+          pluginUUID: skillPlugin.uuid,
+          localBlobID,
+        });
+      }
       return hydrateSkillPluginBlobResult;
-    } catch (error2) {
-      console.error("Skill blob hydration failed", value?.uuid, error2);
-      captureException(error2, {
+    } catch (error) {
+      console.error("Skill blob hydration failed", skillPlugin?.uuid, error);
+      captureException(error, {
         extra: {
           source: "skill-blob-hydration",
-          pluginUUID: value?.uuid,
-          skillName: value?.skill?.name,
+          pluginUUID: skillPlugin?.uuid,
+          skillName: skillPlugin?.skill?.name,
         },
       });
-      return value;
+      return skillPlugin;
     }
   })().finally(() => {
-    inflightHydrations.delete(value.uuid);
+    inflightHydrations.delete(skillPlugin.uuid);
   });
-  inflightHydrations.set(value.uuid, value3);
+  inflightHydrations.set(skillPlugin.uuid, value3);
   return value3;
 };

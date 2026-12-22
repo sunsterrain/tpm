@@ -1,9 +1,8 @@
 import { LabeledToggleSwitch } from "../ui/LabeledToggleSwitch.jsx";
 import { useMountEffect } from "../ui/MountEffectHook.jsx";
-import "react/jsx-runtime";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import * as React from "react";
+import { useState } from "react";
 import {
   SpeechPlayer,
   useClampedSpeechVolume,
@@ -24,25 +23,26 @@ import { Heading } from "../components/ui/Heading.jsx";
 import { StartBorderedBlock } from "../components/common/StartBorderedBlock.jsx";
 import { RangeEndLabels } from "../components/blocks/RangeEndLabels.jsx";
 function SpeechVolumeSettingView() {
-  let [value, callback] = useClampedSpeechVolume(),
-    value2 = Math.round(100 * value);
+  const [clampedSpeechVolume, setClampedSpeechVolume] =
+    useClampedSpeechVolume();
+  const volumePercent = Math.round(100 * clampedSpeechVolume);
   return (
     <Stack space="2" data-element-id="speech-volume-setting">
       <FieldLabel weight="semibold" fixed layout="rowBetween" gap="2">
         <div>
           <Trans
             id="gX-Tvp"
-            values={{
-              volumePercent: value2,
+            /* Volume: {volumePercent}% */ values={{
+              volumePercent,
             }}
           />
         </div>
         <UnderlineButton
           data-element-id="settings-speech-volume-reset-button"
           type="button"
-          onClick={() => callback(DEFAULT_SPEECH_VOLUME)}
+          onClick={() => setClampedSpeechVolume(DEFAULT_SPEECH_VOLUME)}
         >
-          <Trans id="qRsPIT" />
+          <Trans id="qRsPIT" /* Set default */ />
         </UnderlineButton>
       </FieldLabel>
       <Stack fullWidth>
@@ -50,49 +50,51 @@ function SpeechVolumeSettingView() {
           data-element-id="settings-speech-volume-input"
           type="range"
           aria-label={i18n._({
-            id: "tmbEZW",
+            id: "tmbEZW" /* Text-to-speech volume */,
           })}
           className="transparent cursor-pointer appearance-none"
           min={0}
           max={1}
           step={0.05}
-          value={value}
-          onChange={(event) => callback(Number(event.target.value))}
+          value={clampedSpeechVolume}
+          onChange={(event) =>
+            setClampedSpeechVolume(Number(event.target.value))
+          }
         />
         <RangeEndLabels
-          start={<Trans id="Su3rKN" />}
-          end={<Trans id="HOcUcI" />}
+          start={<Trans id="Su3rKN" /* Quieter */ />}
+          end={<Trans id="HOcUcI" /* Louder */ />}
         />
       </Stack>
     </Stack>
   );
 }
-let useSpeechSource = createPersistedState("useSpeechSource"),
-  useAutoSpeech = createPersistedState("useAutoSpeech"),
-  useShowPlayButton = createPersistedState("useShowPlayButton");
+const useSpeechSource = createPersistedState("useSpeechSource");
+const useAutoSpeech = createPersistedState("useAutoSpeech");
+const useShowPlayButton = createPersistedState("useShowPlayButton");
 function SpeechVolumeSettings({ showOpenAI = true, showElevenLabs = true }) {
-  let [speechSource, setSpeechSource] = useSpeechSource("disabled"),
-    [showAdvanced, setShowAdvanced] = React.useState(false),
-    [content, setContent] = React.useState(
-      i18n._({
-        id: "u3pv-W",
-      }),
-    ),
-    [showPlayButton, setShowPlayButton] = useShowPlayButton(false),
-    [autoSpeech, setAutoSpeech] = useAutoSpeech(false);
+  const [speechSource, setSpeechSource] = useSpeechSource("disabled");
+  const [showAdvanced, setShowAdvanced] = useState(false);
+  const [content, setContent] = useState(
+    i18n._({
+      id: "u3pv-W" /* Hello, this is the test audio for the AI assistant. */,
+    }),
+  );
+  const [showPlayButton, setShowPlayButton] = useShowPlayButton(false);
+  const [autoSpeech, setAutoSpeech] = useAutoSpeech(false);
   useMountEffect(() => {
-    speechSource !== "openai-text-to-speech" ||
-      showOpenAI ||
+    if (!(speechSource !== "openai-text-to-speech" || showOpenAI)) {
       setSpeechSource("disabled");
-    speechSource !== "elevenlabs" ||
-      showElevenLabs ||
+    }
+    if (!(speechSource !== "elevenlabs" || showElevenLabs)) {
       setSpeechSource("disabled");
+    }
   });
   return (
     <Stack space="4">
       <CenteredRow gap="2">
         <FieldLabel weight="semibold" fixed>
-          <Trans id="GPIMoy" />
+          <Trans id="GPIMoy" /* Speech API: */ />
         </FieldLabel>
         <SelectField
           data-element-id="settings-speech-source-select"
@@ -106,24 +108,24 @@ function SpeechVolumeSettings({ showOpenAI = true, showElevenLabs = true }) {
         >
           {showElevenLabs ? (
             <option value="elevenlabs">
-              <Trans id="9r6uEg" />
+              <Trans id="9r6uEg" /* ElevenLabs (Beta) */ />
             </option>
           ) : null}
           {showOpenAI ? (
             <option value="openai-text-to-speech">
-              <Trans id="lKxYcA" />
+              <Trans id="lKxYcA" /* OpenAI Text-to-speech */ />
             </option>
           ) : null}
           <option value="browser">
-            <Trans id="ZtCLxJ" />
+            <Trans id="ZtCLxJ" /* Browser (Web Speech API) */ />
           </option>
           <option value="disabled">
-            <Trans id="E_QGRL" />
+            <Trans id="E_QGRL" /* Disabled */ />
           </option>
         </SelectField>
       </CenteredRow>
       <Heading level={3} scale="lg" weight="semibold">
-        <Trans id="M7vN5_" />
+        <Trans id="M7vN5_" /* Voice Settings */ />
       </Heading>
       {speechSource === "elevenlabs" ? (
         <ElevenLabsSpeechSettings
@@ -140,7 +142,9 @@ function SpeechVolumeSettings({ showOpenAI = true, showElevenLabs = true }) {
       ) : (
         <Stack space="4">
           <div className="text-center text-gray-500 text-orange-500">
-            <Trans id="M-BBlf" />
+            <Trans
+              id="M-BBlf" /* Text-to-speech is disabled. Please select a Speech API above to enable. */
+            />
           </div>
         </Stack>
       )}
@@ -148,13 +152,13 @@ function SpeechVolumeSettings({ showOpenAI = true, showElevenLabs = true }) {
       {speechSource === "disabled" ? null : (
         <Stack space="2">
           <FieldLabel weight="semibold" fixed>
-            <Trans id="oRX7OJ" />
+            <Trans id="oRX7OJ" /* Test audio: */ />
           </FieldLabel>
           <Field
             data-element-id="settings-speech-test-input"
             type="text"
             placeholder={i18n._({
-              id: "y8MW1k",
+              id: "y8MW1k" /* Example text... */,
             })}
             variant="raised"
             scale="field"
@@ -170,12 +174,14 @@ function SpeechVolumeSettings({ showOpenAI = true, showElevenLabs = true }) {
       <LabeledToggleSwitch
         data-element-id="settings-speech-play-button-toggle"
         label={i18n._({
-          id: "2xLA9y",
+          id: "2xLA9y" /* Show Play button after assistant messages */,
         })}
         enabled={showPlayButton}
-        setEnabled={(showPlayButton2) => {
-          setShowPlayButton(showPlayButton2);
-          showPlayButton2 || setAutoSpeech(false);
+        setEnabled={(showPlayButton) => {
+          setShowPlayButton(showPlayButton);
+          if (!showPlayButton) {
+            setAutoSpeech(false);
+          }
         }}
       />
       {showPlayButton ? (
@@ -183,7 +189,7 @@ function SpeechVolumeSettings({ showOpenAI = true, showElevenLabs = true }) {
           <LabeledToggleSwitch
             data-element-id="settings-speech-auto-play-toggle"
             label={i18n._({
-              id: "rXlXlr",
+              id: "rXlXlr" /* Auto play assistant messages */,
             })}
             enabled={autoSpeech}
             setEnabled={setAutoSpeech}

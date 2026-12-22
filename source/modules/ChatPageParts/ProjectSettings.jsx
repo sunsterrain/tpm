@@ -29,7 +29,7 @@ import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { i18n } from "@lingui/core";
 import { toast } from "react-hot-toast";
 import { Trans } from "@lingui/react";
-import * as React from "react";
+import { useEffect, useEffectEvent, useMemo, useState } from "react";
 import { AgentSelector } from "./AgentSelector.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
@@ -45,179 +45,184 @@ export function ProjectSettings({
   showDynamicContextSection = true,
   showMemorySection,
 }) {
-  let chatRuntimeContext = useChatRuntimeContext(),
-    { scheduleSync, syncStats } = useSession(),
-    [syncSettingsEnabledMap2] = useSyncSettingsEnabledMap2({}),
-    { cloudTokenPayload } = useHostedUser(),
-    systemMessage = folder?.settings?.systemMessage || "",
-    model2 = folder?.settings?.model || null,
-    files2 = folder?.settings?.files || [],
-    assignedAgentID = folder?.settings?.assignedAgentID || null,
-    dynamicContextEndpoints2 = folder?.settings?.dynamicContextEndpoints || [],
-    enabled2 = !!folder?.settings?.memoryEnabled,
-    [value, setValue] = React.useState(systemMessage),
-    [model, setModel] = React.useState(model2),
-    [state, setState] = React.useState(files2),
-    [selectedAgentID, setSelectedAgentID] = React.useState(assignedAgentID),
-    [dynamicContextEndpoints, setDynamicContextEndpoints] = React.useState(
-      dynamicContextEndpoints2,
-    ),
-    [enabled, setEnabled] = React.useState(enabled2),
-    [value2, setValue2] = React.useState(folder?.title || ""),
-    [flag, setFlag] = React.useState(false),
-    [memorySettings2] = useMemorySettings2({
-      ...DEFAULT_MEMORY_SETTINGS,
-    }),
-    enableProject =
-      memorySettings2?.enableProject ?? DEFAULT_MEMORY_SETTINGS.enableProject,
-    callback = React.useEffectEvent(() => {
-      revokeBlobUrls(state);
-    });
-  React.useEffect(
+  const chatRuntimeContext = useChatRuntimeContext();
+  const { scheduleSync, syncStats } = useSession();
+  const [syncSettingsEnabledMap] = useSyncSettingsEnabledMap2({});
+  const { cloudTokenPayload } = useHostedUser();
+  const systemMessage = folder?.settings?.systemMessage || "";
+  const model2 = folder?.settings?.model || null;
+  const files2 = folder?.settings?.files || [];
+  const assignedAgentID = folder?.settings?.assignedAgentID || null;
+  const dynamicContextEndpoints2 =
+    folder?.settings?.dynamicContextEndpoints || [];
+  const enabled2 = !!folder?.settings?.memoryEnabled;
+  const [systemMessage2, setValue] = useState(systemMessage);
+  const [model, setModel] = useState(model2);
+  const [files, setState] = useState(files2);
+  const [selectedAgentID, setSelectedAgentID] = useState(assignedAgentID);
+  const [dynamicContextEndpoints, setDynamicContextEndpoints] = useState(
+    dynamicContextEndpoints2,
+  );
+  const [enabled, setEnabled] = useState(enabled2);
+  const [folderTitle, setValue2] = useState(folder?.title || "");
+  const [flag, setFlag] = useState(false);
+  const [memorySettings] = useMemorySettings2({
+    ...DEFAULT_MEMORY_SETTINGS,
+  });
+  const enableProject =
+    memorySettings?.enableProject ?? DEFAULT_MEMORY_SETTINGS.enableProject;
+  const handleRevokeBlobUrls = useEffectEvent(() => {
+    revokeBlobUrls(files);
+  });
+  useEffect(
     () => () => {
-      callback();
+      handleRevokeBlobUrls();
     },
     [],
   );
-  let forceUploadFile =
-      syncStats?.apis?.blobv2 &&
-      cloudTokenPayload &&
-      (syncSettingsEnabledMap2.attachments ??
-        defaultExportSelections.attachments),
-    isChatFeatureEnabledResult = isChatFeatureEnabled(
-      "modelSettings",
-      chatRuntimeContext.serverHostConfig?.chatFeatures,
-    ),
-    { installedModels } = useInstalledModels(),
-    [items] = useUserCharacters(null),
-    items2 = React.useMemo(
-      () => chatRuntimeContext?.serverHostConfig?.systemCharacters || [],
-      [chatRuntimeContext?.serverHostConfig?.systemCharacters],
-    ),
-    items3 = React.useMemo(
-      () => (items ? [...items, ...items2] : items2),
-      [items, items2],
-    ),
-    callback2 = async () => {
-      let items4 = [];
-      return {
-        files: await Promise.all(
-          state.map(async (item) => {
-            let value3,
-              memoryBlobURL = item.metadata?.memoryBlobURL;
-            if (!memoryBlobURL) return item;
-            let localBlobID = item.metadata?.localBlobID || item.id || uuidv4(),
-              name =
-                item.metadata?.name ||
-                i18n._({
-                  id: "-K1Lj4",
-                });
-            if (!memoryBlobURL.startsWith("blob:"))
-              throw {
-                userMessage: i18n._({
-                  id: "e0KUgA",
-                  values: {
-                    fileName: name,
-                  },
-                }),
-              };
-            try {
-              let response = await fetch(memoryBlobURL);
-              value3 = await response.blob();
-            } catch (error) {
-              console.error("Failed to load memory blob:", error);
-            }
-            if (!value3 || (item.metadata?.size > 0 && value3.size === 0))
-              throw {
-                userMessage: i18n._({
-                  id: "e0KUgA",
-                  values: {
-                    fileName: name,
-                  },
-                }),
-              };
-            await saveBlob({
-              id: localBlobID,
-              blob: value3,
-            });
-            items4.push(memoryBlobURL);
-            return {
-              ...item,
-              metadata: {
-                ...item.metadata,
-                localBlobID: localBlobID,
-                memoryBlobURL: undefined,
-              },
-            };
-          }),
-        ),
-        memoryBlobURLs: items4,
-      };
-    },
-    handleClick = async () => {
-      if (
-        (dynamicContextEndpoints || []).some(
-          (item) => !item.name || (item?.source !== "static" && !item.url),
-        )
-      )
-        return void toast.error(
-          i18n._({
-            id: "NdMF3Q",
-          }),
-        );
-      try {
-        let { files, memoryBlobURLs } = await callback2();
-        onSaved({
-          title: value2,
-          settings: {
-            systemMessage: value,
-            model: isChatFeatureEnabledResult ? model : model2,
-            files,
-            assignedAgentID: selectedAgentID,
-            dynamicContextEndpoints,
-            memoryEnabled: enabled,
-          },
-        });
-        revokeBlobUrls(memoryBlobURLs);
-        scheduleSync();
-      } catch (error) {
-        console.error("Error saving project settings:", error);
-        toast.error(
-          error.userMessage ||
-            error.message ||
+  const forceUploadFile =
+    syncStats?.apis?.blobv2 &&
+    cloudTokenPayload &&
+    (syncSettingsEnabledMap.attachments ?? defaultExportSelections.attachments);
+  const isChatFeatureEnabledResult = isChatFeatureEnabled(
+    "modelSettings",
+    chatRuntimeContext.serverHostConfig?.chatFeatures,
+  );
+  const { installedModels } = useInstalledModels();
+  const [items] = useUserCharacters(null);
+  const getSystemCharacters = useMemo(
+    () => chatRuntimeContext?.serverHostConfig?.systemCharacters || [],
+    [chatRuntimeContext?.serverHostConfig?.systemCharacters],
+  );
+  const getGetSystemCharacters = useMemo(
+    () => (items ? [...items, ...getSystemCharacters] : getSystemCharacters),
+    [items, getSystemCharacters],
+  );
+  const callback2 = async () => {
+    const memoryBlobURLs = [];
+    return {
+      files: await Promise.all(
+        files.map(async (file) => {
+          let blob;
+          const memoryBlobURL = file.metadata?.memoryBlobURL;
+          if (!memoryBlobURL) return file;
+          const localBlobID = file.metadata?.localBlobID || file.id || uuidv4();
+          const name =
+            file.metadata?.name ||
             i18n._({
-              id: "TXBwm_",
-            }),
-        );
-      }
-    },
-    callback3 = (items4) => items4.map((item) => item.id).join(""),
-    matches =
-      value2 !== (folder?.title || "") ||
-      value !== systemMessage ||
-      (isChatFeatureEnabledResult && model !== model2) ||
-      selectedAgentID !== assignedAgentID ||
-      callback3(state) !== callback3(files2) ||
-      JSON.stringify(dynamicContextEndpoints) !==
-        JSON.stringify(dynamicContextEndpoints2) ||
-      enabled !== enabled2;
+              id: "-K1Lj4" /* Unknown file */,
+            });
+          if (!memoryBlobURL.startsWith("blob:"))
+            throw {
+              userMessage: i18n._({
+                id: "e0KUgA" /* The project document "{fileName}" is no longer available or invalid. Please remove it and... */,
+                values: {
+                  fileName: name,
+                },
+              }),
+            };
+          try {
+            const response = await fetch(memoryBlobURL);
+            blob = await response.blob();
+          } catch (error) {
+            console.error("Failed to load memory blob:", error);
+          }
+          if (!blob || (file.metadata?.size > 0 && blob.size === 0))
+            throw {
+              userMessage: i18n._({
+                id: "e0KUgA" /* The project document "{fileName}" is no longer available or invalid. Please remove it and... */,
+                values: {
+                  fileName: name,
+                },
+              }),
+            };
+          await saveBlob({
+            id: localBlobID,
+            blob,
+          });
+          memoryBlobURLs.push(memoryBlobURL);
+          return {
+            ...file,
+            metadata: {
+              ...file.metadata,
+              localBlobID,
+              memoryBlobURL: undefined,
+            },
+          };
+        }),
+      ),
+      memoryBlobURLs,
+    };
+  };
+  const handleClick = async () => {
+    if (
+      (dynamicContextEndpoints || []).some(
+        (dynamicContextEndpoint) =>
+          !dynamicContextEndpoint.name ||
+          (dynamicContextEndpoint?.source !== "static" &&
+            !dynamicContextEndpoint.url),
+      )
+    ) {
+      toast.error(
+        i18n._({
+          id: "NdMF3Q" /* All Dynamic Context Endpoints must have a name and a URL */,
+        }),
+      );
+      return;
+    }
+    try {
+      const { files, memoryBlobURLs } = await callback2();
+      onSaved({
+        title: folderTitle,
+        settings: {
+          systemMessage: systemMessage2,
+          model: isChatFeatureEnabledResult ? model : model2,
+          files,
+          assignedAgentID: selectedAgentID,
+          dynamicContextEndpoints,
+          memoryEnabled: enabled,
+        },
+      });
+      revokeBlobUrls(memoryBlobURLs);
+      scheduleSync();
+    } catch (error) {
+      console.error("Error saving project settings:", error);
+      toast.error(
+        error.userMessage ||
+          error.message ||
+          i18n._({
+            id: "TXBwm_" /* Error saving project */,
+          }),
+      );
+    }
+  };
+  const getIds = (files) => files.map((file) => file.id).join("");
+  const matches =
+    folderTitle !== (folder?.title || "") ||
+    systemMessage2 !== systemMessage ||
+    (isChatFeatureEnabledResult && model !== model2) ||
+    selectedAgentID !== assignedAgentID ||
+    getIds(files) !== getIds(files2) ||
+    JSON.stringify(dynamicContextEndpoints) !==
+      JSON.stringify(dynamicContextEndpoints2) ||
+    enabled !== enabled2;
   if (!folder) return null;
-  let isMissing = !chatRuntimeContext.userCanUse("project"),
-    callback4 = ({ title: title2, description }) => (
-      <Column gap="1" antialiased>
-        <Paragraph
-          scale="sm"
-          weight="semibold"
-          className="leading-6"
-          tone="strong"
-        >
-          {title2}
-        </Paragraph>
-        <Paragraph tone="body" scale="xs">
-          {description}
-        </Paragraph>
-      </Column>
-    );
+  const isMissing = !chatRuntimeContext.userCanUse("project");
+  const renderColumn = ({ title, description }) => (
+    <Column gap="1" antialiased>
+      <Paragraph
+        scale="sm"
+        weight="semibold"
+        className="leading-6"
+        tone="strong"
+      >
+        {title}
+      </Paragraph>
+      <Paragraph tone="body" scale="xs">
+        {description}
+      </Paragraph>
+    </Column>
+  );
   return (
     <Column gapY="4">
       <Row justify="start" gap="2">
@@ -227,17 +232,19 @@ export function ProjectSettings({
         />
         <Stack grow minZero>
           <div className="text-slate-600 dark:text-slate-400 text-xs">
-            <Trans id="e0NrBM" />
+            <Trans id="e0NrBM" /* Project */ />
           </div>
           {flag ? (
             <input
               data-element-id="project-settings-title-input"
               type="text"
-              value={value2}
+              value={folderTitle}
               onChange={(event) => setValue2(event.target.value)}
               onBlur={() => setFlag(false)}
               onKeyDown={(event) => {
-                event.key === "Enter" && setFlag(false);
+                if (event.key === "Enter") {
+                  setFlag(false);
+                }
                 if (event.key === "Escape") {
                   setValue2(folder?.title || "");
                   setFlag(false);
@@ -258,8 +265,8 @@ export function ProjectSettings({
               gap="1"
               onClick={() => !isMissing && setFlag(true)}
             >
-              {value2 && value2 !== folder.title
-                ? value2
+              {folderTitle && folderTitle !== folder.title
+                ? folderTitle
                 : localizeExamplesFolderTitle(folder)}
               <EditPencilIcon className="w-4 h-4 text-slate-600 dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400" />
             </Row>
@@ -267,7 +274,9 @@ export function ProjectSettings({
         </Stack>
       </Row>
       <div className="text-slate-600 dark:text-slate-400">
-        <Trans id="0_N6LP" />
+        <Trans
+          id="0_N6LP" /* Every chat within the project will have access to the system instructions and documents as... */
+        />
       </div>
       {isMissing ? <FeatureUpgradeNotice /> : null}
       <ResponsiveGrid
@@ -278,21 +287,21 @@ export function ProjectSettings({
         gap={6}
       >
         <Column gap="2">
-          {callback4({
+          {renderColumn({
             title: i18n._({
-              id: "XC1WDF",
+              id: "XC1WDF" /* Project context & instructions */,
             }),
             description: i18n._({
-              id: "g6OdIQ",
+              id: "g6OdIQ" /* This will be appended to the system instruction for all chats in this project. Note that t... */,
             }),
           })}
           <textarea
             data-element-id="new-system-instruction"
             placeholder={i18n._({
-              id: "ktuiaA",
+              id: "ktuiaA" /* E.g., Use ReactJS/TailwindCSS for all code output. */,
             })}
             className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-500 border-none w-full focus:ring-2 focus:ring-blue-600 bg-slate-100 dark:bg-white/15 rounded-xl p-2.5 text-slate-900 dark:text-white dark:placeholder:text-slate-400 placeholder:text-slate-600 text-base sm:text-sm font-normal leading-normal mt-2 flex-grow min-h-[280px] max-h-[400px] block"
-            value={value}
+            value={systemMessage2}
             onChange={(event) => setValue(event.target.value)}
             disabled={isMissing}
           />
@@ -300,26 +309,26 @@ export function ProjectSettings({
         <Column gap="4">
           {isChatFeatureEnabledResult ? (
             <Column gap="2">
-              {callback4({
+              {renderColumn({
                 title: i18n._({
-                  id: "473JrP",
+                  id: "473JrP" /* Starting model */,
                 }),
                 description: i18n._({
-                  id: "6b-97c",
+                  id: "6b-97c" /* The model to start new chats with. When you create a new chat within this project, it will... */,
                 }),
               })}
               <ModelSelector
                 size="small"
                 disabled={isMissing}
                 model={model}
-                setModel={(model3) => {
-                  setModel(model3);
+                setModel={(model) => {
+                  setModel(model);
                 }}
                 allModels={[
                   {
                     id: "",
                     title: i18n._({
-                      id: "vAKr5N",
+                      id: "vAKr5N" /* Use global default */,
                     }),
                   },
                   ...installedModels,
@@ -328,16 +337,16 @@ export function ProjectSettings({
             </Column>
           ) : null}
           <Column gap="2">
-            {callback4({
+            {renderColumn({
               title: i18n._({
-                id: "c8gY9W",
+                id: "c8gY9W" /* Assigned AI agent */,
               }),
               description: isChatFeatureEnabledResult
                 ? i18n._({
-                    id: "XYFDKq",
+                    id: "XYFDKq" /* If selected, new chats within this project will start with the selected AI agent. You can... */,
                   })
                 : i18n._({
-                    id: "ehOKt_",
+                    id: "ehOKt_" /* If selected, new chats within this project will start with the selected AI agent. You can... */,
                   }),
             })}
             <AgentSelector
@@ -348,24 +357,24 @@ export function ProjectSettings({
                 {
                   id: "",
                   title: i18n._({
-                    id: "GJ5Aft",
+                    id: "GJ5Aft" /* (No assigned AI agent) */,
                   }),
                 },
-                ...items3,
+                ...getGetSystemCharacters,
               ]}
               size="small"
             />
           </Column>
           {showMemorySection ? (
             <Column gap="2">
-              {callback4({
+              {renderColumn({
                 title: (
                   <InlineRow gap="1">
-                    <Trans id="v8o-Rn" />
+                    <Trans id="v8o-Rn" /* Memory */ />
                   </InlineRow>
                 ),
                 description: i18n._({
-                  id: "rPHtpe",
+                  id: "rPHtpe" /* Allow this project to use memories shared across its chats. */,
                 }),
               })}
               <ConfigurableToggleSwitch
@@ -375,7 +384,7 @@ export function ProjectSettings({
                 size="small"
                 labelClassName="text-sm font-medium"
                 label={i18n._({
-                  id: "m66F3F",
+                  id: "m66F3F" /* Use memory for this project */,
                 })}
                 enabled={enabled}
                 setEnabled={setEnabled}
@@ -383,18 +392,20 @@ export function ProjectSettings({
               />
               {enableProject ? null : (
                 <AmberNotice>
-                  <Trans id="nQ0KdV" />
+                  <Trans
+                    id="nQ0KdV" /* Project scoped memory is not enabled. Go to Memory > Settings and enable it to use this fe... */
+                  />
                 </AmberNotice>
               )}
             </Column>
           ) : null}
           <Column gap="2">
-            {callback4({
+            {renderColumn({
               title: i18n._({
-                id: "IK1rrU",
+                id: "IK1rrU" /* Project documents */,
               }),
               description: i18n._({
-                id: "vadr8e",
+                id: "vadr8e" /* These files will be embeded directly to the system instruction for all chats in this proje... */,
               }),
             })}
             <Stack textAlign="start">
@@ -413,21 +424,21 @@ export function ProjectSettings({
                 }}
               />
             </Stack>
-            {state.length > 0 ? (
+            {files.length > 0 ? (
               <Row justify="start" gap="2" wrapItems mt="2">
-                {state.map((item, index) => (
+                {files.map((attachmentFile, index) => (
                   <AttachmentAndImageViewer
-                    attachmentFile={item}
+                    attachmentFile={attachmentFile}
                     showDownload={true}
                     onRemove={() => {
-                      revokeBlobUrls([item]);
+                      revokeBlobUrls([attachmentFile]);
                       setState((previousState) =>
                         previousState.filter(
                           (item2, index2) => index2 !== index,
                         ),
                       );
                     }}
-                    key={item.id}
+                    key={attachmentFile.id}
                   />
                 ))}
               </Row>
@@ -436,7 +447,7 @@ export function ProjectSettings({
           {showDynamicContextSection ? (
             <div>
               <div className="text-sm font-semibold leading-6 text-slate-900 dark:text-white antialiased">
-                <Trans id="tonI3H" />
+                <Trans id="tonI3H" /* Dynamic context */ />
               </div>
               <DynamicContextEndpointEditor
                 disabled={isMissing}
@@ -451,14 +462,14 @@ export function ProjectSettings({
       <Row justify="end" gap="2">
         {matches ? (
           <OrangeSmallNote>
-            <Trans id="TKppIR" />
+            <Trans id="TKppIR" /* You have unsaved changes. */ />
           </OrangeSmallNote>
         ) : null}
         {matches ? (
           <ConfirmationButton
             data-element-id="project-settings-discard-button"
             onConfirmed={() =>
-              void (revokeBlobUrls(state),
+              void (revokeBlobUrls(files),
               setValue2(folder?.title || ""),
               setValue(systemMessage),
               setModel(model2),
@@ -473,15 +484,15 @@ export function ProjectSettings({
               <span
                 data-tooltip-id="global"
                 data-tooltip-content={i18n._({
-                  id: "GdhD7H",
+                  id: "GdhD7H" /* Click again to confirm */,
                 })}
               >
-                <Trans id="Aqw8Kb" />
+                <Trans id="Aqw8Kb" /* Sure? */ />
               </span>
             )}
           >
             <span>
-              <Trans id="3EbjfR" />
+              <Trans id="3EbjfR" /* Discard changes */ />
             </span>
           </ConfirmationButton>
         ) : null}
@@ -492,7 +503,7 @@ export function ProjectSettings({
           size="size10"
         >
           <span>
-            <Trans id="tfDRzk" />
+            <Trans id="tfDRzk" /* Save */ />
           </span>
         </ThemedButton>
       </Row>

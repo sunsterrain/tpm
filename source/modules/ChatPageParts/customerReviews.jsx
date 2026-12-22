@@ -1,4 +1,3 @@
-import "react/jsx-runtime";
 export function createCustomerReviews() {
   return [
     {

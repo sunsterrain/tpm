@@ -5,23 +5,25 @@ import { isSkillPlugin } from "../ChatUtilitiesParts/helpers/buildSkillCatalogue
 import { deleteBlob } from "../ChatStorage.jsx";
 export const deleteSkillPluginBlobs = async ({ plugin }) => {
   if (!isSkillPlugin(plugin)) return;
-  let localBlobID = plugin.skill?.localBlobID;
-  if (localBlobID)
+  const localBlobID = plugin.skill?.localBlobID;
+  if (localBlobID) {
     try {
       await deleteBlob(localBlobID);
-    } catch (error2) {
-      console.error("Failed to delete local skill blob", localBlobID, error2);
-      captureException(error2, {
+    } catch (error) {
+      console.error("Failed to delete local skill blob", localBlobID, error);
+      captureException(error, {
         extra: {
           source: "delete-skill-local-blob",
           pluginUUID: plugin.uuid,
-          localBlobID: localBlobID,
+          localBlobID,
         },
       });
     }
-  let blobID = plugin.skill?.sync?.blobID;
-  blobID &&
-    (await deleteSyncedBlobsViaCloudStorage({
+  }
+  const blobID = plugin.skill?.sync?.blobID;
+  if (blobID) {
+    await deleteSyncedBlobsViaCloudStorage({
       blobIDs: [blobID],
-    }));
+    });
+  }
 };

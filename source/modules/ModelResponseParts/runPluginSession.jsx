@@ -7,68 +7,68 @@ import {
 } from "../ModelResponse.jsx";
 import { createSession } from "./createSession.jsx";
 export async function runPluginSession({
-  id: id,
+  id,
   name,
   untrustedCode,
   networkAccess,
   timeout = 12e4,
   session,
 }) {
-  let { runtime, id: id2 } = session;
+  const { runtime, id: sessionID } = session;
   if (
     typeof runtime != "string" ||
     !runtime ||
-    (id2 !== undefined && (typeof id2 != "string" || !id2))
+    (sessionID !== undefined && (typeof sessionID != "string" || !sessionID))
   )
     throw Error(
       "A plugin session requires a valid runtime and optional session ID.",
     );
   if (!Number.isFinite(timeout) || timeout <= 0)
     throw Error("Plugin session timeout must be a positive number.");
-  let value = id2
-    ? sessions.get(id2)
+  const session2 = sessionID
+    ? sessions.get(sessionID)
     : createSession({
         runtime,
         name,
         networkAccess,
       });
   if (
-    !value ||
-    value.runtime !== runtime ||
-    value.name !== name ||
-    value.networkAccess !== networkAccess ||
-    !value.sandbox.isConnected() ||
-    (!value.pending && value.expiresAt <= Date.now())
+    !session2 ||
+    session2.runtime !== runtime ||
+    session2.name !== name ||
+    session2.networkAccess !== networkAccess ||
+    !session2.sandbox.isConnected() ||
+    (!session2.pending && session2.expiresAt <= Date.now())
   )
     throw unavailableSessionError();
-  clearTimeout(value.expirationTimer);
-  value.lastUsedAt = Date.now();
-  value.pending += 1;
-  let promise = value.queue.then(async () => {
-    if (sessions.get(value.id) !== value) throw unavailableSessionError();
-    let executeInSessionResult = await executeInSession({
-      session: value,
-      id: id,
+  clearTimeout(session2.expirationTimer);
+  session2.lastUsedAt = Date.now();
+  session2.pending += 1;
+  const promise = session2.queue.then(async () => {
+    if (sessions.get(session2.id) !== session2) throw unavailableSessionError();
+    const executeInSessionResult = await executeInSession({
+      session: session2,
+      id,
       untrustedCode,
       timeout,
     });
-    value.lastUsedAt = Date.now();
-    value.expiresAt = Date.now() + SESSION_IDLE_TIMEOUT;
+    session2.lastUsedAt = Date.now();
+    session2.expiresAt = Date.now() + SESSION_IDLE_TIMEOUT;
     return {
       ...executeInSessionResult,
       session: {
-        id: value.id,
-        expires_at: new Date(value.expiresAt).toISOString(),
+        id: session2.id,
+        expires_at: new Date(session2.expiresAt).toISOString(),
       },
     };
   });
-  value.queue = promise.catch(() => {});
+  session2.queue = promise.catch(() => {});
   try {
     return await promise;
   } finally {
-    value.pending -= 1;
-    value.pending ||
-      sessions.get(value.id) !== value ||
-      scheduleExpiration(value);
+    session2.pending -= 1;
+    if (!(session2.pending || sessions.get(session2.id) !== session2)) {
+      scheduleExpiration(session2);
+    }
   }
 }

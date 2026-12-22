@@ -1,8 +1,8 @@
 import * as UaParserJs from "ua-parser-js";
-export let getDeviceInstanceName = () => {
+export const getDeviceInstanceName = () => {
   if (window.navigator.userAgent.includes("TypingMindMac"))
     return window.navigator.userAgent;
-  let value2 = new UaParserJs.default(window.navigator.userAgent);
+  const value2 = new UaParserJs.default(window.navigator.userAgent);
   return [
     value2.getOS()?.name,
     value2.getOS()?.version,

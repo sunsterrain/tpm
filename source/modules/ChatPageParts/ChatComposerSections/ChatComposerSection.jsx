@@ -1,7 +1,8 @@
-import { joinClassNames4 } from "../../ChatPage.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
+import "../../ChatPage.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Trans } from "@lingui/react";
-import { DelayEnterView } from "../DelayEnterView.jsx";
+import { DelayedTransition } from "../DelayedTransition.jsx";
 import { Tooltip } from "react-tooltip";
 import { ChatComposerStack } from "./ChatComposerStack.jsx";
 import { ChatConversationStarterItem } from "./ChatConversationStarterItem.jsx";
@@ -14,21 +15,21 @@ export function ChatComposerSection({
   availableProviderToolIDs,
   buttonRef,
   buttonRef2,
-  callback16,
-  callback17,
+  selectModel,
+  focusTextInput,
   callback33,
   callback36,
   callback37,
-  callback38,
+  handleThemedButtonClick,
   callback42,
   callback43,
-  callback45,
-  callback5,
+  handleEditMessage,
+  cancelWaitingSend,
   callback7,
   character,
   chatFeatures,
   content,
-  contentWidth3,
+  contentWidth3: contentWidth,
   divRef,
   divRef2,
   divRef4,
@@ -39,12 +40,12 @@ export function ChatComposerSection({
   fallbackCharacter,
   fallbackModel,
   flag11,
-  flag12,
+  isVoiceInputButtonOpen,
   flag3,
   flag4,
   flag6,
   flag8,
-  fontSize2,
+  fontSize2: fontSize,
   footerMessage,
   getModelInfo,
   getRootProps,
@@ -54,22 +55,22 @@ export function ChatComposerSection({
   handleRegenerate,
   hasUsageLimits,
   helper4,
-  helper5,
-  helper6,
-  helper7,
-  helper8,
+  handleThemedButtonClick2,
+  handleAttachmentsParsed,
+  handleSelected,
+  setEnabled,
   hiddenInputActions,
   inert,
-  isChatFeatureEnabledResult3,
+  isChatFeatureEnabledResult3: isChatFeatureEnabledResult,
   isChatFeatureEnabledResult4,
   isDragActive,
-  isMissing10,
-  isMissing2,
+  isMissing10: isMissing,
+  hasOutputSettings: isMissing2,
   isMissing3,
-  isMissing6,
-  isMissing8,
+  canUseOwnKeys: isMissing6,
+  canToggleThinking: isMissing8,
   isNewChat,
-  items4,
+  supportedReasoningEfforts,
   loading,
   maxLength,
   messages,
@@ -83,17 +84,17 @@ export function ChatComposerSection({
   orgForcedCharacter,
   orgModelSettings,
   orgPrompts,
-  ref2,
-  ref4,
-  ref5,
-  ref6,
+  isSendWaitingRef,
+  chatUploadsRef,
+  uploadDocumentButtonRef,
+  textInputRef,
   renderShortcut,
   selectMode,
   selectedMultimodelIDs,
   setCharacter,
   setEnableBackgroundMode,
   setEnterToSend,
-  setFlag11,
+  setFlag11: setFlag,
   setFlag12,
   setFlag3,
   setFlag4,
@@ -105,46 +106,46 @@ export function ChatComposerSection({
   setIsOpen4,
   setIsOpen6,
   setOpenEditorClicked,
-  setState10,
-  setState3,
-  setState4,
+  setState10: setState,
+  setDraftAttachments: setState3,
+  setPendingUploads: setState4,
   showBuyButton,
-  showEstimatedCost2,
+  showEstimatedCost2: showEstimatedCost,
   showFirstMsgTooltip,
   sidebarOpen,
-  state3,
-  state4,
-  state5,
+  draftAttachments,
+  pendingUploads,
+  uploadProgressByFile,
   state6,
-  state9,
+  activeThinkingOptions,
   systemCharacters,
   systemModels,
-  value11,
-  value22,
-  value24,
+  attachmentTotals,
+  messageCharacterLimit,
+  updateThinkingOptions,
   value32,
   voiceAutoSend,
 }) {
   return (
     <div
-      className={joinClassNames4(
+      className={joinClassNames(
         "@container/chat-composer mx-auto w-full hide-when-print transition-all pt-2.5",
       )}
       style={{
-        maxWidth: contentWidth3,
+        maxWidth: contentWidth,
       }}
     >
       {isNewChat &&
       fallbackCharacter &&
       fallbackCharacter.conversationStarters?.length &&
-      !isMissing10 ? (
+      !isMissing ? (
         <Stack
           layout="grid"
           gap="2"
           columns="1"
           mb="1"
           columnsSm="2"
-          className={joinClassNames4(
+          className={joinClassNames(
             fallbackCharacter.conversationStarters.length > 4 ||
               (fallbackCharacter.conversationStarters.length > 2 &&
                 window.innerWidth < 768)
@@ -153,11 +154,11 @@ export function ChatComposerSection({
           )}
         >
           <div className="col-span-full text-xs font-medium text-slate-500 dark:text-slate-400">
-            <Trans id="eP1iDc" />
+            <Trans id="eP1iDc" /* Try asking */ />
           </div>
           {fallbackCharacter.conversationStarters.map(
             (conversationStarter, index) => (
-              <DelayEnterView
+              <DelayedTransition
                 style={{
                   transitionDelay: `${index / 10}s`,
                 }}
@@ -172,22 +173,22 @@ export function ChatComposerSection({
               >
                 <ChatConversationStarterItem
                   appendReplyAndSubmit={appendReplyAndSubmit}
-                  callback17={callback17}
+                  focusTextInput={focusTextInput}
                   callback33={callback33}
                   conversationStarter={conversationStarter}
                   handleMessageContentUpdate={handleMessageContentUpdate}
                 />
-              </DelayEnterView>
+              </DelayedTransition>
             ),
           )}
           <Tooltip id="starter-tooltip" place="top">
-            <Trans id="MMcsI2" />
+            <Trans id="MMcsI2" /* Edit this message */ />
           </Tooltip>
         </Stack>
       ) : null}
       <ChatInputAttachmentList
         allowToShowCostEstimation={allowToShowCostEstimation}
-        callback17={callback17}
+        focusTextInput={focusTextInput}
         callback36={callback36}
         chatFeatures={chatFeatures}
         content={content}
@@ -197,15 +198,15 @@ export function ChatComposerSection({
         handleMessageContentUpdate={handleMessageContentUpdate}
         inert={inert}
         modelInfo={modelInfo}
-        ref4={ref4}
-        ref6={ref6}
-        setFlag11={setFlag11}
-        setState3={setState3}
-        setState4={setState4}
-        showEstimatedCost2={showEstimatedCost2}
-        state3={state3}
-        state4={state4}
-        state5={state5}
+        chatUploadsRef={chatUploadsRef}
+        textInputRef={textInputRef}
+        setFlag11={setFlag}
+        setDraftAttachments={setState3}
+        setPendingUploads={setState4}
+        showEstimatedCost2={showEstimatedCost}
+        draftAttachments={draftAttachments}
+        pendingUploads={pendingUploads}
+        uploadProgressByFile={uploadProgressByFile}
         state6={state6}
       />
       <ChatComposerStack
@@ -220,7 +221,7 @@ export function ChatComposerSection({
         handleModelsSelected={handleModelsSelected}
         handleRegenerate={handleRegenerate}
         inert={inert}
-        isMissing10={isMissing10}
+        isMissing10={isMissing}
         isNewChat={isNewChat}
         loading={loading}
         messages={messages}
@@ -238,15 +239,15 @@ export function ChatComposerSection({
         appendReplyAndSubmit={appendReplyAndSubmit}
         buttonRef={buttonRef}
         buttonRef2={buttonRef2}
-        callback16={callback16}
-        callback17={callback17}
+        selectModel={selectModel}
+        focusTextInput={focusTextInput}
         callback33={callback33}
         callback37={callback37}
-        callback38={callback38}
+        handleThemedButtonClick={handleThemedButtonClick}
         callback42={callback42}
         callback43={callback43}
-        callback45={callback45}
-        callback5={callback5}
+        handleEditMessage={handleEditMessage}
+        cancelWaitingSend={cancelWaitingSend}
         callback7={callback7}
         character={character}
         chatFeatures={chatFeatures}
@@ -260,33 +261,33 @@ export function ChatComposerSection({
         enterToSend={enterToSend}
         fallbackCharacter={fallbackCharacter}
         fallbackModel={fallbackModel}
-        flag12={flag12}
+        isVoiceInputButtonOpen={isVoiceInputButtonOpen}
         flag3={flag3}
         flag4={flag4}
         flag6={flag6}
         flag8={flag8}
-        fontSize2={fontSize2}
+        fontSize2={fontSize}
         footerMessage={footerMessage}
         getRootProps={getRootProps}
         handleMessageContentUpdate={handleMessageContentUpdate}
         hasUsageLimits={hasUsageLimits}
         helper4={helper4}
-        helper5={helper5}
-        helper6={helper6}
-        helper7={helper7}
-        helper8={helper8}
+        handleThemedButtonClick2={handleThemedButtonClick2}
+        handleAttachmentsParsed={handleAttachmentsParsed}
+        handleSelected={handleSelected}
+        setEnabled={setEnabled}
         hiddenInputActions={hiddenInputActions}
         inert={inert}
-        isChatFeatureEnabledResult3={isChatFeatureEnabledResult3}
+        isChatFeatureEnabledResult3={isChatFeatureEnabledResult}
         isChatFeatureEnabledResult4={isChatFeatureEnabledResult4}
         isDragActive={isDragActive}
-        isMissing10={isMissing10}
-        isMissing2={isMissing2}
+        isMissing10={isMissing}
+        hasOutputSettings={isMissing2}
         isMissing3={isMissing3}
-        isMissing6={isMissing6}
-        isMissing8={isMissing8}
+        canUseOwnKeys={isMissing6}
+        canToggleThinking={isMissing8}
         isNewChat={isNewChat}
-        items4={items4}
+        supportedReasoningEfforts={supportedReasoningEfforts}
         loading={loading}
         maxLength={maxLength}
         messages={messages}
@@ -298,9 +299,9 @@ export function ChatComposerSection({
         orgForcedCharacter={orgForcedCharacter}
         orgModelSettings={orgModelSettings}
         orgPrompts={orgPrompts}
-        ref2={ref2}
-        ref5={ref5}
-        ref6={ref6}
+        isSendWaitingRef={isSendWaitingRef}
+        uploadDocumentButtonRef={uploadDocumentButtonRef}
+        textInputRef={textInputRef}
         renderShortcut={renderShortcut}
         setCharacter={setCharacter}
         setEnableBackgroundMode={setEnableBackgroundMode}
@@ -316,18 +317,18 @@ export function ChatComposerSection({
         setIsOpen4={setIsOpen4}
         setIsOpen6={setIsOpen6}
         setOpenEditorClicked={setOpenEditorClicked}
-        setState10={setState10}
-        setState3={setState3}
-        showEstimatedCost2={showEstimatedCost2}
+        setState10={setState}
+        setDraftAttachments={setState3}
+        showEstimatedCost2={showEstimatedCost}
         showFirstMsgTooltip={showFirstMsgTooltip}
         sidebarOpen={sidebarOpen}
-        state3={state3}
-        state9={state9}
+        draftAttachments={draftAttachments}
+        activeThinkingOptions={activeThinkingOptions}
         systemCharacters={systemCharacters}
         systemModels={systemModels}
-        value11={value11}
-        value22={value22}
-        value24={value24}
+        attachmentTotals={attachmentTotals}
+        messageCharacterLimit={messageCharacterLimit}
+        updateThinkingOptions={updateThinkingOptions}
         value32={value32}
         voiceAutoSend={voiceAutoSend}
       />

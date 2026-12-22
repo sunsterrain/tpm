@@ -14,10 +14,9 @@ import { useTheme } from "../Theme.jsx";
 import { useLingui } from "@lingui/react";
 import { useRouter } from "next/router";
 import * as NextHead from "next/head";
-import "react/jsx-runtime";
 import { buildPageMetadataCss } from "./PageMetadataFunctions/buildPageMetadataCss.jsx";
 export function PageMetadata({
-  title: title2,
+  title,
   showNotification = false,
   description,
   hostConfig,
@@ -25,122 +24,122 @@ export function PageMetadata({
   canonicalURL,
   darkMode = null,
 }) {
-  let { _: _ } = useLingui(),
-    { isDarkMode } = useTheme(),
-    value = useRouter(),
-    siteLocale2 = useSiteLocale(),
-    value2 =
-      siteLocale2 && !hostConfig
-        ? (({ path: path2, canonicalURL: canonicalURL2, siteLocale }) => {
-            var value3;
-            let value4 =
-                canonicalURL2 ||
-                PublicSiteRouting.FIRST_PARTY_URL +
-                  ((url) => {
-                    let { pathname, searchParams } = new URL(
-                        url,
-                        PublicSiteRouting.FIRST_PARTY_URL,
-                      ),
-                      NumberResult = Number(searchParams.get("page"));
-                    return NumberResult > 1
-                      ? `${pathname}?page=${NumberResult}`
-                      : pathname;
-                  })(path2),
-              localizedUrl = buildLocalizedUrl(value4, siteLocale),
-              items =
-                (value3 =
-                  SiteLocaleAndPathUtilities.removeSiteLocaleFromPath(path2)) &&
-                guidePagePatterns.some((guidePagePattern) =>
-                  (function ({ route, path: path }) {
-                    let items2 = splitRouteSegments(route),
-                      list = splitRouteSegments(path);
-                    return (
-                      items2.length === list.length &&
-                      items2.every(
-                        (item, index) =>
-                          item === list[index] ||
-                          DYNAMIC_ROUTE_SEGMENT_PATTERN.test(item),
-                      )
-                    );
-                  })({
-                    route: guidePagePattern,
-                    path: value3,
-                  }),
+  const { _ } = useLingui();
+  const { isDarkMode } = useTheme();
+  const router = useRouter();
+  const siteLocale = useSiteLocale();
+  const value2 =
+    siteLocale && !hostConfig
+      ? (({ path: path2, canonicalURL: canonicalURL2, siteLocale }) => {
+          const canonicalURL =
+            canonicalURL2 ||
+            PublicSiteRouting.FIRST_PARTY_URL +
+              ((url) => {
+                const { pathname, searchParams } = new URL(
+                  url,
+                  PublicSiteRouting.FIRST_PARTY_URL,
+                );
+                const NumberResult = Number(searchParams.get("page"));
+                return NumberResult > 1
+                  ? `${pathname}?page=${NumberResult}`
+                  : pathname;
+              })(path2);
+          const localizedUrl = buildLocalizedUrl(canonicalURL, siteLocale);
+          const path =
+            SiteLocaleAndPathUtilities.removeSiteLocaleFromPath(path2);
+          const items =
+            path &&
+            guidePagePatterns.some((guidePagePattern) =>
+              (function ({ route, path }) {
+                const items2 = splitRouteSegments(route);
+                const list = splitRouteSegments(path);
+                return (
+                  items2.length === list.length &&
+                  items2.every(
+                    (item, index) =>
+                      item === list[index] ||
+                      DYNAMIC_ROUTE_SEGMENT_PATTERN.test(item),
+                  )
+                );
+              })({
+                route: guidePagePattern,
+                path,
+              }),
+            )
+              ? SiteLocaleAndPathUtilities.INDEXABLE_LOCALES.filter(
+                  (item) =>
+                    item === SiteLocaleAndPathUtilities.DEFAULT_SITE_LOCALE,
                 )
-                  ? SiteLocaleAndPathUtilities.INDEXABLE_LOCALES.filter(
-                      (item) =>
-                        item === SiteLocaleAndPathUtilities.DEFAULT_SITE_LOCALE,
-                    )
-                  : SiteLocaleAndPathUtilities.INDEXABLE_LOCALES,
-              mapped = items.map((item) => (
-                <link
-                  rel="alternate"
-                  hrefLang={item}
-                  href={buildLocalizedUrl(localizedUrl, item)}
-                  key={`alternate-${item}`}
+              : SiteLocaleAndPathUtilities.INDEXABLE_LOCALES;
+          const mapped = items.map((item) => (
+            <link
+              rel="alternate"
+              hrefLang={item}
+              href={buildLocalizedUrl(localizedUrl, item)}
+              key={`alternate-${item}`}
+            />
+          ));
+          return {
+            selfURL: localizedUrl,
+            tags: [
+              <link rel="canonical" href={localizedUrl} key="canonical" />,
+              ...mapped,
+              <link
+                rel="alternate"
+                hrefLang="x-default"
+                href={buildLocalizedUrl(
+                  localizedUrl,
+                  SiteLocaleAndPathUtilities.DEFAULT_SITE_LOCALE,
+                )}
+                key="alternate-x-default"
+              />,
+              items.includes(siteLocale) ? null : (
+                <meta
+                  name="robots"
+                  content="noindex, follow"
+                  key="site-locale-robots"
                 />
-              ));
-            return {
-              selfURL: localizedUrl,
-              tags: [
-                <link rel="canonical" href={localizedUrl} key="canonical" />,
-                ...mapped,
-                <link
-                  rel="alternate"
-                  hrefLang="x-default"
-                  href={buildLocalizedUrl(
-                    localizedUrl,
-                    SiteLocaleAndPathUtilities.DEFAULT_SITE_LOCALE,
-                  )}
-                  key="alternate-x-default"
-                />,
-                items.includes(siteLocale) ? null : (
-                  <meta
-                    name="robots"
-                    content="noindex, follow"
-                    key="site-locale-robots"
-                  />
-                ),
-              ],
-            };
-          })({
-            path: value.asPath,
-            canonicalURL,
-            siteLocale: siteLocale2,
-          })
-        : null,
-    amount = hostConfig
-      ? hostConfig.brand +
-        " – " +
-        (hostConfig.tagline ||
-          _({
-            id: "w5Zke5",
-          }))
-      : _({
-          id: "dHGVsO",
-        }),
-    content = (showNotification ? "(*) " : "") + (title2 || amount),
-    content2 = hostConfig
-      ? hostConfig.hostname
-        ? "https://" + hostConfig.hostname + "/"
-        : `https://${hostConfig.subdomain}.${getInstanceBaseHostname()}/`
-      : value2?.selfURL || "https://www.typingmind.com",
-    text =
-      hostConfig &&
-      `${content2}api/poster?name=${encodeURIComponent(hostConfig.name)}&tagline=${encodeURIComponent(hostConfig.tagline || "Private AI Workspace")}&logo=${hostConfig.logoURL}`,
-    content3 =
-      overridePosterURL ||
-      hostConfig?.posterURL ||
-      text ||
-      "https://image.social/get?url=typingmind.com",
-    value5 = _({
-      id: "_hh0en",
-    }),
-    description2 =
-      hostConfig?.description ||
-      (description === undefined ? value5 : description),
-    href = hostConfig ? "/api/manifest" : "/manifest.json",
-    logoURL = hostConfig?.logoURL;
+              ),
+            ],
+          };
+        })({
+          path: router.asPath,
+          canonicalURL,
+          siteLocale,
+        })
+      : null;
+  const amount = hostConfig
+    ? hostConfig.brand +
+      " – " +
+      (hostConfig.tagline ||
+        _({
+          id: "w5Zke5" /* Private AI Workspace */,
+        }))
+    : _({
+        id: "dHGVsO" /* TypingMind — Advanced chat UI for AI models */,
+      });
+  const content = (showNotification ? "(*) " : "") + (title || amount);
+  const content2 = hostConfig
+    ? hostConfig.hostname
+      ? "https://" + hostConfig.hostname + "/"
+      : `https://${hostConfig.subdomain}.${getInstanceBaseHostname()}/`
+    : value2?.selfURL || "https://www.typingmind.com";
+  const text =
+    hostConfig &&
+    `${content2}api/poster?name=${encodeURIComponent(hostConfig.name)}&tagline=${encodeURIComponent(hostConfig.tagline || "Private AI Workspace")}&logo=${hostConfig.logoURL}`;
+  const content3 =
+    overridePosterURL ||
+    hostConfig?.posterURL ||
+    text ||
+    "https://image.social/get?url=typingmind.com";
+  const value5 = _({
+    id: "_hh0en" /* Chat with AI using your API keys. Pay only for what you use. ChatGPT, Gemini, Claude, and... */,
+  });
+  const description2 =
+    hostConfig?.description ||
+    (description === undefined ? value5 : description);
+  const href = hostConfig ? "/api/manifest" : "/manifest.json";
+  const logoURL = hostConfig?.logoURL;
   return (
     <NextHead.default>
       <title>{content}</title>

@@ -1,33 +1,35 @@
-import * as React from "react";
-function useDebouncedValue(value, value2) {
-  let [state, setState] = React.useState(value);
-  React.useEffect(() => {
-    let setTimeoutResult = setTimeout(() => {
-      setState(value);
+import { useEffect, useRef, useState } from "react";
+function useDebouncedValue(elevenAPIKey, value2) {
+  const [state, setState] = useState(elevenAPIKey);
+  useEffect(() => {
+    const setTimeoutResult = setTimeout(() => {
+      setState(elevenAPIKey);
     }, value2);
     return () => {
       clearTimeout(setTimeoutResult);
     };
-  }, [value, value2]);
+  }, [elevenAPIKey, value2]);
   return state;
 }
 const useIsFirstRender = () => {
-  let ref = React.useRef(true);
-  React.useEffect(() => {
+  const ref = useRef(true);
+  useEffect(() => {
     ref.current = false;
   }, []);
   return ref.current;
 };
 function useClickOutside(ref, callback) {
-  React.useEffect(() => {
-    let helper = (event) => {
-      !ref.current || ref.current.contains(event.target) || callback(event);
+  useEffect(() => {
+    const handleEvent = (event) => {
+      if (!(!ref.current || ref.current.contains(event.target))) {
+        callback(event);
+      }
     };
-    document.addEventListener("mousedown", helper);
-    document.addEventListener("touchstart", helper);
+    document.addEventListener("mousedown", handleEvent);
+    document.addEventListener("touchstart", handleEvent);
     return () => {
-      document.removeEventListener("mousedown", helper);
-      document.removeEventListener("touchstart", helper);
+      document.removeEventListener("mousedown", handleEvent);
+      document.removeEventListener("touchstart", handleEvent);
     };
   }, [ref, callback]);
 }

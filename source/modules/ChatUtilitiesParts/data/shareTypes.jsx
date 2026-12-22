@@ -1,4 +1,4 @@
-export let shareTypes = {
+export const shareTypes = {
   CHAT: "CHAT",
   CHARACTER: "CHARACTER",
   PLUGIN: "PLUGIN",

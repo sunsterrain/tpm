@@ -1,9 +1,9 @@
 import { CloseIcon } from "../icons/CloseIcon.jsx";
-import { FillSecondaryfillView4 } from "../ChatPage.jsx";
+import { ArrowTurnRightIcon } from "../ChatPage.jsx";
 import { EmbeddedChat } from "../chat/EmbeddedChat.jsx";
 import { useAttachmentViewer } from "../chat/AttachmentAndImageViewer.jsx";
 import { i18n } from "@lingui/core";
-import * as React from "react";
+import { useEffect, useRef, useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { GrayDot } from "../components/common/GrayDot.jsx";
@@ -17,41 +17,41 @@ export function SideChat({
   onModelChange,
   onClose,
 }) {
-  let { attachmentRegistry } = useAttachmentViewer(),
-    [state, setState] = React.useState(position),
-    [record, setRecord] = React.useState({
-      width: 400,
-      height: 500,
-    }),
-    [flag, setFlag] = React.useState(false),
-    [flag2, setFlag2] = React.useState(false),
-    ref = React.useRef({
-      x: 0,
-      y: 0,
-    }),
-    ref2 = React.useRef({
-      width: 0,
-      height: 0,
-      x: 0,
-      y: 0,
-    });
-  React.useEffect(() => {
+  const { attachmentRegistry } = useAttachmentViewer();
+  const [state, setState] = useState(position);
+  const [rect, setRecord] = useState({
+    width: 400,
+    height: 500,
+  });
+  const [flag, setFlag] = useState(false);
+  const [flag2, setFlag2] = useState(false);
+  const ref = useRef({
+    x: 0,
+    y: 0,
+  });
+  const ref2 = useRef({
+    width: 0,
+    height: 0,
+    x: 0,
+    y: 0,
+  });
+  useEffect(() => {
     setState({
       x: Math.min(position.x, window.innerWidth - 400 - 20),
       y: Math.min(position.y, window.innerHeight - 500 - 20),
     });
   }, [position]);
-  React.useEffect(() => {
+  useEffect(() => {
     if (!flag) return;
-    let handleMousemove = (event) => {
-        setState({
-          x: event.clientX - ref.current.x,
-          y: event.clientY - ref.current.y,
-        });
-      },
-      handleMouseup = () => {
-        setFlag(false);
-      };
+    const handleMousemove = (event) => {
+      setState({
+        x: event.clientX - ref.current.x,
+        y: event.clientY - ref.current.y,
+      });
+    };
+    const handleMouseup = () => {
+      setFlag(false);
+    };
     document.addEventListener("mousemove", handleMousemove);
     document.addEventListener("mouseup", handleMouseup);
     return () => {
@@ -59,19 +59,19 @@ export function SideChat({
       document.removeEventListener("mouseup", handleMouseup);
     };
   }, [flag]);
-  React.useEffect(() => {
+  useEffect(() => {
     if (!flag2) return;
-    let handleMousemove = (event) => {
-        let amount = event.clientX - ref2.current.x,
-          amount2 = event.clientY - ref2.current.y;
-        setRecord({
-          width: Math.max(300, Math.min(800, ref2.current.width + amount)),
-          height: Math.max(300, Math.min(800, ref2.current.height + amount2)),
-        });
-      },
-      handleMouseup = () => {
-        setFlag2(false);
-      };
+    const handleMousemove = (event) => {
+      const amount = event.clientX - ref2.current.x;
+      const height = event.clientY - ref2.current.y;
+      setRecord({
+        width: Math.max(300, Math.min(800, ref2.current.width + amount)),
+        height: Math.max(300, Math.min(800, ref2.current.height + height)),
+      });
+    };
+    const handleMouseup = () => {
+      setFlag2(false);
+    };
     document.addEventListener("mousemove", handleMousemove);
     document.addEventListener("mouseup", handleMouseup);
     return () => {
@@ -79,7 +79,7 @@ export function SideChat({
       document.removeEventListener("mouseup", handleMouseup);
     };
   }, [flag2]);
-  let defaultInputText = `> ${question.replace(/\n/g, "\n> ")}
+  const defaultInputText = `> ${question.replace(/\n/g, "\n> ")}
 
 `;
   return (
@@ -88,8 +88,8 @@ export function SideChat({
       style={{
         left: `${state.x}px`,
         top: `${state.y}px`,
-        width: `${record.width}px`,
-        height: `${record.height}px`,
+        width: `${rect.width}px`,
+        height: `${rect.height}px`,
       }}
       className="fixed bg-white border border-gray-300 rounded-2xl shadow-lg z-[200] overflow-hidden flex items-center justify-center flex-col dark:bg-black dark:border-gray-600"
     >
@@ -122,7 +122,7 @@ export function SideChat({
             position="absolute"
             className="end-2 top-1/2 -translate-y-1/2 hover:bg-gray-200 dark:hover:bg-gray-700"
             aria-label={i18n._({
-              id: "yz7wBu",
+              id: "yz7wBu" /* Close */,
             })}
           >
             <CloseIcon />
@@ -131,14 +131,14 @@ export function SideChat({
       </div>
       <Stack textSize="sm" className="grow" fullWidth>
         <EmbeddedChat
-          maxHeight={`${record.height - 40}px`}
+          maxHeight={`${rect.height - 40}px`}
           defaultModel={modelID}
           showModelPicker={showModelPicker}
           onModelChange={onModelChange}
           withBorders={false}
           showRegenerate={false}
           emptyPlaceholder={i18n._({
-            id: "D45kN9",
+            id: "D45kN9" /* A side chat is not saved. It has the context of all the previous messages in the conversat... */,
           })}
           defaultInputText={defaultInputText}
           implicitHistoryMessages={historyMessages}
@@ -153,8 +153,8 @@ export function SideChat({
           event.stopPropagation();
           setFlag2(true);
           ref2.current = {
-            width: record.width,
-            height: record.height,
+            width: rect.width,
+            height: rect.height,
             x: event.clientX,
             y: event.clientY,
           };
@@ -164,7 +164,7 @@ export function SideChat({
           touchAction: "none",
         }}
       >
-        <FillSecondaryfillView4 className="scale-x-[-1] scale-y-[-1]" />
+        <ArrowTurnRightIcon className="scale-x-[-1] scale-y-[-1]" />
       </div>
     </div>
   );

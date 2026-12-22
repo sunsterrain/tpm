@@ -1,5 +1,3 @@
-import "react/jsx-runtime";
-import "react";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 export function StackedDocumentsIcon(props) {
   return (

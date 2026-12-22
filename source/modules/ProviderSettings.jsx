@@ -1,8 +1,7 @@
-import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
 import "@lingui/core";
 import { useProviders } from "./providers/ProviderSettingsHook.jsx";
-import * as React from "react";
+import { useMemo } from "react";
 import "./ui/ThemedButton.jsx";
 import "./ui/LabeledCheckbox.jsx";
 import "./ui/StyledTextInput.jsx";
@@ -72,10 +71,10 @@ function LockIcon({
     </SvgIcon>
   );
 }
-let useProviderSettings = createPersistedState("useProviderSettings");
-let useUserProfiles = createPersistedState("useUserProfiles");
-import { ApiKeysEncryptCheckboxView } from "./ProviderSettingsParts/ApiKeysEncryptCheckboxView.jsx";
-let FillSecondaryfillView = function ({
+const useProviderSettings = createPersistedState("useProviderSettings");
+const useUserProfiles = createPersistedState("useUserProfiles");
+import { ApiKeysEncryptCheckbox as ApiKeysEncryptCheckboxView } from "./ProviderSettingsParts/ApiKeysEncryptCheckbox.jsx";
+const FillSecondaryfillView = function ({
   fill = "currentColor",
   secondaryfill,
   width = "1em",
@@ -94,193 +93,194 @@ let FillSecondaryfillView = function ({
     </SvgIcon>
   );
 };
-let secretEditButtonClasses =
+const secretEditButtonClasses =
   "flex h-9 w-9 items-center justify-center rounded-lg text-slate-900 transition-colors hover:bg-slate-900/20 active:bg-slate-900/25 disabled:cursor-default disabled:bg-transparent disabled:text-neutral-400 dark:text-white dark:hover:bg-white/10 dark:active:bg-white/15";
-import "./ProviderSettingsParts/ProviderSettingsActionsMenuView.jsx";
-let API_KEY_USED_FOR_PATTERN = /^API key used for (.+) requests\.$/;
-let API_ENDPOINT_USED_FOR_PATTERN = /^API endpoint used for (.+) requests\.$/;
-let ROUTE_THROUGH_TYPINGMIND_PATTERN =
+import "./ProviderSettingsParts/ProviderSettingsActionsMenu.jsx";
+const API_KEY_USED_FOR_PATTERN = /^API key used for (.+) requests\.$/;
+const API_ENDPOINT_USED_FOR_PATTERN = /^API endpoint used for (.+) requests\.$/;
+const ROUTE_THROUGH_TYPINGMIND_PATTERN =
   /^Route (.+) requests through TypingMind\. Turn this off if your custom endpoint already handles requests\.$/;
-let apiSettingTextMessages = new Map([
+const apiSettingTextMessages = new Map([
   [
     "API Key",
     {
-      id: "yRnk5W",
+      id: "yRnk5W" /* API Key */,
     },
   ],
   [
     "Org ID",
     {
-      id: "-WAhpv",
+      id: "-WAhpv" /* Org ID */,
     },
   ],
   [
     "Optional OpenAI organization ID used to scope requests to your org.",
     {
-      id: "xlrGHY",
+      id: "xlrGHY" /* Optional OpenAI organization ID used to scope requests to your org. */,
     },
   ],
   [
     "Chat Completions Endpoint",
     {
-      id: "6ooUjO",
+      id: "6ooUjO" /* Chat Completions Endpoint */,
     },
   ],
   [
     "API endpoint used for OpenAI Chat Completion requests. If you use a customized endpoint, the endpoint must be 100% compatible with OpenAI's Chat Completion endpoint; otherwise, the app functionalities may not work properly.",
     {
-      id: "nquHd3",
+      id: "nquHd3" /* API endpoint used for OpenAI Chat Completion requests. If you use a customized endpoint, t... */,
     },
   ],
   [
     "Responses API Endpoint",
     {
-      id: "3_2Ug_",
+      id: "3_2Ug_" /* Responses API Endpoint */,
     },
   ],
   [
     "Whisper Endpoint",
     {
-      id: "8uuCpi",
+      id: "8uuCpi" /* Whisper Endpoint */,
     },
   ],
   [
     "Endpoint",
     {
-      id: "FCKppt",
+      id: "FCKppt" /* Endpoint */,
     },
   ],
   [
     "OpenAI Chat Completions Endpoint",
     {
-      id: "RazEn3",
+      id: "RazEn3" /* OpenAI Chat Completions Endpoint */,
     },
   ],
   [
     "Route requests via TypingMind Cloud",
     {
-      id: "7aE5UL",
+      id: "7aE5UL" /* Route requests via TypingMind Cloud */,
     },
   ],
   [
     "Anthropic Messages API Endpoint",
     {
-      id: "CbuJhI",
+      id: "CbuJhI" /* Anthropic Messages API Endpoint */,
     },
   ],
   [
     "API endpoint used for Alibaba Cloud OpenAI-compatible Responses API requests. If using a custom endpoint, make sure it is a proxy server that already handles CORS requests.",
     {
-      id: "Lei8TB",
+      id: "Lei8TB" /* API endpoint used for Alibaba Cloud OpenAI-compatible Responses API requests. If using a c... */,
     },
   ],
 ]);
 import { translateApiSettingText } from "./ProviderSettingsParts/handleI18nText.jsx";
-import "./ProviderSettingsParts/ProviderSettingsSecretEditButtonView.jsx";
-import "./ProviderSettingsParts/ProviderSettingsFieldToggleView.jsx";
-import { ProviderSettingsCardEditButtonView } from "./ProviderSettingsParts/ProviderSettingsCardEditButtonView.jsx";
-let messageM_zVUp = {
-  id: "m-zVUp",
+import "./ProviderSettingsParts/ProviderSettingsSecretEditButton.jsx";
+import "./ProviderSettingsParts/ProviderSettingsFieldToggle.jsx";
+import { ProviderSettingsCardEditButton as ProviderSettingsCardEditButtonView } from "./ProviderSettingsParts/ProviderSettingsCardEditButton.jsx";
+const messageM_zVUp = {
+  id: "m-zVUp" /* Unable to save provider settings. Please try again. */,
 };
-import { ProvidersProviderSettingsView } from "./ProviderSettingsParts/ProvidersProviderSettingsView.jsx";
+import { ProviderSettingsList as ProvidersProviderSettingsView } from "./ProviderSettingsParts/ProviderSettingsList.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
 import { CenteredActions } from "./components/ui/CenteredActions.jsx";
 import { TextLink } from "./components/ui/TextLink.jsx";
 import { StrokePath } from "./components/ui/StrokePath.jsx";
 import { SvgIcon } from "./components/ui/SvgIcon.jsx";
-let useProviderSettings2 = createPersistedState("useProviderSettings");
-let messageMLMCnb = {
-  id: "MLMCnb",
+const useProviderSettings2 = createPersistedState("useProviderSettings");
+const messageMLMCnb = {
+  id: "MLMCnb" /* Could not connect to the API from your browser. This could be a network issue or adblock.... */,
 };
 function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
-  let { i18n } = useLingui(),
-    [providerSettings2, setProviderSettings2] = useProviderSettings2({}),
-    {
-      providers,
-      getProviderSettingsByID,
-      getProviderInfoByID,
-      getProviderWithSettingsByID,
-    } = useProviders(),
-    { createGenerator } = useGenerator(),
-    providers2 = React.useMemo(
-      () =>
-        providers.filter((provider) =>
-          provider.settingDefinitions?.some(
-            (settingDefinition) => settingDefinition.required,
-          ),
+  const { i18n } = useLingui();
+  const [providerSettings, setProviderSettings] = useProviderSettings2({});
+  const {
+    providers,
+    getProviderSettingsByID,
+    getProviderInfoByID,
+    getProviderWithSettingsByID,
+  } = useProviders();
+  const { createGenerator } = useGenerator();
+  const providers2 = useMemo(
+    () =>
+      providers.filter((provider) =>
+        provider.settingDefinitions?.some(
+          (settingDefinition) => settingDefinition.required,
         ),
-      [providers],
-    ),
-    value = React.useMemo(
-      () =>
-        providers2.some((item) => {
-          let providerSettingsByID = getProviderSettingsByID(item.id);
-          return (
-            !!providerSettingsByID &&
-            item.settingDefinitions?.some?.(
-              (settingDefinition) =>
-                settingDefinition.name === "apiKey" &&
-                !!providerSettingsByID?.[settingDefinition.name],
-            )
-          );
-        }),
-      [providers2, getProviderSettingsByID],
-    ),
-    handleTestSettings = async ({ providerID, settings = {} }) => {
-      try {
-        let providerInfoByID = getProviderInfoByID(providerID),
-          providerEndpoints = resolveProviderEndpoints({
-            providerInfo: providerInfoByID,
-            settingValues: getDefaultProviderSettings({
-              settingDefinitions: providerInfoByID.settingDefinitions,
-              settingsValues: {
-                ...(getProviderSettingsByID(providerID) || {}),
-                ...settings,
-              },
-            }),
-          }),
-          generator = createGenerator({
-            getProviderWithSettingsByID: (value2) =>
-              value2 === providerID
-                ? providerEndpoints
-                : getProviderWithSettingsByID(value2),
-          });
-        await handleProviderInfoWithSettingsTestModel({
-          providerInfoWithSettings: providerEndpoints,
-          testModel: ({ modelID }) =>
-            generator.getFirstResponseMessage({
-              model: modelID,
-              historyMessages: [
-                {
-                  role: "user",
-                  content: "Hello",
-                },
-              ],
-            }),
-        });
-      } catch (error) {
-        throw Error(
-          handleI18nMessage({
-            i18n,
-            message: error?.message,
-          }) || i18n._(messageMLMCnb),
+      ),
+    [providers],
+  );
+  const hasMatchingProvider = useMemo(
+    () =>
+      providers2.some((provider) => {
+        const providerSettingsByID = getProviderSettingsByID(provider.id);
+        return (
+          !!providerSettingsByID &&
+          provider.settingDefinitions?.some?.(
+            (settingDefinition) =>
+              settingDefinition.name === "apiKey" &&
+              !!providerSettingsByID?.[settingDefinition.name],
+          )
         );
-      }
-    },
-    handlePatchSettings = async ({ providerID, settings, shouldTest }) => {
-      shouldTest &&
-        (await handleTestSettings({
-          providerID,
-          settings,
-        }));
-      setProviderSettings2((previousProviderSettings2) => ({
-        ...previousProviderSettings2,
-        [providerID]: {
-          ...previousProviderSettings2[providerID],
-          ...settings,
-        },
-      }));
-    };
+      }),
+    [providers2, getProviderSettingsByID],
+  );
+  const handleTestSettings = async ({ providerID, settings = {} }) => {
+    try {
+      const providerInfoByID = getProviderInfoByID(providerID);
+      const providerEndpoints = resolveProviderEndpoints({
+        providerInfo: providerInfoByID,
+        settingValues: getDefaultProviderSettings({
+          settingDefinitions: providerInfoByID.settingDefinitions,
+          settingsValues: {
+            ...(getProviderSettingsByID(providerID) || {}),
+            ...settings,
+          },
+        }),
+      });
+      const generator = createGenerator({
+        getProviderWithSettingsByID: (value2) =>
+          value2 === providerID
+            ? providerEndpoints
+            : getProviderWithSettingsByID(value2),
+      });
+      await handleProviderInfoWithSettingsTestModel({
+        providerInfoWithSettings: providerEndpoints,
+        testModel: ({ modelID }) =>
+          generator.getFirstResponseMessage({
+            model: modelID,
+            historyMessages: [
+              {
+                role: "user",
+                content: "Hello",
+              },
+            ],
+          }),
+      });
+    } catch (error) {
+      throw Error(
+        handleI18nMessage({
+          i18n,
+          message: error?.message,
+        }) || i18n._(messageMLMCnb),
+      );
+    }
+  };
+  const handlePatchSettings = async ({ providerID, settings, shouldTest }) => {
+    if (shouldTest) {
+      await handleTestSettings({
+        providerID,
+        settings,
+      });
+    }
+    setProviderSettings((previousProviderSettings) => ({
+      ...previousProviderSettings,
+      [providerID]: {
+        ...previousProviderSettings[providerID],
+        ...settings,
+      },
+    }));
+  };
   return (
     <div>
       <Stack mb="4">
@@ -288,19 +288,21 @@ function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
           <div className="text-xs my-4 bg-green-500 text-white p-2 rounded-md shadow">
             <Trans
               id="Gnota0"
-              components={{
+              /* <0>Note:</0> Enter API Key is optional. You have access to some free models by default. On... */ components={{
                 0: <b />,
               }}
             />
           </div>
         ) : null}
         <Stack textSize="sm" my="4">
-          <Trans id="YjZITy" />
+          <Trans
+            id="YjZITy" /* By default, your API Key is stored locally on your browser and never sent anywhere else. */
+          />
         </Stack>
       </Stack>
       <ProvidersProviderSettingsView
         providers={providers2}
-        providerSettings={providerSettings2}
+        providerSettings={providerSettings}
         onPatchSettings={handlePatchSettings}
         onTestSettings={handleTestSettings}
         onCompleted={onCompleted}
@@ -308,19 +310,19 @@ function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
       <Stack my="4">
         <ApiKeysEncryptCheckboxView />
       </Stack>
-      {value ? null : (
+      {hasMatchingProvider ? null : (
         <>
           <CenteredActions my="2" spaceX="2" />
           <Stack my="4" textAlign="center" weight="semibold">
             <details>
               <summary className="my-4 cursor-pointer hover:underline">
-                <Trans id="1xrXA1" />
+                <Trans id="1xrXA1" /* API Key not working? Click Here. */ />
               </summary>
               <ul className="list-disc ps-4 text-start space-y-4">
                 <li>
                   <Trans
                     id="OpIDIK"
-                    components={{
+                    /* Make sure you have your billing info added in <0>OpenAI Billing</0> page. Without billing... */ components={{
                       0: (
                         <TextLink
                           data-element-id="api-keys-openai-billing-link"
@@ -334,7 +336,9 @@ function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
                   />
                 </li>
                 <li>
-                  <Trans id="tOO5PC" />
+                  <Trans
+                    id="tOO5PC" /* A ChatGPT Plus Subscription is NOT needed. */
+                  />
                 </li>
               </ul>
             </details>
@@ -349,7 +353,9 @@ function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
               href="https://docs.typingmind.com/other-resources/how-tos/how-to-use-open-router-models-on-typing-mind"
             >
               {"→ "}
-              <Trans id="OoaSi5" />
+              <Trans
+                id="OoaSi5" /* Using Open Router? See instructions here */
+              />
             </TextLink>
           </Stack>
         </>

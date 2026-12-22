@@ -1,75 +1,75 @@
-import * as React from "react";
+import { useCallback } from "react";
 import * as Lodash from "lodash";
 import { handleContentAttachments } from "../../chat/AttachmentReferenceResolver.jsx";
 import "../../data/ExampleChatData.jsx";
 import "../../ChatUtilities.jsx";
 export function useChatComposerPart({
   attachmentRegistry,
-  callback,
-  callback17,
-  ref2,
-  ref6,
+  persistMessages,
+  focusTextInput,
+  isSendWaitingRef,
+  textInputRef,
   setContent,
   setEdittingIndex,
-  setState3,
+  setDraftAttachments: setState,
 }) {
-  let value38 = React.useCallback(
+  const chatComposerPartValue = useCallback(
     ({ message, threadIndex }) => {
-      callback((items) => {
-        let index = items.findIndex((item) => item.uuid === message.uuid),
-          item2 = items[index];
-        if (!item2?.threads?.length) return items;
-        let value6 = item2.threads[threadIndex];
-        if (!value6) return items;
-        let sliced = items.slice(index + 1),
-          sliced2 = items.slice(0, index),
-          userMessageOutputSettings =
-            "userMessageOutputSettings" in value6
-              ? value6.userMessageOutputSettings
-              : item2.outputSettings;
+      persistMessages((items) => {
+        const index = items.findIndex((item) => item.uuid === message.uuid);
+        const message2 = items[index];
+        if (!message2?.threads?.length) return items;
+        const thread = message2.threads[threadIndex];
+        if (!thread) return items;
+        const sliced = items.slice(index + 1);
+        const sliced2 = items.slice(0, index);
+        const userMessageOutputSettings =
+          "userMessageOutputSettings" in thread
+            ? thread.userMessageOutputSettings
+            : message2.outputSettings;
         return [
           ...sliced2,
           {
-            ...Lodash.default.omit(item2, "outputSettings"),
+            ...Lodash.default.omit(message2, "outputSettings"),
             ...(userMessageOutputSettings
               ? {
                   outputSettings: userMessageOutputSettings,
                 }
               : {}),
             updatedAt: new Date(),
-            createdAt: value6.createdAt,
-            content: value6.userMessageContent || item2.content,
+            createdAt: thread.createdAt,
+            content: thread.userMessageContent || message2.content,
             threads: [
-              ...item2.threads.filter(
-                (thread, index2) => index2 !== threadIndex,
+              ...message2.threads.filter(
+                (thread, index) => index !== threadIndex,
               ),
               {
                 messages: sliced,
-                createdAt: item2.createdAt,
-                userMessageContent: item2.content,
-                userMessageOutputSettings: item2.outputSettings ?? null,
+                createdAt: message2.createdAt,
+                userMessageContent: message2.content,
+                userMessageOutputSettings: message2.outputSettings ?? null,
               },
             ].sort(
               (left, right) =>
                 new Date(left.createdAt) - new Date(right.createdAt),
             ),
           },
-          ...value6.messages,
+          ...thread.messages,
         ];
       });
     },
-    [callback],
+    [persistMessages],
   );
-  let callback45 = React.useCallback(
+  const callback45 = useCallback(
     (edittingIndex2) => {
-      ref2.current ||
-        callback((value6) => {
-          let value6Entry = value6[edittingIndex2];
-          value6Entry &&
+      if (!isSendWaitingRef.current) {
+        persistMessages((value6) => {
+          const value6Entry = value6[edittingIndex2];
+          if (value6Entry) {
             setTimeout(() => {
-              if (!ref2.current) {
+              if (!isSendWaitingRef.current) {
                 setEdittingIndex(edittingIndex2);
-                setState3([]);
+                setState([]);
                 if (
                   value6Entry.role === "system" &&
                   value6Entry.originalContent
@@ -82,28 +82,31 @@ export function useChatComposerPart({
                     value6Entry.content?.find?.((item) => item.type === "text")
                       ?.text || "",
                   );
-                  value6Entry.role !== "assistant" &&
-                    setState3(
+                  if (value6Entry.role !== "assistant") {
+                    setState(
                       handleContentAttachments({
                         content: value6Entry.content,
                         attachments: attachmentRegistry,
                       })?.filter?.((item) => item.type !== "text") || [],
                     );
+                  }
                 }
-                callback17(true);
-                ref6.current?.setSelectionRange(
-                  ref6.current?.value?.length || 0,
-                  ref6.current?.value?.length || 0,
+                focusTextInput(true);
+                textInputRef.current?.setSelectionRange(
+                  textInputRef.current?.value?.length || 0,
+                  textInputRef.current?.value?.length || 0,
                 );
               }
             }, 200);
+          }
           return value6;
         });
+      }
     },
-    [attachmentRegistry, callback17, callback],
+    [attachmentRegistry, focusTextInput, persistMessages],
   );
   return {
     callback45,
-    value38,
+    chatComposerPartValue,
   };
 }

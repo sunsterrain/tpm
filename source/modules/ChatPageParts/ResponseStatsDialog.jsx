@@ -20,20 +20,21 @@ export function ResponseStatsDialog({
   modelInfo,
   showCostEstimation,
 }) {
-  let tokenUsage = response?.tokenUsage || {},
-    messages = response?.messages || [],
-    createdAt =
-      messages.filter((message) => message.role === "user")[0]?.createdAt ||
-      messages[0]?.createdAt,
-    value = messages
-      .filter((message) => message.role === "assistant")
-      .slice(-1)[0],
-    createdAt2 = value?.createdAt || messages[messages.length - 1]?.createdAt,
-    title = response?.combined
-      ? i18n._({
-          id: "C5ATQG",
-        })
-      : modelInfo?.title || response?.model;
+  const tokenUsage = response?.tokenUsage || {};
+  const messages = response?.messages || [];
+  const createdAt =
+    messages.filter((message) => message.role === "user")[0]?.createdAt ||
+    messages[0]?.createdAt;
+  const message = messages
+    .filter((message) => message.role === "assistant")
+    .slice(-1)[0];
+  const createdAt2 =
+    message?.createdAt || messages[messages.length - 1]?.createdAt;
+  const title = response?.combined
+    ? i18n._({
+        id: "C5ATQG" /* Finalized response */,
+      })
+    : modelInfo?.title || response?.model;
   return (
     <AppDialog
       data-element-id="multi-response-stats-dialog"
@@ -49,7 +50,7 @@ export function ResponseStatsDialog({
             {createdAt ? (
               <Row className="text-slate-500 dark:text-slate-400" gap="2">
                 <span>
-                  <Trans id="YeUQpx" />:
+                  <Trans id="YeUQpx" /* Created at */ />:
                 </span>
                 <Text weight="medium" tone="strong">
                   {new Date(createdAt).toLocaleString()}
@@ -59,7 +60,7 @@ export function ResponseStatsDialog({
             {createdAt2 ? (
               <Row className="text-slate-500 dark:text-slate-400" gap="2">
                 <span className="min-w-[71px]">
-                  <Trans id="JGvwnU" />:
+                  <Trans id="JGvwnU" /* Last used */ />:
                 </span>
                 <Text weight="medium" tone="strong">
                   {new Date(createdAt2).toLocaleString()}
@@ -69,7 +70,7 @@ export function ResponseStatsDialog({
           </Column>
           <Stack fullWidth space="2">
             <Heading className="tracking-tight" weight="medium">
-              <Trans id="2NbyY_" />
+              <Trans id="2NbyY_" /* Statistics */ />
             </Heading>
             <ResponsiveGrid
               columns={{
@@ -78,39 +79,41 @@ export function ResponseStatsDialog({
               }}
               gap={2}
             >
-              <StatPanel title={<Trans id="X4STYl" />}>
+              <StatPanel title={<Trans id="X4STYl" /* Total messages */ />}>
                 {
                   messages.filter(
                     (message) => message && message.role !== "system",
                   ).length
                 }
               </StatPanel>
-              <StatPanel title={<Trans id="vXYLWC" />}>
+              <StatPanel title={<Trans id="vXYLWC" /* Total tokens spent */ />}>
                 {formatTokenCount(tokenUsage.totalTokens)}{" "}
                 <Text scale="xs" className="font-normal" tone="soft">
-                  <Trans id="RMz1kh" />
+                  <Trans id="RMz1kh" /* (estimated) */ />
                 </Text>
               </StatPanel>
-              <StatPanel title={<Trans id="22YcmH" />}>
+              <StatPanel
+                title={<Trans id="22YcmH" /* Total tokens cached */ />}
+              >
                 {formatTokenCount(tokenUsage.totalCachedTokens)}
               </StatPanel>
               {tokenUsage.totalReasoningTokens ? (
-                <StatPanel title={<Trans id="uv692r" />}>
+                <StatPanel title={<Trans id="uv692r" /* Reasoning tokens */ />}>
                   {formatTokenCount(tokenUsage.totalReasoningTokens)}
                 </StatPanel>
               ) : null}
-              <StatPanel title={<Trans id="ytTeWV" />}>
+              <StatPanel title={<Trans id="ytTeWV" /* Estimated size */ />}>
                 {formatBytes(JSON.stringify(response || {}).length)}
               </StatPanel>
               {showCostEstimation && tokenUsage.totalCostUSD > 0 ? (
                 <Panel layout="column" gap="2">
                   <Paragraph scale="sm" tone="soft" layout="row" gap="1">
-                    <Trans id="OPndva" />
+                    <Trans id="OPndva" /* Estimated cost */ />
                   </Paragraph>
                   <Row
                     data-tooltip-id="global"
                     data-tooltip-content={i18n._({
-                      id: "8MKAc9",
+                      id: "8MKAc9" /* Cost are estimated and will not be 100% accurate. Please refer to the billing section of y... */,
                     })}
                     gap="1"
                     fitWidth

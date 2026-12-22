@@ -1,13 +1,14 @@
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Column } from "../../components/ui/Column.jsx";
 import { WrappingRow } from "../../components/ui/WrappingRow.jsx";
-import { joinClassNames4 } from "../../ChatPage.jsx";
-import { chatComposerHandler5 } from "../ChatComposerHandlers/chatComposerHandler5.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
+import "../../ChatPage.jsx";
+import { renderAttachmentFile } from "../ChatComposerHandlers/renderAttachmentFile.jsx";
 import { InfoCircleIcon } from "../../icons/InfoCircleIcon.jsx";
 import { Trans } from "@lingui/react";
 export function ChatInputAttachmentList({
   allowToShowCostEstimation,
-  callback17,
+  focusTextInput,
   callback36,
   chatFeatures,
   content,
@@ -17,50 +18,50 @@ export function ChatInputAttachmentList({
   handleMessageContentUpdate,
   inert,
   modelInfo,
-  ref4,
-  ref6,
-  setFlag11,
-  setState3,
-  setState4,
-  showEstimatedCost2,
-  state3,
-  state4,
-  state5,
+  chatUploadsRef,
+  textInputRef,
+  setFlag11: setFlag,
+  setDraftAttachments: setState,
+  setPendingUploads: setState4,
+  showEstimatedCost2: showEstimatedCost,
+  draftAttachments,
+  pendingUploads,
+  uploadProgressByFile,
   state6,
 }) {
   return (
     <div inert={inert} className={inert ? "opacity-50" : ""}>
-      {state3.length ? (
+      {draftAttachments.length ? (
         <WrappingRow
           data-element-id="chat-input-attachment-list"
           align="center"
           justify="start"
           gap="2"
           mb="2"
-          className={joinClassNames4()}
+          className={joinClassNames()}
         >
-          {state3.map((item, index) =>
-            chatComposerHandler5(
+          {draftAttachments.map((draftAttachment, index) =>
+            renderAttachmentFile(
               {
                 allowToShowCostEstimation,
-                callback17,
+                focusTextInput,
                 chatFeatures,
                 content,
                 edittingIndex,
                 fallbackModel,
                 handleMessageContentUpdate,
                 modelInfo,
-                ref4,
-                ref6,
-                setState3,
-                setState4,
-                showEstimatedCost2,
-                state3,
-                state4,
-                state5,
+                chatUploadsRef,
+                textInputRef,
+                setDraftAttachments: setState,
+                setPendingUploads: setState4,
+                showEstimatedCost2: showEstimatedCost,
+                draftAttachments,
+                pendingUploads,
+                uploadProgressByFile,
                 state6,
               },
-              item,
+              draftAttachment,
               index,
             ),
           )}
@@ -73,20 +74,22 @@ export function ChatInputAttachmentList({
             <Stack textSize="sm" weight="semibold" className="leading-5">
               <Trans
                 id="A8sVYP"
-                values={{
+                /* {0} messages will be queued */ values={{
                   0: callback36(content).queueItems?.length + 1 || 0,
                 }}
               />{" "}
               <button
                 data-element-id="chat-input-queue-disable-button"
-                onClick={() => setFlag11(false)}
+                onClick={() => setFlag(false)}
                 className="dark:text-red-500 text-red-600 font-semibold hover:underline"
               >
-                (<Trans id="cO9-2L" />)
+                (<Trans id="cO9-2L" /* Disable */ />)
               </button>
             </Stack>
             <Stack textSize="sm" weight="normal" className="leading-5">
-              <Trans id="7fH3I5" />
+              <Trans
+                id="7fH3I5" /* Tip: Use exactly 4 dashes "----" as the separator to queue more than one message in one go... */
+              />
             </Stack>
           </Column>
         </div>

@@ -1,6 +1,5 @@
 import { useMountEffect } from "../ui/MountEffectHook.jsx";
 import { AccountSecuritySectionView } from "./AccountSecuritySectionViews/AccountSecuritySection.jsx";
-import "react/jsx-runtime";
 import { AccountProfileSection } from "./AccountProfileSection.jsx";
 import { Trans, useLingui } from "@lingui/react";
 import "../icons/LoadingSpinner.jsx";
@@ -8,9 +7,10 @@ import "./MfaMethodChooser.jsx";
 import "./PasskeyManagement.jsx";
 import "./MfaProofForm.jsx";
 import "./MfaRecoveryCodesPanel.jsx";
-import { joinClassNames } from "../ChatUtilities.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+import "../ChatUtilities.jsx";
 import "../ui/DialogSectionHeading.jsx";
-import * as React from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { toast } from "react-hot-toast";
 import "../ui/ThemedButton.jsx";
 import "../icons/WarningTriangleIcon.jsx";
@@ -28,7 +28,7 @@ import {
   LOW_RECOVERY_CODES_THRESHOLD,
 } from "./MfaVerificationForm.jsx";
 import { Column } from "../components/ui/Column.jsx";
-let text =
+const text =
   "ring-1 ring-inset inline-flex items-center gap-1.5 rounded-lg px-2 py-1 text-xs font-medium";
 function EnabledView({ enabled }) {
   return enabled ? (
@@ -39,7 +39,7 @@ function EnabledView({ enabled }) {
       )}
     >
       <span className="w-1.5 h-1.5 rounded-full bg-green-600" />
-      <Trans id="Z5HWHd" />
+      <Trans id="Z5HWHd" /* On */ />
     </span>
   ) : (
     <span
@@ -49,17 +49,17 @@ function EnabledView({ enabled }) {
       )}
     >
       <span className="w-1.5 h-1.5 rounded-full bg-slate-400" />
-      <Trans id="az8lvo" />
+      <Trans id="az8lvo" /* Off */ />
     </span>
   );
 }
-let items = ["setup_required", "verify_required"];
-let items2 = ["met", "verify_required"];
+const items = ["setup_required", "verify_required"];
+const MFA_OK_STATUSES = ["met", "verify_required"];
 function formatMfaRequirementDate({ i18n, requiredFrom }) {
   if (!requiredFrom) return null;
-  let date = new Date(requiredFrom);
+  const date = new Date(requiredFrom);
   if (!Number.isFinite(date.getTime())) return null;
-  let matches = date.getFullYear() === new Date().getFullYear();
+  const matches = date.getFullYear() === new Date().getFullYear();
   return i18n.date(date, {
     month: "short",
     day: "numeric",
@@ -73,37 +73,37 @@ function formatMfaRequirementDate({ i18n, requiredFrom }) {
 function getMfaBannerDismissedKey({ orgID, userID, requiredFrom }) {
   return `TM_ORG_MFA_BANNER_DISMISSED:${orgID || ""}:${userID || ""}:${requiredFrom || ""}`;
 }
-function isMfaRequirementBannerState(value) {
-  return items.includes(value?.state);
+function isMfaRequirementBannerState(mfaRequirement) {
+  return items.includes(mfaRequirement?.state);
 }
-let value2 = null;
-let callback = (value) =>
-  value2
-    ? value && value2.userID === value
-      ? value2
-      : (value && (value2 = null), null)
+let cachedMfaState = null;
+const getCachedForUser = (userID) =>
+  cachedMfaState
+    ? userID && cachedMfaState.userID === userID
+      ? cachedMfaState
+      : (userID && (cachedMfaState = null), null)
     : null;
-let _ = new Set();
-let set = new Set();
-let value3 = null;
-let callback2 = (value) => {
-  value3 = value;
-  set.forEach((item) => item(value3));
+const _ = new Set();
+const set = new Set();
+let userID = null;
+const handleForEach = (userID2) => {
+  userID = userID2;
+  set.forEach((item) => item(userID));
 };
-let callback3 = (value) => {
-  if (value3 === value) {
-    value3 = null;
-    set.forEach((item) => item(value3));
+const releasePending = (userID2) => {
+  if (userID === userID2) {
+    userID = null;
+    set.forEach((item) => item(userID));
   }
 };
-let value4 = null;
+let userID2 = null;
 let number = 0;
-let number2 = 0;
-let callback4 = () => (number += 1);
-let callback5 = (current) => {
+let requestID3 = 0;
+const nextRequestID = () => (number += 1);
+const findScrollParent = (current) => {
   let parentElement = current?.parentElement;
   for (; parentElement; ) {
-    let { overflowY } = window.getComputedStyle(parentElement);
+    const { overflowY } = window.getComputedStyle(parentElement);
     if (
       (overflowY === "auto" || overflowY === "scroll") &&
       parentElement.scrollHeight > parentElement.clientHeight
@@ -118,476 +118,493 @@ function AccountSecurity({
   showLoadingPlaceholder = false,
   onBusyChange,
 }) {
-  let { i18n, _: _10 } = useLingui(),
-    { user } = useHostedUser(),
-    value = user?.id || null,
-    [state, setState] = React.useState(() =>
-      callback(value)
-        ? "codes"
-        : initialView === "newCodes"
-          ? "newCodes"
-          : "overview",
-    ),
-    [value5] = React.useState(value),
-    ref = React.useRef(true);
-  React.useEffect(() => {
+  const { i18n, _: _10 } = useLingui();
+  const { user } = useHostedUser();
+  const userID3 = user?.id || null;
+  const [state, setState] = useState(() =>
+    getCachedForUser(userID3)
+      ? "codes"
+      : initialView === "newCodes"
+        ? "newCodes"
+        : "overview",
+  );
+  const [userID4] = useState(userID3);
+  const ref = useRef(true);
+  useEffect(() => {
     ref.current = true;
     return () => {
       ref.current = false;
     };
   }, []);
-  React.useEffect(() => {
-    value && (value4 = value);
-  }, [value]);
-  let ref2 = React.useRef(0),
-    callback6 = ({ requestID, codes: codes2, entryName: entryName2 }) =>
-      (({
-        userID,
-        requestID: requestID2,
-        codes: codes3,
-        entryName: entryName3,
-      }) => {
-        let matches = requestID2 <= number2;
-        return (
-          !!userID &&
-          userID === value4 &&
-          !matches &&
-          ((number2 = requestID2),
-          (value2 = {
-            userID,
-            codes: codes3,
-            entryName: entryName3,
-          }),
-          _.forEach((item) => item(value2)),
-          true)
-        );
-      })({
-        userID: value5,
-        requestID,
-        codes: codes2,
-        entryName: entryName2,
-      }),
-    [state2, setState2] = React.useState(() => !!value && value3 === value),
-    isMissing = !!value5 && value5 === value && !state2;
-  React.useEffect(() => {
-    let callback7 = (value6) => setState2(!!value && value6 === value);
-    set.add(callback7);
-    callback7(value3);
+  useEffect(() => {
+    if (userID3) {
+      userID2 = userID3;
+    }
+  }, [userID3]);
+  const requestIDRef = useRef(0);
+  const callback6 = ({ requestID, codes, entryName }) =>
+    (({ userID, requestID, codes, entryName }) => {
+      const matches = requestID <= requestID3;
+      return (
+        !!userID &&
+        userID === userID2 &&
+        !matches &&
+        ((requestID3 = requestID),
+        (cachedMfaState = {
+          userID,
+          codes,
+          entryName,
+        }),
+        _.forEach((item) => item(cachedMfaState)),
+        true)
+      );
+    })({
+      userID: userID4,
+      requestID,
+      codes,
+      entryName,
+    });
+  const [state2, setState2] = useState(() => !!userID3 && userID === userID3);
+  const isMissing = !!userID4 && userID4 === userID3 && !state2;
+  useEffect(() => {
+    const updateState = (userID) => setState2(!!userID3 && userID === userID3);
+    set.add(updateState);
+    updateState(userID);
     return () => {
-      set.delete(callback7);
+      set.delete(updateState);
     };
-  }, [value]);
-  React.useEffect(() => {
-    let helper = (value6) => {
-      if (value6.userID === value5 && value6.userID === value) {
+  }, [userID3]);
+  useEffect(() => {
+    const handleRecoveryCodes = (value6) => {
+      if (value6.userID === userID4 && value6.userID === userID3) {
         setCodes(value6.codes);
         setEntryName(value6.entryName);
         setFlag(false);
-        callback8("codes");
+        updateState("codes");
       }
     };
-    _.add(helper);
+    _.add(handleRecoveryCodes);
     return () => {
-      _.delete(helper);
+      _.delete(handleRecoveryCodes);
     };
-  }, [value5, value]);
-  let [codes, setCodes] = React.useState(() => callback(value)?.codes || null),
-    [entryName, setEntryName] = React.useState(
-      () => callback(value)?.entryName || null,
-    ),
-    [loading, setLoading] = React.useState(false),
-    [flag, setFlag] = React.useState(false),
-    [error, setError] = React.useState(null),
-    [finishing, setFinishing] = React.useState(false),
-    divRef = React.useRef(null),
-    ref3 = React.useRef(false),
-    sectionRef = React.useRef(null),
-    divRef2 = React.useRef(null),
-    ref4 = React.useRef(null),
-    callback8 = (state3) => {
-      ref4.current = sectionRef.current?.getBoundingClientRect().top ?? null;
-      setState(state3);
-    },
-    [state4, setState4] = React.useState(MfaVerificationForm),
-    [state5, setState5] = React.useState(null),
-    [flag2, setFlag2] = React.useState(false),
-    [state6, setState6] = React.useState(null),
-    [flag3, setFlag3] = React.useState(false),
-    [flag4, setFlag4] = React.useState(false),
-    [canUsePasskeysHere, setCanUsePasskeysHere] = React.useState(false),
-    callback9 = async () => {
-      setState5(null);
-      let { ok: ok, json } = await handlePathBody({
-        path: "",
-        method: "GET",
-      });
-      setFlag2(true);
-      if (ok) {
-        if (ref.current) {
-          setState4(json);
-          setMfaVerificationState(json);
-          window.dispatchEvent(
-            new CustomEvent(MFA_STATUS_CHANGED_EVENT, {
-              detail: json,
-            }),
-          );
-        }
-      } else
-        setState5(
-          getMfaErrorMessage({
-            json,
+  }, [userID4, userID3]);
+  const [codes, setCodes] = useState(
+    () => getCachedForUser(userID3)?.codes || null,
+  );
+  const [entryName, setEntryName] = useState(
+    () => getCachedForUser(userID3)?.entryName || null,
+  );
+  const [loading, setLoading] = useState(false);
+  const [flag, setFlag] = useState(false);
+  const [error, setError] = useState(null);
+  const [finishing, setFinishing] = useState(false);
+  const divRef = useRef(null);
+  const ref3 = useRef(false);
+  const sectionRef = useRef(null);
+  const divRef2 = useRef(null);
+  const topRef = useRef(null);
+  const updateState = (nextView) => {
+    topRef.current = sectionRef.current?.getBoundingClientRect().top ?? null;
+    setState(nextView);
+  };
+  const [json, setState4] = useState(MfaVerificationForm);
+  const [mfaErrorMessage, setState5] = useState(null);
+  const [flag2, setFlag2] = useState(false);
+  const [passkey, setState6] = useState(null);
+  const [flag3, setFlag3] = useState(false);
+  const [flag4, setFlag4] = useState(false);
+  const [canUsePasskeysHere, setCanUsePasskeysHere] = useState(false);
+  const refreshStatus = async () => {
+    setState5(null);
+    const { ok, json } = await handlePathBody({
+      path: "",
+      method: "GET",
+    });
+    setFlag2(true);
+    if (ok) {
+      if (ref.current) {
+        setState4(json);
+        setMfaVerificationState(json);
+        window.dispatchEvent(
+          new CustomEvent(MFA_STATUS_CHANGED_EVENT, {
+            detail: json,
           }),
         );
-    };
+      }
+    } else
+      setState5(
+        getMfaErrorMessage({
+          json,
+        }),
+      );
+  };
   useMountEffect(() => {
     setCanUsePasskeysHere(isPasskeySupported());
-    callback9();
+    refreshStatus();
   });
-  let matches2 = value5 === value,
-    matches3 = state === "codes" && matches2,
-    value7 = matches3 || loading || flag || flag3 || finishing;
-  React.useEffect(() => {
-    onBusyChange?.(value7);
-  }, [value7, onBusyChange]);
-  React.useEffect(() => () => onBusyChange?.(false), [onBusyChange]);
-  let isMissing2 = !!state4;
-  React.useLayoutEffect(() => {
-    let current = ref4.current;
-    ref4.current = null;
+  const matches2 = userID4 === userID3;
+  const matches3 = state === "codes" && matches2;
+  const matches = matches3 || loading || flag || flag3 || finishing;
+  useEffect(() => {
+    onBusyChange?.(matches);
+  }, [matches, onBusyChange]);
+  useEffect(() => () => onBusyChange?.(false), [onBusyChange]);
+  const isMissing2 = !!json;
+  useLayoutEffect(() => {
+    const current = topRef.current;
+    topRef.current = null;
     if (current === null || !sectionRef.current) return;
-    let current2 = divRef2.current,
-      element = callback5(sectionRef.current);
-    current2 && (current2.style.height = "0px");
-    let number3 = sectionRef.current.getBoundingClientRect().top - current;
-    if (1 > Math.abs(number3)) return;
-    let amount = element.scrollTop + number3,
-      amount2 = element.scrollHeight - element.clientHeight;
-    current2 &&
-      amount > amount2 &&
-      (current2.style.height = `${Math.ceil(amount - amount2)}px`);
+    const current2 = divRef2.current;
+    const element = findScrollParent(sectionRef.current);
+    if (current2) {
+      current2.style.height = "0px";
+    }
+    const scrollTop = sectionRef.current.getBoundingClientRect().top - current;
+    if (Math.abs(scrollTop) < 1) return;
+    const amount = element.scrollTop + scrollTop;
+    const maxScroll = element.scrollHeight - element.clientHeight;
+    if (current2 && amount > maxScroll) {
+      current2.style.height = `${Math.ceil(amount - maxScroll)}px`;
+    }
     element.scrollTop = amount;
   }, [state]);
-  React.useEffect(() => {
+  useEffect(() => {
     if (!isMissing2) return;
     if (!ref3.current) {
       ref3.current = true;
       return;
     }
-    let element = divRef.current?.querySelector("[data-step-heading]");
+    const element = divRef.current?.querySelector("[data-step-heading]");
     element?.focus({
       preventScroll: true,
     });
-    let rect = divRef.current?.getBoundingClientRect();
+    const rect = divRef.current?.getBoundingClientRect();
     if (!rect) return;
-    let callback5Result = callback5(divRef.current),
-      matches = callback5Result === document.scrollingElement,
-      number3 = matches ? 0 : callback5Result.getBoundingClientRect().top,
-      innerHeight = matches
-        ? window.innerHeight
-        : callback5Result.getBoundingClientRect().bottom,
-      value6 = Math.min(
-        rect.bottom + 16 - innerHeight,
-        rect.top - number3 - 16,
-      );
-    value6 > 0 &&
+    const callback5Result = findScrollParent(divRef.current);
+    const matches = callback5Result === document.scrollingElement;
+    const top = matches ? 0 : callback5Result.getBoundingClientRect().top;
+    const innerHeight = matches
+      ? window.innerHeight
+      : callback5Result.getBoundingClientRect().bottom;
+    const top2 = Math.min(rect.bottom + 16 - innerHeight, rect.top - top - 16);
+    if (top2 > 0) {
       callback5Result.scrollBy({
-        top: value6,
+        top: top2,
         behavior: "smooth",
       });
+    }
   }, [state, isMissing2]);
-  let callback10 = (state3) => {
-      setError(null);
-      callback8(state3);
-    },
-    helper2 = async ({ confirmRotation, ...rest }) => {
-      if (!isMissing) return;
-      setLoading(true);
-      setError(null);
-      let callback4Result = callback4();
-      callback2(value5);
-      let { ok: ok, json } = await handlePathBody({
-        path: "/recovery-codes",
-        body: {
-          ...rest,
-          confirmRotation,
-        },
-      });
-      callback3(value5);
-      setLoading(false);
-      if (!ok) {
-        setError(
-          getMfaErrorMessage({
-            json,
-            method: rest.method,
-          }),
-        );
-        rest.method || (await callback9());
-        return;
+  const handleUpdateState = (nextView) => {
+    setError(null);
+    updateState(nextView);
+  };
+  const handleForEach2 = async ({ confirmRotation, ...rest }) => {
+    if (!isMissing) return;
+    setLoading(true);
+    setError(null);
+    const callback4Result = nextRequestID();
+    handleForEach(userID4);
+    const { ok, json } = await handlePathBody({
+      path: "/recovery-codes",
+      body: {
+        ...rest,
+        confirmRotation,
+      },
+    });
+    releasePending(userID4);
+    setLoading(false);
+    if (!ok) {
+      setError(
+        getMfaErrorMessage({
+          json,
+          method: rest.method,
+        }),
+      );
+      if (!rest.method) {
+        await refreshStatus();
       }
+      return;
+    }
+    if (
+      callback6({
+        requestID: callback4Result,
+        codes: json.recoveryCodes,
+        entryName,
+      })
+    ) {
+      setCodes(json.recoveryCodes);
+      updateState("codes");
+    }
+  };
+  const helper3 = async (body) => {
+    setLoading(true);
+    setError(null);
+    const { ok, json } = await handlePathBody({
+      path: "/disable",
+      body,
+    });
+    setLoading(false);
+    if (ok) {
+      toast.success(
+        _10({
+          id: "2uXa5J" /* Two-factor authentication turned off. */,
+        }),
+      );
+      await refreshStatus();
+      handleUpdateState("overview");
+    } else
+      setError(
+        getMfaErrorMessage({
+          json,
+          method: body.method,
+        }),
+      );
+  };
+  const handleUpdateState2 = ({ nextView, passkey }) => {
+    setState6(passkey || null);
+    setFlag4(!json?.canChangePasskeysWithoutCode);
+    handleUpdateState(nextView);
+  };
+  const handleRefreshStatus = async ({ message }) => {
+    toast.success(message);
+    setLoading(true);
+    await refreshStatus();
+    setLoading(false);
+    handleUpdateState("overview");
+    setState6(null);
+  };
+  const callback12 = async ({ json }) =>
+    json?.error === "passkey_not_found" &&
+    (toast.error(
+      getMfaErrorMessage({
+        json,
+      }),
+    ),
+    setLoading(true),
+    await refreshStatus(),
+    setLoading(false),
+    handleUpdateState("overview"),
+    setState6(null),
+    true);
+  const handleRefreshStatus2 = async ({ name }) => {
+    setLoading(true);
+    setError(null);
+    const { ok, json } = await handlePathBody({
+      path: "/passkeys/rename",
+      body: {
+        passkeyID: passkey.id,
+        name,
+      },
+    });
+    setLoading(false);
+    if (!ok) {
       if (
-        callback6({
-          requestID: callback4Result,
-          codes: json.recoveryCodes,
-          entryName,
+        await callback12({
+          json,
         })
-      ) {
-        setCodes(json.recoveryCodes);
-        callback8("codes");
-      }
-    },
-    helper3 = async (value6) => {
-      setLoading(true);
-      setError(null);
-      let { ok: ok, json } = await handlePathBody({
-        path: "/disable",
-        body: value6,
-      });
-      setLoading(false);
-      if (ok) {
-        toast.success(
-          _10({
-            id: "2uXa5J",
-          }),
-        );
-        await callback9();
-        callback10("overview");
-      } else
-        setError(
-          getMfaErrorMessage({
-            json,
-            method: value6.method,
-          }),
-        );
-    },
-    helper4 = ({ nextView, passkey }) => {
-      setState6(passkey || null);
-      setFlag4(!state4?.canChangePasskeysWithoutCode);
-      callback10(nextView);
-    },
-    callback11 = async ({ message }) => {
-      toast.success(message);
-      setLoading(true);
-      await callback9();
-      setLoading(false);
-      callback10("overview");
-      setState6(null);
-    },
-    callback12 = async ({ json }) =>
-      json?.error === "passkey_not_found" &&
-      (toast.error(
+      )
+        return;
+      setError(
         getMfaErrorMessage({
           json,
         }),
-      ),
-      setLoading(true),
-      await callback9(),
-      setLoading(false),
-      callback10("overview"),
-      setState6(null),
-      true),
-    helper5 = async ({ name }) => {
-      setLoading(true);
-      setError(null);
-      let { ok: ok, json } = await handlePathBody({
-        path: "/passkeys/rename",
-        body: {
-          passkeyID: state6.id,
-          name,
-        },
+      );
+      return;
+    }
+    await handleRefreshStatus({
+      message: _10({
+        id: "E14hKK" /* Passkey renamed. */,
+      }),
+    });
+  };
+  const handleMfaProofCancelButtonSubmit = async (value6) => {
+    setLoading(true);
+    setError(null);
+    const { ok, json } = await handlePathBody({
+      path: "/passkeys/remove",
+      body: {
+        passkeyID: passkey.id,
+        ...value6,
+      },
+    });
+    setLoading(false);
+    if (ok) {
+      await handleRefreshStatus({
+        message: _10({
+          id: "fdadZs" /* Passkey removed. */,
+        }),
       });
-      setLoading(false);
-      if (!ok) {
-        if (
-          await callback12({
-            json,
-          })
-        )
-          return;
+    } else if (
+      !(await callback12({
+        json,
+      }))
+    ) {
+      if (json?.error === "code_required") {
+        setFlag4(true);
+      } else {
         setError(
           getMfaErrorMessage({
             json,
+            method: value6?.method,
           }),
         );
-        return;
       }
-      await callback11({
+    }
+  };
+  const handleMfaProofCancelButtonSubmit2 = async (value6) => {
+    setLoading(true);
+    setError(null);
+    const { ok, json } = await handlePathBody({
+      path: "/totp/remove",
+      body: value6 || {},
+    });
+    setLoading(false);
+    if (ok) {
+      await handleRefreshStatus({
         message: _10({
-          id: "E14hKK",
+          id: "OBswWE" /* Authenticator app removed. */,
         }),
       });
-    },
-    helper6 = async (value6) => {
-      setLoading(true);
-      setError(null);
-      let { ok: ok, json } = await handlePathBody({
-        path: "/passkeys/remove",
-        body: {
-          passkeyID: state6.id,
-          ...value6,
-        },
-      });
-      (setLoading(false), ok)
-        ? await callback11({
-            message: _10({
-              id: "fdadZs",
-            }),
-          })
-        : (await callback12({
-            json,
-          })) ||
-          (json?.error === "code_required"
-            ? setFlag4(true)
-            : setError(
-                getMfaErrorMessage({
-                  json,
-                  method: value6?.method,
-                }),
-              ));
-    },
-    helper7 = async (value6) => {
-      setLoading(true);
-      setError(null);
-      let { ok: ok, json } = await handlePathBody({
-        path: "/totp/remove",
-        body: value6 || {},
-      });
-      (setLoading(false), ok)
-        ? await callback11({
-            message: _10({
-              id: "OBswWE",
-            }),
-          })
-        : json?.error === "code_required"
-          ? setFlag4(true)
-          : setError(
-              getMfaErrorMessage({
-                json,
-                method: value6?.method,
-              }),
-            );
-    },
-    helper8 = ({ codes: codes2, name }) => {
-      callback3(value5);
-      setFlag(false);
-      if (
-        callback6({
-          requestID: ref2.current,
-          codes: codes2,
-          entryName: name,
-        })
-      ) {
-        setEntryName(name);
-        setCodes(codes2);
-        callback8("codes");
-      }
-    },
-    helper9 = (flag5) => {
-      if (flag5) {
-        ref2.current = callback4();
-        callback2(value5);
-      } else callback3(value5);
-      setFlag(flag5);
-    },
-    helper10 = async () => {
-      setFinishing(true);
-      await callback9();
-      setFinishing(false);
-      value2?.userID === value5 && (value2 = null);
-      setCodes(null);
-      callback10("overview");
-    },
-    isMissing3 = !!state4?.enabled,
-    isMissing4 = !!state4?.totp,
-    items3 = state4?.passkeys?.items || [],
-    matches4 = items3.length > 0,
-    isMissing5 = isMissing3 && matches4 && !isMissing4,
-    matches5 = canUsePasskeysHere && MfaVerificationForm__(state4).length > 0,
-    isMissing6 = canUsePasskeysHere && !!state4?.passkeys?.canAddHere,
-    domainHere = state4?.passkeys?.domainHere,
-    joined = getPasskeyDomains(state4).join(
-      _10({
-        id: "qEue6Q",
-      }),
-    ),
-    isMissing7 = !state4?.recentlyVerified,
-    value8 = items2.includes(state4?.requirement?.state),
-    remaining = state4?.recoveryCodes?.remaining ?? 0,
-    total = state4?.recoveryCodes?.total ?? 10,
-    isMissing8 = !!state4?.recoveryCodes,
-    matches6 = remaining > 0 && remaining <= LOW_RECOVERY_CODES_THRESHOLD,
-    value9 = state4?.totp?.createdAt
-      ? i18n.date(new Date(state4.totp.createdAt), {
-          year: "numeric",
-          month: "short",
-          day: "numeric",
-        })
-      : null,
-    isMissing9 = !!(state4?.available || state4?.enabled),
-    isMissing10 = !!state4 && !state5 && isMissing9,
-    text2 = matches3 || isMissing10 ? state : "overview";
-  return ((state4 || flag2) && (!state4 || isMissing9)) ||
+    } else if (json?.error === "code_required") {
+      setFlag4(true);
+    } else {
+      setError(
+        getMfaErrorMessage({
+          json,
+          method: value6?.method,
+        }),
+      );
+    }
+  };
+  const handleReleasePending = ({ codes, name }) => {
+    releasePending(userID4);
+    setFlag(false);
+    if (
+      callback6({
+        requestID: requestIDRef.current,
+        codes,
+        entryName: name,
+      })
+    ) {
+      setEntryName(name);
+      setCodes(codes);
+      updateState("codes");
+    }
+  };
+  const handleConfirmingChange = (flag5) => {
+    if (flag5) {
+      requestIDRef.current = nextRequestID();
+      handleForEach(userID4);
+    } else releasePending(userID4);
+    setFlag(flag5);
+  };
+  const onDone = async () => {
+    setFinishing(true);
+    await refreshStatus();
+    setFinishing(false);
+    if (cachedMfaState?.userID === userID4) {
+      cachedMfaState = null;
+    }
+    setCodes(null);
+    handleUpdateState("overview");
+  };
+  const isMissing3 = !!json?.enabled;
+  const isMissing4 = !!json?.totp;
+  const passkeysItems = json?.passkeys?.items || [];
+  const matches4 = passkeysItems.length > 0;
+  const isMissing5 = isMissing3 && matches4 && !isMissing4;
+  const matches5 = canUsePasskeysHere && MfaVerificationForm__(json).length > 0;
+  const isMissing6 = canUsePasskeysHere && !!json?.passkeys?.canAddHere;
+  const domainHere = json?.passkeys?.domainHere;
+  const joined = getPasskeyDomains(json).join(
+    _10({
+      id: "qEue6Q" /* or */,
+    }),
+  );
+  const isMissing7 = !json?.recentlyVerified;
+  const isMfaSatisfied = MFA_OK_STATUSES.includes(json?.requirement?.state);
+  const remaining = json?.recoveryCodes?.remaining ?? 0;
+  const total = json?.recoveryCodes?.total ?? 10;
+  const isMissing8 = !!json?.recoveryCodes;
+  const matches6 = remaining > 0 && remaining <= LOW_RECOVERY_CODES_THRESHOLD;
+  const addedDate = json?.totp?.createdAt
+    ? i18n.date(new Date(json.totp.createdAt), {
+        year: "numeric",
+        month: "short",
+        day: "numeric",
+      })
+    : null;
+  const isMissing9 = !!(json?.available || json?.enabled);
+  const isMissing10 = !!json && !mfaErrorMessage && isMissing9;
+  const activeView = matches3 || isMissing10 ? state : "overview";
+  if (
+    ((json || flag2) && (!json || isMissing9)) ||
     showLoadingPlaceholder ||
-    matches3 ? (
-    <AccountSecuritySectionView
-      sectionRef={sectionRef}
-      divRef={divRef}
-      e8={text2}
-      Z={state2}
-      ep={state5}
-      e_={callback9}
-      eh={state4}
-      e7={isMissing9}
-      EnabledView={EnabledView}
-      eF={isMissing3}
-      eK={isMissing4}
-      e6={value9}
-      eQ={isMissing5}
-      eV={matches4}
-      I={_10}
-      eC={setFlag4}
-      e0={isMissing7}
-      eT={callback10}
-      eZ={items3}
-      canUsePasskeysHere={canUsePasskeysHere}
-      eB={helper4}
-      e4={isMissing8}
-      e2={remaining}
-      e3={matches6}
-      e5={total}
-      Q={isMissing}
-      eJ={isMissing6}
-      e1={value8}
-      eY={domainHere}
-      e$={matches5}
-      eG={helper9}
-      eW={helper8}
-      R={callback3}
-      G={value5}
-      ea={setFlag}
-      eH={callback11}
-      ek={setFlag3}
-      F={ref2}
-      B={callback4}
-      ev={state6}
-      loading={loading}
-      error={error}
-      eD={helper5}
-      eN={flag4}
-      eU={helper6}
-      ez={helper7}
-      eA={matches3}
-      codes={codes}
-      eL={matches2}
-      entryName={entryName}
-      finishing={finishing}
-      eq={helper10}
-      eI={helper2}
-      eP={helper3}
-      eX={joined}
-      z={state}
-      divRef2={divRef2}
-    />
-  ) : null;
+    matches3
+  ) {
+    return (
+      <AccountSecuritySectionView
+        sectionRef={sectionRef}
+        divRef={divRef}
+        activeView={activeView}
+        Z10={state2}
+        mfaErrorMessage={mfaErrorMessage}
+        refreshStatus={refreshStatus}
+        json={json}
+        isMissing={isMissing9}
+        EnabledView={EnabledView}
+        isMissing2={isMissing3}
+        hasAuthenticator={isMissing4}
+        addedDate={addedDate}
+        isMissing3={isMissing5}
+        matches={matches4}
+        I10={_10}
+        setFlag={setFlag4}
+        isMissing4={isMissing7}
+        handleUpdateState={handleUpdateState}
+        passkeysItems={passkeysItems}
+        canUsePasskeysHere={canUsePasskeysHere}
+        handleUpdateState2={handleUpdateState2}
+        isMissing5={isMissing8}
+        remaining={remaining}
+        matches2={matches6}
+        total={total}
+        isMissing6={isMissing}
+        isMissing7={isMissing6}
+        isMfaSatisfied={isMfaSatisfied}
+        passkeyDomain={domainHere}
+        matches3={matches5}
+        handleConfirmingChange={handleConfirmingChange}
+        handleReleasePending={handleReleasePending}
+        releasePending={releasePending}
+        userID={userID4}
+        setFlag2={setFlag}
+        handleRefreshStatus={handleRefreshStatus}
+        handleBusyChange={setFlag3}
+        requestIDRef={requestIDRef}
+        nextRequestID={nextRequestID}
+        passkey={passkey}
+        loading={loading}
+        error={error}
+        handleRefreshStatus2={handleRefreshStatus2}
+        eN={flag4}
+        handleMfaProofCancelButtonSubmit={handleMfaProofCancelButtonSubmit}
+        handleMfaProofCancelButtonSubmit2={handleMfaProofCancelButtonSubmit2}
+        matches4={matches3}
+        codes={codes}
+        matches5={matches2}
+        entryName={entryName}
+        finishing={finishing}
+        onDone={onDone}
+        handleForEach={handleForEach2}
+        eP={helper3}
+        passkeyDomains={joined}
+        value10={state}
+        divRef2={divRef2}
+      />
+    );
+  }
+  return null;
 }
 function AccountSecuritySection({
   showSecurity,
@@ -595,14 +612,14 @@ function AccountSecuritySection({
   initialSecurityView = "overview",
   onBusyChange,
 }) {
-  let divRef = React.useRef(null),
-    { user } = useHostedUser(),
-    id = user?.id || "unknown-member",
-    showLoadingPlaceholder = showSecurity && focusSection === "security";
-  React.useEffect(() => {
+  const divRef = useRef(null);
+  const { user } = useHostedUser();
+  const id = user?.id || "unknown-member";
+  const showLoadingPlaceholder = showSecurity && focusSection === "security";
+  useEffect(() => {
     if (!showLoadingPlaceholder) return;
-    let setTimeoutResult = setTimeout(() => {
-      let element = divRef.current?.querySelector(
+    const setTimeoutResult = setTimeout(() => {
+      const element = divRef.current?.querySelector(
         '[data-element-id="account-security-section"]',
       );
       element?.scrollIntoView({

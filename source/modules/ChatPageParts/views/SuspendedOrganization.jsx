@@ -1,7 +1,8 @@
 import { SvgIcon } from "../../components/ui/SvgIcon.jsx";
 import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
 import { Row } from "../../components/ui/Row.jsx";
-import { joinClassNames } from "../../ChatUtilities.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
+import "../../ChatUtilities.jsx";
 import { ERROR_NOTICE_CLASS } from "../../ui/AccountFormStyles.jsx";
 import { Trans } from "@lingui/react";
 export function ExclamationIcon({
@@ -45,7 +46,17 @@ function ForAdminView({ forAdmin = false }) {
       className={joinClassNames(ERROR_NOTICE_CLASS)}
     >
       <ExclamationIcon className="mt-0.5 h-4 w-4 shrink-0" />
-      <span>{forAdmin ? <Trans id="5v-u56" /> : <Trans id="1KZwxJ" />}</span>
+      <span>
+        {forAdmin ? (
+          <Trans
+            id="5v-u56" /* This workspace has been suspended. Please contact support@typingmind.com to restore access... */
+          />
+        ) : (
+          <Trans
+            id="1KZwxJ" /* This workspace has been suspended. Please contact your admin for more information. */
+          />
+        )}
+      </span>
     </Row>
   );
 }

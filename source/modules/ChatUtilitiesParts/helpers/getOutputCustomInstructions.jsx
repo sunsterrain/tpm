@@ -1,5 +1,5 @@
-export function getOutputCustomInstructions(value2) {
-  let outputCustomInstructions = value2?.outputCustomInstructions;
+export function getOutputCustomInstructions(chatParams) {
+  const outputCustomInstructions = chatParams?.outputCustomInstructions;
   return typeof outputCustomInstructions == "string"
     ? outputCustomInstructions.trim()
     : "";

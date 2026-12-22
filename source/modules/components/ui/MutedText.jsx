@@ -1,4 +1,4 @@
-import { joinClassNames } from "../../ChatUtilitiesParts/helpers/joinClassNames.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
 import { MUTED_TEXT_CLASS } from "../../ui/AccountFormStyles.jsx";
 
 // Small grey text under a title or a field.

@@ -1,4 +1,4 @@
-export let footerCaseStudyLinks = [
+export const footerCaseStudyLinks = [
   {
     id: "innogames",
     name: "InnoGames",

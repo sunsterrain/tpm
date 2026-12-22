@@ -1,4 +1,4 @@
-import * as React from "react";
+import { useEffect, useState } from "react";
 import "../ChatPage.jsx";
 import {
   MfaVerificationForm,
@@ -7,16 +7,16 @@ import {
   setMfaVerificationState,
 } from "../account/MfaVerificationForm.jsx";
 function useMfaVerificationStatus({ enabled }) {
-  let [state, setState] = React.useState(MfaVerificationForm);
-  React.useEffect(() => {
+  const [state, setState] = useState(MfaVerificationForm);
+  useEffect(() => {
     if (!enabled) return;
-    let flag = false,
-      helper = (value) => setState(value.detail);
-    window.addEventListener(MFA_STATUS_CHANGED_EVENT, helper);
+    let flag = false;
+    const updateState = (value) => setState(value.detail);
+    window.addEventListener(MFA_STATUS_CHANGED_EVENT, updateState);
     handlePathBody({
       path: "",
       method: "GET",
-    }).then(({ ok: ok, json }) => {
+    }).then(({ ok, json }) => {
       if (!flag && ok) {
         setMfaVerificationState(json);
         setState(json);
@@ -24,7 +24,7 @@ function useMfaVerificationStatus({ enabled }) {
     });
     return () => {
       flag = true;
-      window.removeEventListener(MFA_STATUS_CHANGED_EVENT, helper);
+      window.removeEventListener(MFA_STATUS_CHANGED_EVENT, updateState);
     };
   }, [enabled]);
   return state;

@@ -1,1 +1,2 @@
-export let asArray = (value2) => (Array.isArray(value2) ? value2 : []);
+export const asArray = (folderList) =>
+  Array.isArray(folderList) ? folderList : [];

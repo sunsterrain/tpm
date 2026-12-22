@@ -1,10 +1,10 @@
-export let handleEnabledPluginsMapPluginIDs = ({
+export const handleEnabledPluginsMapPluginIDs = ({
   enabledPluginsMap,
   pluginIDs,
 }) => ({
   ...Object.fromEntries(
-    Object.keys(enabledPluginsMap).map((item) => [
-      item,
+    Object.keys(enabledPluginsMap).map((pluginKey) => [
+      pluginKey,
       {
         enabled: false,
       },

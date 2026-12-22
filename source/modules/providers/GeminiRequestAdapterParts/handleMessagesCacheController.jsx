@@ -27,28 +27,29 @@ export const handleMessagesCacheController = async ({
   pdfDetail,
   externalImageURLSupported = true,
 }) => {
-  let { totalSizeInMB } = summarizeAttachmentSizes(messages),
-    matches = pdfSupported && totalSizeInMB <= 50;
+  const { totalSizeInMB } = summarizeAttachmentSizes(messages);
+  const matches = pdfSupported && totalSizeInMB <= 50;
   return ((items = []) =>
     items
       .map((item) => {
-        let responsesItemAllowedField =
-            responsesItemAllowedFields[item.type] ||
-            (item.role && (!item.type || item.type === "message")
-              ? responsesMessageAllowedFields
-              : []),
-          value = Lodash.default.pickBy(
-            Lodash.default.pick(item, responsesItemAllowedField),
-            (value2) => value2 != null,
-          );
-        "content" in value &&
-          (value.content = filterResponsesContentParts({
-            content: value.content,
-            role: value.role,
-          }));
-        return value;
+        const responsesItemAllowedField =
+          responsesItemAllowedFields[item.type] ||
+          (item.role && (!item.type || item.type === "message")
+            ? responsesMessageAllowedFields
+            : []);
+        const message = Lodash.default.pickBy(
+          Lodash.default.pick(item, responsesItemAllowedField),
+          (value2) => value2 != null,
+        );
+        if ("content" in message) {
+          message.content = filterResponsesContentParts({
+            content: message.content,
+            role: message.role,
+          });
+        }
+        return message;
       })
-      .filter((item) => Object.keys(item).length > 0))(
+      .filter((message) => Object.keys(message).length > 0))(
     (
       await Promise.all(
         messages.map(async (message) => {
@@ -56,86 +57,97 @@ export const handleMessagesCacheController = async ({
             ["user", "tool"].includes(message.role) &&
             Array.isArray(message.content)
           ) {
-            let filtered = (
+            const filtered = (
               await Promise.all(
-                message.content.map(async (item) => {
-                  let omitAnimatedGifImageResult = omitAnimatedGifImage(item);
+                message.content.map(async (attachment) => {
+                  const omitAnimatedGifImageResult =
+                    omitAnimatedGifImage(attachment);
                   if (omitAnimatedGifImageResult)
                     return omitAnimatedGifImageResult;
-                  if (item.type === "tm_image_file") {
+                  if (attachment.type === "tm_image_file") {
                     let url;
-                    if (item.metadata?.localBlobID) {
+                    if (attachment.metadata?.localBlobID) {
                       if (!blobStorageController)
                         throw Error(
                           "Blob file found but blobStorageController is not provided",
                         );
-                      if (
-                        !(url = await blobStorageController.getBlobBase64(
-                          item.metadata.localBlobID,
-                          {
-                            metadata: item.metadata,
-                          },
-                        ))
-                      )
+                      url = await blobStorageController.getBlobBase64(
+                        attachment.metadata.localBlobID,
+                        {
+                          metadata: attachment.metadata,
+                        },
+                      );
+                      if (!url)
                         throw Error(
-                          `Unable to access the attachment "${item.metadata.name || ""}". Please try again or check your attachments.`,
+                          `Unable to access the attachment "${attachment.metadata.name || ""}". Please try again or check your attachments.`,
                         );
-                    } else if (!externalImageURLSupported && item.sync?.url) {
-                      let { base64 } = await parseAttachmentWithCache(item, {
-                        cacheController,
-                        blobStorageController,
-                      });
+                    } else if (
+                      !externalImageURLSupported &&
+                      attachment.sync?.url
+                    ) {
+                      const { base64 } = await parseAttachmentWithCache(
+                        attachment,
+                        {
+                          cacheController,
+                          blobStorageController,
+                        },
+                      );
                       url = base64;
-                    } else url = item.sync?.url || item.metadata.base64;
+                    } else
+                      url = attachment.sync?.url || attachment.metadata.base64;
                     return {
                       type: "image_url",
                       image_url: {
-                        url: url,
+                        url,
                         detail: "high",
                       },
                     };
                   }
-                  if (["tm_text_file", "tm_blob_file"].includes(item.type)) {
-                    let matches2 =
+                  if (
+                    ["tm_text_file", "tm_blob_file"].includes(attachment.type)
+                  ) {
+                    const matches2 =
                       matches &&
-                      item.metadata?.fileFormat === "pdf" &&
-                      item.metadata?.size < 0x3200000;
-                    if (matches2 && item.sync?.url)
+                      attachment.metadata?.fileFormat === "pdf" &&
+                      attachment.metadata?.size < 0x3200000;
+                    if (matches2 && attachment.sync?.url)
                       return {
                         type: "file",
                         file: {
-                          file_url: item.sync.url,
+                          file_url: attachment.sync.url,
                           detail: pdfDetail,
                         },
                       };
-                    let { text, base64 } = await parseAttachmentWithCache(
-                      item,
+                    const { text, base64 } = await parseAttachmentWithCache(
+                      attachment,
                       {
                         rawPDF: matches2,
                         cacheController,
                         blobStorageController,
                       },
                     );
-                    return matches2
-                      ? {
-                          type: "file",
-                          file: {
-                            filename: item.metadata?.name || "file.pdf",
-                            file_data: base64,
-                            detail: pdfDetail,
-                          },
-                        }
-                      : text
-                        ? {
-                            type: "text",
-                            text,
-                          }
-                        : {
-                            type: "text",
-                            text: formatAttachmentDescription(item),
-                          };
+                    if (matches2) {
+                      return {
+                        type: "file",
+                        file: {
+                          filename: attachment.metadata?.name || "file.pdf",
+                          file_data: base64,
+                          detail: pdfDetail,
+                        },
+                      };
+                    }
+                    if (text) {
+                      return {
+                        type: "text",
+                        text,
+                      };
+                    }
+                    return {
+                      type: "text",
+                      text: formatAttachmentDescription(attachment),
+                    };
                   }
-                  return item;
+                  return attachment;
                 }),
               )
             )
@@ -159,9 +171,9 @@ export const handleMessagesCacheController = async ({
               ...item,
               content: item.content.map((item2) => {
                 if (item2.type === "text") {
-                  let { textAnnotations, ...value } = item2;
+                  const { textAnnotations, ...rest } = item2;
                   return {
-                    ...value,
+                    ...rest,
                     type:
                       item.role === "assistant" ? "output_text" : "input_text",
                   };
@@ -172,9 +184,9 @@ export const handleMessagesCacheController = async ({
                     type: "input_file",
                   };
                 if (item2.type === "refusal") {
-                  let { text, ...value } = item2;
+                  const { text, ...rest } = item2;
                   return {
-                    ...value,
+                    ...rest,
                     refusal: text,
                   };
                 }
@@ -202,7 +214,7 @@ export const handleMessagesCacheController = async ({
           : item,
       )
       .flatMap((item) =>
-        (({ message, reasoningSupported: reasoningSupported2 }) => {
+        (({ message, reasoningSupported }) => {
           if (message.role === "tool") {
             var text;
             return [
@@ -229,73 +241,75 @@ export const handleMessagesCacheController = async ({
             ];
           }
           if (message.role !== "assistant") return [message];
-          let {
-              tool_calls,
-              reasoning_summary,
-              otherOutputs,
-              outputOrder,
-              ...value
-            } = message,
-            items2 =
-              reasoningSupported2 && Array.isArray(reasoning_summary)
-                ? reasoning_summary
-                : [],
-            items3 = Array.isArray(tool_calls)
-              ? tool_calls.map((tool_call) => ({
-                  id: tool_call.output_item_id,
-                  arguments: tool_call.function.arguments,
-                  call_id: tool_call.call_id || tool_call.id,
-                  name: tool_call.function.name,
-                  type: "function_call",
-                }))
-              : [],
-            items4 =
-              value.content &&
-              (!Array.isArray(value.content) || value.content.length > 0)
-                ? ((value2) => {
-                    if (
-                      !Array.isArray(value2.content) ||
-                      !value2.content.some(
-                        (item2) => item2.type === PROVIDER_TOOL_CALL_TYPE,
-                      )
+          const {
+            tool_calls,
+            reasoning_summary,
+            otherOutputs,
+            outputOrder,
+            ...rest
+          } = message;
+          const items2 =
+            reasoningSupported && Array.isArray(reasoning_summary)
+              ? reasoning_summary
+              : [];
+          const items3 = Array.isArray(tool_calls)
+            ? tool_calls.map((tool_call) => ({
+                id: tool_call.output_item_id,
+                arguments: tool_call.function.arguments,
+                call_id: tool_call.call_id || tool_call.id,
+                name: tool_call.function.name,
+                type: "function_call",
+              }))
+            : [];
+          const items4 =
+            rest.content &&
+            (!Array.isArray(rest.content) || rest.content.length > 0)
+              ? ((message) => {
+                  if (
+                    !Array.isArray(message.content) ||
+                    !message.content.some(
+                      (item2) => item2.type === PROVIDER_TOOL_CALL_TYPE,
                     )
-                      return [value2];
-                    let items = [],
-                      items5 = [];
-                    for (let item2 of value2.content)
-                      if (item2.type === PROVIDER_TOOL_CALL_TYPE) {
-                        if (
-                          item2.name !== PROVIDER_TOOL_IDS.OPENAI_CODE_EXECUTION
-                        )
-                          continue;
-                        if (items5.length > 0) {
-                          items.push({
-                            ...value2,
-                            content: items5,
-                          });
-                          items5 = [];
-                        }
-                        items.push(item2.originalCall);
-                      } else
-                        item2.type !== PROVIDER_TOOL_CALL_RESULT_TYPE &&
-                          items5.push(item2);
-                    items5.length > 0 &&
-                      items.push({
-                        ...value2,
-                        content: items5,
-                      });
-                    return items.length > 0 ? items : [value2];
-                  })(value)
-                : [];
-          return (({ items, outputOrder: outputOrder2 }) => {
-            if (!Array.isArray(outputOrder2) || outputOrder2.length === 0)
+                  )
+                    return [message];
+                  const items = [];
+                  let content = [];
+                  for (const block of message.content) {
+                    if (block.type === PROVIDER_TOOL_CALL_TYPE) {
+                      if (
+                        block.name !== PROVIDER_TOOL_IDS.OPENAI_CODE_EXECUTION
+                      )
+                        continue;
+                      if (content.length > 0) {
+                        items.push({
+                          ...message,
+                          content,
+                        });
+                        content = [];
+                      }
+                      items.push(block.originalCall);
+                    } else if (block.type !== PROVIDER_TOOL_CALL_RESULT_TYPE) {
+                      content.push(block);
+                    }
+                  }
+                  if (content.length > 0) {
+                    items.push({
+                      ...message,
+                      content,
+                    });
+                  }
+                  return items.length > 0 ? items : [message];
+                })(rest)
+              : [];
+          return (({ items, outputOrder }) => {
+            if (!Array.isArray(outputOrder) || outputOrder.length === 0)
               return items;
-            let map = new Map();
-            outputOrder2.forEach((item2, index) => {
-              let responsesOutputItemId = getResponsesOutputItemId(item2);
-              responsesOutputItemId &&
-                !map.has(responsesOutputItemId) &&
+            const map = new Map();
+            outputOrder.forEach((message, index) => {
+              const responsesOutputItemId = getResponsesOutputItemId(message);
+              if (responsesOutputItemId && !map.has(responsesOutputItemId)) {
                 map.set(responsesOutputItemId, index);
+              }
             });
             return [...items].sort(
               (left, right) =>
@@ -307,9 +321,9 @@ export const handleMessagesCacheController = async ({
               ...(Array.isArray(otherOutputs) ? otherOutputs : []),
               ...items4,
               ...items3,
-            ].map((item2) => ({
-              ...item2,
-              id: getResponsesOutputItemId(item2),
+            ].map((message) => ({
+              ...message,
+              id: getResponsesOutputItemId(message),
             })),
             outputOrder,
           });

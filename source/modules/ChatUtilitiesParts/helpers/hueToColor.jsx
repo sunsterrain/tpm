@@ -1,4 +1,4 @@
-export let hueToColor = ({
+export const hueToColor = ({
   hue,
   level = 5,
   format = "string",

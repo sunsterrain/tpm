@@ -1,4 +1,4 @@
-export let signatureFieldNames = [
+export const signatureFieldNames = [
   "signature",
   "thoughtSignature",
   "_reasoning_start",

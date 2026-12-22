@@ -27,7 +27,7 @@ export const handleBlockCacheController = async ({
       url = await fetchResourceBlob(url);
     }
     if (url?.startsWith("data:image")) {
-      let { mimeType, data } = Base64DataUrlParser(url);
+      const { mimeType, data } = Base64DataUrlParser(url);
       return {
         type: "image",
         source: {
@@ -41,23 +41,23 @@ export const handleBlockCacheController = async ({
       type: "image",
       source: {
         type: "url",
-        url: url,
+        url,
       },
     };
   }
   if (["tm_image_file", "tm_text_file", "tm_blob_file"].includes(block.type)) {
     if (block.type === "tm_image_file" && block.sync?.url) {
       if (!externalImageURLSupported) {
-        let { base64: base642 } = await parseAttachmentWithCache(block, {
-            cacheController,
-            blobStorageController,
-          }),
-          { mimeType: mimeType2, data: data2 } = Base64DataUrlParser(base642);
+        const { base64: base } = await parseAttachmentWithCache(block, {
+          cacheController,
+          blobStorageController,
+        });
+        const { mimeType, data: data2 } = Base64DataUrlParser(base);
         return {
           type: "image",
           source: {
             type: "base64",
-            media_type: mimeType2,
+            media_type: mimeType,
             data: data2,
           },
         };
@@ -70,7 +70,7 @@ export const handleBlockCacheController = async ({
         },
       };
     }
-    let matches =
+    const matches =
       pdfSupported &&
       block.metadata?.fileFormat === "pdf" &&
       block.metadata?.numPages <= 100;
@@ -82,7 +82,7 @@ export const handleBlockCacheController = async ({
           url: block.sync.url,
         },
       };
-    let { text, base64 } = await parseAttachmentWithCache(block, {
+    const { text, base64 } = await parseAttachmentWithCache(block, {
       rawPDF: matches,
       cacheController,
       blobStorageController,
@@ -106,7 +106,7 @@ export const handleBlockCacheController = async ({
         type: "text",
         text: formatAttachmentDescription(block),
       };
-    let { mimeType, data } = Base64DataUrlParser(base64);
+    const { mimeType, data } = Base64DataUrlParser(base64);
     return {
       type: "image",
       source: {
@@ -121,10 +121,10 @@ export const handleBlockCacheController = async ({
     Array.isArray(block.content) &&
     convertSubContent
   ) {
-    let value = await Promise.all(
-      block.content.map((item) =>
+    const content = await Promise.all(
+      block.content.map((block) =>
         handleBlockCacheController({
-          block: item,
+          block,
           cacheController,
           convertSubContent: false,
           blobStorageController,
@@ -135,17 +135,18 @@ export const handleBlockCacheController = async ({
     );
     return {
       ...block,
-      content: value,
+      content,
     };
   }
   if (
     block.type === PROVIDER_TOOL_CALL_TYPE ||
     block.type === PROVIDER_TOOL_CALL_RESULT_TYPE
-  )
+  ) {
     if (block.name === PROVIDER_TOOL_IDS.ANTHROPIC_CODE_EXECUTION)
       return getAnthropicCodeExecutionOriginalCall({
         block,
       });
     else return null;
+  }
   return block;
 };

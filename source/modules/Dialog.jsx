@@ -1,7 +1,6 @@
 import { ThemedButton } from "./ui/ThemedButton.jsx";
-import "react/jsx-runtime";
 import { useLingui } from "@lingui/react";
-import * as React from "react";
+import { Fragment, useEffect, useId, useRef, useState } from "react";
 import { GenIcon } from "react-icons";
 import {
   DialogPanel,
@@ -15,6 +14,7 @@ import * as ReactDraggable from "react-draggable";
 import { usePopupStack } from "./state/PopupStackContext.jsx";
 import { DialogView } from "./DialogParts/DialogView.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
+import { joinClassNames } from "./ui/joinClassNames.jsx";
 function DevicesIcon(props) {
   return GenIcon({
     tag: "svg",
@@ -147,13 +147,12 @@ function MoreVerticalIcon(props) {
     ],
   })(props);
 }
-function callback(...args) {
-  return args.filter(Boolean).join(" ");
-}
-let FreezeView = ({ children, freeze }) => {
-  let ref = React.useRef(children);
-  freeze || (ref.current = children);
-  return <>{freeze ? ref.current : children}</>;
+const FreezeView = ({ children, freeze }) => {
+  const childrenRef = useRef(children);
+  if (!freeze) {
+    childrenRef.current = children;
+  }
+  return <>{freeze ? childrenRef.current : children}</>;
 };
 function AppDialog({
   closeButtonText,
@@ -177,33 +176,36 @@ function AppDialog({
   padding = true,
   "data-element-id": value,
 }) {
-  let { _: _10 } = useLingui(),
-    { openingPopupIDs, setOpeningPopupIDs } = usePopupStack(),
-    value2 = React.useId(),
-    [count, setCount] = React.useState(0),
-    ref = React.useRef(null);
-  React.useEffect(() => {
-    open || setCount(0);
+  const { _: _10 } = useLingui();
+  const { openingPopupIDs, setOpeningPopupIDs } = usePopupStack();
+  const id = useId();
+  const [count, setCount] = useState(0);
+  const dialogPanelRef = useRef(null);
+  useEffect(() => {
+    if (!open) {
+      setCount(0);
+    }
   }, [open]);
-  React.useEffect(() => {
-    open &&
+  useEffect(() => {
+    if (open) {
       setOpeningPopupIDs((previousOpeningPopupIDs) => [
         ...previousOpeningPopupIDs,
-        value2,
+        id,
       ]);
+    }
     return () => {
       setOpeningPopupIDs((previousOpeningPopupIDs) =>
-        previousOpeningPopupIDs.includes(value2)
+        previousOpeningPopupIDs.includes(id)
           ? previousOpeningPopupIDs.filter(
-              (previousOpeningPopupID) => previousOpeningPopupID !== value2,
+              (previousOpeningPopupID) => previousOpeningPopupID !== id,
             )
           : previousOpeningPopupIDs,
       );
     };
-  }, [open, value2, setOpeningPopupIDs]);
-  let _ = (
+  }, [open, id, setOpeningPopupIDs]);
+  const _ = (
     <TransitionChild
-      as={React.Fragment}
+      as={Fragment}
       enter="ease-out duration-300"
       enterFrom="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
       enterTo="opacity-100 translate-y-0 sm:scale-100"
@@ -212,9 +214,9 @@ function AppDialog({
       leaveTo="opacity-0 translate-y-4 sm:translate-y-0 sm:scale-95"
     >
       <DialogPanel
-        ref={ref}
+        ref={dialogPanelRef}
         data-element-id="pop-up-modal"
-        className={callback(
+        className={joinClassNames(
           "inline-block w-full align-bottom bg-white dark:bg-zinc-950 rounded-3xl text-start  shadow-xl transform transition-all sm:my-8",
           position === "top" ? " sm:align-top" : " sm:align-middle",
           hideOverflow ? "overflow-hidden" : "",
@@ -259,12 +261,12 @@ function AppDialog({
               data-element-id="close-modal-button"
               type="button"
               theme="slate"
-              className={callback(closeButtonClassName || "")}
+              className={joinClassNames(closeButtonClassName || "")}
               onClick={() => setOpen(false)}
             >
               {closeButtonText ||
                 _10({
-                  id: "yz7wBu",
+                  id: "yz7wBu" /* Close */,
                 })}
             </ThemedButton>
           </Stack>
@@ -273,28 +275,28 @@ function AppDialog({
     </TransitionChild>
   );
   return (
-    <Transition show={open} as={React.Fragment} className="custom-theme">
+    <Transition show={open} as={Fragment} className="custom-theme">
       <Dialog
         as="div"
         data-element-id={value}
-        className={callback(
+        className={joinClassNames(
           "fixed inset-0 overflow-y-auto w-screen",
           customZ || "z-[70] ",
         )}
         onClose={
-          openingPopupIDs[openingPopupIDs.length - 1] === value2
+          openingPopupIDs[openingPopupIDs.length - 1] === id
             ? setOpen
             : () => {}
         }
       >
         <div
-          className={callback(
+          className={joinClassNames(
             "flex justify-center min-h-screen px-4 pb-20 text-center sm:block sm:p-0",
             position === "top" ? "items-start pt-12" : "items-center pt-4",
           )}
         >
           <TransitionChild
-            as={React.Fragment}
+            as={Fragment}
             enter="ease-out duration-300"
             enterFrom="opacity-0"
             enterTo="opacity-100"
@@ -303,7 +305,7 @@ function AppDialog({
             leaveTo="opacity-0"
           >
             <DialogBackdrop
-              className={callback(
+              className={joinClassNames(
                 "fixed inset-0 bg-gray-800 transition-all",
                 transparentBackdrop
                   ? "bg-opacity-0"
@@ -322,7 +324,7 @@ function AppDialog({
           <FreezeView freeze={!open}>
             {draggable ? (
               <ReactDraggable.default
-                nodeRef={ref}
+                nodeRef={dialogPanelRef}
                 handle=".modal-handle"
                 onStart={() => {
                   setCount((previousCount) => previousCount + 1);

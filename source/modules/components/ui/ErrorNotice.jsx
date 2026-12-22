@@ -1,4 +1,4 @@
-import { joinClassNames } from "../../ChatUtilitiesParts/helpers/joinClassNames.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
 import { ERROR_NOTICE_CLASS } from "../../ui/AccountFormStyles.jsx";
 
 // A red box for an error message.

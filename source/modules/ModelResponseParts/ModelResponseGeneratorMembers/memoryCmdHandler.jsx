@@ -6,7 +6,7 @@ import {
 import { tryParseJson } from "../../ChatUtilities.jsx";
 export async function memoryCmdHandler({ callID, params }) {
   try {
-    let runMemoryCommandResult = runMemoryCommand({
+    const runMemoryCommandResult = runMemoryCommand({
       store: await this._getMemoryStore(),
       params,
       scopes: this._memoryScopes,
@@ -32,12 +32,12 @@ export async function memoryCmdHandler({ callID, params }) {
         inputParams: typeof params == "string" ? tryParseJson(params) : params,
       },
     });
-  } catch (error2) {
-    console.error("memory command error", error2);
+  } catch (error) {
+    console.error("memory command error", error);
     return this._toolErrorMessage({
       name: MEMORY_COMMAND_FUNCTION_ID,
       callID,
-      message: error2.message || "Unable to run memory command.",
+      message: error.message || "Unable to run memory command.",
       pluginUUID: MEMORY_PLUGIN_UUID,
     });
   }

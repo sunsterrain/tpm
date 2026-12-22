@@ -12,11 +12,10 @@ import { getAppStorage } from "../Storage.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useInstalledModels } from "../providers/InstalledModelsHook.jsx";
 import { Trans } from "@lingui/react";
-import * as React from "react";
+import { useState } from "react";
 import { CloudShare } from "./CloudShare.jsx";
-import { TextShareCopyButtonView } from "./TextShareCopyButtonView.jsx";
-import { ShareFineTuneCopyButtonView } from "./ShareFineTuneCopyButtonView.jsx";
-import "react/jsx-runtime";
+import { TextShareCopyButton } from "./TextShareCopyButton.jsx";
+import { ShareFineTuneCopyButton } from "./ShareFineTuneCopyButton.jsx";
 import { DialogHeading } from "../components/ui/DialogHeading.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
@@ -29,19 +28,22 @@ export function ShareChatLink({
   onOpenManageSharedLinks,
   showManageSharedLinks,
 }) {
-  let [userProfiles6] = useUserProfiles6([]),
-    found = (userProfiles6 || []).find((item) => item.isCurrent),
-    [text, setText] = React.useState(""),
-    [chatData, setChatData] = React.useState(null),
-    { getModelInfo } = useInstalledModels(),
-    chatRuntimeContext = useChatRuntimeContext(),
-    { chatFeatures } = chatRuntimeContext.serverHostConfig;
+  const [userProfiles] = useUserProfiles6([]);
+  const found = (userProfiles || []).find(
+    (userProfile) => userProfile.isCurrent,
+  );
+  const [text, setText] = useState("");
+  const [chatData, setChatData] = useState(null);
+  const { getModelInfo } = useInstalledModels();
+  const chatRuntimeContext = useChatRuntimeContext();
+  const { chatFeatures } = chatRuntimeContext.serverHostConfig;
   useMountEffect(() => {
     (async () => {
-      let value = await getAppStorage().get("CHAT_" + chatID);
+      const value = await getAppStorage().get("CHAT_" + chatID);
       if (value) {
-        let callback = (value2) => value2 && !value2.source && !value2.system,
-          modelInfo = getModelInfo(value.model);
+        const callback = (modelInfo) =>
+          modelInfo && !modelInfo.source && !modelInfo.system;
+        const modelInfo = getModelInfo(value.model);
         setChatData({
           ...value,
           modelInfo: callback(modelInfo)
@@ -60,13 +62,9 @@ export function ShareChatLink({
             : undefined,
           messages: value.messages.map((message) => {
             if (message.role === "system") {
-              let {
-                isPinned: isPinned2,
-                threads: threads2,
-                ...value2
-              } = message;
+              const { isPinned, threads, ...rest } = message;
               return {
-                ...value2,
+                ...rest,
                 content: message.originalContent,
               };
             }
@@ -77,37 +75,33 @@ export function ShareChatLink({
                 primaryResponseID: message.primaryResponseID || null,
                 responses: (message.responses || [])
                   .filter(Boolean)
-                  .map((item) => {
-                    let modelInfo2 = getModelInfo(item.model);
+                  .map((response) => {
+                    const modelInfo = getModelInfo(response.model);
                     return {
-                      id: item.id,
-                      model: item.model,
-                      ...(callback(modelInfo2)
+                      id: response.id,
+                      model: response.model,
+                      ...(callback(modelInfo)
                         ? {
                             modelInfo: {
-                              title: modelInfo2.title,
-                              iconUrl: modelInfo2.iconUrl,
+                              title: modelInfo.title,
+                              iconUrl: modelInfo.iconUrl,
                             },
                           }
                         : {}),
-                      combined: item.combined,
-                      finalizePrompt: item.finalizePrompt,
-                      error: item.error,
-                      messages: (item.messages || [])
+                      combined: response.combined,
+                      finalizePrompt: response.finalizePrompt,
+                      error: response.error,
+                      messages: (response.messages || [])
                         .filter(Boolean)
-                        .map((item2) => {
-                          let {
-                            isPinned: isPinned2,
-                            threads: threads2,
-                            ...value2
-                          } = item2;
-                          return value2;
+                        .map((message) => {
+                          const { isPinned, threads, ...rest } = message;
+                          return rest;
                         }),
                     };
                   }),
               };
-            let { isPinned, threads, ...value3 } = message;
-            return value3;
+            const { isPinned, threads, ...rest } = message;
+            return rest;
           }),
           ...(found?.picURL
             ? {
@@ -118,28 +112,28 @@ export function ShareChatLink({
       }
     })();
   });
-  let isDisabled = !chatRuntimeContext.userCanUse("share"),
-    chatData2 = chatData
-      ? {
-          ...chatData,
-          messages: chatData.messages.flatMap((message) => {
-            if (message.type === "tm_multi_responses") {
-              let found2 =
-                message.responses?.find(
-                  (response) =>
-                    response.id ===
-                    (message.primaryResponseID || message.responses[0]?.id),
-                ) || message.responses?.[0];
-              return (found2?.messages || []).filter(Boolean);
-            }
-            return message;
-          }),
-        }
-      : null;
+  const isDisabled = !chatRuntimeContext.userCanUse("share");
+  const chatData2 = chatData
+    ? {
+        ...chatData,
+        messages: chatData.messages.flatMap((message) => {
+          if (message.type === "tm_multi_responses") {
+            const found =
+              message.responses?.find(
+                (response) =>
+                  response.id ===
+                  (message.primaryResponseID || message.responses[0]?.id),
+              ) || message.responses?.[0];
+            return (found?.messages || []).filter(Boolean);
+          }
+          return message;
+        }),
+      }
+    : null;
   return (
     <div>
       <DialogHeading>
-        <Trans id="uD5_Z-" />
+        <Trans id="uD5_Z-" /* Share This Chat */ />
       </DialogHeading>
       {text === "typingmind" ? (
         <CloudShare
@@ -148,11 +142,11 @@ export function ShareChatLink({
           onOpenManageSharedLinks={onOpenManageSharedLinks}
         />
       ) : text === "text" ? (
-        <TextShareCopyButtonView chatData={chatData2} />
+        <TextShareCopyButton chatData={chatData2} />
       ) : text === "html" ? (
         <LazyShareChatHtml chatData={chatData2} />
       ) : text === "json-fine-tune" ? (
-        <ShareFineTuneCopyButtonView chatData={chatData2} />
+        <ShareFineTuneCopyButton chatData={chatData2} />
       ) : (
         <div>
           {isDisabled ? (
@@ -161,7 +155,7 @@ export function ShareChatLink({
             </Stack>
           ) : (
             <Stack textSize="lg" weight="semibold" textAlign="center">
-              <Trans id="D0hPsf" />
+              <Trans id="D0hPsf" /* How do you want to share this chat? */ />
             </Stack>
           )}
           <Stack my="4">
@@ -175,12 +169,14 @@ export function ShareChatLink({
                 >
                   <CloudIcon className="h-5 w-5" />
                   <span>
-                    <Trans id="WNypG5" />
+                    <Trans id="WNypG5" /* Secret Link */ />
                   </span>
                 </ActionButton>
               </Row>
               <div>
-                <Trans id="qedMtm" />
+                <Trans
+                  id="qedMtm" /* Upload and create a secret link that can be viewed by anyone who has the link. */
+                />
               </div>
               <Row justify="end">
                 <ActionButton
@@ -191,12 +187,14 @@ export function ShareChatLink({
                 >
                   <DocumentTextIcon className="h-5 w-5" />
                   <span>
-                    <Trans id="yJvxHg" />
+                    <Trans id="yJvxHg" /* Text (Markdown) */ />
                   </span>
                 </ActionButton>
               </Row>
               <div>
-                <Trans id="TwWdwu" />
+                <Trans
+                  id="TwWdwu" /* Share conversation in Markdown text format */
+                />
               </div>
               <Row justify="end">
                 <ActionButton
@@ -207,14 +205,14 @@ export function ShareChatLink({
                 >
                   <JsonFileIcon className="h-5 w-5" />
                   <span>
-                    <Trans id="B2Zb_F" />
+                    <Trans id="B2Zb_F" /* JSON */ />
                   </span>
                 </ActionButton>
               </Row>
               <div>
                 <Trans
                   id="XJyskP"
-                  components={{
+                  /* Download as JSON file that can be used for <0>fine-tuning</0> */ components={{
                     0: (
                       <TextLink
                         data-element-id="share-chat-fine-tuning-docs-link"
@@ -237,12 +235,12 @@ export function ShareChatLink({
                 >
                   <DocumentTextIcon className="h-5 w-5" />
                   <span>
-                    <Trans id="94nlq2" />
+                    <Trans id="94nlq2" /* HTML Webpage */ />
                   </span>
                 </ActionButton>
               </Row>
               <div>
-                <Trans id="5zYChD" />
+                <Trans id="5zYChD" /* Share conversation in HTML format */ />
               </div>
               {!IS_TYPINGMIND_MAC_APP && (
                 <>
@@ -255,12 +253,12 @@ export function ShareChatLink({
                     >
                       <PdfFileIcon className="h-5 w-5" />
                       <span>
-                        <Trans id="R3vQ4L" />
+                        <Trans id="R3vQ4L" /* Print / PDF */ />
                       </span>
                     </ActionButton>
                   </Row>
                   <div>
-                    <Trans id="8AUk5H" />
+                    <Trans id="8AUk5H" /* Print this page or save as PDF */ />
                   </div>
                 </>
               )}

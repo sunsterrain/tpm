@@ -1,71 +1,77 @@
-import * as React from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import stableStringify from "fast-json-stable-stringify";
-function useEventListener(value, value2, element, value3) {
-  element === undefined && (element = globalThis);
-  value3 === undefined && (value3 = {});
-  var ref = React.useRef(),
-    capture = value3.capture,
-    passive = value3.passive,
-    once = value3.once;
-  React.useEffect(
+function useEventListener(value, event, element, value3) {
+  if (element === undefined) {
+    element = globalThis;
+  }
+  if (value3 === undefined) {
+    value3 = {};
+  }
+  const ref = useRef();
+  const capture = value3.capture;
+  const passive = value3.passive;
+  const once = value3.once;
+  useEffect(
     function () {
-      ref.current = value2;
+      ref.current = event;
     },
-    [value2],
+    [event],
   );
-  React.useEffect(
+  useEffect(
     function () {
       if (element && element.addEventListener) {
-        var helper = function (value4) {
-            return ref.current(value4);
-          },
-          options = {
-            capture,
-            passive,
-            once,
-          };
-        element.addEventListener(value, helper, options);
+        var handleEvent = function (value4) {
+          return ref.current(value4);
+        };
+        var options = {
+          capture,
+          passive,
+          once,
+        };
+        element.addEventListener(value, handleEvent, options);
         return function () {
-          element.removeEventListener(value, helper, options);
+          element.removeEventListener(value, handleEvent, options);
         };
       }
     },
     [value, element, capture, passive, once],
   );
 }
-let sharedStates = {},
-  initialStates = {},
-  getLocalStorage = () =>
-    globalThis.localStorage
+const sharedStates = {};
+const initialStates = {};
+const getLocalStorage = () =>
+  globalThis.localStorage
+    ? globalThis.localStorage
+    : typeof globalThis !== "undefined" && globalThis.localStorage
       ? globalThis.localStorage
-      : "u" > typeof globalThis && globalThis.localStorage
-        ? globalThis.localStorage
-        : typeof window !== "undefined" && window.localStorage
-          ? window.localStorage
-          : "u" > typeof localStorage
-            ? localStorage
-            : null;
+      : typeof window !== "undefined" && window.localStorage
+        ? window.localStorage
+        : typeof localStorage !== "undefined"
+          ? localStorage
+          : null;
 const createPersistedState = (props) =>
   ((value, value2 = getLocalStorage()) => {
     if (value2) {
-      let options = {
+      const options = {
         get(value3, callback2) {
-          let storedValue = value2.getItem(value3),
-            callback2Result =
-              typeof callback2 == "function" ? callback2() : callback2;
-          return storedValue === "null" && callback2 === undefined
-            ? null
-            : storedValue === null ||
-                storedValue === "null" ||
-                storedValue === undefined
-              ? callback2Result
-              : ((json, value4) => {
-                  try {
-                    return JSON.parse(json);
-                  } catch (error) {
-                    return value4;
-                  }
-                })(storedValue, callback2Result);
+          const storedValue = value2.getItem(value3);
+          const callback2Result =
+            typeof callback2 == "function" ? callback2() : callback2;
+          if (storedValue === "null" && callback2 === undefined) return null;
+          if (
+            storedValue === null ||
+            storedValue === "null" ||
+            storedValue === undefined
+          ) {
+            return callback2Result;
+          }
+          return ((json, value4) => {
+            try {
+              return JSON.parse(json);
+            } catch (error) {
+              return value4;
+            }
+          })(storedValue, callback2Result);
         },
         set(value3, value4) {
           value2.setItem(value3, JSON.stringify(value4));
@@ -73,42 +79,48 @@ const createPersistedState = (props) =>
       };
       return (value3) =>
         ((value4, value5, { get, set }) => {
-          let ref = React.useRef(null),
-            [state, setState] = React.useState(() => get(value5, value4)),
-            ref2 = React.useRef([]);
+          const ref = useRef(null);
+          const [state, setState] = useState(() => get(value5, value4));
+          const ref2 = useRef([]);
           useEventListener("storage", ({ key, newValue }) => {
             if (key === value5) {
-              let state2;
+              let parsedNewValue;
               try {
-                state2 = JSON.parse(newValue);
+                parsedNewValue = JSON.parse(newValue);
               } catch (error) {
                 console.error("usePersistedState failed to parse", key, error);
-                state2 = value4;
+                parsedNewValue = value4;
               }
-              state !== state2 && setState(state2);
+              if (state !== parsedNewValue) {
+                setState(parsedNewValue);
+              }
             }
           });
-          React.useEffect(() => {
-            sharedStates[value5] ||
-              (sharedStates[value5] = {
+          useEffect(() => {
+            if (!sharedStates[value5]) {
+              sharedStates[value5] = {
                 callbacks: [],
                 value: state,
-              });
+              };
+            }
             sharedStates[value5].callbacks.push(setState);
             ref.current = {
               deregister() {
-                let callbacks = sharedStates[value5].callbacks,
-                  index = callbacks.indexOf(setState);
-                index > -1 && callbacks.splice(index, 1);
+                const callbacks = sharedStates[value5].callbacks;
+                const index = callbacks.indexOf(setState);
+                if (index > -1) {
+                  callbacks.splice(index, 1);
+                }
               },
               emit(value6) {
                 if (sharedStates[value5].value !== value6) {
                   sharedStates[value5].value = value6;
                   sharedStates[value5].callbacks.forEach((callback2) => {
-                    setState !== callback2 &&
+                    if (setState !== callback2) {
                       setTimeout(() => {
                         callback2(value6);
                       }, 0);
+                    }
                   });
                 }
               },
@@ -119,7 +131,7 @@ const createPersistedState = (props) =>
                   "usePersistedState is unmounting with pending updates, flushing to storage",
                 );
                 let getResult = get(value5, value4);
-                for (let item of ref2.current) getResult = item(getResult);
+                for (const item of ref2.current) getResult = item(getResult);
                 set(value5, getResult);
                 ref.current.emit(getResult);
               }
@@ -128,10 +140,10 @@ const createPersistedState = (props) =>
           }, [value5]);
           return [
             state,
-            React.useCallback(
+            useCallback(
               (callback2) => {
                 {
-                  let event = new Event("local-storage");
+                  const event = new Event("local-storage");
                   event.key = value5;
                   window.dispatchEvent(event);
                 }
@@ -141,31 +153,35 @@ const createPersistedState = (props) =>
                     try {
                       let callback2Result = callback2(previousState);
                       if (callback2Result === null && value4 !== undefined) {
-                        value4 !== null &&
+                        if (value4 !== null) {
                           console.warn(
                             `[usePersistedState Note] A persisted state with null value will be set to the default non-null value. ${value5} is now set to:`,
                             value4,
                           );
+                        }
                         callback2Result = value4;
                       }
                       set(value5, callback2Result);
                       ref.current.emit(callback2Result);
                       return callback2Result;
                     } finally {
-                      let index = ref2.current.findIndex(
+                      const index = ref2.current.findIndex(
                         (item) => item === callback2,
                       );
-                      -1 !== index && ref2.current.splice(index, 1);
+                      if (index !== -1) {
+                        ref2.current.splice(index, 1);
+                      }
                     }
                   });
                 } else {
                   let state2 = callback2;
                   if (state2 === null && value4 !== undefined) {
-                    value4 !== null &&
+                    if (value4 !== null) {
                       console.warn(
                         `[usePersistedState Note] A persisted state with null value will be set to the default non-null value. ${value5} is now set to:`,
                         value4,
                       );
+                    }
                     state2 = value4;
                   }
                   set(value5, state2);
@@ -184,8 +200,8 @@ const createPersistedState = (props) =>
             }
             {
               if (value5 === initialStates[value4]) return value5;
-              let value6 = stableStringify(value5),
-                value7 = stableStringify(initialStates[value4]);
+              const value6 = stableStringify(value5);
+              const value7 = stableStringify(initialStates[value4]);
               return value6 === value7
                 ? initialStates[value4]
                 : (console.error(
@@ -198,7 +214,7 @@ const createPersistedState = (props) =>
           options,
         );
     }
-    return React.useState;
+    return useState;
   })("TM_" + props);
 export { useEventListener };
 export { createPersistedState };

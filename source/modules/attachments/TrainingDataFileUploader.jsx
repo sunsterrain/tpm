@@ -1,127 +1,129 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
 import { v4 as uuidv4 } from "uuid";
 import { saveBlob as ChatStorage_y } from "../ChatStorage.jsx";
-import * as React from "react";
+import { memo, useRef, useState } from "react";
 import { toast } from "react-hot-toast";
 import { PaperclipIcon } from "../ChatStorage.jsx";
 import { filesToAttachments } from "./AttachmentContentBuilders.jsx";
-import { joinClassNames } from "../ChatUtilities.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+import "../ChatUtilities.jsx";
 import { useFileUploader } from "../ModelResponse.jsx";
 import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { HiddenInput } from "../components/common/HiddenInput.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
-let TrainingDataFileUploader = React.memo(function ({
+const TrainingDataFileUploader = memo(function ({
   onAttachmentsParsed,
   disabled,
   forceUploadFile,
   storeAsMemoryBlob,
 }) {
-  let { i18n, _: _ } = useLingui(),
-    [isDisabled, setIsDisabled] = React.useState(false),
-    { uploadFileToCurrentUserStorage } = useFileUploader(),
-    inputRef = React.useRef(null),
-    handleChange = async (event) => {
-      setIsDisabled(true);
-      try {
-        let map = new Map(),
-          isMissing = storeAsMemoryBlob && !forceUploadFile,
-          items = await filesToAttachments(event.target.files, {
-            saveBlob: isMissing
-              ? async ({ id: id, blob }) => {
-                  map.set(id, URL.createObjectURL(blob));
-                }
-              : ChatStorage_y,
-          }),
-          mapped = items
-            .filter((item) => item instanceof Error)
-            .map((item) => item.message);
-        if (mapped.length) {
-          let joined = mapped
-            .map((item) =>
-              handleI18nMessage({
-                i18n,
-                message: item,
-              }),
-            )
-            .join(", ");
-          toast.error(
-            _({
-              id: "XqGZLt",
-              values: {
-                unsupportedFileList: joined,
-              },
+  const { i18n, _ } = useLingui();
+  const [isDisabled, setIsDisabled] = useState(false);
+  const { uploadFileToCurrentUserStorage } = useFileUploader();
+  const inputRef = useRef(null);
+  const handleChange = async (event) => {
+    setIsDisabled(true);
+    try {
+      const map = new Map();
+      const isMissing = storeAsMemoryBlob && !forceUploadFile;
+      const items = await filesToAttachments(event.target.files, {
+        saveBlob: isMissing
+          ? async ({ id, blob }) => {
+              map.set(id, URL.createObjectURL(blob));
+            }
+          : ChatStorage_y,
+      });
+      const mapped = items
+        .filter((item) => item instanceof Error)
+        .map((item) => item.message);
+      if (mapped.length) {
+        const joined = mapped
+          .map((item) =>
+            handleI18nMessage({
+              i18n,
+              message: item,
             }),
-          );
-        }
-        let items2 = items;
-        isMissing &&
-          (items2 = items.map((item) => {
-            if (item instanceof Error) return item;
-            let value = map.get(item.metadata?.localBlobID);
-            return value
-              ? {
-                  ...item,
-                  metadata: {
-                    ...item.metadata,
-                    localBlobID: undefined,
-                    memoryBlobURL: value,
-                  },
-                }
-              : item;
-          }));
-        forceUploadFile &&
-          (items2 = await Promise.all(
-            items.map(async (item, index) => {
-              if (item instanceof Error) return item;
-              let value = event.target.files[index],
-                { blobURL, errorMessage, blobID } =
-                  await uploadFileToCurrentUserStorage({
-                    file: value,
-                  });
-              if (errorMessage) throw Error(errorMessage);
-              return {
-                ...item,
-                metadata: {
-                  ...item.metadata,
-                  localBlobID: undefined,
-                },
-                blobID,
-                sync: {
-                  blobID,
-                  at: new Date(),
-                  url: blobURL,
-                },
-              };
-            }),
-          ));
-        let mapped2 = items2
-          .filter((item) => !!item && !(item instanceof Error))
-          .map((item) => ({
-            ...item,
-            id: uuidv4(),
-          }));
-        onAttachmentsParsed(mapped2);
-      } catch (error) {
-        console.error("Error while reading file: ", error);
-        let handleI18nMessageResult = handleI18nMessage({
-          i18n,
-          message: error.message,
-        });
+          )
+          .join(", ");
         toast.error(
           _({
-            id: "Uhcg5w",
+            id: "XqGZLt" /* Unsupported files: {unsupportedFileList} */,
             values: {
-              errorMessage: handleI18nMessageResult,
+              unsupportedFileList: joined,
             },
           }),
         );
       }
-      setIsDisabled(false);
-      event.target.value = "";
-    };
+      let items2 = items;
+      if (isMissing) {
+        items2 = items.map((item) => {
+          if (item instanceof Error) return item;
+          const memoryBlobURL = map.get(item.metadata?.localBlobID);
+          return memoryBlobURL
+            ? {
+                ...item,
+                metadata: {
+                  ...item.metadata,
+                  localBlobID: undefined,
+                  memoryBlobURL,
+                },
+              }
+            : item;
+        });
+      }
+      if (forceUploadFile) {
+        items2 = await Promise.all(
+          items.map(async (item, index) => {
+            if (item instanceof Error) return item;
+            const file = event.target.files[index];
+            const { blobURL, errorMessage, blobID } =
+              await uploadFileToCurrentUserStorage({
+                file,
+              });
+            if (errorMessage) throw Error(errorMessage);
+            return {
+              ...item,
+              metadata: {
+                ...item.metadata,
+                localBlobID: undefined,
+              },
+              blobID,
+              sync: {
+                blobID,
+                at: new Date(),
+                url: blobURL,
+              },
+            };
+          }),
+        );
+      }
+      const mapped2 = items2
+        .filter((item) => !!item && !(item instanceof Error))
+        .map((item) => ({
+          ...item,
+          id: uuidv4(),
+        }));
+      onAttachmentsParsed(mapped2);
+    } catch (error) {
+      console.error("Error while reading file: ", error);
+      const handleI18nMessageResult = handleI18nMessage({
+        i18n,
+        message: error.message,
+      });
+      toast.error(
+        _({
+          id: "Uhcg5w" /* Error: {errorMessage} */,
+          values: {
+            errorMessage: handleI18nMessageResult,
+          },
+        }),
+      );
+    }
+    setIsDisabled(false);
+    event.target.value = "";
+  };
   return (
     <>
       <Button
@@ -146,7 +148,7 @@ let TrainingDataFileUploader = React.memo(function ({
           <PaperclipIcon className="w-5 h-5" />
         )}
         <span>
-          <Trans id="Vhdpu5" />
+          <Trans id="Vhdpu5" /* Select files */ />
         </span>
       </Button>
       <HiddenInput

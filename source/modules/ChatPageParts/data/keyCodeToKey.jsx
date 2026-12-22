@@ -1,4 +1,4 @@
-export let keyCodeToKey = {
+export const keyCodeToKey = {
   65: "a",
   66: "b",
   67: "c",

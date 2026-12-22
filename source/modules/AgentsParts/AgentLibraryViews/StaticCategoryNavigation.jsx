@@ -6,7 +6,7 @@ import { EditPencilIcon } from "../../icons/EditPencilIcon.jsx";
 import { CopyIcon } from "../../icons/CopyIcon.jsx";
 import { GridIcon } from "../../icons/GridIcon.jsx";
 import { ListLayoutIcon } from "../../icons/ListLayoutIcon.jsx";
-import { sx, LockFilledIcon, FolderSearchIcon } from "../../Agents.jsx";
+import { LockFilledIcon, FolderSearchIcon } from "../../Agents.jsx";
 import { ShareIcon } from "../../icons/ClockSearchAndUtilityIcons.jsx";
 import { v4 as uuidv4 } from "uuid";
 import { cloneValue, isAgentPinned } from "../../ChatUtilities.jsx";
@@ -21,8 +21,7 @@ import {
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { toast } from "react-hot-toast";
-import "react/jsx-runtime";
-import { AgentsEmptyCreateButtonView } from "../AgentsEmptyCreateButtonView.jsx";
+import { AgentsEmptyCreateButton } from "../AgentsEmptyCreateButton.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
 import { Column } from "../../components/ui/Column.jsx";
@@ -30,39 +29,40 @@ import { Row } from "../../components/ui/Row.jsx";
 import { SplitRow } from "../../components/ui/SplitRow.jsx";
 import { ContainerBox } from "../../components/ui/ContainerBox.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
 export function StaticCategoryNavigation({
-  em: em2,
-  F: F10,
-  ej: ej2,
-  eu: eu2,
+  em2,
+  F10,
+  filteredAgents,
+  handleClick: eu2,
   selectedCategory,
   setCharacterListLayout,
   characterListLayout,
   characterListSortBy,
   setCharacterListSortBy,
   setEditingCharacter,
-  eo: eo2,
-  ey: ey2,
-  S: S10,
-  O: O10,
+  canUsePremiumAgents,
+  ey2,
+  setUserCharacters,
+  O10,
   scheduleSync,
   onShare,
   setDeletedCharacterIDs,
   deleteAllCharacterVersions,
   characterSettings,
   setCharacterSettings,
-  eb: eb2,
+  handleUpdate,
   pinnedCharacterOrder,
   setPinnedCharacterOrder,
   onCharacterSelected,
   allowEditCreate,
-  k: value,
-  eh: eh2,
+  debouncedValue,
+  isChatFeatureEnabledResult: canAddNew,
   setShowAddCharacter,
 }) {
   return (
     <Row position="relative" fullWidth pt="2" pb="8" align="none">
-      {em2 || !F10 || ej2.length === 0 ? null : (
+      {em2 || !F10 || filteredAgents.length === 0 ? null : (
         <nav className="h-5/6 fixed ms-6 w-48 lg:block hidden">
           <Root className="h-full w-full -ms-3 ps-1" type="hover">
             <Viewport className="h-full w-full">
@@ -72,24 +72,24 @@ export function StaticCategoryNavigation({
                 pb="6"
                 data-element-id="static-category-navigation"
               >
-                {ej2.map((item) => (
+                {filteredAgents.map((agent) => (
                   <button
                     data-element-id="agents-category-nav-item"
-                    data-element-key={item.id}
-                    onClick={() => eu2(item.id)}
-                    className={sx(
-                      selectedCategory === item.id
+                    data-element-key={agent.id}
+                    onClick={() => eu2(agent.id)}
+                    className={joinClassNames(
+                      selectedCategory === agent.id
                         ? "bg-blue-100 dark:bg-gray-600/70"
                         : "hover:bg-gray-200",
                       "text-sm w-full truncate max-w-[180px] text-start font-medium cursor-default px-2 py-2 transition-all rounded-md dark:hover:bg-gray-600/70 focus-visible:outline-blue-500",
                     )}
-                    aria-current={selectedCategory === item.id || undefined}
-                    key={item.id}
+                    aria-current={selectedCategory === agent.id || undefined}
+                    key={agent.id}
                   >
                     <Trans
                       id="J_hVSQ"
-                      values={{
-                        0: item.title,
+                      /* {0} */ values={{
+                        0: agent.title,
                       }}
                     />
                   </button>
@@ -105,10 +105,10 @@ export function StaticCategoryNavigation({
           </Root>
         </nav>
       )}
-      <div className={sx("flex-grow lg:ps-48 lg:ms-5")}>
+      <div className={joinClassNames("flex-grow lg:ps-48 lg:ms-5")}>
         {F10 ? (
           <ContainerBox px="6">
-            {ej2?.length > 0 ? (
+            {filteredAgents?.length > 0 ? (
               <>
                 <Row justify="end" spaceX="4" mb="2">
                   <div className="text-gray-500 opacity-0 pointer-events-none @[640px]:pointer-events-auto @[640px]:opacity-100 hover:bg-gray-100 group flex sm:justify-center rounded transition-colors w-fit dark:hover:bg-zinc-700">
@@ -126,7 +126,7 @@ export function StaticCategoryNavigation({
                         data-element-id="agents-layout-button"
                         data-element-key={item.id}
                         onClick={() => setCharacterListLayout(item.id)}
-                        className={sx(
+                        className={joinClassNames(
                           characterListLayout === item.id
                             ? "bg-gray-200 text-gray-800 group-hover:bg-gray-300 transition-colors dark:bg-zinc-700 dark:group-hover:bg-zinc-600 dark:text-gray-300"
                             : "",
@@ -148,26 +148,26 @@ export function StaticCategoryNavigation({
                   >
                     <option value="title">
                       {"↓ "}
-                      <Trans id="MHrjPM" />
+                      <Trans id="MHrjPM" /* Title */ />
                     </option>
                     <option value="lastUsedAt">
-                      <Trans id="tKCBU0" />
+                      <Trans id="tKCBU0" /* Last Used */ />
                     </option>
                     <option value="createdAt">
-                      <Trans id="JwWiPD" />
+                      <Trans id="JwWiPD" /* Last Created */ />
                     </option>
                   </select>
                 </Row>
                 <Stack space="10" spaceMd="12">
-                  {ej2.map((item, index) => (
+                  {filteredAgents.map((agent, index) => (
                     <div
                       className="scroll-mt-32 md:scroll-mt-[7.3rem]"
-                      id={item.id}
-                      key={item.id}
+                      id={agent.id}
+                      key={agent.id}
                     >
                       <Row group mb="4">
                         <div className="text-2xl font-semibold">
-                          {item.title}
+                          {agent.title}
                         </div>
                       </Row>
                       {((
@@ -176,37 +176,39 @@ export function StaticCategoryNavigation({
                           showButtons = ["clone", "edit", "remove", "share"],
                         } = {},
                       ) => {
-                        let items = sortAgents(value2, characterListSortBy);
+                        const items = sortAgents(value2, characterListSortBy);
                         return (
                           <div
-                            className={sx(
+                            className={joinClassNames(
                               "",
                               characterListLayout === "list"
                                 ? "grid grid-cols-1 gap-4"
                                 : "grid @[640px]:grid-cols-2 @[1000px]:grid-cols-3 @[1400px]:grid-cols-4 grid-cols-1 gap-4",
                             )}
                           >
-                            {items.map((item2) => {
-                              let length =
+                            {items.map((character) => {
+                              const length =
                                 showButtons &&
                                 showButtons.length &&
-                                item2.type !== "org-system" &&
-                                item2.type !== "system" &&
+                                character.type !== "org-system" &&
+                                character.type !== "system" &&
                                 showButtons.includes("edit");
                               return (
                                 <div
                                   data-element-id="one-ai-character-block"
-                                  data-element-key={item2.id}
+                                  data-element-key={character.id}
                                   onClick={() => {
-                                    length && setEditingCharacter(item2);
+                                    if (length) {
+                                      setEditingCharacter(character);
+                                    }
                                   }}
-                                  className={sx(
+                                  className={joinClassNames(
                                     length
                                       ? "cursor-pointer"
                                       : "cursor-default",
                                     "border w-full border-gray-200 rounded-xl overflow-hidden p-4 text-start flex flex-col items-start justify-between hover:shadow-md transition-all dark:border-gray-600",
                                   )}
-                                  key={item2.id}
+                                  key={character.id}
                                 >
                                   <Row
                                     align="start"
@@ -216,7 +218,7 @@ export function StaticCategoryNavigation({
                                   >
                                     <Stack shrinkNone>
                                       <ResolvedImageAndCharacterAvatar
-                                        character={item2}
+                                        character={character}
                                         size="medium"
                                       />
                                     </Stack>
@@ -233,13 +235,14 @@ export function StaticCategoryNavigation({
                                         gapX="2"
                                       >
                                         <div className="line-clamp-1 [unicode-bidi:plaintext]">
-                                          {item2.title}
+                                          {character.title}
                                         </div>
-                                        {item2.premium && !eo2 ? (
+                                        {character.premium &&
+                                        !canUsePremiumAgents ? (
                                           <span
                                             data-tooltip-id="global"
                                             data-tooltip-content={i18n._({
-                                              id: "gmIkCC",
+                                              id: "gmIkCC" /* This is a premium agent. Please buy a license to chat with it. */,
                                             })}
                                             className="ms-auto text-orange-500"
                                           >
@@ -248,7 +251,7 @@ export function StaticCategoryNavigation({
                                         ) : null}
                                       </SplitRow>
                                       <div className="text-xs text-gray-500 mb-auto whitespace-pre-line line-clamp-2">
-                                        {item2.description}
+                                        {character.description}
                                       </div>
                                     </Column>
                                   </Row>
@@ -263,94 +266,98 @@ export function StaticCategoryNavigation({
                                     {showButtons && showButtons.length ? (
                                       <Row
                                         data-element-id="agents-card-actions-panel"
-                                        data-element-key={item2.id}
+                                        data-element-key={character.id}
                                         onClick={(event) => {
                                           event.stopPropagation();
                                         }}
                                       >
                                         {showButtons.includes("clone") &&
-                                        item2.type !== "org-system"
+                                        character.type !== "org-system"
                                           ? ey2({
                                               icon: CopyIcon,
                                               tooltipContent: i18n._({
-                                                id: "9UQ730",
+                                                id: "9UQ730" /* Clone */,
                                               }),
                                               onClick: () =>
                                                 ((value3) => {
-                                                  let { title } = value3,
-                                                    options = {
-                                                      ...cloneValue(value3),
-                                                      syncedAt: undefined,
-                                                      title: i18n._({
-                                                        id: "d3xB1J",
-                                                        values: {
-                                                          originalTitle: title,
-                                                        },
-                                                      }),
-                                                      id: "a-" + uuidv4(),
-                                                      type: "user",
-                                                      sourceID: undefined,
-                                                    };
+                                                  const { title } = value3;
+                                                  const options = {
+                                                    ...cloneValue(value3),
+                                                    syncedAt: undefined,
+                                                    title: i18n._({
+                                                      id: "d3xB1J" /* {originalTitle} (New Copy) */,
+                                                      values: {
+                                                        originalTitle: title,
+                                                      },
+                                                    }),
+                                                    id: "a-" + uuidv4(),
+                                                    type: "user",
+                                                    sourceID: undefined,
+                                                  };
                                                   toast.success(
                                                     i18n._({
-                                                      id: "jrFXIj",
+                                                      id: "jrFXIj" /* Agent cloned successfully */,
                                                     }),
                                                   );
-                                                  S10([
+                                                  setUserCharacters([
                                                     ...(O10 || []),
                                                     options,
                                                   ]);
                                                   scheduleSync();
-                                                })(item2),
+                                                })(character),
                                             })
                                           : null}
                                         {showButtons.includes("edit") &&
-                                        item2.type !== "org-system"
+                                        character.type !== "org-system"
                                           ? ey2({
-                                              disabled: item2.type === "system",
+                                              disabled:
+                                                character.type === "system",
                                               disabledContent: i18n._({
-                                                id: "EqTwmj",
+                                                id: "EqTwmj" /* You cannot edit the system AI agents. Please clone them to make changes. */,
                                               }),
                                               icon: EditPencilIcon,
                                               tooltipContent: i18n._({
-                                                id: "ePK91l",
+                                                id: "ePK91l" /* Edit */,
                                               }),
                                               onClick: () =>
-                                                setEditingCharacter(item2),
+                                                setEditingCharacter(character),
                                             })
                                           : null}
                                         {showButtons.includes("share") &&
-                                        item2.type !== "org-system"
+                                        character.type !== "org-system"
                                           ? ey2({
-                                              disabled: item2.type === "system",
+                                              disabled:
+                                                character.type === "system",
                                               disabledContent: i18n._({
-                                                id: "kgSpG5",
+                                                id: "kgSpG5" /* You cannot share the system AI agents. Please clone them to share. */,
                                               }),
                                               icon: ShareIcon,
                                               tooltipContent: i18n._({
-                                                id: "Z8lGw6",
+                                                id: "Z8lGw6" /* Share */,
                                               }),
-                                              onClick: () => onShare(item2),
+                                              onClick: () => onShare(character),
                                             })
                                           : null}
                                         {showButtons.includes("remove") &&
-                                        item2.type !== "org-system" ? (
+                                        character.type !== "org-system" ? (
                                           <ConfirmationButton
                                             data-element-id="agents-card-delete-button"
-                                            data-element-key={item2.id}
+                                            data-element-key={character.id}
                                             onConfirmed={() => {
-                                              S10((items2) =>
-                                                items2.filter(
-                                                  (item3) =>
-                                                    item3.id !== item2.id,
-                                                ),
+                                              setUserCharacters(
+                                                (previousUserCharacters) =>
+                                                  previousUserCharacters.filter(
+                                                    (previousUserCharacter) =>
+                                                      previousUserCharacter.id !==
+                                                      character.id,
+                                                  ),
                                               );
                                               setDeletedCharacterIDs(
                                                 (
                                                   previousDeletedCharacterIDs,
                                                 ) => [
                                                   ...previousDeletedCharacterIDs,
-                                                  item2.id,
+                                                  character.id,
                                                 ],
                                               );
                                               scheduleSync();
@@ -360,10 +367,10 @@ export function StaticCategoryNavigation({
                                             confirmText={() => (
                                               <Text
                                                 aria-label={i18n._({
-                                                  id: "BTpdhg",
+                                                  id: "BTpdhg" /* Click to confirm */,
                                                 })}
                                                 data-tooltip-content={i18n._({
-                                                  id: "BTpdhg",
+                                                  id: "BTpdhg" /* Click to confirm */,
                                                 })}
                                                 data-tooltip-id="global"
                                                 padding="1.5"
@@ -373,16 +380,18 @@ export function StaticCategoryNavigation({
                                                 block
                                                 extraClassName="leading-4"
                                               >
-                                                <Trans id="Aqw8Kb" />
+                                                <Trans
+                                                  id="Aqw8Kb" /* Sure? */
+                                                />
                                               </Text>
                                             )}
                                           >
                                             <span
                                               aria-label={i18n._({
-                                                id: "t_YqKh",
+                                                id: "t_YqKh" /* Remove */,
                                               })}
                                               data-tooltip-content={i18n._({
-                                                id: "t_YqKh",
+                                                id: "t_YqKh" /* Remove */,
                                               })}
                                               data-tooltip-id="global"
                                               className="p-1.5 -m-1.5 block text-gray-400 hover:text-red-500 dark:hover:text-red-500"
@@ -394,50 +403,54 @@ export function StaticCategoryNavigation({
                                         {showButtons?.includes("add") ? null : (
                                           <button
                                             data-element-id="agents-card-pin-button"
-                                            data-element-key={item2.id}
-                                            className={sx(
+                                            data-element-key={character.id}
+                                            className={joinClassNames(
                                               isAgentPinned({
-                                                character: item2,
+                                                character,
                                                 characterSettings,
                                               })
                                                 ? "text-blue-500 opacity-100"
                                                 : "text-gray-400 hover:text-black dark:hover:text-white",
                                               "p-1.5 focus-visible:outline-blue-500 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:text-gray-200 disabled:select-none",
                                             )}
-                                            id={`pin-character-${item2.id}`}
+                                            id={`pin-character-${character.id}`}
                                             onClick={(event) => {
                                               let isMissing;
                                               event.stopPropagation();
                                               if (
-                                                item2.type === "org-system" ||
-                                                item2.type === "system"
+                                                character.type ===
+                                                  "org-system" ||
+                                                character.type === "system"
                                               ) {
                                                 isMissing = characterSettings[
-                                                  item2.id
+                                                  character.id
                                                 ]
-                                                  ? !characterSettings[item2.id]
-                                                      ?.pinned
-                                                  : !item2.pinned;
+                                                  ? !characterSettings[
+                                                      character.id
+                                                    ]?.pinned
+                                                  : !character.pinned;
                                                 setCharacterSettings({
                                                   ...characterSettings,
-                                                  [item2.id]: {
+                                                  [character.id]: {
                                                     ...(characterSettings[
-                                                      item2.id
+                                                      character.id
                                                     ] || {}),
                                                     pinned: isMissing,
                                                   },
                                                 });
                                               } else {
-                                                isMissing = !item2.pinned;
-                                                eb2({
-                                                  ...item2,
+                                                isMissing = !character.pinned;
+                                                handleUpdate({
+                                                  ...character,
                                                   pinned: isMissing,
                                                 });
                                               }
-                                              pinnedCharacterOrder &&
+                                              if (
+                                                pinnedCharacterOrder &&
                                                 Array.isArray(
                                                   pinnedCharacterOrder,
-                                                ) &&
+                                                )
+                                              ) {
                                                 setPinnedCharacterOrder(
                                                   (
                                                     previousPinnedCharacterOrder,
@@ -445,42 +458,44 @@ export function StaticCategoryNavigation({
                                                     isMissing
                                                       ? [
                                                           ...previousPinnedCharacterOrder,
-                                                          item2.id,
+                                                          character.id,
                                                         ]
                                                       : previousPinnedCharacterOrder.filter(
-                                                          (item3) =>
-                                                            item3 !== item2.id,
+                                                          (characterID) =>
+                                                            characterID !==
+                                                            character.id,
                                                         ),
                                                 );
+                                              }
                                             }}
                                             data-tooltip-id="global"
                                             data-tooltip-content={
                                               isAgentPinned({
-                                                character: item2,
+                                                character,
                                                 characterSettings,
                                               })
                                                 ? i18n._({
-                                                    id: "Vl0t8k",
+                                                    id: "Vl0t8k" /* Unpin this AI agent on the main page */,
                                                   })
                                                 : i18n._({
-                                                    id: "NGcwCb",
+                                                    id: "NGcwCb" /* Pin this AI agent on the main page */,
                                                   })
                                             }
                                             aria-label={
                                               isAgentPinned({
-                                                character: item2,
+                                                character,
                                                 characterSettings,
                                               })
                                                 ? i18n._({
-                                                    id: "Vl0t8k",
+                                                    id: "Vl0t8k" /* Unpin this AI agent on the main page */,
                                                   })
                                                 : i18n._({
-                                                    id: "NGcwCb",
+                                                    id: "NGcwCb" /* Pin this AI agent on the main page */,
                                                   })
                                             }
                                           >
                                             {isAgentPinned({
-                                              character: item2,
+                                              character,
                                               characterSettings,
                                             }) ? (
                                               <PinFilledIcon className="w-[18px] h-[18px]" />
@@ -495,18 +510,21 @@ export function StaticCategoryNavigation({
                                       data-element-id="chat-with-agent-button"
                                       onClick={() => {
                                         setTimeout(() => {
-                                          S10((items2) =>
-                                            items2.map((item3) =>
-                                              item3.id !== item2.id
-                                                ? item3
-                                                : {
-                                                    ...item3,
-                                                    lastUsedAt: new Date(),
-                                                  },
-                                            ),
+                                          setUserCharacters(
+                                            (previousUserCharacters) =>
+                                              previousUserCharacters.map(
+                                                (previousUserCharacter) =>
+                                                  previousUserCharacter.id !==
+                                                  character.id
+                                                    ? previousUserCharacter
+                                                    : {
+                                                        ...previousUserCharacter,
+                                                        lastUsedAt: new Date(),
+                                                      },
+                                              ),
                                           );
                                         }, 1e3);
-                                        onCharacterSelected(item2);
+                                        onCharacterSelected(character);
                                       }}
                                       style={{
                                         boxShadow:
@@ -514,7 +532,7 @@ export function StaticCategoryNavigation({
                                       }}
                                       className="whitespace-nowrap ms-auto text-xs font-medium text-gray-600 hover:text-black px-2.5 py-1 bg-gray-100 hover:bg-gray-200 transition-all dark:text-gray-200 dark:hover:text-white dark:hover:bg-gray-600 dark:bg-gray-700 rounded-full focus-visible:outline-blue-500 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:text-gray-200 disabled:select-none"
                                     >
-                                      <Trans id="Qy8_Ab" />
+                                      <Trans id="Qy8_Ab" /* Chat now */ />
                                     </button>
                                   </SplitRow>
                                 </div>
@@ -522,7 +540,7 @@ export function StaticCategoryNavigation({
                             })}
                           </div>
                         );
-                      })(item.data, {
+                      })(agent.data, {
                         showButtons: allowEditCreate
                           ? ["clone", "edit", "remove", "share"]
                           : [],
@@ -535,7 +553,7 @@ export function StaticCategoryNavigation({
           </ContainerBox>
         ) : null}
       </div>
-      {F10 && ej2?.length === 0 ? (
+      {F10 && filteredAgents?.length === 0 ? (
         <Column
           className="-ms-[50%]"
           pt="10"
@@ -546,20 +564,20 @@ export function StaticCategoryNavigation({
           gap="2"
           extraClassName="text-gray-600 dark:text-gray-300"
         >
-          {value ? (
+          {debouncedValue ? (
             <>
               <FolderSearchIcon className="h-10 w-10 text-gray-400" />
               <Trans
                 id="ypvWKm"
-                values={{
-                  debouncedSearch: value,
+                /* No AI agents found for "{debouncedSearch}" */ values={{
+                  debouncedSearch: debouncedValue,
                 }}
               />
             </>
           ) : (
             <CenteredRow className="min-h-[70vh]" py="8">
-              <AgentsEmptyCreateButtonView
-                canAddNew={eh2}
+              <AgentsEmptyCreateButton
+                canAddNew={canAddNew}
                 onCreateClick={() => setShowAddCharacter(true)}
               />
             </CenteredRow>

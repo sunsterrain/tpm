@@ -6,30 +6,32 @@ import {
 import { getAppStorage } from "../Storage.jsx";
 import { fetchWithTimeout } from "../ChatStorage.jsx";
 export async function handleKeyAsNewDevice({ key, asNewDevice = false }) {
-  let value = asNewDevice ? null : await getAppStorage().get("INSTANCE_ID");
+  const instanceID = asNewDevice
+    ? null
+    : await getAppStorage().get("INSTANCE_ID");
   try {
-    let individualAppBaseUrl = getIndividualAppBaseUrl(),
-      value2 = await fetchWithTimeout(
-        individualAppBaseUrl + "/api/license",
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({
-            key,
-            ...(value
-              ? {
-                  instanceID: value,
-                }
-              : {
-                  instanceName: getDeviceInstanceName(),
-                }),
-          }),
+    const individualAppBaseUrl = getIndividualAppBaseUrl();
+    const response = await fetchWithTimeout(
+      individualAppBaseUrl + "/api/license",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
         },
-        15e3,
-      );
-    if (value2.ok || [400, 429].includes(value2.status)) return value2;
+        body: JSON.stringify({
+          key,
+          ...(instanceID
+            ? {
+                instanceID,
+              }
+            : {
+                instanceName: getDeviceInstanceName(),
+              }),
+        }),
+      },
+      15e3,
+    );
+    if (response.ok || [400, 429].includes(response.status)) return response;
   } catch (error) {
     console.error("checking license failed on the first try", error);
   }
@@ -42,9 +44,9 @@ export async function handleKeyAsNewDevice({ key, asNewDevice = false }) {
       },
       body: JSON.stringify({
         key,
-        ...(value
+        ...(instanceID
           ? {
-              instanceID: value,
+              instanceID,
             }
           : {
               instanceName: getDeviceInstanceName(),

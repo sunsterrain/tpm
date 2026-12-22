@@ -1,4 +1,3 @@
-import "react/jsx-runtime";
 import { getAppStorage, getLocalStorage } from "./Storage.jsx";
 import {
   getMessageText,
@@ -202,47 +201,48 @@ function MagicWandIcon({
   );
 }
 const APP_VERSION = "";
-let map = new Map();
-let saveBlob = async ({ blob, id: id }) => {
+const map = new Map();
+const saveBlob = async ({ blob, id }) => {
   await getAppStorage().set("BLOB_" + id, blob);
 };
-let getAllBlobIDs = async () =>
+const getAllBlobIDs = async () =>
   (await getAppStorage().keys())
     .filter((item) => item.startsWith("BLOB_"))
     .map((item) => item.replace("BLOB_", ""));
-let getBlob = async (value) => await getAppStorage().get("BLOB_" + value);
-let getBlobObjectURL = async (value) => {
-  if (map.has(value)) return map.get(value);
-  let blob = await getBlob(value);
+const getBlob = async (localBlobID) =>
+  await getAppStorage().get("BLOB_" + localBlobID);
+const getBlobObjectURL = async (localBlobID) => {
+  if (map.has(localBlobID)) return map.get(localBlobID);
+  const blob = await getBlob(localBlobID);
   if (!blob) return null;
-  let objectUrl = URL.createObjectURL(blob);
-  map.set(value, objectUrl);
+  const objectUrl = URL.createObjectURL(blob);
+  map.set(localBlobID, objectUrl);
   return objectUrl;
 };
-let getBlobAsDataURL = async (value) => {
-  let blob = await getBlob(value);
+const getBlobAsDataURL = async (localBlobID) => {
+  const blob = await getBlob(localBlobID);
   return blob
     ? new Promise((resolve, reject) => {
-        let fileReader = new FileReader();
+        const fileReader = new FileReader();
         fileReader.onloadend = () => resolve(fileReader.result);
         fileReader.onerror = (value2) => reject(value2);
         fileReader.readAsDataURL(blob);
       })
     : null;
 };
-let getBlobAsFile = async (value, value2) => {
-  let blob = await getBlob(value);
+const getBlobAsFile = async (localBlobID, metadataName) => {
+  const blob = await getBlob(localBlobID);
   return blob
-    ? new File([blob], value2 || `file_${value}`, {
+    ? new File([blob], metadataName || `file_${localBlobID}`, {
         type: blob.type,
       })
     : null;
 };
-let deleteBlob = async (value) => {
-  map.delete(value);
-  await getAppStorage().del("BLOB_" + value);
+const deleteBlob = async (localBlobID) => {
+  map.delete(localBlobID);
+  await getAppStorage().del("BLOB_" + localBlobID);
 };
-let BLOCK_SOURCE = {
+const BLOCK_SOURCE = {
   USER_UPLOAD: "user_upload",
   PLUGIN_OUTPUT: "plugin_output",
   ASSISTANT_OUTPUT: "assistant_output",
@@ -254,26 +254,27 @@ const createMessageBlock = ({ block, source }) => ({
   createdAt: new Date(),
   source,
 });
-let createSearchRegex = (text) =>
+const createSearchRegex = (text) =>
   RegExp(`(${Lodash.default.escapeRegExp(text.trim())})`, "iu");
-let callback = (value, value2) => -1 !== value.search(value2);
-let callback2 = (value) => [
-  value,
-  ...(value?.responses || []).flatMap((item) => item?.messages || []),
+const matchesPattern = (chatTitle, searchRegex) =>
+  chatTitle.search(searchRegex) !== -1;
+const withResponseMessages = (message) => [
+  message,
+  ...(message?.responses || []).flatMap((response) => response?.messages || []),
 ];
-let callback3 = (items) =>
+const joinMessageTexts = (items) =>
   items
     .map((item) => getMessageText(item?.content))
     .filter(Boolean)
     .join("\n");
-let callback4 = (value) =>
-  value?.responses
-    ? callback3(callback2(value))
-    : getMessageText(value?.content);
-let callback5 = (items, value) =>
-  items.findIndex((item) => callback(callback4(item), value));
-let ChatStorageView = (props, value) =>
-  props.split(value).map((item, index) =>
+const getMessageText2 = (message) =>
+  message?.responses
+    ? joinMessageTexts(withResponseMessages(message))
+    : getMessageText(message?.content);
+const handleFindIndex = (items, searchRegex) =>
+  items.findIndex((item) => matchesPattern(getMessageText2(item), searchRegex));
+const ChatStorageView = (props, searchRegex) =>
+  props.split(searchRegex).map((item, index) =>
     index % 2 == 1 ? (
       <span className="text-black bg-yellow-500" key={index}>
         {item}
@@ -282,246 +283,272 @@ let ChatStorageView = (props, value) =>
       item
     ),
   );
-let callback6 = (value, value2) => {
-  let value3,
-    value4,
-    value5,
-    text,
-    text2,
-    chatTitle = value.chatTitle || "",
-    callbackResult = callback(chatTitle, value2),
-    messages = value.messages || [],
-    callback5Result = callback5(messages, value2),
-    text3 =
-      -1 === callback5Result
-        ? ((value6) => {
-            let filtered = Object.values(
-              value6.attachmentRegistry || {},
-            ).filter((item) => item?.source?.kind !== BLOCK_SOURCE.INTERNAL);
-            for (let item of value6.messages || [])
-              for (let item2 of callback2(item))
-                Array.isArray(item2?.content) &&
-                  filtered.push(...item2.content);
-            return filtered.map((item) => item?.metadata?.name).filter(Boolean);
-          })(value).find((item) => callback(item, value2))
-        : callback4(messages[callback5Result]);
-  return callbackResult || text3 !== undefined
+const getChatSearchMatch = (value, searchRegex) => {
+  let value3;
+  let value4;
+  let value5;
+  let text;
+  let text2;
+  const chatTitle = value.chatTitle || "";
+  const callbackResult = matchesPattern(chatTitle, searchRegex);
+  const messages = value.messages || [];
+  const callback5Result = handleFindIndex(messages, searchRegex);
+  const messageText =
+    callback5Result === -1
+      ? ((value6) => {
+          const filtered = Object.values(
+            value6.attachmentRegistry || {},
+          ).filter(
+            (attachmentRegistry) =>
+              attachmentRegistry?.source?.kind !== BLOCK_SOURCE.INTERNAL,
+          );
+          for (const message of value6.messages || []) {
+            for (const message2 of withResponseMessages(message)) {
+              if (Array.isArray(message2?.content)) {
+                filtered.push(...message2.content);
+              }
+            }
+          }
+          return filtered.map((item) => item?.metadata?.name).filter(Boolean);
+        })(value).find((item) => matchesPattern(item, searchRegex))
+      : getMessageText2(messages[callback5Result]);
+  return callbackResult || messageText !== undefined
     ? {
-        title: callbackResult ? ChatStorageView(chatTitle, value2) : undefined,
+        title: callbackResult
+          ? ChatStorageView(chatTitle, searchRegex)
+          : undefined,
         preview:
-          text3 === undefined
+          messageText === undefined
             ? undefined
             : ChatStorageView(
-                ((value4 = Math.max(0, (value3 = text3.search(value2)) - 10)),
-                (value5 = Math.min(text3.length, value3 + 100)),
+                ((value4 = Math.max(
+                  0,
+                  (value3 = messageText.search(searchRegex)) - 10,
+                )),
+                (value5 = Math.min(messageText.length, value3 + 100)),
                 (text = value4 > 0 ? "..." : ""),
-                (text2 = value5 < text3.length ? "..." : ""),
-                text + text3.substring(value4, value5) + text2),
-                value2,
+                (text2 = value5 < messageText.length ? "..." : ""),
+                text + messageText.substring(value4, value5) + text2),
+                searchRegex,
               ),
       }
     : null;
 };
-let findSearchMatchInChat = (value, value2) => {
-  let messages = value.messages || [],
-    callback5Result = callback5(messages, value2);
-  return -1 === callback5Result
+const findSearchMatchInChat = (value, searchRegex) => {
+  const messages = value.messages || [];
+  const callback5Result = handleFindIndex(messages, searchRegex);
+  return callback5Result === -1
     ? null
     : {
         messageIndex: callback5Result,
         matchedResponseID: (({ message, searchRegex }) => {
-          let responses = message.responses || [],
-            callback7 = (value3) =>
-              callback(callback3(value3?.messages || []), searchRegex),
-            found = responses.find(
-              (response) => response?.id === message.primaryResponseID,
+          const responses = message.responses || [];
+          const handleMatchesPattern = (found) =>
+            matchesPattern(
+              joinMessageTexts(found?.messages || []),
+              searchRegex,
             );
-          if (!(found && callback7(found))) return responses.find(callback7);
+          const found = responses.find(
+            (response) => response?.id === message.primaryResponseID,
+          );
+          if (!(found && handleMatchesPattern(found)))
+            return responses.find(handleMatchesPattern);
         })({
           message: messages[callback5Result],
-          searchRegex: value2,
+          searchRegex,
         })?.id,
       };
 };
-let options2 = {};
-let callback8 = async (value, value2) => {
-  options2[value] ||
-    (options2[value] = {
+const chatLocks = {};
+const runWithChatLock = async (value, asyncFn) => {
+  if (!chatLocks[value]) {
+    chatLocks[value] = {
       queue: [],
       isLocked: false,
-    });
-  let options2Entry = options2[value];
+    };
+  }
+  const options2Entry = chatLocks[value];
   return new Promise((resolve, reject) => {
     options2Entry.queue.push({
-      asyncFn: value2,
-      resolve: resolve,
-      reject: reject,
+      asyncFn,
+      resolve,
+      reject,
     });
-    callback9(value);
+    runNextLockedTask(value);
   });
 };
-let callback9 = async (value) => {
-  let options2Entry = options2[value];
+const runNextLockedTask = async (value) => {
+  const options2Entry = chatLocks[value];
   if (!options2Entry.isLocked && options2Entry.queue.length > 0) {
-    let { asyncFn, resolve, reject } = options2Entry.queue.shift();
+    const { asyncFn, resolve, reject } = options2Entry.queue.shift();
     options2Entry.isLocked = true;
     try {
-      let asyncFnResult = await asyncFn();
+      const asyncFnResult = await asyncFn();
       resolve(asyncFnResult);
     } catch (error) {
       reject(error);
     } finally {
       options2Entry.isLocked = false;
-      callback9(value);
+      runNextLockedTask(value);
     }
   }
 };
-let listMessageEntries = (value, { includeHistory = false } = {}) => {
+const listMessageEntries = (value, { includeHistory = false } = {}) => {
   if (!value?.messages?.length) return [];
-  let items = [],
-    callback7 = (messages, items2, messages2, items3) => {
-      for (let index = 0; index < messages.length; index++) {
-        let message = messages[index];
-        if (!message) continue;
-        let items4 = [...items2, index],
-          items5 = includeHistory
-            ? [...items3, ...messages.slice(0, index + 1)]
-            : undefined;
-        items.push({
-          message: message,
-          parentArray: messages2,
-          path: items4,
-          ...(includeHistory && {
-            history: items5,
-          }),
+  const items = [];
+  const listMessageEntries = (messages, items2, messages2, history) => {
+    for (let index = 0; index < messages.length; index++) {
+      const message = messages[index];
+      if (!message) continue;
+      const path = [...items2, index];
+      const history2 = includeHistory
+        ? [...history, ...messages.slice(0, index + 1)]
+        : undefined;
+      items.push({
+        message,
+        parentArray: messages2,
+        path,
+        ...(includeHistory && {
+          history: history2,
+        }),
+      });
+      if (Array.isArray(message.threads)) {
+        message.threads.forEach((thread, index) => {
+          if (Array.isArray(thread.messages)) {
+            listMessageEntries(
+              thread.messages,
+              [...path, "threads", index, "messages"],
+              thread.messages,
+              history2,
+            );
+          }
         });
-        Array.isArray(message.threads) &&
-          message.threads.forEach((thread, index2) => {
-            Array.isArray(thread.messages) &&
-              callback7(
-                thread.messages,
-                [...items4, "threads", index2, "messages"],
-                thread.messages,
-                items5,
-              );
-          });
-        if (Array.isArray(message.responses)) {
-          let items6 = includeHistory
-            ? [...items3, ...messages.slice(0, index)]
-            : undefined;
-          message.responses.forEach((response, index2) => {
-            Array.isArray(response.messages) &&
-              callback7(
-                response.messages,
-                [...items4, "responses", index2, "messages"],
-                response.messages,
-                items6,
-              );
-          });
-        }
       }
-    };
-  callback7(value.messages, ["messages"], value.messages, []);
+      if (Array.isArray(message.responses)) {
+        const history2 = includeHistory
+          ? [...history, ...messages.slice(0, index)]
+          : undefined;
+        message.responses.forEach((response, index) => {
+          if (Array.isArray(response.messages)) {
+            listMessageEntries(
+              response.messages,
+              [...path, "responses", index, "messages"],
+              response.messages,
+              history2,
+            );
+          }
+        });
+      }
+    }
+  };
+  listMessageEntries(value.messages, ["messages"], value.messages, []);
   return items;
 };
-let callback10 = (value) =>
-  Object.entries(value?.attachmentRegistry || {}).map(([value2, value3]) => ({
-    attachment: value3,
-    path: ["attachmentRegistry", value2],
-  }));
-let collectLocalBlobAttachments = (value) => {
-  let items = listMessageEntries(value),
-    items2 = [];
-  callback10(value).forEach(({ attachment, path: path2 }) => {
-    attachment?.metadata?.localBlobID &&
-      items2.push({
+const listRegistryAttachments = (chat) =>
+  Object.entries(chat?.attachmentRegistry || {}).map(
+    ([key, attachmentRegistryEntry]) => ({
+      attachment: attachmentRegistryEntry,
+      path: ["attachmentRegistry", key],
+    }),
+  );
+const collectLocalBlobAttachments = (chat) => {
+  const items = listMessageEntries(chat);
+  const localBlobAttachments = [];
+  listRegistryAttachments(chat).forEach(({ attachment, path }) => {
+    if (attachment?.metadata?.localBlobID) {
+      localBlobAttachments.push({
         localBlobID: attachment.metadata.localBlobID,
         metadata: attachment.metadata,
-        path: path2,
+        path,
       });
+    }
   });
-  items.forEach(({ message, path: path2 }) => {
-    Array.isArray(message.content) &&
+  items.forEach(({ message, path }) => {
+    if (Array.isArray(message.content)) {
       message.content.forEach((item, index) => {
         if (item.metadata?.localBlobID) {
-          let options = {
+          const options = {
             localBlobID: item.metadata.localBlobID,
             metadata: item.metadata,
-            path: [...path2, "content", index],
+            path: [...path, "content", index],
             messageUUID: message.uuid,
           };
           if (
             message.role === "tool" &&
             Array.isArray(message.pluginResponse?.data?.content)
           ) {
-            let index2 = message.pluginResponse.data.content.findIndex(
-              (item2) =>
-                item2.metadata?.localBlobID === item.metadata.localBlobID,
-            );
-            -1 !== index2 &&
-              (options.duplicateBlobPath = [
-                ...path2,
+            const pluginResponseDataContentIndex =
+              message.pluginResponse.data.content.findIndex(
+                (item2) =>
+                  item2.metadata?.localBlobID === item.metadata.localBlobID,
+              );
+            if (pluginResponseDataContentIndex !== -1) {
+              options.duplicateBlobPath = [
+                ...path,
                 "pluginResponse",
                 "data",
                 "content",
-                index2,
-              ]);
+                pluginResponseDataContentIndex,
+              ];
+            }
           }
-          items2.push(options);
+          localBlobAttachments.push(options);
         }
       });
-    Array.isArray(message.metaBlobs) &&
+    }
+    if (Array.isArray(message.metaBlobs)) {
       message.metaBlobs.forEach((metaBlob, index) => {
-        metaBlob.metadata?.localBlobID &&
-          items2.push({
+        if (metaBlob.metadata?.localBlobID) {
+          localBlobAttachments.push({
             localBlobID: metaBlob.metadata.localBlobID,
             metadata: metaBlob.metadata,
-            path: [...path2, "metaBlobs", index],
+            path: [...path, "metaBlobs", index],
             messageUUID: message.uuid,
           });
+        }
       });
-    Array.isArray(message.pluginResponse?.data?.cards) &&
+    }
+    if (Array.isArray(message.pluginResponse?.data?.cards)) {
       message.pluginResponse.data.cards.forEach((card, index) => {
-        card.metadata?.localBlobID &&
-          items2.push({
+        if (card.metadata?.localBlobID) {
+          localBlobAttachments.push({
             localBlobID: card.metadata.localBlobID,
-            path: [...path2, "pluginResponse", "data", "cards", index],
+            path: [...path, "pluginResponse", "data", "cards", index],
           });
+        }
       });
-    Array.isArray(message.threads) &&
+    }
+    if (Array.isArray(message.threads)) {
       message.threads.forEach((thread, index) => {
-        Array.isArray(thread.userMessageContent) &&
+        if (Array.isArray(thread.userMessageContent)) {
           thread.userMessageContent.forEach((item, index2) => {
-            item.metadata?.localBlobID &&
-              items2.push({
+            if (item.metadata?.localBlobID) {
+              localBlobAttachments.push({
                 localBlobID: item.metadata.localBlobID,
                 metadata: item.metadata,
-                path: [
-                  ...path2,
-                  "threads",
-                  index,
-                  "userMessageContent",
-                  index2,
-                ],
+                path: [...path, "threads", index, "userMessageContent", index2],
               });
+            }
           });
+        }
       });
+    }
   });
-  return items2;
+  return localBlobAttachments;
 };
 class InvalidBlobPathError extends Error {}
-let getTargetAtPath = (chat, value) => {
-  let value2 = chat;
-  for (let index = 0; index < value.length; index++) {
-    let valueEntry = value[index];
-    if (!value2?.[valueEntry])
+const getTargetAtPath = (chat, duplicateBlobPath) => {
+  let chat2 = chat;
+  for (let index = 0; index < duplicateBlobPath.length; index++) {
+    const valueEntry = duplicateBlobPath[index];
+    if (!chat2?.[valueEntry])
       throw new InvalidBlobPathError(
         "Invalid blobPath, cannot find target at path:" +
-          value.slice(0, index + 1),
+          duplicateBlobPath.slice(0, index + 1),
       );
-    value2 = value2[valueEntry];
+    chat2 = chat2[valueEntry];
   }
-  return value2;
+  return chat2;
 };
 const recordBlobUploadOnChat = ({
   chat,
@@ -561,133 +588,134 @@ const recordBlobUploadOnChat = ({
     );
     return false;
   }
-  let options = {
+  const sync = {
     at: new Date(),
     blobID,
     url: blobURL,
   };
   callback11Result.metadata.localBlobID = undefined;
-  callback11Result.sync = options;
+  callback11Result.sync = sync;
   if (Array.isArray(duplicateBlobPath) && duplicateBlobPath.length) {
-    let callback11Result2 = getTargetAtPath(chat, duplicateBlobPath);
-    if (callback11Result2?.metadata?.localBlobID === localBlobID) {
-      callback11Result2.metadata.localBlobID = undefined;
-      callback11Result2.sync = options;
-    } else
-      callback11Result2 &&
-        console.error(
-          "Duplicate path localBlobID mismatch:",
-          "path:",
-          duplicateBlobPath,
-          "expected localBlobID:",
-          localBlobID,
-          "found:",
-          callback11Result2?.metadata?.localBlobID,
-        );
+    const callback11Result = getTargetAtPath(chat, duplicateBlobPath);
+    if (callback11Result?.metadata?.localBlobID === localBlobID) {
+      callback11Result.metadata.localBlobID = undefined;
+      callback11Result.sync = sync;
+    } else if (callback11Result) {
+      console.error(
+        "Duplicate path localBlobID mismatch:",
+        "path:",
+        duplicateBlobPath,
+        "expected localBlobID:",
+        localBlobID,
+        "found:",
+        callback11Result?.metadata?.localBlobID,
+      );
+    }
   }
   return true;
 };
-const collectSyncedBlobs = (value) => {
-  let items = listMessageEntries(value),
-    items2 = [];
-  callback10(value).forEach(({ attachment, path: path2 }) => {
-    attachment?.sync?.blobID &&
-      items2.push({
+const collectSyncedBlobs = (chat) => {
+  const items = listMessageEntries(chat);
+  const syncedBlobs = [];
+  listRegistryAttachments(chat).forEach(({ attachment, path }) => {
+    if (attachment?.sync?.blobID) {
+      syncedBlobs.push({
         blobID: attachment.sync.blobID,
         url: attachment.sync.url,
         syncedAt: attachment.sync.at,
         metadata: attachment.metadata,
-        path: path2,
+        path,
       });
+    }
   });
-  items.forEach(({ message, path: path2 }) => {
-    Array.isArray(message.content) &&
+  items.forEach(({ message, path }) => {
+    if (Array.isArray(message.content)) {
       message.content.forEach((item, index) => {
-        item.sync?.blobID &&
-          items2.push({
+        if (item.sync?.blobID) {
+          syncedBlobs.push({
             blobID: item.sync.blobID,
             url: item.sync.url,
             syncedAt: item.sync.at,
             metadata: item.metadata,
-            path: [...path2, "content", index],
+            path: [...path, "content", index],
             messageUUID: message.uuid,
           });
+        }
       });
-    Array.isArray(message.metaBlobs) &&
+    }
+    if (Array.isArray(message.metaBlobs)) {
       message.metaBlobs.forEach((metaBlob, index) => {
-        metaBlob.sync?.blobID &&
-          items2.push({
+        if (metaBlob.sync?.blobID) {
+          syncedBlobs.push({
             blobID: metaBlob.sync.blobID,
             url: metaBlob.sync.url,
             syncedAt: metaBlob.sync.at,
             metadata: metaBlob.metadata,
-            path: [...path2, "metaBlobs", index],
+            path: [...path, "metaBlobs", index],
             messageUUID: message.uuid,
           });
+        }
       });
-    Array.isArray(message.pluginResponse?.data?.cards) &&
+    }
+    if (Array.isArray(message.pluginResponse?.data?.cards)) {
       message.pluginResponse.data.cards.forEach((card, index) => {
-        card.sync?.blobID &&
-          items2.push({
+        if (card.sync?.blobID) {
+          syncedBlobs.push({
             blobID: card.sync.blobID,
             url: card.sync.url,
             syncedAt: card.sync.at,
             metadata: card.metadata,
-            path: [...path2, "pluginResponse", "data", "cards", index],
+            path: [...path, "pluginResponse", "data", "cards", index],
           });
+        }
       });
-    Array.isArray(message.threads) &&
+    }
+    if (Array.isArray(message.threads)) {
       message.threads.forEach((thread, index) => {
-        Array.isArray(thread.userMessageContent) &&
+        if (Array.isArray(thread.userMessageContent)) {
           thread.userMessageContent.forEach((item, index2) => {
-            item.sync?.blobID &&
-              items2.push({
+            if (item.sync?.blobID) {
+              syncedBlobs.push({
                 blobID: item.sync.blobID,
                 url: item.sync.url,
                 syncedAt: item.sync.at,
                 metadata: item.metadata,
-                path: [
-                  ...path2,
-                  "threads",
-                  index,
-                  "userMessageContent",
-                  index2,
-                ],
+                path: [...path, "threads", index, "userMessageContent", index2],
               });
+            }
           });
+        }
       });
+    }
   });
-  return items2;
+  return syncedBlobs;
 };
-let text4 = "SYNC_BASE_";
-let _ = /^[A-Za-z0-9_-]{1,24}$/;
-let callback12 = (value) => text4 + value;
-let isValidSyncEpoch = (text) => typeof text == "string" && _.test(text);
-let callback14 = (text) => {
-  let number = 0xdeadbeef,
-    number2 = 0x41c6ce57;
+const SYNC_BASE_PREFIX = "SYNC_BASE_";
+const SYNC_EPOCH_REGEX = /^[A-Za-z0-9_-]{1,24}$/;
+const getSyncBaseKey = (value) => SYNC_BASE_PREFIX + value;
+const isValidSyncEpoch = (text) =>
+  typeof text == "string" && SYNC_EPOCH_REGEX.test(text);
+const hashString = (text) => {
+  let number = 0xdeadbeef;
+  let number2 = 0x41c6ce57;
   for (let index = 0; index < text.length; index++) {
-    let value = text.charCodeAt(index);
+    const value = text.charCodeAt(index);
     number = Math.imul(number ^ value, 0x9e3779b1);
     number2 = Math.imul(number2 ^ value, 0x5f356495);
   }
   number =
     Math.imul(number ^ (number >>> 16), 0x85ebca6b) ^
     Math.imul(number2 ^ (number2 >>> 13), 0xc2b2ae35);
-  return (
-    0x100000000 *
-      (2097151 &
-        (number2 =
-          Math.imul(number2 ^ (number2 >>> 16), 0x85ebca6b) ^
-          Math.imul(number ^ (number >>> 13), 0xc2b2ae35))) +
-    (number >>> 0)
-  );
+  number2 =
+    Math.imul(number2 ^ (number2 >>> 16), 0x85ebca6b) ^
+    Math.imul(number ^ (number >>> 13), 0xc2b2ae35);
+  return 0x100000000 * (2097151 & number2) + (number >>> 0);
 };
-let callback15 = (value) => JSON.stringify(value) ?? "null";
-let helper = (value) => callback14(callback15(value));
-let callback16 = (items) =>
+const getJson = (value) => JSON.stringify(value) ?? "null";
+const hashValue = (value) => hashString(getJson(value));
+const sumLengths = (items) =>
   items.reduce((accumulator, item) => accumulator + item.length + 1, 1);
-let helper2 = (value) => (typeof value?.uuid == "string" ? value.uuid : null);
+const getUuid = (value) => (typeof value?.uuid == "string" ? value.uuid : null);
 const MAX_CHATS_PER_DELTA_UPLOAD = 50;
 const MAX_PATCHES_PER_EPOCH = 50;
 const MAX_DELTA_UPLOADS_BEFORE_FULL = 50;
@@ -697,77 +725,79 @@ const buildChatPatch = ({
   baseMessageHashes,
   revision,
 }) => {
-  let mapped = chat.messages.map(callback15),
-    mapped2 = mapped.map(callback14),
-    value = (({ messageHashes, baseMessageHashes: baseMessageHashes2 }) => {
-      let value2 = Math.min(messageHashes.length, baseMessageHashes2.length),
-        count = 0;
-      for (
-        ;
-        count < value2 && messageHashes[count] === baseMessageHashes2[count];
+  const mapped = chat.messages.map(getJson);
+  const mapped2 = mapped.map(hashString);
+  const keepMessages = (({ messageHashes, baseMessageHashes }) => {
+    const value2 = Math.min(messageHashes.length, baseMessageHashes.length);
+    let count = 0;
+    for (
+      ;
+      count < value2 && messageHashes[count] === baseMessageHashes[count];
 
-      )
-        count++;
-      return count;
-    })({
-      messageHashes: mapped2,
-      baseMessageHashes,
-    }),
-    length = JSON.stringify({
-      ...chat,
-      messages: [],
-    }).length;
+    )
+      count++;
+    return count;
+  })({
+    messageHashes: mapped2,
+    baseMessageHashes,
+  });
+  const length = JSON.stringify({
+    ...chat,
+    messages: [],
+  }).length;
   return {
-    chatSize: length + callback16(mapped),
-    patchSize: length + callback16(mapped.slice(value)) + 256,
+    chatSize: length + sumLengths(mapped),
+    patchSize: length + sumLengths(mapped.slice(keepMessages)) + 256,
     patch: {
       baseRevision,
       revision,
-      keepMessages: value,
-      uuidsHash: callback14(JSON.stringify(chat.messages.map(helper2))),
+      keepMessages,
+      uuidsHash: hashString(JSON.stringify(chat.messages.map(getUuid))),
       chat: {
         ...chat,
-        messages: chat.messages.slice(value),
+        messages: chat.messages.slice(keepMessages),
       },
     },
     messageHashes: mapped2,
   };
 };
-const hashMessages = (items) => items.map(helper);
-const isRevisionDerivedFrom = (text, text2) =>
-  isValidSyncEpoch(text2) &&
+const hashMessages = (items) => items.map(hashValue);
+const isRevisionDerivedFrom = (text, epoch) =>
+  isValidSyncEpoch(epoch) &&
   typeof text == "string" &&
   text.length <= 48 &&
-  text.length > text2.length + 1 &&
-  text.startsWith(text2 + ".");
-const appendRandomHexSuffix = (value) => {
-  let joined = Array.from(crypto.getRandomValues(new Uint8Array(11)), (item) =>
-    item.toString(16).padStart(2, "0"),
+  text.length > epoch.length + 1 &&
+  text.startsWith(epoch + ".");
+const appendRandomHexSuffix = (epoch) => {
+  const joined = Array.from(
+    crypto.getRandomValues(new Uint8Array(11)),
+    (item) => item.toString(16).padStart(2, "0"),
   ).join("");
-  return `${value}.${joined}`;
+  return `${epoch}.${joined}`;
 };
-let callback17 = async (value, value2) =>
+const withNavigatorLock = async (value, asyncFn) =>
   window.navigator.locks
-    ? await window.navigator.locks.request(value, value2)
-    : await callback8(value, value2);
-let withChatLock = (value, value2) => callback17("CHAT_" + value, value2);
-let chatStorage = new (class {
+    ? await window.navigator.locks.request(value, asyncFn)
+    : await runWithChatLock(value, asyncFn);
+const withChatLock = (chatID, asyncFn) =>
+  withNavigatorLock("CHAT_" + chatID, asyncFn);
+const chatStorage = new (class {
   getAllChatIDs = async () =>
     (await getAppStorage().keys())
       .filter((item) => item.startsWith("CHAT_"))
       .map((item) => item.replace("CHAT_", ""));
   searchChats = (...args) => searchChats.call(this, ...args);
   getAllChatData = async () => {
-    let items = await this.getAllChatIDs();
+    const items = await this.getAllChatIDs();
     return (
       await getAppStorage().getMany(items.map((item) => "CHAT_" + item))
     ).filter(Boolean);
   };
   getAllChats = async ({ withArchived = false } = {}) => {
-    let value = await this.getAllChatData(),
-      filtered = normalizeChats(value).filter(
-        (item) => !!withArchived || !item.archivedAt,
-      );
+    const allChatData = await this.getAllChatData();
+    const filtered = normalizeChats(allChatData).filter(
+      (chat) => !!withArchived || !chat.archivedAt,
+    );
     return Lodash.default.sortBy(filtered, (value2) => -value2.createdAt);
   };
   addChats = async (items) =>
@@ -780,32 +810,30 @@ let chatStorage = new (class {
       ),
     );
   getChatData = async (value) => await getAppStorage().get("CHAT_" + value);
-  getChatDataWithLock = async (value, callback7) =>
-    await withChatLock(value, async () =>
-      callback7(await this.getChatData(value)),
+  getChatDataWithLock = async (chatID, callback7) =>
+    await withChatLock(chatID, async () =>
+      callback7(await this.getChatData(chatID)),
     );
   bulkUpdateChatFields = async (record) => {
-    let result = {};
-    for (let [value, callback7] of Object.entries(record))
-      await withChatLock(value, async () => {
-        let value2 = await getAppStorage().get("CHAT_" + value);
+    const result = {};
+    for (const [key, callback7] of Object.entries(record))
+      await withChatLock(key, async () => {
+        const value2 = await getAppStorage().get("CHAT_" + key);
         if (!value2) return;
-        let callback7Result =
-            typeof callback7 == "function"
-              ? await callback7(value2)
-              : callback7,
-          options = {
-            ...value2,
-            ...callback7Result,
-          };
-        await getAppStorage().set("CHAT_" + value, options);
-        result[value] = options;
+        const callback7Result =
+          typeof callback7 == "function" ? await callback7(value2) : callback7;
+        const options = {
+          ...value2,
+          ...callback7Result,
+        };
+        await getAppStorage().set("CHAT_" + key, options);
+        result[key] = options;
       });
     return result;
   };
   getChatTags = async () => {};
   deleteChatsByIDs = async (items) => {
-    let value = await Promise.all(
+    const value = await Promise.all(
       items.map((item) => getAppStorage().del("CHAT_" + item)),
     );
     await this.deleteSyncBases(items).catch((error) =>
@@ -815,125 +843,148 @@ let chatStorage = new (class {
   };
   getSyncBases = async (items) => {
     if (!items.length) return {};
-    let value = await getAppStorage().getMany(items.map(callback12));
+    const value = await getAppStorage().getMany(items.map(getSyncBaseKey));
     return Object.fromEntries(
       items.map((item, index) => [item, value[index] || null]),
     );
   };
-  setSyncBases = async (record) => {
-    let entries = Object.entries(record);
-    entries.length &&
-      (await getAppStorage().setMany(
-        entries.map(([value, value2]) => [callback12(value), value2]),
-      ));
+  setSyncBases = async (syncBases) => {
+    const entries = Object.entries(syncBases);
+    if (entries.length) {
+      await getAppStorage().setMany(
+        entries.map(([value, value2]) => [getSyncBaseKey(value), value2]),
+      );
+    }
   };
   deleteSyncBases = async (items) => {
-    items.length && (await getAppStorage().delMany(items.map(callback12)));
+    if (items.length) {
+      await getAppStorage().delMany(items.map(getSyncBaseKey));
+    }
   };
   deleteAllSyncBases = async () => {
-    let filtered = (await getAppStorage().keys()).filter((item) =>
-      String(item).startsWith(text4),
+    const filtered = (await getAppStorage().keys()).filter((item) =>
+      String(item).startsWith(SYNC_BASE_PREFIX),
     );
-    filtered.length && (await getAppStorage().delMany(filtered));
+    if (filtered.length) {
+      await getAppStorage().delMany(filtered);
+    }
   };
   getChatsByIDs = async (items) =>
     (await getAppStorage().getMany(items.map((item) => "CHAT_" + item))).filter(
       Boolean,
     );
   scanAllChats = async (callback7) => {
-    for (let item of await this.getAllChatIDs()) {
-      let value = await this.getChatData(item);
-      value && (await callback7(value));
+    for (const chatID of await this.getAllChatIDs()) {
+      const chatData = await this.getChatData(chatID);
+      if (chatData) {
+        await callback7(chatData);
+      }
     }
   };
   getAllAgents = async () =>
     (await getAppStorage().get("TM_useUserCharacters")) || [];
   bulkUpdateAgents = async (value) => {
-    let mapped = (await this.getAllAgents()).map((item) => {
-      let valueEntry = value[item.id];
+    const mapped = (await this.getAllAgents()).map((agent) => {
+      const valueEntry = value[agent.id];
       return valueEntry
         ? {
-            ...item,
+            ...agent,
             ...valueEntry,
           }
-        : item;
+        : agent;
     });
     await getAppStorage().set("TM_useUserCharacters", mapped);
   };
   scanAllAgents = async (callback7) => {
-    for (let item of (await getAppStorage().get("TM_useUserCharacters")) || [])
-      await callback7(item);
+    for (const useUserCharacter of (await getAppStorage().get(
+      "TM_useUserCharacters",
+    )) || [])
+      await callback7(useUserCharacter);
   };
   scanAllProjects = async (callback7) => {
-    for (let item of tryParseJson(
+    for (const item of tryParseJson(
       getLocalStorage().getItem("TM_useFolderList"),
     ) || [])
       await callback7(item);
   };
   scanDraftLocalBlobs = async (callback7) => {
-    let object = tryParseJson(getLocalStorage().getItem("TM_useDraftContent"));
-    if (object && typeof object == "object")
-      for (let [value, value2] of Object.entries(object))
-        for (let item of Array.isArray(value2?.attachmentFiles)
+    const object = tryParseJson(
+      getLocalStorage().getItem("TM_useDraftContent"),
+    );
+    if (object && typeof object == "object") {
+      for (const [chatID, value2] of Object.entries(object)) {
+        for (const attachmentFile of Array.isArray(value2?.attachmentFiles)
           ? value2.attachmentFiles
-          : [])
-          item.metadata?.localBlobID &&
-            (await callback7({
+          : []) {
+          if (attachmentFile.metadata?.localBlobID) {
+            await callback7({
               source: "blob_source_draft",
               chat: {
-                id: value,
-                chatID: value,
+                id: chatID,
+                chatID,
               },
-              localBlobID: item.metadata.localBlobID,
-              metadata: item.metadata,
-              blobLocationDescription: `Draft ${value}`,
-            }));
+              localBlobID: attachmentFile.metadata.localBlobID,
+              metadata: attachmentFile.metadata,
+              blobLocationDescription: `Draft ${chatID}`,
+            });
+          }
+        }
+      }
+    }
   };
   getAllInstalledPlugins = async () =>
     (await getAppStorage().get("TM_useInstalledPlugins")) || [];
   bulkUpdateInstalledPlugins = async (value) => {
-    let mapped = (await this.getAllInstalledPlugins()).map((item) => {
-      let valueEntry = value[item.uuid];
-      return valueEntry
-        ? {
-            ...item,
-            ...valueEntry,
-          }
-        : item;
-    });
+    const mapped = (await this.getAllInstalledPlugins()).map(
+      (installedPlugin) => {
+        const valueEntry = value[installedPlugin.uuid];
+        return valueEntry
+          ? {
+              ...installedPlugin,
+              ...valueEntry,
+            }
+          : installedPlugin;
+      },
+    );
     await getAppStorage().set("TM_useInstalledPlugins", mapped);
   };
   scanAllInstalledPlugins = async (callback7) => {
-    for (let item of await this.getAllInstalledPlugins()) await callback7(item);
+    for (const installedPlugin of await this.getAllInstalledPlugins())
+      await callback7(installedPlugin);
   };
   scanAllLocalBlobs = (callback7) => scanAllLocalBlobs.call(this, callback7);
   cleanupZombieBlobs = async () => {
-    let allBlobIDs = await getAllBlobIDs(),
-      set = new Set();
-    for (let item of (await this.scanAllLocalBlobs(async ({ localBlobID }) => {
-      set.add(localBlobID);
-    }),
-    allBlobIDs))
+    const allBlobIDs = await getAllBlobIDs();
+    const set = new Set();
+    for (const item of (await this.scanAllLocalBlobs(
+      async ({ localBlobID }) => {
+        set.add(localBlobID);
+      },
+    ),
+    allBlobIDs)) {
       if (!set.has(item)) {
         console.debug("Deleting zombie blob:", item);
         await deleteBlob(item);
       }
+    }
   };
 })();
-let DEFAULT_ELEVEN_MODEL_ID = "eleven_flash_v2";
-let options3 = {
+const DEFAULT_ELEVEN_MODEL_ID = "eleven_flash_v2";
+const LEGACY_ELEVEN_MODEL_IDS = {
   eleven_monolingual_v1: DEFAULT_ELEVEN_MODEL_ID,
   eleven_multilingual_v1: "eleven_multilingual_v2",
 };
-function resolveElevenModelID(value) {
-  return value ? (options3[value] ?? value) : DEFAULT_ELEVEN_MODEL_ID;
+function resolveElevenModelID(elevenModelID) {
+  return elevenModelID
+    ? (LEGACY_ELEVEN_MODEL_IDS[elevenModelID] ?? elevenModelID)
+    : DEFAULT_ELEVEN_MODEL_ID;
 }
-let handleFetchFnUrl = async ({ fetchFn, url, options, timeout }) => {
-  let abortController = new AbortController(),
-    setTimeoutResult = setTimeout(
-      () => abortController.abort("Fetch timed out"),
-      timeout,
-    );
+const handleFetchFnUrl = async ({ fetchFn, url, options, timeout }) => {
+  const abortController = new AbortController();
+  const setTimeoutResult = setTimeout(
+    () => abortController.abort("Fetch timed out"),
+    timeout,
+  );
   return await fetchFn(url, {
     ...options,
     signal: abortController.signal,
@@ -947,12 +998,12 @@ let handleFetchFnUrl = async ({ fetchFn, url, options, timeout }) => {
       throw error;
     });
 };
-async function fetchWithTimeout(value, value2, value3 = 7e3) {
+async function fetchWithTimeout(url, value2, timeout = 7e3) {
   return await handleFetchFnUrl({
     fetchFn: fetch,
-    url: value,
+    url,
     options: value2,
-    timeout: value3,
+    timeout,
   });
 }
 const fetchPublicUrl = ({ url, options, timeout }) =>
@@ -963,28 +1014,29 @@ const fetchPublicUrl = ({ url, options, timeout }) =>
     timeout,
   });
 const IS_SELF_HOSTED_BUILD = false;
-const getPluginFunctions = (value) => {
-  if (!value) return [];
-  let isMissing = !value.implementationType;
+const getPluginFunctions = (pluginFunction) => {
+  if (!pluginFunction) return [];
+  const isMissing = !pluginFunction.implementationType;
   return [
-    ...((value.pluginFunctions || []).find(
-      (item) => item.id === "LEGACY_DEFAULT_FUNCTION",
+    ...((pluginFunction.pluginFunctions || []).find(
+      (pluginFunction) => pluginFunction.id === "LEGACY_DEFAULT_FUNCTION",
     ) || isMissing
       ? []
       : [
           {
             id: "LEGACY_DEFAULT_FUNCTION",
-            name: value.openaiSpec?.name || "Default",
-            implementationType: value.implementationType || "javascript",
-            openaiSpec: value.openaiSpec,
-            code: value.code || "",
-            networkAccess: value.networkAccess,
-            httpAction: value.httpAction,
-            mcpDetails: value.mcpDetails,
-            outputType: value.outputType || "respond_to_ai",
+            name: pluginFunction.openaiSpec?.name || "Default",
+            implementationType:
+              pluginFunction.implementationType || "javascript",
+            openaiSpec: pluginFunction.openaiSpec,
+            code: pluginFunction.code || "",
+            networkAccess: pluginFunction.networkAccess,
+            httpAction: pluginFunction.httpAction,
+            mcpDetails: pluginFunction.mcpDetails,
+            outputType: pluginFunction.outputType || "respond_to_ai",
           },
         ]),
-    ...(value.pluginFunctions || []),
+    ...(pluginFunction.pluginFunctions || []),
   ];
 };
 export { chatStorage, withChatLock };
@@ -1025,7 +1077,7 @@ export {
 export { resolveElevenModelID };
 export { fetchPublicUrl };
 export { getPluginFunctions };
-export { callback6 };
+export { getChatSearchMatch };
 export { IS_SELF_HOSTED_BUILD };
 export { DEFAULT_ELEVEN_MODEL_ID };
 export { fetchWithTimeout };

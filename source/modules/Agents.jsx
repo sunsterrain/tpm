@@ -1,13 +1,12 @@
 import { StackedDocumentsIcon } from "./icons/StackedDocumentsIcon.jsx";
 import { ScrollIcon } from "./icons/ScrollIcon.jsx";
-import "react/jsx-runtime";
 import { Trans } from "@lingui/react";
 import "@lingui/core";
 import "@headlessui/react";
 import "@heroicons/react/24/outline";
 import "@radix-ui/react-scroll-area";
 import "./ui/ThemedButton.jsx";
-import * as React from "react";
+import { useState } from "react";
 import "react-dom";
 import "./attachments/ResolvedImageAndCharacterAvatar.jsx";
 import "./ui/ConfirmationButton.jsx";
@@ -36,7 +35,6 @@ import {
 import "./state/ApplicationConstants.jsx";
 import "./ChatStorage.jsx";
 import {
-  joinClassNames,
   characterAvatarPaths,
   TRAINING_DATA_ACCESSIBILITY,
 } from "./ChatUtilities.jsx";
@@ -57,7 +55,6 @@ import "./ui/AccountFormStyles.jsx";
 import "./Session.jsx";
 import "./agents/SkillArchiveUtilities.jsx";
 import "./agents/UserCharactersHook.jsx";
-import "js-cookie";
 import "./icons/ListLayoutIcon.jsx";
 import "./icons/CopyIcon.jsx";
 import "./icons/ClockSearchAndUtilityIcons.jsx";
@@ -78,13 +75,6 @@ import "./Storage.jsx";
 import "./icons/ReactIconsSevenGlyphPack.jsx";
 import "./ProviderCatalog.jsx";
 import "./providers/InstalledModelsHook.jsx";
-let AgentsApi;
-let value;
-let value2;
-let value3;
-let value4;
-import { createAgentsView } from "./AgentsParts/AgentsView.jsx";
-let AgentsView = createAgentsView();
 function AgentsView2(props) {
   return GenIcon({
     tag: "svg",
@@ -107,14 +97,14 @@ function AgentsView2(props) {
   })(props);
 }
 import "./AgentsParts/MagicWandIcon.jsx";
-let handleTagsOrgUserGroups = ({ tags, orgUserGroups }) =>
-  (tags || []).map((item) => {
-    let options =
-      typeof item == "string"
+const handleTagsOrgUserGroups = ({ tags, orgUserGroups }) =>
+  (tags || []).map((tag) => {
+    const options =
+      typeof tag == "string"
         ? {
-            id: item,
+            id: tag,
           }
-        : item;
+        : tag;
     return {
       ...options,
       name:
@@ -122,13 +112,13 @@ let handleTagsOrgUserGroups = ({ tags, orgUserGroups }) =>
           ?.title || "(Deleted Group)",
     };
   });
-let isRuleMissingUserTags = (value5) =>
-  value5.appliedRule !== "all" && !value5.userTags?.length;
-let resetEmptyExcludeRule = (value5) =>
-  value5.appliedRule !== "exclude" || value5.userTags?.length
-    ? value5
+const isRuleMissingUserTags = (limit) =>
+  limit.appliedRule !== "all" && !limit.userTags?.length;
+const resetEmptyExcludeRule = (limit) =>
+  limit.appliedRule !== "exclude" || limit.userTags?.length
+    ? limit
     : {
-        ...value5,
+        ...limit,
         appliedRule: "all",
       };
 new Intl.NumberFormat("en-US", {
@@ -137,8 +127,8 @@ new Intl.NumberFormat("en-US", {
   minimumFractionDigits: 2,
   maximumFractionDigits: 2,
 });
-import "./AgentsParts/SettingsCharacterSpeechSourceSelectView.jsx";
-import "./AgentsParts/AgentsWidgetDirectUrlLinkView.jsx";
+import "./AgentsParts/SettingsCharacterSpeechSourceSelect.jsx";
+import "./AgentsParts/AgentsWidgetDirectUrlLink.jsx";
 function AgentsView3({ className }) {
   return (
     <SvgIcon
@@ -186,17 +176,17 @@ function UsedByLimitsView({ usedByLimits }) {
     </ul>
   );
 }
-let limitTimeUnits = [
+const limitTimeUnits = [
   LIMIT_TIME_UNIT.HOUR,
   LIMIT_TIME_UNIT.DAY,
   LIMIT_TIME_UNIT.MONTH,
 ];
-let limitRuleTypeOptions = [
+const limitRuleTypeOptions = [
   {
     limitBy: LIMIT_RULE_TYPE.MESSAGES_BY_TIME,
     limitCheckIn: LIMIT_CHECK_IN.PERIOD,
     label: {
-      id: "gHFvtg",
+      id: "gHFvtg" /* messages */,
     },
     defaultQuantity: 25,
     defaultTimeValue: 3,
@@ -205,7 +195,7 @@ let limitRuleTypeOptions = [
     limitBy: LIMIT_RULE_TYPE.TOKENS_BY_TIME,
     limitCheckIn: LIMIT_CHECK_IN.PERIOD,
     label: {
-      id: "WOr-hW",
+      id: "WOr-hW" /* tokens */,
     },
     defaultQuantity: 1e4,
     defaultTimeValue: 1,
@@ -214,7 +204,7 @@ let limitRuleTypeOptions = [
     limitBy: LIMIT_RULE_TYPE.CHARACTERS_BY_MESSAGE_AND_TIME,
     limitCheckIn: LIMIT_CHECK_IN.PERIOD,
     label: {
-      id: "87RRXI",
+      id: "87RRXI" /* characters */,
     },
     defaultQuantity: 2e4,
     defaultTimeValue: 1,
@@ -223,30 +213,30 @@ let limitRuleTypeOptions = [
     limitBy: LIMIT_RULE_TYPE.CHARACTERS_BY_MESSAGE,
     limitCheckIn: LIMIT_CHECK_IN.EVERYTIME,
     label: {
-      id: "ef61Lo",
+      id: "ef61Lo" /* characters per message */,
     },
     defaultQuantity: 4e3,
     defaultTimeValue: 1,
   },
 ];
-import "./AgentsParts/AdminLimitsRuleItemView.jsx";
-let messageFWsBTs = {
-  id: "fWsBTs",
+import "./AgentsParts/AdminLimitsRuleItem.jsx";
+const messageFWsBTs = {
+  id: "fWsBTs" /* Something went wrong. Please try again. */,
 };
-import "./AgentsParts/AdminLimitsRulesetFormView.jsx";
-let messageFWsBTs2 = {
-  id: "fWsBTs",
+import "./AgentsParts/AdminLimitsRulesetForm.jsx";
+const messageFWsBTs2 = {
+  id: "fWsBTs" /* Something went wrong. Please try again. */,
 };
-let ADD_NEW_LIMIT_GROUP_OPTION = "ADD_NEW_LIMIT_GROUP_OPTION";
-import "./AgentsParts/AdminLimitsAssignedLimitItemView.jsx";
-let useModelToAutoFillCharacter = createPersistedState(
+const ADD_NEW_LIMIT_GROUP_OPTION = "ADD_NEW_LIMIT_GROUP_OPTION";
+import "./AgentsParts/AdminLimitsAssignedLimitItem.jsx";
+const useModelToAutoFillCharacter = createPersistedState(
   "useModelToAutoFillCharacter",
 );
-let messageX2knav = {
-  id: "x2knav",
+const messageX2knav = {
+  id: "x2knav" /* Something went wrong. This could be a temporary network connection issue. Please try again... */,
 };
 function pickRandomAvatarUrl() {
-  let text =
+  const text =
     characterAvatarPaths[
       Math.floor(Math.random() * characterAvatarPaths.length)
     ];
@@ -254,7 +244,7 @@ function pickRandomAvatarUrl() {
     ? window.location.origin + text
     : text;
 }
-let emptyAgentDefaults = {
+const emptyAgentDefaults = {
   title: "",
   pinned: false,
   temporaryChatByDefault: false,
@@ -338,7 +328,7 @@ function LockFilledIcon({
     </SvgIcon>
   );
 }
-import { AgentsStoreSelectAllCheckboxView } from "./AgentsParts/AgentsStoreSelectAllCheckboxView.jsx";
+import { AgentsStoreSelectAllCheckbox } from "./AgentsParts/AgentsStoreSelectAllCheckbox.jsx";
 function AgentsStoreDialogView({ open, setOpen, onSelected, installedIDs }) {
   return (
     <AppDialog
@@ -349,7 +339,7 @@ function AgentsStoreDialogView({ open, setOpen, onSelected, installedIDs }) {
       showCloseButton={false}
       position="top"
     >
-      <AgentsStoreSelectAllCheckboxView
+      <AgentsStoreSelectAllCheckbox
         installedIDs={installedIDs}
         onSelected={(event) => {
           onSelected(event);
@@ -359,7 +349,7 @@ function AgentsStoreDialogView({ open, setOpen, onSelected, installedIDs }) {
     </AppDialog>
   );
 }
-let emptyCreateButtonOptions = [
+const emptyCreateButtonOptions = [
   {
     icon: function ({
       className = "",
@@ -384,27 +374,27 @@ let emptyCreateButtonOptions = [
         </SvgIcon>
       );
     },
-    label: <Trans id="PJ-Oxg" />,
+    label: <Trans id="PJ-Oxg" /* Assigned Plugins */ />,
     gradient: "from-violet-500 to-purple-600",
   },
   {
     icon: GearIcon,
-    label: <Trans id="JbjO30" />,
+    label: <Trans id="JbjO30" /* Model & Parameters */ />,
     gradient: "from-slate-500 to-zinc-600",
   },
   {
     icon: ScrollIcon,
-    label: <Trans id="_Pk9Vb" />,
+    label: <Trans id="_Pk9Vb" /* Custom Instructions */ />,
     gradient: "from-blue-500 to-indigo-600",
   },
   {
     icon: StackedDocumentsIcon,
-    label: <Trans id="2Aje97" />,
+    label: <Trans id="2Aje97" /* Training Files */ />,
     gradient: "from-amber-500 to-orange-600",
   },
   {
     icon: BookmarkRibbonIcon,
-    label: <Trans id="u6WP9K" />,
+    label: <Trans id="u6WP9K" /* Access Knowledge Base */ />,
     gradient: "from-emerald-500 to-teal-600",
   },
   {
@@ -431,36 +421,34 @@ let emptyCreateButtonOptions = [
         </SvgIcon>
       );
     },
-    label: <Trans id="0xp5zI" />,
+    label: <Trans id="0xp5zI" /* Link Dynamic Context */ />,
     gradient: "from-yellow-400 to-amber-500",
   },
 ];
-import "./AgentsParts/AgentsEmptyCreateButtonView.jsx";
-import "./AgentsParts/AgentsMobileCategoryItemView.jsx";
+import "./AgentsParts/AgentsEmptyCreateButton.jsx";
+import "./AgentsParts/AgentsMobileCategoryItem.jsx";
 import "./AgentsParts/TrainingExamples.jsx";
-let useDeletedCharacterIDs = createPersistedState("useDeletedCharacterIDs");
-let useCharacterSettings = createPersistedState("useCharacterSettings");
-let useCharacterListSortBy = createPersistedState("useCharacterListSortBy");
-let usePinnedCharacterOrder = createPersistedState("usePinnedCharacterOrder");
-let useCharacterListLayout = createPersistedState("useCharacterListLayout");
-let useSyncSettingsEnabledMap = createPersistedState(
+const useDeletedCharacterIDs = createPersistedState("useDeletedCharacterIDs");
+const useCharacterSettings = createPersistedState("useCharacterSettings");
+const useCharacterListSortBy = createPersistedState("useCharacterListSortBy");
+const usePinnedCharacterOrder = createPersistedState("usePinnedCharacterOrder");
+const useCharacterListLayout = createPersistedState("useCharacterListLayout");
+const useSyncSettingsEnabledMap = createPersistedState(
   "useSyncSettingsEnabledMap",
 );
 createPersistedState("useCustomModels");
-let useMemorySettings = createPersistedState("useMemorySettings");
-function sx(...args) {
-  return args.filter(Boolean).join(" ");
-}
-let messageFWsBTs3 = {
-  id: "fWsBTs",
+const useMemorySettings = createPersistedState("useMemorySettings");
+const messageFWsBTs3 = {
+  id: "fWsBTs" /* Something went wrong. Please try again. */,
 };
 import { AgentLibrary } from "./AgentsParts/AgentLibrary.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
 import { Text } from "./components/ui/Text.jsx";
 import { SvgIcon } from "./components/ui/SvgIcon.jsx";
+import { joinClassNames } from "./ui/joinClassNames.jsx";
 function Agents({ onCharacterSelected, systemCharacters, onShare }) {
-  let [showAddCharacter, setShowAddCharacter] = React.useState(false),
-    [editingCharacter, setEditingCharacter] = React.useState(null);
+  const [showAddCharacter, setShowAddCharacter] = useState(false);
+  const [editingCharacter, setEditingCharacter] = useState(null);
   return (
     <div className="h-[calc(100svh-var(--workspace-height))] sm:h-[100svh] overflow-auto">
       <AgentLibrary
@@ -475,7 +463,7 @@ function Agents({ onCharacterSelected, systemCharacters, onShare }) {
     </div>
   );
 }
-AgentsApi = {
+const AgentsApi = {
   default: Agents,
 };
 export { AgentsApi };
@@ -493,7 +481,6 @@ export {
   pickRandomAvatarUrl,
   useModelToAutoFillCharacter,
   messageX2knav,
-  AgentsView,
   AgentsView2,
   AgentsView3,
   emptyCreateButtonOptions,
@@ -505,7 +492,6 @@ export {
   useSyncSettingsEnabledMap,
   useMemorySettings,
   messageFWsBTs3,
-  sx,
   LockFilledIcon,
   FolderSearchIcon,
   AgentsStoreDialogView,

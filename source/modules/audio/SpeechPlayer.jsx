@@ -1,9 +1,14 @@
 import { SettingsGearIcon } from "../icons/SettingsGearIcon.jsx";
 import { PlayIcon } from "../icons/PlayIcon.jsx";
 import { useMountEffect } from "../ui/MountEffectHook.jsx";
-import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
-import * as React from "react";
+import {
+  forwardRef,
+  useEffect,
+  useImperativeHandle,
+  useMemo,
+  useState,
+} from "react";
 import { createPersistedState } from "../LocalState.jsx";
 import "../icons/ReactIconsLargeSolidPack.jsx";
 import PQueue from "p-queue";
@@ -13,143 +18,154 @@ import "../ChatUtilities.jsx";
 import "../ChatStorage.jsx";
 import { FeatureUpgradeNotice } from "../account/FeatureUpgradeNotice.jsx";
 import "../providers/ProviderSettingsHook.jsx";
-let speechRequestQueue = new PQueue({
+const speechRequestQueue = new PQueue({
   concurrency: 1,
 });
-let useSpeechVolume = createPersistedState("useSpeechVolume");
+const useSpeechVolume = createPersistedState("useSpeechVolume");
 function useClampedSpeechVolume() {
-  let NumberResult,
-    [speechVolume, setSpeechVolume] = useSpeechVolume(1);
+  const [speechVolume, setSpeechVolume] = useSpeechVolume(1);
+  const NumberResult = Number(speechVolume);
   return [
-    Number.isFinite((NumberResult = Number(speechVolume)))
-      ? Math.min(1, Math.max(0, NumberResult))
-      : 1,
+    Number.isFinite(NumberResult) ? Math.min(1, Math.max(0, NumberResult)) : 1,
     setSpeechVolume,
   ];
 }
 const DEFAULT_SPEECH_VOLUME = 1;
-let useBrowserVoice = createPersistedState("useBrowserVoice");
-let useBrowserVoiceRate = createPersistedState("useBrowserVoiceRate");
-let useBrowserVoicePitch = createPersistedState("useBrowserVoicePitch");
-import { SpeechPlayerPauseButtonView } from "./SpeechPlayerParts/SpeechPlayerPauseButtonView.jsx";
-let messageFWsBTs = {
-  id: "fWsBTs",
+const useBrowserVoice = createPersistedState("useBrowserVoice");
+const useBrowserVoiceRate = createPersistedState("useBrowserVoiceRate");
+const useBrowserVoicePitch = createPersistedState("useBrowserVoicePitch");
+import { SpeechPlayerPauseButton } from "./SpeechPlayerParts/SpeechPlayerPauseButton.jsx";
+const messageFWsBTs = {
+  id: "fWsBTs" /* Something went wrong. Please try again. */,
 };
 import "./SpeechPlayerParts/FetchedAudioPlayer.jsx";
-let useElevenStability = createPersistedState("useElevenStability");
-let useElevenClarity = createPersistedState("useElevenClarity");
-let useElevenVoice = createPersistedState("useElevenVoice");
-let useElevenAPIKey = createPersistedState("useElevenAPIKey");
-let useElevenModelID = createPersistedState("useElevenModelID");
+const useElevenStability = createPersistedState("useElevenStability");
+const useElevenClarity = createPersistedState("useElevenClarity");
+const useElevenVoice = createPersistedState("useElevenVoice");
+const useElevenAPIKey = createPersistedState("useElevenAPIKey");
+const useElevenModelID = createPersistedState("useElevenModelID");
 import { ElevenLabsSpeechPlayer } from "./SpeechPlayerParts/ElevenLabsSpeechPlayer.jsx";
-let useOpenAISpeechVoice = createPersistedState("useOpenAISpeechVoice");
-let useOpenAISpeechModel = createPersistedState("useOpenAISpeechModel");
-let useOpenAISpeechSpeed = createPersistedState("useOpenAISpeechSpeed");
+const useOpenAISpeechVoice = createPersistedState("useOpenAISpeechVoice");
+const useOpenAISpeechModel = createPersistedState("useOpenAISpeechModel");
+const useOpenAISpeechSpeed = createPersistedState("useOpenAISpeechSpeed");
 import { OpenAISpeechPlayer } from "./SpeechPlayerParts/OpenAISpeechPlayer.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { RedBlock } from "../components/common/RedBlock.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { ScreenReaderText } from "../components/ui/ScreenReaderText.jsx";
-let useSpeechSource = createPersistedState("useSpeechSource");
-let useElevenAPIKey2 = createPersistedState("useElevenAPIKey");
-let useOpenAISpeechVoice2 = createPersistedState("useOpenAISpeechVoice");
-let useOpenAISpeechModel2 = createPersistedState("useOpenAISpeechModel");
-let useOpenAISpeechSpeed2 = createPersistedState("useOpenAISpeechSpeed");
-let useElevenStability2 = createPersistedState("useElevenStability");
-let callback = createPersistedState("useElevenClarity");
-let useElevenVoice2 = createPersistedState("useElevenVoice");
-let useElevenModelID2 = createPersistedState("useElevenModelID");
-let SpeechPlayer = React.forwardRef(function (
+const useSpeechSource = createPersistedState("useSpeechSource");
+const useElevenAPIKey2 = createPersistedState("useElevenAPIKey");
+const useOpenAISpeechVoice2 = createPersistedState("useOpenAISpeechVoice");
+const useOpenAISpeechModel2 = createPersistedState("useOpenAISpeechModel");
+const useOpenAISpeechSpeed2 = createPersistedState("useOpenAISpeechSpeed");
+const useElevenStability2 = createPersistedState("useElevenStability");
+const persistedState = createPersistedState("useElevenClarity");
+const useElevenVoice2 = createPersistedState("useElevenVoice");
+const useElevenModelID2 = createPersistedState("useElevenModelID");
+const SpeechPlayer = forwardRef(function (
   { content, onSettingClick, playOnMount, speechSettings, isOrgAdmin },
   value,
 ) {
-  let { _: _ } = useLingui(),
-    content2 = React.useMemo(
-      () =>
-        ((text) => {
-          if (typeof text != "string") return text;
-          let replaced = text.replace(/^#+\s(.*)/gm, "$1");
-          return (replaced = (replaced = (replaced = (replaced = (replaced =
-            (replaced = (replaced = (replaced = replaced.replace(
-              /\*\*(.*)\*\*/g,
-              "$1",
-            )).replace(/__(.*)__/g, "$1")).replace(/\*(.*?)\*/g, "$1")).replace(
-              /_(.*?)_/g,
-              "$1",
-            )).replace(/~~(.*?)~~/g, "$1")).replace(
-            /^[ \t]*>+(\s>+)*\s?/gm,
-            "",
-          )).replace(/^[ \t]*[*\-+]\s+/gm, "")).replace(
-            /^[ \t]*(\d+)\.\s+/gm,
-            "$1 ",
-          )).replace(/`(.+?)`/g, "$1");
-        })(content),
-      [content],
-    ),
-    [speechSource, setSpeechSource] = useSpeechSource("disabled"),
-    [flag, setFlag] = React.useState(false),
-    [state, setState] = React.useState(null),
-    [elevenAPIKey2] = useElevenAPIKey2(""),
-    [elevenStability2] = useElevenStability2(),
-    [value2] = callback(),
-    [elevenVoice2] = useElevenVoice2(),
-    [elevenModelID2] = useElevenModelID2(),
-    [openAISpeechVoice2] = useOpenAISpeechVoice2(),
-    [openAISpeechModel2] = useOpenAISpeechModel2(),
-    [openAISpeechSpeed2] = useOpenAISpeechSpeed2(),
-    chatRuntimeContext = useChatRuntimeContext(),
-    speechSource2 = speechSettings?.speechSource ?? speechSource;
+  const { _ } = useLingui();
+  const content2 = useMemo(
+    () =>
+      ((text) => {
+        if (typeof text != "string") return text;
+        let replaced = text.replace(/^#+\s(.*)/gm, "$1");
+        replaced = (replaced = (replaced = (replaced = (replaced = (replaced =
+          (replaced = (replaced = replaced.replace(
+            /\*\*(.*)\*\*/g,
+            "$1",
+          )).replace(/__(.*)__/g, "$1")).replace(/\*(.*?)\*/g, "$1")).replace(
+          /_(.*?)_/g,
+          "$1",
+        )).replace(/~~(.*?)~~/g, "$1")).replace(
+          /^[ \t]*>+(\s>+)*\s?/gm,
+          "",
+        )).replace(/^[ \t]*[*\-+]\s+/gm, "")).replace(
+          /^[ \t]*(\d+)\.\s+/gm,
+          "$1 ",
+        );
+        return replaced.replace(/`(.+?)`/g, "$1");
+      })(content),
+    [content],
+  );
+  const [speechSource, setSpeechSource] = useSpeechSource("disabled");
+  const [flag, setFlag] = useState(false);
+  const [state, setState] = useState(null);
+  const [elevenAPIKey] = useElevenAPIKey2("");
+  const [elevenStability] = useElevenStability2();
+  const [value2] = persistedState();
+  const [elevenVoice] = useElevenVoice2();
+  const [elevenModelID] = useElevenModelID2();
+  const [openAISpeechVoice] = useOpenAISpeechVoice2();
+  const [openAISpeechModel] = useOpenAISpeechModel2();
+  const [openAISpeechSpeed] = useOpenAISpeechSpeed2();
+  const chatRuntimeContext = useChatRuntimeContext();
+  const speechSource2 = speechSettings?.speechSource ?? speechSource;
   useMountEffect(() => {
-    playOnMount && !flag && handleClick();
-    speechSource2 === "browser" &&
-      window.speechSynthesis &&
+    if (playOnMount && !flag) {
+      handleClick();
+    }
+    if (speechSource2 === "browser" && window.speechSynthesis) {
       window.speechSynthesis.getVoices();
+    }
   });
-  React.useEffect(() => {
+  useEffect(() => {
     setFlag(false);
   }, [
     speechSource2,
-    openAISpeechVoice2,
-    openAISpeechModel2,
-    openAISpeechSpeed2,
-    elevenVoice2,
-    elevenStability2,
+    openAISpeechVoice,
+    openAISpeechModel,
+    openAISpeechSpeed,
+    elevenVoice,
+    elevenStability,
     value2,
-    elevenModelID2,
+    elevenModelID,
     speechSettings,
   ]);
-  let handleRefused = (state2) => {
-      setFlag(false);
-      setState(state2);
-    },
-    handleClick = async () => {
-      setState(null);
-      if (!chatRuntimeContext.userCanUse("textToSpeech"))
-        return void setState(<FeatureUpgradeNotice name="Text-to-Speech" />);
-      if (!speechSource2 || speechSource2 === "disabled") {
-        onSettingClick && onSettingClick();
-        return;
+  const handleRefused = (state2) => {
+    setFlag(false);
+    setState(state2);
+  };
+  const handleClick = async () => {
+    setState(null);
+    if (!chatRuntimeContext.userCanUse("textToSpeech")) {
+      setState(<FeatureUpgradeNotice name="Text-to-Speech" />);
+      return;
+    }
+    if (!speechSource2 || speechSource2 === "disabled") {
+      if (onSettingClick) {
+        onSettingClick();
       }
-      speechSource2 !== "browser" || window.speechSynthesis
-        ? speechSource2 !== "elevenlabs" ||
-          elevenAPIKey2 ||
-          chatRuntimeContext.serverHostConfig?.hasElevenLabsAPIKey ||
-          isOrgAdmin
-          ? setFlag(true)
-          : speechSettings
-            ? setState(
-                _({
-                  id: "u2ugP9",
-                }),
-              )
-            : onSettingClick && onSettingClick()
-        : setState(
-            _({
-              id: "Wzyks2",
-            }),
-          );
-    };
-  React.useImperativeHandle(value, () => ({
+      return;
+    }
+    if (speechSource2 !== "browser" || window.speechSynthesis) {
+      if (
+        speechSource2 !== "elevenlabs" ||
+        elevenAPIKey ||
+        chatRuntimeContext.serverHostConfig?.hasElevenLabsAPIKey ||
+        isOrgAdmin
+      ) {
+        setFlag(true);
+      } else if (speechSettings) {
+        setState(
+          _({
+            id: "u2ugP9" /* ElevenLabs requires an ElevenLabs API Key. Please enter an ElevenLabs API Key to the app a... */,
+          }),
+        );
+      } else if (onSettingClick) {
+        onSettingClick();
+      }
+    } else {
+      setState(
+        _({
+          id: "Wzyks2" /* Your browser does not support speech synthesis. */,
+        }),
+      );
+    }
+  };
+  useImperativeHandle(value, () => ({
     play: handleClick,
   }));
   return (
@@ -163,13 +179,13 @@ let SpeechPlayer = React.forwardRef(function (
         >
           <PlayIcon className="w-[18px] h-[18px] shrink-0" />
           <span>
-            <Trans id="T91vKp" />
+            <Trans id="T91vKp" /* Play */ />
           </span>
         </button>
       )}
       {speechSource2 === "browser" ? (
         flag ? (
-          <SpeechPlayerPauseButtonView
+          <SpeechPlayerPauseButton
             content={content2}
             onStopped={() => {
               setFlag(false);
@@ -214,7 +230,7 @@ let SpeechPlayer = React.forwardRef(function (
           className="focus-visible:outline-offset-4 group-hover:inline-flex sm:hidden"
         >
           <ScreenReaderText>
-            <Trans id="Tz0i8g" />
+            <Trans id="Tz0i8g" /* Settings */ />
           </ScreenReaderText>
           <SettingsGearIcon className="w-5 h-5" />
         </Button>

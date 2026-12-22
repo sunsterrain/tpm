@@ -2,7 +2,7 @@ import { ConfigurableToggleSwitch } from "../../ui/ConfigurableToggleSwitch.jsx"
 import { AlertCircleIcon } from "../../icons/AlertCircleIcon.jsx";
 import { CloseIcon } from "../../icons/CloseIcon.jsx";
 import { TabBar } from "../../ui/TabBar.jsx";
-import { ChatSnapshotsListView } from "../ChatFilesPanelParts/ChatSnapshotsListView.jsx";
+import { ChatSnapshotsList } from "../ChatFilesPanelParts/ChatSnapshotsList.jsx";
 import { ChatFileActions } from "../ChatFilesPanelParts/ChatFileActions.jsx";
 import { i18n as CoreI18n } from "@lingui/core";
 import { listMessageEntries } from "../../ChatStorage.jsx";
@@ -37,7 +37,7 @@ export function ChatInfoPanel({
   attachments,
   internalDataSize,
   downloading,
-  eu: eu2,
+  handleDownload,
   onDeleteAttachment,
   messages,
   onMessageSelected,
@@ -45,23 +45,23 @@ export function ChatInfoPanel({
   chatTitle,
   onRegenerateTitleClicked,
   currentFolder,
-  U: U10,
+  createdAt,
   lastAssistantMessage,
   selectedMultimodelIDs,
   showContextLengthIndicator,
   contextLengthImage,
   currentContextLength,
   currentContextLengthPercent,
-  ex: ex2,
-  es: es2,
-  B: B10,
+  ex2,
+  getLocaleString,
+  totalTokens,
   estimatedCost,
   modelInfo,
   promptCachingEnabled,
   isTemporaryChat,
-  ec: ec2,
+  count,
   showCostEstimation,
-  em: em2,
+  em2,
   setShowContextLengthIndicator,
   showNextMessageContentTokens,
   setShowNextMessageContentTokens,
@@ -73,7 +73,7 @@ export function ChatInfoPanel({
       as="section"
       data-element-id="chat-info-panel"
       aria-label={CoreI18n._({
-        id: "B8fJxx",
+        id: "B8fJxx" /* About this chat */,
       })}
       fullHeight
       minHeightZero
@@ -92,7 +92,7 @@ export function ChatInfoPanel({
           type="button"
           onClick={onClose}
           aria-label={CoreI18n._({
-            id: "mO95sp",
+            id: "mO95sp" /* Close panel */,
           })}
           rounded="lg"
           layout="rowCenter"
@@ -105,7 +105,7 @@ export function ChatInfoPanel({
       </Row>
       <Stack minHeightZero grow overflow="yAuto" scrollbar padding="4">
         {selectedTab.id === "history" ? (
-          <ChatSnapshotsListView
+          <ChatSnapshotsList
             chatID={chatID}
             onRequestCloudLogin={
               onRequestCloudLogin
@@ -124,33 +124,33 @@ export function ChatInfoPanel({
             attachments={attachments}
             internalDataSize={internalDataSize}
             downloading={downloading}
-            onDownload={eu2}
+            onDownload={handleDownload}
             onDelete={onDeleteAttachment}
             onOpenMessage={(event) => {
-              let attachmentID,
-                messageUUID =
-                  event.messageUUID ||
-                  ((attachmentID = event.attachmentID),
-                  listMessageEntries({
-                    messages,
-                  }).find(({ message }) =>
-                    [
-                      message.content,
-                      message.pluginResponse?.data?.cards,
-                      message.pluginResponse?.files,
-                      ...(message.threads || []).map(
-                        (item) => item.userMessageContent,
-                      ),
-                    ].some(
-                      (item) =>
-                        Array.isArray(item) &&
-                        item.some(
-                          (item2) =>
-                            item2?.type === ATTACHMENT_REF_TYPE &&
-                            item2.id === attachmentID,
-                        ),
+              let attachmentID;
+              const messageUUID =
+                event.messageUUID ||
+                ((attachmentID = event.attachmentID),
+                listMessageEntries({
+                  messages,
+                }).find(({ message }) =>
+                  [
+                    message.content,
+                    message.pluginResponse?.data?.cards,
+                    message.pluginResponse?.files,
+                    ...(message.threads || []).map(
+                      (thread) => thread.userMessageContent,
                     ),
-                  )?.message.uuid);
+                  ].some(
+                    (item) =>
+                      Array.isArray(item) &&
+                      item.some(
+                        (item2) =>
+                          item2?.type === ATTACHMENT_REF_TYPE &&
+                          item2.id === attachmentID,
+                      ),
+                  ),
+                )?.message.uuid);
               if (messageUUID) {
                 if (onMessageSelected) {
                   onMessageSelected(messageUUID);
@@ -160,7 +160,7 @@ export function ChatInfoPanel({
                 toast(
                   i18n._(
                     CoreI18n._({
-                      id: "I46Frm",
+                      id: "I46Frm" /* This file is not attached to any message in this chat. */,
                     }),
                   ),
                 );
@@ -182,24 +182,24 @@ export function ChatInfoPanel({
                   className="text-slate-500 dark:text-slate-400"
                 >
                   <span>
-                    <Trans id="kNqMMd" />:
+                    <Trans id="kNqMMd" /* Folder */ />:
                   </span>
                   <Paragraph weight="medium" tone="strong">
                     {localizeExamplesFolderTitle(currentFolder)}
                   </Paragraph>
                 </WrappingRow>
               ) : null}
-              {U10 ? (
+              {createdAt ? (
                 <WrappingRow
                   className="text-slate-500 dark:text-slate-400"
                   align="center"
                   gap="2"
                 >
                   <span>
-                    <Trans id="YeUQpx" />:
+                    <Trans id="YeUQpx" /* Created at */ />:
                   </span>
                   <Text weight="medium" tone="strong">
-                    {new Date(U10).toLocaleString()}
+                    {new Date(createdAt).toLocaleString()}
                   </Text>
                 </WrappingRow>
               ) : null}
@@ -210,7 +210,7 @@ export function ChatInfoPanel({
                   gap="2"
                 >
                   <span className="min-w-[71px]">
-                    <Trans id="JGvwnU" />:
+                    <Trans id="JGvwnU" /* Last used */ />:
                   </span>
                   <Text weight="medium" tone="strong">
                     {new Date(lastAssistantMessage?.createdAt).toLocaleString()}
@@ -225,7 +225,7 @@ export function ChatInfoPanel({
                   className="text-slate-500 dark:text-slate-400"
                 >
                   <p>
-                    <Trans id="Xi_nPV" />:
+                    <Trans id="Xi_nPV" /* Current context length */ />:
                   </p>
                   <Row
                     className="text-slate-900 dark:text-white"
@@ -246,7 +246,7 @@ export function ChatInfoPanel({
                     />
                     <Trans
                       id="BnhXW8"
-                      values={{
+                      /* {currentContextLength} tokens */ values={{
                         currentContextLength,
                       }}
                     />
@@ -259,32 +259,34 @@ export function ChatInfoPanel({
             </Column>
             <Stack fullWidth space="2">
               <Heading className="tracking-tight" weight="medium">
-                <Trans id="2NbyY_" />
+                <Trans id="2NbyY_" /* Statistics */ />
               </Heading>
               <ResponsiveGrid columns={2} gap={2}>
-                <StatPanel title={<Trans id="X4STYl" />}>
+                <StatPanel title={<Trans id="X4STYl" /* Total messages */ />}>
                   {(ex2 || []).filter((item) => item.role !== "system").length}
                 </StatPanel>
-                <StatPanel title={<Trans id="vXYLWC" />}>
-                  {es2(B10)}{" "}
+                <StatPanel
+                  title={<Trans id="vXYLWC" /* Total tokens spent */ />}
+                >
+                  {getLocaleString(totalTokens)}{" "}
                   <Text scale="xs" className="font-normal" tone="soft">
-                    <Trans id="RMz1kh" />
+                    <Trans id="RMz1kh" /* (estimated) */ />
                   </Text>
                 </StatPanel>
                 <Panel layout="column" gap="2">
                   <Paragraph scale="sm" tone="soft" layout="row" gap="1">
-                    <Trans id="22YcmH" />
+                    <Trans id="22YcmH" /* Total tokens cached */ />
                   </Paragraph>
                   {estimatedCost?.totalCachedTokens ? (
                     <Paragraph tone="strong" weight="semibold" scale="base">
-                      {es2(estimatedCost?.totalCachedTokens)}
+                      {getLocaleString(estimatedCost?.totalCachedTokens)}
                     </Paragraph>
                   ) : modelInfo.promptCachingSupported ? (
                     promptCachingEnabled ? (
                       <Row
                         data-tooltip-id="global"
                         data-tooltip-content={CoreI18n._({
-                          id: "V-yWeE",
+                          id: "V-yWeE" /* Caching is supported but not yet activated for this chat. Some models requires a minimum n... */,
                         })}
                         fitWidth
                         cursor="default"
@@ -292,14 +294,14 @@ export function ChatInfoPanel({
                         gap="1"
                         className="text-slate-500 dark:text-slate-400"
                       >
-                        <Trans id="NoNwIX" />
+                        <Trans id="NoNwIX" /* Inactive */ />
                         <AlertCircleIcon className="sm:inline-block hidden w-4 h-4 shrink-0" />
                       </Row>
                     ) : (
                       <Row
                         data-tooltip-id="global"
                         data-tooltip-content={CoreI18n._({
-                          id: "offBHa",
+                          id: "offBHa" /* Caching not enabled for this chat. */,
                         })}
                         fitWidth
                         cursor="default"
@@ -317,7 +319,7 @@ export function ChatInfoPanel({
                     <Row
                       data-tooltip-id="global"
                       data-tooltip-content={CoreI18n._({
-                        id: "WoAd6M",
+                        id: "WoAd6M" /* Model does not support prompt caching. */,
                       })}
                       fitWidth
                       cursor="default"
@@ -333,29 +335,31 @@ export function ChatInfoPanel({
                   )}
                 </Panel>
                 {estimatedCost?.totalReasoningTokens ? (
-                  <StatPanel title={<Trans id="uv692r" />}>
-                    {es2(estimatedCost?.totalReasoningTokens)}
+                  <StatPanel
+                    title={<Trans id="uv692r" /* Reasoning tokens */ />}
+                  >
+                    {getLocaleString(estimatedCost?.totalReasoningTokens)}
                   </StatPanel>
                 ) : null}
                 {isTemporaryChat ? null : (
                   <Panel layout="column" gap="2">
                     <Paragraph scale="sm" tone="soft" layout="row" gap="1">
-                      <Trans id="ytTeWV" />
+                      <Trans id="ytTeWV" /* Estimated size */ />
                     </Paragraph>
                     <div className="font-semibold text-base text-slate-900 dark:text-white">
-                      {ec2 ? formatBytes(ec2) : 0}
+                      {count ? formatBytes(count) : 0}
                     </div>
                   </Panel>
                 )}
                 {showCostEstimation && estimatedCost?.totalCostUSD > 0 ? (
                   <Panel layout="column" gap="2">
                     <Paragraph scale="sm" tone="soft" layout="row" gap="1">
-                      <Trans id="OPndva" />
+                      <Trans id="OPndva" /* Estimated cost */ />
                     </Paragraph>
                     <Row
                       data-tooltip-id="global"
                       data-tooltip-content={CoreI18n._({
-                        id: "8MKAc9",
+                        id: "8MKAc9" /* Cost are estimated and will not be 100% accurate. Please refer to the billing section of y... */,
                       })}
                       gap="1"
                       fitWidth
@@ -370,10 +374,10 @@ export function ChatInfoPanel({
                 ) : null}
               </ResponsiveGrid>
             </Stack>
-            {U10 ? (
+            {createdAt ? (
               <Stack fullWidth space="2">
                 <Heading className="tracking-tight" weight="medium">
-                  <Trans id="__nm2_" />
+                  <Trans id="__nm2_" /* Models */ />
                   <Text className="ms-1" scale="sm" tone="soft">
                     ({em2?.length})
                   </Text>
@@ -410,17 +414,17 @@ export function ChatInfoPanel({
           <Column gap="6">
             <Column gap="1">
               <h1 className="leading-6 w-full text-base font-semibold flex items-center justify-between gap-2">
-                <Trans id="lLeEP7" />
+                <Trans id="lLeEP7" /* Display settings */ />
               </h1>
               <Paragraph scale="sm" tone="soft">
-                <Trans id="nPWFGn" />
+                <Trans id="nPWFGn" /* These settings apply to all chats */ />
               </Paragraph>
             </Column>
             <Column gap="2">
               <ConfigurableToggleSwitch
                 data-element-id="chat-info-context-indicator-toggle"
                 label={CoreI18n._({
-                  id: "fIMicu",
+                  id: "fIMicu" /* Show context length indicator on header */,
                 })}
                 labelOrder="last"
                 enabled={showContextLengthIndicator}
@@ -429,7 +433,7 @@ export function ChatInfoPanel({
               <ConfigurableToggleSwitch
                 data-element-id="chat-info-estimated-tokens-toggle"
                 label={CoreI18n._({
-                  id: "qsNpLL",
+                  id: "qsNpLL" /* Show estimated tokens while typing */,
                 })}
                 labelOrder="last"
                 enabled={showNextMessageContentTokens}
@@ -439,7 +443,7 @@ export function ChatInfoPanel({
                 <ConfigurableToggleSwitch
                   data-element-id="chat-info-estimated-cost-toggle"
                   label={CoreI18n._({
-                    id: "-D3tJl",
+                    id: "-D3tJl" /* Show estimated cost on header and while typing */,
                   })}
                   labelOrder="last"
                   enabled={enabled}

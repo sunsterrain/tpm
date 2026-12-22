@@ -6,9 +6,9 @@ export async function processMessageResult(
   value,
   { inlineCharacterInfo, functionNamePluginMap, modelInfo, characterID },
 ) {
-  let response = value.response,
-    usage = response.usage,
-    finish = response.finish;
+  const response = value.response;
+  const usage = response.usage;
+  const finish = response.finish;
   this._sendEvent("tokenUsed", {
     model: modelInfo.id,
     characterID,
@@ -16,7 +16,7 @@ export async function processMessageResult(
     type: "message",
     recordedAt: new Date(),
   });
-  let result = {
+  const result = {
     ...value.response,
     model: modelInfo?.id,
     provider: modelInfo?.providerID || CUSTOM_PROVIDER.id,
@@ -55,9 +55,11 @@ export async function processMessageResult(
       })
     ).blocks;
     this._sendEvent("messagesAdded", [result]);
-    ["max_tokens", "length", "model_context_window_exceeded"].includes(
-      finish,
-    ) && this._sendEvent("maxTokensReached");
+    if (
+      ["max_tokens", "length", "model_context_window_exceeded"].includes(finish)
+    ) {
+      this._sendEvent("maxTokensReached");
+    }
     return result;
   }
 }

@@ -6,7 +6,8 @@ import { AgentsView3 } from "../../Agents.jsx";
 import { CloseIcon } from "../../icons/ReactIconsFiveGlyphPack.jsx";
 import { ReactIconsLargeSolidPack__ } from "../../icons/ReactIconsLargeSolidPack.jsx";
 import { ResolvedImageAndCharacterAvatar } from "../../attachments/ResolvedImageAndCharacterAvatar.jsx";
-import { joinClassNames } from "../../ChatUtilities.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
+import "../../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import {
   Menu,
@@ -16,8 +17,7 @@ import {
   Transition,
 } from "@headlessui/react";
 import { formatDistanceToNow } from "date-fns";
-import "react/jsx-runtime";
-import * as React from "react";
+import { Fragment } from "react";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
 import { Row } from "../../components/ui/Row.jsx";
@@ -32,22 +32,22 @@ import { GrayStatusDot } from "../../components/common/GrayStatusDot.jsx";
 import { InlineMono } from "../../components/common/InlineMono.jsx";
 export function AgentHeader({
   editorHeaderClassName,
-  H: H10,
-  F: F10,
-  D: D10,
-  ty: ty2,
-  tj: tj2,
-  B: B10,
+  agentEditorState,
+  agentEditorState2,
+  D10,
+  setState,
+  agentEditorState3,
+  isMissing,
   showUpdateHistory,
   historyVersions,
   onSelectHistoryVersion,
-  tJ: tJ2,
-  en: en2,
+  handleThemedButtonClick,
+  agentEditorStateFlag,
   isUpdating,
-  ec: ec2,
-  tP: tP2,
-  tq: tq2,
-  t2: value,
+  agentEditorStateFlag2,
+  agentEditorStateFlag3,
+  handleThemedButtonClick2,
+  handleThemedButtonClick3,
 }) {
   return (
     <div
@@ -63,15 +63,15 @@ export function AgentHeader({
           bordered
           className={joinClassNames(
             "w-10 h-10",
-            H10
+            agentEditorState
               ? "border-gray-200 dark:border-zinc-700"
               : "border-dashed border-gray-400 dark:border-zinc-600",
           )}
         >
-          {H10 ? (
+          {agentEditorState ? (
             <ResolvedImageAndCharacterAvatar
               character={{
-                avatarURL: H10,
+                avatarURL: agentEditorState,
               }}
               size="medium"
             />
@@ -90,34 +90,34 @@ export function AgentHeader({
             cursor="default"
           >
             <Text truncate>
-              {F10 ||
+              {agentEditorState2 ||
                 D10({
-                  id: "ObO4w4",
+                  id: "ObO4w4" /* New AI agent */,
                 })}
             </Text>
             <IconButton
               data-element-id="agents-editor-pin-button"
-              onClick={() => ty2(!tj2)}
+              onClick={() => setState(!agentEditorState3)}
               data-tooltip-id="global"
               data-tooltip-content={
-                tj2
+                agentEditorState3
                   ? D10({
-                      id: "Vl0t8k",
+                      id: "Vl0t8k" /* Unpin this AI agent on the main page */,
                     })
                   : D10({
-                      id: "NGcwCb",
+                      id: "NGcwCb" /* Pin this AI agent on the main page */,
                     })
               }
               rounded="sm"
               transition="all"
               padding="icon"
               className={joinClassNames(
-                tj2
+                agentEditorState3
                   ? "hover:bg-blue-50 dark:hover:bg-blue-700/40"
                   : "hover:bg-gray-100 dark:hover:bg-gray-800/80",
               )}
             >
-              {tj2 ? (
+              {agentEditorState3 ? (
                 <PinFilledIcon className="text-blue-500 h-4 w-4" />
               ) : (
                 <PinOutlineIcon className="text-gray-400 h-4 w-4" />
@@ -129,15 +129,15 @@ export function AgentHeader({
             scale="xs"
             className="text-gray-600 dark:text-gray-400"
           >
-            {B10 ? (
+            {isMissing ? (
               <>
                 <GreenStatusDot />
-                <Trans id="Opr5hc" />
+                <Trans id="Opr5hc" /* In-use */ />
               </>
             ) : (
               <>
                 <GrayStatusDot />
-                <Trans id="eneWvv" />
+                <Trans id="eneWvv" /* Draft */ />
               </>
             )}
           </InlineRow>
@@ -146,18 +146,18 @@ export function AgentHeader({
       <div>
         <Row gap="2" align="none">
           {showUpdateHistory && historyVersions?.length > 0 ? (
-            <Menu as={React.Fragment}>
+            <Menu as={Fragment}>
               <MenuButton
                 data-element-id="agents-editor-history-button"
                 className="flex justify-center items-center rounded-md bg-white p-2.5 text-gray-400 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus:z-10"
               >
                 <ScreenReaderText>
-                  <Trans id="9isz8N" />
+                  <Trans id="9isz8N" /* Change history */ />
                 </ScreenReaderText>
                 <ReactIconsLargeSolidPack__ className="w-4 h-4 text-gray-400" />
               </MenuButton>
               <Transition
-                as={React.Fragment}
+                as={Fragment}
                 enter="transition ease-out duration-100"
                 enterFrom="transform opacity-0 scale-95"
                 enterTo="transform opacity-100 scale-100"
@@ -181,24 +181,24 @@ export function AgentHeader({
                       weight="semibold"
                       padding="2"
                     >
-                      <Trans id="x6LYhd" />
+                      <Trans id="x6LYhd" /* Change History */ />
                     </Stack>
                     <div className="max-h-[200px] overflow-y-auto">
                       {historyVersions.map((historyVersion, index) => {
-                        let amount = historyVersions.length - index,
-                          revertedFromID =
-                            historyVersion.revertedFromID &&
-                            historyVersions.find(
+                        const amount = historyVersions.length - index;
+                        const revertedFromID =
+                          historyVersion.revertedFromID &&
+                          historyVersions.find(
+                            (historyVersion2) =>
+                              historyVersion2.id ===
+                              historyVersion.revertedFromID,
+                          ) &&
+                          historyVersions.length -
+                            historyVersions.findIndex(
                               (historyVersion2) =>
                                 historyVersion2.id ===
                                 historyVersion.revertedFromID,
-                            ) &&
-                            historyVersions.length -
-                              historyVersions.findIndex(
-                                (historyVersion2) =>
-                                  historyVersion2.id ===
-                                  historyVersion.revertedFromID,
-                              );
+                            );
                         return (
                           <MenuItem
                             className="border-b border-gray-200 dark:border-zinc-700 pb-2 last:border-b-0 data-[focus]:bg-gray-100 dark:data-[focus]:bg-zinc-800  transition-colors  cursor-pointer"
@@ -231,30 +231,38 @@ export function AgentHeader({
                                     </span>{" "}
                                     {historyVersion.isDeleted ? (
                                       <Text tone="error">
-                                        <Trans id="-CSItM" />
+                                        <Trans
+                                          id="-CSItM" /* deleted this agent */
+                                        />
                                       </Text>
                                     ) : revertedFromID ? (
                                       <>
-                                        <Trans id="kpCbyf" />{" "}
+                                        <Trans
+                                          id="kpCbyf" /* rolled back to version */
+                                        />{" "}
                                         <InlineMono>
                                           #{revertedFromID}
                                         </InlineMono>
                                       </>
                                     ) : (
-                                      <Trans id="KZgEjH" />
+                                      <Trans id="KZgEjH" /* made changes */ />
                                     )}
                                   </>
                                 ) : (
                                   <>
                                     {revertedFromID ? (
                                       <>
-                                        <Trans id="hZN-ZZ" />{" "}
+                                        <Trans
+                                          id="hZN-ZZ" /* Rolled back to version */
+                                        />{" "}
                                         <InlineMono>
                                           #{revertedFromID}
                                         </InlineMono>
                                       </>
                                     ) : (
-                                      <Trans id="aHBN1H" />
+                                      <Trans
+                                        id="aHBN1H" /* Changes were made */
+                                      />
                                     )}
                                   </>
                                 )}
@@ -266,7 +274,9 @@ export function AgentHeader({
                                     extraClassName="text-green-500"
                                     weight="medium"
                                   >
-                                    <Trans id="6vpaH4" />
+                                    <Trans
+                                      id="6vpaH4" /* (Current version) */
+                                    />
                                   </Text>
                                 )}
                               </Paragraph>
@@ -293,40 +303,52 @@ export function AgentHeader({
               </Transition>
             </Menu>
           ) : null}
-          {B10 ? (
+          {isMissing ? (
             <ThemedButton
               data-element-id="save-ai-character-changes-button"
-              onClick={tJ2}
-              disabled={en2 || isUpdating || ec2 || tP2}
+              onClick={handleThemedButtonClick}
+              disabled={
+                agentEditorStateFlag ||
+                isUpdating ||
+                agentEditorStateFlag2 ||
+                agentEditorStateFlag3
+              }
             >
-              {en2 || isUpdating ? <LoadingSpinner /> : null}
+              {agentEditorStateFlag || isUpdating ? <LoadingSpinner /> : null}
               <Text className="sm:block" hidden>
-                <Trans id="IUwGEM" />
+                <Trans id="IUwGEM" /* Save Changes */ />
               </Text>
               <Text block className="sm:hidden">
-                <Trans id="tfDRzk" />
+                <Trans id="tfDRzk" /* Save */ />
               </Text>
             </ThemedButton>
           ) : (
             <ThemedButton
               data-element-id="save-ai-character-button"
-              onClick={tq2}
-              disabled={en2 || isUpdating || ec2 || tP2}
+              onClick={handleThemedButtonClick2}
+              disabled={
+                agentEditorStateFlag ||
+                isUpdating ||
+                agentEditorStateFlag2 ||
+                agentEditorStateFlag3
+              }
             >
-              {en2 || isUpdating ? <LoadingSpinner /> : null}
+              {agentEditorStateFlag || isUpdating ? <LoadingSpinner /> : null}
               <span>
-                <Trans id="tfDRzk" />
+                <Trans id="tfDRzk" /* Save */ />
               </span>
             </ThemedButton>
           )}
           <ThemedButton
             data-element-id="agents-editor-cancel-button"
             theme="transparent"
-            disabled={en2 || isUpdating || ec2}
-            onClick={value}
+            disabled={
+              agentEditorStateFlag || isUpdating || agentEditorStateFlag2
+            }
+            onClick={handleThemedButtonClick3}
           >
             <Text className="sm:block" hidden>
-              <Trans id="dEgA5A" />
+              <Trans id="dEgA5A" /* Cancel */ />
             </Text>
             <CloseIcon className="block sm:hidden h-5 w-5 shrink-0" />
           </ThemedButton>

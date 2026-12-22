@@ -1,4 +1,4 @@
-import * as React from "react";
+import { useEffect, useRef, useState } from "react";
 import { useReferralModalState } from "../ChatPage.jsx";
 import { trackVercelEvent } from "../Account.jsx";
 import {
@@ -14,13 +14,13 @@ export function CloudUserIDHasSentFirstMessageView({
   isInCheckout,
   requestShowTip,
 }) {
-  let [referral, setReferral] = React.useState(null),
-    [show, setShow] = React.useState(false),
-    [referralModalState, setReferralModalState] = useReferralModalState({}),
-    [flag, setFlag] = React.useState(false),
-    ref = React.useRef(null),
-    ref2 = React.useRef(null);
-  return (React.useEffect(() => {
+  const [referral, setReferral] = useState(null);
+  const [show, setShow] = useState(false);
+  const [referralModalState, setReferralModalState] = useReferralModalState({});
+  const [flag, setFlag] = useState(false);
+  const ref = useRef(null);
+  const timerRef = useRef(null);
+  useEffect(() => {
     if (!cloudUserID) {
       setReferral(null);
       setFlag(false);
@@ -32,10 +32,12 @@ export function CloudUserIDHasSentFirstMessageView({
     let flag2 = false;
     (async () => {
       try {
-        let response = await fetch("/api/cloud/me");
+        const response = await fetch("/api/cloud/me");
         if (!response.ok) return;
-        let data = await response.json();
-        flag2 || setReferral(data.referral || null);
+        const data = await response.json();
+        if (!flag2) {
+          setReferral(data.referral || null);
+        }
       } catch (error) {
         console.error("failed to fetch cloud/me", error);
       }
@@ -43,34 +45,35 @@ export function CloudUserIDHasSentFirstMessageView({
     return () => {
       flag2 = true;
     };
-  }, [cloudUserID]),
-  React.useEffect(() => {
+  }, [cloudUserID]);
+  useEffect(() => {
     if (
       !show &&
       !flag &&
       (function ({
-        referral: referral2,
+        referral,
         modalState,
-        hasSentFirstMessage: hasSentFirstMessage2,
+        hasSentFirstMessage,
         isCloudAuthed,
-        isStreaming: isStreaming2,
-        isInCheckout: isInCheckout2,
+        isStreaming,
+        isInCheckout,
         now = Date.now(),
       }) {
         if (
-          !referral2 ||
+          !referral ||
           !isCloudAuthed ||
-          !hasSentFirstMessage2 ||
-          isStreaming2 ||
-          isInCheckout2 ||
-          referral2.friendsPurchased >= REFERRAL_FRIENDS_PURCHASED_THRESHOLD
+          !hasSentFirstMessage ||
+          isStreaming ||
+          isInCheckout ||
+          referral.friendsPurchased >= REFERRAL_FRIENDS_PURCHASED_THRESHOLD
         )
           return false;
-        let value = modalState || {};
+        const modalState2 = modalState || {};
         return (
-          !value.dismissedForever &&
-          (!value.snoozeUntil || !(value.snoozeUntil > now)) &&
-          (!value.lastShownAt || !(now - value.lastShownAt < TWO_WEEKS_MS))
+          !modalState2.dismissedForever &&
+          (!modalState2.snoozeUntil || !(modalState2.snoozeUntil > now)) &&
+          (!modalState2.lastShownAt ||
+            !(now - modalState2.lastShownAt < TWO_WEEKS_MS))
         );
       })({
         referral,
@@ -81,7 +84,7 @@ export function CloudUserIDHasSentFirstMessageView({
         isInCheckout,
       })
     ) {
-      ref2.current = setTimeout(() => {
+      timerRef.current = setTimeout(() => {
         if (!requestShowTip || requestShowTip("TIP_REFERRAL_PROGRAM")) {
           trackVercelEvent("referral-modal-shown");
           setReferralModalState((previousReferralModalState) => ({
@@ -92,9 +95,9 @@ export function CloudUserIDHasSentFirstMessageView({
         }
       }, 15e3);
       return () => {
-        if (ref2.current) {
-          clearTimeout(ref2.current);
-          ref2.current = null;
+        if (timerRef.current) {
+          clearTimeout(timerRef.current);
+          timerRef.current = null;
         }
       };
     }
@@ -109,33 +112,36 @@ export function CloudUserIDHasSentFirstMessageView({
     flag,
     requestShowTip,
     setReferralModalState,
-  ]),
-  referral) ? (
-    <ReferralDialog
-      show={show}
-      referral={referral}
-      onSnooze={() => {
-        trackVercelEvent("referral-modal-dismissed", {
-          kind: "snooze",
-        });
-        setReferralModalState((previousReferralModalState) => ({
-          ...(previousReferralModalState || {}),
-          snoozeUntil: Date.now() + 12096e5,
-        }));
-        setFlag(true);
-        setShow(false);
-      }}
-      onDismissForever={() => {
-        trackVercelEvent("referral-modal-dismissed", {
-          kind: "forever",
-        });
-        setReferralModalState((previousReferralModalState) => ({
-          ...(previousReferralModalState || {}),
-          dismissedForever: true,
-        }));
-        setFlag(true);
-        setShow(false);
-      }}
-    />
-  ) : null;
+  ]);
+  if (referral) {
+    return (
+      <ReferralDialog
+        show={show}
+        referral={referral}
+        onSnooze={() => {
+          trackVercelEvent("referral-modal-dismissed", {
+            kind: "snooze",
+          });
+          setReferralModalState((previousReferralModalState) => ({
+            ...(previousReferralModalState || {}),
+            snoozeUntil: Date.now() + 12096e5,
+          }));
+          setFlag(true);
+          setShow(false);
+        }}
+        onDismissForever={() => {
+          trackVercelEvent("referral-modal-dismissed", {
+            kind: "forever",
+          });
+          setReferralModalState((previousReferralModalState) => ({
+            ...(previousReferralModalState || {}),
+            dismissedForever: true,
+          }));
+          setFlag(true);
+          setShow(false);
+        }}
+      />
+    );
+  }
+  return null;
 }

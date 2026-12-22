@@ -2703,7 +2703,7 @@
       "name": "JoinClassNames",
       "ids": [847808],
       "imports": [],
-      "path": "modules/ui/JoinClassNames.jsx"
+      "path": "modules/ui/joinClassNames.jsx"
     },
     "864156": {
       "name": "GeminiRequestAdapter",

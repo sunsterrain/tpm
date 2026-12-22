@@ -1,16 +1,16 @@
-export let handleUploadsPatchesEnabled = ({ uploads, patchesEnabled }) =>
+export const handleUploadsPatchesEnabled = ({ uploads, patchesEnabled }) =>
   patchesEnabled
     ? {
         chats: uploads
           .filter((upload) => !upload.patch)
-          .map((item) => item.chat),
+          .map((upload) => upload.chat),
         chatPatches: uploads
           .filter((upload) => upload.patch)
-          .map((item) => item.patch),
+          .map((upload) => upload.patch),
         chatRevisions: Object.fromEntries(
           uploads
             .filter((upload) => !upload.patch)
-            .map((item) => [item.chatID, item.revision]),
+            .map((upload) => [upload.chatID, upload.revision]),
         ),
       }
     : {

@@ -1,4 +1,4 @@
-export let responsesMessageAllowedFields = [
+export const responsesMessageAllowedFields = [
   "type",
   "role",
   "content",

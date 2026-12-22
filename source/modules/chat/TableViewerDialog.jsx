@@ -1,70 +1,69 @@
 import { OverlappingSquaresIcon } from "../icons/OverlappingSquaresIcon.jsx";
 import { CheckIcon } from "../icons/CheckIcon.jsx";
-import "react/jsx-runtime";
 import { useLingui } from "@lingui/react";
 import "./AttachmentAndImageViewer.jsx";
-import * as React from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "react-hot-toast";
 import "../icons/CloseIcon.jsx";
-import { ExpandDiagonalIcon } from "../MermaidView.jsx";
-import { joinClassNames } from "../ChatUtilities.jsx";
-let options = {
+import { ExpandDiagonalIcon } from "../CodeBlock.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+import "../ChatUtilities.jsx";
+const options = {
   border: "1px solid #d1d5db",
   padding: "6px 12px",
   verticalAlign: "top",
 };
-let options2 = {
+const headerCellStyle = {
   ...options,
   backgroundColor: "#f3f4f6",
   fontWeight: "600",
 };
-function helper(value) {
-  let element = value.cloneNode(true);
+function getCellText(value) {
+  const element = value.cloneNode(true);
   element.querySelectorAll("br").forEach((item) => item.replaceWith(" "));
   return element.textContent.replace(/\s+/g, " ").trim();
 }
 function useCopyTable() {
-  let { _: _ } = useLingui(),
-    [flag, setFlag] = React.useState(false);
-  React.useEffect(() => {
-    if (!flag) return;
-    let setTimeoutResult = setTimeout(() => setFlag(false), 2e3);
+  const { _ } = useLingui();
+  const [copied, setFlag] = useState(false);
+  useEffect(() => {
+    if (!copied) return;
+    const setTimeoutResult = setTimeout(() => setFlag(false), 2e3);
     return () => clearTimeout(setTimeoutResult);
-  }, [flag]);
+  }, [copied]);
   return {
-    copied: flag,
+    copied,
     copyTable: async (value) => {
       try {
         await (function (value2) {
-          let element,
-            direction,
-            text,
-            value3 =
-              ((element = value2.cloneNode(true)),
-              (text =
-                (direction = getComputedStyle(value2).direction) === "rtl"
-                  ? "right"
-                  : "left"),
-              element
-                .querySelectorAll("[data-source-indices], [data-file-index]")
-                .forEach((item) => item.remove()),
-              [element, ...element.querySelectorAll("[class]")].forEach(
-                (item) => item.removeAttribute("class"),
-              ),
-              (element.dir = direction),
-              (element.style.borderCollapse = "collapse"),
-              Array.from(element.rows).forEach((item) => {
-                Array.from(item.cells).forEach((item2) => {
-                  let matches = item2.tagName === "TH";
-                  Object.assign(item2.style, matches ? options2 : options);
-                  item2.style.textAlign || (item2.style.textAlign = text);
-                });
-              }),
-              element),
-            joined = Array.from(value3.rows, (item) =>
-              Array.from(item.cells, helper).join("	"),
-            ).join("\n");
-          return "u" < typeof ClipboardItem
+          let direction;
+          const element = value2.cloneNode(true);
+          const text =
+            (direction = getComputedStyle(value2).direction) === "rtl"
+              ? "right"
+              : "left";
+          element
+            .querySelectorAll("[data-source-indices], [data-file-index]")
+            .forEach((item) => item.remove());
+          [element, ...element.querySelectorAll("[class]")].forEach((item) =>
+            item.removeAttribute("class"),
+          );
+          element.dir = direction;
+          element.style.borderCollapse = "collapse";
+          Array.from(element.rows).forEach((row) => {
+            Array.from(row.cells).forEach((cell) => {
+              const matches = cell.tagName === "TH";
+              Object.assign(cell.style, matches ? headerCellStyle : options);
+              if (!cell.style.textAlign) {
+                cell.style.textAlign = text;
+              }
+            });
+          });
+          const value3 = element;
+          const joined = Array.from(value3.rows, (item) =>
+            Array.from(item.cells, getCellText).join("	"),
+          ).join("\n");
+          return typeof ClipboardItem === "undefined"
             ? navigator.clipboard.writeText(joined)
             : navigator.clipboard.write([
                 new ClipboardItem({
@@ -82,7 +81,7 @@ function useCopyTable() {
         console.error("Failed to copy table:", error);
         toast.error(
           _({
-            id: "vWznoP",
+            id: "vWznoP" /* Failed to copy table */,
           }),
         );
       }
@@ -91,23 +90,23 @@ function useCopyTable() {
 }
 import { TableViewerDialogView } from "./TableViewerDialogParts/TableViewerDialogView.jsx";
 import { Row } from "../components/ui/Row.jsx";
-let text2 =
+const buttonClassName =
   "inline-flex h-7 w-7 items-center justify-center rounded-md text-slate-500 transition-colors hover:bg-slate-200 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-white";
-let text3 = "h-3.5 w-3.5";
+const className2 = "h-3.5 w-3.5";
 function TableViewerDialog({ className, children, ...rest }) {
-  let { _: _ } = useLingui(),
-    tableRef = React.useRef(null),
-    [flag, setFlag] = React.useState(false),
-    { copied, copyTable } = useCopyTable(),
-    value = _(
-      copied
-        ? {
-            id: "PiH3UR",
-          }
-        : {
-            id: "Q-T9qu",
-          },
-    );
+  const { _ } = useLingui();
+  const tableRef = useRef(null);
+  const [showTableViewerDialog, setFlag] = useState(false);
+  const { copied, copyTable } = useCopyTable();
+  const value = _(
+    copied
+      ? {
+          id: "PiH3UR" /* Copied! */,
+        }
+      : {
+          id: "Q-T9qu" /* Copy table */,
+        },
+  );
   return (
     <div data-element-id="table-block-panel" className="group/table">
       <Row
@@ -125,12 +124,12 @@ function TableViewerDialog({ className, children, ...rest }) {
             aria-label={value}
             data-tooltip-id="global"
             data-tooltip-content={value}
-            className={text2}
+            className={buttonClassName}
           >
             {copied ? (
-              <CheckIcon className={text3} />
+              <CheckIcon className={className2} />
             ) : (
-              <OverlappingSquaresIcon className={text3} />
+              <OverlappingSquaresIcon className={className2} />
             )}
           </button>
           <button
@@ -138,16 +137,16 @@ function TableViewerDialog({ className, children, ...rest }) {
             type="button"
             onClick={() => setFlag(true)}
             aria-label={_({
-              id: "JGwI_a",
+              id: "JGwI_a" /* Expand table */,
             })}
             aria-haspopup="dialog"
             data-tooltip-id="global"
             data-tooltip-content={_({
-              id: "JGwI_a",
+              id: "JGwI_a" /* Expand table */,
             })}
-            className={text2}
+            className={buttonClassName}
           >
-            <ExpandDiagonalIcon className={text3} />
+            <ExpandDiagonalIcon className={className2} />
           </button>
         </div>
       </Row>
@@ -160,7 +159,7 @@ function TableViewerDialog({ className, children, ...rest }) {
           {children}
         </table>
       </div>
-      {flag ? (
+      {showTableViewerDialog ? (
         <TableViewerDialogView onClose={() => setFlag(false)}>
           {children}
         </TableViewerDialogView>

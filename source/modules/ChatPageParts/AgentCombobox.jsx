@@ -1,4 +1,4 @@
-import * as React from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import "../ChatPage.jsx";
 import { ResolvedImageAndCharacterAvatar } from "../attachments/ResolvedImageAndCharacterAvatar.jsx";
 import { SearchIcon } from "../icons/ClockSearchAndUtilityIcons.jsx";
@@ -19,69 +19,70 @@ import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { CenteredMutedText } from "../components/common/CenteredMutedText.jsx";
 export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
-  let [text, setText] = React.useState(""),
-    [value, callback] = useUserCharacters(null),
-    ref = React.useRef(),
-    debouncedValue = useDebouncedValue(text, 10),
-    { chatFeatures } = useChatRuntimeContext().serverHostConfig,
-    items = React.useMemo(
-      () =>
-        isChatFeatureEnabled("defaultCharacters", chatFeatures)
-          ? value || []
-          : (value || []).filter((item) => item.type !== "system"),
-      [chatFeatures, value],
-    ),
-    items2 = React.useMemo(
-      () => [
-        ...items,
-        ...(systemCharacters || []).map((item) => ({
-          ...item,
-          isFromOrg: true,
-        })),
-      ],
-      [items, systemCharacters],
-    ),
-    items3 = React.useMemo(
-      () =>
-        debouncedValue
-          ? items2.filter(
-              (item) =>
-                item.title
-                  .toLowerCase()
-                  .includes(debouncedValue.toLowerCase()) ||
-                (item.description || "")
-                  .toLowerCase()
-                  .includes(debouncedValue.toLowerCase()),
-            )
-          : items2,
-      [debouncedValue, items2],
-    ),
-    value2 = React.useMemo(
-      () => ({
-        characters: [...items3]
-          .sort((left, right) =>
-            left.lastUsedAt && right.lastUsedAt
-              ? new Date(right.lastUsedAt) - new Date(left.lastUsedAt)
-              : left.pinned && !right.pinned
-                ? -1
-                : right.pinned && !left.pinned
-                  ? 1
-                  : 0,
+  const [text, setText] = useState("");
+  const [userCharacters, setUserCharacters] = useUserCharacters(null);
+  const comboboxInputRef = useRef();
+  const debouncedValue = useDebouncedValue(text, 10);
+  const { chatFeatures } = useChatRuntimeContext().serverHostConfig;
+  const items = useMemo(
+    () =>
+      isChatFeatureEnabled("defaultCharacters", chatFeatures)
+        ? userCharacters || []
+        : (userCharacters || []).filter(
+            (userCharacter) => userCharacter.type !== "system",
+          ),
+    [chatFeatures, userCharacters],
+  );
+  const items2 = useMemo(
+    () => [
+      ...items,
+      ...(systemCharacters || []).map((systemCharacter) => ({
+        ...systemCharacter,
+        isFromOrg: true,
+      })),
+    ],
+    [items, systemCharacters],
+  );
+  const items3 = useMemo(
+    () =>
+      debouncedValue
+        ? items2.filter(
+            (item) =>
+              item.title.toLowerCase().includes(debouncedValue.toLowerCase()) ||
+              (item.description || "")
+                .toLowerCase()
+                .includes(debouncedValue.toLowerCase()),
           )
-          .slice(0, 100),
-        hiddenCount: items3.length - 100,
-      }),
-      [items3],
-    );
+        : items2,
+    [debouncedValue, items2],
+  );
+  const value2 = useMemo(
+    () => ({
+      characters: [...items3]
+        .sort((left, right) =>
+          left.lastUsedAt && right.lastUsedAt
+            ? new Date(right.lastUsedAt) - new Date(left.lastUsedAt)
+            : left.pinned && !right.pinned
+              ? -1
+              : right.pinned && !left.pinned
+                ? 1
+                : 0,
+        )
+        .slice(0, 100),
+      hiddenCount: items3.length - 100,
+    }),
+    [items3],
+  );
   function callback2({ reset } = {}) {
     setText("");
-    onEscape &&
+    if (onEscape) {
       onEscape({
         reset,
       });
+    }
   }
-  React.useEffect(() => {
-    ref.current?.focus();
+  useEffect(() => {
+    comboboxInputRef.current?.focus();
   }, []);
   return (
     <Combobox
@@ -90,12 +91,12 @@ export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
           callback2();
           onSelected(event, text);
           setTimeout(() => {
-            callback((items4) =>
-              items4.map((item) =>
-                item.id !== event.id
-                  ? item
+            setUserCharacters((previousUserCharacters) =>
+              previousUserCharacters.map((previousUserCharacter) =>
+                previousUserCharacter.id !== event.id
+                  ? previousUserCharacter
                   : {
-                      ...item,
+                      ...previousUserCharacter,
                       lastUsedAt: new Date(),
                     },
               ),
@@ -122,17 +123,19 @@ export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
                 setText(event.target.value);
               }}
               placeholder={i18n._({
-                id: "4IdIIf",
+                id: "4IdIIf" /* Search AI agents... */,
               })}
               onKeyDownCapture={(event) => {
-                event.key === "Escape" && callback2();
-                event.key === "Backspace" &&
-                  text.length === 0 &&
+                if (event.key === "Escape") {
+                  callback2();
+                }
+                if (event.key === "Backspace" && text.length === 0) {
                   callback2({
                     reset: true,
                   });
+                }
               }}
-              ref={ref}
+              ref={comboboxInputRef}
             />
             <SearchIcon
               className="dark:text-slate-400 text-slate-600 absolute self-center start-2 h-5 w-5 shrink-0"
@@ -194,13 +197,13 @@ export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
                 ))}
                 {items3.length === 0 ? (
                   <CenteredMutedText>
-                    <Trans id="2Pl7Xj" />
+                    <Trans id="2Pl7Xj" /* No AI agents found */ />
                   </CenteredMutedText>
                 ) : null}
                 {value2.hiddenCount > 0 ? (
                   <CenteredMutedText>
                     {i18n._({
-                      id: "yN4Oln",
+                      id: "yN4Oln" /* {0} more AI agents hidden... */,
                       values: {
                         0: value2.hiddenCount,
                       },

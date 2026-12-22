@@ -1,4 +1,4 @@
-export let defaultModelParameters = {
+export const defaultModelParameters = {
   temperature: null,
   presencePenalty: null,
   frequencyPenalty: null,

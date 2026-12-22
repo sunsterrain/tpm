@@ -1,0 +1,274 @@
+import { messageM_zVUp } from "../ProviderSettings.jsx";
+import {
+  getProvidedRequiredSettings,
+  normalizeDraftSettings,
+  splitProviderSettings,
+} from "../ProviderCatalog.jsx";
+import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
+import { useLingui } from "@lingui/react";
+import { toast } from "react-hot-toast";
+import { useMemo, useState } from "react";
+import { translateApiSettingText } from "./handleI18nText.jsx";
+import { ProviderSettingsCardEditButton } from "./ProviderSettingsCardEditButton.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+export function ProviderSettingsList({
+  providers,
+  providerSettings,
+  onPatchSettings,
+  onTestSettings,
+  onCompleted,
+  showActionsMenu = true,
+}) {
+  const { i18n, _ } = useLingui();
+  const [record, setRecord] = useState({});
+  const [record2, setRecord2] = useState({});
+  const [record3, setRecord3] = useState({});
+  const items = useMemo(
+    () =>
+      (providers || []).filter((provider) =>
+        provider.settingDefinitions?.some(
+          (settingDefinition) => settingDefinition.required,
+        ),
+      ),
+    [providers],
+  );
+  const updateRecord = ({ providerID, loading }) => {
+    setRecord((previousRecord) => ({
+      ...previousRecord,
+      [providerID]: loading,
+    }));
+  };
+  const updateRecord2 = ({ providerID, error }) => {
+    setRecord2((previousRecord) => ({
+      ...previousRecord,
+      [providerID]: error,
+    }));
+  };
+  const updateRecord3 = (providerID) => {
+    setRecord3((previousRecord) => {
+      const result = {
+        ...previousRecord,
+      };
+      delete result[providerID];
+      return result;
+    });
+  };
+  const callback4 = ({ provider, settings }) =>
+    !!(provider.testModelID || provider.testAPIKeyEndpoint) &&
+    Object.values(settings).some(Boolean);
+  const handleUpdateRecord = async ({
+    provider,
+    settings,
+    shouldTest,
+    successMessage,
+  }) => {
+    if (record[provider.id]) return false;
+    updateRecord2({
+      providerID: provider.id,
+      error: "",
+    });
+    try {
+      updateRecord({
+        providerID: provider.id,
+        loading: true,
+      });
+      await onPatchSettings({
+        providerID: provider.id,
+        settings,
+        shouldTest,
+      });
+      toast.success(successMessage);
+      updateRecord3(provider.id);
+      return true;
+    } catch (error) {
+      updateRecord2({
+        providerID: provider.id,
+        error:
+          handleI18nMessage({
+            i18n,
+            message: error?.message,
+          }) || i18n._(messageM_zVUp),
+      });
+      return false;
+    } finally {
+      updateRecord({
+        providerID: provider.id,
+        loading: false,
+      });
+    }
+  };
+  const callback6 = async ({ event, provider }) => {
+    event.preventDefault();
+    const record3Entry = record3[provider.id] || {};
+    const providedRequiredSetting = getProvidedRequiredSettings({
+      provider,
+      draftSettings: record3Entry,
+    })[0];
+    if (providedRequiredSetting) {
+      updateRecord2({
+        providerID: provider.id,
+        error: _({
+          id: "qz0KKG" /* {0} cannot be empty. */,
+          values: {
+            0: translateApiSettingText({
+              i18n,
+              text: providedRequiredSetting.label,
+            }),
+          },
+        }),
+      });
+      return;
+    }
+    const draftSettings = normalizeDraftSettings({
+      provider,
+      draftSettings: record3Entry,
+    });
+    if (Object.keys(draftSettings).length) {
+      if (
+        await handleUpdateRecord({
+          provider,
+          settings: draftSettings,
+          shouldTest: callback4({
+            provider,
+            settings: draftSettings,
+          }),
+          successMessage: _({
+            id: "seU89R" /* Provider settings updated. */,
+          }),
+        })
+      ) {
+        onCompleted?.();
+      }
+    } else {
+      updateRecord2({
+        providerID: provider.id,
+        error: _({
+          id: "uqMh5_" /* Please enter a value before saving. */,
+        }),
+      });
+    }
+  };
+  const callback7 = async (provider) => {
+    if (!record[provider.id]) {
+      updateRecord2({
+        providerID: provider.id,
+        error: "",
+      });
+      try {
+        updateRecord({
+          providerID: provider.id,
+          loading: true,
+        });
+        await onTestSettings({
+          providerID: provider.id,
+          settings: normalizeDraftSettings({
+            provider,
+            draftSettings: record3[provider.id] || {},
+          }),
+        });
+        toast.success(
+          _({
+            id: "7U78Tk" /* Connection successful. */,
+          }),
+        );
+      } catch (error) {
+        updateRecord2({
+          providerID: provider.id,
+          error:
+            handleI18nMessage({
+              i18n,
+              message: error?.message,
+            }) || i18n._(messageM_zVUp),
+        });
+      } finally {
+        updateRecord({
+          providerID: provider.id,
+          loading: false,
+        });
+      }
+    }
+  };
+  return (
+    <Stack mt="6" space="3">
+      {items.map((provider) => {
+        const draftSettings = record3[provider.id] || {};
+        const draftSettings2 = normalizeDraftSettings({
+          provider,
+          draftSettings,
+        });
+        const { optionalSettings, requiredSettings } =
+          splitProviderSettings(provider);
+        return (
+          <ProviderSettingsCardEditButton
+            provider={provider}
+            settings={providerSettings?.[provider.id]}
+            draftSettings={draftSettings}
+            requiredSettings={requiredSettings}
+            optionalSettings={optionalSettings}
+            editing={Object.keys(draftSettings).length > 0}
+            loading={!!record[provider.id]}
+            shouldTest={callback4({
+              provider,
+              settings: draftSettings2,
+            })}
+            error={record2[provider.id]}
+            showActionsMenu={showActionsMenu}
+            onSettingFieldChange={(event, value2) => {
+              (({ providerID, field, value }) => {
+                updateRecord2({
+                  providerID,
+                  error: "",
+                });
+                setRecord3((previousRecord) => ({
+                  ...previousRecord,
+                  [providerID]: {
+                    ...(previousRecord[providerID] || {}),
+                    [field]: value,
+                  },
+                }));
+              })({
+                providerID: provider.id,
+                field: event,
+                value: value2,
+              });
+            }}
+            onSubmit={(event) =>
+              callback6({
+                event,
+                provider,
+              })
+            }
+            onCancel={() => {
+              const providerID = provider.id;
+              updateRecord2({
+                providerID,
+                error: "",
+              });
+              updateRecord3(providerID);
+            }}
+            onClearSettings={() => {
+              const settings = Object.fromEntries(
+                (provider.settingDefinitions || []).map((settingDefinition) => [
+                  settingDefinition.name,
+                  "",
+                ]),
+              );
+              handleUpdateRecord({
+                provider,
+                settings,
+                shouldTest: false,
+                successMessage: _({
+                  id: "KESN48" /* Provider settings cleared. */,
+                }),
+              });
+            }}
+            onTestConnection={
+              onTestSettings ? () => callback7(provider) : undefined
+            }
+            key={provider.id}
+          />
+        );
+      })}
+    </Stack>
+  );
+}

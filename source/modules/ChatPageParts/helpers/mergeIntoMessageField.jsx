@@ -1,38 +1,44 @@
-export let getTextOrContent = (text) =>
+export const getTextOrContent = (text) =>
   typeof text == "string"
     ? text
     : typeof text?.content == "string"
       ? text.content
       : "";
-export let getAttachmentFiles = (value) =>
-  Array.isArray(value?.attachmentFiles) ? value.attachmentFiles : [];
-export let mergeIntoMessageField = (value, value2, value3) => {
-  let object = value?.[value2],
-    text =
-      object && typeof object == "object"
-        ? {
-            ...object,
-            ...value3,
-          }
-        : {
-            content: getTextOrContent(object),
-            ...value3,
-          },
-    textOrContent = getTextOrContent(text),
-    attachmentFiles = getAttachmentFiles(text),
-    matches = textOrContent.length > 0 && textOrContent.length <= 16e3,
-    matches2 = attachmentFiles.length > 0;
+export const getAttachmentFiles = (draftContentEntry) =>
+  Array.isArray(draftContentEntry?.attachmentFiles)
+    ? draftContentEntry.attachmentFiles
+    : [];
+export const mergeIntoMessageField = (
+  previousDraftContent,
+  draftKey,
+  value3,
+) => {
+  const object = previousDraftContent?.[draftKey];
+  const text =
+    object && typeof object == "object"
+      ? {
+          ...object,
+          ...value3,
+        }
+      : {
+          content: getTextOrContent(object),
+          ...value3,
+        };
+  const textOrContent = getTextOrContent(text);
+  const attachmentFiles = getAttachmentFiles(text);
+  const matches = textOrContent.length > 0 && textOrContent.length <= 16e3;
+  const matches2 = attachmentFiles.length > 0;
   if (!matches && !matches2) {
-    let { [value2]: value4, ...value5 } = value || {};
-    return value5;
+    const { [draftKey]: value4, ...rest } = previousDraftContent || {};
+    return rest;
   }
   return {
-    ...value,
-    [value2]: {
+    ...previousDraftContent,
+    [draftKey]: {
       content: matches ? textOrContent : "",
       ...(matches2
         ? {
-            attachmentFiles: attachmentFiles,
+            attachmentFiles,
           }
         : {}),
     },

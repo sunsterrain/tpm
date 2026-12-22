@@ -3,7 +3,7 @@ import { ThemedButton } from "../ui/ThemedButton.jsx";
 import "../ChatPage.jsx";
 import { AppDialog } from "../Dialog.jsx";
 import { useHostedUser } from "../account/HostedUserProvider.jsx";
-import * as React from "react";
+import { useEffect } from "react";
 import { OrganizationLogin } from "./OrganizationLogin.jsx";
 import { DialogHeading } from "../components/ui/DialogHeading.jsx";
 import { Heading } from "../components/ui/Heading.jsx";
@@ -11,12 +11,14 @@ import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { CenteredActions } from "../components/ui/CenteredActions.jsx";
 import { ActionButton } from "../components/ui/ActionButton.jsx";
 export function AdminAuthDialog({ hostConfig, open, setOpen, orgActive }) {
-  let { user } = useHostedUser(),
-    isMissing = !!hostConfig.orgHadTrial;
-  React.useEffect(() => {
-    open && callback();
+  const { user } = useHostedUser();
+  const isMissing = !!hostConfig.orgHadTrial;
+  useEffect(() => {
+    if (open) {
+      callback();
+    }
   }, [open]);
-  let callback = async () => {
+  const callback = async () => {
     try {
       await fetch("/api/hosted-users/org-activate-prompted", {
         headers: {

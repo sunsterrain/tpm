@@ -1,4 +1,4 @@
-export let changelogLabelClasses = {
+export const changelogLabelClasses = {
   New: "bg-green-600/10 text-green-700 dark:bg-green-400/10 dark:text-green-400",
   Improved: "bg-sky-600/10 text-sky-700 dark:bg-sky-400/10 dark:text-sky-400",
   Fixed:

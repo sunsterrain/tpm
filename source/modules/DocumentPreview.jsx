@@ -1,8 +1,7 @@
 import { AttachmentViewerPanel } from "./DocumentPreviewViews/AttachmentViewerPanel.jsx";
-import "react/jsx-runtime";
 import "@lingui/react";
 import { i18n } from "@lingui/core";
-import * as React from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import "./attachments/AttachmentTypeIcon.jsx";
 import "./MathRenderer.jsx";
 import "./Highlight.jsx";
@@ -26,199 +25,218 @@ import "./icons/ChevronRightIcon.jsx";
 import "./icons/CodeFileIcon.jsx";
 import "./icons/EyeIcon.jsx";
 import "./ui/TabButtonStyles.jsx";
-let DocumentPreviewApi;
-let VIEWER_READY_EVENT = "tm-document-viewer-ready";
-let VIEWER_LOADED_EVENT = "tm-document-viewer-loaded";
-let VIEWER_PAGE_EVENT = "tm-document-viewer-page";
-let VIEWER_ERROR_EVENT = "tm-document-viewer-error";
-let toPositivePageCount = (value) =>
-  Number.isSafeInteger(value) && value > 0 ? value : null;
-let COUNT_VALUE_PLACEHOLDER = "{value}";
-let renderCountFormatCache = new Map();
+const VIEWER_READY_EVENT = "tm-document-viewer-ready";
+const VIEWER_LOADED_EVENT = "tm-document-viewer-loaded";
+const VIEWER_PAGE_EVENT = "tm-document-viewer-page";
+const VIEWER_ERROR_EVENT = "tm-document-viewer-error";
+const toPositivePageCount = (pageCount) =>
+  Number.isSafeInteger(pageCount) && pageCount > 0 ? pageCount : null;
+const COUNT_VALUE_PLACEHOLDER = "{value}";
+const renderCountFormatCache = new Map();
 function handleLocaleRenderCount({ locale, renderCount }) {
-  let value = new Intl.PluralRules(locale),
-    value2 = new Intl.NumberFormat([i18n.locale || "en", "en"]),
-    result = {};
+  const pluralRules = new Intl.PluralRules(locale);
+  const numberFormat = new Intl.NumberFormat([i18n.locale || "en", "en"]);
+  const result = {};
   for (let index = 0; index <= 200; index++) {
-    let value3 = value.select(index);
-    result[value3] ||
-      (result[value3] = renderCount(index).replace(
-        value2.format(index),
+    const value3 = pluralRules.select(index);
+    if (!result[value3]) {
+      result[value3] = renderCount(index).replace(
+        numberFormat.format(index),
         COUNT_VALUE_PLACEHOLDER,
-      ));
+      );
+    }
   }
   return result;
 }
-let postMessageToIframe = ({ iframe: iframe2, message, transfer }) =>
-  iframe2?.contentWindow?.postMessage(message, "*", transfer);
+const postMessageToIframe = ({ iframe, message, transfer }) =>
+  iframe?.contentWindow?.postMessage(message, "*", transfer);
 import { createDocumentPreviewView } from "./DocumentPreviewParts/DocumentPreviewView.jsx";
-let DocumentPreviewView = createDocumentPreviewView();
+const DocumentPreviewView = createDocumentPreviewView();
 function BlobNameView({ blob, name, onLoad }) {
-  let [src, setSrc] = React.useState(null);
-  return (React.useEffect(() => {
-    let objectUrl = URL.createObjectURL(
+  const [src, setSrc] = useState(null);
+  useEffect(() => {
+    const objectUrl = URL.createObjectURL(
       new Blob([blob], {
         type: "text/html",
       }),
     );
     setSrc(objectUrl);
     return () => URL.revokeObjectURL(objectUrl);
-  }, [blob]),
-  src) ? (
-    <iframe
-      src={src}
-      title={i18n._({
-        id: "KmmyNb",
-        values: {
-          name,
-        },
-      })}
-      sandbox="allow-scripts allow-modals"
-      onLoad={onLoad}
-      className="min-h-0 w-full flex-1 border-0 bg-white"
-    />
-  ) : null;
+  }, [blob]);
+  if (src) {
+    return (
+      <iframe
+        src={src}
+        title={i18n._({
+          id: "KmmyNb" /* {name} preview */,
+          values: {
+            name,
+          },
+        })}
+        sandbox="allow-scripts allow-modals"
+        onLoad={onLoad}
+        className="min-h-0 w-full flex-1 border-0 bg-white"
+      />
+    );
+  }
+  return null;
 }
-import "./DocumentPreviewParts/BlobIsMarkdownView.jsx";
-let options = {
+import "./DocumentPreviewParts/TextBlobPreview.jsx";
+const options = {
   [FILE_FORMAT.PDF]: () =>
     fetch("/payloads/292831.json")
-      .then((result) => result.json())
-      .then((value) => ({
-        default: value,
+      .then((response) => response.json())
+      .then((response) => ({
+        default: response,
       })),
   [FILE_FORMAT.PPTX]: () =>
     fetch("/payloads/536132.json")
-      .then((result) => result.json())
-      .then((value) => ({
-        default: value,
+      .then((response) => response.json())
+      .then((response) => ({
+        default: response,
       })),
   [FILE_FORMAT.DOCX]: () =>
     fetch("/payloads/752438.json")
-      .then((result) => result.json())
-      .then((value) => ({
-        default: value,
+      .then((response) => response.json())
+      .then((response) => ({
+        default: response,
       })),
   [FILE_FORMAT.SPREADSHEET]: () =>
     fetch("/payloads/956945.json")
-      .then((result) => result.json())
-      .then((value) => ({
-        default: value,
+      .then((response) => response.json())
+      .then((response) => ({
+        default: response,
       })),
 };
 async function DocumentPreviewView2(props) {
-  let { default: default2 } = await options[props](),
-    joined = Array.from(crypto.getRandomValues(new Uint8Array(16)), (item) =>
-      item.toString(16).padStart(2, "0"),
-    ).join("");
+  const { default: default2 } = await options[props]();
+  const joined = Array.from(
+    crypto.getRandomValues(new Uint8Array(16)),
+    (item) => item.toString(16).padStart(2, "0"),
+  ).join("");
   return `<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-${joined}'; worker-src blob:; style-src 'unsafe-inline'; img-src blob: data:; font-src blob: data:; base-uri 'none'; form-action 'none'"></head><body><script type="application/json" id="viewer-bundle">${JSON.stringify(default2).replace(/</g, "\\u003c")}</script><script nonce="${joined}">{ const script = document.createElement('script'); script.nonce = '${joined}'; script.textContent = JSON.parse(document.getElementById('viewer-bundle').textContent); document.body.append(script); }</script></body></html>`;
 }
-let map = new Map();
-let HIGHLIGHT_LANGUAGES = {
+const map = new Map();
+const HIGHLIGHT_LANGUAGES = {
   [FILE_FORMAT.HTML]: "markup",
   [FILE_FORMAT.MARKDOWN]: "markdown",
 };
-let TEXT_PREVIEW_FORMATS = new Set([
+const TEXT_PREVIEW_FORMATS = new Set([
   FILE_FORMAT.TEXT,
   FILE_FORMAT.CODE,
   FILE_FORMAT.MARKDOWN,
 ]);
-async function callback({ url, signal }) {
-  let response = await fetch(url, {
+async function fetchDocumentBlob({ url, signal }) {
+  const response = await fetch(url, {
     signal,
   });
   if (!response.ok) throw Error("Failed to load attachment");
   return await response.blob();
 }
 function DocumentPreview({ attachment, onClose }) {
-  let { blobURL, error, loading } = useAttachmentBlobUrl(attachment),
-    value = blobURL || attachment.metadata?.base64,
-    _ViewxRef = React.useRef(null),
-    [blob, setBlob] = React.useState(null),
-    [state, setState] = React.useState(null),
-    [href, setHref] = React.useState(null),
-    [flag, setFlag] = React.useState(false),
-    [text, setText] = React.useState("loading"),
-    [flag2, setFlag2] = React.useState(false),
-    [count, setCount] = React.useState(1),
-    [count2, setCount2] = React.useState(0),
-    classifyPreviewFormatResult = classifyPreviewFormat(attachment),
-    [flag3, setFlag3] = React.useState(false),
-    matches = classifyPreviewFormatResult === FILE_FORMAT.PDF,
-    matches2 = classifyPreviewFormatResult === FILE_FORMAT.PPTX,
-    isImageAttachmentResult = isImageAttachment(attachment),
-    fileTypeLabel = getFileTypeLabel(attachment),
-    el =
-      attachment.metadata?.name ||
-      (isImageAttachmentResult
-        ? i18n._({
-            id: "kH-aRv",
-          })
-        : i18n._({
-            id: "UY1vmE",
-          })),
-    metadata = attachment.metadata || {},
-    value2 = count2 || metadata.numPages,
-    isMissing = !loading && !error && !!value,
-    value3 = isMissing ? classifyPreviewFormatResult : null,
-    value4 = Object.hasOwn(options, value3) ? value3 : null,
-    matches3 =
-      classifyPreviewFormatResult === FILE_FORMAT.AUDIO ||
-      classifyPreviewFormatResult === FILE_FORMAT.VIDEO,
-    isMissing2 = !!value3 && !isImageAttachmentResult && !matches3,
-    isMissing3 = !!HIGHLIGHT_LANGUAGES[value3],
-    value5 = isMissing3 && flag3,
-    matches4 = value3 === FILE_FORMAT.HTML && !value5,
-    value6 = value5 || TEXT_PREVIEW_FORMATS.has(value3),
-    matches5 = value3 === FILE_FORMAT.MARKDOWN && !value5,
-    value7 = (function ({ attachment: attachment2, format, isSourceView }) {
-      return isSourceView
-        ? HIGHLIGHT_LANGUAGES[format]
-        : format === FILE_FORMAT.CODE
-          ? hasCodeExtension(attachment2)
-          : null;
-    })({
-      attachment,
-      format: value3,
-      isSourceView: value5,
-    }),
-    value8 = React.useCallback((count22) => {
-      setCount2(count22);
-      setText("loaded");
-    }, []),
-    value9 = React.useCallback(() => setText("error"), []),
-    value10 = React.useCallback(() => setText("loaded"), []),
-    helper = async () => {
-      let value11;
-      setFlag2(true);
-      setFlag(false);
-      try {
-        let blob2 =
-          blob ||
-          (await callback({
-            url: value,
-          }));
-        value11 = URL.createObjectURL(blob2);
-        let element = document.createElement("a");
-        element.href = value11;
-        element.download = el;
-        document.body.appendChild(element);
-        element.click();
-        element.remove();
-      } catch (error2) {
-        console.error("Failed to download attachment:", error2);
-        setFlag(true);
-      } finally {
-        value11 && URL.revokeObjectURL(value11);
-        setFlag2(false);
+  const { blobURL, error, loading } = useAttachmentBlobUrl(attachment);
+  const url = blobURL || attachment.metadata?.base64;
+  const _ViewxRef = useRef(null);
+  const [blob, setBlob] = useState(null);
+  const [state, setState] = useState(null);
+  const [href, setHref] = useState(null);
+  const [flag, setFlag] = useState(false);
+  const [text, setText] = useState("loading");
+  const [flag2, setFlag2] = useState(false);
+  const [count, setCount] = useState(1);
+  const [pageCount, setCount2] = useState(0);
+  const classifyPreviewFormatResult = classifyPreviewFormat(attachment);
+  const [flag3, setFlag3] = useState(false);
+  const matches = classifyPreviewFormatResult === FILE_FORMAT.PDF;
+  const matches2 = classifyPreviewFormatResult === FILE_FORMAT.PPTX;
+  const isImageAttachmentResult = isImageAttachment(attachment);
+  const fileTypeLabel = getFileTypeLabel(attachment);
+  const el =
+    attachment.metadata?.name ||
+    (isImageAttachmentResult
+      ? i18n._({
+          id: "kH-aRv" /* Image attachment */,
+        })
+      : i18n._({
+          id: "UY1vmE" /* Attachment */,
+        }));
+  const metadata = attachment.metadata || {};
+  const count2 = pageCount || metadata.numPages;
+  const isMissing = !loading && !error && !!url;
+  const classifyPreviewFormatResult2 = isMissing
+    ? classifyPreviewFormatResult
+    : null;
+  const classifyPreviewFormatResult3 = Object.hasOwn(
+    options,
+    classifyPreviewFormatResult2,
+  )
+    ? classifyPreviewFormatResult2
+    : null;
+  const matches3 =
+    classifyPreviewFormatResult === FILE_FORMAT.AUDIO ||
+    classifyPreviewFormatResult === FILE_FORMAT.VIDEO;
+  const isMissing2 =
+    !!classifyPreviewFormatResult2 && !isImageAttachmentResult && !matches3;
+  const isMissing3 = !!HIGHLIGHT_LANGUAGES[classifyPreviewFormatResult2];
+  const isSourceView = isMissing3 && flag3;
+  const matches4 =
+    classifyPreviewFormatResult2 === FILE_FORMAT.HTML && !isSourceView;
+  const isSourceView2 =
+    isSourceView || TEXT_PREVIEW_FORMATS.has(classifyPreviewFormatResult2);
+  const matches5 =
+    classifyPreviewFormatResult2 === FILE_FORMAT.MARKDOWN && !isSourceView;
+  const language = (function ({ attachment, format, isSourceView }) {
+    if (isSourceView) {
+      return HIGHLIGHT_LANGUAGES[format];
+    }
+    if (format === FILE_FORMAT.CODE) {
+      return hasCodeExtension(attachment);
+    }
+    return null;
+  })({
+    attachment,
+    format: classifyPreviewFormatResult2,
+    isSourceView,
+  });
+  const handleDocumentPreviewLoad = useCallback((count) => {
+    setCount2(count);
+    setText("loaded");
+  }, []);
+  const onError = useCallback(() => setText("error"), []);
+  const onLoad = useCallback(() => setText("loaded"), []);
+  const handleGlobal = async () => {
+    let objectURL;
+    setFlag2(true);
+    setFlag(false);
+    try {
+      const blob2 =
+        blob ||
+        (await fetchDocumentBlob({
+          url,
+        }));
+      objectURL = URL.createObjectURL(blob2);
+      const element = document.createElement("a");
+      element.href = objectURL;
+      element.download = el;
+      document.body.appendChild(element);
+      element.click();
+      element.remove();
+    } catch (error) {
+      console.error("Failed to download attachment:", error);
+      setFlag(true);
+    } finally {
+      if (objectURL) {
+        URL.revokeObjectURL(objectURL);
       }
-    };
-  React.useEffect(() => {
-    if (!value4) return;
+      setFlag2(false);
+    }
+  };
+  useEffect(() => {
+    if (!classifyPreviewFormatResult3) return;
     let flag4 = false;
     (function (props) {
       if (!map.has(props)) {
-        let list = DocumentPreviewView2(props).then((result) =>
+        const list = DocumentPreviewView2(props).then((result) =>
           URL.createObjectURL(
             new Blob([result], {
               type: "text/html",
@@ -229,13 +247,15 @@ function DocumentPreview({ attachment, onClose }) {
         map.set(props, list);
       }
       return map.get(props);
-    })(value4).then(
+    })(classifyPreviewFormatResult3).then(
       (result) => {
-        flag4 || setState(result);
-      },
-      (value11) => {
         if (!flag4) {
-          console.error("Failed to load document viewer:", value11);
+          setState(result);
+        }
+      },
+      (error) => {
+        if (!flag4) {
+          console.error("Failed to load document viewer:", error);
           setText("error");
         }
       },
@@ -243,85 +263,87 @@ function DocumentPreview({ attachment, onClose }) {
     return () => {
       flag4 = true;
     };
-  }, [value4]);
-  React.useEffect(() => {
-    let value11;
+  }, [classifyPreviewFormatResult3]);
+  useEffect(() => {
+    let objectURL;
     if (!isMissing2) return;
-    let abortController = new AbortController();
-    callback({
-      url: value,
+    const abortController = new AbortController();
+    fetchDocumentBlob({
+      url,
       signal: abortController.signal,
     })
       .then((result) => {
         if (!abortController.signal.aborted) {
           setBlob(result);
-          matches &&
-            setHref(
-              (value11 = URL.createObjectURL(
-                new Blob([result], {
-                  type: "application/pdf",
-                }),
-              )),
+          if (matches) {
+            objectURL = URL.createObjectURL(
+              new Blob([result], {
+                type: "application/pdf",
+              }),
             );
+            setHref(objectURL);
+          }
         }
       })
-      .catch((error2) => {
+      .catch((error) => {
         if (!abortController.signal.aborted) {
-          console.error("Failed to load attachment:", error2);
+          console.error("Failed to load attachment:", error);
           setText("error");
         }
       });
     return () => {
       abortController.abort();
-      value11 && URL.revokeObjectURL(value11);
+      if (objectURL) {
+        URL.revokeObjectURL(objectURL);
+      }
     };
-  }, [isMissing2, value, matches]);
+  }, [isMissing2, url, matches]);
   return (
     <AttachmentViewerPanel
       el={el}
-      ea={fileTypeLabel}
-      et={isImageAttachmentResult}
-      es={metadata}
-      Q={matches}
-      er={value2}
-      ee={matches2}
-      V={count2}
-      W={count}
+      fileTypeLabel={fileTypeLabel}
+      isImageAttachmentResult={isImageAttachmentResult}
+      metadata={metadata}
+      matches={matches}
+      totalPages={count2}
+      matches2={matches2}
+      pageCount={pageCount}
+      pageNumber={count}
       _ViewxRef={_ViewxRef}
-      eu={isMissing3}
-      I={text}
-      G={setFlag3}
-      Y={flag3}
+      isMissing={isMissing3}
+      I10={text}
+      setFlag={setFlag3}
+      Y10={flag3}
       href={href}
-      en={isMissing}
-      ev={helper}
-      q={flag2}
+      isMissing2={isMissing}
+      handleGlobal={handleGlobal}
+      value={flag2}
       onClose={onClose}
-      B={flag}
+      B10={flag}
       loading={loading}
-      ed={matches3}
-      c={value}
-      ei={value3}
-      H={setFlag}
-      $={classifyPreviewFormatResult}
-      ew={value9}
-      eh={value6}
+      matches3={matches3}
+      src={url}
+      classifyPreviewFormatResult={classifyPreviewFormatResult2}
+      setFlag2={setFlag}
+      classifyPreviewFormatResult2={classifyPreviewFormatResult}
+      onError={onError}
+      isSourceView={isSourceView2}
       blob={blob}
-      ex={matches5}
-      eb={value7}
-      eg={value10}
-      ef={matches4}
+      isMarkdown={matches5}
+      language={language}
+      onLoad={onLoad}
+      matches4={matches4}
       BlobNameView={BlobNameView}
-      eo={value4}
+      classifyPreviewFormatResult3={classifyPreviewFormatResult3}
       h={state}
       DocumentPreviewView={DocumentPreviewView}
-      ep={value8}
-      X={setCount}
+      handleDocumentPreviewLoad={handleDocumentPreviewLoad}
+      handlePageChange={setCount}
       attachment={attachment}
     />
   );
 }
-DocumentPreviewApi = {
+const DocumentPreviewApi = {
   default: DocumentPreview,
 };
 export { DocumentPreviewApi };

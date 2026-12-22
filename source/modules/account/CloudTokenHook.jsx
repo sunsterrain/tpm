@@ -1,9 +1,9 @@
-import * as React from "react";
-import JsCookieJsCookie from "js-cookie";
+import { useEffect, useState } from "react";
+import Cookies from "js-cookie";
 import { decodeJwtOrNull } from "../Toolbox.jsx";
 const useCloudToken = () => {
-  let [state, setState] = React.useState(null);
-  React.useEffect(() => {
+  const [cloudTokenPayload, setState] = useState(null);
+  useEffect(() => {
     handleTypingmindcloud_token_changed();
     window.addEventListener(
       "typingmindcloud_token_changed",
@@ -16,17 +16,17 @@ const useCloudToken = () => {
       );
     };
   }, []);
-  let handleTypingmindcloud_token_changed = () => {
+  const handleTypingmindcloud_token_changed = () => {
     try {
-      let value = JsCookieJsCookie.get("typingmindcloud_token"),
-        state2 = decodeJwtOrNull(value);
-      setState(state2);
+      const cloudToken = Cookies.get("typingmindcloud_token");
+      const jwtOrNull = decodeJwtOrNull(cloudToken);
+      setState(jwtOrNull);
     } catch (error) {
       console.error("cloud token decoded error:", error);
     }
   };
   return {
-    cloudTokenPayload: state,
+    cloudTokenPayload,
     notifyTokenChanged: () => {
       window.dispatchEvent(new Event("typingmindcloud_token_changed"));
     },

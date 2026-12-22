@@ -3,9 +3,8 @@ import { PieChartIcon } from "../icons/PieChartIcon.jsx";
 import { ImageIcon } from "../icons/ImageIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { SecretInput } from "../ui/SecretInput.jsx";
-import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
-import * as React from "react";
+import { useMemo, useState } from "react";
 import { MathRenderer } from "../MathRenderer.jsx";
 import "../chat/ChatRuntimeContext.jsx";
 import "../icons/OpenPackageIcon.jsx";
@@ -15,7 +14,7 @@ import { TableIcon } from "../icons/VideoAndSpreadsheetIcons.jsx";
 import RemarkBreaksRemarkBreaks from "remark-breaks";
 import RemarkGfmRemarkGfm from "remark-gfm";
 import { TOOLBOX_PLUGIN } from "../Toolbox.jsx";
-let text =
+const inputClassName =
   "disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base sm:text-sm dark:placeholder:text-slate-400 px-3 py-2.5 focus:ring-blue-600 focus:ring-2 focus:ring-inset grow w-full border-none rounded-lg";
 function PluginOAuthCredentialsForm({
   getCallbackURL,
@@ -24,29 +23,38 @@ function PluginOAuthCredentialsForm({
   onUpdated,
   sharedOAuthConnection,
 }) {
-  let { _: _ } = useLingui(),
-    clientID = oauthCredentials?.clientID || "",
-    clientSecret = oauthCredentials?.clientSecret || "",
-    [value, setValue] = React.useState(clientID),
-    [value2, setValue2] = React.useState(clientSecret),
-    isMissing =
-      !sharedOAuthConnection && (value !== clientID || value2 !== clientSecret);
+  const { _ } = useLingui();
+  const clientID = oauthCredentials?.clientID || "";
+  const clientSecret = oauthCredentials?.clientSecret || "";
+  const [clientID2, setValue] = useState(clientID);
+  const [clientSecret2, setValue2] = useState(clientSecret);
+  const isMissing =
+    !sharedOAuthConnection &&
+    (clientID2 !== clientID || clientSecret2 !== clientSecret);
   return (
     <Column gap="4">
       {sharedOAuthConnection ? (
         <p className="text-sm text-slate-700 dark:text-slate-200 bg-slate-50 dark:bg-white/5 rounded-xl p-4">
-          <Trans id="Uq12gN" />
+          <Trans
+            id="Uq12gN" /* This plugin is using a shared OAuth connection. You can edit the connection settings in th... */
+          />
         </p>
       ) : null}
       <Stack space="2">
         {getCallbackURL ? (
           <Column gap="2">
-            <FieldTitle label={<Trans id="cPsPnt" />}>
-              <Trans id="0WKTdg" />
+            <FieldTitle
+              label={
+                <Trans id="cPsPnt" /* OAuth Callback URL for this plugin */ />
+              }
+            >
+              <Trans
+                id="0WKTdg" /* This URL is only valid for the current plugin. */
+              />
             </FieldTitle>
             <input
               data-element-id="plugins-oauth-credentials-redirect-url-input"
-              className={text}
+              className={inputClassName}
               type="text"
               value={getCallbackURL()}
               readOnly={true}
@@ -54,35 +62,39 @@ function PluginOAuthCredentialsForm({
           </Column>
         ) : null}
         <Column gap="2">
-          <FieldTitle label={<Trans id="FHJMtd" />}>
-            <Trans id="adLo0Q" />
+          <FieldTitle label={<Trans id="FHJMtd" /* OAuth Client ID */ />}>
+            <Trans
+              id="adLo0Q" /* Get the client ID from your OAuth provider. */
+            />
           </FieldTitle>
           <input
             data-element-id="plugins-oauth-credentials-client-id-input"
-            className={text}
+            className={inputClassName}
             type="text"
             autoCorrect="off"
             autoComplete="off"
             placeholder={_({
-              id: "FHJMtd",
+              id: "FHJMtd" /* OAuth Client ID */,
             })}
             disabled={disabled}
-            value={value}
+            value={clientID2}
             onChange={(event) => setValue(event.target.value)}
           />
         </Column>
         <Column gap="2">
-          <FieldTitle label={<Trans id="EAEmSC" />}>
-            <Trans id="oKCuHn" />
+          <FieldTitle label={<Trans id="EAEmSC" /* OAuth Client Secret */ />}>
+            <Trans
+              id="oKCuHn" /* Get the client secret from your OAuth provider. */
+            />
           </FieldTitle>
           <SecretInput
             data-element-id="plugins-oauth-credentials-client-secret-input"
-            className={text}
+            className={inputClassName}
             placeholder={_({
-              id: "uDlpb7",
+              id: "uDlpb7" /* OAuth Client secret */,
             })}
             disabled={disabled}
-            value={value2}
+            value={clientSecret2}
             onChange={setValue2}
           />
         </Column>
@@ -92,15 +104,15 @@ function PluginOAuthCredentialsForm({
           data-element-id="plugins-oauth-credentials-save-button"
           onClick={() => {
             onUpdated({
-              clientID: value,
-              clientSecret: value2,
+              clientID: clientID2,
+              clientSecret: clientSecret2,
             });
           }}
           theme="blue"
           className="w-fit"
           disabled={disabled || !isMissing}
         >
-          <Trans id="YqNpok" />
+          <Trans id="YqNpok" /* Save credentials */ />
         </ThemedButton>
         {isMissing ? (
           <ThemedButton
@@ -112,14 +124,14 @@ function PluginOAuthCredentialsForm({
             theme="transparent"
             disabled={disabled}
           >
-            <Trans id="3EbjfR" />
+            <Trans id="3EbjfR" /* Discard changes */ />
           </ThemedButton>
         ) : null}
       </Row>
     </Column>
   );
 }
-let options = {
+const options = {
   Word: "word",
   Excel: "excel",
   PowerPoint: "powerpoint",
@@ -140,7 +152,7 @@ let options = {
   Jinja2: "jinja",
 };
 function NameView({ name }) {
-  let option = options[name];
+  const option = options[name];
   return (
     <span
       className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white ring-1 ring-slate-200/70"
@@ -155,31 +167,31 @@ function NameView({ name }) {
     </span>
   );
 }
-let documentFormatFeatures = [
+const documentFormatFeatures = [
   {
     title: {
-      id: "FRtN8o",
+      id: "FRtN8o" /* Documents & PDFs */,
     },
     icon: StackedCopyIcon,
     badges: ["Word", "Excel", "PowerPoint", "PDF"],
   },
   {
     title: {
-      id: "DVdUTQ",
+      id: "DVdUTQ" /* CSV, JSON & XML files */,
     },
     icon: TableIcon,
     badges: ["CSV", "JSON", "XML"],
   },
   {
     title: {
-      id: "swe_zN",
+      id: "swe_zN" /* Images, video & audio */,
     },
     icon: ImageIcon,
     badges: ["PNG, JPG & GIF", "FFmpeg"],
   },
   {
     title: {
-      id: "kV3Y_p",
+      id: "kV3Y_p" /* Data analysis tools */,
     },
     icon: function ({
       className = "",
@@ -262,14 +274,14 @@ let documentFormatFeatures = [
   },
   {
     title: {
-      id: "n37gFc",
+      id: "n37gFc" /* Visualizations & reports */,
     },
     icon: PieChartIcon,
     badges: ["Plotly", "Bokeh", "Jinja2"],
   },
   {
     title: {
-      id: "0mLdy5",
+      id: "0mLdy5" /* Python & JavaScript runtimes */,
     },
     icon: CodeFileIcon,
     badges: ["Python", "JavaScript"],
@@ -283,33 +295,33 @@ import { ProseBlock } from "../components/common/ProseBlock.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 import { FieldTitle } from "../components/blocks/FieldTitle.jsx";
 function PluginOverview({ plugin }) {
-  let matches = plugin.uuid === TOOLBOX_PLUGIN.uuid,
-    remarkPlugins = React.useMemo(
-      () => [RemarkGfmRemarkGfm, RemarkBreaksRemarkBreaks],
-      [],
-    ),
-    components = React.useMemo(
-      () => ({
-        table: ({ node, inline, className, children, ...rest }) => (
-          <Stack overflow="auto">
-            <table className={className} {...rest}>
-              {children}
-            </table>
-          </Stack>
-        ),
-        a: ({ node, inline, className, children, ...rest }) => (
-          <a
-            className={className}
-            {...rest}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
+  const matches = plugin.uuid === TOOLBOX_PLUGIN.uuid;
+  const remarkPlugins = useMemo(
+    () => [RemarkGfmRemarkGfm, RemarkBreaksRemarkBreaks],
+    [],
+  );
+  const components = useMemo(
+    () => ({
+      table: ({ node, inline, className, children, ...rest }) => (
+        <Stack overflow="auto">
+          <table className={className} {...rest}>
             {children}
-          </a>
-        ),
-      }),
-      [],
-    );
+          </table>
+        </Stack>
+      ),
+      a: ({ node, inline, className, children, ...rest }) => (
+        <a
+          className={className}
+          {...rest}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {children}
+        </a>
+      ),
+    }),
+    [],
+  );
   return (
     <div
       className={

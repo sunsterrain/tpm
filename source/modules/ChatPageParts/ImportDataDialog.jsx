@@ -2,7 +2,7 @@ import { FolderIcon } from "../icons/FolderIcon.jsx";
 import { ChatbotIcon } from "../icons/ChatbotIcon.jsx";
 import { ObjectPathPatcher } from "../ui/ObjectPathPatcher.jsx";
 import { ImportDataDialogView } from "./ImportDataDialogViews/ImportDataDialog.jsx";
-import * as React from "react";
+import { useEffect, useState } from "react";
 import {
   useFolderList3,
   useKeyboardShortcuts7,
@@ -60,551 +60,599 @@ import { useStoredUserPrompts } from "../state/SyncResponseParser.jsx";
 import { useLingui } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
-  let [items, setItems] = React.useState([]),
-    { i18n } = useLingui(),
-    [items2, callback] = useStoredUserPrompts([]),
-    [items3, callback2] = useUserCharacters(null),
-    [folderList3, setFolderList3] = useFolderList3([]),
-    [items4, callback3] = useInstalledPlugins(null),
-    [keyboardShortcuts7, setKeyboardShortcuts7] =
-      useKeyboardShortcuts7(keyboardShortcuts),
-    [defaultModel2, setDefaultModel2] = useDefaultModel2(defaultModelId),
-    [defaultSystemMessage2, setDefaultSystemMessage2] =
-      useDefaultSystemMessage2(defaultSystemPrompt),
-    { setDefaultModelParameters } = useDefaultModelParameterSettings(),
-    [streaming2, setStreaming2] = useStreaming2(true),
-    [automaticTitle2, setAutomaticTitle2] = useAutomaticTitle2(true),
-    [suggestKeywords, setSuggestKeywords] = useSuggestKeywords(true),
-    [searchEngine2, setSearchEngine2] = useSearchEngine2("google"),
-    [userProfiles3, setUserProfiles3] = useUserProfiles3([]),
-    [customModels3, setCustomModels3] = useCustomModels3([]),
-    [hiddenButtons2, setHiddenButtons2] = useHiddenButtons2(
-      defaultUnpinnedActions,
-    ),
-    [actionButtonsLabel, setActionButtonsLabel] = useActionButtonsLabel(true),
-    [customSearchEngineID, setCustomSearchEngineID] =
-      useCustomSearchEngineID(""),
-    [customSearchAPIKey, setCustomSearchAPIKey] = useCustomSearchAPIKey(""),
-    [userPluginSettings3, setUserPluginSettings3] = useUserPluginSettings3({}),
-    [pluginPresets2, setPluginPresets2] = usePluginPresets2([]),
-    [characterSettings3, setCharacterSettings3] = useCharacterSettings3({}),
-    [promptSettings2, setPromptSettings2] = usePromptSettings2({}),
-    [userInstalledModelIDs, setUserInstalledModelIDs] =
-      useUserInstalledModelIDs(suggestedModelIds),
-    [text, setText] = React.useState(""),
-    [items5, setItems5] = React.useState([]),
-    [state, setState] = React.useState(IMPORT_STEP_PREPARING),
-    [flag, setFlag] = React.useState(false),
-    [flag2, setFlag2] = React.useState(false),
-    helper = async () => {
-      try {
-        let success = data?.success,
-          record = cloneValue(
-            success.data || {
-              chats: success.chats,
-            },
-          );
-        if (isEmptyImportData(record)) return;
-        setFlag2(true);
-        let map = new Map(),
-          map2 = new Map(),
-          map3 = new Map(),
-          map4 = new Map(),
-          map5 = new Map(),
-          map6 = new Map(),
-          callback4 = (localBlobID, map7) => {
-            if (!map7.has(localBlobID)) {
-              let uuidv4Result = uuidv4();
-              map7.set(localBlobID, uuidv4Result);
-              let items6 = map6.get(localBlobID) || [];
-              items6.push(uuidv4Result);
-              map6.set(localBlobID, items6);
-            }
-            return map7.get(localBlobID);
-          };
-        for (let [value, value2] of (record.userPrompts?.forEach(
-          (userPrompt) => {
-            let text2 = "pr-" + uuidv4();
-            map.set(userPrompt.id, text2);
-            userPrompt.id = text2;
-            userPrompt.syncedAt = null;
-            delete userPrompt.deletedAt;
-          },
-        ),
-        (record.userCharacters || []).forEach((item) => {
-          let text2 = "a-" + uuidv4();
-          map2.set(item.id, text2);
-          item.id = text2;
-          item.syncedAt = null;
-          delete item.deletedAt;
-        }),
-        record.folders?.forEach((folder) => {
-          let uuidv4Result = uuidv4();
-          map3.set(folder.id, uuidv4Result);
-          folder.id = uuidv4Result;
-          folder.syncedAt = null;
-          delete folder.deletedAt;
-        }),
-        record.installedPlugins?.forEach((installedPlugin) => {
-          let uuidv4Result = uuidv4();
-          map4.set(installedPlugin.uuid, uuidv4Result);
-          map5.set(installedPlugin.id, uuidv4Result);
+  const [items, setItems] = useState([]);
+  const { i18n } = useLingui();
+  const [storedUserPrompts, setStoredUserPrompts] = useStoredUserPrompts([]);
+  const [userCharacters, setUserCharacters] = useUserCharacters(null);
+  const [folderList3, setFolderList] = useFolderList3([]);
+  const [installedPlugins, setInstalledPlugins] = useInstalledPlugins(null);
+  const [keyboardShortcuts7, setKeyboardShortcuts] =
+    useKeyboardShortcuts7(keyboardShortcuts);
+  const [defaultModel, setDefaultModel] = useDefaultModel2(defaultModelId);
+  const [defaultSystemMessage, setDefaultSystemMessage] =
+    useDefaultSystemMessage2(defaultSystemPrompt);
+  const { setDefaultModelParameters } = useDefaultModelParameterSettings();
+  const [streaming, setStreaming] = useStreaming2(true);
+  const [automaticTitle, setAutomaticTitle] = useAutomaticTitle2(true);
+  const [suggestKeywords, setSuggestKeywords] = useSuggestKeywords(true);
+  const [searchEngine, setSearchEngine] = useSearchEngine2("google");
+  const [userProfiles3, setUserProfiles] = useUserProfiles3([]);
+  const [customModels3, setCustomModels] = useCustomModels3([]);
+  const [hiddenButtons, setHiddenButtons] = useHiddenButtons2(
+    defaultUnpinnedActions,
+  );
+  const [actionButtonsLabel, setActionButtonsLabel] =
+    useActionButtonsLabel(true);
+  const [customSearchEngineID, setCustomSearchEngineID] =
+    useCustomSearchEngineID("");
+  const [customSearchAPIKey, setCustomSearchAPIKey] = useCustomSearchAPIKey("");
+  const [userPluginSettings, setUserPluginSettings] = useUserPluginSettings3(
+    {},
+  );
+  const [pluginPresets, setPluginPresets] = usePluginPresets2([]);
+  const [characterSettings, setCharacterSettings] = useCharacterSettings3({});
+  const [promptSettings, setPromptSettings] = usePromptSettings2({});
+  const [userInstalledModelIDs, setUserInstalledModelIDs] =
+    useUserInstalledModelIDs(suggestedModelIds);
+  const [text, setText] = useState("");
+  const [filtered, setItems5] = useState([]);
+  const [state, setState] = useState(IMPORT_STEP_PREPARING);
+  const [flag, setFlag] = useState(false);
+  const [flag2, setFlag2] = useState(false);
+  const handleThemedButtonClick = async () => {
+    try {
+      const success = data?.success;
+      const allData = cloneValue(
+        success.data || {
+          chats: success.chats,
+        },
+      );
+      if (isEmptyImportData(allData)) return;
+      setFlag2(true);
+      const map = new Map();
+      const agentIDs = new Map();
+      const folderIDs = new Map();
+      const pluginUUIDs = new Map();
+      const pluginIDs = new Map();
+      const blobIDs = new Map();
+      const getNewBlobID = (localBlobID, map7) => {
+        if (!map7.has(localBlobID)) {
+          const uuidv4Result = uuidv4();
+          map7.set(localBlobID, uuidv4Result);
+          const blobID = blobIDs.get(localBlobID) || [];
+          blobID.push(uuidv4Result);
+          blobIDs.set(localBlobID, blobID);
+        }
+        return map7.get(localBlobID);
+      };
+      for (const [value, value2] of (allData.userPrompts?.forEach(
+        (userPrompt) => {
+          const text2 = "pr-" + uuidv4();
+          map.set(userPrompt.id, text2);
+          userPrompt.id = text2;
+          userPrompt.syncedAt = null;
+          delete userPrompt.deletedAt;
+        },
+      ),
+      (allData.userCharacters || []).forEach((userCharacter) => {
+        const text2 = "a-" + uuidv4();
+        agentIDs.set(userCharacter.id, text2);
+        userCharacter.id = text2;
+        userCharacter.syncedAt = null;
+        delete userCharacter.deletedAt;
+      }),
+      allData.folders?.forEach((folder) => {
+        const uuidv4Result = uuidv4();
+        folderIDs.set(folder.id, uuidv4Result);
+        folder.id = uuidv4Result;
+        folder.syncedAt = null;
+        delete folder.deletedAt;
+      }),
+      allData.installedPlugins?.forEach((installedPlugin) => {
+        const uuidv4Result = uuidv4();
+        pluginUUIDs.set(installedPlugin.uuid, uuidv4Result);
+        pluginIDs.set(installedPlugin.id, uuidv4Result);
+        if (
           !installedPlugin.sourceUUID &&
-            BuiltInPluginCatalog.some(
-              (item) => item.uuid === installedPlugin.uuid,
-            ) &&
-            (installedPlugin.sourceUUID = installedPlugin.uuid);
-          installedPlugin.uuid = uuidv4Result;
-          installedPlugin.syncedAt = null;
-          delete installedPlugin.deletedAt;
-          if (data?.attachmentsFile && installedPlugin.skill?.localBlobID) {
-            installedPlugin.skill.localBlobID = callback4(
-              installedPlugin.skill.localBlobID,
-              new Map(),
+          BuiltInPluginCatalog.some(
+            (item) => item.uuid === installedPlugin.uuid,
+          )
+        ) {
+          installedPlugin.sourceUUID = installedPlugin.uuid;
+        }
+        installedPlugin.uuid = uuidv4Result;
+        installedPlugin.syncedAt = null;
+        delete installedPlugin.deletedAt;
+        if (data?.attachmentsFile && installedPlugin.skill?.localBlobID) {
+          installedPlugin.skill.localBlobID = getNewBlobID(
+            installedPlugin.skill.localBlobID,
+            new Map(),
+          );
+          delete installedPlugin.skill.sync;
+        }
+      }),
+      allData.userCharacters?.forEach((userCharacter) => {
+        Object.values(userCharacter.assignedPlugins || {}).forEach(
+          (assignedPlugin) => {
+            if (!assignedPlugin) return;
+            const newPluginUUID = assignedPlugin.uuid
+              ? pluginUUIDs.get(assignedPlugin.uuid)
+              : pluginIDs.get(assignedPlugin.id);
+            if (newPluginUUID) {
+              assignedPlugin.uuid = newPluginUUID;
+            }
+          },
+        );
+        if (data?.attachmentsFile) {
+          const map7 = new Map();
+          userCharacter.trainingFiles?.forEach((trainingFile) => {
+            if (trainingFile.metadata?.localBlobID) {
+              trainingFile.metadata.localBlobID = getNewBlobID(
+                trainingFile.metadata.localBlobID,
+                map7,
+              );
+            }
+          });
+        }
+      }),
+      allData.folders?.forEach((folder) => {
+        folder.parentID = folderIDs.get(folder.parentID) || folder.parentID;
+        if (folder.settings?.assignedAgentID) {
+          folder.settings.assignedAgentID =
+            agentIDs.get(folder.settings.assignedAgentID) ||
+            folder.settings.assignedAgentID;
+        }
+        if (data?.attachmentsFile) {
+          const map7 = new Map();
+          folder.settings?.files?.forEach((file) => {
+            if (file.metadata?.localBlobID) {
+              file.metadata.localBlobID = getNewBlobID(
+                file.metadata.localBlobID,
+                map7,
+              );
+            }
+          });
+        }
+      }),
+      [
+        ["characterSettings", agentIDs],
+        ["promptSettings", map],
+      ])) {
+        if (allData[value]) {
+          allData[value] = Object.fromEntries(
+            Object.entries(allData[value]).map(([key, value4]) => [
+              value2.get(key) || key,
+              value4,
+            ]),
+          );
+        }
+      }
+      if (Array.isArray(allData.pluginPresets)) {
+        allData.pluginPresets.forEach((pluginPreset) => {
+          pluginPreset.id = uuidv4();
+          pluginPreset.pluginUUIDs = pluginPreset.pluginUUIDs?.map(
+            (pluginUUID) => pluginUUIDs.get(pluginUUID) || pluginUUID,
+          );
+        });
+      }
+      allData.chats?.forEach((chat) => {
+        const shortId = createShortId();
+        chat.id = shortId;
+        chat.chatID = shortId;
+        chat.syncedAt = null;
+        delete chat.deletedAt;
+        delete chat.syncMetadata;
+        delete chat.savedControllerState;
+        chat.folderID = folderIDs.get(chat.folderID) || chat.folderID;
+        if (chat.character) {
+          chat.character.id =
+            agentIDs.get(chat.character.id) || chat.character.id;
+        }
+        chat.linkedPlugins?.forEach((linkedPlugin) => {
+          linkedPlugin.uuid =
+            pluginUUIDs.get(linkedPlugin.uuid) || linkedPlugin.uuid;
+        });
+        listMessageEntries(chat).forEach(({ message }) => {
+          if (message.inlineCharacterInfo) {
+            message.inlineCharacterInfo.id =
+              agentIDs.get(message.inlineCharacterInfo.id) ||
+              message.inlineCharacterInfo.id;
+          }
+          if (message.pluginUUID) {
+            message.pluginUUID =
+              pluginUUIDs.get(message.pluginUUID) || message.pluginUUID;
+          }
+          message.tool_calls?.forEach((tool_call) => {
+            if (tool_call.pluginUUID) {
+              tool_call.pluginUUID =
+                pluginUUIDs.get(tool_call.pluginUUID) || tool_call.pluginUUID;
+            }
+          });
+          if (Array.isArray(message.content)) {
+            message.content.forEach((item) => {
+              if (item?.type === SKILL_RESOURCE_TYPE && item.skillUUID) {
+                item.skillUUID =
+                  pluginUUIDs.get(item.skillUUID) || item.skillUUID;
+              }
+            });
+          }
+        });
+        Object.values(chat.attachmentRegistry || {}).forEach(
+          (attachmentRegistry) => {
+            if (attachmentRegistry?.source?.pluginUUID) {
+              attachmentRegistry.source.pluginUUID =
+                pluginUUIDs.get(attachmentRegistry.source.pluginUUID) ||
+                attachmentRegistry.source.pluginUUID;
+            }
+          },
+        );
+        if (data?.attachmentsFile) {
+          const map7 = new Map();
+          for (const localBlobAttachment of collectLocalBlobAttachments(chat)) {
+            const callback4Result = getNewBlobID(
+              localBlobAttachment.localBlobID,
+              map7,
             );
-            delete installedPlugin.skill.sync;
-          }
-        }),
-        record.userCharacters?.forEach((userCharacter) => {
-          Object.values(userCharacter.assignedPlugins || {}).forEach((item) => {
-            if (!item) return;
-            let value3 = item.uuid ? map4.get(item.uuid) : map5.get(item.id);
-            value3 && (item.uuid = value3);
-          });
-          if (data?.attachmentsFile) {
-            let map7 = new Map();
-            userCharacter.trainingFiles?.forEach((trainingFile) => {
-              trainingFile.metadata?.localBlobID &&
-                (trainingFile.metadata.localBlobID = callback4(
-                  trainingFile.metadata.localBlobID,
-                  map7,
-                ));
-            });
-          }
-        }),
-        record.folders?.forEach((folder) => {
-          folder.parentID = map3.get(folder.parentID) || folder.parentID;
-          folder.settings?.assignedAgentID &&
-            (folder.settings.assignedAgentID =
-              map2.get(folder.settings.assignedAgentID) ||
-              folder.settings.assignedAgentID);
-          if (data?.attachmentsFile) {
-            let map7 = new Map();
-            folder.settings?.files?.forEach((item) => {
-              item.metadata?.localBlobID &&
-                (item.metadata.localBlobID = callback4(
-                  item.metadata.localBlobID,
-                  map7,
-                ));
-            });
-          }
-        }),
-        [
-          ["characterSettings", map2],
-          ["promptSettings", map],
-        ]))
-          record[value] &&
-            (record[value] = Object.fromEntries(
-              Object.entries(record[value]).map(([value3, value4]) => [
-                value2.get(value3) || value3,
-                value4,
-              ]),
-            ));
-        Array.isArray(record.pluginPresets) &&
-          record.pluginPresets.forEach((pluginPreset) => {
-            pluginPreset.id = uuidv4();
-            pluginPreset.pluginUUIDs = pluginPreset.pluginUUIDs?.map(
-              (pluginUUID) => map4.get(pluginUUID) || pluginUUID,
-            );
-          });
-        record.chats?.forEach((chat) => {
-          let shortId = createShortId();
-          chat.id = shortId;
-          chat.chatID = shortId;
-          chat.syncedAt = null;
-          delete chat.deletedAt;
-          delete chat.syncMetadata;
-          delete chat.savedControllerState;
-          chat.folderID = map3.get(chat.folderID) || chat.folderID;
-          chat.character &&
-            (chat.character.id =
-              map2.get(chat.character.id) || chat.character.id);
-          chat.linkedPlugins?.forEach((linkedPlugin) => {
-            linkedPlugin.uuid =
-              map4.get(linkedPlugin.uuid) || linkedPlugin.uuid;
-          });
-          listMessageEntries(chat).forEach(({ message }) => {
-            message.inlineCharacterInfo &&
-              (message.inlineCharacterInfo.id =
-                map2.get(message.inlineCharacterInfo.id) ||
-                message.inlineCharacterInfo.id);
-            message.pluginUUID &&
-              (message.pluginUUID =
-                map4.get(message.pluginUUID) || message.pluginUUID);
-            message.tool_calls?.forEach((tool_call) => {
-              tool_call.pluginUUID &&
-                (tool_call.pluginUUID =
-                  map4.get(tool_call.pluginUUID) || tool_call.pluginUUID);
-            });
-            Array.isArray(message.content) &&
-              message.content.forEach((item) => {
-                item?.type === SKILL_RESOURCE_TYPE &&
-                  item.skillUUID &&
-                  (item.skillUUID = map4.get(item.skillUUID) || item.skillUUID);
-              });
-          });
-          Object.values(chat.attachmentRegistry || {}).forEach((item) => {
-            item?.source?.pluginUUID &&
-              (item.source.pluginUUID =
-                map4.get(item.source.pluginUUID) || item.source.pluginUUID);
-          });
-          if (data?.attachmentsFile) {
-            let map7 = new Map();
-            for (let item of collectLocalBlobAttachments(chat)) {
-              let callback4Result = callback4(item.localBlobID, map7);
-              for (let item2 of [item.path, item.duplicateBlobPath].filter(
-                Boolean,
-              ))
-                if (
-                  !ObjectPathPatcher({
-                    object: chat,
-                    path: item2,
-                    patch: (value) => ({
-                      metadata: {
-                        ...value.metadata,
-                        localBlobID: callback4Result,
-                      },
-                    }),
-                  })
-                )
-                  throw Error(
-                    `Content not found for imported blob at path: ${item2}`,
-                  );
+            for (const path of [
+              localBlobAttachment.path,
+              localBlobAttachment.duplicateBlobPath,
+            ].filter(Boolean)) {
+              if (
+                !ObjectPathPatcher({
+                  object: chat,
+                  path,
+                  patch: (value) => ({
+                    metadata: {
+                      ...value.metadata,
+                      localBlobID: callback4Result,
+                    },
+                  }),
+                })
+              )
+                throw Error(
+                  `Content not found for imported blob at path: ${path}`,
+                );
             }
           }
+        }
+      });
+      if (data?.attachmentsFile) {
+        await loadExportArchive(data?.attachmentsFile, async (text2, value) => {
+          if (text2.startsWith("attachments/")) {
+            const replaced = text2
+              .replace("attachments/", "")
+              .replace(".blob", "");
+            const blob = new Blob([value], {
+              type: value.type || "application/octet-stream",
+            });
+            for (const item of blobIDs.get(replaced) || [uuidv4()])
+              await saveBlob({
+                blob,
+                id: item,
+              });
+          }
         });
-        data?.attachmentsFile &&
-          (await loadExportArchive(
-            data?.attachmentsFile,
-            async (text2, value) => {
-              if (text2.startsWith("attachments/")) {
-                let replaced = text2
-                    .replace("attachments/", "")
-                    .replace(".blob", ""),
-                  blob = new Blob([value], {
-                    type: value.type || "application/octet-stream",
-                  });
-                for (let item of map6.get(replaced) || [uuidv4()])
-                  await saveBlob({
-                    blob: blob,
-                    id: item,
-                  });
-              }
-            },
-          ));
-        record.chats?.length > 0 &&
-          (await getAppStorage().setMany(
-            record.chats.map((chat) => ["CHAT_" + chat.chatID, chat]),
-          ));
-        let items7 = [];
-        if (record.folders?.length) {
-          let record2 = {};
-          folderList3.forEach((item) => {
-            record2[item.id] = item;
-          });
-          record.folders.forEach((folder) => {
-            record2[folder.id] = folder;
-          });
-          items7 = Object.values(record2);
-          setFolderList3(items7);
-        }
-        let items8 = [];
-        if (record.userPrompts?.length) {
-          let record2 = {};
-          items2.forEach((item) => {
-            record2[item.id] = item;
-          });
-          record.userPrompts.forEach((userPrompt) => {
-            record2[userPrompt.id] = userPrompt;
-          });
-          items8 = Object.values(record2);
-          callback(items8);
-        }
-        let items9 = [];
-        if (record.userCharacters?.length) {
-          let record2 = {};
-          items3.forEach((item) => {
-            record2[item.id] = item;
-          });
-          record.userCharacters.forEach((userCharacter) => {
-            record2[userCharacter.id] = userCharacter;
-          });
-          items9 = Object.values(record2);
-          callback2(items9);
-        }
-        let items10 = [];
-        if (record.installedPlugins?.length) {
-          let record2 = {};
-          items4.forEach((item) => {
-            record2[item.uuid] = item;
-          });
-          record.installedPlugins.forEach((installedPlugin) => {
-            record2[installedPlugin.uuid] = installedPlugin;
-          });
-          items10 = Object.values(record2);
-          callback3(items10);
-        }
-        let items11 = [];
-        if (record.customModels?.length) {
-          let record2 = {};
-          customModels3.forEach((item) => {
-            record2[item.id] = item;
-          });
-          record.customModels.forEach((customModel) => {
-            record2[customModel.id] = customModel;
-          });
-          items11 = Object.values(record2);
-          setCustomModels3(items11);
-        }
-        let items12 = [];
-        if (record.userProfiles?.length) {
-          let value,
-            { userProfiles } = migrateUserProfileAPIKeys(record.userProfiles),
-            record2 = {};
-          userProfiles3.forEach((item) => {
-            record2[item.id] = item;
-            item.isCurrent && (value = item);
-          });
-          userProfiles.forEach((userProfile) => {
-            record2[userProfile.id] = userProfile;
-          });
-          value && (record2[value.id].isCurrent = true);
-          items12 = Object.values(record2);
-          setUserProfiles3(items12);
-        }
-        let options = {
-          customSearchEngineID: setCustomSearchEngineID,
-          customSearchAPIKey: setCustomSearchAPIKey,
-          userPluginSettings: (value) => {
-            setUserPluginSettings3((previousUserPluginSettings3) => ({
-              ...previousUserPluginSettings3,
-              ...value,
-            }));
-          },
-          pluginPresets: (value) => {
-            Array.isArray(value) &&
-              setPluginPresets2((previousPluginPresets2) => [
-                ...previousPluginPresets2.filter(
-                  (item) => !value.some((item2) => item2.id === item.id),
-                ),
-                ...value,
-              ]);
-          },
-          hiddenButtons: setHiddenButtons2,
-          actionButtonsLabel: setActionButtonsLabel,
-          streaming: setStreaming2,
-          automaticTitle: setAutomaticTitle2,
-          suggestKeywords: setSuggestKeywords,
-          searchEngine: setSearchEngine2,
-          defaultModel: setDefaultModel2,
-          defaultSystemMessage: setDefaultSystemMessage2,
-          defaultModelParameters: (value) => {
-            setDefaultModelParameters((previousDefaultModelParameters) => ({
-              ...previousDefaultModelParameters,
-              ...value,
-            }));
-          },
-          defaultTemperature: (value) => {
-            setDefaultModelParameters((previousDefaultModelParameters) => ({
-              ...previousDefaultModelParameters,
-              temperature: value,
-            }));
-          },
-          defaultPresencePenalty: (value) => {
-            setDefaultModelParameters((previousDefaultModelParameters) => ({
-              ...previousDefaultModelParameters,
-              presencePenalty: value,
-            }));
-          },
-          defaultFrequencyPenalty: (value) => {
-            setDefaultModelParameters((previousDefaultModelParameters) => ({
-              ...previousDefaultModelParameters,
-              frequencyPenalty: value,
-            }));
-          },
-          defaultTopP: (value) => {
-            setDefaultModelParameters((previousDefaultModelParameters) => ({
-              ...previousDefaultModelParameters,
-              topP: value,
-            }));
-          },
-          defaultTopK: (value) => {
-            setDefaultModelParameters((previousDefaultModelParameters) => ({
-              ...previousDefaultModelParameters,
-              topK: value,
-            }));
-          },
-          defaultMaxTokens: (value) => {
-            setDefaultModelParameters((previousDefaultModelParameters) => ({
-              ...previousDefaultModelParameters,
-              maxTokens: value,
-            }));
-          },
-          defaultSafetySettings: (value) => {
-            setDefaultModelParameters((previousDefaultModelParameters) => ({
-              ...previousDefaultModelParameters,
-              safetySettings: value,
-            }));
-          },
-          defaultPromptCachingEnabled: (value) => {
-            setDefaultModelParameters((previousDefaultModelParameters) => ({
-              ...previousDefaultModelParameters,
-              promptCachingEnabled: value,
-            }));
-          },
-          defaultContextLimit: (value) => {
-            setDefaultModelParameters((previousDefaultModelParameters) => ({
-              ...previousDefaultModelParameters,
-              contextLimit: value,
-            }));
-          },
-          defaultReasoningEffort: (value) => {
-            setDefaultModelParameters((previousDefaultModelParameters) => ({
-              ...previousDefaultModelParameters,
-              reasoningEffort: value,
-            }));
-          },
-          keyboardShortcuts: setKeyboardShortcuts7,
-          characterSettings: (value) => {
-            setCharacterSettings3((previousCharacterSettings3) => ({
-              ...previousCharacterSettings3,
-              ...value,
-            }));
-          },
-          promptSettings: (value) => {
-            setPromptSettings2((previousPromptSettings2) => ({
-              ...previousPromptSettings2,
-              ...value,
-            }));
-          },
-          userInstalledModelIDs: (items6) => {
-            setUserInstalledModelIDs((previousUserInstalledModelIDs) =>
-              Array.from(
-                new Set([...previousUserInstalledModelIDs, ...items6]),
-              ),
-            );
-          },
-        };
-        Object.keys(record).forEach((item) => {
-          options[item] && options[item](record[item]);
-        });
-        let items13 = [];
-        record.chats?.length &&
-          items13.push(
-            CoreI18n._({
-              id: "iwKytO",
-              values: {
-                0: record.chats.length,
-              },
-            }),
-          );
-        items.length > 0 &&
-          items13.push(
-            CoreI18n._({
-              id: "d4zItk",
-              values: {
-                0: items.length,
-              },
-            }),
-          );
-        record.userPrompts?.length &&
-          items13.push(
-            CoreI18n._({
-              id: "83la_n",
-              values: {
-                0: record.userPrompts.length,
-              },
-            }),
-          );
-        record.userCharacters?.length &&
-          items13.push(
-            CoreI18n._({
-              id: "5AxCxL",
-              values: {
-                0: record.userCharacters.length,
-              },
-            }),
-          );
-        record.installedPlugins?.length &&
-          items13.push(
-            CoreI18n._({
-              id: "yxF19Y",
-              values: {
-                0: record.installedPlugins.length,
-              },
-            }),
-          );
-        record.customModels?.length &&
-          items13.push(
-            CoreI18n._({
-              id: "ao4ihU",
-              values: {
-                0: record.customModels.length,
-              },
-            }),
-          );
-        record.folders?.length &&
-          items13.push(
-            CoreI18n._({
-              id: "Ftz_t9",
-              values: {
-                0: record.folders.length,
-              },
-            }),
-          );
-        record.userProfiles?.length &&
-          items13.push(
-            CoreI18n._({
-              id: "WngjJs",
-              values: {
-                0: record.userProfiles.length,
-              },
-            }),
-          );
-        let fail = data?.fail;
-        setText(
-          [
-            CoreI18n._({
-              id: "Bbn1qh",
-              values: {
-                0: items13.join(", "),
-              },
-            }),
-            fail?.length &&
-              CoreI18n._({
-                id: "CoiZM-",
-                values: {
-                  0: fail.length,
-                },
-              }),
-            CoreI18n._({
-              id: "gqbLFw",
-            }),
-          ]
-            .filter(Boolean)
-            .join(". "),
-        );
-        setState(IMPORT_STEP_COMPLETED);
-        setFlag(!!fail?.length);
-        onImportDone?.();
-      } catch (error) {
-        console.error(error);
-        alert(i18n._(messageFWsBTs4));
-      } finally {
-        setFlag2(false);
       }
-    };
-  React.useEffect(() => {
+      if (allData.chats?.length > 0) {
+        await getAppStorage().setMany(
+          allData.chats.map((chat) => ["CHAT_" + chat.chatID, chat]),
+        );
+      }
+      let folderList = [];
+      if (allData.folders?.length) {
+        const record2 = {};
+        folderList3.forEach((folder) => {
+          record2[folder.id] = folder;
+        });
+        allData.folders.forEach((folder) => {
+          record2[folder.id] = folder;
+        });
+        folderList = Object.values(record2);
+        setFolderList(folderList);
+      }
+      let storedUserPrompts2 = [];
+      if (allData.userPrompts?.length) {
+        const record2 = {};
+        storedUserPrompts.forEach((storedUserPrompt) => {
+          record2[storedUserPrompt.id] = storedUserPrompt;
+        });
+        allData.userPrompts.forEach((userPrompt) => {
+          record2[userPrompt.id] = userPrompt;
+        });
+        storedUserPrompts2 = Object.values(record2);
+        setStoredUserPrompts(storedUserPrompts2);
+      }
+      let userCharacters2 = [];
+      if (allData.userCharacters?.length) {
+        const record2 = {};
+        userCharacters.forEach((userCharacter) => {
+          record2[userCharacter.id] = userCharacter;
+        });
+        allData.userCharacters.forEach((userCharacter) => {
+          record2[userCharacter.id] = userCharacter;
+        });
+        userCharacters2 = Object.values(record2);
+        setUserCharacters(userCharacters2);
+      }
+      let installedPlugins2 = [];
+      if (allData.installedPlugins?.length) {
+        const record2 = {};
+        installedPlugins.forEach((installedPlugin) => {
+          record2[installedPlugin.uuid] = installedPlugin;
+        });
+        allData.installedPlugins.forEach((installedPlugin) => {
+          record2[installedPlugin.uuid] = installedPlugin;
+        });
+        installedPlugins2 = Object.values(record2);
+        setInstalledPlugins(installedPlugins2);
+      }
+      let customModels = [];
+      if (allData.customModels?.length) {
+        const record2 = {};
+        customModels3.forEach((customModel) => {
+          record2[customModel.id] = customModel;
+        });
+        allData.customModels.forEach((customModel) => {
+          record2[customModel.id] = customModel;
+        });
+        customModels = Object.values(record2);
+        setCustomModels(customModels);
+      }
+      let userProfiles2 = [];
+      if (allData.userProfiles?.length) {
+        let userProfile;
+        const { userProfiles } = migrateUserProfileAPIKeys(
+          allData.userProfiles,
+        );
+        const record2 = {};
+        userProfiles3.forEach((userProfile2) => {
+          record2[userProfile2.id] = userProfile2;
+          if (userProfile2.isCurrent) {
+            userProfile = userProfile2;
+          }
+        });
+        userProfiles.forEach((userProfile) => {
+          record2[userProfile.id] = userProfile;
+        });
+        if (userProfile) {
+          record2[userProfile.id].isCurrent = true;
+        }
+        userProfiles2 = Object.values(record2);
+        setUserProfiles(userProfiles2);
+      }
+      const options = {
+        customSearchEngineID: setCustomSearchEngineID,
+        customSearchAPIKey: setCustomSearchAPIKey,
+        userPluginSettings: (value) => {
+          setUserPluginSettings((previousUserPluginSettings) => ({
+            ...previousUserPluginSettings,
+            ...value,
+          }));
+        },
+        pluginPresets: (value) => {
+          if (Array.isArray(value)) {
+            setPluginPresets((previousPluginPresets) => [
+              ...previousPluginPresets.filter(
+                (previousPluginPreset) =>
+                  !value.some((item2) => item2.id === previousPluginPreset.id),
+              ),
+              ...value,
+            ]);
+          }
+        },
+        hiddenButtons: setHiddenButtons,
+        actionButtonsLabel: setActionButtonsLabel,
+        streaming: setStreaming,
+        automaticTitle: setAutomaticTitle,
+        suggestKeywords: setSuggestKeywords,
+        searchEngine: setSearchEngine,
+        defaultModel: setDefaultModel,
+        defaultSystemMessage: setDefaultSystemMessage,
+        defaultModelParameters: (value) => {
+          setDefaultModelParameters((previousDefaultModelParameters) => ({
+            ...previousDefaultModelParameters,
+            ...value,
+          }));
+        },
+        defaultTemperature: (temperature) => {
+          setDefaultModelParameters((previousDefaultModelParameters) => ({
+            ...previousDefaultModelParameters,
+            temperature,
+          }));
+        },
+        defaultPresencePenalty: (presencePenalty) => {
+          setDefaultModelParameters((previousDefaultModelParameters) => ({
+            ...previousDefaultModelParameters,
+            presencePenalty,
+          }));
+        },
+        defaultFrequencyPenalty: (frequencyPenalty) => {
+          setDefaultModelParameters((previousDefaultModelParameters) => ({
+            ...previousDefaultModelParameters,
+            frequencyPenalty,
+          }));
+        },
+        defaultTopP: (topP) => {
+          setDefaultModelParameters((previousDefaultModelParameters) => ({
+            ...previousDefaultModelParameters,
+            topP,
+          }));
+        },
+        defaultTopK: (topK) => {
+          setDefaultModelParameters((previousDefaultModelParameters) => ({
+            ...previousDefaultModelParameters,
+            topK,
+          }));
+        },
+        defaultMaxTokens: (maxTokens) => {
+          setDefaultModelParameters((previousDefaultModelParameters) => ({
+            ...previousDefaultModelParameters,
+            maxTokens,
+          }));
+        },
+        defaultSafetySettings: (safetySettings) => {
+          setDefaultModelParameters((previousDefaultModelParameters) => ({
+            ...previousDefaultModelParameters,
+            safetySettings,
+          }));
+        },
+        defaultPromptCachingEnabled: (promptCachingEnabled) => {
+          setDefaultModelParameters((previousDefaultModelParameters) => ({
+            ...previousDefaultModelParameters,
+            promptCachingEnabled,
+          }));
+        },
+        defaultContextLimit: (contextLimit) => {
+          setDefaultModelParameters((previousDefaultModelParameters) => ({
+            ...previousDefaultModelParameters,
+            contextLimit,
+          }));
+        },
+        defaultReasoningEffort: (reasoningEffort) => {
+          setDefaultModelParameters((previousDefaultModelParameters) => ({
+            ...previousDefaultModelParameters,
+            reasoningEffort,
+          }));
+        },
+        keyboardShortcuts: setKeyboardShortcuts,
+        characterSettings: (value) => {
+          setCharacterSettings((previousCharacterSettings) => ({
+            ...previousCharacterSettings,
+            ...value,
+          }));
+        },
+        promptSettings: (value) => {
+          setPromptSettings((previousPromptSettings) => ({
+            ...previousPromptSettings,
+            ...value,
+          }));
+        },
+        userInstalledModelIDs: (items6) => {
+          setUserInstalledModelIDs((previousUserInstalledModelIDs) =>
+            Array.from(new Set([...previousUserInstalledModelIDs, ...items6])),
+          );
+        },
+      };
+      Object.keys(allData).forEach((dataKey) => {
+        if (options[dataKey]) {
+          options[dataKey](allData[dataKey]);
+        }
+      });
+      const summaryParts = [];
+      if (allData.chats?.length) {
+        summaryParts.push(
+          CoreI18n._({
+            id: "iwKytO" /* {0} chats */,
+            values: {
+              0: allData.chats.length,
+            },
+          }),
+        );
+      }
+      if (items.length > 0) {
+        summaryParts.push(
+          CoreI18n._({
+            id: "d4zItk" /* {0} attachments */,
+            values: {
+              0: items.length,
+            },
+          }),
+        );
+      }
+      if (allData.userPrompts?.length) {
+        summaryParts.push(
+          CoreI18n._({
+            id: "83la_n" /* {0} prompts */,
+            values: {
+              0: allData.userPrompts.length,
+            },
+          }),
+        );
+      }
+      if (allData.userCharacters?.length) {
+        summaryParts.push(
+          CoreI18n._({
+            id: "5AxCxL" /* {0} AI agents */,
+            values: {
+              0: allData.userCharacters.length,
+            },
+          }),
+        );
+      }
+      if (allData.installedPlugins?.length) {
+        summaryParts.push(
+          CoreI18n._({
+            id: "yxF19Y" /* {0} plugins */,
+            values: {
+              0: allData.installedPlugins.length,
+            },
+          }),
+        );
+      }
+      if (allData.customModels?.length) {
+        summaryParts.push(
+          CoreI18n._({
+            id: "ao4ihU" /* {0} custom models */,
+            values: {
+              0: allData.customModels.length,
+            },
+          }),
+        );
+      }
+      if (allData.folders?.length) {
+        summaryParts.push(
+          CoreI18n._({
+            id: "Ftz_t9" /* {0} folders */,
+            values: {
+              0: allData.folders.length,
+            },
+          }),
+        );
+      }
+      if (allData.userProfiles?.length) {
+        summaryParts.push(
+          CoreI18n._({
+            id: "WngjJs" /* {0} profiles */,
+            values: {
+              0: allData.userProfiles.length,
+            },
+          }),
+        );
+      }
+      const fail = data?.fail;
+      setText(
+        [
+          CoreI18n._({
+            id: "Bbn1qh" /* Imported {0} */,
+            values: {
+              0: summaryParts.join(", "),
+            },
+          }),
+          fail?.length &&
+            CoreI18n._({
+              id: "CoiZM-" /* Skipped {0} chats due to an unsupported format */,
+              values: {
+                0: fail.length,
+              },
+            }),
+          CoreI18n._({
+            id: "gqbLFw" /* The app will restart now. */,
+          }),
+        ]
+          .filter(Boolean)
+          .join(". "),
+      );
+      setState(IMPORT_STEP_COMPLETED);
+      setFlag(!!fail?.length);
+      onImportDone?.();
+    } catch (error) {
+      console.error(error);
+      alert(i18n._(messageFWsBTs4));
+    } finally {
+      setFlag2(false);
+    }
+  };
+  useEffect(() => {
     if (!open) {
       setState(IMPORT_STEP_PREPARING);
       setText("");
@@ -612,128 +660,133 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
       setFlag(false);
     }
   }, [open]);
-  React.useEffect(() => {
-    open && callback5();
+  useEffect(() => {
+    if (open) {
+      updateFlag();
+    }
   }, [open]);
-  let callback5 = async () => {
-      let success = data?.success;
-      if (!success || !(success.data || success.chats)) {
-        setText(
-          CoreI18n._({
-            id: "UFFTVk",
+  const updateFlag = async () => {
+    const success = data?.success;
+    if (!success || !(success.data || success.chats)) {
+      setText(
+        CoreI18n._({
+          id: "UFFTVk" /* This is not a valid archive file or it has been corrupted. */,
+        }),
+      );
+      setState(IMPORT_STEP_ERROR);
+      return;
+    }
+    const allData = success.data || {
+      chats: success.chats,
+    };
+    if (isEmptyImportData(allData)) {
+      setText(
+        CoreI18n._({
+          id: "e50-si" /* This archive file is empty. */,
+        }),
+      );
+      setState(IMPORT_STEP_ERROR);
+      return;
+    }
+    try {
+      setFlag2(true);
+      const items6 = [];
+      if (data?.attachmentsFile) {
+        await loadExportArchive(data?.attachmentsFile, (text2) => {
+          if (text2.startsWith("attachments/")) {
+            items6.push(text2);
+          }
+        });
+      }
+      const length = allData.chats?.length || 0;
+      const length2 = items6.length;
+      const length3 = allData.userPrompts?.length || 0;
+      const length4 = allData.userCharacters?.length || 0;
+      const length5 = allData.folders?.length || 0;
+      const filtered = [
+        {
+          key: "chats",
+          icon: ChatSearchIcon,
+          count: length,
+          label: CoreI18n._({
+            id: "TW0x6g" /* Chats */,
+            values: {
+              chatCount: length,
+            },
           }),
-        );
-        setState(IMPORT_STEP_ERROR);
+        },
+        {
+          key: "attachments",
+          icon: PaperclipIcon,
+          count: length2,
+          label: CoreI18n._({
+            id: "Oz2n3Y" /* Attachments */,
+            values: {
+              attachmentCount: length2,
+            },
+          }),
+        },
+        {
+          key: "prompts",
+          icon: BookmarkBookIcon,
+          count: length3,
+          label: CoreI18n._({
+            id: "3EoXV5" /* Prompts */,
+            values: {
+              promptCount: length3,
+            },
+          }),
+        },
+        {
+          key: "agents",
+          icon: ChatbotIcon,
+          count: length4,
+          label: CoreI18n._({
+            id: "I6Udlm" /* AI agents */,
+            values: {
+              agentCount: length4,
+            },
+          }),
+        },
+        {
+          key: "folders",
+          icon: FolderIcon,
+          count: length5,
+          label: CoreI18n._({
+            id: "WIzrtH" /* Folders */,
+            values: {
+              folderCount: length5,
+            },
+          }),
+        },
+      ].filter((item) => item.count > 0);
+      if (filtered.length > 0) {
+        setItems5(filtered);
+        setState(IMPORT_STEP_CONFIRM);
         return;
       }
-      let data2 = success.data || {
-        chats: success.chats,
-      };
-      if (isEmptyImportData(data2)) {
-        setText(
-          CoreI18n._({
-            id: "e50-si",
-          }),
-        );
-        setState(IMPORT_STEP_ERROR);
-        return;
-      }
-      try {
-        setFlag2(true);
-        let items6 = [];
-        data?.attachmentsFile &&
-          (await loadExportArchive(data?.attachmentsFile, (text2) => {
-            text2.startsWith("attachments/") && items6.push(text2);
-          }));
-        let length = data2.chats?.length || 0,
-          length2 = items6.length,
-          length3 = data2.userPrompts?.length || 0,
-          length4 = data2.userCharacters?.length || 0,
-          length5 = data2.folders?.length || 0,
-          filtered = [
-            {
-              key: "chats",
-              icon: ChatSearchIcon,
-              count: length,
-              label: CoreI18n._({
-                id: "TW0x6g",
-                values: {
-                  chatCount: length,
-                },
-              }),
-            },
-            {
-              key: "attachments",
-              icon: PaperclipIcon,
-              count: length2,
-              label: CoreI18n._({
-                id: "Oz2n3Y",
-                values: {
-                  attachmentCount: length2,
-                },
-              }),
-            },
-            {
-              key: "prompts",
-              icon: BookmarkBookIcon,
-              count: length3,
-              label: CoreI18n._({
-                id: "3EoXV5",
-                values: {
-                  promptCount: length3,
-                },
-              }),
-            },
-            {
-              key: "agents",
-              icon: ChatbotIcon,
-              count: length4,
-              label: CoreI18n._({
-                id: "I6Udlm",
-                values: {
-                  agentCount: length4,
-                },
-              }),
-            },
-            {
-              key: "folders",
-              icon: FolderIcon,
-              count: length5,
-              label: CoreI18n._({
-                id: "WIzrtH",
-                values: {
-                  folderCount: length5,
-                },
-              }),
-            },
-          ].filter((item) => item.count > 0);
-        if (filtered.length > 0) {
-          setItems5(filtered);
-          setState(IMPORT_STEP_CONFIRM);
-          return;
-        }
-      } finally {
-        setFlag2(false);
-      }
-    },
-    text3 = "flex flex-col-reverse gap-2 sm:flex-row sm:justify-end",
-    text4 = "w-full sm:w-auto",
-    matches = state === IMPORT_STEP_CONFIRM;
+    } finally {
+      setFlag2(false);
+    }
+  };
+  const className = "flex flex-col-reverse gap-2 sm:flex-row sm:justify-end";
+  const className2 = "w-full sm:w-auto";
+  const matches = state === IMPORT_STEP_CONFIRM;
   return (
     <ImportDataDialogView
       open={open}
       setOpen={setOpen}
-      ev={matches}
-      ec={state}
-      ex={flag2}
-      er={text}
-      eo={items5}
+      matches={matches}
+      ec2={state}
+      ex2={flag2}
+      er2={text}
+      filtered={filtered}
       i18n={i18n}
       data={data}
-      em={flag}
-      eb={text3}
-      ej={text4}
-      ef={helper}
+      em2={flag}
+      containerClassName={className}
+      themedButtonClassName={className2}
+      handleThemedButtonClick={handleThemedButtonClick}
     />
   );
 }

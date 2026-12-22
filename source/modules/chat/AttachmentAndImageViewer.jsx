@@ -3,18 +3,24 @@ import { CloseIcon } from "../icons/CloseIcon.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ImageViewerDialogView } from "./AttachmentAndImageViewerViews/ImageViewerDialog.jsx";
 import { AttachmentItem } from "./AttachmentAndImageViewerViews/AttachmentItem.jsx";
-import "react/jsx-runtime";
 import { useLingui } from "@lingui/react";
 import { toast } from "react-hot-toast";
-import * as React from "react";
-import { createContext } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react";
 import { AttachmentBlobUrlHook } from "../attachments/AttachmentBlobUrlHook.jsx";
 import "../attachments/AttachmentTypeIcon.jsx";
 import { useAttachmentBlobUrl } from "../attachments/AttachmentBlobUrlHook.jsx";
 import "../icons/DownloadIcon.jsx";
 import "../icons/MinusIcon.jsx";
 import "../ChatStorage.jsx";
-import { joinClassNames, estimatePromptCostUSD } from "../ChatUtilities.jsx";
+import { estimatePromptCostUSD } from "../ChatUtilities.jsx";
 import "../icons/EditPencilIcon.jsx";
 import "../icons/ChevronRightIcon.jsx";
 import { ATTACHMENT_REF_TYPE } from "./AttachmentReferenceResolver.jsx";
@@ -24,8 +30,9 @@ import {
 } from "../attachments/FileFormatAndMimeUtilities.jsx";
 import { AttachmentRemoveButton } from "../components/Attachments/AttachmentRemoveButton.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
 function ProgressNameView({ progress, name, borderRadius = 8 }) {
-  let number = Math.min(100, Math.max(0, 100 * progress));
+  const number = Math.min(100, Math.max(0, 100 * progress));
   return (
     <svg
       className="pointer-events-none absolute inset-0 z-10 h-full w-full"
@@ -63,17 +70,17 @@ function ProgressNameView({ progress, name, borderRadius = 8 }) {
     </svg>
   );
 }
-let value = createContext({
+const AttachmentRegistryContext = createContext({
   attachmentRegistry: {},
 });
-let useAttachmentViewer = () => React.useContext(value);
+const useAttachmentViewer = () => useContext(AttachmentRegistryContext);
 function AttachmentViewerProvider({
   attachmentRegistry,
   onViewAttachment,
   onViewImage,
   children,
 }) {
-  let value2 = React.useMemo(
+  const value2 = useMemo(
     () => ({
       attachmentRegistry: attachmentRegistry || {},
       onViewAttachment,
@@ -81,7 +88,11 @@ function AttachmentViewerProvider({
     }),
     [attachmentRegistry, onViewAttachment, onViewImage],
   );
-  return <value.Provider value={value2}>{children}</value.Provider>;
+  return (
+    <AttachmentRegistryContext.Provider value={value2}>
+      {children}
+    </AttachmentRegistryContext.Provider>
+  );
 }
 function CollapseDiagonalIcon({
   className = "",
@@ -108,53 +119,53 @@ function CollapseDiagonalIcon({
     </SvgIcon>
   );
 }
-let options = {
+const options = {
   scale: 1,
   x: 0,
   y: 0,
 };
-let callback = (value2, number, number2) =>
-  Math.min(number2, Math.max(number, value2));
-function callback2({ view, scale, point }) {
-  let callbackResult = callback(scale, 1, 8),
-    amount = callbackResult / view.scale;
+const clamp = (scale, number, number2) =>
+  Math.min(number2, Math.max(number, scale));
+function zoomAtPoint({ view, scale, point }) {
+  const callbackResult = clamp(scale, 1, 8);
+  const amount = callbackResult / view.scale;
   return {
     scale: callbackResult,
     x: point.x - (point.x - view.x) * amount,
     y: point.y - (point.y - view.y) * amount,
   };
 }
-function callback3({ view, imageSize, stageSize }) {
-  let value2 = Math.max(
-      0,
-      (imageSize.width * view.scale - stageSize.width) / 2,
-    ),
-    value3 = Math.max(
-      0,
-      (imageSize.height * view.scale - stageSize.height) / 2,
-    );
+function clampPan({ view, imageSize, stageSize }) {
+  const value2 = Math.max(
+    0,
+    (imageSize.width * view.scale - stageSize.width) / 2,
+  );
+  const value3 = Math.max(
+    0,
+    (imageSize.height * view.scale - stageSize.height) / 2,
+  );
   return {
     ...view,
-    x: callback(view.x, -value2, value2),
-    y: callback(view.y, -value3, value3),
+    x: clamp(view.x, -value2, value2),
+    y: clamp(view.y, -value3, value3),
   };
 }
-let text = "!cursor-zoom-in";
-let VIEWER_ICON_SIZE_CLASS = "h-[18px] w-[18px]";
-let VIEWER_BUTTON_CLASS =
+const text = "!cursor-zoom-in";
+const VIEWER_ICON_SIZE_CLASS = "h-[18px] w-[18px]";
+const VIEWER_BUTTON_CLASS =
   "flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-white/90 transition-colors hover:bg-white/15 active:bg-white/25 disabled:opacity-40 disabled:hover:bg-transparent focus-visible:outline focus-visible:outline-2 focus-visible:outline-white";
-let callback4 = (value2, value3) =>
-  Math.hypot(value2.x - value3.x, value2.y - value3.y);
-let callback5 = (value2, value3) => ({
+const getDistance = (point, point2) =>
+  Math.hypot(point.x - point2.x, point.y - point2.y);
+const getMidpoint = (value2, value3) => ({
   x: (value2.x + value3.x) / 2,
   y: (value2.y + value3.y) / 2,
 });
 async function handleSrcName({ src, name }) {
   try {
-    let response = await fetch(src);
+    const response = await fetch(src);
     if (!response.ok) throw Error(`HTTP ${response.status}`);
-    let objectUrl = URL.createObjectURL(await response.blob()),
-      element = document.createElement("a");
+    const objectUrl = URL.createObjectURL(await response.blob());
+    const element = document.createElement("a");
     element.href = objectUrl;
     element.download = name || "image";
     document.body.appendChild(element);
@@ -167,28 +178,28 @@ async function handleSrcName({ src, name }) {
   }
 }
 function useViewableImageProps() {
-  let { _: _ } = useLingui(),
-    { onViewImage } = useAttachmentViewer(),
-    isMissing = !!onViewImage;
+  const { _ } = useLingui();
+  const { onViewImage } = useAttachmentViewer();
+  const isMissing = !!onViewImage;
   return {
     getImageProps: ({ src, alt, name, className, enabled = true }) => {
       if (!isMissing || !enabled || !src)
         return {
           className,
         };
-      let value2 = alt || name;
+      const alt2 = alt || name;
       return {
         role: "button",
         tabIndex: 0,
-        "aria-label": value2
+        "aria-label": alt2
           ? _({
-              id: "W3w_Rf",
+              id: "W3w_Rf" /* View {label} */,
               values: {
-                label: value2,
+                label: alt2,
               },
             })
           : _({
-              id: "H-aVcy",
+              id: "H-aVcy" /* View image */,
             }),
         "aria-haspopup": "dialog",
         className: joinClassNames(className, text),
@@ -222,44 +233,71 @@ function ImageViewerDialog({
   imageClassName,
   onClose,
 }) {
-  let { _: _10 } = useLingui(),
-    { blobURL, loading } = useAttachmentBlobUrl(attachment),
-    value2 = attachment ? blobURL || attachment.metadata?.base64 : src,
-    isMissing = !loading && !value2,
-    divRef = React.useRef(null),
-    imgRef = React.useRef(null),
-    ref = React.useRef(new Map()),
-    ref2 = React.useRef(null),
-    ref3 = React.useRef(null),
-    [_, callback6] = React.useState(options),
-    [flag, setFlag] = React.useState(false),
-    [flag2, setFlag2] = React.useState(false),
-    [text2, setText2] = React.useState("loading"),
-    [flag3, setFlag3] = React.useState(false),
-    [show, setShow] = React.useState(true),
-    callback7 = React.useCallback(() => setShow(false), []),
-    value3 =
-      name ||
-      alt ||
-      _10({
-        id: "hG89Ed",
-      }),
-    matches = _.scale > 1,
-    callback8 = React.useCallback(({ clientX, clientY }) => {
-      let rect = divRef.current.getBoundingClientRect();
-      return {
-        x: clientX - rect.left - rect.width / 2,
-        y: clientY - rect.top - rect.height / 2,
-      };
-    }, []),
-    callback9 = React.useCallback(({ nextView, animated }) => {
-      let current = divRef.current,
-        current2 = imgRef.current;
-      if (current && current2) {
-        setFlag(animated);
-        callback6(
-          callback3({
-            view: nextView,
+  const { _: _10 } = useLingui();
+  const { blobURL, loading } = useAttachmentBlobUrl(attachment);
+  const blobURL2 = attachment ? blobURL || attachment.metadata?.base64 : src;
+  const isMissing = !loading && !blobURL2;
+  const divRef = useRef(null);
+  const imgRef = useRef(null);
+  const ref = useRef(new Map());
+  const gestureRef = useRef(null);
+  const ref3 = useRef(null);
+  const [_, callback6] = useState(options);
+  const [flag, setFlag] = useState(false);
+  const [flag2, setFlag2] = useState(false);
+  const [imageStatus, setText] = useState("loading");
+  const [flag3, setFlag3] = useState(false);
+  const [show, setShow] = useState(true);
+  const updateShow = useCallback(() => setShow(false), []);
+  const name2 =
+    name ||
+    alt ||
+    _10({
+      id: "hG89Ed" /* Image */,
+    });
+  const matches = _.scale > 1;
+  const getStagePoint = useCallback(({ clientX, clientY }) => {
+    const rect = divRef.current.getBoundingClientRect();
+    return {
+      x: clientX - rect.left - rect.width / 2,
+      y: clientY - rect.top - rect.height / 2,
+    };
+  }, []);
+  const applyView = useCallback(({ nextView, animated }) => {
+    const current = divRef.current;
+    const current2 = imgRef.current;
+    if (current && current2) {
+      setFlag(animated);
+      callback6(
+        clampPan({
+          view: nextView,
+          imageSize: {
+            width: current2.offsetWidth,
+            height: current2.offsetHeight,
+          },
+          stageSize: {
+            width: current.clientWidth,
+            height: current.clientHeight,
+          },
+        }),
+      );
+    }
+  }, []);
+  const zoomBy = useCallback((scale) => {
+    setFlag(true);
+    callback6((view) => {
+      const current = divRef.current;
+      const current2 = imgRef.current;
+      return current && current2
+        ? clampPan({
+            view: zoomAtPoint({
+              view,
+              scale: view.scale * scale,
+              point: {
+                x: 0,
+                y: 0,
+              },
+            }),
             imageSize: {
               width: current2.offsetWidth,
               height: current2.offsetHeight,
@@ -268,80 +306,56 @@ function ImageViewerDialog({
               width: current.clientWidth,
               height: current.clientHeight,
             },
-          }),
-        );
+          })
+        : view;
+    });
+  }, []);
+  const resetView = useCallback(() => {
+    setFlag(true);
+    callback6(options);
+  }, []);
+  useEffect(() => {
+    const handleKeydown = (event) => {
+      if (
+        !(event.metaKey || event.ctrlKey || event.altKey) &&
+        imageStatus === "loaded"
+      ) {
+        if (event.key === "+" || event.key === "=") {
+          zoomBy(1.5);
+        } else if (event.key === "-") {
+          zoomBy(1 / 1.5);
+        } else if (event.key === "0") {
+          resetView();
+        }
       }
-    }, []),
-    callback10 = React.useCallback((value4) => {
-      setFlag(true);
-      callback6((value5) => {
-        let current = divRef.current,
-          current2 = imgRef.current;
-        return current && current2
-          ? callback3({
-              view: callback2({
-                view: value5,
-                scale: value5.scale * value4,
-                point: {
-                  x: 0,
-                  y: 0,
-                },
-              }),
-              imageSize: {
-                width: current2.offsetWidth,
-                height: current2.offsetHeight,
-              },
-              stageSize: {
-                width: current.clientWidth,
-                height: current.clientHeight,
-              },
-            })
-          : value5;
-      });
-    }, []),
-    callback11 = React.useCallback(() => {
-      setFlag(true);
+    };
+    const handleResize = () => {
+      setFlag(false);
       callback6(options);
-    }, []);
-  React.useEffect(() => {
-    let handleKeydown = (event) => {
-        event.metaKey ||
-          event.ctrlKey ||
-          event.altKey ||
-          (text2 === "loaded" &&
-            (event.key === "+" || event.key === "="
-              ? callback10(1.5)
-              : event.key === "-"
-                ? callback10(1 / 1.5)
-                : event.key === "0" && callback11()));
-      },
-      handleResize = () => {
-        setFlag(false);
-        callback6(options);
-      };
+    };
     window.addEventListener("keydown", handleKeydown);
     window.addEventListener("resize", handleResize);
     return () => {
       window.removeEventListener("keydown", handleKeydown);
       window.removeEventListener("resize", handleResize);
     };
-  }, [text2, callback10, callback11]);
-  React.useEffect(() => {
-    let current = divRef.current;
+  }, [imageStatus, zoomBy, resetView]);
+  useEffect(() => {
+    const current = divRef.current;
     if (!current) return;
-    let handleWheel = (event) => {
+    const handleWheel = (event) => {
       event.preventDefault();
-      if (text2 !== "loaded") return;
-      let number = event.ctrlKey ? 0.01 : 0.0015;
+      if (imageStatus !== "loaded") return;
+      const number = event.ctrlKey ? 0.01 : 0.0015;
       setFlag(false);
-      callback6((value4) => {
-        let current2 = imgRef.current;
+      callback6((view) => {
+        const current2 = imgRef.current;
         return current2
-          ? callback3({
-              view: callback2({
-                view: value4,
-                scale: value4.scale * Math.exp(-event.deltaY * number),
-                point: callback8(event),
+          ? clampPan({
+              view: zoomAtPoint({
+                view,
+                scale: view.scale * Math.exp(-event.deltaY * number),
+                point: getStagePoint(event),
               }),
               imageSize: {
                 width: current2.offsetWidth,
@@ -352,116 +366,121 @@ function ImageViewerDialog({
                 height: current.clientHeight,
               },
             })
-          : value4;
+          : view;
       });
     };
     current.addEventListener("wheel", handleWheel, {
       passive: false,
     });
     return () => current.removeEventListener("wheel", handleWheel);
-  }, [text2, callback8]);
-  let callback12 = () => {
-      let list = [...ref.current.values()];
-      list.length === 1
-        ? (ref2.current = {
-            type: "pan",
-            start: list[0],
-            startView: _,
-          })
-        : list.length === 2
-          ? (ref2.current = {
-              type: "pinch",
-              startDistance: callback4(list[0], list[1]),
-              startMidpoint: callback5(list[0], list[1]),
-              startView: _,
-            })
-          : (ref2.current = null);
-    },
-    helper = (value4) => {
-      if (!ref.current.has(value4.pointerId)) return;
-      let tap2 = ref2.current?.tap;
-      ref.current.delete(value4.pointerId);
-      setFlag2(false);
-      callback12();
-      value4.type === "pointerup" &&
-        tap2 &&
-        !tap2.moved &&
-        (({ event, tap }) => {
-          let { point } = tap;
-          if (!tap.onImage) return callback7();
-          let callback13 = () =>
-            callback9({
-              nextView: callback2({
-                view: _,
-                scale: 2.5,
-                point,
-              }),
-              animated: true,
-            });
-          if (event.pointerType === "mouse" && !matches) {
-            ref3.current = null;
-            callback13();
-            return;
-          }
-          let current = ref3.current;
-          if (
-            !(
-              current &&
-              event.timeStamp - current.time < 300 &&
-              24 > callback4(current.point, point)
-            )
-          ) {
-            ref3.current = {
-              time: event.timeStamp,
+  }, [imageStatus, getStagePoint]);
+  const startGesture = () => {
+    const list = [...ref.current.values()];
+    if (list.length === 1) {
+      gestureRef.current = {
+        type: "pan",
+        start: list[0],
+        startView: _,
+      };
+    } else if (list.length === 2) {
+      gestureRef.current = {
+        type: "pinch",
+        startDistance: getDistance(list[0], list[1]),
+        startMidpoint: getMidpoint(list[0], list[1]),
+        startView: _,
+      };
+    } else {
+      gestureRef.current = null;
+    }
+  };
+  const handlePointerCancel = (event) => {
+    if (!ref.current.has(event.pointerId)) return;
+    const tap = gestureRef.current?.tap;
+    ref.current.delete(event.pointerId);
+    setFlag2(false);
+    startGesture();
+    if (event.type === "pointerup" && tap && !tap.moved) {
+      (({ event, tap }) => {
+        const { point } = tap;
+        if (!tap.onImage) return updateShow();
+        const handleApplyView = () =>
+          applyView({
+            nextView: zoomAtPoint({
+              view: _,
+              scale: 2.5,
               point,
-            };
-            return;
-          }
+            }),
+            animated: true,
+          });
+        if (event.pointerType === "mouse" && !matches) {
           ref3.current = null;
-          matches ? callback11() : callback13();
-        })({
-          event: value4,
-          tap: tap2,
-        });
-    };
+          handleApplyView();
+          return;
+        }
+        const current = ref3.current;
+        if (
+          !(
+            current &&
+            event.timeStamp - current.time < 300 &&
+            getDistance(current.point, point) < 24
+          )
+        ) {
+          ref3.current = {
+            time: event.timeStamp,
+            point,
+          };
+          return;
+        }
+        ref3.current = null;
+        if (matches) {
+          resetView();
+        } else {
+          handleApplyView();
+        }
+      })({
+        event,
+        tap,
+      });
+    }
+  };
   return (
     <ImageViewerDialogView
       show={show}
       onClose={onClose}
-      X={callback7}
-      Y={value3}
+      handleDialogClose={updateShow}
+      name2={name2}
       d={_10}
-      ee={callback10}
-      V={text2}
-      Q={matches}
-      N={VIEWER_BUTTON_CLASS}
-      C={VIEWER_ICON_SIZE_CLASS}
+      zoomBy={zoomBy}
+      imageStatus={imageStatus}
+      matches={matches}
+      buttonClassName={VIEWER_BUTTON_CLASS}
+      loadingSpinnerClassName={VIEWER_ICON_SIZE_CLASS}
       _={_}
-      et={callback11}
+      resetView={resetView}
       WidthHeightView={CollapseDiagonalIcon}
-      K={setFlag3}
+      setFlag={setFlag3}
       handleSrcName={handleSrcName}
-      z={value2}
+      src={blobURL2}
       name={name}
-      F={flag3}
+      F10={flag3}
       divRef={divRef}
-      q={callback8}
-      S={ref}
-      er={callback12}
-      I={ref2}
+      getStagePoint={getStagePoint}
+      S10={ref}
+      startGesture={startGesture}
+      gestureRef={gestureRef}
       imgRef={imgRef}
-      R={callback4}
-      P={setFlag2}
-      J={callback9}
-      U={callback5}
-      v={callback2}
-      ea={helper}
-      B={isMissing}
+      getDistance={getDistance}
+      setFlag2={setFlag2}
+      applyView={applyView}
+      getMidpoint={getMidpoint}
+      zoomAtPoint={zoomAtPoint}
+      handlePointerCancel={handlePointerCancel}
+      isMissing={isMissing}
       alt={alt}
-      $={setText2}
-      O={flag}
+      setText={setText}
+      O10={flag}
       imageClassName={imageClassName}
-      H={flag2}
+      H10={flag2}
     />
   );
 }
@@ -482,212 +501,214 @@ function AttachmentAndImageViewer({
   modelInfo,
   showError,
 }) {
-  let { _: _10 } = useLingui(),
-    { onViewAttachment } = useAttachmentViewer(),
-    { getImageProps } = useViewableImageProps(),
-    [flag, setFlag] = React.useState(false),
-    [text2, setText2] = React.useState(""),
-    inputRef = React.useRef(null),
-    fileTypeLabel = getFileTypeLabel(attachmentFile),
-    isImageAttachmentResult = isImageAttachment(attachmentFile),
-    name =
-      attachmentFile.metadata?.name ||
-      (isImageAttachmentResult
-        ? _10({
-            id: "kH-aRv",
-          })
-        : _10({
-            id: "UY1vmE",
-          })),
-    metadata = attachmentFile.metadata || {},
-    value2 = Number.isFinite(uploadProgress);
-  React.useEffect(() => {
+  const { _: _10 } = useLingui();
+  const { onViewAttachment } = useAttachmentViewer();
+  const { getImageProps } = useViewableImageProps();
+  const [flag, setFlag] = useState(false);
+  const [metadataName, setText] = useState("");
+  const inputRef = useRef(null);
+  const fileTypeLabel = getFileTypeLabel(attachmentFile);
+  const isImageAttachmentResult = isImageAttachment(attachmentFile);
+  const name =
+    attachmentFile.metadata?.name ||
+    (isImageAttachmentResult
+      ? _10({
+          id: "kH-aRv" /* Image attachment */,
+        })
+      : _10({
+          id: "UY1vmE" /* Attachment */,
+        }));
+  const metadata = attachmentFile.metadata || {};
+  const value2 = Number.isFinite(uploadProgress);
+  useEffect(() => {
     if (flag && inputRef.current) {
       inputRef.current.focus();
       inputRef.current.select();
     }
   }, [flag]);
-  let helper = () => {
-      setText2(attachmentFile.metadata?.name || "clipboard.txt");
-      setFlag(true);
-    },
-    callback6 = () => {
-      let trimmed = text2.trim();
-      trimmed &&
-        trimmed !== attachmentFile.metadata?.name &&
-        onRename?.(trimmed);
+  const handleGlobal = () => {
+    setText(attachmentFile.metadata?.name || "clipboard.txt");
+    setFlag(true);
+  };
+  const updateFlag = () => {
+    const trimmed = metadataName.trim();
+    if (trimmed && trimmed !== attachmentFile.metadata?.name) {
+      onRename?.(trimmed);
+    }
+    setFlag(false);
+  };
+  const handleKeyDown = (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      updateFlag();
+    } else if (event.key === "Escape") {
       setFlag(false);
-    },
-    helper2 = (event) => {
-      if (event.key === "Enter") {
-        event.preventDefault();
-        callback6();
-      } else event.key === "Escape" && setFlag(false);
-    },
-    helper3 = async ({ blobURL }) => {
-      let url = blobURL || metadata.base64;
-      if (!url && !attachmentFile.text) return;
-      let name2 = metadata.name || "download";
-      try {
-        let blob;
-        if (url) {
-          let response = await fetch(url);
-          blob = await response.blob();
-        } else
-          blob = new Blob([attachmentFile.text], {
-            type: "text/plain",
-          });
-        let objectUrl = URL.createObjectURL(blob),
-          element = document.createElement("a");
-        element.href = objectUrl;
-        element.download = name2;
-        document.body.appendChild(element);
-        element.click();
-        document.body.removeChild(element);
-        URL.revokeObjectURL(objectUrl);
-      } catch (error) {
-        console.error("Download failed:", error);
-        toast.error(
-          _10({
-            id: "Vf3hej",
-          }),
-        );
-      }
-    },
-    value3 = React.useMemo(
-      () =>
-        attachmentFile?.metadata?.estimatedTokens && model && showEstimatedCost
-          ? estimatePromptCostUSD(
-              attachmentFile.metadata.estimatedTokens,
-              model,
-              modelInfo,
-            )
-          : 0,
-      [
-        attachmentFile?.metadata?.estimatedTokens,
-        model,
-        showEstimatedCost,
-        modelInfo,
-      ],
-    ),
-    callback7 = ({ blobURL, error, loading: loading2 }) => {
-      let src = blobURL || metadata.base64 || attachmentFile.image_url?.url;
-      if (isImageAttachmentResult && previewImage && !error)
-        return (
-          <div
-            data-element-id="attachment-item"
-            data-element-key={attachmentFile.id || metadata.localBlobID}
-            className="group/attachment relative isolate flex h-[60px] max-w-full items-center"
-          >
-            <div className="h-full overflow-hidden rounded-[8px] border border-slate-200 dark:border-slate-700">
-              {loading2 && !src ? (
-                <div className="h-full w-[60px] bg-slate-100 dark:bg-white/10" />
-              ) : (
-                <img
-                  src={src}
-                  alt={metadata.alt || name}
-                  {...getImageProps({
-                    src: src,
-                    alt: metadata.alt,
-                    name: name,
-                    className: "h-full w-auto min-w-[60px] object-cover",
-                    enabled: allowPreview && !loading,
-                  })}
-                />
-              )}
-            </div>
-            {loading ? (
-              <>
-                <div className="absolute inset-0 z-10 flex items-center justify-center rounded-[8px] bg-slate-900/50 text-white">
-                  <LoadingSpinner />
-                </div>
-                {value2 ? (
-                  <ProgressNameView progress={uploadProgress} name={name} />
-                ) : null}
-              </>
-            ) : null}
-            {onRemove ? (
-              <AttachmentRemoveButton
-                type="button"
-                onClick={onRemove}
-                aria-label={_10({
-                  id: "HLazKQ",
-                  values: {
-                    name: name,
-                  },
-                })}
-              >
-                <CloseIcon className="h-3.5 w-3.5" />
-              </AttachmentRemoveButton>
-            ) : null}
-            {showError ? (
-              <span
-                className="absolute bottom-0 end-0 z-20 rounded-full bg-white p-0.5 text-amber-500 dark:bg-zinc-900"
-                data-tooltip-id="global"
-                data-tooltip-content={_10({
-                  id: "YAbrGo",
-                })}
-              >
-                <WarningTriangleIcon className="h-4 w-4" />
-              </span>
-            ) : null}
-          </div>
-        );
-      let isMissing =
-          !error &&
-          (isImageAttachmentResult && previewImage
-            ? src
-            : metadata.thumbnailBase64),
-        isMissing2 =
-          allowPreview && !!onViewAttachment && !loading && !loading2 && !flag,
-        _10Result =
-          attachmentFile.type === ATTACHMENT_REF_TYPE
-            ? _10({
-                id: "3GIdrp",
-              })
-            : _10({
-                id: "LF5Gc3",
-              });
-      return (
-        <AttachmentItem
-          attachmentFile={attachmentFile}
-          $={metadata}
-          fullWidth={fullWidth}
-          C={isMissing2}
-          loading={loading}
-          F={value2}
-          ProgressNameView={ProgressNameView}
-          uploadProgress={uploadProgress}
-          V={name}
-          R={_10}
-          onViewAttachment={onViewAttachment}
-          error={error}
-          j={isMissing}
-          P={isImageAttachmentResult}
-          D={flag}
-          inputRef={inputRef}
-          T={text2}
-          O={setText2}
-          G={callback6}
-          Z={helper2}
-          onRename={onRename}
-          K={helper}
-          showDownload={showDownload}
-          X={helper3}
-          blobURL={blobURL}
-          showPasteAsText={showPasteAsText}
-          onPasteAsText={onPasteAsText}
-          z={_10Result}
-          H={fileTypeLabel}
-          showEstimatedCost={showEstimatedCost}
-          Y={value3}
-          showError={showError}
-          onRemove={onRemove}
-        />
+    }
+  };
+  const handleAppendChild = async ({ blobURL }) => {
+    const url = blobURL || metadata.base64;
+    if (!url && !attachmentFile.text) return;
+    const name = metadata.name || "download";
+    try {
+      let blob;
+      if (url) {
+        const response = await fetch(url);
+        blob = await response.blob();
+      } else
+        blob = new Blob([attachmentFile.text], {
+          type: "text/plain",
+        });
+      const objectUrl = URL.createObjectURL(blob);
+      const element = document.createElement("a");
+      element.href = objectUrl;
+      element.download = name;
+      document.body.appendChild(element);
+      element.click();
+      document.body.removeChild(element);
+      URL.revokeObjectURL(objectUrl);
+    } catch (error) {
+      console.error("Download failed:", error);
+      toast.error(
+        _10({
+          id: "Vf3hej" /* Failed to download the attachment. */,
+        }),
       );
-    };
+    }
+  };
+  const value3 = useMemo(
+    () =>
+      attachmentFile?.metadata?.estimatedTokens && model && showEstimatedCost
+        ? estimatePromptCostUSD(
+            attachmentFile.metadata.estimatedTokens,
+            model,
+            modelInfo,
+          )
+        : 0,
+    [
+      attachmentFile?.metadata?.estimatedTokens,
+      model,
+      showEstimatedCost,
+      modelInfo,
+    ],
+  );
+  const renderAttachmentItem = ({ blobURL, error, loading: loading2 }) => {
+    const src = blobURL || metadata.base64 || attachmentFile.image_url?.url;
+    if (isImageAttachmentResult && previewImage && !error)
+      return (
+        <div
+          data-element-id="attachment-item"
+          data-element-key={attachmentFile.id || metadata.localBlobID}
+          className="group/attachment relative isolate flex h-[60px] max-w-full items-center"
+        >
+          <div className="h-full overflow-hidden rounded-[8px] border border-slate-200 dark:border-slate-700">
+            {loading2 && !src ? (
+              <div className="h-full w-[60px] bg-slate-100 dark:bg-white/10" />
+            ) : (
+              <img
+                src={src}
+                alt={metadata.alt || name}
+                {...getImageProps({
+                  src,
+                  alt: metadata.alt,
+                  name,
+                  className: "h-full w-auto min-w-[60px] object-cover",
+                  enabled: allowPreview && !loading,
+                })}
+              />
+            )}
+          </div>
+          {loading ? (
+            <>
+              <div className="absolute inset-0 z-10 flex items-center justify-center rounded-[8px] bg-slate-900/50 text-white">
+                <LoadingSpinner />
+              </div>
+              {value2 ? (
+                <ProgressNameView progress={uploadProgress} name={name} />
+              ) : null}
+            </>
+          ) : null}
+          {onRemove ? (
+            <AttachmentRemoveButton
+              type="button"
+              onClick={onRemove}
+              aria-label={_10({
+                id: "HLazKQ" /* Remove {name} */,
+                values: {
+                  name,
+                },
+              })}
+            >
+              <CloseIcon className="h-3.5 w-3.5" />
+            </AttachmentRemoveButton>
+          ) : null}
+          {showError ? (
+            <span
+              className="absolute bottom-0 end-0 z-20 rounded-full bg-white p-0.5 text-amber-500 dark:bg-zinc-900"
+              data-tooltip-id="global"
+              data-tooltip-content={_10({
+                id: "YAbrGo" /* This attachment is not synced to the cloud */,
+              })}
+            >
+              <WarningTriangleIcon className="h-4 w-4" />
+            </span>
+          ) : null}
+        </div>
+      );
+    const isMissing =
+      !error &&
+      (isImageAttachmentResult && previewImage
+        ? src
+        : metadata.thumbnailBase64);
+    const isMissing2 =
+      allowPreview && !!onViewAttachment && !loading && !loading2 && !flag;
+    const _10Result =
+      attachmentFile.type === ATTACHMENT_REF_TYPE
+        ? _10({
+            id: "3GIdrp" /* This attachment was deleted. */,
+          })
+        : _10({
+            id: "LF5Gc3" /* Attachment not found on this device. */,
+          });
+    return (
+      <AttachmentItem
+        attachmentFile={attachmentFile}
+        metadata={metadata}
+        fullWidth={fullWidth}
+        isMissing={isMissing2}
+        loading={loading}
+        F10={value2}
+        ProgressNameView={ProgressNameView}
+        uploadProgress={uploadProgress}
+        name={name}
+        R10={_10}
+        onViewAttachment={onViewAttachment}
+        error={error}
+        isMissing2={isMissing}
+        isImageAttachmentResult={isImageAttachmentResult}
+        D10={flag}
+        inputRef={inputRef}
+        metadataName={metadataName}
+        setText={setText}
+        handleBlur={updateFlag}
+        handleKeyDown={handleKeyDown}
+        onRename={onRename}
+        handleGlobal={handleGlobal}
+        showDownload={showDownload}
+        handleAppendChild={handleAppendChild}
+        blobURL={blobURL}
+        showPasteAsText={showPasteAsText}
+        onPasteAsText={onPasteAsText}
+        value2={_10Result}
+        fileTypeLabel={fileTypeLabel}
+        showEstimatedCost={showEstimatedCost}
+        Y10={value3}
+        showError={showError}
+        onRemove={onRemove}
+      />
+    );
+  };
   return attachmentFile.type === "image_url" ? (
-    callback7({
+    renderAttachmentItem({
       blobURL: attachmentFile.image_url?.url,
     })
   ) : (
@@ -696,7 +717,7 @@ function AttachmentAndImageViewer({
       passErrorToChildren={true}
       renderWhileLoading={true}
     >
-      {callback7}
+      {renderAttachmentItem}
     </AttachmentBlobUrlHook>
   );
 }

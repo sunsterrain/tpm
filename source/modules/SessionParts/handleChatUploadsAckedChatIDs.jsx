@@ -15,33 +15,36 @@ const settleChatUploads = async ({
       droppedPatchedChatIDs: [],
       droppedBasesDeleted: true,
     };
-  let unackedPatchChatIds = getUnackedPatchChatIds({
-      chatUploads,
-      ackedChatIDs,
-      retryChatIDs,
-    }),
-    filtered = chatUploads.uploads.filter((upload) =>
-      ackedChatIDs.has(upload.chatID),
-    ),
-    isMissing =
-      !resync &&
-      filtered.length > 0 &&
-      filtered.length <= MAX_CHATS_PER_DELTA_UPLOAD,
-    options = {},
-    items = isMissing ? [] : filtered.map((item) => item.chatID);
-  if (isMissing)
-    for (let item of filtered)
-      Array.isArray(item.chat.messages) &&
-        (options[item.chatID] = {
+  const unackedPatchChatIds = getUnackedPatchChatIds({
+    chatUploads,
+    ackedChatIDs,
+    retryChatIDs,
+  });
+  const filtered = chatUploads.uploads.filter((upload) =>
+    ackedChatIDs.has(upload.chatID),
+  );
+  const isMissing =
+    !resync &&
+    filtered.length > 0 &&
+    filtered.length <= MAX_CHATS_PER_DELTA_UPLOAD;
+  const options = {};
+  const items = isMissing ? [] : filtered.map((item) => item.chatID);
+  if (isMissing) {
+    for (const item of filtered) {
+      if (Array.isArray(item.chat.messages)) {
+        options[item.chatID] = {
           revision: item.revision,
           messageHashes: item.messageHashes || hashMessages(item.chat.messages),
           uploadsSinceFull: item.patch ? item.baseUploadsSinceFull + 1 : 0,
-        });
-  let flag = true;
+        };
+      }
+    }
+  }
+  let droppedBasesDeleted = true;
   try {
     await chatStorage.deleteSyncBases(unackedPatchChatIds);
   } catch (error) {
-    flag = false;
+    droppedBasesDeleted = false;
     console.error("Failed to drop the sync bases of patched chats", error);
   }
   try {
@@ -52,7 +55,7 @@ const settleChatUploads = async ({
   }
   return {
     droppedPatchedChatIDs: unackedPatchChatIds,
-    droppedBasesDeleted: flag,
+    droppedBasesDeleted,
   };
 };
 export { settleChatUploads };

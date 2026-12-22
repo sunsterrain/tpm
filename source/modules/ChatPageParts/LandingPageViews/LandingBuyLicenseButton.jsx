@@ -1,13 +1,9 @@
 import { ArrowRightIcon } from "../../icons/ArrowRightIcon.jsx";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
-import {
-  FeatureGrid,
-  ContentSectionClassNameTitleSectionClassNameView,
-  DelayView,
-} from "../../ChatPage.jsx";
+import { FeatureGrid, FeatureCard, AnimatedList } from "../../ChatPage.jsx";
 import { SpriteImage } from "../../i18n/SiteLocaleHook.jsx";
 import { Trans } from "@lingui/react";
-import { ReverseDurationView } from "../ReverseDurationView.jsx";
+import { OrbitingCircles } from "../OrbitingCircles.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
 import { Column } from "../../components/ui/Column.jsx";
@@ -17,44 +13,50 @@ import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { SquareBox20 } from "../../components/common/SquareBox20.jsx";
 import { SquareBox40 } from "../../components/common/SquareBox40.jsx";
 import { GradientDotBadge } from "../../components/blocks/GradientDotBadge.jsx";
-export function LandingBuyLicenseButton({ p: value, ctaText, m: callback }) {
+export function LandingBuyLicenseButton({
+  p: handleThemedButtonClick,
+  ctaText,
+  m: callback,
+}) {
   return (
     <Stack px="4" pxSm="6" pxLg="8" mx="auto" space="10" spaceSm="16">
       <Column align="center" mx="auto" gap="4">
         <GradientDotBadge>
-          <Trans id="8ZThxJ" />
+          <Trans id="8ZThxJ" /* Why TypingMind */ />
         </GradientDotBadge>
         <DialogHeading scale="xl3" className="sm:text-5xl">
           <Trans
             id="AQ-gYl"
-            components={{
+            /* The all-in-one platform for <0> AI chats</0> */ components={{
               0: <Text inlineBlock />,
             }}
           />
         </DialogHeading>
         <Paragraph className="text-slate-700" scale="base">
-          <Trans id="T3k0W8" />
+          <Trans
+            id="T3k0W8" /* More than 20,641+ customers have set up their own personal AI workspaces. */
+          />
         </Paragraph>
         <ThemedButton
           data-element-id="landing-buy-license-button"
           data-element-key="customer-count"
-          onClick={value}
+          onClick={handleThemedButtonClick}
           className="group w-fit"
         >
           {ctaText ||
             callback({
-              id: "Wc4YZZ",
+              id: "Wc4YZZ" /* Get a lifetime license */,
             })}
           <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
         </ThemedButton>
       </Column>
       <FeatureGrid>
-        <ContentSectionClassNameTitleSectionClassNameView
+        <FeatureCard
           title={callback({
-            id: "hOiMDD",
+            id: "hOiMDD" /* Multi AI chat models */,
           })}
           description={callback({
-            id: "8EPs3C",
+            id: "8EPs3C" /* Access ChatGPT, Claude, Gemini, and any LLMs through a single interface. Seamlessly switch... */,
           })}
           contentSectionClassName="flex items-center justify-center mx-auto overflow-hidden w-full h-full"
           className="col-span-1 overflow-hidden"
@@ -69,7 +71,7 @@ export function LandingBuyLicenseButton({ p: value, ctaText, m: callback }) {
             <span className="w-8 h-8 rounded-lg overflow-hidden relative z-10">
               <img loading="lazy" decoding="async" src="/logo.png" />
             </span>
-            <ReverseDurationView radius={50} duration={20}>
+            <OrbitingCircles radius={50} duration={20}>
               <SquareBox20>
                 <SpriteImage
                   src="/assets/landing-page/openrouter-logo.webp"
@@ -88,8 +90,8 @@ export function LandingBuyLicenseButton({ p: value, ctaText, m: callback }) {
                   className="block w-full h-full"
                 />
               </SquareBox20>
-            </ReverseDurationView>
-            <ReverseDurationView
+            </OrbitingCircles>
+            <OrbitingCircles
               radius={100}
               duration={10}
               orbitClassName="border-slate-200"
@@ -118,8 +120,8 @@ export function LandingBuyLicenseButton({ p: value, ctaText, m: callback }) {
                   className="block w-full h-full"
                 />
               </SquareBox40>
-            </ReverseDurationView>
-            <ReverseDurationView
+            </OrbitingCircles>
+            <OrbitingCircles
               radius={150}
               duration={25}
               orbitClassName="border-slate-100"
@@ -146,16 +148,16 @@ export function LandingBuyLicenseButton({ p: value, ctaText, m: callback }) {
                   className="block w-full h-full"
                 />
               </Stack>
-            </ReverseDurationView>
+            </OrbitingCircles>
           </CenteredRow>
-        </ContentSectionClassNameTitleSectionClassNameView>
-        <ContentSectionClassNameTitleSectionClassNameView
+        </FeatureCard>
+        <FeatureCard
           title={callback({
-            id: "VKHfTO",
+            id: "VKHfTO" /* No monthly fee, no usage limit */,
           })}
           className="col-span-1"
           description={callback({
-            id: "3uPmxM",
+            id: "3uPmxM" /* Bring your own API keys and only pay for actual usage. No recurring fees, subscriptions, o... */,
           })}
           contentSectionClassName="overflow-hidden h-fit"
         >
@@ -166,14 +168,14 @@ export function LandingBuyLicenseButton({ p: value, ctaText, m: callback }) {
               src="/assets/landing-page/no-monthly-fee.webp"
             />
           </Stack>
-        </ContentSectionClassNameTitleSectionClassNameView>
-        <ContentSectionClassNameTitleSectionClassNameView
+        </FeatureCard>
+        <FeatureCard
           title={callback({
-            id: "AqvbUg",
+            id: "AqvbUg" /* Privacy-first local storage */,
           })}
           className="col-span-1"
           description={callback({
-            id: "iz6kHk",
+            id: "iz6kHk" /* All your data remains securely stored on your device. Zero data collection or transmission... */,
           })}
           contentSectionClassName="overflow-hidden flex items-center justify-center h-fit w-fit mx-auto"
         >
@@ -183,18 +185,18 @@ export function LandingBuyLicenseButton({ p: value, ctaText, m: callback }) {
               decoding="async"
               src="/assets/landing-page/privacy-first-local-storage-chat.webp"
               alt={callback({
-                id: "895Ba6",
+                id: "895Ba6" /* Privacy-first local storage UI chat app */,
               })}
             />
           </Stack>
-        </ContentSectionClassNameTitleSectionClassNameView>
-        <ContentSectionClassNameTitleSectionClassNameView
+        </FeatureCard>
+        <FeatureCard
           title={callback({
-            id: "Q9JgY7",
+            id: "Q9JgY7" /* Best-in-class powerful features */,
           })}
           className="col-span-1"
           description={callback({
-            id: "7K1Yjn",
+            id: "7K1Yjn" /* Complete suite of professional tools featuring Project settings, Canvas editors, Artifacts... */,
           })}
           contentSectionClassName="overflow-hidden mx-auto w-fit"
         >
@@ -204,18 +206,18 @@ export function LandingBuyLicenseButton({ p: value, ctaText, m: callback }) {
               decoding="async"
               src="/assets/landing-page/many-powerful-features.webp"
               alt={callback({
-                id: "Q9JgY7",
+                id: "Q9JgY7" /* Best-in-class powerful features */,
               })}
             />
           </Stack>
-        </ContentSectionClassNameTitleSectionClassNameView>
-        <ContentSectionClassNameTitleSectionClassNameView
+        </FeatureCard>
+        <FeatureCard
           title={callback({
-            id: "lMdUc4",
+            id: "lMdUc4" /* Comprehensive AI Agent builder */,
           })}
           className="col-span-1"
           description={callback({
-            id: "qdbGgI",
+            id: "qdbGgI" /* Design custom AI agents, develop plugins, and create prompts. Seamlessly integrate with yo... */,
           })}
           contentSectionClassName="overflow-hidden flex items-center justify-center"
         >
@@ -225,22 +227,22 @@ export function LandingBuyLicenseButton({ p: value, ctaText, m: callback }) {
               decoding="async"
               src="/assets/landing-page/smart-ai-agents.webp"
               alt={callback({
-                id: "vCiOeW",
+                id: "vCiOeW" /* Create smart AI Agents */,
               })}
             />
           </Stack>
-        </ContentSectionClassNameTitleSectionClassNameView>
-        <ContentSectionClassNameTitleSectionClassNameView
+        </FeatureCard>
+        <FeatureCard
           title={callback({
-            id: "cEQHs-",
+            id: "cEQHs-" /* Flexible integration via plugins */,
           })}
           className="col-span-1"
           contentSectionClassName="h-full overflow-hidden flex justify-center mx-auto my-6 mx-4"
           description={callback({
-            id: "cGrG-3",
+            id: "cGrG-3" /* Enhance functionality by connecting your preferred tools and data sources through our comp... */,
           })}
         >
-          <DelayView>
+          <AnimatedList>
             {[
               "web-search",
               "perplexity",
@@ -257,8 +259,8 @@ export function LandingBuyLicenseButton({ p: value, ctaText, m: callback }) {
                 />
               </div>
             ))}
-          </DelayView>
-        </ContentSectionClassNameTitleSectionClassNameView>
+          </AnimatedList>
+        </FeatureCard>
       </FeatureGrid>
     </Stack>
   );

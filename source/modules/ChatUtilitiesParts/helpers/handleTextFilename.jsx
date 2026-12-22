@@ -1,4 +1,4 @@
-export let handleTextFilename = ({ text, filename, type }) =>
+export const handleTextFilename = ({ text, filename, type }) =>
   new File(
     [
       new Blob([text], {

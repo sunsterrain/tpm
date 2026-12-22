@@ -1,13 +1,10 @@
-import "react/jsx-runtime";
 import { useLingui } from "@lingui/react";
-import * as React from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { WrappingRow } from "../components/ui/WrappingRow.jsx";
-function callback(...args) {
-  return args.filter(Boolean).join(" ");
-}
+import { joinClassNames } from "../ui/joinClassNames.jsx";
 const PromptTagsInput = ({
   suggestions = [],
   tags,
@@ -21,97 +18,101 @@ const PromptTagsInput = ({
   allowBackspace = true,
   "data-element-id": value2 = "tag-input-text-input",
 }) => {
-  let { _: _ } = useLingui(),
-    value3 =
-      placeholder ??
-      _({
-        id: "ENWqZw",
-      }),
-    value4 =
-      newTagText ??
-      _({
-        id: "uFQF6u",
-      }),
-    [value5, setValue5] = React.useState(""),
-    [flag, setFlag] = React.useState(false),
-    [state, setState] = React.useState(-1),
-    inputRef = React.useRef(null),
-    ulRef = React.useRef(null),
-    items = React.useMemo(
-      () =>
-        value5.trim()
-          ? suggestions
-              .filter(
-                (suggestion) =>
-                  !tags.find((tag) => tag.name === suggestion.name),
-              )
-              .filter((item) =>
-                item.name.toLowerCase().includes(value5.toLowerCase()),
-              )
-              .slice(0, 10)
-          : suggestions,
-      [value5, tags, suggestions],
-    ),
-    value6 = React.useMemo(
-      () =>
-        !!allowNew &&
-        !!value5.trim() &&
-        !suggestions.some(
-          (suggestion) =>
-            suggestion.name.toLowerCase() === value5.toLowerCase(),
-        ),
-      [value5, allowNew, suggestions],
-    );
-  React.useEffect(() => {
-    autoFocus && inputRef.current && inputRef.current.focus();
+  const { _ } = useLingui();
+  const placeholder2 =
+    placeholder ??
+    _({
+      id: "ENWqZw" /* Enter new tag */,
+    });
+  const newTagText2 =
+    newTagText ??
+    _({
+      id: "uFQF6u" /* Create new tag: */,
+    });
+  const [tagName, setValue] = useState("");
+  const [flag, setFlag] = useState(false);
+  const [state, setState] = useState(-1);
+  const inputRef = useRef(null);
+  const ulRef = useRef(null);
+  const items = useMemo(
+    () =>
+      tagName.trim()
+        ? suggestions
+            .filter(
+              (suggestion) => !tags.find((tag) => tag.name === suggestion.name),
+            )
+            .filter((suggestion) =>
+              suggestion.name.toLowerCase().includes(tagName.toLowerCase()),
+            )
+            .slice(0, 10)
+        : suggestions,
+    [tagName, tags, suggestions],
+  );
+  const value6 = useMemo(
+    () =>
+      !!allowNew &&
+      !!tagName.trim() &&
+      !suggestions.some(
+        (suggestion) => suggestion.name.toLowerCase() === tagName.toLowerCase(),
+      ),
+    [tagName, allowNew, suggestions],
+  );
+  useEffect(() => {
+    if (autoFocus && inputRef.current) {
+      inputRef.current.focus();
+    }
   }, [autoFocus]);
-  React.useEffect(() => {
-    let handleMousedown = (event) => {
-      ulRef.current &&
+  useEffect(() => {
+    const handleMousedown = (event) => {
+      if (
+        ulRef.current &&
         !ulRef.current.contains(event.target) &&
         inputRef.current &&
-        !inputRef.current.contains(event.target) &&
+        !inputRef.current.contains(event.target)
+      ) {
         setFlag(false);
+      }
     };
     document.addEventListener("mousedown", handleMousedown);
     return () => {
       document.removeEventListener("mousedown", handleMousedown);
     };
   }, []);
-  let callback2 = (text) => {
-      if (typeof text == "string") {
-        let trimmed = text.trim();
-        if (!trimmed) return;
-        text = {
-          id: "tag-" + uuidv4(),
-          name: trimmed,
-        };
-      }
-      if (
-        !tags.find(
-          (tag) =>
-            tag.id === text.id ||
-            tag.name.toLowerCase() === text.name.toLowerCase(),
-        )
-      ) {
-        setTags([...tags, text]);
-        setValue5("");
-        setState(-1);
-        setTimeout(() => {
-          inputRef.current?.focus();
-        }, 0);
-      }
-    },
-    callback3 = (value) => {
-      setTags(tags.filter((tag, index) => index !== value));
-    };
-  React.useEffect(() => {
-    state > -1 &&
+  const callback2 = (text) => {
+    if (typeof text == "string") {
+      const trimmed = text.trim();
+      if (!trimmed) return;
+      text = {
+        id: "tag-" + uuidv4(),
+        name: trimmed,
+      };
+    }
+    if (
+      !tags.find(
+        (tag) =>
+          tag.id === text.id ||
+          tag.name.toLowerCase() === text.name.toLowerCase(),
+      )
+    ) {
+      setTags([...tags, text]);
+      setValue("");
+      setState(-1);
+      setTimeout(() => {
+        inputRef.current?.focus();
+      }, 0);
+    }
+  };
+  const updateTags = (index2) => {
+    setTags(tags.filter((tag, index) => index !== index2));
+  };
+  useEffect(() => {
+    if (state > -1) {
       document
         .querySelector("#tag-suggestions > li[aria-selected=true]")
         ?.scrollIntoView({
           block: "nearest",
         });
+    }
   }, [state]);
   return (
     <div data-element-id="add-new-prompt-tags-input" className={className}>
@@ -132,12 +133,12 @@ const PromptTagsInput = ({
                 group
                 cursor="pointer"
                 onClick={() => {
-                  setValue5(tag.name);
-                  callback3(index);
+                  setValue(tag.name);
+                  updateTags(index);
                   inputRef.current?.focus();
                 }}
                 title={_({
-                  id: "cwMTjO",
+                  id: "cwMTjO" /* Click to edit */,
                 })}
                 key={tag.id}
               >
@@ -147,11 +148,11 @@ const PromptTagsInput = ({
                   type="button"
                   onClick={(event) => {
                     event.stopPropagation();
-                    callback3(index);
+                    updateTags(index);
                   }}
                   className="text-gray-500 hover:text-red-500 focus:text-red-500 focus:outline-none"
                   aria-label={_({
-                    id: "w61W3L",
+                    id: "w61W3L" /* Remove {0} */,
                     values: {
                       0: tag.name,
                     },
@@ -168,11 +169,11 @@ const PromptTagsInput = ({
             data-element-id={value2}
             ref={inputRef}
             type="text"
-            value={value5}
+            value={tagName}
             onChange={(event) => {
-              let value = event.target.value;
-              setValue5(value);
-              if (value.trim()) {
+              const inputValue = event.target.value;
+              setValue(inputValue);
+              if (inputValue.trim()) {
                 setFlag(true);
                 setState(-1);
               }
@@ -185,29 +186,35 @@ const PromptTagsInput = ({
               }
               if (event.key === "Enter") {
                 event.preventDefault();
-                state >= 0 && items[state]
-                  ? callback2(items[state])
-                  : value6 && callback2(value5);
+                if (state >= 0 && items[state]) {
+                  callback2(items[state]);
+                } else if (value6) {
+                  callback2(tagName);
+                }
                 return;
               }
               if (
                 event.key === "Backspace" &&
-                !value5 &&
+                !tagName &&
                 allowBackspace &&
                 tags.length > 0
-              )
-                return void callback3(tags.length - 1);
-              !flag && items.length > 0 && setFlag(true);
+              ) {
+                updateTags(tags.length - 1);
+                return;
+              }
+              if (!flag && items.length > 0) {
+                setFlag(true);
+              }
               if (event.key === "ArrowDown") {
                 event.preventDefault();
-                let amount = items.length + (value6 ? 0 : -1);
+                const amount = items.length + (value6 ? 0 : -1);
                 setState((previousState) =>
                   previousState < amount ? previousState + 1 : 0,
                 );
               }
               if (event.key === "ArrowUp") {
                 event.preventDefault();
-                let amount = items.length + (value6 ? 0 : -1);
+                const amount = items.length + (value6 ? 0 : -1);
                 setState((previousState) =>
                   previousState > 0 ? previousState - 1 : amount,
                 );
@@ -216,12 +223,12 @@ const PromptTagsInput = ({
             onFocus={() => {
               setFlag(true);
             }}
-            placeholder={value3}
-            className={callback(
+            placeholder={placeholder2}
+            className={joinClassNames(
               "w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 text-base leading-6 focus:outline-none focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out dark:bg-zinc-700 dark:border-gray-500 dark:focus:border-blue-500",
               inputClassName,
             )}
-            aria-label={value3}
+            aria-label={placeholder2}
             aria-autocomplete="list"
             aria-controls="tag-suggestions"
           />
@@ -237,7 +244,7 @@ const PromptTagsInput = ({
                 <li
                   data-element-id="tag-input-suggestion-item"
                   data-element-key={item.id}
-                  className={callback(
+                  className={joinClassNames(
                     "truncate p-2 cursor-pointer",
                     state === index
                       ? "bg-blue-500 text-white"
@@ -258,21 +265,21 @@ const PromptTagsInput = ({
               {value6 && (
                 <li
                   data-element-id="tag-input-new-tag-item"
-                  className={callback(
+                  className={joinClassNames(
                     "truncate p-2 cursor-pointer",
                     state === items.length
                       ? "bg-blue-500 text-white"
                       : "hover:bg-blue-100 dark:hover:bg-blue-900",
                   )}
                   onClick={() => {
-                    callback2(value5);
+                    callback2(tagName);
                     setFlag(false);
                   }}
                   onMouseEnter={() => setState(items.length)}
                   role="option"
                   aria-selected={state === items.length}
                 >
-                  <span className="opacity-70">{value4}</span> {value5}
+                  <span className="opacity-70">{newTagText2}</span> {tagName}
                 </li>
               )}
             </ul>

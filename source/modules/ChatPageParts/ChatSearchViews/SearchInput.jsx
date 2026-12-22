@@ -1,9 +1,9 @@
 import { InfoCircleIcon } from "../../icons/InfoCircleIcon.jsx";
 import { PinFilledIcon } from "../../icons/PinFilledIcon.jsx";
 import { PinOutlineIcon } from "../../icons/PinOutlineIcon.jsx";
-import { DescriptionActiveView } from "../../ChatPage.jsx";
+import { TitleWithDescription } from "../../ChatPage.jsx";
 import { SearchIcon } from "../../icons/ClockSearchAndUtilityIcons.jsx";
-import { isChatFeatureEnabled, joinClassNames } from "../../ChatUtilities.jsx";
+import { isChatFeatureEnabled } from "../../ChatUtilities.jsx";
 import {
   Combobox,
   ComboboxInput,
@@ -15,7 +15,6 @@ import {
 } from "@headlessui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import "react/jsx-runtime";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Column } from "../../components/ui/Column.jsx";
 import { Row } from "../../components/ui/Row.jsx";
@@ -27,24 +26,25 @@ import { OrangeDot } from "../../components/common/OrangeDot.jsx";
 import { IconButton } from "../../components/ui/IconButton.jsx";
 import { KeyboardKey } from "../../components/common/KeyboardKey.jsx";
 import { ResultGroup } from "../../components/blocks/ResultGroup.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
 export function SearchInput({
-  G: G10,
+  G10,
   onSelected,
-  N: N10,
-  C: C10,
-  k: callback,
+  N10,
+  setText,
+  callback,
   chatFeatures,
-  S: S10,
-  z: value,
-  q: value2,
-  R: R10,
-  W: W10,
+  comboboxInputRef,
+  value,
+  value2,
+  R10,
+  W10,
   i18n,
   hasOutputEffect,
   renderShortcut,
   hiddenInputActions,
   setHiddenInputActions,
-  H: H10,
+  H10,
   toggleActions,
   showFooter,
 }) {
@@ -56,12 +56,12 @@ export function SearchInput({
           setTimeout(() => {
             onSelected(event, N10);
           }, 10);
-          C10("");
-          event?.isFromOrg &&
-            ["prompt"].includes(event.type) &&
+          setText("");
+          if (event?.isFromOrg && ["prompt"].includes(event.type)) {
             callback({
               promptID: event.id,
             });
+          }
         }
       }}
     >
@@ -80,20 +80,22 @@ export function SearchInput({
                 className="disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base dark:placeholder:text-slate-400 ps-10 pe-2 focus:ring-blue-600 focus:ring-2 grow w-full h-full border-none rounded-xl"
                 type="search"
                 onChange={(event) => {
-                  C10(event.target.value);
+                  setText(event.target.value);
                 }}
                 placeholder={CoreI18n._({
-                  id: "sAePxr",
+                  id: "sAePxr" /* Search agents, prompts, chats... */,
                 })}
                 onKeyDownCapture={(event) => {
-                  event.key === "Escape" && G10();
-                  event.key === "Backspace" &&
-                    N10.length === 0 &&
+                  if (event.key === "Escape") {
+                    G10();
+                  }
+                  if (event.key === "Backspace" && N10.length === 0) {
                     G10({
                       reset: true,
                     });
+                  }
                 }}
-                ref={S10}
+                ref={comboboxInputRef}
               />
               <SearchIcon className="h-5 w-5 absolute start-2.5 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-400" />
             </Row>
@@ -109,7 +111,9 @@ export function SearchInput({
                 <div className="h-[300px] mt-2">
                   {N10.length < 2 ? (
                     <Paragraph layout="center" tone="soft">
-                      <Trans id="4elSI1" />
+                      <Trans
+                        id="4elSI1" /* Type 2 or more characters to search... */
+                      />
                     </Paragraph>
                   ) : value.filteredChats?.length ||
                     value2.prompts?.length ||
@@ -117,7 +121,7 @@ export function SearchInput({
                     R10.length ? (
                     <Stack space="4">
                       {R10.length > 0 && (
-                        <ResultGroup title={<Trans id="__nm2_" />}>
+                        <ResultGroup title={<Trans id="__nm2_" /* Models */ />}>
                           {R10.map((item) => (
                             <div key={item.id}>
                               <ComboboxOption
@@ -127,9 +131,9 @@ export function SearchInput({
                                 className="cursor-default text-slate-900 dark:text-white data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 rounded-[10px] px-2 py-2.5 sm:text-sm font-normal text-base gap-2 active:bg-slate-900/[15%] dark:active:bg-white/25 dark:hover:bg-white/20 hover:bg-slate-900/10 transition-colors"
                                 value={item}
                               >
-                                <DescriptionActiveView
+                                <TitleWithDescription
                                   title={CoreI18n._({
-                                    id: "1-P9RR",
+                                    id: "1-P9RR" /* Switch to {0} */,
                                     values: {
                                       0: item.title,
                                     },
@@ -141,7 +145,9 @@ export function SearchInput({
                         </ResultGroup>
                       )}
                       {value2.prompts?.length > 0 && (
-                        <ResultGroup title={<Trans id="Qmr3jO" />}>
+                        <ResultGroup
+                          title={<Trans id="Qmr3jO" /* Prompts */ />}
+                        >
                           {value2.prompts.map((prompt) => (
                             <div key={prompt.id}>
                               <ComboboxOption
@@ -154,7 +160,7 @@ export function SearchInput({
                                   type: "prompt",
                                 }}
                               >
-                                <DescriptionActiveView
+                                <TitleWithDescription
                                   title={
                                     value2.highlighted[prompt.id]?.title ||
                                     prompt.title
@@ -171,7 +177,9 @@ export function SearchInput({
                         </ResultGroup>
                       )}
                       {value2.characters?.length > 0 && (
-                        <ResultGroup title={<Trans id="uHkL3b" />}>
+                        <ResultGroup
+                          title={<Trans id="uHkL3b" /* AI Agents */ />}
+                        >
                           {value2.characters.map((character) => (
                             <div key={character.id}>
                               <ComboboxOption
@@ -184,7 +192,7 @@ export function SearchInput({
                                   type: "character",
                                 }}
                               >
-                                <DescriptionActiveView
+                                <TitleWithDescription
                                   title={
                                     value2.highlighted[character.id]?.title ||
                                     character.title
@@ -201,7 +209,7 @@ export function SearchInput({
                         </ResultGroup>
                       )}
                       {value.filteredChats?.length > 0 && (
-                        <ResultGroup title={<Trans id="8Q-lLG" />}>
+                        <ResultGroup title={<Trans id="8Q-lLG" /* Chats */ />}>
                           {value.filteredChats.map((filteredChat) => (
                             <div key={filteredChat.id}>
                               <ComboboxOption
@@ -211,12 +219,12 @@ export function SearchInput({
                                 className="cursor-default text-slate-900 dark:text-white data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 rounded-[10px] px-2 py-2.5 sm:text-sm font-normal text-base gap-2 active:bg-slate-900/[15%] dark:active:bg-white/25 dark:hover:bg-white/20 hover:bg-slate-900/10 transition-colors"
                                 value={filteredChat}
                               >
-                                <DescriptionActiveView
+                                <TitleWithDescription
                                   title={
                                     value.highlighted[filteredChat.id]?.title ||
                                     filteredChat.title ||
                                     CoreI18n._({
-                                      id: "q2-WzE",
+                                      id: "q2-WzE" /* New Chat */,
                                     })
                                   }
                                   description={
@@ -233,7 +241,7 @@ export function SearchInput({
                     </Stack>
                   ) : (
                     <Paragraph layout="center" tone="soft">
-                      <Trans id="ow3fug" />
+                      <Trans id="ow3fug" /* Nothing found */ />
                     </Paragraph>
                   )}
                 </div>
@@ -285,10 +293,10 @@ export function SearchInput({
                               aria-label={
                                 hiddenInputActions.includes(item.id)
                                   ? CoreI18n._({
-                                      id: "aujoz6",
+                                      id: "aujoz6" /* Pin this action */,
                                     })
                                   : CoreI18n._({
-                                      id: "paxBjh",
+                                      id: "paxBjh" /* Unpin this action */,
                                     })
                               }
                               onPointerDown={(event) => {
@@ -385,10 +393,10 @@ export function SearchInput({
                               <ScreenReaderText>
                                 {toggleActions[item.id].enabled
                                   ? CoreI18n._({
-                                      id: "cO9-2L",
+                                      id: "cO9-2L" /* Disable */,
                                     })
                                   : CoreI18n._({
-                                      id: "PaQ3df",
+                                      id: "PaQ3df" /* Enable */,
                                     })}{" "}
                                 {i18n._(item.titleMsg)}
                               </ScreenReaderText>
@@ -414,10 +422,10 @@ export function SearchInput({
                               aria-label={
                                 hiddenInputActions.includes(item.id)
                                   ? CoreI18n._({
-                                      id: "aujoz6",
+                                      id: "aujoz6" /* Pin this action */,
                                     })
                                   : CoreI18n._({
-                                      id: "paxBjh",
+                                      id: "paxBjh" /* Unpin this action */,
                                     })
                               }
                               onPointerDown={(event) => {
@@ -479,14 +487,14 @@ export function SearchInput({
               <Stack spaceX="1">
                 <KeyboardKey>Esc</KeyboardKey>
                 <span>
-                  <Trans id="UbVgIu" />
+                  <Trans id="UbVgIu" /* to close */ />
                 </span>
               </Stack>
               <Stack spaceX="1">
                 <KeyboardKey>⬆</KeyboardKey>
                 <KeyboardKey>⬇</KeyboardKey>
                 <span>
-                  <Trans id="S0fQBK" />
+                  <Trans id="S0fQBK" /* to navigate */ />
                 </span>
               </Stack>
               <Stack spaceX="1">
@@ -494,21 +502,21 @@ export function SearchInput({
                 <span>
                   <Trans
                     id="3fpIq1"
-                    values={{
+                    /* to {0} */ values={{
                       0: activeOption?.prompt
                         ? CoreI18n._({
-                            id: "1Il5lG",
+                            id: "1Il5lG" /* fill */,
                           })
                         : activeOption?.instruction
                           ? CoreI18n._({
-                              id: "jDO-4L",
+                              id: "jDO-4L" /* start a new chat */,
                             })
                           : activeOption?.preview
                             ? CoreI18n._({
-                                id: "DzE6FV",
+                                id: "DzE6FV" /* go to chat */,
                               })
                             : CoreI18n._({
-                                id: "sCn6kt",
+                                id: "sCn6kt" /* select */,
                               }),
                     }}
                   />

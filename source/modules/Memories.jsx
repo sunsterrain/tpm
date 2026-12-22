@@ -3,7 +3,6 @@ import { TabBar } from "./ui/TabBar.jsx";
 import { ThemedButton } from "./ui/ThemedButton.jsx";
 import { ChatbotIcon } from "./icons/ChatbotIcon.jsx";
 import { GlobeIcon } from "./icons/GlobeIcon.jsx";
-import "react/jsx-runtime";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import "./ui/ConfigurableToggleSwitch.jsx";
@@ -16,20 +15,19 @@ import "./chat/ChatRuntimeContext.jsx";
 import "date-fns";
 import "./agents/UserCharactersHook.jsx";
 import { useUserMemories } from "./Session.jsx";
-import * as React from "react";
+import { useMemo, useState } from "react";
 import "./ui/SearchInput.jsx";
 import "./ui/PrefixedSelect.jsx";
 import "./chat/ExamplesFolderLocalization.jsx";
 import { BookmarkRibbonIcon } from "./icons/BookmarkRibbonIcon.jsx";
-let MemoriesApi;
-let useMemorySettings = createPersistedState("useMemorySettings");
-import { SettingsMemoryGlobalToggleView } from "./MemoriesParts/SettingsMemoryGlobalToggleView.jsx";
-let useDeletedMemoryIDs = createPersistedState("useDeletedMemoryIDs");
-let useFolderList = createPersistedState("useFolderList");
-let MEMORY_SCOPE_GLOBAL = "global";
-let MEMORY_SCOPE_AGENT = "agent";
-let MEMORY_SCOPE_PROJECT = "project";
-let memoryScopeStyles = {
+const useMemorySettings = createPersistedState("useMemorySettings");
+import { SettingsMemoryGlobalToggle } from "./MemoriesParts/SettingsMemoryGlobalToggle.jsx";
+const useDeletedMemoryIDs = createPersistedState("useDeletedMemoryIDs");
+const useFolderList = createPersistedState("useFolderList");
+const MEMORY_SCOPE_GLOBAL = "global";
+const MEMORY_SCOPE_AGENT = "agent";
+const MEMORY_SCOPE_PROJECT = "project";
+const memoryScopeStyles = {
   global: {
     Icon: GlobeIcon,
     className: "bg-green-50 text-green-500 dark:bg-green-500/10",
@@ -45,21 +43,21 @@ let memoryScopeStyles = {
       "bg-amber-50 text-amber-600 dark:bg-amber-500/10 dark:text-amber-400",
   },
 };
-let getMemoryScopeLabel = (value) =>
-  value === "global"
+const getMemoryScopeLabel = (scope) =>
+  scope === "global"
     ? i18n._({
-        id: "2GT3Hf",
+        id: "2GT3Hf" /* Global */,
       })
-    : value === "agent"
+    : scope === "agent"
       ? i18n._({
-          id: "iEQQyu",
+          id: "iEQQyu" /* Agent */,
         })
-      : value === "project"
+      : scope === "project"
         ? i18n._({
-            id: "e0NrBM",
+            id: "e0NrBM" /* Project */,
           })
-        : value;
-import { MemorySearchInputView } from "./MemoriesParts/MemorySearchInputView.jsx";
+        : scope;
+import { MemorySearchInput } from "./MemoriesParts/MemorySearchInput.jsx";
 import { ScreenScroller } from "./components/common/ScreenScroller.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
 import { Column } from "./components/ui/Column.jsx";
@@ -70,59 +68,61 @@ import { ContainerBox } from "./components/ui/ContainerBox.jsx";
 import { ResponsiveGrid } from "./components/ui/ResponsiveGrid.jsx";
 import { ContainedCardImage } from "./components/common/ContainedCardImage.jsx";
 import { FeatureBlurb } from "./components/blocks/FeatureBlurb.jsx";
-let useMemorySettings2 = createPersistedState("useMemorySettings");
+const useMemorySettings2 = createPersistedState("useMemorySettings");
 function Memories() {
-  let tabList = React.useMemo(
-      () => [
-        {
-          id: "saved",
-          label: i18n._({
-            id: "4MnNRi",
-          }),
-        },
-        {
-          id: "settings",
-          label: i18n._({
-            id: "Tz0i8g",
-          }),
-        },
-      ],
-      [],
-    ),
-    [selectedTab, setSelectedTab] = React.useState(tabList[0]),
-    [isOpen, setIsOpen] = React.useState(false),
-    [memorySettings2, setMemorySettings2] = useMemorySettings2({
+  const tabList = useMemo(
+    () => [
+      {
+        id: "saved",
+        label: i18n._({
+          id: "4MnNRi" /* Saved Memories */,
+        }),
+      },
+      {
+        id: "settings",
+        label: i18n._({
+          id: "Tz0i8g" /* Settings */,
+        }),
+      },
+    ],
+    [],
+  );
+  const [selectedTab, setSelectedTab] = useState(tabList[0]);
+  const [isOpen, setIsOpen] = useState(false);
+  const [memorySettings, setMemorySettings] = useMemorySettings2({
+    ...DEFAULT_MEMORY_SETTINGS,
+  });
+  const { userMemories } = useUserMemories();
+  const options = {
+    ...DEFAULT_MEMORY_SETTINGS,
+    ...(memorySettings || {}),
+  };
+  const enableGlobal =
+    options.enableGlobal || options.enableAgent || options.enableProject;
+  const isMissing = !enableGlobal && !userMemories?.length;
+  const matches = isMissing && selectedTab.id === "saved";
+  const handleClick = () => {
+    setMemorySettings((previousMemorySettings) => ({
       ...DEFAULT_MEMORY_SETTINGS,
-    }),
-    { userMemories } = useUserMemories(),
-    options = {
-      ...DEFAULT_MEMORY_SETTINGS,
-      ...(memorySettings2 || {}),
-    },
-    enableGlobal =
-      options.enableGlobal || options.enableAgent || options.enableProject,
-    isMissing = !enableGlobal && !userMemories?.length,
-    matches = isMissing && selectedTab.id === "saved",
-    handleClick = () => {
-      setMemorySettings2((previousMemorySettings2) => ({
-        ...DEFAULT_MEMORY_SETTINGS,
-        ...(previousMemorySettings2 || {}),
-        enableGlobal: true,
-        enableAgent: true,
-        enableProject: true,
-      }));
-      setSelectedTab(tabList.find((item) => item.id === "settings"));
-    };
+      ...(previousMemorySettings || {}),
+      enableGlobal: true,
+      enableAgent: true,
+      enableProject: true,
+    }));
+    setSelectedTab(tabList.find((tab) => tab.id === "settings"));
+  };
   return (
     <ScreenScroller>
       <Column fullWidth className="min-h-full" px="6" pt="6" pb="6">
         <Column align="start" justify="between" gap="2" fullWidth responsiveRow>
           <div>
             <Heading scale="xl3" weight="bold">
-              <Trans id="v8o-Rn" />
+              <Trans id="v8o-Rn" /* Memory */ />
             </Heading>
             <div className="text-gray-500 text-sm mt-2 max-w-2xl">
-              <Trans id="0x5sXY" />
+              <Trans
+                id="0x5sXY" /* Review the facts and notes AI remembers across your chats. */
+              />
             </div>
           </div>
           <ThemedButton
@@ -132,7 +132,7 @@ function Memories() {
             className="whitespace-nowrap"
           >
             <span>
-              <Trans id="8AULTO" />
+              <Trans id="8AULTO" /* How it works */ />
             </span>
           </ThemedButton>
         </Column>
@@ -153,7 +153,7 @@ function Memories() {
           }
         >
           {selectedTab.id === "settings" ? (
-            <SettingsMemoryGlobalToggleView />
+            <SettingsMemoryGlobalToggle />
           ) : isMissing ? (
             <Column
               fullWidth
@@ -168,21 +168,23 @@ function Memories() {
                 <BookmarkRibbonIcon className="w-10 h-10" />
               </div>
               <Heading level={3} mt="5" scale="xl" weight="semibold">
-                <Trans id="xxjzWm" />
+                <Trans id="xxjzWm" /* Give your AI a memory */ />
               </Heading>
               <Paragraph mt="2" className="max-w-lg" scale="sm" tone="body">
-                <Trans id="PCtX1b" />
+                <Trans
+                  id="PCtX1b" /* AI models identify relevant facts and notes throughout your conversations and save them to... */
+                />
               </Paragraph>
               <ThemedButton
                 data-element-id="memory-enable-button"
                 className="mt-5"
                 onClick={handleClick}
               >
-                <Trans id="Vhf_iw" />
+                <Trans id="Vhf_iw" /* Enable memory */ />
               </ThemedButton>
             </Column>
           ) : (
-            <MemorySearchInputView />
+            <MemorySearchInput />
           )}
         </div>
       </Column>
@@ -195,7 +197,7 @@ function Memories() {
       >
         <ContainerBox space="6" antialiased spaceAt600="8">
           <Stack textAlign="center" weight="semibold" className="text-2xl">
-            <Trans id="WB5-dc" />
+            <Trans id="WB5-dc" /* How memory works */ />
           </Stack>
           <Stack
             rounded="2xl"
@@ -218,17 +220,19 @@ function Memories() {
               </Stack>
               <Stack minZero space="1.5">
                 <Paragraph scale="lg" weight="semibold">
-                  <Trans id="mtJyb2" />
+                  <Trans id="mtJyb2" /* AI remembers useful details */ />
                 </Paragraph>
                 <Paragraph className="max-w-4xl" tone="body">
-                  <Trans id="bBae9-" />
+                  <Trans
+                    id="bBae9-" /* AI models identify relevant facts and notes throughout your conversations and save them fo... */
+                  />
                 </Paragraph>
               </Stack>
             </Row>
           </Stack>
           <Stack space="3" textSize="base" spaceAt600="4">
             <Paragraph scale="lg" weight="semibold">
-              <Trans id="lVnbh6" />
+              <Trans id="lVnbh6" /* Choose where memories are available */ />
             </Paragraph>
             <ResponsiveGrid
               columns={{
@@ -246,8 +250,10 @@ function Memories() {
                   alt={""}
                   aria-hidden="true"
                 />
-                <FeatureBlurb title={<Trans id="MqHdML" />}>
-                  <Trans id="XrtzXD" />
+                <FeatureBlurb title={<Trans id="MqHdML" /* Global memory */ />}>
+                  <Trans
+                    id="XrtzXD" /* Shared across all chats, agents, and projects. */
+                  />
                 </FeatureBlurb>
               </div>
               <div className="rounded-xl border border-slate-200 p-4 @[380px]:grid @[380px]:grid-cols-[minmax(0,1fr)_10rem] @[380px]:items-center @[380px]:gap-4 dark:border-slate-700 @[600px]:block @[600px]:p-5">
@@ -256,8 +262,12 @@ function Memories() {
                   alt={""}
                   aria-hidden="true"
                 />
-                <FeatureBlurb title={<Trans id="Ly46Ke" />}>
-                  <Trans id="5YWVdq" />
+                <FeatureBlurb
+                  title={<Trans id="Ly46Ke" /* Agent scoped memory */ />}
+                >
+                  <Trans
+                    id="5YWVdq" /* Private to each agent for separate work histories. */
+                  />
                 </FeatureBlurb>
               </div>
               <div className="rounded-xl border border-slate-200 p-4 @[380px]:grid @[380px]:grid-cols-[minmax(0,1fr)_10rem] @[380px]:items-center @[380px]:gap-4 dark:border-slate-700 @[600px]:block @[600px]:p-5">
@@ -266,8 +276,12 @@ function Memories() {
                   alt={""}
                   aria-hidden="true"
                 />
-                <FeatureBlurb title={<Trans id="S57Hbx" />}>
-                  <Trans id="K9eg3N" />
+                <FeatureBlurb
+                  title={<Trans id="S57Hbx" /* Project scoped memory */ />}
+                >
+                  <Trans
+                    id="K9eg3N" /* Shared by every chat within the same project folder. */
+                  />
                 </FeatureBlurb>
               </div>
             </ResponsiveGrid>
@@ -293,10 +307,12 @@ function Memories() {
               </Stack>
               <Stack minZero space="1.5">
                 <Paragraph scale="lg" weight="semibold">
-                  <Trans id="i2Hs-t" />
+                  <Trans id="i2Hs-t" /* You stay in control */ />
                 </Paragraph>
                 <Paragraph tone="body">
-                  <Trans id="vn-1xP" />
+                  <Trans
+                    id="vn-1xP" /* Review and delete saved memories at any time. Agent and project memory can also be disable... */
+                  />
                 </Paragraph>
               </Stack>
             </Row>
@@ -310,7 +326,7 @@ function Memories() {
                   setIsOpen(false);
                 }}
               >
-                <Trans id="Vhf_iw" />
+                <Trans id="Vhf_iw" /* Enable memory */ />
               </ThemedButton>
             </div>
           )}
@@ -319,7 +335,7 @@ function Memories() {
     </ScreenScroller>
   );
 }
-MemoriesApi = {
+const MemoriesApi = {
   default: Memories,
 };
 export { MemoriesApi };

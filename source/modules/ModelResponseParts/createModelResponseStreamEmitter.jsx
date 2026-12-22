@@ -6,42 +6,45 @@ import {
 } from "../ModelResponse.jsx";
 import { applyOperation } from "./applyOperation.jsx";
 export function createModelResponseStreamEmitter({ onEvent, delayMs = 40 }) {
-  let value = null,
-    value2 = null,
-    value3 = null,
-    timeout = () => {
-      if (value3 !== null) {
-        clearTimeout(value3);
-        value3 = null;
-      }
-      if (value2 === null) return;
-      let diffValuesResult = diffValues({
-        previous: value,
-        next: value2,
-      });
-      value = value2;
-      value2 = null;
-      onEvent({
-        event: "d",
-        data: diffValuesResult,
-      });
-    };
+  let previous = null;
+  let next = null;
+  let timer = null;
+  const timeout = () => {
+    if (timer !== null) {
+      clearTimeout(timer);
+      timer = null;
+    }
+    if (next === null) return;
+    const diffValuesResult = diffValues({
+      previous,
+      next,
+    });
+    previous = next;
+    next = null;
+    onEvent({
+      event: "d",
+      data: diffValuesResult,
+    });
+  };
   return (value4) => {
     if (value4.event !== "streamTextChunk" || value4.data === null) {
       timeout();
-      let encodeFinalMessageResult = encodeFinalMessage(value4, value);
-      (completesStream(value4) || value4.event === "streamTextChunk") &&
-        (value = null);
+      const encodeFinalMessageResult = encodeFinalMessage(value4, previous);
+      if (completesStream(value4) || value4.event === "streamTextChunk") {
+        previous = null;
+      }
       onEvent(encodeFinalMessageResult);
       return;
     }
-    let value5 = value2 ?? value;
-    value2 = diffValues({
-      previous: value5,
+    const previous2 = next ?? previous;
+    next = diffValues({
+      previous: previous2,
       next: normalizeJSONValue(value4.data, ""),
-    }).reduce(applyOperation, value5);
-    value === null
-      ? timeout()
-      : value3 === null && (value3 = setTimeout(timeout, delayMs));
+    }).reduce(applyOperation, previous2);
+    if (previous === null) {
+      timeout();
+    } else if (timer === null) {
+      timer = setTimeout(timeout, delayMs);
+    }
   };
 }

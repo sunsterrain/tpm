@@ -1,6 +1,6 @@
 import { RadialIndicatorIcon } from "../icons/RadialIndicatorIcon.jsx";
-import { JoinClassNames } from "../ui/JoinClassNames.jsx";
-import { thinkingEffortOptions, CountIconView } from "../ChatPage.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { thinkingEffortOptions, CountIcon } from "../ChatPage.jsx";
 import { LightbulbIcon } from "../icons/ClockSearchAndUtilityIcons.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
@@ -11,8 +11,8 @@ import {
   MenuItem,
   Transition,
 } from "@headlessui/react";
-import { EffortView } from "./EffortView.jsx";
-import * as React from "react";
+import { ReasoningEffortBadge } from "./ReasoningEffortBadge.jsx";
+import { Fragment } from "react";
 import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { ScreenReaderText } from "../components/ui/ScreenReaderText.jsx";
@@ -23,14 +23,14 @@ export function ThinkingEffortButton({
   onUpdateThinkingOptions,
   onTrack,
 }) {
-  let enabled = thinkingOptions?.enabled,
-    reasoningEffort = thinkingOptions?.reasoningEffort,
-    items = Array.isArray(supportedReasoningEfforts)
-      ? thinkingEffortOptions.filter((thinkingEffortOption) =>
-          supportedReasoningEfforts.includes(thinkingEffortOption.value),
-        )
-      : thinkingEffortOptions,
-    value = items.some((item) => item.value === reasoningEffort);
+  const enabled = thinkingOptions?.enabled;
+  const reasoningEffort = thinkingOptions?.reasoningEffort;
+  const items = Array.isArray(supportedReasoningEfforts)
+    ? thinkingEffortOptions.filter((thinkingEffortOption) =>
+        supportedReasoningEfforts.includes(thinkingEffortOption.value),
+      )
+    : thinkingEffortOptions;
+  const value = items.some((item) => item.value === reasoningEffort);
   return enabled ? (
     <Button
       onClick={() => {
@@ -44,48 +44,48 @@ export function ThinkingEffortButton({
       gap="1.5"
       box="9"
       position="relative"
-      className={JoinClassNames(
+      className={joinClassNames(
         "focus-visible:outline-blue-600 bg-blue-200 dark:bg-blue-800 text-blue-600 dark:text-blue-200 hover:bg-blue-300 active:bg-blue-400 hover:bg-blue-300/80 active:bg-blue-400/80",
       )}
       data-tooltip-content={i18n._({
-        id: "mQepIa",
+        id: "mQepIa" /* Disable thinking mode */,
       })}
       data-tooltip-id="global"
       aria-pressed={true}
       aria-label={i18n._({
-        id: "aXYSXE",
+        id: "aXYSXE" /* Toggle thinking mode */,
       })}
     >
       <ScreenReaderText>
-        <Trans id="mQepIa" />
+        <Trans id="mQepIa" /* Disable thinking mode */ />
       </ScreenReaderText>
       <RadialIndicatorIcon className="w-5 h-5 flex-shrink-0" />
-      <EffortView effort={value ? reasoningEffort : null} />
+      <ReasoningEffortBadge effort={value ? reasoningEffort : null} />
     </Button>
   ) : (
-    <Menu as={React.Fragment}>
+    <Menu as={Fragment}>
       <MenuButton
         data-element-id="toggle-thinking-button"
-        className={JoinClassNames(
+        className={joinClassNames(
           "relative focus-visible:outline-blue-600 h-9 rounded-lg justify-center items-center gap-1.5 inline-flex disabled:text-neutral-400 dark:disabled:text-neutral-500",
           "text-slate-900 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25 hover:bg-slate-900/20 active:bg-slate-900/25 w-9",
         )}
         data-tooltip-content={i18n._({
-          id: "9B5tBr",
+          id: "9B5tBr" /* Enable thinking mode */,
         })}
         data-tooltip-id="global"
         aria-pressed={false}
         aria-label={i18n._({
-          id: "aXYSXE",
+          id: "aXYSXE" /* Toggle thinking mode */,
         })}
       >
         <ScreenReaderText>
-          <Trans id="9B5tBr" />
+          <Trans id="9B5tBr" /* Enable thinking mode */ />
         </ScreenReaderText>
         <LightbulbIcon className="w-5 h-5 flex-shrink-0" />
       </MenuButton>
       <Transition
-        as={React.Fragment}
+        as={Fragment}
         enter="transition ease-out duration-100"
         enterFrom="transform opacity-0 scale-95"
         enterTo="transform opacity-100 scale-100"
@@ -105,7 +105,7 @@ export function ThinkingEffortButton({
               scale="xs"
               className="uppercase tracking-wide"
             >
-              <Trans id="UTt_Ta" />
+              <Trans id="UTt_Ta" /* Reasoning Effort */ />
             </Text>
           </Stack>
           {items.map((item) => (
@@ -128,11 +128,11 @@ export function ThinkingEffortButton({
                 scale="sm"
                 padding="slim"
                 cursor="default"
-                className={JoinClassNames(
+                className={joinClassNames(
                   "group text-slate-900 dark:text-white",
                 )}
               >
-                <CountIconView count={item.arrowCount} icon={item.icon} />
+                <CountIcon count={item.arrowCount} icon={item.icon} />
                 <span>{item.label()}</span>
               </Button>
             </MenuItem>

@@ -1,4 +1,4 @@
-import * as React from "react";
+import { useCallback, useMemo, useRef } from "react";
 import {
   handleStore2,
   upsertMemory,
@@ -11,23 +11,27 @@ import {
   uniqueTagsByName,
 } from "../../ChatUtilities.jsx";
 import { captureException } from "@sentry/browser";
-import "js-cookie";
 export function useChatWorkspaceRecord({
-  callback,
+  setDeletedMemoryIDs,
   chatStoreRef,
   isDarkMode,
   scheduleSync,
-  setChatUniqeTags2,
+  setChatUniqeTags2: setChatUniqeTags,
   setChats,
   setChatsLoaded,
   setUserMemories,
   sidebarColorHue,
   viewArchivedChats,
 }) {
-  let value12 = React.useCallback(
+  const value12 = useCallback(
     ({ action, memory } = {}) => {
       if (memory?.id) {
-        action === "delete" && callback((items) => [...items, memory.id]);
+        if (action === "delete") {
+          setDeletedMemoryIDs((previousDeletedMemoryIDs) => [
+            ...previousDeletedMemoryIDs,
+            memory.id,
+          ]);
+        }
         setUserMemories((previousUserMemories) =>
           action === "delete"
             ? handleStore2({
@@ -42,9 +46,9 @@ export function useChatWorkspaceRecord({
         scheduleSync();
       }
     },
-    [setUserMemories, callback, scheduleSync],
+    [setUserMemories, setDeletedMemoryIDs, scheduleSync],
   );
-  let record = React.useMemo(
+  const record = useMemo(
     () => ({
       "--sidebar-menu-color": hueToColor({
         hue: sidebarColorHue,
@@ -73,17 +77,17 @@ export function useChatWorkspaceRecord({
     }),
     [sidebarColorHue, isDarkMode],
   );
-  let ref3 = React.useRef(() => {});
-  let callback3 = React.useCallback((value) => {
+  const ref3 = useRef(() => {});
+  const callback3 = useCallback((value) => {
     if (value) {
       setChats((previousChats) =>
         previousChats.map((previousChat) => {
-          let valueEntry = value[previousChat.id];
+          const valueEntry = value[previousChat.id];
           if (!valueEntry) return previousChat;
-          let value3 = normalizeChats([valueEntry])[0];
+          const chat = normalizeChats([valueEntry])[0];
           return {
             ...previousChat,
-            ...value3,
+            ...chat,
           };
         }),
       );
@@ -93,7 +97,7 @@ export function useChatWorkspaceRecord({
       );
     }
   }, []);
-  let callback4 = React.useCallback(
+  const handleScheduleSync = useCallback(
     async (items, value = true) => {
       callback3(
         await chatStoreRef.current.bulkUpdateChatFields(
@@ -110,21 +114,23 @@ export function useChatWorkspaceRecord({
     },
     [callback3, scheduleSync, chatStoreRef],
   );
-  let callback5 = React.useCallback(
+  const callback5 = useCallback(
     async ({ withArchived = viewArchivedChats } = {}) => {
       try {
-        let value = await chatStoreRef.current.getAllChats({
-            withArchived,
-          }),
-          flag16 = false;
+        const allChats = await chatStoreRef.current.getAllChats({
+          withArchived,
+        });
+        let flag16 = false;
         setChats((previousChats) =>
-          haveChatsChanged(previousChats, value)
-            ? ((flag16 = true), value)
+          haveChatsChanged(previousChats, allChats)
+            ? ((flag16 = true), allChats)
             : previousChats,
         );
         setChatsLoaded(true);
-        flag16 && setChatUniqeTags2(uniqueTagsByName(value));
-        return value;
+        if (flag16) {
+          setChatUniqeTags(uniqueTagsByName(allChats));
+        }
+        return allChats;
       } catch (error) {
         captureException(error, {
           extra: {
@@ -134,11 +140,11 @@ export function useChatWorkspaceRecord({
         console.error("load chat error", error);
       }
     },
-    [setChatUniqeTags2, viewArchivedChats],
+    [setChatUniqeTags, viewArchivedChats],
   );
   return {
     callback3,
-    callback4,
+    callback4: handleScheduleSync,
     callback5,
     record,
     ref3,

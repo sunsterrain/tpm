@@ -9,27 +9,27 @@ export function CustomModelManualForm({
   callback,
   callback11,
   callback14,
-  callback15,
+  renderDiv,
   callback2,
-  callback3,
+  getParameterGroup,
   el,
   enabled,
   enabled2,
   filtered2,
-  flag,
+  isFlag,
   handleClick,
   isDisabled,
   items2,
   locked,
   models,
-  record2,
+  response,
   selectedOrModels,
   setEnabled,
   setEnabled2,
   setFlag,
   setSelectedOrModels,
   setSrc,
-  setState10,
+  setState10: setState,
   setState11,
   setState12,
   setState13,
@@ -46,8 +46,8 @@ export function CustomModelManualForm({
   setState7,
   setState8,
   setState9,
-  setText2,
-  setValue2,
+  setText2: setText,
+  setValue2: setValue,
   setValue3,
   setValue4,
   setValue5,
@@ -57,35 +57,35 @@ export function CustomModelManualForm({
   showIconInput,
   showProxyOptions,
   src,
-  state10,
-  state11,
-  state12,
-  state13,
-  state14,
-  state15,
-  state16,
-  state17,
+  visionSupported,
+  pdfSupported,
+  externalImageURLSupported,
+  systemMessageSupported,
+  streamOutputSupported,
+  thinkingSupported,
+  promptCachingSupported,
+  providerTools,
   state18,
-  state19,
-  state2,
-  state20,
-  state3,
-  state5,
-  state6,
+  id,
+  endpoint,
+  supportedParameters,
+  apiType,
+  filteredHeaderRows,
+  bodyRows,
   state7,
-  state8,
-  state9,
-  text2,
+  filtered,
+  pluginSupported,
+  id2,
   uploadIconAsPublic,
-  value2,
-  value3,
-  value4,
+  customModelDescription,
+  contextLength,
+  modelID,
   value5,
   value6,
 }) {
   return (
     <Stack pt="2">
-      {state19 === "input-manually" ? (
+      {id === "input-manually" ? (
         <form
           data-element-id="custom-model-manual-form"
           id="manual-form"
@@ -99,27 +99,27 @@ export function CustomModelManualForm({
             callback={callback}
             callback2={callback2}
             el={el}
-            flag={flag}
+            isFlag={isFlag}
             locked={locked}
             setFlag={setFlag}
             setSrc={setSrc}
-            setValue2={setValue2}
+            setValue2={setValue}
             setValue3={setValue3}
             setValue4={setValue4}
             showDescriptionInput={showDescriptionInput}
             showIconInput={showIconInput}
             src={src}
             uploadIconAsPublic={uploadIconAsPublic}
-            value2={value2}
-            value3={value3}
-            value4={value4}
+            customModelDescription={customModelDescription}
+            contextLength={contextLength}
+            modelID={modelID}
           />
           <div className="mt-4 border-b border-slate-200 dark:border-white/20">
             <TabBar
               data-element-id="custom-model-section-tab-list"
               tabList={filtered2}
-              selectedTab={filtered2.find((item) => item.id === text2)}
-              setSelectedTab={(value) => setText2(value.id)}
+              selectedTab={filtered2.find((item) => item.id === id2)}
+              setSelectedTab={(selectedTab) => setText(selectedTab.id)}
               disabled={locked}
               className="border-none -mb-0.5"
             />
@@ -128,16 +128,16 @@ export function CustomModelManualForm({
             Component={Component}
             _={_}
             callback={callback}
-            callback15={callback15}
-            callback3={callback3}
+            renderDiv={renderDiv}
+            getParameterGroup={getParameterGroup}
             enabled={enabled}
             enabled2={enabled2}
             items2={items2}
             locked={locked}
-            record2={record2}
+            response={response}
             setEnabled={setEnabled}
             setEnabled2={setEnabled2}
-            setState10={setState10}
+            setState10={setState}
             setState11={setState11}
             setState12={setState12}
             setState13={setState13}
@@ -156,28 +156,28 @@ export function CustomModelManualForm({
             setState9={setState9}
             showClaudeBedrockOption={showClaudeBedrockOption}
             showProxyOptions={showProxyOptions}
-            state10={state10}
-            state11={state11}
-            state12={state12}
-            state13={state13}
-            state14={state14}
-            state15={state15}
-            state16={state16}
-            state17={state17}
+            visionSupported={visionSupported}
+            pdfSupported={pdfSupported}
+            externalImageURLSupported={externalImageURLSupported}
+            systemMessageSupported={systemMessageSupported}
+            streamOutputSupported={streamOutputSupported}
+            thinkingSupported={thinkingSupported}
+            promptCachingSupported={promptCachingSupported}
+            providerTools={providerTools}
             state18={state18}
-            state2={state2}
-            state20={state20}
-            state3={state3}
-            state5={state5}
-            state6={state6}
+            endpoint={endpoint}
+            to={supportedParameters}
+            apiType={apiType}
+            filteredHeaderRows={filteredHeaderRows}
+            bodyRows={bodyRows}
             state7={state7}
-            state8={state8}
-            state9={state9}
-            text2={text2}
+            filtered={filtered}
+            pluginSupported={pluginSupported}
+            id={id2}
           />
         </form>
       ) : null}
-      {state19 === "import-json" ? (
+      {id === "import-json" ? (
         <form
           data-element-id="custom-model-import-json-form"
           id="manual-form"
@@ -196,14 +196,14 @@ export function CustomModelManualForm({
               id="json-file"
               className="block w-full p-4 text-sm font-mono bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 dark:placeholder:text-slate-400 placeholder:opacity-50 focus:ring-blue-600 focus:ring-2 focus:ring-inset border-none rounded-xl leading-6"
               placeholder={_({
-                id: "rcutoA",
+                id: "rcutoA" /* Enter your JSON content here */,
               })}
               rows={14}
             />
           </Stack>
         </form>
       ) : null}
-      {state19 === "import-openrouter" ? (
+      {id === "import-openrouter" ? (
         <CustomModelOpenrouterApiKeyInput
           _={_}
           handleClick={handleClick}

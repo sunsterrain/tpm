@@ -1,9 +1,8 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import { JoinClassNames } from "../ui/JoinClassNames.jsx";
-import "react/jsx-runtime";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import * as React from "react";
+import { useState } from "react";
 import { RefreshIcon } from "../ChatStorage.jsx";
 import { IconButton } from "../components/ui/IconButton.jsx";
 function ChatTitleRegeneration({
@@ -11,48 +10,48 @@ function ChatTitleRegeneration({
   onRegenerateTitleClicked,
   containerClassName,
 }) {
-  let [flag, setFlag] = React.useState(false),
-    handleClick = async () => {
-      if (!flag && onRegenerateTitleClicked) {
-        setFlag(true);
-        try {
-          await onRegenerateTitleClicked();
-        } finally {
-          setFlag(false);
-        }
+  const [isDisabled, setFlag] = useState(false);
+  const handleClick = async () => {
+    if (!isDisabled && onRegenerateTitleClicked) {
+      setFlag(true);
+      try {
+        await onRegenerateTitleClicked();
+      } finally {
+        setFlag(false);
       }
-    };
+    }
+  };
   return (
     <div
-      className={JoinClassNames(
+      className={joinClassNames(
         containerClassName ||
           "antialiased text-sm font-semibold flex items-center justify-start gap-2",
       )}
     >
       <span
-        className={JoinClassNames(
+        className={joinClassNames(
           "[unicode-bidi:plaintext]",
-          flag ? "opacity-50 animate-pulse" : "",
+          isDisabled ? "opacity-50 animate-pulse" : "",
         )}
       >
         {chatTitle || (
           <i>
-            <Trans id="q2-WzE" />
+            <Trans id="q2-WzE" /* New Chat */ />
           </i>
         )}
       </span>
       <IconButton
         data-element-id="chat-header-regenerate-title-button"
         aria-label={i18n._({
-          id: "X6WaFo",
+          id: "X6WaFo" /* Regenerate title */,
         })}
         data-tooltip-id="global"
         data-tooltip-content={i18n._({
-          id: "X6WaFo",
+          id: "X6WaFo" /* Regenerate title */,
         })}
         onClick={handleClick}
-        disabled={flag}
-        aria-busy={flag}
+        disabled={isDisabled}
+        aria-busy={isDisabled}
         className="disabled:bg-transparent disabled:opacity-50 disabled:cursor-not-allowed"
         box="square"
         rounded="lg"
@@ -61,7 +60,7 @@ function ChatTitleRegeneration({
         layout="rowCenter"
         gap="1.5"
       >
-        {flag ? (
+        {isDisabled ? (
           <LoadingSpinner className="w-4 h-4" />
         ) : (
           <RefreshIcon className="w-4 h-4" />

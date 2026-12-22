@@ -1,5 +1,5 @@
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import * as React from "react";
+import { useState } from "react";
 import {
   LandingSpacer,
   socialLinks,
@@ -22,10 +22,9 @@ import { TeamPromotionPanel } from "../marketing/TeamPromotionPanel.jsx";
 import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
-import "react/jsx-runtime";
-import { OnVerifyRefreshKeyView } from "./OnVerifyRefreshKeyView.jsx";
-import { PageFooterLinkView } from "./PageFooterLinkView.jsx";
-import { MarketingLanguageSwitcherView } from "./MarketingLanguageSwitcherView.jsx";
+import { TurnstileWidget } from "./TurnstileWidget.jsx";
+import { PageFooterLink } from "./PageFooterLink.jsx";
+import { MarketingLanguageSwitcher } from "./MarketingLanguageSwitcher.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Column } from "../components/ui/Column.jsx";
@@ -41,71 +40,72 @@ export function MarketingFooter({
   showTeamAdCTA = true,
   showBuyCTA = true,
 }) {
-  let [value, setValue] = React.useState(""),
-    [flag, setFlag] = React.useState(false),
-    [text, setText] = React.useState(""),
-    [refreshKey, setRefreshKey] = React.useState(0),
-    [flag2, setFlag2] = React.useState(false),
-    { i18n, _: _ } = useLingui(),
-    { localizeHref, rememberPageLocale } = useSiteLocale(),
-    handleSubmit = async (event) => {
-      event.preventDefault();
-      if (!flag && text)
-        try {
-          setFlag(true);
-          let response = await fetch("/api/subsystems/subscribe-newsletter", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({
-              email: value,
-              cfToken: text,
-            }),
-          });
-          if (!response.ok) {
-            setFlag(false);
-            let data = await response.json();
-            toast.error(
-              handleI18nMessage({
-                i18n,
-                message: data.userMessage,
-              }) ||
-                _({
-                  id: "kXRNtI",
-                }),
-              {
-                duration: 5e3,
-              },
-            );
-            return;
-          }
+  const [email, setValue] = useState("");
+  const [flag, setFlag] = useState(false);
+  const [text, setText] = useState("");
+  const [refreshKey, setRefreshKey] = useState(0);
+  const [showOnVerifyRefreshKey, setFlag2] = useState(false);
+  const { i18n, _ } = useLingui();
+  const { localizeHref, rememberPageLocale } = useSiteLocale();
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+    if (!flag && text) {
+      try {
+        setFlag(true);
+        const response = await fetch("/api/subsystems/subscribe-newsletter", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            email,
+            cfToken: text,
+          }),
+        });
+        if (!response.ok) {
           setFlag(false);
-          setValue("");
-          toast.success(
-            _({
-              id: "hIaynT",
-            }),
-            {
-              duration: 5e3,
-            },
-          );
-        } catch (error) {
-          console.error("Error subscribing to newsletter:", error);
-          setFlag(false);
+          const responseData = await response.json();
           toast.error(
-            _({
-              id: "kXRNtI",
-            }),
+            handleI18nMessage({
+              i18n,
+              message: responseData.userMessage,
+            }) ||
+              _({
+                id: "kXRNtI" /* Failed to subscribe to the newsletter. Please try again. */,
+              }),
             {
               duration: 5e3,
             },
           );
-        } finally {
-          setText("");
-          setRefreshKey((previousRefreshKey) => previousRefreshKey + 1);
+          return;
         }
-    };
+        setFlag(false);
+        setValue("");
+        toast.success(
+          _({
+            id: "hIaynT" /* Successfully subscribed to the newsletter! */,
+          }),
+          {
+            duration: 5e3,
+          },
+        );
+      } catch (error) {
+        console.error("Error subscribing to newsletter:", error);
+        setFlag(false);
+        toast.error(
+          _({
+            id: "kXRNtI" /* Failed to subscribe to the newsletter. Please try again. */,
+          }),
+          {
+            duration: 5e3,
+          },
+        );
+      } finally {
+        setText("");
+        setRefreshKey((previousRefreshKey) => previousRefreshKey + 1);
+      }
+    }
+  };
   return (
     <>
       {showTeamAdCTA ? <TeamPromotionPanel /> : null}
@@ -133,7 +133,7 @@ export function MarketingFooter({
                   <h2 className="md:text-start text-4xl sm:text-5xl tracking-tight font-medium text-white">
                     <Trans
                       id="1q5uLv"
-                      components={{
+                      /* Set up your own <0> AI workspace now</0> */ components={{
                         0: <Text inlineBlock />,
                       }}
                     />
@@ -147,7 +147,7 @@ export function MarketingFooter({
                       }}
                       className="group w-fit"
                     >
-                      <Trans id="Wc4YZZ" />
+                      <Trans id="Wc4YZZ" /* Get a lifetime license */ />
                     </ThemedButton>
                     {handleTryForFree ? (
                       <ThemedButton
@@ -156,7 +156,7 @@ export function MarketingFooter({
                         className="group w-fit"
                         theme="white"
                       >
-                        <Trans id="XjMylT" />
+                        <Trans id="XjMylT" /* Try for free */ />
                       </ThemedButton>
                     ) : null}
                   </CenteredRow>
@@ -167,7 +167,9 @@ export function MarketingFooter({
                     scale="sm"
                     className="text-slate-200"
                   >
-                    <Trans id="1eJWrj" />
+                    <Trans
+                      id="1eJWrj" /* Get notified about new features and future giveaways by subscribing to our newsletter 👇 */
+                    />
                   </Paragraph>
                   <WrappingRow
                     as="form"
@@ -181,12 +183,12 @@ export function MarketingFooter({
                       data-element-id="page-footer-newsletter-email-input"
                       className="w-full sm:flex-1 sm:min-w-0 placeholder:text-sm block rounded-lg bg-neutral-800 text-white px-3.5 py-2 shadow-sm border border-slate-600 placeholder:text-slate-300 focus:outline-blue-600 focus:outline-offset-0 focus:border-transparent focus:ring-0 sm:leading-6"
                       placeholder={_({
-                        id: "C3nD_1",
+                        id: "C3nD_1" /* Enter your email */,
                       })}
                       type="email"
                       name="email"
                       id="email"
-                      value={value}
+                      value={email}
                       onChange={(event) => setValue(event.target.value)}
                       onFocus={() => setFlag2(true)}
                       required={true}
@@ -195,18 +197,18 @@ export function MarketingFooter({
                       data-element-id="page-footer-newsletter-submit-button"
                       className="whitespace-nowrap sm:w-fit w-full rounded-md bg-slate-50 text-slate-900 border border-transparent px-3.5 py-2.5 text-sm font-semibold hover:bg-slate-200 active:bg-slate-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                       type="submit"
-                      disabled={flag || (flag2 && !text)}
+                      disabled={flag || (showOnVerifyRefreshKey && !text)}
                     >
                       {flag
                         ? _({
-                            id: "GDNcGc",
+                            id: "GDNcGc" /* Subscribing */,
                           })
                         : _({
-                            id: "qmm0gd",
+                            id: "qmm0gd" /* Notify Me */,
                           })}
                     </button>
-                    {flag2 ? (
-                      <OnVerifyRefreshKeyView
+                    {showOnVerifyRefreshKey ? (
+                      <TurnstileWidget
                         onVerify={setText}
                         refreshKey={refreshKey}
                       />
@@ -267,7 +269,7 @@ export function MarketingFooter({
                   </span>
                 </Row>
                 <Paragraph layout="start" className="text-gray-300" scale="sm">
-                  <Trans id="Y5Q-jJ" />
+                  <Trans id="Y5Q-jJ" /* Your personal AI workspace */ />
                 </Paragraph>
               </Column>
               <Row
@@ -327,7 +329,7 @@ export function MarketingFooter({
                     <p>
                       <Trans
                         id="uTy7Fp"
-                        values={{
+                        /* {stars} on {name} */ values={{
                           stars,
                           name,
                         }}
@@ -338,9 +340,9 @@ export function MarketingFooter({
               </Column>
             </Column>
             <div className="col-span-3 xl:col-span-4 columns-2 sm:grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-              {PageFooterLinkView({
+              {PageFooterLink({
                 name: _({
-                  id: "N0qXpE",
+                  id: "N0qXpE" /* Products */,
                 }),
                 i18n,
                 localizeHref,
@@ -348,9 +350,9 @@ export function MarketingFooter({
                 data: iconEntries,
               })}
               <br className="sm:hidden block" />
-              {PageFooterLinkView({
+              {PageFooterLink({
                 name: _({
-                  id: "uyJsf6",
+                  id: "uyJsf6" /* About */,
                 }),
                 i18n,
                 localizeHref,
@@ -358,9 +360,9 @@ export function MarketingFooter({
                 data: footerCompanyLinks,
               })}
               <br className="sm:hidden block" />
-              {PageFooterLinkView({
+              {PageFooterLink({
                 name: _({
-                  id: "s-MGs7",
+                  id: "s-MGs7" /* Resources */,
                 }),
                 i18n,
                 localizeHref,
@@ -368,9 +370,9 @@ export function MarketingFooter({
                 data: footerBlogLinks,
               })}
               <br className="sm:hidden block" />
-              {PageFooterLinkView({
+              {PageFooterLink({
                 name: _({
-                  id: "Q_eZYF",
+                  id: "Q_eZYF" /* Legal & Security */,
                 }),
                 i18n,
                 localizeHref,
@@ -378,9 +380,9 @@ export function MarketingFooter({
                 data: footerLegalLinks,
               })}
               <br className="sm:hidden block" />
-              {PageFooterLinkView({
+              {PageFooterLink({
                 name: _({
-                  id: "FvET-4",
+                  id: "FvET-4" /* Use cases */,
                 }),
                 i18n,
                 localizeHref,
@@ -388,9 +390,9 @@ export function MarketingFooter({
                 data: [...teamExamples, ...industryExamples],
               })}
               <br className="sm:hidden block" />
-              {PageFooterLinkView({
+              {PageFooterLink({
                 name: _({
-                  id: "5xK1jE",
+                  id: "5xK1jE" /* Customer stories */,
                 }),
                 i18n,
                 localizeHref,
@@ -398,9 +400,9 @@ export function MarketingFooter({
                 data: footerCaseStudyLinks,
               })}
               <br className="sm:hidden block" />
-              {PageFooterLinkView({
+              {PageFooterLink({
                 name: _({
-                  id: "9d6Ymc",
+                  id: "9d6Ymc" /* Free tools */,
                 }),
                 i18n,
                 localizeHref,
@@ -408,9 +410,9 @@ export function MarketingFooter({
                 data: footerToolLinks,
               })}
               <br className="sm:hidden block" />
-              {PageFooterLinkView({
+              {PageFooterLink({
                 name: _({
-                  id: "KkOthv",
+                  id: "KkOthv" /* Guide */,
                 }),
                 i18n,
                 localizeHref,
@@ -428,11 +430,11 @@ export function MarketingFooter({
             justify="between"
             align="center"
           >
-            <MarketingLanguageSwitcherView tone="dark" anchor="top start" />
+            <MarketingLanguageSwitcher tone="dark" anchor="top start" />
             <Paragraph className="text-gray-300" scale="sm">
               <Trans
                 id="M3uJX7"
-                values={{
+                /* Copyright © {currentYear}, All Rights Reserved */ values={{
                   currentYear: xl,
                 }}
               />
@@ -459,7 +461,7 @@ export function MarketingFooter({
                 />
               </Text>
               <Text className="text-gray-300" scale="sm">
-                <Trans id="UQbwrz" />
+                <Trans id="UQbwrz" /* All systems operational */ />
               </Text>
             </a>
           </Column>

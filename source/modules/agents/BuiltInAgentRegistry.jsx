@@ -13,25 +13,25 @@ import FinanceAndAccountingAgents from "../presets/FinanceAndAccountingAgents.js
 import DesignAgents from "../presets/DesignAgents.jsx";
 import LifestyleAndWellnessAgents from "../presets/LifestyleAndWellnessAgents.jsx";
 import { getIndividualAppBaseUrl } from "../state/RuntimeEnvironment.jsx";
-let helper = (value) => ({
-    ...value,
-    avatarURL: value.avatarURL.replace(
-      "https://www.typingmind.com",
-      getIndividualAppBaseUrl(),
-    ),
-  }),
-  AGENT_CATEGORY_ORDER = [
-    "Tech",
-    "Design",
-    "Marketing",
-    "Sales",
-    "Finance and Accounting",
-    "Legal",
-    "Customer Support",
-    "Human Resources",
-    "Language Learning",
-    "Entertainment",
-  ];
+const withAppAvatarURL = (character) => ({
+  ...character,
+  avatarURL: character.avatarURL.replace(
+    "https://www.typingmind.com",
+    getIndividualAppBaseUrl(),
+  ),
+});
+const AGENT_CATEGORY_ORDER = [
+  "Tech",
+  "Design",
+  "Marketing",
+  "Sales",
+  "Finance and Accounting",
+  "Legal",
+  "Customer Support",
+  "Human Resources",
+  "Language Learning",
+  "Entertainment",
+];
 const UNCATEGORIZED_CATEGORY = "Uncategorized";
 const getBuiltInAgents = () =>
   [
@@ -50,7 +50,7 @@ const getBuiltInAgents = () =>
     ...LifestyleAndWellnessAgents,
     ...GeneralPurposeAgents,
   ]
-    .map(helper)
+    .map(withAppAvatarURL)
     .map((item) => ({
       ...item,
       type: "system",
@@ -69,23 +69,22 @@ const filterAgentsBySearch = (items, text) =>
   );
 const sortAgentCategories = (items, value) =>
   [...items].sort((left, right) => {
-    let index = AGENT_CATEGORY_ORDER.indexOf(left.title),
-      index2 = AGENT_CATEGORY_ORDER.indexOf(right.title);
-    return -1 === index && -1 === index2
-      ? left.title.localeCompare(right.title)
-      : -1 === index
-        ? -1
-        : -1 === index2
-          ? 1
-          : index - index2;
+    const index = AGENT_CATEGORY_ORDER.indexOf(left.title);
+    const index2 = AGENT_CATEGORY_ORDER.indexOf(right.title);
+    if (index === -1 && index2 === -1) {
+      return left.title.localeCompare(right.title);
+    }
+    if (index === -1) return -1;
+    if (index2 === -1) return 1;
+    return index - index2;
   });
-const sortAgents = (value, value2) =>
+const sortAgents = (value, characterListSortBy) =>
   [...(value || [])].sort((left, right) =>
-    value2 === "title"
+    characterListSortBy === "title"
       ? left.title.localeCompare(right.title)
-      : value2 === "createdAt"
+      : characterListSortBy === "createdAt"
         ? new Date(right.createdAt) - new Date(left.createdAt)
-        : value2 === "lastUsedAt"
+        : characterListSortBy === "lastUsedAt"
           ? new Date(right.lastUsedAt) - new Date(left.lastUsedAt)
           : 0,
   );

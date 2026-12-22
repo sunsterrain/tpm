@@ -7,10 +7,9 @@ import { CodeFileIcon } from "../icons/CodeFileIcon.jsx";
 import { EyeIcon } from "../icons/EyeIcon.jsx";
 import { ChevronRightIcon } from "../icons/ChevronRightIcon.jsx";
 import { ChevronLeftIcon } from "../icons/ChevronLeftIcon.jsx";
-import { BlobIsMarkdownView } from "../DocumentPreviewParts/BlobIsMarkdownView.jsx";
+import { TextBlobPreview } from "../DocumentPreviewParts/TextBlobPreview.jsx";
 import { i18n } from "@lingui/core";
-import "react/jsx-runtime";
-import { formatBytes, joinClassNames } from "../ChatUtilities.jsx";
+import { formatBytes } from "../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import {
   BUTTON_BASE_CLASS,
@@ -24,53 +23,54 @@ import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Heading } from "../components/ui/Heading.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
 export function AttachmentViewerPanel({
   el,
-  ea: ea2,
-  et: et2,
-  es: es2,
-  Q: Q10,
-  er: er2,
-  ee: ee2,
-  V: V10,
-  W: W10,
+  fileTypeLabel,
+  isImageAttachmentResult,
+  metadata,
+  matches,
+  totalPages,
+  matches2,
+  pageCount,
+  pageNumber,
   _ViewxRef,
-  eu: eu2,
-  I: I10,
-  G: G10,
-  Y: Y10,
+  isMissing,
+  I10,
+  setFlag,
+  Y10,
   href,
-  en: en2,
-  ev: ev2,
-  q: value,
+  isMissing2,
+  handleGlobal,
+  value,
   onClose,
-  B: B10,
+  B10,
   loading,
-  ed: ed2,
-  c: value2,
-  ei: ei2,
-  H: H10,
-  $: $10,
-  ew: ew2,
-  eh: eh2,
+  matches3,
+  src,
+  classifyPreviewFormatResult,
+  setFlag2,
+  classifyPreviewFormatResult2: $10,
+  onError,
+  isSourceView,
   blob,
-  ex: ex2,
-  eb: eb2,
-  eg: eg2,
-  ef: ef2,
+  isMarkdown,
+  language,
+  onLoad,
+  matches4,
   BlobNameView,
-  eo: eo2,
-  h: value3,
+  classifyPreviewFormatResult3: classifyPreviewFormatResult2,
+  h: src2,
   DocumentPreviewView,
-  ep: ep2,
-  X: X10,
+  handleDocumentPreviewLoad,
+  handlePageChange,
   attachment,
 }) {
   return (
     <section
       data-element-id="attachment-viewer-panel"
       aria-label={i18n._({
-        id: "di2vMr",
+        id: "di2vMr" /* Attachment viewer */,
       })}
       className="flex h-full min-h-0 flex-col border-s border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white"
     >
@@ -95,65 +95,65 @@ export function AttachmentViewerPanel({
             extraClassName="leading-5"
             tone="soft"
           >
-            {ea2 ||
-              (et2
+            {fileTypeLabel ||
+              (isImageAttachmentResult
                 ? i18n._({
-                    id: "hG89Ed",
+                    id: "hG89Ed" /* Image */,
                   })
                 : i18n._({
-                    id: "J2eKUI",
+                    id: "J2eKUI" /* File */,
                   }))}
-            {es2.size != null ? (
+            {metadata.size != null ? (
               <>
                 {" · "}
-                {formatBytes(es2.size)}
+                {formatBytes(metadata.size)}
               </>
             ) : null}
-            {Q10 && er2 ? (
+            {matches && totalPages ? (
               <>
                 {" "}
                 {"· "}
                 <Trans
                   id="NsP772"
-                  values={{
-                    totalPages: er2,
+                  /* {totalPages} pages */ values={{
+                    totalPages,
                   }}
                 />
               </>
             ) : null}
-            {ee2 && V10 ? (
+            {matches2 && pageCount ? (
               <>
                 {" "}
                 {"· "}
                 <Trans
                   id="o5Fxma"
-                  values={{
-                    pageCount: V10,
+                  /* {pageCount} slides */ values={{
+                    pageCount,
                   }}
                 />
               </>
             ) : null}
-            {et2 && es2.width && es2.height ? (
+            {isImageAttachmentResult && metadata.width && metadata.height ? (
               <>
                 {" "}
                 {"· "}
-                {es2.width}
+                {metadata.width}
                 {" × "}
-                {es2.height}
+                {metadata.height}
               </>
             ) : null}
           </Paragraph>
         </Row>
-        {V10 ? (
+        {pageCount ? (
           <Row
             role="group"
             aria-label={
-              ee2
+              matches2
                 ? i18n._({
-                    id: "h_BvdS",
+                    id: "h_BvdS" /* Presentation slides */,
                   })
                 : i18n._({
-                    id: "UqpbFs",
+                    id: "UqpbFs" /* Document pages */,
                   })
             }
             noShrink
@@ -163,16 +163,16 @@ export function AttachmentViewerPanel({
               data-element-id="attachment-viewer-previous-page-button"
               type="button"
               aria-label={
-                ee2
+                matches2
                   ? i18n._({
-                      id: "Bi9a68",
+                      id: "Bi9a68" /* Previous slide */,
                     })
                   : i18n._({
-                      id: "aHKcKc",
+                      id: "aHKcKc" /* Previous page */,
                     })
               }
-              disabled={W10 === 1}
-              onClick={() => _ViewxRef.current?.scrollToPage(W10 - 1)}
+              disabled={pageNumber === 1}
+              onClick={() => _ViewxRef.current?.scrollToPage(pageNumber - 1)}
               className={joinClassNames(
                 BUTTON_BASE_CLASS,
                 TAB_BUTTON_HOVER_CLASS,
@@ -184,19 +184,19 @@ export function AttachmentViewerPanel({
             <Text
               aria-live="polite"
               aria-label={
-                ee2
+                matches2
                   ? i18n._({
-                      id: "SDtLi0",
+                      id: "SDtLi0" /* Slide {pageNumber} of {pageCount} */,
                       values: {
-                        pageNumber: W10,
-                        pageCount: V10,
+                        pageNumber,
+                        pageCount,
                       },
                     })
                   : i18n._({
-                      id: "h8AO0f",
+                      id: "h8AO0f" /* Page {pageNumber} of {pageCount} */,
                       values: {
-                        pageNumber: W10,
-                        pageCount: V10,
+                        pageNumber,
+                        pageCount,
                       },
                     })
               }
@@ -204,24 +204,24 @@ export function AttachmentViewerPanel({
               className="tabular-nums"
               px="1"
             >
-              {W10}
+              {pageNumber}
               {" / "}
-              {V10}
+              {pageCount}
             </Text>
             <button
               data-element-id="attachment-viewer-next-page-button"
               type="button"
               aria-label={
-                ee2
+                matches2
                   ? i18n._({
-                      id: "78JEJ2",
+                      id: "78JEJ2" /* Next slide */,
                     })
                   : i18n._({
-                      id: "_dqduX",
+                      id: "_dqduX" /* Next page */,
                     })
               }
-              disabled={W10 === V10}
-              onClick={() => _ViewxRef.current?.scrollToPage(W10 + 1)}
+              disabled={pageNumber === pageCount}
+              onClick={() => _ViewxRef.current?.scrollToPage(pageNumber + 1)}
               className={joinClassNames(
                 BUTTON_BASE_CLASS,
                 TAB_BUTTON_HOVER_CLASS,
@@ -232,29 +232,29 @@ export function AttachmentViewerPanel({
             </button>
           </Row>
         ) : null}
-        {eu2 && I10 !== "error" ? (
+        {isMissing && I10 !== "error" ? (
           <button
             data-element-id="attachment-viewer-source-toggle-button"
             type="button"
-            onClick={() => G10((value4) => !value4)}
+            onClick={() => setFlag((value4) => !value4)}
             aria-pressed={Y10}
             aria-label={
               Y10
                 ? i18n._({
-                    id: "fsyAH8",
+                    id: "fsyAH8" /* Show preview */,
                   })
                 : i18n._({
-                    id: "Y6SK9K",
+                    id: "Y6SK9K" /* Show source */,
                   })
             }
             data-tooltip-id="global"
             data-tooltip-content={
               Y10
                 ? i18n._({
-                    id: "fsyAH8",
+                    id: "fsyAH8" /* Show preview */,
                   })
                 : i18n._({
-                    id: "Y6SK9K",
+                    id: "Y6SK9K" /* Show source */,
                   })
             }
             className={joinClassNames(
@@ -278,11 +278,11 @@ export function AttachmentViewerPanel({
               target="_blank"
               rel="noopener noreferrer"
               aria-label={i18n._({
-                id: "Alx2_L",
+                id: "Alx2_L" /* Open in new tab */,
               })}
               data-tooltip-id="global"
               data-tooltip-content={i18n._({
-                id: "Alx2_L",
+                id: "Alx2_L" /* Open in new tab */,
               })}
               className={joinClassNames(
                 BUTTON_BASE_CLASS,
@@ -294,18 +294,18 @@ export function AttachmentViewerPanel({
             </a>
           </>
         ) : null}
-        {en2 ? (
+        {isMissing2 ? (
           <button
             data-element-id="attachment-viewer-download-button"
             type="button"
-            onClick={ev2}
+            onClick={handleGlobal}
             disabled={value}
             aria-label={i18n._({
-              id: "ueLv9s",
+              id: "ueLv9s" /* Download attachment */,
             })}
             data-tooltip-id="global"
             data-tooltip-content={i18n._({
-              id: "mzI_c-",
+              id: "mzI_c-" /* Download */,
             })}
             className={joinClassNames(
               BUTTON_BASE_CLASS,
@@ -325,7 +325,7 @@ export function AttachmentViewerPanel({
           type="button"
           onClick={onClose}
           aria-label={i18n._({
-            id: "UHaz0_",
+            id: "UHaz0_" /* Close attachment panel */,
           })}
           className={joinClassNames(
             BUTTON_BASE_CLASS,
@@ -344,7 +344,9 @@ export function AttachmentViewerPanel({
           textSize="sm"
           className="text-red-600 dark:text-red-400"
         >
-          <Trans id="08z0rD" />
+          <Trans
+            id="08z0rD" /* Unable to load this attachment. Please try again. */
+          />
         </Stack>
       ) : null}
       {loading ? (
@@ -361,10 +363,14 @@ export function AttachmentViewerPanel({
           extraClassName="dark:bg-zinc-800"
         >
           <LoadingSpinner />
-          <Trans id="nSgEqx" />
+          <Trans id="nSgEqx" /* Loading preview… */ />
         </Stack>
-      ) : en2 && I10 !== "error" && (et2 || ed2 ? value2 : ei2) ? (
-        et2 ? (
+      ) : isMissing2 &&
+        I10 !== "error" &&
+        (isImageAttachmentResult || matches3
+          ? src
+          : classifyPreviewFormatResult) ? (
+        isImageAttachmentResult ? (
           <Stack
             layout="row"
             minHeightZero
@@ -377,13 +383,13 @@ export function AttachmentViewerPanel({
             extraClassName="dark:bg-zinc-800"
           >
             <img
-              src={value2}
-              alt={es2.alt || el}
-              onError={() => H10(true)}
+              src={src}
+              alt={metadata.alt || el}
+              onError={() => setFlag2(true)}
               className="max-h-full max-w-full rounded-lg object-contain"
             />
           </Stack>
-        ) : ed2 ? (
+        ) : matches3 ? (
           <Stack
             layout="row"
             minHeightZero
@@ -399,8 +405,8 @@ export function AttachmentViewerPanel({
               <audio
                 data-element-id="attachment-viewer-audio"
                 controls={true}
-                src={value2}
-                onError={ew2}
+                src={src}
+                onError={onError}
                 className="w-full max-w-md"
               />
             ) : (
@@ -408,8 +414,8 @@ export function AttachmentViewerPanel({
                 data-element-id="attachment-viewer-video"
                 controls={true}
                 playsInline={true}
-                src={value2}
-                onError={ew2}
+                src={src}
+                onError={onError}
                 className="max-h-full max-w-full rounded-lg bg-black"
               />
             )}
@@ -422,34 +428,34 @@ export function AttachmentViewerPanel({
             minHeightZero
             className="bg-slate-100 dark:bg-zinc-800"
           >
-            {eh2 && blob ? (
-              <BlobIsMarkdownView
+            {isSourceView && blob ? (
+              <TextBlobPreview
                 blob={blob}
-                isMarkdown={ex2}
-                language={eb2}
-                onLoad={eg2}
-                onError={ew2}
-                key={eb2 || (ex2 ? "markdown" : "text")}
+                isMarkdown={isMarkdown}
+                language={language}
+                onLoad={onLoad}
+                onError={onError}
+                key={language || (isMarkdown ? "markdown" : "text")}
               />
             ) : null}
-            {ef2 && blob ? (
-              <BlobNameView blob={blob} name={el} onLoad={eg2} />
+            {matches4 && blob ? (
+              <BlobNameView blob={blob} name={el} onLoad={onLoad} />
             ) : null}
-            {eo2 && value3 ? (
+            {classifyPreviewFormatResult2 && src2 ? (
               <DocumentPreviewView
                 ref={_ViewxRef}
-                src={value3}
+                src={src2}
                 title={i18n._({
-                  id: "KmmyNb",
+                  id: "KmmyNb" /* {name} preview */,
                   values: {
                     name: el,
                   },
                 })}
                 blob={blob}
-                onLoad={ep2}
-                onPageChange={X10}
-                onError={ew2}
-                key={value3}
+                onLoad={handleDocumentPreviewLoad}
+                onPageChange={handlePageChange}
+                onError={onError}
+                key={src2}
               />
             ) : null}
             {I10 === "loading" ? (
@@ -461,7 +467,7 @@ export function AttachmentViewerPanel({
                 className="inset-0 bg-slate-100 dark:bg-zinc-800"
               >
                 <LoadingSpinner />
-                <Trans id="nSgEqx" />
+                <Trans id="nSgEqx" /* Loading preview… */ />
               </CenteredRow>
             ) : null}
           </Stack>
@@ -491,34 +497,40 @@ export function AttachmentViewerPanel({
               {el}
             </Heading>
             <Paragraph mt="1" scale="sm" tone="soft">
-              {ea2 ||
+              {fileTypeLabel ||
                 i18n._({
-                  id: "J2eKUI",
+                  id: "J2eKUI" /* File */,
                 })}
-              {es2.size != null ? (
+              {metadata.size != null ? (
                 <>
                   {" · "}
-                  {formatBytes(es2.size)}
+                  {formatBytes(metadata.size)}
                 </>
               ) : null}
             </Paragraph>
             <Paragraph mt="5" scale="sm" className="leading-6" tone="soft">
-              {en2 ? (
+              {isMissing2 ? (
                 I10 === "error" ? (
-                  <Trans id="PCZK5_" />
+                  <Trans
+                    id="PCZK5_" /* Unable to preview this file. Download it to open in another app. */
+                  />
                 ) : (
-                  <Trans id="9K48yf" />
+                  <Trans
+                    id="9K48yf" /* A preview isn’t available for this file type. Download it to open in another app. */
+                  />
                 )
               ) : (
-                <Trans id="qbtVHf" />
+                <Trans
+                  id="qbtVHf" /* This attachment is unavailable on this device. It may have been deleted or hasn’t synced y... */
+                />
               )}
             </Paragraph>
-            {en2 ? (
+            {isMissing2 ? (
               <ThemedButton
                 data-element-id="attachment-viewer-fallback-download-button"
                 className="mt-5 w-full"
                 theme="light-slate"
-                onClick={ev2}
+                onClick={handleGlobal}
                 disabled={value}
               >
                 {value ? (
@@ -526,7 +538,7 @@ export function AttachmentViewerPanel({
                 ) : (
                   <DownloadIcon className="h-4 w-4" />
                 )}
-                <Trans id="WcWS__" />
+                <Trans id="WcWS__" /* Download file */ />
               </ThemedButton>
             ) : null}
           </div>

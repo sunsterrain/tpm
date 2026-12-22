@@ -2,7 +2,7 @@
 import { FormLabel } from "../ui/FormLabel.jsx";
 import { MUTED_TEXT_CLASS } from "../../ui/AccountFormStyles.jsx";
 import { Text } from "../ui/Text.jsx";
-import { joinClassNames } from "../../ChatUtilitiesParts/helpers/joinClassNames.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
 export function FieldCaption({ label, children }) {
   return (
     <Text block>

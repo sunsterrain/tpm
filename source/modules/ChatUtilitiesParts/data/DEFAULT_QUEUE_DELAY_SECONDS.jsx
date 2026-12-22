@@ -1,1 +1,1 @@
-export let DEFAULT_QUEUE_DELAY_SECONDS = 1;
+export const DEFAULT_QUEUE_DELAY_SECONDS = 1;

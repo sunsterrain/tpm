@@ -13,28 +13,31 @@ export const handleMessagesCacheController = async ({
   pdfSupported,
   externalImageURLSupported = true,
 }) => {
-  let { totalSizeInPages, totalSizeInMB } = summarizeAttachmentSizes(messages),
-    matches = pdfSupported && totalSizeInPages <= 100 && totalSizeInMB <= 25;
+  const { totalSizeInPages, totalSizeInMB } =
+    summarizeAttachmentSizes(messages);
+  const matches =
+    pdfSupported && totalSizeInPages <= 100 && totalSizeInMB <= 25;
   return ((items = []) =>
     items.map((item) => {
-      let value = Lodash.default.pickBy(
+      const message = Lodash.default.pickBy(
         Lodash.default.pick(item, claudeMessageFields[item.role] || []),
         (value2) => value2 != null,
       );
-      Array.isArray(value.content) &&
-        (value.content = sanitizeClaudeContentBlocks(value.content, {
-          role: value.role,
-        }));
-      return value;
+      if (Array.isArray(message.content)) {
+        message.content = sanitizeClaudeContentBlocks(message.content, {
+          role: message.role,
+        });
+      }
+      return message;
     }))(
     await Promise.all(
       messages.map(async (message) => {
         if (Array.isArray(message.content)) {
           let filtered = (
             await Promise.all(
-              message.content.map((item) =>
+              message.content.map((block) =>
                 handleBlockCacheController({
-                  block: item,
+                  block,
                   cacheController,
                   blobStorageController,
                   pdfSupported: matches,
@@ -43,20 +46,22 @@ export const handleMessagesCacheController = async ({
               ),
             )
           ).filter(Boolean);
-          (filtered = joinTextParts(filtered)).some(
-            (item) => item.type === "image",
-          ) &&
+          filtered = joinTextParts(filtered);
+          if (
+            filtered.some((item) => item.type === "image") &&
             !filtered.some(
               (item) => item.type === "text" && (item.text || "").trim(),
-            ) &&
-            (filtered = filtered.map((item) =>
+            )
+          ) {
+            filtered = filtered.map((item) =>
               item.type === "text"
                 ? {
                     ...item,
                     text: "(Image)",
                   }
                 : item,
-            ));
+            );
+          }
           return {
             ...message,
             content: filtered,

@@ -5,53 +5,58 @@ const mergeMessages = ({
   deletedMessageUUIDs = [],
   deletedResponseIDs = [],
 }) => {
-  let items = [...remoteMessages],
-    value = ((items2) => {
-      let result = {},
-        callback = (value2) => {
-          for (let item of ((result[value2.uuid] = value2),
-          value2.threads || []))
-            for (let item2 of item.messages) callback(item2);
-        };
-      for (let item of items2) callback(item);
-      return result;
-    })(remoteMessages),
-    flag = false,
-    set = new Set(deletedMessageUUIDs);
-  for (let localMessage of localMessages) {
-    let valueEntry = value[localMessage.uuid];
+  const resolvedMessages = [...remoteMessages];
+  const value = ((items2) => {
+    const result = {};
+    const callback = (message) => {
+      for (const item of ((result[message.uuid] = message),
+      message.threads || [])) {
+        for (const message of item.messages) callback(message);
+      }
+    };
+    for (const item of items2) callback(item);
+    return result;
+  })(remoteMessages);
+  let hasChanges2 = false;
+  const set = new Set(deletedMessageUUIDs);
+  for (const localMessage of localMessages) {
+    const valueEntry = value[localMessage.uuid];
     if (!set.has(localMessage.uuid)) {
       if (!valueEntry) {
-        items.push(localMessage);
-        flag = true;
+        resolvedMessages.push(localMessage);
+        hasChanges2 = true;
         continue;
       }
       if (valueEntry && localMessage.type === "tm_multi_responses") {
-        let { hasChanges, resolvedResponses } = mergeResponses({
+        const { hasChanges, resolvedResponses } = mergeResponses({
           remoteResponses: valueEntry.responses || [],
           localResponses: localMessage.responses || [],
           deletedMessageUUIDs,
           deletedResponseIDs,
         });
         if (hasChanges) {
-          let index = items.findIndex((item) => item.uuid === valueEntry.uuid);
-          -1 !== index &&
-            (items[index] = {
-              ...items[index],
+          const index = resolvedMessages.findIndex(
+            (resolvedMessage) => resolvedMessage.uuid === valueEntry.uuid,
+          );
+          if (index !== -1) {
+            resolvedMessages[index] = {
+              ...resolvedMessages[index],
               responses: resolvedResponses,
-            });
-          flag = true;
+            };
+          }
+          hasChanges2 = true;
         }
       }
     }
   }
-  flag &&
-    items.sort(
+  if (hasChanges2) {
+    resolvedMessages.sort(
       (left, right) => new Date(left?.createdAt) - new Date(right?.createdAt),
     );
+  }
   return {
-    hasChanges: flag,
-    resolvedMessages: items,
+    hasChanges: hasChanges2,
+    resolvedMessages,
   };
 };
 export { mergeMessages };

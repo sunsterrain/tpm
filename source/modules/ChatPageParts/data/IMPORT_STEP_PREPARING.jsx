@@ -1,1 +1,1 @@
-export let IMPORT_STEP_PREPARING = "preparing";
+export const IMPORT_STEP_PREPARING = "preparing";

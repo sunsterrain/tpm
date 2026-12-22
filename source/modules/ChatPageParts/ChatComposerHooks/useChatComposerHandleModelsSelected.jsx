@@ -1,12 +1,12 @@
-import * as React from "react";
-import JsCookieJsCookie from "js-cookie";
+import { useCallback, useMemo } from "react";
+import Cookies from "js-cookie";
 import "../ChatComposerSections/ChatSpaceBackground.jsx";
 export function useChatComposerHandleModelsSelected({
   _ViewlSRef,
-  callback16,
-  callback17,
+  selectModel,
+  focusTextInput,
   callback40,
-  callback9,
+  clearDraft,
   chatID,
   enableKB,
   getModelInfo,
@@ -17,7 +17,7 @@ export function useChatComposerHandleModelsSelected({
   selectedMultimodelIDs,
   setDefaultModel,
   setEnableKB,
-  setIsOpen2,
+  setIsOpen2: setIsOpen,
   setIsOpen3,
   setIsOpen7,
   setIsTemporaryChat,
@@ -25,117 +25,122 @@ export function useChatComposerHandleModelsSelected({
   setRecord,
   setSelectedMultimodelIDs,
   setSnapshotID,
-  setState2,
+  setState2: setState,
   setUserInstalledModelIDs,
 }) {
-  let availableProviderToolIDs = React.useMemo(() => {
-    let filtered = (selectedMultimodelIDs || [])
-      .map((item) => getModelInfo(item))
+  const availableProviderToolIDs = useMemo(() => {
+    const filtered = (selectedMultimodelIDs || [])
+      .map((multimodelID) => getModelInfo(multimodelID))
       .filter(Boolean);
     return filtered.length
       ? filtered
           .map((item) =>
             Array.isArray(item.providerTools) ? item.providerTools : [],
           )
-          .reduce((accumulator, item) =>
-            accumulator.filter((item2) => item.includes(item2)),
+          .reduce((accumulator, providerTool) =>
+            accumulator.filter((item2) => providerTool.includes(item2)),
           )
       : [];
   }, [selectedMultimodelIDs, getModelInfo]);
-  let responseModels = React.useMemo(
+  const responseModels = useMemo(
     () =>
       (selectedMultimodelIDs || [])
-        .map((item) => getModelInfo(item))
+        .map((multimodelID) => getModelInfo(multimodelID))
         .filter(Boolean),
     [selectedMultimodelIDs, getModelInfo],
   );
-  let value52 = React.useCallback(
+  const handleForkChat = useCallback(
     async (...args) => {
       onForkChat(...args);
     },
     [onForkChat],
   );
-  let handleWebSearchSourcesClick = React.useCallback(({ sources }) => {
+  const handleWebSearchSourcesClick = useCallback(({ sources }) => {
     setRecord({
       open: true,
       sources: sources || [],
     });
   }, []);
-  let handleMessageSelected = React.useCallback((value6) => {
+  const handleMessageSelected = useCallback((value6) => {
     _ViewlSRef.current?.scrollToMessageUUID(value6);
   }, []);
-  let value53 = React.useMemo(
+  const getMessages = useMemo(
     () => messages.filter((message) => message.isPinned),
     [messages],
   );
-  let handleRegenerateTitleClicked = React.useCallback(
+  const handleRegenerateTitleClicked = useCallback(
     () => callback40(messages),
     [callback40, messages],
   );
-  let value54 = React.useCallback(() => {
+  const updateIsOpen = useCallback(() => {
     setIsOpen3(true);
   }, []);
-  let value55 = React.useCallback(() => {
+  const handleOpenShareChatPopup = useCallback(() => {
     onOpenShareChatPopup?.(chatID);
   }, [chatID, onOpenShareChatPopup]);
-  let value56 = React.useCallback(({ source, inputParams }) => {
-    setState2({
+  const updateState = useCallback(({ source, inputParams }) => {
+    setState({
       source,
       inputParams,
     });
   }, []);
-  let value57 = React.useCallback(
-    (isTemporaryChat2) => {
-      setIsTemporaryChat(isTemporaryChat2);
-      isTemporaryChat2 && callback9();
+  const updateIsTemporaryChat = useCallback(
+    (isTemporaryChat) => {
+      setIsTemporaryChat(isTemporaryChat);
+      if (isTemporaryChat) {
+        clearDraft();
+      }
       setTimeout(() => {
-        callback17();
+        focusTextInput();
       }, 200);
     },
-    [callback9, callback17, setIsTemporaryChat],
+    [clearDraft, focusTextInput, setIsTemporaryChat],
   );
-  let handleViewSnapshot = React.useCallback((snapshotID2) => {
-    setSnapshotID(snapshotID2);
+  const handleViewSnapshot = useCallback((snapshotID) => {
+    setSnapshotID(snapshotID);
     setIsOpen7(true);
   }, []);
-  let handleModelSettingsClick = React.useCallback(() => {
-    setIsOpen2(true);
+  const handleModelSettingsClick = useCallback(() => {
+    setIsOpen(true);
   }, []);
   function helper8(enableKB2) {
-    JsCookieJsCookie.get("typingmindcloud_token")
-      ? setEnableKB(enableKB2)
-      : enableKB
-        ? setEnableKB(false)
-        : setKBWelcomePopup(true);
+    if (Cookies.get("typingmindcloud_token")) {
+      setEnableKB(enableKB2);
+    } else if (enableKB) {
+      setEnableKB(false);
+    } else {
+      setKBWelcomePopup(true);
+    }
   }
-  let handleModelsSelected = React.useCallback(
+  const handleModelsSelected = useCallback(
     (value6) => {
-      let filtered = (Array.isArray(value6) ? value6 : []).filter((item) =>
+      const filtered = (Array.isArray(value6) ? value6 : []).filter((item) =>
         getModelInfo(item),
       );
       if (filtered.length) {
         setUserInstalledModelIDs((previousUserInstalledModelIDs) => {
-          let items = previousUserInstalledModelIDs || [],
-            filtered2 = filtered.filter((item) => !items.includes(item));
+          const items = previousUserInstalledModelIDs || [];
+          const filtered2 = filtered.filter((item) => !items.includes(item));
           return filtered2.length ? [...filtered2, ...items] : items;
         });
         setSelectedMultimodelIDs(filtered);
-        callback16(filtered[0]);
-        isMissing &&
+        selectModel(filtered[0]);
+        if (isMissing) {
           setDefaultModel(filtered.length === 1 ? filtered[0] : filtered);
+        }
         setTimeout(() => {
-          callback17();
+          focusTextInput();
         }, 400);
       }
     },
     [
-      callback17,
+      focusTextInput,
       getModelInfo,
       setSelectedMultimodelIDs,
       setDefaultModel,
       setUserInstalledModelIDs,
       isMissing,
-      callback16,
+      selectModel,
     ],
   );
   return {
@@ -148,11 +153,11 @@ export function useChatComposerHandleModelsSelected({
     handleWebSearchSourcesClick,
     helper8,
     responseModels,
-    value52,
-    value53,
-    value54,
-    value55,
-    value56,
-    value57,
+    value52: handleForkChat,
+    value53: getMessages,
+    value54: updateIsOpen,
+    value55: handleOpenShareChatPopup,
+    value56: updateState,
+    value57: updateIsTemporaryChat,
   };
 }

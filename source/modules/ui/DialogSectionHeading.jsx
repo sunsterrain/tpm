@@ -1,6 +1,6 @@
-import "react/jsx-runtime";
 import { DialogTitle } from "@headlessui/react";
-import { joinClassNames } from "../ChatUtilities.jsx";
+import { joinClassNames } from "./joinClassNames.jsx";
+import "../ChatUtilities.jsx";
 import { Heading } from "../components/ui/Heading.jsx";
 export function DialogSectionHeading({ inDialog, className, children }) {
   return inDialog ? (

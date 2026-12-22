@@ -1,6 +1,6 @@
 # Native React / Next.js analysis
 
-Findings only. The first version of this analysis changed no code. Its top item was done afterwards by `scripts/render-components.mjs` (see item 13). Re-run on the final tree from regeneration `ak` (digest `94ffc7348d2afb39403e1e42db5a43c1cb49246ba5efa3041cfb8b073af92e02`, all eight big files under 1500 lines) with `node scripts/native-report.mjs source/modules source/pages out.json`, which reads the AST and changes nothing. Counts are sites in the recovered source, not runtime behaviour. Nothing here was run against live services.
+Findings on regeneration `ak`; the update for the current tree is at the end. The first version of this analysis changed no code. Its top item was done afterwards by `scripts/render-components.mjs` (see item 13). Re-run on the final tree from regeneration `ak` (digest `94ffc7348d2afb39403e1e42db5a43c1cb49246ba5efa3041cfb8b073af92e02`, all eight big files under 1500 lines) with `node scripts/native-report.mjs source/modules source/pages out.json`, which reads the AST and changes nothing. Counts are sites in the recovered source, not runtime behaviour. Nothing here was run against live services.
 
 Compared with the first run on `z`, every count is the same except `next/router` (14 to 15 files) and `<link>` elements in `PageMetadata` (52 to 53). The split did not add or remove any pattern listed here.
 
@@ -50,3 +50,11 @@ The project exports a static site (`output: "export"` in `next.config.mjs`). Tha
 - Behaviour. All counts come from reading code, not from running a logged-in session.
 - Whether each `render*` helper would keep its identity and re-render cost as a component.
 - Items 2, 4 and 15 touch licence, payments and the marketing site. They are marked leave because the brief says not to change those flows.
+
+## Update for regeneration `bc`
+
+- Export tables and `(0, Package.member)()` calls are gone where they could be proven safe: 306 files now use plain named imports from npm packages.
+- Libraries that had been compiled into app files are imported from npm again (14 files removed). The list with the matched exports is `PACKAGES` in `scripts/bundled-packages.mjs`; `tests/bundled-packages.test.mjs` compares both on the same inputs.
+- React hooks are imported by name (2212 uses).
+- Icons that draw the same path as `@heroicons/react` use that package.
+- The 28 files in `docs/PAYLOADS.md` are data shipped with the app, not bundled code.

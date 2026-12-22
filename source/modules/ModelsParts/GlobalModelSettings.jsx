@@ -1,0 +1,178 @@
+import { ConfigurableToggleSwitch } from "../ui/ConfigurableToggleSwitch.jsx";
+import { ThemedButton } from "../ui/ThemedButton.jsx";
+import { ConfirmationButton } from "../ui/ConfirmationButton.jsx";
+import {
+  useDefaultModel,
+  useDefaultSystemMessage,
+  useStreaming,
+} from "../Models.jsx";
+import { ModelParametersEditor } from "../providers/ModelParametersEditor.jsx";
+import { ModelSelector } from "../providers/ModelSelector.jsx";
+import { useInstalledModels } from "../providers/InstalledModelsHook.jsx";
+import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
+import { useDefaultModelParameterSettings } from "../providers/DefaultModelParametersHook.jsx";
+import {
+  defaultModelId,
+  defaultSystemPrompt,
+  isChatFeatureEnabled,
+  parameterGroups,
+} from "../ChatUtilities.jsx";
+import { Trans } from "@lingui/react";
+import { i18n } from "@lingui/core";
+import { useState } from "react";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Column } from "../components/ui/Column.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { SplitRow } from "../components/ui/SplitRow.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
+import { LinkButton } from "../components/ui/LinkButton.jsx";
+import { OrangeSmallNote } from "../components/common/OrangeSmallNote.jsx";
+import { NewSystemInstruction } from "../components/common/NewSystemInstruction.jsx";
+export function GlobalModelSettings() {
+  const [defaultModel, setDefaultModel] = useDefaultModel(defaultModelId);
+  const [defaultSystemMessage, setDefaultSystemMessage] =
+    useDefaultSystemMessage(defaultSystemPrompt);
+  const [streaming, setStreaming] = useStreaming(true);
+  const { defaultModelParameters, setDefaultModelParameters } =
+    useDefaultModelParameterSettings();
+  const [defaultSystemMessage2, setValue] = useState(defaultSystemMessage);
+  const serverHostConfig = useChatRuntimeContext().serverHostConfig;
+  const isChatFeatureEnabledResult = isChatFeatureEnabled(
+    "systemMessage",
+    serverHostConfig?.chatFeatures,
+  );
+  const isChatFeatureEnabledResult2 = isChatFeatureEnabled(
+    "modelParametersSettings",
+    serverHostConfig?.chatFeatures,
+  );
+  const { installedModels } = useInstalledModels();
+  const value2 = Array.isArray(defaultModel);
+  const model = value2 ? defaultModel[0] : defaultModel;
+  return (
+    <Column gap="4">
+      <Column gap="2">
+        <Paragraph
+          tone="strong"
+          scale="sm"
+          weight="semibold"
+          layout="row"
+          gap="2"
+          antialiased
+          className="leading-5"
+        >
+          {value2 ? (
+            <Trans id="r_OXi2" /* Default primary model */ />
+          ) : (
+            <Trans id="OtTlfU" /* Default model */ />
+          )}
+        </Paragraph>
+        <div className="max-w-md w-full">
+          <ModelSelector
+            model={model}
+            setModel={(model) => {
+              setDefaultModel(
+                value2
+                  ? [model, ...defaultModel.filter((item) => item !== model)]
+                  : model,
+              );
+            }}
+            allModels={installedModels}
+          />
+        </div>
+      </Column>
+      {isChatFeatureEnabledResult ? (
+        <Column gap="2">
+          <SplitRow wrapItems>
+            <Row
+              antialiased
+              textSize="sm"
+              weight="semibold"
+              gap="2"
+              className="text-slate-900 leading-5 dark:text-white"
+            >
+              <Trans id="WUMeSt" /* System instruction */ />{" "}
+              <LinkButton
+                data-element-id="model-settings-system-instruction-reset-button"
+                onClick={() => setValue(defaultSystemPrompt)}
+                variant="linkAuto"
+                scale="xs"
+              >
+                (<Trans id="L-rMC9" /* Reset to default */ />)
+              </LinkButton>
+            </Row>
+            {defaultSystemMessage2 !== defaultSystemMessage ? (
+              <OrangeSmallNote>
+                <Trans id="TKppIR" /* You have unsaved changes. */ />
+              </OrangeSmallNote>
+            ) : null}
+          </SplitRow>
+          <NewSystemInstruction
+            placeholder={i18n._({
+              id: "rHUldn" /* You are a helpful AI assistant. */,
+            })}
+            value={defaultSystemMessage2}
+            rows={3}
+            onChange={(event) => setValue(event.target.value)}
+          />
+          {defaultSystemMessage2 !== defaultSystemMessage ? (
+            <Row justify="end" gap="2">
+              <ConfirmationButton
+                data-element-id="model-settings-system-instruction-revert-button"
+                onConfirmed={() => setValue(defaultSystemMessage)}
+                className="text-sm sm:text-base whitespace-nowrap antialiased h-10 px-4 rounded-xl bg-red-600 text-white hover:bg-red-600/80 active:bg-red-600/75 font-semibold"
+                confirmText={() => (
+                  <span
+                    data-tooltip-id="global"
+                    data-tooltip-content={i18n._({
+                      id: "GdhD7H" /* Click again to confirm */,
+                    })}
+                  >
+                    <Trans id="Aqw8Kb" /* Sure? */ />
+                  </span>
+                )}
+              >
+                <span>
+                  <Trans id="3EbjfR" /* Discard changes */ />
+                </span>
+              </ConfirmationButton>
+              <ThemedButton
+                data-element-id="model-settings-system-instruction-save-button"
+                onClick={() => setDefaultSystemMessage(defaultSystemMessage2)}
+                size="size10"
+                theme="slate"
+              >
+                <Trans id="tfDRzk" /* Save */ />
+              </ThemedButton>
+            </Row>
+          ) : null}
+        </Column>
+      ) : null}
+      <ConfigurableToggleSwitch
+        data-element-id="model-settings-streaming-toggle"
+        labelOrder="last"
+        label={i18n._({
+          id: "c7CCr7" /* Stream AI responses word by word */,
+        })}
+        description={i18n._({
+          id: "bW1s55" /* Cost estimation will be less accurate when stream response is enabled. */,
+        })}
+        enabled={streaming}
+        setEnabled={setStreaming}
+      />
+      {isChatFeatureEnabledResult2 ? (
+        <Stack textSize="sm" pb="6">
+          <ModelParametersEditor
+            modelParameters={defaultModelParameters}
+            onPatchModelParameters={(event) =>
+              setDefaultModelParameters((previousDefaultModelParameters) => ({
+                ...previousDefaultModelParameters,
+                ...event,
+              }))
+            }
+            supportedParameters={parameterGroups.global}
+          />
+        </Stack>
+      ) : null}
+    </Column>
+  );
+}

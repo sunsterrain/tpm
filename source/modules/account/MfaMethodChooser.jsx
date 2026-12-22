@@ -1,11 +1,11 @@
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { DialogSectionHeading } from "../ui/DialogSectionHeading.jsx";
-import "react/jsx-runtime";
 import { Description, Label, RadioGroup, Radio } from "@headlessui/react";
 import { Trans } from "@lingui/react";
-import * as React from "react";
+import { useState } from "react";
 import { MutedText } from "../components/ui/MutedText.jsx";
-import { joinClassNames } from "../ChatUtilities.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+import "../ChatUtilities.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
@@ -18,34 +18,40 @@ function MfaMethodChooser({
   cancelLabel,
   inDialog = false,
 }) {
-  let [value, setValue] = React.useState("passkey"),
-    items = [
-      {
-        id: "passkey",
-        title: <Trans id="FGSN4s" />,
-        description: (
-          <Trans
-            id="vuhXpP"
-            values={{
-              passkeyDomain,
-            }}
-          />
-        ),
-      },
-      {
-        id: "totp",
-        title: <Trans id="H7qgYQ" />,
-        description: <Trans id="AEDEcv" />,
-      },
-    ];
+  const [value, setValue] = useState("passkey");
+  const items = [
+    {
+      id: "passkey",
+      title: <Trans id="FGSN4s" /* Passkey */ />,
+      description: (
+        <Trans
+          id="vuhXpP"
+          /* Log in with your fingerprint, face, screen lock or a security key. It works only at {passk... */ values={{
+            passkeyDomain,
+          }}
+        />
+      ),
+    },
+    {
+      id: "totp",
+      title: <Trans id="H7qgYQ" /* Authenticator app */ />,
+      description: (
+        <Trans
+          id="AEDEcv" /* Log in with a 6-digit code from an app on your phone. It works anywhere you log in. */
+        />
+      ),
+    },
+  ];
   return (
     <Column data-element-id="mfa-method-chooser">
       <Stack space="0.5" mb="4">
         <DialogSectionHeading inDialog={inDialog}>
-          <Trans id="T65b7l" />
+          <Trans id="T65b7l" /* Set up two-factor authentication */ />
         </DialogSectionHeading>
         <MutedText as="p">
-          <Trans id="z-X1I-" />
+          <Trans
+            id="z-X1I-" /* Choose one to start with. You can add the other later. */
+          />
         </MutedText>
       </Stack>
       <RadioGroup
@@ -122,13 +128,13 @@ function MfaMethodChooser({
           theme="light-slate"
           onClick={onCancel}
         >
-          {cancelLabel || <Trans id="dEgA5A" />}
+          {cancelLabel || <Trans id="dEgA5A" /* Cancel */ />}
         </ThemedButton>
         <ThemedButton
           data-element-id="mfa-method-continue-button"
           onClick={() => onChoose(value)}
         >
-          <Trans id="xGVfLh" />
+          <Trans id="xGVfLh" /* Continue */ />
         </ThemedButton>
       </Row>
     </Column>

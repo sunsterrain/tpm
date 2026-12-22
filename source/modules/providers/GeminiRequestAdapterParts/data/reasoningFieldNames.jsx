@@ -1,4 +1,4 @@
-export let reasoningFieldNames = [
+export const reasoningFieldNames = [
   "encrypted_content",
   "reasoning_content",
   "reasoning_details",

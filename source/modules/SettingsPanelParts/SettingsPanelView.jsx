@@ -15,10 +15,10 @@ import {
 } from "../state/ApplicationConstants.jsx";
 import { chatTitlePrompt, isChatFeatureEnabled } from "../ChatUtilities.jsx";
 import { i18n } from "@lingui/core";
-import { SettingsTitleGenerationModelSelectView } from "./SettingsTitleGenerationModelSelectView.jsx";
-import { SettingsContextSummaryResetButtonView } from "./SettingsContextSummaryResetButtonView.jsx";
-import { SettingsFinalizeResponseResetButtonView } from "./SettingsFinalizeResponseResetButtonView.jsx";
-import { SettingsInternalPromptsSideChatModelSelectView } from "./SettingsInternalPromptsSideChatModelSelectView.jsx";
+import { SettingsTitleGenerationModelSelect } from "./SettingsTitleGenerationModelSelect.jsx";
+import { SettingsContextSummaryResetButton } from "./SettingsContextSummaryResetButton.jsx";
+import { SettingsFinalizeResponseResetButton } from "./SettingsFinalizeResponseResetButton.jsx";
+import { SettingsInternalPromptsSideChatModelSelect } from "./SettingsInternalPromptsSideChatModelSelect.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Row } from "../components/ui/Row.jsx";
@@ -27,31 +27,31 @@ import { NestedNote } from "../components/common/NestedNote.jsx";
 import { DisclosureGroup } from "../components/common/DisclosureGroup.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function SettingsPanelView() {
-  let [automaticTitle, setAutomaticTitle] = useAutomaticTitle(true),
-    [titleGenerationSettings, setTitleGenerationSettings] =
-      useTitleGenerationSettings({
-        prompt: chatTitlePrompt,
-        model: "",
-      }),
-    [contextSummarySettings, setContextSummarySettings] =
-      useContextSummarySettings({
-        enabled: true,
-        prompt: CONTEXT_LIMIT_SUMMARY_PROMPT,
-      }),
-    [finalizeResponseSettings, setFinalizeResponseSettings] =
-      useFinalizeResponseSettings({
-        prompt: FINALIZE_RESPONSES_PROMPT,
-      }),
-    [sideChatSettings, setSideChatSettings] = useSideChatSettings({
+  const [automaticTitle, setAutomaticTitle] = useAutomaticTitle(true);
+  const [titleGenerationSettings, setTitleGenerationSettings] =
+    useTitleGenerationSettings({
+      prompt: chatTitlePrompt,
       model: "",
-    }),
-    { installedModels } = useInstalledModels(),
-    chatRuntimeContext = useChatRuntimeContext();
+    });
+  const [contextSummarySettings, setContextSummarySettings] =
+    useContextSummarySettings({
+      enabled: true,
+      prompt: CONTEXT_LIMIT_SUMMARY_PROMPT,
+    });
+  const [finalizeResponseSettings, setFinalizeResponseSettings] =
+    useFinalizeResponseSettings({
+      prompt: FINALIZE_RESPONSES_PROMPT,
+    });
+  const [sideChatSettings, setSideChatSettings] = useSideChatSettings({
+    model: "",
+  });
+  const { installedModels } = useInstalledModels();
+  const chatRuntimeContext = useChatRuntimeContext();
   return (
     <Stack space="4">
       <SmallSlateCaptionLight>
         {i18n._({
-          id: "lO8gYi",
+          id: "lO8gYi" /* Manage internal prompts used by TypingMind in various features. */,
         })}
       </SmallSlateCaptionLight>
       {isChatFeatureEnabled(
@@ -65,19 +65,19 @@ export function SettingsPanelView() {
             size="small"
             labelClassName="text-sm font-medium"
             label={i18n._({
-              id: "2Pa8mz",
+              id: "2Pa8mz" /* Auto generate title for new chats */,
             })}
             description={i18n._({
-              id: "BrM1bb",
+              id: "BrM1bb" /* Ask the AI assistant to generate a title based on the first message when starting a new ch... */,
             })}
             enabled={automaticTitle}
-            setEnabled={(automaticTitle2) => {
-              setAutomaticTitle(automaticTitle2);
+            setEnabled={(automaticTitle) => {
+              setAutomaticTitle(automaticTitle);
             }}
           />
           {automaticTitle && !chatRuntimeContext.serverHostConfig?.managed ? (
             <NestedNote>
-              <SettingsTitleGenerationModelSelectView
+              <SettingsTitleGenerationModelSelect
                 modelOptions={installedModels}
                 initialValues={titleGenerationSettings}
                 onUpdate={(event, value) =>
@@ -101,24 +101,24 @@ export function SettingsPanelView() {
             size="small"
             labelClassName="text-sm font-medium"
             label={i18n._({
-              id: "-GD4_-",
+              id: "-GD4_-" /* Auto summarize long conversations */,
             })}
             description={i18n._({
-              id: "Crz3ak",
+              id: "Crz3ak" /* Summarize older messages to keep the conversation within model context limits. */,
             })}
             enabled={contextSummarySettings?.enabled ?? true}
-            setEnabled={(value) => {
+            setEnabled={(enabled) => {
               setContextSummarySettings((previousContextSummarySettings) => ({
                 ...(previousContextSummarySettings || {
                   prompt: CONTEXT_LIMIT_SUMMARY_PROMPT,
                 }),
-                enabled: value,
+                enabled,
               }));
             }}
           />
           {contextSummarySettings?.enabled ? (
             <NestedNote>
-              <SettingsContextSummaryResetButtonView
+              <SettingsContextSummaryResetButton
                 initialValues={contextSummarySettings}
                 onUpdate={(event, value) =>
                   setContextSummarySettings(
@@ -153,19 +153,19 @@ export function SettingsPanelView() {
               <div className="flex w-full flex-col gap-0.5 text-slate-900 leading-5 dark:text-white">
                 <Text scale="sm" weight="medium">
                   {i18n._({
-                    id: "59gGH5",
+                    id: "59gGH5" /* Finalize multi-model responses */,
                   })}
                 </Text>
                 <Text scale="sm" className="font-normal" tone="body">
                   {i18n._({
-                    id: "AYaPRG",
+                    id: "AYaPRG" /* The default instruction used when combining all responses of a multi-model chat into a sin... */,
                   })}
                 </Text>
               </div>
             </Row>
           </summary>
           <NestedNote>
-            <SettingsFinalizeResponseResetButtonView
+            <SettingsFinalizeResponseResetButton
               initialValues={finalizeResponseSettings}
               onUpdate={(event, value) =>
                 setFinalizeResponseSettings(
@@ -181,7 +181,7 @@ export function SettingsPanelView() {
           </NestedNote>
         </DisclosureGroup>
       ) : null}
-      <SettingsInternalPromptsSideChatModelSelectView
+      <SettingsInternalPromptsSideChatModelSelect
         modelOptions={installedModels}
         initialValues={sideChatSettings}
         onUpdate={(event, value) =>

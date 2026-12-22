@@ -1,6 +1,8 @@
-export let revokeBlobUrls = (items) => {
+export const revokeBlobUrls = (items) => {
   items.forEach((item) => {
-    let text = typeof item == "string" ? item : item.metadata?.memoryBlobURL;
-    text?.startsWith("blob:") && URL.revokeObjectURL(text);
+    const text = typeof item == "string" ? item : item.metadata?.memoryBlobURL;
+    if (text?.startsWith("blob:")) {
+      URL.revokeObjectURL(text);
+    }
   });
 };

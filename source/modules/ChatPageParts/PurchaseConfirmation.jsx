@@ -7,14 +7,14 @@ import {
   readStoredAbVariant,
   AB_PRICING_TIERS_KEY,
   ConfettiExplosion,
-  ThankYouLicenseLinkNotFoundView,
+  ThankYouLicenseNotFound,
 } from "../ChatPage.jsx";
 import { CheckCircleIcon, trackVercelEvent } from "../Account.jsx";
 import { AppDialog } from "../Dialog.jsx";
 import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
-import * as React from "react";
+import { useEffect, useRef, useState } from "react";
 import { DialogHeading } from "../components/ui/DialogHeading.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredActions } from "../components/ui/CenteredActions.jsx";
@@ -23,101 +23,104 @@ import { PaddleThankYouCopyLicenseKeyButton } from "../components/common/PaddleT
 import { UnderlineButton } from "../components/common/UnderlineButton.jsx";
 import { ActionButton } from "../components/ui/ActionButton.jsx";
 export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
-  let { i18n } = useLingui(),
-    [isOpen, setIsOpen] = React.useState(false),
-    [flag, setFlag] = React.useState(false),
-    [text, setText] = React.useState(""),
-    [flag2, setFlag2] = React.useState(false),
-    [state, setState] = React.useState(null),
-    [flag3, setFlag3] = React.useState(false),
-    [flag4, setFlag4] = React.useState(false),
-    [flag5, setFlag5] = React.useState(false),
-    ref = React.useRef(false);
-  React.useEffect(() => {
+  const { i18n } = useLingui();
+  const [isOpen, setIsOpen] = useState(false);
+  const [flag, setFlag] = useState(false);
+  const [text, setText] = useState("");
+  const [flag2, setFlag2] = useState(false);
+  const [state, setState] = useState(null);
+  const [flag3, setFlag3] = useState(false);
+  const [flag4, setFlag4] = useState(false);
+  const [flag5, setFlag5] = useState(false);
+  const ref = useRef(false);
+  useEffect(() => {
     ref.current = false;
     return () => {
       ref.current = true;
     };
   }, []);
   useMountEffect(() => {
-    let value = new URLSearchParams(window.location.search).get(
+    const paddleTransactionId = new URLSearchParams(window.location.search).get(
       "paddle_transaction_id",
     );
-    if (value) {
-      callback(value);
+    if (paddleTransactionId) {
+      callback(paddleTransactionId);
       setIsOpen(true);
     }
   }, []);
-  let callback = async (value) => {
-      setFlag3(true);
-      setText("");
-      setFlag2(false);
-      try {
-        let value2 = null;
-        for (let index = 1; index <= 20; index++) {
-          value2 = await fetch("/api/paddle-order-info", {
-            body: JSON.stringify({
-              paddleTransactionID: value,
-            }),
-            headers: {
-              "Content-Type": "application/json",
-            },
-            method: "POST",
-          });
-          if (ref.current) return;
-          let matches = value2.status === 404,
-            matches2 = index === 20;
-          if (!matches || matches2) break;
-          await sleep(3e3);
-          if (ref.current) return;
-        }
-        if (value2.status === 404) {
-          setFlag2(true);
-          setFlag3(false);
-          return;
-        }
-        if (value2.status >= 400) {
-          let data = await value2.json();
-          setText(
-            handleI18nMessage({
-              i18n,
-              message: data.userMessage,
-            }) || i18n._(messageUuSE9q),
-          );
-          setFlag3(false);
-          return;
-        }
-        if (!value2.ok) {
-          setText(i18n._(messageUuSE9q));
-          setFlag3(false);
-          return;
-        }
-        let data2 = await value2.json();
-        data2.licenseKey && (await callback2(data2.licenseKey));
-        setState(data2);
-      } catch (error) {
-        setText(i18n._(messageUuSE9q));
-        console.error(error);
-      }
-      setFlag3(false);
-    },
-    callback2 = async (licenseKey) => {
-      if (await verifyLicenseKey(licenseKey)) {
-        setFlag4(true);
-        setFlag(true);
-      } else
-        setText(
-          CoreI18n._({
-            id: "lYgpBY",
+  const callback = async (paddleTransactionID) => {
+    setFlag3(true);
+    setText("");
+    setFlag2(false);
+    try {
+      let response = null;
+      for (let index = 1; index <= 20; index++) {
+        response = await fetch("/api/paddle-order-info", {
+          body: JSON.stringify({
+            paddleTransactionID,
           }),
+          headers: {
+            "Content-Type": "application/json",
+          },
+          method: "POST",
+        });
+        if (ref.current) return;
+        const matches = response.status === 404;
+        const matches2 = index === 20;
+        if (!matches || matches2) break;
+        await sleep(3e3);
+        if (ref.current) return;
+      }
+      if (response.status === 404) {
+        setFlag2(true);
+        setFlag3(false);
+        return;
+      }
+      if (response.status >= 400) {
+        const responseData = await response.json();
+        setText(
+          handleI18nMessage({
+            i18n,
+            message: responseData.userMessage,
+          }) || i18n._(messageUuSE9q),
         );
-    };
-  React.useEffect(() => {
-    state &&
+        setFlag3(false);
+        return;
+      }
+      if (!response.ok) {
+        setText(i18n._(messageUuSE9q));
+        setFlag3(false);
+        return;
+      }
+      const responseData = await response.json();
+      if (responseData.licenseKey) {
+        await callback2(responseData.licenseKey);
+      }
+      setState(responseData);
+    } catch (error) {
+      setText(i18n._(messageUuSE9q));
+      console.error(error);
+    }
+    setFlag3(false);
+  };
+  const callback2 = async (licenseKey) => {
+    if (await verifyLicenseKey(licenseKey)) {
+      setFlag4(true);
+      setFlag(true);
+    } else
+      setText(
+        CoreI18n._({
+          id: "lYgpBY" /* Sorry, that license key is invalid. */,
+        }),
+      );
+  };
+  useEffect(() => {
+    if (state) {
       trackVercelEvent("license-purchased", {
         [AB_LANDING_CTA_KEY]: readStoredAbVariant(AB_LANDING_CTA_KEY),
         [AB_PRICING_TIERS_KEY]: readStoredAbVariant(AB_PRICING_TIERS_KEY),
       });
+    }
   }, [state]);
   return (
     <AppDialog
@@ -128,14 +131,14 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
       showCloseButton={false}
     >
       <DialogHeading weight="bold" position="relative">
-        <Trans id="V5NyVB" />
+        <Trans id="V5NyVB" /* Thank you for your purchase! 🎉 */ />
       </DialogHeading>
       <Stack my="2">
         {flag2 ? null : (
           <Stack my="2" textAlign="center">
             <Trans
               id="-PVlCU"
-              components={{
+              /* The <0>License Key</0> and a <1>Receipt</1> has been sent to your email. */ components={{
                 0: <b />,
                 1: <b />,
               }}
@@ -147,7 +150,7 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
             <Stack
               role="status"
               aria-label={CoreI18n._({
-                id: "yQE2r9",
+                id: "yQE2r9" /* Loading */,
               })}
               layout="row"
               align="center"
@@ -184,7 +187,7 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
           <CenteredRow gap="2" my="4">
             <CheckCircleIcon className="text-green-500 w-8 h-8" />
             <Stack textSize="lg" weight="semibold">
-              <Trans id="PnL_Iu" />
+              <Trans id="PnL_Iu" /* Your license is activated */ />
             </Stack>
           </CenteredRow>
           {flag5 && state?.licenseKey ? (
@@ -192,7 +195,7 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
               <Stack my="2">
                 <Trans
                   id="WW8EoW"
-                  components={{
+                  /* Here is your <0>License Key</0>: */ components={{
                     0: <b />,
                   }}
                 />
@@ -209,7 +212,7 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
                 data-element-id="paddle-thank-you-view-license-key-button"
                 onClick={() => setFlag5(true)}
               >
-                <Trans id="P9hq9D" />
+                <Trans id="P9hq9D" /* View license key */ />
               </UnderlineButton>
             </Stack>
           )}
@@ -225,13 +228,13 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
             >
               <span>→</span>
               <span>
-                <Trans id="c3b0B0" />
+                <Trans id="c3b0B0" /* Get Started */ />
               </span>
             </ActionButton>
           </Stack>
         </div>
       ) : flag2 ? (
-        <ThankYouLicenseLinkNotFoundView onClose={() => setIsOpen(false)} />
+        <ThankYouLicenseNotFound onClose={() => setIsOpen(false)} />
       ) : text ? (
         <div role="alert" className="text-center text-red-500">
           {text}
@@ -242,7 +245,7 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
             <Stack my="2">
               <Trans
                 id="WW8EoW"
-                components={{
+                /* Here is your <0>License Key</0>: */ components={{
                   0: <b />,
                 }}
               />
@@ -265,7 +268,7 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
             >
               <span>→</span>
               <span>
-                <Trans id="xGVfLh" />
+                <Trans id="xGVfLh" /* Continue */ />
               </span>
             </ActionButton>
           </Stack>

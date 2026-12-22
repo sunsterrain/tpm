@@ -1,6 +1,6 @@
-import * as React from "react";
+import { useRef } from "react";
 export function TipSlot({ children }) {
-  let ref = React.useRef(null);
+  const ref = useRef(null);
   return children({
     requestShowTip: (value, { durationSeconds = 0 } = {}) =>
       !ref.current &&

@@ -1,9 +1,9 @@
 import { i18n } from "@lingui/core";
-export function getLoginErrorMessage(value) {
+export function getLoginErrorMessage(json) {
   return (
-    value?.userMessage ||
+    json?.userMessage ||
     i18n._({
-      id: "yxD2XJ",
+      id: "yxD2XJ" /* We couldn't sign you in with a passkey. Try again or sign in with email. */,
     })
   );
 }

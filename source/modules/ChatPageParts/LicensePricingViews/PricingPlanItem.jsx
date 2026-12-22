@@ -2,23 +2,23 @@ import { CheckCircleFilledIcon } from "../../icons/CheckCircleFilledIcon.jsx";
 import { ArrowRightIcon } from "../../icons/ArrowRightIcon.jsx";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
 import {
-  PercentView,
+  DiscountRibbon,
   discountPercentage,
   PRICING_TOOLTIP_ID,
-  NameAltView,
+  BrandLogo,
   LocalizedLink,
   LicenseGuarantees,
   KeyIcon,
-  WidthHeightView3,
+  ArrowDownIcon,
 } from "../../ChatPage.jsx";
 import { formatPrice } from "../../marketing/PromotionPricingRules.jsx";
 import { SpriteImage } from "../../i18n/SiteLocaleHook.jsx";
-import { joinClassNames } from "../../ChatUtilities.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
+import "../../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
-import { PricingSaleHeadlinePanelView } from "../PricingSaleHeadlinePanelView.jsx";
-import { PromotionView } from "../PromotionView.jsx";
-import "react/jsx-runtime";
-import { PlansRenderBuyButtonView } from "../PlansRenderBuyButtonView.jsx";
+import { PricingSaleHeadlinePanel } from "../PricingSaleHeadlinePanel.jsx";
+import { PromotionCountdown } from "../PromotionCountdown.jsx";
+import { PlansRenderBuyButton } from "../PlansRenderBuyButton.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
 import { Column } from "../../components/ui/Column.jsx";
@@ -32,14 +32,14 @@ import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 import { MobileOnlyText } from "../../components/common/MobileOnlyText.jsx";
 export function PricingPlanItem({
   showBranding,
-  n: callback,
-  w: value,
-  v: items,
+  callback,
+  w: campaign,
+  mapped: plans,
   i18n,
-  j: value2,
-  N: N10,
+  activePromotion: promotion,
+  handleRememberPageLocale,
   onChangeLicenseKey,
-  u: value3,
+  value3,
   m: callback2,
 }) {
   return (
@@ -78,7 +78,7 @@ export function PricingPlanItem({
             <img
               src="/assets/onboarding/four-half-stars-trustpilot.svg"
               alt={callback({
-                id: "QuiHOK",
+                id: "QuiHOK" /* 4.6 stars */,
               })}
               width="512"
               height="96"
@@ -87,7 +87,7 @@ export function PricingPlanItem({
             <span>
               <Trans
                 id="a0cKW1"
-                components={{
+                /* <0>4.6 · 628</0> reviews */ components={{
                   0: <Text weight="semibold" />,
                 }}
               />
@@ -109,13 +109,13 @@ export function PricingPlanItem({
         </CenteredRow>
         <Stack space="2">
           <DialogHeading scale="xl3" className="sm:text-4xl">
-            <Trans id="Wc4YZZ" />
+            <Trans id="Wc4YZZ" /* Get a lifetime license */ />
           </DialogHeading>
           <div className="text-base text-center text-slate-600 dark:text-slate-300">
             <div>
-              <Trans id="4KL39D" />
+              <Trans id="4KL39D" /* Buy once, use forever */ />
             </div>
-            {value ? <PricingSaleHeadlinePanelView campaign={value} /> : null}
+            {campaign ? <PricingSaleHeadlinePanel campaign={campaign} /> : null}
           </div>
         </Stack>
         <Stack space="2">
@@ -131,23 +131,23 @@ export function PricingPlanItem({
             }}
             className="sm:grid-rows-[auto_auto_1fr]"
           >
-            {items.map((item) => (
+            {plans.map((plan) => (
               <div
                 data-element-id="pricing-plan-item"
-                data-element-key={item.id}
+                data-element-key={plan.id}
                 className={joinClassNames(
-                  item?.isPopular
+                  plan?.isPopular
                     ? "border-2 border-sky-500 shadow-md rounded-2xl p-[15px]"
                     : "border border-slate-900/10 dark:border-white/15 rounded-2xl p-4",
                   "bg-white dark:bg-[#09090b]",
                   "relative w-full max-w-sm sm:max-w-none mx-auto transition-all grid grid-cols-[minmax(0,45fr)_minmax(0,55fr)] gap-x-2 gap-y-3 sm:grid-cols-[minmax(0,1fr)] sm:grid-rows-subgrid sm:row-span-3 sm:gap-y-2",
                 )}
-                key={item.name}
+                key={plan.name}
               >
-                {item?.isPopular && item?.originalPrice ? (
-                  <PercentView
+                {plan?.isPopular && plan?.originalPrice ? (
+                  <DiscountRibbon
                     className="absolute -top-2 -start-1 sm:start-auto sm:-end-1 z-10"
-                    percent={discountPercentage(item)}
+                    percent={discountPercentage(plan)}
                   />
                 ) : null}
                 <Column
@@ -160,18 +160,18 @@ export function PricingPlanItem({
                   )}
                 >
                   <Row className="sm:justify-center" gap="2">
-                    {item.icon}
+                    {plan.icon}
                     <p className="text-slate-700 dark:text-slate-300 text-start sm:text-center text-lg sm:text-base font-semibold">
                       <Trans
                         id="J_hVSQ"
-                        values={{
-                          0: item.name,
+                        /* {0} */ values={{
+                          0: plan.name,
                         }}
                       />
                     </p>
                   </Row>
                   <Stack space="2">
-                    {item?.originalPrice ? (
+                    {plan?.originalPrice ? (
                       <Stack space="1">
                         <WrappingRow
                           align="center"
@@ -183,13 +183,13 @@ export function PricingPlanItem({
                         >
                           <div
                             className={joinClassNames(
-                              formatPrice(item.price).length > 3
+                              formatPrice(plan.price).length > 3
                                 ? "text-3xl sm:text-4xl"
                                 : "text-4xl",
                               "shrink-0 whitespace-nowrap bg-gradient-to-r from-pink-500 to-red-600 bg-clip-text text-center font-extrabold text-transparent dark:from-pink-400 dark:to-red-500",
                             )}
                           >
-                            ${formatPrice(item.price)}
+                            ${formatPrice(plan.price)}
                           </div>
                           <Text
                             position="relative"
@@ -199,42 +199,42 @@ export function PricingPlanItem({
                             weight="medium"
                             className="text-slate-600 dark:text-slate-300"
                           >
-                            ${item.originalPrice}
+                            ${plan.originalPrice}
                             <span className="w-full h-px bg-slate-500 -rotate-[10deg] absolute inset-x-0 top-1/2 dark:bg-slate-200" />
                           </Text>
                         </WrappingRow>
                       </Stack>
                     ) : (
                       <div className="text-center text-4xl font-extrabold">
-                        ${item.price}
+                        ${plan.price}
                       </div>
                     )}
                   </Stack>
-                  {item?.subtitle ? (
+                  {plan?.subtitle ? (
                     <Paragraph
                       layout="center"
                       scale="sm"
                       className="text-slate-600 dark:text-slate-300"
                     >
-                      {i18n._(item.subtitle)}
+                      {i18n._(plan.subtitle)}
                     </Paragraph>
                   ) : null}
-                  {item?.originalPrice ? (
-                    <PromotionView
+                  {plan?.originalPrice ? (
+                    <PromotionCountdown
                       className="text-center leading-tight tracking-tight text-xs sm:text-sm"
-                      promotion={value2}
+                      promotion={promotion}
                     />
                   ) : null}
                 </Column>
                 <ThemedButton
                   data-element-id="pricing-plan-buy-button"
                   className="group col-span-2 row-start-2 sm:col-auto sm:row-auto"
-                  theme={item?.isPopular ? "blue" : "slate"}
-                  onClick={() => N10(item)}
+                  theme={plan?.isPopular ? "blue" : "slate"}
+                  onClick={() => handleRememberPageLocale(plan)}
                 >
                   <ArrowRightIcon className="w-4 h-4 shrink-0 group-hover:translate-x-0.5 rtl:group-hover:-translate-x-0.5 transition-transform duration-200" />
-                  <Trans id="jlui7X" />
-                  {item.name}
+                  <Trans id="jlui7X" /* Buy */ />
+                  {plan.name}
                 </ThemedButton>
                 <div className="col-start-2 row-start-1 sm:col-auto sm:row-auto sm:space-y-2 sm:mt-2">
                   <Paragraph
@@ -245,10 +245,10 @@ export function PricingPlanItem({
                     tone="soft"
                     extraClassName="select-none"
                   >
-                    {i18n._(item.featuresHeading)}
+                    {i18n._(plan.featuresHeading)}
                   </Paragraph>
                   <Stack as="ul" space="1">
-                    {item.features.map((feature) => (
+                    {plan.features.map((feature) => (
                       <Stack as="li" cursor="default" key={feature.name.id}>
                         <Row
                           data-tooltip-id={
@@ -297,7 +297,7 @@ export function PricingPlanItem({
                                 )}
                                 key={logo.alt}
                               >
-                                <NameAltView
+                                <BrandLogo
                                   name={logo.sprite}
                                   alt={logo.alt}
                                   className="h-full w-full"
@@ -314,7 +314,10 @@ export function PricingPlanItem({
             ))}
           </ResponsiveGrid>
           <div className="mx-auto flex items-center justify-center gap-x-1 flex-wrap text-xs text-slate-500 dark:text-slate-400 text-center max-w-xl mx-auto">
-            <Trans id="6INKCX" /> <span>{" · "}</span>
+            <Trans
+              id="6INKCX" /* * Price does not include API costs and additional cloud storage */
+            />{" "}
+            <span>{" · "}</span>
             <div>
               <LocalizedLink
                 data-element-id="pricing-privacy-link"
@@ -322,7 +325,7 @@ export function PricingPlanItem({
                 href="/privacy"
                 className="hover:underline"
               >
-                <Trans id="ScJ9fj" />
+                <Trans id="ScJ9fj" /* Privacy policy */ />
               </LocalizedLink>{" "}
               {"·"}{" "}
               <LocalizedLink
@@ -331,7 +334,7 @@ export function PricingPlanItem({
                 href="/terms"
                 className="hover:underline"
               >
-                <Trans id="UCLeG0" />
+                <Trans id="UCLeG0" /* Terms of service */ />
               </LocalizedLink>
             </div>
           </div>
@@ -348,7 +351,7 @@ export function PricingPlanItem({
               theme="transparent"
             >
               <KeyIcon className="w-3.5 h-3.5" />
-              <Trans id="aysBZ6" />
+              <Trans id="aysBZ6" /* I already have a License Key */ />
             </ThemedButton>
           ) : null}
           <ThemedButton
@@ -358,7 +361,7 @@ export function PricingPlanItem({
             aria-expanded={value3}
             onClick={() => callback2((value4) => !value4)}
           >
-            <WidthHeightView3
+            <ArrowDownIcon
               className={joinClassNames(
                 "w-4 h-4 transition-transform duration-300",
                 value3
@@ -366,23 +369,23 @@ export function PricingPlanItem({
                   : "group-hover:translate-y-0.5 duration-200",
               )}
             />
-            <Trans id="qCo0Wf" />
+            <Trans id="qCo0Wf" /* Compare all plan features */ />
           </ThemedButton>
         </WrappingRow>
         {value3 ? (
-          <PlansRenderBuyButtonView
-            plans={items}
+          <PlansRenderBuyButton
+            plans={plans}
             renderBuyButton={(value4) => {
-              let theme = value4?.isPopular ? "blue" : "slate";
+              const theme = value4?.isPopular ? "blue" : "slate";
               return (
                 <ThemedButton
                   data-element-id="pricing-comparison-buy-button"
                   data-element-key={value4.id}
                   className="w-full !h-9 !px-2 !text-sm"
                   theme={theme}
-                  onClick={() => N10(value4)}
+                  onClick={() => handleRememberPageLocale(value4)}
                 >
-                  <Trans id="jlui7X" />
+                  <Trans id="jlui7X" /* Buy */ />
                   <Text hidden className="sm:inline">
                     {value4.name}
                   </Text>

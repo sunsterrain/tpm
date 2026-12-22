@@ -1,1 +1,1 @@
-export let getOAuthCallbackURL = () => `${window.location.origin}`;
+export const getOAuthCallbackURL = () => `${window.location.origin}`;

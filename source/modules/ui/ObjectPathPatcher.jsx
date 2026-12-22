@@ -2,13 +2,13 @@ class InvalidPathError extends Error {}
 const patchObjectAtPath = ({ object, path, patch }) => {
   let value2;
   if (!object || !path?.length || typeof patch != "function") return false;
-  let pathEntry = path[path.length - 1],
-    sliced = path.slice(0, path.length - 1);
+  const pathEntry = path[path.length - 1];
+  const sliced = path.slice(0, path.length - 1);
   try {
     value2 = ((value3, value4) => {
       let value5 = value3;
       for (let index = 0; index < value4.length; index++) {
-        let value4Entry = value4[index];
+        const value4Entry = value4[index];
         if (!value5?.[value4Entry])
           throw new InvalidPathError(
             "Invalid path, cannot resolve: " +
@@ -28,8 +28,8 @@ const patchObjectAtPath = ({ object, path, patch }) => {
     console.error("Invalid property path at path:", sliced);
     return false;
   }
-  let value2Entry = value2[pathEntry],
-    patchResult = patch(value2Entry) || {};
+  const value2Entry = value2[pathEntry];
+  const patchResult = patch(value2Entry) || {};
   value2[pathEntry] = {
     ...value2Entry,
     ...patchResult,

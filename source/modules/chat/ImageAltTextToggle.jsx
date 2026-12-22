@@ -1,14 +1,13 @@
-import "react/jsx-runtime";
 import { Trans } from "@lingui/react";
-import * as React from "react";
+import { useRef, useState } from "react";
 import { ReactIconsPair } from "../icons/ReactIconsPair.jsx";
 import { IsHttpUrl } from "../state/IsHttpUrl.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Button } from "../components/ui/Button.jsx";
 function ImageAltTextToggle({ ...rest }) {
-  let [flag, setFlag] = React.useState(false),
-    imgRef = React.useRef(null),
-    [flag2, setFlag2] = React.useState(false);
+  const [flag, setFlag] = useState(false);
+  const imgRef = useRef(null);
+  const [flag2, setFlag2] = useState(false);
   return (
     <Text block position="relative">
       {rest.alt ? (
@@ -29,7 +28,7 @@ function ImageAltTextToggle({ ...rest }) {
             position="absolute"
             className="bg-gray-500/50 text-white start-2 bottom-2 hover:bg-gray-500 active:bg-gray-600 z-20"
           >
-            <Trans id="u2HO_d" />
+            <Trans id="u2HO_d" /* ALT */ />
           </Button>
         </>
       ) : null}
@@ -43,7 +42,7 @@ function ImageAltTextToggle({ ...rest }) {
         >
           <ReactIconsPair className="w-4 h-4 text-red-500" />
           <span>
-            <Trans id="nL-HHD" />
+            <Trans id="nL-HHD" /* Image failed to load */ />
           </span>
         </a>
       ) : (

@@ -3,7 +3,7 @@ import { isStorageQuotaError } from "../AppProviders.jsx";
 import { StorageDebug } from "../StorageDebug.jsx";
 import { i18n } from "@lingui/core";
 import { captureException } from "@sentry/browser";
-import { AppCrashReloadButtonView } from "./AppCrashReloadButtonView.jsx";
+import { AppCrashReloadButton } from "./AppCrashReloadButton.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
 export function createStorageErrorNotice() {
@@ -16,30 +16,32 @@ export function createStorageErrorNotice() {
         storageQuotaExceeded: false,
       };
     }
-    static getDerivedStateFromError(value) {
+    static getDerivedStateFromError(error) {
       return {
         hasError: true,
-        error: value,
-        storageQuotaExceeded: isStorageQuotaError(value),
+        error,
+        storageQuotaExceeded: isStorageQuotaError(error),
       };
     }
     componentDidMount() {
       this.unsubscribeLocaleChange = i18n.on("change", () => {
-        this.state.hasError && queueMicrotask(() => this.forceUpdate());
+        if (this.state.hasError) {
+          queueMicrotask(() => this.forceUpdate());
+        }
       });
     }
     componentWillUnmount() {
       this.unsubscribeLocaleChange?.();
     }
-    componentDidCatch(value, value2) {
-      console.error("App render error", value, value2);
-      if (isStorageQuotaError(value)) {
-        let value3 = (() => {
+    componentDidCatch(error, value2) {
+      console.error("App render error", error, value2);
+      if (isStorageQuotaError(error)) {
+        const top5LocalStorageKeys = (() => {
           try {
-            let mapped = Object.keys(localStorage).map((item) => {
-              let size = new Blob([localStorage.getItem(item) || ""]).size;
+            const mapped = Object.keys(localStorage).map((key) => {
+              const size = new Blob([localStorage.getItem(key) || ""]).size;
               return {
-                key: item,
+                key,
                 sizeInBytes: size,
               };
             });
@@ -49,16 +51,19 @@ export function createStorageErrorNotice() {
             return [];
           }
         })();
-        captureException(value, {
+        captureException(error, {
           extra: {
-            top5LocalStorageKeys: value3,
+            top5LocalStorageKeys,
           },
         });
-      } else captureException(value);
+      } else captureException(error);
     }
     render() {
-      return this.state.hasError ? (
-        this.state.storageQuotaExceeded ? (
+      if (!this.state.hasError) {
+        return this.props.children;
+      }
+      if (this.state.storageQuotaExceeded) {
+        return (
           <Column
             align="center"
             gap="4"
@@ -74,7 +79,7 @@ export function createStorageErrorNotice() {
               className="text-red-600"
             >
               {i18n._({
-                id: "I95uOr",
+                id: "I95uOr" /* Unexpected Storage Error */,
               })}
             </Stack>
             <div className="text-start w-full bg-yellow-50 dark:bg-yellow-900/20 border border-yellow-200 dark:border-yellow-800 rounded p-3 text-sm text-yellow-900 dark:text-yellow-100">
@@ -86,23 +91,23 @@ export function createStorageErrorNotice() {
               >
                 <p>
                   {i18n._({
-                    id: "nIDxP7",
+                    id: "nIDxP7" /* Your browser has a strict storage limit. Please follow these steps to move your data to a... */,
                   })}
                 </p>
                 <ol className="list-decimal list-inside space-y-1 ms-1">
                   <li>
                     {i18n._({
-                      id: "cm__Lf",
+                      id: "cm__Lf" /* Export and delete large chats or files below to free up space. */,
                     })}
                   </li>
                   <li>
                     {i18n._({
-                      id: "f5DL0A",
+                      id: "f5DL0A" /* Refresh the page to ensure the app is working again. */,
                     })}
                   </li>
                   <li>
                     {i18n._({
-                      id: "XdLV2d",
+                      id: "XdLV2d" /* Contact support if you need further assistance. */,
                     })}
                   </li>
                 </ol>
@@ -112,46 +117,45 @@ export function createStorageErrorNotice() {
               <StorageDebug />
             </Stack>
           </Column>
-        ) : (
-          <Column
-            align="center"
-            justify="center"
-            padding="4"
-            className="min-h-screen"
-          >
-            <div className="text-7xl">💥</div>
-            <div className="text-red-500 font-semibold ">
-              {i18n._({
-                id: "2a1XZX",
-              })}
+        );
+      }
+      return (
+        <Column
+          align="center"
+          justify="center"
+          padding="4"
+          className="min-h-screen"
+        >
+          <div className="text-7xl">💥</div>
+          <div className="text-red-500 font-semibold ">
+            {i18n._({
+              id: "2a1XZX" /* Oops! The app has been corrupted due to an unexpected error. Opening the console log may r... */,
+            })}
+          </div>
+          {this.state.error && (
+            <div className="max-w-2xl mx-auto">
+              <details className="block w-full mt-10">
+                <summary className="cursor-pointer hover:underline">
+                  {i18n._({
+                    id: "sdqPbk" /* View Technical Details */,
+                  })}
+                </summary>
+                <code className="my-2 text-xs overflow-auto max-w-full px-2 block font-semibold">
+                  {this.state.error.message}
+                </code>
+                <code
+                  className="my-2 text-xs overflow-auto max-w-full px-2 block whitespace-pre-line"
+                  style={{
+                    height: 300,
+                  }}
+                >
+                  {this.state.error.stack}
+                </code>
+              </details>
             </div>
-            {this.state.error && (
-              <div className="max-w-2xl mx-auto">
-                <details className="block w-full mt-10">
-                  <summary className="cursor-pointer hover:underline">
-                    {i18n._({
-                      id: "sdqPbk",
-                    })}
-                  </summary>
-                  <code className="my-2 text-xs overflow-auto max-w-full px-2 block font-semibold">
-                    {this.state.error.message}
-                  </code>
-                  <code
-                    className="my-2 text-xs overflow-auto max-w-full px-2 block whitespace-pre-line"
-                    style={{
-                      height: 300,
-                    }}
-                  >
-                    {this.state.error.stack}
-                  </code>
-                </details>
-              </div>
-            )}
-            <AppCrashReloadButtonView />
-          </Column>
-        )
-      ) : (
-        this.props.children
+          )}
+          <AppCrashReloadButton />
+        </Column>
       );
     }
   };

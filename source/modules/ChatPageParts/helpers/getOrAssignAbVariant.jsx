@@ -1,11 +1,11 @@
 export function getOrAssignAbVariant(value) {
-  let text = 0.5 > Math.random() ? "a" : "b";
+  const orAssignAbVariant = Math.random() < 0.5 ? "a" : "b";
   try {
-    let storedValue = window.localStorage.getItem(value);
+    const storedValue = window.localStorage.getItem(value);
     if (storedValue !== null) return storedValue;
-    window.localStorage.setItem(value, text);
-    return text;
+    window.localStorage.setItem(value, orAssignAbVariant);
+    return orAssignAbVariant;
   } catch {
-    return text;
+    return orAssignAbVariant;
   }
 }

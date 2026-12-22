@@ -1,52 +1,52 @@
-export let migrateUserProfileAPIKeys = (value2) => {
-  if (!Array.isArray(value2))
+export const migrateUserProfileAPIKeys = (userProfiles) => {
+  if (!Array.isArray(userProfiles))
     return {
-      userProfiles: value2,
+      userProfiles,
       changed: false,
     };
-  let flag = false,
-    record = {
-      openai: "openAIAPIKey",
-      anthropic: "anthropicAPIKey",
-      google: "geminiAPIKey",
-    };
+  let changed = false;
+  const record = {
+    openai: "openAIAPIKey",
+    anthropic: "anthropicAPIKey",
+    google: "geminiAPIKey",
+  };
   return {
-    userProfiles: value2.map((item) => {
-      if (!item?.assignedAPIKey) return item;
-      let record2 = Object.fromEntries(
+    userProfiles: userProfiles.map((userProfile) => {
+      if (!userProfile?.assignedAPIKey) return userProfile;
+      const record2 = Object.fromEntries(
         Object.entries(record)
-          .map(([value3, value4]) => {
-            let value5 = item.assignedAPIKey[value4];
-            return value5
+          .map(([key, value4]) => {
+            const apiKey = userProfile.assignedAPIKey[value4];
+            return apiKey
               ? [
-                  value3,
+                  key,
                   {
-                    apiKey: value5,
+                    apiKey,
                   },
                 ]
               : null;
           })
           .filter(Boolean),
       );
-      flag = true;
-      let options = {
-        ...item,
+      changed = true;
+      const options = {
+        ...userProfile,
       };
       delete options.assignedAPIKey;
-      let options3 = {
+      const providerSettings = {
         ...(options.providerSettings || {}),
       };
-      Object.entries(record2).forEach(([value3, value4]) => {
-        options3[value3] = {
-          ...(options3[value3] || {}),
+      Object.entries(record2).forEach(([key, value4]) => {
+        providerSettings[key] = {
+          ...(providerSettings[key] || {}),
           ...value4,
         };
       });
       return {
         ...options,
-        providerSettings: options3,
+        providerSettings,
       };
     }),
-    changed: flag,
+    changed,
   };
 };

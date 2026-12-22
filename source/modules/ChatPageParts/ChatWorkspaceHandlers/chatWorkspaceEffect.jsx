@@ -1,32 +1,40 @@
 export function chatWorkspaceEffect({
-  callback15,
-  callback5,
+  hasSendFirstMessage,
+  recordResultCallback: callback5,
   ref,
-  ref3,
-  setFlag23,
+  recordResultRef: ref3,
+  setFlag23: setFlag,
   setFlag24,
   syncEventRef,
   syncInitiatedOnDevice,
 }) {
-  let current, value, value3, value4, value5;
+  let current;
   current = syncEventRef.current;
-  value = () => {
-    syncInitiatedOnDevice || callback15() || setFlag23(true);
+  const value = () => {
+    if (!(syncInitiatedOnDevice || hasSendFirstMessage())) {
+      setFlag(true);
+    }
   };
-  value3 = ({ chatsChanged = true } = {}) => {
-    let callback2 = () => {
-      setFlag23(false);
+  const value3 = ({ chatsChanged = true } = {}) => {
+    const callback2 = () => {
+      setFlag(false);
       setFlag24(true);
     };
-    chatsChanged ? callback5().then(callback2) : callback2();
+    if (chatsChanged) {
+      callback5().then(callback2);
+    } else {
+      callback2();
+    }
     ref3.current();
     current.off("syncStarted", value);
   };
-  value4 = (value6) => {
-    let value7 = ref.current[value6];
-    value7 && value7.reloadMessages();
+  const value4 = (value6) => {
+    const value7 = ref.current[value6];
+    if (value7) {
+      value7.reloadMessages();
+    }
   };
-  value5 = (value6) => {
+  const value5 = (value6) => {
     ref.current[value6]?.reloadChatAttachmentRegistry();
   };
   current.on("syncStarted", value);

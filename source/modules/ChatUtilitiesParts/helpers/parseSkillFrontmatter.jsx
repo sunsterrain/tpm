@@ -1,38 +1,38 @@
 import JsYamlJsYaml from "js-yaml";
 export const parseSkillFrontmatter = (text) => {
-  let object,
-    items = [];
+  let object;
+  const warnings = [];
   if (typeof text != "string")
     return {
       frontmatter: {},
       body: "",
       rawFrontmatter: "",
-      warnings: items,
+      warnings,
     };
-  let replaced = text.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n"),
-    match = replaced.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+  const replaced = text.replace(/^\uFEFF/, "").replace(/\r\n?/g, "\n");
+  const match = replaced.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
   if (!match) {
-    items.push("No YAML frontmatter found.");
+    warnings.push("No YAML frontmatter found.");
     return {
       frontmatter: {},
       body: replaced.trim(),
       rawFrontmatter: "",
-      warnings: items,
+      warnings,
     };
   }
-  let matchEntry = match[1],
-    trimmed = (match[2] || "").trim();
+  const matchEntry = match[1];
+  const trimmed = (match[2] || "").trim();
   try {
     object = JsYamlJsYaml.load(matchEntry, {
       schema: JsYamlJsYaml.FAILSAFE_SCHEMA,
     });
   } catch (error) {
-    items.push(`Failed to parse YAML frontmatter: ${error.message}`);
+    warnings.push(`Failed to parse YAML frontmatter: ${error.message}`);
     return {
       frontmatter: {},
       body: trimmed,
       rawFrontmatter: matchEntry,
-      warnings: items,
+      warnings,
     };
   }
   return {
@@ -42,6 +42,6 @@ export const parseSkillFrontmatter = (text) => {
         : {},
     body: trimmed,
     rawFrontmatter: matchEntry,
-    warnings: items,
+    warnings,
   };
 };

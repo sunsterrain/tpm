@@ -3,34 +3,39 @@ import {
   LOGIN_EVENT_TOKEN_CHANGED,
 } from "../CloudLoginForm.jsx";
 function reduceQueuedSend({ isQueued, isReady, isBusy, event }) {
-  return event === "cancel"
-    ? {
-        isQueued: false,
+  if (event === "cancel") {
+    return {
+      isQueued: false,
+      shouldSend: false,
+    };
+  }
+  if (event === LOGIN_EVENT_REQUEST) {
+    if (isQueued || isBusy) {
+      return {
+        isQueued,
         shouldSend: false,
-      }
-    : event === LOGIN_EVENT_REQUEST
-      ? isQueued || isBusy
-        ? {
-            isQueued,
-            shouldSend: false,
-          }
-        : isReady
-          ? {
-              isQueued: false,
-              shouldSend: true,
-            }
-          : {
-              isQueued: true,
-              shouldSend: false,
-            }
-      : event === LOGIN_EVENT_TOKEN_CHANGED && isQueued && isReady && !isBusy
-        ? {
-            isQueued: false,
-            shouldSend: true,
-          }
-        : {
-            isQueued,
-            shouldSend: false,
-          };
+      };
+    }
+    if (isReady) {
+      return {
+        isQueued: false,
+        shouldSend: true,
+      };
+    }
+    return {
+      isQueued: true,
+      shouldSend: false,
+    };
+  }
+  if (event === LOGIN_EVENT_TOKEN_CHANGED && isQueued && isReady && !isBusy) {
+    return {
+      isQueued: false,
+      shouldSend: true,
+    };
+  }
+  return {
+    isQueued,
+    shouldSend: false,
+  };
 }
 export { reduceQueuedSend };

@@ -1,30 +1,31 @@
-export let mapServerPlugins = (value2) =>
-  (value2 || []).map((item) => ({
-    id: item.id,
-    uuid: item.id,
+export const mapServerPlugins = (userMcpConnections) =>
+  (userMcpConnections || []).map((userMcpConnection) => ({
+    id: userMcpConnection.id,
+    uuid: userMcpConnection.id,
     sourceUUID: null,
-    title: item.name,
-    iconURL: item.iconURL,
-    overviewMarkdown: item.description || "",
-    enabled: item.enabled,
+    title: userMcpConnection.name,
+    iconURL: userMcpConnection.iconURL,
+    overviewMarkdown: userMcpConnection.description || "",
+    enabled: userMcpConnection.enabled,
     emoji: null,
     isServerPlugin: true,
     hideUsageInUserConversation:
-      item.hideUsageInUserConversation !== undefined &&
-      item.hideUsageInUserConversation,
+      userMcpConnection.hideUsageInUserConversation !== undefined &&
+      userMcpConnection.hideUsageInUserConversation,
     turnedOnByDefault:
-      item.turnedOnByDefault !== undefined && item.turnedOnByDefault,
+      userMcpConnection.turnedOnByDefault !== undefined &&
+      userMcpConnection.turnedOnByDefault,
     userSettings: null,
     mcpHttpPlugin: true,
-    createdAt: item.createdAt || new Date(),
+    createdAt: userMcpConnection.createdAt || new Date(),
     pluginFunctions: [
       {
-        id: "func_" + item.id,
+        id: "func_" + userMcpConnection.id,
         name: "MCP HTTP",
         implementationType: "mcp_http",
         outputType: "respond_to_ai",
-        mcpConnectionID: item.id,
-        disabledToolNames: item.disabledToolNames || [],
+        mcpConnectionID: userMcpConnection.id,
+        disabledToolNames: userMcpConnection.disabledToolNames || [],
       },
     ],
     pluginType: "PLUGIN_TYPE_MCP_HTTP",

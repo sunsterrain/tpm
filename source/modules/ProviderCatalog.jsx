@@ -23,7 +23,7 @@ import MetaModels from "./models/MetaModels.jsx";
 import AmazonBedrockModels from "./models/AmazonBedrockModels.jsx";
 import { isKnownProviderApiUrl } from "./state/ApplicationConstants.jsx";
 import { getCorsProxyPath } from "./state/RuntimeEnvironment.jsx";
-let providerModels = OpenRouterModels.concat(
+const providerModels = OpenRouterModels.concat(
   XaiModels,
   DeepSeekModels,
   MistralModels,
@@ -46,8 +46,8 @@ let providerModels = OpenRouterModels.concat(
   AmazonBedrockModels,
 );
 import { createBuiltInModels } from "./ProviderCatalogParts/builtInModels.jsx";
-let builtInModels = createBuiltInModels();
-let MODEL_CATALOG = [
+const builtInModels = createBuiltInModels();
+const MODEL_CATALOG = [
   "gpt-6.2-astra",
   "gpt-6.2-sol",
   "gpt-6-astra-pro",
@@ -200,8 +200,8 @@ let MODEL_CATALOG = [
 ]
   .map((item) => builtInModels[item])
   .filter(Boolean);
-let callback = (value) =>
-  String(value || "")
+const normalizeAnthropicModelID = (modelID) =>
+  String(modelID || "")
     .toLowerCase()
     .trim()
     .replace(/^.*anthropic[./]/, "")
@@ -209,30 +209,31 @@ let callback = (value) =>
     .replace(/@\d{8}$/, "")
     .replace(/\./g, "-")
     .replace(/-\d{8}$/, "");
-let total = MODEL_CATALOG.filter(
+const total = MODEL_CATALOG.filter(
   (item) =>
     item.providerID === "anthropic" &&
     item.apiType === "claude" &&
     item.maxOutputTokens,
 ).reduce((accumulator, item) => {
-  let callbackResult = callback(item.modelID);
-  accumulator.has(callbackResult) ||
+  const callbackResult = normalizeAnthropicModelID(item.modelID);
+  if (!accumulator.has(callbackResult)) {
     accumulator.set(callbackResult, item.maxOutputTokens);
+  }
   return accumulator;
 }, new Map());
 import { createProviders } from "./ProviderCatalogParts/providers.jsx";
-let providers = createProviders();
+const providers = createProviders();
 providers.map(({ useTypingMindProxy, ...rest }) => ({
   ...rest,
   settingDefinitions: (rest.settingDefinitions || []).filter(
-    (item) => item.name !== "useTypingMindProxy",
+    (settingDefinition) => settingDefinition.name !== "useTypingMindProxy",
   ),
 }));
 import "./ProviderCatalogParts/calculateTokenCost.jsx";
 import { createModelPricing } from "./ProviderCatalogParts/modelPricing.jsx";
-let modelPricing = createModelPricing();
-let splitProviderSettings = (value) => {
-  let settingDefinitions = value?.settingDefinitions || [];
+const modelPricing = createModelPricing();
+const splitProviderSettings = (provider) => {
+  const settingDefinitions = provider?.settingDefinitions || [];
   return {
     optionalSettings: settingDefinitions.filter(
       (settingDefinition) =>
@@ -244,26 +245,26 @@ let splitProviderSettings = (value) => {
     ),
   };
 };
-let callback2 = (text) => (typeof text == "string" ? text.trim() : text);
-async function callback3(providerInfoWithSettings) {
+const trimIfString = (text) => (typeof text == "string" ? text.trim() : text);
+async function testProviderAPIKey(providerInfoWithSettings) {
   let fetchResult;
   if (!providerInfoWithSettings.testAPIKeyEndpoint)
     throw Error("No test endpoint defined for this provider");
-  let origin = new URL(providerInfoWithSettings.testAPIKeyEndpoint).origin;
+  const origin = new URL(providerInfoWithSettings.testAPIKeyEndpoint).origin;
   if (
     origin != null &&
-    (providerInfoWithSettings?.apiTypes || []).some((item) => {
+    (providerInfoWithSettings?.apiTypes || []).some((apiType) => {
       try {
-        return item?.endpoint && new URL(item.endpoint).origin !== origin;
+        return apiType?.endpoint && new URL(apiType.endpoint).origin !== origin;
       } catch {
         return false;
       }
     })
   )
     return true;
-  let total2 = providerInfoWithSettings?.headerRows?.reduce(
-    (accumulator, item) => {
-      accumulator[item.key] = item.value;
+  const total = providerInfoWithSettings?.headerRows?.reduce(
+    (accumulator, headerRow) => {
+      accumulator[headerRow.key] = headerRow.value;
       return accumulator;
     },
     {},
@@ -271,16 +272,16 @@ async function callback3(providerInfoWithSettings) {
   try {
     fetchResult = await fetchUrl(providerInfoWithSettings.testAPIKeyEndpoint, {
       method: "GET",
-      headers: total2,
+      headers: total,
     });
   } catch (error) {
     if (!isKnownProviderApiUrl(providerInfoWithSettings.testAPIKeyEndpoint))
       throw error;
-    let corsProxyPath = getCorsProxyPath();
+    const corsProxyPath = getCorsProxyPath();
     fetchResult = await fetch(corsProxyPath, {
       method: "GET",
       headers: {
-        ...total2,
+        ...total,
         "x-target-endpoint": providerInfoWithSettings.testAPIKeyEndpoint,
       },
     });
@@ -298,13 +299,14 @@ async function handleProviderInfoWithSettingsTestModel({
     !providerInfoWithSettings?.testModelID
   )
     throw Error("No test method defined for this provider");
-  if (providerInfoWithSettings?.testAPIKeyEndpoint)
+  if (providerInfoWithSettings?.testAPIKeyEndpoint) {
     try {
-      if (await callback3(providerInfoWithSettings)) return true;
+      if (await testProviderAPIKey(providerInfoWithSettings)) return true;
       throw Error("Invalid API key or the API key has been revoked.");
     } catch (error) {
       if (!providerInfoWithSettings?.testModelID || !testModel) throw error;
     }
+  }
   await testModel({
     modelID: providerInfoWithSettings.testModelID,
   });
@@ -1020,32 +1022,33 @@ const SETAPP_PROVIDER = {
   headerRows: [],
   modelIcon: "setapp",
 };
-const findProviderInfo = (value) => total.get(callback(value)) || null;
+const findProviderInfo = (model) =>
+  total.get(normalizeAnthropicModelID(model)) || null;
 const getProvidedRequiredSettings = ({ provider, draftSettings }) =>
   splitProviderSettings(provider).requiredSettings.filter(
     (requiredSetting) =>
       Object.prototype.hasOwnProperty.call(
         draftSettings || {},
         requiredSetting.name,
-      ) && !callback2(draftSettings[requiredSetting.name]),
+      ) && !trimIfString(draftSettings[requiredSetting.name]),
   );
 const getProviderApiType = ({ providerInfo, apiType }) =>
   apiType
-    ? providerInfo?.apiTypes?.find((item) => item.type === apiType)
+    ? providerInfo?.apiTypes?.find((apiType2) => apiType2.type === apiType)
     : providerInfo?.apiTypes?.[0];
 const normalizeDraftSettings = ({ provider, draftSettings }) =>
   Object.fromEntries(
     Object.entries(draftSettings || {})
-      .map(([value, text]) => [value, callback2(text)])
+      .map(([key, text]) => [key, trimIfString(text)])
       .filter(([value, value2]) => {
-        let found = provider?.settingDefinitions?.find(
-          (item) => item.name === value,
+        const found = provider?.settingDefinitions?.find(
+          (settingDefinition) => settingDefinition.name === value,
         );
         return found?.type !== "password" || !!value2;
       }),
   );
-const maskSecret = (value) => {
-  let StringResult = String(value || "");
+const maskSecret = (savedValue) => {
+  const StringResult = String(savedValue || "");
   return StringResult.length <= 3
     ? StringResult
     : `${"*".repeat(Math.min(StringResult.length - 3, 20))}${StringResult.slice(-3)}`;
@@ -1054,11 +1057,11 @@ const getDefaultProviderSettings = ({
   settingDefinitions = [],
   settingsValues = {},
 }) => {
-  let value = Object.fromEntries(
+  const value = Object.fromEntries(
     settingDefinitions
       .filter((settingDefinition) => "defaultValue" in settingDefinition)
-      .filter((item) => {
-        let text = settingsValues[item.name];
+      .filter((settingDefinition) => {
+        const text = settingsValues[settingDefinition.name];
         return (
           text == undefined || (typeof text == "string" && text.trim() === "")
         );
@@ -1072,7 +1075,7 @@ const getDefaultProviderSettings = ({
 };
 const resolveProviderEndpoints = ({ providerInfo, settingValues }) => {
   if (!providerInfo) return null;
-  let mapped = providerInfo.apiTypes?.map((apiType) => ({
+  const mapped = providerInfo.apiTypes?.map((apiType) => ({
     ...apiType,
     endpoint: apiType.endpoint
       ? replaceWithVariables(apiType.endpoint, settingValues)
@@ -1097,7 +1100,7 @@ const resolveProviderEndpoints = ({ providerInfo, settingValues }) => {
       : null,
     headerRows: providerInfo.headerRows
       ?.map((headerRow) => {
-        let replaceWithVariablesResult = replaceWithVariables(
+        const replaceWithVariablesResult = replaceWithVariables(
           headerRow.value,
           settingValues,
         );
@@ -1111,14 +1114,16 @@ const resolveProviderEndpoints = ({ providerInfo, settingValues }) => {
       .filter(Boolean),
     bodyRows: providerInfo.bodyRows
       ?.map((bodyRow) => {
-        let flag =
+        const bodyRowValue =
           typeof bodyRow.value == "string"
             ? replaceWithVariables(bodyRow.value, settingValues)
             : bodyRow.value;
-        return typeof flag == "boolean" || flag || bodyRow.required
+        return typeof bodyRowValue == "boolean" ||
+          bodyRowValue ||
+          bodyRow.required
           ? {
               ...bodyRow,
-              value: flag,
+              value: bodyRowValue,
             }
           : null;
       })

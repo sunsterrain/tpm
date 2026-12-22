@@ -1,6 +1,5 @@
-import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
-import * as React from "react";
+import { useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { LinkButton } from "../components/ui/LinkButton.jsx";
@@ -11,20 +10,20 @@ function PublicShareLinkPanel({
   onOpenManageSharedLinks,
   showManageSharedLinks,
 }) {
-  let { _: _ } = useLingui(),
-    [flag, setFlag] = React.useState(false),
-    [flag2, setFlag2] = React.useState(false);
+  const { _ } = useLingui();
+  const [flag, setFlag] = useState(false);
+  const [flag2, setFlag2] = useState(false);
   return (
     <div>
       <div className={""}>
         <Stack my="4" textSize="lg" textAlign="center" weight="bold">
-          <Trans id="Uautv5" />
+          <Trans id="Uautv5" /* 🎉 It's done! */ />
         </Stack>
         {showManageSharedLinks ? (
           <Stack my="4" textAlign="start">
             <Trans
               id="V5qHtW"
-              components={{
+              /* Please make a copy of the links below, you can also manage all previous shared links in <0... */ components={{
                 0: (
                   <LinkButton
                     data-element-id="share-link-manage-shared-links-button"
@@ -39,18 +38,20 @@ function PublicShareLinkPanel({
           </Stack>
         ) : (
           <Stack my="4" textAlign="center">
-            <Trans id="36Sd6M" />
+            <Trans
+              id="36Sd6M" /* Please make a copy of the links below, they will not be shown again. */
+            />
           </Stack>
         )}
         <Stack my="4">
           <SplitRow>
             <Stack textSize="sm" weight="semibold" my="2">
-              <Trans id="uYL3GC" />
+              <Trans id="uYL3GC" /* Your Public Link: (tap below to copy) */ />
             </Stack>
             <div>
               {flag
                 ? _({
-                    id: "PiH3UR",
+                    id: "PiH3UR" /* Copied! */,
                   })
                 : ""}
             </div>
@@ -77,12 +78,12 @@ function PublicShareLinkPanel({
               my="2"
               className="text-red-500"
             >
-              <Trans id="J5C0cq" />
+              <Trans id="J5C0cq" /* To delete the link above, go here: */ />
             </Stack>
             <div>
               {flag2
                 ? _({
-                    id: "PiH3UR",
+                    id: "PiH3UR" /* Copied! */,
                   })
                 : ""}
             </div>

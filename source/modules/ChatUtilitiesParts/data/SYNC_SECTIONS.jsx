@@ -1,4 +1,4 @@
-export let SYNC_SECTIONS = [
+export const SYNC_SECTIONS = [
   "profile",
   "preferences",
   "modelSettings",

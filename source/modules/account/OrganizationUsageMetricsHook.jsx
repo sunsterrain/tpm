@@ -1,9 +1,9 @@
 import { captureException } from "@sentry/browser";
 import { useHostedUser } from "./HostedUserProvider.jsx";
 const useOrganizationUsageMetrics = () => {
-  let { user } = useHostedUser();
+  const { user } = useHostedUser();
   return async ({ characterID, promptID }) => {
-    if (user && (characterID || promptID))
+    if (user && (characterID || promptID)) {
       try {
         await fetch("/api/hosted-users/org-metrics", {
           method: "POST",
@@ -19,6 +19,7 @@ const useOrganizationUsageMetrics = () => {
         console.error("Error on tracking usage", error);
         captureException(error);
       }
+    }
   };
 };
 export { useOrganizationUsageMetrics };

@@ -1,28 +1,28 @@
-import * as React from "react";
+import { useCallback, useMemo } from "react";
 import {
   shareTypes,
   hasPlanFeature,
   isChatFeatureEnabled,
 } from "../../ChatUtilities.jsx";
-import { chatWorkspaceCallback5 } from "../ChatWorkspaceHandlers/chatWorkspaceCallback5.jsx";
+import { exportChats } from "../ChatWorkspaceHandlers/exportChats.jsx";
 export function useChatWorkspaceHandleExportChats({
   callback15,
   callback16,
-  callback3,
+  recordResultCallback: callback3,
   callback8,
   chatStoreRef,
-  count2,
+  count,
   hostConfig,
-  items2,
+  getSystemCharacters,
   lastVerifiedToken,
   licensePayload,
   licenseVerified,
   scheduleSync,
   serverHostConfig,
-  setChatID2,
+  setChatID2: setChatID,
   setCount,
   setCount2,
-  setFlag10,
+  setFlag10: setFlag,
   setFlag25,
   setFlag5,
   setFlag6,
@@ -30,18 +30,20 @@ export function useChatWorkspaceHandleExportChats({
   setInitialType,
   setIsOpen,
   setPlugin,
-  text3,
+  decryptPassword,
 }) {
-  let callback22 = React.useCallback(() => {
-    let value = Math.floor((Date.now() - count2) / 1e3);
+  const callback22 = useCallback(() => {
+    const value = Math.floor((Date.now() - count) / 1e3);
     if (licenseVerified === false && value > 120) {
       setFlag6(true);
       setCount2(Date.now());
     }
-  }, [count2, licenseVerified]);
-  let value29 = React.useCallback(
+  }, [count, licenseVerified]);
+  const value29 = useCallback(
     (value) => {
-      value > 3 && callback22();
+      if (value > 3) {
+        callback22();
+      }
       if (callback15() && value > 0) {
         setFlag25(true);
         callback16();
@@ -49,21 +51,23 @@ export function useChatWorkspaceHandleExportChats({
     },
     [callback16, callback22],
   );
-  let helper = () => {
+  const updateFlag = () => {
     setFlag8(true);
   };
-  let handleOpenManageSharedLinks = (value) => {
-    let value3 = Object.values(shareTypes).includes(value);
-    setInitialType(value3 ? value : null);
-    value3 && setCount((previousCount) => previousCount + 1);
+  const handleOpenManageSharedLinks = (shareType) => {
+    const isShareType = Object.values(shareTypes).includes(shareType);
+    setInitialType(isShareType ? shareType : null);
+    if (isShareType) {
+      setCount((previousCount) => previousCount + 1);
+    }
     setFlag5(true);
   };
-  let value30 = React.useCallback((chatID22) => {
-    setChatID2(chatID22);
+  const updateChatID = useCallback((chatID) => {
+    setChatID(chatID);
   }, []);
-  let handleExportChats = React.useCallback(
+  const handleExportChats = useCallback(
     (value) =>
-      chatWorkspaceCallback5(
+      exportChats(
         {
           chatStoreRef,
           serverHostConfig,
@@ -72,27 +76,27 @@ export function useChatWorkspaceHandleExportChats({
       ),
     [serverHostConfig],
   );
-  let value31 = React.useCallback(
+  const handleSearchChats = useCallback(
     async (value, value3) =>
       await chatStoreRef.current.searchChats(value, value3),
     [],
   );
-  let value32 = React.useCallback(() => {
-    setFlag10(true);
+  const updateFlag2 = useCallback(() => {
+    setFlag(true);
   }, []);
-  let value33 = React.useCallback((plugin2) => {
-    if (plugin2) {
+  const value33 = useCallback((plugin) => {
+    if (plugin) {
       setIsOpen(true);
-      setPlugin(plugin2);
+      setPlugin(plugin);
     } else callback8("plugins");
   }, []);
-  let value34 = React.useCallback(
-    async (items, value) => {
+  const handleScheduleSync = useCallback(
+    async (items, folderID) => {
       callback3(
         await chatStoreRef.current.bulkUpdateChatFields(
           items.reduce((accumulator, item) => {
             accumulator[item] = {
-              folderID: value,
+              folderID,
               updatedAt: new Date(),
               syncedAt: null,
             };
@@ -104,40 +108,49 @@ export function useChatWorkspaceHandleExportChats({
     },
     [scheduleSync, callback3],
   );
-  let value35 = React.useCallback(
+  const hasManaged = useCallback(
     (value) => !!hostConfig.managed || hasPlanFeature(value, licensePayload),
     [licensePayload, hostConfig],
   );
-  let value36 = hostConfig.defaultCharacterID
-    ? items2.find((item) => item.id === hostConfig.defaultCharacterID)
+  const getSystemCharacter = hostConfig.defaultCharacterID
+    ? getSystemCharacters.find(
+        (getSystemCharacter) =>
+          getSystemCharacter.id === hostConfig.defaultCharacterID,
+      )
     : undefined;
-  let isChatFeatureEnabledResult = isChatFeatureEnabled(
+  const isChatFeatureEnabledResult = isChatFeatureEnabled(
     "showWorkspaceBar",
     hostConfig.chatFeatures,
   );
-  let value37 = React.useMemo(
+  const value37 = useMemo(
     () => ({
       serverHostConfig,
       licensePayload,
-      userCanUse: value35,
+      userCanUse: hasManaged,
       lastVerifiedToken,
       userDataStoreRef: chatStoreRef,
-      decryptPassword: text3,
+      decryptPassword,
     }),
-    [serverHostConfig, licensePayload, value35, lastVerifiedToken, text3],
+    [
+      serverHostConfig,
+      licensePayload,
+      hasManaged,
+      lastVerifiedToken,
+      decryptPassword,
+    ],
   );
   return {
     handleExportChats,
     handleOpenManageSharedLinks,
-    helper,
+    helper: updateFlag,
     isChatFeatureEnabledResult,
     value29,
-    value30,
-    value31,
-    value32,
+    value30: updateChatID,
+    value31: handleSearchChats,
+    value32: updateFlag2,
     value33,
-    value34,
-    value36,
+    value34: handleScheduleSync,
+    value36: getSystemCharacter,
     value37,
   };
 }

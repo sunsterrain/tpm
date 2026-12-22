@@ -1,237 +1,240 @@
-let options = {
-    js: "javascript",
-    mjs: "javascript",
-    cjs: "javascript",
-    jsx: "jsx",
-    ts: "typescript",
-    mts: "typescript",
-    cts: "typescript",
-    tsx: "tsx",
-    json: "json",
-    jsonc: "json",
-    py: "python",
-    rb: "ruby",
-    php: "php",
-    java: "java",
-    kt: "kotlin",
-    kts: "kotlin",
-    scala: "scala",
-    groovy: "groovy",
-    go: "go",
-    rs: "rust",
-    swift: "swift",
-    m: "objectivec",
-    c: "c",
-    h: "c",
-    cc: "cpp",
-    cpp: "cpp",
-    cxx: "cpp",
-    hpp: "cpp",
-    cs: "csharp",
-    vb: "vbnet",
-    bas: "visual-basic",
-    cls: "visual-basic",
-    frm: "visual-basic",
-    dart: "dart",
-    lua: "lua",
-    pl: "perl",
-    r: "r",
-    jl: "julia",
-    hs: "haskell",
-    ex: "elixir",
-    exs: "elixir",
-    clj: "clojure",
-    sh: "bash",
-    bash: "bash",
-    zsh: "bash",
-    ps1: "powershell",
-    bat: "batch",
-    cmd: "batch",
-    sql: "sql",
-    graphql: "graphql",
-    gql: "graphql",
-    proto: "protobuf",
-    css: "css",
-    scss: "scss",
-    less: "less",
-    html: "markup",
-    htm: "markup",
-    xml: "markup",
-    svg: "markup",
-    yaml: "yaml",
-    yml: "yaml",
-    toml: "toml",
-    ini: "ini",
-    diff: "diff",
-    patch: "diff",
-    tex: "latex",
+const options = {
+  js: "javascript",
+  mjs: "javascript",
+  cjs: "javascript",
+  jsx: "jsx",
+  ts: "typescript",
+  mts: "typescript",
+  cts: "typescript",
+  tsx: "tsx",
+  json: "json",
+  jsonc: "json",
+  py: "python",
+  rb: "ruby",
+  php: "php",
+  java: "java",
+  kt: "kotlin",
+  kts: "kotlin",
+  scala: "scala",
+  groovy: "groovy",
+  go: "go",
+  rs: "rust",
+  swift: "swift",
+  m: "objectivec",
+  c: "c",
+  h: "c",
+  cc: "cpp",
+  cpp: "cpp",
+  cxx: "cpp",
+  hpp: "cpp",
+  cs: "csharp",
+  vb: "vbnet",
+  bas: "visual-basic",
+  cls: "visual-basic",
+  frm: "visual-basic",
+  dart: "dart",
+  lua: "lua",
+  pl: "perl",
+  r: "r",
+  jl: "julia",
+  hs: "haskell",
+  ex: "elixir",
+  exs: "elixir",
+  clj: "clojure",
+  sh: "bash",
+  bash: "bash",
+  zsh: "bash",
+  ps1: "powershell",
+  bat: "batch",
+  cmd: "batch",
+  sql: "sql",
+  graphql: "graphql",
+  gql: "graphql",
+  proto: "protobuf",
+  css: "css",
+  scss: "scss",
+  less: "less",
+  html: "markup",
+  htm: "markup",
+  xml: "markup",
+  svg: "markup",
+  yaml: "yaml",
+  yml: "yaml",
+  toml: "toml",
+  ini: "ini",
+  diff: "diff",
+  patch: "diff",
+  tex: "latex",
+};
+const hasCodeExtension2 = (fileExtension) => options[fileExtension] || null;
+const DOCUMENT_FILE_FORMAT = Object.freeze({
+  TEXT: "text",
+  PDF: "pdf",
+  DOCX: "docx",
+  XLSX: "xlsx",
+  PPTX: "pptx",
+});
+const items = ["text/"];
+const set = new Set([
+  "application/json",
+  "application/yaml",
+  "application/x-yaml",
+  "application/x-python",
+  "application/javascript",
+  "application/x-shellscript",
+  "application/sql",
+  "image/svg+xml",
+]);
+const DOCUMENT_FORMATS = [
+  {
+    fileFormat: DOCUMENT_FILE_FORMAT.PPTX,
+    mimeTypes: new Set([
+      "application/vnd.openxmlformats-officedocument.presentationml.presentation",
+    ]),
+    extensions: new Set(["pptx"]),
   },
-  callback = (value) => options[value] || null,
-  DOCUMENT_FILE_FORMAT = Object.freeze({
-    TEXT: "text",
-    PDF: "pdf",
-    DOCX: "docx",
-    XLSX: "xlsx",
-    PPTX: "pptx",
-  }),
-  items = ["text/"],
-  set = new Set([
-    "application/json",
-    "application/yaml",
-    "application/x-yaml",
-    "application/x-python",
-    "application/javascript",
-    "application/x-shellscript",
-    "application/sql",
-    "image/svg+xml",
-  ]),
-  items2 = [
-    {
-      fileFormat: DOCUMENT_FILE_FORMAT.PPTX,
-      mimeTypes: new Set([
-        "application/vnd.openxmlformats-officedocument.presentationml.presentation",
-      ]),
-      extensions: new Set(["pptx"]),
-    },
-    {
-      fileFormat: DOCUMENT_FILE_FORMAT.PDF,
-      mimeTypes: new Set(["application/pdf"]),
-      extensions: new Set(["pdf"]),
-    },
-    {
-      fileFormat: DOCUMENT_FILE_FORMAT.DOCX,
-      mimeTypes: new Set([
-        "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-      ]),
-      extensions: new Set(["docx"]),
-    },
-    {
-      fileFormat: DOCUMENT_FILE_FORMAT.XLSX,
-      mimeTypes: new Set([
-        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        "application/vnd.ms-excel",
-        "application/vnd.ms-excel.sheet.macroenabled.12",
-        "application/vnd.ms-excel.sheet.binary.macroenabled.12",
-      ]),
-      extensions: new Set(["xlsx", "xlsm", "xlsb", "xls"]),
-    },
-    {
-      fileFormat: DOCUMENT_FILE_FORMAT.TEXT,
-      matchMime: (text) =>
-        items.some((item) => text.startsWith(item)) || set.has(text),
-      extensions: new Set([
-        "txt",
-        "md",
-        "markdown",
-        "csv",
-        "tsv",
-        "json",
-        "log",
-        "svg",
-      ]),
-    },
-  ],
-  callback2 = (text) => (typeof text == "string" ? text.toLowerCase() : ""),
-  getFileFormatFromMimeType = (text) => {
-    let callback2Result = callback2(text);
-    if (!callback2Result) return null;
-    for (let item of items2)
-      if (
-        item.mimeTypes?.has(callback2Result) ||
-        item.matchMime?.(callback2Result)
-      )
-        return item.fileFormat;
-    return null;
+  {
+    fileFormat: DOCUMENT_FILE_FORMAT.PDF,
+    mimeTypes: new Set(["application/pdf"]),
+    extensions: new Set(["pdf"]),
   },
-  getFileExtension = (text) =>
-    (typeof text == "string"
-      ? text.match(/\.([a-z0-9]{1,12})$/i)?.[1]?.toLowerCase()
-      : null) || null,
-  detectFileFormat = ({ mimeType, name }) => {
-    let fileFormatFromMimeType = getFileFormatFromMimeType(mimeType);
-    if (fileFormatFromMimeType) return fileFormatFromMimeType;
-    let fileExtension = getFileExtension(name);
-    return (
-      items2.find((item) => item.extensions?.has(fileExtension))?.fileFormat ||
-      null
-    );
+  {
+    fileFormat: DOCUMENT_FILE_FORMAT.DOCX,
+    mimeTypes: new Set([
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+    ]),
+    extensions: new Set(["docx"]),
   },
-  getFileFormat = (value) => {
-    let { fileFormat, type, name } = value.metadata || {};
-    return Object.values(DOCUMENT_FILE_FORMAT).includes(fileFormat) &&
-      fileFormat !== DOCUMENT_FILE_FORMAT.TEXT
-      ? fileFormat
-      : detectFileFormat({
-          mimeType: type,
-          name,
-        }) || fileFormat;
+  {
+    fileFormat: DOCUMENT_FILE_FORMAT.XLSX,
+    mimeTypes: new Set([
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+      "application/vnd.ms-excel",
+      "application/vnd.ms-excel.sheet.macroenabled.12",
+      "application/vnd.ms-excel.sheet.binary.macroenabled.12",
+    ]),
+    extensions: new Set(["xlsx", "xlsm", "xlsb", "xls"]),
   },
-  FILE_FORMAT = Object.freeze({
-    PDF: "pdf",
-    DOCX: "docx",
-    PPTX: "pptx",
-    SPREADSHEET: "spreadsheet",
-    MARKDOWN: "markdown",
-    HTML: "html",
-    CODE: "code",
-    TEXT: "text",
-    AUDIO: "audio",
-    VIDEO: "video",
-  }),
-  options2 = {
-    [DOCUMENT_FILE_FORMAT.PDF]: FILE_FORMAT.PDF,
-    [DOCUMENT_FILE_FORMAT.DOCX]: FILE_FORMAT.DOCX,
-    [DOCUMENT_FILE_FORMAT.PPTX]: FILE_FORMAT.PPTX,
-    [DOCUMENT_FILE_FORMAT.XLSX]: FILE_FORMAT.SPREADSHEET,
+  {
+    fileFormat: DOCUMENT_FILE_FORMAT.TEXT,
+    matchMime: (text) =>
+      items.some((item) => text.startsWith(item)) || set.has(text),
+    extensions: new Set([
+      "txt",
+      "md",
+      "markdown",
+      "csv",
+      "tsv",
+      "json",
+      "log",
+      "svg",
+    ]),
   },
-  set2 = new Set(["csv", "tsv"]),
-  set3 = new Set(["text/csv", "text/tab-separated-values"]),
-  set4 = new Set(["md", "markdown"]),
-  set5 = new Set(["text/markdown", "text/x-markdown"]),
-  set6 = new Set(["html", "htm", "svg"]),
-  set7 = new Set(["text/html", "image/svg+xml"]),
-  set8 = new Set([
-    "mp3",
-    "wav",
-    "m4a",
-    "aac",
-    "ogg",
-    "oga",
-    "opus",
-    "flac",
-    "weba",
-  ]),
-  set9 = new Set(["mp4", "m4v", "webm", "mov", "ogv"]),
-  set10 = new Set(["png", "jpg", "jpeg", "gif", "webp", "avif"]),
-  set11 = new Set([
-    "image/png",
-    "image/jpeg",
-    "image/gif",
-    "image/webp",
-    "image/avif",
-  ]);
-const hasCodeExtension = (value) =>
-  callback(getFileExtension(value.metadata?.name));
-const classifyPreviewFormat = (value) => {
-  let fileFormat = getFileFormat(value),
-    { type, name } = value.metadata || {},
-    options3 = {
-      extension: getFileExtension(name),
-      mimeType: callback2(type),
-    };
-  return value.type === "tm_text_file" ||
+];
+const toLowerCaseText = (text) =>
+  typeof text == "string" ? text.toLowerCase() : "";
+const getFileFormatFromMimeType = (text) => {
+  const callback2Result = toLowerCaseText(text);
+  if (!callback2Result) return null;
+  for (const item of DOCUMENT_FORMATS) {
+    if (
+      item.mimeTypes?.has(callback2Result) ||
+      item.matchMime?.(callback2Result)
+    )
+      return item.fileFormat;
+  }
+  return null;
+};
+const getFileExtension = (text) =>
+  (typeof text == "string"
+    ? text.match(/\.([a-z0-9]{1,12})$/i)?.[1]?.toLowerCase()
+    : null) || null;
+const detectFileFormat = ({ mimeType, name }) => {
+  const fileFormatFromMimeType = getFileFormatFromMimeType(mimeType);
+  if (fileFormatFromMimeType) return fileFormatFromMimeType;
+  const fileExtension = getFileExtension(name);
+  return (
+    DOCUMENT_FORMATS.find((item) => item.extensions?.has(fileExtension))
+      ?.fileFormat || null
+  );
+};
+const getFileFormat = (attachment) => {
+  const { fileFormat, type, name } = attachment.metadata || {};
+  return Object.values(DOCUMENT_FILE_FORMAT).includes(fileFormat) &&
+    fileFormat !== DOCUMENT_FILE_FORMAT.TEXT
+    ? fileFormat
+    : detectFileFormat({
+        mimeType: type,
+        name,
+      }) || fileFormat;
+};
+const FILE_FORMAT = Object.freeze({
+  PDF: "pdf",
+  DOCX: "docx",
+  PPTX: "pptx",
+  SPREADSHEET: "spreadsheet",
+  MARKDOWN: "markdown",
+  HTML: "html",
+  CODE: "code",
+  TEXT: "text",
+  AUDIO: "audio",
+  VIDEO: "video",
+});
+const FILE_FORMAT_BY_DOCUMENT_FORMAT = {
+  [DOCUMENT_FILE_FORMAT.PDF]: FILE_FORMAT.PDF,
+  [DOCUMENT_FILE_FORMAT.DOCX]: FILE_FORMAT.DOCX,
+  [DOCUMENT_FILE_FORMAT.PPTX]: FILE_FORMAT.PPTX,
+  [DOCUMENT_FILE_FORMAT.XLSX]: FILE_FORMAT.SPREADSHEET,
+};
+const TABLE_EXTENSIONS = new Set(["csv", "tsv"]);
+const TABLE_MIME_TYPES = new Set(["text/csv", "text/tab-separated-values"]);
+const MARKDOWN_EXTENSIONS = new Set(["md", "markdown"]);
+const MARKDOWN_MIME_TYPES = new Set(["text/markdown", "text/x-markdown"]);
+const HTML_EXTENSIONS = new Set(["html", "htm", "svg"]);
+const HTML_MIME_TYPES = new Set(["text/html", "image/svg+xml"]);
+const AUDIO_EXTENSIONS = new Set([
+  "mp3",
+  "wav",
+  "m4a",
+  "aac",
+  "ogg",
+  "oga",
+  "opus",
+  "flac",
+  "weba",
+]);
+const VIDEO_EXTENSIONS = new Set(["mp4", "m4v", "webm", "mov", "ogv"]);
+const IMAGE_EXTENSIONS = new Set(["png", "jpg", "jpeg", "gif", "webp", "avif"]);
+const IMAGE_MIME_TYPES = new Set([
+  "image/png",
+  "image/jpeg",
+  "image/gif",
+  "image/webp",
+  "image/avif",
+]);
+const hasCodeExtension = (attachment) =>
+  hasCodeExtension2(getFileExtension(attachment.metadata?.name));
+const classifyPreviewFormat = (attachment) => {
+  const fileFormat = getFileFormat(attachment);
+  const { type, name } = attachment.metadata || {};
+  const options3 = {
+    extension: getFileExtension(name),
+    mimeType: toLowerCaseText(type),
+  };
+  return attachment.type === "tm_text_file" ||
     fileFormat === DOCUMENT_FILE_FORMAT.TEXT
     ? (({ extension, mimeType }) =>
-        set2.has(extension) || set3.has(mimeType)
+        TABLE_EXTENSIONS.has(extension) || TABLE_MIME_TYPES.has(mimeType)
           ? FILE_FORMAT.SPREADSHEET
-          : set4.has(extension) || set5.has(mimeType)
+          : MARKDOWN_EXTENSIONS.has(extension) ||
+              MARKDOWN_MIME_TYPES.has(mimeType)
             ? FILE_FORMAT.MARKDOWN
-            : set6.has(extension) || set7.has(mimeType)
+            : HTML_EXTENSIONS.has(extension) || HTML_MIME_TYPES.has(mimeType)
               ? FILE_FORMAT.HTML
-              : callback(extension)
+              : hasCodeExtension2(extension)
                 ? FILE_FORMAT.CODE
                 : FILE_FORMAT.TEXT)(options3)
-    : options2[fileFormat] ||
+    : FILE_FORMAT_BY_DOCUMENT_FORMAT[fileFormat] ||
         (({ extension, mimeType }) =>
           mimeType.startsWith("audio/")
             ? FILE_FORMAT.AUDIO
@@ -239,27 +242,28 @@ const classifyPreviewFormat = (value) => {
               ? FILE_FORMAT.VIDEO
               : mimeType && mimeType !== "application/octet-stream"
                 ? null
-                : set8.has(extension)
+                : AUDIO_EXTENSIONS.has(extension)
                   ? FILE_FORMAT.AUDIO
-                  : set9.has(extension)
+                  : VIDEO_EXTENSIONS.has(extension)
                     ? FILE_FORMAT.VIDEO
                     : null)(options3) ||
         null;
 };
-const getFileTypeLabel = (value) => {
-  let fileFormat = getFileFormat(value),
-    fileExtension =
-      getFileExtension(value.metadata?.name) ||
-      (fileFormat && fileFormat !== "unknown" ? fileFormat : null);
+const getFileTypeLabel = (attachment) => {
+  const fileFormat = getFileFormat(attachment);
+  const fileExtension =
+    getFileExtension(attachment.metadata?.name) ||
+    (fileFormat && fileFormat !== "unknown" ? fileFormat : null);
   return fileExtension?.toUpperCase() || null;
 };
-const isImageAttachment = (value) => {
-  if (value.type === "tm_image_file" || value.type === "image_url") return true;
-  let callback2Result = callback2(value.metadata?.type);
+const isImageAttachment = (attachment) => {
+  if (attachment.type === "tm_image_file" || attachment.type === "image_url")
+    return true;
+  const callback2Result = toLowerCaseText(attachment.metadata?.type);
   return (
-    !!set11.has(callback2Result) ||
+    !!IMAGE_MIME_TYPES.has(callback2Result) ||
     ((!callback2Result || callback2Result === "application/octet-stream") &&
-      set10.has(getFileExtension(value.metadata?.name)))
+      IMAGE_EXTENSIONS.has(getFileExtension(attachment.metadata?.name)))
   );
 };
 export {

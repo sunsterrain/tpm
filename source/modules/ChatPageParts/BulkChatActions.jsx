@@ -8,7 +8,8 @@ import { CheckIcon } from "../icons/CheckIcon.jsx";
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import "../ChatPage.jsx";
-import { joinClassNames } from "../ChatUtilities.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+import "../ChatUtilities.jsx";
 import { useTextDirection } from "../i18n/TextDirectionHook.jsx";
 import {
   Menu,
@@ -19,7 +20,7 @@ import {
 } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import * as React from "react";
+import { Fragment } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
@@ -37,7 +38,7 @@ export function BulkChatActions({
   onDelete,
   onExit,
 }) {
-  let { inlineStartPlace } = useTextDirection();
+  const { inlineStartPlace } = useTextDirection();
   return (
     <div className={joinClassNames("z-30 transition-all duration-300 px-4")}>
       <Stack
@@ -60,14 +61,14 @@ export function BulkChatActions({
               >
                 <Trans
                   id="6XtCKk"
-                  values={{
+                  /* {selectedCount} selected */ values={{
                     selectedCount,
                   }}
                 />
                 <ChevronDownIcon className="w-4 h-4" />
               </MenuButton>
               <Transition
-                as={React.Fragment}
+                as={Fragment}
                 enter="transition ease-out duration-100"
                 enterFrom="transform opacity-0 scale-95"
                 enterTo="transform opacity-100 scale-100"
@@ -99,7 +100,7 @@ export function BulkChatActions({
                         )}
                       >
                         <CheckIcon className="w-4 h-4" />
-                        <Trans id="wgNoIs" />
+                        <Trans id="wgNoIs" /* Select all */ />
                       </Button>
                     )}
                   </MenuItem>
@@ -122,7 +123,7 @@ export function BulkChatActions({
                         )}
                       >
                         <CloseIcon className="w-4 h-4" />
-                        <Trans id="U-R4tW" />
+                        <Trans id="U-R4tW" /* Deselect all */ />
                       </Button>
                     )}
                   </MenuItem>
@@ -145,7 +146,7 @@ export function BulkChatActions({
                         )}
                       >
                         <ShuffleIcon className="w-4 h-4" />
-                        <Trans id="IikikE" />
+                        <Trans id="IikikE" /* Invert selections */ />
                       </Button>
                     )}
                   </MenuItem>
@@ -166,15 +167,15 @@ export function BulkChatActions({
                 disabled={selectedCount === 0}
               >
                 <Text hidden className="sm:inline">
-                  <Trans id="PwAfFX" />
+                  <Trans id="PwAfFX" /* Bulk actions */ />
                 </Text>
                 <MobileOnlyText>
-                  <Trans id="r1LXoG" />
+                  <Trans id="r1LXoG" /* Bulk */ />
                 </MobileOnlyText>
                 <ChevronDownIcon className="w-4 h-4" />
               </MenuButton>
               <Transition
-                as={React.Fragment}
+                as={Fragment}
                 enter="transition ease-out duration-100"
                 enterFrom="transform opacity-0 scale-95"
                 enterTo="transform opacity-100 scale-100"
@@ -194,7 +195,7 @@ export function BulkChatActions({
                         onClick={onIncludeInContext}
                         data-tooltip-id="global"
                         data-tooltip-content={i18n._({
-                          id: "Pp3b0e",
+                          id: "Pp3b0e" /* Include selected messages in the conversation context so the AI can see them in future res... */,
                         })}
                         data-tooltip-place={inlineStartPlace}
                         rounded="md"
@@ -211,7 +212,7 @@ export function BulkChatActions({
                         )}
                       >
                         <EyeIcon className="w-4 h-4" />
-                        <Trans id="8W_ZNi" />
+                        <Trans id="8W_ZNi" /* Include in context */ />
                       </Button>
                     )}
                   </MenuItem>
@@ -222,7 +223,7 @@ export function BulkChatActions({
                         onClick={onExcludeFromContext}
                         data-tooltip-id="global"
                         data-tooltip-content={i18n._({
-                          id: "9vsDNo",
+                          id: "9vsDNo" /* Exclude selected messages from the conversation context so the AI won't see them in future... */,
                         })}
                         data-tooltip-place={inlineStartPlace}
                         rounded="md"
@@ -239,7 +240,7 @@ export function BulkChatActions({
                         )}
                       >
                         <EyeOffIcon className="w-4 h-4" />
-                        <Trans id="9q4vMl" />
+                        <Trans id="9q4vMl" /* Exclude from context */ />
                       </Button>
                     )}
                   </MenuItem>
@@ -253,12 +254,12 @@ export function BulkChatActions({
                       )}
                       confirmText={() => (
                         <Text weight="semibold">
-                          <Trans id="Aqw8Kb" />
+                          <Trans id="Aqw8Kb" /* Sure? */ />
                         </Text>
                       )}
                     >
                       <TrashIcon className="w-4 h-4" />
-                      <Trans id="cnGeoo" />
+                      <Trans id="cnGeoo" /* Delete */ />
                     </ConfirmationButton>
                   </div>
                 </MenuItems>
@@ -271,7 +272,7 @@ export function BulkChatActions({
               className="truncate"
             >
               <CloseIcon className="w-4 h-4" />
-              <Trans id="ydzS9x" />
+              <Trans id="ydzS9x" /* Exit */ />
             </ThemedButton>
           </Row>
         </SplitRow>

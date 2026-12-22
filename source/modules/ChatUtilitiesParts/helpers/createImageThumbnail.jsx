@@ -5,9 +5,9 @@ export function createImageThumbnail(
   value4 = 0.8,
 ) {
   return new Promise((resolve) => {
-    let element = document.createElement("canvas"),
-      context = element.getContext("2d"),
-      image = new Image();
+    const element = document.createElement("canvas");
+    const context = element.getContext("2d");
+    const image = new Image();
     image.onload = () => {
       let { width, height } = image;
       if (width > height) {

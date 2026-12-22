@@ -1,5 +1,5 @@
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import * as React from "react";
+import { useCallback, useRef, useState } from "react";
 import {
   LexicalComposer,
   editorTheme,
@@ -31,10 +31,10 @@ import {
   CodeHighlightPlugin,
 } from "../Canvas.jsx";
 import { AppDialog } from "../Dialog.jsx";
-import { joinClassNames } from "../ChatUtilities.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+import "../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import "react/jsx-runtime";
 import { EditorToolbar } from "./EditorToolbar.jsx";
 import { DraftSync } from "./DraftSync.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
@@ -51,54 +51,54 @@ export const MarkdownEditor = ({
   toolbarProps,
   className,
 }) => {
-  let divRef = React.useRef(null),
-    textareaRef = React.useRef(null),
-    ref = React.useRef({
-      undo: [],
-      redo: [],
-      lastEdit: null,
-    }),
-    [isRaw, setIsRaw] = React.useState(false),
-    [state, setState] = React.useState(null),
-    helper = () => {
-      setState(null);
-      setIsRaw(true);
+  const divRef = useRef(null);
+  const textareaRef = useRef(null);
+  const ref = useRef({
+    undo: [],
+    redo: [],
+    lastEdit: null,
+  });
+  const [isRaw, setIsRaw] = useState(false);
+  const [state, setState] = useState(null);
+  const setOpen = () => {
+    setState(null);
+    setIsRaw(true);
+  };
+  const [_, callback] = useState(value ?? defaultValue);
+  const rawContent = value ?? _;
+  const handleNormalizationWarning = useCallback(
+    (onContinue) => {
+      setState({
+        onContinue,
+        source: rawContent,
+      });
     },
-    [_, callback] = React.useState(value ?? defaultValue),
-    value2 = value ?? _,
-    handleNormalizationWarning = React.useCallback(
-      (value3) => {
-        setState({
-          onContinue: value3,
-          source: value2,
-        });
-      },
-      [value2],
-    ),
-    handleChange = React.useCallback(
-      (value3) => {
-        callback(value3);
-        onChange(value3);
-      },
-      [onChange],
-    ),
-    callback2 = (value3) => {
-      let current = ref.current;
-      if (current[value3].length) {
-        current[value3 === "undo" ? "redo" : "undo"].push(value2);
-        handleChange(current[value3].pop());
-        current.lastEdit = null;
-        textareaRef.current?.focus();
-      }
+    [rawContent],
+  );
+  const handleChange = useCallback(
+    (inputValue) => {
+      callback(inputValue);
+      onChange(inputValue);
     },
-    [count, setCount] = React.useState(0);
+    [onChange],
+  );
+  const callback2 = (value3) => {
+    const current = ref.current;
+    if (current[value3].length) {
+      current[value3 === "undo" ? "redo" : "undo"].push(rawContent);
+      handleChange(current[value3].pop());
+      current.lastEdit = null;
+      textareaRef.current?.focus();
+    }
+  };
+  const [count, setCount] = useState(0);
   return (
     <Column
       className={joinClassNames(className)}
       onKeyDownCapture={(event) => {
         event.stopPropagation();
         if (isRaw && (event.metaKey || event.ctrlKey) && !event.altKey) {
-          let lowerCased = event.key.toLowerCase();
+          const lowerCased = event.key.toLowerCase();
           if (lowerCased === "z" || lowerCased === "y") {
             event.preventDefault();
             callback2(event.shiftKey || lowerCased === "y" ? "redo" : "undo");
@@ -136,7 +136,7 @@ export const MarkdownEditor = ({
           {...toolbarProps}
           editorRef={divRef}
           isRaw={isRaw}
-          rawContent={value2}
+          rawContent={rawContent}
           onToggleEditor={() => {
             ref.current = {
               undo: [],
@@ -151,32 +151,36 @@ export const MarkdownEditor = ({
         <AppDialog
           data-element-id="markdown-editor-normalize-dialog"
           open={!!state}
-          setOpen={helper}
+          setOpen={setOpen}
           showCloseButton={false}
         >
           <Stack space="4">
             <Heading scale="lg" weight="semibold">
-              <Trans id="tr6oTt" />
+              <Trans id="tr6oTt" /* Markdown formatting conflict found */ />
             </Heading>
             <Paragraph scale="sm">
-              <Trans id="kq_m9u" />
+              <Trans
+                id="kq_m9u" /* Your text conflicts with Markdown formatting. You can convert your text to Markdown to con... */
+              />
             </Paragraph>
             <WrappingRow justify="end" gap="2">
               <ThemedButton
                 data-element-id="markdown-editor-keep-original-button"
                 theme="transparent"
-                onClick={helper}
+                onClick={setOpen}
               >
-                <Trans id="u1ugSu" />
+                <Trans id="u1ugSu" /* Switch to Raw Editor */ />
               </ThemedButton>
               <ThemedButton
                 data-element-id="markdown-editor-continue-button"
                 onClick={() => {
-                  state?.source === value2 && state.onContinue();
+                  if (state?.source === rawContent) {
+                    state.onContinue();
+                  }
                   setState(null);
                 }}
               >
-                <Trans id="H6igrZ" />
+                <Trans id="H6igrZ" /* Convert and continue */ />
               </ThemedButton>
             </WrappingRow>
           </Stack>
@@ -186,24 +190,29 @@ export const MarkdownEditor = ({
             data-element-id="markdown-editor-raw-textarea"
             ref={textareaRef}
             aria-label={i18n._({
-              id: "-VGsS5",
+              id: "-VGsS5" /* Raw Editor */,
             })}
             autoFocus={true}
             spellCheck={false}
-            value={value2}
+            value={rawContent}
             maxLength={maxLength}
             onChange={(event) => {
-              let current = ref.current,
-                inputType = event.nativeEvent.inputType,
-                now = Date.now();
-              ([
-                "insertText",
-                "deleteContentBackward",
-                "deleteContentForward",
-              ].includes(inputType) &&
-                current.lastEdit?.inputType === inputType &&
-                now - current.lastEdit.time < 1e3) ||
-                current.undo.push(value2);
+              const current = ref.current;
+              const inputType = event.nativeEvent.inputType;
+              const now = Date.now();
+              if (
+                !(
+                  [
+                    "insertText",
+                    "deleteContentBackward",
+                    "deleteContentForward",
+                  ].includes(inputType) &&
+                  current.lastEdit?.inputType === inputType &&
+                  now - current.lastEdit.time < 1e3
+                )
+              ) {
+                current.undo.push(rawContent);
+              }
               current.redo = [];
               current.lastEdit = {
                 inputType,
@@ -236,7 +245,7 @@ export const MarkdownEditor = ({
           ErrorBoundary={LexicalErrorBoundary}
         />
         <DraftSync
-          value={value2}
+          rawContent={rawContent}
           onChange={handleChange}
           maxLength={maxLength}
           enabled={!isRaw && !state}

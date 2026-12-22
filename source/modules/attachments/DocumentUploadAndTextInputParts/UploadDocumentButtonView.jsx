@@ -1,8 +1,9 @@
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
-import * as React from "react";
+import { forwardRef, memo, useImperativeHandle, useRef, useState } from "react";
 import "../DocumentUploadAndTextInput.jsx";
 import { PaperclipIcon } from "../../ChatStorage.jsx";
-import { joinClassNames } from "../../ChatUtilities.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
+import "../../ChatUtilities.jsx";
 import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.jsx";
 import { saveBlob as ChatStorage_y } from "../../ChatStorage.jsx";
 import { filesToAttachments } from "../AttachmentContentBuilders.jsx";
@@ -10,34 +11,31 @@ import { useLingui } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import { HiddenInput } from "../../components/common/HiddenInput.jsx";
 export function createUploadDocumentButtonView() {
-  return React.memo(
-    React.forwardRef(function (
-      { onAttachmentsParsed, className, onTrack },
-      value,
-    ) {
-      let { i18n, _: _ } = useLingui(),
-        [isDisabled, setIsDisabled] = React.useState(false),
-        inputRef = React.useRef(null);
-      React.useImperativeHandle(value, () => ({
+  return memo(
+    forwardRef(function ({ onAttachmentsParsed, className, onTrack }, value) {
+      const { i18n, _ } = useLingui();
+      const [isDisabled, setIsDisabled] = useState(false);
+      const inputRef = useRef(null);
+      useImperativeHandle(value, () => ({
         click: () => {
           inputRef.current?.click();
         },
       }));
-      let handleChange = async (event) => {
+      const handleChange = async (event) => {
         setIsDisabled(true);
         try {
-          let array = Array.from(event.target.files),
-            items = await filesToAttachments(array, {
-              saveBlob: ChatStorage_y,
-            }),
-            mapped = items
-              .filter((item) => item instanceof Error)
-              .map((item) => item.message);
+          const array = Array.from(event.target.files);
+          const items = await filesToAttachments(array, {
+            saveBlob: ChatStorage_y,
+          });
+          const mapped = items
+            .filter((item) => item instanceof Error)
+            .map((item) => item.message);
           if (mapped.length) {
-            let joined = mapped.join(", ");
+            const joined = mapped.join(", ");
             toast.error(
               _({
-                id: "n8MJ9m",
+                id: "n8MJ9m" /* Unsupported files: {unsupportedFileNames} */,
                 values: {
                   unsupportedFileNames: joined,
                 },
@@ -49,13 +47,13 @@ export function createUploadDocumentButtonView() {
           );
         } catch (error) {
           console.error("Error while reading file: ", error);
-          let handleI18nMessageResult = handleI18nMessage({
+          const handleI18nMessageResult = handleI18nMessage({
             i18n,
             message: error.message,
           });
           toast.error(
             _({
-              id: "Uhcg5w",
+              id: "Uhcg5w" /* Error: {errorMessage} */,
               values: {
                 errorMessage: handleI18nMessageResult,
               },
@@ -71,7 +69,7 @@ export function createUploadDocumentButtonView() {
           data-element-id="upload-document-button"
           type="button"
           aria-label={_({
-            id: "xfXHtn",
+            id: "xfXHtn" /* Upload images/documents */,
           })}
           className={joinClassNames(
             className ||
@@ -83,7 +81,7 @@ export function createUploadDocumentButtonView() {
             inputRef.current?.click();
           }}
           data-tooltip-content={_({
-            id: "xfXHtn",
+            id: "xfXHtn" /* Upload images/documents */,
           })}
           data-tooltip-id="global"
         >

@@ -3,11 +3,10 @@ import { ChevronRightIcon } from "../../icons/ChevronRightIcon.jsx";
 import { ChevronDownIcon } from "../../icons/ChevronDownIcon.jsx";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
-import { JoinClassNames } from "../../ui/JoinClassNames.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
 import { getPluginIconUrl } from "../../Plugins.jsx";
 import { PlusIcon } from "../../ChatStorage.jsx";
 import { Trans } from "@lingui/react";
-import "react/jsx-runtime";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Column } from "../../components/ui/Column.jsx";
 import { Row } from "../../components/ui/Row.jsx";
@@ -23,18 +22,18 @@ import { TextLink } from "../../components/ui/TextLink.jsx";
 import { GrayBodyBlock } from "../../components/common/GrayBodyBlock.jsx";
 export function McpsStoreDetailBreadcrumbButton({
   headerLeading,
-  k: callback,
+  setState,
   onDetailChange,
-  O: O10,
+  O10,
   w: value,
-  F: F10,
+  handleAddConnections,
   y: value2,
-  S: S10,
-  C: C10,
+  setFlag,
+  C10,
   name,
   oauthCallbackURL,
-  f: callback2,
-  l: value3,
+  callback2,
+  length,
   _,
 }) {
   return (
@@ -44,18 +43,18 @@ export function McpsStoreDetailBreadcrumbButton({
         noShrink
         textSize="base"
         pb="4"
-        className={JoinClassNames(headerLeading ? "pt-4" : "")}
+        className={joinClassNames(headerLeading ? "pt-4" : "")}
       >
         <LinkButton
           data-element-id="mcps-store-detail-breadcrumb-button"
           onClick={() => {
-            callback(null);
+            setState(null);
             onDetailChange?.(false);
             O10(false);
           }}
           variant="linkMuted"
         >
-          <Trans id="-45XiS" />
+          <Trans id="-45XiS" /* MCPs */ />
         </LinkButton>
         <Text tone="body">/</Text>
         <Paragraph tone="strong" weight="semibold">
@@ -86,7 +85,7 @@ export function McpsStoreDetailBreadcrumbButton({
           </Row>
           <ThemedButton
             data-element-id="mcps-store-detail-install-button"
-            onClick={() => F10(value)}
+            onClick={() => handleAddConnections(value)}
             disabled={value2}
             theme="slate"
             className="flex-shrink-0"
@@ -96,7 +95,7 @@ export function McpsStoreDetailBreadcrumbButton({
             ) : (
               <PlusIcon className="w-4 h-4 shrink-0" />
             )}
-            <Trans id="TKQ7K-" />
+            <Trans id="TKQ7K-" /* Install */ />
           </ThemedButton>
         </SplitRow>
         <hr className="my-6" />
@@ -111,7 +110,7 @@ export function McpsStoreDetailBreadcrumbButton({
           <Stack space="4">
             <div>
               <Heading level={4} weight="semibold" mb="2">
-                <Trans id="Nu4oKW" />
+                <Trans id="Nu4oKW" /* Description */ />
               </Heading>
               <p className="text-gray-700 dark:text-gray-300">
                 {value.description}
@@ -123,7 +122,7 @@ export function McpsStoreDetailBreadcrumbButton({
             value.privacyPolicy ? (
               <div>
                 <Heading level={4} weight="semibold" mb="1">
-                  <Trans id="NCIYDF" />
+                  <Trans id="NCIYDF" /* Created by */ />
                 </Heading>
                 <WrappingRow
                   className="text-gray-700 dark:text-gray-300"
@@ -162,7 +161,7 @@ export function McpsStoreDetailBreadcrumbButton({
                         rel="noopener noreferrer"
                         variant="link"
                       >
-                        <Trans id="TvY_XA" />
+                        <Trans id="TvY_XA" /* Documentation */ />
                       </TextLink>
                       {(value.support || value.privacyPolicy) && (
                         <Text tone="faintGray">•</Text>
@@ -180,7 +179,7 @@ export function McpsStoreDetailBreadcrumbButton({
                         rel="noopener noreferrer"
                         variant="link"
                       >
-                        <Trans id="XYLcNv" />
+                        <Trans id="XYLcNv" /* Support */ />
                       </TextLink>
                       {value.privacyPolicy && <Text tone="faintGray">•</Text>}
                     </>
@@ -193,20 +192,22 @@ export function McpsStoreDetailBreadcrumbButton({
                       rel="noopener noreferrer"
                       variant="link"
                     >
-                      <Trans id="LcET2C" />
+                      <Trans id="LcET2C" /* Privacy Policy */ />
                     </TextLink>
                   ) : null}
                 </WrappingRow>
               </div>
             ) : null}
             <p className="px-3 py-2 bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-700 rounded-md text-amber-800 dark:text-amber-300 text-sm font-medium">
-              <Trans id="EJnRVT" />
+              <Trans
+                id="EJnRVT" /* Only use connectors from developers you trust. TypingMind does not control or verify the c... */
+              />
             </p>
             {value.approvedClientsOnly ? (
               <div className="px-3 py-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-700 rounded-md">
                 <Button
                   data-element-id="mcps-store-detail-warning-toggle-button"
-                  onClick={() => S10(!C10)}
+                  onClick={() => setFlag(!C10)}
                   fullWidth
                   layout="row"
                   gap="2"
@@ -224,7 +225,7 @@ export function McpsStoreDetailBreadcrumbButton({
                   >
                     <Trans
                       id="2ie2kg"
-                      values={{
+                      /* {connectorName} requires approval - registration may be needed */ values={{
                         connectorName: name,
                       }}
                     />
@@ -245,7 +246,7 @@ export function McpsStoreDetailBreadcrumbButton({
                     >
                       <Trans
                         id="CYx1PA"
-                        values={{
+                        /* {connectorName} currently only accepts connections from approved sources. You may need to... */ values={{
                           connectorName: name,
                         }}
                       />
@@ -258,7 +259,9 @@ export function McpsStoreDetailBreadcrumbButton({
                           weight="medium"
                           mb="1"
                         >
-                          <Trans id="xYbbJs" />
+                          <Trans
+                            id="xYbbJs" /* Your workspace redirect URL: */
+                          />
                         </Paragraph>
                         <Row gap="2">
                           <code className="flex-1 px-2 py-1 bg-white dark:bg-gray-800 border border-red-200 dark:border-red-600 rounded text-xs text-red-900 dark:text-red-100 break-all">
@@ -275,7 +278,7 @@ export function McpsStoreDetailBreadcrumbButton({
                         <Text weight="medium">
                           <Trans
                             id="4NtIm6"
-                            values={{
+                            /* More info about {connectorName} MCP: */ values={{
                               connectorName: name,
                             }}
                           />{" "}
@@ -290,7 +293,7 @@ export function McpsStoreDetailBreadcrumbButton({
                                 rel="noopener noreferrer"
                                 variant="danger"
                               >
-                                <Trans id="TvY_XA" />
+                                <Trans id="TvY_XA" /* Documentation */ />
                               </TextLink>
                               {(value.support || value.author?.url) && (
                                 <span className="text-red-400 dark:text-red-500">
@@ -311,7 +314,7 @@ export function McpsStoreDetailBreadcrumbButton({
                                 rel="noopener noreferrer"
                                 variant="danger"
                               >
-                                <Trans id="XYLcNv" />
+                                <Trans id="XYLcNv" /* Support */ />
                               </TextLink>
                               {value.author?.url && (
                                 <span className="text-red-400 dark:text-red-500">
@@ -330,7 +333,7 @@ export function McpsStoreDetailBreadcrumbButton({
                             >
                               {value.author.name ||
                                 callback2({
-                                  id: "VbeIOx",
+                                  id: "VbeIOx" /* Author */,
                                 })}
                             </TextLink>
                           ) : null}
@@ -346,7 +349,7 @@ export function McpsStoreDetailBreadcrumbButton({
             {value.url ? (
               <div>
                 <Heading level={4} weight="semibold" mb="1">
-                  <Trans id="drkIWs" />
+                  <Trans id="drkIWs" /* Connector URL */ />
                 </Heading>
                 <GrayBodyBlock>
                   <TextLink
@@ -367,22 +370,22 @@ export function McpsStoreDetailBreadcrumbButton({
                 <Heading level={4} weight="semibold" mb="2">
                   <Trans
                     id="zBszy4"
-                    values={{
-                      toolCount: value3,
+                    /* Available Tools ({toolCount}) */ values={{
+                      toolCount: length,
                     }}
                   />
                 </Heading>
                 <WrappingRow gap="2">
                   {(_ ? value.toolNames : value.toolNames.slice(0, 20)).map(
-                    (item) => (
+                    (toolName) => (
                       <Text
                         px="2"
                         py="1"
                         className="bg-gray-100 dark:bg-gray-700 rounded"
                         scale="sm"
-                        key={item}
+                        key={toolName}
                       >
-                        {item}
+                        {toolName}
                       </Text>
                     ),
                   )}
@@ -394,8 +397,8 @@ export function McpsStoreDetailBreadcrumbButton({
                     >
                       <Trans
                         id="EuqigI"
-                        values={{
-                          hiddenToolCount: value3 - 20,
+                        /* +{hiddenToolCount} more */ values={{
+                          hiddenToolCount: length - 20,
                         }}
                       />
                     </button>

@@ -10,7 +10,7 @@ import { TrashIcon } from "../../icons/TrashIcon.jsx";
 import { ConfirmationButton } from "../../ui/ConfirmationButton.jsx";
 import { ChevronUpIcon } from "../../icons/ChevronUpIcon.jsx";
 import { ThemedBadge } from "../../ui/ThemedBadge.jsx";
-import { JoinClassNames } from "../../ui/JoinClassNames.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
 import { useMountEffect } from "../../ui/MountEffectHook.jsx";
 import { endpointMethodOptions } from "../DynamicContextEndpointEditor.jsx";
 import {
@@ -22,8 +22,7 @@ import { FormLabel } from "../../components/ui/FormLabel.jsx";
 import { MutedText } from "../../components/ui/MutedText.jsx";
 import { NeutralButton } from "../../components/ui/NeutralButton.jsx";
 import { useLingui, Trans } from "@lingui/react";
-import * as React from "react";
-import "react/jsx-runtime";
+import { useState } from "react";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Column } from "../../components/ui/Column.jsx";
 import { Row } from "../../components/ui/Row.jsx";
@@ -42,63 +41,65 @@ export function EndpointList({
   disabled = false,
   additionalVariables,
 }) {
-  let { _: _ } = useLingui(),
-    [flag, setFlag] = React.useState(false),
-    [flag2, setFlag2] = React.useState(false),
-    [state, setState] = React.useState(null);
+  const { _ } = useLingui();
+  const [flag, setFlag] = useState(false);
+  const [showLoadingSpinner, setFlag2] = useState(false);
+  const [state, setState] = useState(null);
   useMountEffect(() => {
-    endpoint.name || setFlag(true);
+    if (!endpoint.name) {
+      setFlag(true);
+    }
   });
-  let callback = async () => {
-      setFlag2(true);
-      setState(null);
-      try {
-        let testFunctionResult = await testFunction({
-          endpoint,
-          variables: {
-            chatID: "test-chat-id",
-            characterID: "test-character-id",
-            userID: "test-user-id",
-            lastUserMessage: "This is a test message for Dynamic Context",
-          },
-        });
-        setState({
-          error: "",
-          text: testFunctionResult,
-        });
-      } catch (error) {
-        console.log("endpoint error", error);
-        setState({
-          error: error?.message,
-        });
-      }
-      setFlag2(false);
-    },
-    callback2 = () => (
-      <MutedText>
-        <Trans id="TJCWpw" />
-        {":"}{" "}
-        {[
-          "lastUserMessage",
-          "chatID",
-          ...(hasCharacterIDVariable ? ["characterID"] : []),
-          ...(hasUserIDVariable ? ["userID"] : []),
-          ...(additionalVariables || []),
-        ].map((item) => (
-          <code
-            className={JoinClassNames(INLINE_CODE_CLASS, "mx-0.5")}
-            key={item}
-          >{`{${item}}`}</code>
-        ))}
-      </MutedText>
-    );
+  const callback = async () => {
+    setFlag2(true);
+    setState(null);
+    try {
+      const testFunctionResult = await testFunction({
+        endpoint,
+        variables: {
+          chatID: "test-chat-id",
+          characterID: "test-character-id",
+          userID: "test-user-id",
+          lastUserMessage: "This is a test message for Dynamic Context",
+        },
+      });
+      setState({
+        error: "",
+        text: testFunctionResult,
+      });
+    } catch (error) {
+      console.log("endpoint error", error);
+      setState({
+        error: error?.message,
+      });
+    }
+    setFlag2(false);
+  };
+  const renderMutedText = () => (
+    <MutedText>
+      <Trans id="TJCWpw" /* Available variables */ />
+      {":"}{" "}
+      {[
+        "lastUserMessage",
+        "chatID",
+        ...(hasCharacterIDVariable ? ["characterID"] : []),
+        ...(hasUserIDVariable ? ["userID"] : []),
+        ...(additionalVariables || []),
+      ].map((item) => (
+        <code
+          className={joinClassNames(INLINE_CODE_CLASS, "mx-0.5")}
+          key={item}
+        >{`{${item}}`}</code>
+      ))}
+    </MutedText>
+  );
   return flag ? (
     <Stack
       data-element-id="dynamic-context-endpoint-item"
       data-element-key={endpoint.id}
       space="4"
       padding="4"
-      className={JoinClassNames(CARD_BORDER_CLASS)}
+      className={joinClassNames(CARD_BORDER_CLASS)}
     >
       <WrappingRow align="center" justify="between" gap="3">
         <Row gap="3" minZero>
@@ -108,7 +109,7 @@ export function EndpointList({
           >
             {endpoint.source === "static"
               ? _({
-                  id: "xeiujy",
+                  id: "xeiujy" /* Text */,
                 })
               : endpoint.method}
           </ThemedBadge>
@@ -126,7 +127,7 @@ export function EndpointList({
           >
             <ChevronUpIcon className="w-4 h-4" />
             <span>
-              <Trans id="H86f9p" />
+              <Trans id="H86f9p" /* Collapse */ />
             </span>
           </NeutralButton>
           {disabled ? null : (
@@ -140,14 +141,14 @@ export function EndpointList({
                 <>
                   <TrashIcon className="w-4 h-4" />
                   <span>
-                    <Trans id="Aqw8Kb" />
+                    <Trans id="Aqw8Kb" /* Sure? */ />
                   </span>
                 </>
               )}
             >
               <TrashIcon className="w-4 h-4" />
               <span>
-                <Trans id="t_YqKh" />
+                <Trans id="t_YqKh" /* Remove */ />
               </span>
             </ConfirmationButton>
           )}
@@ -155,27 +156,27 @@ export function EndpointList({
       </WrappingRow>
       <Stack space="2">
         <FormLabel as="div">
-          <Trans id="tbb3wK" />
+          <Trans id="tbb3wK" /* Context Name */ />
         </FormLabel>
         <StyledTextInput
           data-element-id="dynamic-context-endpoint-name-input"
           placeholder={_({
-            id: "L61QFT",
+            id: "L61QFT" /* Special instructions, latest data from API, etc. */,
           })}
           value={endpoint.name}
           onChange={(event) => {
             onFieldChange("name", event.target.value);
           }}
-          disabled={flag2 || disabled}
+          disabled={showLoadingSpinner || disabled}
         />
       </Stack>
       <Stack space="2">
         <FormLabel as="div">
-          <Trans id="rLpb3A" />
+          <Trans id="rLpb3A" /* Context Source */ />
         </FormLabel>
         <PrefixedSelect
           data-element-id="dynamic-context-endpoint-source-select"
-          disabled={flag2 || disabled}
+          disabled={showLoadingSpinner || disabled}
           value={endpoint.source}
           onChange={(event) => {
             onFieldChange("source", event.target.value);
@@ -184,13 +185,13 @@ export function EndpointList({
             {
               value: "http",
               label: _({
-                id: "TUtaJT",
+                id: "TUtaJT" /* Read from HTTP endpoint */,
               }),
             },
             {
               value: "static",
               label: _({
-                id: "rj0ayr",
+                id: "rj0ayr" /* Text prompt (with variables) */,
               }),
             },
           ]}
@@ -198,18 +199,18 @@ export function EndpointList({
       </Stack>
       {endpoint.source === "static" ? (
         <Stack space="2">
-          {callback2()}
+          {renderMutedText()}
           <StyledTextarea
             data-element-id="dynamic-context-endpoint-static-content-textarea"
             placeholder={_({
-              id: "ZMHXQC",
+              id: "ZMHXQC" /* Enter your prompt here... */,
             })}
             rows={3}
             value={endpoint.staticContent}
             onChange={(event) => {
               onFieldChange("staticContent", event.target.value);
             }}
-            disabled={flag2 || disabled}
+            disabled={showLoadingSpinner || disabled}
           />
         </Stack>
       ) : (
@@ -222,11 +223,11 @@ export function EndpointList({
           >
             <Stack noShrink fullWidth className="sm:w-40" space="2">
               <FormLabel as="div">
-                <Trans id="bHXYoC" />
+                <Trans id="bHXYoC" /* HTTP Method */ />
               </FormLabel>
               <PrefixedSelect
                 data-element-id="dynamic-context-endpoint-method-select"
-                disabled={flag2 || disabled}
+                disabled={showLoadingSpinner || disabled}
                 value={endpoint.method}
                 onChange={(event) => {
                   onFieldChange("method", event.target.value);
@@ -236,7 +237,7 @@ export function EndpointList({
             </Stack>
             <Stack fullWidth minZero space="2">
               <FormLabel as="div">
-                <Trans id="T3juzf" />
+                <Trans id="T3juzf" /* Endpoint URL */ />
               </FormLabel>
               <StyledTextInput
                 data-element-id="dynamic-context-endpoint-url-input"
@@ -245,7 +246,7 @@ export function EndpointList({
                 onChange={(event) => {
                   onFieldChange("url", event.target.value);
                 }}
-                disabled={flag2 || disabled}
+                disabled={showLoadingSpinner || disabled}
               />
             </Stack>
           </Column>
@@ -257,9 +258,9 @@ export function EndpointList({
                 onChange={(event) => {
                   onFieldChange("enableCache", event.target.checked);
                 }}
-                disabled={flag2 || disabled}
+                disabled={showLoadingSpinner || disabled}
                 labelClassName="text-sm"
-                label={<Trans id="7PDSeD" />}
+                label={<Trans id="7PDSeD" /* Enable Cache */ />}
               />
               <LabeledCheckbox
                 data-element-id="dynamic-context-endpoint-headers-checkbox"
@@ -267,9 +268,9 @@ export function EndpointList({
                 onChange={(event) => {
                   onFieldChange("hasHeaders", event.target.checked);
                 }}
-                disabled={flag2 || disabled}
+                disabled={showLoadingSpinner || disabled}
                 labelClassName="text-sm"
-                label={<Trans id="Ghn0ZA" />}
+                label={<Trans id="Ghn0ZA" /* Add Request Headers */ />}
               />
               {endpoint.method === "POST" ? (
                 <LabeledCheckbox
@@ -278,18 +279,18 @@ export function EndpointList({
                   onChange={(event) => {
                     onFieldChange("hasBody", event.target.checked);
                   }}
-                  disabled={flag2 || disabled}
+                  disabled={showLoadingSpinner || disabled}
                   labelClassName="text-sm"
-                  label={<Trans id="KVJGUP" />}
+                  label={<Trans id="KVJGUP" /* Add Request Body */ />}
                 />
               ) : null}
             </WrappingRow>
             {endpoint.method === "POST" && endpoint.hasBody ? (
               <Stack space="2">
                 <FormLabel as="div">
-                  <Trans id="yWOswz" />
+                  <Trans id="yWOswz" /* Request Body (JSON) */ />
                 </FormLabel>
-                {callback2()}
+                {renderMutedText()}
                 <StyledTextarea
                   data-element-id="dynamic-context-endpoint-body-textarea"
                   placeholder={`{
@@ -300,16 +301,16 @@ export function EndpointList({
                   onChange={(event) => {
                     onFieldChange("requestBody", event.target.value);
                   }}
-                  disabled={flag2 || disabled}
+                  disabled={showLoadingSpinner || disabled}
                 />
               </Stack>
             ) : null}
             {endpoint.hasHeaders ? (
               <Stack space="2">
                 <FormLabel as="div">
-                  <Trans id="ArNNAV" />
+                  <Trans id="ArNNAV" /* Request Headers (JSON) */ />
                 </FormLabel>
-                {callback2()}
+                {renderMutedText()}
                 <StyledTextarea
                   data-element-id="dynamic-context-endpoint-headers-textarea"
                   placeholder={`{
@@ -320,7 +321,7 @@ export function EndpointList({
                   onChange={(event) => {
                     onFieldChange("requestHeaders", event.target.value);
                   }}
-                  disabled={flag2 || disabled}
+                  disabled={showLoadingSpinner || disabled}
                 />
               </Stack>
             ) : null}
@@ -334,11 +335,11 @@ export function EndpointList({
             >
               <Stack fullWidth minZero space="2">
                 <FormLabel as="div">
-                  <Trans id="uL2j1y" />
+                  <Trans id="uL2j1y" /* Cache Refresh Policy */ />
                 </FormLabel>
                 <PrefixedSelect
                   data-element-id="dynamic-context-endpoint-cache-policy-select"
-                  disabled={flag2 || disabled}
+                  disabled={showLoadingSpinner || disabled}
                   value={endpoint.cacheRefreshPolicy}
                   onChange={(event) => {
                     onFieldChange("cacheRefreshPolicy", event.target.value);
@@ -347,19 +348,19 @@ export function EndpointList({
                     {
                       value: "REFRESH_NEVER",
                       label: _({
-                        id: "PPDN8S",
+                        id: "PPDN8S" /* No refresh. Use until cache expires. */,
                       }),
                     },
                     {
                       value: "REFRESH_PER_CHAT",
                       label: _({
-                        id: "PjpB64",
+                        id: "PjpB64" /* Refresh once per chat (or when cache expires) */,
                       }),
                     },
                     {
                       value: "REFRESH_PER_MESSAGE",
                       label: _({
-                        id: "rC5mbl",
+                        id: "rC5mbl" /* Refresh once per message (or when cache expires) */,
                       }),
                     },
                   ]}
@@ -367,11 +368,11 @@ export function EndpointList({
               </Stack>
               <Stack noShrink fullWidth className="sm:w-40" space="2">
                 <FormLabel as="div">
-                  <Trans id="KiUAH8" />
+                  <Trans id="KiUAH8" /* Cache Expire Time */ />
                 </FormLabel>
                 <PrefixedSelect
                   data-element-id="dynamic-context-endpoint-cache-duration-select"
-                  disabled={flag2 || disabled}
+                  disabled={showLoadingSpinner || disabled}
                   value={endpoint.cacheDurationHours}
                   onChange={(event) => {
                     onFieldChange(
@@ -384,7 +385,7 @@ export function EndpointList({
                   }).map((item, index) => ({
                     value: index + 1,
                     label: _({
-                      id: "M4fjIB",
+                      id: "M4fjIB" /* {0} hours */,
                       values: {
                         0: index + 1,
                       },
@@ -402,15 +403,15 @@ export function EndpointList({
               }}
               type="submit"
               className="!text-sm"
-              disabled={flag2 || disabled}
+              disabled={showLoadingSpinner || disabled}
             >
-              {flag2 ? (
+              {showLoadingSpinner ? (
                 <LoadingSpinner className="w-4 h-4" />
               ) : (
                 <ArrowRightIcon className="w-4 h-4" />
               )}
               <span>
-                <Trans id="NFYITQ" />
+                <Trans id="NFYITQ" /* Test Endpoint */ />
               </span>
             </ThemedButton>
           </div>
@@ -418,23 +419,25 @@ export function EndpointList({
             <Stack space="2">
               {state.error ? (
                 <RedSemiboldText>
-                  <Trans id="sCG3Yu" />
+                  <Trans id="sCG3Yu" /* Endpoint Test Failed: */ />
                 </RedSemiboldText>
               ) : (
                 <>
                   <GreenSemiboldText>
-                    <Trans id="Wagt7O" />
+                    <Trans id="Wagt7O" /* Endpoint Test Success: */ />
                     {" ("}
                     <Trans
                       id="IPXOXm"
-                      values={{
+                      /* {0} characters */ values={{
                         0: state.text?.length || 0,
                       }}
                     />
                     )
                   </GreenSemiboldText>
                   <MutedText>
-                    <Trans id="mIHRS_" />
+                    <Trans
+                      id="mIHRS_" /* Note: The content of the API response will be injected to the system prompt, keep your API... */
+                    />
                   </MutedText>
                 </>
               )}
@@ -468,7 +471,7 @@ export function EndpointList({
       transition="colors"
       padding="wide"
       align="start"
-      className={JoinClassNames(
+      className={joinClassNames(
         "py-3 gap-3 hover:bg-slate-900/5 dark:hover:bg-white/10",
         CARD_BORDER_CLASS,
       )}
@@ -479,7 +482,7 @@ export function EndpointList({
             theme="default-light"
             className="shrink-0 dark:bg-white/10 dark:text-white"
           >
-            <Trans id="xeiujy" />
+            <Trans id="xeiujy" /* Text */ />
           </ThemedBadge>
           <Text minZero grow flex className="flex-col">
             <Text scale="sm" weight="semibold" tone="strong" truncate>

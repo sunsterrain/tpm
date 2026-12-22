@@ -1,4 +1,4 @@
-import { reviewRatings, MirroredView, RatingView } from "../ChatPage.jsx";
+import { reviewRatings, AwardLeaf, StarRating } from "../ChatPage.jsx";
 import { SpriteImage } from "../i18n/SiteLocaleHook.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
@@ -7,7 +7,7 @@ import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 export function ReviewRatings() {
-  let { i18n, _: _ } = useLingui();
+  const { i18n, _ } = useLingui();
   return (
     <ResponsiveGrid
       columns={{
@@ -18,11 +18,11 @@ export function ReviewRatings() {
       gapY={6}
     >
       {reviewRatings.map((reviewRating) => {
-        let { stars } = reviewRating;
+        const { stars } = reviewRating;
         return (
           <Column align="center" gap="2" key={reviewRating.name}>
             <CenteredRow>
-              <MirroredView />
+              <AwardLeaf />
               <div className="w-[106px] text-center text-slate-900 dark:text-white">
                 <Paragraph nowrap className="text-[11px]" weight="semibold">
                   {i18n._(reviewRating.title)}
@@ -30,13 +30,13 @@ export function ReviewRatings() {
                 <Paragraph scale="sm" weight="semibold">
                   <Trans
                     id="mWJ-EL"
-                    values={{
+                    /* {0} stars */ values={{
                       0: reviewRating.stars,
                     }}
                   />
                 </Paragraph>
               </div>
-              <MirroredView mirrored={true} />
+              <AwardLeaf mirrored={true} />
             </CenteredRow>
             <Row gap="1.5">
               <SpriteImage
@@ -48,7 +48,7 @@ export function ReviewRatings() {
                 <img
                   src={reviewRating.starsImage}
                   alt={_({
-                    id: "AE6I7t",
+                    id: "AE6I7t" /* {stars} out of 5 */,
                     values: {
                       stars,
                     },
@@ -56,7 +56,7 @@ export function ReviewRatings() {
                   className="h-4 w-auto shrink-0"
                 />
               ) : (
-                <RatingView
+                <StarRating
                   rating={reviewRating.stars}
                   className={reviewRating.starColor}
                 />

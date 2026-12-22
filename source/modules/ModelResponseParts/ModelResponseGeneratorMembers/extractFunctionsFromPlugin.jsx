@@ -6,21 +6,21 @@ import {
 export async function extractFunctionsFromPlugin({ plugin, contextVariables }) {
   return (
     await Promise.all(
-      getPluginFunctions(plugin).map(async (item) => {
+      getPluginFunctions(plugin).map(async (pluginFunction) => {
         if (
-          item.implementationType === "http" ||
-          item.implementationType === "javascript" ||
-          item.implementationType === "tm_internal" ||
-          !item.implementationType
+          pluginFunction.implementationType === "http" ||
+          pluginFunction.implementationType === "javascript" ||
+          pluginFunction.implementationType === "tm_internal" ||
+          !pluginFunction.implementationType
         ) {
-          if (!item.openaiSpec)
+          if (!pluginFunction.openaiSpec)
             throw Error(`Plugin function missing openaiSpec: ${plugin.title}`);
           return {
-            id: item.id,
-            extractedOpenaiSpecs: [item.openaiSpec],
+            id: pluginFunction.id,
+            extractedOpenaiSpecs: [pluginFunction.openaiSpec],
           };
         }
-        if (item.implementationType === "mcp_http") {
+        if (pluginFunction.implementationType === "mcp_http") {
           let items;
           if (!this.getMCPClientWithLock)
             throw new PluginMCPConnectionError(
@@ -37,21 +37,21 @@ export async function extractFunctionsFromPlugin({ plugin, contextVariables }) {
                 ),
               expireInSeconds: 300,
             });
-          } catch (error2) {
-            if (error2 instanceof AuthenticationRequiredError)
+          } catch (error) {
+            if (error instanceof AuthenticationRequiredError)
               throw new PluginMCPConnectionError(
                 `Authentication failed for MCP connection "${plugin.title}". Check its settings or disable it, then try again.`,
               );
-            throw error2;
+            throw error;
           }
           return {
-            id: item.id,
-            name: item.name,
+            id: pluginFunction.id,
+            name: pluginFunction.name,
             extractedOpenaiSpecs: items
               .filter(
                 (item2) =>
-                  !item.disabledToolNames?.length ||
-                  !item.disabledToolNames.includes(item2.name),
+                  !pluginFunction.disabledToolNames?.length ||
+                  !pluginFunction.disabledToolNames.includes(item2.name),
               )
               .map((item2) => ({
                 name: item2.name,
@@ -61,29 +61,29 @@ export async function extractFunctionsFromPlugin({ plugin, contextVariables }) {
               })),
           };
         }
-        if (item.implementationType === "mcp") {
-          let items,
-            value = await this._getPluginMCPConnectorClient(plugin),
-            value2 = await this._getPluginOAuthToken(plugin);
+        if (pluginFunction.implementationType === "mcp") {
+          let items;
+          const value = await this._getPluginMCPConnectorClient(plugin);
+          const oauthToken = await this._getPluginOAuthToken(plugin);
           try {
             items = await value.getTools({
               serverID:
-                item.mcpDetails?.staticServerID ||
-                `${plugin.uuid}_${item.mcpDetails?.id}`,
+                pluginFunction.mcpDetails?.staticServerID ||
+                `${plugin.uuid}_${pluginFunction.mcpDetails?.id}`,
               serverConfig:
                 await this._getPluginFunctionMCPServerConfigWithVariables({
                   plugin,
-                  pluginFunction: item,
+                  pluginFunction,
                   contextVariables,
-                  oauthToken: value2,
+                  oauthToken,
                 }),
             });
-          } catch (error2) {
+          } catch (error) {
             console.error(
               "Error getting functions from plugin:",
               plugin.id,
               plugin.title,
-              error2,
+              error,
             );
             throw new PluginMCPConnectionError(
               `Plugin Error: unable to connect to MCP server. Please check your MCP servers connection and try again. (${plugin.title})`,
@@ -94,7 +94,7 @@ export async function extractFunctionsFromPlugin({ plugin, contextVariables }) {
               `Plugin Error: MCP server returned no results, please restart the MCP server and keep it running to use MCP tools. (${plugin.title})`,
             );
           return {
-            id: item.id,
+            id: pluginFunction.id,
             extractedOpenaiSpecs: items.map((item2) => ({
               name: item2.name,
               parameters: item2.inputSchema,

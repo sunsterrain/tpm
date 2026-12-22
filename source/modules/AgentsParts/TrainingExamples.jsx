@@ -10,7 +10,6 @@ import { ModelParametersEditor } from "../providers/ModelParametersEditor.jsx";
 import { ChevronRightIcon } from "../icons/ReactIconsSevenGlyphPack.jsx";
 import { MODEL_CATALOG } from "../ProviderCatalog.jsx";
 import { useLingui, Trans } from "@lingui/react";
-import "react/jsx-runtime";
 import { SpacedDisclosure } from "../components/common/SpacedDisclosure.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
@@ -33,109 +32,115 @@ export const TrainingExamples = ({
   orgUserGroups,
   allModels = MODEL_CATALOG,
 }) => {
-  let { _: _ } = useLingui();
+  const { _ } = useLingui();
   if (!character) return null;
-  let mapped = (character.appliedLimits || [])
-      .filter((item) =>
-        limitGroups?.find((limitGroup) => limitGroup.id === item.limitGroupID),
-      )
-      .map((item) => {
-        let name =
-            limitGroups.find(
-              (limitGroup) => limitGroup.id === item.limitGroupID,
-            ).name ||
-            _({
-              id: "PDJ-fA",
-            }),
-          value =
-            item.appliedRule === "include"
-              ? _({
-                  id: "CgnWAt",
-                })
-              : item.appliedRule === "exclude"
-                ? _({
-                    id: "dEuLtQ",
-                  })
-                : _({
-                    id: "UBpkWM",
-                  }),
-          joined =
-            (orgUserGroups && item.userTags
-              ? handleTagsOrgUserGroups({
-                  tags: item.userTags,
-                  orgUserGroups,
-                })
-              : []
-            )
-              .map((item2) => item2.name)
-              .join(", ") ||
-            _({
-              id: "EdQY6l",
-            });
-        return {
-          ...item,
-          limitGroup: name,
-          applyForUsers: value,
-          userGroups: joined,
-        };
-      }),
-    callback = ({ title, content }) => (
-      <>
-        <div className="h-px bg-gray-200 dark:bg-gray-700 my-4 first:hidden" />
-        <SpacedDisclosure open={true}>
-          <summary
-            className={
-              "cursor-default w-full hover:bg-gray-200 dark:hover:bg-gray-800 rounded-md px-2 py-2 flex items-center gap-1 text-lg font-bold [&[data-state=open]>svg]:rotate-90 transition-all"
-            }
-          >
-            <ChevronRightIcon className="h-4 w-4 text-gray-700 dark:text-gray-200 transition-all group-open:rotate-90 rtl:-scale-x-100 rtl:group-open:-rotate-90" />
-            <span>{title}</span>
-          </summary>
-          <div className="ps-7 pe-2">{content}</div>
-        </SpacedDisclosure>
-      </>
-    );
+  const mapped = (character.appliedLimits || [])
+    .filter((appliedLimit) =>
+      limitGroups?.find(
+        (limitGroup) => limitGroup.id === appliedLimit.limitGroupID,
+      ),
+    )
+    .map((appliedLimit) => {
+      const name =
+        limitGroups.find(
+          (limitGroup) => limitGroup.id === appliedLimit.limitGroupID,
+        ).name ||
+        _({
+          id: "PDJ-fA" /* Custom rules */,
+        });
+      const applyForUsers =
+        appliedLimit.appliedRule === "include"
+          ? _({
+              id: "CgnWAt" /* Users in specific groups */,
+            })
+          : appliedLimit.appliedRule === "exclude"
+            ? _({
+                id: "dEuLtQ" /* All users except users from specific groups */,
+              })
+            : _({
+                id: "UBpkWM" /* All users */,
+              });
+      const joined =
+        (orgUserGroups && appliedLimit.userTags
+          ? handleTagsOrgUserGroups({
+              tags: appliedLimit.userTags,
+              orgUserGroups,
+            })
+          : []
+        )
+          .map((item2) => item2.name)
+          .join(", ") ||
+        _({
+          id: "EdQY6l" /* None */,
+        });
+      return {
+        ...appliedLimit,
+        limitGroup: name,
+        applyForUsers,
+        userGroups: joined,
+      };
+    });
+  const callback = ({ title, content }) => (
+    <>
+      <div className="h-px bg-gray-200 dark:bg-gray-700 my-4 first:hidden" />
+      <SpacedDisclosure open={true}>
+        <summary
+          className={
+            "cursor-default w-full hover:bg-gray-200 dark:hover:bg-gray-800 rounded-md px-2 py-2 flex items-center gap-1 text-lg font-bold [&[data-state=open]>svg]:rotate-90 transition-all"
+          }
+        >
+          <ChevronRightIcon className="h-4 w-4 text-gray-700 dark:text-gray-200 transition-all group-open:rotate-90 rtl:-scale-x-100 rtl:group-open:-rotate-90" />
+          <span>{title}</span>
+        </summary>
+        <div className="ps-7 pe-2">{content}</div>
+      </SpacedDisclosure>
+    </>
+  );
   return (
     <div>
       {callback({
         title: _({
-          id: "Mc4C-Q",
+          id: "Mc4C-Q" /* General Information */,
         }),
         content: (
           <Column pb="5" gap="5">
-            <LabeledText label={<Trans id="M8er_5" />}>
+            <LabeledText label={<Trans id="M8er_5" /* Name: */ />}>
               {character?.title || (
                 <Text tone="captionGray" italic>
-                  <Trans id="EdQY6l" />
+                  <Trans id="EdQY6l" /* None */ />
                 </Text>
               )}
             </LabeledText>
-            <LabeledText label={<Trans id="Dvc8Qg" />}>
+            <LabeledText label={<Trans id="Dvc8Qg" /* Description: */ />}>
               {character?.description || (
                 <Text tone="captionGray" italic>
-                  <Trans id="EdQY6l" />
+                  <Trans id="EdQY6l" /* None */ />
                 </Text>
               )}
             </LabeledText>
-            <LabeledText label={<Trans id="U3s1Np" />}>
+            <LabeledText label={<Trans id="U3s1Np" /* Categories: */ />}>
               {character?.categories?.join(", ") || (
                 <Text tone="captionGray" italic>
-                  <Trans id="EdQY6l" />
+                  <Trans id="EdQY6l" /* None */ />
                 </Text>
               )}
             </LabeledText>
-            <LabeledText label={<Trans id="xvRniw" />}>
+            <LabeledText
+              label={<Trans id="xvRniw" /* Profile Picture URL: */ />}
+            >
               {character?.avatarURL || (
                 <Text tone="captionGray" italic>
-                  <Trans id="EdQY6l" />
+                  <Trans id="EdQY6l" /* None */ />
                 </Text>
               )}
             </LabeledText>
-            <LabeledText label={<Trans id="VKWKHR" />}>
+            <LabeledText
+              label={<Trans id="VKWKHR" /* Pin on the main page: */ />}
+            >
               {character?.pinned ? (
-                <Trans id="l75CjT" />
+                <Trans id="l75CjT" /* Yes */ />
               ) : (
-                <Trans id="1UzENP" />
+                <Trans id="1UzENP" /* No */ />
               )}
             </LabeledText>
           </Column>
@@ -143,22 +148,24 @@ export const TrainingExamples = ({
       })}
       {callback({
         title: _({
-          id: "WUMeSt",
+          id: "WUMeSt" /* System instruction */,
         }),
         content: (
           <Column pb="5" gap="5">
-            <LabeledText label={<Trans id="7RHUPf" />}>
+            <LabeledText label={<Trans id="7RHUPf" /* Content: */ />}>
               {character?.instruction || (
                 <Text tone="captionGray" italic>
-                  <Trans id="EdQY6l" />
+                  <Trans id="EdQY6l" /* None */ />
                 </Text>
               )}
             </LabeledText>
-            <LabeledText label={<Trans id="6lc3sN" />}>
+            <LabeledText
+              label={<Trans id="6lc3sN" /* Override system instructions: */ />}
+            >
               {character?.overrideSystemInstruction ? (
-                <Trans id="l75CjT" />
+                <Trans id="l75CjT" /* Yes */ />
               ) : (
-                <Trans id="1UzENP" />
+                <Trans id="1UzENP" /* No */ />
               )}
             </LabeledText>
           </Column>
@@ -166,27 +173,27 @@ export const TrainingExamples = ({
       })}
       {callback({
         title: _({
-          id: "2_J7Pw",
+          id: "2_J7Pw" /* Model & parameters */,
         }),
         content: (
           <Column pb="5" gap="5">
-            <LabeledText label={<Trans id="hDkkvu" />}>
+            <LabeledText label={<Trans id="hDkkvu" /* Model: */ />}>
               {character.isEnforceDefaultModel && character?.defaultModel ? (
                 allModels.find(
                   (allModel) => allModel.id === character.defaultModel,
                 )?.title ||
                 _({
-                  id: "hedKHR",
+                  id: "hedKHR" /* A custom model */,
                 })
               ) : (
                 <Text tone="captionGray" italic>
-                  <Trans id="EdQY6l" />
+                  <Trans id="EdQY6l" /* None */ />
                 </Text>
               )}
             </LabeledText>
             <div>
               <FieldLabel scale="base" weight="semibold">
-                <Trans id="n90Qyc" />
+                <Trans id="n90Qyc" /* Model parameters: */ />
               </FieldLabel>
               {character.isEnforceDefaultModel &&
               character.isEnforceModelParameters ? (
@@ -200,7 +207,7 @@ export const TrainingExamples = ({
                 </div>
               ) : (
                 <div className="whitespace-pre-line text-gray-500 italic">
-                  <Trans id="EdQY6l" />
+                  <Trans id="EdQY6l" /* None */ />
                 </div>
               )}
             </div>
@@ -209,14 +216,14 @@ export const TrainingExamples = ({
       })}
       {callback({
         title: _({
-          id: "ohUJJM",
+          id: "ohUJJM" /* Plugins */,
         }),
         content: (
           <Column pb="5" gap="5">
             {Object.values(character?.assignedPlugins || {})?.length ? (
               <ol className="list-decimal space-y-2">
                 {Object.values(character?.assignedPlugins || {})?.map(
-                  (item, index) => (
+                  (plugin, index) => (
                     <Row
                       as="li"
                       className="whitespace-pre-line"
@@ -224,15 +231,15 @@ export const TrainingExamples = ({
                       key={index}
                     >
                       <span>{index + 1}.</span>
-                      <PluginIcon plugin={item} />
-                      <span>{item.title}</span>
+                      <PluginIcon plugin={plugin} />
+                      <span>{plugin.title}</span>
                     </Row>
                   ),
                 )}
               </ol>
             ) : (
               <ItalicGrayBlock>
-                <Trans id="EdQY6l" />
+                <Trans id="EdQY6l" /* None */ />
               </ItalicGrayBlock>
             )}
           </Column>
@@ -240,36 +247,36 @@ export const TrainingExamples = ({
       })}
       {callback({
         title: _({
-          id: "TTBVi5",
+          id: "TTBVi5" /* Text-to-speech */,
         }),
         content: (
           <Column pb="5" gap="5">
             <div>
               <FieldLabel scale="base" weight="semibold">
-                <Trans id="GPIMoy" />
+                <Trans id="GPIMoy" /* Speech API: */ />
               </FieldLabel>
               {character?.isEnforceSpeechSettings ? (
                 character.speechSettings?.speechSource ===
                 "openai-text-to-speech" ? (
                   <div>
-                    <Trans id="lKxYcA" />
+                    <Trans id="lKxYcA" /* OpenAI Text-to-speech */ />
                   </div>
                 ) : character.speechSettings?.speechSource === "elevenlabs" ? (
                   <div>
-                    <Trans id="8wFbC2" />
+                    <Trans id="8wFbC2" /* ElevenLabs */ />
                   </div>
                 ) : character.speechSettings?.speechSource === "browser" ? (
                   <div>
-                    <Trans id="ZtCLxJ" />
+                    <Trans id="ZtCLxJ" /* Browser (Web Speech API) */ />
                   </div>
                 ) : (
                   <div>
-                    <Trans id="E_QGRL" />
+                    <Trans id="E_QGRL" /* Disabled */ />
                   </div>
                 )
               ) : (
                 <ItalicGrayBlock>
-                  <Trans id="EdQY6l" />
+                  <Trans id="EdQY6l" /* None */ />
                 </ItalicGrayBlock>
               )}
             </div>
@@ -278,17 +285,20 @@ export const TrainingExamples = ({
       })}
       {callback({
         title: _({
-          id: "cy9hKy",
+          id: "cy9hKy" /* Training files */,
         }),
         content: (
           <WrappingRow pb="5" gap="2">
             {character?.trainingFiles?.length ? (
-              character?.trainingFiles.map((item) => (
-                <AttachmentAndImageViewer attachmentFile={item} key={item.id} />
+              character?.trainingFiles.map((attachmentFile) => (
+                <AttachmentAndImageViewer
+                  attachmentFile={attachmentFile}
+                  key={attachmentFile.id}
+                />
               ))
             ) : (
               <ItalicGrayBlock>
-                <Trans id="EdQY6l" />
+                <Trans id="EdQY6l" /* None */ />
               </ItalicGrayBlock>
             )}
           </WrappingRow>
@@ -297,27 +307,35 @@ export const TrainingExamples = ({
       {showKnowledgeBaseSection
         ? callback({
             title: _({
-              id: "P0InwF",
+              id: "P0InwF" /* Knowledge base access */,
             }),
             content: (
               <Column pb="5" gap="5">
-                <LabeledText label={<Trans id="i192JR" />}>
+                <LabeledText label={<Trans id="i192JR" /* Scope: */ />}>
                   {character.trainingDataAcessibility ===
                   TRAINING_DATA_ACCESSIBILITY.NONE ? (
-                    <Trans id="F4BUzD" />
+                    <Trans
+                      id="F4BUzD" /* NOT allow to access to any data in knowledge base */
+                    />
                   ) : character.trainingDataAcessibility ===
                     TRAINING_DATA_ACCESSIBILITY.WITH_TAGS ? (
-                    <Trans id="TnJB0v" />
+                    <Trans
+                      id="TnJB0v" /* Only allow access to some knowledge base data based on tags */
+                    />
                   ) : (
-                    <Trans id="u6njmO" />
+                    <Trans
+                      id="u6njmO" /* Allow access to all data in knowledge base */
+                    />
                   )}
                 </LabeledText>
                 {character.trainingDataAcessibility ===
                 TRAINING_DATA_ACCESSIBILITY.WITH_TAGS ? (
-                  <LabeledText label={<Trans id="CXbH0B" />}>
+                  <LabeledText
+                    label={<Trans id="CXbH0B" /* Training Data Tags: */ />}
+                  >
                     {character?.trainingDataTags?.join(", ") || (
                       <Text tone="captionGray" italic>
-                        <Trans id="EdQY6l" />
+                        <Trans id="EdQY6l" /* None */ />
                       </Text>
                     )}
                   </LabeledText>
@@ -328,7 +346,7 @@ export const TrainingExamples = ({
         : null}
       {callback({
         title: _({
-          id: "tonI3H",
+          id: "tonI3H" /* Dynamic context */,
         }),
         content: (
           <Column pb="5" gap="5">
@@ -343,7 +361,7 @@ export const TrainingExamples = ({
               </div>
             ) : (
               <ItalicGrayBlock>
-                <Trans id="EdQY6l" />
+                <Trans id="EdQY6l" /* None */ />
               </ItalicGrayBlock>
             )}
           </Column>
@@ -351,7 +369,7 @@ export const TrainingExamples = ({
       })}
       {callback({
         title: _({
-          id: "ZFQJCK",
+          id: "ZFQJCK" /* Few-shot prompting */,
         }),
         content: (
           <Column pb="5" gap="5">
@@ -365,12 +383,14 @@ export const TrainingExamples = ({
                     <div>
                       <SplitRow gap="2">
                         <Stack weight="semibold" mb="1">
-                          <Trans id="y9LVx0" />:
+                          <Trans id="y9LVx0" /* User Message */ />:
                         </Stack>
                       </SplitRow>
                       <Paragraph mt="1">{trainingExample.userText}</Paragraph>
                     </div>
-                    <TitledParagraph title={<Trans id="fyOcj3" />}>
+                    <TitledParagraph
+                      title={<Trans id="fyOcj3" /* Assistant Response: */ />}
+                    >
                       {trainingExample.assistantText}
                     </TitledParagraph>
                   </OneTrainingExampleBlock>
@@ -378,7 +398,7 @@ export const TrainingExamples = ({
               </Stack>
             ) : (
               <ItalicGrayBlock>
-                <Trans id="EdQY6l" />
+                <Trans id="EdQY6l" /* None */ />
               </ItalicGrayBlock>
             )}
           </Column>
@@ -386,7 +406,7 @@ export const TrainingExamples = ({
       })}
       {callback({
         title: _({
-          id: "_IAPcI",
+          id: "_IAPcI" /* Welcome message */,
         }),
         content: (
           <Column pb="5" gap="5">
@@ -398,7 +418,7 @@ export const TrainingExamples = ({
               </Stack>
             ) : (
               <ItalicGrayBlock>
-                <Trans id="EdQY6l" />
+                <Trans id="EdQY6l" /* None */ />
               </ItalicGrayBlock>
             )}
           </Column>
@@ -406,7 +426,7 @@ export const TrainingExamples = ({
       })}
       {callback({
         title: _({
-          id: "sogJwa",
+          id: "sogJwa" /* Conversation starters */,
         }),
         content: (
           <Column pb="5" gap="5">
@@ -424,7 +444,7 @@ export const TrainingExamples = ({
               </Stack>
             ) : (
               <ItalicGrayBlock>
-                <Trans id="EdQY6l" />
+                <Trans id="EdQY6l" /* None */ />
               </ItalicGrayBlock>
             )}
           </Column>
@@ -433,7 +453,7 @@ export const TrainingExamples = ({
       {showUsageLimitsSection
         ? callback({
             title: _({
-              id: "uFPO5Q",
+              id: "uFPO5Q" /* Usage limits */,
             }),
             content: (
               <Column pb="5" gap="5">
@@ -449,7 +469,7 @@ export const TrainingExamples = ({
                             <Stack weight="semibold" mb="1">
                               <Trans
                                 id="p1R7Bt"
-                                values={{
+                                /* Limit #{0} */ values={{
                                   0: index + 1,
                                 }}
                               />
@@ -458,11 +478,15 @@ export const TrainingExamples = ({
                           </SplitRow>
                           <Paragraph mt="1">{item.limitGroup}</Paragraph>
                         </div>
-                        <TitledParagraph title={<Trans id="LAoKgo" />}>
+                        <TitledParagraph
+                          title={<Trans id="LAoKgo" /* Limit target: */ />}
+                        >
                           {item.applyForUsers}
                         </TitledParagraph>
                         {item.appliedRule != "all" ? (
-                          <TitledParagraph title={<Trans id="or5TTa" />}>
+                          <TitledParagraph
+                            title={<Trans id="or5TTa" /* User Groups: */ />}
+                          >
                             {item.userGroups}
                           </TitledParagraph>
                         ) : null}
@@ -471,7 +495,7 @@ export const TrainingExamples = ({
                   </Stack>
                 ) : (
                   <ItalicGrayBlock>
-                    <Trans id="EdQY6l" />
+                    <Trans id="EdQY6l" /* None */ />
                   </ItalicGrayBlock>
                 )}
               </Column>

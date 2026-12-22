@@ -5,52 +5,55 @@ const mergeResponses = ({
   deletedMessageUUIDs,
   deletedResponseIDs,
 }) => {
-  let items = [...remoteResponses],
-    value = Object.fromEntries(
-      remoteResponses.map((remoteResponse) => [
-        remoteResponse.id,
-        remoteResponse,
-      ]),
-    ),
-    set = new Set(deletedResponseIDs),
-    flag = false;
-  for (let localResponse of localResponses) {
+  const resolvedResponses = [...remoteResponses];
+  const value = Object.fromEntries(
+    remoteResponses.map((remoteResponse) => [
+      remoteResponse.id,
+      remoteResponse,
+    ]),
+  );
+  const set = new Set(deletedResponseIDs);
+  let hasChanges2 = false;
+  for (const localResponse of localResponses) {
     if (set.has(localResponse.id)) continue;
-    let valueEntry = value[localResponse.id];
+    const valueEntry = value[localResponse.id];
     if (valueEntry) {
-      let { hasChanges, resolvedMessages } = mergeMessages({
-          remoteMessages: valueEntry.messages || [],
-          localMessages: localResponse.messages || [],
-          deletedMessageUUIDs,
-          deletedResponseIDs,
-        }),
-        tokenUsage =
-          localResponse.tokenUsage &&
-          (!valueEntry.tokenUsage ||
-            new Date(localResponse.tokenUsage.recordedAt || 0) >
-              new Date(valueEntry.tokenUsage.recordedAt || 0));
+      const { hasChanges, resolvedMessages } = mergeMessages({
+        remoteMessages: valueEntry.messages || [],
+        localMessages: localResponse.messages || [],
+        deletedMessageUUIDs,
+        deletedResponseIDs,
+      });
+      const tokenUsage =
+        localResponse.tokenUsage &&
+        (!valueEntry.tokenUsage ||
+          new Date(localResponse.tokenUsage.recordedAt || 0) >
+            new Date(valueEntry.tokenUsage.recordedAt || 0));
       if (hasChanges || tokenUsage) {
-        let index = items.findIndex((item) => item.id === localResponse.id);
-        -1 !== index &&
-          (items[index] = {
-            ...items[index],
+        const index = resolvedResponses.findIndex(
+          (resolvedResponse) => resolvedResponse.id === localResponse.id,
+        );
+        if (index !== -1) {
+          resolvedResponses[index] = {
+            ...resolvedResponses[index],
             ...(tokenUsage
               ? {
                   tokenUsage: localResponse.tokenUsage,
                 }
               : {}),
             messages: resolvedMessages,
-          });
-        flag = true;
+          };
+        }
+        hasChanges2 = true;
       }
     } else {
-      items.push(localResponse);
-      flag = true;
+      resolvedResponses.push(localResponse);
+      hasChanges2 = true;
     }
   }
   return {
-    hasChanges: flag,
-    resolvedResponses: items,
+    hasChanges: hasChanges2,
+    resolvedResponses,
   };
 };
 export { mergeResponses };

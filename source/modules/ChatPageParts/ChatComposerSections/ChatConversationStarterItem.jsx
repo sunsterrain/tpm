@@ -5,7 +5,7 @@ import { i18n as CoreI18n } from "@lingui/core";
 import { EditPencilIcon } from "../../icons/EditPencilIcon.jsx";
 export function ChatConversationStarterItem({
   appendReplyAndSubmit,
-  callback17,
+  focusTextInput,
   callback33,
   conversationStarter,
   handleMessageContentUpdate,
@@ -15,7 +15,9 @@ export function ChatConversationStarterItem({
       data-element-id="chat-conversation-starter-item"
       data-element-key={conversationStarter.id}
       onClick={() => {
-        callback33() && appendReplyAndSubmit(conversationStarter.text || "");
+        if (callback33()) {
+          appendReplyAndSubmit(conversationStarter.text || "");
+        }
       }}
       className="text-slate-900 dark:text-white bg-slate-900/5 hover:bg-slate-900/10 dark:hover:bg-white/10 dark:bg-white/5 transition-colors"
       fullWidth
@@ -35,13 +37,13 @@ export function ChatConversationStarterItem({
       <IconButton
         data-element-id="chat-conversation-starter-edit-button"
         aria-label={CoreI18n._({
-          id: "_t9Hiz",
+          id: "_t9Hiz" /* Edit conversation starter */,
         })}
         onClick={(event) => {
           event.stopPropagation();
           event.preventDefault();
           handleMessageContentUpdate(conversationStarter.text);
-          callback17(true);
+          focusTextInput(true);
         }}
         data-tooltip-id="starter-tooltip"
         variant="menu"

@@ -1,14 +1,14 @@
 import { ChatItemSelectPanel } from "./SidebarChatItemViews/ChatItemSelectPanel.jsx";
-import * as React from "react";
-import { DepthView } from "../ChatPage.jsx";
-import { joinClassNames } from "../ChatUtilities.jsx";
+import { memo, useEffect, useRef, useState } from "react";
+import { FolderDepthLines } from "../ChatPage.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+import "../ChatUtilities.jsx";
 import { FOLLOW_APP_THEME } from "../state/ApplicationConstants.jsx";
 import { useResolvedSidebarTheme } from "../state/SidebarThemeHook.jsx";
 import { i18n } from "@lingui/core";
-import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 export function createSidebarChatItem() {
-  return React.memo(function ({
+  return memo(function ({
     chat,
     onMoveToFolder,
     thin,
@@ -35,53 +35,56 @@ export function createSidebarChatItem() {
     showShareMenu = true,
     depth = 0,
   }) {
-    let [flag, setFlag] = React.useState(false),
-      [state, setState] = React.useState(
-        chat.title ||
-          i18n._({
-            id: "q2-WzE",
-          }),
-      ),
-      ref = React.useRef(null);
-    React.useEffect(() => {
+    const [flag, setFlag] = useState(false);
+    const [chatTitle, setState] = useState(
+      chat.title ||
+        i18n._({
+          id: "q2-WzE" /* New Chat */,
+        }),
+    );
+    const ref = useRef(null);
+    useEffect(() => {
       setState(
         chat.title ||
           i18n._({
-            id: "q2-WzE",
+            id: "q2-WzE" /* New Chat */,
           }),
       );
     }, [chat.title]);
-    let helper = (event) => {
-        onToggleFavorite?.(chat);
-        event.preventDefault();
-        event.stopPropagation();
-      },
-      helper2 = () => {
-        setFlag(true);
-        setTimeout(() => {
-          ref.current.focus();
-          ref.current.setSelectionRange(state?.length || 0, state?.length || 0);
-        }, 100);
-      },
-      helper3 = () => {
+    const handleGlobal = (event) => {
+      onToggleFavorite?.(chat);
+      event.preventDefault();
+      event.stopPropagation();
+    };
+    const updateFlag = () => {
+      setFlag(true);
+      setTimeout(() => {
+        ref.current.focus();
+        ref.current.setSelectionRange(
+          chatTitle?.length || 0,
+          chatTitle?.length || 0,
+        );
+      }, 100);
+    };
+    const helper3 = () => {
+      setFlag(false);
+      setState(chat.title);
+    };
+    const helper4 = () => {
+      if (chatTitle) {
         setFlag(false);
-        setState(chat.title);
-      },
-      helper4 = () => {
-        if (state) {
-          setFlag(false);
-          onEditName(chat.id, state);
-        }
-      },
-      [value] = useResolvedSidebarTheme(FOLLOW_APP_THEME),
-      helper5 = () =>
-        syncFailureReason === "too_large"
-          ? i18n._({
-              id: "JaOTT3",
-            })
-          : i18n._({
-              id: "PagRX_",
-            });
+        onEditName(chat.id, chatTitle);
+      }
+    };
+    const [resolvedSidebarTheme] = useResolvedSidebarTheme(FOLLOW_APP_THEME);
+    const helper5 = () =>
+      syncFailureReason === "too_large"
+        ? i18n._({
+            id: "JaOTT3" /* This chat exceeds the sync size limit and could not be synced. Your local copy is still av... */,
+          })
+        : i18n._({
+            id: "PagRX_" /* This chat could not be synced. Your local copy is still available. */,
+          });
     return (
       <>
         <Stack
@@ -104,31 +107,31 @@ export function createSidebarChatItem() {
             paddingInlineStart: `calc(${16 * depth}px)`,
           }}
         >
-          <DepthView depth={depth} />
+          <FolderDepthLines depth={depth} />
           <ChatItemSelectPanel
             selected={selected}
             chat={chat}
-            S={flag}
+            S10={flag}
             onSelect={onSelect}
-            z={value}
+            resolvedSidebarTheme={resolvedSidebarTheme}
             thin={thin}
             loading={loading}
             onCheck={onCheck}
             checked={checked}
             overrideBotAvatarURL={overrideBotAvatarURL}
             fallbackAvatarURL={fallbackAvatarURL}
-            A={ref}
-            M={state}
-            R={helper4}
-            U={helper3}
-            I={setState}
+            A10={ref}
+            chatTitle={chatTitle}
+            R10={helper4}
+            U10={helper3}
+            setState={setState}
             highlightedTitle={highlightedTitle}
             syncFailureReason={syncFailureReason}
-            F={helper5}
+            F10={helper5}
             onDelete={onDelete}
-            P={helper}
+            handleGlobal={handleGlobal}
             onUnarchive={onUnarchive}
-            D={helper2}
+            updateFlag={updateFlag}
             onOpenTagsPopup={onOpenTagsPopup}
             onMoveToFolder={onMoveToFolder}
             onDuplicate={onDuplicate}

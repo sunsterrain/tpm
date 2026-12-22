@@ -1,11 +1,10 @@
 import { ConfigurableToggleSwitch } from "../ui/ConfigurableToggleSwitch.jsx";
-import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
-import * as React from "react";
-import { defaultModelParameters, joinClassNames } from "../ChatUtilities.jsx";
+import { useMemo } from "react";
+import { defaultModelParameters } from "../ChatUtilities.jsx";
 import "../ui/LabeledToggleSwitch.jsx";
 import { getToolNames } from "./OpenAIChatCompletionsAdapter.jsx";
-import { JsonEditorTextareaView } from "./ModelParametersEditorParts/JsonEditorTextareaView.jsx";
+import { JsonEditorTextarea } from "./ModelParametersEditorParts/JsonEditorTextarea.jsx";
 import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
@@ -21,32 +20,33 @@ import { SmallSlateCaption } from "../components/common/SmallSlateCaption.jsx";
 import { CapitalizedText } from "../components/common/CapitalizedText.jsx";
 import { ParameterField } from "../components/blocks/ParameterField.jsx";
 import { TotalRow } from "../components/blocks/TotalRow.jsx";
-let items = [
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+const items = [
   {
     label: "none",
     labelMsg: {
-      id: "rx-A3z",
+      id: "rx-A3z" /* Block none */,
     },
     value: "BLOCK_NONE",
   },
   {
     label: "few",
     labelMsg: {
-      id: "CqwVKx",
+      id: "CqwVKx" /* few */,
     },
     value: "BLOCK_ONLY_HIGH",
   },
   {
     label: "some",
     labelMsg: {
-      id: "nkDDjy",
+      id: "nkDDjy" /* some */,
     },
     value: "BLOCK_MEDIUM_AND_ABOVE",
   },
   {
     label: "most",
     labelMsg: {
-      id: "4_Hpmq",
+      id: "4_Hpmq" /* most */,
     },
     value: "BLOCK_LOW_AND_ABOVE",
   },
@@ -54,88 +54,88 @@ let items = [
 items.forEach((item, index) => {
   items[item.value] = index;
 });
-let items2 = [
+const SAFETY_CATEGORIES = [
   {
     label: {
-      id: "EyQMHI",
+      id: "EyQMHI" /* Harassment */,
     },
     name: "HARM_CATEGORY_HARASSMENT",
     defaultValue: "BLOCK_MEDIUM_AND_ABOVE",
   },
   {
     label: {
-      id: "LoVB_U",
+      id: "LoVB_U" /* Hate speech */,
     },
     name: "HARM_CATEGORY_HATE_SPEECH",
     defaultValue: "BLOCK_MEDIUM_AND_ABOVE",
   },
   {
     label: {
-      id: "xwwTVi",
+      id: "xwwTVi" /* Sexually explicit */,
     },
     name: "HARM_CATEGORY_SEXUALLY_EXPLICIT",
     defaultValue: "BLOCK_MEDIUM_AND_ABOVE",
   },
   {
     label: {
-      id: "-xHY_f",
+      id: "-xHY_f" /* Dangerous */,
     },
     name: "HARM_CATEGORY_DANGEROUS_CONTENT",
     defaultValue: "BLOCK_MEDIUM_AND_ABOVE",
   },
   {
     label: {
-      id: "LkEYm3",
+      id: "LkEYm3" /* Civic integrity */,
     },
     name: "HARM_CATEGORY_CIVIC_INTEGRITY",
     defaultValue: "BLOCK_NONE",
   },
 ];
-let items3 = [
+const REASONING_EFFORT_OPTIONS = [
   {
     label: {
-      id: "EdQY6l",
+      id: "EdQY6l" /* None */,
     },
     value: "none",
   },
   {
     label: {
-      id: "8GG-Pa",
+      id: "8GG-Pa" /* Minimal */,
     },
     value: "minimal",
   },
   {
     label: {
-      id: "nTWWCZ",
+      id: "nTWWCZ" /* Low */,
     },
     value: "low",
   },
   {
     label: {
-      id: "agPptk",
+      id: "agPptk" /* Medium */,
     },
     value: "medium",
   },
   {
     label: {
-      id: "yx_fMc",
+      id: "yx_fMc" /* High */,
     },
     value: "high",
   },
   {
     label: {
-      id: "3Ski8l",
+      id: "3Ski8l" /* Extra High */,
     },
     value: "xhigh",
   },
   {
     label: {
-      id: "CK1KXz",
+      id: "CK1KXz" /* Max */,
     },
     value: "max",
   },
 ];
-let text =
+const labelClassName =
   "antialiased font-semibold flex items-center gap-x-2 sm:flex-nowrap flex-wrap";
 function ModelParametersEditor({
   modelParameters = {},
@@ -144,58 +144,59 @@ function ModelParametersEditor({
   allowCustomParams = false,
   readOnly,
 }) {
-  let { i18n, _: _ } = useLingui(),
-    {
-      temperature,
-      presencePenalty,
-      frequencyPenalty,
-      topP,
-      topK,
-      maxTokens,
-      safetySettings,
-      reasoningEffort,
-      promptCachingEnabled,
-      contextLimit,
-      extraModelParamsEnabled,
-      extraModelParamsJSON,
-      imageSize,
-    } = modelParameters,
-    value = React.useMemo(
-      () => new Set(getToolNames(supportedParameters)),
-      [supportedParameters],
-    ),
-    value2 = React.useMemo(
-      () =>
-        Object.fromEntries(
-          supportedParameters
-            .filter(
-              (supportedParameter) => typeof supportedParameter == "object",
-            )
-            .map((item) => [item.name, item]),
-        ),
-      [supportedParameters],
-    ),
-    items4 = React.useMemo(
-      () =>
-        value2.reasoningEffort?.options
-          ? items3.filter((item) =>
-              value2.reasoningEffort.options.includes(item.value),
-            )
-          : items3,
-      [value2],
-    ),
-    isMissing =
-      !reasoningEffort || items4.some((item) => item.value === reasoningEffort);
+  const { i18n, _ } = useLingui();
+  const {
+    temperature,
+    presencePenalty,
+    frequencyPenalty,
+    topP,
+    topK,
+    maxTokens,
+    safetySettings,
+    reasoningEffort,
+    promptCachingEnabled,
+    contextLimit,
+    extraModelParamsEnabled,
+    extraModelParamsJSON,
+    imageSize,
+  } = modelParameters;
+  const getToolNameSet = useMemo(
+    () => new Set(getToolNames(supportedParameters)),
+    [supportedParameters],
+  );
+  const value2 = useMemo(
+    () =>
+      Object.fromEntries(
+        supportedParameters
+          .filter((supportedParameter) => typeof supportedParameter == "object")
+          .map((supportedParameter) => [
+            supportedParameter.name,
+            supportedParameter,
+          ]),
+      ),
+    [supportedParameters],
+  );
+  const items4 = useMemo(
+    () =>
+      value2.reasoningEffort?.options
+        ? REASONING_EFFORT_OPTIONS.filter((item) =>
+            value2.reasoningEffort.options.includes(item.value),
+          )
+        : REASONING_EFFORT_OPTIONS,
+    [value2],
+  );
+  const isMissing =
+    !reasoningEffort || items4.some((item) => item.value === reasoningEffort);
   return (
     <fieldset disabled={readOnly} className="space-y-4">
-      {value.has("contextLimit") && (
+      {getToolNameSet.has("contextLimit") && (
         <div>
-          <div className={text}>
+          <div className={labelClassName}>
             <span>
-              <Trans id="7ki9Qg" />{" "}
+              <Trans id="7ki9Qg" /* Context limit: */ />{" "}
               {Number(contextLimit) === 0
                 ? _({
-                    id: "kS_gaE",
+                    id: "kS_gaE" /* (All) */,
                   })
                 : contextLimit}
             </span>
@@ -212,7 +213,7 @@ function ModelParametersEditor({
                 scale="xs"
                 antialiased
               >
-                (<Trans id="L-rMC9" />)
+                (<Trans id="L-rMC9" /* Reset to default */ />)
               </LinkButton>
             )}
           </div>
@@ -222,7 +223,9 @@ function ModelParametersEditor({
             mt="1"
             mb="2"
           >
-            <Trans id="k2UV77" />
+            <Trans
+              id="k2UV77" /* The number of messages to include in the context for the AI assistant. When set to 1, the... */
+            />
           </Stack>
           <SelectField
             data-element-id="context-limit-select"
@@ -240,11 +243,11 @@ function ModelParametersEditor({
             {Array.from(Array(101).keys()).map((item) => (
               <option value={item} key={item}>
                 {item === 0 ? (
-                  <Trans id="98vSRA" />
+                  <Trans id="98vSRA" /* All Previous Messages */ />
                 ) : (
                   <Trans
                     id="rt-E3q"
-                    values={{
+                    /* Last {i} messages */ values={{
                       i: item,
                     }}
                   />
@@ -254,17 +257,17 @@ function ModelParametersEditor({
           </SelectField>
         </div>
       )}
-      {value.has("temperature") && (
+      {getToolNameSet.has("temperature") && (
         <ParameterField
-          labelClassName={text}
+          labelClassName={labelClassName}
           label={
             <Trans
               id="r6Q6b1"
-              values={{
+              /* Temperature: {0} */ values={{
                 0:
                   temperature === null
                     ? _({
-                        id: "23umQ0",
+                        id: "23umQ0" /* DEFAULT */,
                       })
                     : temperature,
               }}
@@ -283,7 +286,7 @@ function ModelParametersEditor({
                 weight="semibold"
                 scale="xs"
               >
-                (<Trans id="o-XJ9D" />)
+                (<Trans id="o-XJ9D" /* Change */ />)
               </LinkButton>
             ) : (
               <LinkButton
@@ -297,11 +300,15 @@ function ModelParametersEditor({
                 weight="semibold"
                 scale="xs"
               >
-                (<Trans id="L-rMC9" />)
+                (<Trans id="L-rMC9" /* Reset to default */ />)
               </LinkButton>
             )
           }
-          hint={<Trans id="ScdGLq" />}
+          hint={
+            <Trans
+              id="ScdGLq" /* Higher values like 0.8 will make the output more random, while lower values like 0.2 will... */
+            />
+          }
         >
           {temperature !== null && (
             <>
@@ -324,30 +331,30 @@ function ModelParametersEditor({
                 className="text-slate-600 dark:text-slate-400"
               >
                 <div>
-                  <Trans id="6LWacs" />
+                  <Trans id="6LWacs" /* Precise */ />
                 </div>
                 <div>
-                  <Trans id="proQUv" />
+                  <Trans id="proQUv" /* Neutral */ />
                 </div>
                 <div>
-                  <Trans id="0xD_Jm" />
+                  <Trans id="0xD_Jm" /* Creative */ />
                 </div>
               </SplitRow>
             </>
           )}
         </ParameterField>
       )}
-      {value.has("presencePenalty") && (
+      {getToolNameSet.has("presencePenalty") && (
         <ParameterField
-          labelClassName={text}
+          labelClassName={labelClassName}
           label={
             <Trans
               id="DtKN3n"
-              values={{
+              /* Presence penalty: {0} */ values={{
                 0:
                   presencePenalty === null
                     ? _({
-                        id: "23umQ0",
+                        id: "23umQ0" /* DEFAULT */,
                       })
                     : presencePenalty,
               }}
@@ -366,7 +373,7 @@ function ModelParametersEditor({
                 weight="semibold"
                 scale="xs"
               >
-                (<Trans id="o-XJ9D" />)
+                (<Trans id="o-XJ9D" /* Change */ />)
               </LinkButton>
             ) : (
               <LinkButton
@@ -380,11 +387,15 @@ function ModelParametersEditor({
                 weight="semibold"
                 scale="xs"
               >
-                (<Trans id="L-rMC9" />)
+                (<Trans id="L-rMC9" /* Reset to default */ />)
               </LinkButton>
             )
           }
-          hint={<Trans id="ED63fq" />}
+          hint={
+            <Trans
+              id="ED63fq" /* How much to penalize new tokens based on whether they appear in the text so far. Increases... */
+            />
+          }
         >
           {presencePenalty !== null && (
             <>
@@ -403,24 +414,24 @@ function ModelParametersEditor({
                 }
               />
               <TotalRow
-                label={<Trans id="kJygHz" />}
-                value={<Trans id="9ElpTL" />}
+                label={<Trans id="kJygHz" /* Balanced */ />}
+                message={<Trans id="9ElpTL" /* Open-minded */ />}
               />
             </>
           )}
         </ParameterField>
       )}
-      {value.has("frequencyPenalty") && (
+      {getToolNameSet.has("frequencyPenalty") && (
         <ParameterField
-          labelClassName={text}
+          labelClassName={labelClassName}
           label={
             <Trans
               id="CHoLVk"
-              values={{
+              /* Frequency penalty: {0} */ values={{
                 0:
                   frequencyPenalty === null
                     ? _({
-                        id: "23umQ0",
+                        id: "23umQ0" /* DEFAULT */,
                       })
                     : frequencyPenalty,
               }}
@@ -439,7 +450,7 @@ function ModelParametersEditor({
                 weight="semibold"
                 scale="xs"
               >
-                (<Trans id="o-XJ9D" />)
+                (<Trans id="o-XJ9D" /* Change */ />)
               </LinkButton>
             ) : (
               <LinkButton
@@ -453,11 +464,15 @@ function ModelParametersEditor({
                 weight="semibold"
                 scale="xs"
               >
-                (<Trans id="L-rMC9" />)
+                (<Trans id="L-rMC9" /* Reset to default */ />)
               </LinkButton>
             )
           }
-          hint={<Trans id="lIWqIu" />}
+          hint={
+            <Trans
+              id="lIWqIu" /* How much to penalize new tokens based on their existing frequency in the text so far. Decr... */
+            />
+          }
         >
           {frequencyPenalty !== null && (
             <>
@@ -476,24 +491,24 @@ function ModelParametersEditor({
                 }
               />
               <TotalRow
-                label={<Trans id="kJygHz" />}
-                value={<Trans id="ypjVz9" />}
+                label={<Trans id="kJygHz" /* Balanced */ />}
+                message={<Trans id="ypjVz9" /* Less Repetition */ />}
               />
             </>
           )}
         </ParameterField>
       )}
-      {value.has("topP") && (
+      {getToolNameSet.has("topP") && (
         <ParameterField
-          labelClassName={text}
+          labelClassName={labelClassName}
           label={
             <Trans
               id="fvdi5P"
-              values={{
+              /* Top P: {0} */ values={{
                 0:
                   topP === null
                     ? _({
-                        id: "23umQ0",
+                        id: "23umQ0" /* DEFAULT */,
                       })
                     : topP,
               }}
@@ -512,7 +527,7 @@ function ModelParametersEditor({
                 weight="semibold"
                 scale="xs"
               >
-                (<Trans id="o-XJ9D" />)
+                (<Trans id="o-XJ9D" /* Change */ />)
               </LinkButton>
             ) : (
               <LinkButton
@@ -526,11 +541,15 @@ function ModelParametersEditor({
                 weight="semibold"
                 scale="xs"
               >
-                (<Trans id="L-rMC9" />)
+                (<Trans id="L-rMC9" /* Reset to default */ />)
               </LinkButton>
             )
           }
-          hint={<Trans id="p1aRIt" />}
+          hint={
+            <Trans
+              id="p1aRIt" /* An alternative to sampling with temperature, called nucleus sampling, where the model cons... */
+            />
+          }
         >
           {topP !== null && (
             <>
@@ -549,24 +568,24 @@ function ModelParametersEditor({
                 }
               />
               <TotalRow
-                label={<Trans id="6LWacs" />}
-                value={<Trans id="0xD_Jm" />}
+                label={<Trans id="6LWacs" /* Precise */ />}
+                message={<Trans id="0xD_Jm" /* Creative */ />}
               />
             </>
           )}
         </ParameterField>
       )}
-      {value.has("topK") && (
+      {getToolNameSet.has("topK") && (
         <ParameterField
-          labelClassName={text}
+          labelClassName={labelClassName}
           label={
             <Trans
               id="VhAZmC"
-              values={{
+              /* Top K: {0} */ values={{
                 0:
                   topK === null
                     ? _({
-                        id: "23umQ0",
+                        id: "23umQ0" /* DEFAULT */,
                       })
                     : topK,
               }}
@@ -585,7 +604,7 @@ function ModelParametersEditor({
                 weight="semibold"
                 scale="xs"
               >
-                (<Trans id="o-XJ9D" />)
+                (<Trans id="o-XJ9D" /* Change */ />)
               </LinkButton>
             ) : (
               <LinkButton
@@ -599,11 +618,15 @@ function ModelParametersEditor({
                 weight="semibold"
                 scale="xs"
               >
-                (<Trans id="L-rMC9" />)
+                (<Trans id="L-rMC9" /* Reset to default */ />)
               </LinkButton>
             )
           }
-          hint={<Trans id="FjIVLO" />}
+          hint={
+            <Trans
+              id="FjIVLO" /* Only sample from the top K options for each subsequent token. Used to remove "long tail" l... */
+            />
+          }
         >
           {topK !== null && (
             <input
@@ -624,17 +647,17 @@ function ModelParametersEditor({
           )}
         </ParameterField>
       )}
-      {value.has("maxTokens") && (
+      {getToolNameSet.has("maxTokens") && (
         <ParameterField
-          labelClassName={text}
+          labelClassName={labelClassName}
           label={
             <Trans
               id="YUSYqz"
-              values={{
+              /* Max tokens: {0} */ values={{
                 0:
                   maxTokens === null
                     ? _({
-                        id: "23umQ0",
+                        id: "23umQ0" /* DEFAULT */,
                       })
                     : maxTokens,
               }}
@@ -653,7 +676,7 @@ function ModelParametersEditor({
                 weight="semibold"
                 scale="xs"
               >
-                (<Trans id="o-XJ9D" />)
+                (<Trans id="o-XJ9D" /* Change */ />)
               </LinkButton>
             ) : (
               <LinkButton
@@ -667,11 +690,15 @@ function ModelParametersEditor({
                 weight="semibold"
                 scale="xs"
               >
-                (<Trans id="L-rMC9" />)
+                (<Trans id="L-rMC9" /* Reset to default */ />)
               </LinkButton>
             )
           }
-          hint={<Trans id="LSy-DK" />}
+          hint={
+            <Trans
+              id="LSy-DK" /* The maximum number of tokens to generate before stopping. */
+            />
+          }
         >
           {maxTokens !== null && (
             <input
@@ -691,18 +718,18 @@ function ModelParametersEditor({
           )}
         </ParameterField>
       )}
-      {value.has("safetySettings") && (
+      {getToolNameSet.has("safetySettings") && (
         <div>
-          <div className={text}>
+          <div className={labelClassName}>
             <span className=" align-middle">
-              <Trans id="COlLrc" />{" "}
+              <Trans id="COlLrc" /* Safety settings (Gemini only): */ />{" "}
               {_(
                 safetySettings === null
                   ? {
-                      id: "23umQ0",
+                      id: "23umQ0" /* DEFAULT */,
                     }
                   : {
-                      id: "8Tg_JR",
+                      id: "8Tg_JR" /* Custom */,
                     },
               )}
             </span>
@@ -711,7 +738,7 @@ function ModelParametersEditor({
                 data-element-id="model-settings-safety-enable-button"
                 onClick={() =>
                   onPatchModelParameters({
-                    safetySettings: items2.reduce(
+                    safetySettings: SAFETY_CATEGORIES.reduce(
                       (accumulator, item) => ({
                         ...accumulator,
                         [item.name]: item.defaultValue,
@@ -725,7 +752,7 @@ function ModelParametersEditor({
                 scale="xs"
                 className="align-middle"
               >
-                (<Trans id="o-XJ9D" />)
+                (<Trans id="o-XJ9D" /* Change */ />)
               </LinkButton>
             ) : (
               <LinkButton
@@ -740,16 +767,18 @@ function ModelParametersEditor({
                 scale="xs"
                 className="align-middle"
               >
-                (<Trans id="L-rMC9" />)
+                (<Trans id="L-rMC9" /* Reset to default */ />)
               </LinkButton>
             )}
           </div>
           <HintBlock>
-            <Trans id="ArkuA2" />
+            <Trans
+              id="ArkuA2" /* Content is blocked based on the probability that it is harmful. */
+            />
           </HintBlock>
           {safetySettings !== null && (
             <div className="border-s border-slate-200 dark:border-slate-700 ps-4 mt-4 flex flex-col gap-y-4">
-              {items2.map((item) => (
+              {SAFETY_CATEGORIES.map((item) => (
                 <FieldLabel layout="block" key={item.name}>
                   <Row
                     data-element-id="model-settings-safety-category-item"
@@ -808,28 +837,34 @@ function ModelParametersEditor({
           )}
         </div>
       )}
-      {value.has("promptCachingEnabled") && (
+      {getToolNameSet.has("promptCachingEnabled") && (
         <ParameterField
-          labelClassName={text}
-          label={<Trans id="g0_9nA" />}
+          labelClassName={labelClassName}
+          label={<Trans id="g0_9nA" /* Prompt caching */ />}
           action={
             <ConfigurableToggleSwitch
               data-element-id="model-settings-prompt-caching-toggle"
               size="small"
               enabled={!!promptCachingEnabled}
-              setEnabled={(value3) =>
+              setEnabled={(promptCachingEnabled) =>
                 onPatchModelParameters({
-                  promptCachingEnabled: value3,
+                  promptCachingEnabled,
                 })
               }
             />
           }
-          hint={<Trans id="eVwtTb" />}
+          hint={
+            <Trans
+              id="eVwtTb" /* Enables caching of prompts to reduce token usage in long conversations. Initial setup requ... */
+            />
+          }
         >
           {promptCachingEnabled ? (
             <Column gap="2">
               <SmallSlateCaption>
-                <Trans id="4D6PdY" />
+                <Trans
+                  id="4D6PdY" /* The extended caching option comes with a higher cost compared to the standard option, but... */
+                />
               </SmallSlateCaption>
               <SelectField
                 data-element-id="promt-caching-select"
@@ -847,27 +882,27 @@ function ModelParametersEditor({
                 }
               >
                 <option value="standard">
-                  <Trans id="TJBHlP" />
+                  <Trans id="TJBHlP" /* Standard */ />
                 </option>
                 <option value="extended">
-                  <Trans id="HtEG00" />
+                  <Trans id="HtEG00" /* Extended */ />
                 </option>
               </SelectField>
             </Column>
           ) : null}
         </ParameterField>
       )}
-      {value.has("reasoningEffort") && items4.length ? (
+      {getToolNameSet.has("reasoningEffort") && items4.length ? (
         <ParameterField
-          labelClassName={text}
+          labelClassName={labelClassName}
           label={
             <Trans
               id="wdAQBn"
-              values={{
+              /* Reasoning effort (reasoning models only): {0} */ values={{
                 0:
                   reasoningEffort === null ? (
                     _({
-                      id: "23umQ0",
+                      id: "23umQ0" /* DEFAULT */,
                     })
                   ) : (
                     <CapitalizedText>{reasoningEffort}</CapitalizedText>
@@ -888,7 +923,7 @@ function ModelParametersEditor({
                 weight="semibold"
                 scale="xs"
               >
-                (<Trans id="o-XJ9D" />)
+                (<Trans id="o-XJ9D" /* Change */ />)
               </LinkButton>
             ) : (
               <LinkButton
@@ -902,11 +937,15 @@ function ModelParametersEditor({
                 weight="semibold"
                 scale="xs"
               >
-                (<Trans id="L-rMC9" />)
+                (<Trans id="L-rMC9" /* Reset to default */ />)
               </LinkButton>
             )
           }
-          hint={<Trans id="ZRNIoK" />}
+          hint={
+            <Trans
+              id="ZRNIoK" /* Constrains effort on reasoning for reasoning models. Reducing reasoning effort can result... */
+            />
+          }
         >
           {reasoningEffort !== null && (
             <SelectField
@@ -924,7 +963,7 @@ function ModelParametersEditor({
             >
               {isMissing ? null : (
                 <option value={reasoningEffort}>
-                  {reasoningEffort} <Trans id="leFaL_" />
+                  {reasoningEffort} <Trans id="leFaL_" /* (Unsupported) */ />
                 </option>
               )}
               {items4.map((item) => (
@@ -936,17 +975,17 @@ function ModelParametersEditor({
           )}
         </ParameterField>
       ) : null}
-      {value.has("imageSize") && (
+      {getToolNameSet.has("imageSize") && (
         <ParameterField
-          labelClassName={text}
+          labelClassName={labelClassName}
           label={
             <Trans
               id="eKU-46"
-              values={{
+              /* Image resolution: {0} */ values={{
                 0:
                   imageSize === null
                     ? _({
-                        id: "23umQ0",
+                        id: "23umQ0" /* DEFAULT */,
                       })
                     : imageSize,
               }}
@@ -965,7 +1004,7 @@ function ModelParametersEditor({
                 weight="semibold"
                 scale="xs"
               >
-                (<Trans id="o-XJ9D" />)
+                (<Trans id="o-XJ9D" /* Change */ />)
               </LinkButton>
             ) : (
               <LinkButton
@@ -979,11 +1018,15 @@ function ModelParametersEditor({
                 weight="semibold"
                 scale="xs"
               >
-                (<Trans id="L-rMC9" />)
+                (<Trans id="L-rMC9" /* Reset to default */ />)
               </LinkButton>
             )
           }
-          hint={<Trans id="nT5uCQ" />}
+          hint={
+            <Trans
+              id="nT5uCQ" /* The resolution of generated images. Higher resolutions produce more detailed images but ma... */
+            />
+          }
         >
           {imageSize !== null && (
             <SelectField
@@ -999,39 +1042,45 @@ function ModelParametersEditor({
                 })
               }
             >
-              {(value2.imageSize?.options || ["1K", "2K", "4K"]).map((item) => (
-                <option value={item} key={item}>
-                  {item}
-                </option>
-              ))}
+              {(value2.imageSize?.options || ["1K", "2K", "4K"]).map(
+                (imageSizeOption) => (
+                  <option value={imageSizeOption} key={imageSizeOption}>
+                    {imageSizeOption}
+                  </option>
+                ),
+              )}
             </SelectField>
           )}
         </ParameterField>
       )}
       {allowCustomParams ? (
         <ParameterField
-          labelClassName={text}
-          label={<Trans id="3NliSw" />}
+          labelClassName={labelClassName}
+          label={<Trans id="3NliSw" /* Custom model parameters */ />}
           action={
             <ConfigurableToggleSwitch
               data-element-id="model-settings-extra-params-toggle"
               size="small"
               enabled={extraModelParamsEnabled}
-              setEnabled={(value3) =>
+              setEnabled={(extraModelParamsEnabled) =>
                 onPatchModelParameters({
-                  extraModelParamsEnabled: value3,
+                  extraModelParamsEnabled,
                 })
               }
             />
           }
-          hint={<Trans id="C_OtZE" />}
+          hint={
+            <Trans
+              id="C_OtZE" /* Custom parameters are added to the request body of the API call. This setting may override... */
+            />
+          }
         >
           {extraModelParamsEnabled ? (
             <div>
               <HintBlock>
-                <Trans id="lNYNhx" />
+                <Trans id="lNYNhx" /* Enter a valid JSON object: */ />
               </HintBlock>
-              <JsonEditorTextareaView
+              <JsonEditorTextarea
                 jsonObjectOnly={true}
                 defaultValue={extraModelParamsJSON || "{}"}
                 onChange={(event) =>

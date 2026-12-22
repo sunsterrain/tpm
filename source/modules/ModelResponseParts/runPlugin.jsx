@@ -2,7 +2,7 @@ import { getSandboxParamsExpression } from "../ModelResponse.jsx";
 import { runPluginSession } from "./runPluginSession.jsx";
 import { runUntrustedCode } from "./runUntrustedCode.jsx";
 export async function runPlugin({
-  id: id,
+  id,
   name,
   code,
   params,
@@ -12,28 +12,28 @@ export async function runPlugin({
   session,
   timeout,
 }) {
-  let value = id || name,
-    text = `
+  const id2 = id || name;
+  const untrustedCode = `
     ${code}
 
     (async function() {
       var response = await ${name}(${getSandboxParamsExpression(params)}, ${JSON.stringify(userSettings)}, ${JSON.stringify(authorizedResources)})
-      window.parent.postMessage(JSON.stringify({ response, id: ${JSON.stringify(value)} }, null, 2), "*")
+      window.parent.postMessage(JSON.stringify({ response, id: ${JSON.stringify(id2)} }, null, 2), "*")
     })()
   `;
   return session
     ? await runPluginSession({
-        id: value,
+        id: id2,
         name,
-        untrustedCode: text,
+        untrustedCode,
         networkAccess,
         session,
         timeout,
       })
     : await runUntrustedCode({
-        id: value,
+        id: id2,
         name,
-        untrustedCode: text,
+        untrustedCode,
         networkAccess,
         timeout,
       });

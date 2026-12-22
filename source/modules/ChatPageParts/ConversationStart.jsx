@@ -2,7 +2,7 @@ import { PinFilledIcon } from "../icons/PinFilledIcon.jsx";
 import { PinOutlineIcon } from "../icons/PinOutlineIcon.jsx";
 import { InfoCircleIcon } from "../icons/InfoCircleIcon.jsx";
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
-import * as React from "react";
+import { Fragment, memo, useCallback, useRef, useState } from "react";
 import {
   EMPTY_PINNED_MESSAGES,
   emptyEstimatedCost,
@@ -13,7 +13,7 @@ import {
   useShortcutRenderer,
   conversationStartActions,
   ChatVerifiedIcon,
-  FillSecondaryfillView2,
+  DashedChatIcon,
   PinIcon,
   InfoIcon,
   CommentAlertIcon,
@@ -27,7 +27,6 @@ import {
   keyboardShortcuts,
   defaultUnpinnedActions,
   isChatFeatureEnabled,
-  joinClassNames,
 } from "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
@@ -39,8 +38,7 @@ import {
   Transition,
 } from "@headlessui/react";
 import { useKeyboardShortcut } from "./useKeyboardShortcut.jsx";
-import "react/jsx-runtime";
-import { HostConfigSmallView } from "./HostConfigSmallView.jsx";
+import { HostedUserMenu } from "./HostedUserMenu.jsx";
 import { ChatMinimap } from "./ChatMinimap.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Column } from "../components/ui/Column.jsx";
@@ -48,8 +46,9 @@ import { Row } from "../components/ui/Row.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { IconButton } from "../components/ui/IconButton.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
 export function createConversationStart() {
-  return React.memo(function ({
+  return memo(function ({
     modelInfo,
     showCostEstimation,
     messages,
@@ -76,45 +75,46 @@ export function createConversationStart() {
     isChatInfoOpen,
     onToggleChatInfo,
   }) {
-    let [keyboardShortcuts2] = useKeyboardShortcuts2(keyboardShortcuts),
-      [hiddenButtons, setHiddenButtons] = useHiddenButtons(
-        defaultUnpinnedActions,
-      ),
-      chatRuntimeContext = useChatRuntimeContext(),
-      { chatFeatures } = chatRuntimeContext.serverHostConfig || {},
-      [showEstimatedCost] = useShowEstimatedCost(false),
-      [showContextLengthIndicator] = useShowContextLengthIndicator(true),
-      { renderShortcut } = useShortcutRenderer(),
-      { i18n } = useLingui(),
-      [flag, setFlag] = React.useState(false),
-      options = {
-        ...keyboardShortcuts,
-        ...keyboardShortcuts2,
-      },
-      ref = React.useRef(null),
-      callback = React.useCallback((event) => {
-        event.preventDefault();
-        event.stopPropagation();
-        setFlag((previousFlag) => !previousFlag);
-      }, []),
-      handleClose = React.useCallback(() => {
-        setFlag(false);
-      }, []),
-      { contextLengthImage } = ContextUsageCalculator({
-        messages,
-        modelInfo,
-        selectedMultimodelIDs,
-      }),
-      isMissing = !persisted && messages.length === 0 && !currentFolder,
-      isChatFeatureEnabledResult = isChatFeatureEnabled(
-        "actionButtons",
-        chatFeatures,
-      ),
-      isChatFeatureEnabledResult2 = isChatFeatureEnabled(
-        "showChatInfo",
-        chatFeatures,
-      ),
-      filtered = conversationStartActions.filter((conversationStartAction) =>
+    const [keyboardShortcuts2] = useKeyboardShortcuts2(keyboardShortcuts);
+    const [hiddenButtons, setHiddenButtons] = useHiddenButtons(
+      defaultUnpinnedActions,
+    );
+    const chatRuntimeContext = useChatRuntimeContext();
+    const { chatFeatures } = chatRuntimeContext.serverHostConfig || {};
+    const [showEstimatedCost] = useShowEstimatedCost(false);
+    const [showContextLengthIndicator] = useShowContextLengthIndicator(true);
+    const { renderShortcut } = useShortcutRenderer();
+    const { i18n } = useLingui();
+    const [showChatMinimap, setFlag] = useState(false);
+    const options = {
+      ...keyboardShortcuts,
+      ...keyboardShortcuts2,
+    };
+    const buttonRef = useRef(null);
+    const updateFlag = useCallback((event) => {
+      event.preventDefault();
+      event.stopPropagation();
+      setFlag((previousFlag) => !previousFlag);
+    }, []);
+    const handleClose = useCallback(() => {
+      setFlag(false);
+    }, []);
+    const { contextLengthImage } = ContextUsageCalculator({
+      messages,
+      modelInfo,
+      selectedMultimodelIDs,
+    });
+    const isMissing = !persisted && messages.length === 0 && !currentFolder;
+    const isChatFeatureEnabledResult = isChatFeatureEnabled(
+      "actionButtons",
+      chatFeatures,
+    );
+    const isChatFeatureEnabledResult2 = isChatFeatureEnabled(
+      "showChatInfo",
+      chatFeatures,
+    );
+    const filtered = conversationStartActions.filter(
+      (conversationStartAction) =>
         conversationStartAction.id === "chat-info"
           ? isChatFeatureEnabledResult2
           : conversationStartAction.id === "select-mode"
@@ -124,47 +124,46 @@ export function createConversationStart() {
                 `actionButtons.${conversationStartAction.id}`,
                 chatFeatures,
               ),
-      ),
-      callback2 = (value, value2) => {
-        if (value === "share") {
-          trackVercelEvent("action-buttons", {
-            type: "share",
-          });
-          return onShareChat();
-        }
-        if (value === "reset-chat") {
-          trackVercelEvent("action-buttons", {
-            type: "reset-chat",
-          });
-          return onResetChat();
-        }
-        if (value === "clear-context") {
-          trackVercelEvent("action-buttons", {
-            type: "clear-context",
-          });
-          return onClearContext();
-        }
-        if (value === "minimap") {
-          trackVercelEvent("action-buttons", {
-            type: "minimap",
-          });
-          return callback(value2);
-        }
-        if (value === "chat-info") {
-          trackVercelEvent("action-buttons", {
-            type: "chat-info",
-          });
-          onToggleChatInfo();
-          return;
-        }
-        if (value === "select-mode")
-          return (trackVercelEvent("action-buttons", {
-            type: "select-mode",
-          }),
-          onToggleSelectMode)
-            ? onToggleSelectMode()
-            : undefined;
-      };
+    );
+    const callback2 = (id, event) => {
+      if (id === "share") {
+        trackVercelEvent("action-buttons", {
+          type: "share",
+        });
+        return onShareChat();
+      }
+      if (id === "reset-chat") {
+        trackVercelEvent("action-buttons", {
+          type: "reset-chat",
+        });
+        return onResetChat();
+      }
+      if (id === "clear-context") {
+        trackVercelEvent("action-buttons", {
+          type: "clear-context",
+        });
+        return onClearContext();
+      }
+      if (id === "minimap") {
+        trackVercelEvent("action-buttons", {
+          type: "minimap",
+        });
+        return updateFlag(event);
+      }
+      if (id === "chat-info") {
+        trackVercelEvent("action-buttons", {
+          type: "chat-info",
+        });
+        onToggleChatInfo();
+        return;
+      }
+      if (id === "select-mode") {
+        trackVercelEvent("action-buttons", {
+          type: "select-mode",
+        });
+        return onToggleSelectMode ? onToggleSelectMode() : undefined;
+      }
+    };
     useKeyboardShortcut(
       `mod+alt+${options.resetChat}`,
       () => {
@@ -198,7 +197,7 @@ export function createConversationStart() {
         preventDefault: true,
       },
     );
-    let options2 = {
+    const options2 = {
       "reset-chat": "resetChat",
       share: "share",
       "clear-context": "clearContext",
@@ -233,7 +232,7 @@ export function createConversationStart() {
                 data-tooltip-content={
                   isMissing
                     ? CoreI18n._({
-                        id: "UmV2MO",
+                        id: "UmV2MO" /* Temporary chat ({0}) */,
                         values: {
                           0: renderShortcut("toggleTempChat"),
                         },
@@ -261,17 +260,19 @@ export function createConversationStart() {
                     : "w-9 aspect-square text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white",
                 )}
                 onClick={() => {
-                  isMissing && setIsTemporaryChat(!isTemporaryChat);
+                  if (isMissing) {
+                    setIsTemporaryChat(!isTemporaryChat);
+                  }
                 }}
               >
                 {isTemporaryChat ? (
                   <ChatVerifiedIcon className="w-[18px] h-[18px] shrink-0" />
                 ) : (
-                  <FillSecondaryfillView2 className="w-[18px] h-[18px] shrink-0" />
+                  <DashedChatIcon className="w-[18px] h-[18px] shrink-0" />
                 )}
                 {isTemporaryChat ? (
                   <Text hidden className="sm:inline-block">
-                    <Trans id="P_2ChW" />
+                    <Trans id="P_2ChW" /* Temporary */ />
                   </Text>
                 ) : null}
               </Button>
@@ -281,7 +282,7 @@ export function createConversationStart() {
                 data-element-id="chat-header-pinned-messages-button"
                 data-tooltip-id="global"
                 data-tooltip-content={CoreI18n._({
-                  id: "6dGmJN",
+                  id: "6dGmJN" /* Pin messages */,
                 })}
                 onClick={onOpenPinnedMessages}
                 variant="menu"
@@ -315,10 +316,10 @@ export function createConversationStart() {
                         onClick={(event) => callback2(item.id, event)}
                         data-tooltip-id="global"
                         data-tooltip-content={CoreI18n._({
-                          id: "B8fJxx",
+                          id: "B8fJxx" /* About this chat */,
                         })}
                         aria-label={CoreI18n._({
-                          id: "B8fJxx",
+                          id: "B8fJxx" /* About this chat */,
                         })}
                         aria-pressed={isChatInfoOpen}
                         variant="menu"
@@ -360,7 +361,7 @@ export function createConversationStart() {
                       </Button>
                     ) : (
                       <Button
-                        ref={item.id === "minimap" ? ref : null}
+                        ref={item.id === "minimap" ? buttonRef : null}
                         onClick={(event) => callback2(item.id, event)}
                         data-element-key={item.id}
                         data-element-id={item.dataElementID || item.id}
@@ -401,13 +402,13 @@ export function createConversationStart() {
                         )}
                         data-tooltip-id="global"
                         data-tooltip-content={CoreI18n._({
-                          id: "JcD7qf",
+                          id: "JcD7qf" /* More actions */,
                         })}
                       >
                         <ChevronDownIcon className="w-[18px] h-[18px] shrink-0" />
                       </MenuButton>
                       <Transition
-                        as={React.Fragment}
+                        as={Fragment}
                         enter="transition ease-out duration-100"
                         enterFrom="transform opacity-0 scale-95"
                         enterTo="transform opacity-100 scale-100"
@@ -425,7 +426,9 @@ export function createConversationStart() {
                               <div
                                 onClick={(event) => {
                                   callback2(item.id, event);
-                                  item.id === "minimap" && close();
+                                  if (item.id === "minimap") {
+                                    close();
+                                  }
                                 }}
                                 data-element-key={item.id}
                                 data-element-id={item.dataElementID || item.id}
@@ -493,10 +496,10 @@ export function createConversationStart() {
                                     aria-label={
                                       hiddenButtons.includes(item.id)
                                         ? CoreI18n._({
-                                            id: "YjjeDr",
+                                            id: "YjjeDr" /* Pin button */,
                                           })
                                         : CoreI18n._({
-                                            id: "t0_3n1",
+                                            id: "t0_3n1" /* Unpin button */,
                                           })
                                     }
                                   >
@@ -519,18 +522,18 @@ export function createConversationStart() {
             ) : null}
             {chatRuntimeContext.serverHostConfig?.allowAnonymousUse &&
             chatRuntimeContext.serverHostConfig?.publicModeAllowLogin ? (
-              <HostConfigSmallView
+              <HostedUserMenu
                 small={true}
                 hostConfig={chatRuntimeContext.serverHostConfig}
               />
             ) : null}
           </CenteredRow>
         </Row>
-        {flag ? (
+        {showChatMinimap ? (
           <ChatMinimap
             onRegenerateTitleClicked={onRegenerateTitleClicked}
             onClose={handleClose}
-            buttonRef={ref}
+            buttonRef={buttonRef}
             chatTitle={chatTitle}
             messages={messages}
             onMessageSelected={onMessageSelected}

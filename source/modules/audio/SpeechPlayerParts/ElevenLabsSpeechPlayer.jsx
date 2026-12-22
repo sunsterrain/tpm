@@ -19,19 +19,19 @@ export function ElevenLabsSpeechPlayer({
   speechSettings,
   useOrgEndpoint,
 }) {
-  let [elevenStability, setElevenStability] = useElevenStability(0.75),
-    [elevenClarity, setElevenClarity] = useElevenClarity(0.75),
-    [elevenVoice, setElevenVoice] = useElevenVoice("EXAVITQu4vr4xnSDxMaL"),
-    [elevenModelID] = useElevenModelID(DEFAULT_ELEVEN_MODEL_ID),
-    [elevenAPIKey, setElevenAPIKey] = useElevenAPIKey(""),
-    chatRuntimeContext = useChatRuntimeContext(),
-    { chatFeatures } = chatRuntimeContext.serverHostConfig;
+  const [elevenStability, setElevenStability] = useElevenStability(0.75);
+  const [elevenClarity, setElevenClarity] = useElevenClarity(0.75);
+  const [elevenVoice, setElevenVoice] = useElevenVoice("EXAVITQu4vr4xnSDxMaL");
+  const [elevenModelID] = useElevenModelID(DEFAULT_ELEVEN_MODEL_ID);
+  const [elevenAPIKey, setElevenAPIKey] = useElevenAPIKey("");
+  const chatRuntimeContext = useChatRuntimeContext();
+  const { chatFeatures } = chatRuntimeContext.serverHostConfig;
   return (
     <FetchedAudioPlayer
       onCancelled={onCancelled}
       onRefused={onRefused}
       fetchAudio={() => {
-        let elevenVoice2 = speechSettings?.elevenVoice ?? elevenVoice;
+        const elevenVoice2 = speechSettings?.elevenVoice ?? elevenVoice;
         return fetch(
           useOrgEndpoint ||
             chatRuntimeContext.serverHostConfig?.hasElevenLabsAPIKey

@@ -50,43 +50,41 @@ import { useActivePromotion } from "../marketing/ActivePromotionHook.jsx";
 import "react-hot-toast";
 import { i18n as CoreI18n } from "@lingui/core";
 import "@lingui/react";
-import "js-cookie";
 import "@sentry/browser";
 import "react-tooltip";
-import * as React from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import "lodash";
 import "next/router";
 import "./useKeyboardShortcut.jsx";
-import "./MessageUserAvatarButtonView.jsx";
-import "react/jsx-runtime";
+import "./MessageUserAvatarButton.jsx";
 import "./ProjectInfo.jsx";
-import "./ChatTitleMenuContainerView.jsx";
+import "./ChatTitleMenuContainer.jsx";
 import "./PinnedCharacters.jsx";
 import "./CurrentCharacter.jsx";
-import "./DynamicContextResultsExpandButtonView.jsx";
-import "./ContextLengthLimitButtonView.jsx";
+import "./DynamicContextResultsExpandButton.jsx";
+import "./ContextLengthLimitButton.jsx";
 import "./BingSearchIcon.jsx";
 import "./FallbackSearchIcon.jsx";
 import "./ApiKeyProviders.jsx";
-import "./CorsErrorEnableProxyButtonView.jsx";
+import "./CorsErrorEnableProxyButton.jsx";
 import "./BulkChatActions.jsx";
-import "./DelayEnterView.jsx";
+import "./DelayedTransition.jsx";
 import "./EnabledPlugins.jsx";
 import "./ChatSearch.jsx";
 import "./AgentCombobox.jsx";
 import "./PromptCombobox.jsx";
-import "./VoiceInputButtonView.jsx";
-import "./ToggleKbButtonView.jsx";
+import "./VoiceInputButton.jsx";
+import "./ToggleKbButton.jsx";
 import "./ThinkingEffortButton.jsx";
 import "./BackgroundModeButton.jsx";
-import "./ChatRightPanelView.jsx";
+import "./ChatRightPanel.jsx";
 import "./ModelSettingsDialog.jsx";
 import "./ChatLimitsDialog.jsx";
-import "./OutputSettingsDialogView.jsx";
+import "./OutputSettingsDialog.jsx";
 import "./ToolCallDetails.jsx";
 import "./SelectionPanel.jsx";
 import "./SideChat.jsx";
-import "./ChatSnapshotViewerDialogView.jsx";
+import "./ChatSnapshotViewerDialog.jsx";
 import "./ShareArtifact.jsx";
 import "./ResponseStatsDialog.jsx";
 import "../components/ui/ContainerBox.jsx";
@@ -94,24 +92,24 @@ import "../components/ui/Stack.jsx";
 import "../components/ui/Button.jsx";
 import "../components/ui/Text.jsx";
 import "../components/common/GrayCaption.jsx";
-import "./ChatComposerHandlers/chatComposerHandler.jsx";
-import "./ChatComposerHandlers/chatComposerCallback.jsx";
+import "./ChatComposerHandlers/useArtifactSelection.jsx";
+import "./ChatComposerHandlers/attachFiles.jsx";
 import { chatComposerMountEffect } from "./ChatComposerHandlers/chatComposerMountEffect.jsx";
-import { chatComposerCallback2 } from "./ChatComposerHandlers/chatComposerCallback2.jsx";
-import { chatComposerCallback3 } from "./ChatComposerHandlers/chatComposerCallback3.jsx";
-import { chatComposerCallback4 } from "./ChatComposerHandlers/chatComposerCallback4.jsx";
-import { chatComposerCallback5 } from "./ChatComposerHandlers/chatComposerCallback5.jsx";
-import "./ChatComposerHandlers/chatComposerCallback6.jsx";
-import { chatComposerHandler2 } from "./ChatComposerHandlers/chatComposerHandler2.jsx";
-import "./ChatComposerHandlers/chatComposerHandler3.jsx";
-import "./ChatComposerHandlers/appendReplyAndSubmit2.jsx";
-import { chatComposerHandler4 } from "./ChatComposerHandlers/chatComposerHandler4.jsx";
-import { chatComposerCallback7 } from "./ChatComposerHandlers/chatComposerCallback7.jsx";
-import "./ChatComposerHandlers/chatComposerCallback8.jsx";
-import "./ChatComposerHandlers/chatComposerCallback9.jsx";
-import "./ChatComposerHandlers/chatComposerCallback10.jsx";
-import "./ChatComposerHandlers/chatComposerCallback11.jsx";
-import "./ChatComposerHandlers/chatComposerHandler5.jsx";
+import { saveChatAttachments } from "./ChatComposerHandlers/saveChatAttachments.jsx";
+import { createResponseGenerator } from "./ChatComposerHandlers/createResponseGenerator.jsx";
+import { generateMultiResponse } from "./ChatComposerHandlers/generateMultiResponse.jsx";
+import { subscribeToGenerator } from "./ChatComposerHandlers/subscribeToGenerator.jsx";
+import "./ChatComposerHandlers/generateMainResponse.jsx";
+import { saveEditedMessage } from "./ChatComposerHandlers/saveEditedMessage.jsx";
+import "./ChatComposerHandlers/submitMessage.jsx";
+import "./ChatComposerHandlers/persistChatAfterReply.jsx";
+import { getPromptSearchRange } from "./ChatComposerHandlers/getPromptSearchRange.jsx";
+import { regenerateFromMessage } from "./ChatComposerHandlers/regenerateFromMessage.jsx";
+import "./ChatComposerHandlers/combineResponses.jsx";
+import "./ChatComposerHandlers/addModelResponse.jsx";
+import "./ChatComposerHandlers/replyToResponse.jsx";
+import "./ChatComposerHandlers/regenerateResponseReply.jsx";
+import "./ChatComposerHandlers/renderAttachmentFile.jsx";
 import "./ChatComposerSections/ChatConversationStarterItem.jsx";
 import "./ChatComposerSections/ChatInputAttachmentList.jsx";
 import "./ChatComposerSections/ChatComposerStack.jsx";
@@ -119,29 +117,29 @@ import "./ChatComposerSections/ChatInputActions.jsx";
 import "./ChatComposerSections/InputRow.jsx";
 import "./ChatComposerSections/ChatSpaceEndPart.jsx";
 import "./ChatComposerSections/ChatComposerSection.jsx";
-import "./ChatComposerSections/ChatComposerStack2.jsx";
-import "./ChatComposerSections/ChatComposerChatRightPanelView.jsx";
-import "./ChatComposerSections/ChatComposerStack3.jsx";
+import "./ChatComposerSections/ChatConversationColumn.jsx";
+import "./ChatComposerSections/ChatComposerChatRightPanel.jsx";
+import "./ChatComposerSections/PinnedMessages.jsx";
 import "./ChatComposerSections/ChatModelInfoDialog.jsx";
 import "./ChatComposerSections/ChatSpaceBackground.jsx";
 import "./ChatComposerHooks/useChatComposerRenderAvatar.jsx";
 import { useChatComposerPart } from "./ChatComposerHooks/useChatComposerPart.jsx";
-import { useChatComposerPart2 } from "./ChatComposerHooks/useChatComposerPart2.jsx";
+import { useMessageTextGetters } from "./ChatComposerHooks/useMessageTextGetters.jsx";
 import { useChatComposerHandleExcludeFromContext } from "./ChatComposerHooks/useChatComposerHandleExcludeFromContext.jsx";
 import "./ChatComposerHooks/useChatComposerClosePanel.jsx";
-import "./ChatComposerHooks/useChatComposerPart3.jsx";
+import "./ChatComposerHooks/useChatScroll.jsx";
 import "./ChatComposerHooks/useChatComposerFallbackCharacter.jsx";
-import { useChatComposerPart4 } from "./ChatComposerHooks/useChatComposerPart4.jsx";
+import { useComposerGuards } from "./ChatComposerHooks/useComposerGuards.jsx";
 import { useChatComposerMaxLength } from "./ChatComposerHooks/useChatComposerMaxLength.jsx";
-import { useChatComposerPart5 } from "./ChatComposerHooks/useChatComposerPart5.jsx";
+import { useComposerShortcuts } from "./ChatComposerHooks/useComposerShortcuts.jsx";
 import "./ChatComposerHooks/useChatComposerHandleMessageContentUpdate.jsx";
 import "./ChatComposerHooks/useChatComposerHandleModelsSelected.jsx";
 import "./ChatComposerHooks/useChatComposerIsDragActive.jsx";
 import { useChatComposerAppendReplyAndSubmit } from "./ChatComposerHooks/useChatComposerAppendReplyAndSubmit.jsx";
 import "./ChatComposerHooks/useChatComposerCharactersByMessageLimits.jsx";
 import { useChatComposerSelectArtifact } from "./ChatComposerHooks/useChatComposerSelectArtifact.jsx";
-import "./ChatComposerHooks/useChatComposerRenderAvatarResult.jsx";
-import { useChatComposerPart6 } from "./ChatComposerHooks/useChatComposerPart6.jsx";
+import "./ChatComposerHooks/useChatSpaceBackground.jsx";
+import { useChatComposerView } from "./ChatComposerHooks/useChatComposerView.jsx";
 export function ChatComposer({
   chatID,
   overrideBotAvatarURL,
@@ -204,17 +202,13 @@ export function ChatComposer({
   setCloudStorageExceedPopupData,
   onOpenManageSharedLinks,
 }) {
-  let value;
-  let value2;
-  let matches;
   let total_tokens;
-  let matches2;
-  let ActivePromotionHookResult = useActivePromotion();
-  let { percentOff, endDateShort } = ActivePromotionHookResult || {};
-  let [loading, setLoading] = React.useState(!!chatController?.getIsLoading());
-  let [text, setText] = React.useState("");
-  let [text2, setText2] = React.useState("");
-  const selectArtifactResult = useChatComposerSelectArtifact({
+  const ActivePromotionHookResult = useActivePromotion();
+  const { percentOff, endDateShort } = ActivePromotionHookResult || {};
+  const [loading, setLoading] = useState(!!chatController?.getIsLoading());
+  const [text, setText] = useState("");
+  const [text2, setText2] = useState("");
+  const composer = useChatComposerSelectArtifact({
     allowChangeModel,
     chatController,
     chatFeatures,
@@ -233,51 +227,50 @@ export function ChatComposer({
   });
   useMountEffect(() =>
     chatComposerMountEffect({
-      _ViewlSRef: selectArtifactResult._ViewlSRef,
-      callback11: selectArtifactResult.callback11,
-      callback17: selectArtifactResult.isDragActiveResult.callback17,
-      callback18,
-      callback23,
-      callback26,
-      callback28,
-      callback47,
-      callback5: selectArtifactResult.charactersByMessageLimitsResult.callback5,
+      _ViewlSRef: composer._ViewlSRef,
+      scrollChatInstantly: composer.scrollChatInstantly,
+      focusTextInput: composer.composerInput.focusTextInput,
+      updateCount,
+      getResponseGenerator,
+      getErrorMessage,
+      handleSubscribeToGenerator,
+      isChatID,
+      cancelWaitingSend: composer.composerState.cancelWaitingSend,
       chatController,
-      content: selectArtifactResult.content,
-      customModels2: selectArtifactResult.fallbackCharacterResult.customModels2,
-      defaultModel: selectArtifactResult.fallbackCharacterResult.defaultModel,
-      divRef5: selectArtifactResult.isDragActiveResult.divRef5,
-      divRef6: selectArtifactResult.isDragActiveResult.divRef6,
-      id: selectArtifactResult.id,
-      isMissing7: selectArtifactResult.isDragActiveResult.isMissing7,
-      messages: selectArtifactResult.messages,
+      content: composer.content,
+      customModels2: composer.chatModel.customModels2,
+      defaultModel: composer.chatModel.defaultModel,
+      divRef5: composer.composerInput.divRef5,
+      composerContainerRef: composer.composerInput.composerContainerRef,
+      id: composer.id,
+      isMissing7: composer.composerInput.isMissing7,
+      messages: composer.messages,
       orgDefaultModel,
       orgModelSettings,
       preloadChatData,
-      ref2: selectArtifactResult.charactersByMessageLimitsResult.ref2,
-      ref4: selectArtifactResult.ref4,
-      ref6: selectArtifactResult.isDragActiveResult.ref6,
-      ref7: selectArtifactResult.isDragActiveResult.ref7,
-      setAttachmentRegistry: selectArtifactResult.setAttachmentRegistry,
-      setChatTitle: selectArtifactResult.setChatTitle,
+      isSendWaitingRef: composer.composerState.isSendWaitingRef,
+      chatUploadsRef: composer.chatUploadsRef,
+      textInputRef: composer.composerInput.textInputRef,
+      composerInputRef: composer.composerInput.ref7,
+      setAttachmentRegistry: composer.setAttachmentRegistry,
+      setChatTitle: composer.setChatTitle,
       setCloudStorageExceedPopupData,
-      setDefaultModel:
-        selectArtifactResult.fallbackCharacterResult.setDefaultModel,
-      setEstimatedCost: selectArtifactResult.setEstimatedCost,
+      setDefaultModel: composer.chatModel.setDefaultModel,
+      setEstimatedCost: composer.setEstimatedCost,
       setLoading,
-      setMessages: selectArtifactResult.setMessages,
-      setState3: selectArtifactResult.charactersByMessageLimitsResult.setState3,
-      setState4: selectArtifactResult.charactersByMessageLimitsResult.setState4,
-      setState5: selectArtifactResult.charactersByMessageLimitsResult.setState5,
-      setState6: selectArtifactResult.setState6,
+      setMessages: composer.setMessages,
+      setDraftAttachments: composer.composerState.setDraftAttachments,
+      setPendingUploads: composer.composerState.setPendingUploads,
+      setUploadProgressByFile: composer.composerState.setUploadProgressByFile,
+      setState6: composer.setState6,
     }),
   );
-  React.useEffect(() => {
-    if (selectArtifactResult.isDragActiveResult.query.message && chatID) {
-      selectArtifactResult.handleMessageContentUpdateResult.handleMessageContentUpdate(
-        selectArtifactResult.isDragActiveResult.query.message,
+  useEffect(() => {
+    if (composer.composerInput.query.message && chatID) {
+      composer.draftActions.handleMessageContentUpdate(
+        composer.composerInput.query.message,
       );
-      selectArtifactResult.isDragActiveResult.text6.replace(
+      composer.composerInput.router.replace(
         {
           pathname: "/",
         },
@@ -289,50 +282,49 @@ export function ChatComposer({
     }
   }, [
     chatID,
-    selectArtifactResult.isDragActiveResult.query.message,
-    selectArtifactResult.isDragActiveResult.text6,
-    selectArtifactResult.handleMessageContentUpdateResult
-      .handleMessageContentUpdate,
+    composer.composerInput.query.message,
+    composer.composerInput.router,
+    composer.draftActions.handleMessageContentUpdate,
   ]);
-  const maxLengthResult = useChatComposerMaxLength({
-    _ViewlSRef: selectArtifactResult._ViewlSRef,
-    ...selectArtifactResult.charactersByMessageLimitsResult,
-    allPlugins: selectArtifactResult.allPlugins,
-    attachmentRegistry: selectArtifactResult.attachmentRegistry,
+  const composerSettings = useChatComposerMaxLength({
+    _ViewlSRef: composer._ViewlSRef,
+    ...composer.composerState,
+    allPlugins: composer.allPlugins,
+    attachmentRegistry: composer.attachmentRegistry,
     chatFeatures,
-    ...selectArtifactResult.fallbackCharacterResult,
-    int: selectArtifactResult.int,
-    isMissing5: selectArtifactResult.isDragActiveResult.isMissing5,
-    isNewChat: selectArtifactResult.isNewChat,
-    isTemporaryChat: selectArtifactResult.isTemporaryChat,
-    messages: selectArtifactResult.messages,
-    modelParameters: selectArtifactResult.modelParameters,
+    ...composer.chatModel,
+    numberOfMessagesToLoad: composer.numberOfMessagesToLoad,
+    usesManagedKeysOnly: composer.composerInput.usesManagedKeysOnly,
+    isNewChat: composer.isNewChat,
+    isTemporaryChat: composer.isTemporaryChat,
+    messages: composer.messages,
+    modelParameters: composer.modelParameters,
     overrideBotAvatarURL,
     preloadChatData,
-    ref4: selectArtifactResult.ref4,
+    chatUploadsRef: composer.chatUploadsRef,
     searchTarget,
-    setModelParameters: selectArtifactResult.setModelParameters,
-    setState9: selectArtifactResult.setState9,
-    state6: selectArtifactResult.state6,
-    state9: selectArtifactResult.state9,
-    streaming3: selectArtifactResult.streaming3,
-    syncSettingsEnabledMap: selectArtifactResult.syncSettingsEnabledMap,
-    systemMessage2: selectArtifactResult.systemMessage2,
+    setModelParameters: composer.setModelParameters,
+    setActiveThinkingOptions: composer.setActiveThinkingOptions,
+    state6: composer.state6,
+    activeThinkingOptions: composer.activeThinkingOptions,
+    isStreaming: composer.isStreaming,
+    syncSettingsEnabledMap: composer.syncSettingsEnabledMap,
+    activeSystemMessage: composer.activeSystemMessage,
   });
-  let callback18 = () => {
-    let elements = document.querySelectorAll(
+  const updateCount = () => {
+    const elements = document.querySelectorAll(
       ".dynamic-chat-content-container > *",
     );
-    if (elements.length === 0)
-      return void selectArtifactResult.charactersByMessageLimitsResult.setCount(
-        1,
-      );
-    let offsetHeight =
-        selectArtifactResult.isDragActiveResult.divRef6.current?.offsetHeight ||
-        0,
-      clientHeight = selectArtifactResult.divRef3.current?.clientHeight || 0,
-      element = elements[elements.length - 1];
-    selectArtifactResult.charactersByMessageLimitsResult.setCount(
+    if (elements.length === 0) {
+      composer.composerState.setCount(1);
+      return;
+    }
+    const offsetHeight =
+      composer.composerInput.composerContainerRef.current?.offsetHeight || 0;
+    const clientHeight =
+      composer.chatMessagesScrollerRef.current?.clientHeight || 0;
+    const element = elements[elements.length - 1];
+    composer.composerState.setCount(
       Math.max(
         1,
         Math.min(
@@ -342,125 +334,112 @@ export function ChatComposer({
       ),
     );
   };
-  useChatComposerPart5({
-    ...selectArtifactResult.isDragActiveResult,
-    callback9: selectArtifactResult.handleMessageContentUpdateResult.callback9,
-    canUseTemporaryChats: selectArtifactResult.canUseTemporaryChats,
+  useComposerShortcuts({
+    ...composer.composerInput,
+    clearDraft: composer.draftActions.clearDraft,
+    canUseTemporaryChats: composer.canUseTemporaryChats,
     chatController,
     chatID,
-    ...selectArtifactResult.fallbackCharacterResult,
-    inert: selectArtifactResult.charactersByMessageLimitsResult.inert,
-    isTemporaryChat: selectArtifactResult.isTemporaryChat,
-    persisted: selectArtifactResult.persisted,
-    setActivatePlugins:
-      selectArtifactResult.charactersByMessageLimitsResult.setActivatePlugins,
-    setFlag12: selectArtifactResult.setFlag12,
-    setIsTemporaryChat: selectArtifactResult.setIsTemporaryChat,
-    state9: selectArtifactResult.state9,
-    value25: maxLengthResult.value25,
-    value26: maxLengthResult.value26,
+    ...composer.chatModel,
+    inert: composer.composerState.inert,
+    isTemporaryChat: composer.isTemporaryChat,
+    persisted: composer.persisted,
+    setActivatePlugins: composer.composerState.setActivatePlugins,
+    setFlag12: composer.setFlag12,
+    setIsTemporaryChat: composer.setIsTemporaryChat,
+    activeThinkingOptions: composer.activeThinkingOptions,
+    usedToolNames: composerSettings.usedToolNames,
+    activeModelParameters: composerSettings.activeModelParameters,
   });
-  let callback19 = React.useCallback(() => {
-    selectArtifactResult.int &&
-      selectArtifactResult._ViewlSRef.current?.setVisibleMessagesRange({
+  const callback19 = useCallback(() => {
+    if (composer.numberOfMessagesToLoad) {
+      composer._ViewlSRef.current?.setVisibleMessagesRange({
         start: Math.max(
-          selectArtifactResult.messages.length - selectArtifactResult.int,
+          composer.messages.length - composer.numberOfMessagesToLoad,
           0,
         ),
         end: 1 / 0,
       });
-  }, [selectArtifactResult.int, selectArtifactResult.messages]);
-  let callback20 = (value6) =>
-    !!value6 &&
-    !!selectArtifactResult.fallbackCharacterResult.installedModels.find(
-      (installedModel) => installedModel.id === value6.id,
+    }
+  }, [composer.numberOfMessagesToLoad, composer.messages]);
+  const callback20 = (modelInfo) =>
+    !!modelInfo &&
+    !!composer.chatModel.installedModels.find(
+      (installedModel) => installedModel.id === modelInfo.id,
     ) &&
-    (!orgModelSettings || !!orgModelSettings[value6.id]);
-  let value27 = callback20(
-    (value = selectArtifactResult.fallbackCharacterResult.getModelInfo(
-      selectArtifactResult.fallbackCharacterResult.modelInfo.fastCheapFallback,
-    )),
-  )
-    ? value
-    : selectArtifactResult.fallbackCharacterResult.modelInfo;
-  let value28 =
-    ((value2 = selectArtifactResult.fallbackCharacterResult.getModelInfo(
-      selectArtifactResult.charactersByMessageLimitsResult.metadata
-        ?.chatTitleGenerationModel ||
-        selectArtifactResult.titleGenerationSettings?.model,
-    )),
-    selectArtifactResult.isDragActiveResult.isMissing5
-      ? callback20(value2)
-        ? value2
-        : value27
-      : value2 || value27);
-  let showModelPicker =
+    (!orgModelSettings || !!orgModelSettings[modelInfo.id]);
+  const modelInfo = composer.chatModel.getModelInfo(
+    composer.chatModel.modelInfo.fastCheapFallback,
+  );
+  const modelInfo2 = callback20(modelInfo)
+    ? modelInfo
+    : composer.chatModel.modelInfo;
+  const modelInfo3 = composer.chatModel.getModelInfo(
+    composer.composerState.metadata?.chatTitleGenerationModel ||
+      composer.titleGenerationSettings?.model,
+  );
+  const modelInfo4 = composer.composerInput.usesManagedKeysOnly
+    ? callback20(modelInfo3)
+      ? modelInfo3
+      : modelInfo2
+    : modelInfo3 || modelInfo2;
+  const showModelPicker =
     isChatFeatureEnabled("showSideChatModel", chatFeatures) &&
     isChatFeatureEnabled("modelSettings", chatFeatures);
-  let value29 = (() => {
-    if (!showModelPicker)
-      return selectArtifactResult.fallbackCharacterResult.modelInfo;
-    let modelInfo2 = selectArtifactResult.fallbackCharacterResult.getModelInfo(
-      selectArtifactResult.value19?.model,
+  const value29 = (() => {
+    if (!showModelPicker) return composer.chatModel.modelInfo;
+    const modelInfo = composer.chatModel.getModelInfo(
+      composer.sideChatSettings?.model,
     );
-    return selectArtifactResult.isDragActiveResult.isMissing5
-      ? callback20(modelInfo2)
-        ? modelInfo2
-        : selectArtifactResult.fallbackCharacterResult.modelInfo
-      : modelInfo2 || selectArtifactResult.fallbackCharacterResult.modelInfo;
+    if (!composer.composerInput.usesManagedKeysOnly) {
+      return modelInfo || composer.chatModel.modelInfo;
+    }
+    if (callback20(modelInfo)) {
+      return modelInfo;
+    }
+    return composer.chatModel.modelInfo;
   })();
-  let handleGetAIResponse = async ({ prompt, content: content2 }) => {
-    let items;
-    if (
-      -1 === selectArtifactResult.charactersByMessageLimitsResult.edittingIndex
-    )
-      items = selectArtifactResult.messages.concat({
+  const handleGetAIResponse = async ({ prompt, content }) => {
+    let messages;
+    if (composer.composerState.edittingIndex === -1)
+      messages = composer.messages.concat({
         role: "user",
-        content: content2,
+        content,
       });
     else {
-      let message =
-        selectArtifactResult.messages[
-          selectArtifactResult.charactersByMessageLimitsResult.edittingIndex
-        ];
+      const message = composer.messages[composer.composerState.edittingIndex];
       if (!message) return;
-      items = selectArtifactResult.messages
-        .slice(
-          0,
-          selectArtifactResult.charactersByMessageLimitsResult.edittingIndex,
-        )
+      messages = composer.messages
+        .slice(0, composer.composerState.edittingIndex)
         .concat({
           ...message,
-          content: replaceFirstTextPart(message.content, content2),
+          content: replaceFirstTextPart(message.content, content),
         });
     }
-    items = items.concat({
+    messages = messages.concat({
       role: "user",
       content: prompt,
     });
-    return await callback23({
+    return await getResponseGenerator({
       metadata: {
         type: "GEN_CANVAS_RESPONSE",
       },
     }).getFirstResponseMessage({
-      model: selectArtifactResult.fallbackCharacterResult.modelInfo.id,
-      historyMessages: items,
+      model: composer.chatModel.modelInfo.id,
+      historyMessages: messages,
     });
   };
-  const part2 = useChatComposerPart2({
-    fallbackCharacter:
-      selectArtifactResult.fallbackCharacterResult.fallbackCharacter,
-    fallbackModel: selectArtifactResult.fallbackCharacterResult.fallbackModel,
-    firstAssistantMessage:
-      selectArtifactResult.charactersByMessageLimitsResult
-        .firstAssistantMessage,
-    getLatestUserMemories: selectArtifactResult.getLatestUserMemories,
+  const part = useMessageTextGetters({
+    fallbackCharacter: composer.chatModel.fallbackCharacter,
+    fallbackModel: composer.chatModel.fallbackModel,
+    firstAssistantMessage: composer.composerState.firstAssistantMessage,
+    getLatestUserMemories: composer.getLatestUserMemories,
     systemCharacters,
-    userCharacters: selectArtifactResult.fallbackCharacterResult.userCharacters,
+    userCharacters: composer.chatModel.userCharacters,
   });
-  let value31 = React.useCallback(
+  const saveChatAttachments2 = useCallback(
     (items) =>
-      chatComposerCallback2(
+      saveChatAttachments(
         {
           chatController,
         },
@@ -468,430 +447,404 @@ export function ChatComposer({
       ),
     [chatController],
   );
-  let isMissing9 = !!selectArtifactResult.fallbackCharacterResult.value7;
-  let value32 = useClientSideModel || isMissing9;
-  let callback23 = React.useCallback(
+  const isMissing = !!composer.chatModel.activeCustomModel;
+  const useClientSideModel2 = useClientSideModel || isMissing;
+  const getResponseGenerator = useCallback(
     (...args) =>
-      chatComposerCallback3(
+      createResponseGenerator(
         {
-          allPlugins: selectArtifactResult.allPlugins,
-          callback22: part2.callback22,
+          allPlugins: composer.allPlugins,
+          findCharacterByTitle: part.findCharacterByTitle,
           chatController,
           chatID,
-          contextSummarySettings:
-            selectArtifactResult.charactersByMessageLimitsResult
-              .contextSummarySettings,
-          findCharacterByID:
-            selectArtifactResult.fallbackCharacterResult.findCharacterByID,
-          getClientSideMCPClient: selectArtifactResult.getClientSideMCPClient,
-          getModelInfo:
-            selectArtifactResult.fallbackCharacterResult.getModelInfo,
+          contextSummarySettings: composer.composerState.contextSummarySettings,
+          findCharacterByID: composer.chatModel.findCharacterByID,
+          getClientSideMCPClient: composer.getClientSideMCPClient,
+          getModelInfo: composer.chatModel.getModelInfo,
           getProviderWithSettingsByID:
-            selectArtifactResult.fallbackCharacterResult
-              .getProviderWithSettingsByID,
-          helper: part2.helper,
-          helper2: part2.helper2,
-          helper3: part2.helper3,
-          mcpConnections: selectArtifactResult.mcpConnections,
-          modelsSettings2:
-            selectArtifactResult.fallbackCharacterResult.modelsSettings2,
-          pluginOAuthTokens: selectArtifactResult.pluginOAuthTokens,
-          userPluginSettings:
-            selectArtifactResult.charactersByMessageLimitsResult
-              .userPluginSettings,
-          value26: maxLengthResult.value26,
-          value30: part2.value30,
-          value31,
-          value32,
+            composer.chatModel.getProviderWithSettingsByID,
+          listKnowledgeDocuments: part.listKnowledgeDocuments,
+          searchKnowledge: part.searchKnowledge,
+          readKnowledgeDocument: part.readKnowledgeDocument,
+          mcpConnections: composer.mcpConnections,
+          modelsSettings2: composer.chatModel.modelsSettings2,
+          pluginOAuthTokens: composer.pluginOAuthTokens,
+          userPluginSettings: composer.composerState.userPluginSettings,
+          activeModelParameters: composerSettings.activeModelParameters,
+          getScopedMemories: part.getScopedMemories,
+          saveChatAttachments: saveChatAttachments2,
+          useClientSideModel: useClientSideModel2,
         },
         ...args,
       ),
     [
-      selectArtifactResult.getClientSideMCPClient,
-      selectArtifactResult.mcpConnections,
+      composer.getClientSideMCPClient,
+      composer.mcpConnections,
       chatID,
-      selectArtifactResult.allPlugins,
-      selectArtifactResult.fallbackCharacterResult.findCharacterByID,
-      part2.callback22,
-      selectArtifactResult.fallbackCharacterResult.getModelInfo,
-      selectArtifactResult.pluginOAuthTokens,
-      selectArtifactResult.charactersByMessageLimitsResult.userPluginSettings,
-      value31,
+      composer.allPlugins,
+      composer.chatModel.findCharacterByID,
+      part.findCharacterByTitle,
+      composer.chatModel.getModelInfo,
+      composer.pluginOAuthTokens,
+      composer.composerState.userPluginSettings,
+      saveChatAttachments2,
       chatController,
-      maxLengthResult.value26.systemMessage,
-      value32,
-      selectArtifactResult.fallbackCharacterResult.getProviderWithSettingsByID,
-      selectArtifactResult.fallbackCharacterResult.modelsSettings2,
-      selectArtifactResult.charactersByMessageLimitsResult
-        .contextSummarySettings,
-      part2.value30,
+      composerSettings.activeModelParameters.systemMessage,
+      useClientSideModel2,
+      composer.chatModel.getProviderWithSettingsByID,
+      composer.chatModel.modelsSettings2,
+      composer.composerState.contextSummarySettings,
+      part.getScopedMemories,
     ],
   );
-  let callback24 = React.useCallback(
+  const getActiveModelParameters = useCallback(
     ({ modelID }) => {
-      if (
-        OpenAIChatCompletionsAdapter(
-          selectArtifactResult.fallbackCharacterResult.fallbackCharacter,
-        )
-      )
-        return maxLengthResult.value26;
-      let modelsSettings2Entry =
-        selectArtifactResult.fallbackCharacterResult.modelsSettings2[modelID];
+      if (OpenAIChatCompletionsAdapter(composer.chatModel.fallbackCharacter))
+        return composerSettings.activeModelParameters;
+      const modelsSettings2Entry = composer.chatModel.modelsSettings2[modelID];
       if (modelsSettings2Entry?.overrideGlobalParams) {
-        let modelParameters2 = modelsSettings2Entry.modelParameters || {};
+        const modelParameters = modelsSettings2Entry.modelParameters || {};
         return {
           ...ChatUtilities_defaultModelParameters,
-          ...modelParameters2,
-          outputTone: maxLengthResult.value26.outputTone,
-          outputLanguage: maxLengthResult.value26.outputLanguage,
-          outputStyle: maxLengthResult.value26.outputStyle,
-          outputFormat: maxLengthResult.value26.outputFormat,
+          ...modelParameters,
+          outputTone: composerSettings.activeModelParameters.outputTone,
+          outputLanguage: composerSettings.activeModelParameters.outputLanguage,
+          outputStyle: composerSettings.activeModelParameters.outputStyle,
+          outputFormat: composerSettings.activeModelParameters.outputFormat,
           outputCustomInstructions:
-            maxLengthResult.value26.outputCustomInstructions,
-          streaming: modelParameters2.streaming ?? true,
-          systemMessage: modelParameters2.systemMessage ?? defaultSystemPrompt,
+            composerSettings.activeModelParameters.outputCustomInstructions,
+          streaming: modelParameters.streaming ?? true,
+          systemMessage: modelParameters.systemMessage ?? defaultSystemPrompt,
         };
       }
-      return maxLengthResult.value26;
+      return composerSettings.activeModelParameters;
     },
     [
-      selectArtifactResult.fallbackCharacterResult.fallbackCharacter,
-      maxLengthResult.value26,
-      selectArtifactResult.fallbackCharacterResult.modelsSettings2,
+      composer.chatModel.fallbackCharacter,
+      composerSettings.activeModelParameters,
+      composer.chatModel.modelsSettings2,
     ],
   );
-  let callback25 = React.useCallback(() => {
-    selectArtifactResult.callback((items) => {
-      let value6 = items.findLastIndex(
+  const handlePersistMessages = useCallback(() => {
+    composer.persistMessages((items) => {
+      const value6 = items.findLastIndex(
         (item) => item.role === "user" || item.role === "tool",
       );
       return items.slice(0, value6 + 1);
     });
-  }, [selectArtifactResult.callback]);
-  let callback26 = React.useCallback(
-    (value6) =>
-      value6.code === "model_not_found"
-        ? selectArtifactResult.isDragActiveResult.isMissing5
+  }, [composer.persistMessages]);
+  const getErrorMessage = useCallback(
+    (error) =>
+      error.code === "model_not_found"
+        ? composer.composerInput.usesManagedKeysOnly
           ? CoreI18n._({
-              id: "U3Uwvd",
+              id: "U3Uwvd" /* This model is no longer available for your workspace. It may have been disabled by the adm... */,
             })
           : CoreI18n._({
-              id: "wzJYHg",
+              id: "wzJYHg" /* This model is no longer available. It may have been disabled or removed from your model se... */,
             })
-        : value6.message,
-    [selectArtifactResult.isDragActiveResult.isMissing5],
+        : error.message,
+    [composer.composerInput.usesManagedKeysOnly],
   );
-  let callback27 = React.useCallback(
+  const getMultiResponse = useCallback(
     (...args) =>
-      chatComposerCallback4(
+      generateMultiResponse(
         {
-          callback23,
-          callback24,
-          callback26,
+          getResponseGenerator,
+          getActiveModelParameters,
+          getErrorMessage,
           chatController,
           chatID,
-          currentFolder:
-            selectArtifactResult.fallbackCharacterResult.currentFolder,
-          enableBackgroundMode: selectArtifactResult.enableBackgroundMode,
-          enableKB: selectArtifactResult.enableKB,
-          enhancedRendering:
-            selectArtifactResult.charactersByMessageLimitsResult
-              .enhancedRendering,
-          fallbackCharacter:
-            selectArtifactResult.fallbackCharacterResult.fallbackCharacter,
-          isMissing6: selectArtifactResult.isDragActiveResult.isMissing6,
-          items5: maxLengthResult.items5,
-          queueDelaySeconds: selectArtifactResult.queueDelaySeconds,
-          state9: selectArtifactResult.state9,
-          value10: selectArtifactResult.charactersByMessageLimitsResult.value10,
-          value20:
-            selectArtifactResult.handleMessageContentUpdateResult.value20,
+          currentFolder: composer.chatModel.currentFolder,
+          enableBackgroundMode: composer.enableBackgroundMode,
+          enableKB: composer.enableKB,
+          enhancedRendering: composer.composerState.enhancedRendering,
+          fallbackCharacter: composer.chatModel.fallbackCharacter,
+          canUseOwnKeys: composer.composerInput.canUseOwnKeys,
+          composerSettingsItems: composerSettings.items5,
+          queueDelaySeconds: composer.queueDelaySeconds,
+          activeThinkingOptions: composer.activeThinkingOptions,
+          currentUserProfile: composer.composerState.currentUserProfile,
+          activeMemorySettings: composer.draftActions.activeMemorySettings,
         },
         ...args,
       ),
     [
-      selectArtifactResult.isDragActiveResult.isMissing6,
-      selectArtifactResult.fallbackCharacterResult.fallbackCharacter,
+      composer.composerInput.canUseOwnKeys,
+      composer.chatModel.fallbackCharacter,
       chatID,
-      callback23,
-      selectArtifactResult.fallbackCharacterResult.currentFolder,
-      selectArtifactResult.charactersByMessageLimitsResult.value10,
-      selectArtifactResult.enableKB,
-      maxLengthResult.items5,
-      callback24,
-      callback26,
-      selectArtifactResult.state9,
-      selectArtifactResult.enableBackgroundMode,
+      getResponseGenerator,
+      composer.chatModel.currentFolder,
+      composer.composerState.currentUserProfile,
+      composer.enableKB,
+      composerSettings.items5,
+      getActiveModelParameters,
+      getErrorMessage,
+      composer.activeThinkingOptions,
+      composer.enableBackgroundMode,
       chatController,
-      selectArtifactResult.queueDelaySeconds,
-      selectArtifactResult.handleMessageContentUpdateResult.value20,
-      selectArtifactResult.charactersByMessageLimitsResult.enhancedRendering,
+      composer.queueDelaySeconds,
+      composer.draftActions.activeMemorySettings,
+      composer.composerState.enhancedRendering,
     ],
   );
-  let callback28 = React.useCallback(
+  const handleSubscribeToGenerator = useCallback(
     (...args) =>
-      chatComposerCallback5(
+      subscribeToGenerator(
         {
-          autoSpeech:
-            selectArtifactResult.charactersByMessageLimitsResult.autoSpeech,
-          callback13: selectArtifactResult.callback13,
-          callback25,
-          callback26,
-          callback41,
+          autoSpeech: composer.composerState.autoSpeech,
+          scrollChatThrottled: composer.scrollChatThrottled,
+          handlePersistMessages,
+          getErrorMessage,
+          playLatestSpeech,
           chatID,
-          id: selectArtifactResult.id,
+          id: composer.id,
           onMessagesCountChanged,
           onNotification,
-          ref: selectArtifactResult.ref,
-          setDeltaMessage: selectArtifactResult.setDeltaMessage,
-          setInputQueue: selectArtifactResult.setInputQueue,
-          setPlugin: selectArtifactResult.setPlugin,
-          setPluginOAuthTokens: selectArtifactResult.setPluginOAuthTokens,
-          setResults: selectArtifactResult.setResults,
+          ref: composer.ref,
+          setDeltaMessage: composer.setDeltaMessage,
+          setInputQueue: composer.setInputQueue,
+          setPlugin: composer.setPlugin,
+          setPluginOAuthTokens: composer.setPluginOAuthTokens,
+          setResults: composer.setResults,
           setSkippedMessagesCount:
-            selectArtifactResult.charactersByMessageLimitsResult
-              .setSkippedMessagesCount,
-          setState11: selectArtifactResult.setState11,
+            composer.composerState.setSkippedMessagesCount,
+          setState11: composer.setState11,
           setText,
           setText2,
-          showNextLatestArtifact: selectArtifactResult.showNextLatestArtifact,
-          soundMode:
-            selectArtifactResult.charactersByMessageLimitsResult.soundMode,
+          showNextLatestArtifact: composer.showNextLatestArtifact,
+          soundMode: composer.composerState.soundMode,
         },
         ...args,
       ),
     [
-      selectArtifactResult.charactersByMessageLimitsResult.autoSpeech,
-      callback25,
+      composer.composerState.autoSpeech,
+      handlePersistMessages,
       onMessagesCountChanged,
       onNotification,
-      selectArtifactResult.setPluginOAuthTokens,
-      selectArtifactResult.showNextLatestArtifact,
-      selectArtifactResult.charactersByMessageLimitsResult.soundMode,
-      selectArtifactResult.callback13,
+      composer.setPluginOAuthTokens,
+      composer.showNextLatestArtifact,
+      composer.composerState.soundMode,
+      composer.scrollChatThrottled,
       chatID,
-      callback26,
+      getErrorMessage,
     ],
   );
-  const part4 = useChatComposerPart4({
+  const part4 = useComposerGuards({
     authenticated,
-    callback: selectArtifactResult.callback,
-    callback10: selectArtifactResult.callback10,
-    callback23,
-    callback27,
-    callback28,
+    persistMessages: composer.persistMessages,
+    scrollChatTo: composer.scrollChatTo,
+    callback23: getResponseGenerator,
+    callback27: getMultiResponse,
+    callback28: handleSubscribeToGenerator,
     chatController,
     chatID,
-    ...selectArtifactResult.charactersByMessageLimitsResult,
-    ...selectArtifactResult.fallbackCharacterResult,
-    enableBackgroundMode: selectArtifactResult.enableBackgroundMode,
-    enableKB: selectArtifactResult.enableKB,
-    i18n: selectArtifactResult.isDragActiveResult.i18n,
-    inputQueue: selectArtifactResult.inputQueue,
-    isMissing6: selectArtifactResult.isDragActiveResult.isMissing6,
-    items5: maxLengthResult.items5,
+    ...composer.composerState,
+    ...composer.chatModel,
+    enableBackgroundMode: composer.enableBackgroundMode,
+    enableKB: composer.enableKB,
+    i18n: composer.composerInput.i18n,
+    inputQueue: composer.inputQueue,
+    canUseOwnKeys: composer.composerInput.canUseOwnKeys,
+    items5: composerSettings.items5,
     onUnauthorized,
-    queueDelaySeconds: selectArtifactResult.queueDelaySeconds,
-    setInputQueue: selectArtifactResult.setInputQueue,
-    setPlugin: selectArtifactResult.setPlugin,
+    queueDelaySeconds: composer.queueDelaySeconds,
+    setInputQueue: composer.setInputQueue,
+    setPlugin: composer.setPlugin,
     setText,
     setText2,
-    state9: selectArtifactResult.state9,
-    value20: selectArtifactResult.handleMessageContentUpdateResult.value20,
-    value26: maxLengthResult.value26,
+    activeThinkingOptions: composer.activeThinkingOptions,
+    activeMemorySettings: composer.draftActions.activeMemorySettings,
+    activeModelParameters: composerSettings.activeModelParameters,
   });
-  let callback37 = (...args) =>
-    chatComposerHandler2(
+  const handleSaveEditedMessage = (...args) =>
+    saveEditedMessage(
       {
-        callback: selectArtifactResult.callback,
-        callback44,
+        persistMessages: composer.persistMessages,
+        handleRegenerateFromMessage,
         chatController,
         handleMessageContentUpdate:
-          selectArtifactResult.handleMessageContentUpdateResult
-            .handleMessageContentUpdate,
-        messages: selectArtifactResult.messages,
-        setEdittingIndex:
-          selectArtifactResult.charactersByMessageLimitsResult.setEdittingIndex,
-        setState3:
-          selectArtifactResult.charactersByMessageLimitsResult.setState3,
+          composer.draftActions.handleMessageContentUpdate,
+        messages: composer.messages,
+        setEdittingIndex: composer.composerState.setEdittingIndex,
+        setDraftAttachments: composer.composerState.setDraftAttachments,
       },
       ...args,
     );
-  const { appendReplyAndSubmit, callback38, callback40 } =
-    useChatComposerAppendReplyAndSubmit({
-      ...selectArtifactResult.charactersByMessageLimitsResult,
-      callback: selectArtifactResult.callback,
-      callback10: selectArtifactResult.callback10,
-      callback13: selectArtifactResult.callback13,
-      ...selectArtifactResult.isDragActiveResult,
-      callback19,
-      callback21: part2.callback21,
-      callback22: part2.callback22,
-      callback23,
-      ...part4,
-      callback37,
-      callback9:
-        selectArtifactResult.handleMessageContentUpdateResult.callback9,
-      character: selectArtifactResult.character,
-      chatController,
-      chatID,
-      chatTitle: selectArtifactResult.chatTitle,
-      content: selectArtifactResult.content,
-      enableBackgroundMode: selectArtifactResult.enableBackgroundMode,
-      ...selectArtifactResult.fallbackCharacterResult,
-      flag11: selectArtifactResult.flag11,
-      handleMessageContentUpdate:
-        selectArtifactResult.handleMessageContentUpdateResult
-          .handleMessageContentUpdate,
-      isTemporaryChat: selectArtifactResult.isTemporaryChat,
-      loading,
-      matches4: selectArtifactResult.closePanelResult.matches4,
-      messages: selectArtifactResult.messages,
-      onNewChatPersisted,
-      onTemporaryChatStarted,
-      persisted: selectArtifactResult.persisted,
-      ref4: selectArtifactResult.ref4,
-      setPersisted: selectArtifactResult.setPersisted,
-      setShowFirstMsgTooltip,
-      setState: selectArtifactResult.setState,
-      streaming3: selectArtifactResult.streaming3,
-      titleGenerationSettings: selectArtifactResult.titleGenerationSettings,
-      value26: maxLengthResult.value26,
-      value28,
-      value32,
-    });
-  let callback41 = () => {
+  const {
+    appendReplyAndSubmit,
+    handleSubmitMessage: callback38,
+    getChatTitle,
+  } = useChatComposerAppendReplyAndSubmit({
+    ...composer.composerState,
+    persistMessages: composer.persistMessages,
+    scrollChatTo: composer.scrollChatTo,
+    scrollChatThrottled: composer.scrollChatThrottled,
+    ...composer.composerInput,
+    callback19,
+    getWelcomeMessages: part.getWelcomeMessages,
+    findCharacterByTitle: part.findCharacterByTitle,
+    callback23: getResponseGenerator,
+    ...part4,
+    callback37: handleSaveEditedMessage,
+    clearDraft: composer.draftActions.clearDraft,
+    character: composer.character,
+    chatController,
+    chatID,
+    chatTitle: composer.chatTitle,
+    content: composer.content,
+    enableBackgroundMode: composer.enableBackgroundMode,
+    ...composer.chatModel,
+    flag11: composer.flag11,
+    handleMessageContentUpdate:
+      composer.draftActions.handleMessageContentUpdate,
+    isTemporaryChat: composer.isTemporaryChat,
+    loading,
+    matches4: composer.sidePanel.matches4,
+    messages: composer.messages,
+    onNewChatPersisted,
+    onTemporaryChatStarted,
+    persisted: composer.persisted,
+    chatUploadsRef: composer.chatUploadsRef,
+    setPersisted: composer.setPersisted,
+    setShowFirstMsgTooltip,
+    setState: composer.setState,
+    isStreaming: composer.isStreaming,
+    titleGenerationSettings: composer.titleGenerationSettings,
+    activeModelParameters: composerSettings.activeModelParameters,
+    value28: modelInfo4,
+    value32: useClientSideModel2,
+  });
+  const playLatestSpeech = () => {
     setTimeout(() => {
-      let elements = document.querySelectorAll(".tts-play-button");
+      const elements = document.querySelectorAll(".tts-play-button");
       if (!elements.length) return;
-      let element = elements[elements.length - 1];
-      element && element.click();
+      const element = elements[elements.length - 1];
+      if (element) {
+        element.click();
+      }
     }, 200);
   };
-  let os = async () => {
-    selectArtifactResult.isDragActiveResult.callback15(null);
+  const os = async () => {
+    composer.composerInput.selectCharacter(null);
   };
-  let handleRegenerate = async () => {
-    part4.callback33() &&
-      selectArtifactResult.messages.length !== 0 &&
-      callback44({
-        index: selectArtifactResult.messages.length - 1,
+  const handleRegenerate = async () => {
+    if (part4.callback33() && composer.messages.length !== 0) {
+      handleRegenerateFromMessage({
+        index: composer.messages.length - 1,
       });
-  };
-  React.useEffect(() => {
-    setTimeout(() => {
-      callback18();
-    }, 0);
-  }, [selectArtifactResult.messages]);
-  let helper4 = () => {
-    if (!selectArtifactResult.charactersByMessageLimitsResult.ref2.current) {
-      selectArtifactResult.handleMessageContentUpdateResult.handleMessageContentUpdate(
-        "",
-      );
-      selectArtifactResult.charactersByMessageLimitsResult.setState3([]);
-      selectArtifactResult.charactersByMessageLimitsResult.setEdittingIndex(-1);
     }
   };
-  let helper5 = async () => {
+  useEffect(() => {
+    setTimeout(() => {
+      updateCount();
+    }, 0);
+  }, [composer.messages]);
+  const helper4 = () => {
+    if (!composer.composerState.isSendWaitingRef.current) {
+      composer.draftActions.handleMessageContentUpdate("");
+      composer.composerState.setDraftAttachments([]);
+      composer.composerState.setEdittingIndex(-1);
+    }
+  };
+  const handleStopAllGenerators = async () => {
     try {
       chatController.stopAllGenerators();
     } catch (error) {}
     chatController.setLoading(false);
   };
-  let value34 = React.useCallback(() => {
+  const handleClearContext = useCallback(() => {
     chatController.clearContext();
-    selectArtifactResult.charactersByMessageLimitsResult.setSkippedMessagesCount(
-      0,
-    );
-    selectArtifactResult.callback13();
+    composer.composerState.setSkippedMessagesCount(0);
+    composer.scrollChatThrottled();
     callback19();
     setTimeout(() => {
-      selectArtifactResult.isDragActiveResult.callback17();
+      composer.composerInput.focusTextInput();
     }, 200);
   }, [
     chatController,
-    selectArtifactResult.isDragActiveResult.callback17,
+    composer.composerInput.focusTextInput,
     callback19,
-    selectArtifactResult.callback13,
+    composer.scrollChatThrottled,
   ]);
-  let callback42 = (value6) =>
-    chatComposerHandler4(
+  const getPromptSearchRange2 = (character) =>
+    getPromptSearchRange(
       {
-        callback17: selectArtifactResult.isDragActiveResult.callback17,
+        focusTextInput: composer.composerInput.focusTextInput,
         callback43,
-        content: selectArtifactResult.content,
+        content: composer.content,
         handleMessageContentUpdate:
-          selectArtifactResult.handleMessageContentUpdateResult
-            .handleMessageContentUpdate,
-        ref6: selectArtifactResult.isDragActiveResult.ref6,
+          composer.draftActions.handleMessageContentUpdate,
+        textInputRef: composer.composerInput.textInputRef,
       },
-      value6,
+      character,
     );
-  let callback43 = ({ promptRange } = {}) => {
-    let value6 =
-        selectArtifactResult.isDragActiveResult.ref6.current?.value || "",
-      start = promptRange
-        ? promptRange.start
-        : (selectArtifactResult.isDragActiveResult.ref6.current
-            ?.selectionStart || 0) + 1,
-      end = promptRange ? promptRange.end : value6.length,
-      index = value6.indexOf("{{", start),
-      value14 = -1 === index ? -1 : value6.indexOf("}}", index);
+  const callback43 = ({ promptRange } = {}) => {
+    const textInputValue =
+      composer.composerInput.textInputRef.current?.value || "";
+    const start = promptRange
+      ? promptRange.start
+      : (composer.composerInput.textInputRef.current?.selectionStart || 0) + 1;
+    const end = promptRange ? promptRange.end : textInputValue.length;
+    const index = textInputValue.indexOf("{{", start);
+    const textInputValueIndex =
+      index === -1 ? -1 : textInputValue.indexOf("}}", index);
     return (
-      -1 !== index &&
-      -1 !== value14 &&
-      value14 + 2 <= end &&
-      (selectArtifactResult.isDragActiveResult.ref6.current.setSelectionRange(
+      index !== -1 &&
+      textInputValueIndex !== -1 &&
+      textInputValueIndex + 2 <= end &&
+      (composer.composerInput.textInputRef.current.setSelectionRange(
         index,
-        value14 + 2,
+        textInputValueIndex + 2,
         "forward",
       ),
       true)
     );
   };
-  let value35 = React.useCallback(
+  const handleDeleteMessageByUUID = useCallback(
     (value6) => {
       chatController.deleteMessageByUUID(value6);
     },
     [chatController],
   );
-  let callback44 = React.useCallback(
+  const handleRegenerateFromMessage = useCallback(
     (...args) =>
-      chatComposerCallback7(
+      regenerateFromMessage(
         {
-          callback: selectArtifactResult.callback,
-          callback31: part4.callback31,
-          callback32: part4.callback32,
+          persistMessages: composer.persistMessages,
+          partCallback: part4.callback31,
+          partCallback2: part4.callback32,
           loading,
-          matches7: selectArtifactResult.isDragActiveResult.matches7,
-          messages: selectArtifactResult.messages,
-          value26: maxLengthResult.value26,
+          isMultiModel: composer.composerInput.isMultiModel,
+          messages: composer.messages,
+          activeModelParameters: composerSettings.activeModelParameters,
         },
         ...args,
       ),
     [
       part4.callback32,
-      selectArtifactResult.isDragActiveResult.matches7,
+      composer.composerInput.isMultiModel,
       part4.callback31,
-      selectArtifactResult.messages,
+      composer.messages,
       loading,
-      selectArtifactResult.callback,
-      maxLengthResult.value26,
+      composer.persistMessages,
+      composerSettings.activeModelParameters,
     ],
   );
-  let value36 = React.useCallback(
+  const value36 = useCallback(
     (value6) => {
-      let index = selectArtifactResult.messages.findIndex(
+      const index = composer.messages.findIndex(
         (message) => message.uuid === value6.uuid,
       );
-      -1 !== index &&
-        callback44({
-          index: index,
+      if (index !== -1) {
+        handleRegenerateFromMessage({
+          index,
         });
+      }
     },
-    [callback44, selectArtifactResult.messages],
+    [handleRegenerateFromMessage, composer.messages],
   );
-  let value37 = React.useCallback(
+  const handleExcludeMessagesFromContext = useCallback(
     ({ messageUUID, exclude }) => {
       chatController.excludeMessagesFromContext({
         messageUUIDs: [messageUUID],
@@ -900,262 +853,242 @@ export function ChatComposer({
     },
     [chatController],
   );
-  const { callback45, value38 } = useChatComposerPart({
-    attachmentRegistry: selectArtifactResult.attachmentRegistry,
-    callback: selectArtifactResult.callback,
-    callback17: selectArtifactResult.isDragActiveResult.callback17,
-    ref2: selectArtifactResult.charactersByMessageLimitsResult.ref2,
-    ref6: selectArtifactResult.isDragActiveResult.ref6,
-    setContent: selectArtifactResult.setContent,
-    setEdittingIndex:
-      selectArtifactResult.charactersByMessageLimitsResult.setEdittingIndex,
-    setState3: selectArtifactResult.charactersByMessageLimitsResult.setState3,
+  const { callback45, chatComposerPartValue } = useChatComposerPart({
+    attachmentRegistry: composer.attachmentRegistry,
+    persistMessages: composer.persistMessages,
+    focusTextInput: composer.composerInput.focusTextInput,
+    isSendWaitingRef: composer.composerState.isSendWaitingRef,
+    textInputRef: composer.composerInput.textInputRef,
+    setContent: composer.setContent,
+    setEdittingIndex: composer.composerState.setEdittingIndex,
+    setDraftAttachments: composer.composerState.setDraftAttachments,
   });
-  let value39 = React.useCallback(() => {
+  const handleScrollToFirstResponse = useCallback(() => {
     callback45(
-      selectArtifactResult.messages.findIndex(
-        (message) => message.role === "user",
-      ),
+      composer.messages.findIndex((message) => message.role === "user"),
     );
-    selectArtifactResult.callback12();
-  }, [
-    selectArtifactResult.messages,
-    callback45,
-    selectArtifactResult.callback12,
-  ]);
-  let handlePluginClick = React.useCallback(
+    composer.scrollToFirstResponse();
+  }, [composer.messages, callback45, composer.scrollToFirstResponse]);
+  const handlePluginClick = useCallback(
     (value6) => {
       onOpenPluginsSetings(value6);
     },
     [onOpenPluginsSetings],
   );
-  let value40 = React.useCallback(({ toolCall, message }) => {
-    selectArtifactResult.setIsOpen5({
+  const updateIsOpen = useCallback(({ toolCall, message }) => {
+    composer.setIsOpen5({
       toolCall,
       message,
     });
   }, []);
-  let value41 = React.useCallback((response2) => {
-    selectArtifactResult.setResponse(response2);
+  const updateResponse = useCallback((response) => {
+    composer.setResponse(response);
   }, []);
   const handleExcludeFromContextResult =
     useChatComposerHandleExcludeFromContext({
-      callback: selectArtifactResult.callback,
+      persistMessages: composer.persistMessages,
       chatController,
-      messages: selectArtifactResult.messages,
-      selectedMessageUUIDs: selectArtifactResult.selectedMessageUUIDs,
-      setIsOpen3:
-        selectArtifactResult.charactersByMessageLimitsResult.setIsOpen3,
-      setSelectMode: selectArtifactResult.setSelectMode,
-      setSelectedMessageUUIDs: selectArtifactResult.setSelectedMessageUUIDs,
+      messages: composer.messages,
+      selectedMessageUUIDs: composer.selectedMessageUUIDs,
+      setIsOpen3: composer.composerState.setIsOpen3,
+      setSelectMode: composer.setSelectMode,
+      setSelectedMessageUUIDs: composer.setSelectedMessageUUIDs,
     });
-  let helper6 = (items) => {
-    selectArtifactResult.charactersByMessageLimitsResult.setState3([
-      ...selectArtifactResult.charactersByMessageLimitsResult.state3,
+  const handleFocusTextInput = (items) => {
+    composer.composerState.setDraftAttachments([
+      ...composer.composerState.draftAttachments,
       ...items,
     ]);
-    selectArtifactResult.isDragActiveResult.callback17();
+    composer.composerInput.focusTextInput();
   };
-  let callback47 = () =>
-    (selectArtifactResult.charactersByMessageLimitsResult.exampleChats?.length
-      ? selectArtifactResult.charactersByMessageLimitsResult.exampleChats
+  const isChatID = () =>
+    (composer.composerState.exampleChats?.length
+      ? composer.composerState.exampleChats
       : ExampleChatData.chats
     )
-      .map((item) => item.chatID)
+      .map((exampleChat) => exampleChat.chatID)
       .includes(chatID);
-  let value43 = React.useCallback(() => {
+  const value43 = useCallback(() => {
     setTimeout(() => {
       part4.callback34();
-      selectArtifactResult.isDragActiveResult.callback17();
+      composer.composerInput.focusTextInput();
     }, 500);
-  }, [selectArtifactResult.isDragActiveResult.callback17]);
-  let dy = React.useMemo(
+  }, [composer.composerInput.focusTextInput]);
+  const dy = useMemo(
     () =>
       isChatFeatureEnabled("textToSpeech", chatFeatures) &&
-      selectArtifactResult.fallbackCharacterResult.fallbackCharacter
-        ?.speechSettings?.speechSource !== "disabled",
-    [
-      chatFeatures,
-      selectArtifactResult.fallbackCharacterResult.fallbackCharacter,
-    ],
+      composer.chatModel.fallbackCharacter?.speechSettings?.speechSource !==
+        "disabled",
+    [chatFeatures, composer.chatModel.fallbackCharacter],
   );
-  let helper7 = async (value6, value14) => {
-    if (value6?.type === "model") {
-      selectArtifactResult.isDragActiveResult.callback16(value6.id);
-      selectArtifactResult.fallbackCharacterResult.setSelectedMultimodelIDs([
-        value6.id,
-      ]);
+  const selectAgentOrModel = async (character, search) => {
+    if (character?.type === "model") {
+      composer.composerInput.selectModel(character.id);
+      composer.chatModel.setSelectedMultimodelIDs([character.id]);
       setTimeout(() => {
-        selectArtifactResult.isDragActiveResult.callback17();
+        composer.composerInput.focusTextInput();
       }, 400);
       return;
     }
-    if (value6?.action) {
-      selectArtifactResult.content === "/" &&
-        selectArtifactResult.handleMessageContentUpdateResult.handleMessageContentUpdate(
-          "",
-        );
-      value6.action === "open-prompt-library"
-        ? selectArtifactResult.charactersByMessageLimitsResult.setFlag6(true)
-        : value6.action === "open-ai-characters"
-          ? selectArtifactResult.charactersByMessageLimitsResult.setFlag4(true)
-          : value6.action === "open-output-settings"
-            ? selectArtifactResult.charactersByMessageLimitsResult.setIsOpen(
-                true,
-              )
-            : value6.action === "upload-files"
-              ? selectArtifactResult.ref5.current?.click()
-              : value6.action === "voice-input"
-                ? selectArtifactResult.setFlag12(true)
-                : value6.action === "open-editor" &&
-                  selectArtifactResult.closePanelResult.callback7();
+    if (character?.action) {
+      if (composer.content === "/") {
+        composer.draftActions.handleMessageContentUpdate("");
+      }
+      if (character.action === "open-prompt-library") {
+        composer.composerState.setFlag6(true);
+      } else if (character.action === "open-ai-characters") {
+        composer.composerState.setFlag4(true);
+      } else if (character.action === "open-output-settings") {
+        composer.composerState.setIsOpen(true);
+      } else if (character.action === "upload-files") {
+        composer.ref5.current?.click();
+      } else if (character.action === "voice-input") {
+        composer.setFlag12(true);
+      } else if (character.action === "open-editor") {
+        composer.sidePanel.callback7();
+      }
       return;
     }
-    value6.type === "prompt"
-      ? callback42(value6)
-      : value6.type === "character"
-        ? onNewChatRequested({
-            character: value6,
-          })
-        : setTimeout(() => {
-            onChatSelected(value6, {
-              search: value14,
-            });
-          }, 100);
+    if (character.type === "prompt") {
+      getPromptSearchRange2(character);
+    } else if (character.type === "character") {
+      onNewChatRequested({
+        character,
+      });
+    } else {
+      setTimeout(() => {
+        onChatSelected(character, {
+          search,
+        });
+      }, 100);
+    }
   };
-  let callback48 = React.useCallback(
+  const callback48 = useCallback(
     (value6) => {
-      let message = selectArtifactResult.messages[value6];
-      message &&
-        selectArtifactResult._ViewlSRef.current?.scrollToMessageUUID(
-          message.uuid,
-        );
+      const message = composer.messages[value6];
+      if (message) {
+        composer._ViewlSRef.current?.scrollToMessageUUID(message.uuid);
+      }
     },
-    [selectArtifactResult.messages],
+    [composer.messages],
   );
-  let content3 =
-    selectArtifactResult.deltaMessage?.content ||
-    selectArtifactResult.deltaMessage?.reasoning_content ||
-    selectArtifactResult.deltaMessage?.function_call ||
-    selectArtifactResult.deltaMessage?.tool_calls;
-  let value44 =
-    ((matches =
-      selectArtifactResult.isDragActiveResult.message2?.role === "assistant" &&
-      selectArtifactResult.isDragActiveResult.message2.finish === "length" &&
-      !getToolCallsFromMessage(selectArtifactResult.isDragActiveResult.message2)
-        ?.length),
-    (matches2 =
-      (total_tokens =
-        selectArtifactResult.isDragActiveResult.message2?.usage?.total_tokens) >
-        0 &&
-      selectArtifactResult.fallbackCharacterResult.modelInfo.contextLength >
-        0 &&
-      total_tokens <
-        selectArtifactResult.fallbackCharacterResult.modelInfo.contextLength),
-    !loading && !content3 && matches && matches2);
-  const { value58 } = useChatComposerPart6({
-    ActivePromotionHookResult,
-    allowChangeModel,
-    allowCustomModel,
-    allowResetCharacter,
-    allowToShowCostEstimation,
-    appendReplyAndSubmit,
-    callback23,
-    callback24,
-    callback26,
-    callback27,
-    callback37,
-    callback38,
-    callback40,
-    callback42,
-    callback43,
-    callback45,
-    callback47,
-    callback48,
-    chatController,
-    chatFeatures,
-    chatID,
-    content3,
-    customBrandSection,
-    dy,
-    endDateShort,
-    footerMessage,
-    handleExcludeFromContextResult,
-    handleGetAIResponse,
-    handlePluginClick,
-    handleRegenerate,
-    helper4,
-    helper5,
-    helper6,
-    helper7,
-    initialChatSystemMessage,
-    loading,
-    maxLengthResult,
-    onCreateNewChatInFolder,
-    onDeleteChat,
-    onEditChatTitle,
-    onExportChat,
-    onForkChat,
-    onGlobalModelSettingsClick,
-    onNewChatRequested,
-    onNotification,
-    onOpenManageSharedLinks,
-    onOpenPluginsSetings,
-    onOpenProjectSettings,
-    onOpenShareChatPopup,
-    onRequestCloudLogin,
-    onRestoreToNewChat,
-    onSidebarMenuClick,
-    onSpeechSettingClick,
-    onUserProfileClick,
-    orgForcedCharacter,
-    orgModelSettings,
-    orgPrompts,
-    os,
-    part2,
-    part4,
-    percentOff,
-    preloadChatData,
-    requireSelectCharacterBeforeChat,
-    searchTarget,
-    selectArtifactResult,
-    setKBWelcomePopup,
-    setOpenBuy,
-    setOpenCharacterList,
-    showBuyButton,
-    showFirstMsgTooltip,
-    showModelPicker,
-    showNavBar,
-    showWelcomeMessage,
-    sidebarOpen,
-    systemCharacters,
-    systemModels,
-    text,
-    text2,
-    useClientSideModel,
-    value29,
-    value32,
-    value34,
-    value35,
-    value36,
-    value37,
-    value38,
-    value39,
-    value40,
-    value41,
-    value43,
-    value44,
-    welcomeMessage,
-  });
+  const content =
+    composer.deltaMessage?.content ||
+    composer.deltaMessage?.reasoning_content ||
+    composer.deltaMessage?.function_call ||
+    composer.deltaMessage?.tool_calls;
+  const matches =
+    composer.composerInput.lastMessage?.role === "assistant" &&
+    composer.composerInput.lastMessage.finish === "length" &&
+    !getToolCallsFromMessage(composer.composerInput.lastMessage)?.length;
+  const matches2 =
+    (total_tokens = composer.composerInput.lastMessage?.usage?.total_tokens) >
+      0 &&
+    composer.chatModel.modelInfo.contextLength > 0 &&
+    total_tokens < composer.chatModel.modelInfo.contextLength;
+  const value44 = !loading && !content && matches && matches2;
+  const { chatSpaceBackgroundValue: chatComposerViewValue } =
+    useChatComposerView({
+      ActivePromotionHookResult,
+      allowChangeModel,
+      allowCustomModel,
+      allowResetCharacter,
+      allowToShowCostEstimation,
+      appendReplyAndSubmit,
+      getResponseGenerator,
+      getActiveModelParameters,
+      getErrorMessage,
+      getMultiResponse,
+      handleSaveEditedMessage,
+      callback38,
+      getChatTitle,
+      getPromptSearchRange: getPromptSearchRange2,
+      callback43,
+      callback45,
+      isChatID,
+      callback48,
+      chatController,
+      chatFeatures,
+      chatID,
+      content3: content,
+      customBrandSection,
+      dy,
+      endDateShort,
+      footerMessage,
+      handleExcludeFromContextResult,
+      handleGetAIResponse,
+      handlePluginClick,
+      handleRegenerate,
+      helper4,
+      handleStopAllGenerators,
+      handleFocusTextInput,
+      selectAgentOrModel,
+      initialChatSystemMessage,
+      loading,
+      maxLengthResult: composerSettings,
+      onCreateNewChatInFolder,
+      onDeleteChat,
+      onEditChatTitle,
+      onExportChat,
+      onForkChat,
+      onGlobalModelSettingsClick,
+      onNewChatRequested,
+      onNotification,
+      onOpenManageSharedLinks,
+      onOpenPluginsSetings,
+      onOpenProjectSettings,
+      onOpenShareChatPopup,
+      onRequestCloudLogin,
+      onRestoreToNewChat,
+      onSidebarMenuClick,
+      onSpeechSettingClick,
+      onUserProfileClick,
+      orgForcedCharacter,
+      orgModelSettings,
+      orgPrompts,
+      os,
+      part2: part,
+      part4,
+      percentOff,
+      preloadChatData,
+      requireSelectCharacterBeforeChat,
+      searchTarget,
+      selectArtifactResult: composer,
+      setKBWelcomePopup,
+      setOpenBuy,
+      setOpenCharacterList,
+      showBuyButton,
+      showFirstMsgTooltip,
+      showModelPicker,
+      showNavBar,
+      showWelcomeMessage,
+      sidebarOpen,
+      systemCharacters,
+      systemModels,
+      text,
+      text2,
+      useClientSideModel,
+      value29,
+      useClientSideModel2,
+      handleClearContext,
+      handleDeleteMessageByUUID,
+      value36,
+      handleExcludeMessagesFromContext,
+      chatComposerPartValue,
+      handleScrollToFirstResponse,
+      updateIsOpen,
+      updateResponse,
+      value43,
+      value44,
+      welcomeMessage,
+    });
   return (
     <AttachmentViewerProvider
-      attachmentRegistry={selectArtifactResult.attachmentRegistry}
-      onViewAttachment={
-        selectArtifactResult.closePanelResult.handleViewAttachment
-      }
-      onViewImage={selectArtifactResult.closePanelResult.handleViewImage}
+      attachmentRegistry={composer.attachmentRegistry}
+      onViewAttachment={composer.sidePanel.handleViewAttachment}
+      onViewImage={composer.sidePanel.handleViewImage}
     >
-      {value58}
+      {chatComposerViewValue}
     </AttachmentViewerProvider>
   );
 }

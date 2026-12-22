@@ -6,19 +6,19 @@ export const handleBodyModelParameters = ({
   parameterDefinitions,
   parameterTransformers,
 }) => {
-  let items = C(parameterDefinitions);
-  Object.entries(modelParameters).forEach(([value2, value3]) => {
-    let found = items.find((item) => item.name === value2);
+  const items = C(parameterDefinitions);
+  Object.entries(modelParameters).forEach(([key, modelParameter]) => {
+    const found = items.find((item) => item.name === key);
     if (!found) return;
-    let value4 = (
+    const value4 = (
       parameterTransformers?.[found.transformer] ||
-      (({ value, parameterDefinition }) => {
+      (({ value: parameterDefinitionOption, parameterDefinition }) => {
         if (!parameterDefinition) return null;
-        let { keyName, type } = parameterDefinition;
+        const { keyName, type } = parameterDefinition;
         if (type === "number") {
-          let float = parseFloat(value);
+          const float = parseFloat(parameterDefinitionOption);
           if (!Number.isFinite(float)) return null;
-          let { min, max } = parameterDefinition;
+          const { min, max } = parameterDefinition;
           return (min !== undefined && float < min) ||
             (max !== undefined && float > max)
             ? null
@@ -28,23 +28,30 @@ export const handleBodyModelParameters = ({
               };
         }
         if (type === "enum") {
-          let { options } = parameterDefinition;
-          if (!Array.isArray(options) || !options.includes(value)) return null;
+          const { options: parameterDefinitionOptions } = parameterDefinition;
+          if (
+            !Array.isArray(parameterDefinitionOptions) ||
+            !parameterDefinitionOptions.includes(parameterDefinitionOption)
+          )
+            return null;
         }
         return {
           keyName,
-          value,
+          value: parameterDefinitionOption,
         };
       })
     )({
-      value: value3,
+      value: modelParameter,
       parameterDefinition: found,
     });
-    value4 &&
-      (Array.isArray(value4)
-        ? value4.forEach((item) => {
-            Lodash.default.set(body, item.keyName, item.value);
-          })
-        : Lodash.default.set(body, value4.keyName, value4.value));
+    if (value4) {
+      if (Array.isArray(value4)) {
+        value4.forEach((item) => {
+          Lodash.default.set(body, item.keyName, item.value);
+        });
+      } else {
+        Lodash.default.set(body, value4.keyName, value4.value);
+      }
+    }
   });
 };

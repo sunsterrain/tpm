@@ -1,4 +1,4 @@
-export let REVIEW_SITE_BADGES = [
+export const REVIEW_SITE_BADGES = [
   {
     name: "Capterra",
     smallLogo: "/assets/landing-page/capterra-small-logo.png",

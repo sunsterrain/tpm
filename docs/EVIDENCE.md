@@ -1,4 +1,4 @@
-# Reconstruction evidence record (2026-12-21)
+# Reconstruction evidence record (updated 2026-12-22)
 
 This record separates what was **matched**, what **did not match or was changed on purpose**, and what is **unverified**. It does not claim the recovered source is identical to the original build. The original export (`../src`) is a Next.js production build; the recovered tree is a readable reconstruction that builds to a working app.
 
@@ -28,6 +28,9 @@ The digest hashes `modules`, `pages`, `public`, `styles`, `next.config.mjs` and 
 | Regeneration `ak` (second objectify round, extract name guard, call-site names, 44 of 44 render helpers; **active**; `al` repeated it, same digest) | `94ffc7348d2afb39403e1e42db5a43c1cb49246ba5efa3041cfb8b073af92e02` |
 | Regeneration `ag` (render-components round 2; superseded; `ah` repeated it, same digest) | `48c7842aac5f4580e7f8e5be3ccd3e889dd9f01ea2816f5e10f239ab97d31bc4` |
 | Regeneration `ae` (render-components round 1; `af` repeated it) | `b4c55c697c10ea9010cd28b1e2574c129cd8c62f2c3f135da9f4d79e8a9ef0e4` |
+| Regeneration `ba` (presets, class components, blocks, import tables, bundled packages; repeated on the owner's Mac) | `35896abdd1bebd541b89959fab11d3db01075722bc73dca47b8a791766c16532` |
+| Regeneration `bb` (idioms, give-names, shared helpers, message comments) | `621d67ade1dd537035bdded8e4c15e1f3e961686973b3d567b823bd9997eaab0` |
+| Regeneration `bc` (more names chosen by reading; active) | `69e676dc1ce69563621b6a0729185e713f128163b04296ad8593d141b5bad402` |
 
 ## Matched
 
@@ -241,3 +244,24 @@ Appearance check: the hidden textarea that the auto-growing input appends to `<b
 Component survey: see `docs/COMPONENT-SURVEY.md`, "Regeneration aw (promoted as ax)". The remaining repeated shapes appear only twice each and are left inline.
 
 Results: the active tree is regeneration `ax`, digest `64c73cb5366743f91bcec7c1584d5cd625fc411e00bef687a71bd4f93dfe118a`; regeneration `ay` gave the same digest, and the promoted tree digests to the same value. Regeneration `aw` stopped at the appearance check on the measuring textarea described above; after the fix its parity run matched, and it was not promoted. On the promoted tree: unit tests 247 of 247, audit-source 1487 files and 0 issues, orphans 0 (1487 modules), utility audit 31 entries, 146 table keys, 0 contract errors, `next build source` exit 0, `npm run test-start` (with `npm start` running) no page errors, `npm run test-send -- source/out ../src` passed with identical request payloads, and parity matched (49 33 296, appearance entries 2701 417 2636) on the second and third of three runs. The prerendered page keeps the same preload and script tags as `av` (1 and 40). The first parity run on the promoted tree failed once on the mobile dark look: at element 283 of 2457, a 390-pixel-wide block at y 440 was 102 tall in the original and 56 tall in the rebuilt page, with every following element in the same place. It did not repeat in the next two runs or in the `ax` and `ay` candidate runs, so it is recorded as an open timing flake, not fixed and not explained. Rollbacks outside the project: `modules.pre-ax` and `recovery.pre-ax.json`.
+
+## 22. Reusable components, native imports, readable names (regenerations `ba`, `bb`, `bc`)
+
+| Pass | What it reverses | Result |
+|---|---|---|
+| `local-calls.mjs` | `(0, Api.member)(x)` on our own modules, when the member provably never reads `this` | 26 calls |
+| `presets.mjs` | Recurring option sets of `Text`, `Stack`, `Button` and the other primitives become named components (`Row`, `Column`, `Heading`, `Paragraph`, `ActionButton`, `SelectField` and others) | 383 files; `Text` 1066 to 505 uses, `Stack` 2299 to 1139, `Button` 399 to 187 |
+| `class-components.mjs` | Elements styled by one shared class constant become `FormLabel`, `MutedText`, `InlineLink`, `ErrorNotice` and others | 30 files |
+| `blocks.mjs` | Repeated blocks of markup become 24 components with parameters in `components/blocks/` (`BackButton`, `OrDivider`, `HintedField`, `WarningAlert` and others) | 44 files |
+| `import-tables.mjs` | The bundler's export tables (`const X = { z: Package["useLingui"] }`) become plain imports | 306 files |
+| `bundled-packages.mjs` | npm packages compiled into app files (uuid, jose, use-exit-intent and others) go back to the published package | 14 files removed |
+| `idioms.mjs` | Minifier shorthand: `a && b();` statements, swapped comparisons, `typeof` tricks, comma sequences, `React.useState` | 996 files, 1149 `if` statements, 2212 hook imports |
+| `give-names.mjs` | Stand-in names (`value3`, `callback`, `flag2`) and minified props; hand choices in `scripts/hand-names.json` | 6595 variables renamed, 2864 left generic |
+| `shared-helpers.mjs` | Private copies of the class joiner become `joinClassNames`; hand-inlined icons become the `@heroicons/react` icon with the same path | 18 joiners, 4 icons |
+| `message-comments.mjs` | Writes the English text beside every translation id, as a comment | 500 files, 5221 messages |
+
+Matched on this tree: unit tests 286 of 286, `check-tree` (1517 files, 0 issues), `orphans --strict` 0, `next build`, `npm test` (appearance on landing, trial and mobile dark, landing controls, trial text, multiline input, rich editor), and the mocked send-message check.
+
+`ba` was rebuilt from the original export on macOS (Node 22.23.5) by the owner: every check passed and the digest was the same as in the sandbox. For `bc` that full rebuild is still to be run.
+
+Not verified: screens behind a login, live AI providers, cloud sync, licence activation and payments are not opened by any check. Names are inferred, and 2864 local variables keep a generic name because the code gives no clear evidence.

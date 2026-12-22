@@ -7,16 +7,16 @@ export function CustomModelEditorStack({
   Component,
   _,
   callback,
-  callback15,
-  callback3,
+  renderDiv,
+  getParameterGroup,
   enabled,
   enabled2,
   items2,
   locked,
-  record2,
+  response,
   setEnabled,
   setEnabled2,
-  setState10,
+  setState10: setState,
   setState11,
   setState12,
   setState13,
@@ -35,77 +35,77 @@ export function CustomModelEditorStack({
   setState9,
   showClaudeBedrockOption,
   showProxyOptions,
-  state10,
-  state11,
-  state12,
-  state13,
-  state14,
-  state15,
-  state16,
-  state17,
+  visionSupported: enabled3,
+  pdfSupported: enabled4,
+  externalImageURLSupported: enabled5,
+  systemMessageSupported: enabled6,
+  streamOutputSupported: enabled7,
+  thinkingSupported: enabled8,
+  promptCachingSupported: enabled9,
+  providerTools,
   state18,
-  state2,
-  state20,
-  state3,
-  state5,
-  state6,
+  endpoint,
+  to,
+  apiType,
+  filteredHeaderRows,
+  bodyRows,
   state7,
-  state8,
-  state9,
-  text2,
+  filtered,
+  pluginSupported: enabled10,
+  id,
 }) {
   return (
     <Stack pt="4">
-      {text2 === "authentication" ? (
+      {id === "authentication" ? (
         <ModelApiOptions
-          eg={state3}
-          eM={setState7}
-          eI={setState8}
-          ef={setState3}
-          tc={setState20}
-          ti={callback3}
+          apiType={apiType}
+          setState={setState7}
+          setState2={setState8}
+          setState3={setState3}
+          setState4={setState20}
+          getParameterGroup={getParameterGroup}
           locked={locked}
           showClaudeBedrockOption={showClaudeBedrockOption}
-          G={callback}
-          ec={state2}
-          ep={setState2}
+          G10={callback}
+          endpoint={endpoint}
+          setState5={setState2}
           eC={state7}
-          Z={_}
-          eO={state8}
+          Z10={_}
+          filtered={filtered}
         />
-      ) : text2 === "capabilities" ? (
+      ) : id === "capabilities" ? (
         <CustomModelCapabilitiesAutoCheckCheckbox
           enabled2={enabled2}
           setEnabled2={setEnabled2}
           locked={locked}
-          Z={_}
+          Z10={_}
           tD={Component}
-          eR={state13}
-          ez={setState13}
-          tu={record2}
-          eB={state14}
-          eW={setState14}
-          eT={state9}
-          eD={setState9}
-          eP={state10}
-          eE={setState10}
-          eL={state11}
-          eU={setState11}
-          eK={state12}
-          e_={setState12}
-          eY={state15}
-          eF={setState15}
-          eH={state16}
-          eV={setState16}
-          eJ={state17}
-          eZ={setState17}
-          Q={items2}
-          ti={callback3}
-          eg={state3}
-          to={state20}
-          tc={setState20}
+          enabled={enabled6}
+          setState={setState13}
+          response={response}
+          enabled3={enabled7}
+          setState2={setState14}
+          enabled4={enabled10}
+          setState3={setState9}
+          enabled5={enabled3}
+          setState4={setState}
+          enabled6={enabled4}
+          setState5={setState11}
+          enabled7={enabled5}
+          setState6={setState12}
+          enabled8={enabled8}
+          setState7={setState15}
+          enabled9={enabled9}
+          setState8={setState16}
+          providerTools={providerTools}
+          setState9={setState17}
+          Q10={items2}
+          getParameterGroup={getParameterGroup}
+          apiType={apiType}
+          to={to}
+          setState10={setState20}
         />
-      ) : text2 === "pricing" ? (
+      ) : id === "pricing" ? (
         <ResponsiveGrid
           columns={{
             base: 1,
@@ -114,44 +114,44 @@ export function CustomModelEditorStack({
           gap={5}
           gapX={3}
         >
-          {callback15({
+          {renderDiv({
             id: "prompt",
             label: _({
-              id: "jEYe4x",
+              id: "jEYe4x" /* Input price */,
             }),
           })}
-          {callback15({
+          {renderDiv({
             id: "completion",
             label: _({
-              id: "EgVu-4",
+              id: "EgVu-4" /* Output price */,
             }),
           })}
-          {callback15({
+          {renderDiv({
             id: "cache_creation",
             label: _({
-              id: "l6s3wA",
+              id: "l6s3wA" /* Cache write price */,
             }),
           })}
-          {callback15({
+          {renderDiv({
             id: "cache_read",
             label: _({
-              id: "YCXpaX",
+              id: "YCXpaX" /* Cache read price */,
             }),
           })}
         </ResponsiveGrid>
-      ) : text2 === "advanced" ? (
+      ) : id === "advanced" ? (
         <ModelHeaders
-          ek={state5}
-          Z={_}
+          filteredHeaderRows={filteredHeaderRows}
+          Z10={_}
           locked={locked}
-          eN={setState5}
-          eS={state6}
-          eA={setState6}
+          setState={setState5}
+          bodyRows={bodyRows}
+          setState2={setState6}
           showProxyOptions={showProxyOptions}
           enabled={enabled}
           setEnabled={setEnabled}
           eQ={state18}
-          eX={setState18}
+          setState3={setState18}
         />
       ) : undefined}
     </Stack>

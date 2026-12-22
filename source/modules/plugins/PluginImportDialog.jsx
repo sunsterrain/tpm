@@ -1,13 +1,12 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
-import * as React from "react";
+import { useEffect, useMemo, useState } from "react";
 import "react-hot-toast";
 import { v4 as uuidv4 } from "uuid";
 import { useRouter } from "next/router";
 import { AppDialog } from "../Dialog.jsx";
 import { getApiOrigin } from "../ChatUtilities.jsx";
-import JsCookieJsCookie from "js-cookie";
+import Cookies from "js-cookie";
 import "../LocalState.jsx";
 import { useInstalledPlugins } from "./InstalledPluginsHook.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
@@ -18,28 +17,22 @@ import { Text } from "../components/ui/Text.jsx";
 import { Heading } from "../components/ui/Heading.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
 import { ActionButton } from "../components/ui/ActionButton.jsx";
-let message2sahWU = {
-  id: "2sahWU",
+const message2sahWU = {
+  id: "2sahWU" /* Unable to import plugin. Please try again. */,
 };
-function PluginImportDialog({
-  open,
-  setOpen,
-  id: id,
-  chatPlugins = [],
-  onImport,
-}) {
-  let [isDisabled, setIsDisabled] = React.useState(false),
-    [state, setState] = React.useState(null),
-    [state2, setState2] = React.useState(null),
-    _ = useRouter(),
-    [value, callback] = useInstalledPlugins(null),
-    { i18n } = useLingui(),
-    chatRuntimeContext = useChatRuntimeContext(),
-    items = React.useMemo(
-      () => [...chatPlugins, ...(value || [])],
-      [chatPlugins, value],
-    );
-  React.useEffect(() => {
+function PluginImportDialog({ open, setOpen, id, chatPlugins = [], onImport }) {
+  const [isDisabled, setIsDisabled] = useState(false);
+  const [state, setState] = useState(null);
+  const [userMessage, setState2] = useState(null);
+  const _ = useRouter();
+  const [installedPlugins, setInstalledPlugins] = useInstalledPlugins(null);
+  const { i18n } = useLingui();
+  const chatRuntimeContext = useChatRuntimeContext();
+  const items = useMemo(
+    () => [...chatPlugins, ...(installedPlugins || [])],
+    [chatPlugins, installedPlugins],
+  );
+  useEffect(() => {
     if (open) {
       if (id) callback2(id);
       else {
@@ -56,64 +49,64 @@ function PluginImportDialog({
       }
     } else setState(null);
   }, [open, id]);
-  let value2 = React.useMemo(
-      () => !!state && !!items.find((item) => item.id === state.data.id),
-      [state, items],
-    ),
-    callback2 = async (value3) => {
-      if (value3) {
-        setIsDisabled(true);
-        setState2("");
-        if (PluginImportAndValidation.GITHUB_PLUGIN_REGEX.test(value3))
-          try {
-            let value4 = await PluginImportAndValidation.fetchPluginFromGithub(
-              value3,
-              {
-                uuid: uuidv4(),
-              },
-            );
-            setState({
-              data: value4,
-            });
-          } catch (error) {
-            console.error(error);
-            setState2(i18n._(message2sahWU));
-          }
-        else {
-          await new Promise((resolve) => setTimeout(resolve, 2e3));
-          try {
-            let response = await fetch(
-              getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
-                "/api/shared_plugins/" +
-                value3,
-              {
-                headers: {
-                  "Content-Type": "application/json",
-                  Authorization: "Bearer " + JsCookieJsCookie.get("org_token"),
-                },
-              },
-            );
-            if (response.status >= 400) {
-              let data = await response.json();
-              setState2(data.userMessage || i18n._(message2sahWU));
-              setIsDisabled(false);
-              return;
-            }
-            if (!response.ok) {
-              setState2(i18n._(message2sahWU));
-              setIsDisabled(false);
-              return;
-            }
-            let data2 = await response.json();
-            setState(data2);
-          } catch (error) {
-            setState2(i18n._(message2sahWU));
-            console.error(error);
-          }
+  const value2 = useMemo(
+    () => !!state && !!items.find((item) => item.id === state.data.id),
+    [state, items],
+  );
+  const callback2 = async (id) => {
+    if (id) {
+      setIsDisabled(true);
+      setState2("");
+      if (PluginImportAndValidation.GITHUB_PLUGIN_REGEX.test(id)) {
+        try {
+          const plugin = await PluginImportAndValidation.fetchPluginFromGithub(
+            id,
+            {
+              uuid: uuidv4(),
+            },
+          );
+          setState({
+            data: plugin,
+          });
+        } catch (error) {
+          console.error(error);
+          setState2(i18n._(message2sahWU));
         }
-        setIsDisabled(false);
+      } else {
+        await new Promise((resolve) => setTimeout(resolve, 2e3));
+        try {
+          const response = await fetch(
+            getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
+              "/api/shared_plugins/" +
+              id,
+            {
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: "Bearer " + Cookies.get("org_token"),
+              },
+            },
+          );
+          if (response.status >= 400) {
+            const responseData = await response.json();
+            setState2(responseData.userMessage || i18n._(message2sahWU));
+            setIsDisabled(false);
+            return;
+          }
+          if (!response.ok) {
+            setState2(i18n._(message2sahWU));
+            setIsDisabled(false);
+            return;
+          }
+          const responseData = await response.json();
+          setState(responseData);
+        } catch (error) {
+          setState2(i18n._(message2sahWU));
+          console.error(error);
+        }
       }
-    };
+      setIsDisabled(false);
+    }
+  };
   return (
     <AppDialog
       data-element-id="plugins-import-dialog"
@@ -134,13 +127,13 @@ function PluginImportDialog({
           >
             <LoadingSpinner />
             <span>
-              <Trans id="r53GSi" />
+              <Trans id="r53GSi" /* Loading Plugin... */ />
             </span>
           </Heading>
         ) : null}
-        {state2 ? (
+        {userMessage ? (
           <Heading scale="lg" tone="error" layout="center" my="10">
-            {state2}
+            {userMessage}
           </Heading>
         ) : null}
         {state ? (
@@ -148,7 +141,7 @@ function PluginImportDialog({
             <Stack my="4" textSize="lg" textAlign="center">
               <Trans
                 id="zjeHGx"
-                values={{
+                /* Import Plugin <0>{0}</0>? */ values={{
                   0: state?.data?.title,
                 }}
                 components={{
@@ -169,14 +162,14 @@ function PluginImportDialog({
                 }
                 target="_blank"
               >
-                <Trans id="SZw9tS" />
+                <Trans id="SZw9tS" /* View Details */ />
               </TextLink>
             </Stack>
             {value2 && (
               <Text block mt="2" className="text-orange-500" scale="sm">
                 <Trans
                   id="q1Iujb"
-                  values={{
+                  /* <0>⚠️ Important: </0>You already have this plugin. <1/> (ID: {0}).<2/><3/>Do you want to r... */ values={{
                     0: state.data.id,
                   }}
                   components={{
@@ -197,8 +190,11 @@ function PluginImportDialog({
                         ...state.data,
                         internalPlugin: undefined,
                       })
-                    : callback((items2 = []) => [
-                        ...items2.filter((item) => item.id !== state.data.id),
+                    : setInstalledPlugins((previousInstalledPlugins = []) => [
+                        ...previousInstalledPlugins.filter(
+                          (previousInstalledPlugin) =>
+                            previousInstalledPlugin.id !== state.data.id,
+                        ),
                         {
                           ...state.data,
                           uuid: uuidv4(),
@@ -213,7 +209,11 @@ function PluginImportDialog({
                 scale="base"
                 disabled={isDisabled}
               >
-                {value2 ? <Trans id="2iY5s_" /> : <Trans id="T_YuOx" />}
+                {value2 ? (
+                  <Trans id="2iY5s_" /* Import & Replace */ />
+                ) : (
+                  <Trans id="T_YuOx" /* Import Plugin */ />
+                )}
               </ActionButton>
               <ActionButton
                 data-element-id="plugins-import-cancel-button"
@@ -223,7 +223,7 @@ function PluginImportDialog({
                 scale="base"
                 disabled={isDisabled}
               >
-                <Trans id="dEgA5A" />
+                <Trans id="dEgA5A" /* Cancel */ />
               </ActionButton>
             </CenteredActions>
           </Stack>

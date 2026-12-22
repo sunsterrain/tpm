@@ -1,4 +1,3 @@
-import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
 import { PlusIcon } from "../ChatStorage.jsx";
 import {
@@ -7,7 +6,8 @@ import {
   MUTED_TEXT_CLASS,
 } from "../ui/AccountFormStyles.jsx";
 import { TextLinkButton } from "../components/ui/TextLinkButton.jsx";
-import { joinClassNames } from "../ChatUtilities.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+import "../ChatUtilities.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
@@ -15,7 +15,7 @@ import { TermLabel } from "../components/common/TermLabel.jsx";
 import { TermValue } from "../components/common/TermValue.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Button } from "../components/ui/Button.jsx";
-let options = {
+const options = {
   year: "numeric",
   month: "short",
   day: "numeric",
@@ -28,36 +28,43 @@ function PasskeyManagement({
   onRename,
   onRemove,
 }) {
-  let { i18n, _: _ } = useLingui(),
-    items = passkeys.items || [],
-    matches = items.length >= passkeys.max,
-    matches2 = items.length === 0 && canUsePasskeysHere,
-    callback = (value) => i18n.date(new Date(value), options),
-    value2 = null;
-  canUsePasskeysHere
-    ? passkeys.canAddHere
-      ? matches &&
-        (value2 = _({
-          id: "0pSIGv",
+  const { i18n, _ } = useLingui();
+  const items = passkeys.items || [];
+  const matches = items.length >= passkeys.max;
+  const matches2 = items.length === 0 && canUsePasskeysHere;
+  const callback = (createdAt) => i18n.date(new Date(createdAt), options);
+  let value2 = null;
+  if (canUsePasskeysHere) {
+    if (passkeys.canAddHere) {
+      if (matches) {
+        value2 = _({
+          id: "0pSIGv" /* You can have up to {max} passkeys. Remove one to add another. */,
           values: {
             max: passkeys.max,
           },
-        }))
-      : (value2 = _({
-          id: "xSylY_",
-        }))
-    : (value2 = _({
-        id: "YjvhJv",
-      }));
+        });
+      }
+    } else {
+      value2 = _({
+        id: "xSylY_" /* Passkeys can't be added at this web address. Ask your workspace admin which address to use... */,
+      });
+    }
+  } else {
+    value2 = _({
+      id: "YjvhJv" /* Passkeys can't be added here. Open your workspace in Chrome, Safari, Edge or Firefox to ad... */,
+    });
+  }
   return (
     <Stack data-element-id="user-security-passkeys" py="3">
       <TermLabel>
-        <Trans id="UZKLEA" />
+        <Trans id="UZKLEA" /* Passkeys */ />
       </TermLabel>
       <TermValue>
         {matches2 ? (
           <p>
-            <Trans id="tEyAdG" />
+            <Trans
+              id="tEyAdG" /* When you log in, use your fingerprint, face or screen lock instead of a code from your aut... */
+            />
           </p>
         ) : null}
         {items.length > 0 ? (
@@ -88,7 +95,7 @@ function PasskeyManagement({
                     {item.lastUsedAt ? (
                       <Trans
                         id="13frX3"
-                        values={{
+                        /* Added {0} · last used {1} */ values={{
                           0: callback(item.createdAt),
                           1: callback(item.lastUsedAt),
                         }}
@@ -96,7 +103,7 @@ function PasskeyManagement({
                     ) : (
                       <Trans
                         id="phr7Gl"
-                        values={{
+                        /* Added {0} · not used yet */ values={{
                           0: callback(item.createdAt),
                         }}
                       />
@@ -108,14 +115,16 @@ function PasskeyManagement({
                       data-element-key={item.id}
                       className="break-words"
                     >
-                      <Trans id="QssVEf" />
+                      <Trans
+                        id="QssVEf" /* To sign in with this passkey without an email code, add a new passkey, then remove this on... */
+                      />
                     </div>
                   ) : null}
                   {item.usableHere ? null : (
                     <div className="break-words">
                       <Trans
                         id="ZxKZCn"
-                        values={{
+                        /* Works only at {0} */ values={{
                           0: item.domain,
                         }}
                       />
@@ -128,7 +137,7 @@ function PasskeyManagement({
                     data-element-id="user-security-passkey-rename-button"
                     data-element-key={item.id}
                     aria-label={_({
-                      id: "0TnCvC",
+                      id: "0TnCvC" /* Rename {0} */,
                       values: {
                         0: item.name,
                       },
@@ -136,7 +145,7 @@ function PasskeyManagement({
                     className="-my-2.5 py-2.5"
                     onClick={() => onRename(item)}
                   >
-                    <Trans id="2wxgft" />
+                    <Trans id="2wxgft" /* Rename */ />
                   </TextLinkButton>
                   {canRemove ? (
                     <button
@@ -144,7 +153,7 @@ function PasskeyManagement({
                       data-element-id="user-security-passkey-remove-button"
                       data-element-key={item.id}
                       aria-label={_({
-                        id: "w61W3L",
+                        id: "w61W3L" /* Remove {0} */,
                         values: {
                           0: item.name,
                         },
@@ -155,7 +164,7 @@ function PasskeyManagement({
                       )}
                       onClick={() => onRemove(item)}
                     >
-                      <Trans id="t_YqKh" />
+                      <Trans id="t_YqKh" /* Remove */ />
                     </button>
                   ) : null}
                 </Row>
@@ -181,7 +190,7 @@ function PasskeyManagement({
             onClick={onAdd}
           >
             <PlusIcon className="h-4 w-4" aria-hidden="true" />
-            <Trans id="Oa4IM-" />
+            <Trans id="Oa4IM-" /* Add a passkey */ />
           </Button>
         )}
       </TermValue>

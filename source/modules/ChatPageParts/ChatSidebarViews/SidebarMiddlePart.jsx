@@ -5,13 +5,13 @@ import { ChevronLeftIcon } from "../../icons/ChevronLeftIcon.jsx";
 import {
   SidebarThemeContainer,
   FolderPlusIcon,
-  FillSecondaryfillView7,
-  FillSecondaryfillView8,
-  DataView,
+  ExpandVerticalIcon,
+  CollapseVerticalIcon,
+  DroppableArea,
 } from "../../ChatPage.jsx";
 import { v4 as uuidv4 } from "uuid";
 import { SidebarThemedIconButton } from "../../ui/SidebarIconButton.jsx";
-import { joinClassNames, asArray } from "../../ChatUtilities.jsx";
+import { asArray } from "../../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import {
@@ -21,31 +21,31 @@ import {
   MenuItem,
   Transition,
 } from "@headlessui/react";
-import "react/jsx-runtime";
-import * as React from "react";
-import { SetFolderOpenStateSetFolderListView } from "../SetFolderOpenStateSetFolderListView.jsx";
+import { Fragment } from "react";
+import { SetFolderOpenStateSetFolderList } from "../SetFolderOpenStateSetFolderList.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
 import { Paragraph } from "../../components/ui/Paragraph.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
 export function SidebarMiddlePart({
   chatsLoaded,
-  K: K10,
+  searchKeyword,
   viewArchivedChats,
   setViewArchivedChats,
-  eb: eb2,
-  eO: eO2,
-  tr: tr2,
+  resolvedSidebarTheme,
+  getChats,
+  tr2,
   setFolderCategoryExpanded,
   folderCategoryExpanded,
-  Q: Q10,
-  eg: eg2,
-  folderList4,
+  setFolderList,
+  setNewFolderIDs,
+  folderList4: folderList,
   setSavedFolderOpenState,
   filteredChats,
   moveChatsToFolder,
-  tm: tm2,
+  tm2,
   compactSidebarLine,
-  tc: tc2,
+  renderFolderChildren,
 }) {
   return (
     <div
@@ -59,7 +59,7 @@ export function SidebarMiddlePart({
       }
     >
       <SidebarThemeContainer>
-        {!K10 && viewArchivedChats ? (
+        {!searchKeyword && viewArchivedChats ? (
           <>
             <button
               data-element-id="sidebar-archived-back-button"
@@ -68,7 +68,7 @@ export function SidebarMiddlePart({
                 "jsx-7078ffb922cb3c38 " +
                 (joinClassNames(
                   "rounded-lg cursor-default px-2 py-2 text-sm text-center mb-2 font-semibold w-full transition-colors flex items-center justify-center gap-1",
-                  eb2 === "always-dark"
+                  resolvedSidebarTheme === "always-dark"
                     ? "text-white/70 hover:text-white"
                     : "text-slate-900/70 hover:text-slate-900 dark:text-white/70 dark:hover:text-white",
                 ) || "")
@@ -76,7 +76,7 @@ export function SidebarMiddlePart({
             >
               <ChevronLeftIcon className="inline-block w-3 h-3" />
               <span className="jsx-7078ffb922cb3c38">
-                <Trans id="qn5Xo4" />
+                <Trans id="qn5Xo4" /* Back to active chats */ />
               </span>
             </button>
             <p
@@ -84,7 +84,7 @@ export function SidebarMiddlePart({
                 "jsx-7078ffb922cb3c38 " +
                 (joinClassNames(
                   "font-semibold px-2 py-2",
-                  eb2 === "always-dark"
+                  resolvedSidebarTheme === "always-dark"
                     ? "text-white"
                     : "dark:text-slate-300 text-slate-900",
                 ) || "")
@@ -92,8 +92,8 @@ export function SidebarMiddlePart({
             >
               <Trans
                 id="_KP5IY"
-                values={{
-                  0: eO2.length,
+                /* {0} Archived chats */ values={{
+                  0: getChats.length,
                 }}
               />
             </p>
@@ -111,7 +111,7 @@ export function SidebarMiddlePart({
             className={
               "jsx-7078ffb922cb3c38 " +
               (joinClassNames(
-                eb2 === "always-dark"
+                resolvedSidebarTheme === "always-dark"
                   ? "sm:hover:bg-white/10 sm:active:bg-white/15"
                   : "sm:hover:bg-slate-900/10 sm:active:bg-slate-900/15 dark:sm:hover:bg-white/10 dark:sm:active:bg-white/15",
                 "flex items-center justify-between pe-0.5 rounded-lg",
@@ -123,7 +123,7 @@ export function SidebarMiddlePart({
                 "jsx-7078ffb922cb3c38 " +
                 (joinClassNames(
                   "cursor-default font-semibold text-sm px-2 py-2.5 flex items-center justify-start gap-2",
-                  eb2 === "always-dark"
+                  resolvedSidebarTheme === "always-dark"
                     ? "text-white"
                     : "dark:text-slate-300 text-slate-900",
                 ) || "")
@@ -135,13 +135,13 @@ export function SidebarMiddlePart({
                 <ChevronRightIcon className="w-3 h-3" />
               )}
               <span className="jsx-7078ffb922cb3c38">
-                <Trans id="HSh8u_" />
+                <Trans id="HSh8u_" /* Folders */ />
               </span>
               <span
                 className={
                   "jsx-7078ffb922cb3c38 " +
                   (joinClassNames(
-                    eb2 === "always-dark"
+                    resolvedSidebarTheme === "always-dark"
                       ? "text-white/70 bg-white/10"
                       : "text-slate-900/70 bg-slate-900/10 dark:text-white/70 dark:bg-white/10",
                     "whitespace-nowrap text-xs h-4 px-1 rounded-full flex items-center justify-center",
@@ -154,19 +154,18 @@ export function SidebarMiddlePart({
             <CenteredRow className="jsx-7078ffb922cb3c38" px="2" gap="2">
               <SidebarThemedIconButton
                 onClick={(event) => {
-                  let text;
                   event.stopPropagation();
                   setFolderCategoryExpanded(true);
-                  text = "fo-" + uuidv4();
-                  Q10((items) => {
-                    let sorted = [...items].sort(
+                  const text = "fo-" + uuidv4();
+                  setFolderList((previousFolderList) => {
+                    const sorted = [...previousFolderList].sort(
                       (left, right) => (left.order || 0) - (right.order || 0),
                     );
                     return [
                       {
                         id: text,
                         title: i18n._({
-                          id: "-VXUp8",
+                          id: "-VXUp8" /* New Project */,
                         }),
                         createdAt: new Date(),
                         updatedAt: new Date(),
@@ -179,27 +178,30 @@ export function SidebarMiddlePart({
                     }));
                   });
                   setFolderCategoryExpanded(true);
-                  eg2((items) => new Set([...items, text]));
+                  setNewFolderIDs(
+                    (previousNewFolderIDs) =>
+                      new Set([...previousNewFolderIDs, text]),
+                  );
                 }}
                 data-element-id="create-new-folder"
                 data-tooltip-id="global"
                 data-tooltip-content={i18n._({
-                  id: "LVG0PJ",
+                  id: "LVG0PJ" /* Create new folder */,
                 })}
                 icon={FolderPlusIcon}
                 size="small"
                 aria-label={i18n._({
-                  id: "LVG0PJ",
+                  id: "LVG0PJ" /* Create new folder */,
                 })}
               />
               <Menu as="div" className="relative inline-block text-start">
                 <MenuButton
                   data-element-id="sidebar-folders-menu-button"
                   aria-label={i18n._({
-                    id: "oQ_KtC",
+                    id: "oQ_KtC" /* Folder actions */,
                   })}
                   className={joinClassNames(
-                    eb2 === "always-dark"
+                    resolvedSidebarTheme === "always-dark"
                       ? "text-white sm:hover:bg-white/20 active:bg-white/25 active:text-white disabled:text-neutral-400"
                       : "dark:text-white sm:dark:hover:bg-white/20 dark:active:bg-white/25 text-slate-900 sm:hover:bg-slate-900/15 active:bg-slate-900/25 dark:disabled:text-neutral-400 disabled:text-neutral-50",
                     "flex items-center justify-center aspect-square p-1 rounded-md cursor-default transition-all group-[&[data-open=true]]:opacity-100 group-[&[data-open=true]]:w-auto",
@@ -209,7 +211,7 @@ export function SidebarMiddlePart({
                   <MoreVerticalIcon className="w-4 h-4" />
                 </MenuButton>
                 <Transition
-                  as={React.Fragment}
+                  as={Fragment}
                   enter="transition ease-out duration-100"
                   enterFrom="transform opacity-0 scale-95"
                   enterTo="transform opacity-100 scale-100"
@@ -228,10 +230,10 @@ export function SidebarMiddlePart({
                         data-element-id="sidebar-folders-expand-all-menu-item"
                         onClick={(event) => {
                           event.stopPropagation();
-                          let mapped = asArray(folderList4).map(
-                              (item) => item.id,
-                            ),
-                            options = {};
+                          const mapped = asArray(folderList).map(
+                            (folder) => folder.id,
+                          );
+                          const options = {};
                           mapped.forEach((item) => {
                             options[item] = true;
                           });
@@ -250,11 +252,11 @@ export function SidebarMiddlePart({
                           ) || "")
                         }
                       >
-                        <FillSecondaryfillView7
+                        <ExpandVerticalIcon
                           className="me-2 h-4 w-4"
                           aria-hidden="true"
                         />
-                        <Trans id="OlAl5i" />
+                        <Trans id="OlAl5i" /* Expand all */ />
                       </button>
                     </MenuItem>
                     <MenuItem>
@@ -262,10 +264,10 @@ export function SidebarMiddlePart({
                         data-element-id="sidebar-folders-collapse-all-menu-item"
                         onClick={(event) => {
                           event.stopPropagation();
-                          let mapped = asArray(folderList4).map(
-                              (item) => item.id,
-                            ),
-                            options = {};
+                          const mapped = asArray(folderList).map(
+                            (folder) => folder.id,
+                          );
+                          const options = {};
                           mapped.forEach((item) => {
                             options[item] = false;
                           });
@@ -284,11 +286,11 @@ export function SidebarMiddlePart({
                           ) || "")
                         }
                       >
-                        <FillSecondaryfillView8
+                        <CollapseVerticalIcon
                           className="me-2 h-4 w-4"
                           aria-hidden="true"
                         />
-                        <Trans id="qvWGzP" />
+                        <Trans id="qvWGzP" /* Collapse all */ />
                       </button>
                     </MenuItem>
                   </MenuItems>
@@ -297,8 +299,8 @@ export function SidebarMiddlePart({
             </CenteredRow>
           </div>
         )}
-        {filteredChats.length === 0 && asArray(folderList4).length === 0 ? (
-          K10 ? (
+        {filteredChats.length === 0 && asArray(folderList).length === 0 ? (
+          searchKeyword ? (
             <Stack
               className="jsx-7078ffb922cb3c38"
               space="1"
@@ -307,13 +309,13 @@ export function SidebarMiddlePart({
               my="2"
             >
               <Paragraph className="jsx-7078ffb922cb3c38" scale="sm">
-                <Trans id="Ev2r9A" />
+                <Trans id="Ev2r9A" /* No results */ />
               </Paragraph>
               <Paragraph className="jsx-7078ffb922cb3c38" scale="xs">
                 <Trans
                   id="tSEkZI"
-                  values={{
-                    searchKeyword: K10,
+                  /* No result found for "{searchKeyword}" */ values={{
+                    searchKeyword,
                   }}
                 />
               </Paragraph>
@@ -323,7 +325,7 @@ export function SidebarMiddlePart({
               className={
                 "jsx-7078ffb922cb3c38 " +
                 (joinClassNames(
-                  eb2 === "always-dark"
+                  resolvedSidebarTheme === "always-dark"
                     ? "border-slate-900/20 text-white/70"
                     : "border-slate-900/20 text-slate-900/60 dark:border-white/20 dark:text-white/70",
                   "text-center space-y-1 flex flex-col items-center justify-center p-4 border-dashed border-2 rounded-lg mx-2 my-2",
@@ -331,17 +333,19 @@ export function SidebarMiddlePart({
               }
             >
               <Paragraph className="jsx-7078ffb922cb3c38" scale="sm">
-                <Trans id="nfEdoc" />
+                <Trans id="nfEdoc" /* No chats yet */ />
               </Paragraph>
               <Paragraph className="jsx-7078ffb922cb3c38" scale="xs">
-                <Trans id="zOYG6Z" />
+                <Trans
+                  id="zOYG6Z" /* Click the button above to start a new chat */
+                />
               </Paragraph>
             </div>
           )
         ) : null}
-        <SetFolderOpenStateSetFolderListView
+        <SetFolderOpenStateSetFolderList
           setFolderOpenState={setSavedFolderOpenState}
-          setFolderList={Q10}
+          setFolderList={setFolderList}
           moveChatsToFolder={moveChatsToFolder}
         >
           {folderCategoryExpanded
@@ -353,7 +357,7 @@ export function SidebarMiddlePart({
                 )
                 .map(tm2)
             : null}
-          <DataView
+          <DroppableArea
             id="ROOT"
             data={{
               folderID: "ROOT",
@@ -365,9 +369,9 @@ export function SidebarMiddlePart({
               compactSidebarLine ? "" : "space-y-2 mt-2",
             )}
           >
-            {tc2("ROOT", 0)}
-          </DataView>
-        </SetFolderOpenStateSetFolderListView>
+            {renderFolderChildren("ROOT", 0)}
+          </DroppableArea>
+        </SetFolderOpenStateSetFolderList>
       </SidebarThemeContainer>
     </div>
   );

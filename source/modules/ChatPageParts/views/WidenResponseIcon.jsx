@@ -1,9 +1,9 @@
 import { SvgIcon } from "../../components/ui/SvgIcon.jsx";
-export let WidenResponseIcon = function (props) {
-  let fill = props.fill || "currentColor",
-    secondaryfill = props.secondaryfill || fill,
-    width = props.width || "1em",
-    height = props.height || "1em";
+export const WidenResponseIcon = function (props) {
+  const fill = props.fill || "currentColor";
+  const secondaryfill = props.secondaryfill || fill;
+  const width = props.width || "1em";
+  const height = props.height || "1em";
   return (
     <SvgIcon height={height} width={width} viewBox="0 0 18 18" {...props}>
       <g fill={fill}>

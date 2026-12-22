@@ -1,4 +1,4 @@
-export let testimonialSourceColorClasses = {
+export const testimonialSourceColorClasses = {
   producthunt: "text-orange-400",
   capterra: "text-orange-400",
   trustpilot: "text-emerald-500",

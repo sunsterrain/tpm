@@ -4,13 +4,13 @@ export function pluginLabelsPart3() {
       label: {
         source: "Width of the image (min: 320, max: 1536)",
         message: {
-          id: "ykZG9I",
+          id: "ykZG9I" /* Width of the image (min: 320, max: 1536) */,
         },
       },
       description: {
         source: "Must be specified in increments of 64. (e.g. 512, 1024)",
         message: {
-          id: "7hI_B7",
+          id: "7hI_B7" /* Must be specified in increments of 64. (e.g. 512, 1024) */,
         },
       },
     },
@@ -18,13 +18,13 @@ export function pluginLabelsPart3() {
       label: {
         source: "Height of the image (min: 320, max: 1536)",
         message: {
-          id: "bsr62v",
+          id: "bsr62v" /* Height of the image (min: 320, max: 1536) */,
         },
       },
       description: {
         source: "Must be specified in increments of 64. (e.g. 512, 1024)",
         message: {
-          id: "7hI_B7",
+          id: "7hI_B7" /* Must be specified in increments of 64. (e.g. 512, 1024) */,
         },
       },
     },
@@ -32,14 +32,14 @@ export function pluginLabelsPart3() {
       label: {
         source: "StabilityAI API Key",
         message: {
-          id: "G4Hbxt",
+          id: "G4Hbxt" /* StabilityAI API Key */,
         },
       },
       description: {
         source:
           "Get your free API Key from StabilityAI: https://platform.stability.ai/account/keys",
         message: {
-          id: "5tjKTN",
+          id: "5tjKTN" /* Get your free API Key from StabilityAI: https://platform.stability.ai/account/keys */,
         },
       },
     },
@@ -47,13 +47,13 @@ export function pluginLabelsPart3() {
       label: {
         source: "Format of the generated image",
         message: {
-          id: "DdmzWY",
+          id: "DdmzWY" /* Format of the generated image */,
         },
       },
       description: {
         source: 'Optional, default: "png"',
         message: {
-          id: "qnS7In",
+          id: "qnS7In" /* Optional, default: "png" */,
         },
       },
     },
@@ -61,13 +61,13 @@ export function pluginLabelsPart3() {
       label: {
         source: "Aspect ratio of the generated image",
         message: {
-          id: "vH8htI",
+          id: "vH8htI" /* Aspect ratio of the generated image */,
         },
       },
       description: {
         source: 'Optional, default: "1:1"',
         message: {
-          id: "WJt0N_",
+          id: "WJt0N_" /* Optional, default: "1:1" */,
         },
       },
     },
@@ -75,13 +75,13 @@ export function pluginLabelsPart3() {
       label: {
         source: "Model to use for generation",
         message: {
-          id: "8leVLz",
+          id: "8leVLz" /* Model to use for generation */,
         },
       },
       description: {
         source: 'Optional, default: "sd3"',
         message: {
-          id: "CpoxTs",
+          id: "CpoxTs" /* Optional, default: "sd3" */,
         },
       },
     },
@@ -89,14 +89,14 @@ export function pluginLabelsPart3() {
       label: {
         source: "Negative prompt",
         message: {
-          id: "gtZbpX",
+          id: "gtZbpX" /* Negative prompt */,
         },
       },
       description: {
         source:
           "Optional, a blurb of text describing what you do not wish to see in the output image",
         message: {
-          id: "D7S4Kc",
+          id: "D7S4Kc" /* Optional, a blurb of text describing what you do not wish to see in the output image */,
         },
       },
     },

@@ -15,7 +15,7 @@ import { captureAttributionFromUrl } from "../../Localization.jsx";
 import { trackVercelEvent } from "../../Account.jsx";
 import SharedEnvironment from "../../state/SharedEnvironment.jsx";
 import { captureException } from "@sentry/browser";
-import JsCookieJsCookie from "js-cookie";
+import Cookies from "js-cookie";
 import { purgeExpiredClientCache } from "../../state/ClientCache.jsx";
 import { OPENAI_COMPLETION_ENDPOINTS } from "../../state/ApplicationConstants.jsx";
 import {
@@ -27,29 +27,29 @@ export function chatWorkspaceMountEffect({
   autoArchiveOldChats,
   autoDeleteArchivedChats,
   callback10,
-  callback15,
+  hasSendFirstMessage,
   callback17,
   callback18,
-  callback19,
+  interval,
   callback20,
   callback21,
-  callback5,
+  recordResultCallback: callback5,
   callback9,
   chatStoreRef,
   extensionURLs,
   hostConfig,
   isMissing,
   lastOpenedChatID,
-  licenseKey4,
+  licenseKey4: licenseKey,
   query,
   reopenPreviousChat,
   resetOpenAIProxyAt,
   scheduleSync,
   serverHostConfig,
-  setActivatePlugins2,
+  setActivatePlugins2: setActivatePlugins,
   setChatID,
   setCurrentCompletionEndpoint,
-  setEnabledPluginsMap5,
+  setEnabledPluginsMap5: setEnabledPluginsMap,
   setFlag,
   setFlag13,
   setFlag19,
@@ -57,7 +57,7 @@ export function chatWorkspaceMountEffect({
   setFlag20,
   setHostConfig,
   setInitialGithubUrl,
-  setIsOpen10,
+  setIsOpen10: setIsOpen,
   setIsOpen8,
   setResetOpenAIProxyAt,
   setShowFirstMsgTooltip,
@@ -65,34 +65,35 @@ export function chatWorkspaceMountEffect({
   setThemeMode,
   value9,
 }) {
-  let { exec, returnValues } = createSyncExecutor(),
-    options =
-      isMissing && !value9
-        ? {
-            debounceMs: 200,
-          }
-        : undefined,
-    callback2 = async () => {
-      if (!hostConfig.hosted && !hostConfig.firstParty)
-        try {
-          let response = await fetch("/config.json"),
-            data3 = await response.json();
-          setHostConfig({
-            hosted: data3.hosted,
-            brand: data3.brand,
-            tagline: data3.tagline,
-            logoURL: data3.logoURL,
-          });
-        } catch (error) {
-          console.error(error);
+  const { exec, returnValues } = createSyncExecutor();
+  const options =
+    isMissing && !value9
+      ? {
+          debounceMs: 200,
         }
-    };
+      : undefined;
+  const callback2 = async () => {
+    if (!hostConfig.hosted && !hostConfig.firstParty) {
+      try {
+        const response = await fetch("/config.json");
+        const hostConfig = await response.json();
+        setHostConfig({
+          hosted: hostConfig.hosted,
+          brand: hostConfig.brand,
+          tagline: hostConfig.tagline,
+          logoURL: hostConfig.logoURL,
+        });
+      } catch (error) {
+        console.error(error);
+      }
+    }
+  };
   async function callback13() {
     if (!autoArchiveOldChats && !autoDeleteArchivedChats) return;
-    let items = await chatStoreRef.current.getAllChats({
+    const items = await chatStoreRef.current.getAllChats({
       withArchived: true,
     });
-    autoArchiveOldChats &&
+    if (autoArchiveOldChats) {
       callback10(
         items
           .filter(
@@ -107,7 +108,8 @@ export function chatWorkspaceMountEffect({
           )
           .map((item) => item.id),
       );
-    autoDeleteArchivedChats &&
+    }
+    if (autoDeleteArchivedChats) {
       callback9(
         items
           .filter(
@@ -118,6 +120,7 @@ export function chatWorkspaceMountEffect({
           )
           .map((item) => item.id),
       );
+    }
   }
   exec(
     () =>
@@ -133,11 +136,10 @@ export function chatWorkspaceMountEffect({
   );
   exec(() => void (query?.import_plugin && setFlag13(true)));
   exec(() => {
-    let initialGithubUrl2, isMissing3;
-    initialGithubUrl2 = (() => {
-      let uRL = new URL(window.location.href);
+    const initialGithubUrl = (() => {
+      const uRL = new URL(window.location.href);
       if (!uRL.searchParams.has(INSTALL_SKILL_PARAM)) {
-        let value = (() => {
+        const value = (() => {
           try {
             return parseGithubSkillUrl(
               window.sessionStorage.getItem(PENDING_INSTALL_SKILL_URL_KEY),
@@ -149,7 +151,7 @@ export function chatWorkspaceMountEffect({
         setPendingInstallSkillUrl(null);
         return value;
       }
-      let githubSkillUrl = parseGithubSkillUrl(
+      const githubSkillUrl = parseGithubSkillUrl(
         uRL.searchParams.get(INSTALL_SKILL_PARAM),
       );
       uRL.searchParams.delete(INSTALL_SKILL_PARAM);
@@ -157,12 +159,10 @@ export function chatWorkspaceMountEffect({
       setPendingInstallSkillUrl(null);
       return githubSkillUrl;
     })();
-    isMissing3 = !serverHostConfig?.managed && !serverHostConfig?.hosted;
-    return void (
-      initialGithubUrl2 &&
-      isMissing3 &&
-      setInitialGithubUrl(initialGithubUrl2)
-    );
+    const isMissing = !serverHostConfig?.managed && !serverHostConfig?.hosted;
+    if (initialGithubUrl && isMissing) {
+      setInitialGithubUrl(initialGithubUrl);
+    }
   });
   exec(
     () =>
@@ -170,7 +170,7 @@ export function chatWorkspaceMountEffect({
         ? console.log("Safe mode enabled. Skip loading extensions.")
         : extensionURLs?.length &&
           extensionURLs.forEach((extensionURL) => {
-            let element = document.createElement("script");
+            const element = document.createElement("script");
             element.src = extensionURL;
             element.async = true;
             element.setAttribute("type", "text/javascript");
@@ -181,19 +181,19 @@ export function chatWorkspaceMountEffect({
   exec(
     () =>
       void (
-        serverHostConfig?.plugins?.some((item) => item.turnedOnByDefault) &&
-        (setActivatePlugins2(true),
-        setEnabledPluginsMap5((previousEnabledPluginsMap5 = {}) => ({
-          ...previousEnabledPluginsMap5,
+        serverHostConfig?.plugins?.some((plugin) => plugin.turnedOnByDefault) &&
+        (setActivatePlugins(true),
+        setEnabledPluginsMap((previousEnabledPluginsMap = {}) => ({
+          ...previousEnabledPluginsMap,
           ...Object.fromEntries(
             serverHostConfig.plugins
-              .filter((plugin2) => {
-                let matches =
-                  previousEnabledPluginsMap5[plugin2.id] === undefined;
-                return plugin2.turnedOnByDefault && matches;
+              .filter((plugin) => {
+                const matches =
+                  previousEnabledPluginsMap[plugin.id] === undefined;
+                return plugin.turnedOnByDefault && matches;
               })
-              .map((item) => [
-                item.id,
+              .map((plugin) => [
+                plugin.id,
                 {
                   enabled: true,
                 },
@@ -204,32 +204,35 @@ export function chatWorkspaceMountEffect({
   );
   exec(() =>
     (function () {
-      if (isInIframe())
+      if (isInIframe()) {
         if (typeof window.document.hasStorageAccess == "function")
           window.document.hasStorageAccess().then(
             function (result) {
               setFlag19(!result);
             },
-            function (value) {
+            function (error) {
               setFlag19(true);
             },
           );
-        else
+        else {
           try {
             document.cookie = "testcookie=1";
-            let value = document.cookie.includes("testcookie=1");
+            const value = document.cookie.includes("testcookie=1");
             document.cookie =
               "testcookie=1; expires=Thu, 01 Jan 1970 00:00:00 GMT";
             setFlag19(!value);
           } catch (error) {
             setFlag19(true);
           }
+        }
+      }
     })(),
   );
   exec(() => {
-    let captureAttributionFromUrlResult = captureAttributionFromUrl();
-    captureAttributionFromUrlResult &&
+    const captureAttributionFromUrlResult = captureAttributionFromUrl();
+    if (captureAttributionFromUrlResult) {
       trackVercelEvent("marketing-arrival", captureAttributionFromUrlResult);
+    }
   });
   exec(
     () =>
@@ -241,7 +244,7 @@ export function chatWorkspaceMountEffect({
         setFlag20(true)
       ),
   );
-  exec(() => void (callback15() && setShowFirstMsgTooltip(true)));
+  exec(() => void (hasSendFirstMessage() && setShowFirstMsgTooltip(true)));
   exec(
     () =>
       void (
@@ -253,13 +256,14 @@ export function chatWorkspaceMountEffect({
       ),
   );
   exec(() => {
-    let value;
-    value = (event) => {
-      event.key === "TM_crossTabLastSynced" && callback5();
+    const handleEvent = (event) => {
+      if (event.key === "TM_crossTabLastSynced") {
+        callback5();
+      }
     };
-    window.addEventListener("storage", value);
+    window.addEventListener("storage", handleEvent);
     return () => {
-      window.removeEventListener("storage", value);
+      window.removeEventListener("storage", handleEvent);
     };
   });
   exec(
@@ -305,8 +309,8 @@ export function chatWorkspaceMountEffect({
                   result.scope,
                 );
               },
-              function (value) {
-                console.log("Service Worker registration failed: ", value);
+              function (error) {
+                console.log("Service Worker registration failed: ", error);
               },
             )),
   );
@@ -314,17 +318,17 @@ export function chatWorkspaceMountEffect({
     () =>
       void (serverHostConfig?.managed !== true ||
       serverHostConfig?.requireLicenseKey
-        ? callback19(licenseKey4)
+        ? interval(licenseKey)
         : callback18()),
   );
   exec(() => scheduleSync(options));
   exec(() =>
     (function () {
-      let value = JsCookieJsCookie.get("typingmindcloud_token");
-      if (value) {
+      const cloudToken = Cookies.get("typingmindcloud_token");
+      if (cloudToken) {
         let orgID;
         try {
-          orgID = decodeJwtOrNull(value).orgID;
+          orgID = decodeJwtOrNull(cloudToken).orgID;
         } catch (error) {
           console.error(error);
         }
@@ -335,17 +339,16 @@ export function chatWorkspaceMountEffect({
     })(),
   );
   exec(() => {
-    let value;
-    value = () => {
+    const handleEvent = () => {
       if (document.visibilityState === "visible") {
         setShowNotification(false);
         scheduleSync();
         callback20();
       }
     };
-    window.document.addEventListener("visibilitychange", value);
+    window.document.addEventListener("visibilitychange", handleEvent);
     return () => {
-      window.document.removeEventListener("visibilitychange", value);
+      window.document.removeEventListener("visibilitychange", handleEvent);
     };
   });
   exec(
@@ -359,13 +362,12 @@ export function chatWorkspaceMountEffect({
       ),
   );
   exec(() => {
-    let value;
-    value = async () => {
-      setIsOpen10(true);
+    const updateIsOpen = async () => {
+      setIsOpen(true);
     };
-    window.addEventListener("open-unsynced-chats", value);
+    window.addEventListener("open-unsynced-chats", updateIsOpen);
     return () => {
-      window.removeEventListener("open-unsynced-chats", value);
+      window.removeEventListener("open-unsynced-chats", updateIsOpen);
     };
   });
   exec(() => void chatStoreRef.current.cleanupZombieBlobs());
@@ -373,20 +375,22 @@ export function chatWorkspaceMountEffect({
     purgeExpiredClientCache();
   });
   exec(() => {
-    let value;
-    value = async () => {
-      let chatHash = parseChatHash(window.location.href);
+    const handleEvent = async () => {
+      const chatHash = parseChatHash(window.location.href);
       if (chatHash?.chatId) {
-        let value3 = await chatStoreRef.current.getChatData(chatHash.chatId);
-        value3 &&
-          callback21(value3, undefined, {
+        const chatData = await chatStoreRef.current.getChatData(
+          chatHash.chatId,
+        );
+        if (chatData) {
+          callback21(chatData, undefined, {
             replaceURL: false,
           });
+        }
       }
     };
-    window.addEventListener("hashchange", value, false);
+    window.addEventListener("hashchange", handleEvent, false);
     return () => {
-      window.removeEventListener("hashchange", value, false);
+      window.removeEventListener("hashchange", handleEvent, false);
     };
   });
   exec(

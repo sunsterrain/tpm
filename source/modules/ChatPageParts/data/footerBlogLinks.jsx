@@ -4,11 +4,11 @@ import { DocumentIcon } from "../../icons/DocumentIcon.jsx";
 import { DisconnectedPlugIcon } from "../../icons/DisconnectedPlugIcon.jsx";
 import { MagicWandIcon } from "../../ChatStorage.jsx";
 import { ChipIcon } from "../../providers/ModelAndProviderIcons.jsx";
-export let footerBlogLinks = [
+export const footerBlogLinks = [
   {
     name: "Blog",
     nameMsg: {
-      id: "astDB-",
+      id: "astDB-" /* Blog */,
     },
     link: "/blog",
     icon: NewspaperIcon,
@@ -16,7 +16,7 @@ export let footerBlogLinks = [
   {
     name: "Changelog",
     nameMsg: {
-      id: "CWe7wB",
+      id: "CWe7wB" /* Changelog */,
     },
     link: "https://typingmind.com/changelog",
     newTab: true,
@@ -25,7 +25,7 @@ export let footerBlogLinks = [
   {
     name: "Documents",
     nameMsg: {
-      id: "E_muDO",
+      id: "E_muDO" /* Documents */,
     },
     link: "https://docs.typingmind.com/",
     icon: DocumentIcon,
@@ -33,7 +33,7 @@ export let footerBlogLinks = [
   {
     name: "MCP Directory",
     nameMsg: {
-      id: "9ipU48",
+      id: "9ipU48" /* MCP Directory */,
     },
     link: "/mcp",
     icon: DisconnectedPlugIcon,
@@ -41,7 +41,7 @@ export let footerBlogLinks = [
   {
     name: "Skills Directory",
     nameMsg: {
-      id: "8RFK9d",
+      id: "8RFK9d" /* Skills Directory */,
     },
     link: "/skills",
     icon: MagicWandIcon,
@@ -49,7 +49,7 @@ export let footerBlogLinks = [
   {
     name: "Self-Hosted AI Models",
     nameMsg: {
-      id: "WGghZo",
+      id: "WGghZo" /* Self-Hosted AI Models */,
     },
     link: "/self-hosted-ai",
     icon: ChipIcon,

@@ -1,42 +1,52 @@
-import * as React from "react";
+import {
+  useCallback,
+  useEffect,
+  useEffectEvent,
+  useRef,
+  useState,
+} from "react";
 import { reduceQueuedSend } from "./handleIsQueuedIsReady.jsx";
 import {
   LOGIN_EVENT_TOKEN_CHANGED,
   LOGIN_EVENT_REQUEST,
 } from "../CloudLoginForm.jsx";
 function useQueuedSend({ isReady, isBusy, send }) {
-  let [flag, setFlag] = React.useState(false),
-    ref = React.useRef(false),
-    callback = (flag2) => {
-      ref.current = flag2;
-      setFlag(flag2);
-    },
-    callback2 = React.useEffectEvent((value) => {
-      let handleIsQueuedIsReadyResult = reduceQueuedSend({
-        isQueued: ref.current,
-        isReady,
-        isBusy,
-        event: value,
-      });
-      callback(handleIsQueuedIsReadyResult.isQueued);
-      handleIsQueuedIsReadyResult.shouldSend && send();
+  const [isQueued, setFlag] = useState(false);
+  const ref = useRef(false);
+  const updateFlag = (isQueued) => {
+    ref.current = isQueued;
+    setFlag(isQueued);
+  };
+  const handleUpdateFlag = useEffectEvent((event) => {
+    const handleIsQueuedIsReadyResult = reduceQueuedSend({
+      isQueued: ref.current,
+      isReady,
+      isBusy,
+      event,
     });
-  React.useEffect(() => {
-    callback2(LOGIN_EVENT_TOKEN_CHANGED);
+    updateFlag(handleIsQueuedIsReadyResult.isQueued);
+    if (handleIsQueuedIsReadyResult.shouldSend) {
+      send();
+    }
+  });
+  useEffect(() => {
+    handleUpdateFlag(LOGIN_EVENT_TOKEN_CHANGED);
   }, [isReady]);
   return {
-    isQueued: flag,
+    isQueued,
     requestSend: () => {
-      let handleIsQueuedIsReadyResult = reduceQueuedSend({
+      const handleIsQueuedIsReadyResult = reduceQueuedSend({
         isQueued: ref.current,
         isReady,
         isBusy,
         event: LOGIN_EVENT_REQUEST,
       });
-      callback(handleIsQueuedIsReadyResult.isQueued);
-      handleIsQueuedIsReadyResult.shouldSend && send();
+      updateFlag(handleIsQueuedIsReadyResult.isQueued);
+      if (handleIsQueuedIsReadyResult.shouldSend) {
+        send();
+      }
     },
-    cancelQueuedSend: React.useCallback(() => {
+    cancelQueuedSend: useCallback(() => {
       ref.current = false;
       setFlag(false);
     }, []),

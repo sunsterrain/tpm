@@ -1,5 +1,5 @@
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
-import * as React from "react";
+import { useRef, useState } from "react";
 import "../MessageContent.jsx";
 import { getMessageText } from "../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
@@ -9,8 +9,8 @@ export function ThinkingBlockView({
   content,
   renderTextContent,
 }) {
-  let [isOpen, setIsOpen] = React.useState(false),
-    detailsRef = React.useRef(null);
+  const [isOpen, setIsOpen] = useState(false);
+  const detailsRef = useRef(null);
   return (
     <details
       ref={detailsRef}
@@ -31,14 +31,14 @@ export function ThinkingBlockView({
             <span>
               <Trans
                 id="p-qZe4"
-                values={{
+                /* Thought for {durationSeconds} seconds */ values={{
                   durationSeconds,
                 }}
               />
             </span>
           ) : (
             <span>
-              <Trans id="cDuld0" />
+              <Trans id="cDuld0" /* Thought for a while */ />
             </span>
           )}
         </Text>

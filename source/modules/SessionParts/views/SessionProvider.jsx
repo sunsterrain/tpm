@@ -1,5 +1,5 @@
 import { useServerHostConfig } from "../../state/ServerHostConfigContext.jsx";
-import * as React from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useStoredUserPrompts as SyncResponseParser_SyncResponseParser_f } from "../../state/SyncResponseParser.jsx";
 import { useUserCharacters } from "../../agents/UserCharactersHook.jsx";
 import { useInstalledPlugins } from "../../plugins/InstalledPluginsHook.jsx";
@@ -28,11 +28,11 @@ import {
 } from "../../state/ApplicationConstants.jsx";
 import EventEmitter from "eventemitter3";
 import { sessionProviderMemo } from "../../SessionHandlers/sessionProviderMemo.jsx";
-import JsCookieJsCookie from "js-cookie";
+import Cookies from "js-cookie";
 import { startOrQueueSync } from "../handleSyncQueueRefRerunRequestedRef.jsx";
-import { sessionProviderCallback } from "../../SessionHandlers/sessionProviderCallback.jsx";
-import { sessionProviderCallback2 } from "../../SessionHandlers/sessionProviderCallback2.jsx";
-import { sessionProviderCallback3 } from "../../SessionHandlers/sessionProviderCallback3.jsx";
+import { uploadLocalBlobs } from "../../SessionHandlers/uploadLocalBlobs.jsx";
+import { sync } from "../../SessionHandlers/sync.jsx";
+import { resetUserSettings } from "../../SessionHandlers/resetUserSettings.jsx";
 import {
   useSyncInitiatedOnDevice,
   useSyncStats,
@@ -84,7 +84,7 @@ import {
   useAutoArchiveOldChats,
   useAutoDeleteArchivedChats,
   useCustomNumberMessagesToLoad,
-  callback3,
+  persistedState,
   useSidebarColorHue,
   useCompactSidebarLine,
   useSidebarWidth,
@@ -92,276 +92,286 @@ import {
   useModelsSettings,
   useDismissedNewModelIDs,
   useModelPresets,
-  value7,
+  SessionContext,
 } from "../../Session.jsx";
 import { useUserMemories } from "../hooks/useUserMemories.jsx";
 import { useEventListener } from "../../LocalState.jsx";
 export function SessionProvider({ children }) {
-  let serverHostConfig = useServerHostConfig(),
-    [syncInitiatedOnDevice, setSyncInitiatedOnDevice] =
-      useSyncInitiatedOnDevice(false),
-    [syncStats, setSyncStats] = useSyncStats(null),
-    [flag, setFlag] = React.useState(false),
-    [state, setState] = React.useState(null),
-    [folderList, setFolderList] = useFolderList([]),
-    [deletedFolderIDs, setDeletedFolderIDs] = useDeletedFolderIDs([]),
-    [deletedChatIDs, setDeletedChatIDs] = useDeletedChatIDs([]),
-    [text3, setText3] = React.useState("init"),
-    [record, setRecord] = React.useState({}),
-    [value, callback] = SyncResponseParser_SyncResponseParser_f([]),
-    [deletedPromptIDs, setDeletedPromptIDs] = useDeletedPromptIDs([]),
-    [value2, callback7] = useUserCharacters(null),
-    [deletedCharacterIDs, setDeletedCharacterIDs] = useDeletedCharacterIDs([]),
-    [lastVerifiedToken, setLastVerifiedToken] = useLastVerifiedToken(null),
-    [syncSettingsEnabledMap] = useSyncSettingsEnabledMap({}),
-    [deletedPluginIDs, setDeletedPluginIDs] = useDeletedPluginIDs([]),
-    [deletedMemoryIDs, setDeletedMemoryIDs] = useDeletedMemoryIDs([]),
-    [value3, callback8] = useInstalledPlugins(null),
-    [value4, callback9] = useUserMcpConnections(),
-    { setUserMemories } = useUserMemories(EMPTY_MEMORIES),
-    [memorySettings, setMemorySettings] = useMemorySettings(
-      DEFAULT_MEMORY_SETTINGS,
-    ),
-    ref = React.useRef(null),
-    ref2 = React.useRef(null),
-    ref3 = React.useRef(false),
-    { i18n } = useLingui(),
-    ref4 = React.useRef({}),
-    ref5 = React.useRef(null),
-    [keyboardShortcuts, setKeyboardShortcuts] = useKeyboardShortcuts(
-      ChatUtilities_keyboardShortcuts,
-    ),
-    [defaultModel, setDefaultModel] = useDefaultModel(defaultModelId),
-    [defaultSystemMessage, setDefaultSystemMessage] =
-      useDefaultSystemMessage(defaultSystemPrompt),
-    { setDefaultModelParameters } = useDefaultModelParameterSettings(),
-    [streaming, setStreaming] = useStreaming(true),
-    [automaticTitle, setAutomaticTitle] = useAutomaticTitle(true),
-    [suggestKeywords, setSuggestKeywords] = useSuggestKeywords(true),
-    [contextSummarySettings, setContextSummarySettings] =
-      useContextSummarySettings({
-        enabled: true,
-        prompt: CONTEXT_LIMIT_SUMMARY_PROMPT,
-      }),
-    [finalizeResponseSettings, setFinalizeResponseSettings] =
-      useFinalizeResponseSettings({
-        prompt: FINALIZE_RESPONSES_PROMPT,
-      }),
-    [enhancedRendering, setEnhancedRendering] = useEnhancedRendering(true),
-    [searchEngine, setSearchEngine] = useSearchEngine("google"),
-    [userProfiles, setUserProfiles] = useUserProfiles([]),
-    [stateUpdateHistory, setStateUpdateHistory] = useStateUpdateHistory({}),
-    [customModels, setCustomModels] = useCustomModels([]),
-    [latestSeenUpdate, setLatestSeenUpdate] = useLatestSeenUpdate(),
-    [hiddenButtons, setHiddenButtons] = useHiddenButtons(
-      defaultUnpinnedActions,
-    ),
-    [actionButtonsLabel, setActionButtonsLabel] = useActionButtonsLabel(true),
-    [fontSize, setFontSize] = useFontSize("small"),
-    [customSearchEngineID, setCustomSearchEngineID] =
-      useCustomSearchEngineID(""),
-    [customSearchAPIKey, setCustomSearchAPIKey] = useCustomSearchAPIKey(""),
-    [userPluginSettings, setUserPluginSettings] = useUserPluginSettings({}),
-    [pluginPresets, setPluginPresets] = usePluginPresets([]),
-    [characterSettings, setCharacterSettings] = useCharacterSettings({}),
-    [pinnedCharacterOrder, setPinnedCharacterOrder] =
-      usePinnedCharacterOrder(null),
-    [pinnedCharacterLayout, setPinnedCharacterLayout] =
-      usePinnedCharacterLayout("list"),
-    [promptSettings, setPromptSettings] = usePromptSettings({}),
-    [userInstalledModelIDs, setUserInstalledModelIDs] =
-      useUserInstalledModelIDs(suggestedModelIds),
-    [extensionURLs, setExtensionURLs] = useExtensionURLs([]),
-    [providerSettings, setProviderSettings] = useProviderSettings({}),
-    [licenseKey, setLicenseKey] = useLicenseKey(""),
-    [sentFirstMessage, setSentFirstMessage] = useSentFirstMessage(false),
-    [dismissedOnboarding, setDismissedOnboarding] =
-      useDismissedOnboarding(false),
-    [titleGenerationSettings, setTitleGenerationSettings] =
-      useTitleGenerationSettings({
-        prompt: chatTitlePrompt,
-        model: "",
-      }),
-    [sideChatSettings, setSideChatSettings] = useSideChatSettings({
+  const serverHostConfig = useServerHostConfig();
+  const [syncInitiatedOnDevice, setSyncInitiatedOnDevice] =
+    useSyncInitiatedOnDevice(false);
+  const [syncStats, setSyncStats] = useSyncStats(null);
+  const [syncLoading, setFlag] = useState(false);
+  const [state, setState] = useState(null);
+  const [folderList, setFolderList] = useFolderList([]);
+  const [deletedFolderIDs, setDeletedFolderIDs] = useDeletedFolderIDs([]);
+  const [deletedChatIDs, setDeletedChatIDs] = useDeletedChatIDs([]);
+  const [syncStatus, setText] = useState("init");
+  const [syncDetails, setRecord] = useState({});
+  const [value, callback] = SyncResponseParser_SyncResponseParser_f([]);
+  const [deletedPromptIDs, setDeletedPromptIDs] = useDeletedPromptIDs([]);
+  const [userCharacters, setUserCharacters] = useUserCharacters(null);
+  const [deletedCharacterIDs, setDeletedCharacterIDs] = useDeletedCharacterIDs(
+    [],
+  );
+  const [lastVerifiedToken, setLastVerifiedToken] = useLastVerifiedToken(null);
+  const [syncSettingsEnabledMap] = useSyncSettingsEnabledMap({});
+  const [deletedPluginIDs, setDeletedPluginIDs] = useDeletedPluginIDs([]);
+  const [deletedMemoryIDs, setDeletedMemoryIDs] = useDeletedMemoryIDs([]);
+  const [installedPlugins, setInstalledPlugins] = useInstalledPlugins(null);
+  const [userMcpConnections, setUserMcpConnections] = useUserMcpConnections();
+  const { setUserMemories } = useUserMemories(EMPTY_MEMORIES);
+  const [memorySettings, setMemorySettings] = useMemorySettings(
+    DEFAULT_MEMORY_SETTINGS,
+  );
+  const ref = useRef(null);
+  const syncQueueRef = useRef(null);
+  const rerunRequestedRef = useRef(false);
+  const { i18n } = useLingui();
+  const ref4 = useRef({});
+  const ref5 = useRef(null);
+  const [keyboardShortcuts, setKeyboardShortcuts] = useKeyboardShortcuts(
+    ChatUtilities_keyboardShortcuts,
+  );
+  const [defaultModel, setDefaultModel] = useDefaultModel(defaultModelId);
+  const [defaultSystemMessage, setDefaultSystemMessage] =
+    useDefaultSystemMessage(defaultSystemPrompt);
+  const { setDefaultModelParameters } = useDefaultModelParameterSettings();
+  const [streaming, setStreaming] = useStreaming(true);
+  const [automaticTitle, setAutomaticTitle] = useAutomaticTitle(true);
+  const [suggestKeywords, setSuggestKeywords] = useSuggestKeywords(true);
+  const [contextSummarySettings, setContextSummarySettings] =
+    useContextSummarySettings({
+      enabled: true,
+      prompt: CONTEXT_LIMIT_SUMMARY_PROMPT,
+    });
+  const [finalizeResponseSettings, setFinalizeResponseSettings] =
+    useFinalizeResponseSettings({
+      prompt: FINALIZE_RESPONSES_PROMPT,
+    });
+  const [enhancedRendering, setEnhancedRendering] = useEnhancedRendering(true);
+  const [searchEngine, setSearchEngine] = useSearchEngine("google");
+  const [userProfiles, setUserProfiles] = useUserProfiles([]);
+  const [stateUpdateHistory, setStateUpdateHistory] = useStateUpdateHistory({});
+  const [customModels, setCustomModels] = useCustomModels([]);
+  const [latestSeenUpdate, setLatestSeenUpdate] = useLatestSeenUpdate();
+  const [hiddenButtons, setHiddenButtons] = useHiddenButtons(
+    defaultUnpinnedActions,
+  );
+  const [actionButtonsLabel, setActionButtonsLabel] =
+    useActionButtonsLabel(true);
+  const [fontSize, setFontSize] = useFontSize("small");
+  const [customSearchEngineID, setCustomSearchEngineID] =
+    useCustomSearchEngineID("");
+  const [customSearchAPIKey, setCustomSearchAPIKey] = useCustomSearchAPIKey("");
+  const [userPluginSettings, setUserPluginSettings] = useUserPluginSettings({});
+  const [pluginPresets, setPluginPresets] = usePluginPresets([]);
+  const [characterSettings, setCharacterSettings] = useCharacterSettings({});
+  const [pinnedCharacterOrder, setPinnedCharacterOrder] =
+    usePinnedCharacterOrder(null);
+  const [pinnedCharacterLayout, setPinnedCharacterLayout] =
+    usePinnedCharacterLayout("list");
+  const [promptSettings, setPromptSettings] = usePromptSettings({});
+  const [userInstalledModelIDs, setUserInstalledModelIDs] =
+    useUserInstalledModelIDs(suggestedModelIds);
+  const [extensionURLs, setExtensionURLs] = useExtensionURLs([]);
+  const [providerSettings, setProviderSettings] = useProviderSettings({});
+  const [licenseKey, setLicenseKey] = useLicenseKey("");
+  const [sentFirstMessage, setSentFirstMessage] = useSentFirstMessage(false);
+  const [dismissedOnboarding, setDismissedOnboarding] =
+    useDismissedOnboarding(false);
+  const [titleGenerationSettings, setTitleGenerationSettings] =
+    useTitleGenerationSettings({
+      prompt: chatTitlePrompt,
       model: "",
-    }),
-    [soundMode, setSoundMode] = useSoundMode(true),
-    [reopenPreviousChat, setReopenPreviousChat] = useReopenPreviousChat(false),
-    [autoArchiveOldChats, setAutoArchiveOldChats] = useAutoArchiveOldChats(""),
-    [autoDeleteArchivedChats, setAutoDeleteArchivedChats] =
-      useAutoDeleteArchivedChats(""),
-    [customNumberMessagesToLoad, setCustomNumberMessagesToLoad] =
-      useCustomNumberMessagesToLoad(DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD),
-    [value5, callback10] = callback3(DEFAULT_QUEUE_DELAY_SECONDS),
-    [sidebarColorHue, setSidebarColorHue] = useSidebarColorHue(
-      DEFAULT_SIDEBAR_COLOR_HUE,
-    ),
-    [compactSidebarLine, setCompactSidebarLine] = useCompactSidebarLine(false),
-    [sidebarWidth, setSidebarWidth] = useSidebarWidth(""),
-    [contentWidth, setContentWidth] = useContentWidth(DEFAULT_CONTENT_WIDTH),
-    [modelsSettings, setModelsSettings] = useModelsSettings({}),
-    [dismissedNewModelIDs, setDismissedNewModelIDs] = useDismissedNewModelIDs(
-      [],
-    ),
-    [modelPresets, setModelPresets] = useModelPresets([]),
-    { exampleChats } = serverHostConfig || {},
-    ref6 = React.useRef(new EventEmitter()),
-    value6 = React.useMemo(
-      () =>
-        sessionProviderMemo({
-          callback10,
-          callback9,
-          setActionButtonsLabel,
-          setAutoArchiveOldChats,
-          setAutoDeleteArchivedChats,
-          setAutomaticTitle,
-          setCharacterSettings,
-          setCompactSidebarLine,
-          setContentWidth,
-          setContextSummarySettings,
-          setCustomModels,
-          setCustomNumberMessagesToLoad,
-          setCustomSearchAPIKey,
-          setCustomSearchEngineID,
-          setDefaultModel,
-          setDefaultModelParameters,
-          setDefaultSystemMessage,
-          setDismissedNewModelIDs,
-          setDismissedOnboarding,
-          setEnhancedRendering,
-          setExtensionURLs,
-          setFinalizeResponseSettings,
-          setFontSize,
-          setHiddenButtons,
-          setKeyboardShortcuts,
-          setLatestSeenUpdate,
-          setLicenseKey,
-          setMemorySettings,
-          setModelPresets,
-          setModelsSettings,
-          setPinnedCharacterLayout,
-          setPinnedCharacterOrder,
-          setPluginPresets,
-          setPromptSettings,
-          setProviderSettings,
-          setReopenPreviousChat,
-          setSearchEngine,
-          setSentFirstMessage,
-          setSideChatSettings,
-          setSidebarColorHue,
-          setSidebarWidth,
-          setSoundMode,
-          setStreaming,
-          setSuggestKeywords,
-          setTitleGenerationSettings,
-          setUserInstalledModelIDs,
-          setUserPluginSettings,
-          setUserProfiles,
-        }),
-      [
-        setTitleGenerationSettings,
-        setSideChatSettings,
-        setFontSize,
-        setHiddenButtons,
+    });
+  const [sideChatSettings, setSideChatSettings] = useSideChatSettings({
+    model: "",
+  });
+  const [soundMode, setSoundMode] = useSoundMode(true);
+  const [reopenPreviousChat, setReopenPreviousChat] =
+    useReopenPreviousChat(false);
+  const [autoArchiveOldChats, setAutoArchiveOldChats] =
+    useAutoArchiveOldChats("");
+  const [autoDeleteArchivedChats, setAutoDeleteArchivedChats] =
+    useAutoDeleteArchivedChats("");
+  const [customNumberMessagesToLoad, setCustomNumberMessagesToLoad] =
+    useCustomNumberMessagesToLoad(DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD);
+  const [value5, updater] = persistedState(DEFAULT_QUEUE_DELAY_SECONDS);
+  const [sidebarColorHue, setSidebarColorHue] = useSidebarColorHue(
+    DEFAULT_SIDEBAR_COLOR_HUE,
+  );
+  const [compactSidebarLine, setCompactSidebarLine] =
+    useCompactSidebarLine(false);
+  const [sidebarWidth, setSidebarWidth] = useSidebarWidth("");
+  const [contentWidth, setContentWidth] = useContentWidth(
+    DEFAULT_CONTENT_WIDTH,
+  );
+  const [modelsSettings, setModelsSettings] = useModelsSettings({});
+  const [dismissedNewModelIDs, setDismissedNewModelIDs] =
+    useDismissedNewModelIDs([]);
+  const [modelPresets, setModelPresets] = useModelPresets([]);
+  const { exampleChats } = serverHostConfig || {};
+  const eventEmitterRef = useRef(new EventEmitter());
+  const userSettings = useMemo(
+    () =>
+      sessionProviderMemo({
+        updater,
+        setUserMcpConnections,
         setActionButtonsLabel,
-        setUserProfiles,
-        setStreaming,
-        setAutomaticTitle,
-        setSuggestKeywords,
-        setContextSummarySettings,
-        setFinalizeResponseSettings,
-        setEnhancedRendering,
-        setSearchEngine,
-        setDefaultModel,
-        setDefaultSystemMessage,
-        setDefaultModelParameters,
-        setKeyboardShortcuts,
-        setCustomModels,
-        setLatestSeenUpdate,
-        setCustomSearchEngineID,
-        setCustomSearchAPIKey,
-        setUserPluginSettings,
-        setCharacterSettings,
-        setPinnedCharacterOrder,
-        setPinnedCharacterLayout,
-        setPromptSettings,
-        setExtensionURLs,
-        setProviderSettings,
-        setLicenseKey,
-        setSentFirstMessage,
-        setDismissedOnboarding,
-        setSoundMode,
-        setReopenPreviousChat,
         setAutoArchiveOldChats,
         setAutoDeleteArchivedChats,
-        setCustomNumberMessagesToLoad,
-        callback10,
-        setSidebarColorHue,
+        setAutomaticTitle,
+        setCharacterSettings,
         setCompactSidebarLine,
-        setSidebarWidth,
         setContentWidth,
-        callback9,
-        setPluginPresets,
-        setMemorySettings,
-        setModelsSettings,
-        setUserInstalledModelIDs,
+        setContextSummarySettings,
+        setCustomModels,
+        setCustomNumberMessagesToLoad,
+        setCustomSearchAPIKey,
+        setCustomSearchEngineID,
+        setDefaultModel,
+        setDefaultModelParameters,
+        setDefaultSystemMessage,
         setDismissedNewModelIDs,
+        setDismissedOnboarding,
+        setEnhancedRendering,
+        setExtensionURLs,
+        setFinalizeResponseSettings,
+        setFontSize,
+        setHiddenButtons,
+        setKeyboardShortcuts,
+        setLatestSeenUpdate,
+        setLicenseKey,
+        setMemorySettings,
         setModelPresets,
-      ],
-    ),
-    callback11 = ({ key }) => {
-      let value10 = key.split("TM_use")[1],
-        amount = value10 ? value10[0].toLowerCase() + value10.slice(1) : "";
-      if (ref4.current[amount]) {
-        ref4.current[amount] = false;
+        setModelsSettings,
+        setPinnedCharacterLayout,
+        setPinnedCharacterOrder,
+        setPluginPresets,
+        setPromptSettings,
+        setProviderSettings,
+        setReopenPreviousChat,
+        setSearchEngine,
+        setSentFirstMessage,
+        setSideChatSettings,
+        setSidebarColorHue,
+        setSidebarWidth,
+        setSoundMode,
+        setStreaming,
+        setSuggestKeywords,
+        setTitleGenerationSettings,
+        setUserInstalledModelIDs,
+        setUserPluginSettings,
+        setUserProfiles,
+      }),
+    [
+      setTitleGenerationSettings,
+      setSideChatSettings,
+      setFontSize,
+      setHiddenButtons,
+      setActionButtonsLabel,
+      setUserProfiles,
+      setStreaming,
+      setAutomaticTitle,
+      setSuggestKeywords,
+      setContextSummarySettings,
+      setFinalizeResponseSettings,
+      setEnhancedRendering,
+      setSearchEngine,
+      setDefaultModel,
+      setDefaultSystemMessage,
+      setDefaultModelParameters,
+      setKeyboardShortcuts,
+      setCustomModels,
+      setLatestSeenUpdate,
+      setCustomSearchEngineID,
+      setCustomSearchAPIKey,
+      setUserPluginSettings,
+      setCharacterSettings,
+      setPinnedCharacterOrder,
+      setPinnedCharacterLayout,
+      setPromptSettings,
+      setExtensionURLs,
+      setProviderSettings,
+      setLicenseKey,
+      setSentFirstMessage,
+      setDismissedOnboarding,
+      setSoundMode,
+      setReopenPreviousChat,
+      setAutoArchiveOldChats,
+      setAutoDeleteArchivedChats,
+      setCustomNumberMessagesToLoad,
+      updater,
+      setSidebarColorHue,
+      setCompactSidebarLine,
+      setSidebarWidth,
+      setContentWidth,
+      setUserMcpConnections,
+      setPluginPresets,
+      setMemorySettings,
+      setModelsSettings,
+      setUserInstalledModelIDs,
+      setDismissedNewModelIDs,
+      setModelPresets,
+    ],
+  );
+  const event = ({ key }) => {
+    const keyPart = key.split("TM_use")[1];
+    const amount = keyPart ? keyPart[0].toLowerCase() + keyPart.slice(1) : "";
+    if (ref4.current[amount]) {
+      ref4.current[amount] = false;
+      return;
+    }
+    if (userSettings[amount]) {
+      if (syncQueueRef.current) {
+        ref5.current = {
+          ...(ref5.current || {}),
+          [amount]: true,
+        };
         return;
       }
-      if (value6[amount]) {
-        if (ref2.current) {
-          ref5.current = {
-            ...(ref5.current || {}),
-            [amount]: true,
-          };
-          return;
-        }
-        setStateUpdateHistory((previousStateUpdateHistory) => ({
-          ...previousStateUpdateHistory,
-          [amount]: new Date().toISOString(),
-        }));
-        callback12();
-      }
-    };
-  useEventListener("local-storage", callback11);
-  React.useEffect(() => {
-    let helper2 = (value10) => {
-      callback11({
+      setStateUpdateHistory((previousStateUpdateHistory) => ({
+        ...previousStateUpdateHistory,
+        [amount]: new Date().toISOString(),
+      }));
+      scheduleSync();
+    }
+  };
+  useEventListener("local-storage", event);
+  useEffect(() => {
+    const handleEvent = (value10) => {
+      event({
         key: value10.detail.name,
       });
     };
-    window.addEventListener("async-storage-updated", helper2);
+    window.addEventListener("async-storage-updated", handleEvent);
     return () => {
-      window.removeEventListener("async-storage-updated", helper2);
+      window.removeEventListener("async-storage-updated", handleEvent);
     };
   }, []);
-  React.useEffect(
+  useEffect(
     () => () => {
       clearTimeout(ref.current);
     },
     [],
   );
-  let callback12 = React.useCallback(
-      ({ debounceMs = 3e3 } = {}) => {
-        if (JsCookieJsCookie.get("typingmindcloud_token")) {
-          ref.current && clearTimeout(ref.current);
-          ref.current = setTimeout(() => {
-            startOrQueueSync({
-              syncQueueRef: ref2,
-              rerunRequestedRef: ref3,
+  const scheduleSync = useCallback(
+    ({ debounceMs = 3e3 } = {}) => {
+      if (Cookies.get("typingmindcloud_token")) {
+        if (ref.current) {
+          clearTimeout(ref.current);
+        }
+        ref.current = setTimeout(() => {
+          if (
+            !startOrQueueSync({
+              syncQueueRef,
+              rerunRequestedRef,
               runSync: () => window.__SYNC_WITH_LATEST_VALUES(),
               onSettled: ({ rerunRequested }) => {
                 if (ref5.current) {
                   setStateUpdateHistory((previousStateUpdateHistory) => {
-                    let total = Object.keys(ref5.current).reduce(
+                    const total = Object.keys(ref5.current).reduce(
                       (accumulator, item) => ({
                         ...accumulator,
                         [item]: new Date().toISOString(),
@@ -371,266 +381,274 @@ export function SessionProvider({ children }) {
                     ref5.current = null;
                     return total;
                   });
-                  callback12();
+                  scheduleSync();
                   return;
                 }
-                rerunRequested && callback12();
+                if (rerunRequested) {
+                  scheduleSync();
+                }
               },
-            }) ||
-              console.debug(
-                "Sync already in progress, will run again after it",
-              );
-          }, debounceMs || 3e3);
-          setText3("scheduled");
-        }
-      },
-      [setStateUpdateHistory],
-    ),
-    callback13 = React.useCallback(
-      () =>
-        sessionProviderCallback({
-          ref6,
-          setFolderList,
-        }),
-      [setFolderList],
-    ),
-    callback14 = React.useCallback(
-      (...args) =>
-        sessionProviderCallback2(
-          {
-            callback,
-            callback12,
-            callback13,
-            callback7,
-            callback8,
-            deletedCharacterIDs,
-            deletedMemoryIDs,
-            deletedPluginIDs,
-            deletedPromptIDs,
-            exampleChats,
-            i18n,
-            ref4,
-            ref6,
-            serverHostConfig,
-            setDefaultModelParameters,
-            setDeletedCharacterIDs,
-            setDeletedChatIDs,
-            setDeletedFolderIDs,
-            setDeletedMemoryIDs,
-            setDeletedPluginIDs,
-            setDeletedPromptIDs,
-            setFlag,
-            setFolderList,
-            setProviderSettings,
-            setRecord,
-            setState,
-            setStateUpdateHistory,
-            setSyncInitiatedOnDevice,
-            setSyncStats,
-            setText3,
-            setUserInstalledModelIDs,
-            setUserMemories,
-            syncSettingsEnabledMap,
-            syncStats,
-            value6,
-          },
-          ...args,
-        ),
-      [
-        setSyncStats,
+            })
+          ) {
+            console.debug("Sync already in progress, will run again after it");
+          }
+        }, debounceMs || 3e3);
+        setText("scheduled");
+      }
+    },
+    [setStateUpdateHistory],
+  );
+  const handleUploadLocalBlobs = useCallback(
+    () =>
+      uploadLocalBlobs({
+        eventEmitterRef,
         setFolderList,
-        setDeletedFolderIDs,
-        setDeletedChatIDs,
-        callback8,
-        setDeletedPluginIDs,
-        setDeletedMemoryIDs,
-        callback7,
-        callback,
-        serverHostConfig,
-        setState,
-        setText3,
-        setRecord,
-        setSyncInitiatedOnDevice,
-        setFlag,
-        setDeletedCharacterIDs,
-        setDeletedPromptIDs,
-        setStateUpdateHistory,
-        setUserMemories,
-        value6,
-        deletedPluginIDs,
-        deletedMemoryIDs,
-        deletedCharacterIDs,
-        deletedPromptIDs,
-        i18n,
-        exampleChats,
-        syncStats,
-        syncSettingsEnabledMap,
-        callback13,
-        setDefaultModelParameters,
-        setUserInstalledModelIDs,
-        setProviderSettings,
-        callback12,
-      ],
-    ),
-    value21 = React.useCallback(
-      () =>
-        startOrQueueSync({
-          syncQueueRef: ref2,
-          rerunRequestedRef: ref3,
-          runSync: () =>
-            callback14(new Date(0), {
-              resync: true,
-            }),
-          onSettled: ({ rerunRequested }) => {
-            console.debug("Resync finished");
-            rerunRequested && callback12();
-          },
-          startEvenIfRunning: true,
-        }),
-      [callback14, callback12],
-    ),
-    value22 = React.useCallback(
-      () =>
-        callback14(syncStats?.lastSyncAt || new Date(0), {
-          lastSyncBySections: syncStats?.lastSyncBySections,
-        }),
-      [syncStats, callback14],
-    ),
-    value23 = React.useCallback(
-      () =>
-        sessionProviderCallback3({
-          callback10,
-          callback9,
-          setActionButtonsLabel,
-          setAutoArchiveOldChats,
-          setAutoDeleteArchivedChats,
-          setAutomaticTitle,
-          setCharacterSettings,
-          setCompactSidebarLine,
-          setContentWidth,
-          setContextSummarySettings,
-          setCustomModels,
-          setCustomNumberMessagesToLoad,
-          setCustomSearchAPIKey,
-          setCustomSearchEngineID,
-          setDefaultModel,
+      }),
+    [setFolderList],
+  );
+  const sync2 = useCallback(
+    (...args) =>
+      sync(
+        {
+          callback,
+          scheduleSync,
+          handleUploadLocalBlobs,
+          setUserCharacters,
+          setInstalledPlugins,
+          deletedCharacterIDs,
+          deletedMemoryIDs,
+          deletedPluginIDs,
+          deletedPromptIDs,
+          exampleChats,
+          i18n,
+          ref4,
+          eventEmitterRef,
+          serverHostConfig,
           setDefaultModelParameters,
-          setDefaultSystemMessage,
+          setDeletedCharacterIDs,
+          setDeletedChatIDs,
+          setDeletedFolderIDs,
           setDeletedMemoryIDs,
-          setDismissedNewModelIDs,
-          setDismissedOnboarding,
-          setExtensionURLs,
-          setFinalizeResponseSettings,
-          setFontSize,
-          setHiddenButtons,
-          setKeyboardShortcuts,
-          setLatestSeenUpdate,
-          setLicenseKey,
-          setMemorySettings,
-          setModelPresets,
-          setModelsSettings,
-          setPinnedCharacterLayout,
-          setPinnedCharacterOrder,
-          setPromptSettings,
+          setDeletedPluginIDs,
+          setDeletedPromptIDs,
+          setFlag,
+          setFolderList,
           setProviderSettings,
-          setReopenPreviousChat,
-          setSearchEngine,
-          setSentFirstMessage,
-          setSideChatSettings,
-          setSidebarColorHue,
-          setSidebarWidth,
-          setSoundMode,
-          setStreaming,
-          setSuggestKeywords,
-          setTitleGenerationSettings,
+          setRecord,
+          setState,
+          setStateUpdateHistory,
+          setSyncInitiatedOnDevice,
+          setSyncStats,
+          setText3: setText,
           setUserInstalledModelIDs,
           setUserMemories,
-          setUserPluginSettings,
-          setUserProfiles,
-        }),
-      [
-        setFontSize,
-        setHiddenButtons,
+          syncSettingsEnabledMap,
+          syncStats,
+          userSettings,
+        },
+        ...args,
+      ),
+    [
+      setSyncStats,
+      setFolderList,
+      setDeletedFolderIDs,
+      setDeletedChatIDs,
+      setInstalledPlugins,
+      setDeletedPluginIDs,
+      setDeletedMemoryIDs,
+      setUserCharacters,
+      callback,
+      serverHostConfig,
+      setState,
+      setText,
+      setRecord,
+      setSyncInitiatedOnDevice,
+      setFlag,
+      setDeletedCharacterIDs,
+      setDeletedPromptIDs,
+      setStateUpdateHistory,
+      setUserMemories,
+      userSettings,
+      deletedPluginIDs,
+      deletedMemoryIDs,
+      deletedCharacterIDs,
+      deletedPromptIDs,
+      i18n,
+      exampleChats,
+      syncStats,
+      syncSettingsEnabledMap,
+      handleUploadLocalBlobs,
+      setDefaultModelParameters,
+      setUserInstalledModelIDs,
+      setProviderSettings,
+      scheduleSync,
+    ],
+  );
+  const reSyncEverything = useCallback(
+    () =>
+      startOrQueueSync({
+        syncQueueRef,
+        rerunRequestedRef,
+        runSync: () =>
+          sync2(new Date(0), {
+            resync: true,
+          }),
+        onSettled: ({ rerunRequested }) => {
+          console.debug("Resync finished");
+          if (rerunRequested) {
+            scheduleSync();
+          }
+        },
+        startEvenIfRunning: true,
+      }),
+    [sync2, scheduleSync],
+  );
+  const sync3 = useCallback(
+    () =>
+      sync2(syncStats?.lastSyncAt || new Date(0), {
+        lastSyncBySections: syncStats?.lastSyncBySections,
+      }),
+    [syncStats, sync2],
+  );
+  const resetUserSettings2 = useCallback(
+    () =>
+      resetUserSettings({
+        updater,
+        setUserMcpConnections,
         setActionButtonsLabel,
-        setUserProfiles,
-        setStreaming,
-        setAutomaticTitle,
-        setTitleGenerationSettings,
-        setSideChatSettings,
-        setSuggestKeywords,
-        setContextSummarySettings,
-        setFinalizeResponseSettings,
-        setMemorySettings,
-        setUserMemories,
-        setDeletedMemoryIDs,
-        setSearchEngine,
-        setDefaultModel,
-        setDefaultSystemMessage,
-        setDefaultModelParameters,
-        setUserInstalledModelIDs,
-        setModelsSettings,
-        setDismissedNewModelIDs,
-        setModelPresets,
-        setKeyboardShortcuts,
-        setCustomModels,
-        setLatestSeenUpdate,
-        setCustomSearchEngineID,
-        setCustomSearchAPIKey,
-        setUserPluginSettings,
-        setCharacterSettings,
-        setPinnedCharacterOrder,
-        setPinnedCharacterLayout,
-        setPromptSettings,
-        setExtensionURLs,
-        setProviderSettings,
-        setLicenseKey,
-        setSentFirstMessage,
-        setDismissedOnboarding,
-        setSoundMode,
-        setReopenPreviousChat,
         setAutoArchiveOldChats,
         setAutoDeleteArchivedChats,
-        setCustomNumberMessagesToLoad,
-        callback10,
-        setSidebarColorHue,
+        setAutomaticTitle,
+        setCharacterSettings,
         setCompactSidebarLine,
-        setSidebarWidth,
         setContentWidth,
-        callback9,
-      ],
-    );
-  React.useEffect(() => {
-    window.__SYNC_WITH_LATEST_VALUES = value22;
-  }, [value22]);
-  let value24 = React.useMemo(
+        setContextSummarySettings,
+        setCustomModels,
+        setCustomNumberMessagesToLoad,
+        setCustomSearchAPIKey,
+        setCustomSearchEngineID,
+        setDefaultModel,
+        setDefaultModelParameters,
+        setDefaultSystemMessage,
+        setDeletedMemoryIDs,
+        setDismissedNewModelIDs,
+        setDismissedOnboarding,
+        setExtensionURLs,
+        setFinalizeResponseSettings,
+        setFontSize,
+        setHiddenButtons,
+        setKeyboardShortcuts,
+        setLatestSeenUpdate,
+        setLicenseKey,
+        setMemorySettings,
+        setModelPresets,
+        setModelsSettings,
+        setPinnedCharacterLayout,
+        setPinnedCharacterOrder,
+        setPromptSettings,
+        setProviderSettings,
+        setReopenPreviousChat,
+        setSearchEngine,
+        setSentFirstMessage,
+        setSideChatSettings,
+        setSidebarColorHue,
+        setSidebarWidth,
+        setSoundMode,
+        setStreaming,
+        setSuggestKeywords,
+        setTitleGenerationSettings,
+        setUserInstalledModelIDs,
+        setUserMemories,
+        setUserPluginSettings,
+        setUserProfiles,
+      }),
+    [
+      setFontSize,
+      setHiddenButtons,
+      setActionButtonsLabel,
+      setUserProfiles,
+      setStreaming,
+      setAutomaticTitle,
+      setTitleGenerationSettings,
+      setSideChatSettings,
+      setSuggestKeywords,
+      setContextSummarySettings,
+      setFinalizeResponseSettings,
+      setMemorySettings,
+      setUserMemories,
+      setDeletedMemoryIDs,
+      setSearchEngine,
+      setDefaultModel,
+      setDefaultSystemMessage,
+      setDefaultModelParameters,
+      setUserInstalledModelIDs,
+      setModelsSettings,
+      setDismissedNewModelIDs,
+      setModelPresets,
+      setKeyboardShortcuts,
+      setCustomModels,
+      setLatestSeenUpdate,
+      setCustomSearchEngineID,
+      setCustomSearchAPIKey,
+      setUserPluginSettings,
+      setCharacterSettings,
+      setPinnedCharacterOrder,
+      setPinnedCharacterLayout,
+      setPromptSettings,
+      setExtensionURLs,
+      setProviderSettings,
+      setLicenseKey,
+      setSentFirstMessage,
+      setDismissedOnboarding,
+      setSoundMode,
+      setReopenPreviousChat,
+      setAutoArchiveOldChats,
+      setAutoDeleteArchivedChats,
+      setCustomNumberMessagesToLoad,
+      updater,
+      setSidebarColorHue,
+      setCompactSidebarLine,
+      setSidebarWidth,
+      setContentWidth,
+      setUserMcpConnections,
+    ],
+  );
+  useEffect(() => {
+    window.__SYNC_WITH_LATEST_VALUES = sync3;
+  }, [sync3]);
+  const value24 = useMemo(
     () => ({
-      syncLoading: flag,
+      syncLoading,
       syncError: state,
       syncStats,
       setSyncStats,
-      sync: value22,
-      reSyncEverything: value21,
-      scheduleSync: callback12,
-      syncStatus: text3,
-      syncDetails: record,
+      sync: sync3,
+      reSyncEverything,
+      scheduleSync,
+      syncStatus,
+      syncDetails,
       lastVerifiedToken,
-      syncEventRef: ref6,
-      resetUserSettings: value23,
+      syncEventRef: eventEmitterRef,
+      resetUserSettings: resetUserSettings2,
     }),
     [
-      flag,
+      syncLoading,
       state,
       syncStats,
       setSyncStats,
-      value22,
-      value21,
-      callback12,
-      text3,
-      record,
+      sync3,
+      reSyncEverything,
+      scheduleSync,
+      syncStatus,
+      syncDetails,
       lastVerifiedToken,
-      ref6,
-      value23,
+      eventEmitterRef,
+      resetUserSettings2,
     ],
   );
-  return <value7.Provider value={value24}>{children}</value7.Provider>;
+  return (
+    <SessionContext.Provider value={value24}>
+      {children}
+    </SessionContext.Provider>
+  );
 }

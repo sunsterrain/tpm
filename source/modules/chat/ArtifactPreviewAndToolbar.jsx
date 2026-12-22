@@ -7,12 +7,11 @@ import { OverlappingSquaresIcon } from "../icons/OverlappingSquaresIcon.jsx";
 import { CheckIcon } from "../icons/CheckIcon.jsx";
 import { CodeFileIcon } from "../icons/CodeFileIcon.jsx";
 import { EyeIcon } from "../icons/EyeIcon.jsx";
-import "react/jsx-runtime";
 import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
 import { useLingui } from "@lingui/react";
 import { Highlight as DependencyHighlight } from "../Highlight.jsx";
 import { useAttachmentViewer } from "./AttachmentAndImageViewer.jsx";
-import * as React from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { getBlobPresignTokens } from "../attachments/SyncBlobPresigning.jsx";
 import {
   extractAttachmentRefIds,
@@ -26,41 +25,45 @@ import {
   TAB_BUTTON_HOVER_CLASS,
   MENU_ITEM_CLASS,
 } from "../ui/TabButtonStyles.jsx";
-import { IS_TYPINGMIND_MAC_APP, joinClassNames } from "../ChatUtilities.jsx";
+import { IS_TYPINGMIND_MAC_APP } from "../ChatUtilities.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
-let callback = async (items) => {
-  let filtered = items.filter(
-      (item) => item.sync?.url && !item.sync.url.includes("presign_token="),
-    ),
-    items2 = filtered.length
-      ? await getBlobPresignTokens(filtered.map((item) => item.sync)).catch(
-          (error) => {
-            console.error("Failed to presign HTML attachment URLs", error);
-            return [];
-          },
-        )
-      : [];
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+const presignSyncedAttachments = async (items) => {
+  const filtered = items.filter(
+    (item) => item.sync?.url && !item.sync.url.includes("presign_token="),
+  );
+  const blobPresignTokens = filtered.length
+    ? await getBlobPresignTokens(filtered.map((item) => item.sync)).catch(
+        (error) => {
+          console.error("Failed to presign HTML attachment URLs", error);
+          return [];
+        },
+      )
+    : [];
   return Object.fromEntries(
     (
       await Promise.all(
         items.map(async (item) => {
           if (item.sync?.url) {
-            let url = item.sync.url.includes("presign_token=")
+            const url = item.sync.url.includes("presign_token=")
               ? item.sync.url
-              : items2.find((item2) => item2.blobID === item.sync.blobID)?.url;
+              : blobPresignTokens.find(
+                  (blobPresignToken) =>
+                    blobPresignToken.blobID === item.sync.blobID,
+                )?.url;
             return [item.id, url];
           }
           if (item.metadata?.localBlobID) {
-            let value = await getBlobAsDataURL(item.metadata.localBlobID).catch(
-              (error) => {
-                console.error("Failed to read local HTML attachment", error);
-                return null;
-              },
-            );
-            return [item.id, value];
+            const blobAsDataURL = await getBlobAsDataURL(
+              item.metadata.localBlobID,
+            ).catch((error) => {
+              console.error("Failed to read local HTML attachment", error);
+              return null;
+            });
+            return [item.id, blobAsDataURL];
           }
           return item.metadata?.base64?.startsWith("data:")
             ? [item.id, item.metadata.base64]
@@ -157,14 +160,14 @@ function WidthHeightView2({
     </SvgIcon>
   );
 }
-let items3 = [
+const LOCAL_SANDBOX_HOSTS = [
   "localhost:8151",
   "localhost:18151",
   "127.0.0.1:8151",
   "127.0.0.1:18151",
 ];
-let text = "typingcloud.local";
-let text2 = "disabled:opacity-50 disabled:cursor-not-allowed";
+const LOCAL_SANDBOX_DOMAIN = "typingcloud.local";
+const DISABLED_CLASSES = "disabled:opacity-50 disabled:cursor-not-allowed";
 function ArtifactPreviewAndToolbar({
   data,
   contentHeight,
@@ -175,220 +178,215 @@ function ArtifactPreviewAndToolbar({
   onShareArtifact,
   fillViewport,
 }) {
-  let { _: _ } = useLingui(),
-    value =
-      contentHeight || Math.min(data.inputParams?.canvasHeight || 400, 1e3),
-    [flag, setFlag] = React.useState(false),
-    [flag2, setFlag2] = React.useState(false),
-    isMissing = !IS_SELF_HOSTED_BUILD,
-    iframeRef = React.useRef(null),
-    { html, hasMissingAttachments } = (function (value2) {
-      let { attachmentRegistry } = useAttachmentViewer(),
-        items = React.useMemo(() => extractAttachmentRefIds(value2), [value2]),
-        joined = items.filter((item) => attachmentRegistry?.[item]).join(","),
-        [state, setState] = React.useState(null);
-      return (React.useEffect(() => {
-        if (!items.length) return;
-        let flag3 = false;
-        callback(
-          items.map((item) => attachmentRegistry?.[item]).filter(Boolean),
-        ).then((result) => {
-          flag3 ||
-            setState({
-              source: value2,
-              knownIDsKey: joined,
-              html: replaceAttachmentReferences({
-                html: value2,
-                urls: result,
-              }),
-              hasMissingAttachments: items.some((item) => !result[item]),
-            });
-        });
-        return () => {
-          flag3 = true;
-        };
-      }, [value2, joined]),
-      items.length)
-        ? state?.source === value2 && state.knownIDsKey === joined
-          ? state
-          : {
-              html: null,
-              hasMissingAttachments: false,
-            }
-        : {
-            html: value2,
-            hasMissingAttachments: false,
-          };
-    })(data.source);
-  React.useEffect(() => {
-    iframeRef.current &&
-      (flag2 || html === null || (iframeRef.current.srcdoc = html));
-  }, [flag2, html]);
-  let items2 = [
-      {
-        key: "preview",
-        label: _({
-          id: "rdUucN",
-        }),
-        icon: <EyeIcon className="w-4 h-4 shrink-0" />,
-        selected: !flag2,
-        onClick: () => setFlag2(false),
-      },
-      {
-        key: "code",
-        label: _({
-          id: "EWPtMO",
-        }),
-        icon: <CodeFileIcon className="w-4 h-4 shrink-0" />,
-        selected: flag2,
-        onClick: () => setFlag2(true),
-      },
-    ],
-    filtered = [
-      {
-        key: "copy",
-        label: flag
-          ? _({
-              id: "PiH3UR",
-            })
-          : _({
-              id: "NmPNJJ",
+  const { _ } = useLingui();
+  const contentHeight2 =
+    contentHeight || Math.min(data.inputParams?.canvasHeight || 400, 1e3);
+  const [flag, setFlag] = useState(false);
+  const [selected, setFlag2] = useState(false);
+  const isMissing = !IS_SELF_HOSTED_BUILD;
+  const iframeRef = useRef(null);
+  const { html, hasMissingAttachments } = (function (html) {
+    const { attachmentRegistry } = useAttachmentViewer();
+    const items = useMemo(() => extractAttachmentRefIds(html), [html]);
+    const joined = items.filter((item) => attachmentRegistry?.[item]).join(",");
+    const [state, setState] = useState(null);
+    useEffect(() => {
+      if (!items.length) return;
+      let flag3 = false;
+      presignSyncedAttachments(
+        items.map((item) => attachmentRegistry?.[item]).filter(Boolean),
+      ).then((urls) => {
+        if (!flag3) {
+          setState({
+            source: html,
+            knownIDsKey: joined,
+            html: replaceAttachmentReferences({
+              html,
+              urls,
             }),
-        icon: flag ? (
-          <CheckIcon className="w-4 h-4 shrink-0 text-green-600 dark:text-green-400" />
-        ) : (
-          <OverlappingSquaresIcon className="w-4 h-4 shrink-0" />
-        ),
-        onClick: () => {
-          if (html !== null) {
-            setFlag(true);
-            setTimeout(() => setFlag(false), 2e3);
-            navigator.clipboard.writeText(html);
-            toast.success(
-              _({
-                id: "PiH3UR",
-              }),
-            );
-          }
-        },
-        disabled: html === null,
-      },
-      isMissing
-        ? {
-            key: "open-in-window",
-            label: _({
-              id: "N5skTB",
+            hasMissingAttachments: items.some((item) => !urls[item]),
+          });
+        }
+      });
+      return () => {
+        flag3 = true;
+      };
+    }, [html, joined]);
+    if (!items.length) {
+      return {
+        html,
+        hasMissingAttachments: false,
+      };
+    }
+    if (state?.source === html && state.knownIDsKey === joined) {
+      return state;
+    }
+    return {
+      html: null,
+      hasMissingAttachments: false,
+    };
+  })(data.source);
+  useEffect(() => {
+    if (iframeRef.current && !(selected || html === null)) {
+      iframeRef.current.srcdoc = html;
+    }
+  }, [selected, html]);
+  const items2 = [
+    {
+      key: "preview",
+      label: _({
+        id: "rdUucN" /* Preview */,
+      }),
+      icon: <EyeIcon className="w-4 h-4 shrink-0" />,
+      selected: !selected,
+      onClick: () => setFlag2(false),
+    },
+    {
+      key: "code",
+      label: _({
+        id: "EWPtMO" /* Code */,
+      }),
+      icon: <CodeFileIcon className="w-4 h-4 shrink-0" />,
+      selected,
+      onClick: () => setFlag2(true),
+    },
+  ];
+  const filtered = [
+    {
+      key: "copy",
+      label: flag
+        ? _({
+            id: "PiH3UR" /* Copied! */,
+          })
+        : _({
+            id: "NmPNJJ" /* Copy code */,
+          }),
+      icon: flag ? (
+        <CheckIcon className="w-4 h-4 shrink-0 text-green-600 dark:text-green-400" />
+      ) : (
+        <OverlappingSquaresIcon className="w-4 h-4 shrink-0" />
+      ),
+      onClick: () => {
+        if (html !== null) {
+          setFlag(true);
+          setTimeout(() => setFlag(false), 2e3);
+          navigator.clipboard.writeText(html);
+          toast.success(
+            _({
+              id: "PiH3UR" /* Copied! */,
             }),
-            icon: <ExternalLinkIcon className="w-4 h-4 shrink-0" />,
-            onClick: () => {
-              IS_TYPINGMIND_MAC_APP
-                ? window.alert(
-                    _({
-                      id: "ZHXbHM",
-                    }),
+          );
+        }
+      },
+      disabled: html === null,
+    },
+    isMissing
+      ? {
+          key: "open-in-window",
+          label: _({
+            id: "N5skTB" /* Open in separate window */,
+          }),
+          icon: <ExternalLinkIcon className="w-4 h-4 shrink-0" />,
+          onClick: () => {
+            if (IS_TYPINGMIND_MAC_APP) {
+              window.alert(
+                _({
+                  id: "ZHXbHM" /* Sorry, this feature is not available in the Mac app. */,
+                }),
+              );
+            } else {
+              (({ source }) => {
+                const url = (({ host } = {}) => {
+                  let value2;
+                  const text3 = String(
+                    (value2 = String(
+                      (host ?? window.location.host) || "",
+                    ).toLowerCase()) || "",
                   )
-                : (({ source }) => {
-                    let url = (({ host } = {}) => {
-                        let value2, text3;
-                        text3 = String(
-                          (value2 = String(
-                            (host ?? window.location.host) || "",
-                          ).toLowerCase()) || "",
-                        )
-                          .split(":")[0]
-                          .toLowerCase();
-                        if (
-                          items3.includes(value2) ||
-                          text3 === text ||
-                          text3.endsWith("." + text)
-                        )
-                          return "http://localhost:8151/sandbox";
-                        let lowerCased = crypto
-                          .randomUUID()
-                          .replace(/-/g, "")
-                          .slice(0, 16)
-                          .toLowerCase();
-                        return `https://${lowerCased}.typing.link/sandbox`;
-                      })(),
-                      value3 = window.open(
-                        url,
-                        "_blank",
-                        `toolbar=no,location=no,status=no,menubar=no,scrollbars=yes,resizable=yes,width=${screen.availWidth},height=${screen.availHeight},left=0,top=0`,
-                      );
-                    if (!value3) return;
-                    value3.moveTo(0, 0);
-                    value3.resizeTo(screen.availWidth, screen.availHeight);
-                    let origin = new URL(url).origin,
-                      handleMessage = (value2) => {
-                        if (
-                          !(
-                            value2.source !== value3 || value2.origin !== origin
-                          )
-                        ) {
-                          if (
-                            value2.data?.type === "tm-artifact-sandbox-ready"
-                          ) {
-                            value3.postMessage(
-                              {
-                                type: "tm-artifact-html",
-                                source,
-                              },
-                              origin,
-                            );
-                            window.removeEventListener(
-                              "message",
-                              handleMessage,
-                            );
-                          }
-                        }
-                      };
-                    return window.addEventListener("message", handleMessage);
-                  })({
-                    source: html ?? data.source,
-                  });
-            },
-          }
-        : null,
-      onShareArtifact
-        ? {
-            key: "share",
-            label: _({
-              id: "P11XmC",
+                    .split(":")[0]
+                    .toLowerCase();
+                  if (
+                    LOCAL_SANDBOX_HOSTS.includes(value2) ||
+                    text3 === LOCAL_SANDBOX_DOMAIN ||
+                    text3.endsWith("." + LOCAL_SANDBOX_DOMAIN)
+                  )
+                    return "http://localhost:8151/sandbox";
+                  const lowerCased = crypto
+                    .randomUUID()
+                    .replace(/-/g, "")
+                    .slice(0, 16)
+                    .toLowerCase();
+                  return `https://${lowerCased}.typing.link/sandbox`;
+                })();
+                const port = window.open(
+                  url,
+                  "_blank",
+                  `toolbar=no,location=no,status=no,menubar=no,scrollbars=yes,resizable=yes,width=${screen.availWidth},height=${screen.availHeight},left=0,top=0`,
+                );
+                if (!port) return;
+                port.moveTo(0, 0);
+                port.resizeTo(screen.availWidth, screen.availHeight);
+                const origin = new URL(url).origin;
+                const handleMessage = (value2) => {
+                  if (
+                    !(value2.source !== port || value2.origin !== origin) &&
+                    value2.data?.type === "tm-artifact-sandbox-ready"
+                  ) {
+                    port.postMessage(
+                      {
+                        type: "tm-artifact-html",
+                        source,
+                      },
+                      origin,
+                    );
+                    window.removeEventListener("message", handleMessage);
+                  }
+                };
+                return window.addEventListener("message", handleMessage);
+              })({
+                source: html ?? data.source,
+              });
+            }
+          },
+        }
+      : null,
+    onShareArtifact
+      ? {
+          key: "share",
+          label: _({
+            id: "P11XmC" /* Share artifact */,
+          }),
+          icon: <LinkIcon className="w-4 h-4 shrink-0" />,
+          onClick: () =>
+            onShareArtifact({
+              source: data.source,
+              inputParams: data.inputParams,
             }),
-            icon: <LinkIcon className="w-4 h-4 shrink-0" />,
-            onClick: () =>
-              onShareArtifact({
-                source: data.source,
-                inputParams: data.inputParams,
-              }),
-          }
-        : null,
-      onPinArtifact
-        ? {
-            key: "pin",
-            label: _({
-              id: "xgss0e",
-            }),
-            icon: <WidthHeightView2 className="w-4 h-4 shrink-0" />,
-            onClick: onPinArtifact,
-          }
-        : null,
-      onUnpinArtifacts
-        ? {
-            key: "unpin",
-            label: _({
-              id: "enkk1U",
-            }),
-            icon: (
-              <WidthHeightView
-                className="w-4 h-4 shrink-0"
-                aria-hidden="true"
-              />
-            ),
-            onClick: onUnpinArtifacts,
-          }
-        : null,
-    ].filter(Boolean);
+        }
+      : null,
+    onPinArtifact
+      ? {
+          key: "pin",
+          label: _({
+            id: "xgss0e" /* Show in artifacts panel */,
+          }),
+          icon: <WidthHeightView2 className="w-4 h-4 shrink-0" />,
+          onClick: onPinArtifact,
+        }
+      : null,
+    onUnpinArtifacts
+      ? {
+          key: "unpin",
+          label: _({
+            id: "enkk1U" /* View inline in chat */,
+          }),
+          icon: (
+            <WidthHeightView className="w-4 h-4 shrink-0" aria-hidden="true" />
+          ),
+          onClick: onUnpinArtifacts,
+        }
+      : null,
+  ].filter(Boolean);
   return (
     <div
       className={
@@ -412,11 +410,11 @@ function ArtifactPreviewAndToolbar({
             role="img"
             tabIndex={0}
             aria-label={_({
-              id: "AbTaZu",
+              id: "AbTaZu" /* Missing attachments */,
             })}
             data-tooltip-id="global"
             data-tooltip-content={_({
-              id: "KyRC1f",
+              id: "KyRC1f" /* Some attachments are not available. This artifact may be incomplete. */,
             })}
             className="w-4 h-4 shrink-0 self-center cursor-help text-amber-700 dark:text-amber-400"
           />
@@ -453,7 +451,7 @@ function ArtifactPreviewAndToolbar({
                 BUTTON_BASE_CLASS,
                 "w-9",
                 TAB_BUTTON_HOVER_CLASS,
-                text2,
+                DISABLED_CLASSES,
               )}
               onClick={item.onClick}
               data-tooltip-id="global"
@@ -470,7 +468,7 @@ function ArtifactPreviewAndToolbar({
           <MenuButton
             data-element-id="artifact-toolbar-menu-button"
             aria-label={_({
-              id: "H6MWgV",
+              id: "H6MWgV" /* Artifact actions */,
             })}
             className={joinClassNames(
               BUTTON_BASE_CLASS,
@@ -520,7 +518,7 @@ function ArtifactPreviewAndToolbar({
                   data-element-key={item.key}
                   type="button"
                   disabled={item.disabled}
-                  className={joinClassNames(MENU_ITEM_CLASS, text2)}
+                  className={joinClassNames(MENU_ITEM_CLASS, DISABLED_CLASSES)}
                   onClick={item.onClick}
                 >
                   {item.icon}
@@ -549,13 +547,13 @@ function ArtifactPreviewAndToolbar({
             <LoadingSpinner />
           </div>
         ) : null}
-        {flag2 ? (
+        {selected ? (
           <DependencyHighlight
             customStyle={{
               lineHeight: "1.25em",
               fontSize: "0.875em",
-              height: fillViewport ? "100%" : value,
-              maxHeight: fillViewport ? "100%" : value,
+              height: fillViewport ? "100%" : contentHeight2,
+              maxHeight: fillViewport ? "100%" : contentHeight2,
               margin: 0,
               overflow: "auto",
               boxSizing: "border-box",
@@ -567,7 +565,7 @@ function ArtifactPreviewAndToolbar({
         ) : (
           <iframe
             style={{
-              height: fillViewport ? "100%" : value,
+              height: fillViewport ? "100%" : contentHeight2,
             }}
             className={
               fillViewport
@@ -576,7 +574,7 @@ function ArtifactPreviewAndToolbar({
             }
             ref={iframeRef}
             title={_({
-              id: "KJPQX4",
+              id: "KJPQX4" /* Artifact preview */,
             })}
             sandbox="allow-scripts allow-modals"
           />

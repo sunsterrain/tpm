@@ -1,19 +1,20 @@
-export let hasRequiredPluginSettings = (
-  value2,
+export const hasRequiredPluginSettings = (
+  plugin,
   { userPluginSettings, idField = "id" } = {},
 ) => {
   if (
-    !value2 ||
-    !value2.userSettings ||
-    !Array.isArray(value2.userSettings) ||
-    !value2.userSettings.some((userSetting) => userSetting.required)
+    !plugin ||
+    !plugin.userSettings ||
+    !Array.isArray(plugin.userSettings) ||
+    !plugin.userSettings.some((userSetting) => userSetting.required)
   )
     return true;
   if (!userPluginSettings) return false;
-  let userPluginSetting = userPluginSettings[value2[idField]] || {};
-  for (let item of value2.userSettings.filter(
+  const userPluginSetting = userPluginSettings[plugin[idField]] || {};
+  for (const userSetting of plugin.userSettings.filter(
     (userSetting) => userSetting.required,
-  ))
-    if (!userPluginSetting[item.name]) return false;
+  )) {
+    if (!userPluginSetting[userSetting.name]) return false;
+  }
   return true;
 };

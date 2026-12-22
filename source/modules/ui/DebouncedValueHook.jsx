@@ -1,8 +1,8 @@
-import * as React from "react";
+import { useEffect, useState } from "react";
 function useDebouncedState(props, value, value2) {
-  let [state, setState] = React.useState(value2);
-  React.useEffect(() => {
-    let setTimeoutResult = setTimeout(() => {
+  const [state, setState] = useState(value2);
+  useEffect(() => {
+    const setTimeoutResult = setTimeout(() => {
       setState(props);
     }, value);
     return () => clearTimeout(setTimeoutResult);

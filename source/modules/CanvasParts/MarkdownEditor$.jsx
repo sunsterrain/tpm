@@ -1,7 +1,8 @@
 import { CheckIcon } from "../icons/CheckIcon.jsx";
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
 import "../Canvas.jsx";
-import { joinClassNames } from "../ChatUtilities.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+import "../ChatUtilities.jsx";
 import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
 import { i18n } from "@lingui/core";
 import { Text } from "../components/ui/Text.jsx";
@@ -13,7 +14,7 @@ export function MarkdownEditor$({ disabled, symbol, sections }) {
       <MenuButton
         disabled={disabled}
         aria-label={i18n._({
-          id: "maNyuq",
+          id: "maNyuq" /* Text formatting */,
         })}
         className="flex h-9 items-center gap-1 rounded-md px-1.5 text-sm font-medium enabled:hover:bg-gray-200 dark:enabled:hover:bg-zinc-700 data-[open]:bg-gray-200 dark:data-[open]:bg-zinc-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 disabled:opacity-50"
       >
@@ -30,14 +31,14 @@ export function MarkdownEditor$({ disabled, symbol, sections }) {
       >
         {sections
           .filter((section) => section.actions.length)
-          .map((item, index) => (
+          .map((section, index) => (
             <div
               className={
                 index
                   ? "mt-1 border-t border-gray-200 pt-1 dark:border-gray-700"
                   : ""
               }
-              key={item.label}
+              key={section.label}
             >
               <Stack
                 px="2"
@@ -46,24 +47,20 @@ export function MarkdownEditor$({ disabled, symbol, sections }) {
                 weight="medium"
                 className="text-gray-500 dark:text-gray-400"
               >
-                {item.label}
+                {section.label}
               </Stack>
-              {item.actions.map(
-                ({ label, icon: _Viewr, symbol: symbol2, active, onClick }) => {
-                  let value = null;
-                  _Viewr
-                    ? (value = <_Viewr className="h-4 w-4 shrink-0" />)
-                    : symbol2 &&
-                      (value = (
-                        <Text
-                          className="w-4"
-                          noShrink
-                          scale="xs"
-                          weight="medium"
-                        >
-                          {symbol2}
-                        </Text>
-                      ));
+              {section.actions.map(
+                ({ label, icon: _Viewr, symbol, active, onClick }) => {
+                  let textNode = null;
+                  if (_Viewr) {
+                    textNode = <_Viewr className="h-4 w-4 shrink-0" />;
+                  } else if (symbol) {
+                    textNode = (
+                      <Text className="w-4" noShrink scale="xs" weight="medium">
+                        {symbol}
+                      </Text>
+                    );
+                  }
                   return (
                     <MenuItem key={label}>
                       <Button
@@ -81,7 +78,7 @@ export function MarkdownEditor$({ disabled, symbol, sections }) {
                           active ? "bg-gray-100 dark:bg-zinc-700" : "",
                         )}
                       >
-                        {value}
+                        {textNode}
                         <Text grow>{label}</Text>
                         {active ? (
                           <CheckIcon className="h-4 w-4 shrink-0" />

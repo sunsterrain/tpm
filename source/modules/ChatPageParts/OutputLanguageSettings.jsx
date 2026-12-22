@@ -1,5 +1,4 @@
 import { Trans } from "@lingui/react";
-import "react/jsx-runtime";
 import { Column } from "../components/ui/Column.jsx";
 import { OrangeDot } from "../components/common/OrangeDot.jsx";
 import { LinkButton } from "../components/ui/LinkButton.jsx";
@@ -10,7 +9,7 @@ export function OutputLanguageSettings({ outputLanguage, setOutputLanguage }) {
     <Column data-element-id="output-language-setting-container" gapY="1">
       <NameFieldLabel
         data-element-id="output-language-setting-title"
-        label={<Trans id="vXIe7J" />}
+        label={<Trans id="vXIe7J" /* Language */ />}
       >
         {outputLanguage !== "" ? (
           <>
@@ -42,7 +41,7 @@ export function OutputLanguageSettings({ outputLanguage, setOutputLanguage }) {
         className="leading-normal ps-4 pe-2"
       >
         <option value={""}>
-          <Trans id="ovBPCi" />
+          <Trans id="ovBPCi" /* Default */ />
         </option>
         <option value="English">English</option>
         <option value="Spanish">Español</option>

@@ -1,4 +1,4 @@
-export let keyboardShortcuts = {
+export const keyboardShortcuts = {
   search: "K",
   sidebar: "B",
   newChat: "N",

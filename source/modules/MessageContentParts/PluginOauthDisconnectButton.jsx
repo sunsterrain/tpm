@@ -1,0 +1,116 @@
+import { ConfirmationButton } from "../ui/ConfirmationButton.jsx";
+import { usePluginOAuthTokens, messageLkE00_ } from "../MessageContent.jsx";
+import { useLingui, Trans } from "@lingui/react";
+import { toast } from "react-hot-toast";
+import { useEffect, useState } from "react";
+import { Text } from "../components/ui/Text.jsx";
+export function PluginOauthDisconnectButton({ plugin }) {
+  const { i18n, _ } = useLingui();
+  const [flag, setFlag] = useState(false);
+  const [isDisabled, setIsDisabled] = useState(false);
+  const [pluginOAuthTokens, setPluginOAuthTokens] = usePluginOAuthTokens({});
+  const handleConfirmed = async () => {
+    if (plugin.isServerPlugin) {
+      try {
+        setIsDisabled(true);
+        const response = await fetch(
+          `/api/hosted-users/plugins/${plugin.uuid}/oauth-connection`,
+          {
+            headers: {
+              "Content-Type": "application/json",
+            },
+            method: "DELETE",
+          },
+        );
+        if (!response.ok) {
+          toast.error(i18n._(messageLkE00_));
+          return;
+        }
+        const responseData = await response.json();
+        setFlag(responseData?.authenticated);
+      } catch (error) {
+        toast.error(i18n._(messageLkE00_));
+        console.error(error);
+      } finally {
+        setIsDisabled(false);
+      }
+    } else {
+      setPluginOAuthTokens((previousPluginOAuthTokens) => {
+        const result = {
+          ...previousPluginOAuthTokens,
+        };
+        delete result[plugin.uuid];
+        return result;
+      });
+      setFlag(false);
+    }
+  };
+  useEffect(() => {
+    (async () => {
+      if (plugin?.authenticationType !== "AUTH_TYPE_OAUTH") {
+        setFlag(false);
+        return;
+      }
+      if (plugin.isServerPlugin) {
+        setIsDisabled(true);
+        try {
+          const response = await fetch(
+            `/api/hosted-users/plugins/${plugin.uuid}/oauth-connection`,
+            {
+              headers: {
+                "Content-Type": "application/json",
+              },
+              method: "GET",
+            },
+          );
+          if (!response.ok) return;
+          const responseData = await response.json();
+          setFlag(responseData?.authenticated);
+        } catch (error) {
+          console.error(error);
+        } finally {
+          setIsDisabled(false);
+        }
+      } else {
+        const pluginOAuthToken = pluginOAuthTokens?.[plugin.uuid];
+        if (!pluginOAuthToken) return;
+        const { accessToken, expiresIn, createdAtUnixTime } = pluginOAuthToken;
+        if (
+          !accessToken ||
+          Math.floor(Date.now() / 1e3) > createdAtUnixTime + expiresIn
+        )
+          return;
+        setFlag(true);
+      }
+    })();
+  }, [pluginOAuthTokens, plugin]);
+  if (flag) {
+    return (
+      <>
+        (
+        <ConfirmationButton
+          data-element-id="plugin-oauth-disconnect-button"
+          onConfirmed={handleConfirmed}
+          className="text-red-500 italic enabled:hover:underline disabled:opacity-50 disabled:cursor-not-allowed"
+          confirmText={() => (
+            <Text
+              data-tooltip-id="global"
+              data-tooltip-content={_({
+                id: "GdhD7H" /* Click again to confirm */,
+              })}
+              tone="error"
+              className="hover:underline"
+            >
+              <Trans id="Aqw8Kb" /* Sure? */ />
+            </Text>
+          )}
+          disabled={isDisabled}
+        >
+          <Trans id="-K0AvT" /* Disconnect */ />
+        </ConfirmationButton>
+        )
+      </>
+    );
+  }
+  return null;
+}

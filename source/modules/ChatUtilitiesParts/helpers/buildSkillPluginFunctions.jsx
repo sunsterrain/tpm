@@ -1,46 +1,48 @@
-export let SKILL_RUNTIME_ID = "tm_skill_runtime";
-let SKILL_PLUGIN_UUID = "00000000-0000-4000-8000-0000000000sk";
+export const SKILL_RUNTIME_ID = "tm_skill_runtime";
+const SKILL_PLUGIN_UUID = "00000000-0000-4000-8000-0000000000sk";
 export { SKILL_PLUGIN_UUID };
-let LOAD_SKILL_FUNCTION = "load_skill";
+const LOAD_SKILL_FUNCTION = "load_skill";
 export { LOAD_SKILL_FUNCTION };
-let READ_SKILL_RESOURCE_FUNCTION = "read_skill_resource";
+const READ_SKILL_RESOURCE_FUNCTION = "read_skill_resource";
 export { READ_SKILL_RESOURCE_FUNCTION };
-let callback3 = (value2) =>
-  (value2 || [])
+const getNames = (filtered) =>
+  (filtered || [])
     .map((item) => item?.skill?.name)
-    .filter((item) => typeof item == "string" && item.length > 0);
-let helper2 = (value2) =>
+    .filter(
+      (skillName) => typeof skillName == "string" && skillName.length > 0,
+    );
+const hasSkillResources = (value2) =>
   Array.isArray(value2?.skill?.resourcesIndex) &&
   value2.skill.resourcesIndex.length > 0;
-export const buildSkillPluginFunctions = (value2) => {
-  if (!Array.isArray(value2) || value2.length === 0) return null;
-  let callback3Result = callback3(value2),
-    list = callback3(value2.filter(helper2)),
-    items = [
-      {
-        id: "fn_load_skill",
-        name: "Load skill",
-        implementationType: "tm_internal",
-        outputType: "respond_to_ai",
-        openaiSpec: {
-          name: LOAD_SKILL_FUNCTION,
-          description:
-            "Load the full instructions and resource manifest for a specialized skill. The list of available skills and when to use each one is provided in the system prompt. Each skill loads at most once per conversation.",
-          parameters: {
-            type: "object",
-            properties: {
-              name: {
-                type: "string",
-                description: "Name of the skill to load.",
-                enum: callback3Result,
-              },
+export const buildSkillPluginFunctions = (filtered) => {
+  if (!Array.isArray(filtered) || filtered.length === 0) return null;
+  const callback3Result = getNames(filtered);
+  const list = getNames(filtered.filter(hasSkillResources));
+  const items = [
+    {
+      id: "fn_load_skill",
+      name: "Load skill",
+      implementationType: "tm_internal",
+      outputType: "respond_to_ai",
+      openaiSpec: {
+        name: LOAD_SKILL_FUNCTION,
+        description:
+          "Load the full instructions and resource manifest for a specialized skill. The list of available skills and when to use each one is provided in the system prompt. Each skill loads at most once per conversation.",
+        parameters: {
+          type: "object",
+          properties: {
+            name: {
+              type: "string",
+              description: "Name of the skill to load.",
+              enum: callback3Result,
             },
-            required: ["name"],
           },
+          required: ["name"],
         },
       },
-    ];
-  list.length > 0 &&
+    },
+  ];
+  if (list.length > 0) {
     items.push({
       id: "fn_read_skill_resource",
       name: "Read skill resource",
@@ -68,6 +70,7 @@ export const buildSkillPluginFunctions = (value2) => {
         },
       },
     });
+  }
   return {
     uuid: SKILL_PLUGIN_UUID,
     id: SKILL_RUNTIME_ID,

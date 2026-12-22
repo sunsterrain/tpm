@@ -1,0 +1,97 @@
+import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
+import { useState } from "react";
+import { useLicenseKey, messageFWsBTs } from "../LinkedDeviceManagement.jsx";
+import {
+  DANGER_LINK_CLASS,
+  DANGER_BUTTON_CLASS,
+} from "../../ui/AccountFormStyles.jsx";
+import { NeutralButton } from "../../components/ui/NeutralButton.jsx";
+import { getAppStorage } from "../../Storage.jsx";
+import { getIndividualAppBaseUrl } from "../../state/RuntimeEnvironment.jsx";
+import { useLingui, Trans } from "@lingui/react";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { Column } from "../../components/ui/Column.jsx";
+import { SlateNote } from "../../components/common/SlateNote.jsx";
+import { RedFieldError } from "../../components/common/RedFieldError.jsx";
+export function UnlinkDeviceButton() {
+  const [flag, setFlag] = useState(false);
+  const [isDisabled, setIsDisabled] = useState(false);
+  const [showRedFieldError, setFlag2] = useState(false);
+  const [licenseKey, setLicenseKey] = useLicenseKey("");
+  const { i18n } = useLingui();
+  const handleClick = async () => {
+    try {
+      setIsDisabled(true);
+      setFlag2("");
+      const individualAppBaseUrl = getIndividualAppBaseUrl();
+      const instanceID = await getAppStorage().get("INSTANCE_ID");
+      (
+        await fetch(individualAppBaseUrl + "/api/unlink-license", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            key: licenseKey,
+            instanceID,
+          }),
+        })
+      ).ok;
+      await getAppStorage().del("INSTANCE_ID");
+      setLicenseKey("");
+      window.location.reload();
+    } catch (error) {
+      console.error(error);
+      setFlag2(i18n._(messageFWsBTs));
+    }
+    setIsDisabled(false);
+  };
+  if (licenseKey) {
+    return (
+      <Stack mt="4" textAlign="center">
+        <div>
+          <button
+            data-element-id="unlink-device-button"
+            onClick={() => setFlag(true)}
+            className={DANGER_LINK_CLASS}
+          >
+            <Trans id="W2RH-r" /* Unlink this device */ />
+          </button>
+        </div>
+        {flag ? (
+          <Stack mt="2">
+            <SlateNote>
+              <Trans
+                id="qZyW8X" /* This will remove your license key from this device and you will not be able to use the pre... */
+              />
+            </SlateNote>
+            {showRedFieldError ? (
+              <RedFieldError role="alert">{showRedFieldError}</RedFieldError>
+            ) : null}
+            <Column mt="3" responsiveRow className="sm:justify-center" gap="2">
+              <NeutralButton
+                data-element-id="unlink-device-cancel-button"
+                type="button"
+                onClick={() => setFlag(false)}
+                disabled={isDisabled}
+              >
+                <Trans id="dEgA5A" /* Cancel */ />
+              </NeutralButton>
+              <button
+                data-element-id="unlink-device-confirm-button"
+                type="button"
+                className={DANGER_BUTTON_CLASS}
+                onClick={handleClick}
+                disabled={isDisabled}
+              >
+                {isDisabled ? <LoadingSpinner className="w-4 h-4" /> : null}
+                <Trans id="ghhuly" /* Unlink device */ />
+              </button>
+            </Column>
+          </Stack>
+        ) : null}
+      </Stack>
+    );
+  }
+  return null;
+}

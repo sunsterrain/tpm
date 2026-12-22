@@ -4,11 +4,11 @@ import { SearchInput } from "../../ui/SearchInput.jsx";
 import { ChevronDownIcon } from "../../icons/ChevronDownIcon.jsx";
 import { ModularGridIcon } from "../../icons/ModularGridIcon.jsx";
 import {
-  WidthHeightView2,
-  WidthHeightView16,
+  CircleLineIcon,
+  PanelLayoutIcon,
   PlatformShortcut,
 } from "../../ChatPage.jsx";
-import { joinClassNames, isTouchDevice } from "../../ChatUtilities.jsx";
+import { isTouchDevice } from "../../ChatUtilities.jsx";
 import {
   Menu,
   MenuButton,
@@ -21,16 +21,16 @@ import {
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import "@heroicons/react/24/outline";
-import "react/jsx-runtime";
 import { PluginPresetDialog } from "../PluginPresetDialog.jsx";
-import * as React from "react";
-import { PluginPresetMenuItemView } from "../PluginPresetMenuItemView.jsx";
+import { Fragment } from "react";
+import { PluginPresetMenuItem } from "../PluginPresetMenuItem.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { InlineRow } from "../../components/ui/InlineRow.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Column } from "../../components/ui/Column.jsx";
 import { Row } from "../../components/ui/Row.jsx";
 import { MenuSectionToggle } from "../../components/blocks/MenuSectionToggle.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
 export function PluginsNavMenuButton({
   hidePluginsOnMobile,
   preset,
@@ -39,32 +39,32 @@ export function PluginsNavMenuButton({
   savePreset,
   deletePreset,
   activatePlugins,
-  Z: Z10,
-  Y: Y10,
+  filtered,
+  Y10,
   readyToUsePlugins,
   w: callback,
   enabledPluginsMap,
-  y: ref,
+  y: searchInputRef,
   allowModifyPlugins,
-  b: value,
-  j: callback2,
+  searchKeyword,
+  setText,
   enabledPluginUUIDs,
   disableAllPlugins,
-  q: value2,
+  handleGlobal,
   pluginPresets,
-  W: W10,
+  getPluginPresets,
   getPresetState,
   applyPreset,
-  O: O10,
-  J: J10,
-  K: K10,
-  H: H10,
-  G: G10,
-  L: L10,
+  O10,
+  renderPluginsNavPluginMenuItem,
+  K10,
+  H10,
+  G10,
+  L10,
   _,
   inactive,
   onOpenPluginSettings,
-  V: V10,
+  V10,
   setActivatePlugins,
 }) {
   return (
@@ -87,7 +87,7 @@ export function PluginsNavMenuButton({
           <MenuButton
             data-element-id="plugins-nav-menu-button"
             aria-label={i18n._({
-              id: "QyQQ0D",
+              id: "QyQQ0D" /* Plugins and integrations */,
             })}
             className={joinClassNames(
               open
@@ -96,8 +96,8 @@ export function PluginsNavMenuButton({
               "dark:disabled:text-neutral-500 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 gap-x-1.5 cursor-default inline-flex items-center justify-center p-2 rounded-lg transition-colors",
             )}
           >
-            {activatePlugins && Z10?.length > 0 ? (
-              Y10(Z10)
+            {activatePlugins && filtered?.length > 0 ? (
+              Y10(filtered)
             ) : activatePlugins && readyToUsePlugins?.length > 0 ? (
               Y10(readyToUsePlugins)
             ) : (
@@ -118,7 +118,7 @@ export function PluginsNavMenuButton({
             <ChevronDownIcon className="w-[18px] h-[18px] dark:text-slate-400 text-slate-600" />
           </MenuButton>
           <Transition
-            as={React.Fragment}
+            as={Fragment}
             beforeEnter={() => callback(enabledPluginsMap)}
             enter="transition ease-out duration-100"
             enterFrom="transform opacity-0 scale-95"
@@ -127,7 +127,9 @@ export function PluginsNavMenuButton({
             leaveFrom="transform opacity-100 scale-100"
             leaveTo="transform opacity-0 scale-95"
             afterEnter={() => {
-              open && ref.current && !isTouchDevice() && ref.current.focus();
+              if (open && searchInputRef.current && !isTouchDevice()) {
+                searchInputRef.current.focus();
+              }
             }}
           >
             <MenuItems
@@ -158,16 +160,18 @@ export function PluginsNavMenuButton({
                       <Stack grow minZero>
                         <SearchInput
                           data-element-id="plugins-nav-search-input"
-                          ref={ref}
-                          value={value}
+                          ref={searchInputRef}
+                          value={searchKeyword}
                           onKeyDown={(event) => {
-                            event.key === " " && event.stopPropagation();
+                            if (event.key === " ") {
+                              event.stopPropagation();
+                            }
                           }}
                           onChange={(event) => {
-                            callback2(event.target.value);
+                            setText(event.target.value);
                           }}
                           placeholder={i18n._({
-                            id: "A1taO8",
+                            id: "A1taO8" /* Search */,
                           })}
                           autoComplete="off"
                           type="search"
@@ -177,32 +181,32 @@ export function PluginsNavMenuButton({
                         type="button"
                         data-element-id="disable-all-plugins-button"
                         aria-label={i18n._({
-                          id: "B4j_x4",
+                          id: "B4j_x4" /* Disable all plugins */,
                         })}
                         data-tooltip-id="global"
                         data-tooltip-content={i18n._({
-                          id: "B4j_x4",
+                          id: "B4j_x4" /* Disable all plugins */,
                         })}
                         disabled={enabledPluginUUIDs.length === 0}
                         className="flex-none w-9 h-9 flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-900/10 dark:hover:bg-white/20 disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-slate-500 dark:disabled:hover:text-slate-400 disabled:cursor-default"
                         onClick={disableAllPlugins}
                       >
-                        <WidthHeightView2 className="w-5 h-5" />
+                        <CircleLineIcon className="w-5 h-5" />
                       </button>
                       <button
                         type="button"
                         data-element-id="new-plugin-preset-button"
                         aria-label={i18n._({
-                          id: "dMVx8s",
+                          id: "dMVx8s" /* New preset */,
                         })}
                         data-tooltip-id="global"
                         data-tooltip-content={i18n._({
-                          id: "dMVx8s",
+                          id: "dMVx8s" /* New preset */,
                         })}
                         className="flex-none w-9 h-9 flex items-center justify-center rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-900/10 dark:hover:bg-white/20"
-                        onClick={value2}
+                        onClick={handleGlobal}
                       >
-                        <WidthHeightView16 className="w-5 h-5" />
+                        <PanelLayoutIcon className="w-5 h-5" />
                       </button>
                     </Row>
                     {allPlugins.length === 0 ? (
@@ -212,27 +216,27 @@ export function PluginsNavMenuButton({
                         className="text-slate-600 dark:text-slate-400"
                         py="2"
                       >
-                        <Trans id="Eo6Lg5" />
+                        <Trans id="Eo6Lg5" /* No plugins available */ />
                       </Stack>
                     ) : null}
                     <Stack overflow="yAuto" scrollbar grow>
                       {pluginPresets.length > 0 ? (
                         <Disclosure defaultOpen={true}>
-                          {({ open: open2 }) => (
+                          {({ open }) => (
                             <>
                               <MenuSectionToggle
                                 data-element-id="plugins-nav-presets-section-button"
-                                title={<Trans id="_TEOcd" />}
-                                count={W10.length}
-                                open={open2}
+                                title={<Trans id="_TEOcd" /* Presets */ />}
+                                count={getPluginPresets.length}
+                                open={open}
                               />
                               <DisclosurePanel role="group">
-                                {W10.map((item) => {
-                                  let { members, active, disabledReason } =
-                                    getPresetState(item);
+                                {getPluginPresets.map((preset) => {
+                                  const { members, active, disabledReason } =
+                                    getPresetState(preset);
                                   return (
-                                    <PluginPresetMenuItemView
-                                      preset={item}
+                                    <PluginPresetMenuItem
+                                      preset={preset}
                                       members={members}
                                       active={active}
                                       disabled={
@@ -241,7 +245,7 @@ export function PluginsNavMenuButton({
                                       disabledReason={disabledReason}
                                       onApply={applyPreset}
                                       onEdit={setPreset}
-                                      key={item.id}
+                                      key={preset.id}
                                     />
                                   );
                                 })}
@@ -252,80 +256,92 @@ export function PluginsNavMenuButton({
                       ) : null}
                       {O10.length > 0 ? (
                         <Disclosure defaultOpen={true}>
-                          {({ open: open2 }) => (
+                          {({ open }) => (
                             <>
                               <MenuSectionToggle
                                 data-element-id="plugins-nav-enabled-section-button"
-                                title={<Trans id="RxzN1M" />}
+                                title={<Trans id="RxzN1M" /* Enabled */ />}
                                 count={O10.length}
-                                open={open2}
+                                open={open}
                               />
-                              <DisclosurePanel>{O10.map(J10)}</DisclosurePanel>
+                              <DisclosurePanel>
+                                {O10.map(renderPluginsNavPluginMenuItem)}
+                              </DisclosurePanel>
                             </>
                           )}
                         </Disclosure>
                       ) : null}
                       {K10.length > 0 ? (
                         <Disclosure defaultOpen={true}>
-                          {({ open: open2 }) => (
+                          {({ open }) => (
                             <>
                               <MenuSectionToggle
                                 data-element-id="plugins-nav-plugins-section-button"
-                                title={<Trans id="ohUJJM" />}
+                                title={<Trans id="ohUJJM" /* Plugins */ />}
                                 count={K10.length}
-                                open={open2}
+                                open={open}
                               />
-                              <DisclosurePanel>{K10.map(J10)}</DisclosurePanel>
+                              <DisclosurePanel>
+                                {K10.map(renderPluginsNavPluginMenuItem)}
+                              </DisclosurePanel>
                             </>
                           )}
                         </Disclosure>
                       ) : null}
                       {H10.length > 0 ? (
                         <Disclosure defaultOpen={true}>
-                          {({ open: open2 }) => (
+                          {({ open }) => (
                             <>
                               <MenuSectionToggle
                                 data-element-id="plugins-nav-mcp-section-button"
-                                title={<Trans id="nA8kxD" />}
+                                title={<Trans id="nA8kxD" /* MCP */ />}
                                 count={H10.length}
-                                open={open2}
+                                open={open}
                               />
-                              <DisclosurePanel>{H10.map(J10)}</DisclosurePanel>
+                              <DisclosurePanel>
+                                {H10.map(renderPluginsNavPluginMenuItem)}
+                              </DisclosurePanel>
                             </>
                           )}
                         </Disclosure>
                       ) : null}
                       {G10.length > 0 ? (
                         <Disclosure defaultOpen={true}>
-                          {({ open: open2 }) => (
+                          {({ open }) => (
                             <>
                               <MenuSectionToggle
                                 data-element-id="plugins-nav-skills-section-button"
-                                title={<Trans id="PCSkw2" />}
+                                title={<Trans id="PCSkw2" /* Skills */ />}
                                 count={G10.length}
-                                open={open2}
+                                open={open}
                               />
-                              <DisclosurePanel>{G10.map(J10)}</DisclosurePanel>
+                              <DisclosurePanel>
+                                {G10.map(renderPluginsNavPluginMenuItem)}
+                              </DisclosurePanel>
                             </>
                           )}
                         </Disclosure>
                       ) : null}
                       {L10.length > 0 ? (
                         <Disclosure defaultOpen={true}>
-                          {({ open: open2 }) => (
+                          {({ open }) => (
                             <>
                               <MenuSectionToggle
                                 data-element-id="plugins-nav-model-tools-section-button"
-                                title={<Trans id="7vG7kF" />}
+                                title={<Trans id="7vG7kF" /* Model tools */ />}
                                 count={L10.length}
-                                open={open2}
+                                open={open}
                               />
-                              <DisclosurePanel>{L10.map(J10)}</DisclosurePanel>
+                              <DisclosurePanel>
+                                {L10.map(renderPluginsNavPluginMenuItem)}
+                              </DisclosurePanel>
                             </>
                           )}
                         </Disclosure>
                       ) : null}
-                      {value && _.length === 0 && W10.length === 0 ? (
+                      {searchKeyword &&
+                      _.length === 0 &&
+                      getPluginPresets.length === 0 ? (
                         <Stack
                           textSize="sm"
                           textAlign="center"
@@ -334,8 +350,8 @@ export function PluginsNavMenuButton({
                         >
                           <Trans
                             id="a7C1a-"
-                            values={{
-                              searchKeyword: value,
+                            /* No plugins found for "{searchKeyword}" */ values={{
+                              searchKeyword,
                             }}
                           />
                         </Stack>
@@ -351,7 +367,9 @@ export function PluginsNavMenuButton({
                       weight="semibold"
                       className="text-gray-600 dark:text-slate-400"
                     >
-                      <Trans id="bPwU1X" />
+                      <Trans
+                        id="bPwU1X" /* Plugins are locked for this chat */
+                      />
                     </Stack>
                   )}
                   {activatePlugins && inactive ? (
@@ -361,7 +379,9 @@ export function PluginsNavMenuButton({
                       weight="semibold"
                       className="text-gray-600 dark:text-slate-400"
                     >
-                      <Trans id="-f7Oe7" />
+                      <Trans
+                        id="-f7Oe7" /* Plugins are ignored because the selected model(s) does not support plugins. */
+                      />
                     </Stack>
                   ) : null}
                   <MenuItem>
@@ -377,7 +397,7 @@ export function PluginsNavMenuButton({
                           <SettingsGearIcon className="w-5 h-5" />
                         </span>
                         <Text truncate>
-                          <Trans id="ohUJJM" />
+                          <Trans id="ohUJJM" /* Plugins */ />
                         </Text>
                         {allowModifyPlugins && V10?.togglePlugins ? (
                           <Text className="ms-1" tone="soft" scale="xs">

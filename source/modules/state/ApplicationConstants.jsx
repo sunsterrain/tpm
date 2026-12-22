@@ -1,7 +1,7 @@
 import { DOCUMENT_FILE_FORMAT } from "../attachments/FileFormatAndMimeUtilities.jsx";
 import { RuntimeEnvironment } from "./RuntimeEnvironment.jsx";
 import SharedEnvironment from "./SharedEnvironment.jsx";
-let CLOUD_STORAGE_ADDON_OPTIONS = [
+const CLOUD_STORAGE_ADDON_OPTIONS = [
   {
     priceId:
       SharedEnvironment.sharedEnv
@@ -51,20 +51,20 @@ let CLOUD_STORAGE_ADDON_OPTIONS = [
     unitPrice: "$100",
   },
 ];
-let OPENAI_COMPLETION_ENDPOINTS = [
+const OPENAI_COMPLETION_ENDPOINTS = [
   "https://api.openai.com/v1/chat/completions",
   RuntimeEnvironment(),
 ];
-let READ_KB_DOCUMENT_PLUGIN_ID = "read_knowledge_base_document";
-let ATTACHMENT_CMD_TYPE = "attachment_cmd";
-let ATTACHMENT_COMMANDS = {
+const READ_KB_DOCUMENT_PLUGIN_ID = "read_knowledge_base_document";
+const ATTACHMENT_CMD_TYPE = "attachment_cmd";
+const ATTACHMENT_COMMANDS = {
   GET_URL: "get_url",
   READ: "read",
   READ_LINES: "read_lines",
   GREP: "grep",
   HELP: "help",
 };
-let ATTACHMENTS_PLUGIN = {
+const ATTACHMENTS_PLUGIN = {
   uuid: "5c1e2c8e-3d9a-4f4b-9b7e-2a6f0c1d8e21",
   id: ATTACHMENT_CMD_TYPE,
   title: "Attachments",
@@ -160,19 +160,19 @@ let ATTACHMENTS_PLUGIN = {
   system: true,
   internalPlugin: true,
 };
-let ATTACHMENT_FILE_TYPES = ["tm_image_file", "tm_text_file", "tm_blob_file"];
-let SYNCABLE_BLOCK_TYPES = [
+const ATTACHMENT_FILE_TYPES = ["tm_image_file", "tm_text_file", "tm_blob_file"];
+const SYNCABLE_BLOCK_TYPES = [
   ...ATTACHMENT_FILE_TYPES,
   "tm_provider_tool_call",
   "tm_provider_tool_call_result",
 ];
-let ATTACHMENT_BLOCK_TYPES = [
+const ATTACHMENT_BLOCK_TYPES = [
   ...SYNCABLE_BLOCK_TYPES,
   "tm_unsynced_attachment",
   "image",
   "image_url",
 ];
-let items = [
+const items = [
   "https://api.openai.com/v1/models",
   "https://api.anthropic.com/v1/models",
   "https://generativelanguage.googleapis.com/v1beta/models",
@@ -276,7 +276,7 @@ let items = [
       `https://bedrock-runtime.${item}.amazonaws.com/openai/v1/chat/completions`,
   ),
 ];
-let CONTEXT_LIMIT_SUMMARY_PROMPT = `[CONVERSATION_CONTEXT_LIMIT_REACHED]
+const CONTEXT_LIMIT_SUMMARY_PROMPT = `[CONVERSATION_CONTEXT_LIMIT_REACHED]
 
 <SYSTEM>
 You are having an ongoing long conversation with a user. You will now create a continuation summary for a general conversational chat that will allow you (or another instance of yourself) to resume the conversation efficiently in a future context window. The conversation history will be replaced with your summary, so it needs to capture everything important.
@@ -490,14 +490,14 @@ const TM_ATTACHMENT_URL_PREFIX = "tm-attachment://";
 const SKILL_RESOURCE_TYPE = "tm_skill_resource";
 const TEMPLATE_VARIABLE_REGEX = /{{[^}\n]+}}/g;
 function isKnownProviderApiUrl(url) {
-  let text;
+  let href;
   if (!url) return false;
   try {
-    text = new URL(url).href;
+    href = new URL(url).href;
   } catch {
     return false;
   }
-  return items.some((item) => text.startsWith(item));
+  return items.some((item) => href.startsWith(item));
 }
 export {
   CLOUD_STORAGE_1GB_PRODUCT_IDS,

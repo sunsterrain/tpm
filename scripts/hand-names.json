@@ -1,0 +1,827 @@
+{
+  "names": {
+    "Account.jsx": {
+      "callback": "isBrowser",
+      "callback2": "getAnalyticsMode",
+      "callback3": "isProductionMode",
+      "record": "TRACKING_EVENT_CODES",
+      "record2": "TRACKING_FIELD_CODES",
+      "callback4": "renameKeysDeep",
+      "helper": "encodeTrackingEvent"
+    },
+    "Agents.jsx": {
+      "sx": "joinClassNames"
+    },
+    "AppProviders.jsx": {
+      "helper": "renderNothing",
+      "flag": "isServiceWorkerSetUp"
+    },
+    "Canvas.jsx": {
+      "uc": "createImageNode",
+      "value2": "TABLE_ROW_REGEX",
+      "value3": "TABLE_DIVIDER_REGEX",
+      "callback": "createTableCell",
+      "callback2": "parseTableRow"
+    },
+    "ChatPageParts/ChatComposer.jsx": {
+      "selectArtifactResult": "composer",
+      "maxLengthResult": "composerSettings",
+      "callback41": "playLatestSpeech",
+      "helper7": "selectAgentOrModel"
+    },
+    "ChatPageParts/ChatComposerHooks/useChatComposerCharactersByMessageLimits.jsx": {
+      "value10": "currentUserProfile",
+      "isMissing2": "hasOutputSettings",
+      "matches3": "isAnonymousUser",
+      "trimmed": "finalizeResponsePrompt",
+      "state3": "draftAttachments",
+      "setState3": "setDraftAttachments",
+      "count": "lastMessageMinHeight",
+      "setCount": "setLastMessageMinHeight",
+      "state4": "pendingUploads",
+      "setState4": "setPendingUploads",
+      "state5": "uploadProgressByFile",
+      "setState5": "setUploadProgressByFile",
+      "value11": "attachmentTotals",
+      "ref2": "isSendWaitingRef",
+      "callback5": "cancelWaitingSend"
+    },
+    "ChatPageParts/ChatComposerHooks/useChatComposerClosePanel.jsx": {
+      "value13": "openArtifact"
+    },
+    "ChatPageParts/ChatComposerHooks/useChatComposerFallbackCharacter.jsx": {
+      "value7": "activeCustomModel",
+      "callback3": "getModelDefaults",
+      "callback4": "getInitialChatParams"
+    },
+    "ChatPageParts/ChatComposerHooks/useChatComposerHandleMessageContentUpdate.jsx": {
+      "value20": "activeMemorySettings",
+      "callback9": "clearDraft",
+      "state": "draftKey",
+      "state3": "draftAttachments"
+    },
+    "ChatPageParts/ChatComposerHooks/useChatComposerIsDragActive.jsx": {
+      "callback15": "selectCharacter",
+      "callback16": "selectModel",
+      "callback17": "focusTextInput",
+      "ref6": "textInputRef",
+      "divRef6": "composerContainerRef",
+      "text6": "router",
+      "isMissing5": "usesManagedKeysOnly",
+      "isMissing6": "canUseOwnKeys",
+      "isMissing7": "canUseOwnKeys2",
+      "message2": "lastMessage",
+      "matches7": "isMultiModel",
+      "matches8": "isMultiModelResponseShown",
+      "callback14": "applyModelDefaults"
+    },
+    "ChatPageParts/ChatComposerHooks/useChatComposerMaxLength.jsx": {
+      "value21": "activeBotAvatarURL",
+      "value22": "messageCharacterLimit",
+      "value23": "enabledPlugins",
+      "value24": "updateThinkingOptions",
+      "value25": "usedToolNames",
+      "value26": "activeModelParameters",
+      "matches9": "hasCharacterLimit",
+      "isMissing8": "canToggleThinking"
+    },
+    "ChatPageParts/ChatComposerHooks/useChatComposerPart2.jsx": {
+      "callback21": "getWelcomeMessages",
+      "callback22": "findCharacterByTitle",
+      "helper": "listKnowledgeDocuments",
+      "helper2": "searchKnowledge",
+      "helper3": "readKnowledgeDocument",
+      "value30": "getScopedMemories"
+    },
+    "ChatPageParts/ChatComposerHooks/useChatComposerPart3.jsx": {
+      "callback10": "scrollChatTo",
+      "callback11": "scrollChatInstantly",
+      "callback12": "scrollToFirstResponse",
+      "callback13": "scrollChatThrottled",
+      "callback14": "applyModelDefaults",
+      "divRef3": "chatMessagesScrollerRef",
+      "setState9": "setActiveThinkingOptions",
+      "setStreaming3": "setIsStreaming",
+      "setSystemMessage2": "setActiveSystemMessage",
+      "callback3": "getModelDefaults",
+      "callback4": "getInitialChatParams"
+    },
+    "ChatPageParts/ChatComposerHooks/useChatComposerSelectArtifact.jsx": {
+      "isDragActiveResult": "composerInput",
+      "charactersByMessageLimitsResult": "composerState",
+      "fallbackCharacterResult": "chatModel",
+      "handleMessageContentUpdateResult": "draftActions",
+      "closePanelResult": "sidePanel",
+      "state": "draftKey",
+      "setState": "setDraftKey",
+      "callback": "persistMessages",
+      "text3": "initialDraftKey",
+      "streaming3": "isStreaming",
+      "setStreaming3": "setIsStreaming",
+      "systemMessage2": "activeSystemMessage",
+      "setSystemMessage2": "setActiveSystemMessage",
+      "state9": "activeThinkingOptions",
+      "setState9": "setActiveThinkingOptions",
+      "value19": "sideChatSettings",
+      "callback8": "setSideChatSettings",
+      "ref4": "chatUploadsRef",
+      "int": "numberOfMessagesToLoad",
+      "divRef3": "chatMessagesScrollerRef",
+      "divRef": "outputSettingsMenuRef",
+      "value9": "initialModelParameters",
+      "matches6": "canSelectMessages"
+    },
+    "ChatPageParts/helpers/helper.jsx": {
+      "helper": "loadChangelogUpdates"
+    },
+    "ChatPageParts/helpers/parseGithubSkillUrl.jsx": {
+      "cb": "GITHUB_REPO_PATH_REGEX"
+    },
+    "ChatPageParts/helpers/tW.jsx": {
+      "tW": "joinClassNames"
+    },
+    "ChatPageParts/views/CountIconView.jsx": {
+      "text2": "PLUS_MARK_PATH"
+    },
+    "ChatPageParts/views/DescriptionActiveView.jsx": {
+      "callback": "joinClassNames"
+    },
+    "ChatStorage.jsx": {
+      "callback": "matchesPattern",
+      "callback2": "withResponseMessages",
+      "callback3": "joinMessageTexts",
+      "callback6": "getChatSearchMatch",
+      "options2": "chatLocks",
+      "callback8": "runWithChatLock",
+      "callback9": "runNextLockedTask",
+      "callback10": "listRegistryAttachments",
+      "text4": "SYNC_BASE_PREFIX",
+      "_": "SYNC_EPOCH_REGEX",
+      "callback12": "getSyncBaseKey",
+      "callback14": "hashString",
+      "helper": "hashValue",
+      "callback16": "sumLengths",
+      "options3": "LEGACY_ELEVEN_MODEL_IDS",
+      "callback17": "withNavigatorLock"
+    },
+    "ChatUtilities.jsx": {
+      "options4": "dateFnsLocales"
+    },
+    "ChatUtilitiesParts/helpers/buildSkillCatalogueEntry.jsx": {
+      "callback2": "nonEmptyString"
+    },
+    "ChatUtilitiesParts/helpers/buildSkillPluginFunctions.jsx": {
+      "helper2": "hasSkillResources"
+    },
+    "ChatUtilitiesParts/helpers/countOutputSettingsChars.jsx": {
+      "items5": "OUTPUT_SETTING_KEYS"
+    },
+    "ChatUtilitiesParts/helpers/filterByTitleOrDescription.jsx": {
+      "callback4": "normalizeForSearch"
+    },
+    "ChatUtilitiesParts/helpers/getMimeTypeForPath.jsx": {
+      "options2": "MIME_TYPES_BY_EXTENSION"
+    },
+    "ChatUtilitiesParts/helpers/isInvalidSkillPathSegment.jsx": {
+      "value7": "RESERVED_SKILL_FILE_REGEX"
+    },
+    "ChatUtilitiesParts/helpers/isValidSkillResourcePath.jsx": {
+      "helper": "isSafePathSegment"
+    },
+    "ChatUtilitiesParts/helpers/summarizeAttachmentSizes.jsx": {
+      "callback6": "flattenToolResultContent"
+    },
+    "ChatUtilitiesParts/helpers/validateSkillFrontmatter.jsx": {
+      "value6": "SKILL_NAME_REGEX"
+    },
+    "Dialog.jsx": {
+      "callback": "joinClassNames"
+    },
+    "DocumentPreview.jsx": {
+      "callback": "fetchDocumentBlob"
+    },
+    "LocaleCookie.jsx": {
+      "callback": "isOwnOrigin",
+      "callback2": "normalizeSiteLocale"
+    },
+    "MessageContent.jsx": {
+      "callback": "getActivityDuration",
+      "callback4": "getActivityKind"
+    },
+    "ProviderCatalog.jsx": {
+      "callback": "normalizeAnthropicModelID",
+      "callback2": "trimIfString",
+      "callback3": "testProviderAPIKey"
+    },
+    "Session.jsx": {
+      "value7": "SessionContext"
+    },
+    "SessionParts/helpers/callback5.jsx": {
+      "helper": "trimLongDecimals"
+    },
+    "Settings.jsx": {
+      "text2": "LOCAL_DATE_VARIABLE",
+      "helper": "filterPrompts"
+    },
+    "Storage.jsx": {
+      "value": "database",
+      "callback": "noop",
+      "callback2": "parseJsonOrNull",
+      "callback3": "openDatabase",
+      "callback4": "retryOnUnknownError"
+    },
+    "Toolbox.jsx": {
+      "value": "JS_SESSION_SOURCE",
+      "value2": "JS_LIBRARY_LOADER_SOURCE",
+      "text2": "OUTPUT_LIMIT_LABEL",
+      "text3": "OUTPUT_FILE_HINT",
+      "text4": "OUTPUT_LIMIT_NOTE",
+      "callback": "isLowSurrogate",
+      "value7": "PYTHON_EXECUTE_SOURCE",
+      "items2": "MCP_CREDENTIAL_FIELDS",
+      "items3": "PLUGIN_OAUTH_CREDENTIAL_FIELDS",
+      "number3": "connectionAttempt",
+      "callback5": "pingMcpServer",
+      "helper2": "rotateRight"
+    },
+    "ToolboxPayloads.jsx": {
+      "callback": "validateLibraries",
+      "options2": "PYTHON_PACKAGE_LOADERS",
+      "callback2": "validatePythonPackages",
+      "callback3": "formatBase64Size"
+    },
+    "account/AccountProfileSection.jsx": {
+      "callback": "toProfileFormValues"
+    },
+    "account/AccountSecuritySection.jsx": {
+      "items2": "MFA_OK_STATUSES",
+      "value2": "cachedMfaState",
+      "callback": "getCachedForUser",
+      "callback3": "releasePending",
+      "callback4": "nextRequestID",
+      "callback5": "findScrollParent",
+      "ref2": "requestIDRef",
+      "helper": "handleRecoveryCodes",
+      "callback9": "refreshStatus",
+      "amount2": "maxScroll",
+      "value8": "isMfaSatisfied",
+      "text2": "activeView"
+    },
+    "account/HostedUserProvider.jsx": {
+      "value": "HostedUserContext"
+    },
+    "account/MfaVerificationForm.jsx": {
+      "callback": "normalizeOtpCode",
+      "value2": "APP_USER_AGENT_REGEX",
+      "value3": "IN_APP_BROWSER_REGEX"
+    },
+    "agents/BuiltInAgentRegistry.jsx": {
+      "helper": "withAppAvatarURL"
+    },
+    "agents/MemoryCommandRuntime.jsx": {
+      "items2": "MEMORY_SCOPES",
+      "text3": "MEMORY_INSTRUCTIONS"
+    },
+    "agents/PromptTagsInput.jsx": {
+      "callback": "joinClassNames"
+    },
+    "agents/SkillArchiveUtilities.jsx": {
+      "items4": "noPlugins",
+      "options": "BUILT_IN_PLUGIN_TITLES"
+    },
+    "agents/SkillResourcesTree.jsx": {
+      "callback": "countFiles"
+    },
+    "attachments/AttachmentCommandRuntime.jsx": {
+      "options2": "ATTACHMENT_COMMAND_HANDLERS"
+    },
+    "attachments/AttachmentContentBuilders.jsx": {
+      "record": "MIME_TYPES_BY_EXTENSION"
+    },
+    "attachments/AttachmentTextExtraction.jsx": {
+      "callback": "extractDocumentText",
+      "callback2": "isParsableDocument"
+    },
+    "attachments/FileFormatAndMimeUtilities.jsx": {
+      "items2": "DOCUMENT_FORMATS",
+      "callback2": "toLowerCaseText",
+      "options2": "FILE_FORMAT_BY_DOCUMENT_FORMAT",
+      "set2": "TABLE_EXTENSIONS",
+      "set3": "TABLE_MIME_TYPES",
+      "set4": "MARKDOWN_EXTENSIONS",
+      "set5": "MARKDOWN_MIME_TYPES",
+      "set6": "HTML_EXTENSIONS",
+      "set7": "HTML_MIME_TYPES",
+      "set8": "AUDIO_EXTENSIONS",
+      "set9": "VIDEO_EXTENSIONS",
+      "set10": "IMAGE_EXTENSIONS",
+      "set11": "IMAGE_MIME_TYPES"
+    },
+    "attachments/PdfTextExtraction.jsx": {
+      "value": "pdfJsPromise",
+      "value3": "loadingTask",
+      "value9": "currentY",
+      "value10": "nextY",
+      "value11": "currentX",
+      "value12": "nextX",
+      "value13": "fontHeight",
+      "value14": "verticalGap",
+      "amount2": "spaceWidth",
+      "value15": "spaceCount"
+    },
+    "attachments/PresignedResourceFetch.jsx": {
+      "callback": "getBlobCacheKey",
+      "callback4": "sleep",
+      "callback5": "retry",
+      "callback7": "dedupeInFlight",
+      "callback62": "downloadPresignedBlob",
+      "callback8": "downloadPresignedBlobOnce"
+    },
+    "attachments/SyncBlobPresigning.jsx": {
+      "options2": "pendingTokens",
+      "callback": "isTrustedOrigin",
+      "callback2": "getPresignToken"
+    },
+    "chat/ArtifactCardsAndSearchSources.jsx": {
+      "text2": "RUNNING_STATUS"
+    },
+    "chat/ArtifactPreviewAndToolbar.jsx": {
+      "callback": "presignSyncedAttachments",
+      "items3": "LOCAL_SANDBOX_HOSTS",
+      "text": "LOCAL_SANDBOX_DOMAIN",
+      "text2": "DISABLED_CLASSES"
+    },
+    "chat/AttachmentAndImageViewer.jsx": {
+      "value": "AttachmentRegistryContext",
+      "callback": "clamp",
+      "callback2": "zoomAtPoint",
+      "callback3": "clampPan",
+      "callback4": "getDistance",
+      "callback5": "getMidpoint",
+      "ref2": "gestureRef",
+      "text2": "imageStatus",
+      "callback8": "getStagePoint",
+      "callback9": "applyView",
+      "callback10": "zoomBy",
+      "callback11": "resetView",
+      "callback12": "startGesture"
+    },
+    "chat/AttachmentReferenceResolver.jsx": {
+      "callback3": "getMessageAttachmentRefs"
+    },
+    "chat/ChatGenerationEvents.jsx": {
+      "flag": "staleVersion"
+    },
+    "chat/ChatRuntimeContext.jsx": {
+      "value2": "ChatRuntimeContext"
+    },
+    "chat/ContextWindowTruncation.jsx": {
+      "callback4": "isDigitCode",
+      "callback5": "isLetterCode",
+      "callback6": "isBase64Code",
+      "items3": "IGNORED_STREAM_LINES",
+      "flag2": "hasLetter",
+      "callback11": "findLastUserMessage"
+    },
+    "chat/TableViewerDialog.jsx": {
+      "options2": "headerCellStyle",
+      "helper": "getCellText"
+    },
+    "components/ui/Stack.jsx": {
+      "options2": "MARGIN_TOP",
+      "options3": "MARGIN_X",
+      "options4": "MARGIN_Y",
+      "options5": "PADDING_BOTTOM",
+      "options6": "PADDING_TOP",
+      "options7": "PADDING_X",
+      "options8": "PADDING_Y"
+    },
+    "components/ui/Text.jsx": {
+      "options2": "MARGIN_TOP",
+      "options3": "MARGIN_Y",
+      "options4": "PADDING_X",
+      "options5": "PADDING_Y"
+    },
+    "i18n/DateTimeFormatting.jsx": {
+      "callback": "formatDateParts",
+      "callback2": "getCachedFormatter"
+    },
+    "i18n/DirectionProvider.jsx": {
+      "value": "DirectionContext"
+    },
+    "i18n/LocalizedRouteUtilities.jsx": {
+      "items2": "TYPINGMIND_HOSTS",
+      "items3": "CHANGELOG_PATHS"
+    },
+    "i18n/MarketingRouteCatalog.jsx": {
+      "items2": "OTHER_MARKETING_PATHS"
+    },
+    "i18n/PublicSiteRouting.jsx": {
+      "callback": "firstBaseUrl",
+      "callback2": "getHostname",
+      "items2": "LICENSE_PATHS",
+      "value2": "licenseRedirects"
+    },
+    "i18n/SiteLocaleAndPathUtilities.jsx": {
+      "items2": "LOCALIZED_SECTION_PATHS",
+      "callback3": "splitPathAndSuffix"
+    },
+    "marketing/PromotionPricingRules.jsx": {
+      "callback": "applyPercentOff"
+    },
+    "plugins/DynamicContextManager.jsx": {
+      "callback2": "interpolateVariables"
+    },
+    "plugins/InstalledPluginsHook.jsx": {
+      "text2": "UPDATE_INSTALLED_PLUGINS_EVENT"
+    },
+    "plugins/McpConnectorProvider.jsx": {
+      "value": "McpConnectorContext"
+    },
+    "plugins/McpSetupPanel.jsx": {
+      "items2": "ALLOWED_URL_SCHEMES"
+    },
+    "plugins/OAuthClient.jsx": {
+      "callback": "getCrypto",
+      "callback2": "toBase64Url",
+      "callback3": "sha256Digest"
+    },
+    "plugins/PluginVariableInterpolation.jsx": {
+      "callback": "splitUrlTemplate"
+    },
+    "providers/ClaudeRequestAdapter.jsx": {
+      "callback2": "cleanJsonSchema"
+    },
+    "providers/GeminiRequestAdapter.jsx": {
+      "value8": "SSE_EVENT_REGEX",
+      "items4": "GEMINI_PARAMETERS"
+    },
+    "providers/GeminiRequestAdapterParts/helpers/filterResponsesContentParts.jsx": {
+      "options2": "ALLOWED_PART_KEYS"
+    },
+    "providers/GeminiRequestAdapterParts/helpers/requestGeminiCompletion.jsx": {
+      "value2": "SSE_DATA_REGEX",
+      "callback": "buildGroundingToolCalls"
+    },
+    "providers/ModelAndProviderIcons.jsx": {
+      "callback": "joinClassNames"
+    },
+    "providers/ModelParametersEditor.jsx": {
+      "items2": "SAFETY_CATEGORIES",
+      "items3": "REASONING_EFFORT_OPTIONS"
+    },
+    "providers/ModelSelector.jsx": {
+      "callback": "joinClassNames"
+    },
+    "providers/ProviderToolMessageConversion.jsx": {
+      "options2": "CONTENT_BLOCK_KEYS",
+      "options3": "SOURCE_KEYS",
+      "options4": "CALLER_KEYS",
+      "items3": "IGNORED_STREAM_LINES"
+    },
+    "state/EventStreamParser.jsx": {
+      "value2": "SSE_DATA_REGEX",
+      "options": "CLOSING_BRACKETS",
+      "callback": "isCompleteJson"
+    },
+    "state/PopupStackContext.jsx": {
+      "value": "PopupStackContext"
+    },
+    "state/PublicNetworkAddressValidation.jsx": {
+      "callback": "isPrivateIPv4",
+      "callback2": "startsWithBytes",
+      "items2": "IPV4_MAPPED_PREFIX",
+      "items3": "NAT64_PREFIX",
+      "callback3": "lookupPublicAddress"
+    },
+    "state/RuntimeEnvironment.jsx": {
+      "callback": "getAppEnv"
+    },
+    "state/ServerHostConfigContext.jsx": {
+      "value2": "ServerHostConfigContext",
+      "options": "defaultHostConfig"
+    },
+    "state/SiteLocationContext.jsx": {
+      "value2": "SiteLocationContext"
+    },
+    "state/StaleVersionReloadDialog.jsx": {
+      "callback": "isReleasedVersion",
+      "callback2": "parseVersionNumber",
+      "callback3": "getForcedReloadKey"
+    },
+    "state/SyncResponseParser.jsx": {
+      "callback": "clampProgress"
+    },
+    "ui/LabeledToggleSwitch.jsx": {
+      "callback": "joinClassNames"
+    },
+    "ChatPageParts/ChatSidebar.jsx": {
+      "state3": "folderPicker",
+      "setState3": "setFolderPicker",
+      "state4": "folderDeletion",
+      "setState4": "setFolderDeletion",
+      "state5": "newFolderIDs",
+      "setState5": "setNewFolderIDs",
+      "callback2": "getFolderDescendants",
+      "record": "searchResults",
+      "setRecord": "setSearchResults",
+      "flag2": "isSelecting",
+      "setFlag2": "setIsSelecting",
+      "items5": "selectedChatIDs",
+      "record2": "visibleRangeByFolder",
+      "setRecord2": "setVisibleRangeByFolder",
+      "items6": "visibleChatIDs",
+      "setItems6": "setVisibleChatIDs",
+      "index2": "lastSelectedIndex",
+      "helper2": "stopSelecting",
+      "callback8": "areParentsOpen",
+      "callback9": "renderFolderChildren"
+    },
+    "ChatPageParts/OrganizationLogin.jsx": {
+      "flag7": "turnstileSkipped",
+      "setFlag7": "setTurnstileSkipped",
+      "callback2": "readConnectionTrust",
+      "callback4": "readMfaFromURL",
+      "value4": "passkeySignIn",
+      "ref3": "attemptRef",
+      "ref4": "isSigningInRef",
+      "ref5": "refreshTimerRef"
+    },
+    "ChatPageParts/ImportDataDialog.jsx": {
+      "map2": "agentIDs",
+      "map3": "folderIDs",
+      "map4": "pluginUUIDs",
+      "map5": "pluginIDs",
+      "map6": "blobIDs",
+      "callback4": "getNewBlobID",
+      "items13": "summaryParts",
+      "value3": "newPluginUUID"
+    },
+    "ChatPageParts/MultiResponseGroup.jsx": {
+      "record": "expandedResponses",
+      "setRecord": "setExpandedResponses",
+      "items2": "cleanups",
+      "helper": "handleStreamChunk",
+      "helper2": "handleStreamClosed",
+      "value3": "modelInfoByResponse",
+      "callback3": "scrollToResponse",
+      "callback4": "tryScroll",
+      "element2": "scrollContainer",
+      "amount2": "closestDistance"
+    },
+    "AccountParts/CloudFiles.jsx": {
+      "record": "selectedFiles",
+      "setRecord": "setSelectedFiles",
+      "count2": "totalCount",
+      "setCount2": "setTotalCount",
+      "state4": "errorMessage",
+      "setState4": "setErrorMessage",
+      "value2": "confirmText",
+      "flag3": "isDeleting",
+      "setFlag3": "setIsDeleting",
+      "helper3": "changeSort",
+      "helper4": "changePage",
+      "callback3": "fetchFiles",
+      "callback4": "changeDeletedType"
+    },
+    "AgentsParts/AgentLibrary.jsx": {
+      "value4": "canUsePremiumAgents",
+      "items5": "allAgents",
+      "items7": "filteredAgents",
+      "callback5": "importTrainingFiles",
+      "items8": "uploadedFiles",
+      "value6": "toastID"
+    },
+    "SettingsPanelParts/DataSettings.jsx": {
+      "callback": "countStoredData",
+      "record": "storedData",
+      "setRecord": "setStoredData",
+      "helper": "refreshStoredData"
+    }
+  },
+  "components": {
+    "AccountParts/TextIsDisabledView.jsx": "AccountActionButton",
+    "AgentsParts/AgentEditorHandlers/agentEditorHandler.jsx": "prepareTrainingFiles",
+    "AgentsParts/AgentEditorHandlers/agentEditorHandler2.jsx": "saveAgent",
+    "AgentsParts/AgentEditorHandlers/agentEditorHandler3.jsx": "generateAgentFields",
+    "AgentsParts/AgentEditorHooks/runAgentEditorComponent.jsx": "createAgentEditorRenderers",
+    "AgentsParts/AgentEditorHooks/useAgentEditorHandleKeyDown.jsx": "useAgentEditorState",
+    "AgentsParts/AgentEditorHooks/useAgentEditorHandleKeyDownHandleKeyDown.jsx": "useAgentEditorActions",
+    "AgentsParts/AgentEditorSections/AgentEditorStack2.jsx": "AgentEditorVisibilitySection",
+    "CanvasParts/EditorRefView.jsx": "CanvasSelectionToolbar",
+    "CanvasParts/ExtraFormattingRewriteActionsView.jsx": "CanvasFormattingToolbar",
+    "CanvasParts/LoadingOnRewriteView.jsx": "CanvasRewriteActions",
+    "CanvasParts/OnSubmitOnCancelView.jsx": "CanvasCustomPromptForm",
+    "ChatPageParts/ChatComposerHandlers/appendReplyAndSubmit2.jsx": "persistChatAfterReply",
+    "ChatPageParts/ChatComposerHandlers/chatComposerCallback.jsx": "attachFiles",
+    "ChatPageParts/ChatComposerHandlers/chatComposerCallback10.jsx": "replyToResponse",
+    "ChatPageParts/ChatComposerHandlers/chatComposerCallback11.jsx": "regenerateResponseReply",
+    "ChatPageParts/ChatComposerHandlers/chatComposerCallback3.jsx": "createResponseGenerator",
+    "ChatPageParts/ChatComposerHandlers/chatComposerCallback4.jsx": "generateMultiResponse",
+    "ChatPageParts/ChatComposerHandlers/chatComposerCallback5.jsx": "subscribeToGenerator",
+    "ChatPageParts/ChatComposerHandlers/chatComposerCallback6.jsx": "generateMainResponse",
+    "ChatPageParts/ChatComposerHandlers/chatComposerCallback7.jsx": "regenerateFromMessage",
+    "ChatPageParts/ChatComposerHandlers/chatComposerCallback8.jsx": "combineResponses",
+    "ChatPageParts/ChatComposerHandlers/chatComposerCallback9.jsx": "addModelResponse",
+    "ChatPageParts/ChatComposerHandlers/chatComposerHandler2.jsx": "saveEditedMessage",
+    "ChatPageParts/ChatComposerHandlers/chatComposerHandler3.jsx": "submitMessage",
+    "ChatPageParts/ChatComposerHandlers/chatComposerHandler4.jsx": "getPromptSearchRange",
+    "ChatPageParts/ChatComposerHandlers/chatComposerHandler5.jsx": "renderAttachmentFile",
+    "ChatPageParts/ChatComposerHooks/useChatComposerPart2.jsx": "useMessageTextGetters",
+    "ChatPageParts/ChatComposerHooks/useChatComposerPart3.jsx": "useChatScroll",
+    "ChatPageParts/ChatComposerHooks/useChatComposerPart4.jsx": "useComposerGuards",
+    "ChatPageParts/ChatComposerHooks/useChatComposerPart5.jsx": "useComposerShortcuts",
+    "ChatPageParts/ChatComposerHooks/useChatComposerPart6.jsx": "useChatComposerView",
+    "ChatPageParts/ChatComposerHooks/useChatComposerRenderAvatarResult.jsx": "useChatSpaceBackground",
+    "ChatPageParts/ChatComposerSections/ChatComposerStack2.jsx": "ChatConversationColumn",
+    "ChatPageParts/ChatComposerSections/ChatComposerStack3.jsx": "PinnedMessages",
+    "ChatPageParts/ChatIDUserDataStoreRefView.jsx": "SharedChatMessages",
+    "ChatPageParts/ChatWorkspaceHandlers/chatWorkspaceCallback.jsx": "saveSharedChatCopy",
+    "ChatPageParts/ChatWorkspaceHandlers/chatWorkspaceCallback2.jsx": "forkChatAtMessage",
+    "ChatPageParts/ChatWorkspaceHandlers/chatWorkspaceCallback3.jsx": "restoreChatSnapshot",
+    "ChatPageParts/ChatWorkspaceHooks/useChatWorkspaceHandleNewChatRequestedResultResult.jsx": "useChatWorkspaceView",
+    "ChatPageParts/DataCustomHandlePositionView.jsx": "DraggableItem",
+    "ChatPageParts/DelayEnterView.jsx": "DelayedTransition",
+    "ChatPageParts/EffortView.jsx": "ReasoningEffortBadge",
+    "ChatPageParts/ForceRenderView.jsx": "LazyRenderInView",
+    "ChatPageParts/GroupExpandedView.jsx": "ActivityGroup",
+    "ChatPageParts/HostConfigSmallView.jsx": "HostedUserMenu",
+    "ChatPageParts/IconIconPositionView.jsx": "IconTextButton",
+    "ChatPageParts/IncludeDarkModeView.jsx": "ReviewSiteBadges",
+    "ChatPageParts/InputLanguageView.jsx": "ToolboxCodeInput",
+    "ChatPageParts/LanguageOptionView.jsx": "LanguageOption",
+    "ChatPageParts/LoadingIsAssistantTypingView.jsx": "AssistantTypingIndicator",
+    "ChatPageParts/LoginPageBgView.jsx": "LoginPageLayout",
+    "ChatPageParts/OnLoadedView.jsx": "ExampleChatsLoader",
+    "ChatPageParts/OnVerifyRefreshKeyView.jsx": "TurnstileWidget",
+    "ChatPageParts/PromotionView.jsx": "PromotionCountdown",
+    "ChatPageParts/ReverseDurationView.jsx": "OrbitingCircles",
+    "ChatPageParts/ReversePauseOnHoverView.jsx": "Marquee",
+    "ChatPageParts/ShowTitleView.jsx": "FrequentlyAskedQuestions",
+    "ChatPageParts/TestimonialShowSourceView.jsx": "TestimonialCard",
+    "ChatPageParts/TextColorsView.jsx": "SparklesText",
+    "ChatPageParts/VisibleView.jsx": "MessageSkeleton",
+    "ChatPageParts/views/AlignView.jsx": "TypingMindLogoHeading",
+    "ChatPageParts/views/ChatPageView.jsx": "SalesDataChatPreview",
+    "ChatPageParts/views/ChatPageView2.jsx": "TemporaryChatPreview",
+    "ChatPageParts/views/ChatPageView3.jsx": "PromptCachingPreview",
+    "ChatPageParts/views/ContentModelView.jsx": "MessageCostEstimate",
+    "ChatPageParts/views/ContentSectionClassNameTitleSectionClassNameView.jsx": "FeatureCard",
+    "ChatPageParts/views/DataView.jsx": "DroppableArea",
+    "ChatPageParts/views/DelayView.jsx": "AnimatedList",
+    "ChatPageParts/views/DepthView.jsx": "FolderDepthLines",
+    "ChatPageParts/views/DescriptionActiveView.jsx": "TitleWithDescription",
+    "ChatPageParts/views/FillSecondaryfillView.jsx": "NetworkNodesIcon",
+    "ChatPageParts/views/FillSecondaryfillView2.jsx": "DashedChatIcon",
+    "ChatPageParts/views/FillSecondaryfillView3.jsx": "ArrowRightFromFrameIcon",
+    "ChatPageParts/views/FillSecondaryfillView4.jsx": "ArrowTurnRightIcon",
+    "ChatPageParts/views/FillSecondaryfillView6.jsx": "ArrowDownFromBarIcon",
+    "ChatPageParts/views/FillSecondaryfillView7.jsx": "ExpandVerticalIcon",
+    "ChatPageParts/views/FillSecondaryfillView8.jsx": "CollapseVerticalIcon",
+    "ChatPageParts/views/FillSecondaryfillView9.jsx": "NetworkNodesFilledIcon",
+    "ChatPageParts/views/HandleAltView.jsx": "TestimonialAvatar",
+    "ChatPageParts/views/InputQueueView.jsx": "InputQueue",
+    "ChatPageParts/views/LocaleView.jsx": "LocaleFlag",
+    "ChatPageParts/views/MirrorInRtlWidthView.jsx": "IndentListIcon",
+    "ChatPageParts/views/MirrorInRtlWidthView2.jsx": "OutdentListIcon",
+    "ChatPageParts/views/MirroredView.jsx": "AwardLeaf",
+    "ChatPageParts/views/NameAltView.jsx": "BrandLogo",
+    "ChatPageParts/views/PercentView.jsx": "DiscountRibbon",
+    "ChatPageParts/views/PromptView.jsx": "FinalizeInstructionDetails",
+    "ChatPageParts/views/RatingView.jsx": "StarRating",
+    "ChatPageParts/views/ResultView.jsx": "SearchResultDetails",
+    "ChatPageParts/views/ThankYouLicenseLinkNotFoundView.jsx": "ThankYouLicenseNotFound",
+    "ChatPageParts/views/UserView.jsx": "UserSummary",
+    "ChatPageParts/views/WidthHeightView16.jsx": "PanelLayoutIcon",
+    "ChatPageParts/views/WidthHeightView2.jsx": "CircleLineIcon",
+    "ChatPageParts/views/WidthHeightView21.jsx": "FunnelIcon",
+    "ChatPageParts/views/WidthHeightView3.jsx": "ArrowDownIcon",
+    "ChatPageParts/views/WidthHeightView33.jsx": "ClockIcon",
+    "ChatPageParts/views/WidthHeightView5.jsx": "SwapArrowsIcon",
+    "ChatPageParts/views/XYView.jsx": "Sparkle",
+    "ChatUtilitiesParts/views/ChatUtilitiesView.jsx": "buildUserProfilePrompt",
+    "ChatUtilitiesParts/views/ChatUtilitiesView2.jsx": "buildTrainingFilesPrompt",
+    "DocumentPreviewParts/BlobIsMarkdownView.jsx": "TextBlobPreview",
+    "MermaidView.jsx": "CodeBlock",
+    "MessageRenderingParts/MessageRenderingView.jsx": "createMarkdownComponents",
+    "ModelsParts/CustomModelEditorHandlers/customModelEditorHandler.jsx": "probeModelCapabilities",
+    "ModelsParts/CustomModelEditorHandlers/customModelEditorHandler2.jsx": "importModelJson",
+    "ModelsParts/CustomModelEditorHandlers/customModelEditorHandler3.jsx": "saveCustomModel",
+    "ModelsParts/CustomModelEditorHandlers/customModelEditorHandler4.jsx": "testCustomModel",
+    "ModelsParts/CustomModelEditorHandlers/customModelEditorHandler5.jsx": "resetCustomModelForm",
+    "ModelsParts/CustomModelEditorHandlers/handleClick22.jsx": "addSelectedModels",
+    "ModelsParts/CustomModelEditorHooks/useCustomModelEditorHandleClickFiltered2.jsx": "useCustomModelTesting",
+    "ModelsParts/NewSystemInstructionView.jsx": "GlobalModelSettings",
+    "ProviderSettingsParts/ProvidersProviderSettingsView.jsx": "ProviderSettingsList",
+    "SessionHandlers/sessionProviderCallback.jsx": "uploadLocalBlobs",
+    "SettingsPanelParts/EntityRuleView.jsx": "UsageLimitRuleRow",
+    "SettingsPanelParts/EntityView.jsx": "UsageLimitEntityRow",
+    "SettingsPanelParts/UserDataStoreRefOnStartChangeApparanceSettingsView.jsx": "SettingsPanelContent",
+    "SettingsPanelParts/UserIDView.jsx": "UsageLimitProgress",
+    "ToolboxParts/ErrorCodeView.jsx": "formatExecutionError",
+    "plugins/McpConnectionAuthenticationParts/ExpirationInfoView.jsx": "TokenExpirationStatus",
+    "plugins/PluginOAuthAuthenticationParts/PluginUUIDOnAuthenticatedView.jsx": "PluginOAuthStatus",
+    "providers/ModelAndProviderIconsParts/ModelView.jsx": "OpenAIModelIcon"
+  },
+  "files": {
+    "ChatPageParts/ChatComposerHandlers/chatComposerCallback2.jsx": "ChatPageParts/ChatComposerHandlers/saveChatAttachments.jsx",
+    "ChatPageParts/ChatComposerHandlers/chatComposerHandler.jsx": "ChatPageParts/ChatComposerHandlers/useArtifactSelection.jsx",
+    "ChatPageParts/ChatWorkspaceHandlers/chatWorkspaceCallback4.jsx": "ChatPageParts/ChatWorkspaceHandlers/verifyLicensePeriodically.jsx",
+    "ChatPageParts/ChatWorkspaceHandlers/chatWorkspaceCallback5.jsx": "ChatPageParts/ChatWorkspaceHandlers/exportChats.jsx",
+    "ChatPageParts/data/items2.jsx": "ChatPageParts/data/CHAT_TOOLBAR_ACTIONS.jsx",
+    "ChatPageParts/data/items3.jsx": "ChatPageParts/data/CHAT_LAYOUT_OPTIONS.jsx",
+    "ChatPageParts/data/items5.jsx": "ChatPageParts/data/AUTH_COOKIES.jsx",
+    "ChatPageParts/data/options3.jsx": "ChatPageParts/data/FEED_LOCALE_ALIASES.jsx",
+    "ChatPageParts/data/options4.jsx": "ChatPageParts/data/LOCALE_FLAG_WIDTHS.jsx",
+    "ChatPageParts/data/text8.jsx": "ChatPageParts/data/COOKIE_SAMESITE_MIGRATED_KEY.jsx",
+    "ChatPageParts/helpers/callback7.jsx": "ChatPageParts/helpers/fetchFeedOnce.jsx",
+    "ChatPageParts/helpers/callback8.jsx": "ChatPageParts/helpers/loadChangelogFeed.jsx",
+    "ChatPageParts/helpers/helper.jsx": "ChatPageParts/helpers/changelogFeed.jsx",
+    "ChatPageParts/helpers/tW.jsx": "ChatPageParts/helpers/joinClassNames7.jsx",
+    "ChatPageParts/views/CountIconView.jsx": "ChatPageParts/views/ReasoningEffortIcons.jsx",
+    "ChatPageParts/views/DescriptionIntroView.jsx": "ChatPageParts/views/BuyLicenseDialog.jsx",
+    "ChatUtilitiesParts/data/text6.jsx": "ChatUtilitiesParts/data/AGENT_UUID_NAMESPACE.jsx",
+    "ChatUtilitiesParts/helpers/helper3.jsx": "ChatUtilitiesParts/helpers/stripFileAttachmentTags.jsx",
+    "ChatUtilitiesParts/views/ChatUtilitiesView3.jsx": "ChatUtilitiesParts/views/messageText.jsx",
+    "SessionHandlers/sessionProviderCallback2.jsx": "SessionHandlers/sync.jsx",
+    "SessionHandlers/sessionProviderCallback3.jsx": "SessionHandlers/resetUserSettings.jsx",
+    "SessionParts/data/text2.jsx": "SessionParts/data/UPDATE_USER_MEMORIES_EVENT.jsx",
+    "SessionParts/helpers/callback2.jsx": "SessionParts/helpers/deleteAllSyncBases.jsx",
+    "SessionParts/helpers/callback5.jsx": "SessionParts/helpers/compareChatsForSync.jsx",
+    "SessionParts/helpers/callback6.jsx": "SessionParts/helpers/logResolvedChatConflict.jsx",
+    "agents/SkillArchiveUtilitiesParts/handleFile2.jsx": "agents/SkillArchiveUtilitiesParts/readSkillArchive.jsx",
+    "agents/SkillArchiveUtilitiesParts/handleMetadataSourceUUID2.jsx": "agents/SkillArchiveUtilitiesParts/installSkill.jsx",
+    "attachments/AttachmentContentBuildersParts/handleNameType2.jsx": "attachments/AttachmentContentBuildersParts/buildImageAttachment.jsx",
+    "providers/OpenAIChatCompletionsAdapterParts/handleMessagesCacheController2.jsx": "providers/OpenAIChatCompletionsAdapterParts/restoreReasoningDetails.jsx"
+  },
+  "keys": {
+    "ChatPageParts/ChatComposer": {
+      "isDragActiveResult": "composerInput",
+      "charactersByMessageLimitsResult": "composerState",
+      "fallbackCharacterResult": "chatModel",
+      "handleMessageContentUpdateResult": "draftActions",
+      "closePanelResult": "sidePanel",
+      "callback": "persistMessages",
+      "streaming3": "isStreaming",
+      "setStreaming3": "setIsStreaming",
+      "systemMessage2": "activeSystemMessage",
+      "setSystemMessage2": "setActiveSystemMessage",
+      "state9": "activeThinkingOptions",
+      "setState9": "setActiveThinkingOptions",
+      "value19": "sideChatSettings",
+      "callback8": "setSideChatSettings",
+      "ref4": "chatUploadsRef",
+      "int": "numberOfMessagesToLoad",
+      "divRef3": "chatMessagesScrollerRef",
+      "matches6": "canSelectMessages",
+      "callback10": "scrollChatTo",
+      "callback11": "scrollChatInstantly",
+      "callback12": "scrollToFirstResponse",
+      "callback13": "scrollChatThrottled",
+      "callback14": "applyModelDefaults",
+      "callback3": "getModelDefaults",
+      "callback4": "getInitialChatParams",
+      "value7": "activeCustomModel",
+      "value13": "openArtifact",
+      "callback15": "selectCharacter",
+      "callback16": "selectModel",
+      "callback17": "focusTextInput",
+      "ref6": "textInputRef",
+      "divRef6": "composerContainerRef",
+      "text6": "router",
+      "isMissing5": "usesManagedKeysOnly",
+      "isMissing6": "canUseOwnKeys",
+      "message2": "lastMessage",
+      "matches7": "isMultiModel",
+      "matches8": "isMultiModelResponseShown",
+      "value10": "currentUserProfile",
+      "isMissing2": "hasOutputSettings",
+      "matches3": "isAnonymousUser",
+      "state3": "draftAttachments",
+      "setState3": "setDraftAttachments",
+      "state4": "pendingUploads",
+      "setState4": "setPendingUploads",
+      "state5": "uploadProgressByFile",
+      "setState5": "setUploadProgressByFile",
+      "value11": "attachmentTotals",
+      "ref2": "isSendWaitingRef",
+      "callback5": "cancelWaitingSend",
+      "value20": "activeMemorySettings",
+      "callback9": "clearDraft",
+      "value21": "activeBotAvatarURL",
+      "value22": "messageCharacterLimit",
+      "value23": "enabledPlugins",
+      "value24": "updateThinkingOptions",
+      "value25": "usedToolNames",
+      "value26": "activeModelParameters",
+      "matches9": "hasCharacterLimit",
+      "isMissing8": "canToggleThinking",
+      "callback21": "getWelcomeMessages",
+      "callback22": "findCharacterByTitle",
+      "helper": "listKnowledgeDocuments",
+      "helper2": "searchKnowledge",
+      "helper3": "readKnowledgeDocument",
+      "value30": "getScopedMemories"
+    }
+  }
+}

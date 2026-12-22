@@ -8,7 +8,7 @@ import {
 import { AppDialog } from "../Dialog.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import * as React from "react";
+import { useState } from "react";
 import { Text } from "../components/ui/Text.jsx";
 import { Heading } from "../components/ui/Heading.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
@@ -17,15 +17,15 @@ import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
-  let [remindBackupDone, setRemindBackupDone] = useRemindBackupDone(false),
-    [lastReminded, setLastReminded] = useLastReminded(0),
-    [isChecked, setIsChecked] = React.useState(false),
-    [isChecked2, setIsChecked2] = React.useState(false),
-    [flag, setFlag] = React.useState(false);
+  const [remindBackupDone, setRemindBackupDone] = useRemindBackupDone(false);
+  const [lastReminded, setLastReminded] = useLastReminded(0);
+  const [isChecked, setIsChecked] = useState(false);
+  const [isChecked2, setIsChecked2] = useState(false);
+  const [flag, setFlag] = useState(false);
   useMountEffect(() => {
-    remindBackupDone &&
-      Date.now() - (lastReminded || 0) > 2592e6 &&
+    if (remindBackupDone && Date.now() - (lastReminded || 0) > 2592e6) {
       setRemindBackupDone(false);
+    }
   });
   return (
     <AppDialog
@@ -45,31 +45,33 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
         className="tracking-tight text-center justify-center"
       >
         <ShieldHalfIcon className="inline-block text-green-500" />
-        <Trans id="y-HKwM" />
+        <Trans id="y-HKwM" /* Keep your data safe! */ />
       </Heading>
       <Column align="center" justify="start" gap="2" responsiveRow>
         <img
           src="/assets/privacy-badge.png"
           alt={i18n._({
-            id: "SnV-up",
+            id: "SnV-up" /* Privacy Icon */,
           })}
           className="w-48 h-48"
         />
         <Stack my="4" space="2">
           <Heading level={3} scale="lg" weight="semibold">
             <WarningTriangleIcon className="w-5 h-5 text-orange-500 me-2 inline-block" />
-            <Trans id="24snR-" />
+            <Trans
+              id="24snR-" /* All of your chat data is stored locally by default */
+            />
           </Heading>
           <p>
             <Trans
               id="6nDmw9"
-              components={{
+              /* TypingMind respects your privacy. Your chat history is <0>only stored on this device by de... */ components={{
                 0: <b />,
               }}
             />{" "}
             <Trans
               id="sFQY0W"
-              components={{
+              /* This means your browser cache or site data is cleared, <0>you will lose your chat history<... */ components={{
                 0: <b />,
               }}
             />
@@ -77,7 +79,7 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
           <p>
             <Trans
               id="TT5b0p"
-              components={{
+              /* To prevent this, you can enable <0>Backup & Sync</0>. This will allow you to sync your cha... */ components={{
                 0: <b />,
               }}
             />
@@ -116,7 +118,7 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
           >
             <DatabaseIcon className="w-4 h-4" />
             <span>
-              <Trans id="ah70YE" />
+              <Trans id="ah70YE" /* Setup Backup & Sync */ />
             </span>
           </Button>
           <Button
@@ -133,7 +135,7 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
           >
             <span>→</span>
             <span>
-              <Trans id="TSjITo" />
+              <Trans id="TSjITo" /* Continue without Backup & Sync */ />
             </span>
           </Button>
         </ResponsiveGrid>
@@ -141,7 +143,9 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
       {flag ? (
         <Stack mt="4">
           <div className="text-orange-600 text-xs">
-            <Trans id="HW9F5K" />
+            <Trans
+              id="HW9F5K" /* Please confirm that you may lose your data the browser cache or site data is cleared. */
+            />
           </div>
           <Stack my="4" space="2">
             <div>
@@ -156,7 +160,9 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
                   }}
                 />
                 <Text scale="sm">
-                  <Trans id="rNQi7X" />
+                  <Trans
+                    id="rNQi7X" /* I understand that my chat history will be lost if my browser cache or site data is cleared... */
+                  />
                 </Text>
               </FieldLabel>
             </div>
@@ -172,7 +178,9 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
                   }}
                 />
                 <Text scale="sm">
-                  <Trans id="HdQ8cc" />
+                  <Trans
+                    id="HdQ8cc" /* Do not show this message again for 30 days (you can enable Backup & Sync in settings later... */
+                  />
                 </Text>
               </FieldLabel>
             </div>
@@ -202,7 +210,7 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
           >
             <span>{" →"}</span>
             <span>
-              <Trans id="7VpPHA" />
+              <Trans id="7VpPHA" /* Confirm */ />
             </span>
           </Button>
         </Stack>

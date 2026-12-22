@@ -8,14 +8,18 @@ export function toPlainChatMessages(items) {
     }))
     .map((item) => {
       if (Array.isArray(item.content)) {
-        let joined = item.content
+        const joined = item.content
           .filter((item2) => item2.type !== "text")
           .map((item2) => {
             let text = "";
-            item2.metadata?.name
-              ? (text += "File " + item2.metadata.name)
-              : (text += "Type: " + item2.type);
-            item2.metadata?.type && (text += ` (${item2.metadata.type})`);
+            if (item2.metadata?.name) {
+              text += "File " + item2.metadata.name;
+            } else {
+              text += "Type: " + item2.type;
+            }
+            if (item2.metadata?.type) {
+              text += ` (${item2.metadata.type})`;
+            }
             return text;
           })
           .map((item2) => ` - [${item2}]`)

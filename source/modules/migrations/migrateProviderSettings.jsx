@@ -2,30 +2,30 @@ import { tryParseJson } from "../ChatUtilities.jsx";
 import { getLocalStorage } from "../Storage.jsx";
 export const migrateProviderSettings = async () => {
   if (tryParseJson(getLocalStorage().getItem("TM_useProviderSettings"))) return;
-  let tryParseJsonResult = tryParseJson(
-      getLocalStorage().getItem("TM_useAPIKey"),
-    ),
-    tryParseJsonResult2 = tryParseJson(
-      getLocalStorage().getItem("TM_useCurrentCompletionEndpoint"),
-    ),
-    tryParseJsonResult3 = tryParseJson(
-      getLocalStorage().getItem("TM_useCurrentWhisperEndpoint"),
-    ),
-    tryParseJsonResult4 = tryParseJson(
-      getLocalStorage().getItem("TM_useOpenAIOrgID"),
-    ),
-    tryParseJsonResult5 = tryParseJson(
-      getLocalStorage().getItem("TM_useAnthropicAPIKey"),
-    ),
-    tryParseJsonResult6 = tryParseJson(
-      getLocalStorage().getItem("TM_useCurrentAnthropicEndpoint"),
-    ),
-    tryParseJsonResult7 = tryParseJson(
-      getLocalStorage().getItem("TM_useGeminiAPIKey"),
-    );
+  const tryParseJsonResult = tryParseJson(
+    getLocalStorage().getItem("TM_useAPIKey"),
+  );
+  const tryParseJsonResult2 = tryParseJson(
+    getLocalStorage().getItem("TM_useCurrentCompletionEndpoint"),
+  );
+  const tryParseJsonResult3 = tryParseJson(
+    getLocalStorage().getItem("TM_useCurrentWhisperEndpoint"),
+  );
+  const tryParseJsonResult4 = tryParseJson(
+    getLocalStorage().getItem("TM_useOpenAIOrgID"),
+  );
+  const tryParseJsonResult5 = tryParseJson(
+    getLocalStorage().getItem("TM_useAnthropicAPIKey"),
+  );
+  const tryParseJsonResult6 = tryParseJson(
+    getLocalStorage().getItem("TM_useCurrentAnthropicEndpoint"),
+  );
+  const tryParseJsonResult7 = tryParseJson(
+    getLocalStorage().getItem("TM_useGeminiAPIKey"),
+  );
   if (!tryParseJsonResult && !tryParseJsonResult5 && !tryParseJsonResult7)
     return;
-  let value = {
+  const value = {
     ...(tryParseJsonResult
       ? {
           openai: {

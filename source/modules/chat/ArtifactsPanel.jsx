@@ -3,7 +3,6 @@ import { ChevronRightIcon } from "../icons/ChevronRightIcon.jsx";
 import { ChevronLeftIcon } from "../icons/ChevronLeftIcon.jsx";
 import { CheckIcon } from "../icons/CheckIcon.jsx";
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
-import "react/jsx-runtime";
 import {
   Menu,
   MenuButton,
@@ -15,7 +14,7 @@ import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { useChatRuntimeContext } from "./ChatRuntimeContext.jsx";
 import { PluginIdentity } from "../plugins/PluginIdentity.jsx";
-import * as React from "react";
+import { Fragment, useCallback, useMemo } from "react";
 import {
   BUTTON_BASE_CLASS,
   TAB_BUTTON_HOVER_CLASS,
@@ -26,7 +25,7 @@ import {
   REMARK_PLUGINS,
   REHYPE_PLUGINS,
 } from "../MessageRendering.jsx";
-import { joinClassNames, isChatFeatureEnabled } from "../ChatUtilities.jsx";
+import { isChatFeatureEnabled } from "../ChatUtilities.jsx";
 import { FeatureUpgradeNotice } from "../account/FeatureUpgradeNotice.jsx";
 import { MathRenderer } from "../MathRenderer.jsx";
 import { ArtifactPreviewAndToolbar } from "./ArtifactPreviewAndToolbar.jsx";
@@ -35,17 +34,17 @@ import { ScreenReaderText } from "../components/ui/ScreenReaderText.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { Button } from "../components/ui/Button.jsx";
-let ArtifactsPanelApi;
-let items = ["image_generation_via_dalle_3"];
-let joinClassNamesResult = joinClassNames(
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+const items = ["image_generation_via_dalle_3"];
+const joinClassNamesResult = joinClassNames(
   BUTTON_BASE_CLASS,
   "w-9 text-slate-900 dark:text-white aria-disabled:opacity-30 aria-disabled:cursor-default aria-disabled:hover:bg-transparent",
 );
-let callback = (value, value2) =>
+const getTitle = (value, selectedArtifact) =>
   value?.title ||
-  value2.name ||
+  selectedArtifact.name ||
   i18n._({
-    id: "xdkqLV",
+    id: "xdkqLV" /* Artifact */,
   });
 function ArtifactsPanel({
   toolInfoLookup,
@@ -57,241 +56,252 @@ function ArtifactsPanel({
   onShareArtifact,
   isExampleChat = false,
 }) {
-  let chatRuntimeContext = useChatRuntimeContext(),
-    isMissing = !isExampleChat && !chatRuntimeContext.userCanUse("artifacts"),
-    components = React.useMemo(
-      () =>
-        MessageRenderingView({
-          showOpenInCodePen: isChatFeatureEnabled(
-            "openInCodePen",
-            chatRuntimeContext.serverHostConfig?.chatFeatures,
-          ),
-        }),
-      [chatRuntimeContext],
-    ),
-    PluginIdentityResult = PluginIdentity(selectedArtifact),
-    items2 = React.useMemo(
-      () => artifactsGroupsMap.get(PluginIdentityResult) || [],
-      [artifactsGroupsMap, PluginIdentityResult],
-    ),
-    index = items2.findIndex((item) => item.uuid === selectedArtifact.uuid),
-    callback2 = React.useCallback(
-      (items3) => {
-        for (let item of items3) {
-          let toolInfoLookupResult = toolInfoLookup(item?.name);
-          if (toolInfoLookupResult) return toolInfoLookupResult;
-        }
-      },
-      [toolInfoLookup],
-    ),
-    items4 = React.useMemo(
-      () =>
-        Array.from(artifactsGroupsMap.entries()).flatMap(([value, list]) => {
-          let value2 = callback2(list);
-          if (value2?.hideUsageInUserConversation) return [];
-          let listEntry = list[list.length - 1];
-          return [
-            {
-              groupKey: value,
-              latestArtifactUUID: listEntry.uuid,
-              label: callback(value2, listEntry),
-            },
-          ];
-        }),
-      [artifactsGroupsMap, callback2],
-    ),
-    value3 = React.useMemo(() => callback2(items2), [items2, callback2]),
-    value4 = React.useMemo(
-      () =>
-        (({ message, title } = {}) => {
-          var object;
-          if (
-            !(
-              typeof message == "object" &&
-              message &&
-              message.role === "tool" &&
-              (message.format === "html" ||
-                message.pluginResponse?.type === "html" ||
-                message.pluginResponse?.type === "render_html")
-            )
+  const chatRuntimeContext = useChatRuntimeContext();
+  const isMissing =
+    !isExampleChat && !chatRuntimeContext.userCanUse("artifacts");
+  const components = useMemo(
+    () =>
+      MessageRenderingView({
+        showOpenInCodePen: isChatFeatureEnabled(
+          "openInCodePen",
+          chatRuntimeContext.serverHostConfig?.chatFeatures,
+        ),
+      }),
+    [chatRuntimeContext],
+  );
+  const PluginIdentityResult = PluginIdentity(selectedArtifact);
+  const getArtifactsGroup = useMemo(
+    () => artifactsGroupsMap.get(PluginIdentityResult) || [],
+    [artifactsGroupsMap, PluginIdentityResult],
+  );
+  const index = getArtifactsGroup.findIndex(
+    (item) => item.uuid === selectedArtifact.uuid,
+  );
+  const callback2 = useCallback(
+    (getArtifactsGroup) => {
+      for (const item of getArtifactsGroup) {
+        const toolInfoLookupResult = toolInfoLookup(item?.name);
+        if (toolInfoLookupResult) return toolInfoLookupResult;
+      }
+    },
+    [toolInfoLookup],
+  );
+  const items4 = useMemo(
+    () =>
+      Array.from(artifactsGroupsMap.entries()).flatMap(([groupKey, list]) => {
+        const value2 = callback2(list);
+        if (value2?.hideUsageInUserConversation) return [];
+        const listEntry = list[list.length - 1];
+        return [
+          {
+            groupKey,
+            latestArtifactUUID: listEntry.uuid,
+            label: getTitle(value2, listEntry),
+          },
+        ];
+      }),
+    [artifactsGroupsMap, callback2],
+  );
+  const value3 = useMemo(
+    () => callback2(getArtifactsGroup),
+    [getArtifactsGroup, callback2],
+  );
+  const value4 = useMemo(
+    () =>
+      (({ message, title } = {}) => {
+        let pluginResponseData;
+        if (
+          !(
+            typeof message == "object" &&
+            message &&
+            message.role === "tool" &&
+            (message.format === "html" ||
+              message.pluginResponse?.type === "html" ||
+              message.pluginResponse?.type === "render_html")
           )
-            return null;
-          let pluginResponse = message.pluginResponse || {},
-            source =
-              typeof (object = pluginResponse.data) == "string" && object
-                ? object
-                : object &&
-                    typeof object == "object" &&
-                    typeof object.source == "string"
-                  ? object.source
-                  : null;
-          return source
-            ? {
-                source: source,
-                inputParams:
-                  pluginResponse.inputParams ||
-                  (typeof pluginResponse.data == "object"
-                    ? pluginResponse.data?.inputParams
-                    : null) ||
-                  null,
-                title: title || "Artifact",
-              }
-            : null;
-        })({
-          message: selectedArtifact,
-          title: value3?.title,
-        }),
-      [selectedArtifact, value3],
-    );
-  if (-1 === index) return null;
-  let value5 = value3?.hideUsageInUserConversation ? null : (
-      <Menu as="div" className="antialiased sm:relative z-30 min-w-0">
-        <MenuButton
-          data-element-id="artifacts-panel-group-menu-button"
-          className={joinClassNames(
-            BUTTON_BASE_CLASS,
-            TAB_BUTTON_HOVER_CLASS,
-            "w-full px-2.5 data-[open]:bg-slate-900/20 dark:data-[open]:bg-white/20",
-          )}
-        >
-          <Text block weight="semibold" scale="sm" truncate minZero>
-            {callback(value3, selectedArtifact)}
-          </Text>
-          <ChevronDownIcon className="dark:text-slate-400 text-slate-500 h-4 w-4 flex-shrink-0" />
-        </MenuButton>
-        <Transition
-          as={React.Fragment}
-          enter="transition ease-out duration-100"
-          enterFrom="transform opacity-0 scale-95"
-          enterTo="transform opacity-100 scale-100"
-          leave="transition ease-in duration-75"
-          leaveFrom="transform opacity-100 scale-100"
-          leaveTo="transform opacity-0 scale-95"
-        >
-          <MenuItems
-            data-element-id="artifacts-panel-group-menu"
-            modal={false}
-            className="absolute max-h-[calc(100svh-100px)] overflow-auto start-4 end-4 sm:end-auto sm:start-0 z-10 mt-2 origin-top-right rounded-xl bg-white p-2 shadow-lg ring-1 ring-slate-200 focus:outline-none dark:bg-zinc-900 dark:text-gray-100 dark:ring-white/[15%]"
-          >
-            {items4.map((item) => {
-              let matches = item.groupKey === PluginIdentityResult;
-              return (
-                <MenuItem key={item.groupKey}>
-                  <button
-                    data-element-id="artifacts-panel-group-menu-item"
-                    data-element-key={item.groupKey}
-                    type="button"
-                    aria-current={matches ? "true" : undefined}
-                    className={joinClassNames(
-                      MENU_ITEM_CLASS,
-                      matches ? "font-medium" : "",
-                    )}
-                    onClick={() => {
-                      matches || selectArtifact(item.latestArtifactUUID);
-                    }}
-                  >
-                    <Text block grow nowrap layout="start">
-                      {item.label}
-                    </Text>
-                    {matches ? (
-                      <CheckIcon className="w-4 h-4 shrink-0" />
-                    ) : null}
-                  </button>
-                </MenuItem>
-              );
-            })}
-          </MenuItems>
-        </Transition>
-      </Menu>
-    ),
-    amount = index + 1,
-    length = items2.length,
-    matches2 = amount === 1,
-    matches3 = amount === length,
-    value6 =
-      length > 1 ? (
-        <Row
-          role="group"
-          aria-label={i18n._({
-            id: "IYNSdp",
-          })}
-          noShrink
-        >
-          <button
-            data-element-id="artifacts-panel-previous-version-button"
-            type="button"
-            aria-label={i18n._({
-              id: "N-Y6v8",
-            })}
-            aria-disabled={matches2}
-            className={joinClassNamesResult}
-            onClick={() => {
-              matches2 || selectArtifact(items2[index - 1].uuid);
-            }}
-          >
-            <ChevronLeftIcon className="w-4 h-4 shrink-0" />
-          </button>
-          <Text
-            aria-hidden="true"
-            nowrap
-            scale="sm"
-            className="tabular-nums"
-            tone="soft"
-          >
-            {amount}
-            {" / "}
-            {length}
-          </Text>
-          <ScreenReaderText aria-live="polite">
-            {i18n._({
-              id: "CnkKw1",
-              values: {
-                versionNumber: amount,
-                versionCount: length,
-              },
-            })}
-          </ScreenReaderText>
-          <button
-            data-element-id="artifacts-panel-next-version-button"
-            type="button"
-            aria-label={i18n._({
-              id: "YZ_zO_",
-            })}
-            aria-disabled={matches3}
-            className={joinClassNamesResult}
-            onClick={() => {
-              matches3 || selectArtifact(items2[index + 1].uuid);
-            }}
-          >
-            <ChevronRightIcon className="w-4 h-4 shrink-0" />
-          </button>
-        </Row>
-      ) : null,
-    navbarItem =
-      value5 || value6 ? (
-        <Row minZero gap="1">
-          {value5}
-          {value6}
-        </Row>
-      ) : null,
-    isMissing2 = isMissing && !items.includes(selectedArtifact.name),
-    navbarTrailingActions = (
-      <button
-        data-element-id="artifacts-panel-close-button"
-        type="button"
-        aria-label={i18n._({
-          id: "CFUwAU",
-        })}
-        onClick={onClose}
+        )
+          return null;
+        const pluginResponse = message.pluginResponse || {};
+        const source =
+          typeof (pluginResponseData = pluginResponse.data) == "string" &&
+          pluginResponseData
+            ? pluginResponseData
+            : pluginResponseData &&
+                typeof pluginResponseData == "object" &&
+                typeof pluginResponseData.source == "string"
+              ? pluginResponseData.source
+              : null;
+        return source
+          ? {
+              source,
+              inputParams:
+                pluginResponse.inputParams ||
+                (typeof pluginResponse.data == "object"
+                  ? pluginResponse.data?.inputParams
+                  : null) ||
+                null,
+              title: title || "Artifact",
+            }
+          : null;
+      })({
+        message: selectedArtifact,
+        title: value3?.title,
+      }),
+    [selectedArtifact, value3],
+  );
+  if (index === -1) return null;
+  const menuNode = value3?.hideUsageInUserConversation ? null : (
+    <Menu as="div" className="antialiased sm:relative z-30 min-w-0">
+      <MenuButton
+        data-element-id="artifacts-panel-group-menu-button"
         className={joinClassNames(
           BUTTON_BASE_CLASS,
           TAB_BUTTON_HOVER_CLASS,
-          "w-9 shrink-0",
+          "w-full px-2.5 data-[open]:bg-slate-900/20 dark:data-[open]:bg-white/20",
         )}
       >
-        <CloseIcon className="w-5 h-5" />
-      </button>
-    );
+        <Text block weight="semibold" scale="sm" truncate minZero>
+          {getTitle(value3, selectedArtifact)}
+        </Text>
+        <ChevronDownIcon className="dark:text-slate-400 text-slate-500 h-4 w-4 flex-shrink-0" />
+      </MenuButton>
+      <Transition
+        as={Fragment}
+        enter="transition ease-out duration-100"
+        enterFrom="transform opacity-0 scale-95"
+        enterTo="transform opacity-100 scale-100"
+        leave="transition ease-in duration-75"
+        leaveFrom="transform opacity-100 scale-100"
+        leaveTo="transform opacity-0 scale-95"
+      >
+        <MenuItems
+          data-element-id="artifacts-panel-group-menu"
+          modal={false}
+          className="absolute max-h-[calc(100svh-100px)] overflow-auto start-4 end-4 sm:end-auto sm:start-0 z-10 mt-2 origin-top-right rounded-xl bg-white p-2 shadow-lg ring-1 ring-slate-200 focus:outline-none dark:bg-zinc-900 dark:text-gray-100 dark:ring-white/[15%]"
+        >
+          {items4.map((item) => {
+            const matches = item.groupKey === PluginIdentityResult;
+            return (
+              <MenuItem key={item.groupKey}>
+                <button
+                  data-element-id="artifacts-panel-group-menu-item"
+                  data-element-key={item.groupKey}
+                  type="button"
+                  aria-current={matches ? "true" : undefined}
+                  className={joinClassNames(
+                    MENU_ITEM_CLASS,
+                    matches ? "font-medium" : "",
+                  )}
+                  onClick={() => {
+                    if (!matches) {
+                      selectArtifact(item.latestArtifactUUID);
+                    }
+                  }}
+                >
+                  <Text block grow nowrap layout="start">
+                    {item.label}
+                  </Text>
+                  {matches ? <CheckIcon className="w-4 h-4 shrink-0" /> : null}
+                </button>
+              </MenuItem>
+            );
+          })}
+        </MenuItems>
+      </Transition>
+    </Menu>
+  );
+  const amount = index + 1;
+  const length = getArtifactsGroup.length;
+  const matches = amount === 1;
+  const matches3 = amount === length;
+  const rowNode =
+    length > 1 ? (
+      <Row
+        role="group"
+        aria-label={i18n._({
+          id: "IYNSdp" /* Versions */,
+        })}
+        noShrink
+      >
+        <button
+          data-element-id="artifacts-panel-previous-version-button"
+          type="button"
+          aria-label={i18n._({
+            id: "N-Y6v8" /* Previous version */,
+          })}
+          aria-disabled={matches}
+          className={joinClassNamesResult}
+          onClick={() => {
+            if (!matches) {
+              selectArtifact(getArtifactsGroup[index - 1].uuid);
+            }
+          }}
+        >
+          <ChevronLeftIcon className="w-4 h-4 shrink-0" />
+        </button>
+        <Text
+          aria-hidden="true"
+          nowrap
+          scale="sm"
+          className="tabular-nums"
+          tone="soft"
+        >
+          {amount}
+          {" / "}
+          {length}
+        </Text>
+        <ScreenReaderText aria-live="polite">
+          {i18n._({
+            id: "CnkKw1" /* Version {versionNumber} of {versionCount} */,
+            values: {
+              versionNumber: amount,
+              versionCount: length,
+            },
+          })}
+        </ScreenReaderText>
+        <button
+          data-element-id="artifacts-panel-next-version-button"
+          type="button"
+          aria-label={i18n._({
+            id: "YZ_zO_" /* Next version */,
+          })}
+          aria-disabled={matches3}
+          className={joinClassNamesResult}
+          onClick={() => {
+            if (!matches3) {
+              selectArtifact(getArtifactsGroup[index + 1].uuid);
+            }
+          }}
+        >
+          <ChevronRightIcon className="w-4 h-4 shrink-0" />
+        </button>
+      </Row>
+    ) : null;
+  const navbarItem =
+    menuNode || rowNode ? (
+      <Row minZero gap="1">
+        {menuNode}
+        {rowNode}
+      </Row>
+    ) : null;
+  const isMissing2 = isMissing && !items.includes(selectedArtifact.name);
+  const navbarTrailingActions = (
+    <button
+      data-element-id="artifacts-panel-close-button"
+      type="button"
+      aria-label={i18n._({
+        id: "CFUwAU" /* Close artifact panel */,
+      })}
+      onClick={onClose}
+      className={joinClassNames(
+        BUTTON_BASE_CLASS,
+        TAB_BUTTON_HOVER_CLASS,
+        "w-9 shrink-0",
+      )}
+    >
+      <CloseIcon className="w-5 h-5" />
+    </button>
+  );
   return (
     <Column
       fullHeight
@@ -368,14 +378,14 @@ function ArtifactsPanel({
             className="inline-flex justify-center border-transparent shadow-sm focus:ring-blue-500 sm:text-sm"
             onClick={onUnpinArtifacts}
           >
-            <Trans id="xZykeZ" />
+            <Trans id="xZykeZ" /* View plugin in chat */ />
           </Button>
         </Column>
       ) : null}
     </Column>
   );
 }
-ArtifactsPanelApi = {
+const ArtifactsPanelApi = {
   default: ArtifactsPanel,
 };
 export { ArtifactsPanelApi };

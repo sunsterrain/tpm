@@ -1,12 +1,12 @@
-let items = [
-    "image/png",
-    "image/jpeg",
-    "image/webp",
-    "application/pdf",
-    "text/plain",
-  ],
-  isGemini3OrNewer = (value) =>
-    Number(value?.modelID?.match(/gemini-(\d+)/)?.[1]) >= 3;
+const items = [
+  "image/png",
+  "image/jpeg",
+  "image/webp",
+  "application/pdf",
+  "text/plain",
+];
+const isGemini3OrNewer = (modelInfo) =>
+  Number(modelInfo?.modelID?.match(/gemini-(\d+)/)?.[1]) >= 3;
 const isImageMimeTypeSupported = ({ modelInfo, mimeType }) => {
   switch (modelInfo?.apiType) {
     case "claude":

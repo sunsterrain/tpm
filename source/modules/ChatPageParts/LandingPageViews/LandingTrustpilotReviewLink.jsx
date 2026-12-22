@@ -2,10 +2,10 @@ import { ArrowRightIcon } from "../../icons/ArrowRightIcon.jsx";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
 import {
   FeatureGrid,
-  ContentSectionClassNameTitleSectionClassNameView,
-  ChatPageView3,
-  ChatPageView2,
-  ChatPageView,
+  FeatureCard,
+  PromptCachingPreview,
+  TemporaryChatPreview,
+  SalesDataChatPreview,
 } from "../../ChatPage.jsx";
 import { Trans } from "@lingui/react";
 import { ModelComparisonDemo } from "../ModelComparisonDemo.jsx";
@@ -21,7 +21,7 @@ import { Heading } from "../../components/ui/Heading.jsx";
 import { InlineRow } from "../../components/ui/InlineRow.jsx";
 export function LandingTrustpilotReviewLink({
   m: callback,
-  p: value,
+  p: handleThemedButtonClick,
   ctaText,
 }) {
   return (
@@ -54,7 +54,7 @@ export function LandingTrustpilotReviewLink({
             >
               <Trans
                 id="4IY4DM"
-                components={{
+                /* Built for <0>pro users</0> */ components={{
                   0: (
                     <span
                       style={{
@@ -103,102 +103,102 @@ export function LandingTrustpilotReviewLink({
           </Column>
         </ResponsiveGrid>
         <FeatureGrid className="grid-cols-1 @[600px]:grid-cols-2 @[1000px]:grid-cols-6 auto-rows-[23rem]">
-          <ContentSectionClassNameTitleSectionClassNameView
+          <FeatureCard
             title={callback({
-              id: "G18e0q",
+              id: "G18e0q" /* Multi-model parallel chats */,
             })}
             description={callback({
-              id: "njg-BX",
+              id: "njg-BX" /* Chat with multiple AI models simultaneously, comparing responses and leveraging different... */,
             })}
             className="@[1000px]:col-span-3"
             contentSectionClassName="overflow-hidden h-fit"
           >
             <ModelComparisonDemo />
-          </ContentSectionClassNameTitleSectionClassNameView>
-          <ContentSectionClassNameTitleSectionClassNameView
+          </FeatureCard>
+          <FeatureCard
             title={callback({
-              id: "ErPvAm",
+              id: "ErPvAm" /* MCP (Model Context Protocol) */,
             })}
             description={callback({
-              id: "bToK0Y",
+              id: "bToK0Y" /* Connect AI models with external tools and services through Anthropic's standard protocol,... */,
             })}
             className="@[1000px]:col-span-3"
             contentSectionClassName="flex justify-center mx-auto w-full relative overflow-hidden h-fit"
           >
             <ConnectorSetupDemo />
-          </ContentSectionClassNameTitleSectionClassNameView>
-          <ContentSectionClassNameTitleSectionClassNameView
+          </FeatureCard>
+          <FeatureCard
             title={callback({
-              id: "g0_9nA",
+              id: "g0_9nA" /* Prompt caching */,
             })}
             description={callback({
-              id: "Asmfs-",
+              id: "Asmfs-" /* Reduce token costs up to 90% and speed up responses by reusing recent prompt context. */,
             })}
             className="@[1000px]:col-span-2"
             contentSectionClassName="flex justify-center mx-auto w-full relative overflow-hidden h-fit"
           >
-            <ChatPageView3 />
-          </ContentSectionClassNameTitleSectionClassNameView>
-          <ContentSectionClassNameTitleSectionClassNameView
+            <PromptCachingPreview />
+          </FeatureCard>
+          <FeatureCard
             title={callback({
-              id: "FhGCGH",
+              id: "FhGCGH" /* Temporary chat sessions */,
             })}
             description={callback({
-              id: "17Rfx6",
+              id: "17Rfx6" /* Quick conversations that aren't saved to history, perfect for testing ideas and one-off qu... */,
             })}
             className="@[1000px]:col-span-2"
             contentSectionClassName="flex justify-center mx-auto w-full relative overflow-hidden h-fit"
           >
-            <ChatPageView2 />
-          </ContentSectionClassNameTitleSectionClassNameView>
-          <ContentSectionClassNameTitleSectionClassNameView
+            <TemporaryChatPreview />
+          </FeatureCard>
+          <FeatureCard
             title={callback({
-              id: "pksnXc",
+              id: "pksnXc" /* Threads & Forked chats */,
             })}
             description={callback({
-              id: "UUKw3Y",
+              id: "UUKw3Y" /* Switch versions when editing messages, or fork to another chat for relevant discussion. */,
             })}
             className="@[1000px]:col-span-2"
             contentSectionClassName="flex justify-center mx-auto w-full relative overflow-hidden h-fit"
           >
             <AlternatingArrows />
-          </ContentSectionClassNameTitleSectionClassNameView>
-          <ContentSectionClassNameTitleSectionClassNameView
+          </FeatureCard>
+          <FeatureCard
             title={callback({
-              id: "vRhbf9",
+              id: "vRhbf9" /* RAG (Retrieval-augmented generation) */,
             })}
             description={callback({
-              id: "FlJbjT",
+              id: "FlJbjT" /* Upload documents and connect external sources like GitHub, Notion, Google Drive for AI mod... */,
             })}
             className="@[1000px]:col-span-3"
             contentSectionClassName="flex justify-center mx-auto w-full relative overflow-hidden h-fit"
           >
-            <ChatPageView />
-          </ContentSectionClassNameTitleSectionClassNameView>
-          <ContentSectionClassNameTitleSectionClassNameView
+            <SalesDataChatPreview />
+          </FeatureCard>
+          <FeatureCard
             title={callback({
-              id: "56hzfZ",
+              id: "56hzfZ" /* Deep research */,
             })}
             description={callback({
-              id: "nYtA-9",
+              id: "nYtA-9" /* Comprehensive research with multi-step analysis, source verification, and detailed report... */,
             })}
             className="@[600px]:col-span-2 @[1000px]:col-span-3"
             contentSectionClassName="flex justify-center mx-auto w-full relative overflow-hidden h-fit"
           >
             <DeepResearchDemo />
-          </ContentSectionClassNameTitleSectionClassNameView>
+          </FeatureCard>
         </FeatureGrid>
       </Stack>
       <CenteredRow mx="auto" fullWidth>
         <ThemedButton
           data-element-id="landing-buy-license-button"
           data-element-key="deep-research"
-          onClick={value}
+          onClick={handleThemedButtonClick}
           className="group w-fit"
         >
           {ctaText ||
             callback({
-              id: "6arQoE",
+              id: "6arQoE" /* Get a lifetime license now */,
             })}
           <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
         </ThemedButton>

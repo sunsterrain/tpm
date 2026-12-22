@@ -8,29 +8,29 @@ import {
 import { useAttachmentViewer } from "../chat/AttachmentAndImageViewer.jsx";
 import { Column } from "../components/ui/Column.jsx";
 export function UserMessageView({ content, isEditting, fontSize }) {
-  let { attachmentRegistry } = useAttachmentViewer(),
-    items = Array.isArray(content)
-      ? handleContentAttachments({
-          content,
-          attachments: attachmentRegistry,
-        }).filter(
-          (item) =>
-            ATTACHMENT_BLOCK_TYPES.includes(item.type) ||
-            item.type === ATTACHMENT_REF_TYPE,
-        )
-      : [],
-    text = Array.isArray(content)
-      ? content.find((item) => item.type === "text")?.text
-      : content.trim() || "";
+  const { attachmentRegistry } = useAttachmentViewer();
+  const items = Array.isArray(content)
+    ? handleContentAttachments({
+        content,
+        attachments: attachmentRegistry,
+      }).filter(
+        (item) =>
+          ATTACHMENT_BLOCK_TYPES.includes(item.type) ||
+          item.type === ATTACHMENT_REF_TYPE,
+      )
+    : [];
+  const text = Array.isArray(content)
+    ? content.find((item) => item.type === "text")?.text
+    : content.trim() || "";
   return (
     <Column align="start" fullWidth className="min-h-8">
       {items.length ? (
         <Column align="start" justify="start" gap="2" fullWidth mb="2" mt="1">
-          {items.map((item, index) => (
+          {items.map((block, index) => (
             <BlockAllowPreviewView
-              block={item}
+              block={block}
               allowPreview={!isEditting}
-              key={item.id || index}
+              key={block.id || index}
             />
           ))}
         </Column>

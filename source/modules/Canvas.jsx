@@ -1,5 +1,4 @@
-import "react/jsx-runtime";
-import { joinClassNames, getMessageText } from "./ChatUtilities.jsx";
+import { getMessageText } from "./ChatUtilities.jsx";
 import "@lingui/react";
 import { i18n } from "@lingui/core";
 import "react-dom";
@@ -117,11 +116,10 @@ function CodeHighlightPlugin() {
   useEffect(() => registerCodeHighlighting(editor), [editor]);
   return null;
 }
-let CanvasApi;
 function convertMarkdownImage(value) {
-  let { alt, src } = value;
+  const { alt, src } = value;
   return {
-    node: uc({
+    node: createImageNode2({
       altText: alt,
       src,
     }),
@@ -129,14 +127,14 @@ function convertMarkdownImage(value) {
 }
 import { createImageNode } from "./CanvasParts/ImageNode.jsx";
 const ImageNode = createImageNode();
-function uc({ altText, src, key }) {
+function createImageNode2({ altText, src, key }) {
   return $applyNodeReplacement(new ImageNode(src, altText, key));
 }
-let value2 = /^(?:\|)(.+)(?:\|)\s?$/;
-let value3 = /^\|(?:[: ]*-+[: ]*\|)+\s?$/;
-let callback = (text) => {
+const TABLE_ROW_REGEX = /^(?:\|)(.+)(?:\|)\s?$/;
+const TABLE_DIVIDER_REGEX = /^\|(?:[: ]*-+[: ]*\|)+\s?$/;
+const createTableCell = (text) => {
   text = text.replace(/\\n/g, "\n");
-  let $createTableCellNodeResult = $createTableCellNode(0);
+  const $createTableCellNodeResult = $createTableCellNode(0);
   $convertFromMarkdownString(
     text,
     canvasMarkdownTransformers,
@@ -144,23 +142,23 @@ let callback = (text) => {
   );
   return $createTableCellNodeResult;
 };
-let callback2 = (text) => {
-  let match = text.match(value2);
+const parseTableRow = (text) => {
+  const match = text.match(TABLE_ROW_REGEX);
   return match && match[1]
-    ? match[1].split("|").map((item) => callback(item))
+    ? match[1].split("|").map((item) => createTableCell(item))
     : null;
 };
-let canvasMarkdownTransformers = [
+const canvasMarkdownTransformers = [
   {
     dependencies: [TableNode, TableRowNode, TableCellNode],
     export: (node) => {
       if (!$isTableNode(node)) return null;
-      let items = [];
-      for (let item of node.getChildren()) {
-        let items2 = [];
+      const items = [];
+      for (const item of node.getChildren()) {
+        const items2 = [];
         if (!$isTableRowNode(item)) continue;
         let flag = false;
-        for (let item2 of item.getChildren())
+        for (const item2 of item.getChildren()) {
           if ($isTableCellNode(item2)) {
             items2.push(
               $convertToMarkdownString(
@@ -168,68 +166,77 @@ let canvasMarkdownTransformers = [
                 item2,
               ).replace(/\n/g, "\\n"),
             );
-            item2.__headerState === 1 && (flag = true);
+            if (item2.__headerState === 1) {
+              flag = true;
+            }
           }
+        }
         items.push(`| ${items2.join(" | ")} |`);
-        flag && items.push(`| ${items2.map((item2) => "---").join(" | ")} |`);
+        if (flag) {
+          items.push(`| ${items2.map((item2) => "---").join(" | ")} |`);
+        }
       }
       return items.join("\n");
     },
-    regExp: value2,
+    regExp: TABLE_ROW_REGEX,
     replace: (text, value, value4) => {
-      let value5;
-      if (value3.test(value4[0])) {
-        let node = text.getPreviousSibling();
+      let firstChild;
+      if (TABLE_DIVIDER_REGEX.test(value4[0])) {
+        const node = text.getPreviousSibling();
         if (!node || !$isTableNode(node)) return;
-        let list = node.getChildren(),
-          node2 = list[list.length - 1];
+        const list = node.getChildren();
+        const node2 = list[list.length - 1];
         if (!node2 || !$isTableRowNode(node2)) return;
         node2.getChildren().forEach((item) => {
-          $isTableCellNode(item) && item.setHeaderStyles(1, 1);
+          if ($isTableCellNode(item)) {
+            item.setHeaderStyles(1, 1);
+          }
         });
         text.remove();
         return;
       }
-      let list2 = callback2(value4[0]);
-      if (list2 == null) return;
-      let items = [list2],
-        value6 = text.getPreviousSibling(),
-        length = list2.length;
+      const tableRow = parseTableRow(value4[0]);
+      if (tableRow == null) return;
+      const items = [tableRow];
+      let previousSibling = text.getPreviousSibling();
+      let length = tableRow.length;
       for (
         ;
-        value6 && $isParagraphNode(value6) && value6.getChildrenSize() === 1;
+        previousSibling &&
+        $isParagraphNode(previousSibling) &&
+        previousSibling.getChildrenSize() === 1;
 
       ) {
-        let node = value6.getFirstChild();
+        const node = previousSibling.getFirstChild();
         if (!$isTextNode(node)) break;
-        let list = callback2(node.getTextContent());
+        const list = parseTableRow(node.getTextContent());
         if (list == null) break;
         length = Math.max(length, list.length);
         items.unshift(list);
-        let value7 = value6.getPreviousSibling();
-        value6.remove();
-        value6 = value7;
+        const previousSibling2 = previousSibling.getPreviousSibling();
+        previousSibling.remove();
+        previousSibling = previousSibling2;
       }
-      let node3 = $createTableNode();
-      for (let item of items) {
-        let $createTableRowNodeResult = $createTableRowNode();
-        node3.append($createTableRowNodeResult);
+      const node = $createTableNode();
+      for (const item of items) {
+        const $createTableRowNodeResult = $createTableRowNode();
+        node.append($createTableRowNodeResult);
         for (let index = 0; index < length; index++)
           $createTableRowNodeResult.append(
-            index < item.length ? item[index] : callback(""),
+            index < item.length ? item[index] : createTableCell(""),
           );
       }
-      let value8 = text.getPreviousSibling();
+      const previousSibling2 = text.getPreviousSibling();
       if (
-        $isTableNode(value8) &&
-        ($isTableRowNode((value5 = value8.getFirstChild()))
-          ? value5.getChildrenSize()
+        $isTableNode(previousSibling2) &&
+        ($isTableRowNode((firstChild = previousSibling2.getFirstChild()))
+          ? firstChild.getChildrenSize()
           : 0) === length
       ) {
-        value8.append(...node3.getChildren());
+        previousSibling2.append(...node.getChildren());
         text.remove();
-      } else text.replace(node3);
-      node3.selectEnd();
+      } else text.replace(node);
+      node.selectEnd();
     },
     type: "element",
   },
@@ -238,10 +245,12 @@ let canvasMarkdownTransformers = [
     export: (value) => ($isHorizontalRuleNode(value) ? "***" : null),
     regExp: /^(---|\*\*\*|___)\s?$/,
     replace: (text, value, value4) => {
-      let $createHorizontalRuleNodeResult = $createHorizontalRuleNode();
-      text.getNextSibling() != null
-        ? text.replace($createHorizontalRuleNodeResult)
-        : text.insertBefore($createHorizontalRuleNodeResult);
+      const $createHorizontalRuleNodeResult = $createHorizontalRuleNode();
+      if (text.getNextSibling() != null) {
+        text.replace($createHorizontalRuleNodeResult);
+      } else {
+        text.insertBefore($createHorizontalRuleNodeResult);
+      }
       $createHorizontalRuleNodeResult.selectNext();
     },
     type: "element",
@@ -255,13 +264,13 @@ let canvasMarkdownTransformers = [
     importRegExp: /!(?:\[([^[]*)\])(?:\(([^(]+)\))/,
     regExp: /!(?:\[([^[]*)\])(?:\(([^(]+)\))$/,
     replace: (text, value) => {
-      let [, value4, value5] = value,
-        value6 = uc({
-          altText: value4,
-          maxWidth: 800,
-          src: value5,
-        });
-      text.replace(value6);
+      const [, altText, src] = value;
+      const imageNode = createImageNode2({
+        altText,
+        maxWidth: 800,
+        src,
+      });
+      text.replace(imageNode);
     },
     trigger: ")",
     type: "text-match",
@@ -291,7 +300,9 @@ let canvasMarkdownTransformers = [
     regExp: /<u>(.+?)<\/u>$/,
     replace: (value, value4) => {
       value.setTextContent(value4[1]);
-      value.hasFormat("underline") || value.toggleFormat("underline");
+      if (!value.hasFormat("underline")) {
+        value.toggleFormat("underline");
+      }
       return value;
     },
     trigger: ">",
@@ -299,11 +310,11 @@ let canvasMarkdownTransformers = [
   },
   LINK,
 ];
-let externalMarkdownValue = "external-markdown-value";
+const externalMarkdownValue = "external-markdown-value";
 import "./CanvasParts/DraftSync.jsx";
-import "./CanvasParts/EditorRefView.jsx";
-import "./CanvasParts/LoadingOnRewriteView.jsx";
-import "./CanvasParts/OnSubmitOnCancelView.jsx";
+import "./CanvasParts/CanvasSelectionToolbar.jsx";
+import "./CanvasParts/CanvasRewriteActions.jsx";
+import "./CanvasParts/CanvasCustomPromptForm.jsx";
 function BoldIcon(props) {
   return (
     <svg
@@ -486,7 +497,7 @@ function getBlockTypeOptions() {
     {
       type: "paragraph",
       label: i18n._({
-        id: "IFw5tv",
+        id: "IFw5tv" /* Normal Text */,
       }),
       symbol: "Aa",
       preview: "text-sm",
@@ -494,7 +505,7 @@ function getBlockTypeOptions() {
     {
       type: "h1",
       label: i18n._({
-        id: "lXKZGw",
+        id: "lXKZGw" /* Heading 1 */,
       }),
       symbol: "H1",
       preview: "text-lg font-semibold",
@@ -502,7 +513,7 @@ function getBlockTypeOptions() {
     {
       type: "h2",
       label: i18n._({
-        id: "El7NbA",
+        id: "El7NbA" /* Heading 2 */,
       }),
       symbol: "H2",
       preview: "text-base font-semibold",
@@ -510,30 +521,30 @@ function getBlockTypeOptions() {
     {
       type: "h3",
       label: i18n._({
-        id: "SFN6dN",
+        id: "SFN6dN" /* Heading 3 */,
       }),
       symbol: "H3",
       preview: "text-sm font-semibold",
     },
   ];
 }
-import "./CanvasParts/BlockTypeOnSelectView.jsx";
+import "./CanvasParts/BlockTypeOnSelect.jsx";
 import "./CanvasParts/MarkdownEditor$.jsx";
-let toolbarCollapseClasses = [
+const toolbarCollapseClasses = [
   "@[28rem]/editor-toolbar:flex",
   "@[32rem]/editor-toolbar:flex",
   "@[36rem]/editor-toolbar:flex",
   "@[42rem]/editor-toolbar:flex",
 ];
-import "./CanvasParts/ExtraFormattingRewriteActionsView.jsx";
+import "./CanvasParts/CanvasFormattingToolbar.jsx";
 import "./CanvasParts/EditorToolbar.jsx";
-let emptyCustomBlockData = [];
+const emptyCustomBlockData = [];
 import { createCustomBlockNode } from "./CanvasParts/CustomBlockNode.jsx";
 const CustomBlockNode = createCustomBlockNode();
-function $createCustomBlockNode(value = emptyCustomBlockData) {
-  return $applyNodeReplacement(new CustomBlockNode(value));
+function $createCustomBlockNode(ids = emptyCustomBlockData) {
+  return $applyNodeReplacement(new CustomBlockNode(ids));
 }
-let editorTheme = {
+const editorTheme = {
   text: {
     bold: "font-bold",
     italic: "italic",
@@ -587,7 +598,8 @@ function logEditorError(value) {
 import { MarkdownEditor } from "./CanvasParts/MarkdownEditor.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
 import { SvgIcon } from "./components/ui/SvgIcon.jsx";
-let useCanvasPrompts = createPersistedState("useCanvasPrompts");
+import { joinClassNames } from "./ui/joinClassNames.jsx";
+const useCanvasPrompts = createPersistedState("useCanvasPrompts");
 const Canvas = ({
   onMessageContentUpdate,
   onGetAIResponse,
@@ -595,28 +607,28 @@ const Canvas = ({
   value,
   maxLength,
 }) => {
-  let [
-      {
-        partialRewrite = 'Rewrite the following selected content from the previous message: "{selectedText}". Reply strictly with the rewritten text and nothing else. For code, if it\'s in an existing codeblock you **must not** reply with this format ```language\n{code}\n```, only the {code} itself. Do not include any additional commentary or explanations.',
-        fullRewrite = "Rewrite the entire previous message.  Reply strictly with the rewritten text and nothing else. Do not include any additional commentary or explanations.",
-      },
-    ] = useCanvasPrompts({}),
-    helper = async ({ prompt, selectedText, content }) => {
-      let onGetAIResponseResult = await onGetAIResponse({
-        content,
-        prompt: [
-          selectedText
-            ? partialRewrite.replace("{selectedText}", selectedText)
-            : fullRewrite,
-          prompt,
-        ]
-          .filter(Boolean)
-          .join(" "),
-      });
-      if (onGetAIResponseResult?.content)
-        return getMessageText(onGetAIResponseResult.content);
-      throw Error("Failed to get AI response");
-    };
+  const [
+    {
+      partialRewrite = 'Rewrite the following selected content from the previous message: "{selectedText}". Reply strictly with the rewritten text and nothing else. For code, if it\'s in an existing codeblock you **must not** reply with this format ```language\n{code}\n```, only the {code} itself. Do not include any additional commentary or explanations.',
+      fullRewrite = "Rewrite the entire previous message.  Reply strictly with the rewritten text and nothing else. Do not include any additional commentary or explanations.",
+    },
+  ] = useCanvasPrompts({});
+  const helper = async ({ prompt, selectedText, content }) => {
+    const onGetAIResponseResult = await onGetAIResponse({
+      content,
+      prompt: [
+        selectedText
+          ? partialRewrite.replace("{selectedText}", selectedText)
+          : fullRewrite,
+        prompt,
+      ]
+        .filter(Boolean)
+        .join(" "),
+    });
+    if (onGetAIResponseResult?.content)
+      return getMessageText(onGetAIResponseResult.content);
+    throw Error("Failed to get AI response");
+  };
   return (
     <Stack position="relative" fullHeight>
       <MarkdownEditor
@@ -632,13 +644,13 @@ const Canvas = ({
     </Stack>
   );
 };
-CanvasApi = {
+const CanvasApi = {
   default: Canvas,
 };
 export { CanvasApi };
 export {
   DecoratorNode,
-  uc,
+  createImageNode2,
   convertMarkdownImage,
   useLexicalComposerContext,
   $convertToMarkdownString,

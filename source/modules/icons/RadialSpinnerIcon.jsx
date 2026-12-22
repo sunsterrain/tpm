@@ -1,5 +1,4 @@
-import { JoinClassNames } from "../ui/JoinClassNames.jsx";
-import "react/jsx-runtime";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 export function RadialSpinnerIcon({
   className = "",
@@ -10,7 +9,7 @@ export function RadialSpinnerIcon({
   return (
     <SvgIcon
       {...rest}
-      className={JoinClassNames("loader-spin", className)}
+      className={joinClassNames("loader-spin", className)}
       width={width}
       height={height}
       viewBox="0 0 16 16"

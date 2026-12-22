@@ -1,55 +1,55 @@
-export function buildPageMetadataCss(value3) {
-  if (!value3 || value3 === "default") return "";
-  if (["green", "purple"].includes(value3)) {
-    let text2 = "#190728",
-      text3 = "#160E1F",
-      text4 = "#373244",
-      text5 = "#8c63f7",
-      text6 = "#9067f812",
-      text7 = "rgb(126, 34, 206)",
-      text8 = "#2f2e33",
-      text9 = "#84838d",
-      text10 = "#260840",
-      text11 = "rgb(168, 85, 247)",
-      text12 = "#795bc7",
-      text13 = "#f8f6fb",
-      text14 = "#e59dfe",
-      text15 = "#5b02cd",
-      text16 = "rgba(117, 89, 197, 0.6)";
-    if (value3 === "green") {
-      text2 = "#1C2C0B";
-      text3 = "#131B09";
-      text4 = "#37402f";
-      text5 = "#7fba02";
-      text6 = "#9dfb5514";
-      text7 = "#66950A";
-      text8 = "#2f2e33";
-      text9 = "#84838d";
-      text10 = "#263B0C";
+export function buildPageMetadataCss(selected) {
+  if (!selected || selected === "default") return "";
+  if (["green", "purple"].includes(selected)) {
+    let color = "#190728";
+    let color2 = "#160E1F";
+    let color3 = "#373244";
+    let color4 = "#8c63f7";
+    let color5 = "#9067f812";
+    let color6 = "rgb(126, 34, 206)";
+    let color7 = "#2f2e33";
+    let color8 = "#84838d";
+    let color9 = "#260840";
+    let text11 = "rgb(168, 85, 247)";
+    let color10 = "#795bc7";
+    let color11 = "#f8f6fb";
+    let color12 = "#e59dfe";
+    let color13 = "#5b02cd";
+    let text16 = "rgba(117, 89, 197, 0.6)";
+    if (selected === "green") {
+      color = "#1C2C0B";
+      color2 = "#131B09";
+      color3 = "#37402f";
+      color4 = "#7fba02";
+      color5 = "#9dfb5514";
+      color6 = "#66950A";
+      color7 = "#2f2e33";
+      color8 = "#84838d";
+      color9 = "#263B0C";
       text11 = "rgb(101 163 13)";
-      text12 = "#6EAF41";
-      text13 = "#f8f6fb";
-      text14 = "#FBD46B";
-      text15 = "#43672D";
+      color10 = "#6EAF41";
+      color11 = "#f8f6fb";
+      color12 = "#FBD46B";
+      color13 = "#43672D";
       text16 = "rgba(125, 200, 69, 0.35)";
     }
     return `:root {
-    --dark-bg-workspace: ${text2};
-    --dark-bg: ${text3};
-    --dark-hover: ${text4};
-    --hover-overlay: ${text6};
-    --border-outline: ${text7};
-    --text-dark: ${text8};
-    --text-light: ${text9};
-    --side-bar-bg: ${text10};
+    --dark-bg-workspace: ${color};
+    --dark-bg: ${color2};
+    --dark-hover: ${color3};
+    --hover-overlay: ${color5};
+    --border-outline: ${color6};
+    --text-dark: ${color7};
+    --text-light: ${color8};
+    --side-bar-bg: ${color9};
     --side-bar-btn: ${text11};
-    --side-bar-hover: ${text12};
-    --placeholder-text: ${text13};
-    --gradient-stop-1: ${text14};
-    --gradient-stop-2: ${text15};
+    --side-bar-hover: ${color10};
+    --placeholder-text: ${color11};
+    --gradient-stop-1: ${color12};
+    --gradient-stop-2: ${color13};
     --chat-item-bg: ${text16};
     --dark-btn-bg: rgb(24 24 27);
-    --light-bg: ${text5 + "40"}
+    --light-bg: ${color4 + "40"}
   }
     .dark body {
     background: var(--dark-bg) !important;
@@ -863,7 +863,7 @@ color: var(--side-bar-btn);
 }
   `;
   }
-  if (value3 === "citrus-sunset")
+  if (selected === "citrus-sunset")
     return `:root {
         --light-bg: #f2f2fc;
         --border-color: #d1d5db;

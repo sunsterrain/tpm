@@ -1,5 +1,4 @@
-import { JoinClassNames } from "./JoinClassNames.jsx";
-import "react/jsx-runtime";
+import { joinClassNames } from "./joinClassNames.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
@@ -13,21 +12,21 @@ export function TabBar({
   inline = false,
   "data-element-id": value,
 }) {
-  let options = {
-      blue: {
-        active:
-          "border-blue-600 text-blue-600 disabled:border-neutral-400 dark:border-blue-500 dark:text-blue-500",
-        inactive:
-          "text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-500",
-      },
-      slate: {
-        active:
-          "border-slate-900 text-slate-900 disabled:border-neutral-400 dark:border-white dark:text-white",
-        inactive:
-          "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white",
-      },
+  const options = {
+    blue: {
+      active:
+        "border-blue-600 text-blue-600 disabled:border-neutral-400 dark:border-blue-500 dark:text-blue-500",
+      inactive:
+        "text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-500",
     },
-    option = options[theme] || options.blue;
+    slate: {
+      active:
+        "border-slate-900 text-slate-900 disabled:border-neutral-400 dark:border-white dark:text-white",
+      inactive:
+        "text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white",
+    },
+  };
+  const option = options[theme] || options.blue;
   return (
     <Row
       as="ul"
@@ -37,7 +36,7 @@ export function TabBar({
       overflow="auto"
       antialiased
       scrollbar
-      className={JoinClassNames(
+      className={joinClassNames(
         inline
           ? "shrink-0"
           : "w-full border-b border-slate-200 dark:border-white/20",
@@ -45,37 +44,37 @@ export function TabBar({
       )}
       align="none"
     >
-      {tabList.map((item) => (
-        <Row as="li" justify="end" key={item.id} align="none">
+      {tabList.map((tab) => (
+        <Row as="li" justify="end" key={tab.id} align="none">
           <Button
             type="button"
             data-element-id="tab-bar-tab"
-            data-element-key={item.id}
+            data-element-key={tab.id}
             layout="rowStart"
             gap="1"
             padding="wide"
             cursor="pointer"
             position="relative"
             disabledCursor
-            className={JoinClassNames(
+            className={joinClassNames(
               "py-4 disabled:text-neutral-400",
-              selectedTab?.id === item.id
-                ? JoinClassNames("border-b-2", option.active)
-                : JoinClassNames(
+              selectedTab?.id === tab.id
+                ? joinClassNames("border-b-2", option.active)
+                : joinClassNames(
                     "border-b-2 border-transparent",
                     option.inactive,
                   ),
             )}
-            onClick={() => setSelectedTab(item)}
+            onClick={() => setSelectedTab(tab)}
             disabled={disabled}
           >
             <Text scale="sm" weight="semibold" nowrap>
-              {item.label}
+              {tab.label}
             </Text>
-            {item.hasIndicator ? (
-              item.indicatorStatus === "error" ? (
+            {tab.hasIndicator ? (
+              tab.indicatorStatus === "error" ? (
                 <span
-                  className={JoinClassNames(
+                  className={joinClassNames(
                     "absolute top-4 end-0 bg-red-500 w-2 h-2 rounded-full",
                   )}
                 >

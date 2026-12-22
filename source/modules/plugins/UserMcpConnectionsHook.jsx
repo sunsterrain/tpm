@@ -1,26 +1,29 @@
-import * as React from "react";
+import { useCallback, useEffect, useState } from "react";
 import "../LocalState.jsx";
 import { getAppStorage } from "../Storage.jsx";
 const useUserMcpConnections = (value = []) => {
-  let [state, setState] = React.useState(value),
-    [flag, setFlag] = React.useState(false);
-  React.useEffect(() => {
-    let callback = async () => {
+  const [state, setState] = useState(value);
+  const [flag, setFlag] = useState(false);
+  useEffect(() => {
+    const handleEvent = async () => {
       setState((await getAppStorage().get("TM_useUserMCPConnections")) || []);
       setFlag(true);
     };
-    callback();
-    window.addEventListener("update-user-mcp-connections", callback);
+    handleEvent();
+    window.addEventListener("update-user-mcp-connections", handleEvent);
     return () => {
-      window.removeEventListener("update-user-mcp-connections", callback);
+      window.removeEventListener("update-user-mcp-connections", handleEvent);
     };
   }, []);
   return [
     state,
-    React.useCallback(async (callback) => {
-      let value2 =
-          (await getAppStorage().get("TM_useUserMCPConnections")) || [],
-        state2 = typeof callback == "function" ? callback(value2) : callback;
+    useCallback(async (callback) => {
+      const useUserMCPConnections =
+        (await getAppStorage().get("TM_useUserMCPConnections")) || [];
+      const state2 =
+        typeof callback == "function"
+          ? callback(useUserMCPConnections)
+          : callback;
       setState(state2);
       await getAppStorage().set("TM_useUserMCPConnections", state2);
       window.dispatchEvent(new Event("update-user-mcp-connections"));
@@ -33,7 +36,7 @@ const useUserMcpConnections = (value = []) => {
       );
     }, []),
     flag,
-    React.useCallback(
+    useCallback(
       async () => (await getAppStorage().get("TM_useUserMCPConnections")) || [],
       [],
     ),

@@ -1,7 +1,7 @@
 // The clickable title of a collapsible section in a list, with a small chevron that turns when it is open.
 import { ChevronDownIcon } from "../../icons/ChevronDownIcon.jsx";
 import { DisclosureButton } from "@headlessui/react";
-import { joinClassNames } from "../../ChatUtilitiesParts/helpers/joinClassNames.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
 export function ListSectionToggle({
   "data-element-id": elementId,
   title,

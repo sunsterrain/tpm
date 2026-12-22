@@ -4,25 +4,26 @@ import { DisconnectedPlugIcon } from "../icons/DisconnectedPlugIcon.jsx";
 import { DocumentIcon } from "../icons/DocumentIcon.jsx";
 import { PuzzlePieceIcon } from "../icons/PuzzlePieceIcon.jsx";
 import { WarningTriangleIcon } from "../icons/WarningTriangleIcon.jsx";
-import * as React from "react";
+import { useId } from "react";
 import {
   smallLabelClasses,
   SpeakerWavesIcon,
-  FillSecondaryfillView2,
+  DashedChatIcon,
   iconButtonClasses,
-  WidthHeightView5,
+  SwapArrowsIcon,
 } from "../ChatPage.jsx";
 import { LockIcon } from "../ProviderSettings.jsx";
 import { ChipIcon } from "../providers/ModelAndProviderIcons.jsx";
 import { PluginIcon } from "../plugins/PluginIcon.jsx";
-import { joinClassNames } from "../ChatUtilities.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+import "../ChatUtilities.jsx";
 import { WarningTriangleIcon as Account_WidthHeightView5 } from "../Account.jsx";
 import { ResolvedImageAndCharacterAvatar } from "../attachments/ResolvedImageAndCharacterAvatar.jsx";
 import { i18n } from "@lingui/core";
 import { Tooltip } from "react-tooltip";
 import { Trans } from "@lingui/react";
 import { DialogTitle } from "@headlessui/react";
-import { AgentMemoriesPopoverView } from "./AgentMemoriesPopoverView.jsx";
+import { AgentMemoriesPopover } from "./AgentMemoriesPopover.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Column } from "../components/ui/Column.jsx";
@@ -47,57 +48,61 @@ export function CurrentCharacter({
   modelTitle,
   canUseTemporaryChats = false,
 }) {
-  let length = memories.length,
-    text = React.useId() + "-plugin-not-available-",
-    items =
-      showPlugins && character.isEnforceAssignedPlugins
-        ? Object.values(character.assignedPlugins || {})
-            .filter(Boolean)
-            .filter((item) => item.id || item.uuid)
-            .sort((left, right) =>
-              (left.id || left.uuid).localeCompare(right.id || right.uuid),
-            )
-            .map((item) => {
-              let found = installedPlugins.find((installedPlugin) =>
-                  item.uuid
-                    ? installedPlugin.uuid === item.uuid
-                    : installedPlugin.id === item.id,
-                ),
-                matches = found?.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL",
-                text2 = found
-                  ? responseModels
-                      .filter((responseModel) => {
-                        let value = (
-                          responseModel.providerTools || []
-                        ).includes(found.providerToolID);
-                        return (
-                          !responseModel.pluginSupported || (matches && !value)
-                        );
-                      })
-                      .map((item2) => item2.title || item2.id)
-                      .join(", ")
-                  : "",
-                matches2 =
-                  checkPluginsAvailable === false || !!(found && !text2);
-              return {
-                assignedPlugin: item,
-                unsupportedModelNames: text2,
-                available: matches2,
-                label:
-                  found?.title ||
-                  item.title ||
-                  i18n._({
-                    id: "5mmL3y",
-                  }),
-                key: item.uuid || item.id,
-              };
-            })
-        : [];
+  const length = memories.length;
+  const text = useId() + "-plugin-not-available-";
+  const items =
+    showPlugins && character.isEnforceAssignedPlugins
+      ? Object.values(character.assignedPlugins || {})
+          .filter(Boolean)
+          .filter((item) => item.id || item.uuid)
+          .sort((left, right) =>
+            (left.id || left.uuid).localeCompare(right.id || right.uuid),
+          )
+          .map((item) => {
+            const found = installedPlugins.find((installedPlugin) =>
+              item.uuid
+                ? installedPlugin.uuid === item.uuid
+                : installedPlugin.id === item.id,
+            );
+            const matches = found?.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL";
+            const unsupportedModelNames = found
+              ? responseModels
+                  .filter((responseModel) => {
+                    const isProviderTool = (
+                      responseModel.providerTools || []
+                    ).includes(found.providerToolID);
+                    return (
+                      !responseModel.pluginSupported ||
+                      (matches && !isProviderTool)
+                    );
+                  })
+                  .map(
+                    (responseModel) => responseModel.title || responseModel.id,
+                  )
+                  .join(", ")
+              : "";
+            const matches2 =
+              checkPluginsAvailable === false ||
+              !!(found && !unsupportedModelNames);
+            return {
+              assignedPlugin: item,
+              unsupportedModelNames,
+              available: matches2,
+              label:
+                found?.title ||
+                item.title ||
+                i18n._({
+                  id: "5mmL3y" /* Unknown plugin */,
+                }),
+              key: item.uuid || item.id,
+            };
+          })
+      : [];
   if (compact) {
-    let value = items.some(({ available }) => !available),
-      value2 = i18n._({
-        id: "wNkqsH",
-      });
+    const value = items.some(({ available }) => !available);
+    const value2 = i18n._({
+      id: "wNkqsH" /* Some assigned plugins aren't available. Open the details to see why. */,
+    });
     return (
       <Stack
         data-element-id="current-character"
@@ -162,211 +167,207 @@ export function CurrentCharacter({
             </Text>
           ) : null}
         </div>
-        {length > 0 ? <AgentMemoriesPopoverView memories={memories} /> : null}
+        {length > 0 ? <AgentMemoriesPopover memories={memories} /> : null}
       </Stack>
     );
   }
-  let mapped = items.map(
-      ({
-        assignedPlugin,
-        unsupportedModelNames,
-        available,
-        label: label2,
-        key,
-      }) => (
-        <div
-          className={joinClassNames(
-            smallLabelClasses,
-            available
-              ? "text-slate-900 dark:text-white"
-              : "text-red-600 dark:text-red-400",
-          )}
-          data-tooltip-id={text + key}
-          tabIndex={available ? undefined : 0}
-          key={key}
-        >
-          {available ? (
-            <span className="w-4 h-4 flex items-center justify-center">
-              <PluginIcon plugin={assignedPlugin} />
-            </span>
-          ) : (
-            <WarningTriangleIcon className="w-4 h-4" />
-          )}
-          <span>{label2}</span>
-          {available ? null : (
-            <Tooltip id={text + key} place="top">
-              {unsupportedModelNames ? (
-                <Trans
-                  id="BUA20-"
-                  values={{
-                    unsupportedModelNames,
-                  }}
-                />
-              ) : (
-                <Trans id="4AaI7a" />
-              )}
-            </Tooltip>
-          )}
-        </div>
-      ),
+  const mapped = items.map(
+    ({ assignedPlugin, unsupportedModelNames, available, label, key }) => (
+      <div
+        className={joinClassNames(
+          smallLabelClasses,
+          available
+            ? "text-slate-900 dark:text-white"
+            : "text-red-600 dark:text-red-400",
+        )}
+        data-tooltip-id={text + key}
+        tabIndex={available ? undefined : 0}
+        key={key}
+      >
+        {available ? (
+          <span className="w-4 h-4 flex items-center justify-center">
+            <PluginIcon plugin={assignedPlugin} />
+          </span>
+        ) : (
+          <WarningTriangleIcon className="w-4 h-4" />
+        )}
+        <span>{label}</span>
+        {available ? null : (
+          <Tooltip id={text + key} place="top">
+            {unsupportedModelNames ? (
+              <Trans
+                id="BUA20-"
+                /* {unsupportedModelNames} can't use this plugin. */ values={{
+                  unsupportedModelNames,
+                }}
+              />
+            ) : (
+              <Trans
+                id="4AaI7a" /* This plugin is assigned to the AI agent but could not be used. Please check if you have in... */
+              />
+            )}
+          </Tooltip>
+        )}
+      </div>
     ),
-    speechSource = character.speechSettings?.speechSource,
-    isMissing = !!(
-      character.isEnforceSpeechSettings &&
-      speechSource &&
-      speechSource !== "disabled"
-    );
+  );
+  const speechSource = character.speechSettings?.speechSource;
+  const isMissing = !!(
+    character.isEnforceSpeechSettings &&
+    speechSource &&
+    speechSource !== "disabled"
+  );
   if (showDetails) {
-    let options = {
-        "openai-text-to-speech": i18n._({
-          id: "GAv_8X",
+    const options = {
+      "openai-text-to-speech": i18n._({
+        id: "GAv_8X" /* OpenAI TTS */,
+      }),
+      elevenlabs: i18n._({
+        id: "o2is_9" /* ElevenLabs TTS */,
+      }),
+      browser: i18n._({
+        id: "NKHjNY" /* Browser TTS */,
+      }),
+    };
+    const length2 = character.trainingFiles?.length || 0;
+    const length3 = character.dynamicContextEndpoints?.length || 0;
+    const filtered = [
+      {
+        id: "model",
+        isVisible: !!(character.isEnforceDefaultModel && modelTitle),
+        icon: ChipIcon,
+        label: i18n._({
+          id: "scu3wk" /* Model */,
         }),
-        elevenlabs: i18n._({
-          id: "o2is_9",
+        value: (
+          <Text layout="inlineFlex" className="items-center" gap="1.5">
+            <span>{modelTitle}</span>
+            <Text
+              data-tooltip-id="global"
+              data-tooltip-content={i18n._({
+                id: "hNBYQY" /* This AI agent always uses this model */,
+              })}
+              tone="faint"
+            >
+              <LockIcon className="h-3.5 w-3.5" />
+            </Text>
+          </Text>
+        ),
+      },
+      {
+        id: "plugins",
+        isVisible: mapped.length > 0,
+        icon: PuzzlePieceIcon,
+        label: i18n._({
+          id: "ohUJJM" /* Plugins */,
         }),
-        browser: i18n._({
-          id: "NKHjNY",
+        value: (
+          <Column gap="1">
+            <WrappingRow gapX="3" gapY="1">
+              {mapped}
+            </WrappingRow>
+            {items
+              .filter(({ available }) => !available)
+              .map(({ unsupportedModelNames, label, key }) => (
+                <div
+                  className="text-xs text-red-600 dark:text-red-400"
+                  key={key}
+                >
+                  {unsupportedModelNames ? (
+                    <Trans
+                      id="BQuDlk"
+                      /* {unsupportedModelNames} can't use {label}. */ values={{
+                        unsupportedModelNames,
+                        label,
+                      }}
+                    />
+                  ) : (
+                    <Trans
+                      id="jwcvTr"
+                      /* {label} isn't available. */ values={{
+                        label,
+                      }}
+                    />
+                  )}
+                </div>
+              ))}
+          </Column>
+        ),
+      },
+      {
+        id: "knowledge",
+        isVisible: length2 > 0,
+        icon: DocumentIcon,
+        label: i18n._({
+          id: "Ev5qq2" /* Knowledge */,
+        }),
+        value: (
+          <Trans
+            id="eOaMCc"
+            /* {trainingFilesCount} files */ values={{
+              trainingFilesCount: length2,
+            }}
+          />
+        ),
+      },
+      {
+        id: "dynamic-context",
+        isVisible: length3 > 0,
+        icon: DisconnectedPlugIcon,
+        label: i18n._({
+          id: "tonI3H" /* Dynamic context */,
+        }),
+        value: (
+          <Trans
+            id="4GciMC"
+            /* {dynamicContextCount} sources */ values={{
+              dynamicContextCount: length3,
+            }}
+          />
+        ),
+      },
+      {
+        id: "voice",
+        isVisible: isMissing,
+        icon: SpeakerWavesIcon,
+        label: i18n._({
+          id: "KAXSwC" /* Voice */,
+        }),
+        value:
+          options[speechSource] ||
+          i18n._({
+            id: "lXGdbb" /* Assigned */,
+          }),
+      },
+      {
+        id: "memories",
+        isVisible: length > 0,
+        icon: BookIcon,
+        label: i18n._({
+          id: "QCEzof" /* Memories */,
+        }),
+        value: (
+          <Trans
+            id="SH6L34"
+            /* {memoriesCount} saved */ values={{
+              memoriesCount: length,
+            }}
+          />
+        ),
+      },
+      {
+        id: "temporary-chat",
+        isVisible:
+          canUseTemporaryChats && character.temporaryChatByDefault === true,
+        icon: DashedChatIcon,
+        label: i18n._({
+          id: "Sng7u2" /* Temporary chat */,
+        }),
+        value: i18n._({
+          id: "o7VI_o" /* On by default */,
         }),
       },
-      length2 = character.trainingFiles?.length || 0,
-      length3 = character.dynamicContextEndpoints?.length || 0,
-      filtered = [
-        {
-          id: "model",
-          isVisible: !!(character.isEnforceDefaultModel && modelTitle),
-          icon: ChipIcon,
-          label: i18n._({
-            id: "scu3wk",
-          }),
-          value: (
-            <Text layout="inlineFlex" className="items-center" gap="1.5">
-              <span>{modelTitle}</span>
-              <Text
-                data-tooltip-id="global"
-                data-tooltip-content={i18n._({
-                  id: "hNBYQY",
-                })}
-                tone="faint"
-              >
-                <LockIcon className="h-3.5 w-3.5" />
-              </Text>
-            </Text>
-          ),
-        },
-        {
-          id: "plugins",
-          isVisible: mapped.length > 0,
-          icon: PuzzlePieceIcon,
-          label: i18n._({
-            id: "ohUJJM",
-          }),
-          value: (
-            <Column gap="1">
-              <WrappingRow gapX="3" gapY="1">
-                {mapped}
-              </WrappingRow>
-              {items
-                .filter(({ available }) => !available)
-                .map(({ unsupportedModelNames, label: label2, key }) => (
-                  <div
-                    className="text-xs text-red-600 dark:text-red-400"
-                    key={key}
-                  >
-                    {unsupportedModelNames ? (
-                      <Trans
-                        id="BQuDlk"
-                        values={{
-                          unsupportedModelNames,
-                          label: label2,
-                        }}
-                      />
-                    ) : (
-                      <Trans
-                        id="jwcvTr"
-                        values={{
-                          label: label2,
-                        }}
-                      />
-                    )}
-                  </div>
-                ))}
-            </Column>
-          ),
-        },
-        {
-          id: "knowledge",
-          isVisible: length2 > 0,
-          icon: DocumentIcon,
-          label: i18n._({
-            id: "Ev5qq2",
-          }),
-          value: (
-            <Trans
-              id="eOaMCc"
-              values={{
-                trainingFilesCount: length2,
-              }}
-            />
-          ),
-        },
-        {
-          id: "dynamic-context",
-          isVisible: length3 > 0,
-          icon: DisconnectedPlugIcon,
-          label: i18n._({
-            id: "tonI3H",
-          }),
-          value: (
-            <Trans
-              id="4GciMC"
-              values={{
-                dynamicContextCount: length3,
-              }}
-            />
-          ),
-        },
-        {
-          id: "voice",
-          isVisible: isMissing,
-          icon: SpeakerWavesIcon,
-          label: i18n._({
-            id: "KAXSwC",
-          }),
-          value:
-            options[speechSource] ||
-            i18n._({
-              id: "lXGdbb",
-            }),
-        },
-        {
-          id: "memories",
-          isVisible: length > 0,
-          icon: BookIcon,
-          label: i18n._({
-            id: "QCEzof",
-          }),
-          value: (
-            <Trans
-              id="SH6L34"
-              values={{
-                memoriesCount: length,
-              }}
-            />
-          ),
-        },
-        {
-          id: "temporary-chat",
-          isVisible:
-            canUseTemporaryChats && character.temporaryChatByDefault === true,
-          icon: FillSecondaryfillView2,
-          label: i18n._({
-            id: "Sng7u2",
-          }),
-          value: i18n._({
-            id: "o7VI_o",
-          }),
-        },
-      ].filter((item) => item.isVisible);
+    ].filter((item) => item.isVisible);
     return (
       <div data-element-id="current-character">
         <Row align="start" gap="4">
@@ -394,11 +395,11 @@ export function CurrentCharacter({
         {filtered.length ? (
           <Column mt="4">
             {filtered.map((item) => {
-              let _Viewt2 = item.icon;
+              const _Viewt = item.icon;
               return (
                 <Row align="start" gap="3" py="1.5" textSize="sm" key={item.id}>
                   <div className="flex min-h-6 w-36 shrink-0 items-center gap-2 text-slate-600 dark:text-slate-400">
-                    <_Viewt2 className="h-4 w-4 shrink-0" />
+                    <_Viewt className="h-4 w-4 shrink-0" />
                     <span>{item.label}</span>
                   </div>
                   <div className="flex min-h-6 min-w-0 flex-1 items-center text-slate-900 dark:text-white">
@@ -439,15 +440,15 @@ export function CurrentCharacter({
                       data-element-id="change-character-button"
                       data-tooltip-id="global"
                       data-tooltip-content={i18n._({
-                        id: "RRTUOA",
+                        id: "RRTUOA" /* Change AI agent */,
                       })}
                       aria-label={i18n._({
-                        id: "RRTUOA",
+                        id: "RRTUOA" /* Change AI agent */,
                       })}
                       onClick={onChange}
                       className={iconButtonClasses}
                     >
-                      <WidthHeightView5 className="w-5 h-5 md:w-4 md:h-4" />
+                      <SwapArrowsIcon className="w-5 h-5 md:w-4 md:h-4" />
                     </button>
                   ) : null}
                   <button
@@ -455,10 +456,10 @@ export function CurrentCharacter({
                     data-element-id="reset-character-button"
                     data-tooltip-id="global"
                     data-tooltip-content={i18n._({
-                      id: "OfhWJH",
+                      id: "OfhWJH" /* Reset */,
                     })}
                     aria-label={i18n._({
-                      id: "OfhWJH",
+                      id: "OfhWJH" /* Reset */,
                     })}
                     onClick={onReset}
                     className={iconButtonClasses}
@@ -490,7 +491,7 @@ export function CurrentCharacter({
               <div
                 data-tooltip-id="global"
                 data-tooltip-content={i18n._({
-                  id: "k5Es8x",
+                  id: "k5Es8x" /* This AI agent has an assigned voice */,
                 })}
                 className={joinClassNames(
                   smallLabelClasses,
@@ -499,12 +500,12 @@ export function CurrentCharacter({
               >
                 <SpeakerWavesIcon className="w-4 h-4" />
                 <span>
-                  <Trans id="KAXSwC" />
+                  <Trans id="KAXSwC" /* Voice */ />
                 </span>
               </div>
             ) : null}
             {length > 0 ? (
-              <AgentMemoriesPopoverView memories={memories} showCount={true} />
+              <AgentMemoriesPopover memories={memories} showCount={true} />
             ) : null}
           </CenteredRow>
         </Stack>

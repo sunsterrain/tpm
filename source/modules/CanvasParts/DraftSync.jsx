@@ -7,35 +7,38 @@ import {
   externalMarkdownValue,
   $restoreEditorState,
 } from "../Canvas.jsx";
-import * as React from "react";
+import { useEffect, useRef } from "react";
 export function DraftSync({
-  value,
+  rawContent,
   onChange,
   maxLength,
   enabled = true,
   onNormalizationWarning,
 }) {
-  let [lexicalComposerContext] = useLexicalComposerContext(),
-    ref = React.useRef(value);
-  React.useEffect(() => {
-    if (enabled && ref.current !== value) {
-      ref.current = value;
-      lexicalComposerContext
-        .getEditorState()
-        .read(() => $convertToMarkdownString(canvasMarkdownTransformers)) !==
-        value &&
+  const [lexicalComposerContext] = useLexicalComposerContext();
+  const rawContentRef = useRef(rawContent);
+  useEffect(() => {
+    if (enabled && rawContentRef.current !== rawContent) {
+      rawContentRef.current = rawContent;
+      if (
+        lexicalComposerContext
+          .getEditorState()
+          .read(() => $convertToMarkdownString(canvasMarkdownTransformers)) !==
+        rawContent
+      ) {
         lexicalComposerContext.update(
           () => {
-            $convertFromMarkdownString(value, canvasMarkdownTransformers);
+            $convertFromMarkdownString(rawContent, canvasMarkdownTransformers);
             $setSelection(null);
           },
           {
             tag: externalMarkdownValue,
           },
         );
+      }
     }
-  }, [lexicalComposerContext, value, enabled]);
-  React.useEffect(
+  }, [lexicalComposerContext, rawContent, enabled]);
+  useEffect(
     () =>
       enabled
         ? lexicalComposerContext.registerUpdateListener(
@@ -52,19 +55,19 @@ export function DraftSync({
                 (!dirtyElements.size && !dirtyLeaves.size)
               )
                 return;
-              let list = editorState.read(() =>
-                  $convertToMarkdownString(canvasMarkdownTransformers),
-                ),
-                list2 = prevEditorState.read(() =>
-                  $convertToMarkdownString(canvasMarkdownTransformers),
-                );
+              const list = editorState.read(() =>
+                $convertToMarkdownString(canvasMarkdownTransformers),
+              );
+              const list2 = prevEditorState.read(() =>
+                $convertToMarkdownString(canvasMarkdownTransformers),
+              );
               if (list === list2) return;
               if (
                 typeof maxLength == "number" &&
                 list.length > maxLength &&
                 list.length > list2.length
-              )
-                return void lexicalComposerContext.update(
+              ) {
+                lexicalComposerContext.update(
                   () =>
                     $restoreEditorState(
                       lexicalComposerContext,
@@ -75,7 +78,9 @@ export function DraftSync({
                     discrete: true,
                   },
                 );
-              let current = ref.current;
+                return;
+              }
+              const current = rawContentRef.current;
               if (onNormalizationWarning && list2 !== current) {
                 lexicalComposerContext.update(
                   () =>
@@ -89,7 +94,7 @@ export function DraftSync({
                   },
                 );
                 onNormalizationWarning(() => {
-                  if (ref.current === current) {
+                  if (rawContentRef.current === current) {
                     lexicalComposerContext.update(
                       () =>
                         $restoreEditorState(
@@ -101,13 +106,13 @@ export function DraftSync({
                         discrete: true,
                       },
                     );
-                    ref.current = list;
+                    rawContentRef.current = list;
                     onChange(list);
                   }
                 });
                 return;
               }
-              ref.current = list;
+              rawContentRef.current = list;
               onChange(list);
             },
           )

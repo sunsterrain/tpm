@@ -17,9 +17,9 @@ export function ChatModelInfoDialog({
   model,
   responseModels,
   setModel,
-  value21,
+  activeBotAvatarURL,
 }) {
-  let value5;
+  let modelInfo;
   return (
     <AppDialog
       data-element-id="chat-model-info-dialog"
@@ -28,7 +28,7 @@ export function ChatModelInfoDialog({
       wide={!!fallbackCharacter}
     >
       {model
-        ? ((value5 = getModelInfo(model)),
+        ? ((modelInfo = getModelInfo(model)),
           fallbackCharacter ? (
             <CurrentCharacter
               character={fallbackCharacter}
@@ -43,24 +43,25 @@ export function ChatModelInfoDialog({
             />
           ) : (
             <div>
-              {value5 && isChatFeatureEnabled("modelSettings", chatFeatures) ? (
+              {modelInfo &&
+              isChatFeatureEnabled("modelSettings", chatFeatures) ? (
                 <div>
                   <CenteredRow gap="2">
                     <div>
                       <ModelAndProviderIcons
                         size="medium"
                         model={model}
-                        defaultURL={value21}
+                        defaultURL={activeBotAvatarURL}
                       />
                     </div>
                     <div>
                       <Stack textSize="base" weight="semibold">
-                        {value5.title}
+                        {modelInfo.title}
                       </Stack>
-                      <GrayCaption>{value5.modelID}</GrayCaption>
+                      <GrayCaption>{modelInfo.modelID}</GrayCaption>
                     </div>
                   </CenteredRow>
-                  <Stack mt="4">{value5?.details}</Stack>
+                  <Stack mt="4">{modelInfo?.details}</Stack>
                 </div>
               ) : (
                 <div>
@@ -68,7 +69,7 @@ export function ChatModelInfoDialog({
                     customBrandSection()
                   ) : (
                     <Stack textAlign="center">
-                      <Trans id="INI7x0" />
+                      <Trans id="INI7x0" /* No information available */ />
                     </Stack>
                   )}
                 </div>

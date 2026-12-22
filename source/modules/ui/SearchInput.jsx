@@ -1,5 +1,4 @@
-import { JoinClassNames } from "./JoinClassNames.jsx";
-import "react/jsx-runtime";
+import { joinClassNames } from "./joinClassNames.jsx";
 import { SearchIcon } from "../icons/ClockSearchAndUtilityIcons.jsx";
 import { Row } from "../components/ui/Row.jsx";
 export function SearchInput({
@@ -15,7 +14,7 @@ export function SearchInput({
       position="relative"
       rounded="xl"
       antialiased
-      className={JoinClassNames("h-11", containerClassName)}
+      className={joinClassNames("h-11", containerClassName)}
     >
       <SearchIcon
         aria-hidden="true"

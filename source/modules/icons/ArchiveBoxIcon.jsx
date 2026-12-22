@@ -1,4 +1,3 @@
-import "react/jsx-runtime";
 import { StrokePath } from "../components/ui/StrokePath.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 export function ArchiveBoxIcon({

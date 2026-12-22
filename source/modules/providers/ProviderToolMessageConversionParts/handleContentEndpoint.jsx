@@ -12,17 +12,17 @@ export const handleContentEndpoint = async ({
   headers = {},
 }) => {
   if (!Array.isArray(content)) return [];
-  let items = [],
-    set = new Set();
-  for (let item of content.filter(
-    (item2) =>
-      item2?.type === "bash_code_execution_tool_result" ||
-      (item2?.type === PROVIDER_TOOL_CALL_RESULT_TYPE &&
-        item2?.originalResult?.type === "bash_code_execution_tool_result"),
-  ))
-    for (let item2 of (item?.type === PROVIDER_TOOL_CALL_RESULT_TYPE
+  const items = [];
+  const set = new Set();
+  for (const item of content.filter(
+    (block) =>
+      block?.type === "bash_code_execution_tool_result" ||
+      (block?.type === PROVIDER_TOOL_CALL_RESULT_TYPE &&
+        block?.originalResult?.type === "bash_code_execution_tool_result"),
+  )) {
+    for (const item2 of (item?.type === PROVIDER_TOOL_CALL_RESULT_TYPE
       ? item.originalResult?.content?.content
-      : item?.content?.content) || [])
+      : item?.content?.content) || []) {
       if (
         item2?.type === "bash_code_execution_output" &&
         item2?.file_id &&
@@ -33,17 +33,19 @@ export const handleContentEndpoint = async ({
           file_id: item2.file_id,
         });
       }
+    }
+  }
   if (items.length === 0) return [];
-  let items2 = [];
-  for (let item of items)
+  const items2 = [];
+  for (const item of items) {
     try {
-      let value,
-        claudeFileContentUrl = buildClaudeFileContentUrl({
-          endpoint,
-          fileID: item.file_id,
-        });
+      let response;
+      const claudeFileContentUrl = buildClaudeFileContentUrl({
+        endpoint,
+        fileID: item.file_id,
+      });
       try {
-        value = await fetchUrl(claudeFileContentUrl, {
+        response = await fetchUrl(claudeFileContentUrl, {
           method: "GET",
           headers: {
             ...headers,
@@ -60,39 +62,45 @@ export const handleContentEndpoint = async ({
         }
         throw error;
       }
-      if (!value.ok) {
+      if (!response.ok) {
         console.error(
-          `Failed to download file ${item.file_id}: ${value.status} ${value.statusText}`,
+          `Failed to download file ${item.file_id}: ${response.status} ${response.statusText}`,
         );
         continue;
       }
-      let text = value.headers.get("Content-Disposition"),
-        text2 = "file";
+      const text = response.headers.get("Content-Disposition");
+      let filename = "file";
       if (text) {
-        let match = text.match(/filename="?([^";\n]+)"?/);
-        match && (text2 = match[1]);
+        const match = text.match(/filename="?([^";\n]+)"?/);
+        if (match) {
+          filename = match[1];
+        }
       }
-      let text3 =
-          value.headers.get("Content-Type") || getMimeTypeFromExtension(text2),
-        _ = await value.arrayBuffer(),
-        arrayBufferToBase64Result = arrayBufferToBase64(_),
-        text4 = text3?.startsWith("image/") ? "tm_image_file" : "tm_blob_file",
-        options = {
-          id: uuidv4(),
-          type: text4,
-          text: `[File Attachment: ${text2} (${text3})]`,
-          metadata: {
-            name: text2,
-            size: _.byteLength,
-            type: text3,
-            base64: `data:${text3};base64,${arrayBufferToBase64Result}`,
-            source: "anthropic_code_execution",
-            fileID: item.file_id,
-          },
-        };
+      const contentType =
+        response.headers.get("Content-Type") ||
+        getMimeTypeFromExtension(filename);
+      const _ = await response.arrayBuffer();
+      const arrayBufferToBase64Result = arrayBufferToBase64(_);
+      const type = contentType?.startsWith("image/")
+        ? "tm_image_file"
+        : "tm_blob_file";
+      const options = {
+        id: uuidv4(),
+        type,
+        text: `[File Attachment: ${filename} (${contentType})]`,
+        metadata: {
+          name: filename,
+          size: _.byteLength,
+          type: contentType,
+          base64: `data:${contentType};base64,${arrayBufferToBase64Result}`,
+          source: "anthropic_code_execution",
+          fileID: item.file_id,
+        },
+      };
       items2.push(options);
     } catch (error) {
       console.error(`Error downloading file ${item.file_id}:`, error);
     }
+  }
   return items2;
 };

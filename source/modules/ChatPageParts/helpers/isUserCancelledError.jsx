@@ -1,3 +1,3 @@
-export function isUserCancelledError(value) {
-  return value?.name === "NotAllowedError" || value?.name === "AbortError";
+export function isUserCancelledError(error) {
+  return error?.name === "NotAllowedError" || error?.name === "AbortError";
 }

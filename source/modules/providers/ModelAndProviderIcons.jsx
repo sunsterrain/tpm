@@ -1,4 +1,3 @@
-import "react/jsx-runtime";
 import { ChipIcon } from "./ModelAndProviderIconsParts/ChipIcon.jsx";
 function ModelAndProviderIconsView({ className }) {
   return (
@@ -16,8 +15,9 @@ function ModelAndProviderIconsView({ className }) {
     </div>
   );
 }
-import { ModelView } from "./ModelAndProviderIconsParts/ModelView.jsx";
+import { OpenAIModelIcon } from "./ModelAndProviderIconsParts/OpenAIModelIcon.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
 function ModelAndProviderIconsView2({ size }) {
   return (
     <img
@@ -42,57 +42,65 @@ function ModelAndProviderIconsView2({ size }) {
     />
   );
 }
-function callback(...args) {
-  return args.filter(Boolean).join(" ");
-}
 function ModelAndProviderIcons({ model, size, defaultURL }) {
-  return model?.startsWith("claude") ? (
-    <ModelAndProviderIconsView
-      className={callback(
-        "bg-[#c49d7f] flex items-center justify-center p-0.5 flex-shrink-0",
-        size === "rounded-medium"
-          ? "w-8 h-8 rounded-full p-[6px]"
-          : size === "medium"
-            ? "w-9 h-9 rounded-md"
-            : size === "extra-small"
-              ? "w-4 h-4 rounded-full"
-              : size === "small"
-                ? "w-5 h-5 rounded-sm"
-                : size === "rounded-small"
-                  ? "w-7 h-7 rounded-full p-[5px]"
-                  : size === "size6"
-                    ? "w-6 h-6 rounded-full p-[5px]"
-                    : size === "size4"
-                      ? "w-4 h-4 rounded-full p-[3px]"
-                      : "w-6 h-6 rounded-sm",
-      )}
-    />
-  ) : model?.startsWith("setapp") ? (
-    <ModelAndProviderIconsView2 size={size} />
-  ) : model?.startsWith("gemini") || model?.startsWith("gemma-") ? (
-    <div
-      className={callback(
-        "overflow-hidden flex items-center justify-center shrink-0 bg-white dark:bg-zinc-600",
-        size === "rounded-medium"
-          ? "w-8 h-8 rounded-full"
-          : size === "medium"
-            ? "w-9 h-9 rounded-md"
-            : size === "extra-small"
-              ? "w-4 h-4 rounded-full"
-              : size === "small"
-                ? "w-5 h-5  rounded-sm"
-                : size === "rounded-small"
-                  ? "w-7 h-7 rounded-full"
-                  : size === "size6"
-                    ? "w-6 h-6 rounded-full"
-                    : size === "size4"
-                      ? "w-4 h-4 rounded-full"
-                      : "w-6 h-6 rounded-sm",
-      )}
-    >
-      <img src="/assets/gemini.webp" className="w-full h-full object-contain" />
-    </div>
-  ) : model?.startsWith("gpt-") ||
+  if (model?.startsWith("claude")) {
+    return (
+      <ModelAndProviderIconsView
+        className={joinClassNames(
+          "bg-[#c49d7f] flex items-center justify-center p-0.5 flex-shrink-0",
+          size === "rounded-medium"
+            ? "w-8 h-8 rounded-full p-[6px]"
+            : size === "medium"
+              ? "w-9 h-9 rounded-md"
+              : size === "extra-small"
+                ? "w-4 h-4 rounded-full"
+                : size === "small"
+                  ? "w-5 h-5 rounded-sm"
+                  : size === "rounded-small"
+                    ? "w-7 h-7 rounded-full p-[5px]"
+                    : size === "size6"
+                      ? "w-6 h-6 rounded-full p-[5px]"
+                      : size === "size4"
+                        ? "w-4 h-4 rounded-full p-[3px]"
+                        : "w-6 h-6 rounded-sm",
+        )}
+      />
+    );
+  }
+  if (model?.startsWith("setapp")) {
+    return <ModelAndProviderIconsView2 size={size} />;
+  }
+  if (model?.startsWith("gemini") || model?.startsWith("gemma-")) {
+    return (
+      <div
+        className={joinClassNames(
+          "overflow-hidden flex items-center justify-center shrink-0 bg-white dark:bg-zinc-600",
+          size === "rounded-medium"
+            ? "w-8 h-8 rounded-full"
+            : size === "medium"
+              ? "w-9 h-9 rounded-md"
+              : size === "extra-small"
+                ? "w-4 h-4 rounded-full"
+                : size === "small"
+                  ? "w-5 h-5  rounded-sm"
+                  : size === "rounded-small"
+                    ? "w-7 h-7 rounded-full"
+                    : size === "size6"
+                      ? "w-6 h-6 rounded-full"
+                      : size === "size4"
+                        ? "w-4 h-4 rounded-full"
+                        : "w-6 h-6 rounded-sm",
+        )}
+      >
+        <img
+          src="/assets/gemini.webp"
+          className="w-full h-full object-contain"
+        />
+      </div>
+    );
+  }
+  if (
+    model?.startsWith("gpt-") ||
     [
       "gpt-3",
       "gpt-3.5",
@@ -132,33 +140,38 @@ function ModelAndProviderIcons({ model, size, defaultURL }) {
       "gpt-5-nano",
       "gpt-5-codex",
       "gpt-5-pro",
-    ].includes(model) ? (
-    <ModelView model={model} size={size} />
-  ) : defaultURL ? (
-    <img
-      src={defaultURL}
-      className={callback(
-        "flex-none flex-shrink-0 bg-white",
-        size === "rounded-medium"
-          ? "w-8 h-8 rounded-full"
-          : size === "extra-small"
-            ? "w-4 h-4 rounded-full"
-            : size === "medium"
-              ? "w-9 h-9 rounded-md"
-              : size === "small"
-                ? "w-5 h-5  rounded-sm"
-                : size === "rounded-small"
-                  ? "w-7 h-7 rounded-full"
-                  : size === "size6"
-                    ? "w-6 h-6 rounded-full"
-                    : size === "size4"
-                      ? "w-4 h-4 rounded-full"
-                      : "w-6 h-6 rounded-sm",
-      )}
-    />
-  ) : (
+    ].includes(model)
+  ) {
+    return <OpenAIModelIcon model={model} size={size} />;
+  }
+  if (defaultURL) {
+    return (
+      <img
+        src={defaultURL}
+        className={joinClassNames(
+          "flex-none flex-shrink-0 bg-white",
+          size === "rounded-medium"
+            ? "w-8 h-8 rounded-full"
+            : size === "extra-small"
+              ? "w-4 h-4 rounded-full"
+              : size === "medium"
+                ? "w-9 h-9 rounded-md"
+                : size === "small"
+                  ? "w-5 h-5  rounded-sm"
+                  : size === "rounded-small"
+                    ? "w-7 h-7 rounded-full"
+                    : size === "size6"
+                      ? "w-6 h-6 rounded-full"
+                      : size === "size4"
+                        ? "w-4 h-4 rounded-full"
+                        : "w-6 h-6 rounded-sm",
+        )}
+      />
+    );
+  }
+  return (
     <ChipIcon
-      className={callback(
+      className={joinClassNames(
         "text-slate-500 bg-slate-200 flex-shrink-0",
         size === "medium"
           ? "w-9 h-9 rounded-md p-1"

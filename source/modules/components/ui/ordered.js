@@ -4,12 +4,12 @@
 export function ordered(props, axes) {
   const names = [];
   const rest = {};
-  for (const [key, value] of Object.entries(props)) {
-    if (key === "className" || key === "extraClassName") names.push(value);
-    else if (!Object.hasOwn(axes, key)) rest[key] = value;
+  for (const [key, name] of Object.entries(props)) {
+    if (key === "className" || key === "extraClassName") names.push(name);
+    else if (!Object.hasOwn(axes, key)) rest[key] = name;
     else if (typeof axes[key] === "string") {
-      if (value) names.push(axes[key]);
-    } else names.push(axes[key][value]);
+      if (name) names.push(axes[key]);
+    } else names.push(axes[key][name]);
   }
   return { className: names.filter(Boolean).join(" "), rest };
 }

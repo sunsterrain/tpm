@@ -1,5 +1,4 @@
 import { CheckIcon } from "../icons/CheckIcon.jsx";
-import "react/jsx-runtime";
 import {
   Combobox,
   ComboboxButton,
@@ -9,12 +8,13 @@ import {
 } from "@headlessui/react";
 import { useLingui, Trans } from "@lingui/react";
 import { ModelAndProviderIcons } from "./ModelAndProviderIcons.jsx";
-import * as React from "react";
+import { useMemo, useState } from "react";
 import { filterByTitleSearch } from "../ChatUtilities.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { ScreenReaderText } from "../components/ui/ScreenReaderText.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
 function WidthHeightView({
   className = "",
   width = "18px",
@@ -50,9 +50,6 @@ function WidthHeightView({
     </SvgIcon>
   );
 }
-function callback(...args) {
-  return args.filter(Boolean).join(" ");
-}
 function ModelSelector({
   model,
   setModel,
@@ -61,13 +58,14 @@ function ModelSelector({
   size = "medium",
   inputClassName,
 }) {
-  let { _: _ } = useLingui(),
-    found = allModels.find((allModel) => allModel.id === model) || allModels[0],
-    [text, setText] = React.useState(""),
-    items = React.useMemo(
-      () => filterByTitleSearch(allModels, text),
-      [text, allModels],
-    );
+  const { _ } = useLingui();
+  const found =
+    allModels.find((allModel) => allModel.id === model) || allModels[0];
+  const [text, setText] = useState("");
+  const items = useMemo(
+    () => filterByTitleSearch(allModels, text),
+    [text, allModels],
+  );
   return (
     <Combobox
       value={found}
@@ -103,7 +101,7 @@ function ModelSelector({
           className="absolute end-2 top-1/2 transform -translate-y-1/2 disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-500"
         >
           <ScreenReaderText>
-            <Trans id="9cUjxN" />
+            <Trans id="9cUjxN" /* Open model selection menu */ />
           </ScreenReaderText>
           <WidthHeightView className="w-5 h-5" />
         </ComboboxButton>
@@ -115,13 +113,13 @@ function ModelSelector({
           placeholder={_(
             allModels.length === 0
               ? {
-                  id: "aKhyhj",
+                  id: "aKhyhj" /* Please login to select a model */,
                 }
               : {
-                  id: "cxgWdM",
+                  id: "cxgWdM" /* Search models */,
                 },
           )}
-          className={callback(
+          className={joinClassNames(
             "w-full flex-grow disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-500 border-none focus:ring-2 focus:ring-blue-600 bg-slate-100 dark:bg-white/15 rounded-xl ps-[45px] pe-8 text-slate-900 dark:text-white dark:placeholder:text-slate-400 placeholder:text-slate-600 font-normal leading-normal",
             size === "small" ? "text-base sm:text-sm py-3" : "text-base py-2.5",
             inputClassName,
@@ -152,7 +150,7 @@ function ModelSelector({
               {({ selected, focus }) => (
                 <>
                   <span
-                    className={callback(
+                    className={joinClassNames(
                       focus ? "bg-slate-900/10 dark:bg-white/20" : "",
                       "group-hover:bg-slate-900/10 group-active:bg-slate-900/20 dark:group-hover:bg-white/20 dark:group-active:bg-white/25 rounded-xl -z-0 w-full absolute inset-y-0 end-0 flex items-center pe-2",
                     )}
@@ -164,7 +162,7 @@ function ModelSelector({
                       size="rounded-small"
                     />
                     <span
-                      className={callback(
+                      className={joinClassNames(
                         selected ? "font-semibold" : "font-normal",
                         size === "small" ? "text-base sm:text-sm" : "text-base",
                         "block truncate antialiased text-slate-900 dark:text-white",
@@ -190,7 +188,7 @@ function ModelSelector({
               padding="2"
               className="text-slate-600 dark:text-slate-400"
             >
-              <Trans id="ensdru" />
+              <Trans id="ensdru" /* Nothing found for */ />
               {' "'}
               {text}"
             </Stack>

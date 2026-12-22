@@ -1,9 +1,9 @@
-export let getResponsesOutputItemId = (value) => {
-  let items2 = Array.isArray(value?.content) ? value.content : null;
+export const getResponsesOutputItemId = (message) => {
+  const content = Array.isArray(message?.content) ? message.content : null;
   return (
-    value?.output_item_id ||
-    value?.id ||
-    items2?.find((item) => item.output_item_id)?.output_item_id ||
-    items2?.find((item) => item.id)?.id
+    message?.output_item_id ||
+    message?.id ||
+    content?.find((item) => item.output_item_id)?.output_item_id ||
+    content?.find((item) => item.id)?.id
   );
 };

@@ -1,4 +1,3 @@
-import "react/jsx-runtime";
 import { SelectField } from "../../components/ui/SelectField.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
@@ -8,12 +7,12 @@ import { ErrorMessage } from "../../components/ui/ErrorMessage.jsx";
 export function AgentsEditorVisibilitySelect({
   _,
   orgUserGroups,
-  setState10,
+  setState10: setState,
   setState8,
   setState9,
-  state10,
-  state8,
-  state9,
+  agentEditorState,
+  agentEditorState2,
+  tags,
 }) {
   return (
     <>
@@ -23,36 +22,48 @@ export function AgentsEditorVisibilitySelect({
         scale="selectLoose"
         rounded="md"
         layout="animated"
-        value={state8 ? (state10 ? "exceptTags" : "onlyTags") : "all"}
+        value={
+          agentEditorState2
+            ? agentEditorState
+              ? "exceptTags"
+              : "onlyTags"
+            : "all"
+        }
         onChange={(event) => {
-          let value = event.target.value;
-          value === "exceptTags" ? setState10(true) : setState10(false);
-          if (value == "all") {
+          const inputValue = event.target.value;
+          if (inputValue === "exceptTags") {
+            setState(true);
+          } else {
+            setState(false);
+          }
+          if (inputValue == "all") {
             setState8(false);
             setState9([]);
           } else setState8(true);
         }}
       >
         <option value="all">
-          <Trans id="tIbOVw" />
+          <Trans id="tIbOVw" /* Visible to all users */ />
         </option>
         <option value="onlyTags">
-          <Trans id="29GlL_" />
+          <Trans id="29GlL_" /* Visible only to users in specific groups */ />
         </option>
         <option value="exceptTags">
-          <Trans id="wZORIX" />
+          <Trans
+            id="wZORIX" /* Visible to all users except users from specific groups */
+          />
         </option>
       </SelectField>
-      {state8 ? (
+      {agentEditorState2 ? (
         <Stack space="3">
           <Stack weight="semibold">
-            <Trans id="FLoqsu" />
+            <Trans id="FLoqsu" /* User Groups */ />
           </Stack>
           <div className="relative z-10">
             <PromptTagsInput
               data-element-id="agents-editor-user-groups-input"
               tags={handleTagsOrgUserGroups({
-                tags: state9,
+                tags,
                 orgUserGroups,
               })}
               setTags={setState9}
@@ -62,13 +73,15 @@ export function AgentsEditorVisibilitySelect({
                 name: orgUserGroup.title,
               }))}
               placeholder={_({
-                id: "H7uKqh",
+                id: "H7uKqh" /* Select groups */,
               })}
             />
           </div>
           {orgUserGroups?.length ? null : (
             <ErrorMessage mt="1">
-              <Trans id="lhVh7O" />
+              <Trans
+                id="lhVh7O" /* No groups found. Please go to Users & Groups page to set up groups */
+              />
             </ErrorMessage>
           )}
         </Stack>

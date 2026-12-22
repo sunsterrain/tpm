@@ -1,15 +1,16 @@
 import { ChevronRightIcon } from "../icons/ChevronRightIcon.jsx";
 import { ChevronLeftIcon } from "../icons/ChevronLeftIcon.jsx";
-import * as React from "react";
+import { useEffect, useState } from "react";
 import "../ChatPage.jsx";
-import { joinClassNames } from "../ChatUtilities.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+import "../ChatUtilities.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { InlineRow } from "../components/ui/InlineRow.jsx";
 export const AlternatingArrows = () => {
-  let [text, setText] = React.useState("left");
-  React.useEffect(() => {
-    let setIntervalResult = setInterval(() => {
+  const [text, setText] = useState("left");
+  useEffect(() => {
+    const setIntervalResult = setInterval(() => {
       setText((previousText) => (previousText === "left" ? "right" : "left"));
     }, 1500);
     return () => clearInterval(setIntervalResult);

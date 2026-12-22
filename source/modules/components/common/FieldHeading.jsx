@@ -1,7 +1,7 @@
 // A form label with a muted helper line under it.
 import { MUTED_TEXT_CLASS } from "../../ui/AccountFormStyles.jsx";
 import { FormLabel } from "../ui/FormLabel.jsx";
-import { joinClassNames } from "../../ChatUtilitiesParts/helpers/joinClassNames.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
 import { Stack } from "../ui/Stack.jsx";
 export function FieldHeading({
   "data-element-id": elementId,

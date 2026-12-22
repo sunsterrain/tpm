@@ -1,81 +1,88 @@
 import { useMountEffect } from "../ui/MountEffectHook.jsx";
-import "react/jsx-runtime";
-import JsCookieJsCookie from "js-cookie";
-import * as React from "react";
-import { createContext } from "react";
+import Cookies from "js-cookie";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useMemo,
+  useState,
+} from "react";
 import { decodeJwtOrNull } from "../Toolbox.jsx";
 import { clearAllStorageEntries } from "../ChatUtilities.jsx";
 import { useServerHostConfig } from "../state/ServerHostConfigContext.jsx";
-let value = createContext(),
-  messageLkE00_ = {
-    id: "lkE00_",
-  };
+const HostedUserContext = createContext();
+const messageLkE00_ = {
+  id: "lkE00_" /* Something went wrong. Please try again later. */,
+};
 function HostedUserProvider({ children }) {
-  let serverHostConfig = useServerHostConfig(),
-    currentUser = serverHostConfig?.currentUser,
-    [state, setState] = React.useState(null),
-    [state2, setState2] = React.useState(currentUser),
-    [flag, setFlag] = React.useState(true),
-    [state3, setState3] = React.useState(null),
-    callback = React.useCallback(async () => {
-      window.localStorage.clear();
-      await clearAllStorageEntries();
-    }, []),
-    callback2 = React.useCallback(async () => {
-      try {
-        await fetch("/api/hosted-users/logout", {
-          method: "POST",
-        });
-      } catch {}
-      JsCookieJsCookie.remove("org_token");
-      JsCookieJsCookie.remove("typingmindcloud_token");
-      await callback();
-      window.location.reload();
-    }, [callback]),
-    value2 = React.useCallback(async () => {
-      setFlag(true);
-      setState3("");
-      try {
-        let response = await fetch("/api/hosted-users/users/self", {
-          headers: {
-            "Content-Type": "application/json",
-          },
-        });
-        if (response.status === 403) return void (await callback2());
-        if (response.status >= 400) {
-          let data = await response.json();
-          setState3(data.userMessage || messageLkE00_);
-          setFlag(false);
-          return;
-        }
-        if (!response.ok) {
-          setState3(messageLkE00_);
-          setFlag(false);
-          return;
-        }
-        let data2 = await response.json();
-        setState2(data2);
-        return data2;
-      } catch (error) {
+  const serverHostConfig = useServerHostConfig();
+  const currentUser = serverHostConfig?.currentUser;
+  const [state, setState] = useState(null);
+  const [user, setState2] = useState(currentUser);
+  const [loading, setFlag] = useState(true);
+  const [userMessage, setState3] = useState(null);
+  const clearAllLocalData = useCallback(async () => {
+    window.localStorage.clear();
+    await clearAllStorageEntries();
+  }, []);
+  const logout = useCallback(async () => {
+    try {
+      await fetch("/api/hosted-users/logout", {
+        method: "POST",
+      });
+    } catch {}
+    Cookies.remove("org_token");
+    Cookies.remove("typingmindcloud_token");
+    await clearAllLocalData();
+    window.location.reload();
+  }, [clearAllLocalData]);
+  const loadUser = useCallback(async () => {
+    setFlag(true);
+    setState3("");
+    try {
+      const response = await fetch("/api/hosted-users/users/self", {
+        headers: {
+          "Content-Type": "application/json",
+        },
+      });
+      if (response.status === 403) {
+        await logout();
+        return;
+      }
+      if (response.status >= 400) {
+        const responseData = await response.json();
+        setState3(responseData.userMessage || messageLkE00_);
+        setFlag(false);
+        return;
+      }
+      if (!response.ok) {
         setState3(messageLkE00_);
-        console.error(error);
+        setFlag(false);
+        return;
       }
-      setFlag(false);
-      return null;
-    }, [callback2]),
-    handleTypingmindcloud_token_changed = React.useCallback(() => {
-      let value3 = JsCookieJsCookie.get("typingmindcloud_token");
-      try {
-        let state4 = decodeJwtOrNull(value3);
-        setState(state4);
-      } catch (error) {
-        console.error("Failed to decode cloud token", error);
-      }
-    }, []),
-    value4 = React.useCallback(() => {
-      JsCookieJsCookie.remove("typingmindcloud_token");
-      setState(null);
-    }, []);
+      const responseData = await response.json();
+      setState2(responseData);
+      return responseData;
+    } catch (error) {
+      setState3(messageLkE00_);
+      console.error(error);
+    }
+    setFlag(false);
+    return null;
+  }, [logout]);
+  const handleTypingmindcloud_token_changed = useCallback(() => {
+    const cloudToken = Cookies.get("typingmindcloud_token");
+    try {
+      const jwtOrNull = decodeJwtOrNull(cloudToken);
+      setState(jwtOrNull);
+    } catch (error) {
+      console.error("Failed to decode cloud token", error);
+    }
+  }, []);
+  const logoutCloudSyncOnly = useCallback(() => {
+    Cookies.remove("typingmindcloud_token");
+    setState(null);
+  }, []);
   useMountEffect(() => {
     handleTypingmindcloud_token_changed();
     window.addEventListener(
@@ -89,31 +96,35 @@ function HostedUserProvider({ children }) {
       );
     };
   });
-  let value5 = React.useMemo(
+  const value5 = useMemo(
     () => ({
-      user: state2,
-      loading: flag,
-      loadUser: value2,
-      logout: callback2,
+      user,
+      loading,
+      loadUser,
+      logout,
       setUser: setState2,
       cloudTokenPayload: state,
       loadCloudSyncTokenFromCookie: handleTypingmindcloud_token_changed,
-      logoutCloudSyncOnly: value4,
-      clearAllLocalData: callback,
+      logoutCloudSyncOnly,
+      clearAllLocalData,
     }),
     [
-      state2,
-      flag,
-      value2,
-      callback2,
+      user,
+      loading,
+      loadUser,
+      logout,
       setState2,
       state,
       handleTypingmindcloud_token_changed,
-      value4,
-      callback,
+      logoutCloudSyncOnly,
+      clearAllLocalData,
     ],
   );
-  return <value.Provider value={value5}>{children}</value.Provider>;
+  return (
+    <HostedUserContext.Provider value={value5}>
+      {children}
+    </HostedUserContext.Provider>
+  );
 }
-const useHostedUser = () => React.useContext(value);
+const useHostedUser = () => useContext(HostedUserContext);
 export { HostedUserProvider, useHostedUser };

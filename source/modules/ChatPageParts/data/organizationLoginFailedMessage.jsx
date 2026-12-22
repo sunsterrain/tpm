@@ -1,2 +1,2 @@
-export let organizationLoginFailedMessage =
+export const organizationLoginFailedMessage =
   "Something went wrong. Please try again.";

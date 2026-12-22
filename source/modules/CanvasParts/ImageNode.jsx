@@ -1,4 +1,8 @@
-import { DecoratorNode, uc, convertMarkdownImage } from "../Canvas.jsx";
+import {
+  DecoratorNode,
+  createImageNode2,
+  convertMarkdownImage,
+} from "../Canvas.jsx";
 import { ImageAltTextToggle } from "../chat/ImageAltTextToggle.jsx";
 export function createImageNode() {
   return class ImageNode extends DecoratorNode {
@@ -14,18 +18,18 @@ export function createImageNode() {
       return new ImageNode(value.__src, value.__altText, value.__key);
     }
     static importJSON(value) {
-      let { altText, src } = value;
-      return uc({
+      const { altText, src } = value;
+      return createImageNode2({
         altText,
         src,
       });
     }
     exportDOM() {
-      let element = document.createElement("img");
+      const element = document.createElement("img");
       element.setAttribute("src", this.__src);
       element.setAttribute("alt", this.__altText);
       return {
-        element: element,
+        element,
       };
     }
     static importDOM() {
@@ -45,9 +49,11 @@ export function createImageNode() {
       };
     }
     createDOM(value) {
-      let element = document.createElement("span"),
-        image = value.theme.image;
-      image !== undefined && (element.className = image);
+      const element = document.createElement("span");
+      const image = value.theme.image;
+      if (image !== undefined) {
+        element.className = image;
+      }
       return element;
     }
     updateDOM() {

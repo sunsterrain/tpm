@@ -2,10 +2,10 @@ import { tryParseJson } from "../ChatUtilities.jsx";
 import { v4 as uuidv4 } from "uuid";
 import { getLocalStorage } from "../Storage.jsx";
 export const migrateUserCharacters = async () => {
-  let value = tryParseJson(getLocalStorage().getItem("TM_useUserCharacters"));
+  const value = tryParseJson(getLocalStorage().getItem("TM_useUserCharacters"));
   if (!value || !Array.isArray(value)) return;
-  let value2 = [...value],
-    number = 0;
+  let value2 = [...value];
+  let number = 0;
   value2 = value2.map((item) =>
     item.type === "system"
       ? ((number += 1),

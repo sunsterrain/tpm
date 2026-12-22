@@ -1,4 +1,4 @@
-import { joinClassNames } from "../../ChatUtilitiesParts/helpers/joinClassNames.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
 import { WARNING_NOTICE_CLASS } from "../../ui/AccountFormStyles.jsx";
 
 // An amber box for a warning.

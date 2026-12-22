@@ -1,9 +1,8 @@
-import * as React from "react";
+import { useMemo } from "react";
 import "../ChatPage.jsx";
 import { hasTextContent, getToolCalls } from "../MessageContent.jsx";
-import "react/jsx-runtime";
-import { ChatAvatarContainerView } from "./ChatAvatarContainerView.jsx";
-import { LoadingIsAssistantTypingView } from "./LoadingIsAssistantTypingView.jsx";
+import { ChatAvatarContainer } from "./ChatAvatarContainer.jsx";
+import { AssistantTypingIndicator } from "./AssistantTypingIndicator.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 export function ResponseDeltaMessageView({
   response,
@@ -16,22 +15,22 @@ export function ResponseDeltaMessageView({
   showThinkingBlock,
   contentWidth,
 }) {
-  let messages = React.useMemo(
-      () => (response.messages || []).filter(Boolean),
-      [response.messages],
-    ),
-    options = {
-      role: "assistant",
-      model: response.model,
-      ...deltaMessage,
-    },
-    hasTextContentResult =
-      loading &&
-      hasTextContent(deltaMessage) &&
-      getToolCalls(deltaMessage).length === 0;
+  const messages = useMemo(
+    () => (response.messages || []).filter(Boolean),
+    [response.messages],
+  );
+  const options = {
+    role: "assistant",
+    model: response.model,
+    ...deltaMessage,
+  };
+  const hasTextContentResult =
+    loading &&
+    hasTextContent(deltaMessage) &&
+    getToolCalls(deltaMessage).length === 0;
   return (
     <>
-      <ChatAvatarContainerView
+      <ChatAvatarContainer
         messages={messages}
         loading={loading}
         deltaMessage={deltaMessage}
@@ -66,10 +65,7 @@ export function ResponseDeltaMessageView({
             maxWidth: contentWidth,
           }}
         >
-          <LoadingIsAssistantTypingView
-            loading={true}
-            isAssistantTyping={true}
-          />
+          <AssistantTypingIndicator loading={true} isAssistantTyping={true} />
         </Stack>
       ) : null}
     </>

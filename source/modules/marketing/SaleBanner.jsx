@@ -1,52 +1,56 @@
 import { CloseIcon } from "../icons/CloseIcon.jsx";
 import { ArrowRightIcon } from "../icons/ArrowRightIcon.jsx";
-import "react/jsx-runtime";
 import { useLocalizedPath } from "../state/SiteLocationContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { SaleCouponButton, CouponCodeCopyButton } from "./SaleCouponButton.jsx";
 import { useActivePromotion } from "./ActivePromotionHook.jsx";
-import * as React from "react";
+import { useLayoutEffect, useState } from "react";
 import {
   getSaleBannerDismissedKey,
   BUY_PATH,
 } from "../i18n/MarketingRouteCatalog.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
-let SaleBannerApi;
-let text = "--sale-banner-height";
+const text = "--sale-banner-height";
 function SaleBanner() {
-  let { _: _ } = useLingui(),
-    campaign = useActivePromotion(),
-    localizedPath = useLocalizedPath(),
-    value = campaign ? getSaleBannerDismissedKey(campaign.promotionId) : null,
-    [state, setState] = React.useState(null);
-  React.useLayoutEffect(() => {
-    value &&
+  const { _ } = useLingui();
+  const campaign = useActivePromotion();
+  const localizedPath = useLocalizedPath();
+  const saleBannerDismissedKey = campaign
+    ? getSaleBannerDismissedKey(campaign.promotionId)
+    : null;
+  const [state, setState] = useState(null);
+  useLayoutEffect(() => {
+    if (saleBannerDismissedKey) {
       setState({
-        key: value,
+        key: saleBannerDismissedKey,
         dismissed: ((value2) => {
           try {
             return window.localStorage.getItem(value2) === "1";
           } catch (error) {
             return false;
           }
-        })(value),
+        })(saleBannerDismissedKey),
       });
-  }, [value]);
-  let isMissing = !!value && state?.key === value && !state.dismissed;
-  React.useLayoutEffect(() => {
+    }
+  }, [saleBannerDismissedKey]);
+  const isMissing =
+    !!saleBannerDismissedKey &&
+    state?.key === saleBannerDismissedKey &&
+    !state.dismissed;
+  useLayoutEffect(() => {
     if (!isMissing) return;
-    let style = document.documentElement.style;
+    const style = document.documentElement.style;
     style.setProperty(text, "2.25rem");
     return () => style.removeProperty(text);
   }, [isMissing]);
   if (!isMissing) return null;
-  let { percentOff, code, endDate, endDateShort } = campaign;
+  const { percentOff, code, endDate, endDateShort } = campaign;
   return (
     <div
       role="region"
       aria-label={_({
-        id: "yHdbuH",
+        id: "yHdbuH" /* Sale */,
       })}
       data-element-id="marketing-sale-banner-panel"
       className="sticky top-0 z-[60] flex h-9 items-center bg-gradient-to-r from-pink-500 to-red-600 text-white"
@@ -73,7 +77,7 @@ function SaleBanner() {
           </Text>
           <Trans
             id="h6P_DK"
-            values={{
+            /* {percentOff}% off Premium */ values={{
               percentOff,
             }}
           />
@@ -81,7 +85,7 @@ function SaleBanner() {
         <span aria-hidden="true">·</span>
         <Text layout="inlineFlex" className="items-center" gap="1.5">
           <Text hidden className="lg:inline">
-            <Trans id="G5u0JQ" />
+            <Trans id="G5u0JQ" /* Use code */ />
           </Text>
           <CouponCodeCopyButton code={code} />
         </Text>
@@ -90,7 +94,7 @@ function SaleBanner() {
           <Text hidden className="lg:inline">
             <Trans
               id="Q-niJN"
-              values={{
+              /* Ends {endDate} */ values={{
                 endDate,
               }}
             />
@@ -98,7 +102,7 @@ function SaleBanner() {
           <span className="lg:hidden">
             <Trans
               id="Z2PtAw"
-              values={{
+              /* Ends {endDateShort} */ values={{
                 endDateShort,
               }}
             />
@@ -109,7 +113,7 @@ function SaleBanner() {
           data-element-id="marketing-sale-banner-cta-link"
           className="hidden items-center gap-1 rounded-md bg-white px-2 py-0.5 text-xs font-semibold text-red-600 hover:bg-red-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:inline-flex"
         >
-          <Trans id="ADdmVT" />
+          <Trans id="ADdmVT" /* Get the deal */ />
           <ArrowRightIcon className="h-3 w-3" />
         </a>
       </Row>
@@ -117,17 +121,17 @@ function SaleBanner() {
         type="button"
         onClick={() => {
           try {
-            window.localStorage.setItem(value, "1");
+            window.localStorage.setItem(saleBannerDismissedKey, "1");
           } catch (error) {
             console.error(error);
           }
           setState({
-            key: value,
+            key: saleBannerDismissedKey,
             dismissed: true,
           });
         }}
         aria-label={_({
-          id: "1QfxQT",
+          id: "1QfxQT" /* Dismiss */,
         })}
         data-element-id="marketing-sale-banner-dismiss-button"
         className="me-1 flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-white/90 hover:bg-white/15 hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-white sm:me-2"
@@ -137,7 +141,7 @@ function SaleBanner() {
     </div>
   );
 }
-SaleBannerApi = {
+const SaleBannerApi = {
   default: SaleBanner,
 };
 export { SaleBannerApi };

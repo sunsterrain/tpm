@@ -1,10 +1,11 @@
 import { CheckCircleFilledIcon } from "../icons/CheckCircleFilledIcon.jsx";
 import {
-  WidthHeightView2,
+  CircleLineIcon,
   licenseComparisonRows,
   FeatureDescription,
 } from "../ChatPage.jsx";
-import { joinClassNames } from "../ChatUtilities.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+import "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { Text } from "../components/ui/Text.jsx";
 import { Heading } from "../components/ui/Heading.jsx";
@@ -14,36 +15,28 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 export function LicenseCostComparison() {
-  let { i18n, _: _ } = useLingui(),
-    value = (
-      <Text
-        layout="inlineFlex"
-        noShrink
-        className="items-center justify-center"
-      >
-        <CheckCircleFilledIcon className="w-4 h-4 text-blue-600 dark:text-blue-500" />
-      </Text>
-    ),
-    value2 = (
-      <Text
-        layout="inlineFlex"
-        noShrink
-        className="items-center justify-center"
-      >
-        <WidthHeightView2 className="w-4 h-4 text-orange-400 dark:text-orange-300" />
-      </Text>
-    ),
-    text = "border-t border-slate-900/10 dark:border-white/10";
+  const { i18n, _ } = useLingui();
+  const textNode = (
+    <Text layout="inlineFlex" noShrink className="items-center justify-center">
+      <CheckCircleFilledIcon className="w-4 h-4 text-blue-600 dark:text-blue-500" />
+    </Text>
+  );
+  const textNode2 = (
+    <Text layout="inlineFlex" noShrink className="items-center justify-center">
+      <CircleLineIcon className="w-4 h-4 text-orange-400 dark:text-orange-300" />
+    </Text>
+  );
+  const text = "border-t border-slate-900/10 dark:border-white/10";
   return (
     <Stack as="section" mt="20" textAlign="start" space="8">
       <Stack textAlign="center" space="2">
         <Heading scale="xl2" className="sm:text-3xl" weight="semibold">
-          <Trans id="6nIz3E" />
+          <Trans id="6nIz3E" /* One license vs. monthly subscriptions */ />
         </Heading>
         <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300">
           <Trans
             id="vzMeTv"
-            components={{
+            /* How TypingMind compares to <0>ChatGPT Plus and Claude Pro</0> */ components={{
               0: <Text inlineBlock />,
             }}
           />
@@ -78,7 +71,7 @@ export function LicenseCostComparison() {
               textSize="base"
               weight="semibold"
             >
-              <Trans id="8bo68k" />
+              <Trans id="8bo68k" /* ChatGPT Plus/Claude Pro */ />
             </Stack>
           </ResponsiveGrid>
           <Stack
@@ -112,7 +105,7 @@ export function LicenseCostComparison() {
                     index > 0 ? text : "",
                   )}
                 >
-                  <span className="sm:mt-0.5">{value}</span>
+                  <span className="sm:mt-0.5">{textNode}</span>
                   <span>
                     <FeatureDescription
                       features={licenseComparisonRow.typingmind}
@@ -131,7 +124,7 @@ export function LicenseCostComparison() {
                     index > 0 ? text : "",
                   )}
                 >
-                  <span className="sm:mt-0.5">{value2}</span>
+                  <span className="sm:mt-0.5">{textNode2}</span>
                   <span>
                     <FeatureDescription
                       features={licenseComparisonRow.subs}
@@ -164,7 +157,7 @@ export function LicenseCostComparison() {
               </Paragraph>
               <div className="space-y-2 rounded-2xl border-2 border-blue-600 dark:border-blue-400 p-3">
                 <Row gap="1.5" textSize="base" weight="semibold">
-                  {value}
+                  {textNode}
                   <InlineRow gap="1">
                     <img
                       src="/logo.png"
@@ -189,7 +182,7 @@ export function LicenseCostComparison() {
                   weight="semibold"
                   className="text-slate-700 dark:text-slate-300"
                 >
-                  {value2}
+                  {textNode2}
                   <span>ChatGPT Plus / Claude Pro</span>
                 </Row>
                 <p className="ps-6 text-sm text-slate-800 dark:text-slate-200">

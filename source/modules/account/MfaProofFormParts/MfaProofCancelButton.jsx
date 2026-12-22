@@ -1,0 +1,217 @@
+import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
+import { ThemedButton } from "../../ui/ThemedButton.jsx";
+import { WarningTriangleIcon } from "../../icons/WarningTriangleIcon.jsx";
+import { useState } from "react";
+import "../MfaProofForm.jsx";
+import { MfaCodeForm } from "../MfaVerificationForm.jsx";
+import {
+  WARNING_NOTICE_CLASS,
+  ERROR_NOTICE_CLASS,
+} from "../../ui/AccountFormStyles.jsx";
+import { MutedText } from "../../components/ui/MutedText.jsx";
+import { TextLinkButton } from "../../components/ui/TextLinkButton.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
+import "../../ChatUtilities.jsx";
+import {
+  authenticateWithPasskey,
+  getMfaErrorMessage,
+} from "../MfaVerificationForm.jsx";
+import { Trans } from "@lingui/react";
+import { Stack } from "../../components/ui/Stack.jsx";
+import { Column } from "../../components/ui/Column.jsx";
+import { Row } from "../../components/ui/Row.jsx";
+import { WarningAlert } from "../../components/blocks/WarningAlert.jsx";
+export function MfaProofCancelButton({
+  submitLabel,
+  submitTheme = "blue",
+  onSubmit,
+  onCancel,
+  loading,
+  error,
+  errorAction,
+  hasAuthenticator,
+  canUsePasskey,
+  allowRecoveryCode = true,
+  fullWidthSubmit = false,
+  showHelp = true,
+  onMethodChange,
+  disabled = false,
+  unavailableMessage,
+  "data-element-id": value,
+}) {
+  const hasAuthenticator2 = hasAuthenticator || allowRecoveryCode;
+  const [_, callback] = useState(canUsePasskey ? "passkey" : "code");
+  const [flag, setFlag] = useState(false);
+  const [state, setState] = useState(null);
+  const [flag2, setFlag2] = useState(false);
+  const error2 = flag2 ? null : error;
+  const handleSubmit = async (proof) => {
+    setFlag2(false);
+    await onSubmit(proof);
+  };
+  const callback2 = (value3) => {
+    setState(null);
+    setFlag2(true);
+    callback(value3);
+    if (value3 === "passkey") {
+      onMethodChange?.("passkey");
+    } else {
+      onMethodChange?.(hasAuthenticator ? "totp" : "recovery_code");
+    }
+  };
+  const handleClick = async () => {
+    setFlag(true);
+    setState(null);
+    const { proof, error } = await authenticateWithPasskey();
+    setFlag(false);
+    if (error) {
+      setState(
+        getMfaErrorMessage({
+          json: error,
+        }),
+      );
+    } else {
+      await handleSubmit(proof);
+    }
+  };
+  if (!canUsePasskey && !hasAuthenticator2)
+    return (
+      <Column data-element-id={value} gap="3">
+        <WarningAlert className={joinClassNames(WARNING_NOTICE_CLASS)}>
+          <Stack minZero grow>
+            {unavailableMessage}
+          </Stack>
+        </WarningAlert>
+        {onCancel ? (
+          <Row justify="end" align="none">
+            <ThemedButton
+              data-element-id="mfa-proof-cancel-button"
+              theme="light-slate"
+              onClick={onCancel}
+            >
+              <Trans id="dEgA5A" /* Cancel */ />
+            </ThemedButton>
+          </Row>
+        ) : null}
+      </Column>
+    );
+  if (_ === "code" || !canUsePasskey)
+    return (
+      <MfaCodeForm
+        data-element-id={value}
+        submitLabel={submitLabel}
+        submitTheme={submitTheme}
+        onSubmit={handleSubmit}
+        onCancel={onCancel}
+        loading={loading}
+        error={error2}
+        errorAction={errorAction}
+        allowRecoveryCode={allowRecoveryCode}
+        allowAuthenticator={hasAuthenticator}
+        fullWidthSubmit={fullWidthSubmit}
+        showHelp={showHelp}
+        onMethodChange={onMethodChange}
+        disabled={disabled}
+        extraMethodAction={
+          canUsePasskey ? (
+            <TextLinkButton
+              type="button"
+              data-element-id="mfa-use-passkey-button"
+              className="py-1"
+              disabled={loading || disabled}
+              onClick={() => callback2("passkey")}
+            >
+              <Trans id="IPYRha" /* Use a passkey instead */ />
+            </TextLinkButton>
+          ) : null
+        }
+      />
+    );
+  const isDisabled = loading || flag;
+  const error3 = state || error2;
+  return (
+    <Column data-element-id={value} gap="2">
+      {showHelp ? (
+        <MutedText as="p">
+          <Trans
+            id="5gGH3B" /* Confirm it's you with your passkey. Your browser will ask for your fingerprint, face, scre... */
+          />
+        </MutedText>
+      ) : null}
+      {hasAuthenticator2 ? (
+        <Column align="start">
+          <TextLinkButton
+            type="button"
+            data-element-id="mfa-use-code-button"
+            className="-my-2.5 py-2.5"
+            disabled={isDisabled || disabled}
+            onClick={() => callback2("code")}
+          >
+            {hasAuthenticator ? (
+              <Trans id="ThpfvJ" /* Use your authenticator app instead */ />
+            ) : (
+              <Trans id="8wYUzl" /* Use a recovery code instead */ />
+            )}
+          </TextLinkButton>
+        </Column>
+      ) : null}
+      {error3 ? (
+        <Row
+          role="alert"
+          align="start"
+          gap="2"
+          mt="2"
+          className={joinClassNames(ERROR_NOTICE_CLASS)}
+        >
+          <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
+          <Stack minZero grow>
+            <div>{error3}</div>
+            {errorAction && !state ? <Stack mt="2">{errorAction}</Stack> : null}
+          </Stack>
+        </Row>
+      ) : null}
+      <Row
+        gap="2"
+        mt="2"
+        className={joinClassNames(
+          fullWidthSubmit
+            ? "flex-col"
+            : "flex-col-reverse sm:flex-row sm:justify-end",
+        )}
+        align="none"
+      >
+        {onCancel && !fullWidthSubmit ? (
+          <ThemedButton
+            data-element-id="mfa-proof-cancel-button"
+            theme="light-slate"
+            onClick={onCancel}
+            disabled={isDisabled}
+          >
+            <Trans id="dEgA5A" /* Cancel */ />
+          </ThemedButton>
+        ) : null}
+        <ThemedButton
+          data-element-id="mfa-proof-passkey-button"
+          theme={submitTheme}
+          disabled={isDisabled || disabled}
+          className={fullWidthSubmit ? "w-full !h-11" : ""}
+          onClick={handleClick}
+        >
+          {isDisabled ? <LoadingSpinner /> : null}
+          {submitLabel}
+        </ThemedButton>
+        {onCancel && fullWidthSubmit ? (
+          <ThemedButton
+            data-element-id="mfa-proof-cancel-button"
+            theme="transparent"
+            className="w-full !h-11"
+            onClick={onCancel}
+            disabled={isDisabled}
+          >
+            <Trans id="dEgA5A" /* Cancel */ />
+          </ThemedButton>
+        ) : null}
+      </Row>
+    </Column>
+  );
+}

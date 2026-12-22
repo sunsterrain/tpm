@@ -5,17 +5,18 @@ import { ConfirmationButton } from "../ui/ConfirmationButton.jsx";
 import { CheckIcon } from "../icons/CheckIcon.jsx";
 import { SidebarIconButton } from "../ui/SidebarIconButton.jsx";
 import {
-  FillSecondaryfillView3,
+  ArrowRightFromFrameIcon,
   NarrowResponseIcon,
   WidenResponseIcon,
-  PromptView,
-  MultiResponseReplyButtonView,
-  InputQueueView,
+  FinalizeInstructionDetails,
+  MultiResponseReplyButton,
+  InputQueue,
 } from "../ChatPage.jsx";
 import { ModelAndProviderIcons } from "../providers/ModelAndProviderIcons.jsx";
-import { joinClassNames } from "../ChatUtilities.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+import "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
-import * as React from "react";
+import { useEffect, useState } from "react";
 import { ResponseDeltaMessageView } from "./ResponseDeltaMessageView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
@@ -46,36 +47,34 @@ export function ResponseItem({
   showMultiResponseInfo,
   readOnly = false,
 }) {
-  let { _: _ } = useLingui(),
-    [deltaMessage, setDeltaMessage] = React.useState(null),
-    [loading, setLoading] = React.useState(
-      !!generator && !generator.isClosed(),
-    ),
-    [inputQueue, setInputQueue] = React.useState([]);
-  React.useEffect(() => {
+  const { _ } = useLingui();
+  const [deltaMessage, setDeltaMessage] = useState(null);
+  const [loading, setLoading] = useState(!!generator && !generator.isClosed());
+  const [inputQueue, setInputQueue] = useState([]);
+  useEffect(() => {
     if (!generator || generator.isClosed()) {
       setLoading(false);
       setDeltaMessage(null);
       return;
     }
-    let helper = (deltaMessage2) => {
-        setDeltaMessage(deltaMessage2);
-      },
-      helper2 = () => {
-        setLoading(false);
-        setDeltaMessage(null);
-      },
-      helper3 = (inputQueue2) => {
-        setInputQueue(inputQueue2);
-      };
+    const updateDeltaMessage = (deltaMessage) => {
+      setDeltaMessage(deltaMessage);
+    };
+    const helper2 = () => {
+      setLoading(false);
+      setDeltaMessage(null);
+    };
+    const updateInputQueue = (inputQueue) => {
+      setInputQueue(inputQueue);
+    };
     setLoading(true);
-    generator.on("streamTextChunk", helper);
+    generator.on("streamTextChunk", updateDeltaMessage);
     generator.on("closed", helper2);
-    generator.on("queuedMessagesChanged", helper3);
+    generator.on("queuedMessagesChanged", updateInputQueue);
     return () => {
-      generator.off("streamTextChunk", helper);
+      generator.off("streamTextChunk", updateDeltaMessage);
       generator.off("closed", helper2);
-      generator.off("queuedMessagesChanged", helper3);
+      generator.off("queuedMessagesChanged", updateInputQueue);
     };
   }, [generator, response]);
   return (
@@ -117,7 +116,7 @@ export function ResponseItem({
             <Text position="relative">
               {response.combined ? (
                 <span className="w-7 h-7 bg-gray-200 dark:bg-gray-700 rounded-full relative flex items-center justify-center">
-                  <FillSecondaryfillView3 />
+                  <ArrowRightFromFrameIcon />
                   <span className="absolute -bottom-2 -end-2">
                     <ModelAndProviderIcons
                       model={response.model}
@@ -138,7 +137,7 @@ export function ResponseItem({
             <Text tone="captionGray" weight="semibold" scale="xs">
               {response.combined
                 ? _({
-                    id: "C5ATQG",
+                    id: "C5ATQG" /* Finalized response */,
                   })
                 : modelInfo?.title}
             </Text>
@@ -157,7 +156,7 @@ export function ResponseItem({
               )}
               data-tooltip-id="global"
               data-tooltip-content={_({
-                id: "GIuupZ",
+                id: "GIuupZ" /* Adjust width */,
               })}
             >
               {widenResponse ? (
@@ -185,10 +184,10 @@ export function ResponseItem({
                 data-tooltip-content={_(
                   isPrimary
                     ? {
-                        id: "Td1yRL",
+                        id: "Td1yRL" /* Current primary response */,
                       }
                     : {
-                        id: "IihslU",
+                        id: "IihslU" /* Set as primary response */,
                       },
                 )}
               >
@@ -210,13 +209,13 @@ export function ResponseItem({
                     weight="semibold"
                     scale="sm"
                   >
-                    <Trans id="go7MC4" />
+                    <Trans id="go7MC4" /* Delete? */ />
                   </Text>
                 )}
                 className="text-gray-400 hover:text-gray-500 dark:hover:text-white/80 hover:bg-black/5 dark:hover:bg-white/20 rounded-md px-2 transition-colors h-9 flex items-center justify-center"
                 data-tooltip-id="global"
                 data-tooltip-content={_({
-                  id: "BMEj6I",
+                  id: "BMEj6I" /* Delete this response */,
                 })}
               >
                 <TrashIcon className="w-5 h-5" />
@@ -235,10 +234,10 @@ export function ResponseItem({
                 extraClassName="text-gray-400 hover:text-gray-500"
                 data-tooltip-id="global"
                 data-tooltip-content={_({
-                  id: "ZCKc3z",
+                  id: "ZCKc3z" /* About this response */,
                 })}
                 aria-label={_({
-                  id: "ZCKc3z",
+                  id: "ZCKc3z" /* About this response */,
                 })}
               >
                 <InfoCircleIcon className="w-5 h-5" />
@@ -248,7 +247,7 @@ export function ResponseItem({
         </SplitRow>
         <div data-element-id="multi-response-content">
           {response.combined ? (
-            <PromptView prompt={response.finalizePrompt} />
+            <FinalizeInstructionDetails prompt={response.finalizePrompt} />
           ) : null}
           <ResponseDeltaMessageView
             response={response}
@@ -278,15 +277,15 @@ export function ResponseItem({
               onClick={() => generator?.stop()}
               data-element-id="multi-response-stop-button"
             >
-              <Trans id="ygCKqB" />
+              <Trans id="ygCKqB" /* Stop */ />
             </ThemedButton>
           </Stack>
         ) : (
-          <MultiResponseReplyButtonView onSend={onReply} />
+          <MultiResponseReplyButton onSend={onReply} />
         )}
         {inputQueue?.length ? (
           <div className="absolute bottom-4 end-4">
-            <InputQueueView inputQueue={inputQueue} />
+            <InputQueue inputQueue={inputQueue} />
           </div>
         ) : null}
       </Stack>

@@ -1,18 +1,18 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { SecretInput } from "../ui/SecretInput.jsx";
-import "react/jsx-runtime";
 import { Trans } from "@lingui/react";
-import * as React from "react";
+import { useEffect, useState } from "react";
 import { isMaskedSecret } from "../Toolbox.jsx";
-import { joinClassNames } from "../ChatUtilities.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+import "../ChatUtilities.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { MutedCaptionBlock } from "../components/common/MutedCaptionBlock.jsx";
 import { SelectField } from "../components/ui/SelectField.jsx";
-let text =
+const text =
   "disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base sm:text-sm dark:placeholder:text-slate-400 px-3 py-2.5 focus:ring-blue-600 focus:ring-2 focus:ring-inset grow w-full border-none rounded-lg";
 function PluginUserSettingsForm({
   userSettings,
@@ -21,33 +21,35 @@ function PluginUserSettingsForm({
   readOnly,
   showInput = true,
 }) {
-  let [state, setState] = React.useState(entries),
-    [flag, setFlag] = React.useState(false),
-    handleClick = async () => {
-      setFlag(true);
-      try {
-        await onSave(state);
-      } catch (error) {
-        console.error(error);
-      }
-      setFlag(false);
-    };
-  React.useEffect(() => {
+  const [state, setState] = useState(entries);
+  const [showLoadingSpinner, setFlag] = useState(false);
+  const handleClick = async () => {
+    setFlag(true);
+    try {
+      await onSave(state);
+    } catch (error) {
+      console.error(error);
+    }
+    setFlag(false);
+  };
+  useEffect(() => {
     setState(entries);
   }, [entries]);
-  let value = Object.keys(state).some((item) => state[item] !== entries[item]);
+  const value = Object.keys(state).some(
+    (item) => state[item] !== entries[item],
+  );
   return (
     <Column gap="4">
       {(userSettings || []).length === 0 ? (
         <Paragraph layout="center" tone="soft" padding="4">
-          <Trans id="saqKEO" />
+          <Trans id="saqKEO" /* This plugin does not require any settings. */ />
         </Paragraph>
       ) : null}
       <Stack space="2">
-        {(userSettings || []).map((item, index) => (
+        {(userSettings || []).map((userSetting, index) => (
           <Column
             data-element-id="plugins-user-settings-item"
-            data-element-key={item.name}
+            data-element-key={userSetting.name}
             gap="2"
             key={index}
           >
@@ -58,21 +60,21 @@ function PluginUserSettingsForm({
                 layout="block"
                 leading="6"
                 className={joinClassNames(
-                  item.required && !state[item.name]
+                  userSetting.required && !state[userSetting.name]
                     ? "text-red-600 dark:text-red-400"
                     : "",
                 )}
               >
-                {item.label}
-                {item.required ? " *" : ""}
+                {userSetting.label}
+                {userSetting.required ? " *" : ""}
               </FieldLabel>
-              {item.description ? (
-                <MutedCaptionBlock>{item.description}</MutedCaptionBlock>
+              {userSetting.description ? (
+                <MutedCaptionBlock>{userSetting.description}</MutedCaptionBlock>
               ) : null}
             </div>
             {showInput ? (
               <>
-                {item.type === "enum" ? (
+                {userSetting.type === "enum" ? (
                   <SelectField
                     data-element-id="plugins-user-settings-select"
                     id="model"
@@ -80,59 +82,59 @@ function PluginUserSettingsForm({
                     scale="selectTall"
                     rounded="lg"
                     layout="plain"
-                    value={state[item.name]}
+                    value={state[userSetting.name]}
                     onChange={(event) => {
                       setState((previousState) => ({
                         ...previousState,
-                        [item.name]: event.target.value,
+                        [userSetting.name]: event.target.value,
                       }));
                     }}
-                    disabled={flag || readOnly}
+                    disabled={showLoadingSpinner || readOnly}
                   >
                     <option value={""}>
-                      <Trans id="nMAlk3" />
+                      <Trans id="nMAlk3" /* (Default) */ />
                     </option>
-                    {(item.values || []).map((item2, index2) => (
-                      <option value={item2} key={index2}>
-                        {item.valueLabels?.[item2] ?? item2}
+                    {(userSetting.values || []).map((item2, index) => (
+                      <option value={item2} key={index}>
+                        {userSetting.valueLabels?.[item2] ?? item2}
                       </option>
                     ))}
                   </SelectField>
-                ) : item.type === "password" ||
-                  isMaskedSecret(entries[item.name]) ? (
+                ) : userSetting.type === "password" ||
+                  isMaskedSecret(entries[userSetting.name]) ? (
                   <SecretInput
                     data-element-id="plugins-user-settings-secret-input"
-                    type={item.type || "text"}
-                    placeholder={item.placeholder || item.label}
+                    type={userSetting.type || "text"}
+                    placeholder={userSetting.placeholder || userSetting.label}
                     className={text}
-                    value={state[item.name]}
-                    disabled={flag || readOnly}
+                    value={state[userSetting.name]}
+                    disabled={showLoadingSpinner || readOnly}
                     onChange={(event) => {
                       setState((previousState) => ({
                         ...previousState,
-                        [item.name]: event,
+                        [userSetting.name]: event,
                       }));
                     }}
                   />
                 ) : (
                   <input
                     data-element-id="plugins-user-settings-input"
-                    type={item.type || "text"}
-                    placeholder={item.placeholder || item.label}
+                    type={userSetting.type || "text"}
+                    placeholder={userSetting.placeholder || userSetting.label}
                     className={text}
                     autoComplete="new-password"
                     data-1p-ignore={true}
                     data-lpignore="true"
-                    value={state[item.name] || ""}
-                    disabled={flag || readOnly}
+                    value={state[userSetting.name] || ""}
+                    disabled={showLoadingSpinner || readOnly}
                     onChange={(event) => {
-                      let NumberResult =
-                        item.type === "number"
+                      const NumberResult =
+                        userSetting.type === "number"
                           ? Number(event.target.value)
                           : event.target.value;
                       setState((previousState) => ({
                         ...previousState,
-                        [item.name]: NumberResult,
+                        [userSetting.name]: NumberResult,
                       }));
                     }}
                   />
@@ -146,14 +148,14 @@ function PluginUserSettingsForm({
         <ThemedButton
           data-element-id="plugins-user-settings-save-button"
           onClick={handleClick}
-          disabled={!value || flag || readOnly}
+          disabled={!value || showLoadingSpinner || readOnly}
           type="submit"
           theme="blue"
           className="w-fit"
         >
-          {flag ? <LoadingSpinner /> : null}
+          {showLoadingSpinner ? <LoadingSpinner /> : null}
           <span>
-            <Trans id="tfDRzk" />
+            <Trans id="tfDRzk" /* Save */ />
           </span>
         </ThemedButton>
       )}

@@ -1,4 +1,4 @@
-export let testimonialBadgeSources = [
+export const testimonialBadgeSources = [
   "setapp",
   "capterra",
   "trustpilot",

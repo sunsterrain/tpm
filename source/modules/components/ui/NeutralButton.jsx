@@ -1,4 +1,4 @@
-import { joinClassNames } from "../../ChatUtilitiesParts/helpers/joinClassNames.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
 import { NEUTRAL_BUTTON_CLASS } from "../../ui/AccountFormStyles.jsx";
 
 // A plain grey button with a hover background.

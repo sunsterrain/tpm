@@ -15,14 +15,13 @@ import "./icons/ChevronDownIcon.jsx";
 import "./icons/CheckIcon.jsx";
 import "./icons/StarFilledIcon.jsx";
 import "./icons/LoadingSpinner.jsx";
-import "react/jsx-runtime";
 import "./LocaleCookie.jsx";
 import "./Localization.jsx";
 import "@lingui/core";
 import "@lingui/react";
 import * as PaddlePaddleJsImport from "@paddle/paddle-js";
 import "@sentry/browser";
-import * as React from "react";
+import { memo } from "react";
 import "./Dialog.jsx";
 import "./Account.jsx";
 import "./Session.jsx";
@@ -121,7 +120,7 @@ import "./icons/InfoCircleIcon.jsx";
 import "./icons/TrashIcon.jsx";
 import "./attachments/DocumentUploadAndTextInput.jsx";
 import "./data/BuiltInPluginCatalog.jsx";
-import JsCookieJsCookie from "js-cookie";
+import Cookies from "js-cookie";
 import "./icons/CloseIcon.jsx";
 import "./i18n/SnapshotErrorTranslations.jsx";
 import "./ui/StyledTextInput.jsx";
@@ -162,7 +161,6 @@ import "./icons/MoreVerticalIcon.jsx";
 import "./icons/QuotationAndChatIcons.jsx";
 import "./icons/RadialIndicatorIcon.jsx";
 import "./ProviderSettings.jsx";
-import "./ui/JoinClassNames.jsx";
 import "./Recording.jsx";
 import "./icons/MicrophoneIcon.jsx";
 import "./chat/ArtifactCardsAndSearchSources.jsx";
@@ -222,7 +220,7 @@ import "./icons/OverlappingSquaresIcon.jsx";
 import "./icons/StarOutlineIcon.jsx";
 import "./i18n/DateTimeFormatting.jsx";
 import "./agents/PromptTagsInput.jsx";
-import "./MermaidView.jsx";
+import "./CodeBlock.jsx";
 import "./chat/AttachmentAndImageViewer.jsx";
 import "./icons/RadialSpinnerIcon.jsx";
 import "./ui/TabBar.jsx";
@@ -261,78 +259,76 @@ import "fast-json-stable-stringify";
 import "lodash/pick";
 import "lodash/omit";
 import "./providers/ProviderToolConstants.jsx";
-let map;
-let promise;
 const initializePaddle = PaddlePaddleJsImport.initializePaddle;
-let useDontShowStorageLimitPopup = createPersistedState(
+const useDontShowStorageLimitPopup = createPersistedState(
   "useDontShowStorageLimitPopup",
 );
 import "./ChatPageParts/CloudStorageLimitDialog.jsx";
 import { createLocalizedLink } from "./ChatPageParts/LocalizedLink.jsx";
-let LocalizedLink = createLocalizedLink();
+const LocalizedLink = createLocalizedLink();
 import "./ChatPageParts/ReviewRatings.jsx";
-import "./ChatPageParts/PromotionView.jsx";
-import "./ChatPageParts/PricingSaleHeadlinePanelView.jsx";
+import "./ChatPageParts/PromotionCountdown.jsx";
+import "./ChatPageParts/PricingSaleHeadlinePanel.jsx";
 import { createFrequentlyAskedQuestions } from "./ChatPageParts/frequentlyAskedQuestions.jsx";
-let frequentlyAskedQuestions = createFrequentlyAskedQuestions();
+const frequentlyAskedQuestions = createFrequentlyAskedQuestions();
 import "./ChatPageParts/ShowTitleView.jsx";
-let useLicenseKey = createPersistedState("useLicenseKey");
-import "./ChatPageParts/UpgradeLicenseButtonView.jsx";
+const useLicenseKey = createPersistedState("useLicenseKey");
+import "./ChatPageParts/UpgradeLicenseButton.jsx";
 import { createReviewAvatarPositions } from "./ChatPageParts/reviewAvatarPositions.jsx";
-let reviewAvatarPositions = createReviewAvatarPositions();
-import "./ChatPageParts/TestimonialShowSourceView.jsx";
+const reviewAvatarPositions = createReviewAvatarPositions();
+import "./ChatPageParts/TestimonialCard.jsx";
 import { createCustomerReviews } from "./ChatPageParts/customerReviews.jsx";
-let customerReviews = createCustomerReviews();
+const customerReviews = createCustomerReviews();
 import "./ChatPageParts/CoinsIcon.jsx";
 import "./ChatPageParts/ApiKeyIcon.jsx";
 import "./ChatPageParts/ChatBubbleIcon.jsx";
-let useLicenseKey2 = createPersistedState("useLicenseKey");
+const useLicenseKey2 = createPersistedState("useLicenseKey");
 import { createLicensePlans } from "./ChatPageParts/licensePlans.jsx";
-let licensePlans = createLicensePlans();
+const licensePlans = createLicensePlans();
 import { createPlanFeatures } from "./ChatPageParts/planFeatures.jsx";
-let planFeatures = createPlanFeatures();
+const planFeatures = createPlanFeatures();
 import { createPricingSections } from "./ChatPageParts/pricingSections.jsx";
-let pricingSections = createPricingSections();
+const pricingSections = createPricingSections();
 import "./ChatPageParts/LicensePricing.jsx";
 import "./ChatPageParts/LicenseCostComparison.jsx";
-import "./ChatPageParts/PlansRenderBuyButtonView.jsx";
-let useNewBackgroundBadgeClosed = createPersistedState(
+import "./ChatPageParts/PlansRenderBuyButton.jsx";
+const useNewBackgroundBadgeClosed = createPersistedState(
   "useNewBackgroundBadgeClosed",
 );
 import "./ChatPageParts/BackgroundModeButton.jsx";
 import "./ChatPageParts/BingSearchIcon.jsx";
 import "./ChatPageParts/AgentCombobox.jsx";
-import "./ChatPageParts/AgentMemoriesPopoverView.jsx";
+import "./ChatPageParts/AgentMemoriesPopover.jsx";
 import "./ChatPageParts/CurrentCharacter.jsx";
-let useChatRightPanelWidth = createPersistedState("useChatRightPanelWidth");
-import "./ChatPageParts/ChatRightPanelView.jsx";
-import "./ChatPageParts/InputLanguageView.jsx";
+const useChatRightPanelWidth = createPersistedState("useChatRightPanelWidth");
+import "./ChatPageParts/ChatRightPanel.jsx";
+import "./ChatPageParts/ToolboxCodeInput.jsx";
 import "./ChatPageParts/ToolCallDetails.jsx";
-import "./ChatPageParts/MessageUserAvatarButtonView.jsx";
-import "./ChatPageParts/GroupExpandedView.jsx";
-import "./ChatPageParts/ChatAvatarContainerView.jsx";
-import "./ChatPageParts/ModelSearchInputView.jsx";
-let useFinalizeResponseSettings = createPersistedState(
+import "./ChatPageParts/MessageUserAvatarButton.jsx";
+import "./ChatPageParts/ActivityGroup.jsx";
+import "./ChatPageParts/ChatAvatarContainer.jsx";
+import "./ChatPageParts/ModelSearchInput.jsx";
+const useFinalizeResponseSettings = createPersistedState(
   "useFinalizeResponseSettings",
 );
-import "./ChatPageParts/FinalizeResponseResetPromptButtonView.jsx";
-import "./ChatPageParts/LoadingIsAssistantTypingView.jsx";
+import "./ChatPageParts/FinalizeResponseResetPromptButton.jsx";
+import "./ChatPageParts/AssistantTypingIndicator.jsx";
 import "./ChatPageParts/ResponseDeltaMessageView.jsx";
 import "./ChatPageParts/ResponseItem.jsx";
-let useContentWidth = createPersistedState("useContentWidth");
-let useWidenMultiResponse = createPersistedState("useWidenMultiResponse");
+const useContentWidth = createPersistedState("useContentWidth");
+const useWidenMultiResponse = createPersistedState("useWidenMultiResponse");
 import "./ChatPageParts/MultiResponseGroup.jsx";
 import "./ChatPageParts/CharacterSummary.jsx";
-import "./ChatPageParts/ChatSnapshotViewerDialogView.jsx";
-import "./ChatPageParts/ContextLengthLimitButtonView.jsx";
+import "./ChatPageParts/ChatSnapshotViewerDialog.jsx";
+import "./ChatPageParts/ContextLengthLimitButton.jsx";
 import "./ChatPageParts/TrustConnection.jsx";
 import "./ChatPageParts/MfaLogin.jsx";
-import "./ChatPageParts/OrgLoginGoogleButtonView.jsx";
-import "./ChatPageParts/OrgLoginSsoConnectionButtonView.jsx";
-import { postPasskeyLogin } from "./ChatPageParts/handlePathBody2.jsx";
+import "./ChatPageParts/OrgLoginGoogleButton.jsx";
+import "./ChatPageParts/OrgLoginSsoConnectionButton.jsx";
+import { postPasskeyLogin } from "./ChatPageParts/postPasskeyLogin.jsx";
 let promise2 = Promise.resolve();
 function requestLoginOptions() {
-  let list = promise2.then(() =>
+  const list = promise2.then(() =>
     postPasskeyLogin({
       path: "/options",
       body: {},
@@ -342,19 +338,19 @@ function requestLoginOptions() {
   return list;
 }
 import "./ChatPageParts/OrganizationLogin.jsx";
-import "./ChatPageParts/LoginButtonView.jsx";
-import "./ChatPageParts/AdminAccountMenuButtonView.jsx";
-import "./ChatPageParts/HostConfigSmallView.jsx";
+import "./ChatPageParts/LoginButton.jsx";
+import "./ChatPageParts/AdminAccountMenuButton.jsx";
+import "./ChatPageParts/HostedUserMenu.jsx";
 import "./ChatPageParts/useKeyboardShortcut.jsx";
-let useKeyboardShortcuts = createPersistedState("useKeyboardShortcuts");
+const useKeyboardShortcuts = createPersistedState("useKeyboardShortcuts");
 import "./ChatPageParts/ChatMinimap.jsx";
-let useShowEstimatedCost = createPersistedState("useShowEstimatedCost");
-let useShowContextLengthIndicator = createPersistedState(
+const useShowEstimatedCost = createPersistedState("useShowEstimatedCost");
+const useShowContextLengthIndicator = createPersistedState(
   "useShowContextLengthIndicator",
 );
-let useKeyboardShortcuts2 = createPersistedState("useKeyboardShortcuts");
-let useHiddenButtons = createPersistedState("useHiddenButtons");
-let conversationStartActions = messageActions
+const useKeyboardShortcuts2 = createPersistedState("useKeyboardShortcuts");
+const useHiddenButtons = createPersistedState("useHiddenButtons");
+const conversationStartActions = messageActions
   .filter((messageAction) => CHAT_TOOLBAR_ACTIONS.includes(messageAction.id))
   .concat({
     id: "chat-info",
@@ -363,342 +359,348 @@ let conversationStartActions = messageActions
     dataElementID: "chat-info-button",
   });
 import { createConversationStart } from "./ChatPageParts/ConversationStart.jsx";
-let ConversationStart = createConversationStart();
-import "./ChatPageParts/DynamicContextResultsExpandButtonView.jsx";
-import "./ChatPageParts/ToggleKbButtonView.jsx";
-let useCharacterSettings = createPersistedState("useCharacterSettings");
-let usePinnedCharacterLayout = createPersistedState("usePinnedCharacterLayout");
-let usePinnedCharacterOrder = createPersistedState("usePinnedCharacterOrder");
+const ConversationStart = createConversationStart();
+import "./ChatPageParts/DynamicContextResultsExpandButton.jsx";
+import "./ChatPageParts/ToggleKbButton.jsx";
+const useCharacterSettings = createPersistedState("useCharacterSettings");
+const usePinnedCharacterLayout = createPersistedState(
+  "usePinnedCharacterLayout",
+);
+const usePinnedCharacterOrder = createPersistedState("usePinnedCharacterOrder");
 import "./ChatPageParts/PinnedCharacters.jsx";
 import "./ChatPageParts/ModelSettingsDialog.jsx";
 import "./ChatPageParts/ResponseStatsDialog.jsx";
-import "./ChatPageParts/OutputCustomInstructionsSettingContainerView.jsx";
+import "./ChatPageParts/OutputCustomInstructionsSettingContainer.jsx";
 import "./ChatPageParts/OutputFormatSettings.jsx";
 import "./ChatPageParts/OutputLanguageSettings.jsx";
-import "./ChatPageParts/OutputToneSettingContainerView.jsx";
-import "./ChatPageParts/OutputWritingSettingContainerView.jsx";
-import "./ChatPageParts/OutputSettingsDialogView.jsx";
+import "./ChatPageParts/OutputToneSettingContainer.jsx";
+import "./ChatPageParts/OutputWritingSettingContainer.jsx";
+import "./ChatPageParts/OutputSettingsDialog.jsx";
 import "./ChatPageParts/ProjectInfo.jsx";
-let useKeyboardShortcuts3 = createPersistedState("useKeyboardShortcuts");
-let useCustomModels = createPersistedState("useCustomModels");
+const useKeyboardShortcuts3 = createPersistedState("useKeyboardShortcuts");
+const useCustomModels = createPersistedState("useCustomModels");
 import "./ChatPageParts/filterAndHighlightResults.jsx";
 import "./ChatPageParts/ChatSearch.jsx";
 import "./ChatPageParts/BulkChatActions.jsx";
 import "./ChatPageParts/ShareArtifact.jsx";
 import "./ChatPageParts/SideChat.jsx";
-let useFloatingToolbarPosition = createPersistedState(
+const useFloatingToolbarPosition = createPersistedState(
   "useFloatingToolbarPosition",
 );
-let useEnableFloatingToolbar = createPersistedState("useEnableFloatingToolbar");
+const useEnableFloatingToolbar = createPersistedState(
+  "useEnableFloatingToolbar",
+);
 import "./ChatPageParts/SelectionPanel.jsx";
-import "./ChatPageParts/EffortView.jsx";
+import "./ChatPageParts/ReasoningEffortBadge.jsx";
 import "./ChatPageParts/ThinkingEffortButton.jsx";
-import "./ChatPageParts/DelayEnterView.jsx";
-import "./ChatPageParts/VoiceInputButtonView.jsx";
+import "./ChatPageParts/DelayedTransition.jsx";
+import "./ChatPageParts/VoiceInputButton.jsx";
 import { useDropzone } from "react-dropzone";
 class ChatUploadError extends Error {}
 import { createChatUploads } from "./ChatPageParts/ChatUploads.jsx";
 const ChatUploads = createChatUploads();
-let useModelsSettings = createPersistedState("useModelsSettings");
-import "./ChatPageParts/CorsErrorEnableProxyButtonView.jsx";
-import "./ChatPageParts/ChatTitleMenuContainerView.jsx";
+const useModelsSettings = createPersistedState("useModelsSettings");
+import "./ChatPageParts/CorsErrorEnableProxyButton.jsx";
+import "./ChatPageParts/ChatTitleMenuContainer.jsx";
 import "./ChatPageParts/ChatLimitsDialog.jsx";
-import "./ChatPageParts/ForceRenderView.jsx";
-let useFontSize = createPersistedState("useFontSize");
-let useContentWidth2 = createPersistedState("useContentWidth");
-let useCustomNumberMessagesToLoad = createPersistedState(
+import "./ChatPageParts/LazyRenderInView.jsx";
+const useFontSize = createPersistedState("useFontSize");
+const useContentWidth2 = createPersistedState("useContentWidth");
+const useCustomNumberMessagesToLoad = createPersistedState(
   "useCustomNumberMessagesToLoad",
 );
 import { createMessageHistory } from "./ChatPageParts/MessageHistory.jsx";
-let MessageHistory = createMessageHistory();
-let MemoizedMessageHistory = React.memo(MessageHistory);
+const MessageHistory = createMessageHistory();
+const MemoizedMessageHistory = memo(MessageHistory);
 import ConfettiExplosion from "react-confetti-explosion";
 import "./ChatPageParts/ProviderFormField.jsx";
-let useProviderSettings = createPersistedState("useProviderSettings");
+const useProviderSettings = createPersistedState("useProviderSettings");
 import "./ChatPageParts/ApiKeyProviders.jsx";
 import "./ChatPageParts/FallbackSearchIcon.jsx";
-let useKeyboardShortcuts4 = createPersistedState("useKeyboardShortcuts");
-let compactMessageActions = messageActions.filter((messageAction) =>
+const useKeyboardShortcuts4 = createPersistedState("useKeyboardShortcuts");
+const compactMessageActions = messageActions.filter((messageAction) =>
   ["regenerate", "new-chat", "list-more"].includes(messageAction.id),
 );
 import { createConversationActions } from "./ChatPageParts/ConversationActions.jsx";
-let ConversationActions = createConversationActions();
-let useShowNextMessageContentTokens = createPersistedState(
+const ConversationActions = createConversationActions();
+const useShowNextMessageContentTokens = createPersistedState(
   "useShowNextMessageContentTokens",
 );
-import "./ChatPageParts/ModelSettingsPresetNameInputView.jsx";
-let useDismissedNewModelIDs = createPersistedState("useDismissedNewModelIDs");
-let useModelPresets = createPersistedState("useModelPresets");
+import "./ChatPageParts/ModelSettingsPresetNameInput.jsx";
+const useDismissedNewModelIDs = createPersistedState("useDismissedNewModelIDs");
+const useModelPresets = createPersistedState("useModelPresets");
 import { createModelPicker } from "./ChatPageParts/ModelPicker.jsx";
-let ModelPicker = createModelPicker();
-import "./ChatPageParts/PluginPresetMenuItemView.jsx";
+const ModelPicker = createModelPicker();
+import "./ChatPageParts/PluginPresetMenuItem.jsx";
 import "./ChatPageParts/PluginPresetDialog.jsx";
-import "./ChatPageParts/PluginsNavPluginMenuItemView.jsx";
-let usePluginPresets = createPersistedState("usePluginPresets");
-let useEnabledPluginsMap = createPersistedState("useEnabledPluginsMap");
-let useKeyboardShortcuts5 = createPersistedState("useKeyboardShortcuts");
+import "./ChatPageParts/PluginsNavPluginMenuItem.jsx";
+const usePluginPresets = createPersistedState("usePluginPresets");
+const useEnabledPluginsMap = createPersistedState("useEnabledPluginsMap");
+const useKeyboardShortcuts5 = createPersistedState("useKeyboardShortcuts");
 import "./ChatPageParts/EnabledPlugins.jsx";
-let usePromptSettings = createPersistedState("usePromptSettings");
+const usePromptSettings = createPersistedState("usePromptSettings");
 import "./ChatPageParts/PromptCombobox.jsx";
-let LazyCanvas = dynamic(
+const LazyCanvas = dynamic(
   () => import("./Canvas.jsx").then((result) => result.CanvasApi),
   {
-    loading: DynamicImportReloadButtonView,
+    loading: DynamicImportReloadButton,
   },
 );
-let LazyDocumentPreview = dynamic(
+const LazyDocumentPreview = dynamic(
   () =>
     import("./DocumentPreview.jsx").then((result) => result.DocumentPreviewApi),
   {
-    loading: DynamicImportReloadButtonView,
+    loading: DynamicImportReloadButton,
   },
 );
-let LazyArtifactsPanel = dynamic(
+const LazyArtifactsPanel = dynamic(
   () =>
     import("./chat/ArtifactsPanel.jsx").then(
       (result) => result.ArtifactsPanelApi,
     ),
   {
-    loading: DynamicImportReloadButtonView,
+    loading: DynamicImportReloadButton,
   },
 );
-let LazyChatFilesPanel = dynamic(
+const LazyChatFilesPanel = dynamic(
   () =>
     import("./chat/ChatFilesPanel.jsx").then(
       (result) => result.ChatFilesPanelApi,
     ),
   {
-    loading: DynamicImportReloadButtonView,
+    loading: DynamicImportReloadButton,
   },
 );
-let useDefaultModel = createPersistedState("useDefaultModel");
-let useDefaultSystemMessage = createPersistedState("useDefaultSystemMessage");
-let useStreaming = createPersistedState("useStreaming");
-let useUserProfiles = createPersistedState("useUserProfiles");
-let useEnterToSend = createPersistedState("useEnterToSend");
-let useSoundMode = createPersistedState("useSoundMode");
-let useVoiceAutoSend = createPersistedState("useVoiceAutoSend");
-let useDraftContent = createPersistedState("useDraftContent");
-let useAutomaticTitle = createPersistedState("useAutomaticTitle");
-let useSearchEngine = createPersistedState("useSearchEngine");
-let useKeyboardShortcuts6 = createPersistedState("useKeyboardShortcuts");
-let useShowPlayButton = createPersistedState("useShowPlayButton");
-let useAutoSpeech = createPersistedState("useAutoSpeech");
-let useCustomModels2 = createPersistedState("useCustomModels");
-let useEnabledPluginsMap2 = createPersistedState("useEnabledPluginsMap");
-let useActivatePlugins = createPersistedState("useActivatePlugins");
-let useUserPluginSettings = createPersistedState("useUserPluginSettings");
-let useFontSize2 = createPersistedState("useFontSize");
-let useSyncSettingsEnabledMap = createPersistedState(
+const useDefaultModel = createPersistedState("useDefaultModel");
+const useDefaultSystemMessage = createPersistedState("useDefaultSystemMessage");
+const useStreaming = createPersistedState("useStreaming");
+const useUserProfiles = createPersistedState("useUserProfiles");
+const useEnterToSend = createPersistedState("useEnterToSend");
+const useSoundMode = createPersistedState("useSoundMode");
+const useVoiceAutoSend = createPersistedState("useVoiceAutoSend");
+const useDraftContent = createPersistedState("useDraftContent");
+const useAutomaticTitle = createPersistedState("useAutomaticTitle");
+const useSearchEngine = createPersistedState("useSearchEngine");
+const useKeyboardShortcuts6 = createPersistedState("useKeyboardShortcuts");
+const useShowPlayButton = createPersistedState("useShowPlayButton");
+const useAutoSpeech = createPersistedState("useAutoSpeech");
+const useCustomModels2 = createPersistedState("useCustomModels");
+const useEnabledPluginsMap2 = createPersistedState("useEnabledPluginsMap");
+const useActivatePlugins = createPersistedState("useActivatePlugins");
+const useUserPluginSettings = createPersistedState("useUserPluginSettings");
+const useFontSize2 = createPersistedState("useFontSize");
+const useSyncSettingsEnabledMap = createPersistedState(
   "useSyncSettingsEnabledMap",
 );
-let useShowEstimatedCost2 = createPersistedState("useShowEstimatedCost");
-let usePinArtifacts = createPersistedState("usePinArtifacts");
-let usePluginOAuthTokens = createPersistedState("usePluginOAuthTokens");
-let useModelsSettings2 = createPersistedState("useModelsSettings");
-let useFolderList = createPersistedState("useFolderList");
-let useTitleGenerationSettings = createPersistedState(
+const useShowEstimatedCost2 = createPersistedState("useShowEstimatedCost");
+const usePinArtifacts = createPersistedState("usePinArtifacts");
+const usePluginOAuthTokens = createPersistedState("usePluginOAuthTokens");
+const useModelsSettings2 = createPersistedState("useModelsSettings");
+const useFolderList = createPersistedState("useFolderList");
+const useTitleGenerationSettings = createPersistedState(
   "useTitleGenerationSettings",
 );
-let useSideChatSettings = createPersistedState("useSideChatSettings");
-let useContextSummarySettings = createPersistedState(
+const useSideChatSettings = createPersistedState("useSideChatSettings");
+const useContextSummarySettings = createPersistedState(
   "useContextSummarySettings",
 );
-let useEnhancedRendering = createPersistedState("useEnhancedRendering");
-let useFinalizeResponseSettings2 = createPersistedState(
+const useEnhancedRendering = createPersistedState("useEnhancedRendering");
+const useFinalizeResponseSettings2 = createPersistedState(
   "useFinalizeResponseSettings",
 );
-let useThinkingOptions = createPersistedState("useThinkingOptions");
-let useEnableBackgroundMode = createPersistedState("useEnableBackgroundMode");
-let useEnableKB = createPersistedState("useEnableKB");
-let useMemorySettings = createPersistedState("useMemorySettings");
-let useContentWidth3 = createPersistedState("useContentWidth");
-let useCustomNumberMessagesToLoad2 = createPersistedState(
+const useThinkingOptions = createPersistedState("useThinkingOptions");
+const useEnableBackgroundMode = createPersistedState("useEnableBackgroundMode");
+const useEnableKB = createPersistedState("useEnableKB");
+const useMemorySettings = createPersistedState("useMemorySettings");
+const useContentWidth3 = createPersistedState("useContentWidth");
+const useCustomNumberMessagesToLoad2 = createPersistedState(
   "useCustomNumberMessagesToLoad",
 );
-let useQueueDelaySeconds = createPersistedState("useQueueDelaySeconds");
-let useHiddenInputActions = createPersistedState("useHiddenInputActions");
-let useOpenEditorClicked = createPersistedState("useOpenEditorClicked");
-let useEnableFloatingToolbar2 = createPersistedState(
+const useQueueDelaySeconds = createPersistedState("useQueueDelaySeconds");
+const useHiddenInputActions = createPersistedState("useHiddenInputActions");
+const useOpenEditorClicked = createPersistedState("useOpenEditorClicked");
+const useEnableFloatingToolbar2 = createPersistedState(
   "useEnableFloatingToolbar",
 );
-let useCharacterSettings2 = createPersistedState("useCharacterSettings");
+const useCharacterSettings2 = createPersistedState("useCharacterSettings");
 import "./ChatPageParts/ChatComposer.jsx";
-import "./ChatPageParts/ChatIDUserDataStoreRefView.jsx";
-let useLicenseKey3 = createPersistedState("useLicenseKey");
-import "./ChatPageParts/CustomLicenseBuyDialogView.jsx";
-import "./ChatPageParts/CustomLicenseReminderDialogView.jsx";
+import "./ChatPageParts/SharedChatMessages.jsx";
+const useLicenseKey3 = createPersistedState("useLicenseKey");
+import "./ChatPageParts/CustomLicenseBuyDialog.jsx";
+import "./ChatPageParts/CustomLicenseReminderDialog.jsx";
 createPersistedState("useLicenseKey");
-import { createDataModeSelectionIcon } from "./ChatPageParts/DataModeSelectionIcon.jsx";
-let DataModeSelectionIcon = createDataModeSelectionIcon();
 import "./ChatPageParts/DataModeSelection.jsx";
-let useUserProfiles2 = createPersistedState("useUserProfiles");
+const useUserProfiles2 = createPersistedState("useUserProfiles");
 import "./ChatPageParts/DecryptKeysDialog.jsx";
-import { WorkspaceTabSkeletonView } from "./ChatPageParts/WorkspaceTabSkeletonView.jsx";
-let NEXT_PUBLIC_NEWSLETTER_CLOUDFLARE_TURNSTILE_SITE_KEY =
+import { WorkspaceTabSkeleton } from "./ChatPageParts/WorkspaceTabSkeleton.jsx";
+const NEXT_PUBLIC_NEWSLETTER_CLOUDFLARE_TURNSTILE_SITE_KEY =
   SharedEnvironment.sharedEnv
     .NEXT_PUBLIC_NEWSLETTER_CLOUDFLARE_TURNSTILE_SITE_KEY;
-import "./ChatPageParts/OnVerifyRefreshKeyView.jsx";
-import "./ChatPageParts/ExitIntentDialogView.jsx";
-import "./ChatPageParts/FeedbackSupportItemView.jsx";
-let usePluginsFilled = createPersistedState("usePluginsFilled");
-let useUserPluginSettings2 = createPersistedState("useUserPluginSettings");
-let useEnabledPluginsMap3 = createPersistedState("useEnabledPluginsMap");
+import "./ChatPageParts/TurnstileWidget.jsx";
+import "./ChatPageParts/ExitIntentDialog.jsx";
+import "./ChatPageParts/FeedbackSupportItem.jsx";
+const usePluginsFilled = createPersistedState("usePluginsFilled");
+const useUserPluginSettings2 = createPersistedState("useUserPluginSettings");
+const useEnabledPluginsMap3 = createPersistedState("useEnabledPluginsMap");
 import "./ChatPageParts/InitializeDefaultPlugins.jsx";
-let useExampleFilled = createPersistedState("useExampleFilled");
-let useFolderList2 = createPersistedState("useFolderList");
-import "./ChatPageParts/OnLoadedView.jsx";
-let initialSyncProgress = {
+const useExampleFilled = createPersistedState("useExampleFilled");
+const useFolderList2 = createPersistedState("useFolderList");
+import "./ChatPageParts/ExampleChatsLoader.jsx";
+const initialSyncProgress = {
   phase: SYNC_PHASE.preparing,
   fraction: null,
   completedChats: 0,
   totalChats: null,
 };
-let syncPhaseOrder = [
+const syncPhaseOrder = [
   SYNC_PHASE.preparing,
   SYNC_PHASE.downloading,
   SYNC_PHASE.saving,
   SYNC_PHASE.finishing,
 ];
-let visibleSyncPhases = [
+const visibleSyncPhases = [
   SYNC_PHASE.preparing,
   SYNC_PHASE.downloading,
   SYNC_PHASE.saving,
 ];
 import "./ChatPageParts/InitialSync.jsx";
-import "./ChatPageParts/FirstSyncDialogView.jsx";
-import "./ChatPageParts/OauthCallbackDialogView.jsx";
+import "./ChatPageParts/FirstSyncDialog.jsx";
+import "./ChatPageParts/OauthCallbackDialog.jsx";
 import "./ChatPageParts/ImportAgentsDialog.jsx";
-let useFolderList3 = createPersistedState("useFolderList");
-let useKeyboardShortcuts7 = createPersistedState("useKeyboardShortcuts");
-let useDefaultModel2 = createPersistedState("useDefaultModel");
-let useDefaultSystemMessage2 = createPersistedState("useDefaultSystemMessage");
-let useStreaming2 = createPersistedState("useStreaming");
-let useAutomaticTitle2 = createPersistedState("useAutomaticTitle");
-let useSuggestKeywords = createPersistedState("useSuggestKeywords");
-let useSearchEngine2 = createPersistedState("useSearchEngine");
-let useUserProfiles3 = createPersistedState("useUserProfiles");
-let useCustomModels3 = createPersistedState("useCustomModels");
-let useHiddenButtons2 = createPersistedState("useHiddenButtons");
-let useActionButtonsLabel = createPersistedState("useActionButtonsLabel");
-let useCustomSearchEngineID = createPersistedState("useCustomSearchEngineID");
-let useCustomSearchAPIKey = createPersistedState("useCustomSearchAPIKey");
-let useUserPluginSettings3 = createPersistedState("useUserPluginSettings");
-let usePluginPresets2 = createPersistedState("usePluginPresets");
-let useCharacterSettings3 = createPersistedState("useCharacterSettings");
-let usePromptSettings2 = createPersistedState("usePromptSettings");
-let useUserInstalledModelIDs = createPersistedState("useUserInstalledModelIDs");
+const useFolderList3 = createPersistedState("useFolderList");
+const useKeyboardShortcuts7 = createPersistedState("useKeyboardShortcuts");
+const useDefaultModel2 = createPersistedState("useDefaultModel");
+const useDefaultSystemMessage2 = createPersistedState(
+  "useDefaultSystemMessage",
+);
+const useStreaming2 = createPersistedState("useStreaming");
+const useAutomaticTitle2 = createPersistedState("useAutomaticTitle");
+const useSuggestKeywords = createPersistedState("useSuggestKeywords");
+const useSearchEngine2 = createPersistedState("useSearchEngine");
+const useUserProfiles3 = createPersistedState("useUserProfiles");
+const useCustomModels3 = createPersistedState("useCustomModels");
+const useHiddenButtons2 = createPersistedState("useHiddenButtons");
+const useActionButtonsLabel = createPersistedState("useActionButtonsLabel");
+const useCustomSearchEngineID = createPersistedState("useCustomSearchEngineID");
+const useCustomSearchAPIKey = createPersistedState("useCustomSearchAPIKey");
+const useUserPluginSettings3 = createPersistedState("useUserPluginSettings");
+const usePluginPresets2 = createPersistedState("usePluginPresets");
+const useCharacterSettings3 = createPersistedState("useCharacterSettings");
+const usePromptSettings2 = createPersistedState("usePromptSettings");
+const useUserInstalledModelIDs = createPersistedState(
+  "useUserInstalledModelIDs",
+);
 import "./ChatPageParts/ImportDataDialog.jsx";
-let useKeyboardShortcuts8 = createPersistedState("useKeyboardShortcuts");
-let useSavedSidebarOpen = createPersistedState("usedSavedSidebarOpen");
-let useSavedSidebarWidth = createPersistedState("useSavedSidebarWidth");
+const useKeyboardShortcuts8 = createPersistedState("useKeyboardShortcuts");
+const useSavedSidebarOpen = createPersistedState("usedSavedSidebarOpen");
+const useSavedSidebarWidth = createPersistedState("useSavedSidebarWidth");
 import "./ChatPageParts/Navigation.jsx";
-import "./ChatPageParts/MacAppDialogView.jsx";
+import "./ChatPageParts/MacAppDialog.jsx";
 import "./ChatPageParts/ChatFolder.jsx";
 import { createSidebarChatItem } from "./ChatPageParts/SidebarChatItem.jsx";
-let SidebarChatItem = createSidebarChatItem();
-import "./ChatPageParts/SetFolderOpenStateSetFolderListView.jsx";
-import "./ChatPageParts/FolderRenderHeaderView.jsx";
-let c$ = createPersistedState("useChatUniqeTags");
-import "./ChatPageParts/ChatTagsDialogView.jsx";
-let useUserProfiles4 = createPersistedState("useUserProfiles");
-import "./ChatPageParts/UserProfileImageView.jsx";
-import "./ChatPageParts/DataCustomHandlePositionView.jsx";
-let useDismissedUpgradeOfferPromotionIDs = createPersistedState(
+const SidebarChatItem = createSidebarChatItem();
+import "./ChatPageParts/SetFolderOpenStateSetFolderList.jsx";
+import "./ChatPageParts/FolderRenderHeader.jsx";
+const c$ = createPersistedState("useChatUniqeTags");
+import "./ChatPageParts/ChatTagsDialog.jsx";
+const useUserProfiles4 = createPersistedState("useUserProfiles");
+import "./ChatPageParts/UserProfileImage.jsx";
+import "./ChatPageParts/DraggableItem.jsx";
+const useDismissedUpgradeOfferPromotionIDs = createPersistedState(
   "useDismissedUpgradeOfferPromotionIDs",
 );
-import "./ChatPageParts/UpgradeOfferBadgeView.jsx";
-let useSentFirstMessage = createPersistedState("useSentFirstMessage");
-let useDismissedOnboarding = createPersistedState("useDismissedOnboarding");
+import "./ChatPageParts/UpgradeOfferBadge.jsx";
+const useSentFirstMessage = createPersistedState("useSentFirstMessage");
+const useDismissedOnboarding = createPersistedState("useDismissedOnboarding");
 import "./ChatPageParts/OnboardingChecklist.jsx";
-import "./ChatPageParts/ApiKeysUnlockButtonView.jsx";
+import "./ChatPageParts/ApiKeysUnlockButton.jsx";
 import "./ChatPageParts/handleEnabled.jsx";
-import "./ChatPageParts/IconIconPositionView.jsx";
-let useChatUniqeTags = createPersistedState("useChatUniqeTags");
+import "./ChatPageParts/IconTextButton.jsx";
+const useChatUniqeTags = createPersistedState("useChatUniqeTags");
 import "./ChatPageParts/ChatFilterSort.jsx";
-import "./ChatPageParts/FolderDeleteDialogView.jsx";
-import "./ChatPageParts/FolderSelectDialogView.jsx";
-let useLastRemindedUnsyncedChats = createPersistedState(
+import "./ChatPageParts/FolderDeleteDialog.jsx";
+import "./ChatPageParts/FolderSelectDialog.jsx";
+const useLastRemindedUnsyncedChats = createPersistedState(
   "useLastRemindedUnsyncedChats",
 );
-import "./ChatPageParts/RemindUnsyncedChatsReviewButtonView.jsx";
-let useFolderList4 = createPersistedState("useFolderList");
-let useSidebarColorHue = createPersistedState("useSidebarColorHue");
-let useDeletedFolderIDs = createPersistedState("useDeletedFolderIDs");
-let useCompactSidebarLine = createPersistedState("useCompactSidebarLine");
-let useSelectedChatSortOption = createPersistedState(
+import "./ChatPageParts/RemindUnsyncedChatsReviewButton.jsx";
+const useFolderList4 = createPersistedState("useFolderList");
+const useSidebarColorHue = createPersistedState("useSidebarColorHue");
+const useDeletedFolderIDs = createPersistedState("useDeletedFolderIDs");
+const useCompactSidebarLine = createPersistedState("useCompactSidebarLine");
+const useSelectedChatSortOption = createPersistedState(
   "useSelectedChatSortOption",
 );
-let useFolderCategoryExpanded = createPersistedState(
+const useFolderCategoryExpanded = createPersistedState(
   "useFolderCategoryExpanded",
 );
-let useSavedFolderOpenState = createPersistedState("useSavedFolderOpenState");
+const useSavedFolderOpenState = createPersistedState("useSavedFolderOpenState");
 import { createChatSidebar } from "./ChatPageParts/ChatSidebar.jsx";
-let ChatSidebar = createChatSidebar();
-import "./ChatPageParts/FirstSyncScreenView.jsx";
-import "./ChatPageParts/AdminSessionExpiredDialogView.jsx";
+const ChatSidebar = createChatSidebar();
+import "./ChatPageParts/FirstSyncScreen.jsx";
+import "./ChatPageParts/AdminSessionExpiredDialog.jsx";
 import "./ChatPageParts/AdminAuthDialog.jsx";
-let useEnabledPluginsMap4 = createPersistedState("useEnabledPluginsMap");
-import "./ChatPageParts/PluginsDialogView.jsx";
+const useEnabledPluginsMap4 = createPersistedState("useEnabledPluginsMap");
+import "./ChatPageParts/PluginsDialog.jsx";
 import "./ChatPageParts/AgentSelector.jsx";
-let useSyncSettingsEnabledMap2 = createPersistedState(
+const useSyncSettingsEnabledMap2 = createPersistedState(
   "useSyncSettingsEnabledMap",
 );
-let useMemorySettings2 = createPersistedState("useMemorySettings");
+const useMemorySettings2 = createPersistedState("useMemorySettings");
 import "./ChatPageParts/ProjectSettings.jsx";
-let useFolderList5 = createPersistedState("useFolderList");
-import "./ChatPageParts/ProjectSettingsDialogView.jsx";
-let useReferralModalState = createPersistedState("useReferralModalState");
+const useFolderList5 = createPersistedState("useFolderList");
+import "./ChatPageParts/ProjectSettingsDialog.jsx";
+const useReferralModalState = createPersistedState("useReferralModalState");
 import "./ChatPageParts/ReferralDialog.jsx";
 import "./ChatPageParts/CloudUserIDHasSentFirstMessageView.jsx";
-let useRemindBackupDone = createPersistedState("useRemindBackupDone");
-let useLastReminded = createPersistedState("useLastReminded");
+const useRemindBackupDone = createPersistedState("useRemindBackupDone");
+const useLastReminded = createPersistedState("useLastReminded");
 import "./ChatPageParts/BackupReminder.jsx";
-import "./ChatPageParts/LicenseReminderDialogView.jsx";
+import "./ChatPageParts/LicenseReminderDialog.jsx";
 createPersistedState("useLicenseKey");
 import "./ChatPageParts/ShareAgent.jsx";
 import "./ChatPageParts/PageMetadata.jsx";
-let useSidebarColorHue2 = createPersistedState("useSidebarColorHue");
-import "./ChatPageParts/SidebarColorDialogView.jsx";
-let useLastDismissedSyncErrorAt = createPersistedState(
+const useSidebarColorHue2 = createPersistedState("useSidebarColorHue");
+import "./ChatPageParts/SidebarColorDialog.jsx";
+const useLastDismissedSyncErrorAt = createPersistedState(
   "useLastDismissedSyncErrorAt",
 );
-import "./ChatPageParts/SyncErrorDialogView.jsx";
-let useInstallMobileTipDismissed = createPersistedState(
+import "./ChatPageParts/SyncErrorDialog.jsx";
+const useInstallMobileTipDismissed = createPersistedState(
   "useInstallMobileTipDismissed",
 );
-import "./ChatPageParts/MobileAppTipDismissButtonView.jsx";
-let useUserProfiles5 = createPersistedState("useUserProfiles");
+import "./ChatPageParts/MobileAppTipDismissButton.jsx";
+const useUserProfiles5 = createPersistedState("useUserProfiles");
 import "./ChatPageParts/ProfileSettings.jsx";
-import "./ChatPageParts/WorkspaceChangelogUpdateLinkView.jsx";
-import "./ChatPageParts/VisibleView.jsx";
+import "./ChatPageParts/WorkspaceChangelogUpdateLink.jsx";
+import "./ChatPageParts/MessageSkeleton.jsx";
 import "./ChatPageParts/WorkspaceUpdates.jsx";
-let CHANGELOG_FEED_URL = `${CHANGELOG_URL}feed.json`;
-let pendingFeeds = new Map();
+const CHANGELOG_FEED_URL = `${CHANGELOG_URL}feed.json`;
+const pendingFeeds = new Map();
 import "./ChatPageParts/ChangelogButton.jsx";
-import "./ChatPageParts/LicenseUserUpgradeButtonView.jsx";
+import "./ChatPageParts/LicenseUserUpgradeButton.jsx";
 import "./ChatPageParts/SystemThemeIcon.jsx";
 import { createLocaleFlags } from "./ChatPageParts/localeFlags.jsx";
-let localeFlags = createLocaleFlags();
-function getLocaleFlag(value) {
-  return localeFlags[value] || null;
+const localeFlags = createLocaleFlags();
+function getLocaleFlag(locale) {
+  return localeFlags[locale] || null;
 }
-import "./ChatPageParts/LanguageOptionView.jsx";
-let localeNativeNames = Object.fromEntries(
+import "./ChatPageParts/LanguageOption.jsx";
+const localeNativeNames = Object.fromEntries(
   SupportedLocaleCatalog.map(({ locale, nativeName }) => [locale, nativeName]),
 );
-import "./ChatPageParts/LanguageButtonView.jsx";
+import "./ChatPageParts/LanguageButton.jsx";
 import "./ChatPageParts/UserPanel.jsx";
-import "./ChatPageParts/WorkspaceProfileButtonView.jsx";
+import "./ChatPageParts/WorkspaceProfileButton.jsx";
 import "./ChatPageParts/WorkspaceBar.jsx";
-import { createChatController } from "./ChatPageParts/ChatController.jsx";
+import { createChatController } from "./ChatPageParts/createChatController.jsx";
 const ChatController = createChatController();
-map = new Map();
-promise = Promise.resolve();
-let chatControllers = {
+const map = new Map();
+let promise = Promise.resolve();
+const chatControllers = {
   has: (value) => map.has(value),
   addChats: async (items) => {
-    for (let item of items)
+    for (const item of items)
       map.set(item.id, {
         ...item,
         chatID: item.id,
@@ -706,26 +708,24 @@ let chatControllers = {
   },
   getChatData: async (value) => map.get(value),
   getChatDataWithLock: (value, callback2) => {
-    let list = promise.then(() => callback2(map.get(value)));
+    const list = promise.then(() => callback2(map.get(value)));
     promise = list.catch(() => {});
     return list;
   },
   bulkUpdateChatFields: (record) => {
-    let list = promise.then(async () => {
-      let result = {};
-      for (let [value, callback2] of Object.entries(record)) {
-        let value2 = map.get(value);
+    const list = promise.then(async () => {
+      const result = {};
+      for (const [key, callback2] of Object.entries(record)) {
+        const value2 = map.get(key);
         if (!value2) continue;
-        let callback2Result =
-            typeof callback2 == "function"
-              ? await callback2(value2)
-              : callback2,
-          options2 = {
-            ...value2,
-            ...callback2Result,
-          };
-        map.set(value, options2);
-        result[value] = options2;
+        const callback2Result =
+          typeof callback2 == "function" ? await callback2(value2) : callback2;
+        const options2 = {
+          ...value2,
+          ...callback2Result,
+        };
+        map.set(key, options2);
+        result[key] = options2;
       }
       return result;
     });
@@ -733,142 +733,142 @@ let chatControllers = {
     return list;
   },
   deleteChatsByIDs: async (items) => {
-    for (let item of items) map.delete(item);
+    for (const item of items) map.delete(item);
   },
 };
-let useLastRemindedUnsyncedChats2 = createPersistedState(
+const useLastRemindedUnsyncedChats2 = createPersistedState(
   "useLastRemindedUnsyncedChats",
 );
 import "./ChatPageParts/UnsyncedChatsDialog.jsx";
 import "./ChatPageParts/ModelComparisonDemo.jsx";
-import "./ChatPageParts/MarketingLanguageSwitcherView.jsx";
+import "./ChatPageParts/MarketingLanguageSwitcher.jsx";
 import { createTeamExamples } from "./ChatPageParts/teamExamples.jsx";
-let teamExamples = createTeamExamples();
+const teamExamples = createTeamExamples();
 import { createIndustryExamples } from "./ChatPageParts/industryExamples.jsx";
-let industryExamples = createIndustryExamples();
+const industryExamples = createIndustryExamples();
 import { createGuideLinks } from "./ChatPageParts/guideLinks.jsx";
-let guideLinks = createGuideLinks();
-let currentYear = new Date().getFullYear();
-import "./ChatPageParts/PageFooterLinkView.jsx";
+const guideLinks = createGuideLinks();
+const currentYear = new Date().getFullYear();
+import "./ChatPageParts/PageFooterLink.jsx";
 import "./ChatPageParts/MarketingFooter.jsx";
 import "./ChatPageParts/LandingStatusIcon.jsx";
-import "./ChatPageParts/ReversePauseOnHoverView.jsx";
-import "./ChatPageParts/IncludeDarkModeView.jsx";
+import "./ChatPageParts/Marquee.jsx";
+import "./ChatPageParts/ReviewSiteBadges.jsx";
 import { createTestimonials } from "./ChatPageParts/testimonials.jsx";
-let testimonials = createTestimonials();
+const testimonials = createTestimonials();
 import "./ChatPageParts/TestimonialsCarousel.jsx";
 import "./ChatPageParts/DeepResearchDemo.jsx";
 import "./ChatPageParts/AlternatingArrows.jsx";
 import "./ChatPageParts/ConnectorSetupDemo.jsx";
 import { createFeatureGroups } from "./ChatPageParts/featureGroups.jsx";
-let featureGroups = createFeatureGroups();
-import "./ChatPageParts/LandingSaleBannerButtonView.jsx";
+const featureGroups = createFeatureGroups();
+import "./ChatPageParts/LandingSaleBannerButton.jsx";
 import "./ChatPageParts/LandingPage.jsx";
-import "./ChatPageParts/ReverseDurationView.jsx";
+import "./ChatPageParts/OrbitingCircles.jsx";
 import "./ChatPageParts/WebSearchDemo.jsx";
-import "./ChatPageParts/TextColorsView.jsx";
-import "./ChatPageParts/InitialContextErrorDialogView.jsx";
-import { createSharedLinkSortIcon } from "./ChatPageParts/SharedLinkSortIcon.jsx";
-let SharedLinkSortIcon = createSharedLinkSortIcon();
+import "./ChatPageParts/SparklesText.jsx";
+import "./ChatPageParts/InitialContextErrorDialog.jsx";
 import "./ChatPageParts/ManageSharedLinks.jsx";
-import "./ChatPageParts/LoginPageBgView.jsx";
+import "./ChatPageParts/LoginPageLayout.jsx";
 import "./ChatPageParts/MfaRequired.jsx";
-import "./ChatPageParts/AccountDialogView.jsx";
-import "./ChatPageParts/MfaRequiredBannerView.jsx";
-let useReviewMetrics = createPersistedState("useReviewMetrics");
+import "./ChatPageParts/AccountDialog.jsx";
+import "./ChatPageParts/MfaRequiredBanner.jsx";
+const useReviewMetrics = createPersistedState("useReviewMetrics");
 import "./ChatPageParts/ReviewWidget.jsx";
-import "./ChatPageParts/ShareFineTuneCopyButtonView.jsx";
-import "./ChatPageParts/TextShareCopyButtonView.jsx";
+import "./ChatPageParts/ShareFineTuneCopyButton.jsx";
+import "./ChatPageParts/TextShareCopyButton.jsx";
 import "./ChatPageParts/handleMessagesIsHiddenToolCall.jsx";
 import "./ChatPageParts/CloudShare.jsx";
-let useUserProfiles6 = createPersistedState("useUserProfiles");
-let LazyShareChatHtml = dynamic(
+const useUserProfiles6 = createPersistedState("useUserProfiles");
+const LazyShareChatHtml = dynamic(
   () =>
     import("./chat/ShareChatHtml.jsx").then(
       (result) => result.ShareChatHtmlApi,
     ),
   {
-    loading: DynamicImportReloadButtonView,
+    loading: DynamicImportReloadButton,
   },
 );
 import "./ChatPageParts/ShareChatLink.jsx";
 import "./ChatPageParts/LandingHero.jsx";
-import "./ChatPageParts/UnsupportedBrowserDialogView.jsx";
+import "./ChatPageParts/UnsupportedBrowserDialog.jsx";
 import "./ChatPageParts/PurchaseConfirmation.jsx";
-let LazyAgents = dynamic(
+const LazyAgents = dynamic(
   () => import("./Agents.jsx").then((result) => result.AgentsApi),
   {
-    loading: (value) => <WorkspaceTabSkeletonView {...value} tab="agents" />,
+    loading: (value) => <WorkspaceTabSkeleton {...value} tab="agents" />,
   },
 );
-let LazyModels = dynamic(
+const LazyModels = dynamic(
   () => import("./Models.jsx").then((result) => result.ModelsApi),
   {
-    loading: (value) => <WorkspaceTabSkeletonView {...value} tab="models" />,
+    loading: (value) => <WorkspaceTabSkeleton {...value} tab="models" />,
   },
 );
-let LazyPlugins = dynamic(
+const LazyPlugins = dynamic(
   () => import("./Plugins.jsx").then((result) => result.PluginsApi),
   {
-    loading: (value) => <WorkspaceTabSkeletonView {...value} tab="plugins" />,
+    loading: (value) => <WorkspaceTabSkeleton {...value} tab="plugins" />,
   },
 );
-let LazyFiles = dynamic(
+const LazyFiles = dynamic(
   () => import("./Files.jsx").then((result) => result.FilesApi),
   {
-    loading: (value) => <WorkspaceTabSkeletonView {...value} tab="files" />,
+    loading: (value) => <WorkspaceTabSkeleton {...value} tab="files" />,
   },
 );
-let LazyMemories = dynamic(
+const LazyMemories = dynamic(
   () => import("./Memories.jsx").then((result) => result.MemoriesApi),
   {
-    loading: (value) => <WorkspaceTabSkeletonView {...value} tab="memories" />,
+    loading: (value) => <WorkspaceTabSkeleton {...value} tab="memories" />,
   },
 );
-let LazyTeams = dynamic(
+const LazyTeams = dynamic(
   () => import("./Teams.jsx").then((result) => result.TeamsApi),
   {
-    loading: (value) => <WorkspaceTabSkeletonView {...value} tab="teams" />,
+    loading: (value) => <WorkspaceTabSkeleton {...value} tab="teams" />,
   },
 );
-let LazyTestPanel = dynamic(
+const LazyTestPanel = dynamic(
   () => import("./TestPanel.jsx").then((result) => result.TestPanelApi),
   {
-    loading: (value) => <WorkspaceTabSkeletonView {...value} tab="test" />,
+    loading: (value) => <WorkspaceTabSkeleton {...value} tab="test" />,
   },
 );
-let LazySettingsPanel = dynamic(
+const LazySettingsPanel = dynamic(
   () => import("./SettingsPanel.jsx").then((result) => result.SettingsPanelApi),
   {
-    loading: (value) => <WorkspaceTabSkeletonView {...value} tab="settings" />,
+    loading: (value) => <WorkspaceTabSkeleton {...value} tab="settings" />,
   },
 );
-let LazySettings = dynamic(
+const LazySettings = dynamic(
   () => import("./Settings.jsx").then((result) => result.SettingsApi),
   {
-    loading: (value) => <WorkspaceTabSkeletonView {...value} tab="prompts" />,
+    loading: (value) => <WorkspaceTabSkeleton {...value} tab="prompts" />,
   },
 );
-let useLicenseKey4 = createPersistedState("useLicenseKey");
-let useDeletedChatIDs = createPersistedState("useDeletedChatIDs");
-let useDeletedMemoryIDs = createPersistedState("useDeletedMemoryIDs");
-let useLastVerifiedToken = createPersistedState("useLastVerifiedToken");
-let useEnabledPluginsMap5 = createPersistedState("useEnabledPluginsMap");
-let useActivatePlugins2 = createPersistedState("useActivatePlugins");
-let useChatUniqeTags2 = createPersistedState("useChatUniqeTags");
-let useLastOpenedChatID = createPersistedState("useLastOpenedChatID");
-let useReopenPreviousChat = createPersistedState("useReopenPreviousChat");
-let useExtensionURLs = createPersistedState("useExtensionURLs");
-let useAutoArchiveOldChats = createPersistedState("useAutoArchiveOldChats");
-let useAutoDeleteArchivedChats = createPersistedState(
+const useLicenseKey4 = createPersistedState("useLicenseKey");
+const useDeletedChatIDs = createPersistedState("useDeletedChatIDs");
+const useDeletedMemoryIDs = createPersistedState("useDeletedMemoryIDs");
+const useLastVerifiedToken = createPersistedState("useLastVerifiedToken");
+const useEnabledPluginsMap5 = createPersistedState("useEnabledPluginsMap");
+const useActivatePlugins2 = createPersistedState("useActivatePlugins");
+const useChatUniqeTags2 = createPersistedState("useChatUniqeTags");
+const useLastOpenedChatID = createPersistedState("useLastOpenedChatID");
+const useReopenPreviousChat = createPersistedState("useReopenPreviousChat");
+const useExtensionURLs = createPersistedState("useExtensionURLs");
+const useAutoArchiveOldChats = createPersistedState("useAutoArchiveOldChats");
+const useAutoDeleteArchivedChats = createPersistedState(
   "useAutoDeleteArchivedChats",
 );
-let useRemindBackupDone2 = createPersistedState("useRemindBackupDone");
-let useSyncInitiatedOnDevice = createPersistedState("useSyncInitiatedOnDevice");
-let useSentFirstMessage2 = createPersistedState("useSentFirstMessage");
-let p$ = createPersistedState("useSidebarColorHue");
-let useResetOpenAIProxyAt = createPersistedState("useResetOpenAIProxyAt");
-let useCurrentCompletionEndpoint = createPersistedState(
+const useRemindBackupDone2 = createPersistedState("useRemindBackupDone");
+const useSyncInitiatedOnDevice = createPersistedState(
+  "useSyncInitiatedOnDevice",
+);
+const useSentFirstMessage2 = createPersistedState("useSentFirstMessage");
+const p$ = createPersistedState("useSidebarColorHue");
+const useResetOpenAIProxyAt = createPersistedState("useResetOpenAIProxyAt");
+const useCurrentCompletionEndpoint = createPersistedState(
   "useCurrentCompletionEndpoint",
 );
 import { ChatWorkspace } from "./ChatPageParts/ChatWorkspace.jsx";
@@ -885,27 +885,27 @@ import "./components/common/SkeletonBarHalf.jsx";
 import "./components/ui/ContainerBox.jsx";
 import "./components/ui/StrokePath.jsx";
 import "./components/ui/SvgIcon.jsx";
-import { CHAT_TOOLBAR_ACTIONS } from "./ChatPageParts/data/items2.jsx";
+import { CHAT_TOOLBAR_ACTIONS } from "./ChatPageParts/data/CHAT_TOOLBAR_ACTIONS.jsx";
 import { CommentAlertIcon } from "./ChatPageParts/views/CommentAlertIcon.jsx";
-import { DynamicImportReloadButtonView } from "./ChatPageParts/views/DynamicImportReloadButtonView.jsx";
+import { DynamicImportReloadButton } from "./ChatPageParts/views/DynamicImportReloadButton.jsx";
 import "./ChatPageParts/helpers/sortChatsBySelectedOption.jsx";
-import { CHANGELOG_URL } from "./ChatPageParts/helpers/helper.jsx";
-import "./ChatPageParts/data/options3.jsx";
-import "./ChatPageParts/data/options4.jsx";
+import { CHANGELOG_URL } from "./ChatPageParts/helpers/changelogFeed.jsx";
+import "./ChatPageParts/data/FEED_LOCALE_ALIASES.jsx";
+import "./ChatPageParts/data/LOCALE_FLAG_WIDTHS.jsx";
 import "./ChatPageParts/views/NewspaperIcon.jsx";
-import { COOKIE_SAMESITE_MIGRATED_KEY } from "./ChatPageParts/data/text8.jsx";
-import { AUTH_COOKIES } from "./ChatPageParts/data/items5.jsx";
-import { HandleAltView } from "./ChatPageParts/views/HandleAltView.jsx";
+import { COOKIE_SAMESITE_MIGRATED_KEY } from "./ChatPageParts/data/COOKIE_SAMESITE_MIGRATED_KEY.jsx";
+import { AUTH_COOKIES } from "./ChatPageParts/data/AUTH_COOKIES.jsx";
+import { TestimonialAvatar as HandleAltView } from "./ChatPageParts/views/TestimonialAvatar.jsx";
 import { useShortcutRenderer } from "./ChatPageParts/hooks/useShortcutRenderer.jsx";
-import "./ChatPageParts/data/items3.jsx";
-import { LayoutSwitcherOptionButtonView } from "./ChatPageParts/views/LayoutSwitcherOptionButtonView.jsx";
-import { SearchShortcutButtonView } from "./ChatPageParts/views/SearchShortcutButtonView.jsx";
-import { ContentModelView } from "./ChatPageParts/views/ContentModelView.jsx";
+import "./ChatPageParts/data/CHAT_LAYOUT_OPTIONS.jsx";
+import { LayoutSwitcherOptionButton as LayoutSwitcherOptionButtonView } from "./ChatPageParts/views/LayoutSwitcherOptionButton.jsx";
+import { SearchShortcutButton as SearchShortcutButtonView } from "./ChatPageParts/views/SearchShortcutButton.jsx";
+import { MessageCostEstimate as ContentModelView } from "./ChatPageParts/views/MessageCostEstimate.jsx";
 import { chatSortOptions } from "./ChatPageParts/data/chatSortOptions.jsx";
-import "./ChatPageParts/helpers/callback7.jsx";
-import "./ChatPageParts/helpers/callback8.jsx";
+import "./ChatPageParts/helpers/fetchFeedOnce.jsx";
+import "./ChatPageParts/helpers/loadChangelogFeed.jsx";
 import { fetchChangelogFeed } from "./ChatPageParts/helpers/fetchChangelogFeed.jsx";
-import { LocaleView } from "./ChatPageParts/views/LocaleView.jsx";
+import { LocaleFlag as LocaleView } from "./ChatPageParts/views/LocaleFlag.jsx";
 import { iconEntries } from "./ChatPageParts/data/iconEntries.jsx";
 import { footerBlogLinks } from "./ChatPageParts/data/footerBlogLinks.jsx";
 import { socialLinks } from "./ChatPageParts/data/socialLinks.jsx";
@@ -914,8 +914,9 @@ if (typeof window !== "undefined") {
   (() => {
     try {
       if (!window.location.href.includes("debug=true")) return;
-      window._orginalConsoleDebug ||
-        (window._orginalConsoleDebug = window.console.debug);
+      if (!window._orginalConsoleDebug) {
+        window._orginalConsoleDebug = window.console.debug;
+      }
       window.__DEBUG_LOGS = [];
       window.__DEBUG_WARN_SHOWN = false;
       window.console.debug = (...args) => {
@@ -951,14 +952,15 @@ if (typeof window !== "undefined") {
   (function () {
     try {
       if (localStorage.getItem(COOKIE_SAMESITE_MIGRATED_KEY)) return;
-      for (let { name, expires } of AUTH_COOKIES) {
-        let value = JsCookieJsCookie.get(name);
-        value &&
-          JsCookieJsCookie.set(name, value, {
+      for (const { name, expires } of AUTH_COOKIES) {
+        const value = Cookies.get(name);
+        if (value) {
+          Cookies.set(name, value, {
             expires,
             sameSite: "lax",
             secure: true,
           });
+        }
       }
       localStorage.setItem(COOKIE_SAMESITE_MIGRATED_KEY, "1");
     } catch {}
@@ -1065,7 +1067,6 @@ export {
   LazyArtifactsPanel,
   LazyChatFilesPanel,
   useLicenseKey3,
-  DataModeSelectionIcon,
   useUserProfiles2,
   NEXT_PUBLIC_NEWSLETTER_CLOUDFLARE_TURNSTILE_SITE_KEY,
   useEnabledPluginsMap3,
@@ -1139,7 +1140,6 @@ export {
   currentYear,
   testimonials,
   featureGroups,
-  SharedLinkSortIcon,
   useReviewMetrics,
   useUserProfiles6,
   LazyShareChatHtml,

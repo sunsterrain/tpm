@@ -1,5 +1,5 @@
-import "react/jsx-runtime";
-import { joinClassNames } from "../ChatUtilities.jsx";
+import { joinClassNames } from "./joinClassNames.jsx";
+import "../ChatUtilities.jsx";
 import { InlineRow } from "../components/ui/InlineRow.jsx";
 export function ThemedBadge({ children, className, theme = "default-dark" }) {
   return (

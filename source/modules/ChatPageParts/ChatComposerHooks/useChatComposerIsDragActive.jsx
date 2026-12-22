@@ -1,11 +1,11 @@
-import * as React from "react";
+import { useCallback, useRef } from "react";
 import {
   keyboardShortcuts,
   isChatFeatureEnabled,
   isWideViewport,
 } from "../../ChatUtilities.jsx";
 import { useDropzone } from "../../ChatPage.jsx";
-import { chatComposerCallback } from "../ChatComposerHandlers/chatComposerCallback.jsx";
+import { attachFiles } from "../ChatComposerHandlers/attachFiles.jsx";
 import { useLingui } from "@lingui/react";
 import { useIsFirstRender } from "../../ui/InteractionHooks.jsx";
 import { useRouter } from "next/router";
@@ -14,7 +14,7 @@ import "../../ui/MountEffectHook.jsx";
 import "../ChatComposerHandlers/chatComposerMountEffect.jsx";
 export function useChatComposerIsDragActive({
   allowUserAPIKey,
-  callback14,
+  applyModelDefaults,
   canUseTemporaryChats,
   chatFeatures,
   closePanel,
@@ -31,117 +31,123 @@ export function useChatComposerIsDragActive({
   setFallbackModel,
   setIsTemporaryChat,
   setSelectedMultimodelIDs,
-  setState3,
-  state3,
+  setDraftAttachments: setState,
+  draftAttachments,
 }) {
-  let callback15 = (fallbackCharacter2) => {
-    setFallbackCharacter(fallbackCharacter2);
-    !persisted &&
-      canUseTemporaryChats &&
-      fallbackCharacter2?.temporaryChatByDefault &&
-      setIsTemporaryChat(true);
-    let value6 = fallbackModel;
+  const selectCharacter = (fallbackCharacter) => {
+    setFallbackCharacter(fallbackCharacter);
     if (
-      fallbackCharacter2?.isEnforceDefaultModel &&
-      fallbackCharacter2?.defaultModel
+      !persisted &&
+      canUseTemporaryChats &&
+      fallbackCharacter?.temporaryChatByDefault
     ) {
-      setFallbackModel((value6 = fallbackCharacter2.defaultModel));
-      setSelectedMultimodelIDs([value6]);
+      setIsTemporaryChat(true);
     }
-    callback14({
-      model: value6,
-      character: fallbackCharacter2,
+    let fallbackModel2 = fallbackModel;
+    if (
+      fallbackCharacter?.isEnforceDefaultModel &&
+      fallbackCharacter?.defaultModel
+    ) {
+      fallbackModel2 = fallbackCharacter.defaultModel;
+      setFallbackModel(fallbackModel2);
+      setSelectedMultimodelIDs([fallbackModel2]);
+    }
+    applyModelDefaults({
+      model: fallbackModel2,
+      character: fallbackCharacter,
     });
   };
-  let callback16 = React.useCallback(
-    (fallbackModel2) => {
-      setFallbackModel(fallbackModel2);
-      callback14({
-        model: fallbackModel2,
+  const selectModel = useCallback(
+    (fallbackModel) => {
+      setFallbackModel(fallbackModel);
+      applyModelDefaults({
+        model: fallbackModel,
         character: fallbackCharacter,
       });
     },
-    [fallbackCharacter, callback14],
+    [fallbackCharacter, applyModelDefaults],
   );
-  let options = {
+  const options = {
     ...keyboardShortcuts,
     ...keyboardShortcuts6,
   };
-  let { getRootProps, isDragActive } = useDropzone({
-    onDrop: React.useCallback(
-      (value6) =>
-        chatComposerCallback(
+  const { getRootProps, isDragActive } = useDropzone({
+    onDrop: useCallback(
+      (source) =>
+        attachFiles(
           {
             fileUploadMaxTokens,
-            setState3,
-            state3,
+            setDraftAttachments: setState,
+            draftAttachments,
           },
-          value6,
+          source,
         ),
-      [state3, fileUploadMaxTokens],
+      [draftAttachments, fileUploadMaxTokens],
     ),
     noClick: true,
     multiple: true,
     disabled: inert || !isChatFeatureEnabled("uploadDocument", chatFeatures),
   });
-  let { i18n } = useLingui();
-  let ref6 = React.useRef(null);
-  let divRef5 = React.useRef(null);
-  let divRef6 = React.useRef(null);
-  let isFirstRender = useIsFirstRender();
-  let ref7 = React.useRef(false);
-  let text6 = useRouter();
-  let query = text6.query;
-  let isChatFeatureEnabledResult3 = isChatFeatureEnabled(
+  const { i18n } = useLingui();
+  const textInputRef = useRef(null);
+  const divRef = useRef(null);
+  const composerContainerRef = useRef(null);
+  const isFirstRender = useIsFirstRender();
+  const ref7 = useRef(false);
+  const router = useRouter();
+  const query = router.query;
+  const isChatFeatureEnabledResult = isChatFeatureEnabled(
     "communityPrompts",
     chatFeatures,
   );
-  let callback17 = React.useCallback((value6) => {
-    (value6 || isWideViewport()) && ref6.current?.focus();
+  const focusTextInput = useCallback((value6) => {
+    if (value6 || isWideViewport()) {
+      textInputRef.current?.focus();
+    }
   }, []);
-  let handleClose = React.useCallback(() => {
+  const handleClose = useCallback(() => {
     closePanel();
-    requestAnimationFrame(() => callback17(true));
-  }, [closePanel, callback17]);
-  let isMissing5 = managed && !allowUserAPIKey;
-  let isMissing6 = !isMissing5;
-  let isMissing7 = !isMissing5;
-  let message2 = messages[messages.length - 1];
-  let matches7 = selectedMultimodelIDs.length > 1;
-  let matches8 =
-    matches7 &&
-    message2 &&
-    message2.type === "tm_multi_responses" &&
-    !message2.primaryResponseID &&
-    selectedMultimodelIDs.length === message2.responses.length &&
+    requestAnimationFrame(() => focusTextInput(true));
+  }, [closePanel, focusTextInput]);
+  const usesManagedKeysOnly = managed && !allowUserAPIKey;
+  const canUseOwnKeys = !usesManagedKeysOnly;
+  const canUseOwnKeys2 = !usesManagedKeysOnly;
+  const lastMessage = messages[messages.length - 1];
+  const isMultiModel = selectedMultimodelIDs.length > 1;
+  const isMultiModelResponseShown =
+    isMultiModel &&
+    lastMessage &&
+    lastMessage.type === "tm_multi_responses" &&
+    !lastMessage.primaryResponseID &&
+    selectedMultimodelIDs.length === lastMessage.responses.length &&
     Lodash.default.isEmpty(
       Lodash.default.xor(
         selectedMultimodelIDs,
-        message2.responses.map((response2) => response2.model),
+        lastMessage.responses.map((response) => response.model),
       ),
     );
   return {
-    callback15,
-    callback16,
-    callback17,
-    divRef5,
-    divRef6,
+    selectCharacter,
+    selectModel,
+    focusTextInput,
+    divRef5: divRef,
+    composerContainerRef,
     getRootProps,
     handleClose,
     i18n,
-    isChatFeatureEnabledResult3,
+    isChatFeatureEnabledResult3: isChatFeatureEnabledResult,
     isDragActive,
     isFirstRender,
-    isMissing5,
-    isMissing6,
-    isMissing7,
-    matches7,
-    matches8,
-    message2,
+    usesManagedKeysOnly,
+    canUseOwnKeys,
+    isMissing7: canUseOwnKeys2,
+    isMultiModel,
+    isMultiModelResponseShown,
+    lastMessage,
     options,
     query,
-    ref6,
+    textInputRef,
     ref7,
-    text6,
+    router,
   };
 }

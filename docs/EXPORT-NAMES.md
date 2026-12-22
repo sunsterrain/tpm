@@ -21,6 +21,10 @@ Translation ids (`<Trans id="Ank_43" />`) look like generated names but are cata
 - Candidate digest `dddc5b91ccb17da973395acc29f8c91cdc729951d89e0870722f8f67527c9d41` in both runs, and the two `source/modules` trees and `source/recovery.json` were byte-identical (`diff -r`).
 - Evidence of equivalence: 70 unit tests, `check-tree` 862 files 0 issues, `orphans --strict` 0, `next build`, parity, startup check in the candidate. These show the app builds and behaves the same on the browser checks; they do not prove every renamed binding is semantically identical beyond the scope-aware rename. The promoted tree was compared with the candidate by `diff -r` and re-checked with check-tree and orphans; it was not rebuilt separately.
 
+## Local names
+
+Variables and props are named by `scripts/give-names.mjs`: 6595 renamed, 2864 left generic. Names chosen by reading the code are in `scripts/hand-names.json` (104 files). The tables below list export names from regeneration `s`; later passes moved or removed some of those files.
+
 ## Method
 
 1. `scripts/_work.mjs` (scratch, not kept) listed every export whose name still matched the generated pattern, with its definition and one call.

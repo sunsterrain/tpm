@@ -1,9 +1,9 @@
 import { tryParseJson } from "../ChatUtilities.jsx";
 export const handleQueryData = ({ query, data }) => {
-  let tryParseJsonResult = tryParseJson(
-      data.match(/<KB_QUERY_RESULT>([\s\S]*?)<\/KB_QUERY_RESULT>/)?.[1],
-    ),
-    sources = tryParseJsonResult?.sources || [];
+  const tryParseJsonResult = tryParseJson(
+    data.match(/<KB_QUERY_RESULT>([\s\S]*?)<\/KB_QUERY_RESULT>/)?.[1],
+  );
+  const sources = tryParseJsonResult?.sources || [];
   return sources?.length
     ? {
         data: {

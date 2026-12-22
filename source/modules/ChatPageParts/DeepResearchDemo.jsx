@@ -1,7 +1,8 @@
-import * as React from "react";
+import { useEffect, useState } from "react";
 import "../ChatPage.jsx";
 import { SpriteImage } from "../i18n/SiteLocaleHook.jsx";
-import { joinClassNames } from "../ChatUtilities.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+import "../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import { Column } from "../components/ui/Column.jsx";
 import { RoundAvatar } from "../components/common/RoundAvatar.jsx";
@@ -9,12 +10,12 @@ import { Text } from "../components/ui/Text.jsx";
 import { InlineRow } from "../components/ui/InlineRow.jsx";
 import { PulsingHint } from "../components/common/PulsingHint.jsx";
 export const DeepResearchDemo = () => {
-  let [state, setState] = React.useState(new Set()),
-    [count, setCount] = React.useState(0);
-  React.useEffect(() => {
-    let setIntervalResult = setInterval(() => {
+  const [state, setState] = useState(new Set());
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    const setIntervalResult = setInterval(() => {
       setCount((previousCount) => {
-        let amount = previousCount + 1;
+        const amount = previousCount + 1;
         return amount <= 8
           ? (setState((previousState) => new Set([...previousState, amount])),
             amount)
@@ -28,9 +29,9 @@ export const DeepResearchDemo = () => {
     }, 800);
     return () => clearInterval(setIntervalResult);
   }, []);
-  let callback = (value, value2) =>
+  const handleJoinClassNames = (value, className) =>
     joinClassNames(
-      value2,
+      className,
       state.has(value)
         ? "visible max-h-20 translate-y-0 transition-all duration-500"
         : "invisible max-h-0 translate-y-2 overflow-hidden",
@@ -45,7 +46,7 @@ export const DeepResearchDemo = () => {
       justify="center"
     >
       <span
-        className={callback(
+        className={handleJoinClassNames(
           1,
           "flex items-center gap-2 text-sm text-slate-600",
         )}
@@ -67,10 +68,10 @@ export const DeepResearchDemo = () => {
           rounded="full"
           scale="xs"
         >
-          <Trans id="nAjhKM" />
+          <Trans id="nAjhKM" /* research the EV market from 2010 until now */ />
         </Text>
       </span>
-      <span className={callback(2, "flex items-center gap-1")}>
+      <span className={handleJoinClassNames(2, "flex items-center gap-1")}>
         <span className="w-6 h-6 block">
           <img
             loading="lazy"
@@ -79,7 +80,7 @@ export const DeepResearchDemo = () => {
           />
         </span>
         <Text scale="xs" weight="medium" className="text-slate-600">
-          <Trans id="KwCGoz" />
+          <Trans id="KwCGoz" /* Deep Research › */ />
         </Text>
       </span>
       <Text
@@ -90,7 +91,7 @@ export const DeepResearchDemo = () => {
         gap="2"
         extraClassName="text-slate-600"
       >
-        <span className={callback(3, "flex items-center gap-2")}>
+        <span className={handleJoinClassNames(3, "flex items-center gap-2")}>
           <span className="w-6 h-6 block">
             <img
               loading="lazy"
@@ -115,18 +116,22 @@ export const DeepResearchDemo = () => {
             <Text weight="medium">
               <Trans
                 id="K3cvT9"
-                components={{
+                /* Deep Research <0>Research Plan...</0> */ components={{
                   0: <PulsingHint />,
                 }}
               />
             </Text>
           </InlineRow>
         </span>
-        <span className={callback(4, "ms-8")}>
-          <Trans id="lPYh4j" />
+        <span className={handleJoinClassNames(4, "ms-8")}>
+          <Trans
+            id="lPYh4j" /* Here is the planned approach for this research task: */
+          />
         </span>
-        <span className={callback(5, "ms-8")}>...</span>
-        <span className={callback(6, "ms-8 flex items-center gap-1")}>
+        <span className={handleJoinClassNames(5, "ms-8")}>...</span>
+        <span
+          className={handleJoinClassNames(6, "ms-8 flex items-center gap-1")}
+        >
           <Text
             className="w-5 h-5"
             block
@@ -143,13 +148,15 @@ export const DeepResearchDemo = () => {
           <Text weight="medium">
             <Trans
               id="gCotps"
-              components={{
+              /* Deep Research <0>Search Web...</0> */ components={{
                 0: <PulsingHint />,
               }}
             />
           </Text>
         </span>
-        <span className={callback(7, "ms-8 flex items-center gap-1")}>
+        <span
+          className={handleJoinClassNames(7, "ms-8 flex items-center gap-1")}
+        >
           <Text
             className="w-5 h-5"
             block
@@ -166,13 +173,15 @@ export const DeepResearchDemo = () => {
           <Text weight="medium">
             <Trans
               id="6oy2tQ"
-              components={{
+              /* Deep Research <0>Extract Web Page...</0> */ components={{
                 0: <PulsingHint />,
               }}
             />
           </Text>
         </span>
-        <span className={callback(8, "ms-8 flex items-center gap-1")}>
+        <span
+          className={handleJoinClassNames(8, "ms-8 flex items-center gap-1")}
+        >
           <Text
             className="w-5 h-5"
             block
@@ -189,7 +198,7 @@ export const DeepResearchDemo = () => {
           <Text weight="medium">
             <Trans
               id="K3cvT9"
-              components={{
+              /* Deep Research <0>Research Plan...</0> */ components={{
                 0: <PulsingHint />,
               }}
             />

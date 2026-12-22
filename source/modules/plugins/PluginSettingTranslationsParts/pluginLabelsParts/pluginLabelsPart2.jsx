@@ -4,13 +4,13 @@ export function pluginLabelsPart2() {
       label: {
         source: "Format of the generated image",
         message: {
-          id: "DdmzWY",
+          id: "DdmzWY" /* Format of the generated image */,
         },
       },
       description: {
         source: 'Optional, default: "png"',
         message: {
-          id: "qnS7In",
+          id: "qnS7In" /* Optional, default: "png" */,
         },
       },
     },
@@ -18,13 +18,13 @@ export function pluginLabelsPart2() {
       label: {
         source: "Aspect ratio of the generated image",
         message: {
-          id: "vH8htI",
+          id: "vH8htI" /* Aspect ratio of the generated image */,
         },
       },
       description: {
         source: 'Optional, default: "1:1"',
         message: {
-          id: "WJt0N_",
+          id: "WJt0N_" /* Optional, default: "1:1" */,
         },
       },
     },
@@ -32,13 +32,13 @@ export function pluginLabelsPart2() {
       label: {
         source: "Model to use for generation",
         message: {
-          id: "8leVLz",
+          id: "8leVLz" /* Model to use for generation */,
         },
       },
       description: {
         source: 'Optional, default: "sd3-large"',
         message: {
-          id: "odsAQc",
+          id: "odsAQc" /* Optional, default: "sd3-large" */,
         },
       },
     },
@@ -46,14 +46,14 @@ export function pluginLabelsPart2() {
       label: {
         source: "Negative prompt",
         message: {
-          id: "gtZbpX",
+          id: "gtZbpX" /* Negative prompt */,
         },
       },
       description: {
         source:
           "Optional, a blurb of text describing what you do not wish to see in the output image",
         message: {
-          id: "D7S4Kc",
+          id: "D7S4Kc" /* Optional, a blurb of text describing what you do not wish to see in the output image */,
         },
       },
     },
@@ -61,7 +61,7 @@ export function pluginLabelsPart2() {
       label: {
         source: "Search Engine ID",
         message: {
-          id: "5qSvKg",
+          id: "5qSvKg" /* Search Engine ID */,
         },
       },
     },
@@ -69,7 +69,7 @@ export function pluginLabelsPart2() {
       label: {
         source: "Search Engine API Key",
         message: {
-          id: "vAkDBk",
+          id: "vAkDBk" /* Search Engine API Key */,
         },
       },
     },
@@ -77,7 +77,7 @@ export function pluginLabelsPart2() {
       label: {
         source: "Alpha Vantage API Key",
         message: {
-          id: "MsLrVf",
+          id: "MsLrVf" /* Alpha Vantage API Key */,
         },
       },
     },
@@ -85,14 +85,14 @@ export function pluginLabelsPart2() {
       label: {
         source: "Search Service Name",
         message: {
-          id: "6oQv5G",
+          id: "6oQv5G" /* Search Service Name */,
         },
       },
       description: {
         source:
           'Find this in the "Azure AI Services" section in the Azure portal.',
         message: {
-          id: "q3DLBQ",
+          id: "q3DLBQ" /* Find this in the "Azure AI Services" section in the Azure portal. */,
         },
       },
     },
@@ -100,14 +100,14 @@ export function pluginLabelsPart2() {
       label: {
         source: "Index Name",
         message: {
-          id: "XyDlLX",
+          id: "XyDlLX" /* Index Name */,
         },
       },
       description: {
         source:
           'Find this in "Search managements" → "Indexes" page in the Azure portal.',
         message: {
-          id: "moC0UH",
+          id: "moC0UH" /* Find this in "Search managements" → "Indexes" page in the Azure portal. */,
         },
       },
     },
@@ -115,13 +115,13 @@ export function pluginLabelsPart2() {
       label: {
         source: "Query Key",
         message: {
-          id: "8q_kts",
+          id: "8q_kts" /* Query Key */,
         },
       },
       description: {
         source: 'Find this in "Settings" → "Keys" page in the Azure portal.',
         message: {
-          id: "_lDtFx",
+          id: "_lDtFx" /* Find this in "Settings" → "Keys" page in the Azure portal. */,
         },
       },
     },
@@ -129,14 +129,14 @@ export function pluginLabelsPart2() {
       label: {
         source: "API Version",
         message: {
-          id: "8XeFzA",
+          id: "8XeFzA" /* API Version */,
         },
       },
       description: {
         source:
           "Find the latest API version here: https://learn.microsoft.com/en-us/rest/api/searchservice/search-service-api-versions",
         message: {
-          id: "skbiVS",
+          id: "skbiVS" /* Find the latest API version here: https://learn.microsoft.com/en-us/rest/api/searchservice... */,
         },
       },
     },
@@ -144,14 +144,14 @@ export function pluginLabelsPart2() {
       label: {
         source: "Max Results",
         message: {
-          id: "ZW3iuS",
+          id: "ZW3iuS" /* Max Results */,
         },
       },
       description: {
         source:
           "Number of events to return from the Google Calendar API (default: 10)",
         message: {
-          id: "FEuWIz",
+          id: "FEuWIz" /* Number of events to return from the Google Calendar API (default: 10) */,
         },
       },
     },
@@ -159,14 +159,14 @@ export function pluginLabelsPart2() {
       label: {
         source: "Slack Webhook URL",
         message: {
-          id: "8qgYLl",
+          id: "8qgYLl" /* Slack Webhook URL */,
         },
       },
       description: {
         source:
           "Follow the steps to get your Slack Webhook URL at https://api.slack.com/messaging/webhooks.",
         message: {
-          id: "anrXoW",
+          id: "anrXoW" /* Follow the steps to get your Slack Webhook URL at https://api.slack.com/messaging/webhooks... */,
         },
       },
     },
@@ -174,14 +174,14 @@ export function pluginLabelsPart2() {
       label: {
         source: "Firecrawl API Key",
         message: {
-          id: "NFCgeT",
+          id: "NFCgeT" /* Firecrawl API Key */,
         },
       },
       description: {
         source:
           "Enter your Firecrawl API key. You can create one at https://www.firecrawl.dev/app/api-keys",
         message: {
-          id: "ci00f2",
+          id: "ci00f2" /* Enter your Firecrawl API key. You can create one at https://www.firecrawl.dev/app/api-keys */,
         },
       },
     },
@@ -189,14 +189,14 @@ export function pluginLabelsPart2() {
       label: {
         source: "Only Main Content",
         message: {
-          id: "1YiX6e",
+          id: "1YiX6e" /* Only Main Content */,
         },
       },
       description: {
         source:
           "Indicates whether to scrape only the main content. Optional, default value is true.",
         message: {
-          id: "DNzB3J",
+          id: "DNzB3J" /* Indicates whether to scrape only the main content. Optional, default value is true. */,
         },
       },
     },
@@ -204,14 +204,14 @@ export function pluginLabelsPart2() {
       label: {
         source: "Response Format",
         message: {
-          id: "WMdA7Y",
+          id: "WMdA7Y" /* Response Format */,
         },
       },
       description: {
         source:
           "Specifies the format of the response from Firecrawl. Optional, default value is markdown.",
         message: {
-          id: "B-tPOd",
+          id: "B-tPOd" /* Specifies the format of the response from Firecrawl. Optional, default value is markdown. */,
         },
       },
     },
@@ -219,13 +219,13 @@ export function pluginLabelsPart2() {
       label: {
         source: "Webhook URL (Required)",
         message: {
-          id: "SY9DRs",
+          id: "SY9DRs" /* Webhook URL (Required) */,
         },
       },
       description: {
         source: "The Zapier webhook URL to which the email data will be sent",
         message: {
-          id: "3SPoBR",
+          id: "3SPoBR" /* The Zapier webhook URL to which the email data will be sent */,
         },
       },
     },
@@ -233,14 +233,14 @@ export function pluginLabelsPart2() {
       label: {
         source: "API Key",
         message: {
-          id: "yRnk5W",
+          id: "yRnk5W" /* API Key */,
         },
       },
       description: {
         source:
           "Get your API key from https://platform.openai.com/account/api-keys",
         message: {
-          id: "4vYyxV",
+          id: "4vYyxV" /* Get your API key from https://platform.openai.com/account/api-keys */,
         },
       },
     },
@@ -248,14 +248,14 @@ export function pluginLabelsPart2() {
       label: {
         source: "Vector Store ID",
         message: {
-          id: "okU5MQ",
+          id: "okU5MQ" /* Vector Store ID */,
         },
       },
       description: {
         source:
           'Find the vector store ID in "Dashboard" → "Storage" → "Vector stores". This vector store must be associated with the API Key you\'re using.',
         message: {
-          id: "hgMKHh",
+          id: "hgMKHh" /* Find the vector store ID in "Dashboard" → "Storage" → "Vector stores". This vector store m... */,
         },
       },
     },
@@ -263,13 +263,13 @@ export function pluginLabelsPart2() {
       label: {
         source: "Model",
         message: {
-          id: "scu3wk",
+          id: "scu3wk" /* Model */,
         },
       },
       description: {
         source: "The AI model to use. Defaults to 'gpt-4o'.",
         message: {
-          id: "XTWLh7",
+          id: "XTWLh7" /* The AI model to use. Defaults to 'gpt-4o'. */,
         },
       },
     },
@@ -277,14 +277,14 @@ export function pluginLabelsPart2() {
       label: {
         source: "Max Results",
         message: {
-          id: "ZW3iuS",
+          id: "ZW3iuS" /* Max Results */,
         },
       },
       description: {
         source:
           "The maximum number of search results to return. Defaults to 3.",
         message: {
-          id: "_F3Csx",
+          id: "_F3Csx" /* The maximum number of search results to return. Defaults to 3. */,
         },
       },
     },
@@ -292,14 +292,14 @@ export function pluginLabelsPart2() {
       label: {
         source: "Serp API Key",
         message: {
-          id: "ughSFr",
+          id: "ughSFr" /* Serp API Key */,
         },
       },
       description: {
         source:
           "Enter your Serp API Key here, if you don't have one, sign up from serpapi.com",
         message: {
-          id: "25g5oH",
+          id: "25g5oH" /* Enter your Serp API Key here, if you don't have one, sign up from serpapi.com */,
         },
       },
     },
@@ -307,14 +307,14 @@ export function pluginLabelsPart2() {
       label: {
         source: "Firecrawl API Key",
         message: {
-          id: "NFCgeT",
+          id: "NFCgeT" /* Firecrawl API Key */,
         },
       },
       description: {
         source:
           "Enter your Firecrawl API key. You can create one at https://www.firecrawl.dev/app/api-keys",
         message: {
-          id: "ci00f2",
+          id: "ci00f2" /* Enter your Firecrawl API key. You can create one at https://www.firecrawl.dev/app/api-keys */,
         },
       },
     },
@@ -322,7 +322,7 @@ export function pluginLabelsPart2() {
       label: {
         source: "Search Engine ID",
         message: {
-          id: "5qSvKg",
+          id: "5qSvKg" /* Search Engine ID */,
         },
       },
     },
@@ -330,7 +330,7 @@ export function pluginLabelsPart2() {
       label: {
         source: "Search Engine API Key",
         message: {
-          id: "vAkDBk",
+          id: "vAkDBk" /* Search Engine API Key */,
         },
       },
     },
@@ -338,7 +338,7 @@ export function pluginLabelsPart2() {
       label: {
         source: "Search Engine ID",
         message: {
-          id: "5qSvKg",
+          id: "5qSvKg" /* Search Engine ID */,
         },
       },
     },
@@ -346,7 +346,7 @@ export function pluginLabelsPart2() {
       label: {
         source: "Search Engine API Key",
         message: {
-          id: "vAkDBk",
+          id: "vAkDBk" /* Search Engine API Key */,
         },
       },
     },
@@ -354,14 +354,14 @@ export function pluginLabelsPart2() {
       label: {
         source: "OpenAI API Key (Required)",
         message: {
-          id: "yEm2zr",
+          id: "yEm2zr" /* OpenAI API Key (Required) */,
         },
       },
       description: {
         source:
           "The images will be generated using this OpenAI API. Get your API key from https://platform.openai.com/account/api-keys",
         message: {
-          id: "ugG-tZ",
+          id: "ugG-tZ" /* The images will be generated using this OpenAI API. Get your API key from https://platform... */,
         },
       },
     },
@@ -369,13 +369,13 @@ export function pluginLabelsPart2() {
       label: {
         source: "Resolution",
         message: {
-          id: "FmN5me",
+          id: "FmN5me" /* Resolution */,
         },
       },
       description: {
         source: 'Optional, default: "1024x1024"',
         message: {
-          id: "H8TH3Z",
+          id: "H8TH3Z" /* Optional, default: "1024x1024" */,
         },
       },
     },
@@ -383,18 +383,18 @@ export function pluginLabelsPart2() {
       label: {
         source: "Quality",
         message: {
-          id: "d3IqDh",
+          id: "d3IqDh" /* Quality */,
         },
       },
       description: {
         source: 'Optional, default: "standard"',
         message: {
-          id: "Tyuhyz",
+          id: "Tyuhyz" /* Optional, default: "standard" */,
         },
       },
       valueLabels: {
         standard: {
-          id: "okX9Bk",
+          id: "okX9Bk" /* standard */,
         },
       },
     },
@@ -402,14 +402,14 @@ export function pluginLabelsPart2() {
       label: {
         source: "Perplexity API Key",
         message: {
-          id: "dr3xWk",
+          id: "dr3xWk" /* Perplexity API Key */,
         },
       },
       description: {
         source:
           "Get your API Key from Perplexity: https://www.perplexity.ai/settings/api",
         message: {
-          id: "uSSIOk",
+          id: "uSSIOk" /* Get your API Key from Perplexity: https://www.perplexity.ai/settings/api */,
         },
       },
     },
@@ -417,14 +417,14 @@ export function pluginLabelsPart2() {
       label: {
         source: "Model",
         message: {
-          id: "scu3wk",
+          id: "scu3wk" /* Model */,
         },
       },
       description: {
         source:
           "All supported models here: https://docs.perplexity.ai/docs/model-cards",
         message: {
-          id: "bKo8_I",
+          id: "bKo8_I" /* All supported models here: https://docs.perplexity.ai/docs/model-cards */,
         },
       },
     },
@@ -432,19 +432,19 @@ export function pluginLabelsPart2() {
       label: {
         source: "System Message",
         message: {
-          id: "-VWx5k",
+          id: "-VWx5k" /* System Message */,
         },
       },
       description: {
         source: "Instruction for the search AI",
         message: {
-          id: "aVCwNm",
+          id: "aVCwNm" /* Instruction for the search AI */,
         },
       },
       placeholder: {
         source: "Be precise and concise",
         message: {
-          id: "zIaO4u",
+          id: "zIaO4u" /* Be precise and concise */,
         },
       },
     },
@@ -452,14 +452,14 @@ export function pluginLabelsPart2() {
       label: {
         source: "StabilityAI API Key",
         message: {
-          id: "G4Hbxt",
+          id: "G4Hbxt" /* StabilityAI API Key */,
         },
       },
       description: {
         source:
           "Get your free API Key from StabilityAI: https://platform.stability.ai/account/keys",
         message: {
-          id: "5tjKTN",
+          id: "5tjKTN" /* Get your free API Key from StabilityAI: https://platform.stability.ai/account/keys */,
         },
       },
     },

@@ -4,25 +4,31 @@ import { getLocalStorage } from "../Storage.jsx";
 export const migrateChatAgentReferences = async () => {
   if (getLocalStorage().getItem("TM_MIGRATE_CHAT_REMOVE_AGENT") === "done")
     return;
-  let items = await chatStorage.getAllChatIDs(),
-    items2 = [];
-  for (let item of items) {
-    let value = await chatStorage.getChatData(item);
-    if (value && value.character && Object.keys(value.character).length > 3) {
-      let options = {
-        id: value.character.id,
-        title: value.character.title,
-        avatarURL: value.character.avatarURL,
+  const items = await chatStorage.getAllChatIDs();
+  const items2 = [];
+  for (const item of items) {
+    const chatData = await chatStorage.getChatData(item);
+    if (
+      chatData &&
+      chatData.character &&
+      Object.keys(chatData.character).length > 3
+    ) {
+      const options = {
+        id: chatData.character.id,
+        title: chatData.character.title,
+        avatarURL: chatData.character.avatarURL,
       };
-      items2.push(value.chatID);
+      items2.push(chatData.chatID);
       await chatStorage.bulkUpdateChatFields({
-        [value.chatID]: {
+        [chatData.chatID]: {
           character: options,
           syncedAt: null,
         },
       });
     }
   }
-  items2.length > 0 && console.log("Migrate chat character data: ", items2);
+  if (items2.length > 0) {
+    console.log("Migrate chat character data: ", items2);
+  }
   getLocalStorage().setItem("TM_MIGRATE_CHAT_REMOVE_AGENT", "done");
 };

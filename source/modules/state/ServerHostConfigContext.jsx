@@ -1,12 +1,16 @@
-import "react/jsx-runtime";
-import * as React from "react";
-import { createContext } from "react";
-let value2 = createContext(),
-  options = {
-    displayBrand: "TypingMind",
-  };
-function ServerHostConfigProvider({ children, value }) {
-  return <value2.Provider value={value || options}>{children}</value2.Provider>;
+import { createContext, useContext } from "react";
+const ServerHostConfigContext = createContext();
+const defaultHostConfig = {
+  displayBrand: "TypingMind",
+};
+function ServerHostConfigProvider({ children, serverHostConfig }) {
+  return (
+    <ServerHostConfigContext.Provider
+      value={serverHostConfig || defaultHostConfig}
+    >
+      {children}
+    </ServerHostConfigContext.Provider>
+  );
 }
-const useServerHostConfig = () => React.useContext(value2);
+const useServerHostConfig = () => useContext(ServerHostConfigContext);
 export { ServerHostConfigProvider, useServerHostConfig };

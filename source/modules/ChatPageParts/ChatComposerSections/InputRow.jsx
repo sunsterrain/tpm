@@ -1,5 +1,6 @@
 import { Stack } from "../../components/ui/Stack.jsx";
-import { joinClassNames4 } from "../../ChatPage.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
+import "../../ChatPage.jsx";
 import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { Trans } from "@lingui/react";
 import { ComposerTextArea } from "../ChatComposerViews/ComposerTextArea.jsx";
@@ -10,15 +11,15 @@ export function InputRow({
   appendReplyAndSubmit,
   buttonRef,
   buttonRef2,
-  callback16,
-  callback17,
+  selectModel,
+  focusTextInput,
   callback33,
   callback37,
-  callback38,
+  handleThemedButtonClick,
   callback42,
   callback43,
-  callback45,
-  callback5,
+  handleEditMessage,
+  cancelWaitingSend,
   callback7,
   character,
   chatFeatures,
@@ -32,29 +33,29 @@ export function InputRow({
   enterToSend,
   fallbackCharacter,
   fallbackModel,
-  flag12,
+  isVoiceInputButtonOpen,
   flag3,
   flag4,
   flag6,
   flag8,
-  fontSize2,
+  fontSize2: fontSize,
   handleMessageContentUpdate,
   helper4,
-  helper5,
-  helper6,
-  helper7,
-  helper8,
+  handleThemedButtonClick2,
+  handleAttachmentsParsed,
+  handleSelected,
+  setEnabled,
   hiddenInputActions,
   inert,
-  isChatFeatureEnabledResult3,
+  isChatFeatureEnabledResult3: isChatFeatureEnabledResult,
   isChatFeatureEnabledResult4,
-  isMissing10,
-  isMissing2,
+  isMissing10: isMissing,
+  hasOutputSettings: isMissing2,
   isMissing3,
-  isMissing6,
-  isMissing8,
+  canUseOwnKeys: isMissing6,
+  canToggleThinking: isMissing8,
   isNewChat,
-  items4,
+  supportedReasoningEfforts,
   loading,
   maxLength,
   messages,
@@ -66,14 +67,14 @@ export function InputRow({
   orgForcedCharacter,
   orgModelSettings,
   orgPrompts,
-  ref2,
-  ref5,
-  ref6,
+  isSendWaitingRef,
+  uploadDocumentButtonRef,
+  textInputRef,
   renderShortcut,
   setCharacter,
   setEnableBackgroundMode,
   setEnterToSend,
-  setFlag12,
+  setFlag12: setFlag,
   setFlag3,
   setFlag4,
   setFlag6,
@@ -83,17 +84,17 @@ export function InputRow({
   setIsOpen,
   setIsOpen6,
   setOpenEditorClicked,
-  setState10,
-  setState3,
-  showEstimatedCost2,
+  setState10: setState,
+  setDraftAttachments: setState3,
+  showEstimatedCost2: showEstimatedCost,
   showFirstMsgTooltip,
   sidebarOpen,
-  state3,
-  state9,
+  draftAttachments,
+  activeThinkingOptions,
   systemCharacters,
   systemModels,
-  value11,
-  value24,
+  attachmentTotals,
+  updateThinkingOptions,
   value32,
   voiceAutoSend,
 }) {
@@ -102,13 +103,13 @@ export function InputRow({
       data-element-id="input-row"
       fullWidth
       position="relative"
-      className={joinClassNames4()}
+      className={joinClassNames()}
     >
       {showFirstMsgTooltip ? (
         <div className="up-down-animation absolute -top-14 start-1/3 z-[100]">
           <div className="relative rounded-xl bg-blue-600 px-5 py-3 text-white z-50">
             <Paragraph scale="sm" weight="medium">
-              <Trans id="irQm94" />
+              <Trans id="irQm94" /* Enter your message here */ />
             </Paragraph>
             <div className="absolute -bottom-1 left-1/2 h-3 w-3 -translate-x-1/2 transform rotate-45 bg-blue-600" />
           </div>
@@ -121,10 +122,10 @@ export function InputRow({
         edittingIndex={edittingIndex}
         sY={flag3}
         divRef={divRef}
-        sJ={setFlag3}
-        rt={handleMessageContentUpdate}
-        rL={callback17}
-        dk={helper7}
+        setFlag={setFlag3}
+        handleMessageContentUpdate={handleMessageContentUpdate}
+        focusTextInput={focusTextInput}
+        handleSelected={handleSelected}
         systemCharacters={systemCharacters}
         orgPrompts={orgPrompts}
         systemModels={systemModels}
@@ -133,54 +134,54 @@ export function InputRow({
         fallbackCharacter={fallbackCharacter}
         chatFeatures={chatFeatures}
         orgForcedCharacter={orgForcedCharacter}
-        sC={isMissing2}
+        hasOutputEffect={isMissing2}
         hiddenInputActions={hiddenInputActions}
         setHiddenInputActions={setHiddenInputActions}
-        rA={isMissing6}
-        lp={isMissing8}
-        t_={modelInfo}
+        showKBToggle={isMissing6}
+        showThinkingToggle={isMissing8}
+        modelInfo={modelInfo}
         enableKB={enableKB}
-        d0={helper8}
-        nZ={state9}
-        lx={items4}
-        lg={value24}
+        setEnabled={setEnabled}
+        activeThinkingOptions={activeThinkingOptions}
+        supportedReasoningEfforts={supportedReasoningEfforts}
+        updateThinkingOptions={updateThinkingOptions}
         enableBackgroundMode={enableBackgroundMode}
         setEnableBackgroundMode={setEnableBackgroundMode}
         renderShortcut={renderShortcut}
         sZ={flag4}
         divRef2={divRef2}
-        sX={setFlag4}
-        aj={flag6}
+        setFlag2={setFlag4}
+        aj2={flag6}
         divRef4={divRef4}
-        ol={callback42}
-        av={setFlag6}
-        iB={setState10}
-        iR={setIsOpen6}
-        rw={ref6}
-        aK={setFlag9}
+        ol2={callback42}
+        setFlag3={setFlag6}
+        setState={setState}
+        setIsOpen={setIsOpen6}
+        textInputRef={textInputRef}
+        setFlag4={setFlag9}
         onNotification={onNotification}
-        aH={setFlag8}
-        dj={helper6}
-        aO={setState3}
-        a_={state3}
-        l6={callback38}
-        l3={callback37}
+        setFlag5={setFlag8}
+        handleAttachmentsParsed={handleAttachmentsParsed}
+        setState2={setState3}
+        draftAttachments={draftAttachments}
+        handleThemedButtonClick={handleThemedButtonClick}
+        callback2={callback37}
         content={content}
         enterToSend={enterToSend}
-        dF={isMissing10}
+        isMissing={isMissing}
         loading={loading}
-        op={callback45}
+        handleEditMessage={handleEditMessage}
         messages={messages}
         on={helper4}
-        e3={isNewChat}
+        isNewChat={isNewChat}
         onNewChatRequested={onNewChatRequested}
-        oi={helper5}
-        oo={callback43}
+        handleThemedButtonClick2={handleThemedButtonClick2}
+        oo2={callback43}
         sidebarOpen={sidebarOpen}
-        dz={isChatFeatureEnabledResult4}
+        isChatFeatureEnabledResult={isChatFeatureEnabledResult4}
         aW={flag8}
-        fontSize2={fontSize2}
-        r5={maxLength}
+        fontSize2={fontSize}
+        maxLength={maxLength}
       />
       <ChatInputActions
         allowChangeModel={allowChangeModel}
@@ -188,12 +189,12 @@ export function InputRow({
         appendReplyAndSubmit={appendReplyAndSubmit}
         buttonRef={buttonRef}
         buttonRef2={buttonRef2}
-        callback16={callback16}
-        callback17={callback17}
+        selectModel={selectModel}
+        focusTextInput={focusTextInput}
         callback33={callback33}
         callback37={callback37}
-        callback38={callback38}
-        callback5={callback5}
+        handleThemedButtonClick={handleThemedButtonClick}
+        cancelWaitingSend={cancelWaitingSend}
         callback7={callback7}
         chatFeatures={chatFeatures}
         content={content}
@@ -203,22 +204,22 @@ export function InputRow({
         enterToSend={enterToSend}
         fallbackCharacter={fallbackCharacter}
         fallbackModel={fallbackModel}
-        flag12={flag12}
+        isVoiceInputButtonOpen={isVoiceInputButtonOpen}
         handleMessageContentUpdate={handleMessageContentUpdate}
         helper4={helper4}
-        helper5={helper5}
-        helper6={helper6}
-        helper7={helper7}
-        helper8={helper8}
+        handleThemedButtonClick2={handleThemedButtonClick2}
+        handleAttachmentsParsed={handleAttachmentsParsed}
+        handleSelected={handleSelected}
+        setEnableKB={setEnabled}
         hiddenInputActions={hiddenInputActions}
         inert={inert}
-        isChatFeatureEnabledResult3={isChatFeatureEnabledResult3}
-        isMissing10={isMissing10}
-        isMissing2={isMissing2}
+        isChatFeatureEnabledResult3={isChatFeatureEnabledResult}
+        isMissing10={isMissing}
+        hasOutputSettings={isMissing2}
         isMissing3={isMissing3}
-        isMissing6={isMissing6}
-        isMissing8={isMissing8}
-        items4={items4}
+        canUseOwnKeys={isMissing6}
+        canToggleThinking={isMissing8}
+        supportedReasoningEfforts={supportedReasoningEfforts}
         loading={loading}
         messages={messages}
         modelInfo={modelInfo}
@@ -227,25 +228,25 @@ export function InputRow({
         orgForcedCharacter={orgForcedCharacter}
         orgModelSettings={orgModelSettings}
         orgPrompts={orgPrompts}
-        ref2={ref2}
-        ref5={ref5}
-        ref6={ref6}
+        isSendWaitingRef={isSendWaitingRef}
+        uploadDocumentButtonRef={uploadDocumentButtonRef}
+        textInputRef={textInputRef}
         renderShortcut={renderShortcut}
         setEnableBackgroundMode={setEnableBackgroundMode}
         setEnterToSend={setEnterToSend}
-        setFlag12={setFlag12}
+        setFlag12={setFlag}
         setFlag3={setFlag3}
         setFlag4={setFlag4}
         setFlag6={setFlag6}
         setIsOpen={setIsOpen}
         setOpenEditorClicked={setOpenEditorClicked}
-        showEstimatedCost2={showEstimatedCost2}
-        state3={state3}
-        state9={state9}
+        showEstimatedCost2={showEstimatedCost}
+        draftAttachments={draftAttachments}
+        activeThinkingOptions={activeThinkingOptions}
         systemCharacters={systemCharacters}
         systemModels={systemModels}
-        value11={value11}
-        value24={value24}
+        attachmentTotals={attachmentTotals}
+        updateThinkingOptions={updateThinkingOptions}
         value32={value32}
         voiceAutoSend={voiceAutoSend}
       />

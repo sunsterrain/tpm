@@ -1,15 +1,16 @@
-let cb = /^\/[^/]+\/[^/]+(?:\/(?:tree|blob)\/[^/]+(?:\/[^/]+)*)?\/?$/;
-export let parseGithubSkillUrl = (url) => {
+const GITHUB_REPO_PATH_REGEX =
+  /^\/[^/]+\/[^/]+(?:\/(?:tree|blob)\/[^/]+(?:\/[^/]+)*)?\/?$/;
+export const parseGithubSkillUrl = (url) => {
   if (!url || url.length > 2e3) return null;
   try {
-    let uRL = new URL(url),
-      matches =
-        uRL.protocol === "https:" &&
-        uRL.hostname === "github.com" &&
-        !uRL.username &&
-        !uRL.password &&
-        !uRL.port,
-      matches2 = cb.test(uRL.pathname);
+    const uRL = new URL(url);
+    const matches =
+      uRL.protocol === "https:" &&
+      uRL.hostname === "github.com" &&
+      !uRL.username &&
+      !uRL.password &&
+      !uRL.port;
+    const matches2 = GITHUB_REPO_PATH_REGEX.test(uRL.pathname);
     if (!matches || !matches2) return null;
     return `${uRL.origin}${uRL.pathname}`;
   } catch {

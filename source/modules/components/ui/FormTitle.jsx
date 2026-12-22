@@ -1,4 +1,4 @@
-import { joinClassNames } from "../../ChatUtilitiesParts/helpers/joinClassNames.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
 import { FIELD_TITLE_CLASS } from "../../ui/AccountFormStyles.jsx";
 
 // The title of a group of form fields, one size up from FormLabel.

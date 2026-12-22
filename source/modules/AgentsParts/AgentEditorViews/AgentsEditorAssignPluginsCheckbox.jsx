@@ -2,8 +2,7 @@ import { LabeledToggleSwitch } from "../../ui/LabeledToggleSwitch.jsx";
 import "../../Agents.jsx";
 import { PluginIcon } from "../../plugins/PluginIcon.jsx";
 import { Trans } from "@lingui/react";
-import "react/jsx-runtime";
-import { SettingsCharacterSpeechSourceSelectView } from "../SettingsCharacterSpeechSourceSelectView.jsx";
+import { SettingsCharacterSpeechSourceSelect } from "../SettingsCharacterSpeechSourceSelect.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Column } from "../../components/ui/Column.jsx";
 import { SplitRow } from "../../components/ui/SplitRow.jsx";
@@ -11,17 +10,17 @@ import { WrappingRow } from "../../components/ui/WrappingRow.jsx";
 import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { TextLink } from "../../components/ui/TextLink.jsx";
 export function AgentsEditorAssignPluginsCheckbox({
-  se: se2,
-  D: D10,
-  enabled3,
-  t3: callback,
-  eN: eN2,
-  setEnabled3,
-  ew: ew2,
-  eC: eC2,
+  agentEditorRenderers,
+  D10,
+  enabled3: enabled,
+  renderSpan,
+  agentEditorState,
+  setEnabled3: setEnabled,
+  setState,
+  agentEditorStateValue,
   allPlugins,
-  t9: callback2,
-  eQ: eQ2,
+  component,
+  agentEditorStateValue2,
   enabled4,
   speechSettings,
   setEnabled4,
@@ -37,17 +36,19 @@ export function AgentsEditorAssignPluginsCheckbox({
         tone="captionGray"
         weight="semibold"
       >
-        <Trans id="T7n9gH" />
+        <Trans id="T7n9gH" /* Tools & skills */ />
       </Paragraph>
-      {se2({
+      {agentEditorRenderers({
         sectionCode: "assigned-tools",
         title: D10({
-          id: "mNl4Hf",
+          id: "mNl4Hf" /* Assigned tools */,
         }),
         indicator: () => {
-          if (enabled3)
-            return callback(
-              Object.keys(eN2).filter((item) => eN2[item]).length || 0,
+          if (enabled)
+            return renderSpan(
+              Object.keys(agentEditorState).filter(
+                (agentEditorStateKey) => agentEditorState[agentEditorStateKey],
+              ).length || 0,
             );
         },
         children: (
@@ -56,29 +57,31 @@ export function AgentsEditorAssignPluginsCheckbox({
               data-element-id="agents-editor-assign-plugins-checkbox"
               className="text-gray-200"
               label={D10({
-                id: "OW-aXt",
+                id: "OW-aXt" /* Assign tools & skills for this AI agent */,
               })}
               description={D10({
-                id: "RmySwq",
+                id: "RmySwq" /* Users can't change the assigned tools, MCP connectors, skills, or plugins when using this... */,
               })}
-              enabled={enabled3}
-              setEnabled={(enabled32) => {
-                setEnabled3(enabled32);
-                enabled32 || ew2({});
+              enabled={enabled}
+              setEnabled={(enabled) => {
+                setEnabled(enabled);
+                if (!enabled) {
+                  setState({});
+                }
               }}
             />
-            {enabled3 ? (
+            {enabled ? (
               <div className="space-y-5 ps-4">
-                {eC2.length > 0 ? (
+                {agentEditorStateValue.length > 0 ? (
                   <Stack space="2">
                     <div className="text-xs font-semibold uppercase tracking-wide text-red-500">
-                      <Trans id="jqzUyM" />
+                      <Trans id="jqzUyM" /* Unavailable */ />
                       <span className="ms-1 font-medium normal-case tracking-normal">
-                        ({eC2.length})
+                        ({agentEditorStateValue.length})
                       </span>
                     </div>
                     <Stack space="2">
-                      {eC2.map((item) => (
+                      {agentEditorStateValue.map((item) => (
                         <SplitRow gap="2" key={item.id}>
                           <LabeledToggleSwitch
                             data-element-id="agents-editor-unavailable-plugin-checkbox"
@@ -102,8 +105,8 @@ export function AgentsEditorAssignPluginsCheckbox({
                                   data-element-key={item.id}
                                   type="button"
                                   onClick={() => {
-                                    ew2((value) => {
-                                      let result = {
+                                    setState((value) => {
+                                      const result = {
                                         ...value,
                                       };
                                       delete result[item.id];
@@ -113,10 +116,10 @@ export function AgentsEditorAssignPluginsCheckbox({
                                   className="text-sm font-semibold text-red-600 hover:underline"
                                   data-tooltip-id="global"
                                   data-tooltip-content={D10({
-                                    id: "jGH3eg",
+                                    id: "jGH3eg" /* This item is no longer available. */,
                                   })}
                                 >
-                                  <Trans id="t_YqKh" />
+                                  <Trans id="t_YqKh" /* Remove */ />
                                 </button>
                               </span>
                             }
@@ -131,32 +134,32 @@ export function AgentsEditorAssignPluginsCheckbox({
                 ) : null}
                 {allPlugins?.length > 0 ? (
                   <>
-                    {callback2({
+                    {component({
                       title: D10({
-                        id: "7rAV9D",
+                        id: "7rAV9D" /* Provider tools */,
                       }),
-                      plugins: eQ2.modelTools,
+                      plugins: agentEditorStateValue2.modelTools,
                     })}
-                    {callback2({
+                    {component({
                       title: D10({
-                        id: "nA8kxD",
+                        id: "nA8kxD" /* MCP */,
                       }),
-                      plugins: eQ2.mcp,
+                      plugins: agentEditorStateValue2.mcp,
                     })}
-                    {callback2({
+                    {component({
                       title: D10({
-                        id: "PCSkw2",
+                        id: "PCSkw2" /* Skills */,
                       }),
-                      plugins: eQ2.skills,
+                      plugins: agentEditorStateValue2.skills,
                     })}
-                    {callback2({
+                    {component({
                       title: D10({
-                        id: "ohUJJM",
+                        id: "ohUJJM" /* Plugins */,
                       }),
-                      plugins: eQ2.plugins,
+                      plugins: agentEditorStateValue2.plugins,
                     })}
                   </>
-                ) : eC2.length === 0 ? (
+                ) : agentEditorStateValue.length === 0 ? (
                   <WrappingRow
                     textSize="sm"
                     align="center"
@@ -170,7 +173,9 @@ export function AgentsEditorAssignPluginsCheckbox({
                     rounded="md"
                     extraClassName="text-gray-500"
                   >
-                    <Trans id="wWk1sO" />
+                    <Trans
+                      id="wWk1sO" /* You haven't installed any plugins, skills, MCP connectors, or enabled any provider tools y... */
+                    />
                     <TextLink
                       data-element-id="agents-editor-add-tools-link"
                       target="_blank"
@@ -178,7 +183,7 @@ export function AgentsEditorAssignPluginsCheckbox({
                       variant="linkPlain"
                       className="flex"
                     >
-                      <Trans id="u6B27V" />
+                      <Trans id="u6B27V" /* Add tools → */ />
                     </TextLink>
                   </WrappingRow>
                 ) : null}
@@ -187,25 +192,25 @@ export function AgentsEditorAssignPluginsCheckbox({
           </>
         ),
       })}
-      {se2({
+      {agentEditorRenderers({
         sectionCode: "text-to-speech",
         title: D10({
-          id: "TTBVi5",
+          id: "TTBVi5" /* Text-to-speech */,
         }),
         indicator: () => {
           if (enabled4)
-            return callback(
+            return renderSpan(
               speechSettings?.speechSource === "openai-text-to-speech"
                 ? D10({
-                    id: "GAv_8X",
+                    id: "GAv_8X" /* OpenAI TTS */,
                   })
                 : speechSettings?.speechSource === "elevenlabs"
                   ? D10({
-                      id: "o2is_9",
+                      id: "o2is_9" /* ElevenLabs TTS */,
                     })
                   : speechSettings?.speechSource === "browser"
                     ? D10({
-                        id: "NKHjNY",
+                        id: "NKHjNY" /* Browser TTS */,
                       })
                     : null,
             );
@@ -216,13 +221,13 @@ export function AgentsEditorAssignPluginsCheckbox({
               data-element-id="agents-editor-assign-speech-checkbox"
               className="text-gray-200"
               label={D10({
-                id: "-hGIlR",
+                id: "-hGIlR" /* Assign text-to-speech settings for this AI agent */,
               })}
               enabled={enabled4}
               setEnabled={setEnabled4}
             />
             {enabled4 ? (
-              <SettingsCharacterSpeechSourceSelectView
+              <SettingsCharacterSpeechSourceSelect
                 isOrgAdmin={isOrgAdmin}
                 speechSettings={speechSettings}
                 setSpeechSettings={setSpeechSettings}

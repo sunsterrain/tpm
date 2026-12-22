@@ -1,5 +1,6 @@
 import { CloseIcon } from "../../icons/CloseIcon.jsx";
-import { joinClassNames4 } from "../../ChatPage.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
+import "../../ChatPage.jsx";
 import { saveBlob as ChatStorage_y } from "../../ChatStorage.jsx";
 import { fileToAttachment } from "../../attachments/AttachmentContentBuilders.jsx";
 import { v4 as uuidv4 } from "uuid";
@@ -9,7 +10,7 @@ import { ResolvedImageAndCharacterAvatar } from "../../attachments/ResolvedImage
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { toast } from "react-hot-toast";
-import ReactTextareaAutosizeReactTextareaAutosize from "react-textarea-autosize";
+import TextareaAutosize from "react-textarea-autosize";
 import { ChatSearch } from "../ChatSearch.jsx";
 import { AgentCombobox } from "../AgentCombobox.jsx";
 import { PromptCombobox } from "../PromptCombobox.jsx";
@@ -22,10 +23,10 @@ export function ComposerTextArea({
   edittingIndex,
   sY: sY2,
   divRef,
-  sJ: sJ2,
-  rt: rt2,
-  rL: rL2,
-  dk: dk2,
+  setFlag,
+  handleMessageContentUpdate,
+  focusTextInput,
+  handleSelected,
   systemCharacters,
   orgPrompts,
   systemModels,
@@ -34,59 +35,59 @@ export function ComposerTextArea({
   fallbackCharacter,
   chatFeatures,
   orgForcedCharacter,
-  sC: sC2,
+  hasOutputEffect,
   hiddenInputActions,
   setHiddenInputActions,
-  rA: rA2,
-  lp: lp2,
-  t_: t_2,
+  showKBToggle,
+  showThinkingToggle,
+  modelInfo: t_2,
   enableKB,
-  d0: value,
-  nZ: nZ2,
-  lx: lx2,
-  lg: lg2,
+  setEnabled,
+  activeThinkingOptions,
+  supportedReasoningEfforts,
+  updateThinkingOptions,
   enableBackgroundMode,
   setEnableBackgroundMode,
   renderShortcut,
   sZ: sZ2,
   divRef2,
-  sX: sX2,
-  aj: aj2,
+  setFlag2,
+  aj2,
   divRef4,
-  ol: ol2,
-  av: av2,
-  iB: iB2,
-  iR: iR2,
-  rw: rw2,
-  aK: aK2,
+  ol2,
+  setFlag3,
+  setState,
+  setIsOpen,
+  textInputRef,
+  setFlag4,
   onNotification,
-  aH: aH2,
-  dj: dj2,
-  aO: aO2,
-  a_: a_2,
-  l6: callback,
-  l3: callback2,
+  setFlag5,
+  handleAttachmentsParsed,
+  setState2,
+  draftAttachments: a_2,
+  handleThemedButtonClick,
+  callback2,
   content,
   enterToSend,
-  dF: dF2,
+  isMissing,
   loading,
-  op: op2,
+  handleEditMessage,
   messages,
   on: on2,
-  e3: value2,
+  isNewChat,
   onNewChatRequested,
-  oi: oi2,
-  oo: oo2,
+  handleThemedButtonClick2,
+  oo2,
   sidebarOpen,
-  dz: dz2,
+  isChatFeatureEnabledResult,
   aW: aW2,
-  fontSize2,
-  r5: value3,
+  fontSize2: fontSize,
+  maxLength,
 }) {
   return (
     <Stack
       fullWidth
-      className={joinClassNames4(inert ? "opacity-50 grayscale" : "")}
+      className={joinClassNames(inert ? "opacity-50 grayscale" : "")}
       inert={inert}
     >
       {character ? (
@@ -102,7 +103,7 @@ export function ComposerTextArea({
             <span>
               <Trans
                 id="9SpTGy"
-                values={{
+                /* Talking to <0>{0}</0> */ values={{
                   0: character.title,
                 }}
                 components={{
@@ -114,7 +115,7 @@ export function ComposerTextArea({
           <button
             data-element-id="chat-input-remove-agent-button"
             aria-label={i18n._({
-              id: "WEzOdk",
+              id: "WEzOdk" /* Remove AI agent from chat */,
             })}
             onClick={() => setCharacter(null)}
             className="p-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
@@ -128,20 +129,22 @@ export function ComposerTextArea({
           data-element-id="chat-input-textbox-container"
           fullWidth
           position="relative"
-          className={joinClassNames4(edittingIndex > -1 ? "editing" : "")}
+          className={joinClassNames(edittingIndex > -1 ? "editing" : "")}
         >
-          {-1 === edittingIndex && sY2 ? (
+          {edittingIndex === -1 && sY2 ? (
             <div
               ref={divRef}
               className="h-fit mx-0 p-2 ring-1 ring-slate-200 dark:ring-white/[15%] dark:bg-[--main-dark-popup-color] z-50 w-[calc(100vw-2rem)] sm:w-[330px] rounded-xl bg-white shadow-lg focus:outline-none dark:bg-zinc-900 overflow-hidden absolute bottom-full start-0 -translate-y-2"
             >
               <ChatSearch
                 onEscape={({ reset } = {}) => {
-                  sJ2(false);
-                  reset && rt2("");
-                  rL2();
+                  setFlag(false);
+                  if (reset) {
+                    handleMessageContentUpdate("");
+                  }
+                  focusTextInput();
                 }}
-                onSelected={dk2}
+                onSelected={handleSelected}
                 showFooter={false}
                 systemCharacters={systemCharacters}
                 orgPrompts={orgPrompts}
@@ -162,7 +165,7 @@ export function ComposerTextArea({
                   "outputSettings",
                   chatFeatures,
                 )}
-                hasOutputEffect={sC2}
+                hasOutputEffect={hasOutputEffect}
                 showModel={isChatFeatureEnabled("modelSettings", chatFeatures)}
                 showFileUpload={isChatFeatureEnabled(
                   "uploadDocument",
@@ -174,8 +177,8 @@ export function ComposerTextArea({
                 )}
                 hiddenInputActions={hiddenInputActions}
                 setHiddenInputActions={setHiddenInputActions}
-                showKBToggle={rA2}
-                showThinkingToggle={lp2}
+                showKBToggle={showKBToggle}
+                showThinkingToggle={showThinkingToggle}
                 showBackgroundModeToggle={
                   t_2?.backgroundSupported &&
                   isChatFeatureEnabled("showBackgroundMode", chatFeatures)
@@ -183,14 +186,17 @@ export function ComposerTextArea({
                 toggleActions={{
                   "toggle-kb": {
                     enabled: enableKB,
-                    setEnabled: value,
+                    setEnabled,
                   },
                   "toggle-thinking": {
-                    enabled: nZ2?.enabled || false,
-                    setEnabled: function (value4) {
-                      let found = lx2?.find((item) => item !== "none");
-                      lg2(
-                        value4 && found
+                    enabled: activeThinkingOptions?.enabled || false,
+                    setEnabled: function (enabled) {
+                      const found = supportedReasoningEfforts?.find(
+                        (supportedReasoningEffort) =>
+                          supportedReasoningEffort !== "none",
+                      );
+                      updateThinkingOptions(
+                        enabled && found
                           ? {
                               enabled: true,
                               reasoningEffort: found,
@@ -208,7 +214,7 @@ export function ComposerTextArea({
               />
             </div>
           ) : null}
-          {-1 === edittingIndex && sZ2 && (
+          {edittingIndex === -1 && sZ2 && (
             <div
               ref={divRef2}
               className="flex flex-col gap-y-3 antialiased p-3 w-full h-fit bg-white dark:bg-[--main-dark-popup-color] overflow-hidden border border-slate-200 dark:border-white/[15%] rounded-[18px] shadow-lg absolute bottom-full start-0"
@@ -216,14 +222,14 @@ export function ComposerTextArea({
               <AgentCombobox
                 systemCharacters={systemCharacters}
                 onEscape={({ reset } = {}) => {
-                  sX2(false);
-                  rL2();
+                  setFlag2(false);
+                  focusTextInput();
                 }}
                 onSelected={(event) => {
                   if (event.id === fallbackCharacter?.id)
                     toast.success(
                       i18n._({
-                        id: "4cp8tX",
+                        id: "4cp8tX" /* {0} is already selected */,
                         values: {
                           0: fallbackCharacter.title,
                         },
@@ -231,18 +237,18 @@ export function ComposerTextArea({
                     );
                   else {
                     setCharacter(event);
-                    rt2((text) =>
+                    handleMessageContentUpdate((text) =>
                       text.endsWith("@") ? text.slice(0, -1) : text,
                     );
                     setTimeout(() => {
-                      rL2();
+                      focusTextInput();
                     }, 300);
                   }
                 }}
               />
             </div>
           )}
-          {-1 === edittingIndex && aj2 ? (
+          {edittingIndex === -1 && aj2 ? (
             <div
               ref={divRef4}
               className="flex flex-col gap-y-3 antialiased p-3 w-full h-fit bg-white dark:bg-[--main-dark-popup-color] overflow-hidden border border-slate-200 dark:border-white/[15%] rounded-[18px] shadow-lg absolute bottom-full start-0"
@@ -250,57 +256,57 @@ export function ComposerTextArea({
               <PromptCombobox
                 onApply={(event) => {
                   ol2(event);
-                  av2(false);
+                  setFlag3(false);
                 }}
                 orgPrompts={orgPrompts}
                 onEscape={({ reset } = {}) => {
-                  av2(false);
-                  rL2();
+                  setFlag3(false);
+                  focusTextInput();
                 }}
                 onPreview={(event) => {
-                  iB2(event);
-                  iR2(true);
+                  setState(event);
+                  setIsOpen(true);
                 }}
               />
             </div>
           ) : null}
-          <ReactTextareaAutosizeReactTextareaAutosize
-            ref={rw2}
+          <TextareaAutosize
+            ref={textInputRef}
             disabled={inert}
             onHeightChange={(event, { rowHeight }) => {
-              let current = rw2.current;
+              const current = textInputRef.current;
               if (!current) return;
-              let style = window.getComputedStyle(current),
-                amount =
-                  parseFloat(style.paddingTop) +
-                  parseFloat(style.paddingBottom),
-                amount2 =
-                  parseFloat(style.borderTopWidth) +
-                  parseFloat(style.borderBottomWidth),
-                amount3 =
-                  style.boxSizing === "border-box"
-                    ? event - amount - amount2
-                    : event;
-              aK2((rowHeight > 0 ? amount3 / rowHeight : 0) >= 2.5);
+              const style = window.getComputedStyle(current);
+              const amount =
+                parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+              const amount2 =
+                parseFloat(style.borderTopWidth) +
+                parseFloat(style.borderBottomWidth);
+              const event2 =
+                style.boxSizing === "border-box"
+                  ? event - amount - amount2
+                  : event;
+              setFlag4((rowHeight > 0 ? event2 / rowHeight : 0) >= 2.5);
             }}
             onFocus={() => {
               onNotification?.(false);
-              aH2(true);
+              setFlag5(true);
             }}
             onBlur={() => {
-              aH2(false);
+              setFlag5(false);
             }}
             onPaste={async (event) => {
               if (
                 Array.from(event.clipboardData.items).find(
-                  (item) => item.type === "text/plain",
+                  (clipboardDataItem) =>
+                    clipboardDataItem.type === "text/plain",
                 )
               ) {
-                let list = event.clipboardData.getData("text/plain");
+                const list = event.clipboardData.getData("text/plain");
                 if (list.length > 16e3) {
                   event.preventDefault();
                   event.stopPropagation();
-                  dj2([
+                  handleAttachmentsParsed([
                     {
                       type: "tm_text_file",
                       includeFullText: true,
@@ -318,19 +324,21 @@ export function ComposerTextArea({
               } else if (event.clipboardData.files.length > 0) {
                 event.preventDefault();
                 event.stopPropagation();
-                if (!isChatFeatureEnabled("uploadDocument", chatFeatures))
-                  return void toast.error(
+                if (!isChatFeatureEnabled("uploadDocument", chatFeatures)) {
+                  toast.error(
                     i18n._({
-                      id: "Om34YK",
+                      id: "Om34YK" /* File upload is not allowed */,
                     }),
                   );
+                  return;
+                }
                 try {
-                  aO2(
+                  setState2(
                     [
                       ...a_2,
                       ...(await Promise.all(
-                        Array.from(event.clipboardData.files).map((item) =>
-                          fileToAttachment(item, {
+                        Array.from(event.clipboardData.files).map((file) =>
+                          fileToAttachment(file, {
                             saveBlob: ChatStorage_y,
                           }),
                         ),
@@ -342,10 +350,10 @@ export function ComposerTextArea({
                     "error while parsing files from clipboard:",
                     error,
                   );
-                  let message = error.message;
+                  const message = error.message;
                   toast.error(
                     i18n._({
-                      id: "Uhcg5w",
+                      id: "Uhcg5w" /* Error: {errorMessage} */,
                       values: {
                         errorMessage: message,
                       },
@@ -363,24 +371,30 @@ export function ComposerTextArea({
                   !event.shiftKey
                 ) {
                   event.preventDefault();
-                  callback();
+                  handleThemedButtonClick();
                   return;
                 }
-                if (event.key === "Enter" && event.altKey && edittingIndex > -1)
-                  return void callback2({
+                if (
+                  event.key === "Enter" &&
+                  event.altKey &&
+                  edittingIndex > -1
+                ) {
+                  callback2({
                     edittingIndex,
                     content,
                     attachmentFiles: a_2,
                     regenerate: false,
                   });
-                if (event.key === "Enter" && enterToSend && !event.shiftKey) {
-                  event.preventDefault();
-                  callback();
                   return;
                 }
-                if (event.key === "ArrowUp" && !dF2 && !loading) {
+                if (event.key === "Enter" && enterToSend && !event.shiftKey) {
                   event.preventDefault();
-                  op2(
+                  handleThemedButtonClick();
+                  return;
+                }
+                if (event.key === "ArrowUp" && !isMissing && !loading) {
+                  event.preventDefault();
+                  handleEditMessage(
                     messages.findLastIndex(
                       (message) => message.role === "user",
                     ),
@@ -397,29 +411,28 @@ export function ComposerTextArea({
                   setCharacter(null);
                   return;
                 }
-                if (event.key === "Escape" && fallbackCharacter && value2) {
+                if (event.key === "Escape" && fallbackCharacter && isNewChat) {
                   event.preventDefault();
                   onNewChatRequested();
                   return;
                 }
                 if (event.key === "Escape" && sZ2) {
                   event.preventDefault();
-                  sX2(false);
+                  setFlag2(false);
                   return;
                 }
                 if (event.key === "Escape" && sY2) {
                   event.preventDefault();
-                  sJ2(false);
+                  setFlag(false);
                   return;
                 }
                 if (event.key === "Escape" && loading && !content) {
                   event.preventDefault();
-                  oi2();
+                  handleThemedButtonClick2();
                   return;
                 }
-                if (event.key === "Tab" && content) {
-                  oo2() && event.preventDefault();
-                  return;
+                if (event.key === "Tab" && content && oo2()) {
+                  event.preventDefault();
                 }
               }
             }}
@@ -428,37 +441,42 @@ export function ComposerTextArea({
             value={content}
             dir="auto"
             onChange={(event) => {
-              let value4 = event.target.value || "";
-              value4 === "/" && -1 === edittingIndex && sJ2(true);
-              dz2 &&
-                (value4.endsWith(" @") || value4 === "@") &&
-                -1 === edittingIndex &&
-                sX2(true);
-              rt2(value4);
+              const inputValue = event.target.value || "";
+              if (inputValue === "/" && edittingIndex === -1) {
+                setFlag(true);
+              }
+              if (
+                isChatFeatureEnabledResult &&
+                (inputValue.endsWith(" @") || inputValue === "@") &&
+                edittingIndex === -1
+              ) {
+                setFlag2(true);
+              }
+              handleMessageContentUpdate(inputValue);
             }}
             placeholder={
               aW2
                 ? isChatFeatureEnabled("commandK", chatFeatures)
-                  ? dz2
+                  ? isChatFeatureEnabledResult
                     ? i18n._({
-                        id: "GxaPa_",
+                        id: "GxaPa_" /* Type "@" to mention an AI agent */,
                       })
                     : i18n._({
-                        id: "Kfz6IH",
+                        id: "Kfz6IH" /* Type "/" for menu */,
                       })
                   : i18n._({
-                      id: "CVVC-5",
+                      id: "CVVC-5" /* Enter your message... */,
                     })
                 : isWideViewport()
                   ? i18n._({
-                      id: "gBJdgA",
+                      id: "gBJdgA" /* Press "/" to focus input */,
                     })
                   : i18n._({
-                      id: "CVVC-5",
+                      id: "CVVC-5" /* Enter your message... */,
                     })
             }
             data-element-id="chat-input-textbox"
-            className={joinClassNames4(
+            className={joinClassNames(
               "relative p-3 font-normal block w-full rounded-md border-0 text-gray-900 placeholder:text-slate-600 dark:placeholder:text-slate-400 min-h-[36px] resize-none bg-transparent dark:text-white main-chat-input focus:ring-0 max-h-[500px] unicode-plaintext",
               {
                 small: "sm:text-sm sm:leading-5",
@@ -466,9 +484,9 @@ export function ComposerTextArea({
                 large: "text-lg",
                 extra: "text-xl",
                 "2extra": "text-2xl",
-              }[fontSize2] || "",
+              }[fontSize] || "",
             )}
-            maxLength={value3}
+            maxLength={maxLength}
             maxRows={10}
           />
         </Stack>

@@ -1,6 +1,6 @@
 import { LabeledToggleSwitch } from "../ui/LabeledToggleSwitch.jsx";
 import { InfoCircleIcon } from "../icons/InfoCircleIcon.jsx";
-import * as React from "react";
+import { useEffect, useState } from "react";
 import "../ChatPage.jsx";
 import { CheckIcon } from "../icons/ReactIconsMediumPack.jsx";
 import { ModelParametersEditor } from "../providers/ModelParametersEditor.jsx";
@@ -45,34 +45,34 @@ export function ModelSettingsDialog({
   showHeader = true,
   isMultiModelMode,
 }) {
-  let model2 = modelInfo?.id,
-    [modelParameters2, setModelParameters2] = React.useState(modelParameters),
-    [model, setModel2] = React.useState(model2),
-    [value, setValue] = React.useState(systemMessage),
-    [enabled, setEnabled] = React.useState(streaming),
-    [_, callback] = React.useState(null),
-    [flag, setFlag] = React.useState(false),
-    chatRuntimeContext = useChatRuntimeContext(),
-    { links } = chatRuntimeContext.serverHostConfig || {},
-    { installedModels } = useInstalledModels(),
-    isChatFeatureEnabledResult = isChatFeatureEnabled(
-      "modelParametersSettings",
-      chatRuntimeContext.serverHostConfig?.chatFeatures,
-    );
-  React.useEffect(() => {
+  const model2 = modelInfo?.id;
+  const [modelParameters2, setModelParameters] = useState(modelParameters);
+  const [model, setModel2] = useState(model2);
+  const [systemMessage2, setValue] = useState(systemMessage);
+  const [enabled, setEnabled] = useState(streaming);
+  const [_, callback] = useState(null);
+  const [flag, setFlag] = useState(false);
+  const chatRuntimeContext = useChatRuntimeContext();
+  const { links } = chatRuntimeContext.serverHostConfig || {};
+  const { installedModels } = useInstalledModels();
+  const isChatFeatureEnabledResult = isChatFeatureEnabled(
+    "modelParametersSettings",
+    chatRuntimeContext.serverHostConfig?.chatFeatures,
+  );
+  useEffect(() => {
     if (model2 !== undefined) {
       setModel2(model2);
       setValue(systemMessage);
-      setModelParameters2(modelParameters);
+      setModelParameters(modelParameters);
       setEnabled(streaming);
     }
   }, [systemMessage, model2, modelParameters, streaming]);
-  let callback2 = () => {
+  const handleUpdateModelParameters = () => {
     callback("");
     setModel?.(model);
     onUpdateModelParameters?.(modelParameters2);
     setStreaming?.(enabled);
-    setSystemMessage?.(value);
+    setSystemMessage?.(systemMessage2);
   };
   return (
     <AppDialog
@@ -94,7 +94,7 @@ export function ModelSettingsDialog({
             <div>
               <DialogHeading data-element-id="model-settings-modal-title">
                 <span>
-                  <Trans id="VdtyvK" />
+                  <Trans id="VdtyvK" /* Model Settings */ />
                 </span>
               </DialogHeading>
               <CenteredRow
@@ -108,7 +108,9 @@ export function ModelSettingsDialog({
                 extraClassName="text-yellow-900"
                 mt="2"
               >
-                <Trans id="P-2e0U" />
+                <Trans
+                  id="P-2e0U" /* Changes are saved only for the current chat */
+                />
               </CenteredRow>
             </div>
           ) : null}
@@ -122,7 +124,9 @@ export function ModelSettingsDialog({
                   />
                   <YellowNoticeColumn>
                     <p>
-                      <Trans id="5qctn8" />
+                      <Trans
+                        id="5qctn8" /* In multi-model mode, changes here only apply to the models without custom parameter settin... */
+                      />
                     </p>
                   </YellowNoticeColumn>
                 </Row>
@@ -137,7 +141,7 @@ export function ModelSettingsDialog({
                     weight="medium"
                     leading="6"
                   >
-                    <Trans id="scu3wk" />
+                    <Trans id="scu3wk" /* Model */ />
                   </FieldLabel>
                 </SplitRow>
                 <ModelSelector
@@ -152,13 +156,13 @@ export function ModelSettingsDialog({
               <div>
                 <SplitRow>
                   <div className="block text-sm font-medium leading-6">
-                    <Trans id="MfdckZ" />{" "}
+                    <Trans id="MfdckZ" /* Initial System Instruction */ />{" "}
                     <LinkButton
                       data-element-id="model-settings-system-instruction-reset-button"
                       onClick={() => setValue(defaultSystemPrompt)}
                       scale="xs"
                     >
-                      (<Trans id="L-rMC9" />)
+                      (<Trans id="L-rMC9" /* Reset to default */ />)
                     </LinkButton>
                   </div>
                   <TextLink
@@ -172,17 +176,17 @@ export function ModelSettingsDialog({
                       "/guide/initial-system-instruction"
                     }
                   >
-                    <Trans id="zwWKhA" />
+                    <Trans id="zwWKhA" /* Learn more */ />
                     {" →"}
                   </TextLink>
                 </SplitRow>
                 <textarea
                   data-element-id="new-system-instruction"
                   placeholder={i18n._({
-                    id: "rHUldn",
+                    id: "rHUldn" /* You are a helpful AI assistant. */,
                   })}
                   className="mt-2 block w-full rounded-md border-0 py-1.5 ps-3 pe-10 text-gray-900 ring-1 ring-inset ring-gray-300 dark:ring-gray-500 dark:focus:ring-blue-500 focus:ring-2 focus:ring-blue-600 sm:text-sm sm:leading-6 dark:bg-zinc-800 dark:text-white disabled:text-gray-500"
-                  value={value}
+                  value={systemMessage2}
                   rows={3}
                   onChange={(event) => setValue(event.target.value)}
                   onKeyDown={(event) => {
@@ -190,7 +194,7 @@ export function ModelSettingsDialog({
                       event.key === "Enter" &&
                       (event.metaKey || event.ctrlKey)
                     ) {
-                      callback2();
+                      handleUpdateModelParameters();
                       setOpen(false);
                     }
                   }}
@@ -200,10 +204,10 @@ export function ModelSettingsDialog({
             <LabeledToggleSwitch
               data-element-id="model-settings-streaming-toggle"
               label={i18n._({
-                id: "c7CCr7",
+                id: "c7CCr7" /* Stream AI responses word by word */,
               })}
               description={i18n._({
-                id: "bW1s55",
+                id: "bW1s55" /* Cost estimation will be less accurate when stream response is enabled. */,
               })}
               enabled={enabled}
               setEnabled={setEnabled}
@@ -216,15 +220,16 @@ export function ModelSettingsDialog({
                   weight="semibold"
                   cursor="pointer"
                 >
-                  {flag ? "⏷" : "⏵"} <Trans id="mGLgVd" />
+                  {flag ? "⏷" : "⏵"}{" "}
+                  <Trans id="mGLgVd" /* Advanced Model Parameters */ />
                 </LinkButton>
                 {flag ? (
                   <Stack mt="2">
                     <ModelParametersEditor
                       modelParameters={modelParameters2}
                       onPatchModelParameters={(event) =>
-                        setModelParameters2((previousModelParameters2) => ({
-                          ...previousModelParameters2,
+                        setModelParameters((previousModelParameters) => ({
+                          ...previousModelParameters,
                           ...event,
                         }))
                       }
@@ -246,7 +251,7 @@ export function ModelSettingsDialog({
             <ActionButton
               data-element-id="save-model-settings-button"
               onClick={() => {
-                callback2();
+                handleUpdateModelParameters();
                 setOpen(false);
               }}
               gap="space1"
@@ -256,7 +261,7 @@ export function ModelSettingsDialog({
             >
               <CheckIcon className="w-4 h-4" />
               <span>
-                <Trans id="5zTU9p" />
+                <Trans id="5zTU9p" /* Apply for current chat */ />
               </span>
             </ActionButton>
             <Button
@@ -264,7 +269,7 @@ export function ModelSettingsDialog({
               onClick={() => {
                 setModel2(model2);
                 setValue(systemMessage);
-                setModelParameters2(modelParameters);
+                setModelParameters(modelParameters);
                 setEnabled(streaming);
                 setOpen(false);
               }}
@@ -281,7 +286,7 @@ export function ModelSettingsDialog({
               disabledCursor
               className="border-transparent text-gray-800 focus:ring-blue-500 disabled:bg-gray-400 dark:text-gray-200"
             >
-              <Trans id="dEgA5A" />
+              <Trans id="dEgA5A" /* Cancel */ />
             </Button>
           </CenteredActions>
         </ResponsiveGrid>

@@ -1,16 +1,16 @@
-export function appendTextToMessage(value2, text) {
-  if (!text?.trim()) return value2;
-  let content = value2.content;
+export function appendTextToMessage(message, text) {
+  if (!text?.trim()) return message;
+  const content = message.content;
   if (typeof content == "string")
     return {
-      ...value2,
+      ...message,
       content: content + "\n\n" + text,
     };
-  if (!Array.isArray(content)) return value2;
-  let value3 = content.findLastIndex((item) => item.type === "text");
-  return -1 === value3
+  if (!Array.isArray(content)) return message;
+  const contentIndex = content.findLastIndex((item) => item.type === "text");
+  return contentIndex === -1
     ? {
-        ...value2,
+        ...message,
         content: [
           ...content,
           {
@@ -20,9 +20,9 @@ export function appendTextToMessage(value2, text) {
         ],
       }
     : {
-        ...value2,
+        ...message,
         content: content.map((item, index) =>
-          index === value3
+          index === contentIndex
             ? {
                 ...item,
                 text: item.text + "\n\n" + text,

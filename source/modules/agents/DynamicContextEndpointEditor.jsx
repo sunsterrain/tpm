@@ -1,10 +1,8 @@
-import { JoinClassNames } from "../ui/JoinClassNames.jsx";
-import "react/jsx-runtime";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
 import { Trans } from "@lingui/react";
 import "../ui/ConfirmationButton.jsx";
 import "../icons/LoadingSpinner.jsx";
 import "../ui/MountEffectHook.jsx";
-import "react";
 import "../ui/ThemedBadge.jsx";
 import "../ui/ThemedButton.jsx";
 import "../ui/LabeledCheckbox.jsx";
@@ -26,7 +24,7 @@ import {
 } from "../plugins/DynamicContextManager.jsx";
 import { v4 as uuidv4 } from "uuid";
 import { GenIcon } from "react-icons";
-let endpointMethodOptions = [
+const endpointMethodOptions = [
   {
     value: "GET",
     label: "GET",
@@ -50,27 +48,29 @@ function DynamicContextEndpointEditor({
   defaultSource = "http",
   additionalVariables,
 }) {
-  let chatRuntimeContext = useChatRuntimeContext(),
-    helper = async ({ endpoint, variables }) => {
-      let response = await fetch("/api/hosted/dynamic-context-endpoint-test", {
-          method: "POST",
-          body: JSON.stringify({
-            endpoint,
-            variables,
-          }),
-          headers: {
-            "Content-Type": "application/json",
-          },
-        }),
-        text = await response.text();
-      if (!response.ok) throw Error(text);
-      return text;
-    };
+  const chatRuntimeContext = useChatRuntimeContext();
+  const helper = async ({ endpoint, variables }) => {
+    const response = await fetch("/api/hosted/dynamic-context-endpoint-test", {
+      method: "POST",
+      body: JSON.stringify({
+        endpoint,
+        variables,
+      }),
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+    const text = await response.text();
+    if (!response.ok) throw Error(text);
+    return text;
+  };
   return (
     <div>
       {readOnly || !showTips ? null : (
         <MutedText>
-          <Trans id="k2RpBx" />{" "}
+          <Trans
+            id="k2RpBx" /* Create dynamic context with variables or retrieve from an API and inject into the system p... */
+          />{" "}
           <InlineLink
             data-element-id="dynamic-context-docs-link"
             target="_blank"
@@ -80,7 +80,7 @@ function DynamicContextEndpointEditor({
               "/guides/dynamic-context"
             }
           >
-            <Trans id="cer5ho" />
+            <Trans id="cer5ho" /* (Learn more) */ />
           </InlineLink>
         </MutedText>
       )}
@@ -143,17 +143,19 @@ function DynamicContextEndpointEditor({
               }}
               layout="inlineRow"
               gap="1.5"
-              className={JoinClassNames(LINK_BUTTON_CLASS)}
+              className={joinClassNames(LINK_BUTTON_CLASS)}
               disabled={disabled}
             >
               <PlusIcon className="w-4 h-4" />
               <span>
-                <Trans id="LksjCS" />
+                <Trans id="LksjCS" /* Add context */ />
               </span>
             </Button>
           ) : (
             <MutedText>
-              <Trans id="hzwvwf" />
+              <Trans
+                id="hzwvwf" /* You have reached the maximum number of dynamic context endpoints. */
+              />
             </MutedText>
           )}
         </div>

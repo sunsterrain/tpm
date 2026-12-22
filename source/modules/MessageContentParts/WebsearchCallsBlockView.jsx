@@ -13,113 +13,118 @@ import { Row } from "../components/ui/Row.jsx";
 import { IconTile } from "../components/common/IconTile.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function WebsearchCallsBlockView({ calls }) {
-  let { i18n, _: _ } = useLingui(),
-    items = Array.isArray(calls) ? calls.filter(Boolean) : [];
+  const { i18n, _ } = useLingui();
+  const items = Array.isArray(calls) ? calls.filter(Boolean) : [];
   if (!items.length) return null;
-  let found =
+  const found =
     (getProviderTools() || []).find(
-      (item) => item.providerToolID === "PROVIDER_WEB_SEARCH",
+      (providerTool) => providerTool.providerToolID === "PROVIDER_WEB_SEARCH",
     ) || null;
   return (
     <Stack data-element-id="websearch-calls-block" mb="2">
       {items.map((item, index) => {
-        let description2 =
-            typeof item?.description == "string" ? item.description : "",
-          query2 = typeof item?.query == "string" ? item.query : "",
-          status2 = typeof item?.status == "string" ? item.status : "",
-          value = description2
-            ? (function ({ description, i18n: i18n2 }) {
-                let match = description.match(SEARCH_ACTION_PATTERN);
-                if (match) {
-                  let [, value2] = match;
-                  return i18n2._({
-                    id: "Ms8Yyg",
+        const description =
+          typeof item?.description == "string" ? item.description : "";
+        const query = typeof item?.query == "string" ? item.query : "";
+        const status = typeof item?.status == "string" ? item.status : "";
+        const value = description
+          ? (function ({ description, i18n }) {
+              const match = description.match(SEARCH_ACTION_PATTERN);
+              if (match) {
+                const [, query] = match;
+                return i18n._({
+                  id: "Ms8Yyg" /* Search "{query}" */,
+                  values: {
+                    query,
+                  },
+                });
+              }
+              const match2 = description.match(FIND_IN_PAGE_PATTERN);
+              if (match2) {
+                const [, pattern, url] = match2;
+                return i18n._({
+                  id: "9cDyAH" /* Find "{pattern}" in {url} */,
+                  values: {
+                    pattern,
+                    url,
+                  },
+                });
+              }
+              const match3 = description.match(OPEN_ACTION_PATTERN);
+              if (match3) {
+                const [, url] = match3;
+                return i18n._({
+                  id: "lLEF7o" /* Open {url} */,
+                  values: {
+                    url,
+                  },
+                });
+              }
+              const match4 = description.match(READ_PAGE_PATTERN);
+              if (match4) {
+                const [, url] = match4;
+                return i18n._({
+                  id: "YaYh5W" /* Read page {url} */,
+                  values: {
+                    url,
+                  },
+                });
+              }
+              return description;
+            })({
+              description,
+              i18n,
+            })
+          : (function ({ status, query, i18n }) {
+              if (status === "completed") {
+                if (query) {
+                  return i18n._({
+                    id: "rpif_d" /* Searched: {query} */,
                     values: {
-                      query: value2,
+                      query,
                     },
                   });
                 }
-                let match2 = description.match(FIND_IN_PAGE_PATTERN);
-                if (match2) {
-                  let [, value2, value3] = match2;
-                  return i18n2._({
-                    id: "9cDyAH",
+                return i18n._({
+                  id: "Lv5YgE" /* Searched */,
+                });
+              }
+              if (status === "in_progress" || status === "running") {
+                if (query) {
+                  return i18n._({
+                    id: "nBSB4s" /* Searching: {query} */,
                     values: {
-                      pattern: value2,
-                      url: value3,
+                      query,
                     },
                   });
                 }
-                let match3 = description.match(OPEN_ACTION_PATTERN);
-                if (match3) {
-                  let [, value2] = match3;
-                  return i18n2._({
-                    id: "lLEF7o",
-                    values: {
-                      url: value2,
-                    },
-                  });
-                }
-                let match4 = description.match(READ_PAGE_PATTERN);
-                if (match4) {
-                  let [, value2] = match4;
-                  return i18n2._({
-                    id: "YaYh5W",
-                    values: {
-                      url: value2,
-                    },
-                  });
-                }
-                return description;
-              })({
-                description: description2,
-                i18n,
-              })
-            : (function ({ status, query, i18n: i18n2 }) {
-                return status === "completed"
-                  ? query
-                    ? i18n2._({
-                        id: "rpif_d",
-                        values: {
-                          query,
-                        },
-                      })
-                    : i18n2._({
-                        id: "Lv5YgE",
-                      })
-                  : status === "in_progress" || status === "running"
-                    ? query
-                      ? i18n2._({
-                          id: "nBSB4s",
-                          values: {
-                            query,
-                          },
-                        })
-                      : i18n2._({
-                          id: "WRNXKp",
-                        })
-                    : query
-                      ? i18n2._({
-                          id: "5_P2-4",
-                          values: {
-                            query,
-                          },
-                        })
-                      : i18n2._({
-                          id: "AD2cb3",
-                        });
-              })({
-                status: status2,
-                query: query2,
-                i18n,
+                return i18n._({
+                  id: "WRNXKp" /* Searching */,
+                });
+              }
+              if (query) {
+                return i18n._({
+                  id: "5_P2-4" /* Web search: {query} */,
+                  values: {
+                    query,
+                  },
+                });
+              }
+              return i18n._({
+                id: "AD2cb3" /* Web search */,
               });
+            })({
+              status,
+              query,
+              i18n,
+            });
         return (
           <Row
             justify="start"
             gap="2"
             fullWidth
             mb="2"
-            key={item?.id || `${index}:${query2 || description2}`}
+            key={item?.id || `${index}:${query || description}`}
           >
             <IconTile>
               <PluginIcon size="extra-small" plugin={found} />
@@ -133,7 +138,7 @@ export function WebsearchCallsBlockView({ calls }) {
               gap="2"
             >
               <Text weight="semibold">
-                {found?.title || <Trans id="waaE9P" />}
+                {found?.title || <Trans id="waaE9P" /* Search Web */ />}
               </Text>
               <Text
                 style={{

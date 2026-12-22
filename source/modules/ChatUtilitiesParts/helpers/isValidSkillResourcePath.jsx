@@ -1,4 +1,4 @@
-let helper = (text) =>
+const isSafePathSegment = (text) =>
   !(
     typeof text != "string" ||
     text.length === 0 ||
@@ -13,4 +13,4 @@ export const isValidSkillResourcePath = (text) =>
     text.length === 0 ||
     text.startsWith("/") ||
     text.startsWith("\\")
-  ) && text.split("/").every(helper);
+  ) && text.split("/").every(isSafePathSegment);

@@ -5,9 +5,9 @@ import { MoreVerticalIcon } from "../icons/MoreVerticalIcon.jsx";
 import { CloseIcon } from "../icons/CloseIcon.jsx";
 import { CheckIcon } from "../icons/CheckIcon.jsx";
 import { DocumentIcon } from "../icons/DocumentIcon.jsx";
-import * as React from "react";
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import {
-  DepthView,
+  FolderDepthLines,
   FolderOpenIcon,
   FolderPlusIcon,
   FolderMoveIcon,
@@ -20,10 +20,10 @@ import { FolderFilledIcon } from "../agents/MemoryDetailDialog.jsx";
 import { localizeExamplesFolderTitle } from "../chat/ExamplesFolderLocalization.jsx";
 import { FOLLOW_APP_THEME } from "../state/ApplicationConstants.jsx";
 import { useResolvedSidebarTheme } from "../state/SidebarThemeHook.jsx";
-import { isChatFeatureEnabled, joinClassNames } from "../ChatUtilities.jsx";
+import { isChatFeatureEnabled } from "../ChatUtilities.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { i18n } from "@lingui/core";
-import ReactTextareaAutosizeReactTextareaAutosize from "react-textarea-autosize";
+import TextareaAutosize from "react-textarea-autosize";
 import {
   Menu,
   MenuButton,
@@ -39,6 +39,7 @@ import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { InlineRow } from "../components/ui/InlineRow.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
 export const ChatFolder = ({
   onEdit,
   onDeleteFolder,
@@ -56,58 +57,58 @@ export const ChatFolder = ({
   setOpen,
   compactStyle,
 }) => {
-  let [flag, setFlag] = React.useState(false),
-    [state, setState] = React.useState(
-      folder?.title ||
-        i18n._({
-          id: "-VXUp8",
-        }),
-    ),
-    ref = React.useRef(null),
-    spanRef = React.useRef(null),
-    ref2 = React.useRef(false),
-    [flag2, setFlag2] = React.useState(false),
-    chatRuntimeContext = useChatRuntimeContext(),
-    model = isChatFeatureEnabled(
-      "modelSettings",
-      chatRuntimeContext.serverHostConfig?.chatFeatures,
-    )
-      ? folder.settings?.model
-      : null,
-    [value] = useResolvedSidebarTheme(FOLLOW_APP_THEME),
-    handleClick = () => {
-      onEdit({
-        ...folder,
-        title: state,
-        updatedAt: new Date(),
-        syncedAt: null,
-      });
-      setState(undefined);
-      setFlag(false);
-    },
-    handleClick2 = () => {
-      setState(undefined);
-      setFlag(false);
-    },
-    callback = React.useCallback(() => {
-      setFlag(true);
-      setState(folder.title);
-      setTimeout(() => {
-        ref.current.focus();
-        ref.current.setSelectionRange(0, folder.title?.length || 0);
-      }, 100);
-    }, [folder.title]);
-  React.useEffect(() => {
-    if (!(!isNewlyCreated || ref2.current || flag)) {
+  const [showCenteredRow, setFlag] = useState(false);
+  const [state, setState] = useState(
+    folder?.title ||
+      i18n._({
+        id: "-VXUp8" /* New Project */,
+      }),
+  );
+  const ref = useRef(null);
+  const spanRef = useRef(null);
+  const ref2 = useRef(false);
+  const [flag2, setFlag2] = useState(false);
+  const chatRuntimeContext = useChatRuntimeContext();
+  const model = isChatFeatureEnabled(
+    "modelSettings",
+    chatRuntimeContext.serverHostConfig?.chatFeatures,
+  )
+    ? folder.settings?.model
+    : null;
+  const [resolvedSidebarTheme] = useResolvedSidebarTheme(FOLLOW_APP_THEME);
+  const handleClick = () => {
+    onEdit({
+      ...folder,
+      title: state,
+      updatedAt: new Date(),
+      syncedAt: null,
+    });
+    setState(undefined);
+    setFlag(false);
+  };
+  const handleClick2 = () => {
+    setState(undefined);
+    setFlag(false);
+  };
+  const callback = useCallback(() => {
+    setFlag(true);
+    setState(folder.title);
+    setTimeout(() => {
+      ref.current.focus();
+      ref.current.setSelectionRange(0, folder.title?.length || 0);
+    }, 100);
+  }, [folder.title]);
+  useEffect(() => {
+    if (!(!isNewlyCreated || ref2.current || showCenteredRow)) {
       ref2.current = true;
       callback();
       onEditStarted?.();
     }
-  }, [isNewlyCreated, flag, onEditStarted, callback]);
-  let localizeExamplesFolderTitleResult = localizeExamplesFolderTitle(folder);
-  React.useEffect(() => {
+  }, [isNewlyCreated, showCenteredRow, onEditStarted, callback]);
+  const localizeExamplesFolderTitleResult = localizeExamplesFolderTitle(folder);
+  useEffect(() => {
     if (spanRef.current) {
-      let current = spanRef.current;
+      const current = spanRef.current;
       setFlag2(current.scrollWidth > current.clientWidth);
     }
   }, [localizeExamplesFolderTitleResult]);
@@ -121,19 +122,19 @@ export const ChatFolder = ({
         paddingInlineStart: `${16 * depth}px`,
       }}
     >
-      <DepthView depth={depth} />
+      <FolderDepthLines depth={depth} />
       <div
         data-element-id="chat-folder"
         className={joinClassNames(
-          value === "always-dark"
+          resolvedSidebarTheme === "always-dark"
             ? "text-white sm:hover:bg-white/10"
             : "text-slate-900 sm:hover:bg-slate-900/10 dark:text-white sm:dark:hover:bg-white/10",
-          flag
+          showCenteredRow
             ? null
             : "select-none touch-manipulation [-webkit-touch-callout:none]",
           "w-full flex items-center gap-x-1 justify-between h-fit sm:hover:rounded-lg group",
         )}
-        {...(flag
+        {...(showCenteredRow
           ? undefined
           : {
               ...dragHandle?.attributes,
@@ -143,7 +144,9 @@ export const ChatFolder = ({
         <Button
           data-element-id="chat-folder-toggle-button"
           onClick={() => {
-            flag || setOpen(!open);
+            if (!showCenteredRow) {
+              setOpen(!open);
+            }
           }}
           className="ps-2 py-2"
           cursor="default"
@@ -163,8 +166,8 @@ export const ChatFolder = ({
             minZero
             extraClassName="justify-center"
           >
-            {flag ? (
-              <ReactTextareaAutosizeReactTextareaAutosize
+            {showCenteredRow ? (
+              <TextareaAutosize
                 data-element-id="chat-folder-title-textarea"
                 dir="auto"
                 type="text"
@@ -182,7 +185,7 @@ export const ChatFolder = ({
                 }}
                 onChange={(event) => setState(event.target.value)}
                 className={joinClassNames(
-                  value === "always-dark"
+                  resolvedSidebarTheme === "always-dark"
                     ? "text-white bg-gray-900"
                     : "selection:bg-blue-300 dark:selection:bg-blue-800 text-slate-900 bg-white dark:text-white dark:bg-gray-900",
                   "text-base sm:text-sm font-medium rounded px-0.5 py-px border-0 ring-2 ring-blue-600 focus:ring-2 w-full",
@@ -199,14 +202,14 @@ export const ChatFolder = ({
                         "data-tooltip-content":
                           localizeExamplesFolderTitleResult ||
                           i18n._({
-                            id: "e43Ana",
+                            id: "e43Ana" /* (Untitled) */,
                           }),
                       }
                     : {})}
                 >
                   {localizeExamplesFolderTitleResult ||
                     i18n._({
-                      id: "e43Ana",
+                      id: "e43Ana" /* (Untitled) */,
                     })}
                 </span>
                 <InlineRow
@@ -216,7 +219,7 @@ export const ChatFolder = ({
                   px="1"
                   className={joinClassNames(
                     "ms-1 justify-center",
-                    value === "always-dark"
+                    resolvedSidebarTheme === "always-dark"
                       ? "text-white/70 bg-white/10"
                       : "text-slate-900/70 bg-slate-900/10 dark:bg-white/10 dark:text-white/70",
                   )}
@@ -243,7 +246,7 @@ export const ChatFolder = ({
                       <DocumentIcon
                         className="w-4 h-4"
                         aria-label={i18n._({
-                          id: "nH6IjX",
+                          id: "nH6IjX" /* Defined system messages */,
                         })}
                       />
                     ) : null}
@@ -251,7 +254,7 @@ export const ChatFolder = ({
                       <PaperclipIcon
                         className="w-4 h-4"
                         aria-label={i18n._({
-                          id: "2_fy8w",
+                          id: "2_fy8w" /* Attached files */,
                         })}
                       />
                     ) : null}
@@ -262,14 +265,14 @@ export const ChatFolder = ({
           </InlineRow>
         </Button>
         <div>
-          {flag ? (
+          {showCenteredRow ? (
             <CenteredRow gapX="0" gapXSm="0.5" className="pe-2">
               <SidebarThemedIconButton
                 data-element-id="chat-folder-title-confirm-button"
                 onClick={handleClick}
                 icon={CheckIcon}
                 aria-label={i18n._({
-                  id: "WADQsp",
+                  id: "WADQsp" /* Confirm changes */,
                 })}
                 size="small"
               />
@@ -278,7 +281,7 @@ export const ChatFolder = ({
                 onClick={handleClick2}
                 icon={CloseIcon}
                 aria-label={i18n._({
-                  id: "ifkrYE",
+                  id: "ifkrYE" /* Cancel changes */,
                 })}
                 size="small"
               />
@@ -294,10 +297,10 @@ export const ChatFolder = ({
                 icon={PlusIcon}
                 data-tooltip-id="global"
                 data-tooltip-content={i18n._({
-                  id: "q2-WzE",
+                  id: "q2-WzE" /* New Chat */,
                 })}
                 aria-label={i18n._({
-                  id: "q2-WzE",
+                  id: "q2-WzE" /* New Chat */,
                 })}
                 size="small"
               />
@@ -305,7 +308,7 @@ export const ChatFolder = ({
                 <MenuButton
                   data-element-id="chat-folder-menu-button"
                   className={joinClassNames(
-                    value === "always-dark"
+                    resolvedSidebarTheme === "always-dark"
                       ? "text-white sm:hover:bg-white/20 active:bg-white/25 active:text-white disabled:text-neutral-400"
                       : "dark:text-white sm:dark:hover:bg-white/20 dark:active:bg-white/25 text-slate-900 sm:hover:bg-slate-900/15 active:bg-slate-900/25 dark:disabled:text-neutral-400 disabled:text-neutral-50",
                     "flex items-center justify-center aspect-square p-1 rounded-md cursor-default transition-all",
@@ -315,7 +318,7 @@ export const ChatFolder = ({
                   <MoreVerticalIcon className="w-4 h-4" />
                 </MenuButton>
                 <Transition
-                  as={React.Fragment}
+                  as={Fragment}
                   enter="transition ease-out duration-100"
                   enterFrom="transform opacity-0 scale-95"
                   enterTo="transform opacity-100 scale-100"
@@ -350,7 +353,7 @@ export const ChatFolder = ({
                           className="me-2 h-4 w-4"
                           aria-hidden="true"
                         />
-                        <Trans id="cD8LMQ" />
+                        <Trans id="cD8LMQ" /* New Subfolder */ />
                       </Button>
                     </MenuItem>
                     {isChatFeatureEnabled(
@@ -378,7 +381,7 @@ export const ChatFolder = ({
                             className="me-2 h-4 w-4"
                             aria-hidden="true"
                           />
-                          <Trans id="Wsk5pi" />
+                          <Trans id="Wsk5pi" /* Project Settings */ />
                         </Button>
                       </MenuItem>
                     ) : null}
@@ -403,7 +406,7 @@ export const ChatFolder = ({
                           className="me-2 h-4 w-4"
                           aria-hidden="true"
                         />
-                        <Trans id="2wxgft" />
+                        <Trans id="2wxgft" /* Rename */ />
                       </Button>
                     </MenuItem>
                     {onMoveToFolder ? (
@@ -428,7 +431,7 @@ export const ChatFolder = ({
                             className="me-2 h-4 w-4"
                             aria-hidden="true"
                           />
-                          <Trans id="_DMBqC" />
+                          <Trans id="_DMBqC" /* Move To Folder */ />
                         </Button>
                       </MenuItem>
                     ) : null}
@@ -452,7 +455,7 @@ export const ChatFolder = ({
                           className="me-2 h-4 w-4"
                           aria-hidden="true"
                         />
-                        <Trans id="cnGeoo" />
+                        <Trans id="cnGeoo" /* Delete */ />
                       </Button>
                     </MenuItem>
                   </MenuItems>
@@ -469,7 +472,7 @@ export const ChatFolder = ({
           mt="1"
           className={joinClassNames("ps-6", compactStyle ? "" : "gap-y-2")}
         >
-          <DepthView depth={1} />
+          <FolderDepthLines depth={1} />
           <CenteredActions
             padding="2"
             rounded="md"
@@ -480,13 +483,13 @@ export const ChatFolder = ({
             bordered
             className={joinClassNames(
               "h-10 border-dashed leading-normal",
-              value === "always-dark"
+              resolvedSidebarTheme === "always-dark"
                 ? "text-slate-400 border-slate-600"
                 : "text-slate-500 border-slate-900/30 dark:text-slate-400 dark:border-slate-600",
             )}
           >
             <span>
-              <Trans id="lUveJD" />
+              <Trans id="lUveJD" /* Empty folder */ />
             </span>
           </CenteredActions>
         </Column>

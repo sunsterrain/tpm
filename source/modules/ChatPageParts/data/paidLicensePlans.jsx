@@ -1,1 +1,1 @@
-export let paidLicensePlans = ["standard", "extended"];
+export const paidLicensePlans = ["standard", "extended"];

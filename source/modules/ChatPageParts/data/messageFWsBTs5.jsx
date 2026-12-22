@@ -1,3 +1,3 @@
-export let messageFWsBTs5 = {
-  id: "fWsBTs",
+export const messageFWsBTs5 = {
+  id: "fWsBTs" /* Something went wrong. Please try again. */,
 };

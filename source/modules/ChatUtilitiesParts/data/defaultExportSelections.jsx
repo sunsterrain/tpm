@@ -1,4 +1,4 @@
-export let defaultExportSelections = {
+export const defaultExportSelections = {
   chats: true,
   prompts: true,
   characters: true,

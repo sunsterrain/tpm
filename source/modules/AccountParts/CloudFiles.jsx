@@ -9,17 +9,15 @@ import {
   resourceTypes,
   getApiOrigin,
   DATA_TYPE_LABEL_MESSAGES,
-  joinClassNames,
   RESOURCE_TYPE_LABEL_MESSAGES,
 } from "../ChatUtilities.jsx";
 import { useServerHostConfig } from "../state/ServerHostConfigContext.jsx";
 import { useSession } from "../Session.jsx";
 import { useLingui, Trans } from "@lingui/react";
-import JsCookieJsCookie from "js-cookie";
+import Cookies from "js-cookie";
 import { toast } from "react-hot-toast";
 import { i18n as CoreI18n } from "@lingui/core";
-import * as React from "react";
-import "react/jsx-runtime";
+import { useEffect, useRef, useState } from "react";
 import "lodash/range";
 import { ContainerBox } from "../components/ui/ContainerBox.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
@@ -31,410 +29,415 @@ import { ErrorMessage } from "../components/ui/ErrorMessage.jsx";
 import { Heading } from "../components/ui/Heading.jsx";
 import { YellowNoticeColumn } from "../components/common/YellowNoticeColumn.jsx";
 import { BackButton } from "../components/blocks/BackButton.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
 export function CloudFiles({ dataType, onBackButtonClicked }) {
-  let { scheduleSync, syncStats } = useSession(),
-    { i18n } = useLingui(),
-    value = new Intl.NumberFormat(i18n.locale, {
-      minimumFractionDigits: 2,
-      maximumFractionDigits: 2,
-      useGrouping: false,
-    }),
-    serverHostConfig = useServerHostConfig(),
-    [flag, setFlag] = React.useState(false),
-    [state, setState] = React.useState(null),
-    [state2, setState2] = React.useState(null),
-    [state3, setState3] = React.useState(null),
-    [record, setRecord] = React.useState({}),
-    [record2, setRecord2] = React.useState({
-      sortBy: "syncedAt",
-      order: "desc",
-    }),
-    [count, setCount] = React.useState(0),
-    [count2, setCount2] = React.useState(0),
-    [count3, setCount3] = React.useState(0),
-    [state4, setState4] = React.useState(null),
-    [items, setItems] = React.useState([]),
-    [state5, setState5] = React.useState(defaultCloudFilesSection),
-    ref = React.useRef({}),
-    [flag2, setFlag2] = React.useState(false),
-    [value2, setValue2] = React.useState(""),
-    [flag3, setFlag3] = React.useState(false),
-    [isDisabled, setIsDisabled] = React.useState(false),
-    text = `delete all ${DATA_TYPE_LABELS[dataType]?.toLowerCase()}`,
-    matches = dataType === resourceTypes.RECENTLY_DELETED;
-  React.useEffect(() => {
+  const { scheduleSync, syncStats } = useSession();
+  const { i18n } = useLingui();
+  const numberFormat = new Intl.NumberFormat(i18n.locale, {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2,
+    useGrouping: false,
+  });
+  const serverHostConfig = useServerHostConfig();
+  const [isH, setFlag] = useState(false);
+  const [state, setState] = useState(null);
+  const [id, setState2] = useState(null);
+  const [state3, setState3] = useState(null);
+  const [selectedFiles, setSelectedFiles] = useState({});
+  const [sort, setRecord] = useState({
+    sortBy: "syncedAt",
+    order: "desc",
+  });
+  const [count, setCount] = useState(0);
+  const [totalCount, setTotalCount] = useState(0);
+  const [totalSize, setCount3] = useState(0);
+  const [errorMessage, setErrorMessage] = useState(null);
+  const [items, setItems] = useState([]);
+  const [selectedDeletedType, setState5] = useState(defaultCloudFilesSection);
+  const ref = useRef({});
+  const [flag2, setFlag2] = useState(false);
+  const [confirmText, setValue] = useState("");
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [isDisabled, setIsDisabled] = useState(false);
+  const text = `delete all ${DATA_TYPE_LABELS[dataType]?.toLowerCase()}`;
+  const matches = dataType === resourceTypes.RECENTLY_DELETED;
+  useEffect(() => {
     (async () => {
       setIsDisabled(true);
       await callback2({
         selectedType: dataType,
-        selectedDeletedType: state5,
+        selectedDeletedType,
       });
       setIsDisabled(false);
     })();
   }, []);
-  React.useEffect(() => {
+  useEffect(() => {
     if (!matches) {
       ref.current = {};
       setState5(defaultCloudFilesSection);
     }
   }, [matches]);
-  let helper = (value3 = true) => {
-      setRecord(
-        items.reduce(
-          (accumulator, item) => ({
-            ...accumulator,
-            [item.id]: value3,
-          }),
-          {},
-        ),
-      );
-    },
-    helper2 = (value3) => {
-      setRecord({
-        ...record,
-        [value3]: !record[value3],
-      });
-    },
-    helper3 = async (value3) => {
-      let options;
-      setFlag(true);
-      setRecord2(
-        (options =
-          record2?.sortBy === value3
-            ? {
-                sortBy: value3,
-                order: record2.order === "asc" ? "desc" : "asc",
-              }
-            : {
-                sortBy: value3,
-                order: "asc",
+  const updateSelectedFiles = (value3 = true) => {
+    setSelectedFiles(
+      items.reduce(
+        (accumulator, item) => ({
+          ...accumulator,
+          [item.id]: value3,
+        }),
+        {},
+      ),
+    );
+  };
+  const updateSelectedFiles2 = (value3) => {
+    setSelectedFiles({
+      ...selectedFiles,
+      [value3]: !selectedFiles[value3],
+    });
+  };
+  const changeSort = async (sortBy) => {
+    setFlag(true);
+    const options =
+      sort?.sortBy === sortBy
+        ? {
+            sortBy,
+            order: sort.order === "asc" ? "desc" : "asc",
+          }
+        : {
+            sortBy,
+            order: "asc",
+          };
+    setRecord(options);
+    setCount(0);
+    await callback2({
+      sort: options,
+      page: 0,
+      selectedType: dataType,
+      selectedDeletedType,
+    });
+    setFlag(false);
+  };
+  const changePage = async (page) => {
+    setFlag(true);
+    setCount(page);
+    setSelectedFiles({});
+    setFlag2(false);
+    await callback2({
+      page,
+      selectedType: dataType,
+      selectedDeletedType,
+    });
+    setFlag(false);
+  };
+  const handleScheduleSync = async (items2) => {
+    setFlag(true);
+    setErrorMessage(null);
+    try {
+      if (
+        !(
+          await fetch(
+            getApiOrigin(serverHostConfig?.orgURL) +
+              "/api/cloud/storage/delete",
+            {
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
+              },
+              method: "POST",
+              body: JSON.stringify({
+                ids: items2.map((item) => item.id),
+                type: dataType,
               }),
+            },
+          )
+        ).ok
+      ) {
+        setErrorMessage(i18n._(messageFWsBTs));
+        return;
+      }
+      scheduleSync();
+      callback2({
+        selectedType: dataType,
+      });
+      toast.success(
+        CoreI18n._({
+          id: "uNTuV6" /* Deleted successfully! */,
+        }),
       );
+    } catch (error) {
+      setErrorMessage(i18n._(messageFWsBTs));
+      console.error(error);
+    } finally {
+      setFlag(false);
+      setSelectedFiles({});
+      setState(null);
+    }
+  };
+  const handleScheduleSync2 = async () => {
+    setFlag(true);
+    setErrorMessage(null);
+    setIsDeleting(true);
+    try {
+      if (
+        !(
+          await fetch(
+            getApiOrigin(serverHostConfig?.orgURL) +
+              "/api/cloud/storage/delete",
+            {
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
+              },
+              method: "POST",
+              body: JSON.stringify({
+                isDeleteAll: true,
+                type: dataType,
+              }),
+            },
+          )
+        ).ok
+      ) {
+        setErrorMessage(i18n._(messageFWsBTs));
+        return;
+      }
+      scheduleSync();
       setCount(0);
       await callback2({
-        sort: options,
+        selectedType: dataType,
         page: 0,
-        selectedType: dataType,
-        selectedDeletedType: state5,
       });
+      toast.success(
+        CoreI18n._({
+          id: "uNTuV6" /* Deleted successfully! */,
+        }),
+      );
+    } catch (error) {
+      setErrorMessage(i18n._(messageFWsBTs));
+      console.error(error);
+    } finally {
       setFlag(false);
-    },
-    helper4 = async (count4) => {
-      setFlag(true);
-      setCount(count4);
-      setRecord({});
+      setIsDeleting(false);
       setFlag2(false);
-      await callback2({
-        page: count4,
+      setSelectedFiles({});
+    }
+  };
+  const handleScheduleSync3 = async (items2) => {
+    setFlag(true);
+    setErrorMessage(null);
+    try {
+      if (
+        !(
+          await fetch(
+            getApiOrigin(serverHostConfig?.orgURL) +
+              "/api/cloud/storage/restore",
+            {
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
+              },
+              method: "POST",
+              body: JSON.stringify({
+                ids: items2.map((item) => item.id),
+                type: selectedDeletedType,
+              }),
+            },
+          )
+        ).ok
+      ) {
+        setErrorMessage(i18n._(messageFWsBTs));
+        return;
+      }
+      scheduleSync();
+      const value3 = await callback2({
         selectedType: dataType,
-        selectedDeletedType: state5,
+        selectedDeletedType,
       });
-      setFlag(false);
-    },
-    helper5 = async (items2) => {
-      setFlag(true);
-      setState4(null);
-      try {
-        if (
-          !(
-            await fetch(
-              getApiOrigin(serverHostConfig?.orgURL) +
-                "/api/cloud/storage/delete",
-              {
-                headers: {
-                  "Content-Type": "application/json",
-                  Authorization:
-                    "Bearer " + JsCookieJsCookie.get("typingmindcloud_token"),
-                },
-                method: "POST",
-                body: JSON.stringify({
-                  ids: items2.map((item) => item.id),
-                  type: dataType,
-                }),
-              },
-            )
-          ).ok
-        )
-          return void setState4(i18n._(messageFWsBTs));
-        scheduleSync();
-        callback2({
-          selectedType: dataType,
-        });
-        toast.success(
-          CoreI18n._({
-            id: "uNTuV6",
-          }),
-        );
-      } catch (error) {
-        setState4(i18n._(messageFWsBTs));
-        console.error(error);
-      } finally {
-        setFlag(false);
-        setRecord({});
-        setState(null);
-      }
-    },
-    callback = async () => {
-      setFlag(true);
-      setState4(null);
-      setFlag3(true);
-      try {
-        if (
-          !(
-            await fetch(
-              getApiOrigin(serverHostConfig?.orgURL) +
-                "/api/cloud/storage/delete",
-              {
-                headers: {
-                  "Content-Type": "application/json",
-                  Authorization:
-                    "Bearer " + JsCookieJsCookie.get("typingmindcloud_token"),
-                },
-                method: "POST",
-                body: JSON.stringify({
-                  isDeleteAll: true,
-                  type: dataType,
-                }),
-              },
-            )
-          ).ok
-        )
-          return void setState4(i18n._(messageFWsBTs));
-        scheduleSync();
-        setCount(0);
+      if (!value3.items?.length && count > 0) {
+        setCount(count - 1);
         await callback2({
+          page: count - 1,
           selectedType: dataType,
-          page: 0,
+          selectedDeletedType,
         });
-        toast.success(
-          CoreI18n._({
-            id: "uNTuV6",
-          }),
-        );
-      } catch (error) {
-        setState4(i18n._(messageFWsBTs));
-        console.error(error);
-      } finally {
-        setFlag(false);
-        setFlag3(false);
-        setFlag2(false);
-        setRecord({});
       }
-    },
-    helper6 = async (items2) => {
-      setFlag(true);
-      setState4(null);
-      try {
-        if (
-          !(
-            await fetch(
-              getApiOrigin(serverHostConfig?.orgURL) +
-                "/api/cloud/storage/restore",
-              {
-                headers: {
-                  "Content-Type": "application/json",
-                  Authorization:
-                    "Bearer " + JsCookieJsCookie.get("typingmindcloud_token"),
-                },
-                method: "POST",
-                body: JSON.stringify({
-                  ids: items2.map((item) => item.id),
-                  type: state5,
-                }),
+      toast.success(
+        CoreI18n._({
+          id: "wg0w_G" /* Restored successfully! */,
+        }),
+      );
+    } catch (error) {
+      setErrorMessage(i18n._(messageFWsBTs));
+      console.error(error);
+    } finally {
+      setFlag(false);
+      setSelectedFiles({});
+    }
+  };
+  const handleScheduleSync4 = async (items2) => {
+    setFlag(true);
+    setErrorMessage(null);
+    try {
+      if (
+        !(
+          await fetch(
+            getApiOrigin(serverHostConfig?.orgURL) +
+              "/api/cloud/storage/permanent-delete",
+            {
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
               },
-            )
-          ).ok
-        )
-          return void setState4(i18n._(messageFWsBTs));
-        scheduleSync();
-        let value3 = await callback2({
-          selectedType: dataType,
-          selectedDeletedType: state5,
-        });
-        if (!value3.items?.length && count > 0) {
-          setCount(count - 1);
-          await callback2({
-            page: count - 1,
-            selectedType: dataType,
-            selectedDeletedType: state5,
-          });
-        }
-        toast.success(
-          CoreI18n._({
-            id: "wg0w_G",
-          }),
-        );
-      } catch (error) {
-        setState4(i18n._(messageFWsBTs));
-        console.error(error);
-      } finally {
-        setFlag(false);
-        setRecord({});
+              method: "POST",
+              body: JSON.stringify({
+                ids: items2.map((item) => item.id),
+                type: selectedDeletedType,
+              }),
+            },
+          )
+        ).ok
+      ) {
+        setErrorMessage(i18n._(messageFWsBTs));
+        return;
       }
-    },
-    helper7 = async (items2) => {
-      setFlag(true);
-      setState4(null);
-      try {
-        if (
-          !(
-            await fetch(
-              getApiOrigin(serverHostConfig?.orgURL) +
-                "/api/cloud/storage/permanent-delete",
-              {
-                headers: {
-                  "Content-Type": "application/json",
-                  Authorization:
-                    "Bearer " + JsCookieJsCookie.get("typingmindcloud_token"),
-                },
-                method: "POST",
-                body: JSON.stringify({
-                  ids: items2.map((item) => item.id),
-                  type: state5,
-                }),
-              },
-            )
-          ).ok
-        )
-          return void setState4(i18n._(messageFWsBTs));
-        scheduleSync();
-        let value3 = await callback2({
+      scheduleSync();
+      const value3 = await callback2({
+        selectedType: dataType,
+        selectedDeletedType,
+      });
+      if (!value3.items?.length && count > 0) {
+        setCount(count - 1);
+        await callback2({
+          page: count - 1,
           selectedType: dataType,
-          selectedDeletedType: state5,
+          selectedDeletedType,
         });
-        if (!value3.items?.length && count > 0) {
-          setCount(count - 1);
-          await callback2({
-            page: count - 1,
-            selectedType: dataType,
-            selectedDeletedType: state5,
-          });
-        }
-        toast.success(
-          CoreI18n._({
-            id: "WUFbV_",
-          }),
-        );
-      } catch (error) {
-        setState4(i18n._(messageFWsBTs));
-        console.error(error);
-      } finally {
-        setFlag(false);
-        setRecord({});
-        setState2(null);
       }
-    };
+      toast.success(
+        CoreI18n._({
+          id: "WUFbV_" /* Permanently deleted! */,
+        }),
+      );
+    } catch (error) {
+      setErrorMessage(i18n._(messageFWsBTs));
+      console.error(error);
+    } finally {
+      setFlag(false);
+      setSelectedFiles({});
+      setState2(null);
+    }
+  };
   function callback2(items2 = {}) {
-    return callback3({
+    return fetchFiles({
       page: items2.page ?? count,
-      sort: items2.sort ?? record2,
+      sort: items2.sort ?? sort,
       selectedType: items2.selectedType ?? dataType,
-      selectedDeletedType: items2.selectedDeletedType ?? state5,
+      selectedDeletedType: items2.selectedDeletedType ?? selectedDeletedType,
     });
   }
-  let callback3 = async ({ page, sort, selectedType, selectedDeletedType }) => {
-      try {
-        setState4(null);
-        let response = await fetch(
-          getApiOrigin(serverHostConfig?.orgURL) + "/api/cloud/storage",
-          {
-            headers: {
-              "Content-Type": "application/json",
-              Authorization:
-                "Bearer " + JsCookieJsCookie.get("typingmindcloud_token"),
-            },
-            method: "POST",
-            body: JSON.stringify({
-              offset: 50 * page,
-              limit: 50,
-              orderBy: sort?.sortBy,
-              orderDir: sort?.order,
-              type: selectedType,
-              deletedType:
-                selectedType === resourceTypes.RECENTLY_DELETED
-                  ? selectedDeletedType
-                  : null,
-            }),
+  const fetchFiles = async ({
+    page,
+    sort,
+    selectedType,
+    selectedDeletedType,
+  }) => {
+    try {
+      setErrorMessage(null);
+      const response = await fetch(
+        getApiOrigin(serverHostConfig?.orgURL) + "/api/cloud/storage",
+        {
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
           },
-        );
-        if (!response.ok) throw Error("Error on getting storage data");
-        let data = await response.json();
-        setItems(data.items);
-        setCount2(data.count);
-        setCount3(data.totalSize);
-        selectedType === resourceTypes.RECENTLY_DELETED &&
-          (({
-            deletedType,
+          method: "POST",
+          body: JSON.stringify({
+            offset: 50 * page,
+            limit: 50,
+            orderBy: sort?.sortBy,
+            orderDir: sort?.order,
+            type: selectedType,
+            deletedType:
+              selectedType === resourceTypes.RECENTLY_DELETED
+                ? selectedDeletedType
+                : null,
+          }),
+        },
+      );
+      if (!response.ok) throw Error("Error on getting storage data");
+      const data = await response.json();
+      setItems(data.items);
+      setTotalCount(data.count);
+      setCount3(data.totalSize);
+      if (selectedType === resourceTypes.RECENTLY_DELETED) {
+        (({ deletedType, files, totalResult, totalSize, page, sort }) => {
+          ref.current[deletedType] = {
             files,
             totalResult,
             totalSize,
-            page: page2,
-            sort: sort2,
-          }) => {
-            ref.current[deletedType] = {
-              files,
-              totalResult,
-              totalSize,
-              page: page2,
-              sort: sort2,
-            };
-          })({
-            deletedType: selectedDeletedType,
-            files: data.items,
-            totalResult: data.count,
-            totalSize: data.totalSize,
             page,
             sort,
-          });
-        return data;
-      } catch (error) {
-        setState4(i18n._(messageFWsBTs));
-        console.error("Error on getting storage data", error);
-      } finally {
-        setRecord({});
+          };
+        })({
+          deletedType: selectedDeletedType,
+          files: data.items,
+          totalResult: data.count,
+          totalSize: data.totalSize,
+          page,
+          sort,
+        });
       }
-    },
-    callback4 = async (state52) => {
-      if (state52 === state5) return;
-      setState5(state52);
-      setRecord({});
-      let items2 = ref.current[state52];
-      if (items2) {
-        setItems(items2.files);
-        setCount2(items2.totalResult);
-        setCount3(items2.totalSize);
-        setCount(items2.page);
-        setRecord2(items2.sort);
-        return;
-      }
-      setCount(0);
-      setRecord2({
+      return data;
+    } catch (error) {
+      setErrorMessage(i18n._(messageFWsBTs));
+      console.error("Error on getting storage data", error);
+    } finally {
+      setSelectedFiles({});
+    }
+  };
+  const changeDeletedType = async (selectedDeletedType2) => {
+    if (selectedDeletedType2 === selectedDeletedType) return;
+    setState5(selectedDeletedType2);
+    setSelectedFiles({});
+    const items2 = ref.current[selectedDeletedType2];
+    if (items2) {
+      setItems(items2.files);
+      setTotalCount(items2.totalResult);
+      setCount3(items2.totalSize);
+      setCount(items2.page);
+      setRecord(items2.sort);
+      return;
+    }
+    setCount(0);
+    setRecord({
+      sortBy: "deletedAt",
+      order: "desc",
+    });
+    setItems([]);
+    setTotalCount(0);
+    setCount3(0);
+    setIsDisabled(true);
+    await callback2({
+      page: 0,
+      sort: {
         sortBy: "deletedAt",
         order: "desc",
-      });
-      setItems([]);
-      setCount2(0);
-      setCount3(0);
-      setIsDisabled(true);
-      await callback2({
-        page: 0,
-        sort: {
-          sortBy: "deletedAt",
-          order: "desc",
-        },
-        selectedDeletedType: state52,
-      });
-      setIsDisabled(false);
-    },
-    length = Object.values(record).filter(Boolean).length,
-    matches2 = items.length > 0 && length === items.length && !matches;
-  React.useEffect(() => {
-    !matches2 && flag2 && setFlag2(false);
+      },
+      selectedDeletedType: selectedDeletedType2,
+    });
+    setIsDisabled(false);
+  };
+  const length = Object.values(selectedFiles).filter(Boolean).length;
+  const matches2 = items.length > 0 && length === items.length && !matches;
+  useEffect(() => {
+    if (!matches2 && flag2) {
+      setFlag2(false);
+    }
   }, [matches2, flag2]);
-  React.useEffect(() => {
-    flag2 || setValue2("");
+  useEffect(() => {
+    if (!flag2) {
+      setValue("");
+    }
   }, [flag2]);
-  let amount = Math.ceil(count2 / 50) - 1;
+  const amount = Math.ceil(totalCount / 50) - 1;
   return (
     <ContainerBox layout="column" gapY="4" className="min-h-[450px]">
       <Column gapY="4">
@@ -444,17 +447,17 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
             onBackButtonClicked();
           }}
         >
-          <Trans id="h4ON-K" />
+          <Trans id="h4ON-K" /* Back to Cloud Sync & Backup */ />
         </BackButton>
         <Heading level={3} scale="xl" weight="bold">
           {i18n._(DATA_TYPE_LABEL_MESSAGES[dataType])}
         </Heading>
       </Column>
-      {state4 && <ErrorMessage>{state4}</ErrorMessage>}
+      {errorMessage && <ErrorMessage>{errorMessage}</ErrorMessage>}
       {flag2 ? (
         <div
           className={joinClassNames(
-            flag || flag3 ? "opacity-70" : "",
+            isH || isDeleting ? "opacity-70" : "",
             "border border-yellow-400 dark:border-yellow-400/60 bg-yellow-50 dark:bg-yellow-900/30 p-4 rounded-xl",
           )}
         >
@@ -467,7 +470,7 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
               <p>
                 <Trans
                   id="GVmPdt"
-                  values={{
+                  /* Are you sure you want to delete all {0}? This will delete every item of this type from clo... */ values={{
                     0: i18n._(RESOURCE_TYPE_LABEL_MESSAGES[dataType]),
                   }}
                 />
@@ -476,7 +479,7 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
                 <p>
                   <Trans
                     id="hUL_8-"
-                    values={{
+                    /* To confirm, type <0>"{deleteAllConfirmPhrase}"</0> in the box below: */ values={{
                       deleteAllConfirmPhrase: text,
                     }}
                     components={{
@@ -488,9 +491,9 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
                   data-element-id="cloud-files-delete-all-confirm-input"
                   type="text"
                   className="sm:text-sm text-base border border-slate-300 dark:border-white/30 py-2.5 disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/20 text-slate-900 dark:text-white placeholder:text-slate-600 dark:placeholder:text-slate-400 px-3 grow sm:min-w-[300px] h-full rounded-lg"
-                  value={value2}
-                  onChange={(event) => setValue2(event.target.value)}
-                  disabled={flag || flag3}
+                  value={confirmText}
+                  onChange={(event) => setValue(event.target.value)}
+                  disabled={isH || isDeleting}
                 />
               </Stack>
               <Row gap="2">
@@ -509,15 +512,19 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
                   overflowHidden
                   outlineOffset
                   className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 hover:bg-red-600/80 active:bg-red-600/75 bg-red-600 text-white focus-visible:outline-red-600"
-                  onClick={() => callback()}
+                  onClick={() => handleScheduleSync2()}
                   disabled={
-                    flag || flag3 || value2.trim().toLowerCase() !== text
+                    isH ||
+                    isDeleting ||
+                    confirmText.trim().toLowerCase() !== text
                   }
                 >
-                  <span className={joinClassNames(flag3 ? "opacity-0" : "")}>
-                    <Trans id="XHovrD" />
+                  <span
+                    className={joinClassNames(isDeleting ? "opacity-0" : "")}
+                  >
+                    <Trans id="XHovrD" /* Yes, Delete all */ />
                   </span>
-                  {flag3 ? (
+                  {isDeleting ? (
                     <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
                       <LoadingSpinner />
                     </div>
@@ -540,11 +547,11 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
                   className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 dark:bg-white dark:text-slate-900 dark:hover:bg-white/80 dark:active:bg-white/75 active:bg-slate-900/75 bg-slate-900 text-white focus-visible:outline-slate-900"
                   onClick={() => {
                     setFlag2(false);
-                    setValue2("");
+                    setValue("");
                   }}
-                  disabled={flag || flag3}
+                  disabled={isH || isDeleting}
                 >
-                  <Trans id="dEgA5A" />
+                  <Trans id="dEgA5A" /* Cancel */ />
                 </Button>
               </Row>
             </YellowNoticeColumn>
@@ -562,23 +569,23 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
         >
           {[
             {
-              label: <Trans id="8Q-lLG" />,
+              label: <Trans id="8Q-lLG" /* Chats */ />,
               value: "chat",
             },
             {
-              label: <Trans id="uHkL3b" />,
+              label: <Trans id="uHkL3b" /* AI Agents */ />,
               value: "agent",
             },
             {
-              label: <Trans id="Qmr3jO" />,
+              label: <Trans id="Qmr3jO" /* Prompts */ />,
               value: "prompt",
             },
             {
-              label: <Trans id="ohUJJM" />,
+              label: <Trans id="ohUJJM" /* Plugins */ />,
               value: "plugin",
             },
             {
-              label: <Trans id="HSh8u_" />,
+              label: <Trans id="HSh8u_" /* Folders */ />,
               value: "folder",
             },
           ].map((item) => (
@@ -590,7 +597,7 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
               shrinkNone
               className={joinClassNames(
                 "transition-all",
-                state5 === item.value
+                selectedDeletedType === item.value
                   ? "bg-slate-900/10 dark:bg-white/10 text-slate-900 dark:text-white"
                   : "hover:bg-slate-900/10 dark:hover:bg-white/10 text-slate-700 dark:text-slate-300",
               )}
@@ -598,7 +605,7 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
             >
               <IconButton
                 data-element-id="cloud-files-type-button"
-                onClick={() => callback4(item.value)}
+                onClick={() => changeDeletedType(item.value)}
                 grow
                 layout="row"
                 gap="2"
@@ -615,28 +622,28 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
           ))}
         </Row>
       ) : null}
-      {count2 > 0 && !isDisabled ? (
+      {totalCount > 0 && !isDisabled ? (
         <Stack layout="column" gapY="4">
           <CloudFilesClearSelectionButton
-            eb={matches}
-            eL={length}
-            T={count3}
+            matches={matches}
+            length={length}
+            count={totalSize}
             syncStats={syncStats}
-            x={value}
-            E={count2}
-            eg={helper}
-            eC={helper7}
-            H={items}
-            C={record}
-            h={flag}
-            g={state2}
+            x={numberFormat}
+            totalCount={totalCount}
+            updateSelectedFiles={updateSelectedFiles}
+            handleScheduleSync={handleScheduleSync4}
+            H10={items}
+            selectedFiles={selectedFiles}
+            h={isH}
+            id={id}
             y={state3}
-            eN={helper6}
-            ew={helper5}
+            handleScheduleSync2={handleScheduleSync3}
+            handleScheduleSync3={handleScheduleSync}
             p={state}
-            eA={matches2}
-            ex={flag3}
-            eo={setFlag2}
+            matches2={matches2}
+            isDeleting={isDeleting}
+            setFlag={setFlag2}
           />
           {dataType === resourceTypes.BLOB ? (
             <Row
@@ -651,38 +658,40 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
             >
               <InfoCircleIcon className="w-5 h-5 flex-shrink-0 text-slate-500" />
               <span>
-                <Trans id="n4yjgM" />
+                <Trans
+                  id="n4yjgM" /* These files may be used in your chats, projects, or agents. Deleting a file here will not... */
+                />
               </span>
             </Row>
           ) : null}
           <CloudFilesSelectAllCheckbox
-            h={flag}
-            eL={length}
-            H={items}
-            eg={helper}
+            h={isH}
+            length={length}
+            H10={items}
+            updateSelectedFiles={updateSelectedFiles}
             dataType={dataType}
-            ev={helper3}
-            S={record2}
-            eb={matches}
-            C={record}
-            ej={helper2}
-            g={state2}
-            j={setState2}
-            eC={helper7}
+            changeSort={changeSort}
+            sort={sort}
+            matches={matches}
+            selectedFiles={selectedFiles}
+            updateSelectedFiles2={updateSelectedFiles2}
+            id={id}
+            setState={setState2}
+            handleScheduleSync={handleScheduleSync4}
             y={state3}
             w={setState3}
-            eN={helper6}
+            handleScheduleSync2={handleScheduleSync3}
             p={state}
-            b={setState}
-            ew={helper5}
-            L={count}
-            E={count2}
-            ey={helper4}
-            eE={amount}
+            setState2={setState}
+            handleScheduleSync3={handleScheduleSync}
+            count={count}
+            totalCount={totalCount}
+            changePage={changePage}
+            amount={amount}
           />
         </Stack>
-      ) : isDisabled || state4 ? (
-        state4 ? null : (
+      ) : isDisabled || errorMessage ? (
+        errorMessage ? null : (
           <Stack pt="8" pb="8" layout="row" align="center" justify="center">
             <LoadingSpinner />
           </Stack>
@@ -694,7 +703,7 @@ export function CloudFiles({ dataType, onBackButtonClicked }) {
           textAlign="center"
           className="text-slate-600 dark:text-slate-400"
         >
-          <Trans id="Ev2r9A" />
+          <Trans id="Ev2r9A" /* No results */ />
         </Stack>
       )}
     </ContainerBox>

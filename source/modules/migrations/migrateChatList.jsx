@@ -1,7 +1,7 @@
 import { tryParseJson } from "../ChatUtilities.jsx";
 import { getLocalStorage } from "../Storage.jsx";
 export const migrateChatList = async () => {
-  let value = tryParseJson(getLocalStorage().getItem("TM_useChatList"));
+  const value = tryParseJson(getLocalStorage().getItem("TM_useChatList"));
   if (!value || !Array.isArray(value)) return;
   let count = 0;
   value.forEach((item) => {

@@ -1,5 +1,4 @@
 import { TabBar } from "../ui/TabBar.jsx";
-import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
 import { McpConnectorDialog } from "./McpConnectorDialog.jsx";
 import { PluginOAuthAuthentication } from "./PluginOAuthAuthentication.jsx";
@@ -10,7 +9,7 @@ import {
 } from "./PluginOAuthCredentialsForm.jsx";
 import { PluginUserSettingsForm } from "./PluginUserSettingsForm.jsx";
 import { useUserMcpConnections } from "./UserMcpConnectionsHook.jsx";
-import * as React from "react";
+import { useMemo, useState } from "react";
 import { getPluginFunctions } from "../ChatStorage.jsx";
 import { McpConnectorClient } from "./McpConnectorClient.jsx";
 import { createPersistedState } from "../LocalState.jsx";
@@ -31,108 +30,109 @@ import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
-let useEnabledPluginsMap = createPersistedState("useEnabledPluginsMap");
-let useUserPluginSettings = createPersistedState("useUserPluginSettings");
-let options = {
+const useEnabledPluginsMap = createPersistedState("useEnabledPluginsMap");
+const useUserPluginSettings = createPersistedState("useUserPluginSettings");
+const options = {
   toolbox_run_js: "JavaScript",
   toolbox_run_python: "Python",
 };
-let _ = {
+const _ = {
   Overview: {
-    id: "6_dCYd",
+    id: "6_dCYd" /* Overview */,
   },
   Settings: {
-    id: "Tz0i8g",
+    id: "Tz0i8g" /* Settings */,
   },
   Auth: {
-    id: "kIuOL4",
+    id: "kIuOL4" /* Auth */,
   },
   "MCP Connector": {
-    id: "wIGJyX",
+    id: "wIGJyX" /* MCP Connector */,
   },
   Tools: {
-    id: "xdA_-p",
+    id: "xdA_-p" /* Tools */,
   },
   Functions: {
-    id: "xANKBj",
+    id: "xANKBj" /* Functions */,
   },
 };
 function PluginDetailsAndSettings({ plugin }) {
-  let { i18n } = useLingui(),
-    [items, callback] = useUserMcpConnections(),
-    [userPluginSettings, setUserPluginSettings] = useUserPluginSettings({}),
-    [enabledPluginsMap] = useEnabledPluginsMap({}),
-    [text, setText] = React.useState("Overview"),
-    entries = React.useMemo(
-      () => userPluginSettings?.[plugin.id] || {},
-      [userPluginSettings, plugin.id],
-    ),
-    connectionTestFunction = async ({ url, authToken }) => {
-      await new Promise((resolve) =>
-        setTimeout(resolve, 1e3 * Math.random() + 1e3),
-      );
-      let mcpConnectorClient = new McpConnectorClient({
-        url,
-        authToken,
-      });
-      await mcpConnectorClient.ping();
-    },
-    items2 = React.useMemo(() => getPluginFunctions(plugin), [plugin]),
-    value = plugin.mcpHttpPlugin
-      ? items.find((item) => item.id === plugin.id)
-      : null,
-    tabList = React.useMemo(
-      () =>
-        [
-          "Overview",
-          ...(plugin.isOrgPlugin
-            ? plugin.isServerPlugin
-              ? [
-                  plugin.authenticationType === "AUTH_TYPE_OAUTH"
-                    ? "Auth"
-                    : null,
-                ]
-              : [
-                  plugin.userSettings ? "Settings" : null,
-                  plugin.authenticationType === "AUTH_TYPE_OAUTH"
-                    ? "Auth"
-                    : null,
-                ]
+  const { i18n } = useLingui();
+  const [items, setUserMcpConnections] = useUserMcpConnections();
+  const [userPluginSettings, setUserPluginSettings] = useUserPluginSettings({});
+  const [enabledPluginsMap] = useEnabledPluginsMap({});
+  const [id, setText] = useState("Overview");
+  const entries = useMemo(
+    () => userPluginSettings?.[plugin.id] || {},
+    [userPluginSettings, plugin.id],
+  );
+  const connectionTestFunction = async ({ url, authToken }) => {
+    await new Promise((resolve) =>
+      setTimeout(resolve, 1e3 * Math.random() + 1e3),
+    );
+    const mcpConnectorClient = new McpConnectorClient({
+      url,
+      authToken,
+    });
+    await mcpConnectorClient.ping();
+  };
+  const getPluginFunctions2 = useMemo(
+    () => getPluginFunctions(plugin),
+    [plugin],
+  );
+  const value = plugin.mcpHttpPlugin
+    ? items.find((item) => item.id === plugin.id)
+    : null;
+  const tabList = useMemo(
+    () =>
+      [
+        "Overview",
+        ...(plugin.isOrgPlugin
+          ? plugin.isServerPlugin
+            ? [plugin.authenticationType === "AUTH_TYPE_OAUTH" ? "Auth" : null]
             : [
                 plugin.userSettings ? "Settings" : null,
                 plugin.authenticationType === "AUTH_TYPE_OAUTH" ? "Auth" : null,
-                getPluginFunctions(plugin).find(
-                  (item) =>
-                    item.implementationType === "mcp" &&
-                    !item.mcpDetails?.generated,
-                )
-                  ? "MCP Connector"
-                  : null,
-                plugin.mcpHttpPlugin && value?.tools?.length ? "Tools" : null,
-                !plugin.mcpHttpPlugin ? "Functions" : null,
-              ]),
-        ]
-          .filter(Boolean)
-          .map((item) => {
-            var items3, userPluginSetting;
-            return {
-              id: item,
-              label: i18n._(_[item]),
-              hasIndicator:
-                item === "Settings" &&
-                enabledPluginsMap[plugin.id]?.enabled &&
-                ((items3 = plugin.userSettings),
-                (userPluginSetting = userPluginSettings?.[plugin.id]),
-                !!items3 &&
-                  items3.some((item2) => {
-                    if (item2.required && !userPluginSetting?.[item2.name])
-                      return true;
-                  })),
-            };
-          }),
-      [plugin, value, enabledPluginsMap, userPluginSettings, i18n],
-    ),
-    found = tabList.find((item) => item.id === text) || tabList[0];
+              ]
+          : [
+              plugin.userSettings ? "Settings" : null,
+              plugin.authenticationType === "AUTH_TYPE_OAUTH" ? "Auth" : null,
+              getPluginFunctions(plugin).find(
+                (pluginFunction) =>
+                  pluginFunction.implementationType === "mcp" &&
+                  !pluginFunction.mcpDetails?.generated,
+              )
+                ? "MCP Connector"
+                : null,
+              plugin.mcpHttpPlugin && value?.tools?.length ? "Tools" : null,
+              !plugin.mcpHttpPlugin ? "Functions" : null,
+            ]),
+      ]
+        .filter(Boolean)
+        .map((item) => {
+          let userSettings;
+          let userPluginSetting;
+          return {
+            id: item,
+            label: i18n._(_[item]),
+            hasIndicator:
+              item === "Settings" &&
+              enabledPluginsMap[plugin.id]?.enabled &&
+              ((userSettings = plugin.userSettings),
+              (userPluginSetting = userPluginSettings?.[plugin.id]),
+              !!userSettings &&
+                userSettings.some((userSetting) => {
+                  if (
+                    userSetting.required &&
+                    !userPluginSetting?.[userSetting.name]
+                  )
+                    return true;
+                })),
+          };
+        }),
+    [plugin, value, enabledPluginsMap, userPluginSettings, i18n],
+  );
+  const found = tabList.find((tab) => tab.id === id) || tabList[0];
   return (
     <Column fullHeight minHeightZero>
       <Stack noShrink>
@@ -143,18 +143,20 @@ function PluginDetailsAndSettings({ plugin }) {
           data-element-id="plugins-settings-tab"
           tabList={tabList}
           selectedTab={found}
-          setSelectedTab={(value2) => setText(value2.id)}
+          setSelectedTab={(selectedTab) => setText(selectedTab.id)}
           indicatorClassname="absolute top-[20px] end-0.5 bg-red-600 dark:bg-red-400 w-2 h-2 rounded-full"
         />
       </Stack>
       <Stack mt="4" grow overflow="yAuto" minHeightZero scrollbar>
-        {text === "Overview" ? (
+        {id === "Overview" ? (
           <div>
             {plugin.overviewMarkdown ? (
               <PluginOverview plugin={plugin} />
             ) : plugin.mcpDetails?.generated ? (
               <Paragraph scale="sm" tone="soft" px="4" py="10" layout="center">
-                <Trans id="yZ96aI" />
+                <Trans
+                  id="yZ96aI" /* This plugin is powered by MCP (Model Context Protocol). Open the MCP settings to see more... */
+                />
               </Paragraph>
             ) : (
               <Paragraph
@@ -164,12 +166,12 @@ function PluginDetailsAndSettings({ plugin }) {
                 padding="4"
                 italic
               >
-                <Trans id="LQLgsn" />
+                <Trans id="LQLgsn" /* Plugin overview not available */ />
               </Paragraph>
             )}
           </div>
         ) : null}
-        {text === "Settings" ? (
+        {id === "Settings" ? (
           <PluginUserSettingsForm
             entries={entries}
             onSave={(event) => {
@@ -187,21 +189,22 @@ function PluginDetailsAndSettings({ plugin }) {
             )}
           />
         ) : null}
-        {text === "Tools" && value ? (
+        {id === "Tools" && value ? (
           <>
             {value.tools?.length ? (
               <McpToolsList
                 tools={value.tools || []}
                 disabledToolNames={value.disabledToolNames || []}
                 onChange={(event) => {
-                  callback((items3) =>
-                    items3.map((item) =>
-                      item.id === value.id
-                        ? {
-                            ...item,
-                            disabledToolNames: event,
-                          }
-                        : item,
+                  setUserMcpConnections((previousUserMcpConnections) =>
+                    previousUserMcpConnections.map(
+                      (previousUserMcpConnection) =>
+                        previousUserMcpConnection.id === value.id
+                          ? {
+                              ...previousUserMcpConnection,
+                              disabledToolNames: event,
+                            }
+                          : previousUserMcpConnection,
                     ),
                   );
                 }}
@@ -209,7 +212,7 @@ function PluginDetailsAndSettings({ plugin }) {
             ) : null}
           </>
         ) : null}
-        {text === "Functions" ? (
+        {id === "Functions" ? (
           <Stack
             className="bg-slate-50 dark:bg-white/5"
             padding="4"
@@ -219,41 +222,44 @@ function PluginDetailsAndSettings({ plugin }) {
             <Stack mb="4" textSize="sm">
               <Trans
                 id="8fB6mm"
-                values={{
-                  0: items2.length,
+                /* This plugin has {0} function(s) */ values={{
+                  0: getPluginFunctions2.length,
                 }}
               />
             </Stack>
-            {items2.map((item) => (
-              <Row mt="2" justify="start" gap="2" key={item.id}>
-                {plugin.uuid === TOOLBOX_PLUGIN.uuid && options[item.id] ? (
+            {getPluginFunctions2.map((getPluginFunction) => (
+              <Row mt="2" justify="start" gap="2" key={getPluginFunction.id}>
+                {plugin.uuid === TOOLBOX_PLUGIN.uuid &&
+                options[getPluginFunction.id] ? (
                   <CenteredRow className="h-8 w-8" noShrink>
-                    <NameView name={options[item.id]} />
+                    <NameView name={options[getPluginFunction.id]} />
                   </CenteredRow>
                 ) : (
-                  <McpConnectorSettings type={item.implementationType} />
+                  <McpConnectorSettings
+                    type={getPluginFunction.implementationType}
+                  />
                 )}
                 <Stack weight="medium" textSize="sm">
-                  {item.name}
+                  {getPluginFunction.name}
                 </Stack>
               </Row>
             ))}
           </Stack>
         ) : null}
-        {text === "MCP Connector" ? (
+        {id === "MCP Connector" ? (
           <div>
             <McpConnectorCredentialsForm
               credentials={{
                 connectorURL: entries.MCP_CONNECTOR_URL,
                 connectorAuthToken: entries.MCP_CONNECTOR_AUTH_TOKEN,
               }}
-              setCredentials={(value2) => {
+              setCredentials={(credentials) => {
                 setUserPluginSettings((previousUserPluginSettings) => ({
                   ...previousUserPluginSettings,
                   [plugin.id]: {
                     ...(previousUserPluginSettings[plugin.id] || {}),
-                    MCP_CONNECTOR_URL: value2.connectorURL,
-                    MCP_CONNECTOR_AUTH_TOKEN: value2.connectorAuthToken,
+                    MCP_CONNECTOR_URL: credentials.connectorURL,
+                    MCP_CONNECTOR_AUTH_TOKEN: credentials.connectorAuthToken,
                   },
                 }));
               }}
@@ -261,7 +267,7 @@ function PluginDetailsAndSettings({ plugin }) {
             />
           </div>
         ) : null}
-        {text === "Auth" ? (
+        {id === "Auth" ? (
           <Column gap="4">
             {plugin.authenticationType !== "AUTH_TYPE_OAUTH" ||
             plugin.isServerPlugin ? null : (
@@ -269,7 +275,7 @@ function PluginDetailsAndSettings({ plugin }) {
                 <Paragraph scale="xs" tone="soft">
                   <Trans
                     id="18Bc3l"
-                    components={{
+                    /* <0>OAuth Notes:</0> TypingMind is a static web app intended for single user uses, which me... */ components={{
                       0: <b />,
                     }}
                   />
@@ -300,8 +306,8 @@ function PluginDetailsAndSettings({ plugin }) {
     </Column>
   );
 }
-let remarkPlugins = [RemarkGfmRemarkGfm, RemarkBreaksRemarkBreaks];
-let components = {
+const remarkPlugins = [RemarkGfmRemarkGfm, RemarkBreaksRemarkBreaks];
+const components = {
   a: ({ node, inline, className, children, ...rest }) => (
     <a
       className={className}
@@ -314,7 +320,7 @@ let components = {
   ),
 };
 function PluginSkillInstructions({ plugin }) {
-  let body = plugin?.skill?.body;
+  const body = plugin?.skill?.body;
   return body ? (
     <div className="prose prose-sm dark:prose-invert max-w-full bg-slate-50 dark:bg-white/5 p-4 rounded-xl">
       <MathRenderer remarkPlugins={remarkPlugins} components={components}>
@@ -323,12 +329,12 @@ function PluginSkillInstructions({ plugin }) {
     </div>
   ) : (
     <Paragraph scale="sm" italic tone="soft" padding="4" layout="center">
-      <Trans id="TqX6uB" />
+      <Trans id="TqX6uB" /* This skill has no instructions. */ />
     </Paragraph>
   );
 }
 function PluginSkillOverview({ plugin }) {
-  let skill = plugin?.skill || {};
+  const skill = plugin?.skill || {};
   return (
     <section className="bg-slate-50 dark:bg-white/5 p-4 rounded-xl">
       <div className="text-sm prose prose-sm dark:prose-invert max-w-full">
@@ -336,7 +342,7 @@ function PluginSkillOverview({ plugin }) {
           <p className="whitespace-pre-wrap">{skill.description}</p>
         ) : (
           <Paragraph italic tone="soft">
-            <Trans id="nsi5FV" />
+            <Trans id="nsi5FV" /* No description provided. */ />
           </Paragraph>
         )}
       </div>
@@ -345,7 +351,7 @@ function PluginSkillOverview({ plugin }) {
           {skill.compatibility ? (
             <Row gap="2" className="sm:col-span-2" align="none">
               <dt className="font-semibold">
-                <Trans id="Na6zmY" />
+                <Trans id="Na6zmY" /* Compatibility */ />
               </dt>
               <dd>{skill.compatibility}</dd>
             </Row>
@@ -353,7 +359,7 @@ function PluginSkillOverview({ plugin }) {
           {skill.sourceURL ? (
             <Row gap="2" className="sm:col-span-2" minZero align="none">
               <dt className="font-semibold shrink-0">
-                <Trans id="wdxz7K" />
+                <Trans id="wdxz7K" /* Source */ />
               </dt>
               <dd className="min-w-0 flex-1">
                 <SkillsSourceLinkView sourceURL={skill.sourceURL} />

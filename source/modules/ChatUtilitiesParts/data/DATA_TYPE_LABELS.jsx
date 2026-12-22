@@ -1,4 +1,4 @@
-export let DATA_TYPE_LABELS = {
+export const DATA_TYPE_LABELS = {
   CHAT: "Chats",
   PROMPT: "Prompts",
   CHARACTER: "Agents",

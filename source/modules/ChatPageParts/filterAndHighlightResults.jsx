@@ -9,20 +9,20 @@ export const filterAndHighlightResults = (
       filteredList: [],
       highlighted: {},
     };
-  let options = {},
-    lowerCased = text.toLowerCase();
+  const highlighted = {};
+  const lowerCased = text.toLowerCase();
   return {
     filteredList: items
       .map((item) => {
-        let lowerCased2 = (item.title || "").toLowerCase(),
-          lowerCased3 = (item.description || "").toLowerCase(),
-          value3 = lowerCased2.includes(lowerCased),
-          value4 = lowerCased3.includes(lowerCased);
+        const lowerCased2 = (item.title || "").toLowerCase();
+        const lowerCased3 = (item.description || "").toLowerCase();
+        const value3 = lowerCased2.includes(lowerCased);
+        const value4 = lowerCased3.includes(lowerCased);
         if (!value3 && !value4) return null;
-        options[item.id] = {};
+        highlighted[item.id] = {};
         if (value3) {
-          let items2 = [],
-            index = lowerCased2.indexOf(lowerCased);
+          const items2 = [];
+          const index = lowerCased2.indexOf(lowerCased);
           items2.push(
             item.title.substring(0, index),
             <span className="bg-yellow-500 text-black">
@@ -30,11 +30,11 @@ export const filterAndHighlightResults = (
             </span>,
             item.title.substring(index + text.length),
           );
-          options[item.id].title = items2;
+          highlighted[item.id].title = items2;
         }
         if (value4) {
-          let items2 = [],
-            index = lowerCased3.indexOf(lowerCased);
+          const items2 = [];
+          const index = lowerCased3.indexOf(lowerCased);
           items2.push(
             index > 50
               ? "..." + item.description.substring(index - 20, index)
@@ -44,10 +44,10 @@ export const filterAndHighlightResults = (
             </span>,
             item.description.substring(index + text.length),
           );
-          options[item.id].description = items2;
+          highlighted[item.id].description = items2;
         }
         return {
-          item: item,
+          item,
           score: +!!value3,
         };
       })
@@ -55,6 +55,6 @@ export const filterAndHighlightResults = (
       .sort((left, right) => right.score - left.score)
       .map((item) => item.item)
       .slice(0, value),
-    highlighted: options,
+    highlighted,
   };
 };

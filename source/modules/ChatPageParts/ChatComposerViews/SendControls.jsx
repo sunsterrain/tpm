@@ -3,53 +3,49 @@ import { ChevronUpIcon } from "../../icons/ChevronUpIcon.jsx";
 import { CloseIcon } from "../../icons/CloseIcon.jsx";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
-import {
-  FillSecondaryfillView6,
-  joinClassNames4,
-  PlatformShortcut,
-} from "../../ChatPage.jsx";
+import { ArrowDownFromBarIcon, PlatformShortcut } from "../../ChatPage.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
-import "react/jsx-runtime";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Row } from "../../components/ui/Row.jsx";
 import { Button } from "../../components/ui/Button.jsx";
 import { IconButton } from "../../components/ui/IconButton.jsx";
 import { ScreenReaderText } from "../../components/ui/ScreenReaderText.jsx";
 import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
 export function SendControls({
   loading,
   edittingIndex,
-  dF: dF2,
-  oi: oi2,
+  isMissing,
+  handleThemedButtonClick,
   inert,
-  aD: aD2,
-  aF: aF2,
-  rL: rL2,
+  attachmentTotals,
+  cancelWaitingSend,
+  focusTextInput,
   lF: lF2,
-  l6: value,
+  handleThemedButtonClick2,
   messages,
   enterToSend,
   setEnterToSend,
-  rt: rt2,
-  rw: rw2,
-  l3: callback,
+  handleMessageContentUpdate,
+  textInputRef,
+  callback,
   content,
-  a_: a_2,
-  on: on2,
+  draftAttachments: a_2,
+  on: handleThemedButtonClick3,
 }) {
   return (
     <Row justify="end" gap="1">
-      {loading && -1 === edittingIndex && !dF2 ? (
+      {loading && edittingIndex === -1 && !isMissing ? (
         <ThemedButton
           theme="red"
           size="compact"
-          onClick={oi2}
+          onClick={handleThemedButtonClick}
           data-element-id="stop-button"
         >
           <span>
-            <Trans id="ygCKqB" />
+            <Trans id="ygCKqB" /* Stop */ />
           </span>
         </ThemedButton>
       ) : null}
@@ -69,23 +65,23 @@ export function SendControls({
           >
             <LoadingSpinner aria-hidden="true" className="h-4 w-4 shrink-0" />
             <span role="status">
-              <Trans id="GxkJXS" />
-              <span className="ms-1 tabular-nums">{aD2}%</span>
+              <Trans id="GxkJXS" /* Uploading... */ />
+              <span className="ms-1 tabular-nums">{attachmentTotals}%</span>
             </span>
           </Button>
           <Button
             type="button"
             aria-label={i18n._({
-              id: "dEgA5A",
+              id: "dEgA5A" /* Cancel */,
             })}
             data-tooltip-id="global"
             data-tooltip-content={i18n._({
-              id: "dEgA5A",
+              id: "dEgA5A" /* Cancel */,
             })}
             data-element-id="cancel-pending-send-button"
             onClick={() => {
-              aF2();
-              requestAnimationFrame(() => rL2(true));
+              cancelWaitingSend();
+              requestAnimationFrame(() => focusTextInput(true));
             }}
             slateOutline
             rounded="lg"
@@ -104,28 +100,28 @@ export function SendControls({
           </Button>
         </Stack>
       ) : loading ? (
-        dF2 && -1 === edittingIndex && lF2 ? (
+        isMissing && edittingIndex === -1 && lF2 ? (
           <ThemedButton
             size="compact"
-            onClick={value}
-            disabled={!dF2 || inert}
+            onClick={handleThemedButtonClick2}
+            disabled={!isMissing || inert}
             data-element-id="send-button"
             className="truncate"
           >
-            <FillSecondaryfillView6 className="w-4 h-4" />
-            <Trans id="b24kPi" />
+            <ArrowDownFromBarIcon className="w-4 h-4" />
+            <Trans id="b24kPi" /* Queue */ />
           </ThemedButton>
         ) : null
-      ) : edittingIndex > -1 || dF2 ? (
+      ) : edittingIndex > -1 || isMissing ? (
         <div>
           <Stack layout="inline" rounded="md" align="stretch">
             <ThemedButton
               size="compact"
-              onClick={value}
-              disabled={!dF2 || inert}
+              onClick={handleThemedButtonClick2}
+              disabled={!isMissing || inert}
               data-element-id="send-button"
-              className={joinClassNames4(
-                -1 === edittingIndex ? "rounded-e-none" : "",
+              className={joinClassNames(
+                edittingIndex === -1 ? "rounded-e-none" : "",
                 "truncate",
               )}
             >
@@ -133,33 +129,33 @@ export function SendControls({
                 <>
                   {messages[edittingIndex].role === "user" ? (
                     <span>
-                      <Trans id="6exX-8" />{" "}
+                      <Trans id="6exX-8" /* Regenerate */ />{" "}
                       <PlatformShortcut>↵</PlatformShortcut>
                     </span>
                   ) : (
                     <span>
-                      <Trans id="EkH9pt" />{" "}
+                      <Trans id="EkH9pt" /* Update */ />{" "}
                       <PlatformShortcut>↵</PlatformShortcut>
                     </span>
                   )}
                 </>
               ) : (
                 i18n._({
-                  id: "JlFcis",
+                  id: "JlFcis" /* Send */,
                 })
               )}
             </ThemedButton>
-            {-1 === edittingIndex ? (
+            {edittingIndex === -1 ? (
               <Menu as="div" className="relative flex">
                 <ThemedButton
                   as={MenuButton}
                   size="compact"
                   data-element-id="more-options-button"
-                  disabled={!dF2 || inert}
+                  disabled={!isMissing || inert}
                   className="data-[open]:bg-blue-800 rounded-s-none !px-0 w-9 aspect-square border-s border-black/40 disabled:border-black/5"
                 >
                   <ScreenReaderText>
-                    <Trans id="aR3Jrq" />
+                    <Trans id="aR3Jrq" /* Open options */ />
                   </ScreenReaderText>
                   <ChevronUpIcon aria-hidden="true" className="h-5 w-5" />
                 </ThemedButton>
@@ -179,7 +175,7 @@ export function SendControls({
                         enabled={enterToSend}
                         setEnabled={setEnterToSend}
                         label={i18n._({
-                          id: "hOnuPw",
+                          id: "hOnuPw" /* Enter to send */,
                         })}
                         className="antialiased px-2 py-0.5 text-slate-900 dark:text-white text-sm font-normal leading-5 rounded-lg hover:bg-slate-100 dark:hover:bg-white/20 dark:active:bg-white/25 w-full flex items-center justify-between gap-1"
                       />
@@ -188,11 +184,11 @@ export function SendControls({
                       <IconButton
                         data-element-id="chat-input-insert-separator-button"
                         onClick={() => {
-                          rt2((value2) => {
-                            let list = value2 + "\n----\n";
+                          handleMessageContentUpdate((value2) => {
+                            const list = value2 + "\n----\n";
                             setTimeout(() => {
-                              rL2();
-                              rw2.current?.setSelectionRange?.(
+                              focusTextInput();
+                              textInputRef.current?.setSelectionRange?.(
                                 list.length,
                                 list.length,
                                 "forward",
@@ -212,7 +208,7 @@ export function SendControls({
                         gap="2"
                       >
                         <span>
-                          <Trans id="RQWuCs" />
+                          <Trans id="RQWuCs" /* Queue message */ />
                         </span>
                       </IconButton>
                     </MenuItem>
@@ -238,27 +234,29 @@ export function SendControls({
                   regenerate: false,
                 })
               }
-              disabled={loading || !dF2}
+              disabled={loading || !isMissing}
               data-tooltip-id="global"
               data-tooltip-content={i18n._({
-                id: "alTZor",
+                id: "alTZor" /* Edit the message without regenerating the rest of the conversation. */,
               })}
               className="truncate"
             >
               <span>
-                <Trans id="fqSfXY" /> <PlatformShortcut>⌥↵</PlatformShortcut>
+                <Trans id="fqSfXY" /* Replace */ />{" "}
+                <PlatformShortcut>⌥↵</PlatformShortcut>
               </span>
             </ThemedButton>
           ) : null}
           <ThemedButton
             theme="transparent"
             size="compact"
-            onClick={on2}
+            onClick={handleThemedButtonClick3}
             disabled={loading}
             data-element-id="cancel-edit-message-button"
             className="truncate"
           >
-            <Trans id="dEgA5A" /> <PlatformShortcut>⎋</PlatformShortcut>
+            <Trans id="dEgA5A" /* Cancel */ />{" "}
+            <PlatformShortcut>⎋</PlatformShortcut>
           </ThemedButton>
         </>
       ) : null}

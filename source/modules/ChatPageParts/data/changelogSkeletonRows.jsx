@@ -1,4 +1,4 @@
-export let changelogSkeletonRows = [
+export const changelogSkeletonRows = [
   {
     id: "first",
     titleWidth: "w-4/5",

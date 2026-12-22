@@ -23,25 +23,21 @@ import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
 import { McpConnectorSettings } from "../plugins/McpConnectorSettings.jsx";
 import PluginImportAndValidation from "../plugins/PluginImportAndValidation.jsx";
 import { useDebouncedValue } from "../ui/InteractionHooks.jsx";
-import {
-  tryParseJson,
-  joinClassNames,
-  DEFAULT_FUNCTION_SPEC,
-} from "../ChatUtilities.jsx";
+import { tryParseJson, DEFAULT_FUNCTION_SPEC } from "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
-import * as React from "react";
+import { useEffect, useMemo, useState } from "react";
 import stableStringify from "fast-json-stable-stringify";
-import "react/jsx-runtime";
-import { PluginsMcpConfigExampleButtonView } from "./PluginsMcpConfigExampleButtonView.jsx";
+import { PluginsMcpConfigExampleButton } from "./PluginsMcpConfigExampleButton.jsx";
 import { ParserOverridingErrorMessageView } from "./ParserOverridingErrorMessageView.jsx";
-import { PluginsActionVariablesDocsLinkView } from "./PluginsActionVariablesDocsLinkView.jsx";
+import { PluginsActionVariablesDocsLink } from "./PluginsActionVariablesDocsLink.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { FieldHeading } from "../components/common/FieldHeading.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
 export function PluginFunctions({
   pluginFunction,
   onChange,
@@ -53,62 +49,62 @@ export function PluginFunctions({
   showDeleteButton,
   defaultExpanded = false,
 }) {
-  let { i18n, _: _10 } = useLingui(),
-    mapped = pluginFunctionTypeOptions.map(({ labelMsg, ...rest }) => ({
-      ...rest,
-      label: labelMsg ? i18n._(labelMsg) : rest.label,
-    })),
-    [_, callback] = React.useState(!defaultExpanded),
-    [value, setValue] = React.useState(pluginFunction.name || ""),
-    [type, setType] = React.useState(
-      pluginFunction.implementationType || "javascript",
-    ),
-    [value2, setValue2] = React.useState(
-      pluginFunction.openaiSpec
-        ? JSON.stringify(pluginFunction.openaiSpec, null, 2)
-        : "",
-    ),
-    [value3, setValue3] = React.useState(pluginFunction.code || ""),
-    [state, setState] = React.useState(pluginFunction.networkAccess),
-    [httpAction, setHttpAction] = React.useState(pluginFunction.httpAction),
-    [details2, setDetails2] = React.useState(pluginFunction.mcpDetails),
-    [value4, setValue4] = React.useState(
-      pluginFunction.outputType || "respond_to_ai",
-    ),
-    [el, callback2] = React.useState({
-      ...pluginFunction,
+  const { i18n, _: _10 } = useLingui();
+  const mapped = pluginFunctionTypeOptions.map(({ labelMsg, ...rest }) => ({
+    ...rest,
+    label: labelMsg ? i18n._(labelMsg) : rest.label,
+  }));
+  const [_, callback] = useState(!defaultExpanded);
+  const [name, setValue] = useState(pluginFunction.name || "");
+  const [type, setType] = useState(
+    pluginFunction.implementationType || "javascript",
+  );
+  const [json, setValue2] = useState(
+    pluginFunction.openaiSpec
+      ? JSON.stringify(pluginFunction.openaiSpec, null, 2)
+      : "",
+  );
+  const [code, setValue3] = useState(pluginFunction.code || "");
+  const [networkAccess, setState] = useState(pluginFunction.networkAccess);
+  const [httpAction, setHttpAction] = useState(pluginFunction.httpAction);
+  const [details, setDetails] = useState(pluginFunction.mcpDetails);
+  const [outputType, setValue4] = useState(
+    pluginFunction.outputType || "respond_to_ai",
+  );
+  const [el, callback2] = useState({
+    ...pluginFunction,
+  });
+  const elevenAPIKey = useMemo(
+    () => ({
+      id: pluginFunction.id,
+      name,
+      implementationType: type,
+      openaiSpec: tryParseJson(json) || "",
+      code,
+      ...(networkAccess === undefined
+        ? {}
+        : {
+            networkAccess,
+          }),
+      httpAction,
+      mcpDetails: details,
+      outputType,
     }),
-    value5 = React.useMemo(
-      () => ({
-        id: pluginFunction.id,
-        name: value,
-        implementationType: type,
-        openaiSpec: tryParseJson(value2) || "",
-        code: value3,
-        ...(state === undefined
-          ? {}
-          : {
-              networkAccess: state,
-            }),
-        httpAction,
-        mcpDetails: details2,
-        outputType: value4,
-      }),
-      [
-        pluginFunction.id,
-        value,
-        type,
-        value2,
-        value3,
-        state,
-        httpAction,
-        details2,
-        value4,
-      ],
-    ),
-    debouncedValue = useDebouncedValue(value5, 300);
-  React.useEffect(() => {
-    if (stableStringify(debouncedValue) !== stableStringify(pluginFunction))
+    [
+      pluginFunction.id,
+      name,
+      type,
+      json,
+      code,
+      networkAccess,
+      httpAction,
+      details,
+      outputType,
+    ],
+  );
+  const debouncedValue = useDebouncedValue(elevenAPIKey, 300);
+  useEffect(() => {
+    if (stableStringify(debouncedValue) !== stableStringify(pluginFunction)) {
       try {
         PluginImportAndValidation.validatePluginFunction(debouncedValue);
         onChange(debouncedValue);
@@ -121,44 +117,45 @@ export function PluginFunctions({
         )
           throw error;
       }
+    }
   }, [debouncedValue]);
-  let variables = [
-      ...availableVariables,
-      ...PluginImportAndValidation.parsedVariablesFromSpec(value2),
-    ],
-    options = [
-      {
-        value: "respond_to_ai",
-        label: _10({
-          id: "as3prL",
-        }),
-      },
-      {
-        value: "content_blocks",
-        label: _10({
-          id: "DK3lOI",
-        }),
-      },
-      {
-        value: "render_markdown",
-        label: _10({
-          id: "1WgNFX",
-        }),
-      },
-      {
-        value: "render_html",
-        label: _10({
-          id: "lt7xdv",
-        }),
-      },
-      {
-        value: "cards",
-        label: _10({
-          id: "FLPgqR",
-        }),
-      },
-    ],
-    matches = stableStringify(value5) !== stableStringify(el);
+  const variables = [
+    ...availableVariables,
+    ...PluginImportAndValidation.parsedVariablesFromSpec(json),
+  ];
+  const options = [
+    {
+      value: "respond_to_ai",
+      label: _10({
+        id: "as3prL" /* Give output to the AI */,
+      }),
+    },
+    {
+      value: "content_blocks",
+      label: _10({
+        id: "DK3lOI" /* Give text and files to the AI */,
+      }),
+    },
+    {
+      value: "render_markdown",
+      label: _10({
+        id: "1WgNFX" /* Render output as markdown */,
+      }),
+    },
+    {
+      value: "render_html",
+      label: _10({
+        id: "lt7xdv" /* Render output as interactive HTML */,
+      }),
+    },
+    {
+      value: "cards",
+      label: _10({
+        id: "FLPgqR" /* Render as TypingMind Cards */,
+      }),
+    },
+  ];
+  const matches = stableStringify(elevenAPIKey) !== stableStringify(el);
   return _ ? (
     <Button
       data-element-id="plugins-function-expand-button"
@@ -203,7 +200,7 @@ export function PluginFunctions({
         <Row gap="3" minZero>
           <McpConnectorSettings type={type} />
           <Text scale="sm" weight="semibold" tone="strong" truncate>
-            {value || pluginFunction.name}
+            {name || pluginFunction.name}
           </Text>
         </Row>
         <WrappingRow align="center" gap="2">
@@ -221,7 +218,7 @@ export function PluginFunctions({
                   setValue3(el.code || "");
                   setState(el.networkAccess);
                   setHttpAction(el.httpAction);
-                  setDetails2(el.mcpDetails);
+                  setDetails(el.mcpDetails);
                   setValue4(el.outputType || "respond_to_ai");
                 }}
                 confirmText={() => (
@@ -233,7 +230,7 @@ export function PluginFunctions({
                   >
                     <CloseIcon className="w-4 h-4" />
                     <span>
-                      <Trans id="Aqw8Kb" />
+                      <Trans id="Aqw8Kb" /* Sure? */ />
                     </span>
                   </ThemedButton>
                 )}
@@ -246,7 +243,7 @@ export function PluginFunctions({
                 >
                   <CloseIcon className="w-4 h-4" />
                   <span>
-                    <Trans id="3EbjfR" />
+                    <Trans id="3EbjfR" /* Discard changes */ />
                   </span>
                 </ThemedButton>
               </ConfirmationButton>
@@ -256,22 +253,26 @@ export function PluginFunctions({
                 onClick={() => {
                   (() => {
                     try {
-                      PluginImportAndValidation.validatePluginFunction(value5);
+                      PluginImportAndValidation.validatePluginFunction(
+                        elevenAPIKey,
+                      );
                     } catch (error) {
                       if (
                         error instanceof
                         PluginImportAndValidation.PluginFunctionValidationError
-                      )
-                        return void toast.error(
+                      ) {
+                        toast.error(
                           handleI18nMessage({
                             i18n,
                             message: error.message,
                           }),
                         );
+                        return;
+                      }
                       throw error;
                     }
                     callback2({
-                      ...value5,
+                      ...elevenAPIKey,
                     });
                     callback(true);
                   })();
@@ -279,7 +280,7 @@ export function PluginFunctions({
               >
                 <CheckIcon className="w-4 h-4" />
                 <span>
-                  <Trans id="y3aU20" />
+                  <Trans id="y3aU20" /* Save changes */ />
                 </span>
               </ThemedButton>
             </>
@@ -294,7 +295,7 @@ export function PluginFunctions({
               >
                 <ChevronUpIcon className="w-4 h-4" />
                 <span>
-                  <Trans id="H86f9p" />
+                  <Trans id="H86f9p" /* Collapse */ />
                 </span>
               </NeutralButton>
               {disabled || !showDeleteButton ? null : (
@@ -308,14 +309,14 @@ export function PluginFunctions({
                     <>
                       <TrashIcon className="w-4 h-4" />
                       <span>
-                        <Trans id="Aqw8Kb" />
+                        <Trans id="Aqw8Kb" /* Sure? */ />
                       </span>
                     </>
                   )}
                 >
                   <TrashIcon className="w-4 h-4" />
                   <span>
-                    <Trans id="t_YqKh" />
+                    <Trans id="t_YqKh" /* Remove */ />
                   </span>
                 </ConfirmationButton>
               )}
@@ -328,20 +329,22 @@ export function PluginFunctions({
           <FieldHeading
             label={
               <>
-                <Trans id="AHOl4W" />
+                <Trans id="AHOl4W" /* Function name */ />
                 {" *"}
               </>
             }
-            hint={<Trans id="fK6jx0" />}
+            hint={
+              <Trans id="fK6jx0" /* Human readable name for the function */ />
+            }
           />
           <StyledTextInput
             dir="ltr"
             data-element-id="plugins-function-name-input"
             disabled={disabled}
             placeholder={_10({
-              id: "YoxD8i",
+              id: "YoxD8i" /* Add your JS code here... */,
             })}
-            value={value}
+            value={name}
             onChange={(event) => setValue(event.target.value)}
           />
         </Stack>
@@ -349,24 +352,27 @@ export function PluginFunctions({
           <FieldHeading
             label={
               <>
-                <Trans id="N4OVNn" />
+                <Trans id="N4OVNn" /* Implementation */ />
                 {" *"}
               </>
             }
-            hint={<Trans id="LUiMR7" />}
+            hint={
+              <Trans id="LUiMR7" /* Choose how the function will be run. */ />
+            }
           />
           <PrefixedSelect
             data-element-id="plugins-function-implementation-select"
             value={type}
             onChange={(event) => {
               setType(event.target.value);
-              httpAction ||
+              if (!httpAction) {
                 setHttpAction({
                   id: uuidv4(),
                   name: "",
                   url: "",
                   method: "GET",
                 });
+              }
             }}
             disabled={disabled}
             options={mapped}
@@ -374,14 +380,14 @@ export function PluginFunctions({
         </Stack>
         {type === "mcp" ? (
           <div>
-            <PluginsMcpConfigExampleButtonView
+            <PluginsMcpConfigExampleButton
               variables={availableVariables.filter(
                 (availableVariable) =>
                   availableVariable !== "OAUTH_USER_ID_TOKEN" &&
                   availableVariable !== "OAUTH_USER_ACCESS_TOKEN",
               )}
-              details={details2}
-              setDetails={setDetails2}
+              details={details}
+              setDetails={setDetails}
               disabled={disabled}
             />
           </div>
@@ -391,14 +397,14 @@ export function PluginFunctions({
             <FieldHeading
               label={
                 <>
-                  <Trans id="7HIUd6" />
+                  <Trans id="7HIUd6" /* OpenAI Function Spec */ />
                   {" *"}
                 </>
               }
               hint={
                 <Trans
                   id="i39oBj"
-                  components={{
+                  /* A JSON string that describes to the AI assistant what the function does and how to use it.... */ components={{
                     0: (
                       <InlineLink
                         data-element-id="plugins-function-spec-docs-link"
@@ -415,20 +421,23 @@ export function PluginFunctions({
               data-element-id="plugins-function-fill-example-spec-button"
               type="button"
               onClick={() => {
-                value2.trim() ===
-                  JSON.stringify(DEFAULT_FUNCTION_SPEC, null, 2) ||
-                  ((!value2.trim() ||
+                if (
+                  json.trim() !==
+                    JSON.stringify(DEFAULT_FUNCTION_SPEC, null, 2) &&
+                  (!json.trim() ||
                     window.confirm(
                       _10({
-                        id: "cKyvOf",
+                        id: "cKyvOf" /* This will overwrite your current OpenAI Function Spec. Are you sure? */,
                       }),
-                    )) &&
-                    setValue2(JSON.stringify(DEFAULT_FUNCTION_SPEC, null, 2)));
+                    ))
+                ) {
+                  setValue2(JSON.stringify(DEFAULT_FUNCTION_SPEC, null, 2));
+                }
               }}
               className="flex items-end ms-auto"
               disabled={disabled}
             >
-              <Trans id="Ft7ytC" />
+              <Trans id="Ft7ytC" /* Fill example OpenAI Spec */ />
             </TextLinkButton>
             <div>
               <StyledTextarea
@@ -436,18 +445,18 @@ export function PluginFunctions({
                 data-element-id="plugins-function-spec-textarea"
                 disabled={disabled}
                 placeholder={_10({
-                  id: "T3l2_7",
+                  id: "T3l2_7" /* Put your OpenAI Function Spec here... */,
                 })}
                 autoComplete="off"
-                value={value2}
+                value={json}
                 onChange={(event) => setValue2(event.target.value)}
                 rows={5}
               />
               <ParserOverridingErrorMessageView
-                value={value2}
+                json={json}
                 parser={JSON.parse}
                 overridingErrorMessage={_10({
-                  id: "svQd1q",
+                  id: "svQd1q" /* Invalid OpenAI Function Spec. Please check your JSON. */,
                 })}
               />
             </div>
@@ -458,14 +467,14 @@ export function PluginFunctions({
             <FieldHeading
               label={
                 <>
-                  <Trans id="uIjGvG" />
+                  <Trans id="uIjGvG" /* JavaScript Code Implementation */ />
                   {" *"}
                 </>
               }
               hint={
                 <Trans
                   id="LKCY1R"
-                  components={{
+                  /* The code that will be executed when the function is called. Must be a valid JavaScript cod... */ components={{
                     0: (
                       <InlineLink
                         data-element-id="plugins-function-code-docs-link"
@@ -483,27 +492,31 @@ export function PluginFunctions({
               data-element-id="plugins-function-code-textarea"
               disabled={disabled}
               placeholder={_10({
-                id: "YoxD8i",
+                id: "YoxD8i" /* Add your JS code here... */,
               })}
               autoComplete="off"
               rows={5}
-              value={value3}
+              value={code}
               onChange={(event) => setValue3(event.target.value)}
             />
             <LabeledCheckbox
               data-element-id="plugins-function-network-access-checkbox"
-              checked={state !== false}
+              checked={networkAccess !== false}
               onChange={(event) => setState(event.target.checked)}
               disabled={disabled}
               labelClassName="text-sm"
-              label={<Trans id="F-nyPd" />}
-              description={<Trans id="_2Dnct" />}
+              label={<Trans id="F-nyPd" /* Allow network access */ />}
+              description={
+                <Trans
+                  id="_2Dnct" /* When disabled, the sandbox restricts network access. */
+                />
+              }
             />
           </Stack>
         ) : type === "http" ? (
           <div>
             {httpAction ? (
-              <PluginsActionVariablesDocsLinkView
+              <PluginsActionVariablesDocsLink
                 readOnly={disabled}
                 httpAction={httpAction}
                 onFieldChange={(event, value6) => {
@@ -521,22 +534,28 @@ export function PluginFunctions({
         {type === "mcp" ? null : (
           <Stack space="2">
             <FieldHeading
-              label={<Trans id="2o7xcf" />}
-              hint={<Trans id="DOSz5a" />}
+              label={<Trans id="2o7xcf" /* Output Options */ />}
+              hint={
+                <Trans
+                  id="DOSz5a" /* By default, the function's output will be given to the AI and then the AI will decide how... */
+                />
+              }
             />
             <PrefixedSelect
               data-element-id="plugins-function-output-type-select"
-              value={value4}
+              value={outputType}
               onChange={(event) => {
                 setValue4(event.target.value);
               }}
               disabled={disabled}
               options={options}
             />
-            {value4 === "content_blocks" ? (
+            {outputType === "content_blocks" ? (
               <Stack space="2" className={joinClassNames(MUTED_TEXT_CLASS)}>
                 <p>
-                  <Trans id="LXUKVZ" />
+                  <Trans
+                    id="LXUKVZ" /* Return an object with a content array. Text blocks go to the AI, and embedded resources ar... */
+                  />
                 </p>
                 <pre className="overflow-x-auto whitespace-pre rounded-xl bg-slate-100 dark:bg-white/10 p-3 font-mono text-xs text-slate-900 dark:text-white">
                   {JSON.stringify(
@@ -561,7 +580,9 @@ export function PluginFunctions({
                   )}
                 </pre>
                 <p>
-                  <Trans id="j7Wtd3" />
+                  <Trans
+                    id="j7Wtd3" /* For binary files, use resource.blob with base64 data instead of resource.text, and set the... */
+                  />
                 </p>
               </Stack>
             ) : null}
@@ -570,7 +591,7 @@ export function PluginFunctions({
       </Stack>
       {matches ? (
         <WarningNotice>
-          <Trans id="L6Mhe6" />
+          <Trans id="L6Mhe6" /* You have unsaved changes! */ />
         </WarningNotice>
       ) : null}
     </Stack>

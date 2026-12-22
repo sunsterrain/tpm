@@ -3,16 +3,12 @@ import { HammerIcon } from "../icons/HammerIcon.jsx";
 import { OpenPackageIcon } from "../icons/OpenPackageIcon.jsx";
 import { BookIcon } from "../icons/BookIcon.jsx";
 import { SparkleHexagonIcon } from "../icons/SparkleHexagonIcon.jsx";
-import "react/jsx-runtime";
 import { PaperclipIcon } from "../ChatStorage.jsx";
 import { ATTACHMENT_CMD_TYPE } from "../state/ApplicationConstants.jsx";
 import { MEMORY_RUNTIME_ID } from "../agents/MemoryCommandRuntime.jsx";
-import {
-  isSkillPlugin,
-  SKILL_RUNTIME_ID,
-  joinClassNames,
-} from "../ChatUtilities.jsx";
+import { isSkillPlugin, SKILL_RUNTIME_ID } from "../ChatUtilities.jsx";
 import { TOOLBOX_PLUGIN } from "../Toolbox.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
 function PluginIcon({ plugin, size = "small", className }) {
   return (
     <div

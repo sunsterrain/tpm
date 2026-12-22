@@ -1,19 +1,21 @@
 import { normalizeChats } from "../ChatUtilities.jsx";
-import { createSearchRegex, callback6 } from "../ChatStorage.jsx";
+import { createSearchRegex, getChatSearchMatch } from "../ChatStorage.jsx";
 export async function searchChats(text, { limit = 50, onFilter } = {}) {
   if (!text.trim())
     return {
       filteredChats: [],
       highlighted: {},
     };
-  let searchRegex = createSearchRegex(text),
-    filtered = (await this.getAllChatData()).filter(onFilter || (() => true));
+  const searchRegex = createSearchRegex(text);
+  const filtered = (await this.getAllChatData()).filter(
+    onFilter || (() => true),
+  );
   filtered.sort((left, right) => right.updatedAt - left.updatedAt);
-  let options = {},
-    items = [];
-  for (let item of filtered) {
+  const options = {};
+  const items = [];
+  for (const item of filtered) {
     if (items.length >= limit) break;
-    let callback6Result = callback6(item, searchRegex);
+    const callback6Result = getChatSearchMatch(item, searchRegex);
     if (callback6Result) {
       options[item.id || item.chatID] = callback6Result;
       items.push(item);

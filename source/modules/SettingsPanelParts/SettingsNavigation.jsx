@@ -1,21 +1,22 @@
 import { ChevronRightIcon } from "../icons/ChevronRightIcon.jsx";
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
-import * as React from "react";
+import { Fragment, useEffect, useState } from "react";
 import "../SettingsPanel.jsx";
-import { joinClassNames } from "../ChatUtilities.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+import "../ChatUtilities.jsx";
 import { i18n } from "@lingui/core";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { Heading } from "../components/ui/Heading.jsx";
 import { IconButton } from "../components/ui/IconButton.jsx";
 export function SettingsNavigation({ sections = [] }) {
-  let [state, setState] = React.useState(
-      sections.filter((section) => !section.type)[0],
-    ),
-    [flag, setFlag] = React.useState(false),
-    [record, setRecord] = React.useState({}),
-    found = sections.find((section) => section.id === state?.id) || state;
-  React.useEffect(() => {
+  const [state, setState] = useState(
+    sections.filter((section) => !section.type)[0],
+  );
+  const [flag, setFlag] = useState(false);
+  const [record, setRecord] = useState({});
+  const found = sections.find((section) => section.id === state?.id) || state;
+  useEffect(() => {
     function handleResize() {
       setFlag(window.innerWidth < 768);
     }
@@ -33,7 +34,7 @@ export function SettingsNavigation({ sections = [] }) {
           flag ? "w-full" : "w-[220px] bg-white dark:bg-[--main-dark-color]",
         )}
         aria-label={i18n._({
-          id: "KNbXtB",
+          id: "KNbXtB" /* Settings navigation */,
         })}
       >
         {sections.map((section, index) =>
@@ -48,7 +49,7 @@ export function SettingsNavigation({ sections = [] }) {
               {section.label}
             </Heading>
           ) : (
-            <React.Fragment key={section.label}>
+            <Fragment key={section.label}>
               <IconButton
                 data-element-id="settings-nav-item"
                 data-element-key={section.id}
@@ -70,12 +71,14 @@ export function SettingsNavigation({ sections = [] }) {
                         : "dark:hover:bg-white/10 dark:active:bg-white/20 hover:bg-slate-900/10 active:bg-slate-900/15",
                 )}
                 onClick={() => {
-                  flag
-                    ? setRecord((previousRecord) => ({
-                        ...previousRecord,
-                        [section.label]: !previousRecord[section.label],
-                      }))
-                    : setState(section);
+                  if (flag) {
+                    setRecord((previousRecord) => ({
+                      ...previousRecord,
+                      [section.label]: !previousRecord[section.label],
+                    }));
+                  } else {
+                    setState(section);
+                  }
                 }}
                 aria-expanded={flag ? record[section.label] : undefined}
                 aria-current={
@@ -111,7 +114,7 @@ export function SettingsNavigation({ sections = [] }) {
                   {section.renderSection?.()}
                 </Stack>
               ) : null}
-            </React.Fragment>
+            </Fragment>
           ),
         )}
       </Stack>

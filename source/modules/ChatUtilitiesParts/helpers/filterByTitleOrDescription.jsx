@@ -1,50 +1,53 @@
-let callback4 = (text) => text.toLowerCase().replace(/[\s-()]+/g, "");
-export let filterByTitleSearch = (items, text) => {
+const normalizeForSearch = (text) =>
+  text.toLowerCase().replace(/[\s-()]+/g, "");
+export const filterByTitleSearch = (items, text) => {
   if (!items?.length || !text?.trim()) return items;
-  let mapped = text
-      .trim()
-      .split(/\s+/)
-      .filter(Boolean)
-      .map((item) => callback4(item)),
-    callback4Result = callback4(text);
+  const mapped = text
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((item) => normalizeForSearch(item));
+  const callback4Result = normalizeForSearch(text);
   return items
     .filter((item) => {
-      let callback4Result2 = callback4(item.title || "");
-      return mapped.every((item2) => callback4Result2.includes(item2));
+      const callback4Result = normalizeForSearch(item.title || "");
+      return mapped.every((item2) => callback4Result.includes(item2));
     })
     .map((item) => {
-      let value2 = +!!callback4(item.title || "").includes(callback4Result);
+      const score = +!!normalizeForSearch(item.title || "").includes(
+        callback4Result,
+      );
       return {
         model: item,
-        score: value2,
+        score,
       };
     })
     .sort((left, right) => right.score - left.score)
     .map((item) => item.model);
 };
-export let filterByTitleOrDescription = (items, text) => {
+export const filterByTitleOrDescription = (items, text) => {
   if (!items?.length || !text?.trim()) return items;
-  let mapped = text
-      .trim()
-      .split(/\s+/)
-      .filter(Boolean)
-      .map((item) => callback4(item)),
-    callback4Result = callback4(text);
+  const mapped = text
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((item) => normalizeForSearch(item));
+  const callback4Result = normalizeForSearch(text);
   return items
     .filter((item) => {
-      let callback4Result2 = callback4(item.title || ""),
-        callback4Result3 = callback4(item.description || ""),
-        callback4Result4 = callback4(item.id || "");
+      const callback4Result = normalizeForSearch(item.title || "");
+      const callback4Result3 = normalizeForSearch(item.description || "");
+      const callback4Result4 = normalizeForSearch(item.id || "");
       return mapped.every(
         (item2) =>
-          callback4Result2.includes(item2) ||
+          callback4Result.includes(item2) ||
           callback4Result3.includes(item2) ||
           callback4Result4.includes(item2),
       );
     })
     .map((item) => {
-      let callback4Result2 = callback4(item.title || ""),
-        callback4Result3 = callback4(item.description || "");
+      const callback4Result2 = normalizeForSearch(item.title || "");
+      const callback4Result3 = normalizeForSearch(item.description || "");
       return {
         plugin: item,
         score:

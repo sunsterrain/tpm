@@ -10,7 +10,8 @@ import {
 } from "@headlessui/react";
 import { PlusIcon } from "../../ChatStorage.jsx";
 import { Trans } from "@lingui/react";
-import { joinClassNames } from "../../ChatUtilities.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
+import "../../ChatUtilities.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
 import { Row } from "../../components/ui/Row.jsx";
@@ -18,44 +19,44 @@ import { ScreenReaderText } from "../../components/ui/ScreenReaderText.jsx";
 export function ImageViewerDialogView({
   show,
   onClose,
-  X: X10,
-  Y: Y10,
+  handleDialogClose,
+  name2,
   d: callback,
-  ee: ee2,
-  V: V10,
-  Q: Q10,
-  N: N10,
-  C: C10,
+  zoomBy,
+  imageStatus,
+  matches,
+  buttonClassName,
+  loadingSpinnerClassName,
   _,
-  et: et2,
+  resetView,
   WidthHeightView,
-  K: K10,
+  setFlag,
   handleSrcName,
-  z: value,
+  src,
   name,
-  F: F10,
+  F10,
   divRef,
-  q: callback2,
-  S: S10,
-  er: er2,
-  I: I10,
+  getStagePoint,
+  S10,
+  startGesture,
+  gestureRef,
   imgRef,
-  R: R10,
-  P: P10,
-  J: J10,
-  U: U10,
-  v: callback3,
-  ea: ea2,
-  B: B10,
+  getDistance,
+  setFlag2,
+  applyView,
+  getMidpoint,
+  zoomAtPoint,
+  handlePointerCancel,
+  isMissing,
   alt,
-  $: $10,
-  O: O10,
+  setText: $10,
+  O10,
   imageClassName,
-  H: H10,
+  H10,
 }) {
   return (
     <Transition appear={true} show={show} afterLeave={onClose}>
-      <Dialog onClose={X10} className="relative z-[90]">
+      <Dialog onClose={handleDialogClose} className="relative z-[90]">
         <DialogPanel
           data-element-id="image-viewer-dialog"
           transition={true}
@@ -72,14 +73,14 @@ export function ImageViewerDialogView({
           >
             <DialogTitle
               className="min-w-0 flex-1 truncate px-1 text-sm font-medium"
-              title={Y10}
+              title={name2}
             >
-              {Y10}
+              {name2}
             </DialogTitle>
             <Row
               role="group"
               aria-label={callback({
-                id: "ACjxWW",
+                id: "ACjxWW" /* Zoom */,
               })}
               noShrink
               rounded="full"
@@ -89,38 +90,38 @@ export function ImageViewerDialogView({
               <button
                 data-element-id="image-viewer-zoom-out-button"
                 type="button"
-                onClick={() => ee2(1 / 1.5)}
-                disabled={V10 !== "loaded" || !Q10}
+                onClick={() => zoomBy(1 / 1.5)}
+                disabled={imageStatus !== "loaded" || !matches}
                 aria-label={callback({
-                  id: "FjkaiT",
+                  id: "FjkaiT" /* Zoom out */,
                 })}
-                className={N10}
+                className={buttonClassName}
               >
-                <MinusIcon className={C10} />
+                <MinusIcon className={loadingSpinnerClassName} />
               </button>
               <button
                 data-element-id="image-viewer-zoom-in-button"
                 type="button"
-                onClick={() => ee2(1.5)}
-                disabled={V10 !== "loaded" || _.scale >= 8}
+                onClick={() => zoomBy(1.5)}
+                disabled={imageStatus !== "loaded" || _.scale >= 8}
                 aria-label={callback({
-                  id: "AWOSPo",
+                  id: "AWOSPo" /* Zoom in */,
                 })}
-                className={N10}
+                className={buttonClassName}
               >
-                <PlusIcon className={C10} />
+                <PlusIcon className={loadingSpinnerClassName} />
               </button>
               <button
                 data-element-id="image-viewer-reset-zoom-button"
                 type="button"
-                onClick={et2}
-                disabled={V10 !== "loaded" || !Q10}
+                onClick={resetView}
+                disabled={imageStatus !== "loaded" || !matches}
                 aria-label={callback({
-                  id: "1xdJD7",
+                  id: "1xdJD7" /* Fit to screen */,
                 })}
-                className={N10}
+                className={buttonClassName}
               >
-                <WidthHeightView className={C10} />
+                <WidthHeightView className={loadingSpinnerClassName} />
               </button>
             </Row>
             <Row noShrink gap="1">
@@ -128,36 +129,36 @@ export function ImageViewerDialogView({
                 data-element-id="image-viewer-download-button"
                 type="button"
                 onClick={async () => {
-                  K10(true);
+                  setFlag(true);
                   await handleSrcName({
-                    src: value,
+                    src,
                     name,
                   });
-                  K10(false);
+                  setFlag(false);
                 }}
                 disabled={F10}
                 aria-label={callback({
-                  id: "dhu12h",
+                  id: "dhu12h" /* Download image */,
                 })}
-                className={N10}
+                className={buttonClassName}
               >
                 {F10 ? (
-                  <LoadingSpinner className={C10} />
+                  <LoadingSpinner className={loadingSpinnerClassName} />
                 ) : (
-                  <DownloadIcon className={C10} />
+                  <DownloadIcon className={loadingSpinnerClassName} />
                 )}
               </button>
               <button
                 data-element-id="image-viewer-close-button"
                 type="button"
-                onClick={X10}
+                onClick={handleDialogClose}
                 aria-label={callback({
-                  id: "l49ujN",
+                  id: "l49ujN" /* Close image viewer */,
                 })}
                 data-autofocus={true}
-                className={N10}
+                className={buttonClassName}
               >
-                <CloseIcon className={C10} />
+                <CloseIcon className={loadingSpinnerClassName} />
               </button>
             </Row>
           </Row>
@@ -166,36 +167,40 @@ export function ImageViewerDialogView({
             onPointerDown={(event) => {
               if (event.pointerType === "mouse" && event.button !== 0) return;
               event.currentTarget.setPointerCapture(event.pointerId);
-              let callback2Result = callback2(event);
+              const callback2Result = getStagePoint(event);
               S10.current.set(event.pointerId, callback2Result);
-              er2();
-              let matches = S10.current.size === 1;
-              I10.current &&
-                (I10.current.tap = matches
+              startGesture();
+              const matches = S10.current.size === 1;
+              if (gestureRef.current) {
+                gestureRef.current.tap = matches
                   ? {
                       point: callback2Result,
                       moved: false,
                       onImage: event.target === imgRef.current,
                     }
-                  : null);
+                  : null;
+              }
             }}
             onPointerMove={(event) => {
               if (!S10.current.has(event.pointerId)) return;
-              let callback2Result = callback2(event);
+              const callback2Result = getStagePoint(event);
               S10.current.set(event.pointerId, callback2Result);
-              let current = I10.current;
+              const current = gestureRef.current;
               if (!current) return;
-              let list = [...S10.current.values()];
-              current.tap &&
-                R10(callback2Result, current.tap.point) > 8 &&
-                (current.tap.moved = true);
-              if (V10 === "loaded") {
+              const list = [...S10.current.values()];
+              if (
+                current.tap &&
+                getDistance(callback2Result, current.tap.point) > 8
+              ) {
+                current.tap.moved = true;
+              }
+              if (imageStatus === "loaded") {
                 if (current.type === "pan") {
-                  let amount = callback2Result.x - current.start.x,
-                    amount2 = callback2Result.y - current.start.y;
+                  const amount = callback2Result.x - current.start.x;
+                  const amount2 = callback2Result.y - current.start.y;
                   if (current.startView.scale <= 1) return;
-                  P10(true);
-                  J10({
+                  setFlag2(true);
+                  applyView({
                     nextView: {
                       ...current.startView,
                       x: current.startView.x + amount,
@@ -204,15 +209,16 @@ export function ImageViewerDialogView({
                     animated: false,
                   });
                 } else if (current.type === "pinch" && list.length === 2) {
-                  let U10Result = U10(list[0], list[1]),
-                    callback3Result = callback3({
-                      view: current.startView,
-                      scale:
-                        (current.startView.scale * R10(list[0], list[1])) /
-                        current.startDistance,
-                      point: current.startMidpoint,
-                    });
-                  J10({
+                  const U10Result = getMidpoint(list[0], list[1]);
+                  const callback3Result = zoomAtPoint({
+                    view: current.startView,
+                    scale:
+                      (current.startView.scale *
+                        getDistance(list[0], list[1])) /
+                      current.startDistance,
+                    point: current.startMidpoint,
+                  });
+                  applyView({
                     nextView: {
                       ...callback3Result,
                       x:
@@ -229,11 +235,11 @@ export function ImageViewerDialogView({
                 }
               }
             }}
-            onPointerUp={ea2}
-            onPointerCancel={ea2}
+            onPointerUp={handlePointerCancel}
+            onPointerCancel={handlePointerCancel}
             className="relative flex min-h-0 flex-1 touch-none select-none items-center justify-center overflow-hidden p-2 pb-[calc(env(safe-area-inset-bottom)+0.5rem)] transition-transform duration-200 ease-out group-data-[closed]:scale-95 motion-reduce:duration-0 sm:p-6"
           >
-            {V10 === "error" || B10 ? (
+            {imageStatus === "error" || isMissing ? (
               <Stack
                 role="alert"
                 px="6"
@@ -241,12 +247,12 @@ export function ImageViewerDialogView({
                 textSize="sm"
                 className="text-white/80"
               >
-                <Trans id="0QFf90" />
+                <Trans id="0QFf90" /* Unable to load this image. */ />
               </Stack>
             ) : (
               <img
                 ref={imgRef}
-                src={value}
+                src={src}
                 alt={alt || name || ""}
                 draggable={false}
                 onLoad={() => $10("loaded")}
@@ -258,8 +264,8 @@ export function ImageViewerDialogView({
                 className={joinClassNames(
                   "max-h-full max-w-full object-contain",
                   imageClassName,
-                  V10 === "loaded" ? "" : "opacity-0",
-                  Q10
+                  imageStatus === "loaded" ? "" : "opacity-0",
+                  matches
                     ? H10
                       ? "cursor-grabbing"
                       : "cursor-grab"
@@ -267,7 +273,7 @@ export function ImageViewerDialogView({
                 )}
               />
             )}
-            {V10 !== "loading" || B10 ? null : (
+            {imageStatus !== "loading" || isMissing ? null : (
               <CenteredRow
                 role="status"
                 position="absolute"
@@ -275,7 +281,7 @@ export function ImageViewerDialogView({
               >
                 <LoadingSpinner className="h-6 w-6" />
                 <ScreenReaderText>
-                  <Trans id="YXowJ8" />
+                  <Trans id="YXowJ8" /* Loading image… */ />
                 </ScreenReaderText>
               </CenteredRow>
             )}

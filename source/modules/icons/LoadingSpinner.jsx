@@ -1,5 +1,5 @@
-import "react/jsx-runtime";
-import { joinClassNames } from "../ChatUtilities.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+import "../ChatUtilities.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 export function LoadingSpinner(props) {
   return (

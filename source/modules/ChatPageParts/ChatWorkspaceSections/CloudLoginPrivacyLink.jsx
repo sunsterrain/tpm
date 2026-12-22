@@ -25,21 +25,21 @@ export function CloudLoginPrivacyLink() {
       >
         <CloudIcon className="w-8 h-8" />
         <span>
-          <Trans id="Ie5XDH" />
+          <Trans id="Ie5XDH" /* TypingMind Cloud */ />
         </span>
       </Heading>
       <div className="hidden sm:block">
         <CheckedItem>
-          <Trans id="2UeFj9" />
+          <Trans id="2UeFj9" /* Backup & sync data across devices */ />
         </CheckedItem>
         <CheckedItem>
-          <Trans id="bbwmyn" />
+          <Trans id="bbwmyn" /* Simple license management via email */ />
         </CheckedItem>
         <CheckedItem>
-          <Trans id="RQg3Qq" />
+          <Trans id="RQg3Qq" /* Knowledge base & embedding processing */ />
         </CheckedItem>
         <CheckedItem>
-          <Trans id="sW2vKi" />
+          <Trans id="sW2vKi" /* Start for free, upgrade any time */ />
         </CheckedItem>
       </div>
       <div className="text-xs opacity-50">
@@ -49,7 +49,7 @@ export function CloudLoginPrivacyLink() {
           href="/privacy"
           variant="hoverUnderline"
         >
-          <Trans id="LcET2C" />
+          <Trans id="LcET2C" /* Privacy Policy */ />
         </TextLink>
         {" | "}
         <TextLink
@@ -58,7 +58,7 @@ export function CloudLoginPrivacyLink() {
           href="/terms"
           variant="hoverUnderline"
         >
-          <Trans id="xowcRf" />
+          <Trans id="xowcRf" /* Terms of Service */ />
         </TextLink>
       </div>
     </Column>

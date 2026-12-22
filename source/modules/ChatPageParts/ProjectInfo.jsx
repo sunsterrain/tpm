@@ -16,8 +16,7 @@ import { useInstalledModels } from "../providers/InstalledModelsHook.jsx";
 import { Popover, PopoverButton, PopoverPanel } from "@headlessui/react";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import * as React from "react";
-import "react/jsx-runtime";
+import { useMemo, useState } from "react";
 import { Text } from "../components/ui/Text.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
@@ -34,43 +33,43 @@ export function ProjectInfo({
   showSettingsAndDetails = true,
   showMemories = false,
 }) {
-  let { getModelInfo } = useInstalledModels(),
-    chatRuntimeContext = useChatRuntimeContext(),
-    isChatFeatureEnabledResult = isChatFeatureEnabled(
-      "modelSettings",
-      chatRuntimeContext.serverHostConfig?.chatFeatures,
-    ),
-    { getMemoriesByEntity } = useUserMemories(),
-    [memory, setMemory] = React.useState(null),
-    value = React.useMemo(
-      () =>
-        showMemories
-          ? getMemoriesByEntity({
-              entity: "project",
-              entityID: folder?.id,
-            }).map((item) => ({
-              memory: item,
-              metadata: getMemoryTitleAndDescription(item),
-            }))
-          : [],
-      [folder?.id, getMemoriesByEntity, showMemories],
-    ),
-    settings = folder.settings || {},
-    systemMessage = settings.systemMessage || "",
-    model = isChatFeatureEnabledResult ? settings.model : null,
-    assignedAgentID = settings.assignedAgentID,
-    files = settings.files || [],
-    dynamicContextEndpoints = settings.dynamicContextEndpoints || [],
-    value2 = model ? getModelInfo(model) : null,
-    character = assignedAgentID ? findCharacterByID(assignedAgentID) : null,
-    value3 =
-      systemMessage ||
-      model ||
-      assignedAgentID ||
-      files.length > 0 ||
-      dynamicContextEndpoints.length > 0,
-    items = showMemories ? value : [],
-    _ = value3 || items.length > 0;
+  const { getModelInfo } = useInstalledModels();
+  const chatRuntimeContext = useChatRuntimeContext();
+  const isChatFeatureEnabledResult = isChatFeatureEnabled(
+    "modelSettings",
+    chatRuntimeContext.serverHostConfig?.chatFeatures,
+  );
+  const { getMemoriesByEntity } = useUserMemories();
+  const [memory, setMemory] = useState(null);
+  const value = useMemo(
+    () =>
+      showMemories
+        ? getMemoriesByEntity({
+            entity: "project",
+            entityID: folder?.id,
+          }).map((memory) => ({
+            memory,
+            metadata: getMemoryTitleAndDescription(memory),
+          }))
+        : [],
+    [folder?.id, getMemoriesByEntity, showMemories],
+  );
+  const settings = folder.settings || {};
+  const systemMessage = settings.systemMessage || "";
+  const model = isChatFeatureEnabledResult ? settings.model : null;
+  const assignedAgentID = settings.assignedAgentID;
+  const files = settings.files || [];
+  const dynamicContextEndpoints = settings.dynamicContextEndpoints || [];
+  const modelInfo = model ? getModelInfo(model) : null;
+  const character = assignedAgentID ? findCharacterByID(assignedAgentID) : null;
+  const systemMessage2 =
+    systemMessage ||
+    model ||
+    assignedAgentID ||
+    files.length > 0 ||
+    dynamicContextEndpoints.length > 0;
+  const items = showMemories ? value : [];
+  const _ = systemMessage2 || items.length > 0;
   return (
     <>
       <Popover className="relative">
@@ -99,7 +98,7 @@ export function ProjectInfo({
               >
                 {localizeExamplesFolderTitle(folder) ||
                   i18n._({
-                    id: "-8C1tw",
+                    id: "-8C1tw" /* Untitled Project */,
                   })}
               </Text>
             </PopoverButton>
@@ -134,7 +133,7 @@ export function ProjectInfo({
                   >
                     <EditPencilIcon className="w-[18px] h-[18px]" />
                     <span>
-                      <Trans id="jXsah0" />
+                      <Trans id="jXsah0" /* Project settings */ />
                     </span>
                   </MenuItemButton>
                 ) : null}
@@ -162,7 +161,7 @@ export function ProjectInfo({
                 >
                   <PlusIcon className="w-[18px] h-[18px]" />
                   <span>
-                    <Trans id="j7PcTp" />
+                    <Trans id="j7PcTp" /* New chat in folder */ />
                   </span>
                 </MenuItemButton>
               </Column>
@@ -182,7 +181,7 @@ export function ProjectInfo({
                     px="2"
                     className="pt-2 tracking-tight"
                   >
-                    <Trans id="URmyfc" />
+                    <Trans id="URmyfc" /* Details */ />
                   </Paragraph>
                   {_ ? (
                     <Column gap="3" padding="2">
@@ -193,7 +192,9 @@ export function ProjectInfo({
                             weight="semibold"
                             className="text-slate-700 dark:text-slate-300"
                           >
-                            <Trans id="XC1WDF" />
+                            <Trans
+                              id="XC1WDF" /* Project context & instructions */
+                            />
                           </Text>
                           <div className="text-slate-700 dark:text-slate-300 text-xs bg-slate-100 dark:bg-white/15 rounded-lg p-2">
                             <span className="line-clamp-3">
@@ -209,7 +210,7 @@ export function ProjectInfo({
                             weight="semibold"
                             className="text-slate-700 dark:text-slate-300"
                           >
-                            <Trans id="473JrP" />
+                            <Trans id="473JrP" /* Starting model */ />
                           </Text>
                           <Row
                             gap="2"
@@ -217,7 +218,7 @@ export function ProjectInfo({
                             textSize="xs"
                           >
                             <ModelAndProviderIcons model={model} size="size4" />
-                            <Text truncate>{value2?.title || model}</Text>
+                            <Text truncate>{modelInfo?.title || model}</Text>
                           </Row>
                         </Column>
                       ) : null}
@@ -228,7 +229,7 @@ export function ProjectInfo({
                             weight="semibold"
                             className="text-slate-700 dark:text-slate-300"
                           >
-                            <Trans id="c8gY9W" />
+                            <Trans id="c8gY9W" /* Assigned AI agent */ />
                           </Text>
                           <Row
                             gap="2"
@@ -243,7 +244,7 @@ export function ProjectInfo({
                               {character.title ||
                                 character.name ||
                                 i18n._({
-                                  id: "NXcIL1",
+                                  id: "NXcIL1" /* Unnamed agent */,
                                 })}
                             </Text>
                           </Row>
@@ -263,12 +264,12 @@ export function ProjectInfo({
                               weight="semibold"
                               className="text-slate-700 dark:text-slate-300"
                             >
-                              <Trans id="IK1rrU" />
+                              <Trans id="IK1rrU" /* Project documents */ />
                             </Text>
                             <Text tone="faint">({files.length})</Text>
                           </Row>
                           <WrappingRow gap="1">
-                            {files.slice(0, 3).map((item, index) => (
+                            {files.slice(0, 3).map((file, index) => (
                               <Text
                                 inlineBlock
                                 px="2"
@@ -279,12 +280,12 @@ export function ProjectInfo({
                                 tone="body"
                                 truncate
                                 extraClassName="max-w-[285px]"
-                                key={item.id || index}
+                                key={file.id || index}
                               >
-                                {item.metadata?.name ||
-                                  item.title ||
+                                {file.metadata?.name ||
+                                  file.title ||
                                   i18n._({
-                                    id: "9RmWt0",
+                                    id: "9RmWt0" /* Unnamed file */,
                                   })}
                               </Text>
                             ))}
@@ -315,7 +316,7 @@ export function ProjectInfo({
                             mb="1.5"
                           >
                             <span>
-                              <Trans id="QCEzof" />
+                              <Trans id="QCEzof" /* Memories */ />
                             </span>
                             <Text tone="faint">({items.length})</Text>
                           </Row>
@@ -326,17 +327,17 @@ export function ProjectInfo({
                             className="max-h-[7.5rem]"
                             overflow="yAuto"
                           >
-                            {items.map(({ memory: memory2, metadata }) => (
+                            {items.map(({ memory, metadata }) => (
                               <li
                                 data-element-id="project-info-memory-item"
-                                data-element-key={memory2.id}
-                                key={memory2.id}
+                                data-element-key={memory.id}
+                                key={memory.id}
                               >
                                 <Button
                                   data-element-id="project-info-memory-button"
                                   type="button"
                                   title={metadata.title}
-                                  onClick={() => setMemory(memory2)}
+                                  onClick={() => setMemory(memory)}
                                   className="block"
                                   fullWidth
                                   cursor="pointer"
@@ -368,7 +369,7 @@ export function ProjectInfo({
                               weight="semibold"
                               className="text-slate-700 dark:text-slate-300"
                             >
-                              <Trans id="tonI3H" />
+                              <Trans id="tonI3H" /* Dynamic context */ />
                             </Text>
                             <Text tone="faint">
                               ({dynamicContextEndpoints.length})
@@ -377,7 +378,7 @@ export function ProjectInfo({
                           <WrappingRow gap="1">
                             {dynamicContextEndpoints
                               .slice(0, 3)
-                              .map((item, index) => (
+                              .map((dynamicContextEndpoint, index) => (
                                 <Text
                                   inlineBlock
                                   px="2"
@@ -388,11 +389,11 @@ export function ProjectInfo({
                                   tone="body"
                                   truncate
                                   extraClassName="max-w-[285px]"
-                                  key={item.id || index}
+                                  key={dynamicContextEndpoint.id || index}
                                 >
-                                  {item.name ||
+                                  {dynamicContextEndpoint.name ||
                                     i18n._({
-                                      id: "mz1DOd",
+                                      id: "mz1DOd" /* Unnamed endpoint */,
                                     })}
                                 </Text>
                               ))}
@@ -423,7 +424,7 @@ export function ProjectInfo({
                       tone="soft"
                       layout="center"
                     >
-                      <Trans id="notA-r" />
+                      <Trans id="notA-r" /* No project settings configured */ />
                     </Paragraph>
                   )}
                 </>
@@ -435,8 +436,10 @@ export function ProjectInfo({
       <MemoryDetailDialog
         memory={memory}
         open={!!memory}
-        setOpen={(value4) => {
-          value4 || setMemory(null);
+        setOpen={(open) => {
+          if (!open) {
+            setMemory(null);
+          }
         }}
       />
     </>

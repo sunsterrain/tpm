@@ -1,4 +1,3 @@
-import "react/jsx-runtime";
 import { useLingui } from "@lingui/react";
 import { AttachmentBlobUrlHook } from "../attachments/AttachmentBlobUrlHook.jsx";
 import { AttachmentAndImageViewer } from "./AttachmentAndImageViewer.jsx";
@@ -13,7 +12,7 @@ import {
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { InlineRow } from "../components/ui/InlineRow.jsx";
-let handleWidthHeight = ({ width, height }) => ({
+const handleWidthHeight = ({ width, height }) => ({
   ...(width
     ? {
         width: `min(${Math.min(width / 2, 500)}px,100%)`,
@@ -27,10 +26,10 @@ let handleWidthHeight = ({ width, height }) => ({
     : {}),
 });
 function BlockAllowPreviewView({ block, allowPreview = true }) {
-  let { _: _ } = useLingui(),
-    { getImageProps } = useViewableImageProps();
+  const { _ } = useLingui();
+  const { getImageProps } = useViewableImageProps();
   if (!block) return null;
-  let callback = ({ alt, src, width, height }) => (
+  const renderImg = ({ alt, src, width, height }) => (
     <img
       alt={alt}
       src={src}
@@ -54,13 +53,13 @@ function BlockAllowPreviewView({ block, allowPreview = true }) {
     <Stack fullWidth>
       {block.type === "image_url" ? (
         <Stack fullWidth>
-          {callback({
+          {renderImg({
             src: block.image_url?.url,
             alt:
               block.metadata?.alt ||
               block.metadata?.name ||
               _({
-                id: "msjSlw",
+                id: "msjSlw" /* Image Attachment */,
               }),
             width: block.metadata?.width,
             height: block.metadata?.height,
@@ -80,12 +79,12 @@ function BlockAllowPreviewView({ block, allowPreview = true }) {
         >
           <AttachmentBlobUrlHook attachment={block}>
             {({ blobURL }) =>
-              callback({
+              renderImg({
                 alt:
                   block.metadata?.alt ||
                   block.metadata?.name ||
                   _({
-                    id: "msjSlw",
+                    id: "msjSlw" /* Image Attachment */,
                   }),
                 src: blobURL || block.metadata?.base64,
                 width: block.metadata?.width,
@@ -111,11 +110,11 @@ function ImageContentBlock({
   inline = false,
   renderVideo = false,
 }) {
-  let { attachmentRegistry, onViewAttachment } = useAttachmentViewer(),
-    attachment = attachmentRegistry?.[attachmentID];
+  const { attachmentRegistry, onViewAttachment } = useAttachmentViewer();
+  const attachment = attachmentRegistry?.[attachmentID];
   if (inline) {
-    let name = attachment?.metadata?.name || children || alt || attachmentID,
-      isMissing = !!(attachment && onViewAttachment);
+    const name = attachment?.metadata?.name || children || alt || attachmentID;
+    const isMissing = !!(attachment && onViewAttachment);
     const Tag = isMissing ? "button" : "span";
     return (
       <Tag
@@ -126,7 +125,7 @@ function ImageContentBlock({
           isMissing
             ? () =>
                 onViewAttachment({
-                  attachment: attachment,
+                  attachment,
                 })
             : undefined
         }
@@ -147,8 +146,21 @@ function ImageContentBlock({
       </Tag>
     );
   }
-  return attachment ? (
-    renderVideo && classifyPreviewFormat(attachment) === FILE_FORMAT.VIDEO ? (
+  if (!attachment) {
+    return (
+      <Text
+        layout="inlineFlex"
+        className="items-center"
+        gap="1"
+        tone="grayMuted"
+      >
+        <PaperclipIcon className="w-3 h-3 flex-shrink-0" />
+        <span>{children || alt || attachmentID}</span>
+      </Text>
+    );
+  }
+  if (renderVideo && classifyPreviewFormat(attachment) === FILE_FORMAT.VIDEO) {
+    return (
       <AttachmentBlobUrlHook attachment={attachment}>
         {({ blobURL }) => (
           <video
@@ -163,26 +175,22 @@ function ImageContentBlock({
           />
         )}
       </AttachmentBlobUrlHook>
-    ) : (
-      <BlockAllowPreviewView
-        block={
-          alt
-            ? {
-                ...attachment,
-                metadata: {
-                  ...attachment.metadata,
-                  alt,
-                },
-              }
-            : attachment
-        }
-      />
-    )
-  ) : (
-    <Text layout="inlineFlex" className="items-center" gap="1" tone="grayMuted">
-      <PaperclipIcon className="w-3 h-3 flex-shrink-0" />
-      <span>{children || alt || attachmentID}</span>
-    </Text>
+    );
+  }
+  return (
+    <BlockAllowPreviewView
+      block={
+        alt
+          ? {
+              ...attachment,
+              metadata: {
+                ...attachment.metadata,
+                alt,
+              },
+            }
+          : attachment
+      }
+    />
   );
 }
 export { BlockAllowPreviewView };

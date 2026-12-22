@@ -1,0 +1,157 @@
+import { useState } from "react";
+import { messageFWsBTs } from "../Plugins.jsx";
+import { JsonFileIcon } from "../agents/DynamicContextEndpointEditor.jsx";
+import { CloudIcon } from "../icons/ReactIconsLargeSolidPack.jsx";
+import { FeatureUpgradeNotice } from "../account/FeatureUpgradeNotice.jsx";
+import { PublicShareLinkPanel } from "../chat/PublicShareLinkPanel.jsx";
+import { getApiOrigin } from "../ChatUtilities.jsx";
+import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
+import { useLingui, Trans } from "@lingui/react";
+import Cookies from "js-cookie";
+import { PluginsShareJsonCopyButton } from "./PluginsShareJsonCopyButton.jsx";
+import { DialogHeading } from "../components/ui/DialogHeading.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Row } from "../components/ui/Row.jsx";
+import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
+import { ActionButton } from "../components/ui/ActionButton.jsx";
+export function PluginsShareLinkButton({
+  plugin,
+  onOpenManageSharedLinks,
+  showManageSharedLinks,
+  isOrgAdmin,
+}) {
+  const [flag, setFlag] = useState(false);
+  const [text, setText] = useState("");
+  const { i18n } = useLingui();
+  const chatRuntimeContext = useChatRuntimeContext();
+  const [link, setLink] = useState("");
+  const [deleteLink, setDeleteLink] = useState("");
+  const [flag2, setFlag2] = useState(false);
+  const isMissing = !chatRuntimeContext.userCanUse("share");
+  const handleClick = async () => {
+    setFlag(true);
+    setText("");
+    try {
+      const response = await fetch(
+        getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
+          "/api/shared_plugins",
+        {
+          body: JSON.stringify({
+            plugin,
+            isOrgAdmin,
+          }),
+          headers: {
+            "Content-Type": "application/json",
+            "x-license-token": chatRuntimeContext.lastVerifiedToken || "",
+            Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
+          },
+          method: "POST",
+        },
+      );
+      if (response.status >= 400) {
+        const responseData = await response.json();
+        setText(responseData.userMessage || i18n._(messageFWsBTs));
+        setFlag(false);
+        return;
+      }
+      if (!response.ok) {
+        setText(i18n._(messageFWsBTs));
+        setFlag(false);
+        return;
+      }
+      const responseData = await response.json();
+      const link =
+        getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
+        "/plugins/" +
+        responseData.id;
+      setLink(link);
+      setDeleteLink(`${link}?delete=${responseData.deleteToken}`);
+    } catch (error) {
+      setText(i18n._(messageFWsBTs));
+      console.error(error);
+    }
+    setFlag(false);
+  };
+  return (
+    <div>
+      <DialogHeading>
+        <Trans
+          id="_9EVpH"
+          /* Share Plugin: {0} */ values={{
+            0: plugin?.title,
+          }}
+        />
+      </DialogHeading>
+      {link ? (
+        <PublicShareLinkPanel
+          onOpenManageSharedLinks={onOpenManageSharedLinks}
+          showManageSharedLinks={showManageSharedLinks}
+          link={link}
+          deleteLink={deleteLink}
+        />
+      ) : flag2 ? (
+        <PluginsShareJsonCopyButton plugin={plugin} />
+      ) : (
+        <div>
+          {isMissing ? (
+            <Stack mt="2">
+              <FeatureUpgradeNotice />
+            </Stack>
+          ) : (
+            <Stack textSize="lg" weight="semibold" textAlign="center">
+              <Trans id="2_52pb" /* How do you want to share this plugin? */ />
+            </Stack>
+          )}
+          <Stack my="4">
+            <ResponsiveGrid columns={2} gap={4} align="center">
+              <Row justify="end">
+                <ActionButton
+                  data-element-id="plugins-share-link-button"
+                  disabled={flag || isMissing}
+                  onClick={handleClick}
+                  gap="space1"
+                >
+                  <CloudIcon className="h-5 w-5" />
+                  <span>
+                    <Trans id="WNypG5" /* Secret Link */ />
+                  </span>
+                </ActionButton>
+              </Row>
+              <div>
+                <Trans
+                  id="xGQeda" /* This plugin can be installed by anyone who has the link. */
+                />
+              </div>
+              <Row justify="end">
+                <ActionButton
+                  data-element-id="plugins-share-json-button"
+                  disabled={flag || isMissing}
+                  onClick={() => setFlag2(true)}
+                  gap="space1"
+                >
+                  <JsonFileIcon className="h-5 w-5" />
+                  <span>
+                    <Trans id="B2Zb_F" /* JSON */ />
+                  </span>
+                </ActionButton>
+              </Row>
+              <div>
+                <Trans id="nntTLt" /* Share & download as a JSON file */ />
+              </div>
+            </ResponsiveGrid>
+          </Stack>
+        </div>
+      )}
+      {text ? (
+        <Stack
+          textSize="sm"
+          weight="semibold"
+          className="text-red-500"
+          textAlign="center"
+        >
+          {text}
+        </Stack>
+      ) : null}
+    </div>
+  );
+}

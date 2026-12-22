@@ -1,4 +1,4 @@
-import { JoinClassNames } from "../ui/JoinClassNames.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
 import "../ChatPage.jsx";
 import { StrokePath } from "../components/ui/StrokePath.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
@@ -8,10 +8,7 @@ export function LandingStatusIcon({ className }) {
       <SvgIcon
         aria-hidden="true"
         fill="currentColor"
-        className={(0, JoinClassNames)(
-          className,
-          "absolute top-0 start-0 z-10",
-        )}
+        className={joinClassNames(className, "absolute top-0 start-0 z-10")}
         width={22}
         height={22}
         viewBox="0 0 18 18"

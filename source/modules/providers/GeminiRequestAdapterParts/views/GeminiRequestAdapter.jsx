@@ -1,26 +1,25 @@
 import { getMessageText } from "../../../ChatUtilities.jsx";
 import { hasProviderToolCalls } from "../../ProviderToolConstants.jsx";
 export const GeminiRequestAdapter = () => {
-  let result,
-    text2 = "";
+  let result;
+  let messageText2 = "";
   return {
-    trackStream(value) {
-      let now = Date.now(),
-        messageText = getMessageText(value.content);
-      !result &&
-        hasProviderToolCalls(value) &&
-        (result = {
+    trackStream(message) {
+      const now = Date.now();
+      const messageText = getMessageText(message.content);
+      if (!result && hasProviderToolCalls(message)) {
+        result = {
           startedAt: now,
-        });
-      let isMissing = !!messageText.trim() && messageText !== text2;
-      result &&
-        result.finishedAt == null &&
-        isMissing &&
-        (result = {
+        };
+      }
+      const isMissing = !!messageText.trim() && messageText !== messageText2;
+      if (result && result.finishedAt == null && isMissing) {
+        result = {
           ...result,
           finishedAt: now,
-        });
-      text2 = messageText;
+        };
+      }
+      messageText2 = messageText;
       return result;
     },
     finish() {

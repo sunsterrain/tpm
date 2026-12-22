@@ -26,7 +26,7 @@ import { BookIcon } from "../icons/BookIcon.jsx";
 import { SunIcon } from "../icons/SunIcon.jsx";
 import { SlidersIcon } from "../icons/SlidersIcon.jsx";
 import { ShuffleIcon } from "../icons/ShuffleIcon.jsx";
-import { FillSecondaryfillView } from "../ChatPage.jsx";
+import { NetworkNodesIcon } from "../ChatPage.jsx";
 import { MagicWandIcon } from "../ChatStorage.jsx";
 import { BranchSplitIcon } from "../icons/EditChatAndExternalLinkIcons.jsx";
 import { SearchIcon } from "../icons/ClockSearchAndUtilityIcons.jsx";
@@ -40,12 +40,12 @@ export function createPricingSections() {
   return [
     {
       title: {
-        id: "95lmiB",
+        id: "95lmiB" /* Models & providers */,
       },
       items: [
         {
           label: {
-            id: "BnZ0oQ",
+            id: "BnZ0oQ" /* 22+ AI providers available */,
           },
           logos: [
             {
@@ -85,12 +85,12 @@ export function createPricingSections() {
         {
           icon: ShuffleIcon,
           label: {
-            id: "dvbfMb",
+            id: "dvbfMb" /* Multi-model chats in parallel */,
           },
         },
         {
           label: {
-            id: "M91wmX",
+            id: "M91wmX" /* Custom and local models */,
           },
           logos: [
             {
@@ -183,19 +183,19 @@ export function createPricingSections() {
             );
           },
           label: {
-            id: "_PwWjo",
+            id: "_PwWjo" /* Custom endpoint & proxy */,
           },
         },
         {
           icon: SlidersIcon,
           label: {
-            id: "cE194A",
+            id: "cE194A" /* Model presets */,
           },
         },
         {
           icon: SunIcon,
           label: {
-            id: "mIbUu-",
+            id: "mIbUu-" /* Temperature, presence & frequency control */,
           },
         },
         {
@@ -232,19 +232,19 @@ export function createPricingSections() {
             );
           },
           label: {
-            id: "_0xgSt",
+            id: "_0xgSt" /* Stream response control */,
           },
         },
       ],
     },
     {
       title: {
-        id: "g1k9Du",
+        id: "g1k9Du" /* Agents, prompts & plugins */,
       },
       items: [
         {
           label: {
-            id: "tESA53",
+            id: "tESA53" /* 50+ built-in AI agents */,
           },
           icons: [
             function ({
@@ -380,13 +380,13 @@ export function createPricingSections() {
             );
           },
           label: {
-            id: "0WBjwM",
+            id: "0WBjwM" /* Create & customize your own agents */,
           },
         },
         {
           icon: BookIcon,
           label: {
-            id: "fLydTz",
+            id: "fLydTz" /* Prompt library */,
           },
         },
         {
@@ -421,12 +421,12 @@ export function createPricingSections() {
             );
           },
           label: {
-            id: "uzJBpI",
+            id: "uzJBpI" /* Prompt templates & variables */,
           },
         },
         {
           label: {
-            id: "9BUr0j",
+            id: "9BUr0j" /* Plugin marketplace */,
           },
           logos: [
             {
@@ -462,12 +462,12 @@ export function createPricingSections() {
         {
           icon: CodeFileIcon,
           label: {
-            id: "fm0dNg",
+            id: "fm0dNg" /* Custom plugins with JavaScript */,
           },
         },
         {
           label: {
-            id: "x2EVv_",
+            id: "x2EVv_" /* MCP connectors */,
           },
           logos: [
             {
@@ -507,19 +507,19 @@ export function createPricingSections() {
         {
           icon: SparkleHexagonIcon,
           label: {
-            id: "PCSkw2",
+            id: "PCSkw2" /* Skills */,
           },
         },
       ],
     },
     {
       title: {
-        id: "niEmvr",
+        id: "niEmvr" /* Knowledge & context */,
       },
       items: [
         {
           label: {
-            id: "sit0ry",
+            id: "sit0ry" /* Knowledge base (RAG) */,
           },
           logos: [
             {
@@ -545,14 +545,14 @@ export function createPricingSections() {
           ],
         },
         {
-          icon: FillSecondaryfillView,
+          icon: NetworkNodesIcon,
           label: {
-            id: "Yp4xZA",
+            id: "Yp4xZA" /* Dynamic context from your own endpoints */,
           },
         },
         {
           label: {
-            id: "4-jlrW",
+            id: "4-jlrW" /* Upload documents */,
           },
           logos: [
             {
@@ -576,13 +576,13 @@ export function createPricingSections() {
         {
           icon: EyeIcon,
           label: {
-            id: "uVCqZQ",
+            id: "uVCqZQ" /* Vision — ask questions about images */,
           },
         },
         {
           icon: ScrollIcon,
           label: {
-            id: "1A3LKO",
+            id: "1A3LKO" /* Automatic context summary for long chats */,
           },
         },
         {
@@ -620,14 +620,14 @@ export function createPricingSections() {
             );
           },
           label: {
-            id: "lt0eyp",
+            id: "lt0eyp" /* Custom system instruction */,
           },
         },
       ],
     },
     {
       title: {
-        id: "i_zef4",
+        id: "i_zef4" /* Content & output */,
       },
       items: [
         {
@@ -669,31 +669,31 @@ export function createPricingSections() {
             );
           },
           label: {
-            id: "EoOcHi",
+            id: "EoOcHi" /* Artifacts — charts, animations & mini apps */,
           },
         },
         {
           icon: PencilLineIcon,
           label: {
-            id: "xmOWeB",
+            id: "xmOWeB" /* Canvas for long-form writing & code */,
           },
         },
         {
           icon: ImageIcon,
           label: {
-            id: "qrGXFr",
+            id: "qrGXFr" /* Image generation & editing */,
           },
         },
         {
           icon: LightbulbIcon,
           label: {
-            id: "LrKaMn",
+            id: "LrKaMn" /* Thinking process display */,
           },
         },
         {
           icon: ChatBubbleIcon,
           label: {
-            id: "NOyBlS",
+            id: "NOyBlS" /* Language output control */,
           },
         },
         {
@@ -792,12 +792,12 @@ export function createPricingSections() {
             );
           },
           label: {
-            id: "PG5EON",
+            id: "PG5EON" /* Output tone, format & writing style */,
           },
         },
         {
           label: {
-            id: "JCTnqU",
+            id: "JCTnqU" /* CodePen integration */,
           },
           logos: [
             {
@@ -810,43 +810,43 @@ export function createPricingSections() {
     },
     {
       title: {
-        id: "IGC4FI",
+        id: "IGC4FI" /* Chat management */,
       },
       items: [
         {
           icon: SearchIcon,
           label: {
-            id: "7Tn40S",
+            id: "7Tn40S" /* Chat history search */,
           },
         },
         {
           icon: FolderIcon,
           label: {
-            id: "VIi_jK",
+            id: "VIi_jK" /* Project folders */,
           },
         },
         {
           icon: TagIcon,
           label: {
-            id: "f0-Mj2",
+            id: "f0-Mj2" /* Chat tags & filters */,
           },
         },
         {
           icon: BranchSplitIcon,
           label: {
-            id: "cD3VwM",
+            id: "cD3VwM" /* Edit & fork conversations */,
           },
         },
         {
           icon: PinOutlineIcon,
           label: {
-            id: "MdXPN_",
+            id: "MdXPN_" /* Pin favorite chats */,
           },
         },
         {
           icon: ArchiveBoxIcon,
           label: {
-            id: "s0Eafh",
+            id: "s0Eafh" /* Archived chats */,
           },
         },
         {
@@ -882,18 +882,18 @@ export function createPricingSections() {
             );
           },
           label: {
-            id: "NpbAn7",
+            id: "NpbAn7" /* Temporary chats */,
           },
         },
         {
           icon: MagicWandIcon,
           label: {
-            id: "cdWY-d",
+            id: "cdWY-d" /* Auto-generated chat titles */,
           },
         },
         {
           label: {
-            id: "m_AtJp",
+            id: "m_AtJp" /* Share chats, agents & plugins */,
           },
           logos: [
             {
@@ -921,12 +921,12 @@ export function createPricingSections() {
         {
           icon: ImportIcon,
           label: {
-            id: "b9vsxh",
+            id: "b9vsxh" /* Import/export chats */,
           },
         },
         {
           label: {
-            id: "y40OOL",
+            id: "y40OOL" /* Migrate from OpenAI ChatGPT */,
           },
           logos: [
             {
@@ -938,40 +938,40 @@ export function createPricingSections() {
         {
           icon: DownloadDocumentIcon,
           label: {
-            id: "U3AvBp",
+            id: "U3AvBp" /* Export to PDF, ShareGPT & HTML */,
           },
         },
         {
           icon: CloudOutlineIcon,
           label: {
-            id: "0YY0Hf",
+            id: "0YY0Hf" /* Chats sync & backup */,
           },
         },
         {
           icon: ClockHistoryIcon,
           label: {
-            id: "knS-o-",
+            id: "knS-o-" /* Chat snapshots & version history (Cloud) */,
           },
         },
       ],
     },
     {
       title: {
-        id: "u8-Lb7",
+        id: "u8-Lb7" /* Interface & input */,
       },
       items: [
         {
           icon: PaletteIcon,
           label: {
-            id: "am7FV0",
+            id: "am7FV0" /* Beautiful light/dark mode */,
           },
         },
         {
           icon: function (items) {
-            let fill = items.fill || "currentColor",
-              secondaryfill = items.secondaryfill || fill,
-              width = items.width || "1em",
-              height = items.height || "1em";
+            const fill = items.fill || "currentColor";
+            const secondaryfill = items.secondaryfill || fill;
+            const width = items.width || "1em";
+            const height = items.height || "1em";
             return (
               <SvgIcon
                 height={height}
@@ -1084,21 +1084,21 @@ export function createPricingSections() {
             );
           },
           label: {
-            id: "OVXiYq",
+            id: "OVXiYq" /* Wide screen support */,
           },
         },
         {
           icon: SidebarLayoutIcon,
           label: {
-            id: "jtRC43",
+            id: "jtRC43" /* Mobile-friendly support */,
           },
         },
         {
           icon: function (items) {
-            let fill = items.fill || "currentColor",
-              secondaryfill = items.secondaryfill || fill,
-              width = items.width || "1em",
-              height = items.height || "1em";
+            const fill = items.fill || "currentColor";
+            const secondaryfill = items.secondaryfill || fill;
+            const width = items.width || "1em";
+            const height = items.height || "1em";
             return (
               <SvgIcon
                 height={height}
@@ -1136,67 +1136,67 @@ export function createPricingSections() {
             );
           },
           label: {
-            id: "vThi2d",
+            id: "vThi2d" /* Hotkeys & shortcuts */,
           },
         },
         {
           icon: CommandKeyIcon,
           label: {
-            id: "SBbaJm",
+            id: "SBbaJm" /* Command palette (⌘K) */,
           },
         },
         {
           label: {
-            id: "BnK_tv",
+            id: "BnK_tv" /* Interface in 16 languages */,
           },
           logos: [
             {
               flag: "🇬🇧",
               alt: {
-                id: "lYGfRP",
+                id: "lYGfRP" /* English */,
               },
             },
             {
               flag: "🇩🇪",
               alt: {
-                id: "DDcvSo",
+                id: "DDcvSo" /* German */,
               },
             },
             {
               flag: "🇫🇷",
               alt: {
-                id: "nLC6tu",
+                id: "nLC6tu" /* French */,
               },
             },
             {
               flag: "🇪🇸",
               alt: {
-                id: "65A04M",
+                id: "65A04M" /* Spanish */,
               },
             },
             {
               flag: "🇯🇵",
               alt: {
-                id: "dFtidv",
+                id: "dFtidv" /* Japanese */,
               },
             },
             {
               flag: "🇨🇳",
               alt: {
-                id: "h1IXFK",
+                id: "h1IXFK" /* Chinese */,
               },
             },
             {
               flag: "🇻🇳",
               alt: {
-                id: "fROFIL",
+                id: "fROFIL" /* Vietnamese */,
               },
             },
           ],
         },
         {
           label: {
-            id: "uFORj8",
+            id: "uFORj8" /* Voice input & Whisper transcription */,
           },
           logos: [
             {
@@ -1216,7 +1216,7 @@ export function createPricingSections() {
         {
           icon: PlayIcon,
           label: {
-            id: "TTBVi5",
+            id: "TTBVi5" /* Text-to-speech */,
           },
         },
         {
@@ -1284,44 +1284,44 @@ export function createPricingSections() {
             );
           },
           label: {
-            id: "wx4YAt",
+            id: "wx4YAt" /* Chat minimap */,
           },
         },
         {
           icon: ChatEditIcon,
           label: {
-            id: "wEv60K",
+            id: "wEv60K" /* Text selection actions */,
           },
         },
         {
           icon: ClockSearchAndUtilityIcons,
           label: {
-            id: "rWBNca",
+            id: "rWBNca" /* Background mode */,
           },
         },
         {
           icon: UserOutlineIcon,
           label: {
-            id: "2FEXnN",
+            id: "2FEXnN" /* Multiple user profile settings */,
           },
         },
         {
           icon: AlertCircleIcon,
           label: {
-            id: "wV0Knm",
+            id: "wV0Knm" /* Sound notification */,
           },
         },
       ],
     },
     {
       title: {
-        id: "rzHSGO",
+        id: "rzHSGO" /* Security & privacy */,
       },
       items: [
         {
           icon: ShieldIcon,
           label: {
-            id: "aE9H91",
+            id: "aE9H91" /* Private by default */,
           },
         },
         {
@@ -1393,13 +1393,13 @@ export function createPricingSections() {
             );
           },
           label: {
-            id: "7wr5Q2",
+            id: "7wr5Q2" /* API key encryption with password */,
           },
         },
         {
           icon: CoinsIcon,
           label: {
-            id: "AaJQ3n",
+            id: "AaJQ3n" /* API token cost estimation */,
           },
         },
       ],

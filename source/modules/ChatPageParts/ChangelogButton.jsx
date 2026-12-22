@@ -2,10 +2,10 @@ import {
   LAST_VERSION_DATE_KEY,
   fetchChangelogFeed,
   CHANGELOG_URL,
-  NewVersionAlertView,
+  NewVersionAlert,
 } from "../ChatPage.jsx";
 import { RocketIcon } from "../Account.jsx";
-import { joinClassNames, isWideViewport } from "../ChatUtilities.jsx";
+import { isWideViewport } from "../ChatUtilities.jsx";
 import {
   isStaleVersion,
   onStaleVersionBanner,
@@ -21,127 +21,137 @@ import {
   PopoverPanel,
   Transition,
 } from "@headlessui/react";
-import * as React from "react";
-import "react/jsx-runtime";
+import { Fragment, useCallback, useEffect, useRef, useState } from "react";
 import { WorkspaceUpdates } from "./WorkspaceUpdates.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
 export function ChangelogButton({
   showChangelog,
   currentVersion,
   small = false,
 }) {
-  let { inlineEndPlace } = useTextDirection(),
-    [value] = useResolvedSidebarTheme(FOLLOW_APP_THEME),
-    newVersionAvailable = (function (value2) {
-      let [flag, setFlag] = React.useState(false);
-      React.useEffect(
-        () =>
-          isStaleVersion()
-            ? void setFlag(true)
-            : onStaleVersionBanner(() => setFlag(true)),
-        [],
-      );
-      React.useEffect(() => {
-        if (!value2) return;
-        let callback = async () => {
-            let storedValue = window.localStorage.getItem(
-                LAST_VERSION_DATE_KEY,
-              ),
-              sliced = new Date().toISOString().slice(0, 10);
-            if (storedValue !== sliced)
-              try {
-                let response = await fetch("/api/version");
-                if (!response.ok) throw Error("Failed to fetch version");
-                (await response.json()).vercelGitSHA !== value2 &&
-                  setFlag(true);
-                window.localStorage.setItem(LAST_VERSION_DATE_KEY, sliced);
-              } catch (error2) {
-                console.error("Error checking new version:", error2);
-              }
-          },
-          handleVisibilitychange = () => {
-            document.visibilityState === "visible" && callback();
-          };
-        document.addEventListener("visibilitychange", handleVisibilitychange);
-        return () => {
-          document.removeEventListener(
-            "visibilitychange",
-            handleVisibilitychange,
-          );
-        };
-      }, [value2]);
-      return flag;
-    })(currentVersion),
-    { i18n } = useLingui(),
-    { updates, homeURL, loading, error, loadUpdates } = (function ({
-      limit,
-      locale,
-    }) {
-      let [items, setItems] = React.useState([]),
-        [state, setState] = React.useState(null),
-        [flag, setFlag] = React.useState(true),
-        [flag2, setFlag2] = React.useState(false),
-        ref = React.useRef(null),
-        ref2 = React.useRef(false),
-        callback = React.useCallback(() => {
-          if (ref.current !== null && ref.current.locale === locale) return;
-          ref2.current = true;
-          setFlag(true);
-          setFlag2(false);
-          let options = {
-            locale,
-          };
-          ref.current = options;
-          fetchChangelogFeed({
-            locale,
-          }).then(
-            (result) => {
-              if (ref.current === options) {
-                result.isFallback && (ref.current = null);
-                setItems(result.updates.slice(0, limit));
-                setState({
-                  locale,
-                  homeURL: result.homeURL,
-                });
-                setFlag(false);
-              }
-            },
-            () => {
-              if (ref.current === options) {
-                ref.current = null;
-                setFlag2(true);
-                setFlag(false);
-              }
-            },
-          );
-        }, [limit, locale]);
-      React.useEffect(() => {
-        ref2.current && callback();
-      }, [callback]);
-      let matches = state !== null && state.locale === locale,
-        value2 = null;
-      matches ? (value2 = state.homeURL) : flag2 && (value2 = CHANGELOG_URL);
-      return {
-        updates: items,
-        homeURL: value2,
-        loading: flag,
-        error: flag2,
-        loadUpdates: callback,
+  const { inlineEndPlace } = useTextDirection();
+  const [resolvedSidebarTheme] = useResolvedSidebarTheme(FOLLOW_APP_THEME);
+  const newVersionAvailable = (function (vercelGitSHA) {
+    const [flag, setFlag] = useState(false);
+    useEffect(
+      () =>
+        isStaleVersion()
+          ? void setFlag(true)
+          : onStaleVersionBanner(() => setFlag(true)),
+      [],
+    );
+    useEffect(() => {
+      if (!vercelGitSHA) return;
+      const callback = async () => {
+        const storedValue = window.localStorage.getItem(LAST_VERSION_DATE_KEY);
+        const sliced = new Date().toISOString().slice(0, 10);
+        if (storedValue !== sliced) {
+          try {
+            const response = await fetch("/api/version");
+            if (!response.ok) throw Error("Failed to fetch version");
+            if ((await response.json()).vercelGitSHA !== vercelGitSHA) {
+              setFlag(true);
+            }
+            window.localStorage.setItem(LAST_VERSION_DATE_KEY, sliced);
+          } catch (error) {
+            console.error("Error checking new version:", error);
+          }
+        }
       };
-    })({
-      limit: 5,
-      locale: i18n.locale,
-    });
+      const handleVisibilitychange = () => {
+        if (document.visibilityState === "visible") {
+          callback();
+        }
+      };
+      document.addEventListener("visibilitychange", handleVisibilitychange);
+      return () => {
+        document.removeEventListener(
+          "visibilitychange",
+          handleVisibilitychange,
+        );
+      };
+    }, [vercelGitSHA]);
+    return flag;
+  })(currentVersion);
+  const { i18n } = useLingui();
+  const { updates, homeURL, loading, error, loadUpdates } = (function ({
+    limit,
+    locale,
+  }) {
+    const [updates, setItems] = useState([]);
+    const [state, setState] = useState(null);
+    const [loading, setFlag] = useState(true);
+    const [error, setFlag2] = useState(false);
+    const ref = useRef(null);
+    const ref2 = useRef(false);
+    const loadUpdates = useCallback(() => {
+      if (ref.current !== null && ref.current.locale === locale) return;
+      ref2.current = true;
+      setFlag(true);
+      setFlag2(false);
+      const options = {
+        locale,
+      };
+      ref.current = options;
+      fetchChangelogFeed({
+        locale,
+      }).then(
+        (result) => {
+          if (ref.current === options) {
+            if (result.isFallback) {
+              ref.current = null;
+            }
+            setItems(result.updates.slice(0, limit));
+            setState({
+              locale,
+              homeURL: result.homeURL,
+            });
+            setFlag(false);
+          }
+        },
+        () => {
+          if (ref.current === options) {
+            ref.current = null;
+            setFlag2(true);
+            setFlag(false);
+          }
+        },
+      );
+    }, [limit, locale]);
+    useEffect(() => {
+      if (ref2.current) {
+        loadUpdates();
+      }
+    }, [loadUpdates]);
+    const matches = state !== null && state.locale === locale;
+    let homeURL = null;
+    if (matches) {
+      homeURL = state.homeURL;
+    } else if (error) {
+      homeURL = CHANGELOG_URL;
+    }
+    return {
+      updates,
+      homeURL,
+      loading,
+      error,
+      loadUpdates,
+    };
+  })({
+    limit: 5,
+    locale: i18n.locale,
+  });
   if (!showChangelog && !newVersionAvailable) return null;
-  let value3 = newVersionAvailable
-      ? CoreI18n._({
-          id: "XXMPw3",
-        })
-      : CoreI18n._({
-          id: "3ePd3I",
-        }),
-    value4 = showChangelog ? loadUpdates : undefined;
+  const value3 = newVersionAvailable
+    ? CoreI18n._({
+        id: "XXMPw3" /* New update available! */,
+      })
+    : CoreI18n._({
+        id: "3ePd3I" /* What's new */,
+      });
+  const beforeEnter = showChangelog ? loadUpdates : undefined;
   return (
     <Popover className="relative flex items-center justify-center">
       {({ open }) => (
@@ -153,19 +163,19 @@ export function ChangelogButton({
             data-tooltip-content={value3}
             data-tooltip-hidden={open}
             data-tooltip-place={inlineEndPlace}
-            onPointerEnter={value4}
-            onFocus={value4}
+            onPointerEnter={beforeEnter}
+            onFocus={beforeEnter}
             className={joinClassNames(
-              (({ sidebarTheme, open: open2 }) =>
+              (({ sidebarTheme, open }) =>
                 sidebarTheme === "always-dark"
-                  ? open2
+                  ? open
                     ? "text-white bg-white/20"
                     : "text-white/70 sm:hover:bg-white/20"
-                  : open2
+                  : open
                     ? "text-slate-900 bg-slate-900/20 dark:text-white dark:bg-white/20"
                     : "text-slate-900/70 sm:hover:bg-slate-900/20 dark:text-white/70 sm:dark:hover:bg-white/20")(
                 {
-                  sidebarTheme: value,
+                  sidebarTheme: resolvedSidebarTheme,
                   open,
                 },
               ),
@@ -187,8 +197,8 @@ export function ChangelogButton({
             ) : null}
           </PopoverButton>
           <Transition
-            as={React.Fragment}
-            beforeEnter={value4}
+            as={Fragment}
+            beforeEnter={beforeEnter}
             enter="transition ease-out duration-200"
             enterFrom="opacity-0 translate-y-1"
             enterTo="opacity-100 translate-y-0"
@@ -215,7 +225,7 @@ export function ChangelogButton({
                 />
               ) : (
                 <Stack padding="1.5">
-                  <NewVersionAlertView />
+                  <NewVersionAlert />
                 </Stack>
               )}
             </PopoverPanel>

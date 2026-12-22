@@ -1,50 +1,51 @@
 import SharedEnvironment from "./SharedEnvironment.jsx";
-let items = ["development", "staging", "production"],
-  callback = () => {
-    let APP_ENV =
-      SharedEnvironment.sharedEnv.APP_ENV ||
-      SharedEnvironment.sharedEnv.NEXT_PUBLIC_APP_ENV ||
-      "";
-    if (!APP_ENV) return "production";
-    if (!items.includes(APP_ENV))
-      throw Error(
-        `APP_ENV must be one of ${items.join(", ")}, got "${APP_ENV}".`,
-      );
-    return APP_ENV;
-  },
-  isProduction = () => callback() === "production",
-  isDevelopment = () => callback() === "development";
+const items = ["development", "staging", "production"];
+const getAppEnv = () => {
+  const APP_ENV =
+    SharedEnvironment.sharedEnv.APP_ENV ||
+    SharedEnvironment.sharedEnv.NEXT_PUBLIC_APP_ENV ||
+    "";
+  if (!APP_ENV) return "production";
+  if (!items.includes(APP_ENV))
+    throw Error(
+      `APP_ENV must be one of ${items.join(", ")}, got "${APP_ENV}".`,
+    );
+  return APP_ENV;
+};
+const isProduction = () => getAppEnv() === "production";
+const isDevelopment = () => getAppEnv() === "development";
 const getBillingEnvironment = () => (isProduction() ? "production" : "sandbox");
-let text = "https://www.typingmind.com",
-  text2 = "http://localhost:8151",
-  callback2 = (value) => String(value || "").replace(/\/+$/, ""),
-  getIndividualAppUrl = () => {
-    let callback2Result = callback2(
-      SharedEnvironment.sharedEnv.INDIVIDUAL_APP_URL ||
-        SharedEnvironment.sharedEnv.NEXT_PUBLIC_INDIVIDUAL_APP_URL,
-    );
-    return callback2Result || (isDevelopment() ? text2 : text);
-  },
-  callback3 = (url) => {
-    try {
-      return new URL(url).origin;
-    } catch {
-      return "";
-    }
-  },
-  callback4 = ({ configuredURL, productionURL }) => {
-    let callback2Result = callback2(configuredURL);
-    return (
-      callback2Result ||
-      (isProduction() ? productionURL : getIndividualAppUrl())
-    );
-  },
-  getCloudUrl = () =>
-    callback4({
-      configuredURL: SharedEnvironment.sharedEnv.NEXT_PUBLIC_CLOUD_URL,
-      productionURL: "https://cloud.typingmind.com",
-    });
-const getNormalizedIndividualAppUrl = () => callback3(getIndividualAppUrl());
+const text = "https://www.typingmind.com";
+const url = "http://localhost:8151";
+const getConfiguredURL = (configuredURL) =>
+  String(configuredURL || "").replace(/\/+$/, "");
+const getIndividualAppUrl = () => {
+  const callback2Result = getConfiguredURL(
+    SharedEnvironment.sharedEnv.INDIVIDUAL_APP_URL ||
+      SharedEnvironment.sharedEnv.NEXT_PUBLIC_INDIVIDUAL_APP_URL,
+  );
+  return callback2Result || (isDevelopment() ? url : text);
+};
+const getNormalizedIndividualAppUrl2 = (url) => {
+  try {
+    return new URL(url).origin;
+  } catch {
+    return "";
+  }
+};
+const getLicenseFallbackUrl2 = ({ configuredURL, productionURL }) => {
+  const callback2Result = getConfiguredURL(configuredURL);
+  return (
+    callback2Result || (isProduction() ? productionURL : getIndividualAppUrl())
+  );
+};
+const getCloudUrl = () =>
+  getLicenseFallbackUrl2({
+    configuredURL: SharedEnvironment.sharedEnv.NEXT_PUBLIC_CLOUD_URL,
+    productionURL: "https://cloud.typingmind.com",
+  });
+const getNormalizedIndividualAppUrl = () =>
+  getNormalizedIndividualAppUrl2(getIndividualAppUrl());
 const getCorsProxyPath = () =>
   isDevelopment()
     ? "/api/cors-proxy"
@@ -54,12 +55,12 @@ const getInstanceBaseHostname = () =>
   SharedEnvironment.sharedEnv.NEXT_PUBLIC_INSTANCE_BASE_HOSTNAME ||
   "typingcloud.com";
 const getLicenseFallbackUrl = () =>
-  callback4({
+  getLicenseFallbackUrl2({
     configuredURL: SharedEnvironment.sharedEnv.NEXT_PUBLIC_LICENSE_FALLBACK_URL,
     productionURL: "https://www.typingcloud.com",
   });
 const getMcpConnectOrigin = () => {
-  let callback2Result = callback2(
+  const callback2Result = getConfiguredURL(
     SharedEnvironment.sharedEnv.NEXT_PUBLIC_MCP_CONNECT_URL,
   );
   return (
@@ -72,22 +73,24 @@ const RuntimeEnvironment = () =>
     ? `${getCloudUrl()}/api/openai-proxy/v1/chat/completions`
     : "/api/openai-proxy/v1/chat/completions";
 const getIndividualAppBaseUrl = () => {
-  let isMissing = !!(
+  const isMissing = !!(
     SharedEnvironment.sharedEnv.INDIVIDUAL_APP_URL ||
     SharedEnvironment.sharedEnv.NEXT_PUBLIC_INDIVIDUAL_APP_URL
   );
   return isDevelopment() && !isMissing ? "" : getIndividualAppUrl();
 };
 const getTrackingApiOrigin = () => {
-  let callback2Result = callback2(
+  const callback2Result = getConfiguredURL(
     SharedEnvironment.sharedEnv.NEXT_PUBLIC_TRACKING_API_URL,
   );
   return (
     callback2Result || (isProduction() ? "https://track.typingmind.com" : "")
   );
 };
-const isOwnAppUrl = (value) =>
-  [text, text2, getIndividualAppUrl()].map(callback3).includes(value);
+const isOwnAppUrl = (origin) =>
+  [text, url, getIndividualAppUrl()]
+    .map(getNormalizedIndividualAppUrl2)
+    .includes(origin);
 export { isDevelopment, getBillingEnvironment, isProduction };
 export {
   getTrackingApiOrigin,

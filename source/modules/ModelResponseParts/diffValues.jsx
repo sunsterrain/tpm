@@ -16,24 +16,24 @@ export function diffValues({ previous, next, path = [], operations = [] }) {
     typeof next != "object" ||
     Array.isArray(previous) !== Array.isArray(next)
   ) {
-    let value =
+    const parsedNextJSON =
       next !== null && typeof next == "object"
         ? JSON.parse(JSON.stringify(next))
         : next;
-    operations.push(["s", path, value]);
+    operations.push(["s", path, parsedNextJSON]);
     return operations;
   }
-  let value2 = Array.isArray(next),
-    items = value2
-      ? Array.from(
-          {
-            length: next.length,
-          },
-          (item, index) => String(index),
-        )
-      : Object.keys(next),
-    set = new Set();
-  for (let item of items) {
+  const value2 = Array.isArray(next);
+  const items = value2
+    ? Array.from(
+        {
+          length: next.length,
+        },
+        (item, index) => String(index),
+      )
+    : Object.keys(next);
+  const set = new Set();
+  for (const item of items) {
     let jSONValue = normalizeJSONValue(next[item], item);
     if (jSONValue === undefined) {
       if (!value2) continue;
@@ -47,11 +47,16 @@ export function diffValues({ previous, next, path = [], operations = [] }) {
       operations,
     });
   }
-  if (value2)
-    previous.length > next.length &&
+  if (value2) {
+    if (previous.length > next.length) {
       operations.push(["s", [...path, "length"], next.length]);
-  else
-    for (let item of Object.keys(previous))
-      set.has(item) || operations.push(["r", [...path, item]]);
+    }
+  } else {
+    for (const previouKey of Object.keys(previous)) {
+      if (!set.has(previouKey)) {
+        operations.push(["r", [...path, previouKey]]);
+      }
+    }
+  }
   return operations;
 }

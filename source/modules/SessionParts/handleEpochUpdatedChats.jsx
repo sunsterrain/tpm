@@ -8,23 +8,28 @@ import {
 } from "../ChatStorage.jsx";
 const saveSyncBases = async ({ epoch, updatedChats }) => {
   if (!isValidSyncEpoch(epoch) || !updatedChats?.length) return;
-  let matches = updatedChats.length <= MAX_CHATS_PER_DELTA_UPLOAD,
-    options = {},
-    items = [];
-  for (let updatedChat of updatedChats) {
-    let data = updatedChat.data,
-      value = data && getChatId(data);
-    value &&
-      (matches &&
-      !updatedChat.deletedAt &&
-      isRevisionDerivedFrom(updatedChat.revision, epoch) &&
-      Array.isArray(data.messages)
-        ? (options[value] = {
-            revision: updatedChat.revision,
-            messageHashes: hashMessages(data.messages),
-            uploadsSinceFull: 0,
-          })
-        : items.push(value));
+  const matches = updatedChats.length <= MAX_CHATS_PER_DELTA_UPLOAD;
+  const options = {};
+  const items = [];
+  for (const updatedChat of updatedChats) {
+    const data = updatedChat.data;
+    const value = data && getChatId(data);
+    if (value) {
+      if (
+        matches &&
+        !updatedChat.deletedAt &&
+        isRevisionDerivedFrom(updatedChat.revision, epoch) &&
+        Array.isArray(data.messages)
+      ) {
+        options[value] = {
+          revision: updatedChat.revision,
+          messageHashes: hashMessages(data.messages),
+          uploadsSinceFull: 0,
+        };
+      } else {
+        items.push(value);
+      }
+    }
   }
   try {
     await chatStorage.deleteSyncBases(items);

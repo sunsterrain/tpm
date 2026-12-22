@@ -1,7 +1,5 @@
-import "react/jsx-runtime";
 import { i18n } from "@lingui/core";
 import "@lingui/react";
-import "react";
 import "react-hot-toast";
 import "../ui/InlineErrorMessage.jsx";
 import "./SkillInstallationDialog.jsx";
@@ -19,9 +17,9 @@ import "../i18n/ApiErrorTranslations.jsx";
 import "../icons/InfoCircleIcon.jsx";
 import { useInstalledPlugins } from "../plugins/InstalledPluginsHook.jsx";
 import { useSession } from "../Session.jsx";
-import "./SkillArchiveUploaderParts/SkillsZipFileInputView.jsx";
-let SOURCE_GITHUB = "github";
-import { SkillsAddDialogView } from "./SkillArchiveUploaderParts/SkillsAddDialogView.jsx";
+import "./SkillArchiveUploaderParts/SkillsZipFileInput.jsx";
+const SOURCE_GITHUB = "github";
+import { SkillsAddDialog } from "./SkillArchiveUploaderParts/SkillsAddDialog.jsx";
 function SkillArchiveUploader({
   open,
   setOpen,
@@ -30,33 +28,36 @@ function SkillArchiveUploader({
   signInSessionKey,
   onSignIn,
 }) {
-  let [value, callback] = useInstalledPlugins(null),
-    { scheduleSync } = useSession(),
-    handleFetchFromGithub = async (value2) => {
-      let handleUrlsResult = await handleUrls({
-        urls: [value2],
-      });
-      return handleFile2({
-        file: handleUrlsResult,
-      });
-    },
-    handleInstallSkill = async (value2) => {
-      let handleMetadataSourceUUID2Result = await handleMetadataSourceUUID2({
-        metadata: value2.catalogueEntry,
-        prebuiltZip: value2.repackagedBlob,
-      });
-      if (!handleMetadataSourceUUID2Result)
-        throw Error(
-          i18n._({
-            id: "ruPS0I",
-          }),
-        );
-      callback((items = []) => [...items, handleMetadataSourceUUID2Result]);
-      scheduleSync();
-      onInstalled?.(handleMetadataSourceUUID2Result);
-    };
+  const [installedPlugins, setInstalledPlugins] = useInstalledPlugins(null);
+  const { scheduleSync } = useSession();
+  const handleFetchFromGithub = async (value2) => {
+    const handleUrlsResult = await handleUrls({
+      urls: [value2],
+    });
+    return handleFile2({
+      file: handleUrlsResult,
+    });
+  };
+  const handleInstallSkill = async (preview) => {
+    const handleMetadataSourceUUID2Result = await handleMetadataSourceUUID2({
+      metadata: preview.catalogueEntry,
+      prebuiltZip: preview.repackagedBlob,
+    });
+    if (!handleMetadataSourceUUID2Result)
+      throw Error(
+        i18n._({
+          id: "ruPS0I" /* Failed to install. Please try again. */,
+        }),
+      );
+    setInstalledPlugins((previousInstalledPlugins = []) => [
+      ...previousInstalledPlugins,
+      handleMetadataSourceUUID2Result,
+    ]);
+    scheduleSync();
+    onInstalled?.(handleMetadataSourceUUID2Result);
+  };
   return (
-    <SkillsAddDialogView
+    <SkillsAddDialog
       open={open}
       setOpen={setOpen}
       onFetchFromGithub={handleFetchFromGithub}

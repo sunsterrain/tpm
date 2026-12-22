@@ -1,12 +1,15 @@
 export function assertNoInfiniteLoop(value2, value3 = 100, value4 = 1e4) {
-  window._functionCallMonitor || (window._functionCallMonitor = {});
-  window._functionCallMonitor[value2] ||
-    (window._functionCallMonitor[value2] = {
+  if (!window._functionCallMonitor) {
+    window._functionCallMonitor = {};
+  }
+  if (!window._functionCallMonitor[value2]) {
+    window._functionCallMonitor[value2] = {
       callHistory: [],
       totalCalls: 0,
-    });
-  let value5 = window._functionCallMonitor[value2],
-    now = Date.now();
+    };
+  }
+  const value5 = window._functionCallMonitor[value2];
+  const now = Date.now();
   for (
     value5.callHistory.push(now), value5.totalCalls++;
     value5.callHistory.length > 0 && value5.callHistory[0] < now - value4;

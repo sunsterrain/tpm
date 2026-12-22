@@ -9,7 +9,7 @@ export function createIndustryExamples() {
     {
       name: "E-Commerce",
       nameMsg: {
-        id: "mjr_Wx",
+        id: "mjr_Wx" /* E-Commerce */,
       },
       link: "https://custom.typingmind.com/industries/ecommerce",
       icon: function ({
@@ -51,7 +51,7 @@ export function createIndustryExamples() {
     {
       name: "Education",
       nameMsg: {
-        id: "aqxYLv",
+        id: "aqxYLv" /* Education */,
       },
       link: "https://custom.typingmind.com/industries/education",
       icon: OpenBookIcon,
@@ -59,7 +59,7 @@ export function createIndustryExamples() {
     {
       name: "Finance & Insurance",
       nameMsg: {
-        id: "ur01kU",
+        id: "ur01kU" /* Finance & Insurance */,
       },
       link: "https://custom.typingmind.com/industries/finance-insurance",
       icon: ShieldIcon,
@@ -67,7 +67,7 @@ export function createIndustryExamples() {
     {
       name: "Technology Development",
       nameMsg: {
-        id: "Y1hz3I",
+        id: "Y1hz3I" /* Technology Development */,
       },
       link: "https://custom.typingmind.com/industries/technology-development",
       icon: ChipIcon,

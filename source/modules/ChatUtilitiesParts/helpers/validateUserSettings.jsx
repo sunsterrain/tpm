@@ -1,23 +1,23 @@
-export function validateUserSettings(value2) {
-  if (!Array.isArray(value2))
+export function validateUserSettings(userSettings) {
+  if (!Array.isArray(userSettings))
     throw Error("Invalid User Settings: JSON string must be an array");
-  for (let index = 0; index < value2.length; index++) {
-    if (typeof value2[index].name != "string")
+  for (let index = 0; index < userSettings.length; index++) {
+    if (typeof userSettings[index].name != "string")
       throw Error(
         'Invalid User Settings: One of the setting\'s "name" parameter does not exists or is not a string',
       );
-    if (typeof value2[index].label != "string")
+    if (typeof userSettings[index].label != "string")
       throw Error(
         'Invalid User Settings: One of the setting\'s "label" parameter does not exists or is not a string',
       );
-    if (value2[index].type && typeof value2[index].type != "string")
+    if (userSettings[index].type && typeof userSettings[index].type != "string")
       throw Error(
         'Invalid User Settings: One of the setting\'s "type" parameter does not exists or is not a string',
       );
     if (
-      value2[index].type &&
+      userSettings[index].type &&
       !["text", "password", "number", "email", "enum"].includes(
-        value2[index].type,
+        userSettings[index].type,
       )
     )
       throw Error(

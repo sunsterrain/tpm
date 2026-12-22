@@ -1,4 +1,3 @@
-import "react/jsx-runtime";
 import { Trans } from "@lingui/react";
 import "@lingui/core";
 import "./Theme.jsx";
@@ -8,7 +7,6 @@ import "./ChatUtilities.jsx";
 import "./state/SidebarThemeHook.jsx";
 import "./icons/LoadingSpinner.jsx";
 import "./ui/ConfirmationButton.jsx";
-import "react";
 import "./ui/ConfigurableToggleSwitch.jsx";
 import "./chat/ChatRuntimeContext.jsx";
 import "./providers/InstalledModelsHook.jsx";
@@ -66,42 +64,41 @@ import "./ui/ObjectPathPatcher.jsx";
 import "./ui/InlineErrorMessage.jsx";
 import "./providers/UsageLimitUtilities.jsx";
 import "./ui/SidebarIconButton.jsx";
-let SettingsPanelApi;
-let useSidebarColorHue = createPersistedState("useSidebarColorHue");
-let useCompactSidebarLine = createPersistedState("useCompactSidebarLine");
-let useFontSize = createPersistedState("useFontSize");
-let useContentWidth = createPersistedState("useContentWidth");
-import "./SettingsPanelParts/SettingsAppearanceThemeSelectView.jsx";
-let useExtensionURLs = createPersistedState("useExtensionURLs");
-import "./SettingsPanelParts/SettingsExtensionsLearnMoreLinkView.jsx";
-let useSearchEngine = createPersistedState("useSearchEngine");
-let useSoundMode = createPersistedState("useSoundMode");
-let useEnterToSend = createPersistedState("useEnterToSend");
-let useReopenPreviousChat = createPersistedState("useReopenPreviousChat");
-let useAutoArchiveOldChats = createPersistedState("useAutoArchiveOldChats");
-let useAutoDeleteArchivedChats = createPersistedState(
+const useSidebarColorHue = createPersistedState("useSidebarColorHue");
+const useCompactSidebarLine = createPersistedState("useCompactSidebarLine");
+const useFontSize = createPersistedState("useFontSize");
+const useContentWidth = createPersistedState("useContentWidth");
+import "./SettingsPanelParts/SettingsAppearanceThemeSelect.jsx";
+const useExtensionURLs = createPersistedState("useExtensionURLs");
+import "./SettingsPanelParts/SettingsExtensionsLearnMoreLink.jsx";
+const useSearchEngine = createPersistedState("useSearchEngine");
+const useSoundMode = createPersistedState("useSoundMode");
+const useEnterToSend = createPersistedState("useEnterToSend");
+const useReopenPreviousChat = createPersistedState("useReopenPreviousChat");
+const useAutoArchiveOldChats = createPersistedState("useAutoArchiveOldChats");
+const useAutoDeleteArchivedChats = createPersistedState(
   "useAutoDeleteArchivedChats",
 );
-let useQueueDelaySeconds = createPersistedState("useQueueDelaySeconds");
-import "./SettingsPanelParts/SettingsGeneralSoundNotificationsToggleView.jsx";
-import "./SettingsPanelParts/SettingsTitleGenerationModelSelectView.jsx";
-import "./SettingsPanelParts/SettingsContextSummaryResetButtonView.jsx";
-import "./SettingsPanelParts/SettingsFinalizeResponseResetButtonView.jsx";
-import "./SettingsPanelParts/SettingsInternalPromptsSideChatModelSelectView.jsx";
-let useAutomaticTitle = createPersistedState("useAutomaticTitle");
-let useTitleGenerationSettings = createPersistedState(
+const useQueueDelaySeconds = createPersistedState("useQueueDelaySeconds");
+import "./SettingsPanelParts/SettingsGeneralSoundNotificationsToggle.jsx";
+import "./SettingsPanelParts/SettingsTitleGenerationModelSelect.jsx";
+import "./SettingsPanelParts/SettingsContextSummaryResetButton.jsx";
+import "./SettingsPanelParts/SettingsFinalizeResponseResetButton.jsx";
+import "./SettingsPanelParts/SettingsInternalPromptsSideChatModelSelect.jsx";
+const useAutomaticTitle = createPersistedState("useAutomaticTitle");
+const useTitleGenerationSettings = createPersistedState(
   "useTitleGenerationSettings",
 );
-let useContextSummarySettings = createPersistedState(
+const useContextSummarySettings = createPersistedState(
   "useContextSummarySettings",
 );
-let useFinalizeResponseSettings = createPersistedState(
+const useFinalizeResponseSettings = createPersistedState(
   "useFinalizeResponseSettings",
 );
-let useSideChatSettings = createPersistedState("useSideChatSettings");
+const useSideChatSettings = createPersistedState("useSideChatSettings");
 import "./SettingsPanelParts/SettingsPanelView.jsx";
-let useDraftMCPServersJSON = createPersistedState("useDraftMCPServersJSON");
-let mcpServersConfigExample = `{
+const useDraftMCPServersJSON = createPersistedState("useDraftMCPServersJSON");
+const mcpServersConfigExample = `{
   "mcpServers": {
     "my_mcp_server": {
       "command": "npx",
@@ -109,20 +106,22 @@ let mcpServersConfigExample = `{
     }
   }
 }`;
-import "./SettingsPanelParts/McpServersSetupConnectorButtonView.jsx";
-import "./SettingsPanelParts/SettingsMcpSetupButtonView.jsx";
-let useStreaming = createPersistedState("useStreaming");
-let useEnhancedRendering = createPersistedState("useEnhancedRendering");
-let useCustomNumberMessagesToLoad = createPersistedState(
+import "./SettingsPanelParts/McpServersSetupConnectorButton.jsx";
+import "./SettingsPanelParts/SettingsMcpSetupButton.jsx";
+const useStreaming = createPersistedState("useStreaming");
+const useEnhancedRendering = createPersistedState("useEnhancedRendering");
+const useCustomNumberMessagesToLoad = createPersistedState(
   "useCustomNumberMessagesToLoad",
 );
-let useEnableFloatingToolbar = createPersistedState("useEnableFloatingToolbar");
-let useFloatingToolbarPosition = createPersistedState(
+const useEnableFloatingToolbar = createPersistedState(
+  "useEnableFloatingToolbar",
+);
+const useFloatingToolbarPosition = createPersistedState(
   "useFloatingToolbarPosition",
 );
-import "./SettingsPanelParts/SettingsDisplayStreamToggleView.jsx";
+import "./SettingsPanelParts/SettingsDisplayStreamToggle.jsx";
 import "./SettingsPanelParts/SettingsNavigation.jsx";
-import "./SettingsPanelParts/StorageStatsReportToggleButtonView.jsx";
+import "./SettingsPanelParts/StorageStatsReportToggleButton.jsx";
 function SettingsPanelIcon(props) {
   return GenIcon({
     tag: "svg",
@@ -171,7 +170,7 @@ function SettingsArchivedChatsViewButtonView({ onViewArchivedChats }) {
   return (
     <Stack my="4">
       <Heading level={3} scale="xl" weight="bold">
-        <Trans id="-Lpf4M" />
+        <Trans id="-Lpf4M" /* Archived Chats */ />
       </Heading>
       <ActionButton
         data-element-id="settings-archived-chats-view-button"
@@ -187,7 +186,7 @@ function SettingsArchivedChatsViewButtonView({ onViewArchivedChats }) {
           aria-hidden="true"
         />
         <span>
-          <Trans id="f9_4E5" />
+          <Trans id="f9_4E5" /* View Archived Chats */ />
         </span>
       </ActionButton>
     </Stack>
@@ -203,18 +202,20 @@ class ZipBatchWriter {
     this.metadata = {};
     this.includeMetadata = value.includeMetadata !== false;
   }
-  queueFile(value, text, value2 = {}) {
-    typeof text != "string" || value.includes(".") || (value = `${value}.txt`);
+  queueFile(path, text, value2 = {}) {
+    if (!(typeof text != "string" || path.includes("."))) {
+      path = `${path}.txt`;
+    }
     this.pendingFiles.push({
-      path: value,
+      path,
       contentProvider: text,
       options: value2,
     });
     return this;
   }
   async _processBatch() {
-    let items = this.pendingFiles.splice(0, this.batchSize);
-    for (let item of items)
+    const items = this.pendingFiles.splice(0, this.batchSize);
+    for (const item of items) {
       try {
         let text =
           typeof item.contentProvider == "function"
@@ -222,19 +223,27 @@ class ZipBatchWriter {
             : item.contentProvider;
         if (text == null) continue;
         let mimeType = item.options.mimeType || "application/octet-stream";
-        text instanceof Blob && (mimeType = text.type || mimeType);
-        let value = null;
-        text instanceof File && (value = text.lastModified);
+        if (text instanceof Blob) {
+          mimeType = text.type || mimeType;
+        }
+        let lastModified = null;
+        if (text instanceof File) {
+          lastModified = text.lastModified;
+        }
         this.metadata[item.path] = {
           type: mimeType,
           size: text.size || (typeof text == "string" ? text.length : 0),
-          lastModified: value || Date.now(),
+          lastModified: lastModified || Date.now(),
         };
-        let parts = item.path.split("/"),
-          last = parts.pop(),
-          zip = this.zip;
-        for (let part of parts) part && (zip = zip.folder(part));
-        let options = {
+        const parts = item.path.split("/");
+        const last = parts.pop();
+        let zip = this.zip;
+        for (const part of parts) {
+          if (part) {
+            zip = zip.folder(part);
+          }
+        }
+        const options = {
           compression: item.options.compression || "DEFLATE",
           compressionOptions: {
             level: item.options.compressionLevel || 1,
@@ -242,8 +251,9 @@ class ZipBatchWriter {
         };
         if (typeof text == "string") {
           options.binary = false;
-          item.options.compressionLevel ||
-            (options.compressionOptions.level = 6);
+          if (!item.options.compressionLevel) {
+            options.compressionOptions.level = 6;
+          }
           this.metadata[item.path].type = item.options.mimeType || "text/plain";
         } else if (
           typeof text != "object" ||
@@ -252,7 +262,9 @@ class ZipBatchWriter {
         ) {
           if (text instanceof Blob) {
             options.binary = true;
-            this._isCompressedType(mimeType) && (options.compression = "STORE");
+            if (this._isCompressedType(mimeType)) {
+              options.compression = "STORE";
+            }
           } else if (text instanceof ArrayBuffer || text instanceof Uint8Array)
             options.binary = true;
           else {
@@ -263,8 +275,9 @@ class ZipBatchWriter {
         } else {
           text = JSON.stringify(text, null, 2);
           options.binary = false;
-          item.options.compressionLevel ||
-            (options.compressionOptions.level = 6);
+          if (!item.options.compressionLevel) {
+            options.compressionOptions.level = 6;
+          }
           this.metadata[item.path].type = "application/json";
         }
         zip.file(last, text, options);
@@ -272,34 +285,37 @@ class ZipBatchWriter {
       } catch (error) {
         console.error(`Error processing file ${item.path}:`, error);
       }
+    }
     return items.length;
   }
   async generateZipStreaming(callback) {
-    let length = this.pendingFiles.length,
-      number = 0;
+    const length = this.pendingFiles.length;
+    let number = 0;
     for (; this.pendingFiles.length > 0; ) {
       number += await this._processBatch();
-      callback &&
+      if (callback) {
         callback({
           phase: "processing",
           processed: number,
           total: length,
           percentage: Math.round((number / length) * 100),
         });
+      }
     }
-    this.includeMetadata &&
-      Object.keys(this.metadata).length > 0 &&
+    if (this.includeMetadata && Object.keys(this.metadata).length > 0) {
       this.zip.file("metadata.json", JSON.stringify(this.metadata, null, 2), {
         compression: "DEFLATE",
         compressionOptions: {
           level: 6,
         },
       });
-    callback &&
+    }
+    if (callback) {
       callback({
         phase: "generating",
         percentage: 0,
       });
+    }
     return await this.zip.generateAsync(
       {
         type: "blob",
@@ -310,18 +326,19 @@ class ZipBatchWriter {
         streamFiles: true,
       },
       (value) => {
-        callback &&
+        if (callback) {
           callback({
             phase: "generating",
             percentage: Math.round(value.percent),
           });
+        }
       },
     );
   }
   async download({ filename, onProgress }) {
-    let blob = await this.generateZipStreaming(onProgress),
-      objectUrl = URL.createObjectURL(blob),
-      element = document.createElement("a");
+    const blob = await this.generateZipStreaming(onProgress);
+    const objectUrl = URL.createObjectURL(blob);
+    const element = document.createElement("a");
     element.href = objectUrl;
     element.download = filename || this.filename;
     document.body.appendChild(element);
@@ -348,78 +365,80 @@ class ZipBatchWriter {
     };
   }
 }
-let message_nDSZq = {
-  id: "_nDSZq",
+const message_nDSZq = {
+  id: "_nDSZq" /* Something went wrong. Please try again. Open Developer Console to see more details. */,
 };
-let DELETE_ALL_CONFIRM_TEXT = "delete all";
-let useFolderList = createPersistedState("useFolderList");
-let useExportSelections = createPersistedState("useExportSelections");
-let useKeyboardShortcuts = createPersistedState("useKeyboardShortcuts");
-let useDefaultModel = createPersistedState("useDefaultModel");
-let useDefaultSystemMessage = createPersistedState("useDefaultSystemMessage");
-let useStreaming2 = createPersistedState("useStreaming");
-let useAutomaticTitle2 = createPersistedState("useAutomaticTitle");
-let useSuggestKeywords = createPersistedState("useSuggestKeywords");
-let useSearchEngine2 = createPersistedState("useSearchEngine");
-let useUserProfiles = createPersistedState("useUserProfiles");
-let useCustomModels = createPersistedState("useCustomModels");
-let useLatestSeenUpdate = createPersistedState("useLatestSeenUpdate");
-let useHiddenButtons = createPersistedState("useHiddenButtons");
-let useActionButtonsLabel = createPersistedState("useActionButtonsLabel");
-let useCustomSearchEngineID = createPersistedState("useCustomSearchEngineID");
-let useCustomSearchAPIKey = createPersistedState("useCustomSearchAPIKey");
-let useUserPluginSettings = createPersistedState("useUserPluginSettings");
-let usePluginPresets = createPersistedState("usePluginPresets");
-let useCharacterSettings = createPersistedState("useCharacterSettings");
-let usePromptSettings = createPersistedState("usePromptSettings");
-let useUserInstalledModelIDs = createPersistedState("useUserInstalledModelIDs");
-let exportSectionOptions = [
+const DELETE_ALL_CONFIRM_TEXT = "delete all";
+const useFolderList = createPersistedState("useFolderList");
+const useExportSelections = createPersistedState("useExportSelections");
+const useKeyboardShortcuts = createPersistedState("useKeyboardShortcuts");
+const useDefaultModel = createPersistedState("useDefaultModel");
+const useDefaultSystemMessage = createPersistedState("useDefaultSystemMessage");
+const useStreaming2 = createPersistedState("useStreaming");
+const useAutomaticTitle2 = createPersistedState("useAutomaticTitle");
+const useSuggestKeywords = createPersistedState("useSuggestKeywords");
+const useSearchEngine2 = createPersistedState("useSearchEngine");
+const useUserProfiles = createPersistedState("useUserProfiles");
+const useCustomModels = createPersistedState("useCustomModels");
+const useLatestSeenUpdate = createPersistedState("useLatestSeenUpdate");
+const useHiddenButtons = createPersistedState("useHiddenButtons");
+const useActionButtonsLabel = createPersistedState("useActionButtonsLabel");
+const useCustomSearchEngineID = createPersistedState("useCustomSearchEngineID");
+const useCustomSearchAPIKey = createPersistedState("useCustomSearchAPIKey");
+const useUserPluginSettings = createPersistedState("useUserPluginSettings");
+const usePluginPresets = createPersistedState("usePluginPresets");
+const useCharacterSettings = createPersistedState("useCharacterSettings");
+const usePromptSettings = createPersistedState("usePromptSettings");
+const useUserInstalledModelIDs = createPersistedState(
+  "useUserInstalledModelIDs",
+);
+const exportSectionOptions = [
   {
     id: "chats",
-    label: <Trans id="8Q-lLG" />,
+    label: <Trans id="8Q-lLG" /* Chats */ />,
   },
   {
     id: "folders",
-    label: <Trans id="HSh8u_" />,
+    label: <Trans id="HSh8u_" /* Folders */ />,
   },
   {
     id: "prompts",
-    label: <Trans id="Qmr3jO" />,
+    label: <Trans id="Qmr3jO" /* Prompts */ />,
   },
   {
     id: "characters",
-    label: <Trans id="8Uv5e6" />,
+    label: <Trans id="8Uv5e6" /* Agents */ />,
   },
   {
     id: "plugins",
-    label: <Trans id="ohUJJM" />,
+    label: <Trans id="ohUJJM" /* Plugins */ />,
   },
   {
     id: "profile",
-    label: <Trans id="vrQQgz" />,
+    label: <Trans id="vrQQgz" /* Profiles */ />,
   },
   {
     id: "preferences",
-    label: <Trans id="Q6hhn8" />,
+    label: <Trans id="Q6hhn8" /* Preferences */ />,
   },
   {
     id: "modelSettings",
-    label: <Trans id="VdtyvK" />,
+    label: <Trans id="VdtyvK" /* Model Settings */ />,
   },
   {
     id: "keyboardShortcuts",
-    label: <Trans id="h7MgpO" />,
+    label: <Trans id="h7MgpO" /* Keyboard Shortcuts */ />,
   },
   {
     id: "customModels",
-    label: <Trans id="4OzRwX" />,
+    label: <Trans id="4OzRwX" /* Custom Models */ />,
   },
   {
     id: "attachments",
-    label: <Trans id="w_Sphq" />,
+    label: <Trans id="w_Sphq" /* Attachments */ />,
   },
 ];
-let exportSectionDataGroups = [
+const exportSectionDataGroups = [
   {
     section: "chats",
     data: ["chats"],
@@ -484,73 +503,78 @@ let exportSectionDataGroups = [
     data: ["customModels"],
   },
 ];
-let collectBlobEntries = async (value) => {
-  let map = new Map(),
-    callback = ({ blobID, metadata, sync, path: path2 }) => {
-      let value2 = map.get(blobID);
-      if (value2) {
-        value2.metadata = value2.metadata || metadata;
-        value2.sync = value2.sync?.url ? value2.sync : sync;
-        value2.blobPaths.push(path2);
-        return;
-      }
-      let options = {
-        localBlobID: uuidv4(),
-        metadata,
-        sync,
-        blobPaths: [path2],
-      };
-      map.set(blobID, options);
+const collectBlobEntries = async (allData) => {
+  const map = new Map();
+  const callback = ({ blobID, metadata, sync, path }) => {
+    const value2 = map.get(blobID);
+    if (value2) {
+      value2.metadata = value2.metadata || metadata;
+      value2.sync = value2.sync?.url ? value2.sync : sync;
+      value2.blobPaths.push(path);
+      return;
+    }
+    const options = {
+      localBlobID: uuidv4(),
+      metadata,
+      sync,
+      blobPaths: [path],
     };
-  Array.isArray(value.chats) &&
-    value.chats.forEach((chat, index) => {
-      collectSyncedBlobs(chat).forEach((item) => {
-        let blobID = item.blobID;
+    map.set(blobID, options);
+  };
+  if (Array.isArray(allData.chats)) {
+    allData.chats.forEach((chat, index) => {
+      collectSyncedBlobs(chat).forEach((syncedBlob) => {
+        const blobID = syncedBlob.blobID;
         callback({
           blobID,
-          metadata: item.metadata,
+          metadata: syncedBlob.metadata,
           sync: {
             blobID,
-            url: item.url,
-            at: item.syncedAt,
+            url: syncedBlob.url,
+            at: syncedBlob.syncedAt,
           },
-          path: ["chats", index, ...item.path],
+          path: ["chats", index, ...syncedBlob.path],
         });
       });
     });
-  Array.isArray(value.userCharacters) &&
-    value.userCharacters.forEach((userCharacter, index) => {
-      (userCharacter.trainingFiles || []).forEach((item, index2) => {
-        item?.sync?.blobID &&
+  }
+  if (Array.isArray(allData.userCharacters)) {
+    allData.userCharacters.forEach((userCharacter, index) => {
+      (userCharacter.trainingFiles || []).forEach((trainingFile, index2) => {
+        if (trainingFile?.sync?.blobID) {
           callback({
-            blobID: item.sync.blobID,
-            metadata: item.metadata,
-            sync: item.sync,
+            blobID: trainingFile.sync.blobID,
+            metadata: trainingFile.metadata,
+            sync: trainingFile.sync,
             path: ["userCharacters", index, "trainingFiles", index2],
           });
+        }
       });
     });
-  Array.isArray(value.folders) &&
-    value.folders.forEach((folder, index) => {
-      (folder.settings?.files || []).forEach((item, index2) => {
-        item?.sync?.blobID &&
+  }
+  if (Array.isArray(allData.folders)) {
+    allData.folders.forEach((folder, index) => {
+      (folder.settings?.files || []).forEach((file, index2) => {
+        if (file?.sync?.blobID) {
           callback({
-            blobID: item.sync.blobID,
-            metadata: item.metadata,
-            sync: item.sync,
+            blobID: file.sync.blobID,
+            metadata: file.metadata,
+            sync: file.sync,
             path: ["folders", index, "settings", "files", index2],
           });
+        }
       });
     });
-  let filtered = Array.from(map.values())
-      .map((item) => item.sync)
-      .filter(
-        (item) =>
-          item?.url && new URL(item.url).origin !== window.location.origin,
-      ),
-    map2 = new Map();
-  (await getBlobPresignTokens(filtered)).forEach((item) => {
-    map2.set(item.blobID, item.url);
+  }
+  const filtered = Array.from(map.values())
+    .map((item) => item.sync)
+    .filter(
+      (sync) =>
+        sync?.url && new URL(sync.url).origin !== window.location.origin,
+    );
+  const map2 = new Map();
+  (await getBlobPresignTokens(filtered)).forEach((blobPresignToken) => {
+    map2.set(blobPresignToken.blobID, blobPresignToken.url);
   });
   return Array.from(map.values()).map((item) => ({
     ...item,
@@ -565,8 +589,8 @@ let collectBlobEntries = async (value) => {
   }));
 };
 import "./SettingsPanelParts/DataSettings.jsx";
-let useKeyboardShortcuts2 = createPersistedState("useKeyboardShortcuts");
-let KEYBOARD_SHORTCUT_LETTERS = [
+const useKeyboardShortcuts2 = createPersistedState("useKeyboardShortcuts");
+const KEYBOARD_SHORTCUT_LETTERS = [
   "A",
   "B",
   "C",
@@ -594,17 +618,17 @@ let KEYBOARD_SHORTCUT_LETTERS = [
   "Y",
   "Z",
 ];
-import "./SettingsPanelParts/SettingsShortcutsKeySelectView.jsx";
-let messageFWsBTs = {
-  id: "fWsBTs",
+import "./SettingsPanelParts/SettingsShortcutsKeySelect.jsx";
+const messageFWsBTs = {
+  id: "fWsBTs" /* Something went wrong. Please try again. */,
 };
-let adminTableHeaderClasses =
+const adminTableHeaderClasses =
   "font-semibold px-3 py-3.5 text-sm text-slate-900 dark:text-white";
-import "./SettingsPanelParts/EntityView.jsx";
-import "./SettingsPanelParts/EntityRuleView.jsx";
-import "./SettingsPanelParts/AdminLimitsProgressListView.jsx";
-import "./SettingsPanelParts/UserIDView.jsx";
-import { UserDataStoreRefOnStartChangeApparanceSettingsView } from "./SettingsPanelParts/UserDataStoreRefOnStartChangeApparanceSettingsView.jsx";
+import "./SettingsPanelParts/UsageLimitEntityRow.jsx";
+import "./SettingsPanelParts/UsageLimitRuleRow.jsx";
+import "./SettingsPanelParts/AdminLimitsProgressList.jsx";
+import "./SettingsPanelParts/UsageLimitProgress.jsx";
+import { SettingsPanelContent } from "./SettingsPanelParts/SettingsPanelContent.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
 import { Heading } from "./components/ui/Heading.jsx";
 import { ActionButton } from "./components/ui/ActionButton.jsx";
@@ -630,7 +654,7 @@ function SettingsPanel({
 }) {
   return (
     <Stack padding="6" className="h-screen" overflow="yAuto">
-      <UserDataStoreRefOnStartChangeApparanceSettingsView
+      <SettingsPanelContent
         userDataStoreRef={userDataStoreRef}
         hostConfig={hostConfig}
         onStartChangeApparanceSettings={onStartChangeApparanceSettings}
@@ -651,7 +675,7 @@ function SettingsPanel({
     </Stack>
   );
 }
-SettingsPanelApi = {
+const SettingsPanelApi = {
   default: SettingsPanel,
 };
 export { SettingsPanelApi };

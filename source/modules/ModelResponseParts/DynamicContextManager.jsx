@@ -9,18 +9,20 @@ export function createDynamicContextManager() {
       this.signal = signal;
     }
     upsertToList({ source, status, details = {} }) {
-      let index = this.list.findIndex((item) => item.source.id === source.id);
-      -1 === index
-        ? this.list.push({
-            source,
-            status,
-            details,
-          })
-        : (this.list[index] = {
-            source,
-            status,
-            details,
-          });
+      const index = this.list.findIndex((item) => item.source.id === source.id);
+      if (index === -1) {
+        this.list.push({
+          source,
+          status,
+          details,
+        });
+      } else {
+        this.list[index] = {
+          source,
+          status,
+          details,
+        };
+      }
       this.onContextChangeCallback?.([...this.list]);
     }
     async run({ endpoints, variables, source }) {
@@ -29,7 +31,7 @@ export function createDynamicContextManager() {
           source,
           status: "pending",
         });
-        let EndpointsVariablesViewResult = await EndpointsVariablesView({
+        const EndpointsVariablesViewResult = await EndpointsVariablesView({
           endpoints,
           variables,
           withCache: this.withCache,
@@ -43,22 +45,22 @@ export function createDynamicContextManager() {
           },
         });
         return EndpointsVariablesViewResult;
-      } catch (error2) {
+      } catch (error) {
         this.upsertToList({
           source,
           status: "error",
           details: {
-            error: error2.message,
+            error: error.message,
           },
         });
-        throw error2;
+        throw error;
       }
     }
     clearCallbacks() {
       this.onContextChangeCallback = () => {};
     }
-    onEndpointsChange(value) {
-      this.onContextChangeCallback = value;
+    onEndpointsChange(onContextChangeCallback) {
+      this.onContextChangeCallback = onContextChangeCallback;
     }
   };
 }

@@ -9,7 +9,7 @@ import { AppDialog } from "../Dialog.jsx";
 import { useSession } from "../Session.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import * as React from "react";
+import { useState } from "react";
 import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
@@ -22,39 +22,39 @@ export function CloudStorageLimitDialog({
   onReviewStorage,
   onContinueWithoutSync,
 }) {
-  let { syncStats, syncLoading } = useSession(),
-    [wide3, setWide3] = React.useState(false),
-    [dontShowStorageLimitPopup, setDontShowStorageLimitPopup] =
-      useDontShowStorageLimitPopup(false),
-    setOpen = () => {
-      setData(null);
-      setWide3(false);
-    },
-    exceededAttachment = data?.exceededAttachment,
-    size = exceededAttachment?.metadata?.size || 0,
-    name =
-      exceededAttachment?.metadata?.name ||
-      i18n._({
-        id: "J2eKUI",
-      });
+  const { syncStats, syncLoading } = useSession();
+  const [wide, setWide] = useState(false);
+  const [dontShowStorageLimitPopup, setDontShowStorageLimitPopup] =
+    useDontShowStorageLimitPopup(false);
+  const setOpen = () => {
+    setData(null);
+    setWide(false);
+  };
+  const exceededAttachment = data?.exceededAttachment;
+  const size = exceededAttachment?.metadata?.size || 0;
+  const name =
+    exceededAttachment?.metadata?.name ||
+    i18n._({
+      id: "J2eKUI" /* File */,
+    });
   return (
     <AppDialog
       data-element-id="cloud-storage-limit-dialog"
       open={!!data && !dontShowStorageLimitPopup}
       setOpen={setOpen}
-      wide={!wide3}
-      wide3={wide3}
+      wide={!wide}
+      wide3={wide}
       showCloseButton={false}
     >
-      {wide3 ? (
+      {wide ? (
         <Column gap="4">
           <button
             data-element-id="cloud-storage-limit-back-button"
-            onClick={() => setWide3(false)}
+            onClick={() => setWide(false)}
             className="flex items-center gap-1 text-sm text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white w-fit"
           >
             <ChevronLeftIcon className="w-4 h-4" />
-            <Trans id="iH8pgl" />
+            <Trans id="iH8pgl" /* Back */ />
           </button>
           <CloudStorageTitleButtonView showExpandControl={false} />
         </Column>
@@ -66,12 +66,12 @@ export function CloudStorageLimitDialog({
             </div>
             <div>
               <Heading scale="base" weight="semibold" tone="strong">
-                <Trans id="V85c42" />
+                <Trans id="V85c42" /* Cloud Storage Limit Exceeded */ />
               </Heading>
               <Paragraph scale="sm" tone="soft">
                 <Trans
                   id="y-ZPDQ"
-                  values={{
+                  /* "{attachmentName}" ({0}) exceeds your available storage. */ values={{
                     attachmentName: name,
                     0: formatBytes(size),
                   }}
@@ -88,7 +88,7 @@ export function CloudStorageLimitDialog({
                     {" /"}{" "}
                     {syncStats.limitUsageBytes === Number.MAX_SAFE_INTEGER
                       ? i18n._({
-                          id: "NIuIk1",
+                          id: "NIuIk1" /* Unlimited */,
                         })
                       : formatBytes(syncStats.limitUsageBytes)}
                   </span>
@@ -100,7 +100,7 @@ export function CloudStorageLimitDialog({
                     }}
                     variant="linkSoft"
                   >
-                    <Trans id="Mpk0a0" />
+                    <Trans id="Mpk0a0" /* Review usage */ />
                   </LinkButton>
                 </SplitRow>
                 {syncStats.storageBreakdown ? (
@@ -114,16 +114,18 @@ export function CloudStorageLimitDialog({
             </div>
           ) : null}
           <Paragraph scale="xs" tone="soft">
-            <Trans id="nUMYma" />
+            <Trans
+              id="nUMYma" /* You can continue without sync - the file will only be available on this device. */
+            />
           </Paragraph>
           <Column gap="2">
             <ThemedButton
               data-element-id="cloud-storage-limit-upgrade-button"
               theme="blue"
               className="w-full justify-center"
-              onClick={() => setWide3(true)}
+              onClick={() => setWide(true)}
             >
-              <Trans id="ftEyTH" />
+              <Trans id="ftEyTH" /* Upgrade Cloud Storage ($4.17/m) */ />
             </ThemedButton>
             <ThemedButton
               data-element-id="cloud-storage-limit-continue-without-sync-button"
@@ -134,7 +136,7 @@ export function CloudStorageLimitDialog({
                 onContinueWithoutSync?.();
               }}
             >
-              <Trans id="6wtQ9G" />
+              <Trans id="6wtQ9G" /* Continue Without Cloud Sync */ />
             </ThemedButton>
           </Column>
           <label className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 cursor-pointer w-fit">
@@ -147,7 +149,7 @@ export function CloudStorageLimitDialog({
               }
               className="rounded border-slate-300 dark:border-slate-600 text-blue-600 focus:ring-blue-500"
             />
-            <Trans id="ymq9qt" />
+            <Trans id="ymq9qt" /* Don't show this again */ />
           </label>
         </Column>
       )}

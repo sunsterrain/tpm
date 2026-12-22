@@ -14,14 +14,14 @@ import {
   pricingLocaleMap,
   paidLicensePlans,
   discountPercentage,
-  NameAltView,
-  WidthHeightView3,
+  BrandLogo,
+  ArrowDownIcon,
   customerReviews,
   licensePrice,
   pricingSections,
   PricingTooltip,
 } from "../ChatPage.jsx";
-import { capitalize, joinClassNames } from "../ChatUtilities.jsx";
+import { capitalize } from "../ChatUtilities.jsx";
 import {
   isOwnAppUrl,
   getNormalizedIndividualAppUrl,
@@ -39,17 +39,16 @@ import { useSiteLocale } from "../i18n/SiteLocaleHook.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import { captureException } from "@sentry/browser";
-import * as React from "react";
-import { UpgradeLicenseButtonView } from "./UpgradeLicenseButtonView.jsx";
-import "./PricingSaleHeadlinePanelView.jsx";
-import { PromotionView } from "./PromotionView.jsx";
-import "react/jsx-runtime";
-import "./PlansRenderBuyButtonView.jsx";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
+import { UpgradeLicenseButton } from "./UpgradeLicenseButton.jsx";
+import "./PricingSaleHeadlinePanel.jsx";
+import { PromotionCountdown } from "./PromotionCountdown.jsx";
+import "./PlansRenderBuyButton.jsx";
 import { ReviewRatings } from "./ReviewRatings.jsx";
-import { TestimonialShowSourceView } from "./TestimonialShowSourceView.jsx";
+import { TestimonialCard } from "./TestimonialCard.jsx";
 import { LicenseCostComparison } from "./LicenseCostComparison.jsx";
 import { ApiKeyIcon } from "./ApiKeyIcon.jsx";
-import { ShowTitleView } from "./ShowTitleView.jsx";
+import { FrequentlyAskedQuestions } from "./ShowTitleView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
@@ -63,49 +62,49 @@ import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { StrongText } from "../components/common/StrongText.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
 export function LicensePricing({
   onChangeLicenseKey,
   licensePayload,
   showBranding = true,
 }) {
-  let { i18n, _: _ } = useLingui(),
-    { localizeHref, rememberPageLocale } = useSiteLocale(),
-    [licenseKey2, setLicenseKey2] = useLicenseKey2(""),
-    [flag, setFlag] = React.useState(false),
-    [flag2, setFlag2] = React.useState(false),
-    [x, callback] = React.useState(false),
-    ref = React.useRef(null),
-    activePromotion = getActivePromotion(),
-    mapped = licensePlans.map((licensePlan) =>
-      licensePlan.id === "premium"
-        ? {
-            ...licensePlan,
-            ...activePromotion.premium,
+  const { i18n, _ } = useLingui();
+  const { localizeHref, rememberPageLocale } = useSiteLocale();
+  const [licenseKey, setLicenseKey] = useLicenseKey2("");
+  const [flag, setFlag] = useState(false);
+  const [flag2, setFlag2] = useState(false);
+  const [x, callback] = useState(false);
+  const ref = useRef(null);
+  const activePromotion = getActivePromotion();
+  const mapped = licensePlans.map((licensePlan) =>
+    licensePlan.id === "premium"
+      ? {
+          ...licensePlan,
+          ...activePromotion.premium,
+        }
+      : licensePlan,
+  );
+  const ActivePromotionHookResult = useActivePromotion();
+  const callback2 = async () => {
+    try {
+      ref.current = await initializePaddle({
+        environment: getBillingEnvironment(),
+        token: SharedEnvironment.sharedEnv.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN,
+        eventCallback: function (value) {
+          if (value.name === "checkout.completed") {
+            const transaction_id = value.data?.transaction_id;
+            window.location.href = "/?paddle_transaction_id=" + transaction_id;
           }
-        : licensePlan,
-    ),
-    ActivePromotionHookResult = useActivePromotion(),
-    callback2 = async () => {
-      try {
-        ref.current = await initializePaddle({
-          environment: getBillingEnvironment(),
-          token: SharedEnvironment.sharedEnv.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN,
-          eventCallback: function (value) {
-            if (value.name === "checkout.completed") {
-              let transaction_id = value.data?.transaction_id;
-              window.location.href =
-                "/?paddle_transaction_id=" + transaction_id;
-            }
-          },
-        });
-      } catch (error) {
-        window.alert(CoreI18n._(messageAskSmK));
-        console.error("Failed to load Paddle", error);
-        captureException(error);
-      }
-    },
-    callback3 = React.useEffectEvent(() => callback2());
-  React.useEffect(() => {
+        },
+      });
+    } catch (error) {
+      window.alert(CoreI18n._(messageAskSmK));
+      console.error("Failed to load Paddle", error);
+      captureException(error);
+    }
+  };
+  const callback3 = useEffectEvent(() => callback2());
+  useEffect(() => {
     callback3();
     captureAttributionFromUrl();
     trackVercelEvent("show-pricing-page", {
@@ -113,72 +112,74 @@ export function LicensePricing({
       [AB_PRICING_TIERS_KEY]: getOrAssignAbVariant(AB_PRICING_TIERS_KEY),
     });
   }, []);
-  let callback4 = (value) => {
-      let value2, pricingLocaleMapEntry;
-      if (!isOwnAppUrl(window.location.origin)) {
-        window.location.href = `${getNormalizedIndividualAppUrl()}/buy`;
-        return;
+  const handleRememberPageLocale = (value) => {
+    let pricingLocaleMapEntry;
+    if (!isOwnAppUrl(window.location.origin)) {
+      window.location.href = `${getNormalizedIndividualAppUrl()}/buy`;
+      return;
+    }
+    const match = document.cookie.match(/(?:^|;\s*)tm_referral=([^;]+)/);
+    const decodeURIComponentResult = match
+      ? decodeURIComponent(match[1])
+      : null;
+    const value3 = (() => {
+      try {
+        return window.localStorage.getItem("tmReferralCode") || null;
+      } catch {
+        return null;
       }
-      let decodeURIComponentResult = (value2 = document.cookie.match(
-          /(?:^|;\s*)tm_referral=([^;]+)/,
-        ))
-          ? decodeURIComponent(value2[1])
-          : null,
-        value3 = (() => {
-          try {
-            return window.localStorage.getItem("tmReferralCode") || null;
-          } catch {
-            return null;
+    })();
+    const decodeURIComponentResult2 =
+      decodeURIComponentResult || value3 || null;
+    const storedAbVariant = readStoredAbVariant(AB_LANDING_CTA_KEY);
+    const storedAbVariant2 = readStoredAbVariant(AB_PRICING_TIERS_KEY);
+    const customData = {
+      ...(decodeURIComponentResult2
+        ? {
+            tmReferralCode: decodeURIComponentResult2,
           }
-        })(),
-        value4 = decodeURIComponentResult || value3 || null,
-        storedAbVariant = readStoredAbVariant(AB_LANDING_CTA_KEY),
-        storedAbVariant2 = readStoredAbVariant(AB_PRICING_TIERS_KEY),
-        record = {
-          ...(value4
-            ? {
-                tmReferralCode: value4,
-              }
-            : {}),
-          ...getAttributionParams(),
-          ...(storedAbVariant
-            ? {
-                [AB_LANDING_CTA_KEY]: storedAbVariant,
-              }
-            : {}),
-          ...(storedAbVariant2
-            ? {
-                [AB_PRICING_TIERS_KEY]: storedAbVariant2,
-              }
-            : {}),
-        };
-      rememberPageLocale();
-      ref.current?.Checkout.open({
-        ...((pricingLocaleMapEntry = pricingLocaleMap[i18n.locale])
-          ? {
-              settings: {
-                locale: pricingLocaleMapEntry,
-              },
-            }
-          : {}),
-        discountCode: value.paddleDiscountCode,
-        items: [
-          {
-            priceId: value.paddlePriceID,
-            quantity: 1,
-          },
-        ],
-        ...(Object.keys(record).length > 0
-          ? {
-              customData: record,
-            }
-          : {}),
-      });
-    },
-    value5 = paidLicensePlans.includes(licensePayload?.payload?.plan);
+        : {}),
+      ...getAttributionParams(),
+      ...(storedAbVariant
+        ? {
+            [AB_LANDING_CTA_KEY]: storedAbVariant,
+          }
+        : {}),
+      ...(storedAbVariant2
+        ? {
+            [AB_PRICING_TIERS_KEY]: storedAbVariant2,
+          }
+        : {}),
+    };
+    rememberPageLocale();
+    ref.current?.Checkout.open({
+      ...((pricingLocaleMapEntry = pricingLocaleMap[i18n.locale])
+        ? {
+            settings: {
+              locale: pricingLocaleMapEntry,
+            },
+          }
+        : {}),
+      discountCode: value.paddleDiscountCode,
+      items: [
+        {
+          priceId: value.paddlePriceID,
+          quantity: 1,
+        },
+      ],
+      ...(Object.keys(customData).length > 0
+        ? {
+            customData,
+          }
+        : {}),
+    });
+  };
+  const isPaidLicensePlan = paidLicensePlans.includes(
+    licensePayload?.payload?.plan,
+  );
   return (
     <div className="text-slate-900 dark:text-white antialiased">
-      {licenseKey2 && onChangeLicenseKey && !flag ? (
+      {licenseKey && onChangeLicenseKey && !flag ? (
         <Stack
           as="section"
           textAlign="center"
@@ -191,13 +192,17 @@ export function LicensePricing({
         >
           <Stack space="2" textSize="sm" textAlign="center">
             <Heading scale="xl3" className="sm:text-4xl" weight="semibold">
-              {value5 ? <Trans id="XZFk-E" /> : <Trans id="ivQI97" />}
+              {isPaidLicensePlan ? (
+                <Trans id="XZFk-E" /* Upgrade to Premium */ />
+              ) : (
+                <Trans id="ivQI97" /* Thank you for your purchase */ />
+              )}
             </Heading>
             <div className="text-slate-600 dark:text-slate-300 space-x-1">
               <Trans
                 id="WQv9_K"
-                values={{
-                  0: licenseKey2.slice(-4),
+                /* Your license key is: <0>***{0}</0> */ values={{
+                  0: licenseKey.slice(-4),
                 }}
                 components={{
                   0: <code />,
@@ -211,7 +216,7 @@ export function LicensePricing({
                 transition="all"
                 className="inline-block"
               >
-                (<Trans id="o-XJ9D" />)
+                (<Trans id="o-XJ9D" /* Change */ />)
               </LinkButton>
             </div>
           </Stack>
@@ -220,7 +225,7 @@ export function LicensePricing({
               <div>
                 <Trans
                   id="2LLYJB"
-                  values={{
+                  /* You are on the <0>{0}</0> plan */ values={{
                     0: capitalize(licensePayload?.payload?.plan || "?"),
                   }}
                   components={{
@@ -228,14 +233,14 @@ export function LicensePricing({
                   }}
                 />
               </div>
-              {value5 ? (
-                <UpgradeLicenseButtonView licensePayload={licensePayload} />
+              {isPaidLicensePlan ? (
+                <UpgradeLicenseButton licensePayload={licensePayload} />
               ) : null}
             </Stack>
           ) : null}
           <ThemedButton
             data-element-id="buy-another-license-button"
-            theme={value5 ? "slate" : "blue"}
+            theme={isPaidLicensePlan ? "slate" : "blue"}
             onClick={() => {
               setFlag(true);
               setTimeout(() => {
@@ -244,21 +249,21 @@ export function LicensePricing({
             }}
             className="!text-sm"
           >
-            <Trans id="FfwaxB" />
+            <Trans id="FfwaxB" /* Buy another license */ />
             <ArrowRightIcon className="w-4 h-4" />
           </ThemedButton>
         </Stack>
       ) : (
         <PricingPlanItem
           showBranding={showBranding}
-          n={_}
+          callback={_}
           w={ActivePromotionHookResult}
-          v={mapped}
+          mapped={mapped}
           i18n={i18n}
-          j={activePromotion}
-          N={callback4}
+          activePromotion={activePromotion}
+          handleRememberPageLocale={handleRememberPageLocale}
           onChangeLicenseKey={onChangeLicenseKey}
-          u={flag2}
+          value3={flag2}
           m={setFlag2}
         />
       )}
@@ -279,9 +284,9 @@ export function LicensePricing({
         />
         <Column position="relative" px="6" gap="8">
           <DialogHeading scale="xl2" className="sm:text-3xl">
-            <Trans id="fq0Gc0" />
+            <Trans id="fq0Gc0" /* Loved by 20,641+ happy customers */ />
             <Text inlineBlock>
-              <Trans id="jkbHit" />
+              <Trans id="jkbHit" /* around the world */ />
             </Text>
           </DialogHeading>
           <ReviewRatings />
@@ -296,8 +301,8 @@ export function LicensePricing({
             >
               <div className="columns-1 sm:columns-2 gap-4">
                 {(x ? customerReviews : customerReviews.slice(0, 10)).map(
-                  (item, index) => (
-                    <TestimonialShowSourceView testimonial={item} key={index} />
+                  (testimonial, index) => (
+                    <TestimonialCard testimonial={testimonial} key={index} />
                   ),
                 )}
               </div>
@@ -317,8 +322,12 @@ export function LicensePricing({
                   aria-expanded={x}
                   onClick={() => callback((value) => !value)}
                 >
-                  {x ? <Trans id="6lGV3K" /> : <Trans id="EBL9TK" />}
-                  <WidthHeightView3
+                  {x ? (
+                    <Trans id="6lGV3K" /* Show less */ />
+                  ) : (
+                    <Trans id="EBL9TK" /* Show more reviews */ />
+                  )}
+                  <ArrowDownIcon
                     className={joinClassNames(
                       x ? "rotate-180" : "",
                       "w-4 h-4 transition-transform",
@@ -341,7 +350,7 @@ export function LicensePricing({
           extraClassName="sm:text-4xl"
           weight="semibold"
         >
-          <Trans id="ZR-NTl" />
+          <Trans id="ZR-NTl" /* More ways to buy */ />
         </Heading>
         <Column gap="4">
           <ResponsiveGrid
@@ -364,13 +373,13 @@ export function LicensePricing({
                   nowrap
                   extraClassName="sm:whitespace-normal"
                 >
-                  <Trans id="HttmMg" />
+                  <Trans id="HttmMg" /* Bulk license */ />
                 </Heading>
               </Column>
               <div className="col-span-2 row-start-2 sm:col-auto sm:row-auto text-sm text-slate-600 dark:text-slate-300">
                 <Trans
                   id="9IfllE"
-                  components={{
+                  /* A shared License Key for up to <0>10 users</0> on 50 different devices. Comes with <1>Prem... */ components={{
                     0: <StrongText />,
                     1: <StrongText />,
                     2: <StrongText />,
@@ -389,7 +398,7 @@ export function LicensePricing({
                 <span className="shrink-0 rounded-full bg-gradient-to-r from-pink-500 to-pink-600 px-1.5 py-0.5 text-[11px] sm:text-xs font-semibold text-white border border-pink-400 whitespace-nowrap">
                   -{discountPercentage(licensePrice)}
                   {"% "}
-                  <Trans id="Bdtwnw" />
+                  <Trans id="Bdtwnw" /* off */ />
                 </span>
                 <Text scale="xl3" weight="bold">
                   ${licensePrice.price}
@@ -409,7 +418,7 @@ export function LicensePricing({
                 theme="blue"
                 className="col-span-2 row-start-3 w-full sm:col-auto sm:row-auto sm:w-fit"
                 onClick={() => {
-                  callback4({
+                  handleRememberPageLocale({
                     name: "Bulk License",
                     id: "bulk_license",
                     paddlePriceID:
@@ -418,9 +427,9 @@ export function LicensePricing({
                   });
                 }}
               >
-                <Trans id="HK09MK" />
+                <Trans id="HK09MK" /* Buy Bulk license */ />
               </ThemedButton>
-              <PromotionView className="sm:mx-0 mx-auto col-span-2 row-start-4 sm:col-auto sm:row-auto text-xs" />
+              <PromotionCountdown className="sm:mx-0 mx-auto col-span-2 row-start-4 sm:col-auto sm:row-auto text-xs" />
             </div>
           </ResponsiveGrid>
           <Column
@@ -443,12 +452,12 @@ export function LicensePricing({
                 weight="semibold"
               >
                 {"TypingMind "}
-                <Trans id="Ank_43" />
+                <Trans id="Ank_43" /* for Teams */ />
               </Heading>
               <div className="text-sm text-slate-600 dark:text-slate-300">
                 <Trans
                   id="Ix4ZTb"
-                  components={{
+                  /* A custom branded <0>private AI workspace</0> for your company, with all TypingMind feature... */ components={{
                     0: <StrongText />,
                     1: <StrongText />,
                   }}
@@ -464,7 +473,7 @@ export function LicensePricing({
                 href={localizeHref("https://custom.typingmind.com")}
                 target="_blank"
               >
-                <Trans id="DMAOgZ" />
+                <Trans id="DMAOgZ" /* Explore Teams */ />
               </ThemedButton>
             </div>
           </Column>
@@ -488,12 +497,12 @@ export function LicensePricing({
           className="sm:text-2xl"
           weight="semibold"
         >
-          <Trans id="h902gP" />
+          <Trans id="h902gP" /* Continuously updated */ />
         </Heading>
         <Paragraph scale="sm" weight="medium">
           <Trans
             id="3-bTLm"
-            components={{
+            /* We've shipped <0>100+</0> updates in the last 6 months. You'll never get left behind on ne... */ components={{
               0: <b />,
             }}
           />
@@ -506,12 +515,12 @@ export function LicensePricing({
           as="a"
           href={localizeHref("https://www.typingmind.com/changelog")}
         >
-          <Trans id="wSbUOV" />
+          <Trans id="wSbUOV" /* View full changelog → */ />
         </ThemedButton>
       </Column>
       <Column as="section" mt="24" paddingSm="2" gap="8">
         <DialogHeading scale="xl3" className="sm:text-4xl">
-          <Trans id="I8g_BK" />
+          <Trans id="I8g_BK" /* Explore all features */ />
         </DialogHeading>
         <div className="w-full columns-1 gap-x-10 sm:columns-2">
           {pricingSections.map((pricingSection) => (
@@ -532,13 +541,13 @@ export function LicensePricing({
                 {i18n._(pricingSection.title)}
               </Heading>
               <ul>
-                {pricingSection.items.map((item) => (
-                  <SplitRow as="li" py="1.5" key={item.label.id}>
-                    <Text scale="sm">{i18n._(item.label)}</Text>
-                    {item.icons ? (
+                {pricingSection.items.map((PricingSectionItem) => (
+                  <SplitRow as="li" py="1.5" key={PricingSectionItem.label.id}>
+                    <Text scale="sm">{i18n._(PricingSectionItem.label)}</Text>
+                    {PricingSectionItem.icons ? (
                       <InlineRow gap="1" noShrink>
-                        {item.icons.map((_Viewe3, index) => (
-                          <_Viewe3
+                        {PricingSectionItem.icons.map((Icon, index) => (
+                          <Icon
                             aria-hidden="true"
                             className="h-4 w-4 shrink-0"
                             width="100%"
@@ -547,9 +556,9 @@ export function LicensePricing({
                           />
                         ))}
                       </InlineRow>
-                    ) : item.logos ? (
+                    ) : PricingSectionItem.logos ? (
                       <InlineRow gap="1" noShrink>
-                        {item.logos.map((logo) =>
+                        {PricingSectionItem.logos.map((logo) =>
                           logo.icon ? (
                             <logo.icon
                               aria-hidden="true"
@@ -573,7 +582,7 @@ export function LicensePricing({
                               {logo.text}
                             </span>
                           ) : (
-                            <NameAltView
+                            <BrandLogo
                               name={logo.sprite}
                               alt={logo.alt}
                               className="block h-4 w-4 shrink-0 overflow-hidden rounded-full bg-white"
@@ -583,7 +592,7 @@ export function LicensePricing({
                         )}
                       </InlineRow>
                     ) : (
-                      <item.icon
+                      <PricingSectionItem.icon
                         aria-hidden="true"
                         className="h-4 w-4 shrink-0 text-slate-400 dark:text-slate-500"
                         width="100%"
@@ -603,13 +612,13 @@ export function LicensePricing({
             target="_blank"
             className="flex items-center justify-center gap-1 w-fit font-medium text-blue-600 dark:text-blue-400 mx-auto hover:underline text-center transition-all"
           >
-            <Trans id="EVqBJV" />
+            <Trans id="EVqBJV" /* Explore all available features */ />
             <ArrowRightIcon className="h-4 w-4 shrink-0" />
           </a>
         </Row>
       </Column>
       <Stack mt="24">
-        <ShowTitleView showTitle={true} />
+        <FrequentlyAskedQuestions showTitle={true} />
       </Stack>
       <PricingTooltip />
     </div>

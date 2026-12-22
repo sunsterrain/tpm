@@ -1,4 +1,4 @@
-export let dropdownAnchorClasses = {
+export const dropdownAnchorClasses = {
   "bottom end": "top-full end-0 mt-1",
   "bottom start": "top-full start-0 mt-1",
   "top start":

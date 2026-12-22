@@ -8,9 +8,9 @@ import {
   GradientBackdrop,
   LandingSectionSpacer,
   FeatureGrid,
-  ContentSectionClassNameTitleSectionClassNameView,
+  FeatureCard,
   landingCustomerLogos,
-  WidthHeightView16,
+  PanelLayoutIcon,
   SparkleQuillIcon,
   DatabaseKeyIcon,
   DocumentBlockedIcon,
@@ -19,7 +19,8 @@ import {
 import { SmallCloseIcon } from "../icons/ReactIconsFiveGlyphPack.jsx";
 import { WidgetsIcon } from "../icons/CloudOffAndGridIcons.jsx";
 import { SpriteImage, useSiteLocale } from "../i18n/SiteLocaleHook.jsx";
-import { joinClassNames } from "../ChatUtilities.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+import "../ChatUtilities.jsx";
 import { trackVercelEvent } from "../Account.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import {
@@ -34,12 +35,11 @@ import {
   ScrollAreaScrollbar,
   ScrollAreaThumb,
 } from "@radix-ui/react-scroll-area";
-import * as React from "react";
-import "react/jsx-runtime";
-import { LandingSaleBannerButtonView } from "./LandingSaleBannerButtonView.jsx";
-import { IncludeDarkModeView } from "./IncludeDarkModeView.jsx";
-import "./ReverseDurationView.jsx";
-import { TextColorsView } from "./TextColorsView.jsx";
+import { Fragment, useState } from "react";
+import { LandingSaleBannerButton } from "./LandingSaleBannerButton.jsx";
+import { ReviewSiteBadges } from "./ReviewSiteBadges.jsx";
+import "./OrbitingCircles.jsx";
+import { SparklesText } from "./SparklesText.jsx";
 import "./ModelComparisonDemo.jsx";
 import "./ConnectorSetupDemo.jsx";
 import "./AlternatingArrows.jsx";
@@ -74,18 +74,18 @@ export function LandingPage({
   showFooter = true,
   ctaText,
 }) {
-  let { _: _ } = useLingui(),
-    { localizeHref } = useSiteLocale(),
-    helper = () => {
-      trackVercelEvent("landing-get-lifetime-license-clicked");
-      setOpenBuy(true);
-    };
-  function _Viewf({ title: title2, items, className, showImageFirst = false }) {
-    let [count, setCount] = React.useState(0);
+  const { _ } = useLingui();
+  const { localizeHref } = useSiteLocale();
+  const handleThemedButtonClick = () => {
+    trackVercelEvent("landing-get-lifetime-license-clicked");
+    setOpenBuy(true);
+  };
+  function _Viewf({ title, items, className, showImageFirst = false }) {
+    const [count, setCount] = useState(0);
     return (
       <Stack space="10" className="max-w-6xl" mx="auto">
         <h2 className="mx-auto text-center text-5xl sm:text-6xl font-semibold">
-          {title2}
+          {title}
         </h2>
         <Stack
           layout="grid"
@@ -221,12 +221,12 @@ export function LandingPage({
           <ThemedButton
             data-element-id="landing-buy-license-button"
             data-element-key="feature-showcase"
-            onClick={helper}
+            onClick={handleThemedButtonClick}
             className="group w-fit"
           >
             {ctaText ||
               _({
-                id: "6arQoE",
+                id: "6arQoE" /* Get a lifetime license now */,
               })}
             <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
           </ThemedButton>
@@ -235,7 +235,7 @@ export function LandingPage({
     );
   }
   function _Viewb() {
-    let { i18n, _: _10 } = useLingui();
+    const { i18n, _: _10 } = useLingui();
     return (
       <Stack
         as="section"
@@ -256,7 +256,7 @@ export function LandingPage({
           className="text-4xl sm:text-5xl"
           weight="semibold"
         >
-          <Trans id="hN9FU1" />
+          <Trans id="hN9FU1" /* Need more details? Gotcha */ />
         </Heading>
         <Stack
           style={{
@@ -295,21 +295,23 @@ export function LandingPage({
         <ThemedButton
           data-element-id="landing-buy-license-button"
           data-element-key="all-features"
-          onClick={helper}
+          onClick={handleThemedButtonClick}
           className="group w-fit"
         >
           {ctaText ||
             _({
-              id: "6arQoE",
+              id: "6arQoE" /* Get a lifetime license now */,
             })}
           <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
         </ThemedButton>
       </Stack>
     );
   }
-  let callback = () => (
+  const callback = () => (
     <>
-      {withBanner ? <LandingSaleBannerButtonView onClick={helper} /> : null}
+      {withBanner ? (
+        <LandingSaleBannerButton onClick={handleThemedButtonClick} />
+      ) : null}
       {withHero ? (
         <>
           <div
@@ -348,14 +350,14 @@ export function LandingPage({
                     target="_blank"
                     data-tooltip-id="global"
                     data-tooltip-content={_({
-                      id: "VSZEwA",
+                      id: "VSZEwA" /* Explore our solution for teams */,
                     })}
                     href={localizeHref(
                       "https://custom.typingmind.com/?ref=typingmind",
                     )}
                     className="block text-sm md:text-lg text-gray-400 font-semibold hover:text-gray-600 transition hover:border-b-blue-500 border-gray-400 hover:border-solid border-transparent border-b -mb-[2px] group"
                   >
-                    <Trans id="2OR4ny" />
+                    <Trans id="2OR4ny" /* For Teams */ />
                   </a>
                 </>
               ) : null}
@@ -375,7 +377,7 @@ export function LandingPage({
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold">
                   <Trans
                     id="JkIU05"
-                    components={{
+                    /* The best <0> frontend for AI</0> */ components={{
                       0: (
                         <span
                           style={{
@@ -391,7 +393,9 @@ export function LandingPage({
                   />
                 </h1>
                 <p className="text-slate-800 text-lg sm:text-xl md:whitespace-nowrap">
-                  <Trans id="ppDL3t" />
+                  <Trans
+                    id="ppDL3t" /* Advanced chat UI for AI. All models in one place. Private and local. */
+                  />
                 </p>
               </Stack>
               <ResponsiveGrid
@@ -405,12 +409,12 @@ export function LandingPage({
                 <ThemedButton
                   data-element-id="landing-buy-license-button"
                   data-element-key="hero"
-                  onClick={helper}
+                  onClick={handleThemedButtonClick}
                   className="group !h-12 !px-5 sm:!px-6"
                 >
                   {ctaText ||
                     _({
-                      id: "Wc4YZZ",
+                      id: "Wc4YZZ" /* Get a lifetime license */,
                     })}
                   <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
                 </ThemedButton>
@@ -437,7 +441,7 @@ export function LandingPage({
                     outlineOffset
                     className="text-black/80 hover:text-black hover:bg-slate-200 focus-visible:outline-slate-900 sm:text-base leading-normal disabled:text-neutral-400 disabled:bg-gray-200 h-10"
                   >
-                    <Trans id="XjMylT" />
+                    <Trans id="XjMylT" /* Try for free */ />
                   </Button>
                 ) : null}
               </ResponsiveGrid>
@@ -454,27 +458,31 @@ export function LandingPage({
                     src="/assets/landing-page/user-avatars.webp"
                     className="w-[200px] aspect-[628/143]"
                     alt={_({
-                      id: "rQ9ctm",
+                      id: "rQ9ctm" /* 20,641+ happy customers use TypingMind daily */,
                     })}
                   />
                 </div>
                 <Paragraph scale="sm" className="text-slate-600" layout="start">
                   <Trans
                     id="POlfVr"
-                    components={{
+                    /* <0>20,641+</0> happy customers use TypingMind daily */ components={{
                       0: <b className="text-slate-900" />,
                     }}
                   />
                 </Paragraph>
               </Column>
-              <IncludeDarkModeView />
+              <ReviewSiteBadges />
               <GradientBackdrop />
             </Column>
           </div>
           <LandingSectionSpacer />
         </>
       ) : null}
-      <LandingBuyLicenseButton p={helper} ctaText={ctaText} m={_} />
+      <LandingBuyLicenseButton
+        p={handleThemedButtonClick}
+        ctaText={ctaText}
+        m={_}
+      />
       <LandingSectionSpacer />
       <Stack
         as="section"
@@ -496,10 +504,12 @@ export function LandingPage({
             weight="semibold"
             layout="center"
           >
-            <Trans id="EWYcuO" />
+            <Trans id="EWYcuO" /* Trusted by the world's top organizations */ />
           </Heading>
           <Paragraph scale="sm" className="text-slate-100">
-            <Trans id="qjExl5" />
+            <Trans
+              id="qjExl5" /* From universities and colleges, startups to Fortune 500 companies, TypingMind is the go-to... */
+            />
           </Paragraph>
         </Column>
         <ResponsiveGrid
@@ -526,12 +536,12 @@ export function LandingPage({
         <ThemedButton
           data-element-id="landing-buy-license-button"
           data-element-key="trusted-organizations"
-          onClick={helper}
+          onClick={handleThemedButtonClick}
           className="group"
         >
           {ctaText ||
             _({
-              id: "6arQoE",
+              id: "6arQoE" /* Get a lifetime license now */,
             })}
           <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
         </ThemedButton>
@@ -548,12 +558,12 @@ export function LandingPage({
       >
         <Column gap="4" align="center" justify="center">
           <GradientDotBadge>
-            <Trans id="I-dkiT" />
+            <Trans id="I-dkiT" /* Powerful features */ />
           </GradientDotBadge>
           <h2 className="text-4xl sm:text-6xl font-semibold">
             <Trans
               id="z2hWhS"
-              components={{
+              /* Bring more value to <0> every token</0> */ components={{
                 0: (
                   <span
                     style={{
@@ -569,17 +579,19 @@ export function LandingPage({
             />
           </h2>
           <Paragraph className="text-slate-700" scale="base">
-            <Trans id="CtE3I_" />
+            <Trans
+              id="CtE3I_" /* Advanced features to give you more control and power, effortlessly doubling your productiv... */
+            />
           </Paragraph>
         </Column>
         <FeatureGrid className="@[1000px]:auto-rows-[7.2rem] !gap-6">
-          <ContentSectionClassNameTitleSectionClassNameView
+          <FeatureCard
             title={_({
-              id: "4_xiC_",
+              id: "4_xiC_" /* Artifacts */,
             })}
             titleClassName="text-xl sm:text-2xl"
             description={_({
-              id: "jAc9Ep",
+              id: "jAc9Ep" /* Generate interactive and editable outputs, from documents and images to more complex codin... */,
             })}
             className="group relative col-span-1 flex flex-col justify-between overflow-hidden rounded border bg-white transform-gpu @[1000px]:col-start-1 @[1000px]:col-end-2 @[1000px]:row-start-1 @[1000px]:row-end-4"
             contentSectionClassName="flex justify-center mx-auto w-full relative overflow-hidden h-fit"
@@ -590,7 +602,7 @@ export function LandingPage({
                 decoding="async"
                 src="/assets/landing-page/use-llms-with-artifacts.webp"
                 alt={_({
-                  id: "j6cF6m",
+                  id: "j6cF6m" /* Use LLMs with artifacts - Generate interactive and editable outputs, from documents and im... */,
                 })}
               />
             </Stack>
@@ -599,14 +611,14 @@ export function LandingPage({
               decoding="async"
               src="/assets/landing-page/NCMncncHusmc.webp"
             />
-          </ContentSectionClassNameTitleSectionClassNameView>
-          <ContentSectionClassNameTitleSectionClassNameView
+          </FeatureCard>
+          <FeatureCard
             title={_({
-              id: "xS1NB0",
+              id: "xS1NB0" /* Project Folders */,
             })}
             titleClassName="text-xl sm:text-2xl"
             description={_({
-              id: "UBfqYL",
+              id: "UBfqYL" /* Build dedicated workspaces with chat history, knowledge bases, API content etc. */,
             })}
             className="group relative col-span-1 flex flex-col justify-between overflow-hidden rounded border bg-white transform-gpu @[1000px]:col-start-1 @[1000px]:col-end-2 @[1000px]:row-start-4 @[1000px]:row-end-7"
             contentSectionClassName="flex justify-center mx-auto w-full relative overflow-hidden h-fit"
@@ -622,7 +634,7 @@ export function LandingPage({
                 loading="lazy"
                 decoding="async"
                 alt={_({
-                  id: "zw0oWl",
+                  id: "zw0oWl" /* Projects - Build dedicated workspaces with chat history, knowledge bases, API content etc. */,
                 })}
                 src="/assets/landing-page/project-settings-claude-anthropic.webp"
               />
@@ -632,14 +644,14 @@ export function LandingPage({
               decoding="async"
               src="/assets/landing-page/NCMncncHusmc.webp"
             />
-          </ContentSectionClassNameTitleSectionClassNameView>
-          <ContentSectionClassNameTitleSectionClassNameView
+          </FeatureCard>
+          <FeatureCard
             title={_({
-              id: "AD2cb3",
+              id: "AD2cb3" /* Web search */,
             })}
             titleClassName="text-xl sm:text-2xl"
             description={_({
-              id: "XVe84B",
+              id: "XVe84B" /* Access real-time information from the internet to improve accuracy and expand AI knowledge */,
             })}
             className="group relative col-span-1 flex flex-col justify-between overflow-hidden rounded border bg-white transform-gpu @[1000px]:col-start-2 @[1000px]:col-end-2 @[1000px]:row-start-1 @[1000px]:row-end-3"
             contentSectionClassName="flex justify-center mx-auto w-full relative overflow-hidden h-fit"
@@ -656,7 +668,7 @@ export function LandingPage({
                 decoding="async"
                 src="/assets/landing-page/using-web-search.webp"
                 alt={_({
-                  id: "2cucmB",
+                  id: "2cucmB" /* Using web search - Access current online information with cited sources */,
                 })}
               />
             </Stack>
@@ -665,14 +677,14 @@ export function LandingPage({
               decoding="async"
               src="/assets/landing-page/NCMncncHusmc.webp"
             />
-          </ContentSectionClassNameTitleSectionClassNameView>
-          <ContentSectionClassNameTitleSectionClassNameView
+          </FeatureCard>
+          <FeatureCard
             title={_({
-              id: "S2nhz7",
+              id: "S2nhz7" /* Text-to-speech, Voice input */,
             })}
             titleClassName="text-xl sm:text-2xl"
             description={_({
-              id: "Mieyaz",
+              id: "Mieyaz" /* Use voice commands and listen to AI responses */,
             })}
             className="group relative col-span-1 flex flex-col justify-between overflow-hidden rounded border bg-white transform-gpu @[1000px]:col-start-2 @[1000px]:col-end-2 @[1000px]:row-start-3 @[1000px]:row-end-5"
             contentSectionClassName="relative p-4 flex items-center justify-center overflow-hidden h-fit"
@@ -682,7 +694,7 @@ export function LandingPage({
                 loading="lazy"
                 decoding="async"
                 alt={_({
-                  id: "_c9X-N",
+                  id: "_c9X-N" /* Text-to-speech, Voice input - Use voice commands and listen to AI responses */,
                 })}
                 src="/assets/landing-page/voice-input-and-text-to-speech.webp"
               />
@@ -692,14 +704,14 @@ export function LandingPage({
               decoding="async"
               src="/assets/landing-page/NCMncncHusmc.webp"
             />
-          </ContentSectionClassNameTitleSectionClassNameView>
-          <ContentSectionClassNameTitleSectionClassNameView
+          </FeatureCard>
+          <FeatureCard
             title={_({
-              id: "y-PYsn",
+              id: "y-PYsn" /* Interactive Canvas editor */,
             })}
             titleClassName="text-xl sm:text-2xl"
             description={_({
-              id: "1B_wJd",
+              id: "1B_wJd" /* Collaborate with AI on writing and coding beyond basic chat */,
             })}
             className="group @[600px]:col-span-2 flex flex-col justify-between overflow-hidden rounded border bg-white transform-gpu @[1000px]:col-start-3 @[1000px]:col-end-3 @[1000px]:row-start-1 @[1000px]:row-end-4"
             contentSectionClassName="flex justify-center mx-auto w-full relative overflow-hidden h-fit"
@@ -717,9 +729,9 @@ export function LandingPage({
                 src="/assets/landing-page/interactive-canvas-editor-chatgpt.webp"
               />
             </Stack>
-            <TextColorsView
+            <SparklesText
               text={_({
-                id: "Zty_IJ",
+                id: "Zty_IJ" /* Canvas */,
               })}
               className="text-transparent absolute inset-0 self-center"
             />
@@ -729,14 +741,14 @@ export function LandingPage({
               className="w-full overflow-hidden h-48 inset-x-0 absolute z-10 bottom-0"
               src="/assets/landing-page/NCMncncHusmc.webp"
             />
-          </ContentSectionClassNameTitleSectionClassNameView>
-          <ContentSectionClassNameTitleSectionClassNameView
+          </FeatureCard>
+          <FeatureCard
             title={_({
-              id: "bXZ7F0",
+              id: "bXZ7F0" /* Chat with documents */,
             })}
             titleClassName="text-xl sm:text-2xl"
             description={_({
-              id: "jJmaRb",
+              id: "jJmaRb" /* Securely analyze and discuss uploaded documents */,
             })}
             className="group relative col-span-1 flex flex-col justify-between overflow-hidden rounded border bg-white transform-gpu @[1000px]:col-start-3 @[1000px]:col-end-3 @[1000px]:row-start-4 @[1000px]:row-end-7"
             contentSectionClassName="flex justify-center mx-auto w-full relative overflow-hidden h-fit"
@@ -752,7 +764,7 @@ export function LandingPage({
                 loading="lazy"
                 decoding="async"
                 alt={_({
-                  id: "R56-t9",
+                  id: "R56-t9" /* Chat with documents - Chat with PDFs, images, and more. */,
                 })}
                 src="/assets/landing-page/chat-with-documents.webp"
               />
@@ -762,14 +774,14 @@ export function LandingPage({
               decoding="async"
               src="/assets/landing-page/NCMncncHusmc.webp"
             />
-          </ContentSectionClassNameTitleSectionClassNameView>
-          <ContentSectionClassNameTitleSectionClassNameView
+          </FeatureCard>
+          <FeatureCard
             title={_({
-              id: "vHBIc1",
+              id: "vHBIc1" /* Easily manage all chats */,
             })}
             titleClassName="text-xl sm:text-2xl"
             description={_({
-              id: "Plp849",
+              id: "Plp849" /* Organize conversations with search, tags, filter and more */,
             })}
             className="group relative col-span-1 flex flex-col justify-between overflow-hidden rounded border bg-white transform-gpu @[1000px]:col-start-2 @[1000px]:col-end-2 @[1000px]:row-start-5 @[1000px]:row-end-7"
             contentSectionClassName="flex justify-center mx-auto w-full relative overflow-hidden h-fit"
@@ -785,7 +797,7 @@ export function LandingPage({
                 loading="lazy"
                 decoding="async"
                 alt={_({
-                  id: "ar-Mg5",
+                  id: "ar-Mg5" /* Easily manage all chats - Organize conversations with search, tags, filter and more. */,
                 })}
                 src="/assets/landing-page/easily-manage-chats.webp"
               />
@@ -795,23 +807,27 @@ export function LandingPage({
               decoding="async"
               src="/assets/landing-page/NCMncncHusmc.webp"
             />
-          </ContentSectionClassNameTitleSectionClassNameView>
+          </FeatureCard>
         </FeatureGrid>
         <ThemedButton
           data-element-id="landing-buy-license-button"
           data-element-key="chat-management"
-          onClick={helper}
+          onClick={handleThemedButtonClick}
           className="group w-fit"
         >
           {ctaText ||
             _({
-              id: "6arQoE",
+              id: "6arQoE" /* Get a lifetime license now */,
             })}
           <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
         </ThemedButton>
       </Stack>
       <LandingSectionSpacer />
-      <LandingTrustpilotReviewLink m={_} p={helper} ctaText={ctaText} />
+      <LandingTrustpilotReviewLink
+        m={_}
+        p={handleThemedButtonClick}
+        ctaText={ctaText}
+      />
       <LandingSectionSpacer />
       <Stack px="4" pxSm="6" pxLg="8" mx="auto" space="8">
         <CenteredRow
@@ -826,14 +842,14 @@ export function LandingPage({
           weight="medium"
         >
           <GradientDot />
-          <Trans id="qbgW-C" />
+          <Trans id="qbgW-C" /* Highlights */ />
         </CenteredRow>
         <_Viewf
           title={
             <>
               <Trans
                 id="2GPk5C"
-                components={{
+                /* Build smart <0> AI agents</0> */ components={{
                   0: <Text inlineBlock />,
                 }}
               />
@@ -842,66 +858,66 @@ export function LandingPage({
           items={[
             {
               text: _({
-                id: "P3gmzM",
+                id: "P3gmzM" /* Add your training files */,
               }),
               description: _({
-                id: "dOgvOP",
+                id: "dOgvOP" /* Upload documents, PDFs, or text files to train your AI agent with custom knowledge. Your a... */,
               }),
               image: "/assets/landing-page/upload-documents-for-ai-agents.webp",
             },
             {
               text: _({
-                id: "2j50A2",
+                id: "2j50A2" /* Fetch real-time data with dynamic APIs */,
               }),
               description: _({
-                id: "h9jyeu",
+                id: "h9jyeu" /* Connect your agent to live data sources through APIs. Enable real-time information access... */,
               }),
               image:
                 "/assets/landing-page/fetch-real-time-data-with-dynamic-context-via-api-for-ai-agents.webp",
             },
             {
               text: _({
-                id: "xbmN3R",
+                id: "xbmN3R" /* Interact with other systems via plugins */,
               }),
               description: _({
-                id: "l2gLAg",
+                id: "l2gLAg" /* Use plugins to boost AI agents with advanced skills like sending Slack notifications, acce... */,
               }),
               image: "/assets/landing-page/connect-plugins-for-ai-agents.webp",
             },
             {
               text: _({
-                id: "1gfkzT",
+                id: "1gfkzT" /* Assign any LLM for the agents */,
               }),
               description: _({
-                id: "MECeFr",
+                id: "MECeFr" /* Designate a specific AI model to the agent, along with instructions and a custom prompt. L... */,
               }),
               image: "/assets/landing-page/assign-any-llms-for-ai-agents.webp",
             },
             {
               text: _({
-                id: "W8qt-x",
+                id: "W8qt-x" /* Prompt chaining */,
               }),
               description: _({
-                id: "RErmq8",
+                id: "RErmq8" /* Create multi-step prompt chains that tag multiple AI agents into the flow. Each agent can... */,
               }),
               image: "/assets/landing-page/ai-agents-promt-chaining.webp",
             },
             {
               text: _({
-                id: "c3nIan",
+                id: "c3nIan" /* Add a voice for the agent */,
               }),
               description: _({
-                id: "7yyLtw",
+                id: "7yyLtw" /* Give your AI agent a voice with text-to-speech capabilities. Enable natural voice interact... */,
               }),
               image:
                 "/assets/landing-page/add-text-to-speech-to-ai-agents.webp",
             },
             {
               text: _({
-                id: "iQILYA",
+                id: "iQILYA" /* Over 50 pre-built specialized AI Agents */,
               }),
               description: _({
-                id: "-WzXb6",
+                id: "-WzXb6" /* Enjoy our ready-to-use AI agents built for specific tasks with necessary plugins like Pro... */,
               }),
               image: "/assets/landing-page/over-50-pre-built-agents.webp",
             },
@@ -913,7 +929,7 @@ export function LandingPage({
         <h2 className="px-4 sm:px-6 lg:px-8 mx-auto text-center text-5xl sm:text-6xl font-semibold">
           <Trans
             id="s_zDAe"
-            components={{
+            /* Use plugins or <0> build your own</0> */ components={{
               0: <Text inlineBlock />,
             }}
           />
@@ -938,37 +954,37 @@ export function LandingPage({
             {[
               {
                 text: _({
-                  id: "dftmgu",
+                  id: "dftmgu" /* Multiple plugins available */,
                 }),
                 shorterText: _({
-                  id: "B94Hx2",
+                  id: "B94Hx2" /* Pre-built plugins */,
                 }),
                 icon: WidgetsIcon,
               },
               {
                 text: _({
-                  id: "65XUfL",
+                  id: "65XUfL" /* Create any plugins */,
                 }),
                 shorterText: _({
-                  id: "65XUfL",
+                  id: "65XUfL" /* Create any plugins */,
                 }),
-                icon: WidthHeightView16,
+                icon: PanelLayoutIcon,
               },
               {
                 text: _({
-                  id: "gJ_REq",
+                  id: "gJ_REq" /* Fully customizable outputs */,
                 }),
                 shorterText: _({
-                  id: "40XiIe",
+                  id: "40XiIe" /* Customizable outputs */,
                 }),
                 icon: SparkleQuillIcon,
               },
               {
                 text: _({
-                  id: "1D-V-f",
+                  id: "1D-V-f" /* Flexible to any integration */,
                 }),
                 shorterText: _({
-                  id: "LG2e24",
+                  id: "LG2e24" /* Easy integration */,
                 }),
                 icon: ShareIcon,
               },
@@ -999,12 +1015,12 @@ export function LandingPage({
         <ThemedButton
           data-element-id="landing-buy-license-button"
           data-element-key="plugins"
-          onClick={helper}
+          onClick={handleThemedButtonClick}
           className="group w-fit"
         >
           {ctaText ||
             _({
-              id: "6arQoE",
+              id: "6arQoE" /* Get a lifetime license now */,
             })}
           <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
         </ThemedButton>
@@ -1030,7 +1046,7 @@ export function LandingPage({
         >
           <Column gap="4">
             <GradientDotBadge>
-              <Trans id="nKiOIS" />
+              <Trans id="nKiOIS" /* Privacy & Security */ />
             </GradientDotBadge>
             <Heading
               layout="start"
@@ -1039,7 +1055,7 @@ export function LandingPage({
             >
               <Trans
                 id="WydMIq"
-                components={{
+                /* Privacy-first <0>AI workspace</0> */ components={{
                   0: <Text inlineBlock />,
                 }}
               />
@@ -1056,29 +1072,29 @@ export function LandingPage({
             {[
               {
                 title: _({
-                  id: "kS-qp0",
+                  id: "kS-qp0" /* Data stored locally by default */,
                 }),
                 icon: DatabaseKeyIcon,
                 description: _({
-                  id: "91xk7U",
+                  id: "91xk7U" /* Your data stays on your device by default, ensuring maximum privacy and security. */,
                 }),
               },
               {
                 title: _({
-                  id: "lNEINd",
+                  id: "lNEINd" /* No training on your data */,
                 }),
                 icon: DocumentBlockedIcon,
                 description: _({
-                  id: "oi9JHD",
+                  id: "oi9JHD" /* Your conversations are never used for AI training, guaranteeing complete confidentiality. */,
                 }),
               },
               {
                 title: _({
-                  id: "J4n8Y4",
+                  id: "J4n8Y4" /* Encryption with password */,
                 }),
                 icon: PasswordFieldIcon,
                 description: _({
-                  id: "DeOuPK",
+                  id: "DeOuPK" /* Secure your API credentials with password encryption for an extra layer of protection. */,
                 }),
               },
             ].map((item, index) => (
@@ -1095,12 +1111,12 @@ export function LandingPage({
         <ThemedButton
           data-element-id="landing-buy-license-button"
           data-element-key="security"
-          onClick={helper}
+          onClick={handleThemedButtonClick}
           className="w-fit mx-auto group"
         >
           {ctaText ||
             _({
-              id: "6arQoE",
+              id: "6arQoE" /* Get a lifetime license now */,
             })}
           <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
         </ThemedButton>
@@ -1117,7 +1133,7 @@ export function LandingPage({
       >
         <Column textAlign="start" gap="4">
           <GradientDotBadge>
-            <Trans id="VUZDlr" />
+            <Trans id="VUZDlr" /* Testimonials */ />
           </GradientDotBadge>
           <ResponsiveGrid
             columns={{
@@ -1133,25 +1149,27 @@ export function LandingPage({
           >
             <Stack space="2">
               <h2 className="text-5xl sm:text-6xl font-semibold">
-                <Trans id="43OfE5" />
+                <Trans id="43OfE5" /* What our customers say */ />
               </h2>
               <Paragraph className="text-slate-700" scale="base">
-                <Trans id="xigP7E" />
+                <Trans
+                  id="xigP7E" /* With hundreds of thousands of productive users using TypingMind daily, here's what they ha... */
+                />
               </Paragraph>
             </Stack>
-            <IncludeDarkModeView size="small" />
+            <ReviewSiteBadges size="small" />
           </ResponsiveGrid>
         </Column>
         <TestimonialsCarousel />
         <ThemedButton
           data-element-id="landing-buy-license-button"
           data-element-key="testimonials"
-          onClick={helper}
+          onClick={handleThemedButtonClick}
           className="w-fit mx-auto group"
         >
           {ctaText ||
             _({
-              id: "6arQoE",
+              id: "6arQoE" /* Get a lifetime license now */,
             })}
           <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
         </ThemedButton>
@@ -1160,7 +1178,7 @@ export function LandingPage({
       <_Viewb />
       {showFooter ? (
         <MarketingFooter
-          handleBuyLicenseKey={helper}
+          handleBuyLicenseKey={handleThemedButtonClick}
           handleTryForFree={() => setOpen(false)}
         />
       ) : null}
@@ -1168,7 +1186,7 @@ export function LandingPage({
   );
   return withPopup ? (
     <>
-      <Transition show={open} as={React.Fragment} afterLeave={onClosed}>
+      <Transition show={open} as={Fragment} afterLeave={onClosed}>
         <Dialog
           data-element-id="landing-dialog"
           as="div"
@@ -1176,7 +1194,7 @@ export function LandingPage({
           onClose={() => setOpen(false)}
         >
           <TransitionChild
-            as={React.Fragment}
+            as={Fragment}
             enter="ease-out duration-300"
             enterFrom="opacity-0"
             enterTo="opacity-100"
@@ -1196,7 +1214,7 @@ export function LandingPage({
               paddingSm="0"
             >
               <TransitionChild
-                as={React.Fragment}
+                as={Fragment}
                 enter="ease-out duration-700"
                 enterFrom="opacity-0 translate-y-40"
                 enterTo="opacity-100 translate-y-0"

@@ -5,22 +5,18 @@ import "../ChatPage.jsx";
 import { DEFAULT_FAVICON_URL } from "../state/ApplicationConstants.jsx";
 import { ModelAndProviderIcons } from "../providers/ModelAndProviderIcons.jsx";
 import { ChatTitleRegeneration } from "../chat/ChatTitleRegeneration.jsx";
-import {
-  getMessageText,
-  joinClassNames,
-  formatLocalizedDate,
-} from "../ChatUtilities.jsx";
+import { getMessageText, formatLocalizedDate } from "../ChatUtilities.jsx";
 import { useInstalledModels } from "../providers/InstalledModelsHook.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import * as React from "react";
-import "react/jsx-runtime";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Field } from "../components/ui/Field.jsx";
 import { IconButton } from "../components/ui/IconButton.jsx";
 import { InlineRow } from "../components/ui/InlineRow.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
 export function ChatMinimap({
   chatTitle,
   messages,
@@ -30,25 +26,25 @@ export function ChatMinimap({
   buttonRef,
   onRegenerateTitleClicked,
 }) {
-  let { getModelInfo } = useInstalledModels(),
-    divRef = React.useRef(null),
-    ref = React.useRef(onClose),
-    [value, setValue] = React.useState(""),
-    text = useDebouncedState(value, 300, "");
-  React.useEffect(() => {
-    ref.current = onClose;
+  const { getModelInfo } = useInstalledModels();
+  const divRef = useRef(null);
+  const onCloseRef = useRef(onClose);
+  const [value, setValue] = useState("");
+  const text = useDebouncedState(value, 300, "");
+  useEffect(() => {
+    onCloseRef.current = onClose;
   }, [onClose]);
-  let items = React.useMemo(() => {
-    let callback = (value2) =>
-      (value2.type === "tm_multi_responses"
+  const items = useMemo(() => {
+    const getMessageText2 = (message) =>
+      (message.type === "tm_multi_responses"
         ? getMessageText(
-            value2.responses.find(
+            message.responses.find(
               (response) =>
                 response.id ===
-                (value2.primaryResponseID || value2.responses[0]?.id),
+                (message.primaryResponseID || message.responses[0]?.id),
             )?.messages?.[0]?.content,
           )
-        : getMessageText(value2.content)) || "";
+        : getMessageText(message.content)) || "";
     return messages
       .filter(
         (message) =>
@@ -58,28 +54,34 @@ export function ChatMinimap({
           message.type !== "character-welcome-message" &&
           message.type !== "training-message" &&
           (!text ||
-            callback(message)?.toLowerCase().includes(text.toLowerCase())),
+            getMessageText2(message)
+              ?.toLowerCase()
+              .includes(text.toLowerCase())),
       )
-      .map((item) => {
-        let amount,
-          text2 = callback(item);
+      .map((message) => {
+        let amount;
+        const messageText = getMessageText2(message);
         if (text) {
-          let value2 = Math.max(
-              0,
-              text2.toLowerCase().indexOf(text.toLowerCase()) - 20,
-            ),
-            value3 = Math.max(value2 + 50, value2 + text.length + 20);
+          const value2 = Math.max(
+            0,
+            messageText.toLowerCase().indexOf(text.toLowerCase()) - 20,
+          );
+          const value3 = Math.max(value2 + 50, value2 + text.length + 20);
           amount =
             (value2 > 0 ? "... " : "") +
-            text2.slice(value2, value3) +
-            (value3 < text2.length ? " ..." : "");
-        } else amount = text2.length > 50 ? text2.slice(0, 50) + "..." : text2;
+            messageText.slice(value2, value3) +
+            (value3 < messageText.length ? " ..." : "");
+        } else
+          amount =
+            messageText.length > 50
+              ? messageText.slice(0, 50) + "..."
+              : messageText;
         return {
-          ...item,
+          ...message,
           content: amount,
           highlightedContent: ((text3, text4) => {
             if (!text4) return text3 || "";
-            let replaced = text4.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            const replaced = text4.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
             return text3
               .split(RegExp(`(${replaced})`, "gi"))
               .map((item2, index) =>
@@ -93,21 +95,26 @@ export function ChatMinimap({
         };
       });
   }, [messages, text]);
-  React.useEffect(() => {
-    let handleMousedown = (event) => {
-      (buttonRef.current && buttonRef.current.contains(event.target)) ||
-        (divRef.current &&
-          !divRef.current.contains(event.target) &&
-          ref.current());
+  useEffect(() => {
+    const handleMousedown = (event) => {
+      if (
+        !(buttonRef.current && buttonRef.current.contains(event.target)) &&
+        divRef.current &&
+        !divRef.current.contains(event.target)
+      ) {
+        onCloseRef.current();
+      }
     };
     document.addEventListener("mousedown", handleMousedown);
     return () => {
       document.removeEventListener("mousedown", handleMousedown);
     };
   }, [buttonRef]);
-  React.useEffect(() => {
-    let handleKeydown = (event) => {
-      event.key === "Escape" && ref.current();
+  useEffect(() => {
+    const handleKeydown = (event) => {
+      if (event.key === "Escape") {
+        onCloseRef.current();
+      }
     };
     document.addEventListener("keydown", handleKeydown);
     return () => {
@@ -135,7 +142,7 @@ export function ChatMinimap({
             layout="none"
             type="search"
             placeholder={i18n._({
-              id: "BWF1kC",
+              id: "BWF1kC" /* Search messages... */,
             })}
             value={value}
             onChange={(event) => setValue(event.target.value)}
@@ -170,7 +177,7 @@ export function ChatMinimap({
               extraClassName="italic"
               textSize="sm"
             >
-              <Trans id="NaaEPI" />{" "}
+              <Trans id="NaaEPI" /* No messages to display. */ />{" "}
             </Stack>
           ) : (
             items.map((item) => (
@@ -193,8 +200,9 @@ export function ChatMinimap({
                   truncate
                   onClick={() => {
                     onMessageSelected(item.uuid);
-                    window.matchMedia("(max-width: 640px)").matches &&
+                    if (window.matchMedia("(max-width: 640px)").matches) {
                       onClose();
+                    }
                   }}
                   type="button"
                 >
@@ -210,7 +218,7 @@ export function ChatMinimap({
                           className="w-6 h-6 user-avatar object-cover error-fallback-slate"
                           src={userProfilePicURL}
                           alt={i18n._({
-                            id: "fVja9T",
+                            id: "fVja9T" /* User profile */,
                           })}
                         />
                       ) : (

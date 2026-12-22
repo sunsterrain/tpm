@@ -1,19 +1,19 @@
-export function replaceFirstTextPart(value, value2) {
-  if (!Array.isArray(value)) return value2;
-  let index = value.findIndex((item) => item.type === "text");
-  return -1 === index
+export function replaceFirstTextPart(messageContent, content) {
+  if (!Array.isArray(messageContent)) return content;
+  const index = messageContent.findIndex((item) => item.type === "text");
+  return index === -1
     ? [
         {
           type: "text",
-          text: value2,
+          text: content,
         },
-        ...value,
+        ...messageContent,
       ]
-    : value.map((item, index2) =>
+    : messageContent.map((item, index2) =>
         index2 === index
           ? {
               ...item,
-              text: value2,
+              text: content,
             }
           : item,
       );

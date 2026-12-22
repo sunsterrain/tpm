@@ -1,5 +1,5 @@
 import { LabeledCheckbox } from "../ui/LabeledCheckbox.jsx";
-import { JoinClassNames } from "../ui/JoinClassNames.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { ChecklistIcon } from "../icons/ChecklistIcon.jsx";
 import { McpsStoreDetailBreadcrumbButton } from "./McpStoreViews/McpsStoreDetailBreadcrumbButton.jsx";
@@ -13,9 +13,8 @@ import { PlusIcon } from "../ChatStorage.jsx";
 import McpIntegrationCatalog from "../data/McpIntegrationCatalog.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
-import * as React from "react";
+import { useEffect, useMemo, useState } from "react";
 import { McpConnectionForm } from "./McpConnectionForm.jsx";
-import "react/jsx-runtime";
 import { Button } from "../components/ui/Button.jsx";
 import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
@@ -41,99 +40,99 @@ export function McpStore({
   onAddNew,
   locked = false,
 }) {
-  let { _: _10 } = useLingui(),
-    [text, setText] = React.useState(""),
-    value = searchQuery ?? text,
-    [state, setState] = React.useState(null),
-    [isDisabled, setIsDisabled] = React.useState(false),
-    [_, callback] = React.useState(false),
-    [flag, setFlag] = React.useState(false),
-    [flag2, setFlag2] = React.useState(false),
-    [items, setItems] = React.useState([]),
-    [flag3, setFlag3] = React.useState(false),
-    items2 = React.useMemo(
-      () =>
-        McpIntegrationCatalog.filter((item) => {
-          if (value === "") return true;
-          let lowerCased = value.toLowerCase();
-          return (
-            (item.name || "").toLowerCase().includes(lowerCased) ||
-            (item.oneLiner || "").toLowerCase().includes(lowerCased) ||
-            (item.description || "").toLowerCase().includes(lowerCased)
-          );
-        }),
-      [value],
-    );
-  React.useEffect(() => {
+  const { _: _10 } = useLingui();
+  const [text, setText] = useState("");
+  const searchKeyword = searchQuery ?? text;
+  const [state, setState] = useState(null);
+  const [isDisabled, setIsDisabled] = useState(false);
+  const [_, callback] = useState(false);
+  const [flag, setFlag] = useState(false);
+  const [showRow, setFlag2] = useState(false);
+  const [items, setItems] = useState([]);
+  const [flag3, setFlag3] = useState(false);
+  const items2 = useMemo(
+    () =>
+      McpIntegrationCatalog.filter((item) => {
+        if (searchKeyword === "") return true;
+        const lowerCased = searchKeyword.toLowerCase();
+        return (
+          (item.name || "").toLowerCase().includes(lowerCased) ||
+          (item.oneLiner || "").toLowerCase().includes(lowerCased) ||
+          (item.description || "").toLowerCase().includes(lowerCased)
+        );
+      }),
+    [searchKeyword],
+  );
+  useEffect(() => {
     callback(false);
     setFlag(false);
   }, [state]);
-  let callback2 = async (items3, value2) => {
-      setIsDisabled(true);
-      try {
-        await onAddConnections(
-          items3.map((item) => ({
-            url: item.url,
-            name: item.name,
-            description: item.description || undefined,
-            iconURL: getPluginIconUrl(item) || undefined,
-            createdAt: new Date(),
-          })),
-          value2,
-        );
-      } catch (error) {
-        console.error("Error creating MCP connection:", error);
-        toast.error(
-          error.message ||
-            _10({
-              id: "G1kxnu",
-            }),
-        );
-      }
-      setIsDisabled(false);
-    },
-    callback3 = (value2) =>
-      callback2([value2], {
-        openSettings: true,
-      }),
-    mapped = items2.map((item) => item.url),
-    isChecked =
-      mapped.length > 0 && mapped.every((item) => items.includes(item)),
-    value3 = (
-      <Button
-        data-element-id="mcps-store-select-multiple-button"
-        type="button"
-        onClick={() => setFlag2(true)}
-        variant="menu"
-        rounded="xl"
-        layout="rowCenter"
-        transition="colors"
-        box="square"
-        noShrink
-        className="h-10"
-        data-tooltip-id="global"
-        data-tooltip-content={_10({
-          id: "xwI_lX",
-        })}
-        aria-label={_10({
-          id: "xwI_lX",
-        })}
-      >
-        <ChecklistIcon className="w-5 h-5" />
-      </Button>
-    ),
-    value4 = hideAddButton ? null : (
-      <ThemedButton
-        data-element-id="mcps-store-add-button"
-        onClick={() => setFlag3(true)}
-        className="sm:w-fit w-full max-w-sm whitespace-nowrap"
-      >
-        <PlusIcon className="w-4 h-4 shrink-0" />
-        <span>
-          <Trans id="wIoM8K" />
-        </span>
-      </ThemedButton>
-    );
+  const handleAddConnections = async (items3, value2) => {
+    setIsDisabled(true);
+    try {
+      await onAddConnections(
+        items3.map((item) => ({
+          url: item.url,
+          name: item.name,
+          description: item.description || undefined,
+          iconURL: getPluginIconUrl(item) || undefined,
+          createdAt: new Date(),
+        })),
+        value2,
+      );
+    } catch (error) {
+      console.error("Error creating MCP connection:", error);
+      toast.error(
+        error.message ||
+          _10({
+            id: "G1kxnu" /* Failed to create MCP connection */,
+          }),
+      );
+    }
+    setIsDisabled(false);
+  };
+  const handleAddConnections2 = (value2) =>
+    handleAddConnections([value2], {
+      openSettings: true,
+    });
+  const mapped = items2.map((item) => item.url);
+  const isChecked =
+    mapped.length > 0 && mapped.every((item) => items.includes(item));
+  const buttonNode = (
+    <Button
+      data-element-id="mcps-store-select-multiple-button"
+      type="button"
+      onClick={() => setFlag2(true)}
+      variant="menu"
+      rounded="xl"
+      layout="rowCenter"
+      transition="colors"
+      box="square"
+      noShrink
+      className="h-10"
+      data-tooltip-id="global"
+      data-tooltip-content={_10({
+        id: "xwI_lX" /* Select multiple */,
+      })}
+      aria-label={_10({
+        id: "xwI_lX" /* Select multiple */,
+      })}
+    >
+      <ChecklistIcon className="w-5 h-5" />
+    </Button>
+  );
+  const themedButtonNode = hideAddButton ? null : (
+    <ThemedButton
+      data-element-id="mcps-store-add-button"
+      onClick={() => setFlag3(true)}
+      className="sm:w-fit w-full max-w-sm whitespace-nowrap"
+    >
+      <PlusIcon className="w-4 h-4 shrink-0" />
+      <span>
+        <Trans id="wIoM8K" /* Add MCP */ />
+      </span>
+    </ThemedButton>
+  );
   if (flag3)
     return (
       <Column fullHeight minHeightZero>
@@ -146,11 +145,11 @@ export function McpStore({
             }}
             variant="linkMuted"
           >
-            <Trans id="-45XiS" />
+            <Trans id="-45XiS" /* MCPs */ />
           </LinkButton>
           <Text tone="body">/</Text>
           <Paragraph tone="strong" weight="semibold">
-            <Trans id="dn-x7E" />
+            <Trans id="dn-x7E" /* Add URL */ />
           </Paragraph>
         </Row>
         <Stack
@@ -174,74 +173,74 @@ export function McpStore({
       </Column>
     );
   if (state) {
-    let { name } = state,
-      length = state.toolNames?.length || 0;
+    const { name } = state;
+    const length = state.toolNames?.length || 0;
     return (
       <McpsStoreDetailBreadcrumbButton
         headerLeading={headerLeading}
-        k={setState}
+        setState={setState}
         onDetailChange={onDetailChange}
-        O={callback}
+        O10={callback}
         w={state}
-        F={callback3}
+        handleAddConnections={handleAddConnections2}
         y={isDisabled}
-        S={setFlag}
-        C={flag}
+        setFlag={setFlag}
+        C10={flag}
         name={name}
         oauthCallbackURL={oauthCallbackURL}
-        f={_10}
-        l={length}
+        callback2={_10}
+        length={length}
         _={_}
       />
     );
   }
-  let length2 = items.length;
+  const length = items.length;
   return (
-    <Column className={JoinClassNames(embedded ? "" : "h-full min-h-0")}>
+    <Column className={joinClassNames(embedded ? "" : "h-full min-h-0")}>
       <LeadingHiddenView
         hidden={embedded}
-        title={hideTitle ? null : <Trans id="-45XiS" />}
+        title={hideTitle ? null : <Trans id="-45XiS" /* MCPs */ />}
         leading={headerLeading}
       >
         <SearchExpandButtonView
           data-element-id="mcps-store-search-input"
           type="search"
           placeholder={_10({
-            id: "A1taO8",
+            id: "A1taO8" /* Search */,
           })}
-          value={value}
+          value={searchKeyword}
           onChange={(event) => setText(event.target.value)}
-          containerClassName={JoinClassNames(
+          containerClassName={joinClassNames(
             "flex-1 min-w-0 md:flex-initial",
             hideTitle ? "md:w-1/2" : "md:w-full",
           )}
         />
-        {value3}
-        {value4}
+        {buttonNode}
+        {themedButtonNode}
       </LeadingHiddenView>
       <Column grow overflow="yAuto" minHeightZero scrollbar gap="4">
-        {flag2 ? (
+        {showRow ? (
           <Row gap="8">
             <LabeledCheckbox
               data-element-id="mcps-store-select-all-checkbox"
               checked={isChecked}
               onChange={() => {
                 setItems((previousItems) => {
-                  let filtered = previousItems.filter(
+                  const filtered = previousItems.filter(
                     (previousItem) => !mapped.includes(previousItem),
                   );
                   return isChecked ? filtered : [...filtered, ...mapped];
                 });
               }}
               label={_10({
-                id: "wgNoIs",
+                id: "wgNoIs" /* Select all */,
               })}
             />
             <CenteredRow gap="2" className="whitespace-nowrap">
               <ThemedButton
                 data-element-id="mcps-store-install-selected-button"
                 onClick={() => {
-                  callback2(
+                  handleAddConnections(
                     McpIntegrationCatalog.filter((item) =>
                       items.includes(item.url),
                     ),
@@ -255,8 +254,8 @@ export function McpStore({
                 <span>
                   <Trans
                     id="KRpGbc"
-                    values={{
-                      selectedCount: length2,
+                    /* Install ({selectedCount}) */ values={{
+                      selectedCount: length,
                     }}
                   />
                 </span>
@@ -270,19 +269,19 @@ export function McpStore({
                 theme="white"
               >
                 <span>
-                  <Trans id="dEgA5A" />
+                  <Trans id="dEgA5A" /* Cancel */ />
                 </span>
               </ThemedButton>
             </CenteredRow>
           </Row>
         ) : null}
         <ContainerBox overflow="auto">
-          {value && items2.length === 0 ? (
+          {searchKeyword && items2.length === 0 ? (
             <EmptyStateText>
               <Trans
                 id="RPBPwu"
-                values={{
-                  searchKeyword: value,
+                /* No MCPs found for "{searchKeyword}" */ values={{
+                  searchKeyword,
                 }}
               />
             </EmptyStateText>
@@ -347,7 +346,7 @@ export function McpStore({
                     </Stack>
                   </Row>
                 </SplitRow>
-                {flag2 ? (
+                {showRow ? (
                   <div
                     data-element-id="mcps-store-item-select-panel"
                     onClick={(event) => event.stopPropagation()}
@@ -356,9 +355,9 @@ export function McpStore({
                       data-element-id="mcps-store-item-checkbox"
                       checked={items.includes(item.url)}
                       onChange={() => {
-                        var url;
+                        let url;
                         url = item.url;
-                        return void setItems((previousItems) =>
+                        setItems((previousItems) =>
                           previousItems.includes(url)
                             ? previousItems.filter(
                                 (previousItem) => previousItem !== url,
@@ -374,7 +373,7 @@ export function McpStore({
                       data-element-id="mcps-store-item-install-button"
                       onClick={(event) => {
                         event.stopPropagation();
-                        callback3(item);
+                        handleAddConnections2(item);
                       }}
                       disabled={isDisabled}
                       mutedWhenDisabled
@@ -388,19 +387,19 @@ export function McpStore({
                       border
                       className="hover:bg-slate-900/20 active:bg-slate-900/25 dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25 border-slate-400 dark:border-slate-600 h-9"
                     >
-                      <Trans id="TKQ7K-" />
+                      <Trans id="TKQ7K-" /* Install */ />
                     </Button>
                   </div>
                 )}
               </SplitRow>
             ))}
-            {onAddNew && !flag2 ? (
+            {onAddNew && !showRow ? (
               <PluginsView
                 data-element-id="mcps-store-add-card-button"
                 onClick={onAddNew}
                 disabled={locked || isDisabled}
               >
-                <Trans id="Flpsgt" />
+                <Trans id="Flpsgt" /* Connect new MCP server */ />
               </PluginsView>
             ) : null}
           </ResponsiveGrid>

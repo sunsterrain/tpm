@@ -1,4 +1,4 @@
-import { joinClassNames } from "../../ChatUtilitiesParts/helpers/joinClassNames.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
 import { INLINE_LINK_CLASS } from "../../ui/AccountFormStyles.jsx";
 
 // An underlined blue link inside a sentence.

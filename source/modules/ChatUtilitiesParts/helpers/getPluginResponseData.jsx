@@ -1,12 +1,15 @@
-export let getPluginResponseData = (value2) => {
-  let pluginResponse = value2?.pluginResponse;
-  return pluginResponse && pluginResponse.data === undefined
-    ? pluginResponse.type === "respond_to_ai"
-      ? Array.isArray(value2.content)
-        ? {
-            content: value2.content,
-          }
-        : value2.content
-      : undefined
-    : pluginResponse?.data;
+export const getPluginResponseData = (message) => {
+  const pluginResponse = message?.pluginResponse;
+  if (!(pluginResponse && pluginResponse.data === undefined)) {
+    return pluginResponse?.data;
+  }
+  if (pluginResponse.type !== "respond_to_ai") {
+    return;
+  }
+  if (Array.isArray(message.content)) {
+    return {
+      content: message.content,
+    };
+  }
+  return message.content;
 };

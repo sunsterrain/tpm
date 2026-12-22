@@ -2,7 +2,6 @@ import "./chat/ChatRuntimeContext.jsx";
 import "./state/ClientCache.jsx";
 import { getBlob, saveBlob } from "./ChatStorage.jsx";
 import "./state/ServerHostConfigContext.jsx";
-import "react";
 import "lodash/merge";
 import "./providers/GeminiRequestAdapter.jsx";
 import "./attachments/AttachmentCommandRuntime.jsx";
@@ -32,7 +31,6 @@ import "./agents/MemoryCommandRuntime.jsx";
 import "@lingui/core";
 import "react-hot-toast";
 import "./state/EventStreamParser.jsx";
-import "js-cookie";
 import { getBlobPresignTokens } from "./attachments/SyncBlobPresigning.jsx";
 import "./LocalState.jsx";
 import { getAppStorage } from "./Storage.jsx";
@@ -59,15 +57,15 @@ class AuthenticationRequiredError extends Error {
 class MCPClientError extends Error {}
 import { createMCPClient } from "./ModelResponseParts/MCPClient.jsx";
 const MCPClient = createMCPClient();
-let MAX_SERVER_HTTP_ACTION_RESPONSE_BYTES = 0xa00000;
-let readServerResponseTextWithinLimit = async (value2) => {
-  if (!value2.body) return "";
-  let reader = value2.body.getReader(),
-    textDecoder = new TextDecoder(),
-    text = "",
-    number = 0;
+const MAX_SERVER_HTTP_ACTION_RESPONSE_BYTES = 0xa00000;
+const readServerResponseTextWithinLimit = async (response) => {
+  if (!response.body) return "";
+  const reader = response.body.getReader();
+  const textDecoder = new TextDecoder();
+  let text = "";
+  let number = 0;
   for (;;) {
-    let { done, value } = await reader.read();
+    const { done, value } = await reader.read();
     if (done) return text + textDecoder.decode();
     if ((number += value.byteLength) > MAX_SERVER_HTTP_ACTION_RESPONSE_BYTES) {
       reader.cancel().catch(() => {});
@@ -80,9 +78,9 @@ let readServerResponseTextWithinLimit = async (value2) => {
     });
   }
 };
-let readResponseText = async (value) => await value.text();
+const readResponseText = async (url) => await url.text();
 import { runHTTPAction } from "./ModelResponseParts/runHTTPAction.jsx";
-let getOAuthAuthorizeURL = ({
+const getOAuthAuthorizeURL = ({
   redirectURI,
   scope,
   state,
@@ -92,7 +90,7 @@ let getOAuthAuthorizeURL = ({
   prompt,
   accessType,
 }) => {
-  let uRL = new URL(authorizationURL);
+  const uRL = new URL(authorizationURL);
   uRL.searchParams.append("redirect_uri", redirectURI);
   uRL.searchParams.append("scope", scope);
   uRL.searchParams.append("state", state);
@@ -104,81 +102,89 @@ let getOAuthAuthorizeURL = ({
 };
 import "./ModelResponseParts/refreshOAuthAccessToken.jsx";
 import { getPluginOAuthAccessToken } from "./ModelResponseParts/getPluginOAuthAccessToken.jsx";
-let REDACTED_PLACEHOLDER = "[REDACTED]";
-let SENSITIVE_BODY_KEYS = ["client_secret", "clientSecret"];
-let redactBodyObject = (value) => {
-  let result = {
-    ...value,
+const REDACTED_PLACEHOLDER = "[REDACTED]";
+const SENSITIVE_BODY_KEYS = ["client_secret", "clientSecret"];
+const redactBodyObject = (parsed) => {
+  const result = {
+    ...parsed,
   };
-  for (let item of SENSITIVE_BODY_KEYS)
-    item in result && (result[item] = REDACTED_PLACEHOLDER);
+  for (const item of SENSITIVE_BODY_KEYS) {
+    if (item in result) {
+      result[item] = REDACTED_PLACEHOLDER;
+    }
+  }
   return result;
 };
 import { redactRequestBody } from "./ModelResponseParts/redactRequestBody.jsx";
-let redactOAuthRequestParams = (object) => {
+const redactOAuthRequestParams = (object) => {
   if (!object || typeof object != "object") return object;
-  let result = {
+  const result = {
     ...object,
   };
   if (result.headers && typeof result.headers == "object") {
-    let record = {
+    const headers = {
       ...result.headers,
     };
-    for (let item of Object.keys(record)) {
-      let lowerCased = item.toLowerCase();
-      (lowerCased === "authorization" ||
-        lowerCased === "proxy-authorization") &&
-        (record[item] = REDACTED_PLACEHOLDER);
+    for (const headerKey of Object.keys(headers)) {
+      const lowerCased = headerKey.toLowerCase();
+      if (
+        lowerCased === "authorization" ||
+        lowerCased === "proxy-authorization"
+      ) {
+        headers[headerKey] = REDACTED_PLACEHOLDER;
+      }
     }
-    result.headers = record;
+    result.headers = headers;
   }
-  "body" in result && (result.body = redactRequestBody(result.body));
+  if ("body" in result) {
+    result.body = redactRequestBody(result.body);
+  }
   return result;
 };
-let getOAuthStorageKey = (value) => `client_oauth_state_${value}`;
-import { initiateOAuthAndWaitForCallback } from "./ModelResponseParts/initiateOAuthAndWaitForCallback.jsx";
-let toPluginAuthRequiredDescriptor = (value) =>
-  value
+const getOAuthStorageKey = (queryState) => `client_oauth_state_${queryState}`;
+import { handleRemoveItem as initiateOAuthAndWaitForCallback } from "./ModelResponseParts/handleRemoveItem.jsx";
+const toPluginAuthRequiredDescriptor = (plugin) =>
+  plugin
     ? {
-        id: value.id,
-        uuid: value.uuid,
-        title: value.title,
-        iconURL: value.iconURL,
-        emoji: value.emoji,
-        pluginType: value.pluginType,
-        authenticationType: value.authenticationType,
-        isServerPlugin: !!value.isServerPlugin,
-        ...(value.mcpDetails?.generated
+        id: plugin.id,
+        uuid: plugin.uuid,
+        title: plugin.title,
+        iconURL: plugin.iconURL,
+        emoji: plugin.emoji,
+        pluginType: plugin.pluginType,
+        authenticationType: plugin.authenticationType,
+        isServerPlugin: !!plugin.isServerPlugin,
+        ...(plugin.mcpDetails?.generated
           ? {
               mcpDetails: {
                 generated: true,
               },
             }
           : {}),
-        ...(!value.isServerPlugin && value.oauthConfig
+        ...(!plugin.isServerPlugin && plugin.oauthConfig
           ? {
-              oauthConfig: value.oauthConfig,
+              oauthConfig: plugin.oauthConfig,
             }
           : {}),
       }
-    : value;
+    : plugin;
 class PollAbortedError extends Error {
   constructor(value) {
     super(value);
     this.name = "PollAbortedError";
   }
 }
-let wait = (value, element) =>
+const wait = (value, element) =>
   new Promise((resolve, reject) => {
-    let setTimeoutResult = setTimeout(() => {
-        element?.removeEventListener("abort", helper);
-        resolve();
-      }, value),
-      helper = () => {
-        clearTimeout(setTimeoutResult);
-        reject(new PollAbortedError("Poll aborted during wait"));
-      };
-    element?.addEventListener("abort", helper, {
+    const setTimeoutResult = setTimeout(() => {
+      element?.removeEventListener("abort", handleReject);
+      resolve();
+    }, value);
+    const handleReject = () => {
+      clearTimeout(setTimeoutResult);
+      reject(new PollAbortedError("Poll aborted during wait"));
+    };
+    element?.addEventListener("abort", handleReject, {
       once: true,
     });
   });
@@ -198,13 +204,13 @@ class MCPConnectionTokenRefreshError extends Error {
   }
 }
 import "./ModelResponseParts/buildSkillResourceContent.jsx";
-let estimateFileAttachmentCharacters = (value) => {
-  let { metadata = {} } = value;
+const estimateFileAttachmentCharacters = (value) => {
+  const { metadata = {} } = value;
   return metadata?.characters || metadata?.size || value?.text?.length || 0;
 };
-let getFileAttachmentsCharacterLength = (value) =>
-  value && Array.isArray(value)
-    ? value
+const getFileAttachmentsCharacterLength = (messageContent) =>
+  messageContent && Array.isArray(messageContent)
+    ? messageContent
         .filter(
           (item) =>
             !!item &&
@@ -217,63 +223,61 @@ let getFileAttachmentsCharacterLength = (value) =>
           0,
         )
     : 0;
-let getLastHumanMessage = (items = []) => {
-  let value = items.filter((item) => item.role === "user").slice(-1)[0],
-    value2 = stripFileAttachmentTags(getMessageText(value?.content));
+const getLastHumanMessage = (items = []) => {
+  const message = items.filter((item) => item.role === "user").slice(-1)[0];
+  const value2 = stripFileAttachmentTags(getMessageText(message?.content));
   return {
-    message: value,
+    message,
     text: value2,
   };
 };
-let getLastHumanMessageCharacterLength = (value = []) => {
-  let { message, text } = getLastHumanMessage(value);
+const getLastHumanMessageCharacterLength = (value = []) => {
+  const { message, text } = getLastHumanMessage(value);
   return (
     (text?.length || 0) + getFileAttachmentsCharacterLength(message?.content)
   );
 };
-let resolveEffectiveAgentAndModel = async ({
+const resolveEffectiveAgentAndModel = async ({
   agent,
   modelInfo,
   lastUserMessage,
   getAgentByID,
   getModelByID,
 }) => {
-  let inlineCharacterInfo = lastUserMessage?.inlineCharacterInfo,
-    value = inlineCharacterInfo
-      ? await getAgentByID(inlineCharacterInfo.id)
-      : agent,
-    value2 = value?.isEnforceDefaultModel
-      ? await getModelByID(value.defaultModel)
-      : null;
+  const inlineCharacterInfo = lastUserMessage?.inlineCharacterInfo;
+  const effectiveAgent = inlineCharacterInfo
+    ? await getAgentByID(inlineCharacterInfo.id)
+    : agent;
+  const agentEnforcedModelInfo = effectiveAgent?.isEnforceDefaultModel
+    ? await getModelByID(effectiveAgent.defaultModel)
+    : null;
   return {
-    effectiveAgent: value,
-    effectiveModelInfo: value2 || modelInfo,
-    agentEnforcedModelInfo: value2,
+    effectiveAgent,
+    effectiveModelInfo: agentEnforcedModelInfo || modelInfo,
+    agentEnforcedModelInfo,
   };
 };
-let MODEL_RESPONSE_STREAM_DELTA_VERSION = 1;
-function normalizeJSONValue(callback, value) {
-  callback &&
-    typeof callback.toJSON == "function" &&
-    (callback = callback.toJSON(value));
+const MODEL_RESPONSE_STREAM_DELTA_VERSION = 1;
+function normalizeJSONValue(json, value) {
+  if (json && typeof json.toJSON == "function") {
+    json = json.toJSON(value);
+  }
   if (
-    callback !== undefined &&
-    typeof callback != "function" &&
-    typeof callback != "symbol"
+    json !== undefined &&
+    typeof json != "function" &&
+    typeof json != "symbol"
   )
-    return typeof callback != "number" || Number.isFinite(callback)
-      ? callback
-      : null;
+    return typeof json != "number" || Number.isFinite(json) ? json : null;
 }
 import { diffValues } from "./ModelResponseParts/diffValues.jsx";
 import { applyOperation } from "./ModelResponseParts/applyOperation.jsx";
-function completesStream({ event: event2, data }) {
+function completesStream({ event, data }) {
   return (
-    event2 === "messagesAdded" && data.some((item) => item.role === "assistant")
+    event === "messagesAdded" && data.some((item) => item.role === "assistant")
   );
 }
-function encodeFinalMessage(value, value2) {
-  return value2 === null ||
+function encodeFinalMessage(value, previous) {
+  return previous === null ||
     value.event !== "messagesAdded" ||
     value.data.length !== 1 ||
     value.data[0].role !== "assistant"
@@ -281,7 +285,7 @@ function encodeFinalMessage(value, value2) {
     : {
         event: "f",
         data: diffValues({
-          previous: value2,
+          previous,
           next: normalizeJSONValue(value.data[0], "0"),
         }),
       };
@@ -292,24 +296,24 @@ function toModelResponseStreamWireEvent(value) {
     : value;
 }
 function createModelResponseStreamEncoder() {
-  let value = null;
+  let previous = null;
   return (value2) => {
     if (completesStream(value2)) {
-      let encodeFinalMessageResult = encodeFinalMessage(value2, value);
-      value = null;
+      const encodeFinalMessageResult = encodeFinalMessage(value2, previous);
+      previous = null;
       return encodeFinalMessageResult;
     }
     if (value2.event !== "streamTextChunk") return value2;
     if (value2.data === null) {
-      value = null;
+      previous = null;
       return value2;
     }
-    let jSONValue = normalizeJSONValue(value2.data, ""),
-      items = diffValues({
-        previous: value,
-        next: jSONValue,
-      });
-    value = items.reduce(applyOperation, value);
+    const jSONValue = normalizeJSONValue(value2.data, "");
+    const items = diffValues({
+      previous,
+      next: jSONValue,
+    });
+    previous = items.reduce(applyOperation, previous);
     return {
       event: "d",
       data: items,
@@ -318,30 +322,30 @@ function createModelResponseStreamEncoder() {
 }
 import "./ModelResponseParts/createModelResponseStreamEmitter.jsx";
 import "./ModelResponseParts/createModelResponseStreamDecoder.jsx";
-let MAX_EXECUTION_COUNT = 100;
-let CONTEXT_SUMMARY_PERCENTAGE_THRESHOLD = 0.7;
-let INTERNAL_MESSAGES_ADDED = Symbol("messagesAdded");
+const MAX_EXECUTION_COUNT = 100;
+const CONTEXT_SUMMARY_PERCENTAGE_THRESHOLD = 0.7;
+const INTERNAL_MESSAGES_ADDED = Symbol("messagesAdded");
 class PluginTimeoutError extends Error {}
 class PluginAuthRequiredError extends Error {
-  constructor(value) {
+  constructor(plugin) {
     super("Plugin authentication required");
-    this.plugin = value;
+    this.plugin = plugin;
   }
 }
 class PluginMCPConnectionError extends Error {}
 class PluginOutputUploadError extends Error {}
 class BackgroundRequestTimeoutError extends Error {}
 class UnsupportedPluginModelError extends Error {}
-let getCreatedFileRefs = (value) =>
+const getCreatedFileRefs = (value) =>
   Array.isArray(value)
     ? value
         .filter((item) => item?.type === ATTACHMENT_REF_TYPE)
-        .map(({ type, id: id }) => ({
+        .map(({ type, id }) => ({
           type,
-          id: id,
+          id,
         }))
     : [];
-let parseContentBlocksHTTPResponse = (json) => {
+const parseContentBlocksHTTPResponse = (json) => {
   try {
     return JSON.parse(json);
   } catch {
@@ -352,11 +356,11 @@ let parseContentBlocksHTTPResponse = (json) => {
 };
 import { createModelResponseGenerator } from "./ModelResponseParts/ModelResponseGenerator.jsx";
 const ModelResponseGenerator = createModelResponseGenerator();
-let BLOB_CACHE = {};
+const BLOB_CACHE = {};
 import { createRemoteModelResponseGenerator } from "./ModelResponseParts/RemoteModelResponseGenerator.jsx";
 const RemoteModelResponseGenerator = createRemoteModelResponseGenerator();
-function getPluginSandboxCSP(value) {
-  return value
+function getPluginSandboxCSP(networkAccess) {
+  return networkAccess
     ? ""
     : "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; script-src 'unsafe-inline' 'unsafe-eval' blob:; worker-src blob:; img-src blob: data:; connect-src blob:; base-uri 'none'; form-action 'none'\">";
 }
@@ -365,7 +369,7 @@ function executionBootstrap() {
     if (
       event.source === window.parent &&
       event.data?.type === "typingmind-plugin-execute"
-    )
+    ) {
       try {
         window.__TYPINGMIND_PLUGIN_PARENT_ORIGIN__ = event.data.parentOrigin;
         await eval(event.data.code);
@@ -384,64 +388,70 @@ function executionBootstrap() {
           "*",
         );
       }
+    }
   });
 }
 import { wrapperBootstrap } from "./ModelResponseParts/wrapperBootstrap.jsx";
-function sandboxError(value) {
-  let ErrorResult = Error(value);
+function sandboxError(message) {
+  const ErrorResult = Error(message);
   ErrorResult.code = "SESSION_TERMINATED";
   return ErrorResult;
 }
 function getWrapper() {
-  let callback, callback2;
+  let resolve2;
+  let reject2;
   if (sharedWrapper?.iframe.isConnected) return sharedWrapper;
   sharedWrapper?.destroy();
-  let element = document.createElement("iframe");
-  element.id = "plugins-sandbox-wrapper";
-  element.name = "TypingMind Plugin Sandbox";
-  element.title = element.name;
-  element.sandbox = "allow-scripts allow-modals";
-  element.style.display = "none";
-  let set = new Set(),
-    promise = new Promise((resolve, reject) => {
-      callback = resolve;
-      callback2 = reject;
-    }),
-    flag = false,
-    result = {
-      iframe: element,
-      ready: promise,
-      clients: set,
-      destroy() {
-        let sandboxErrorResult = sandboxError(
-          "Plugin sandbox wrapper was removed or reloaded.",
-        );
-        for (let item of (mutationObserver.disconnect(),
-        (element.onload = null),
-        (element.onerror = null),
-        callback2(sandboxErrorResult),
-        [...set]))
-          item.fail(sandboxErrorResult);
-        element.remove();
-        sharedWrapper === result && (sharedWrapper = null);
-      },
+  const iframe = document.createElement("iframe");
+  iframe.id = "plugins-sandbox-wrapper";
+  iframe.name = "TypingMind Plugin Sandbox";
+  iframe.title = iframe.name;
+  iframe.sandbox = "allow-scripts allow-modals";
+  iframe.style.display = "none";
+  const set = new Set();
+  const promise = new Promise((resolve, reject) => {
+    resolve2 = resolve;
+    reject2 = reject;
+  });
+  let flag = false;
+  const result = {
+    iframe,
+    ready: promise,
+    clients: set,
+    destroy() {
+      const sandboxErrorResult = sandboxError(
+        "Plugin sandbox wrapper was removed or reloaded.",
+      );
+      for (const item of (mutationObserver.disconnect(),
+      (iframe.onload = null),
+      (iframe.onerror = null),
+      reject2(sandboxErrorResult),
+      [...set]))
+        item.fail(sandboxErrorResult);
+      iframe.remove();
+      if (sharedWrapper === result) {
+        sharedWrapper = null;
+      }
     },
-    mutationObserver = new MutationObserver(() => {
-      element.isConnected || result.destroy();
-    });
-  element.onload = () => {
+  };
+  const mutationObserver = new MutationObserver(() => {
+    if (!iframe.isConnected) {
+      result.destroy();
+    }
+  });
+  iframe.onload = () => {
     if (flag) result.destroy();
     else {
       flag = true;
-      callback();
+      resolve2();
     }
   };
-  element.onerror = () => result.destroy();
-  element.srcdoc = `<!doctype html><html><head>
+  iframe.onerror = () => result.destroy();
+  iframe.srcdoc = `<!doctype html><html><head>
 <meta http-equiv="Content-Security-Policy" content="frame-src 'none'; base-uri 'none'; form-action 'none'">
 </head><body><script>(${wrapperBootstrap.toString()})();</script></body></html>`;
   sharedWrapper = result;
-  document.body.appendChild(element);
+  document.body.appendChild(iframe);
   mutationObserver.observe(document.documentElement, {
     childList: true,
     subtree: true,
@@ -450,168 +460,178 @@ function getWrapper() {
 }
 import "./ModelResponseParts/createPluginSandbox.jsx";
 function getSandboxParamsExpression(text) {
-  let text2 = typeof text == "string" ? text : JSON.stringify(text ?? {});
-  return `JSON.parse(${JSON.stringify(text2.trim() || "{}")})`;
+  const json = typeof text == "string" ? text : JSON.stringify(text ?? {});
+  return `JSON.parse(${JSON.stringify(json.trim() || "{}")})`;
 }
-let SESSION_IDLE_TIMEOUT = 36e5;
-let MAX_SESSIONS = 10;
-let sessions = new Map();
+const SESSION_IDLE_TIMEOUT = 36e5;
+const MAX_SESSIONS = 10;
+const sessions = new Map();
 function unavailableSessionError() {
-  let ErrorResult = Error(
+  const ErrorResult = Error(
     "This session expired, was closed to free capacity, or is no longer available. Omit session_id to start a new session, reload the required attachments, and recreate any saved variables.",
   );
   ErrorResult.code = "SESSION_UNAVAILABLE";
   ErrorResult.executionStarted = false;
   return ErrorResult;
 }
-function destroySession(value) {
-  sessions.delete(value.id);
-  clearTimeout(value.expirationTimer);
-  value.sandbox.destroy();
+function destroySession(session) {
+  sessions.delete(session.id);
+  clearTimeout(session.expirationTimer);
+  session.sandbox.destroy();
 }
-function scheduleExpiration(value) {
-  clearTimeout(value.expirationTimer);
-  value.expiresAt = Date.now() + SESSION_IDLE_TIMEOUT;
-  value.expirationTimer = setTimeout(
-    () => destroySession(value),
+function scheduleExpiration(session) {
+  clearTimeout(session.expirationTimer);
+  session.expiresAt = Date.now() + SESSION_IDLE_TIMEOUT;
+  session.expirationTimer = setTimeout(
+    () => destroySession(session),
     SESSION_IDLE_TIMEOUT,
   );
 }
 import "./ModelResponseParts/createSession.jsx";
-async function executeInSession({ session, id: id, untrustedCode, timeout }) {
+async function executeInSession({ session, id, untrustedCode, timeout }) {
   try {
     return await session.sandbox.execute({
-      id: id,
+      id,
       untrustedCode,
       timeout,
     });
-  } catch (error2) {
+  } catch (error) {
     destroySession(session);
-    throw error2;
+    throw error;
   }
 }
 import "./ModelResponseParts/runPluginSession.jsx";
 import "./ModelResponseParts/runUntrustedCode.jsx";
 import { runPlugin } from "./ModelResponseParts/runPlugin.jsx";
 import { createSkillResourceCache } from "./ModelResponseParts/createSkillResourceCache.jsx";
-let INSTALLED_PLUGINS_STORAGE_KEY = "TM_useInstalledPlugins";
-let PLUGINS_UPDATED_EVENT = "update-user-installed-plugins";
-let skillPluginNeedsBlobHydration = async (value) => {
-  if (!isSkillPlugin(value)) return false;
-  let sync = value?.skill?.sync;
+const INSTALLED_PLUGINS_STORAGE_KEY = "TM_useInstalledPlugins";
+const PLUGINS_UPDATED_EVENT = "update-user-installed-plugins";
+const skillPluginNeedsBlobHydration = async (skillPlugin) => {
+  if (!isSkillPlugin(skillPlugin)) return false;
+  const sync = skillPlugin?.skill?.sync;
   if (!sync?.url) return false;
-  let localBlobID = value.skill?.localBlobID;
+  const localBlobID = skillPlugin.skill?.localBlobID;
   return !localBlobID || !(await getBlob(localBlobID));
 };
-let getFetchableSkillSyncUrl = async (sync) => {
+const getFetchableSkillSyncUrl = async (sync) => {
   if (!sync?.url) return sync?.url || null;
   try {
     if (new URL(sync.url).origin === window.location.origin) return sync.url;
-    let blobPresignTokens = await getBlobPresignTokens([sync]);
+    const blobPresignTokens = await getBlobPresignTokens([sync]);
     return blobPresignTokens?.[0]?.url || null;
-  } catch (error2) {
-    console.error("Failed to resolve skill sync URL for fetch:", error2);
+  } catch (error) {
+    console.error("Failed to resolve skill sync URL for fetch:", error);
     return null;
   }
 };
-let hydrateSkillPluginBlob = async (value) => {
-  if (!(await skillPluginNeedsBlobHydration(value))) return value;
-  let fetchableSkillSyncUrl = await getFetchableSkillSyncUrl(value.skill.sync);
+const hydrateSkillPluginBlob = async (skillPlugin) => {
+  if (!(await skillPluginNeedsBlobHydration(skillPlugin))) return skillPlugin;
+  const fetchableSkillSyncUrl = await getFetchableSkillSyncUrl(
+    skillPlugin.skill.sync,
+  );
   if (!fetchableSkillSyncUrl) {
-    console.warn("Skipping skill blob hydration: no fetchable URL", value.uuid);
-    return value;
+    console.warn(
+      "Skipping skill blob hydration: no fetchable URL",
+      skillPlugin.uuid,
+    );
+    return skillPlugin;
   }
-  let value2 = await fetchPresignedBlob(fetchableSkillSyncUrl);
-  if (!value2?.size) {
-    console.warn("Skipping skill blob hydration: empty download", value.uuid);
-    return value;
+  const presignedBlob = await fetchPresignedBlob(fetchableSkillSyncUrl);
+  if (!presignedBlob?.size) {
+    console.warn(
+      "Skipping skill blob hydration: empty download",
+      skillPlugin.uuid,
+    );
+    return skillPlugin;
   }
-  let value3 = uuidv4();
+  const localBlobID = uuidv4();
   await saveBlob({
-    id: value3,
-    blob: value2,
+    id: localBlobID,
+    blob: presignedBlob,
   });
   return {
-    ...value,
+    ...skillPlugin,
     skill: {
-      ...value.skill,
-      localBlobID: value3,
+      ...skillPlugin.skill,
+      localBlobID,
     },
   };
 };
 import "./ModelResponseParts/deleteSyncedBlobsViaCloudStorage.jsx";
 import { deleteSkillPluginBlobs } from "./ModelResponseParts/deleteSkillPluginBlobs.jsx";
-let deleteSkillPluginBlobsForPlugins = async ({ plugins }) => {
-  Array.isArray(plugins) &&
-    plugins.length !== 0 &&
-    (await Promise.all(
-      plugins.filter(isSkillPlugin).map((item) =>
+const deleteSkillPluginBlobsForPlugins = async ({ plugins }) => {
+  if (Array.isArray(plugins) && plugins.length !== 0) {
+    await Promise.all(
+      plugins.filter(isSkillPlugin).map((plugin) =>
         deleteSkillPluginBlobs({
-          plugin: item,
+          plugin,
         }),
       ),
-    ));
-};
-let persistHydratedBlobID = async ({ pluginUUID, localBlobID }) => {
-  let items = (await getAppStorage().get(INSTALLED_PLUGINS_STORAGE_KEY)) || [],
-    flag = false,
-    mapped = items.map((item) =>
-      item.uuid !== pluginUUID || item?.skill?.localBlobID === localBlobID
-        ? item
-        : ((flag = true),
-          {
-            ...item,
-            skill: {
-              ...item.skill,
-              localBlobID,
-            },
-          }),
     );
+  }
+};
+const persistHydratedBlobID = async ({ pluginUUID, localBlobID }) => {
+  const items =
+    (await getAppStorage().get(INSTALLED_PLUGINS_STORAGE_KEY)) || [];
+  let flag = false;
+  const mapped = items.map((item) =>
+    item.uuid !== pluginUUID || item?.skill?.localBlobID === localBlobID
+      ? item
+      : ((flag = true),
+        {
+          ...item,
+          skill: {
+            ...item.skill,
+            localBlobID,
+          },
+        }),
+  );
   if (flag) {
     await getAppStorage().set(INSTALLED_PLUGINS_STORAGE_KEY, mapped);
     window.dispatchEvent(new Event(PLUGINS_UPDATED_EVENT));
   }
 };
-let inflightHydrations = new Map();
-let skillResourceCache = createSkillResourceCache({
+const inflightHydrations = new Map();
+const skillResourceCache = createSkillResourceCache({
   maxBytes: 0x3200000,
 });
 import { ensureSkillPluginBlobHydrated } from "./ModelResponseParts/ensureSkillPluginBlobHydrated.jsx";
-let loadSkillResourceFromLocalBlob = async ({ skillPlugin, path }) => {
-  let skill = skillPlugin?.skill || {},
-    name = skill.name || skillPlugin?.id || "unknown";
+const loadSkillResourceFromLocalBlob = async ({ skillPlugin, path }) => {
+  const skill = skillPlugin?.skill || {};
+  const name = skill.name || skillPlugin?.id || "unknown";
   if (
     (Array.isArray(skill.resourcesIndex) ? skill.resourcesIndex : []).length ===
     0
   )
     throw Error(`Skill "${name}" has no bundled resources to read.`);
-  let ensureSkillPluginBlobHydratedResult =
-      await ensureSkillPluginBlobHydrated(skillPlugin),
-    localBlobID = (ensureSkillPluginBlobHydratedResult?.skill || {})
-      .localBlobID;
+  const ensureSkillPluginBlobHydratedResult =
+    await ensureSkillPluginBlobHydrated(skillPlugin);
+  const localBlobID = (ensureSkillPluginBlobHydratedResult?.skill || {})
+    .localBlobID;
   if (!localBlobID)
     throw Error(
       `Skill "${name}" is not fully installed on this device (missing local resource bundle). Reinstall the skill from the Plugins panel and try again.`,
     );
-  let text = `${localBlobID}:${path}`;
-  skillResourceCache.has(text) ||
+  const text = `${localBlobID}:${path}`;
+  if (!skillResourceCache.has(text)) {
     skillResourceCache.set(
       text,
       (async () => {
-        let value = await getBlob(localBlobID);
-        if (!value) throw Error("Skill resource bundle is empty.");
+        const zipSource = await getBlob(localBlobID);
+        if (!zipSource) throw Error("Skill resource bundle is empty.");
         return await handleZipSourcePath({
-          zipSource: value,
+          zipSource,
           path,
         });
       })(),
     );
+  }
   return await skillResourceCache.get(text);
 };
 import { useFileUploader } from "./ModelResponseParts/useFileUploader.jsx";
 import { useGenerator } from "./ModelResponseParts/useGenerator.jsx";
-import { stripFileAttachmentTags } from "./ChatUtilitiesParts/helpers/helper3.jsx";
-import { getMessageText } from "./ChatUtilitiesParts/views/ChatUtilitiesView3.jsx";
+import { stripFileAttachmentTags } from "./ChatUtilitiesParts/helpers/stripFileAttachmentTags.jsx";
+import { getMessageText } from "./ChatUtilitiesParts/views/messageText.jsx";
 import { isSkillPlugin } from "./ChatUtilitiesParts/helpers/buildSkillCatalogueEntry.jsx";
 export {
   MCPSessionTerminatedError,

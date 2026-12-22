@@ -1,12 +1,11 @@
 import { SearchInput } from "./ui/SearchInput.jsx";
-import { JoinClassNames } from "./ui/JoinClassNames.jsx";
+import { joinClassNames } from "./ui/joinClassNames.jsx";
 import { ThemedBadge } from "./ui/ThemedBadge.jsx";
 import { LabeledCheckbox } from "./ui/LabeledCheckbox.jsx";
-import "react/jsx-runtime";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import "./ui/ConfirmationButton.jsx";
-import * as React from "react";
+import { useState } from "react";
 import "./icons/LoadingSpinner.jsx";
 import "./ui/ThemedButton.jsx";
 import "./icons/ArrowRightIcon.jsx";
@@ -75,15 +74,13 @@ import "./icons/ReactIconsLargeSolidPack.jsx";
 import "lodash";
 import "./Highlight.jsx";
 import "./chat/PublicShareLinkPanel.jsx";
-import "js-cookie";
-let PluginsApi;
-let httpMethodOptions = ["GET", "POST", "PUT", "DELETE", "PATCH"].map(
+const httpMethodOptions = ["GET", "POST", "PUT", "DELETE", "PATCH"].map(
   (item) => ({
     value: item,
     label: item,
   }),
 );
-let requestBodyFormatOptions = [
+const requestBodyFormatOptions = [
   {
     value: "json",
     label: "JSON",
@@ -93,25 +90,25 @@ let requestBodyFormatOptions = [
     label: "FormData",
   },
 ];
-let responseTransformOptions = [
+const responseTransformOptions = [
   {
     value: "jmes",
     label: {
-      id: "V32Sm1",
+      id: "V32Sm1" /* JMESPath Transform */,
     },
   },
   {
     value: "handlebars",
     label: {
-      id: "uiSVe4",
+      id: "uiSVe4" /* Handlebars.js Template */,
     },
   },
 ];
-import "./PluginsParts/PluginsActionVariablesDocsLinkView.jsx";
-import "./PluginsParts/PluginsGithubImportFormView.jsx";
-import "./PluginsParts/PluginsJsonDocsLinkView.jsx";
+import "./PluginsParts/PluginsActionVariablesDocsLink.jsx";
+import "./PluginsParts/PluginsGithubImportForm.jsx";
+import "./PluginsParts/PluginsJsonDocsLink.jsx";
 import "./PluginsParts/ParserOverridingErrorMessageView.jsx";
-let MCP_CONFIG_EXAMPLE = `{
+const MCP_CONFIG_EXAMPLE = `{
   "mcpServers": {
     "my_mcp_server": {
       "command": "npx",
@@ -119,20 +116,20 @@ let MCP_CONFIG_EXAMPLE = `{
     }
   }
 }`;
-import "./PluginsParts/PluginsMcpConfigExampleButtonView.jsx";
-let pluginFunctionTypeOptions = [
+import "./PluginsParts/PluginsMcpConfigExampleButton.jsx";
+const pluginFunctionTypeOptions = [
   {
     value: "javascript",
     label: "JavaScript Code",
     labelMsg: {
-      id: "4Esz3l",
+      id: "4Esz3l" /* JavaScript Code */,
     },
   },
   {
     value: "http",
     label: "HTTP Action",
     labelMsg: {
-      id: "qvRppp",
+      id: "qvRppp" /* HTTP Action */,
     },
   },
   {
@@ -141,7 +138,7 @@ let pluginFunctionTypeOptions = [
   },
 ];
 import "./PluginsParts/PluginFunctions.jsx";
-let oauthBodyFormatOptions = [
+const oauthBodyFormatOptions = [
   {
     value: "json",
     label: "JSON",
@@ -149,17 +146,18 @@ let oauthBodyFormatOptions = [
   {
     value: "urlencoded",
     labelMsg: {
-      id: "laM5OG",
+      id: "laM5OG" /* URL encoded */,
     },
   },
 ];
-import "./PluginsParts/PluginsOauthDocsLinkView.jsx";
+import "./PluginsParts/PluginsOauthDocsLink.jsx";
 function PluginsPermissionCheckboxView({
   permissions,
   setPermissions,
   disabled,
 }) {
-  return PLUGIN_PERMISSION_OPTIONS.length === 0 ? null : (
+  if (PLUGIN_PERMISSION_OPTIONS.length === 0) return null;
+  return (
     <Stack space="4">
       {PLUGIN_PERMISSION_OPTIONS.map((item) => (
         <LabeledCheckbox
@@ -167,13 +165,15 @@ function PluginsPermissionCheckboxView({
           data-element-key={item.id}
           checked={(permissions || []).includes(item.id)}
           onChange={() => {
-            var id;
+            let id;
             id = item.id;
-            return void ((permissions || []).includes(id)
-              ? setPermissions(
-                  (permissions || []).filter((item2) => item2 !== id),
-                )
-              : setPermissions([...(permissions || []), id]));
+            if ((permissions || []).includes(id)) {
+              setPermissions(
+                (permissions || []).filter((permission) => permission !== id),
+              );
+            } else {
+              setPermissions([...(permissions || []), id]);
+            }
           }}
           disabled={disabled}
           containerClassName="items-start"
@@ -196,23 +196,23 @@ function PluginsPermissionCheckboxView({
     </Stack>
   );
 }
-let useCachedPluginPreviewSettings = createPersistedState(
+const useCachedPluginPreviewSettings = createPersistedState(
   "useCachedPluginPreviewSettings",
 );
-import "./PluginsParts/PluginsPreviewSettingsButtonView.jsx";
-let authTypeOptions = [
+import "./PluginsParts/PluginsPreviewSettingsButton.jsx";
+const authTypeOptions = [
   {
     value: "AUTH_TYPE_NONE",
     label: "None",
     labelMsg: {
-      id: "EdQY6l",
+      id: "EdQY6l" /* None */,
     },
   },
   {
     value: "AUTH_TYPE_API_KEY",
     label: "API Key",
     labelMsg: {
-      id: "yRnk5W",
+      id: "yRnk5W" /* API Key */,
     },
   },
   {
@@ -248,50 +248,53 @@ function PluginsView({
   );
 }
 function LeadingHiddenView({ title, leading, children, hidden = false }) {
-  return !hidden && (title || leading || children) ? (
-    <Column
-      justify="between"
-      gap="4"
-      noShrink
-      className={JoinClassNames(
-        "lg:flex-row lg:items-center",
-        leading
-          ? "lg:border-b lg:border-slate-200 lg:dark:border-white/20 mb-6"
-          : "pb-6",
-      )}
-    >
-      {title ? (
-        <Heading nowrap scale="xl2" weight="semibold">
-          {title}
-        </Heading>
-      ) : null}
-      {leading}
-      {children ? (
-        <WrappingRow
-          align="center"
-          gap="2"
-          fullWidth
-          className={JoinClassNames(
-            "md:flex-nowrap",
-            leading ? "md:justify-end" : "justify-between",
-            title ? "md:w-fit" : "",
-          )}
-        >
-          {children}
-        </WrappingRow>
-      ) : null}
-    </Column>
-  ) : null;
+  if (!hidden && (title || leading || children)) {
+    return (
+      <Column
+        justify="between"
+        gap="4"
+        noShrink
+        className={joinClassNames(
+          "lg:flex-row lg:items-center",
+          leading
+            ? "lg:border-b lg:border-slate-200 lg:dark:border-white/20 mb-6"
+            : "pb-6",
+        )}
+      >
+        {title ? (
+          <Heading nowrap scale="xl2" weight="semibold">
+            {title}
+          </Heading>
+        ) : null}
+        {leading}
+        {children ? (
+          <WrappingRow
+            align="center"
+            gap="2"
+            fullWidth
+            className={joinClassNames(
+              "md:flex-nowrap",
+              leading ? "md:justify-end" : "justify-between",
+              title ? "md:w-fit" : "",
+            )}
+          >
+            {children}
+          </WrappingRow>
+        ) : null}
+      </Column>
+    );
+  }
+  return null;
 }
 function SearchExpandButtonView({ value, placeholder, onBlur, ...rest }) {
-  let { _: _ } = useLingui(),
-    [flag, setFlag] = React.useState(false),
-    restEntry =
-      rest["aria-label"] ||
-      placeholder ||
-      _({
-        id: "A1taO8",
-      });
+  const { _ } = useLingui();
+  const [flag, setFlag] = useState(false);
+  const restEntry =
+    rest["aria-label"] ||
+    placeholder ||
+    _({
+      id: "A1taO8" /* Search */,
+    });
   return flag || value ? (
     <SearchInput
       {...rest}
@@ -300,7 +303,9 @@ function SearchExpandButtonView({ value, placeholder, onBlur, ...rest }) {
       autoFocus={true}
       onBlur={(event) => {
         onBlur?.(event);
-        event.currentTarget.value || setFlag(false);
+        if (!event.currentTarget.value) {
+          setFlag(false);
+        }
       }}
     />
   ) : (
@@ -318,36 +323,37 @@ function SearchExpandButtonView({ value, placeholder, onBlur, ...rest }) {
     </button>
   );
 }
-let getPluginIconUrl = (value) => {
+const getPluginIconUrl = (value) => {
   if (value.iconUrl) return value.iconUrl;
-  if (value.author?.url)
+  if (value.author?.url) {
     try {
-      let uRL = new URL(value.author.url);
+      const uRL = new URL(value.author.url);
       return `https://www.google.com/s2/favicons?domain=${uRL.hostname}&sz=64`;
     } catch (error) {}
+  }
   return null;
 };
 import "./PluginsParts/McpStore.jsx";
-import "./PluginsParts/SkillsStoreItemView.jsx";
-let skillCatalog = BuiltInPluginCatalog.filter(
+import "./PluginsParts/SkillsStoreItem.jsx";
+const skillCatalog = BuiltInPluginCatalog.filter(
   (item) => !item.deprecated && isSkillPlugin(item),
 );
-import "./PluginsParts/SkillsStoreSelectMultipleButtonView.jsx";
-import "./PluginsParts/PluginsListItemView.jsx";
-import "./PluginsParts/SplitButtonMenuButtonView.jsx";
-let pluginCatalog = BuiltInPluginCatalog.filter(
+import "./PluginsParts/SkillsStoreSelectMultipleButton.jsx";
+import "./PluginsParts/PluginsListItem.jsx";
+import "./PluginsParts/SplitButtonMenuButton.jsx";
+const pluginCatalog = BuiltInPluginCatalog.filter(
   (item) => !item.deprecated && !isSkillPlugin(item),
 );
-import "./PluginsParts/PluginsStoreSelectMultipleButtonView.jsx";
-let useEnabledPluginsMap = createPersistedState("useEnabledPluginsMap");
-let useDeletedPluginIDs = createPersistedState("useDeletedPluginIDs");
-let useUserPluginSettings = createPersistedState("useUserPluginSettings");
+import "./PluginsParts/PluginsStoreSelectMultipleButton.jsx";
+const useEnabledPluginsMap = createPersistedState("useEnabledPluginsMap");
+const useDeletedPluginIDs = createPersistedState("useDeletedPluginIDs");
+const useUserPluginSettings = createPersistedState("useUserPluginSettings");
 import { PluginManager } from "./PluginsParts/PluginManager.jsx";
-import "./PluginsParts/PluginsShareJsonCopyButtonView.jsx";
-let messageFWsBTs = {
-  id: "fWsBTs",
+import "./PluginsParts/PluginsShareJsonCopyButton.jsx";
+const messageFWsBTs = {
+  id: "fWsBTs" /* Something went wrong. Please try again. */,
 };
-import { PluginsShareLinkButtonView } from "./PluginsParts/PluginsShareLinkButtonView.jsx";
+import { PluginsShareLinkButton } from "./PluginsParts/PluginsShareLinkButton.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
 import { Column } from "./components/ui/Column.jsx";
 import { WrappingRow } from "./components/ui/WrappingRow.jsx";
@@ -355,26 +361,26 @@ import { Heading } from "./components/ui/Heading.jsx";
 import { InlineRow } from "./components/ui/InlineRow.jsx";
 import { ActionButton } from "./components/ui/ActionButton.jsx";
 function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
-  let [text, setText] = React.useState(""),
-    [plugin, setPlugin] = React.useState(null),
-    [isOpen, setIsOpen] = React.useState(false),
-    [plugin2, setPlugin2] = React.useState(null),
-    [value2, callback] = useInstalledPlugins(null),
-    { allPlugins, chatPlugins } = useAvailablePlugins(),
-    [isOpen2, setIsOpen2] = React.useState(false),
-    chatRuntimeContext = useChatRuntimeContext(),
-    { chatFeatures } = chatRuntimeContext.serverHostConfig || {},
-    showPluginsStore =
-      !chatRuntimeContext?.serverHostConfig.managed ||
-      chatRuntimeContext?.serverHostConfig.allowUserAPIKey;
+  const [id, setText] = useState("");
+  const [plugin, setPlugin] = useState(null);
+  const [isOpen, setIsOpen] = useState(false);
+  const [plugin2, setPlugin2] = useState(null);
+  const [installedPlugins, setInstalledPlugins] = useInstalledPlugins(null);
+  const { allPlugins, chatPlugins } = useAvailablePlugins();
+  const [isOpen2, setIsOpen2] = useState(false);
+  const chatRuntimeContext = useChatRuntimeContext();
+  const { chatFeatures } = chatRuntimeContext.serverHostConfig || {};
+  const showPluginsStore =
+    !chatRuntimeContext?.serverHostConfig.managed ||
+    chatRuntimeContext?.serverHostConfig.allowUserAPIKey;
   return (
     <div className="px-6 py-6 h-screen overflow-y-auto sm:overflow-hidden sm:flex sm:flex-col">
       <PluginImportDialog
-        open={!!text}
+        open={!!id}
         setOpen={() => {
           setText("");
         }}
-        id={text}
+        id={id}
         chatPlugins={chatPlugins}
       />
       <PluginManager
@@ -398,7 +404,7 @@ function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
         open={!!plugin}
         setOpen={() => setPlugin(null)}
       >
-        <PluginsShareLinkButtonView
+        <PluginsShareLinkButton
           plugin={plugin}
           onOpenManageSharedLinks={() => {
             onOpenManageSharedLinks();
@@ -422,8 +428,8 @@ function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
               setPlugin2(null);
             }}
             onSaved={(event) => {
-              callback((items) =>
-                [...items, event].filter(
+              setInstalledPlugins((previousInstalledPlugins) =>
+                [...previousInstalledPlugins, event].filter(
                   (item, index, list) =>
                     index ===
                     list.findIndex((item2) => item2.uuid === item.uuid),
@@ -451,18 +457,18 @@ function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
             hidden
             extraClassName="sm:block"
           >
-            <Trans id="m5Z2VD" />
+            <Trans id="m5Z2VD" /* Import a plugin via URL: */ />
           </Stack>
           <Column
             as="form"
             data-element-id="plugins-import-url-form"
             onSubmit={(event) => {
               event.preventDefault();
-              let value = event.target.url.value,
-                [value3, value4, value5] =
-                  PluginImportAndValidation.SHARED_PLUGIN_LINK_REGEX.exec(
-                    value,
-                  );
+              const targetUrlValue = event.target.url.value;
+              const [value3, value4, value5] =
+                PluginImportAndValidation.SHARED_PLUGIN_LINK_REGEX.exec(
+                  targetUrlValue,
+                );
               setText(value4 || value5);
               setIsOpen2(false);
             }}
@@ -480,7 +486,7 @@ function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
                 PluginImportAndValidation.SHARED_PLUGIN_LINK_REGEX.source
               }
               placeholder={i18n._({
-                id: "16o4lC",
+                id: "16o4lC" /* Enter the plugin URL */,
               })}
               className="w-full text-sm border border-gray-300 dark:border-gray-500 dark:focus:border-blue-500 rounded-lg px-4 py-2 focus:outline-none focus:border-blue-500 dark:bg-zinc-800"
             />
@@ -491,7 +497,7 @@ function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
                 padding="cozy"
                 wrap="nowrap"
               >
-                <Trans id="xGVfLh" />
+                <Trans id="xGVfLh" /* Continue */ />
               </ActionButton>
             </Stack>
           </Column>
@@ -500,7 +506,7 @@ function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
     </div>
   );
 }
-PluginsApi = {
+const PluginsApi = {
   default: Plugins,
 };
 export { PluginsApi };

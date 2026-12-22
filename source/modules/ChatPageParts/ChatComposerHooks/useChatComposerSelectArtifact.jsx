@@ -1,4 +1,4 @@
-import * as React from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   useDraftContent,
   getTextOrContent,
@@ -31,7 +31,7 @@ import {
 import { useChatComposerFallbackCharacter } from "./useChatComposerFallbackCharacter.jsx";
 import { useChatComposerCharactersByMessageLimits } from "./useChatComposerCharactersByMessageLimits.jsx";
 import { useChatComposerClosePanel } from "./useChatComposerClosePanel.jsx";
-import { useArtifactSelection } from "../ChatComposerHandlers/chatComposerHandler.jsx";
+import { useArtifactSelection } from "../ChatComposerHandlers/useArtifactSelection.jsx";
 import { useAvailablePlugins } from "../../agents/SkillArchiveUtilities.jsx";
 import { DEFAULT_MEMORY_SETTINGS } from "../../agents/MemoryCommandRuntime.jsx";
 import { useUserMemories } from "../../Session.jsx";
@@ -39,13 +39,13 @@ import { DEFAULT_CONTENT_WIDTH } from "../../state/ApplicationConstants.jsx";
 import { useMcpClients } from "../../plugins/OAuthClient.jsx";
 import { useChatComposerHandleMessageContentUpdate } from "./useChatComposerHandleMessageContentUpdate.jsx";
 import { useClickOutside } from "../../ui/InteractionHooks.jsx";
-import { useChatComposerPart3 } from "./useChatComposerPart3.jsx";
+import { useChatScroll } from "./useChatScroll.jsx";
 import { useChatComposerIsDragActive } from "./useChatComposerIsDragActive.jsx";
 import "../../ui/MountEffectHook.jsx";
 import "../ChatComposerHandlers/chatComposerMountEffect.jsx";
 import "./useChatComposerMaxLength.jsx";
-import "./useChatComposerPart5.jsx";
-import "./useChatComposerPart2.jsx";
+import "./useComposerShortcuts.jsx";
+import "./useMessageTextGetters.jsx";
 export function useChatComposerSelectArtifact({
   allowChangeModel,
   chatController,
@@ -63,38 +63,36 @@ export function useChatComposerSelectArtifact({
   sidebarWidth,
   systemCharacters,
 }) {
-  let ref = React.useRef(onUnauthorized);
-  React.useEffect(() => {
-    ref.current = onUnauthorized;
+  const onUnauthorizedRef = useRef(onUnauthorized);
+  useEffect(() => {
+    onUnauthorizedRef.current = onUnauthorized;
   }, [onUnauthorized]);
-  let [draftContent, setDraftContent] = useDraftContent({});
-  let text3 = preloadChatData ? chatID : "GLOBAL_NEW_CHAT_DRAFT_ID";
-  let [state, setState] = React.useState(text3);
-  let draftContentEntry = draftContent?.[state];
-  let [messages, setMessages] = React.useState(preloadChatData?.messages || []);
-  let [attachmentRegistry, setAttachmentRegistry] = React.useState(
+  const [draftContent, setDraftContent] = useDraftContent({});
+  const initialDraftKey = preloadChatData ? chatID : "GLOBAL_NEW_CHAT_DRAFT_ID";
+  const [draftKey, setDraftKey] = useState(initialDraftKey);
+  const draftContentEntry = draftContent?.[draftKey];
+  const [messages, setMessages] = useState(preloadChatData?.messages || []);
+  const [attachmentRegistry, setAttachmentRegistry] = useState(
     preloadChatData?.attachmentRegistry || {},
   );
-  let [chatTitle, setChatTitle] = React.useState(
-    preloadChatData?.chatTitle || "",
-  );
-  let [flag, setFlag] = React.useState(false);
-  let [state2, setState2] = React.useState(null);
-  let [flag2, setFlag2] = React.useState(false);
-  let callback = React.useCallback(
+  const [chatTitle, setChatTitle] = useState(preloadChatData?.chatTitle || "");
+  const [flag, setFlag] = useState(false);
+  const [state2, setState] = useState(null);
+  const [flag2, setFlag2] = useState(false);
+  const persistMessages = useCallback(
     (value6) => {
       chatController.saveMessages(value6);
     },
     [chatController],
   );
-  let isNewChat = messages.length === 0;
-  let [content, setContent] = React.useState(
+  const isNewChat = messages.length === 0;
+  const [content, setContent] = useState(
     getTextOrContent(draftContentEntry) ||
       (defaultEdittingIndex > -1 &&
         getMessageText(messages[defaultEdittingIndex]?.content)) ||
       "",
   );
-  const fallbackCharacterResult = useChatComposerFallbackCharacter({
+  const chatModel = useChatComposerFallbackCharacter({
     allowChangeModel,
     chatFeatures,
     defaultSelectedCharacter,
@@ -105,63 +103,63 @@ export function useChatComposerSelectArtifact({
     preloadUserData,
     systemCharacters,
   });
-  let {
-    streaming: streaming2,
+  const {
+    streaming,
     systemMessage,
-    thinkingOptions: thinkingOptions2,
-    ...value9
-  } = fallbackCharacterResult.callback4({
-    model: fallbackCharacterResult.fallbackModel,
-    character: fallbackCharacterResult.fallbackCharacter,
+    thinkingOptions,
+    ...initialModelParameters
+  } = chatModel.getInitialChatParams({
+    model: chatModel.fallbackModel,
+    character: chatModel.fallbackCharacter,
   });
-  let [modelParameters, setModelParameters] = React.useState(value9);
-  let [streaming3, setStreaming3] = React.useState(streaming2);
-  let [systemMessage2, setSystemMessage2] = React.useState(systemMessage);
-  let [estimatedCost, setEstimatedCost] = React.useState(
+  const [modelParameters, setModelParameters] = useState(
+    initialModelParameters,
+  );
+  const [isStreaming, setIsStreaming] = useState(streaming);
+  const [activeSystemMessage, setActiveSystemMessage] = useState(systemMessage);
+  const [estimatedCost, setEstimatedCost] = useState(
     preloadChatData?.tokenUsage,
   );
-  let [persisted, setPersisted] = React.useState(!!preloadChatData);
-  let [deltaMessage, setDeltaMessage] = React.useState({});
-  const charactersByMessageLimitsResult =
-    useChatComposerCharactersByMessageLimits({
-      attachmentRegistry,
-      defaultEdittingIndex,
-      draftContentEntry,
-      messages,
-      preloadChatData,
-    });
-  let [state6, setState6] = React.useState(new Set());
-  let [flag8, setFlag8] = React.useState(false);
-  let [flag9, setFlag9] = React.useState(false);
-  let isMissing3 = !!content && flag9;
-  let [openEditorClicked, setOpenEditorClicked] = useOpenEditorClicked(false);
-  let [flag10, setFlag10] = React.useState(false);
-  let [model, setModel] = React.useState(false);
-  let [syncSettingsEnabledMap] = useSyncSettingsEnabledMap({});
-  let [inputQueue, setInputQueue] = React.useState([]);
-  let [showEstimatedCost2] = useShowEstimatedCost2(false);
-  let [flag11, setFlag11] = React.useState(true);
-  let [isOpen4, setIsOpen4] = React.useState(false);
-  let [pinArtifacts, setPinArtifacts] = usePinArtifacts(true);
-  let [results, setResults] = React.useState([]);
-  let canUseTemporaryChats = isChatFeatureEnabled(
+  const [persisted, setPersisted] = useState(!!preloadChatData);
+  const [deltaMessage, setDeltaMessage] = useState({});
+  const composerState = useChatComposerCharactersByMessageLimits({
+    attachmentRegistry,
+    defaultEdittingIndex,
+    draftContentEntry,
+    messages,
+    preloadChatData,
+  });
+  const [state6, setState6] = useState(new Set());
+  const [flag8, setFlag8] = useState(false);
+  const [flag9, setFlag9] = useState(false);
+  const isMissing = !!content && flag9;
+  const [openEditorClicked, setOpenEditorClicked] = useOpenEditorClicked(false);
+  const [flag10, setFlag10] = useState(false);
+  const [model, setModel] = useState(false);
+  const [syncSettingsEnabledMap] = useSyncSettingsEnabledMap({});
+  const [inputQueue, setInputQueue] = useState([]);
+  const [showEstimatedCost] = useShowEstimatedCost2(false);
+  const [flag11, setFlag11] = useState(true);
+  const [isOpen, setIsOpen] = useState(false);
+  const [pinArtifacts, setPinArtifacts] = usePinArtifacts(true);
+  const [results, setResults] = useState([]);
+  const canUseTemporaryChats = isChatFeatureEnabled(
     "allowTemporaryChats",
     chatFeatures,
   );
-  let [isTemporaryChat, setIsTemporaryChat] = React.useState(
+  const [isTemporaryChat, setIsTemporaryChat] = useState(
     () =>
       canUseTemporaryChats &&
       !preloadChatData &&
-      fallbackCharacterResult.fallbackCharacter?.temporaryChatByDefault ===
-        true,
+      chatModel.fallbackCharacter?.temporaryChatByDefault === true,
   );
-  const closePanelResult = useChatComposerClosePanel({
-    edittingIndex: charactersByMessageLimitsResult.edittingIndex,
+  const sidePanel = useChatComposerClosePanel({
+    edittingIndex: composerState.edittingIndex,
     onCloseDesktopSidebar,
     sidebarOpen,
     sidebarWidth,
   });
-  let {
+  const {
     selectedArtifact,
     showNextLatestArtifact,
     artifactsGroupsMap,
@@ -170,135 +168,141 @@ export function useChatComposerSelectArtifact({
   } = useArtifactSelection({
     messages,
     selectedArtifactID:
-      closePanelResult.activePanel?.type === "artifacts"
-        ? closePanelResult.activePanel.id
+      sidePanel.activePanel?.type === "artifacts"
+        ? sidePanel.activePanel.id
         : null,
     autoOpenEnabled:
       pinArtifacts &&
-      (!closePanelResult.activePanel ||
-        closePanelResult.activePanel.type === "artifacts"),
-    onSelect: closePanelResult.value13,
-    onClose: closePanelResult.closePanel,
+      (!sidePanel.activePanel || sidePanel.activePanel.type === "artifacts"),
+    onSelect: sidePanel.openArtifact,
+    onClose: sidePanel.closePanel,
   });
-  let ref4 = React.useRef(
+  const chatUploadsRef = useRef(
     new ChatUploads({
       chatID,
     }),
   );
-  let { allPlugins } = useAvailablePlugins({
+  const { allPlugins } = useAvailablePlugins({
     preloadedInstalledPlugins: preloadUserData?.installedPlugins,
   });
-  let [pluginOAuthTokens, setPluginOAuthTokens] = usePluginOAuthTokens({});
-  let [plugin, setPlugin] = React.useState(null);
-  let [character, setCharacter] = React.useState(() => {
-    let id2 =
+  const [pluginOAuthTokens, setPluginOAuthTokens] = usePluginOAuthTokens({});
+  const [plugin, setPlugin] = useState(null);
+  const [character, setCharacter] = useState(() => {
+    const inlineCharacterInfoID =
       preloadChatData?.messages?.[preloadChatData?.messages?.length - 1]
         ?.inlineCharacterInfo?.id;
-    return (id2 && fallbackCharacterResult.findCharacterByID(id2)) || null;
+    return (
+      (inlineCharacterInfoID &&
+        chatModel.findCharacterByID(inlineCharacterInfoID)) ||
+      null
+    );
   });
-  let [titleGenerationSettings] = useTitleGenerationSettings({
+  const [titleGenerationSettings] = useTitleGenerationSettings({
     prompt: chatTitlePrompt,
     model: "",
   });
-  let [value19, callback8] = useSideChatSettings({
+  const [sideChatSettings, setSideChatSettings] = useSideChatSettings({
     model: "",
   });
-  let [state9, setState9] = React.useState(thinkingOptions2);
-  let [enableBackgroundMode, setEnableBackgroundMode] =
+  const [activeThinkingOptions, setActiveThinkingOptions] =
+    useState(thinkingOptions);
+  const [enableBackgroundMode, setEnableBackgroundMode] =
     useEnableBackgroundMode(false);
-  let [enableKB, setEnableKB] = useEnableKB(false);
-  let [memorySettings] = useMemorySettings(DEFAULT_MEMORY_SETTINGS);
-  let { getLatestUserMemories, getMemoriesByEntity } = useUserMemories();
-  let [contentWidth3] = useContentWidth3(DEFAULT_CONTENT_WIDTH);
-  let [customNumberMessagesToLoad2] = useCustomNumberMessagesToLoad2(
+  const [enableKB, setEnableKB] = useEnableKB(false);
+  const [memorySettings] = useMemorySettings(DEFAULT_MEMORY_SETTINGS);
+  const { getLatestUserMemories, getMemoriesByEntity } = useUserMemories();
+  const [contentWidth] = useContentWidth3(DEFAULT_CONTENT_WIDTH);
+  const [customNumberMessagesToLoad] = useCustomNumberMessagesToLoad2(
     DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD,
   );
-  let [isOpen5, setIsOpen5] = React.useState(null);
-  let [response, setResponse] = React.useState(null);
-  let id = React.useRef(new Set());
-  let [queueDelaySeconds] = useQueueDelaySeconds(DEFAULT_QUEUE_DELAY_SECONDS);
-  let [items3, setItems3] = React.useState([]);
-  let { mcpConnections, getClientSideMCPClient } = useMcpClients();
-  let [hiddenInputActions, setHiddenInputActions] = useHiddenInputActions(
+  const [isOpen5, setIsOpen5] = useState(null);
+  const [response, setResponse] = useState(null);
+  const id = useRef(new Set());
+  const [queueDelaySeconds] = useQueueDelaySeconds(DEFAULT_QUEUE_DELAY_SECONDS);
+  const [items3, setItems] = useState([]);
+  const { mcpConnections, getClientSideMCPClient } = useMcpClients();
+  const [hiddenInputActions, setHiddenInputActions] = useHiddenInputActions(
     DEFAULT_HIDDEN_INPUT_ACTIONS,
   );
-  let [flag12, setFlag12] = React.useState(false);
-  let { renderShortcut } = useShortcutRenderer();
-  let [selectMode, setSelectMode] = React.useState(false);
-  let [selectedMessageUUIDs, setSelectedMessageUUIDs] = React.useState(
-    new Set(),
-  );
-  let showOpenInCodePen = React.useMemo(
+  const [flag12, setFlag12] = useState(false);
+  const { renderShortcut } = useShortcutRenderer();
+  const [selectMode, setSelectMode] = useState(false);
+  const [selectedMessageUUIDs, setSelectedMessageUUIDs] = useState(new Set());
+  const showOpenInCodePen = useMemo(
     () => isChatFeatureEnabled("openInCodePen", chatFeatures),
     [chatFeatures],
   );
-  let isChatFeatureEnabledResult = isChatFeatureEnabled(
+  const isChatFeatureEnabledResult = isChatFeatureEnabled(
     "showMultiResponseInfo",
     chatFeatures,
   );
-  let matches6 =
+  const canSelectMessages =
     chatFeatures?.actionButtons !== false &&
     isChatFeatureEnabled("actionButtons.select-mode", chatFeatures);
-  let int = parseInt(customNumberMessagesToLoad2);
-  let [isOpen6, setIsOpen6] = React.useState(false);
-  let [state10, setState10] = React.useState(null);
-  let [enableFloatingToolbar2] = useEnableFloatingToolbar2(true);
-  let [state11, setState11] = React.useState(null);
-  let [isOpen7, setIsOpen7] = React.useState(false);
-  let [snapshotID, setSnapshotID] = React.useState(null);
-  const handleMessageContentUpdateResult =
-    useChatComposerHandleMessageContentUpdate({
-      chatController,
-      chatFeatures,
-      edittingIndex: charactersByMessageLimitsResult.edittingIndex,
-      fallbackCharacter: fallbackCharacterResult.fallbackCharacter,
-      flag10,
-      getMemoriesByEntity,
-      isTemporaryChat,
-      memorySettings,
-      persisted,
-      setContent,
-      setDraftContent,
-      state,
-      state3: charactersByMessageLimitsResult.state3,
-    });
-  let divRef = React.useRef();
-  let divRef2 = React.useRef();
-  let divRef3 = React.useRef();
-  let _ViewlSRef = React.useRef();
-  let ref5 = React.useRef();
-  let divRef4 = React.useRef();
-  let buttonRef = React.useRef();
-  let buttonRef2 = React.useRef();
-  useClickOutside(divRef, () =>
-    charactersByMessageLimitsResult.setFlag3(false),
-  );
-  useClickOutside(divRef2, (event) => {
-    buttonRef2.current?.contains(event.target) ||
-      charactersByMessageLimitsResult.setFlag4(false);
+  const numberOfMessagesToLoad = parseInt(customNumberMessagesToLoad);
+  const [isOpen6, setIsOpen6] = useState(false);
+  const [state10, setState10] = useState(null);
+  const [enableFloatingToolbar] = useEnableFloatingToolbar2(true);
+  const [state11, setState11] = useState(null);
+  const [isOpen7, setIsOpen7] = useState(false);
+  const [snapshotID, setSnapshotID] = useState(null);
+  const draftActions = useChatComposerHandleMessageContentUpdate({
+    chatController,
+    chatFeatures,
+    edittingIndex: composerState.edittingIndex,
+    fallbackCharacter: chatModel.fallbackCharacter,
+    flag10,
+    getMemoriesByEntity,
+    isTemporaryChat,
+    memorySettings,
+    persisted,
+    setContent,
+    setDraftContent,
+    state: draftKey,
+    draftAttachments: composerState.draftAttachments,
+  });
+  const outputSettingsMenuRef = useRef();
+  const divRef = useRef();
+  const chatMessagesScrollerRef = useRef();
+  const _ViewlSRef = useRef();
+  const ref5 = useRef();
+  const divRef4 = useRef();
+  const buttonRef = useRef();
+  const buttonRef2 = useRef();
+  useClickOutside(outputSettingsMenuRef, () => composerState.setFlag3(false));
+  useClickOutside(divRef, (event) => {
+    if (!buttonRef2.current?.contains(event.target)) {
+      composerState.setFlag4(false);
+    }
   });
   useClickOutside(divRef4, (event) => {
-    buttonRef.current?.contains(event.target) ||
-      charactersByMessageLimitsResult.setFlag6(false);
+    if (!buttonRef.current?.contains(event.target)) {
+      composerState.setFlag6(false);
+    }
   });
-  const { callback10, callback11, callback12, callback13, callback14 } =
-    useChatComposerPart3({
-      callback3: fallbackCharacterResult.callback3,
-      callback4: fallbackCharacterResult.callback4,
-      divRef3,
-      isNewChat,
-      setModelParameters,
-      setState9,
-      setStreaming3,
-      setSystemMessage2,
-    });
-  const isDragActiveResult = useChatComposerIsDragActive({
-    ...charactersByMessageLimitsResult,
-    callback14,
+  const {
+    scrollChatTo,
+    scrollChatInstantly,
+    scrollToFirstResponse,
+    scrollChatThrottled,
+    applyModelDefaults,
+  } = useChatScroll({
+    getModelDefaults: chatModel.getModelDefaults,
+    getInitialChatParams: chatModel.getInitialChatParams,
+    chatMessagesScrollerRef,
+    isNewChat,
+    setModelParameters,
+    setActiveThinkingOptions,
+    setIsStreaming,
+    setActiveSystemMessage,
+  });
+  const composerInput = useChatComposerIsDragActive({
+    ...composerState,
+    applyModelDefaults,
     canUseTemporaryChats,
     chatFeatures,
-    closePanel: closePanelResult.closePanel,
-    ...fallbackCharacterResult,
+    closePanel: sidePanel.closePanel,
+    ...chatModel,
     messages,
     persisted,
     setIsTemporaryChat,
@@ -311,29 +315,29 @@ export function useChatComposerSelectArtifact({
     attachmentRegistry,
     buttonRef,
     buttonRef2,
-    callback,
-    callback10,
-    callback11,
-    callback12,
-    callback13,
-    callback8,
+    persistMessages,
+    scrollChatTo,
+    scrollChatInstantly,
+    scrollToFirstResponse,
+    scrollChatThrottled,
+    setSideChatSettings,
     canUseTemporaryChats,
     character,
-    charactersByMessageLimitsResult,
+    composerState,
     chatTitle,
-    closePanelResult,
+    sidePanel,
     content,
-    contentWidth3,
+    contentWidth3: contentWidth,
     deltaMessage,
-    divRef,
-    divRef2,
-    divRef3,
+    divRef: outputSettingsMenuRef,
+    divRef2: divRef,
+    chatMessagesScrollerRef,
     divRef4,
     enableBackgroundMode,
-    enableFloatingToolbar2,
+    enableFloatingToolbar2: enableFloatingToolbar,
     enableKB,
     estimatedCost,
-    fallbackCharacterResult,
+    chatModel,
     flag,
     flag10,
     flag11,
@@ -342,22 +346,22 @@ export function useChatComposerSelectArtifact({
     flag8,
     getClientSideMCPClient,
     getLatestUserMemories,
-    handleMessageContentUpdateResult,
+    draftActions,
     hiddenInputActions,
     id,
     inputQueue,
-    int,
+    numberOfMessagesToLoad,
     isChatFeatureEnabledResult,
-    isDragActiveResult,
-    isMissing3,
+    composerInput,
+    isMissing3: isMissing,
     isNewChat,
-    isOpen4,
+    isOpen4: isOpen,
     isOpen5,
     isOpen6,
     isOpen7,
     isTemporaryChat,
     items3,
-    matches6,
+    canSelectMessages,
     mcpConnections,
     messages,
     model,
@@ -368,8 +372,8 @@ export function useChatComposerSelectArtifact({
     plugin,
     pluginOAuthTokens,
     queueDelaySeconds,
-    ref,
-    ref4,
+    ref: onUnauthorizedRef,
+    chatUploadsRef,
     ref5,
     renderShortcut,
     response,
@@ -395,12 +399,12 @@ export function useChatComposerSelectArtifact({
     setFlag9,
     setHiddenInputActions,
     setInputQueue,
-    setIsOpen4,
+    setIsOpen4: setIsOpen,
     setIsOpen5,
     setIsOpen6,
     setIsOpen7,
     setIsTemporaryChat,
-    setItems3,
+    setItems3: setItems,
     setMessages,
     setModel,
     setModelParameters,
@@ -414,15 +418,15 @@ export function useChatComposerSelectArtifact({
     setSelectMode,
     setSelectedMessageUUIDs,
     setSnapshotID,
-    setState,
+    setState: setDraftKey,
     setState10,
     setState11,
-    setState2,
+    setState2: setState,
     setState6,
-    setState9,
-    setStreaming3,
-    setSystemMessage2,
-    showEstimatedCost2,
+    setActiveThinkingOptions,
+    setIsStreaming,
+    setActiveSystemMessage,
+    showEstimatedCost2: showEstimatedCost,
     showNextLatestArtifact,
     showOpenInCodePen,
     snapshotID,
@@ -430,11 +434,11 @@ export function useChatComposerSelectArtifact({
     state11,
     state2,
     state6,
-    state9,
-    streaming3,
+    activeThinkingOptions,
+    isStreaming,
     syncSettingsEnabledMap,
-    systemMessage2,
+    activeSystemMessage,
     titleGenerationSettings,
-    value19,
+    sideChatSettings,
   };
 }

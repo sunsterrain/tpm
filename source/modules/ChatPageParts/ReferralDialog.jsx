@@ -1,11 +1,12 @@
 import { CopyIcon } from "../icons/CopyIcon.jsx";
 import { CloseIcon } from "../icons/CloseIcon.jsx";
-import * as React from "react";
+import { useRef, useState } from "react";
 import "../ChatPage.jsx";
 import { AccountView3, AccountView2 } from "../Account.jsx";
 import { MailIcon } from "../Account.jsx";
 import { GiftIcon } from "../Account.jsx";
-import { joinClassNames } from "../ChatUtilities.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+import "../ChatUtilities.jsx";
 import { trackVercelEvent } from "../Account.jsx";
 import { i18n } from "@lingui/core";
 import { Transition } from "@headlessui/react";
@@ -18,44 +19,42 @@ import { Heading } from "../components/ui/Heading.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { SemiboldSlateSpan } from "../components/common/SemiboldSlateSpan.jsx";
 export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
-  let encodeURIComponentResult,
-    encodeURIComponentResult2,
-    encodeURIComponentResult3,
-    [flag, setFlag] = React.useState(false),
-    inputRef = React.useRef(null),
-    { link: link2, friendsPurchased, totalGBEarned } = referral,
-    value =
-      ((encodeURIComponentResult = encodeURIComponent(
-        i18n._({
-          id: "H9aPbU",
-        }),
-      )),
-      (encodeURIComponentResult2 = encodeURIComponent(link2)),
-      (encodeURIComponentResult3 = encodeURIComponent(
-        i18n._({
-          id: "CXegmm",
-        }),
-      )),
-      {
-        email: `mailto:?subject=${encodeURIComponentResult3}&body=${encodeURIComponentResult}%20${encodeURIComponentResult2}`,
-        x: `https://twitter.com/intent/tweet?text=${encodeURIComponentResult}&url=${encodeURIComponentResult2}`,
-        linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponentResult2}`,
-      }),
-    handleClick = async () => {
-      try {
-        await navigator.clipboard.writeText(link2);
-        setFlag(true);
-        trackVercelEvent("referral-link-copied", {
-          source: "modal",
-        });
-        setTimeout(() => setFlag(false), 2e3);
-      } catch (error) {
-        console.error("clipboard write failed", error);
-        inputRef.current && inputRef.current.select();
+  const [flag, setFlag] = useState(false);
+  const inputRef = useRef(null);
+  const { link, friendsPurchased, totalGBEarned } = referral;
+  const encodeURIComponentResult = encodeURIComponent(
+    i18n._({
+      id: "H9aPbU" /* Try TypingMind — a BYOK chat app for AI power users. Use my invite link and we both get 0.... */,
+    }),
+  );
+  const encodeURIComponentResult2 = encodeURIComponent(link);
+  const encodeURIComponentResult3 = encodeURIComponent(
+    i18n._({
+      id: "CXegmm" /* Try TypingMind */,
+    }),
+  );
+  const value = {
+    email: `mailto:?subject=${encodeURIComponentResult3}&body=${encodeURIComponentResult}%20${encodeURIComponentResult2}`,
+    x: `https://twitter.com/intent/tweet?text=${encodeURIComponentResult}&url=${encodeURIComponentResult2}`,
+    linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponentResult2}`,
+  };
+  const handleClick = async () => {
+    try {
+      await navigator.clipboard.writeText(link);
+      setFlag(true);
+      trackVercelEvent("referral-link-copied", {
+        source: "modal",
+      });
+      setTimeout(() => setFlag(false), 2e3);
+    } catch (error) {
+      console.error("clipboard write failed", error);
+      if (inputRef.current) {
+        inputRef.current.select();
       }
-    },
-    text =
-      "inline-flex items-center justify-center gap-1.5 h-9 rounded-lg text-xs font-semibold border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 active:bg-slate-200 dark:active:bg-white/15 transition-colors focus-visible:outline-blue-600";
+    }
+  };
+  const buttonClassName =
+    "inline-flex items-center justify-center gap-1.5 h-9 rounded-lg text-xs font-semibold border border-slate-200 dark:border-white/10 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 active:bg-slate-200 dark:active:bg-white/15 transition-colors focus-visible:outline-blue-600";
   return (
     <Transition show={show}>
       <div
@@ -89,7 +88,7 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
                   tone="strong"
                   extraClassName="leading-tight"
                 >
-                  <Trans id="LZs-zg" />
+                  <Trans id="LZs-zg" /* Earn 0.5 GB for every friend. */ />
                 </Heading>
                 <button
                   data-element-id="referral-popup-snooze-button"
@@ -97,11 +96,11 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
                   onClick={onSnooze}
                   data-tooltip-id="global"
                   data-tooltip-content={i18n._({
-                    id: "Dd7YLj",
+                    id: "Dd7YLj" /* Maybe later */,
                   })}
                   className="-me-1 -mt-1 p-1 rounded-md text-slate-400 hover:text-slate-700 dark:text-slate-500 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-white/10 transition-colors focus-visible:outline-blue-600"
                   aria-label={i18n._({
-                    id: "yz7wBu",
+                    id: "yz7wBu" /* Close */,
                   })}
                 >
                   <CloseIcon className="w-4 h-4" />
@@ -110,7 +109,7 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
               <p className="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
                 <Trans
                   id="coArP_"
-                  components={{
+                  /* Share your link. When a friend buys a TypingMind license, both of you unlock <0>0.5 GB fre... */ components={{
                     0: <Text weight="semibold" tone="strong" />,
                   }}
                 />
@@ -123,7 +122,7 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
               ref={inputRef}
               type="text"
               readOnly={true}
-              value={link2}
+              value={link}
               onClick={(event) => event.target.select()}
               className="bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white text-xs sm:text-sm ps-3 pe-20 focus:ring-blue-600 focus:ring-2 border-none rounded-lg h-10 w-full font-mono truncate"
             />
@@ -137,10 +136,10 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
               <Text className="ms-1.5" scale="xs" weight="semibold">
                 {flag
                   ? i18n._({
-                      id: "PiH3UR",
+                      id: "PiH3UR" /* Copied! */,
                     })
                   : i18n._({
-                      id: "he3ygx",
+                      id: "he3ygx" /* Copy */,
                     })}
               </Text>
             </button>
@@ -149,7 +148,7 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
             <button
               data-element-id="referral-popup-share-email-button"
               type="button"
-              className={text}
+              className={buttonClassName}
               onClick={() => {
                 trackVercelEvent("referral-link-shared", {
                   channel: "email",
@@ -159,13 +158,13 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
             >
               <MailIcon className="w-3.5 h-3.5" />
               <span>
-                <Trans id="O3oNi5" />
+                <Trans id="O3oNi5" /* Email */ />
               </span>
             </button>
             <button
               data-element-id="referral-popup-share-x-button"
               type="button"
-              className={text}
+              className={buttonClassName}
               onClick={() => {
                 trackVercelEvent("referral-link-shared", {
                   channel: "x",
@@ -175,13 +174,13 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
             >
               <AccountView3 className="w-3.5 h-3.5" />
               <span>
-                <Trans id="0gv-T2" />
+                <Trans id="0gv-T2" /* X */ />
               </span>
             </button>
             <button
               data-element-id="referral-popup-share-linkedin-button"
               type="button"
-              className={text}
+              className={buttonClassName}
               onClick={() => {
                 trackVercelEvent("referral-link-shared", {
                   channel: "linkedin",
@@ -191,7 +190,7 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
             >
               <AccountView2 className="w-3.5 h-3.5" />
               <span>
-                <Trans id="gggTBm" />
+                <Trans id="gggTBm" /* LinkedIn */ />
               </span>
             </button>
           </ResponsiveGrid>
@@ -205,7 +204,7 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
             <div className="text-slate-500 dark:text-slate-400">
               <Trans
                 id="_bZKOT"
-                values={{
+                /* <0>{totalGBEarned} GB</0> earned · <1>{friendsPurchased}</1> friends */ values={{
                   totalGBEarned,
                   friendsPurchased,
                 }}
@@ -221,7 +220,7 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
               onClick={onDismissForever}
               className="text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 font-medium focus-visible:outline-blue-600 transition-colors"
             >
-              <Trans id="VbN7mk" />
+              <Trans id="VbN7mk" /* Don't show again */ />
             </button>
           </SplitRow>
         </Stack>

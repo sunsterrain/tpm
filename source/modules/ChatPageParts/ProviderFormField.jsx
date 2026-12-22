@@ -4,12 +4,13 @@ import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { ExternalLinkIcon } from "../icons/ExternalLinkIcon.jsx";
 import { ConfigurableToggleSwitch } from "../ui/ConfigurableToggleSwitch.jsx";
 import "../ChatPage.jsx";
-import { joinClassNames } from "../ChatUtilities.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+import "../ChatUtilities.jsx";
 import { handleI18nText } from "../ProviderSettings.jsx";
 import { splitProviderSettings, maskSecret } from "../ProviderCatalog.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
-import * as React from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
@@ -27,46 +28,46 @@ export function ProviderFormField({
   showCancelEditButton = true,
   autoFocus = false,
 }) {
-  let { i18n } = useLingui(),
-    [flag, setFlag] = React.useState(false),
-    ref = React.useRef(null),
-    { optionalSettings, requiredSettings } = React.useMemo(
-      () => splitProviderSettings(provider),
-      [provider],
-    ),
-    length = optionalSettings.length,
-    callback = ({ field, value }) => {
-      onSettingFieldChange?.(field, value);
-    };
-  React.useEffect(() => {
+  const { i18n } = useLingui();
+  const [showChevronUpIcon, setFlag] = useState(false);
+  const ref = useRef(null);
+  const { optionalSettings, requiredSettings } = useMemo(
+    () => splitProviderSettings(provider),
+    [provider],
+  );
+  const length = optionalSettings.length;
+  const handleSettingFieldChange = ({ field, inputValue }) => {
+    onSettingFieldChange?.(field, inputValue);
+  };
+  useEffect(() => {
     if (autoFocus && ref.current) {
       ref.current.focus();
       ref.current.select?.();
     }
   }, [autoFocus]);
-  let callback2 = ({
+  const renderStack = ({
     setting,
     required = false,
-    autoFocus: autoFocus2,
+    autoFocus,
     showGuideURL,
   }) => {
-    let setting2 = settings?.[setting.name] || "",
-      value = draftSettings?.hasOwnProperty(setting.name),
-      matches = setting.type === "password",
-      draftSetting = draftSettings?.[setting.name],
-      value2 = value
-        ? draftSetting !== undefined
-          ? draftSetting
-          : ""
-        : setting2,
-      isMissing = setting2 && !value,
-      maskSecretResult = matches ? maskSecret(setting2) : setting2,
-      isMissing2 = setting2 && !value;
+    const setting2 = settings?.[setting.name] || "";
+    const value = draftSettings?.hasOwnProperty(setting.name);
+    const matches = setting.type === "password";
+    const draftSetting = draftSettings?.[setting.name];
+    const draftSetting2 = value
+      ? draftSetting !== undefined
+        ? draftSetting
+        : ""
+      : setting2;
+    const isMissing = setting2 && !value;
+    const maskSecretResult = matches ? maskSecret(setting2) : setting2;
+    const isMissing2 = setting2 && !value;
     if (setting.type === "boolean") {
-      let flag2 = settings?.[setting.name],
-        enabled = value
-          ? !!draftSetting
-          : !!(typeof flag2 == "boolean" ? flag2 : setting.defaultValue);
+      const setting2 = settings?.[setting.name];
+      const enabled = value
+        ? !!draftSetting
+        : !!(typeof setting2 == "boolean" ? setting2 : setting.defaultValue);
       return (
         <Stack
           data-element-id="provider-settings-form-field-item"
@@ -114,10 +115,10 @@ export function ProviderFormField({
             ariaLabel={setting.label}
             locked={disabled}
             enabled={enabled}
-            setEnabled={(value3) =>
-              callback({
+            setEnabled={(enabled) =>
+              handleSettingFieldChange({
                 field: setting.name,
-                value: value3,
+                inputValue: enabled,
               })
             }
           />
@@ -160,10 +161,10 @@ export function ProviderFormField({
               className="shrink-0 text-slate-400 transition-colors hover:text-blue-500 dark:text-slate-500 dark:hover:text-blue-400"
               data-tooltip-id="global"
               data-tooltip-content={CoreI18n._({
-                id: "R70oN4",
+                id: "R70oN4" /* Learn how to get your API key */,
               })}
               aria-label={CoreI18n._({
-                id: "R70oN4",
+                id: "R70oN4" /* Learn how to get your API key */,
               })}
             >
               <ExternalLinkIcon width={14} height={14} />
@@ -204,7 +205,7 @@ export function ProviderFormField({
                   disabled ? "" : "hover:underline",
                 )}
               >
-                <Trans id="o-XJ9D" />
+                <Trans id="o-XJ9D" /* Change */ />
               </button>
             ) : null}
           </div>
@@ -214,7 +215,7 @@ export function ProviderFormField({
               dir="ltr"
               data-element-id="provider-settings-form-field-input"
               id={provider.id + setting.name}
-              ref={autoFocus2 ? ref : null}
+              ref={autoFocus ? ref : null}
               variant="inset"
               rounded="xl"
               layout="plain"
@@ -222,18 +223,18 @@ export function ProviderFormField({
               fullWidth
               text="sm"
               className="h-11 placeholder:opacity-50"
-              value={value2}
+              value={draftSetting2}
               onChange={(event) =>
-                callback({
+                handleSettingFieldChange({
                   field: setting.name,
-                  value: event.target.value,
+                  inputValue: event.target.value,
                 })
               }
               type="text"
               autoComplete="off"
               placeholder={setting.placeholder || ""}
               disabled={disabled}
-              autoFocus={value || autoFocus2}
+              autoFocus={value || autoFocus}
             />
             {showCancelEditButton && value ? (
               <ThemedButton
@@ -250,7 +251,7 @@ export function ProviderFormField({
                 theme="slate"
                 className="h-11"
               >
-                <Trans id="dEgA5A" />
+                <Trans id="dEgA5A" /* Cancel */ />
               </ThemedButton>
             ) : null}
           </Row>
@@ -262,7 +263,7 @@ export function ProviderFormField({
     <Stack space="3">
       <Stack space="3">
         {requiredSettings.map((requiredSetting, index) =>
-          callback2({
+          renderStack({
             setting: requiredSetting,
             required: true,
             autoFocus: index === 0 && autoFocus,
@@ -289,27 +290,27 @@ export function ProviderFormField({
             )}
           >
             <span>
-              {flag ? (
-                <Trans id="6lGV3K" />
+              {showChevronUpIcon ? (
+                <Trans id="6lGV3K" /* Show less */ />
               ) : (
                 <Trans
                   id="DdOZKu"
-                  values={{
+                  /* Optional fields ({optionalSettingsCount}) */ values={{
                     optionalSettingsCount: length,
                   }}
                 />
               )}
             </span>
-            {flag ? (
+            {showChevronUpIcon ? (
               <ChevronUpIcon width={12} height={12} />
             ) : (
               <ChevronDownIcon width={12} height={12} />
             )}
           </Button>
-          {flag ? (
+          {showChevronUpIcon ? (
             <div className="pt-2 border-s border-slate-200 dark:border-slate-800 ms-1.5 ps-4 space-y-4">
               {optionalSettings.map((optionalSetting) =>
-                callback2({
+                renderStack({
                   setting: optionalSetting,
                   required: false,
                 }),

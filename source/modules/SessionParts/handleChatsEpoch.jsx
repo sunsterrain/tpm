@@ -9,10 +9,10 @@ import {
   buildChatPatch,
 } from "../ChatStorage.jsx";
 const prepareChatUploads = async ({ chats, epoch, resync }) => {
-  let value = isValidSyncEpoch(epoch);
-  if (!value) {
-    let mapped = chats.map((chat) => ({
-      chat: chat,
+  const patchesEnabled = isValidSyncEpoch(epoch);
+  if (!patchesEnabled) {
+    const mapped = chats.map((chat) => ({
+      chat,
       chatID: getChatId(chat),
       revision: null,
       patch: null,
@@ -20,82 +20,84 @@ const prepareChatUploads = async ({ chats, epoch, resync }) => {
     }));
     return {
       uploads: mapped,
-      patchesEnabled: value,
+      patchesEnabled,
       requestFields: handleUploadsPatchesEnabled({
         uploads: mapped,
-        patchesEnabled: value,
+        patchesEnabled,
       }),
     };
   }
-  let options = resync
-      ? {}
-      : await chatStorage.getSyncBases(chats.map(getChatId)).catch((error) => {
-          console.error("Failed to read the chats sync bases", error);
-          return {};
-        }),
-    count = 0,
-    mapped2 = chats.map((chat2) => {
-      let chatId = getChatId(chat2),
-        option = options[chatId],
-        appendRandomHexSuffixResult = appendRandomHexSuffix(epoch),
-        value2 =
-          count < MAX_PATCHES_PER_EPOCH
-            ? (({ chat, base, epoch: epoch2, revision }) => {
-                if (
-                  !(
-                    base &&
-                    isRevisionDerivedFrom(base.revision, epoch2) &&
-                    Array.isArray(base.messageHashes) &&
-                    Number.isInteger(base.uploadsSinceFull) &&
-                    base.uploadsSinceFull < MAX_DELTA_UPLOADS_BEFORE_FULL &&
-                    Array.isArray(chat.messages)
-                  )
-                )
-                  return null;
-                try {
-                  let { patch, messageHashes, patchSize, chatSize } =
-                    buildChatPatch({
-                      chat,
-                      baseRevision: base.revision,
-                      baseMessageHashes: base.messageHashes,
-                      revision,
-                    });
-                  if (patchSize >= 0.5 * chatSize) return null;
-                  return {
-                    patch,
-                    messageHashes,
-                  };
-                } catch (error) {
-                  console.error(
-                    "Failed to build a chat patch",
-                    getChatId(chat),
-                    error,
-                  );
-                  return null;
-                }
-              })({
-                chat: chat2,
-                base: option,
-                epoch,
-                revision: appendRandomHexSuffixResult,
-              })
-            : null;
-      value2 && count++;
-      return {
-        chat: chat2,
-        chatID: chatId,
-        revision: appendRandomHexSuffixResult,
-        patch: value2?.patch || null,
-        messageHashes: value2?.messageHashes,
-        baseUploadsSinceFull: value2 ? option.uploadsSinceFull : 0,
-      };
-    });
+  const options = resync
+    ? {}
+    : await chatStorage.getSyncBases(chats.map(getChatId)).catch((error) => {
+        console.error("Failed to read the chats sync bases", error);
+        return {};
+      });
+  let count = 0;
+  const mapped = chats.map((chat) => {
+    const chatId = getChatId(chat);
+    const option = options[chatId];
+    const appendRandomHexSuffixResult = appendRandomHexSuffix(epoch);
+    const upload =
+      count < MAX_PATCHES_PER_EPOCH
+        ? (({ chat, base, epoch, revision }) => {
+            if (
+              !(
+                base &&
+                isRevisionDerivedFrom(base.revision, epoch) &&
+                Array.isArray(base.messageHashes) &&
+                Number.isInteger(base.uploadsSinceFull) &&
+                base.uploadsSinceFull < MAX_DELTA_UPLOADS_BEFORE_FULL &&
+                Array.isArray(chat.messages)
+              )
+            )
+              return null;
+            try {
+              const { patch, messageHashes, patchSize, chatSize } =
+                buildChatPatch({
+                  chat,
+                  baseRevision: base.revision,
+                  baseMessageHashes: base.messageHashes,
+                  revision,
+                });
+              if (patchSize >= 0.5 * chatSize) return null;
+              return {
+                patch,
+                messageHashes,
+              };
+            } catch (error) {
+              console.error(
+                "Failed to build a chat patch",
+                getChatId(chat),
+                error,
+              );
+              return null;
+            }
+          })({
+            chat,
+            base: option,
+            epoch,
+            revision: appendRandomHexSuffixResult,
+          })
+        : null;
+    if (upload) {
+      count++;
+    }
+    return {
+      chat,
+      chatID: chatId,
+      revision: appendRandomHexSuffixResult,
+      patch: upload?.patch || null,
+      messageHashes: upload?.messageHashes,
+      baseUploadsSinceFull: upload ? option.uploadsSinceFull : 0,
+    };
+  });
   return {
-    uploads: mapped2,
-    patchesEnabled: value,
+    uploads: mapped,
+    patchesEnabled,
     requestFields: handleUploadsPatchesEnabled({
-      uploads: mapped2,
-      patchesEnabled: value,
+      uploads: mapped,
+      patchesEnabled,
     }),
   };
 };

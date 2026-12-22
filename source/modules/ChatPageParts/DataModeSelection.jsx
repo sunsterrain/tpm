@@ -1,12 +1,12 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import { DataModeSelectionIcon } from "../ChatPage.jsx";
+import "../ChatPage.jsx";
 import { CloudLoginForm } from "../account/CloudLoginForm.jsx";
 import { DevicesIcon } from "../Dialog.jsx";
 import { CloudIcon } from "../icons/ReactIconsLargeSolidPack.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { RadioGroup, Radio } from "@headlessui/react";
-import * as React from "react";
+import { useEffect, useState } from "react";
 import { Text } from "../components/ui/Text.jsx";
 import { InlineRow } from "../components/ui/InlineRow.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
@@ -14,52 +14,53 @@ import { BulletList } from "../components/common/BulletList.jsx";
 import { RedStrong } from "../components/common/RedStrong.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { ActionButton } from "../components/ui/ActionButton.jsx";
+import { CheckCircleIcon } from "@heroicons/react/20/solid";
 export function DataModeSelection({
   licensePayload,
   savedLicenseKey,
   onCloudSyncDone,
   onLocalOnlyModeConfirmed,
 }) {
-  let items = [
-      {
-        id: "cloud",
-        title: i18n._({
-          id: "Bp_aCq",
-        }),
-        description: i18n._({
-          id: "1cw311",
-        }),
-        recommended: true,
-        icon: () => <CloudIcon className="h-6 w-6 text-blue-500" />,
-      },
-      {
-        id: "local",
-        title: i18n._({
-          id: "dTa89z",
-        }),
-        description: i18n._({
-          id: "pGz_fI",
-        }),
-        icon: () => <DevicesIcon className="h-6 w-6 text-red-500" />,
-      },
-    ],
-    [value, setValue] = React.useState(items[0]),
-    [flag, setFlag] = React.useState(false),
-    [isChecked, setIsChecked] = React.useState(false),
-    [state, setState] = React.useState(null);
-  React.useEffect(() => {
+  const items = [
+    {
+      id: "cloud",
+      title: i18n._({
+        id: "Bp_aCq" /* Cloud Sync */,
+      }),
+      description: i18n._({
+        id: "1cw311" /* Store and sync your data on TypingMind Cloud */,
+      }),
+      recommended: true,
+      icon: () => <CloudIcon className="h-6 w-6 text-blue-500" />,
+    },
+    {
+      id: "local",
+      title: i18n._({
+        id: "dTa89z" /* Local Only */,
+      }),
+      description: i18n._({
+        id: "pGz_fI" /* Only store your data on this device */,
+      }),
+      icon: () => <DevicesIcon className="h-6 w-6 text-red-500" />,
+    },
+  ];
+  const [value, setValue] = useState(items[0]);
+  const [showLoadingSpinner, setFlag] = useState(false);
+  const [isChecked, setIsChecked] = useState(false);
+  const [state, setState] = useState(null);
+  useEffect(() => {
     try {
-      navigator.storage &&
-        navigator.storage.estimate &&
+      if (navigator.storage && navigator.storage.estimate) {
         navigator.storage.estimate().then((result) => {
           setState(result.quota - result.usage);
         });
+      }
     } catch (error) {
       console.error("evaluating storage estimate failed", error);
     }
   }, []);
-  let callback = () => {
-    let uRL = new URL(window.location.href);
+  const handleDeleteSearchParams = () => {
+    const uRL = new URL(window.location.href);
     uRL.searchParams.delete("paddle_transaction_id");
     window.history.replaceState({}, document.title, uRL);
   };
@@ -67,7 +68,7 @@ export function DataModeSelection({
     <div>
       <fieldset>
         <legend className="text-lg font-bold text-center">
-          <Trans id="KrokRF" />
+          <Trans id="KrokRF" /* Choose how your data is stored */ />
         </legend>
         <RadioGroup
           data-element-id="data-mode-list"
@@ -107,9 +108,9 @@ export function DataModeSelection({
                       mt="1"
                       className="text-blue-500"
                     >
-                      <Trans id="WEYdDv" />
+                      <Trans id="WEYdDv" /* Recommended */ />
                       {" ⋅ "}
-                      <Trans id="E4xoys" />
+                      <Trans id="E4xoys" /* 50 MB Free */ />
                     </Text>
                   ) : null}
                   {item.id === "local" && state !== null ? (
@@ -121,7 +122,7 @@ export function DataModeSelection({
                     >
                       {(function (value2) {
                         if (value2 === 0) return "0 B";
-                        let value3 = Math.floor(
+                        const value3 = Math.floor(
                           Math.log(value2) / Math.log(1024),
                         );
                         return (
@@ -132,12 +133,12 @@ export function DataModeSelection({
                           ["B", "KB", "MB", "GB", "TB"][value3]
                         );
                       })(state)}{" "}
-                      <Trans id="4jM5os" />
+                      <Trans id="4jM5os" /* available on this device */ />
                     </Text>
                   ) : null}
                 </Text>
               </Text>
-              <DataModeSelectionIcon
+              <CheckCircleIcon
                 aria-hidden="true"
                 className={
                   "h-5 w-5 text-blue-500 [.group:not([data-checked])_&]:invisible"
@@ -157,10 +158,10 @@ export function DataModeSelection({
             showPasskeyOption={false}
             defaultEmail={licensePayload?.payload?.email}
             customLabel={i18n._({
-              id: "Xyoped",
+              id: "Xyoped" /* To get started, we need to verify your email: */,
             })}
             onLoggedIn={() => {
-              callback();
+              handleDeleteSearchParams();
               onCloudSyncDone();
             }}
           />
@@ -169,7 +170,7 @@ export function DataModeSelection({
             <li>
               <Trans
                 id="6wedmD"
-                components={{
+                /* <0>Automatic Backup/Sync</0>: Your data is securely stored on TypingMind Cloud and automat... */ components={{
                   0: <b />,
                 }}
               />
@@ -177,7 +178,7 @@ export function DataModeSelection({
             <li>
               <Trans
                 id="hTVRJV"
-                components={{
+                /* <0>Easy login with email</0>: Login to your account on any device using your registered em... */ components={{
                   0: <b />,
                 }}
               />
@@ -185,7 +186,7 @@ export function DataModeSelection({
             <li>
               <Trans
                 id="XsUTSS"
-                components={{
+                /* <0>50 MB free storage</0>: Enough to sync thousands of text chats. Upgrades are available... */ components={{
                   0: <b />,
                 }}
               />
@@ -195,13 +196,13 @@ export function DataModeSelection({
       ) : value?.id === "local" ? (
         <Stack padding="4">
           <Stack weight="semibold" my="2">
-            <Trans id="rXS98F" />
+            <Trans id="rXS98F" /* Local Only Mode */ />
           </Stack>
           <BulletList>
             <li>
               <Trans
                 id="ib3_yS"
-                components={{
+                /* <0>Stored on device</0>: Your data is stored only on this device, no one else can see your... */ components={{
                   0: <b />,
                 }}
               />
@@ -209,7 +210,7 @@ export function DataModeSelection({
             <li>
               <Trans
                 id="G8VkJu"
-                components={{
+                /* <0>Unlimited storage</0>: You can store as much data as your device can handle. There is n... */ components={{
                   0: <b />,
                 }}
               />
@@ -217,7 +218,7 @@ export function DataModeSelection({
             <li>
               <Trans
                 id="reZ4Yn"
-                components={{
+                /* <0>Login with License Key</0>: Use your license key to activate the app on a new device. I... */ components={{
                   0: <b />,
                 }}
               />
@@ -225,7 +226,7 @@ export function DataModeSelection({
             <li>
               <Trans
                 id="Wk4fQl"
-                components={{
+                /* <0>Data lost risk</0>: If you lose your device or your browser cache/storage/cookies is cl... */ components={{
                   0: <RedStrong />,
                 }}
               />
@@ -235,7 +236,7 @@ export function DataModeSelection({
             <Stack my="2">
               <Trans
                 id="LFGDRf"
-                components={{
+                /* Here is your <0>License Key</0>. <1>Please save this key in a safe place.</1> */ components={{
                   0: <b />,
                   1: <RedStrong />,
                 }}
@@ -257,7 +258,7 @@ export function DataModeSelection({
             <Stack my="2">
               <Trans
                 id="d_uOLs"
-                components={{
+                /* You will need this license key when you use TypingMind on another device. You will also re... */ components={{
                   0: <b />,
                 }}
               />
@@ -275,7 +276,9 @@ export function DataModeSelection({
                 }}
               />
               <Text scale="sm">
-                <Trans id="24Fs8p" />
+                <Trans
+                  id="24Fs8p" /* I understand that all of my data (chat messages, agents, prompts, etc.) will be lost if my... */
+                />
               </Text>
             </FieldLabel>
           </Stack>
@@ -283,23 +286,23 @@ export function DataModeSelection({
             <ActionButton
               data-element-id="data-mode-local-confirm-button"
               onClick={() => {
-                callback();
+                handleDeleteSearchParams();
                 onLocalOnlyModeConfirmed();
               }}
               type="submit"
               gap="2"
               disabled={!isChecked}
             >
-              {flag ? <LoadingSpinner /> : "→"}
+              {showLoadingSpinner ? <LoadingSpinner /> : "→"}
               <span>
-                <Trans id="xGVfLh" />
+                <Trans id="xGVfLh" /* Continue */ />
               </span>
             </ActionButton>
           </Stack>
         </Stack>
       ) : (
         <Stack padding="4" textAlign="center" className="text-gray-500">
-          <Trans id="uvUq-_" />
+          <Trans id="uvUq-_" /* Select a mode to continue */ />
         </Stack>
       )}
     </div>

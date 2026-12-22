@@ -1,27 +1,29 @@
-import * as React from "react";
+import { useCallback, useEffect, useState } from "react";
 import "../LocalState.jsx";
 import { getAppStorage } from "../Storage.jsx";
 const useUserCharacters = (value = []) => {
-  let [state, setState] = React.useState(value);
-  React.useEffect(() => {
-    let callback = async () => {
+  const [state, setState] = useState(value);
+  useEffect(() => {
+    const updateState = async () => {
       setState((await getAppStorage().get("TM_useUserCharacters")) || []);
     };
-    callback();
-    window.addEventListener("update-user-characters", callback);
+    updateState();
+    window.addEventListener("update-user-characters", updateState);
     return () => {
-      window.removeEventListener("update-user-characters", callback);
+      window.removeEventListener("update-user-characters", updateState);
     };
   }, []);
   return [
     state,
-    React.useCallback(async (callback) => {
-      let value2 = (await getAppStorage().get("TM_useUserCharacters")) || [],
-        state2 = typeof callback == "function" ? callback(value2) : callback;
+    useCallback(async (callback) => {
+      const useUserCharacters =
+        (await getAppStorage().get("TM_useUserCharacters")) || [];
+      const state2 =
+        typeof callback == "function" ? callback(useUserCharacters) : callback;
       setState(state2);
       await getAppStorage().set("TM_useUserCharacters", state2);
       {
-        let event = new Event("update-user-characters");
+        const event = new Event("update-user-characters");
         window.dispatchEvent(event);
       }
     }, []),

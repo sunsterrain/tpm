@@ -1,4 +1,4 @@
-export let EXAMPLE_USER_SETTINGS = [
+export const EXAMPLE_USER_SETTINGS = [
   {
     name: "variableName1",
     label: "Variable Name 1",

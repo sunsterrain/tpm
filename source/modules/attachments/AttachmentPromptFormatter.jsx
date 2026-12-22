@@ -4,24 +4,24 @@ import {
   TM_ATTACHMENT_HASH_PREFIX,
 } from "../state/ApplicationConstants.jsx";
 import { formatBytes } from "../ChatUtilities.jsx";
-let formatAttachmentDescription = (value) => {
-  let { id: id, metadata = {} } = value,
-    joined = Object.entries({
-      id: id,
-      name: metadata.name,
-      type: metadata.type,
-      source: value.source?.kind,
-      size: metadata.size ? formatBytes(metadata.size) : undefined,
-      totalLines: metadata.totalLines,
-      width: metadata.width,
-      height: metadata.height,
-    })
-      .filter(([, value2]) => value2 != null)
-      .map(
-        ([value2, value3]) =>
-          `${value2}="${String(value3).replace(/"/g, "&quot;")}"`,
-      )
-      .join(" ");
+const formatAttachmentDescription = (attachment) => {
+  const { id, metadata = {} } = attachment;
+  const joined = Object.entries({
+    id,
+    name: metadata.name,
+    type: metadata.type,
+    source: attachment.source?.kind,
+    size: metadata.size ? formatBytes(metadata.size) : undefined,
+    totalLines: metadata.totalLines,
+    width: metadata.width,
+    height: metadata.height,
+  })
+    .filter(([, value2]) => value2 != null)
+    .map(
+      ([value2, value3]) =>
+        `${value2}="${String(value3).replace(/"/g, "&quot;")}"`,
+    )
+    .join(" ");
   return `<FILE ${joined} />`;
 };
 const buildAttachmentsPrompt = ({ attachments, isAttachmentCmdAvailable }) =>

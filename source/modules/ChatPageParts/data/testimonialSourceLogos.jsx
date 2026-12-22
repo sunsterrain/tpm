@@ -1,4 +1,4 @@
-export let testimonialSourceLogos = {
+export const testimonialSourceLogos = {
   producthunt: "/assets/landing-page/product-hunt-small-logo.png",
   setapp: "/assets/landing-page/setapp-small-logo.svg",
   capterra: "/assets/landing-page/capterra-small-logo.png",

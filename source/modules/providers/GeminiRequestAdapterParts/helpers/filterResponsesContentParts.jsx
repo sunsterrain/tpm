@@ -1,11 +1,11 @@
 import * as Lodash from "lodash";
-export let responsesContentTypesByRole = {
+export const responsesContentTypesByRole = {
   system: ["input_text"],
   user: ["input_text", "input_image", "input_file"],
   assistant: ["output_text", "refusal"],
   tool: ["input_text", "input_image", "input_file"],
 };
-let options2 = {
+const ALLOWED_PART_KEYS = {
   input_text: ["type", "text"],
   input_image: ["type", "image_url", "file_id", "detail"],
   input_file: [
@@ -19,15 +19,15 @@ let options2 = {
   output_text: ["type", "text", "annotations", "logprobs"],
   refusal: ["type", "refusal"],
 };
-export let filterResponsesContentParts = ({ content, role }) => {
+export const filterResponsesContentParts = ({ content, role }) => {
   if (!Array.isArray(content)) return content;
-  let responsesContentTypesByRoleEntry =
+  const responsesContentTypesByRoleEntry =
     responsesContentTypesByRole[role] || [];
   return content
     .filter((item) => responsesContentTypesByRoleEntry.includes(item?.type))
     .map((item) =>
       Lodash.default.pickBy(
-        Lodash.default.pick(item, options2[item.type]),
+        Lodash.default.pick(item, ALLOWED_PART_KEYS[item.type]),
         (value) => value != null,
       ),
     );

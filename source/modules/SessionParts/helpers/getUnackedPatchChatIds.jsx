@@ -1,4 +1,4 @@
-export let getUnackedPatchChatIds = ({
+export const getUnackedPatchChatIds = ({
   chatUploads,
   ackedChatIDs,
   retryChatIDs,
@@ -10,4 +10,4 @@ export let getUnackedPatchChatIds = ({
         !ackedChatIDs.has(upload.chatID) &&
         !retryChatIDs.has(upload.chatID),
     )
-    .map((item) => item.chatID);
+    .map((upload) => upload.chatID);

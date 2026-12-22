@@ -1,4 +1,4 @@
-export let reasoningEffortLevels = [
+export const reasoningEffortLevels = [
   "none",
   "minimal",
   "low",

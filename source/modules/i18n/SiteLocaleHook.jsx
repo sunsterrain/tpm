@@ -1,45 +1,46 @@
 import { useLingui } from "@lingui/react";
 import { useRouter } from "next/router";
-import * as React from "react";
+import { useCallback } from "react";
 import LocalizedRouteUtilities from "./LocalizedRouteUtilities.jsx";
 import { resolveStoredLocale, syncSiteLocaleCookie } from "../LocaleCookie.jsx";
 import SiteLocaleAndPathUtilities from "./SiteLocaleAndPathUtilities.jsx";
-import "react/jsx-runtime";
 import SpriteSheetManifest from "../data/SpriteSheetManifest.jsx";
 function useSiteLocale() {
-  let value = useRouter(),
-    value2 = SiteLocaleAndPathUtilities.getSiteLocaleFromPath(value.asPath),
-    [value3] = SiteLocaleAndPathUtilities.removeSiteLocaleFromPath(
-      value.asPath,
-    ).split(/[?#]/),
-    value4 = SiteLocaleAndPathUtilities.isLocalizedMarketingPath(value3),
-    { i18n } = useLingui(),
-    locale = i18n.locale,
-    value5 = React.useCallback(
-      (text) =>
-        typeof text == "string" &&
-        text.startsWith("/") &&
-        !text.startsWith("//")
-          ? SiteLocaleAndPathUtilities.getLocalizedPath(text, value2)
-          : LocalizedRouteUtilities.localizeCrossSiteURL(text, locale),
-      [value2, locale],
-    ),
-    value6 = React.useCallback(() => {
-      let matches = value2 !== SiteLocaleAndPathUtilities.DEFAULT_SITE_LOCALE;
-      value4 &&
-        (matches || !resolveStoredLocale()) &&
-        syncSiteLocaleCookie(value2);
-    }, [value4, value2]);
+  const router = useRouter();
+  const pageLocale = SiteLocaleAndPathUtilities.getSiteLocaleFromPath(
+    router.asPath,
+  );
+  const [value3] = SiteLocaleAndPathUtilities.removeSiteLocaleFromPath(
+    router.asPath,
+  ).split(/[?#]/);
+  const isMarketingPage =
+    SiteLocaleAndPathUtilities.isLocalizedMarketingPath(value3);
+  const { i18n } = useLingui();
+  const locale = i18n.locale;
+  const localizeHref = useCallback(
+    (text) =>
+      typeof text == "string" && text.startsWith("/") && !text.startsWith("//")
+        ? SiteLocaleAndPathUtilities.getLocalizedPath(text, pageLocale)
+        : LocalizedRouteUtilities.localizeCrossSiteURL(text, locale),
+    [pageLocale, locale],
+  );
+  const rememberPageLocale = useCallback(() => {
+    const matches =
+      pageLocale !== SiteLocaleAndPathUtilities.DEFAULT_SITE_LOCALE;
+    if (isMarketingPage && (matches || !resolveStoredLocale())) {
+      syncSiteLocaleCookie(pageLocale);
+    }
+  }, [isMarketingPage, pageLocale]);
   return {
-    pageLocale: value2,
-    isMarketingPage: value4,
-    localizeHref: value5,
-    rememberPageLocale: value6,
+    pageLocale,
+    isMarketingPage,
+    localizeHref,
+    rememberPageLocale,
   };
 }
 function SpriteImage({ src, alt = "", className }) {
-  let value = SpriteSheetManifest.images[src];
-  if (!value)
+  const image = SpriteSheetManifest.images[src];
+  if (!image)
     return (
       <img
         src={src}
@@ -49,9 +50,9 @@ function SpriteImage({ src, alt = "", className }) {
         decoding="async"
       />
     );
-  let [value2, value3, value4] = value,
-    { url, width, height, imageWidth, imageHeight } =
-      SpriteSheetManifest.sheets[value2];
+  const [value2, value3, value4] = image;
+  const { url, width, height, imageWidth, imageHeight } =
+    SpriteSheetManifest.sheets[value2];
   return (
     <span
       role={alt ? "img" : undefined}

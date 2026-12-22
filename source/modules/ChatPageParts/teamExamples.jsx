@@ -9,7 +9,7 @@ export function createTeamExamples() {
     {
       name: "Engineering",
       nameMsg: {
-        id: "SUXBxp",
+        id: "SUXBxp" /* Engineering */,
       },
       link: "https://custom.typingmind.com/use-cases/engineering",
       icon: CodeFileIcon,
@@ -17,7 +17,7 @@ export function createTeamExamples() {
     {
       name: "Marketing",
       nameMsg: {
-        id: "vo2a-a",
+        id: "vo2a-a" /* Marketing */,
       },
       link: "https://custom.typingmind.com/use-cases/marketing",
       icon: LightbulbIcon,
@@ -25,7 +25,7 @@ export function createTeamExamples() {
     {
       name: "Sales",
       nameMsg: {
-        id: "mUv9U4",
+        id: "mUv9U4" /* Sales */,
       },
       link: "https://custom.typingmind.com/use-cases/sales",
       icon: CoinsIcon,
@@ -33,7 +33,7 @@ export function createTeamExamples() {
     {
       name: "Operations",
       nameMsg: {
-        id: "B1MDds",
+        id: "B1MDds" /* Operations */,
       },
       link: "https://custom.typingmind.com/use-cases/operations",
       icon: function ({
@@ -83,7 +83,7 @@ export function createTeamExamples() {
     {
       name: "Legal & Compliance",
       nameMsg: {
-        id: "psx3gk",
+        id: "psx3gk" /* Legal & Compliance */,
       },
       link: "https://custom.typingmind.com/use-cases/legal-compliance",
       icon: function ({

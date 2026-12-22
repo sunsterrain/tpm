@@ -1,0 +1,72 @@
+import { ArrowUpRightIcon } from "../ChatPage.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Paragraph } from "../components/ui/Paragraph.jsx";
+export const PageFooterLink = ({
+  name,
+  data,
+  i18n,
+  localizeHref,
+  rememberPageLocale,
+}) => {
+  const mapped = data.map((item) => {
+    const link = item.link;
+    if (link?.startsWith("/"))
+      return {
+        ...item,
+        newTab: item.newTab || false,
+      };
+    let flag = true;
+    try {
+      if (link) {
+        const uRL = new URL(link);
+        flag = uRL.hostname !== "typingmind.com";
+      }
+    } catch (error) {
+      flag = true;
+    }
+    return {
+      ...item,
+      newTab: item.newTab || flag,
+    };
+  });
+  return (
+    <Stack textAlign="start" space="2">
+      <Paragraph weight="medium" scale="xs" className="uppercase text-gray-400">
+        {name}
+      </Paragraph>
+      <ul>
+        {mapped.map((item2, index) => (
+          <li key={index}>
+            <a
+              data-element-id="page-footer-link"
+              data-element-key={item2.link}
+              target={item2.newTab ? "_blank" : ""}
+              className="text-sm relative group py-1 block h-full w-full text-white hover:text-blue-500 transition-all"
+              href={
+                item2.newTab
+                  ? localizeHref(item2.link) + "/?ref=typingmind"
+                  : localizeHref(item2.link)
+              }
+              onClick={item2.link === "/" ? rememberPageLocale : undefined}
+            >
+              {(({ i18n, item }) => {
+                const footerNameMsg = item.footerName
+                  ? item.footerNameMsg
+                  : item.nameMsg;
+                return footerNameMsg
+                  ? i18n._(footerNameMsg)
+                  : item.footerName || item.name;
+              })({
+                i18n,
+                item: item2,
+              })}
+              {item2.newTab ? (
+                <ArrowUpRightIcon className="absolute inset-y-0 mt-2 end-2.5 opacity-0 group-hover:opacity-100 h-4 w-4" />
+              ) : null}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </Stack>
+  );
+};

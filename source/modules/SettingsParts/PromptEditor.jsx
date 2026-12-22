@@ -13,12 +13,12 @@ import {
 } from "../Settings.jsx";
 import { PromptTagsInput } from "../agents/PromptTagsInput.jsx";
 import { PlusIcon } from "../ChatStorage.jsx";
-import { joinClassNames } from "../ChatUtilities.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+import "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
-import ReactTextareaAutosizeReactTextareaAutosize from "react-textarea-autosize";
-import * as React from "react";
-import "react/jsx-runtime";
+import TextareaAutosize from "react-textarea-autosize";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ContainerBox } from "../components/ui/ContainerBox.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
@@ -49,127 +49,126 @@ export function PromptEditor({
   editorHeaderClassName,
   showFavoriteAction = true,
 }) {
-  let { i18n, _: _10 } = useLingui(),
-    value2 = React.useMemo(
-      () =>
-        Object.fromEntries(
-          orgUserGroups.map((orgUserGroup) => [orgUserGroup.id, orgUserGroup]),
-        ),
-      [orgUserGroups],
-    ),
-    isMissing = !!promptItem,
-    [value3, setValue3] = React.useState(promptItem?.title || ""),
-    [value4, setValue4] = React.useState(promptItem?.description || ""),
-    [value5, setValue5] = React.useState(promptItem?.prompt || ""),
-    [state, setState] = React.useState(error),
-    [tags, setTags] = React.useState(promptItem?.tags || EMPTY_TAGS),
-    [_, callback] = React.useState(
-      showUserGroups && !!(promptItem?.userTags?.length || EMPTY_USER_TAGS),
-    ),
-    [state2, setState2] = React.useState(
-      promptItem?.isExcludedForUserTags || false,
-    ),
-    [tags2, setTags2] = React.useState(
-      promptItem?.userTags?.map((item) => ({
-        id: item,
-        name:
-          value2[item]?.title ||
-          _10({
-            id: "cMI3m3",
-          }),
-      })) || EMPTY_USER_TAGS,
-    ),
-    [state3, setState3] = React.useState(promptItem?.favoritedAt || ""),
-    inputRef = React.useRef(null);
-  React.useEffect(() => {
+  const { i18n, _: _10 } = useLingui();
+  const value2 = useMemo(
+    () =>
+      Object.fromEntries(
+        orgUserGroups.map((orgUserGroup) => [orgUserGroup.id, orgUserGroup]),
+      ),
+    [orgUserGroups],
+  );
+  const isMissing = !!promptItem;
+  const [title, setValue] = useState(promptItem?.title || "");
+  const [description, setValue4] = useState(promptItem?.description || "");
+  const [prompt, setValue5] = useState(promptItem?.prompt || "");
+  const [state, setState] = useState(error);
+  const [tags, setTags] = useState(promptItem?.tags || EMPTY_TAGS);
+  const [_, callback] = useState(
+    showUserGroups && !!(promptItem?.userTags?.length || EMPTY_USER_TAGS),
+  );
+  const [isExcludedForUserTags, setState2] = useState(
+    promptItem?.isExcludedForUserTags || false,
+  );
+  const [tags2, setTags2] = useState(
+    promptItem?.userTags?.map((userTag) => ({
+      id: userTag,
+      name:
+        value2[userTag]?.title ||
+        _10({
+          id: "cMI3m3" /* (Deleted Group) */,
+        }),
+    })) || EMPTY_USER_TAGS,
+  );
+  const [favoritedAt, setState3] = useState(promptItem?.favoritedAt || "");
+  const inputRef = useRef(null);
+  useEffect(() => {
     setTimeout(() => {
       inputRef.current?.focus();
     }, 100);
   }, []);
-  let handleClick = async () => {
-      if (!value3 || !value5) {
-        setState(
-          _10({
-            id: "oE9Wxh",
-          }),
-        );
-        toast.error(
-          _10({
-            id: "oE9Wxh",
-          }),
-        );
-        return;
-      }
-      await onAdd({
-        title: value3,
-        description: value4,
-        prompt: value5,
-        tags,
-        isExcludedForUserTags: state2,
-        favoritedAt: state3,
-        ...(showUserGroups
-          ? {
-              userTags: tags2.map((item) => item.id),
-            }
-          : {}),
-      });
-      setValue3("");
-      setValue4("");
-      setValue5("");
-      setTags2([]);
-      setState2(false);
-    },
-    handleClick2 = async () => {
-      if (!value3 || !value5) {
-        setState(
-          _10({
-            id: "oE9Wxh",
-          }),
-        );
-        toast.error(
-          _10({
-            id: "oE9Wxh",
-          }),
-        );
-        return;
-      }
-      onUpdate({
-        ...promptItem,
-        title: value3,
-        description: value4,
-        prompt: value5,
-        tags,
-        syncedAt: null,
-        isExcludedForUserTags: state2,
-        favoritedAt: state3,
-        ...(showUserGroups
-          ? {
-              userTags: tags2.map((item) => item.id),
-            }
-          : {}),
-      });
-    },
-    handleKeyDown = (event) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        onCancel?.();
-        return;
-      }
-      if (event.key === "Enter" && event.metaKey) {
-        event.preventDefault();
-        handleClick2();
-        return;
-      }
-    },
-    text = `{{${_10({
-      id: "099VRC",
-    })}}}`,
-    text2 = `{{${_10({
-      id: "wWlkWH",
-    })}}}`,
-    text3 = `{{${_10({
-      id: "I8e-C7",
-    })}}}`;
+  const handleClick = async () => {
+    if (!title || !prompt) {
+      setState(
+        _10({
+          id: "oE9Wxh" /* Title and prompt cannot be empty! */,
+        }),
+      );
+      toast.error(
+        _10({
+          id: "oE9Wxh" /* Title and prompt cannot be empty! */,
+        }),
+      );
+      return;
+    }
+    await onAdd({
+      title,
+      description,
+      prompt,
+      tags,
+      isExcludedForUserTags,
+      favoritedAt,
+      ...(showUserGroups
+        ? {
+            userTags: tags2.map((tag) => tag.id),
+          }
+        : {}),
+    });
+    setValue("");
+    setValue4("");
+    setValue5("");
+    setTags2([]);
+    setState2(false);
+  };
+  const handleClick2 = async () => {
+    if (!title || !prompt) {
+      setState(
+        _10({
+          id: "oE9Wxh" /* Title and prompt cannot be empty! */,
+        }),
+      );
+      toast.error(
+        _10({
+          id: "oE9Wxh" /* Title and prompt cannot be empty! */,
+        }),
+      );
+      return;
+    }
+    onUpdate({
+      ...promptItem,
+      title,
+      description,
+      prompt,
+      tags,
+      syncedAt: null,
+      isExcludedForUserTags,
+      favoritedAt,
+      ...(showUserGroups
+        ? {
+            userTags: tags2.map((tag) => tag.id),
+          }
+        : {}),
+    });
+  };
+  const handleKeyDown = (event) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      onCancel?.();
+      return;
+    }
+    if (event.key === "Enter" && event.metaKey) {
+      event.preventDefault();
+      handleClick2();
+    }
+  };
+  const text = `{{${_10({
+    id: "099VRC" /* field 1 */,
+  })}}}`;
+  const field2Variable = `{{${_10({
+    id: "wWlkWH" /* field 2 */,
+  })}}}`;
+  const otherVariable = `{{${_10({
+    id: "I8e-C7" /* or anything */,
+  })}}}`;
   return (
     <ContainerBox>
       <div
@@ -189,23 +188,23 @@ export function PromptEditor({
             className="dark:text-white"
           >
             <Stack truncate>
-              {value3 ||
+              {title ||
                 _10({
-                  id: "_bH4kC",
+                  id: "_bH4kC" /* My Prompt */,
                 })}
             </Stack>
             {showFavoriteAction ? (
               <IconButton
                 data-element-id="prompt-library-form-favorite-button"
-                onClick={() => setState3(!state3)}
+                onClick={() => setState3(!favoritedAt)}
                 variant="menu"
                 rounded="lg"
                 className="md:p-1 md:rounded-md"
                 aria-label={_10({
-                  id: "6Ki4Pv",
+                  id: "6Ki4Pv" /* Favorite */,
                 })}
               >
-                {state3 ? (
+                {favoritedAt ? (
                   <StarFilledIcon className="w-5 h-5 md:w-4 md:h-4 text-yellow-500 shrink-0" />
                 ) : (
                   <StarOutlineIcon className="w-5 h-5 md:w-4 md:h-4 shrink-0" />
@@ -222,12 +221,12 @@ export function PromptEditor({
             {isMissing ? (
               <>
                 <GreenStatusDot />
-                <Trans id="Opr5hc" />
+                <Trans id="Opr5hc" /* In-use */ />
               </>
             ) : (
               <>
                 <GrayStatusDot />
-                <Trans id="eneWvv" />
+                <Trans id="eneWvv" /* Draft */ />
               </>
             )}
           </InlineRow>
@@ -241,10 +240,10 @@ export function PromptEditor({
             >
               {loading && <LoadingSpinner />}
               <Text className="sm:block" hidden>
-                <Trans id="IUwGEM" />
+                <Trans id="IUwGEM" /* Save Changes */ />
               </Text>
               <Text block className="sm:hidden">
-                <Trans id="tfDRzk" />
+                <Trans id="tfDRzk" /* Save */ />
               </Text>
             </ThemedButton>
           ) : (
@@ -255,7 +254,7 @@ export function PromptEditor({
             >
               {loading ? <LoadingSpinner /> : <PlusIcon className="w-4 h-4" />}
               <span>
-                <Trans id="OawP82" />
+                <Trans id="OawP82" /* Add prompt */ />
               </span>
             </ThemedButton>
           )}
@@ -265,7 +264,7 @@ export function PromptEditor({
             disabled={loading}
             theme="transparent"
           >
-            <Trans id="dEgA5A" />
+            <Trans id="dEgA5A" /* Cancel */ />
           </ThemedButton>
         </Row>
       </div>
@@ -290,11 +289,11 @@ export function PromptEditor({
             weight="semibold"
           >
             <PencilSparkleIcon className="w-5 h-5 md:w-4 md:h-4 shrink-0" />
-            <Trans id="YChMiU" />
+            <Trans id="YChMiU" /* Prompt Details */ />
           </Paragraph>
           <Stack space="2">
             <Stack data-element-id="add-new-prompt-title" weight="medium">
-              <Trans id="MHrjPM" />
+              <Trans id="MHrjPM" /* Title */ />
               <Text tone="error" scale="sm">
                 *
               </Text>
@@ -304,10 +303,10 @@ export function PromptEditor({
               ref={inputRef}
               type="text"
               placeholder={_10({
-                id: "3jrgtI",
+                id: "3jrgtI" /* Prompt Title (e.g., 'Domain Names Inspirations') */,
               })}
-              value={value3}
-              onChange={(event) => setValue3(event.target.value)}
+              value={title}
+              onChange={(event) => setValue(event.target.value)}
               onKeyDown={handleKeyDown}
               disabled={loading}
               scale="roomy"
@@ -319,16 +318,20 @@ export function PromptEditor({
           <Stack space="2">
             <CaptionedHeading
               data-element-id="add-new-prompt-description"
-              title={<Trans id="Nu4oKW" />}
-              caption={<Trans id="CfuxA4" />}
+              title={<Trans id="Nu4oKW" /* Description */ />}
+              caption={
+                <Trans
+                  id="CfuxA4" /* Describe what the prompt does for the user. */
+                />
+              }
             />
-            <ReactTextareaAutosizeReactTextareaAutosize
+            <TextareaAutosize
               data-element-id="add-new-prompt-description-input"
               type="text"
               placeholder={_10({
-                id: "xVkdoR",
+                id: "xVkdoR" /* E.g., A list of domain names based on topics */,
               })}
-              value={value4}
+              value={description}
               onChange={(event) => setValue4(event.target.value)}
               onKeyDown={handleKeyDown}
               disabled={loading}
@@ -340,7 +343,7 @@ export function PromptEditor({
               data-element-id="add-new-prompt-description"
               title={
                 <>
-                  <Trans id="W9uQXX" />
+                  <Trans id="W9uQXX" /* Prompt */ />
                   <Text tone="error" scale="sm">
                     *
                   </Text>
@@ -349,10 +352,10 @@ export function PromptEditor({
               caption={
                 <Trans
                   id="nskWen"
-                  values={{
+                  /* Use <0>{field1Variable}</0> <1>{field2Variable}</1> <2>{otherVariable}</2> to indicate the... */ values={{
                     field1Variable: text,
-                    field2Variable: text2,
-                    otherVariable: text3,
+                    field2Variable,
+                    otherVariable,
                   }}
                   components={{
                     0: <InlineCode />,
@@ -362,16 +365,16 @@ export function PromptEditor({
                 />
               }
             />
-            <ReactTextareaAutosizeReactTextareaAutosize
+            <TextareaAutosize
               data-element-id="add-new-prompt-input"
               className="block w-full border border-gray-300 dark:border-gray-500 dark:focus:border-blue-600 rounded-md py-2 px-3 text-base leading-6 focus:outline-none focus:ring-blue-600 focus:border-blue-600 transition duration-150 ease-in-out dark:bg-zinc-700 disabled:opacity-50"
               minRows={14}
-              value={value5}
+              value={prompt}
               onChange={(event) => setValue5(event.target.value)}
               onKeyDown={handleKeyDown}
               disabled={loading}
               placeholder={_10({
-                id: "ZMHXQC",
+                id: "ZMHXQC" /* Enter your prompt here... */,
               })}
             />
           </Stack>
@@ -386,12 +389,12 @@ export function PromptEditor({
             weight="semibold"
           >
             <SettingsGearIcon className="w-5 h-5 md:w-4 md:h-4 shrink-0" />
-            <Trans id="Ykx85n" />
+            <Trans id="Ykx85n" /* Settings & Tips */ />
           </Paragraph>
           <Column gap="4">
             <Stack space="2">
               <Stack data-element-id="add-new-prompt-tags" weight="medium">
-                <Trans id="OYHzN1" />
+                <Trans id="OYHzN1" /* Tags */ />
               </Stack>
               <PromptTagsInput
                 data-element-id="prompt-library-form-tags-input"
@@ -404,7 +407,7 @@ export function PromptEditor({
             {showUserGroups && (
               <Stack space="2">
                 <Stack weight="medium">
-                  <Trans id="2q_Q7x" />
+                  <Trans id="2q_Q7x" /* Visibility */ />
                 </Stack>
                 <SelectField
                   data-element-id="prompt-library-form-visibility-select"
@@ -412,11 +415,21 @@ export function PromptEditor({
                   rounded="md"
                   layout="animated"
                   className="border border-gray-300 focus:ring-blue-600 focus:border-blue-600 dark:bg-zinc-700"
-                  value={_ ? (state2 ? "exceptTags" : "onlyTags") : "all"}
+                  value={
+                    _
+                      ? isExcludedForUserTags
+                        ? "exceptTags"
+                        : "onlyTags"
+                      : "all"
+                  }
                   onChange={(event) => {
-                    let value = event.target.value;
-                    value === "exceptTags" ? setState2(true) : setState2(false);
-                    if (value == "all") {
+                    const inputValue = event.target.value;
+                    if (inputValue === "exceptTags") {
+                      setState2(true);
+                    } else {
+                      setState2(false);
+                    }
+                    if (inputValue == "all") {
                       callback(false);
                       setTags2([]);
                     } else callback(true);
@@ -424,17 +437,17 @@ export function PromptEditor({
                 >
                   <option value="all">
                     {_10({
-                      id: "tIbOVw",
+                      id: "tIbOVw" /* Visible to all users */,
                     })}
                   </option>
                   <option value="onlyTags">
                     {_10({
-                      id: "29GlL_",
+                      id: "29GlL_" /* Visible only to users in specific groups */,
                     })}
                   </option>
                   <option value="exceptTags">
                     {_10({
-                      id: "wZORIX",
+                      id: "wZORIX" /* Visible to all users except users from specific groups */,
                     })}
                   </option>
                 </SelectField>
@@ -443,7 +456,7 @@ export function PromptEditor({
             {_ && (
               <Stack space="2">
                 <Stack weight="medium">
-                  <Trans id="FLoqsu" />
+                  <Trans id="FLoqsu" /* User Groups */ />
                 </Stack>
                 <div>
                   <PromptTagsInput
@@ -456,7 +469,7 @@ export function PromptEditor({
                       name: orgUserGroup.title,
                     }))}
                     placeholder={_10({
-                      id: "H7uKqh",
+                      id: "H7uKqh" /* Select groups */,
                     })}
                   />
                 </div>
@@ -470,7 +483,7 @@ export function PromptEditor({
               }
             >
               <ChevronRightIcon className="w-5 h-5 md:w-4 md:h-4 text-gray-700 dark:text-gray-200 transition-all group-open:rotate-90 rtl:group-open:-rotate-90" />
-              <Trans id="x4f8pZ" />
+              <Trans id="x4f8pZ" /* Tips */ />
             </summary>
             <div className="ps-5 pe-2">
               <Column gap="5">

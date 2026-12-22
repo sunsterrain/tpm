@@ -13,7 +13,8 @@ import {
   MFA_OPEN_SECURITY_SESSION_KEY,
   LOW_RECOVERY_CODES_THRESHOLD,
 } from "../account/MfaVerificationForm.jsx";
-import { joinClassNames } from "../ChatUtilities.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+import "../ChatUtilities.jsx";
 import {
   MUTED_TEXT_CLASS,
   WARNING_NOTICE_CLASS,
@@ -25,8 +26,7 @@ import { MutedText } from "../components/ui/MutedText.jsx";
 import { TextLinkButton } from "../components/ui/TextLinkButton.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { startAuthentication } from "@simplewebauthn/browser";
-import * as React from "react";
-import "react/jsx-runtime";
+import { useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
@@ -44,172 +44,182 @@ export function MfaLogin({
   onVerified,
   onStartOver,
 }) {
-  let { _: _10 } = useLingui(),
-    [loading, setLoading] = React.useState(false),
-    [state, setState] = React.useState(null),
-    [flag, setFlag] = React.useState(false),
-    [state2, setState2] = React.useState(null),
-    [isDisabled, setIsDisabled] = React.useState(false),
-    allowAuthenticator = !methods || methods.includes("totp"),
-    [state3, setState3] = React.useState(
-      allowAuthenticator ? "totp" : "recovery_code",
-    ),
-    allowRecoveryCode = !methods || methods.includes("recovery_code"),
-    [state4, setState4] = React.useState(allowAuthenticator),
-    [_, callback] = React.useState(false),
-    [flag2, setFlag2] = React.useState(false),
-    [isDisabled2, setIsDisabled2] = React.useState(false),
-    [state5, setState5] = React.useState(null);
+  const { _: _10 } = useLingui();
+  const [loading, setLoading] = useState(false);
+  const [state, setState] = useState(null);
+  const [flag, setFlag] = useState(false);
+  const [json, setState2] = useState(null);
+  const [isDisabled, setIsDisabled] = useState(false);
+  const allowAuthenticator = !methods || methods.includes("totp");
+  const [event, setState3] = useState(
+    allowAuthenticator ? "totp" : "recovery_code",
+  );
+  const allowRecoveryCode = !methods || methods.includes("recovery_code");
+  const [allowAuthenticator2, setState4] = useState(allowAuthenticator);
+  const [_, callback] = useState(false);
+  const [flag2, setFlag2] = useState(false);
+  const [isDisabled2, setIsDisabled2] = useState(false);
+  const [mfaErrorMessage, setState5] = useState(null);
   useMountEffect(() => {
-    let isPasskeySupportedResult = isPasskeySupported();
+    const isPasskeySupportedResult = isPasskeySupported();
     callback(isPasskeySupportedResult);
     setFlag2(true);
-    isPasskeySupportedResult &&
+    if (
+      isPasskeySupportedResult &&
       !allowAuthenticator &&
-      methods?.includes("passkey") &&
-      callback3({
+      methods?.includes("passkey")
+    ) {
+      handleThemedButtonClick({
         isAutomatic: true,
       });
+    }
   });
-  let isMissing = _ && !!methods?.includes("passkey"),
-    isMissing2 = isMissing && !allowAuthenticator,
-    isMissing3 = isMissing2 && !state4,
-    isMissing4 = flag2 && !allowAuthenticator && !isMissing,
-    callback2 = ({ json }) => {
-      setFlag(MFA_EXPIRED_ERRORS.includes(json?.error));
-    },
-    callback3 = async ({ isAutomatic = false } = {}) => {
-      let startAuthenticationResult;
-      setIsDisabled2(true);
-      setState5(null);
-      setState(null);
-      let handlePathBodyResult = await handlePathBody({
-        path: "/login/passkey-options",
-        body: {},
-      });
-      if (!handlePathBodyResult.ok) {
-        setIsDisabled2(false);
-        setState5(
-          getMfaErrorMessage({
-            json: handlePathBodyResult.json,
-          }),
-        );
-        callback2({
+  const isMissing = _ && !!methods?.includes("passkey");
+  const isMissing2 = isMissing && !allowAuthenticator;
+  const isMissing3 = isMissing2 && !allowAuthenticator2;
+  const isMissing4 = flag2 && !allowAuthenticator && !isMissing;
+  const updateFlag = ({ json }) => {
+    setFlag(MFA_EXPIRED_ERRORS.includes(json?.error));
+  };
+  const handleThemedButtonClick = async ({ isAutomatic = false } = {}) => {
+    let startAuthenticationResult;
+    setIsDisabled2(true);
+    setState5(null);
+    setState(null);
+    const handlePathBodyResult = await handlePathBody({
+      path: "/login/passkey-options",
+      body: {},
+    });
+    if (!handlePathBodyResult.ok) {
+      setIsDisabled2(false);
+      setState5(
+        getMfaErrorMessage({
           json: handlePathBodyResult.json,
-        });
-        handlePathBodyResult.json?.error === "passkey_unavailable_here" &&
-          (await onRefreshMethods?.());
-        return;
-      }
-      try {
-        startAuthenticationResult = await startAuthentication({
-          optionsJSON: handlePathBodyResult.json.options,
-        });
-      } catch (error) {
-        console.error(error);
-        setIsDisabled2(false);
-        let passkeyErrorCode = getPasskeyErrorCode(error);
-        (isAutomatic && passkeyErrorCode.error === "passkey_cancelled") ||
-          setState5(
-            getMfaErrorMessage({
-              json: passkeyErrorCode,
-            }),
-          );
-        return;
-      }
-      let { ok: ok, json } = await handlePathBody({
-        path: "/login/verify",
-        body: {
-          method: "passkey",
-          credential: startAuthenticationResult,
-        },
+        }),
+      );
+      updateFlag({
+        json: handlePathBodyResult.json,
       });
-      if (!ok) {
-        setIsDisabled2(false);
+      if (handlePathBodyResult.json?.error === "passkey_unavailable_here") {
+        await onRefreshMethods?.();
+      }
+      return;
+    }
+    try {
+      startAuthenticationResult = await startAuthentication({
+        optionsJSON: handlePathBodyResult.json.options,
+      });
+    } catch (error) {
+      console.error(error);
+      setIsDisabled2(false);
+      const passkeyErrorCode = getPasskeyErrorCode(error);
+      if (!(isAutomatic && passkeyErrorCode.error === "passkey_cancelled")) {
         setState5(
           getMfaErrorMessage({
-            json,
+            json: passkeyErrorCode,
           }),
         );
-        callback2({
+      }
+      return;
+    }
+    const { ok, json } = await handlePathBody({
+      path: "/login/verify",
+      body: {
+        method: "passkey",
+        credential: startAuthenticationResult,
+      },
+    });
+    if (!ok) {
+      setIsDisabled2(false);
+      setState5(
+        getMfaErrorMessage({
           json,
-        });
-        json?.error === "passkey_not_verified" && (await onRefreshMethods?.());
-        return;
-      }
-      onVerified(json);
-    },
-    matches = state3 === "recovery_code" && !isMissing3,
-    isMissing5 = !!lostAccessHelp,
-    handleSubmit = async ({ method, code: code2 }) => {
-      setLoading(true);
-      setState(null);
-      setState5(null);
-      let { ok: ok, json } = await handlePathBody({
-        path: "/login/verify",
-        body: {
-          method,
-          code: code2,
-        },
+        }),
+      );
+      updateFlag({
+        json,
       });
-      if (!ok) {
-        setState(
-          getMfaErrorMessage({
-            json,
-            method,
-          }),
-        );
-        setFlag(MFA_EXPIRED_ERRORS.includes(json?.error));
-        setLoading(false);
-        return;
+      if (json?.error === "passkey_not_verified") {
+        await onRefreshMethods?.();
       }
-      let recoveryCodesRemaining = json.recoveryCodesRemaining;
-      if (typeof recoveryCodesRemaining == "number") {
-        setLoading(false);
-        setState2({
-          ...json,
-          recoveryCodesRemaining,
-        });
-        return;
-      }
-      onVerified(json);
-    },
-    callback4 = ({ getNewCodes }) => {
-      (setIsDisabled(true),
+      return;
+    }
+    onVerified(json);
+  };
+  const matches = event === "recovery_code" && !isMissing3;
+  const isMissing5 = !!lostAccessHelp;
+  const handleSubmit = async ({ method, code }) => {
+    setLoading(true);
+    setState(null);
+    setState5(null);
+    const { ok, json } = await handlePathBody({
+      path: "/login/verify",
+      body: {
+        method,
+        code,
+      },
+    });
+    if (!ok) {
+      setState(
+        getMfaErrorMessage({
+          json,
+          method,
+        }),
+      );
+      setFlag(MFA_EXPIRED_ERRORS.includes(json?.error));
+      setLoading(false);
+      return;
+    }
+    const recoveryCodesRemaining = json.recoveryCodesRemaining;
+    if (typeof recoveryCodesRemaining == "number") {
+      setLoading(false);
+      setState2({
+        ...json,
+        recoveryCodesRemaining,
+      });
+      return;
+    }
+    onVerified(json);
+  };
+  const updateIsDisabled = ({ getNewCodes }) => {
+    setIsDisabled(true);
+    if (
       getNewCodes &&
-        (window.sessionStorage.setItem(
-          MFA_OPEN_SECURITY_SESSION_KEY,
-          "newCodes",
-        ),
-        window.location.pathname.startsWith("/admin")))
-        ? window.location.assign("/")
-        : onVerified(state2);
-    };
-  if (state2) {
-    let recoveryCodesRemaining = state2.recoveryCodesRemaining,
-      matches2 = recoveryCodesRemaining <= LOW_RECOVERY_CODES_THRESHOLD;
+      (window.sessionStorage.setItem(MFA_OPEN_SECURITY_SESSION_KEY, "newCodes"),
+      window.location.pathname.startsWith("/admin"))
+    ) {
+      window.location.assign("/");
+    } else {
+      onVerified(json);
+    }
+  };
+  if (json) {
+    const recoveryCodesRemaining = json.recoveryCodesRemaining;
+    const matches = recoveryCodesRemaining <= LOW_RECOVERY_CODES_THRESHOLD;
     return (
       <Stack data-element-id="login-mfa-low-codes-panel" my="4">
         <FormTitle>
           {recoveryCodesRemaining === 0 ? (
-            <Trans id="DKqNKj" />
+            <Trans id="DKqNKj" /* You have no recovery codes left */ />
           ) : recoveryCodesRemaining === 1 ? (
-            <Trans id="B39-9u" />
+            <Trans id="B39-9u" /* You have 1 recovery code left */ />
           ) : (
             <Trans
               id="YNUvKB"
-              values={{
+              /* You have {remaining} recovery codes left */ values={{
                 remaining: recoveryCodesRemaining,
               }}
             />
           )}
         </FormTitle>
-        {matches2 ? (
+        {matches ? (
           <Paragraph mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
-            <Trans id="oV0MEr" />
+            <Trans
+              id="oV0MEr" /* Get new codes so that you always have a way to log in. */
+            />
           </Paragraph>
         ) : null}
-        {matches2 ? (
+        {matches ? (
           <Column mt="4" gap="2">
             <ThemedButton
               data-element-id="login-mfa-get-new-codes-button"
@@ -217,13 +227,13 @@ export function MfaLogin({
               theme="slate"
               disabled={isDisabled}
               onClick={() =>
-                callback4({
+                updateIsDisabled({
                   getNewCodes: true,
                 })
               }
             >
               {isDisabled ? <LoadingSpinner /> : null}
-              <Trans id="xMp41t" />
+              <Trans id="xMp41t" /* Get new codes */ />
             </ThemedButton>
             <ThemedButton
               data-element-id="login-mfa-skip-new-codes-button"
@@ -231,12 +241,12 @@ export function MfaLogin({
               theme="transparent"
               disabled={isDisabled}
               onClick={() =>
-                callback4({
+                updateIsDisabled({
                   getNewCodes: false,
                 })
               }
             >
-              <Trans id="PBxg_E" />
+              <Trans id="PBxg_E" /* Not now */ />
             </ThemedButton>
           </Column>
         ) : (
@@ -246,13 +256,13 @@ export function MfaLogin({
             theme="slate"
             disabled={isDisabled}
             onClick={() =>
-              callback4({
+              updateIsDisabled({
                 getNewCodes: false,
               })
             }
           >
             {isDisabled ? <LoadingSpinner /> : null}
-            <Trans id="xGVfLh" />
+            <Trans id="xGVfLh" /* Continue */ />
           </ThemedButton>
         )}
       </Stack>
@@ -266,13 +276,13 @@ export function MfaLogin({
           aria-hidden="true"
         />
         <FormTitle>
-          <Trans id="EIU345" />
+          <Trans id="EIU345" /* Two-factor authentication */ />
         </FormTitle>
       </Row>
       {flag ? (
         <div>
           <WarningAlert className={joinClassNames(WARNING_NOTICE_CLASS)}>
-            <span>{state || state5}</span>
+            <span>{state || mfaErrorMessage}</span>
           </WarningAlert>
           <ThemedButton
             data-element-id="login-mfa-start-over-button"
@@ -280,14 +290,14 @@ export function MfaLogin({
             theme="slate"
             onClick={onStartOver}
           >
-            <Trans id="i88wdJ" />
+            <Trans id="i88wdJ" /* Start over */ />
           </ThemedButton>
         </div>
       ) : allowAuthenticator || flag2 ? (
         isMissing3 ? (
           <Column data-element-id="login-mfa-passkey-panel" gap="2">
             <MutedText as="p">
-              <Trans id="5yiTFj" />
+              <Trans id="5yiTFj" /* Use your passkey to finish logging in. */ />
             </MutedText>
             {allowRecoveryCode ? (
               <Column align="start">
@@ -301,11 +311,11 @@ export function MfaLogin({
                     setState4(true);
                   }}
                 >
-                  <Trans id="8wYUzl" />
+                  <Trans id="8wYUzl" /* Use a recovery code instead */ />
                 </TextLinkButton>
               </Column>
             ) : null}
-            {state5 ? (
+            {mfaErrorMessage ? (
               <Row
                 role="alert"
                 align="start"
@@ -315,7 +325,7 @@ export function MfaLogin({
               >
                 <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
                 <Stack minZero grow>
-                  {state5}
+                  {mfaErrorMessage}
                 </Stack>
               </Row>
             ) : null}
@@ -325,10 +335,14 @@ export function MfaLogin({
                 theme="slate"
                 className="w-full !h-11"
                 disabled={isDisabled2}
-                onClick={() => callback3()}
+                onClick={() => handleThemedButtonClick()}
               >
                 {isDisabled2 ? <LoadingSpinner /> : null}
-                {state5 ? <Trans id="KDw4GX" /> : <Trans id="Zdaw40" />}
+                {mfaErrorMessage ? (
+                  <Trans id="KDw4GX" /* Try again */ />
+                ) : (
+                  <Trans id="Zdaw40" /* Log in with passkey */ />
+                )}
               </ThemedButton>
               <ThemedButton
                 data-element-id="login-mfa-passkey-cancel-button"
@@ -337,7 +351,7 @@ export function MfaLogin({
                 disabled={isDisabled2}
                 onClick={onStartOver}
               >
-                <Trans id="dEgA5A" />
+                <Trans id="dEgA5A" /* Cancel */ />
               </ThemedButton>
             </Column>
           </Column>
@@ -349,13 +363,21 @@ export function MfaLogin({
                 mb="3"
                 className={joinClassNames(MUTED_TEXT_CLASS)}
               >
-                {_ ? <Trans id="K-21O5" /> : <Trans id="pdEuQi" />}
+                {_ ? (
+                  <Trans
+                    id="K-21O5" /* Your passkey doesn't work at this web address. Log in at the address where you added it, o... */
+                  />
+                ) : (
+                  <Trans
+                    id="pdEuQi" /* Passkeys don't work in this browser or app. Open your workspace in Chrome, Safari, Edge or... */
+                  />
+                )}
               </Paragraph>
             ) : null}
             <MfaCodeForm
               data-element-id="login-mfa-form"
               submitLabel={_10({
-                id: "sQia9P",
+                id: "sQia9P" /* Log in */,
               })}
               showHelp={false}
               allowRecoveryCode={allowRecoveryCode}
@@ -369,7 +391,7 @@ export function MfaLogin({
               onSubmit={handleSubmit}
               onCancel={onStartOver}
               extraMethodAction={
-                isMissing && (state3 === "totp" || !allowAuthenticator) ? (
+                isMissing && (event === "totp" || !allowAuthenticator) ? (
                   <Button
                     type="button"
                     data-element-id="login-mfa-use-passkey-button"
@@ -383,18 +405,18 @@ export function MfaLogin({
                         setState4(false);
                         return;
                       }
-                      callback3();
+                      handleThemedButtonClick();
                     }}
                   >
                     {isDisabled2 ? <LoadingSpinner /> : null}
-                    <Trans id="IPYRha" />
+                    <Trans id="IPYRha" /* Use a passkey instead */ />
                   </Button>
                 ) : null
               }
               loading={loading}
               disabled={isDisabled2}
-              error={state || state5}
-              key={state4 ? "code" : "initial"}
+              error={state || mfaErrorMessage}
+              key={allowAuthenticator2 ? "code" : "initial"}
             />
           </>
         )
@@ -415,7 +437,7 @@ export function MfaLogin({
               return matches ? (
                 <Trans
                   id="m5F5Wx"
-                  components={{
+                  /* As the workspace owner, if you've lost your recovery codes too, contact TypingMind support... */ components={{
                     0: (
                       <LoginMfaSupportEmailLink href="mailto:support@typingmind.com" />
                     ),
@@ -424,14 +446,14 @@ export function MfaLogin({
               ) : (
                 <Trans
                   id="kKArvs"
-                  components={{
+                  /* Lost access? As the workspace owner, contact TypingMind support at <0>support@typingmind.c... */ components={{
                     0: (
                       <LoginMfaSupportEmailLink href="mailto:support@typingmind.com" />
                     ),
                   }}
                 />
               );
-            let value = adminContactEmail ? (
+            const adminContact = adminContactEmail ? (
               isMissing5 ? (
                 <TextLink
                   data-element-id="login-mfa-admin-email-link"
@@ -446,42 +468,59 @@ export function MfaLogin({
                 <span className="break-words">{adminContactEmail}</span>
               )
             ) : null;
-            return matches ? (
-              value && workspaceName ? (
+            if (matches) {
+              if (adminContact && workspaceName) {
+                return (
+                  <Trans
+                    id="VcZHlU"
+                    /* If you've lost your recovery codes too, ask an admin of {workspaceName} to reset your 2FA:... */ values={{
+                      workspaceName,
+                      adminContact,
+                    }}
+                  />
+                );
+              }
+              if (workspaceName) {
+                return (
+                  <Trans
+                    id="o70OqX"
+                    /* If you've lost your recovery codes too, ask an admin of {workspaceName} to reset your 2FA. */ values={{
+                      workspaceName,
+                    }}
+                  />
+                );
+              }
+              return (
                 <Trans
-                  id="VcZHlU"
-                  values={{
+                  id="yiBZ1l" /* If you've lost your recovery codes too, ask your workspace admin to reset your 2FA. */
+                />
+              );
+            }
+            if (adminContact && workspaceName) {
+              return (
+                <Trans
+                  id="Uee1f0"
+                  /* Lost access? Ask an admin of {workspaceName} to reset your 2FA: {adminContact} */ values={{
                     workspaceName,
-                    adminContact: value,
+                    adminContact,
                   }}
                 />
-              ) : workspaceName ? (
+              );
+            }
+            if (workspaceName) {
+              return (
                 <Trans
-                  id="o70OqX"
-                  values={{
+                  id="qLT4Vz"
+                  /* Lost access? Ask an admin of {workspaceName} to reset your 2FA. */ values={{
                     workspaceName,
                   }}
                 />
-              ) : (
-                <Trans id="yiBZ1l" />
-              )
-            ) : value && workspaceName ? (
+              );
+            }
+            return (
               <Trans
-                id="Uee1f0"
-                values={{
-                  workspaceName,
-                  adminContact: value,
-                }}
+                id="_dz42L" /* Lost access? Ask your workspace admin to reset your 2FA. */
               />
-            ) : workspaceName ? (
-              <Trans
-                id="qLT4Vz"
-                values={{
-                  workspaceName,
-                }}
-              />
-            ) : (
-              <Trans id="_dz42L" />
             );
           })()}
         </MutedText>

@@ -9,7 +9,7 @@ export function CustomModelNameInput({
   callback,
   callback2,
   el,
-  flag,
+  isFlag,
   locked,
   setFlag,
   setSrc,
@@ -21,7 +21,7 @@ export function CustomModelNameInput({
     <ResponsiveGrid columns="[1fr_auto]" gap={3} align="end">
       <div>
         <RequiredLabel className={formLabelClasses}>
-          <Trans id="6YtxFj" />
+          <Trans id="6YtxFj" /* Name */ />
         </RequiredLabel>
         <input
           data-element-id="custom-model-name-input"
@@ -44,7 +44,7 @@ export function CustomModelNameInput({
             />
           ) : (
             <div className="w-11 h-11 flex items-center justify-center text-xs text-slate-600 dark:text-slate-400 border border-slate-900/20 dark:border-white/20 rounded-xl border-dashed">
-              <Trans id="wwu18a" />
+              <Trans id="wwu18a" /* Icon */ />
             </div>
           )}
           <ImageUploader
@@ -59,9 +59,9 @@ export function CustomModelNameInput({
               type="button"
               onClick={() => setSrc("")}
               className="text-sm text-red-600 hover:text-red-700 dark:text-red-400 dark:hover:text-red-300 focus:outline-none disabled:text-neutral-400 disabled:hover:bg-transparent dark:disabled:text-neutral-500"
-              disabled={locked || flag}
+              disabled={locked || isFlag}
             >
-              <Trans id="t_YqKh" />
+              <Trans id="t_YqKh" /* Remove */ />
             </button>
           ) : null}
         </Row>

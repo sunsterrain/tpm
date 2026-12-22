@@ -5,10 +5,10 @@ import {
 } from "../../attachments/AttachmentCommandRuntime.jsx";
 import { ATTACHMENTS_PLUGIN } from "../../state/ApplicationConstants.jsx";
 export async function attachmentCmdHandler({ callID, params, modelInfo }) {
-  let tryParseJsonResult =
+  const tryParseJsonResult =
     typeof params == "string" ? tryParseJson(params) : params;
   try {
-    let handleParamsGetAttachmentsByIDsResult =
+    const handleParamsGetAttachmentsByIDsResult =
       await handleParamsGetAttachmentsByIDs({
         params: tryParseJsonResult,
         getAttachmentsByIDs: async (value) =>
@@ -29,15 +29,16 @@ export async function attachmentCmdHandler({ callID, params, modelInfo }) {
         inputParams: tryParseJsonResult,
       },
     });
-  } catch (error2) {
-    error2 instanceof AttachmentCommandError ||
-      console.error("attachment_cmd error", error2);
+  } catch (error) {
+    if (!(error instanceof AttachmentCommandError)) {
+      console.error("attachment_cmd error", error);
+    }
     return this._toolErrorMessage({
       name: ATTACHMENTS_PLUGIN.id,
       callID,
       message:
-        error2 instanceof AttachmentCommandError
-          ? error2.message
+        error instanceof AttachmentCommandError
+          ? error.message
           : "Unable to run the attachment command. Please try again.",
       pluginUUID: ATTACHMENTS_PLUGIN.uuid,
     });

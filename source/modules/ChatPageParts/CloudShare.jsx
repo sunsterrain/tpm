@@ -1,5 +1,5 @@
 import { ObjectPathPatcher } from "../ui/ObjectPathPatcher.jsx";
-import * as React from "react";
+import { useState } from "react";
 import { messageFWsBTs7 } from "../ChatPage.jsx";
 import { ShareOutlineIcon } from "../icons/ReactIconsMediumPack.jsx";
 import {
@@ -12,7 +12,7 @@ import { getApiOrigin, cloneValue, md5Hash } from "../ChatUtilities.jsx";
 import { useAvailablePlugins } from "../agents/SkillArchiveUtilities.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
-import JsCookieJsCookie from "js-cookie";
+import Cookies from "js-cookie";
 import { i18n as CoreI18n } from "@lingui/core";
 import { toast } from "react-hot-toast";
 import { handleMessagesIsHiddenToolCall } from "./handleMessagesIsHiddenToolCall.jsx";
@@ -32,143 +32,151 @@ export function CloudShare({
   onOpenManageSharedLinks,
   showManageSharedLinks,
 }) {
-  let [state, setState] = React.useState(null),
-    [flag, setFlag] = React.useState(false),
-    [flag2, setFlag2] = React.useState(false),
-    [flag3, setFlag3] = React.useState(false),
-    [state2, setState2] = React.useState(null),
-    [isChecked, setIsChecked] = React.useState(false),
-    chatRuntimeContext = useChatRuntimeContext(),
-    { i18n } = useLingui(),
-    { allPlugins } = useAvailablePlugins(),
-    handleClick = async () => {
-      setFlag3(true);
-      setState2("");
-      try {
-        let apiOrigin = getApiOrigin(
-            chatRuntimeContext.serverHostConfig?.orgURL,
-          ),
-          cloneValueResult = cloneValue(chatData);
-        cloneValueResult.messages = (({ messages, plugins }) => {
-          let value;
-          return handleMessagesIsHiddenToolCall({
-            messages,
-            isHiddenToolCall:
-              ((value = (plugins || []).filter(Boolean)),
-              (value2) =>
-                !!(({ plugins: plugins2, toolCall }) => {
-                  if (toolCall?.pluginUUID)
-                    return plugins2.find(
-                      (item) => item.uuid === toolCall.pluginUUID,
-                    );
-                  let name = toolCall?.function?.name;
-                  if (name)
-                    return plugins2.find((item) =>
-                      Array.isArray(item.mcpDetails?.tools)
-                        ? item.mcpDetails.tools.includes(name)
-                        : item.id === name ||
-                          getPluginFunctions(item).some(
-                            (item2) => item2.openaiSpec?.name === name,
-                          ),
-                    );
-                })({
-                  plugins: value,
-                  toolCall: value2,
-                })?.hideUsageInUserConversation),
-          });
-        })({
-          messages: cloneValueResult.messages,
-          plugins: allPlugins,
+  const [state, setState] = useState(null);
+  const [flag, setFlag] = useState(false);
+  const [flag2, setFlag2] = useState(false);
+  const [flag3, setFlag3] = useState(false);
+  const [userMessage, setState2] = useState(null);
+  const [isChecked, setIsChecked] = useState(false);
+  const chatRuntimeContext = useChatRuntimeContext();
+  const { i18n } = useLingui();
+  const { allPlugins } = useAvailablePlugins();
+  const handleClick = async () => {
+    setFlag3(true);
+    setState2("");
+    try {
+      const apiOrigin = getApiOrigin(
+        chatRuntimeContext.serverHostConfig?.orgURL,
+      );
+      const cloneValueResult = cloneValue(chatData);
+      cloneValueResult.messages = (({ messages, plugins }) => {
+        let filteredPlugins;
+        return handleMessagesIsHiddenToolCall({
+          messages,
+          isHiddenToolCall:
+            ((filteredPlugins = (plugins || []).filter(Boolean)),
+            (toolCall) =>
+              !!(({ plugins, toolCall }) => {
+                if (toolCall?.pluginUUID)
+                  return plugins.find(
+                    (plugin) => plugin.uuid === toolCall.pluginUUID,
+                  );
+                const name = toolCall?.function?.name;
+                if (name)
+                  return plugins.find((plugin) =>
+                    Array.isArray(plugin.mcpDetails?.tools)
+                      ? plugin.mcpDetails.tools.includes(name)
+                      : plugin.id === name ||
+                        getPluginFunctions(plugin).some(
+                          (pluginFunction) =>
+                            pluginFunction.openaiSpec?.name === name,
+                        ),
+                  );
+              })({
+                plugins: filteredPlugins,
+                toolCall,
+              })?.hideUsageInUserConversation),
         });
-        cloneValueResult.attachmentRegistry = pick(
-          cloneValueResult.attachmentRegistry,
-          collectReferencedAttachmentIds(cloneValueResult.messages),
-        );
-        let flag4 = false;
-        for (let item of collectLocalBlobAttachments(cloneValueResult)) {
-          let value = await getBlobAsDataURL(item.localBlobID).catch(
-            (error) => {
-              console.error("Failed to read shared chat attachment", error);
-              return null;
+      })({
+        messages: cloneValueResult.messages,
+        plugins: allPlugins,
+      });
+      cloneValueResult.attachmentRegistry = pick(
+        cloneValueResult.attachmentRegistry,
+        collectReferencedAttachmentIds(cloneValueResult.messages),
+      );
+      let flag4 = false;
+      for (const localBlobAttachment of collectLocalBlobAttachments(
+        cloneValueResult,
+      )) {
+        const blobAsDataURL = await getBlobAsDataURL(
+          localBlobAttachment.localBlobID,
+        ).catch((error) => {
+          console.error("Failed to read shared chat attachment", error);
+          return null;
+        });
+        for (const path of [
+          localBlobAttachment.path,
+          localBlobAttachment.duplicateBlobPath,
+        ].filter(Boolean))
+          ObjectPathPatcher({
+            object: cloneValueResult,
+            path,
+            patch: (value2) => {
+              const base64 = value2.metadata?.base64 || blobAsDataURL;
+              if (!(base64 || value2.sync?.url || value2.text)) {
+                flag4 = true;
+              }
+              return {
+                metadata: {
+                  ...value2.metadata,
+                  localBlobID: undefined,
+                  base64,
+                },
+              };
             },
-          );
-          for (let item2 of [item.path, item.duplicateBlobPath].filter(Boolean))
-            ObjectPathPatcher({
-              object: cloneValueResult,
-              path: item2,
-              patch: (value2) => {
-                let base64 = value2.metadata?.base64 || value;
-                base64 || value2.sync?.url || value2.text || (flag4 = true);
-                return {
-                  metadata: {
-                    ...value2.metadata,
-                    localBlobID: undefined,
-                    base64: base64,
-                  },
-                };
-              },
-            });
-        }
-        let md5HashResult = md5Hash(stableStringify(cloneValueResult)),
-          response = await fetch(apiOrigin + "/api/share", {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Authorization:
-                "Bearer " + JsCookieJsCookie.get("typingmindcloud_token"),
-            },
-            body: JSON.stringify({
-              chatData: cloneValueResult,
-              c: md5HashResult,
-            }),
           });
-        if (response.status === 413) {
-          setState2(
-            CoreI18n._({
-              id: "3IkOye",
-            }),
-          );
-          setFlag3(false);
-          return;
-        }
-        if (response.status >= 400) {
-          let data = await response.json();
-          setState2(data.userMessage || i18n._(messageFWsBTs7));
-          setFlag3(false);
-          return;
-        }
-        if (!response.ok) {
-          setState2(i18n._(messageFWsBTs7));
-          setFlag3(false);
-          return;
-        }
-        let data2 = await response.json();
-        setState(data2);
-        flag4 &&
-          toast(
-            CoreI18n._({
-              id: "Ixs_M0",
-            }),
-          );
-      } catch (error) {
-        setState2(i18n._(messageFWsBTs7));
-        console.error(error);
       }
-      setFlag3(false);
-    },
-    apiOrigin2 = getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL);
+      const md5HashResult = md5Hash(stableStringify(cloneValueResult));
+      const response = await fetch(apiOrigin + "/api/share", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
+        },
+        body: JSON.stringify({
+          chatData: cloneValueResult,
+          c: md5HashResult,
+        }),
+      });
+      if (response.status === 413) {
+        setState2(
+          CoreI18n._({
+            id: "3IkOye" /* Share failed: Your chat is too large to share. Please contact support. */,
+          }),
+        );
+        setFlag3(false);
+        return;
+      }
+      if (response.status >= 400) {
+        const responseData = await response.json();
+        setState2(responseData.userMessage || i18n._(messageFWsBTs7));
+        setFlag3(false);
+        return;
+      }
+      if (!response.ok) {
+        setState2(i18n._(messageFWsBTs7));
+        setFlag3(false);
+        return;
+      }
+      const responseData = await response.json();
+      setState(responseData);
+      if (flag4) {
+        toast(
+          CoreI18n._({
+            id: "Ixs_M0" /* Some attachments are not available in the shared chat. */,
+          }),
+        );
+      }
+    } catch (error) {
+      setState2(i18n._(messageFWsBTs7));
+      console.error(error);
+    }
+    setFlag3(false);
+  };
+  const apiOrigin = getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL);
   return (
     <div>
       {state ? (
         <div className={""}>
           <Stack my="4" textSize="lg" textAlign="center" weight="bold">
-            <Trans id="Uautv5" />
+            <Trans id="Uautv5" /* 🎉 It's done! */ />
           </Stack>
           {showManageSharedLinks ? (
             <Stack my="4" textAlign="start">
               <Trans
                 id="V5qHtW"
-                components={{
+                /* Please make a copy of the links below, you can also manage all previous shared links in <0... */ components={{
                   0: (
                     <LinkButton
                       data-element-id="cloud-share-manage-links-button"
@@ -183,18 +191,22 @@ export function CloudShare({
             </Stack>
           ) : (
             <Stack my="4" textAlign="center">
-              <Trans id="36Sd6M" />
+              <Trans
+                id="36Sd6M" /* Please make a copy of the links below, they will not be shown again. */
+              />
             </Stack>
           )}
           <Stack my="4">
             <SplitRow>
               <Stack textSize="sm" weight="semibold" my="2">
-                <Trans id="uYL3GC" />
+                <Trans
+                  id="uYL3GC" /* Your Public Link: (tap below to copy) */
+                />
               </Stack>
               <div>
                 {flag
                   ? CoreI18n._({
-                      id: "PiH3UR",
+                      id: "PiH3UR" /* Copied! */,
                     })
                   : ""}
               </div>
@@ -203,13 +215,13 @@ export function CloudShare({
               data-element-id="cloud-share-share-link-input"
               onClick={() => {
                 setFlag(true);
-                navigator.clipboard?.writeText(apiOrigin2 + state.shareLink);
+                navigator.clipboard?.writeText(apiOrigin + state.shareLink);
               }}
               variant="raisedLight"
               scale="field"
               rounded="md"
               layout="none"
-              value={apiOrigin2 + state.shareLink}
+              value={apiOrigin + state.shareLink}
               readOnly={true}
             />
           </Stack>
@@ -221,12 +233,12 @@ export function CloudShare({
                 my="2"
                 className="text-red-500"
               >
-                <Trans id="J5C0cq" />
+                <Trans id="J5C0cq" /* To delete the link above, go here: */ />
               </Stack>
               <div>
                 {flag2
                   ? CoreI18n._({
-                      id: "PiH3UR",
+                      id: "PiH3UR" /* Copied! */,
                     })
                   : ""}
               </div>
@@ -235,13 +247,13 @@ export function CloudShare({
               data-element-id="cloud-share-delete-link-input"
               onClick={() => {
                 setFlag2(true);
-                navigator.clipboard?.writeText(apiOrigin2 + state.deleteLink);
+                navigator.clipboard?.writeText(apiOrigin + state.deleteLink);
               }}
               variant="raisedLight"
               scale="field"
               rounded="md"
               layout="none"
-              value={apiOrigin2 + state.deleteLink}
+              value={apiOrigin + state.deleteLink}
               readOnly={true}
             />
           </Stack>
@@ -252,7 +264,7 @@ export function CloudShare({
             <b>
               <Trans
                 id="iUoYrq"
-                components={{
+                /* Share to <0>Cloud</0> */ components={{
                   0: <Text weight="semibold" className="text-blue-500" />,
                 }}
               />
@@ -262,7 +274,7 @@ export function CloudShare({
             <Stack as="li" my="2">
               <Trans
                 id="tAhtTZ"
-                values={{
+                /* This will <0>upload</0> your chat conversation to <1>{0}</1> and become <2>publicly access... */ values={{
                   0:
                     getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL)
                       .replace("http://", "")
@@ -278,7 +290,7 @@ export function CloudShare({
             <Stack as="li" my="2">
               <Trans
                 id="N1FnFw"
-                components={{
+                /* If your chat contains an <0>uploaded document</0> or a custom <1>AI agent</1>, those will... */ components={{
                   0: <b />,
                   1: <b />,
                 }}
@@ -287,20 +299,20 @@ export function CloudShare({
             <Stack as="li" my="2">
               <Trans
                 id="WQEjxZ"
-                components={{
+                /* The shared chat only contains the messages <0>at the time it was created</0>. Future messa... */ components={{
                   0: <b />,
                 }}
               />
             </Stack>
           </ul>
-          {state2 && (
+          {userMessage && (
             <Stack
               className="text-red-500"
               textSize="sm"
               weight="semibold"
               my="2"
             >
-              {state2}
+              {userMessage}
             </Stack>
           )}
           <CenteredRow>
@@ -312,7 +324,9 @@ export function CloudShare({
                 onChange={() => setIsChecked(!isChecked)}
               />
               <span>
-                <Trans id="ow9Olb" />
+                <Trans
+                  id="ow9Olb" /* I understand my chat will be made public */
+                />
               </span>
             </FieldLabel>
           </CenteredRow>
@@ -325,7 +339,7 @@ export function CloudShare({
             >
               <ShareOutlineIcon className="w-4 h-4" />
               <span>
-                <Trans id="QxxWAu" />
+                <Trans id="QxxWAu" /* Share Now */ />
               </span>
             </ActionButton>
           </Stack>

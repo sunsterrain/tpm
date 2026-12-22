@@ -4,7 +4,7 @@ import { ModularGridIcon } from "../icons/ModularGridIcon.jsx";
 import { TrashIcon } from "../icons/TrashIcon.jsx";
 import { ShuffleIcon } from "../icons/ShuffleIcon.jsx";
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
-import { JoinClassNames } from "../ui/JoinClassNames.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
 import { SidebarIconButton } from "../ui/SidebarIconButton.jsx";
 import {
   resolveI18nLocale,
@@ -23,7 +23,6 @@ import { DateTimeFormatting } from "../i18n/DateTimeFormatting.jsx";
 import { useSession } from "../Session.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { Menu, MenuButton, MenuItems, MenuItem } from "@headlessui/react";
-import "react/jsx-runtime";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
@@ -49,18 +48,24 @@ export function CloudSyncSettings({
   onSwitchToAccountSettings,
   showSyncStorageStats,
 }) {
-  let { i18n, _: _ } = useLingui(),
-    i18nLocale = resolveI18nLocale(i18n),
-    value = new Intl.NumberFormat(i18n.locale, {
-      style: "percent",
-      minimumFractionDigits: 1,
-      maximumFractionDigits: 1,
-    }),
-    value2 = new Intl.NumberFormat(i18n.locale, {
-      style: "percent",
-    }),
-    { sync, reSyncEverything, syncError, syncDetails, syncLoading, syncStats } =
-      useSession();
+  const { i18n, _ } = useLingui();
+  const i18nLocale = resolveI18nLocale(i18n);
+  const numberFormat = new Intl.NumberFormat(i18n.locale, {
+    style: "percent",
+    minimumFractionDigits: 1,
+    maximumFractionDigits: 1,
+  });
+  const numberFormat2 = new Intl.NumberFormat(i18n.locale, {
+    style: "percent",
+  });
+  const {
+    sync,
+    reSyncEverything,
+    syncError,
+    syncDetails,
+    syncLoading,
+    syncStats,
+  } = useSession();
   return (
     <Column gap="5">
       <Column
@@ -72,7 +77,7 @@ export function CloudSyncSettings({
         <div className="flex flex-row sm:items-center sm:justify-between gap-4">
           <Column gap="2">
             <Paragraph className="leading-none" scale="base" weight="medium">
-              <Trans id="moZ0VP" />
+              <Trans id="moZ0VP" /* Sync Status */ />
             </Paragraph>
             {syncStats ? (
               <Paragraph
@@ -85,7 +90,7 @@ export function CloudSyncSettings({
               >
                 <SidebarIconButton className="w-3.5 h-3.5 text-green-600 dark:text-green-400" />
                 <Text hidden className="sm:inline-block">
-                  <Trans id="uWx2ZP" />:
+                  <Trans id="uWx2ZP" /* Last sync */ />:
                 </Text>{" "}
                 <span>
                   <span>
@@ -106,7 +111,7 @@ export function CloudSyncSettings({
                 className="text-slate-600 dark:text-slate-300"
                 layout="start"
               >
-                <Trans id="JtXkID" />
+                <Trans id="JtXkID" /* Last sync: Never */ />
               </Paragraph>
             )}
           </Column>
@@ -135,12 +140,12 @@ export function CloudSyncSettings({
               className="h-9 sm:px-3.5 leading-5 rounded-e-none"
             >
               <RefreshIcon
-                className={JoinClassNames(
+                className={joinClassNames(
                   syncLoading || loading ? "animate-spin" : "",
                   "w-4 h-4",
                 )}
               />
-              <Trans id="lb_UU4" />
+              <Trans id="lb_UU4" /* Sync now */ />
             </Button>
             <Menu as="div" className="relative">
               <MenuButton
@@ -173,7 +178,7 @@ export function CloudSyncSettings({
                     extraClassName="hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25"
                   >
                     <ShuffleIcon aria-hidden="true" className="w-4 h-4" />
-                    <Trans id="Mchxz_" />
+                    <Trans id="Mchxz_" /* Resync everything */ />
                   </Button>
                 </MenuItem>
                 <MenuItem>
@@ -193,7 +198,7 @@ export function CloudSyncSettings({
                     className="flex-none"
                   >
                     <TrashIcon className="w-4 h-4" />
-                    <Trans id="k_1j8x" />
+                    <Trans id="k_1j8x" /* Clear all storage */ />
                   </MenuItemButton>
                 </MenuItem>
               </MenuItems>
@@ -204,7 +209,7 @@ export function CloudSyncSettings({
           <Column gap="2">
             <Row
               gap="2"
-              className={JoinClassNames(
+              className={joinClassNames(
                 cloudUser?.orgID ? "" : "justify-between",
               )}
             >
@@ -213,7 +218,7 @@ export function CloudSyncSettings({
                   scale="xs"
                   weight="medium"
                   gap="1"
-                  className={JoinClassNames(syncLoading ? "opacity-50" : "")}
+                  className={joinClassNames(syncLoading ? "opacity-50" : "")}
                 >
                   <span>
                     {LocalizedFileSizeFormatter(syncStats.totalUsageBytes)}
@@ -222,7 +227,7 @@ export function CloudSyncSettings({
                   <span>
                     {syncStats.limitUsageBytes === Number.MAX_SAFE_INTEGER
                       ? _({
-                          id: "NIuIk1",
+                          id: "NIuIk1" /* Unlimited */,
                         })
                       : LocalizedFileSizeFormatter(syncStats.limitUsageBytes)}
                   </span>
@@ -230,7 +235,7 @@ export function CloudSyncSettings({
                   syncStats.limitUsageBytes > 0 ? (
                     <Text tone="soft">
                       (
-                      {value.format(
+                      {numberFormat.format(
                         syncStats.totalUsageBytes / syncStats.limitUsageBytes,
                       )}
                       )
@@ -245,7 +250,7 @@ export function CloudSyncSettings({
                     if (onSwitchToAccountSettings) {
                       onSwitchToAccountSettings();
                       setTimeout(() => {
-                        let element = document.getElementById(
+                        const element = document.getElementById(
                           "buy-more-cloud-storage",
                         );
                         if (element) {
@@ -263,7 +268,7 @@ export function CloudSyncSettings({
                   scale="xs"
                 >
                   {"→ "}
-                  <Trans id="ENL1AG" />
+                  <Trans id="ENL1AG" /* Get more storage */ />
                 </LinkButton>
               )}
             </Row>
@@ -304,13 +309,15 @@ export function CloudSyncSettings({
                   >
                     <Trans
                       id="DoTv0a"
-                      values={{
+                      /* {0} chats could not be synced */ values={{
                         0: syncDetails.unsyncedChats.length,
                       }}
                     />
                   </Paragraph>
                   <p className="text-xs text-red-700/80 dark:text-red-300/80">
-                    <Trans id="b2Rfvo" />
+                    <Trans
+                      id="b2Rfvo" /* Your local copies are still available. Review them and export a backup. */
+                    />
                   </p>
                 </div>
                 <Button
@@ -331,7 +338,7 @@ export function CloudSyncSettings({
                   ring
                   className="bg-red-600 text-white hover:bg-red-600/80 active:bg-red-600/75 focus-visible:outline-2 focus-visible:outline-red-600"
                 >
-                  <Trans id="5k0NLb" />
+                  <Trans id="5k0NLb" /* Review */ />
                 </Button>
               </WrappingRow>
             ) : null}
@@ -344,7 +351,10 @@ export function CloudSyncSettings({
                 className="text-orange-600 dark:text-orange-500 text-xs hover:underline focus-visible:outline-orange-600 focus-visible:outline-offset-2 w-fit"
               >
                 {"⚠️ "}
-                {syncDetails.pendingChangesCount} <Trans id="MOzDZS" />
+                {syncDetails.pendingChangesCount}{" "}
+                <Trans
+                  id="MOzDZS" /* pending changes(s) are not synced yet. Click to sync. */
+                />
               </button>
             ) : null}
           </Column>
@@ -359,7 +369,7 @@ export function CloudSyncSettings({
             <span>
               <Trans
                 id="tf7iKV"
-                values={{
+                /* ⚠️ Unable to sync {0} attachment(s). Details: {1} */ values={{
                   0: syncDetails.blobUploadStatus.pending,
                   1: syncDetails.blobUploadStatus?.error?.message,
                 }}
@@ -369,7 +379,7 @@ export function CloudSyncSettings({
               <span>
                 <Trans
                   id="ZCTwEP"
-                  values={{
+                  /* Attachment location: {0} */ values={{
                     0: syncDetails.blobUploadStatus?.blobLocationDescription,
                   }}
                 />
@@ -387,7 +397,7 @@ export function CloudSyncSettings({
           rounded="xl"
         >
           <Paragraph className="pt-2 leading-none" scale="base" weight="medium">
-            <Trans id="e8D3h2" />
+            <Trans id="e8D3h2" /* Stored Data */ />
           </Paragraph>
           <Column gap="4">
             <div>
@@ -396,7 +406,7 @@ export function CloudSyncSettings({
                 weight="medium"
                 className="text-[10px] tracking-tight"
               >
-                <Trans id="a8bOgs" />
+                <Trans id="a8bOgs" /* CLOUD DATA */ />
               </Paragraph>
               <DividedColumn>
                 {[
@@ -435,12 +445,14 @@ export function CloudSyncSettings({
                       ]
                     : []),
                 ].map((item) => {
-                  let _Views = item.icon,
-                    value3 =
-                      syncStats?.storageBreakdown?.[item.value.toLowerCase()] ||
-                      0,
-                    storageBreakdown =
-                      syncStats?.storageBreakdown && !syncError && value3 > 0;
+                  const _Views = item.icon;
+                  const limitUsageBytes =
+                    syncStats?.storageBreakdown?.[item.value.toLowerCase()] ||
+                    0;
+                  const storageBreakdown =
+                    syncStats?.storageBreakdown &&
+                    !syncError &&
+                    limitUsageBytes > 0;
                   return (
                     <Button
                       data-element-id="settings-cloud-sync-data-type-button"
@@ -465,14 +477,16 @@ export function CloudSyncSettings({
                       </InlineRow>
                       <InlineRow
                         gap="2"
-                        className={JoinClassNames(
+                        className={joinClassNames(
                           "text-slate-600 dark:text-slate-300",
                           loading ? "opacity-50" : "",
                         )}
                       >
                         {storageBreakdown ? (
                           <>
-                            <span>{LocalizedFileSizeFormatter(value3)}</span>
+                            <span>
+                              {LocalizedFileSizeFormatter(limitUsageBytes)}
+                            </span>
                             {cloudUser?.orgID ? null : (
                               <Text
                                 scale="xs"
@@ -483,10 +497,11 @@ export function CloudSyncSettings({
                                 extraClassName="text-slate-600 dark:text-slate-300"
                               >
                                 {syncStats.limitUsageBytes > 0
-                                  ? value.format(
-                                      value3 / syncStats.limitUsageBytes,
+                                  ? numberFormat.format(
+                                      limitUsageBytes /
+                                        syncStats.limitUsageBytes,
                                     )
-                                  : value2.format(0)}
+                                  : numberFormat2.format(0)}
                               </Text>
                             )}
                           </>
@@ -504,7 +519,7 @@ export function CloudSyncSettings({
                 weight="medium"
                 className="text-[10px] tracking-tight"
               >
-                <Trans id="lM3ekR" />
+                <Trans id="lM3ekR" /* OTHERS */ />
               </Paragraph>
               <DividedColumn>
                 <Button
@@ -522,7 +537,7 @@ export function CloudSyncSettings({
                       <ShareIcon className="w-3.5 h-3.5" />
                     </DarkIconBadge>
                     <span>
-                      <Trans id="4-XAJf" />
+                      <Trans id="4-XAJf" /* Shared Links */ />
                     </span>
                   </InlineRow>
                   <InlineRow
@@ -547,7 +562,7 @@ export function CloudSyncSettings({
                       <TrashIcon className="w-3.5 h-3.5" />
                     </DarkIconBadge>
                     <span>
-                      <Trans id="0TGy7N" />
+                      <Trans id="0TGy7N" /* Recently Deleted */ />
                     </span>
                   </InlineRow>
                   <InlineRow

@@ -1,1 +1,1 @@
-export let joinClassNames5 = (...args) => args.filter(Boolean).join(" ");
+export const joinClassNames5 = (...args) => args.filter(Boolean).join(" ");

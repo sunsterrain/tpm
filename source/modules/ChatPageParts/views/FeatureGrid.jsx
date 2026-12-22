@@ -1,5 +1,6 @@
 import { Stack } from "../../components/ui/Stack.jsx";
-import { joinClassNames } from "../../ChatUtilities.jsx";
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
+import "../../ChatUtilities.jsx";
 export function FeatureGrid({ children, className }) {
   return (
     <Stack

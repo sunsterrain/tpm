@@ -53,7 +53,7 @@ const options = {
   4: "mb-4",
   6: "mb-6",
 };
-const options2 = {
+const MARGIN_TOP = {
   0.5: "mt-0.5",
   1: "mt-1",
   1.5: "mt-1.5",
@@ -63,7 +63,7 @@ const options2 = {
   5: "mt-5",
   6: "mt-6",
 };
-const options3 = {
+const MARGIN_Y = {
   10: "my-10",
   2: "my-2",
   4: "my-4",
@@ -76,7 +76,7 @@ const PADDING = {
   3: "p-3",
   4: "p-4",
 };
-const options4 = {
+const PADDING_X = {
   1: "px-1",
   1.5: "px-1.5",
   2: "px-2",
@@ -84,7 +84,7 @@ const options4 = {
   3: "px-3",
   4: "px-4",
 };
-const options5 = {
+const PADDING_Y = {
   0.5: "py-0.5",
   1: "py-1",
   1.5: "py-1.5",
@@ -113,11 +113,11 @@ const AXES = {
   rounded: ROUNDED,
   italic: "italic",
   mb: options,
-  mt: options2,
-  my: options3,
+  mt: MARGIN_TOP,
+  my: MARGIN_Y,
   padding: PADDING,
-  px: options4,
-  py: options5,
+  px: PADDING_X,
+  py: PADDING_Y,
   flex: "flex",
   position: POSITION,
   hidden: "hidden",

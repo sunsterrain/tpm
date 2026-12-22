@@ -1,4 +1,3 @@
-import "react/jsx-runtime";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 function BookmarkRibbonIcon({
   className = "",

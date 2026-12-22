@@ -18,7 +18,7 @@ import "./data/ExampleChatData.jsx";
 import "./data/WebpAssetFilenameCatalog.jsx";
 import { format as DateFnsFormat } from "date-fns";
 import { de, el, es, fr, it, lb, pt, ru, uk, vi, zhCN } from "date-fns/locale";
-import JsCookieJsCookie from "js-cookie";
+import Cookies from "js-cookie";
 import { resolveStoredLocale } from "./LocaleCookie.jsx";
 import * as Lodash from "lodash";
 import "md5";
@@ -59,31 +59,33 @@ import {
   isDevelopment,
 } from "./state/RuntimeEnvironment.jsx";
 import * as JoseImport from "jose";
-let value;
-function isDeepEqual(object, object2) {
-  if (object === object2) return true;
+let filteredBuiltInModels;
+function isDeepEqual(previousState, mapped) {
+  if (previousState === mapped) return true;
   if (
-    typeof object != "object" ||
-    object === null ||
-    typeof object2 != "object" ||
-    object2 === null
+    typeof previousState != "object" ||
+    previousState === null ||
+    typeof mapped != "object" ||
+    mapped === null
   )
-    return object === object2;
-  if (Array.isArray(object) && Array.isArray(object2)) {
-    if (object.length !== object2.length) return false;
-    for (let index = 0; index < object.length; index++)
-      if (!isDeepEqual(object[index], object2[index])) return false;
+    return previousState === mapped;
+  if (Array.isArray(previousState) && Array.isArray(mapped)) {
+    if (previousState.length !== mapped.length) return false;
+    for (let index = 0; index < previousState.length; index++) {
+      if (!isDeepEqual(previousState[index], mapped[index])) return false;
+    }
     return true;
   }
-  let keys = Object.keys(object),
-    keys2 = Object.keys(object2);
+  const keys = Object.keys(previousState);
+  const keys2 = Object.keys(mapped);
   if (keys.length !== keys2.length) return false;
-  for (let key of keys)
-    if (!keys2.includes(key) || !isDeepEqual(object[key], object2[key]))
+  for (const key of keys) {
+    if (!keys2.includes(key) || !isDeepEqual(previousState[key], mapped[key]))
       return false;
+  }
   return true;
 }
-let ATTACHMENT_FORMAT = Object.freeze({
+const ATTACHMENT_FORMAT = Object.freeze({
   TEXT: DOCUMENT_FILE_FORMAT.TEXT,
   PDF: DOCUMENT_FILE_FORMAT.PDF,
   DOCX: DOCUMENT_FILE_FORMAT.DOCX,
@@ -91,15 +93,15 @@ let ATTACHMENT_FORMAT = Object.freeze({
   IMAGE: "image",
   BINARY: "binary",
 });
-let getAttachmentFormatFromMime = (text) =>
+const getAttachmentFormatFromMime = (text) =>
   (typeof text == "string" ? text.toLowerCase() : "").startsWith("image/")
     ? ATTACHMENT_FORMAT.IMAGE
     : getFileFormatFromMimeType(text) || ATTACHMENT_FORMAT.BINARY;
-let handleZipSourcePath = async ({ zipSource, path }) => {
-  let jSZip = await loadJSZip(),
-    value2 = (await jSZip.loadAsync(zipSource)).file(path);
+const handleZipSourcePath = async ({ zipSource, path }) => {
+  const jSZip = await loadJSZip();
+  const value2 = (await jSZip.loadAsync(zipSource)).file(path);
   if (!value2) throw Error(`Resource "${path}" not present in skill bundle.`);
-  let mimeTypeForPath = getMimeTypeForPath(path);
+  const mimeTypeForPath = getMimeTypeForPath(path);
   return getAttachmentFormatFromMime(mimeTypeForPath) === ATTACHMENT_FORMAT.TEXT
     ? {
         textContent: await value2.async("string"),
@@ -136,26 +138,26 @@ const SKILLS_PLUGIN = {
   ],
 };
 import { createPublicKeyBytes } from "./ChatUtilitiesParts/publicKeyBytes.jsx";
-let publicKeyBytes = createPublicKeyBytes();
-let jose = JoseImport;
-let colorHashColorHash = new ColorHashColorHash({
+const publicKeyBytes = createPublicKeyBytes();
+const jose = JoseImport;
+const colorHashColorHash = new ColorHashColorHash({
   lightness: 0.4,
 });
-let textEncoder = new TextEncoder();
-let jsonByteLength = (value2) =>
+const textEncoder = new TextEncoder();
+const jsonByteLength = (value2) =>
   textEncoder.encode(JSON.stringify(value2)).length;
 import { verifyLicenseToken } from "./ChatUtilitiesParts/verifyLicenseToken.jsx";
 import { normalizeChats } from "./ChatUtilitiesParts/normalizeChats.jsx";
-let resolveApiOrigin = (value2) =>
+const resolveApiOrigin = (orgURL) =>
   IS_SELF_HOSTED_BUILD
     ? window.location.origin
     : isDevelopment()
       ? ""
-      : value2
-        ? `https://${value2}`
+      : orgURL
+        ? `https://${orgURL}`
         : getCloudUrl();
-let getApiOrigin = (value2) => resolveApiOrigin(value2);
-let tryParseJson = (json) => {
+const getApiOrigin = (orgURL) => resolveApiOrigin(orgURL);
+const tryParseJson = (json) => {
   try {
     return JSON.parse(json);
   } catch (error) {
@@ -164,48 +166,57 @@ let tryParseJson = (json) => {
 };
 import { buildSyncChangeSet } from "./ChatUtilitiesParts/buildSyncChangeSet.jsx";
 import "./ChatUtilitiesParts/getModelPrice.jsx";
-let isChatFeatureEnabled = (text, value2) => {
-  let record,
-    [value3, value4] = text.split(".");
-  return typeof (record = value4
-    ? (value2?.[value3]?.[value4] ?? defaultChatFeatures[value3]?.[value4])
-    : (value2?.[value3] ?? defaultChatFeatures[value3])) == "object"
-    ? Object.keys(record).some((item) =>
-        isChatFeatureEnabled(`${text}.${item}`, value2),
+const isChatFeatureEnabled = (text, chatFeatures) => {
+  let chatFeature;
+  const [value3, value4] = text.split(".");
+  return typeof (chatFeature = value4
+    ? (chatFeatures?.[value3]?.[value4] ??
+      defaultChatFeatures[value3]?.[value4])
+    : (chatFeatures?.[value3] ?? defaultChatFeatures[value3])) == "object"
+    ? Object.keys(chatFeature).some((chatFeatureKey) =>
+        isChatFeatureEnabled(`${text}.${chatFeatureKey}`, chatFeatures),
       )
-    : !!record;
+    : !!chatFeature;
 };
 import { migrateBlobStorage } from "./migrations/migrateBlobStorage.jsx";
 import { migrateChatAgentReferences } from "./migrations/migrateChatAgentReferences.jsx";
-let migrateUserPromptsToIndexedDB = async () => {
-  let value2 = tryParseJson(getLocalStorage().getItem("TM_useUserPrompts"));
-  if (value2 && Array.isArray(value2)) {
-    if (!(await isUsingLocalStorageFallback())) {
-      await getAppStorage().set("TM_useUserPrompts", value2);
-      getLocalStorage().removeItem("TM_useUserPrompts");
-    }
+const migrateUserPromptsToIndexedDB = async () => {
+  const value2 = tryParseJson(getLocalStorage().getItem("TM_useUserPrompts"));
+  if (
+    value2 &&
+    Array.isArray(value2) &&
+    !(await isUsingLocalStorageFallback())
+  ) {
+    await getAppStorage().set("TM_useUserPrompts", value2);
+    getLocalStorage().removeItem("TM_useUserPrompts");
   }
 };
-let migrateUserCharactersToIndexedDB = async () => {
-  let value2 = tryParseJson(getLocalStorage().getItem("TM_useUserCharacters"));
-  if (value2 && Array.isArray(value2)) {
-    if (!(await isUsingLocalStorageFallback())) {
-      await getAppStorage().set("TM_useUserCharacters", value2);
-      getLocalStorage().removeItem("TM_useUserCharacters");
-    }
+const migrateUserCharactersToIndexedDB = async () => {
+  const value2 = tryParseJson(
+    getLocalStorage().getItem("TM_useUserCharacters"),
+  );
+  if (
+    value2 &&
+    Array.isArray(value2) &&
+    !(await isUsingLocalStorageFallback())
+  ) {
+    await getAppStorage().set("TM_useUserCharacters", value2);
+    getLocalStorage().removeItem("TM_useUserCharacters");
   }
 };
 import { restoreBuiltInAgentTypes } from "./migrations/restoreBuiltInAgentTypes.jsx";
 import { migrateCustomModels } from "./migrations/migrateCustomModels.jsx";
-let migrateInstalledPluginsToIndexedDB = async () => {
-  let value2 = tryParseJson(
+const migrateInstalledPluginsToIndexedDB = async () => {
+  const value2 = tryParseJson(
     getLocalStorage().getItem("TM_useInstalledPlugins"),
   );
-  if (value2 && Array.isArray(value2)) {
-    if (!(await isUsingLocalStorageFallback())) {
-      await getAppStorage().set("TM_useInstalledPlugins", value2);
-      getLocalStorage().removeItem("TM_useInstalledPlugins");
-    }
+  if (
+    value2 &&
+    Array.isArray(value2) &&
+    !(await isUsingLocalStorageFallback())
+  ) {
+    await getAppStorage().set("TM_useInstalledPlugins", value2);
+    getLocalStorage().removeItem("TM_useInstalledPlugins");
   }
 };
 import { migrateChatList } from "./migrations/migrateChatList.jsx";
@@ -222,38 +233,40 @@ import { migrateUserProfileHistory } from "./migrations/migrateUserProfileHistor
 import { migrateMessageAnnotations } from "./migrations/migrateMessageAnnotations.jsx";
 import { removeUnusedOpenRouterImages } from "./migrations/removeUnusedOpenRouterImages.jsx";
 import { createProviderToolDefinitions } from "./ChatUtilitiesParts/providerToolDefinitions.jsx";
-let providerToolDefinitions = createProviderToolDefinitions();
+const providerToolDefinitions = createProviderToolDefinitions();
 Object.fromEntries(
   Lodash.default
     .uniq([
       defaultModelId,
-      ...((value = Object.values(builtInModels).filter((item) => {
-        let amount = 1e3 * (modelPricing[item.id]?.completion || 0);
-        return (
-          item.providerID === "openai" &&
-          item.id.startsWith("gpt-") &&
-          !item.id.includes("codex") &&
-          !item.deprecated &&
-          !item.bodyParams &&
-          item.releaseDate &&
-          amount >= 2 &&
-          amount <= 10
-        );
-      })),
+      ...((filteredBuiltInModels = Object.values(builtInModels).filter(
+        (builtInModel) => {
+          const amount = 1e3 * (modelPricing[builtInModel.id]?.completion || 0);
+          return (
+            builtInModel.providerID === "openai" &&
+            builtInModel.id.startsWith("gpt-") &&
+            !builtInModel.id.includes("codex") &&
+            !builtInModel.deprecated &&
+            !builtInModel.bodyParams &&
+            builtInModel.releaseDate &&
+            amount >= 2 &&
+            amount <= 10
+          );
+        },
+      )),
       Lodash.default
-        .orderBy(value, "releaseDate", "desc")
+        .orderBy(filteredBuiltInModels, "releaseDate", "desc")
         .slice(0, 3)
         .map((item) => item.id)),
     ])
     .map((item) => [item, true]),
 );
 import { createMessageActions } from "./ChatUtilitiesParts/messageActions.jsx";
-let messageActions = createMessageActions();
-let defaultUnpinnedActions = messageActions
+const messageActions = createMessageActions();
+const defaultUnpinnedActions = messageActions
   .filter((messageAction) => messageAction.defaultUnpinned)
-  .map((item) => item.id);
+  .map((messageAction) => messageAction.id);
 import { createDefaultChatFeatures } from "./ChatUtilitiesParts/defaultChatFeatures.jsx";
-let defaultChatFeatures = createDefaultChatFeatures();
+const defaultChatFeatures = createDefaultChatFeatures();
 ({
   ...defaultChatFeatures,
   defaultCharacters: false,
@@ -276,7 +289,7 @@ let defaultChatFeatures = createDefaultChatFeatures();
   externalShare: false,
   useMemory: false,
 });
-let options4 = {
+const dateFnsLocales = {
   de,
   zhCN,
   vi,
@@ -289,19 +302,19 @@ let options4 = {
   pt,
   lb,
 };
-let formatLocalizedDate = (value2, value3) => {
-  let storedLocale = resolveStoredLocale();
-  return DateFnsFormat(value2, value3, {
-    locale: options4[storedLocale?.replace("-", "")],
+const formatLocalizedDate = (date, value3) => {
+  const storedLocale = resolveStoredLocale();
+  return DateFnsFormat(date, value3, {
+    locale: dateFnsLocales[storedLocale?.replace("-", "")],
   });
 };
-let nameToHexColor = (value2) => colorHashColorHash.hex(value2);
-let IS_TYPINGMIND_MAC_APP =
-  "u" < typeof navigator ||
+const nameToHexColor = (tagName) => colorHashColorHash.hex(tagName);
+const IS_TYPINGMIND_MAC_APP =
+  typeof navigator === "undefined" ||
   (navigator.userAgent || navigator.vendor || window.opera || "").includes(
     "TypingMindMac",
   );
-let DEFAULT_SPEECH_SETTINGS = {
+const DEFAULT_SPEECH_SETTINGS = {
   elevenStability: 0.75,
   elevenClarity: 0.75,
   elevenVoice: "EXAVITQu4vr4xnSDxMaL",
@@ -314,8 +327,8 @@ let DEFAULT_SPEECH_SETTINGS = {
   autoSpeech: false,
 };
 import { normalizeUserProfiles } from "./migrations/normalizeUserProfiles.jsx";
-let migrateDarkThemeToThemeMode = async () => {
-  let tryParseJsonResult = tryParseJson(
+const migrateDarkThemeToThemeMode = async () => {
+  const tryParseJsonResult = tryParseJson(
     getLocalStorage().getItem("TM_useDarkTheme"),
   );
   if (tryParseJsonResult !== null) {
@@ -363,11 +376,10 @@ import "./ChatUtilitiesParts/data/speechRecognitionProviders.jsx";
 import "./ChatUtilitiesParts/helpers/appendTextToMessage.jsx";
 import "./ChatUtilitiesParts/helpers/estimatePromptCostUSD.jsx";
 import "./ChatUtilitiesParts/helpers/computeTokenExpiryDate.jsx";
-import "./ChatUtilitiesParts/views/ChatUtilitiesView3.jsx";
+import "./ChatUtilitiesParts/views/messageText.jsx";
 import "./ChatUtilitiesParts/helpers/assertNoInfiniteLoop.jsx";
 import "./ChatUtilitiesParts/helpers/isHtmlOrMarkdownToolMessage.jsx";
 import "./ChatUtilitiesParts/helpers/summarizeAttachmentSizes.jsx";
-import "./ChatUtilitiesParts/helpers/joinClassNames.jsx";
 import "./ChatUtilitiesParts/helpers/clearAllStorageEntries.jsx";
 import "./ChatUtilitiesParts/helpers/uploadAttachment.jsx";
 import "./ChatUtilitiesParts/helpers/haveChatsChanged.jsx";
@@ -377,8 +389,8 @@ import "./ChatUtilitiesParts/helpers/createSerialQueue.jsx";
 import "./ChatUtilitiesParts/helpers/handleTextFilename.jsx";
 import "./ChatUtilitiesParts/helpers/createShortId.jsx";
 import "./ChatUtilitiesParts/helpers/createSyncExecutor.jsx";
-import "./ChatUtilitiesParts/views/ChatUtilitiesView2.jsx";
-import "./ChatUtilitiesParts/views/ChatUtilitiesView.jsx";
+import "./ChatUtilitiesParts/views/buildTrainingFilesPrompt.jsx";
+import "./ChatUtilitiesParts/views/buildUserProfilePrompt.jsx";
 import "./ChatUtilitiesParts/helpers/handleMessagesPercentageToCompress.jsx";
 import "./ChatUtilitiesParts/helpers/decryptPayload.jsx";
 import "./ChatUtilitiesParts/helpers/encryptSecret.jsx";
@@ -415,7 +427,7 @@ import "./ChatUtilitiesParts/helpers/migrateUserProfileAPIKeys.jsx";
 import "./ChatUtilitiesParts/helpers/parseChatHash.jsx";
 import "./ChatUtilitiesParts/helpers/polyfillFindLastIndex.jsx";
 import "./ChatUtilitiesParts/helpers/removeLegacyTokenUsage.jsx";
-import "./ChatUtilitiesParts/helpers/helper3.jsx";
+import "./ChatUtilitiesParts/helpers/stripFileAttachmentTags.jsx";
 import "./ChatUtilitiesParts/helpers/createImageThumbnail.jsx";
 import "./ChatUtilitiesParts/helpers/roundTokenUsage.jsx";
 import "./ChatUtilitiesParts/helpers/filterByTitleOrDescription.jsx";
@@ -442,7 +454,7 @@ import "./ChatUtilitiesParts/helpers/isInvalidSkillPathSegment.jsx";
 import "./ChatUtilitiesParts/helpers/isValidSkillResourcePath.jsx";
 import "./ChatUtilitiesParts/helpers/parseSkillFrontmatter.jsx";
 import "./ChatUtilitiesParts/helpers/validateSkillFrontmatter.jsx";
-import { AGENT_UUID_NAMESPACE } from "./ChatUtilitiesParts/data/text6.jsx";
+import { AGENT_UUID_NAMESPACE } from "./ChatUtilitiesParts/data/AGENT_UUID_NAMESPACE.jsx";
 export {
   loadJSZip,
   readZipEntryAsString,
@@ -477,7 +489,7 @@ export {
   capitalize,
   formatMessagesAsTranscript,
   ChatUtilitiesView3,
-} from "./ChatUtilitiesParts/views/ChatUtilitiesView3.jsx";
+} from "./ChatUtilitiesParts/views/messageText.jsx";
 export {
   latestDate,
   getLastMessageDate,
@@ -503,7 +515,6 @@ export { formatBytes } from "./ChatUtilitiesParts/helpers/formatBytes.jsx";
 export { buildFolderTree } from "./ChatUtilitiesParts/helpers/buildFolderTree.jsx";
 export { keyboardShortcuts } from "./ChatUtilitiesParts/data/keyboardShortcuts.jsx";
 export { getDeviceInstanceName } from "./ChatUtilitiesParts/helpers/getDeviceInstanceName.jsx";
-export { joinClassNames } from "./ChatUtilitiesParts/helpers/joinClassNames.jsx";
 export { uniqueTagsByName } from "./ChatUtilitiesParts/helpers/uniqueTagsByName.jsx";
 export { toPlainChatMessages } from "./ChatUtilitiesParts/helpers/toPlainChatMessages.jsx";
 export { hasRequiredPluginSettings } from "./ChatUtilitiesParts/helpers/hasRequiredPluginSettings.jsx";
@@ -526,7 +537,7 @@ export { DATA_TYPE_LABELS } from "./ChatUtilitiesParts/data/DATA_TYPE_LABELS.jsx
 export { DATA_TYPE_LABEL_MESSAGES } from "./ChatUtilitiesParts/data/DATA_TYPE_LABEL_MESSAGES.jsx";
 export { RESOURCE_TYPE_LABEL_MESSAGES } from "./ChatUtilitiesParts/data/RESOURCE_TYPE_LABEL_MESSAGES.jsx";
 export { shareTypes } from "./ChatUtilitiesParts/data/shareTypes.jsx";
-export { ChatUtilitiesView } from "./ChatUtilitiesParts/views/ChatUtilitiesView.jsx";
+export { buildUserProfilePrompt } from "./ChatUtilitiesParts/views/buildUserProfilePrompt.jsx";
 export { formatTokenCount } from "./ChatUtilitiesParts/helpers/formatTokenCount.jsx";
 export { handleArgsToolInfo } from "./ChatUtilitiesParts/helpers/handleArgsToolInfo.jsx";
 export { handlePluginFunctionPluginResponse } from "./ChatUtilitiesParts/helpers/handlePluginFunctionPluginResponse.jsx";
@@ -548,7 +559,7 @@ export {
   createNewFunction,
 } from "./ChatUtilitiesParts/helpers/createNewPlugin.jsx";
 export { parameterGroups } from "./ChatUtilitiesParts/data/parameterGroups.jsx";
-export { ChatUtilitiesView2 } from "./ChatUtilitiesParts/views/ChatUtilitiesView2.jsx";
+export { buildTrainingFilesPrompt } from "./ChatUtilitiesParts/views/buildTrainingFilesPrompt.jsx";
 export { speechRecognitionProviders } from "./ChatUtilitiesParts/data/speechRecognitionProviders.jsx";
 export { isSafariBrowser } from "./ChatUtilitiesParts/helpers/isSafariBrowser.jsx";
 export {
@@ -588,26 +599,25 @@ export { mapServerPlugins } from "./ChatUtilitiesParts/helpers/mapServerPlugins.
 export { mcpConnectFetch } from "./ChatUtilitiesParts/helpers/mcpConnectFetch.jsx";
 export { defaultModelParameters } from "./ChatUtilitiesParts/data/defaultModelParameters.jsx";
 export { handleMessagesPercentageToCompress } from "./ChatUtilitiesParts/helpers/handleMessagesPercentageToCompress.jsx";
-let characterAvatarPaths = createCharacterAvatarPaths();
+const characterAvatarPaths = createCharacterAvatarPaths();
 messageActions.map((messageAction) => ({
   id: messageAction.id,
   title: messageAction.label,
 }));
-let registerPasskey = async () => {
-  let browserSupportsWebAuthnAutofillResult,
-    response = await fetch(
-      resolveApiOrigin() + "/api/cloud/account/passkeys/register",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization:
-            "Bearer " + JsCookieJsCookie.get("typingmindcloud_token"),
-        },
+const registerPasskey = async () => {
+  let browserSupportsWebAuthnAutofillResult;
+  const response = await fetch(
+    resolveApiOrigin() + "/api/cloud/account/passkeys/register",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
       },
-    );
+    },
+  );
   if (!response.ok) throw Error("Failed to create passkey. Please try again.");
-  let data = await response.json();
+  const data = await response.json();
   try {
     browserSupportsWebAuthnAutofillResult =
       await browserSupportsWebAuthnAutofill({
@@ -628,8 +638,7 @@ let registerPasskey = async () => {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
-            Authorization:
-              "Bearer " + JsCookieJsCookie.get("typingmindcloud_token"),
+            Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
           },
           body: JSON.stringify({
             credential: browserSupportsWebAuthnAutofillResult,
@@ -641,12 +650,12 @@ let registerPasskey = async () => {
     throw Error("Failed to verify passkey registration.");
   return true;
 };
-let SIDEBAR_NAV_ITEMS = [
+const SIDEBAR_NAV_ITEMS = [
   {
     id: "open-ai-characters",
     title: "AI Agents",
     titleMsg: {
-      id: "uHkL3b",
+      id: "uHkL3b" /* AI Agents */,
     },
     icon: ChatbotIcon,
     defaultUnpinned: true,
@@ -655,7 +664,7 @@ let SIDEBAR_NAV_ITEMS = [
     id: "open-prompt-library",
     title: "Prompt Library",
     titleMsg: {
-      id: "MqJtNb",
+      id: "MqJtNb" /* Prompt Library */,
     },
     icon: BookmarkBookIcon,
     defaultUnpinned: true,
@@ -664,7 +673,7 @@ let SIDEBAR_NAV_ITEMS = [
     id: "open-output-settings",
     title: "Style & Instructions",
     titleMsg: {
-      id: "WKm6XW",
+      id: "WKm6XW" /* Style & Instructions */,
     },
     icon: MagicWandIcon,
     defaultUnpinned: true,
@@ -673,7 +682,7 @@ let SIDEBAR_NAV_ITEMS = [
     id: "upload-files",
     title: "Upload Files",
     titleMsg: {
-      id: "HAKBY9",
+      id: "HAKBY9" /* Upload Files */,
     },
     icon: PaperclipIcon,
   },
@@ -681,7 +690,7 @@ let SIDEBAR_NAV_ITEMS = [
     id: "voice-input",
     title: "Send Audio",
     titleMsg: {
-      id: "DyDm_B",
+      id: "DyDm_B" /* Send Audio */,
     },
     icon: MicrophoneIcon,
     shortcutID: "openVoiceInput",
@@ -690,7 +699,7 @@ let SIDEBAR_NAV_ITEMS = [
     id: "open-editor",
     title: "Open Editor",
     titleMsg: {
-      id: "-2KIdc",
+      id: "-2KIdc" /* Open Editor */,
     },
     icon: PencilLineIcon,
     defaultUnpinned: true,
@@ -699,7 +708,7 @@ let SIDEBAR_NAV_ITEMS = [
     id: "toggle-kb",
     title: "Knowledge Base",
     titleMsg: {
-      id: "yWH3P0",
+      id: "yWH3P0" /* Knowledge Base */,
     },
     icon: StackedCopyIcon,
     isToggle: true,
@@ -709,7 +718,7 @@ let SIDEBAR_NAV_ITEMS = [
     id: "toggle-thinking",
     title: "Thinking Mode",
     titleMsg: {
-      id: "3wI2Ns",
+      id: "3wI2Ns" /* Thinking Mode */,
     },
     icon: LightbulbIcon,
     isToggle: true,
@@ -718,20 +727,20 @@ let SIDEBAR_NAV_ITEMS = [
     id: "toggle-background-mode",
     title: "Background Mode",
     titleMsg: {
-      id: "jXHzTv",
+      id: "jXHzTv" /* Background Mode */,
     },
     icon: ClockSearchAndUtilityIcons,
     note: {
-      id: "LBPV2S",
+      id: "LBPV2S" /* Run long running tasks asynchronously in the background. Suitable for reasoning models can... */,
     },
     isToggle: true,
     defaultUnpinned: true,
   },
 ];
-let DEFAULT_HIDDEN_INPUT_ACTIONS = SIDEBAR_NAV_ITEMS.filter(
+const DEFAULT_HIDDEN_INPUT_ACTIONS = SIDEBAR_NAV_ITEMS.filter(
   (item) => item.defaultUnpinned,
 ).map((item) => item.id);
-let getOAuthClientMetadata = (value2) => ({
+const getOAuthClientMetadata = (value2) => ({
   name: "TypingMind",
   title: "TypingMind - All-in-one AI Workspace",
   version: APP_VERSION || "1.0.0",
@@ -739,24 +748,27 @@ let getOAuthClientMetadata = (value2) => ({
     ? (isDevelopment()
         ? "http://localhost:9571"
         : ((value3, { allowCustomDomain = true } = {}) => {
-            let hostname,
-              text = "https";
+            let hostname;
+            let text = "https";
             if (value3) {
               if (
                 value3.hostname &&
                 (allowCustomDomain || IS_SELF_HOSTED_BUILD)
-              )
-                (hostname = value3.hostname).split(":")[0] === "localhost" &&
-                  (text = "http");
-              else {
-                let INSTANCE_BASE_HOSTNAME = isDevelopment()
+              ) {
+                if (
+                  (hostname = value3.hostname).split(":")[0] === "localhost"
+                ) {
+                  text = "http";
+                }
+              } else {
+                const INSTANCE_BASE_HOSTNAME = isDevelopment()
                   ? SharedEnvironment.sharedEnv.INSTANCE_BASE_HOSTNAME ||
                     "typingcloud.local:18151"
                   : getInstanceBaseHostname();
                 hostname = `${value3.subdomain}.${INSTANCE_BASE_HOSTNAME}`;
               }
             } else {
-              let uRL = new URL(getIndividualAppUrl());
+              const uRL = new URL(getIndividualAppUrl());
               text = uRL.protocol.replace(":", "");
               hostname = uRL.host;
             }
@@ -767,16 +779,16 @@ let getOAuthClientMetadata = (value2) => ({
       : window.location.origin,
   protocolVersion: "2025-06-18",
 });
-let getProviderTools = () =>
+const getProviderTools = () =>
   providerToolDefinitions
     .filter((providerToolDefinition) => !providerToolDefinition.hidden)
-    .map((item) => ({
-      id: v5(item.id, AGENT_UUID_NAMESPACE),
-      uuid: v5(item.id, AGENT_UUID_NAMESPACE),
+    .map((providerToolDefinition) => ({
+      id: v5(providerToolDefinition.id, AGENT_UUID_NAMESPACE),
+      uuid: v5(providerToolDefinition.id, AGENT_UUID_NAMESPACE),
       sourceUUID: null,
-      title: item.name,
-      iconURL: item.iconURL,
-      overviewMarkdown: item.description || "",
+      title: providerToolDefinition.name,
+      iconURL: providerToolDefinition.iconURL,
+      overviewMarkdown: providerToolDefinition.description || "",
       enabled: true,
       emoji: null,
       isServerPlugin: true,
@@ -787,16 +799,16 @@ let getProviderTools = () =>
       createdAt: new Date("2025-01-01"),
       pluginFunctions: [],
       pluginType: "PLUGIN_TYPE_PROVIDER_TOOL",
-      providerToolID: item.id,
+      providerToolID: providerToolDefinition.id,
     }));
-function isPluginAllowed(value2, value3) {
+function isPluginAllowed(plugin, value3) {
   return (
-    !!value2 &&
-    (value2.uuid === TOOLBOX_PLUGIN.uuid ||
-      value2.providerToolID === "PROVIDER_WEB_SEARCH" ||
-      value2.id === "get_web_search_results" ||
-      value2.id === "gpt_image_editor" ||
-      value2.id === "get_calculation_result" ||
+    !!plugin &&
+    (plugin.uuid === TOOLBOX_PLUGIN.uuid ||
+      plugin.providerToolID === "PROVIDER_WEB_SEARCH" ||
+      plugin.id === "get_web_search_results" ||
+      plugin.id === "gpt_image_editor" ||
+      plugin.id === "get_calculation_result" ||
       value3)
   );
 }

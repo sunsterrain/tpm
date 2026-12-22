@@ -1,8 +1,8 @@
-export let reviewRatings = [
+export const reviewRatings = [
   {
     name: "Capterra",
     title: {
-      id: "SAExBL",
+      id: "SAExBL" /* Best value */,
     },
     stars: 5,
     logo: "/assets/landing-page/capterra-small-logo.png",
@@ -11,7 +11,7 @@ export let reviewRatings = [
   {
     name: "Product Hunt",
     title: {
-      id: "1mLPRn",
+      id: "1mLPRn" /* Product of the Day */,
     },
     stars: 4.9,
     logo: "/assets/product-hunt-logo.webp",
@@ -20,7 +20,7 @@ export let reviewRatings = [
   {
     name: "Trustpilot",
     title: {
-      id: "0p2lf_",
+      id: "0p2lf_" /* Excellent */,
     },
     stars: 4.6,
     logo: "/assets/trustpilot.svg",
@@ -29,7 +29,7 @@ export let reviewRatings = [
   {
     name: "G2",
     title: {
-      id: "ZQsl0l",
+      id: "ZQsl0l" /* Top AI software */,
     },
     stars: 4.5,
     logo: "/assets/g2-logo.svg",

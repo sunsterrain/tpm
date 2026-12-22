@@ -10,108 +10,121 @@ import {
 } from "../ui/AccountFormStyles.jsx";
 import { ErrorNotice } from "../components/ui/ErrorNotice.jsx";
 import { AppDialog } from "../Dialog.jsx";
-import { decryptPayload, joinClassNames } from "../ChatUtilities.jsx";
+import { decryptPayload } from "../ChatUtilities.jsx";
 import { useProviders } from "../providers/ProviderSettingsHook.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import * as React from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { DialogHeading } from "../components/ui/DialogHeading.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
 export function DecryptKeysDialog({ open, setOpen, setDecryptPassword }) {
-  let { providers, getProviderSettingsByID, resetPasswordSettings } =
-      useProviders(),
-    [value, setValue] = React.useState(""),
-    [text, setText] = React.useState(""),
-    [userProfiles2] = useUserProfiles2([]),
-    ref = React.useRef(),
-    value2 = React.useId(),
-    items = React.useMemo(
-      () =>
-        providers.flatMap((provider) => {
-          let settingDefinitions = provider.settingDefinitions || [];
-          if (!settingDefinitions.length) return [];
-          let providerSettingsByID = getProviderSettingsByID(provider.id);
-          return providerSettingsByID
-            ? settingDefinitions
+  const { providers, getProviderSettingsByID, resetPasswordSettings } =
+    useProviders();
+  const [value, setValue] = useState("");
+  const [text, setText] = useState("");
+  const [userProfiles] = useUserProfiles2([]);
+  const styledTextInputRef = useRef();
+  const id = useId();
+  const items = useMemo(
+    () =>
+      providers.flatMap((provider) => {
+        const settingDefinitions = provider.settingDefinitions || [];
+        if (!settingDefinitions.length) return [];
+        const providerSettingsByID = getProviderSettingsByID(provider.id);
+        return providerSettingsByID
+          ? settingDefinitions
+              .filter(
+                (settingDefinition) => settingDefinition.type === "password",
+              )
+              .map(
+                (settingDefinition) =>
+                  providerSettingsByID[settingDefinition.name] || "",
+              )
+          : [];
+      }),
+    [providers, getProviderSettingsByID],
+  );
+  const items2 = useMemo(
+    () =>
+      userProfiles.flatMap((userProfile) =>
+        userProfile?.providerSettings
+          ? providers.flatMap((provider) =>
+              (provider.settingDefinitions || [])
                 .filter(
                   (settingDefinition) => settingDefinition.type === "password",
                 )
-                .map((item) => providerSettingsByID[item.name] || "")
-            : [];
-        }),
-      [providers, getProviderSettingsByID],
-    ),
-    items2 = React.useMemo(
-      () =>
-        userProfiles2.flatMap((item) =>
-          item?.providerSettings
-            ? providers.flatMap((provider) =>
-                (provider.settingDefinitions || [])
-                  .filter((item2) => item2.type === "password")
-                  .map(
-                    (item2) =>
-                      item.providerSettings?.[provider.id]?.[item2.name] || "",
-                  ),
-              )
-            : [],
-        ),
-      [providers, userProfiles2],
-    ),
-    value3 = React.useMemo(
-      () =>
-        [...items, ...items2].some(
-          (item) => typeof item == "string" && item.startsWith("encrypted-"),
-        ),
-      [items, items2],
-    );
+                .map(
+                  (settingDefinition) =>
+                    userProfile.providerSettings?.[provider.id]?.[
+                      settingDefinition.name
+                    ] || "",
+                ),
+            )
+          : [],
+      ),
+    [providers, userProfiles],
+  );
+  const value3 = useMemo(
+    () =>
+      [...items, ...items2].some(
+        (item) => typeof item == "string" && item.startsWith("encrypted-"),
+      ),
+    [items, items2],
+  );
   useMountEffect(() => {
     setTimeout(() => {
-      value3 && setOpen(true);
+      if (value3) {
+        setOpen(true);
+      }
     }, 500);
   }, [value3, setOpen]);
-  React.useEffect(() => {
-    open &&
+  useEffect(() => {
+    if (open) {
       setTimeout(() => {
-        ref.current?.focus();
+        styledTextInputRef.current?.focus();
       }, 500);
+    }
   }, [open]);
-  let handleConfirmed = async () => {
-      resetPasswordSettings();
-      setTimeout(() => {
-        window.location.reload();
-      }, 500);
-    },
-    callback = async () => {
-      try {
-        if (!value) return;
-        setText("");
-        let flag = false;
-        [...items, ...items2]
-          .filter(
-            (item) => typeof item == "string" && item.startsWith("encrypted-"),
-          )
-          .forEach((item) => {
-            decryptPayload(item, value) && (flag = true);
-          });
-        if (flag) {
-          setDecryptPassword(value);
-          setOpen(false);
-        } else
-          setText(
-            i18n._({
-              id: "jZxGf9",
-            }),
-          );
-      } catch (error) {
-        console.error(error);
+  const handleConfirmed = async () => {
+    resetPasswordSettings();
+    setTimeout(() => {
+      window.location.reload();
+    }, 500);
+  };
+  const handleForEach = async () => {
+    try {
+      if (!value) return;
+      setText("");
+      let flag = false;
+      [...items, ...items2]
+        .filter(
+          (item) => typeof item == "string" && item.startsWith("encrypted-"),
+        )
+        .forEach((item) => {
+          if (decryptPayload(item, value)) {
+            flag = true;
+          }
+        });
+      if (flag) {
+        setDecryptPassword(value);
+        setOpen(false);
+      } else
         setText(
           i18n._({
-            id: "jZxGf9",
+            id: "jZxGf9" /* Incorrect password. */,
           }),
         );
-      }
-    };
+    } catch (error) {
+      console.error(error);
+      setText(
+        i18n._({
+          id: "jZxGf9" /* Incorrect password. */,
+        }),
+      );
+    }
+  };
   return (
     <AppDialog
       data-element-id="api-keys-decrypt-dialog"
@@ -123,31 +136,31 @@ export function DecryptKeysDialog({ open, setOpen, setDecryptPassword }) {
         data-element-id="api-keys-decrypt-form"
         onSubmit={(event) => {
           event.preventDefault();
-          callback();
+          handleForEach();
         }}
       >
-        <DialogHeading id={value2} tone="strong">
-          <Trans id="f7sXvi" />
+        <DialogHeading id={id} tone="strong">
+          <Trans id="f7sXvi" /* Enter password */ />
         </DialogHeading>
         <Stack
           textAlign="center"
           mt="1"
           className={joinClassNames(MUTED_TEXT_CLASS)}
         >
-          <Trans id="gLj__H" />
+          <Trans id="gLj__H" /* To unlock your API Key */ />
         </Stack>
         <Stack mt="4" space="4">
           <StyledTextInput
             data-element-id="api-keys-decrypt-password-input"
             type="password"
             placeholder={i18n._({
-              id: "f7sXvi",
+              id: "f7sXvi" /* Enter password */,
             })}
             value={value}
             autoComplete="off"
-            aria-labelledby={value2}
+            aria-labelledby={id}
             onChange={(event) => setValue(event.target.value)}
-            ref={ref}
+            ref={styledTextInputRef}
           />
           {text ? <ErrorNotice role="alert">{text}</ErrorNotice> : null}
           <ThemedButton
@@ -158,14 +171,16 @@ export function DecryptKeysDialog({ open, setOpen, setDecryptPassword }) {
           >
             <LockIcon className="w-4 h-4" />
             <span>
-              <Trans id="VAOn4r" />
+              <Trans id="VAOn4r" /* Unlock */ />
             </span>
           </ThemedButton>
           <Stack
             textAlign="center"
             className={joinClassNames(MUTED_TEXT_CLASS)}
           >
-            <Trans id="-hdF_5" />
+            <Trans
+              id="-hdF_5" /* If you forgot your password, you can clear your API Key and password, then enter your API... */
+            />
           </Stack>
           <Row justify="center" align="none">
             <ConfirmationButton
@@ -174,12 +189,12 @@ export function DecryptKeysDialog({ open, setOpen, setDecryptPassword }) {
               className={DANGER_BUTTON_CLASS}
               confirmText={() => (
                 <span>
-                  <Trans id="6foA8n" />
+                  <Trans id="6foA8n" /* Are you sure? */ />
                 </span>
               )}
             >
               <span>
-                <Trans id="z_5ptt" />
+                <Trans id="z_5ptt" /* Clear API Key and Password */ />
               </span>
             </ConfirmationButton>
           </Row>

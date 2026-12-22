@@ -18,9 +18,9 @@ const McpConnectorClient = class {
     this.authToken = authToken;
   }
   getServers = async () => {
-    let value;
+    let response;
     try {
-      value = await fetchUrl(this.url + "/clients", {
+      response = await fetchUrl(this.url + "/clients", {
         headers: {
           Authorization: `Bearer ${this.authToken}`,
         },
@@ -29,11 +29,11 @@ const McpConnectorClient = class {
       if (error instanceof TypeError) return [];
       throw error;
     }
-    if (!value.ok) {
-      console.error("Failed to get servers", value.statusText);
-      throw Error("Failed to get servers: " + (await value.text()));
+    if (!response.ok) {
+      console.error("Failed to get servers", response.statusText);
+      throw Error("Failed to get servers: " + (await response.text()));
     }
-    return await value.json();
+    return await response.json();
   };
   startSingleServer = async ({ serverID, serverConfig }) => {
     if (serverConfig)
@@ -44,7 +44,7 @@ const McpConnectorClient = class {
       });
   };
   startServers = async (value) => {
-    let url = await fetchUrl(this.url + "/start", {
+    const url = await fetchUrl(this.url + "/start", {
       headers: {
         Authorization: `Bearer ${this.authToken}`,
         "Content-Type": "application/json",
@@ -63,7 +63,7 @@ const McpConnectorClient = class {
       serverID,
       serverConfig,
     });
-    let url = await fetchUrl(`${this.url}/clients/${serverID}/tools`, {
+    const url = await fetchUrl(`${this.url}/clients/${serverID}/tools`, {
       headers: {
         Authorization: `Bearer ${this.authToken}`,
       },
@@ -75,7 +75,7 @@ const McpConnectorClient = class {
       serverID,
       serverConfig,
     });
-    let url = await fetchUrl(this.url + `/clients/${serverID}/call_tools`, {
+    const url = await fetchUrl(this.url + `/clients/${serverID}/call_tools`, {
       headers: {
         Authorization: `Bearer ${this.authToken}`,
         "Content-Type": "application/json",
@@ -90,7 +90,7 @@ const McpConnectorClient = class {
     return await url.json();
   };
   stopServer = async (value) => {
-    let url = await fetchUrl(this.url + `/clients/${value}`, {
+    const url = await fetchUrl(this.url + `/clients/${value}`, {
       method: "DELETE",
       headers: {
         Authorization: `Bearer ${this.authToken}`,
@@ -104,7 +104,7 @@ const McpConnectorClient = class {
   };
   ping = async () => {
     try {
-      let publicUrl = await fetchPublicUrl({
+      const publicUrl = await fetchPublicUrl({
         url: this.url + "/ping",
         options: {
           headers: {
@@ -115,7 +115,7 @@ const McpConnectorClient = class {
       });
       if (!publicUrl.ok) {
         console.error("Failed to ping server", publicUrl.statusText);
-        let text = await publicUrl.text();
+        const text = await publicUrl.text();
         throw Error("Failed to ping server: " + text);
       }
       return await publicUrl.json();
@@ -123,9 +123,9 @@ const McpConnectorClient = class {
       return false;
     }
   };
-  fetch = async (value, value2) => {
+  fetch = async (url, value2) => {
     try {
-      let publicUrl = await fetchPublicUrl({
+      const publicUrl = await fetchPublicUrl({
         url: this.url + "/mcp-connect",
         options: {
           headers: {
@@ -134,7 +134,7 @@ const McpConnectorClient = class {
           },
           method: "POST",
           body: JSON.stringify({
-            url: value,
+            url,
             options: value2,
           }),
         },

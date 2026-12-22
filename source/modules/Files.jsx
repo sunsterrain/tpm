@@ -2,14 +2,13 @@ import { ChatbotIcon } from "./icons/ChatbotIcon.jsx";
 import { OpenBookIcon } from "./icons/OpenBookIcon.jsx";
 import { LoadingSpinner } from "./icons/LoadingSpinner.jsx";
 import { ThemedButton } from "./ui/ThemedButton.jsx";
-import "react/jsx-runtime";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { AppDialog } from "./Dialog.jsx";
 import { useHostedUser } from "./account/HostedUserProvider.jsx";
 import { useAvailablePlugins } from "./agents/SkillArchiveUtilities.jsx";
-import JsCookieJsCookie from "js-cookie";
-import * as React from "react";
+import Cookies from "js-cookie";
+import { useEffect, useState } from "react";
 import { SEARCH_KB_PLUGIN_ID } from "./state/ApplicationConstants.jsx";
 import { resolveApiOrigin } from "./ChatUtilities.jsx";
 import { ScreenScroller } from "./components/common/ScreenScroller.jsx";
@@ -23,43 +22,46 @@ import { RedBlock } from "./components/common/RedBlock.jsx";
 import { TextLink } from "./components/ui/TextLink.jsx";
 import { ContainerBox } from "./components/ui/ContainerBox.jsx";
 import { IndentedStack } from "./components/common/IndentedStack.jsx";
-let FilesApi;
-let messageFWsBTs = {
-  id: "fWsBTs",
+const messageFWsBTs = {
+  id: "fWsBTs" /* Something went wrong. Please try again. */,
 };
 function Files({ goToAgentPage, onLoginCloudSync }) {
-  let [flag, setFlag] = React.useState(true),
-    [state, setState] = React.useState(null),
-    [src, setSrc] = React.useState(null),
-    { cloudTokenPayload } = useHostedUser(),
-    [isOpen, setIsOpen] = React.useState(false),
-    { allPlugins, installBuiltInPlugins } = useAvailablePlugins();
+  const [showLoadingSpinner, setFlag] = useState(true);
+  const [state, setState] = useState(null);
+  const [src, setSrc] = useState(null);
+  const { cloudTokenPayload } = useHostedUser();
+  const [isOpen, setIsOpen] = useState(false);
+  const { allPlugins, installBuiltInPlugins } = useAvailablePlugins();
   allPlugins.find((allPlugin) => allPlugin.id === SEARCH_KB_PLUGIN_ID);
-  React.useEffect(() => {
-    cloudTokenPayload && callback();
+  useEffect(() => {
+    if (cloudTokenPayload) {
+      callback();
+    }
   }, [cloudTokenPayload]);
-  let callback = async () => {
+  const callback = async () => {
     try {
       setFlag(true);
       setState("");
-      let response = await fetch(
+      const response = await fetch(
         resolveApiOrigin() + "/api/cloud/knowledge/portal",
         {
           headers: {
             "Content-Type": "application/json",
-            Authorization:
-              "Bearer " + JsCookieJsCookie.get("typingmindcloud_token"),
+            Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
           },
         },
       );
       if (response.status >= 400) {
-        let data = await response.json();
-        setState(data.userMessage || i18n._(messageFWsBTs));
+        const responseData = await response.json();
+        setState(responseData.userMessage || i18n._(messageFWsBTs));
         return;
       }
-      if (!response.ok) return void setState(i18n._(messageFWsBTs));
-      let data2 = await response.json();
-      setSrc(data2.url);
+      if (!response.ok) {
+        setState(i18n._(messageFWsBTs));
+        return;
+      }
+      const responseData = await response.json();
+      setSrc(responseData.url);
     } catch (error) {
       setState(i18n._(messageFWsBTs));
       console.error(error);
@@ -81,11 +83,13 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
           <div>
             <Heading scale="xl3" weight="bold" layout="rowStart" gap="2">
               <span>
-                <Trans id="yWH3P0" />{" "}
+                <Trans id="yWH3P0" /* Knowledge Base */ />{" "}
               </span>
             </Heading>
             <Stack className="text-gray-500" textSize="sm" mt="2">
-              <Trans id="qgyLhK" />
+              <Trans
+                id="qgyLhK" /* Connect data sources to create a knowledge base for your AI agents */
+              />
             </Stack>
           </div>
           <ThemedButton
@@ -95,7 +99,7 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
             className="whitespace-nowrap"
           >
             <span>
-              <Trans id="8AULTO" />
+              <Trans id="8AULTO" /* How it works */ />
             </span>
           </ThemedButton>
         </Column>
@@ -108,7 +112,7 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
               />
             ) : (
               <CenteredRow fullWidth fullHeight>
-                {flag ? <LoadingSpinner /> : null}
+                {showLoadingSpinner ? <LoadingSpinner /> : null}
                 {state ? <RedBlock>{state}</RedBlock> : null}
               </CenteredRow>
             )}
@@ -127,11 +131,15 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
             >
               <Stack my="4" className="text-gray-500" space="2">
                 <div>
-                  <Trans id="XviHNU" />
+                  <Trans
+                    id="XviHNU" /* Upload or connect your data. AI agents can lookup documents from your knowledge base when... */
+                  />
                 </div>
               </Stack>
               <Stack my="4" mb="2" textSize="sm" weight="medium">
-                <Trans id="Oal4RA" />
+                <Trans
+                  id="Oal4RA" /* Login to TypingMind Cloud to get started */
+                />
               </Stack>
               <ThemedButton
                 data-element-id="kb-files-enable-cloud-button"
@@ -139,7 +147,7 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
               >
                 →
                 <span>
-                  <Trans id="CYhTmg" />
+                  <Trans id="CYhTmg" /* Enable TypingMind Cloud */ />
                 </span>
               </ThemedButton>
               <Stack textSize="sm" className="text-gray-500" my="4">
@@ -152,7 +160,7 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
                 >
                   {" "}
                   {"→ "}
-                  <Trans id="BpKSYw" />
+                  <Trans id="BpKSYw" /* Learn more about Knowledge Base */ />
                 </TextLink>
               </Stack>
             </Stack>
@@ -168,7 +176,7 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
       >
         <ContainerBox antialiased space="5" spaceSm="7">
           <Stack textAlign="center" weight="semibold" className="text-2xl">
-            <Trans id="8AULTO" />
+            <Trans id="8AULTO" /* How it works */ />
           </Stack>
           <Stack textSize="base" space="2">
             <Row gap="2">
@@ -176,19 +184,21 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
                 <OpenBookIcon className="w-4 h-4" />
               </div>
               <Paragraph scale="lg" weight="semibold">
-                <Trans id="QTYFtz" />
+                <Trans id="QTYFtz" /* How to enable Knowledge Base */ />
               </Paragraph>
             </Row>
             <IndentedStack>
               <p>
-                <Trans id="FPqUH0" />
+                <Trans
+                  id="FPqUH0" /* Toggle the Knowledge Base icon in the chat box to enable or disable the AI from searching... */
+                />
               </p>
               <div className="border overflow-hidden border-slate-200 dark:border-slate-700 w-[250px] @[400px]:w-[320px] aspect-[756/226] mx-auto rounded-2xl">
                 <img
                   src="/assets/enable-search-knowledge-base-guide.png"
                   className="w-full"
                   alt={i18n._({
-                    id: "m3Q4rl",
+                    id: "m3Q4rl" /* Enable search knowledge base demo */,
                   })}
                 />
               </div>
@@ -200,20 +210,20 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
                 <ChatbotIcon className="w-4 h-4" />
               </div>
               <Paragraph scale="lg" weight="semibold">
-                <Trans id="QP1jA8" />
+                <Trans id="QP1jA8" /* How to use with AI Agents */ />
               </Paragraph>
             </Row>
             <IndentedStack>
               <ul className="list-disc space-y-2 ms-4">
                 {[
                   i18n._({
-                    id: "ThcfT_",
+                    id: "ThcfT_" /* Go to Agents → Select an AI agent → Edit */,
                   }),
                   i18n._({
-                    id: "cJCrbM",
+                    id: "cJCrbM" /* Set Knowledge base access to "All" or "None" or "Tag based" */,
                   }),
                   i18n._({
-                    id: "S3fff1",
+                    id: "S3fff1" /* Start a new chat with the AI agent with Knowledge Base enabled. */,
                   }),
                 ].map((item) => (
                   <li key={item}>{item}</li>
@@ -237,7 +247,7 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
               onClick={goToAgentPage}
             >
               <span>
-                <Trans id="ItbKtc" />
+                <Trans id="ItbKtc" /* Go to Agents page */ />
               </span>
             </ThemedButton>
             <TextLink
@@ -246,7 +256,7 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
               variant="linkAuto"
               target="_blank"
             >
-              <Trans id="BpKSYw" />
+              <Trans id="BpKSYw" /* Learn more about Knowledge Base */ />
               {" →"}
             </TextLink>
           </Column>
@@ -255,7 +265,7 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
     </ScreenScroller>
   );
 }
-FilesApi = {
+const FilesApi = {
   default: Files,
 };
 export { FilesApi };

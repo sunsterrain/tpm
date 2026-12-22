@@ -13,41 +13,41 @@ export const handleStoreDetail = ({
   source = "runtime_tool",
   sourceChatID = null,
 }) => {
-  let { title } = parseMemoryPage(detail),
-    items = cloneMemoryList(store),
-    value = scope === "global" ? null : entityID,
-    found = items.find(
-      (item) =>
-        matchesMemoryScope(item, {
-          scope,
-          entityID: value,
-        }) && c(item).title.toLowerCase() === title.toLowerCase(),
-    );
+  const { title } = parseMemoryPage(detail);
+  const store2 = cloneMemoryList(store);
+  const entityID2 = scope === "global" ? null : entityID;
+  const found = store2.find(
+    (item) =>
+      matchesMemoryScope(item, {
+        scope,
+        entityID: entityID2,
+      }) && c(item).title.toLowerCase() === title.toLowerCase(),
+  );
   if (found) {
     found.detail = detail;
     found.updatedAt = new Date().toISOString();
     found.syncedAt = null;
     return {
-      store: items,
+      store: store2,
       memory: found,
       deduped: true,
     };
   }
-  let value2 = new Date().toISOString(),
-    options = {
-      id: `m-${uuidv4().slice(0, 8)}`,
-      detail,
-      scope,
-      entityID: value,
-      source,
-      sourceChatID,
-      createdAt: value2,
-      updatedAt: value2,
-      syncedAt: null,
-    };
-  items.push(options);
+  const createdAt = new Date().toISOString();
+  const options = {
+    id: `m-${uuidv4().slice(0, 8)}`,
+    detail,
+    scope,
+    entityID: entityID2,
+    source,
+    sourceChatID,
+    createdAt,
+    updatedAt: createdAt,
+    syncedAt: null,
+  };
+  store2.push(options);
   return {
-    store: items,
+    store: store2,
     memory: options,
     deduped: false,
   };
