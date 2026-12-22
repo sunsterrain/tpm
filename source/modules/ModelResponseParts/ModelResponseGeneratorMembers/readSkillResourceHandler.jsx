@@ -1,11 +1,11 @@
-import { undefinedBinding8 } from "../../ModelResponse.jsx";
+import { ChatUtilitiesSection1Binding2 } from "../../ModelResponse.jsx";
 import { SKILL_RESOURCE_TYPE } from "../../state/ApplicationConstants.jsx";
 export async function readSkillResourceHandler({ callID, params }) {
   let text,
     text2,
     callback = (value) =>
       this._toolErrorMessage({
-        name: undefinedBinding8.t,
+        name: ChatUtilitiesSection1Binding2.t,
         callID,
         message: value,
       });
@@ -44,7 +44,7 @@ export async function readSkillResourceHandler({ callID, params }) {
     );
   }
   return this._toolMessage({
-    name: undefinedBinding8.t,
+    name: ChatUtilitiesSection1Binding2.t,
     callID,
     content: [
       {
@@ -54,7 +54,7 @@ export async function readSkillResourceHandler({ callID, params }) {
         path: text2,
       },
     ],
-    pluginUUID: undefinedBinding8.n,
+    pluginUUID: ChatUtilitiesSection1Binding2.n,
     pluginResponse: {
       options: null,
       type: "respond_to_ai",

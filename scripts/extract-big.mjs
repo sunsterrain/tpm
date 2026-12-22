@@ -28,10 +28,14 @@ const camel = (text) => {
   return p ? p[0].toLowerCase() + p.slice(1) : p;
 };
 
-function uniqueName(want, taken, program) {
+// `at` is the place where the new name will be referenced. A name bound anywhere on its scope chain
+// (the local that held the callback, a parameter, a variable of the enclosing function) would hide
+// the import, and a wrapper like `let save = (...args) => save({...}, ...args)` would call itself.
+function uniqueName(want, taken, program, at) {
   let name = want,
     n = 2;
-  while (taken.has(name) || program.scope.hasBinding(name) || program.scope.hasGlobal(name)) name = `${want}${n++}`;
+  const hidden = (x) => program.scope.hasBinding(x) || program.scope.hasGlobal(x) || !!at?.scope.hasBinding(x) || x === "args";
+  while (taken.has(name) || hidden(name)) name = `${want}${n++}`;
   taken.add(name);
   return name;
 }
@@ -88,7 +92,7 @@ export function extractMembers(code, file, options = {}) {
     },
   });
   for (const { m, fn, name, info } of jobs) {
-    const impl = uniqueName(camel(name) || "member", taken, program);
+    const impl = uniqueName(camel(name) || "member", taken, program, fn);
     const f = fn.node;
     const target = `${dir}/${folder}/${impl}.jsx`;
     const body = t.isBlockStatement(f.body) ? f.body : t.blockStatement([t.returnStatement(f.body)]);
@@ -236,7 +240,7 @@ export function extractFunctions(code, file, options = {}) {
   for (const { p, info } of jobs) {
     const css = p.node.body && /\{\s*[\w-]+\s*:/.test(code.slice(p.node.start, p.node.end).slice(-400)) && code.slice(p.node.start, p.node.end).includes("`");
     const want = (css ? "build" : "run") + pascal(owner(p)).replace(/^(Use)/, "") + (css ? "Css" : "Block");
-    const name = uniqueName(want[0].toLowerCase() + want.slice(1), taken, program);
+    const name = uniqueName(want[0].toLowerCase() + want.slice(1), taken, program, p.parentPath);
     const f = p.node;
     const target = `${dir}/${folder}/${name}.jsx`;
     const body = t.isBlockStatement(f.body) ? f.body : t.blockStatement([t.returnStatement(f.body)]);
@@ -448,7 +452,7 @@ export function extractHandlers(code, file, options = {}) {
     const own = parent.isVariableDeclarator() && t.isIdentifier(parent.node.id) ? parent.node.id.name : null;
     const callee = parent.isCallExpression() ? parent.node.callee.name || parent.node.callee.property?.name : null;
     const want = own && !PLACEHOLDER_NAME.test(own) ? own : `${camel(hostName)}${KINDS[callee] || "Handler"}`;
-    const name = uniqueName(camel(want), taken, program);
+    const name = uniqueName(camel(want), taken, program, p);
     const f = p.node;
     const target = `${dir}/${folder}/${name}.jsx`;
     const locals = [...info.locals.keys()].sort();

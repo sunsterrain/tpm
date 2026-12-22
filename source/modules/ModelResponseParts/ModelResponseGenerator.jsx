@@ -1,11 +1,11 @@
 import {
   DynamicContextManager,
-  undefinedBinding8,
-  undefinedBinding3,
+  ChatUtilitiesSection1Binding2,
+  UuidUtilitiesApiBinding2,
   PluginAuthRequiredError,
   PluginMCPConnectionError,
   INTERNAL_MESSAGES_ADDED,
-  undefinedBinding2,
+  PluginVariableInterpolationApiBinding2,
 } from "../ModelResponse.jsx";
 import "../attachments/TextRangeExtractor.jsx";
 import "../attachments/FileFormatAndMimeUtilities.jsx";
@@ -263,7 +263,7 @@ export function createModelResponseGenerator() {
           }
           let matches =
             item?.role === "tool" &&
-            item?.name === undefinedBinding8.S &&
+            item?.name === ChatUtilitiesSection1Binding2.S &&
             item?.pluginResponse?.inputParams?.name;
           matches && this.activatedSkillNames.add(matches);
         }
@@ -279,7 +279,7 @@ export function createModelResponseGenerator() {
       type: "tool-response",
       name,
       format: "error",
-      uuid: (0, undefinedBinding3.f)(),
+      uuid: (0, UuidUtilitiesApiBinding2.f)(),
       createdAt: new Date(),
       ...(pluginUUID
         ? {
@@ -304,7 +304,7 @@ export function createModelResponseGenerator() {
           }
         : {}),
       createdAt: new Date(),
-      uuid: (0, undefinedBinding3.f)(),
+      uuid: (0, UuidUtilitiesApiBinding2.f)(),
     });
     _concealSkillContent = async (value) =>
       this.getConcealPluginOutputID
@@ -516,7 +516,7 @@ export function createModelResponseGenerator() {
         : [
             ...filtered,
             {
-              uuid: (0, undefinedBinding3.f)(),
+              uuid: (0, UuidUtilitiesApiBinding2.f)(),
               role: "user",
               content: value.contextSummary.content,
               appliedContextSummary: value.contextSummary,
@@ -629,7 +629,7 @@ export function createModelResponseGenerator() {
               }
             : {}),
         };
-      return (0, undefinedBinding2.parseAndReplaceJSON)(
+      return (0, PluginVariableInterpolationApiBinding2.parseAndReplaceJSON)(
         JSON.stringify(value),
         options,
       );

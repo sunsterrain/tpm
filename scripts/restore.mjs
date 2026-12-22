@@ -5,6 +5,7 @@ import traverse from "@babel/traverse";
 import generator from "@babel/generator";
 import * as t from "@babel/types";
 import { vendor } from "./vendors.mjs";
+import { renameUtilityMembers, aliasedModule, pascal } from "./utility-aliases.mjs";
 const read = (f) => JSON.parse(fs.readFileSync(f)),
   names = read("scripts/names.json"),
   folders = read("scripts/folders.json"),
@@ -30,13 +31,6 @@ const walk = traverse.default,
   print = (n) =>
     generator.default(n, { jsescOption: { minimal: true }, comments: false })
       .code;
-const pascal = (x) =>
-  String(x)
-    .replace(/[^a-zA-Z0-9]+/g, " ")
-    .trim()
-    .split(/ +/)
-    .map((w) => w[0]?.toUpperCase() + w.slice(1))
-    .join("");
 const lower = (s) => s[0].toLowerCase() + s.slice(1);
 const rel = (from, to) => {
   let p = path.relative(path.dirname(from), to);
@@ -144,6 +138,10 @@ function semantic(ast, base, source) {
     let m = key.match(/^(exports|pkg|dep|module)(\d+)$/);
     if (m) {
       let [, kind, id] = m;
+      // Turbopack's duplicate aliases (`__imported__module__357287__2`) flatten
+      // to `module3572872 = module357287`: the digits are not a module id, so
+      // follow the constant alias chain to the module it really names.
+      if (kind === "module") id = aliasedModule(main, b) ?? id;
       const name = alias(id);
       rename(
         b,
@@ -698,15 +696,6 @@ for (let old of fs.readdirSync(dir)) {
       },
     });
   walk(ast, {
-    MemberExpression(p) {
-      const n = p.node;
-      if (
-        !n.computed &&
-        /^ChatUtilitiesApi(Import|Binding)?$/.test(n.object.name) &&
-        Object.hasOwn(utilityNames, n.property.name)
-      )
-        n.property.name = utilityNames[n.property.name];
-    },
     ObjectMethod(p) {
       if (
         base === "ChatUtilities" &&
@@ -726,6 +715,10 @@ for (let old of fs.readdirSync(dir)) {
     },
   });
   const parsed = parse(print(ast), { sourceType: "module", plugins: ["jsx"] });
+  // On the fresh parse (renames above edit nodes, not scopes) and before the
+  // split, while every alias chain is still inside one file.
+  const members = renameUtilityMembers(parsed, base, utilityNames);
+  for (const [k, v] of Object.entries(members)) stats["utility_" + k] = (stats["utility_" + k] || 0) + v;
   if (id && src.length > 9000)
     report.modules[id].parts = split(parsed, file, base);
   save(file, print(parsed));

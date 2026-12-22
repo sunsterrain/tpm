@@ -1,4 +1,7 @@
-import { undefinedBinding10, undefinedBinding3 } from "../../ModelResponse.jsx";
+import {
+  ProviderCatalogApiBinding2,
+  UuidUtilitiesApiBinding2,
+} from "../../ModelResponse.jsx";
 import { BLOCK_SOURCE } from "../../ChatStorage.jsx";
 export async function processMessageResult(
   value,
@@ -17,10 +20,10 @@ export async function processMessageResult(
   let result = {
     ...value.response,
     model: modelInfo?.id,
-    provider: modelInfo?.providerID || undefinedBinding10.T.id,
+    provider: modelInfo?.providerID || ProviderCatalogApiBinding2.T.id,
     inlineCharacterInfo,
     createdAt: new Date(),
-    uuid: (0, undefinedBinding3.f)(),
+    uuid: (0, UuidUtilitiesApiBinding2.f)(),
     ...(value.response.tool_calls
       ? {
           tool_calls: (value.response.tool_calls || []).map((item) => ({

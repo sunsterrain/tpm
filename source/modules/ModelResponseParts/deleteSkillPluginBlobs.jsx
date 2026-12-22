@@ -1,12 +1,15 @@
-import { undefinedBinding20, undefinedBinding18 } from "../ModelResponse.jsx";
+import {
+  ChatUtilitiesSection1Binding4,
+  ChatStorageSection8Binding2,
+} from "../ModelResponse.jsx";
 import { captureException } from "@sentry/browser";
 import { deleteSyncedBlobsViaCloudStorage } from "./deleteSyncedBlobsViaCloudStorage.jsx";
 export const deleteSkillPluginBlobs = async ({ plugin }) => {
-  if (!(0, undefinedBinding20.Z)(plugin)) return;
+  if (!(0, ChatUtilitiesSection1Binding4.Z)(plugin)) return;
   let localBlobID = plugin.skill?.localBlobID;
   if (localBlobID)
     try {
-      await (0, undefinedBinding18.I)(localBlobID);
+      await (0, ChatStorageSection8Binding2.I)(localBlobID);
     } catch (error2) {
       console.error("Failed to delete local skill blob", localBlobID, error2);
       captureException(error2, {

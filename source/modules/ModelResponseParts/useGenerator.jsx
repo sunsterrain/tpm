@@ -1,10 +1,10 @@
 import {
-  undefinedBinding14,
+  UuidUtilitiesApiBinding4,
   RemoteModelResponseGenerator,
   ModelResponseGenerator,
-  undefinedBinding15,
+  ChatUtilitiesSection1Binding3,
   loadSkillResourceFromLocalBlob,
-  undefinedBinding24,
+  ProviderCatalogApiBinding3,
 } from "../ModelResponse.jsx";
 import { handleCacheKeyCacheGroup2 } from "../state/ClientCache.jsx";
 import {
@@ -40,7 +40,7 @@ export const useGenerator = () => {
         getProviderWithSettingsByID:
           getProviderWithSettingsByID2 = getProviderWithSettingsByID,
       } = {}) => {
-        let value2 = (0, undefinedBinding14.f)();
+        let value2 = (0, UuidUtilitiesApiBinding4.f)();
         return value
           ? new RemoteModelResponseGenerator({
               id: value2,
@@ -76,7 +76,8 @@ export const useGenerator = () => {
                 plugins.find((plugin) => plugin.uuid === value3) ||
                 items.find(
                   (item) =>
-                    item.uuid === value3 && (0, undefinedBinding15.Z)(item),
+                    item.uuid === value3 &&
+                    (0, ChatUtilitiesSection1Binding3.Z)(item),
                 ),
               loadSkillResource: loadSkillResourceFromLocalBlob,
               ...(plugins.length
@@ -120,7 +121,7 @@ export const useGenerator = () => {
       () =>
         chatRuntimeContext.isAdminPanel
           ? [
-              ...undefinedBinding24.Q,
+              ...ProviderCatalogApiBinding3.Q,
               ...(chatRuntimeContext.serverOrg?.systemModels || []),
             ]
           : allModels.filter((allModel) => allModel.installed),

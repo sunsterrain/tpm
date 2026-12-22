@@ -114,7 +114,7 @@ import { chatComposerCallback5 } from "./ChatComposerHandlers/chatComposerCallba
 import "./ChatComposerHandlers/chatComposerCallback6.jsx";
 import { chatComposerHandler2 } from "./ChatComposerHandlers/chatComposerHandler2.jsx";
 import "./ChatComposerHandlers/chatComposerHandler3.jsx";
-import "./ChatComposerHandlers/appendReplyAndSubmit.jsx";
+import "./ChatComposerHandlers/appendReplyAndSubmit2.jsx";
 import { chatComposerHandler4 } from "./ChatComposerHandlers/chatComposerHandler4.jsx";
 import { chatComposerCallback7 } from "./ChatComposerHandlers/chatComposerCallback7.jsx";
 import "./ChatComposerHandlers/chatComposerCallback8.jsx";

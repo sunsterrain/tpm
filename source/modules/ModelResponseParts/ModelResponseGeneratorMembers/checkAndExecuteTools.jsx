@@ -6,7 +6,7 @@ import {
   PluginTimeoutError,
   UnsupportedPluginModelError,
   ToolboxSection6Binding,
-  undefinedBinding8,
+  ChatUtilitiesSection1Binding2,
 } from "../../ModelResponse.jsx";
 import {
   SEARCH_KB_PLUGIN,
@@ -90,9 +90,10 @@ export async function checkAndExecuteTools({
                       ],
                     ),
                   ),
-                  [undefinedBinding8.n]: {
-                    [undefinedBinding8.S]: this._loadSkillHandler,
-                    [undefinedBinding8.t]: this._readSkillResourceHandler,
+                  [ChatUtilitiesSection1Binding2.n]: {
+                    [ChatUtilitiesSection1Binding2.S]: this._loadSkillHandler,
+                    [ChatUtilitiesSection1Binding2.t]:
+                      this._readSkillResourceHandler,
                   },
                   [MEMORY_PLUGIN_UUID]: {
                     [MEMORY_COMMAND_FUNCTION_ID]: this._memoryCmdHandler,

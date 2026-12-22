@@ -1,11 +1,14 @@
-import { undefinedBinding23, undefinedBinding22 } from "../ModelResponse.jsx";
+import {
+  ChatRuntimeContextApiBinding2,
+  ChatUtilitiesApiBinding5,
+} from "../ModelResponse.jsx";
 export const useFileUploader = () => {
-  let value = (0, undefinedBinding23.s)();
+  let value = (0, ChatRuntimeContextApiBinding2.s)();
   return {
     uploadFileToCurrentUserStorage: async ({
       file,
-      temporary = !1,
-      isPublic = !1,
+      temporary = false,
+      isPublic = false,
     }) => {
       let text;
       value.isAdminPanel && !temporary && (text = "/api/hosted/blobs");
@@ -14,7 +17,7 @@ export const useFileUploader = () => {
         errorMessage,
         error: error2,
         blobID,
-      } = await (0, undefinedBinding22.mC)({
+      } = await (0, ChatUtilitiesApiBinding5.uploadChatFile)({
         file,
         uploadEndpoint: text,
         temporary,

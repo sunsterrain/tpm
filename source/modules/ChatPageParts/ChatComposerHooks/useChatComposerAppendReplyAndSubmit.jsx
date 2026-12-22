@@ -1,5 +1,6 @@
 import { chatComposerHandler3 } from "../ChatComposerHandlers/chatComposerHandler3.jsx";
 import * as React from "react";
+import { appendReplyAndSubmit2 } from "../ChatComposerHandlers/appendReplyAndSubmit2.jsx";
 import { resolveStoredLocale } from "../../LocaleCookie.jsx";
 import SupportedLocaleCatalog from "../../data/SupportedLocaleCatalog.jsx";
 import { chatTitlePrompt } from "../../ChatUtilities.jsx";
@@ -100,7 +101,7 @@ export function useChatComposerAppendReplyAndSubmit({
     inert && 0 === state4.size && callback39();
   }, [inert, state4.size]);
   let appendReplyAndSubmit = (...args) =>
-    appendReplyAndSubmit(
+    appendReplyAndSubmit2(
       {
         automaticTitle,
         callback,

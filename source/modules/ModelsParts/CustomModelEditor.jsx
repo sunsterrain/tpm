@@ -29,7 +29,7 @@ import "./CustomModelEditorHandlers/customModelEditorHandler.jsx";
 import "./CustomModelEditorHandlers/customModelEditorHandler2.jsx";
 import "./CustomModelEditorHandlers/customModelEditorHandler3.jsx";
 import "./CustomModelEditorHandlers/customModelEditorHandler4.jsx";
-import "./CustomModelEditorHandlers/handleClick2.jsx";
+import { handleClick22 } from "./CustomModelEditorHandlers/handleClick22.jsx";
 import { component } from "./CustomModelEditorHandlers/component.jsx";
 import "./CustomModelEditorHandlers/customModelEditorHandler5.jsx";
 import { CustomModelDocsLink } from "./CustomModelEditorSections/CustomModelDocsLink.jsx";
@@ -163,7 +163,7 @@ export function CustomModelEditor({
     showProxyOptions,
   });
   let handleClick2 = () =>
-    handleClick2({
+    handleClick22({
       i18n,
       onAdd,
       onClose,

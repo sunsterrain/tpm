@@ -1,7 +1,7 @@
 import {
-  undefinedBinding11,
+  EventEmitterAdapterApiBinding2,
   MODEL_RESPONSE_STREAM_DELTA_VERSION,
-  undefinedBinding12,
+  UuidUtilitiesApiBinding3,
   BLOB_CACHE,
 } from "../ModelResponse.jsx";
 import { collectLocalBlobAttachments } from "../ChatStorage.jsx";
@@ -11,7 +11,7 @@ import { i18n } from "@lingui/core";
 import { captureException } from "@sentry/browser";
 import { createModelResponseStreamDecoder } from "./createModelResponseStreamDecoder.jsx";
 export function createRemoteModelResponseGenerator() {
-  return class RemoteModelResponseGenerator extends undefinedBinding11.f {
+  return class RemoteModelResponseGenerator extends EventEmitterAdapterApiBinding2.f {
     constructor({
       id: id,
       metadata = {},
@@ -220,7 +220,7 @@ export function createRemoteModelResponseGenerator() {
               }
             : {}),
           createdAt: new Date(),
-          uuid: (0, undefinedBinding12.f)(),
+          uuid: (0, UuidUtilitiesApiBinding3.f)(),
         };
         this.emit("streamTextChunk", null);
         Array.isArray(options.content) &&

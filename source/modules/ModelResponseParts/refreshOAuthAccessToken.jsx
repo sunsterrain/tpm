@@ -1,4 +1,4 @@
-import { undefinedBinding5 } from "../ModelResponse.jsx";
+import { PublicNetworkAddressValidationApiBinding2 } from "../ModelResponse.jsx";
 import { captureException } from "@sentry/browser";
 export const refreshOAuthAccessToken = async ({
   oauthCredentials,
@@ -19,23 +19,26 @@ export const refreshOAuthAccessToken = async ({
             : "json" === oauthConfig.contentType
               ? JSON.stringify(value)
               : null,
-        value3 = await (0, undefinedBinding5.C)(oauthConfig.tokenURL, {
-          method: "POST",
-          headers: {
-            ...("json" === oauthConfig.contentType
-              ? {
-                  "Content-Type": "application/json",
-                }
-              : "urlencoded" === oauthConfig.contentType
+        value3 = await (0, PublicNetworkAddressValidationApiBinding2.C)(
+          oauthConfig.tokenURL,
+          {
+            method: "POST",
+            headers: {
+              ...("json" === oauthConfig.contentType
                 ? {
-                    "Content-Type":
-                      "application/x-www-form-urlencoded;charset=UTF-8",
+                    "Content-Type": "application/json",
                   }
-                : {}),
-            Accept: "application/json",
+                : "urlencoded" === oauthConfig.contentType
+                  ? {
+                      "Content-Type":
+                        "application/x-www-form-urlencoded;charset=UTF-8",
+                    }
+                  : {}),
+              Accept: "application/json",
+            },
+            body: value2,
           },
-          body: value2,
-        });
+        );
       if (!value3.ok) return;
       return await value3.json();
     } catch (error2) {

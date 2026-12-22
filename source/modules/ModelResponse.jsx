@@ -74,7 +74,7 @@ var PluginVariableInterpolationApiBinding =
   PluginVariableInterpolationApiImport;
 var PublicNetworkAddressValidationApiBinding =
   PublicNetworkAddressValidationApiImport;
-var undefinedBinding = ToolboxPayloadsSection1Binding;
+var ToolboxPayloadsSection1Binding2 = ToolboxPayloadsSection1Binding;
 let MAX_SERVER_HTTP_ACTION_RESPONSE_BYTES = 0xa00000;
 let readServerResponseTextWithinLimit = async (value2) => {
   if (!value2.body) return "";
@@ -98,11 +98,13 @@ let readServerResponseTextWithinLimit = async (value2) => {
 };
 let readResponseText = async (value) => await value.text();
 import { runHTTPAction } from "./ModelResponseParts/runHTTPAction.jsx";
-var undefinedBinding2 = PluginVariableInterpolationApiBinding;
+var PluginVariableInterpolationApiBinding2 =
+  PluginVariableInterpolationApiBinding;
 var ChatUtilitiesApiBinding = ChatUtilitiesApiImport;
-var undefinedBinding3 = UuidUtilitiesApiBinding;
+var UuidUtilitiesApiBinding2 = UuidUtilitiesApiBinding;
 var AttachmentContentBuildersApiBinding = AttachmentContentBuildersApiImport;
-var undefinedBinding5 = PublicNetworkAddressValidationApiBinding;
+var PublicNetworkAddressValidationApiBinding2 =
+  PublicNetworkAddressValidationApiBinding;
 let getOAuthAuthorizeURL = ({
   redirectURI,
   scope,
@@ -221,14 +223,14 @@ class MCPConnectionTokenRefreshError extends Error {
   }
 }
 var UsageLimitUtilitiesSection1Binding = UsageLimitUtilitiesSection1Import;
-var undefinedBinding6 = AttachmentContentBuildersApiBinding;
-var undefinedBinding7 = ChatUtilitiesApiBinding;
+var AttachmentContentBuildersApiBinding2 = AttachmentContentBuildersApiBinding;
+var ChatUtilitiesApiBinding2 = ChatUtilitiesApiBinding;
 var ChatUtilitiesSection1Binding = ChatUtilitiesSection1Import;
 import "./ModelResponseParts/buildSkillResourceContent.jsx";
-var undefinedBinding8 = ChatUtilitiesSection1Binding;
+var ChatUtilitiesSection1Binding2 = ChatUtilitiesSection1Binding;
 var MemoryCommandRuntimeApiBinding = MemoryCommandRuntimeApiImport;
 var MemoryCommandRuntimeSection3Binding = MemoryCommandRuntimeSection3Import;
-var undefinedBinding9 = ChatUtilitiesApiBinding;
+var ChatUtilitiesApiBinding3 = ChatUtilitiesApiBinding;
 let estimateFileAttachmentCharacters = (value) => {
   let { metadata = {} } = value;
   return metadata?.characters || metadata?.size || value?.text?.length || 0;
@@ -250,8 +252,8 @@ let getFileAttachmentsCharacterLength = (value) =>
     : 0;
 let getLastHumanMessage = (items = []) => {
   let value = items.filter((item) => "user" === item.role).slice(-1)[0],
-    value2 = (0, undefinedBinding9.il)(
-      (0, undefinedBinding9.BU)(value?.content),
+    value2 = (0, ChatUtilitiesApiBinding3.il)(
+      (0, ChatUtilitiesApiBinding3.getMessageText)(value?.content),
     );
   return {
     message: value,
@@ -284,7 +286,7 @@ let resolveEffectiveAgentAndModel = async ({
     agentEnforcedModelInfo: value2,
   };
 };
-var undefinedBinding10 = ProviderCatalogApiBinding;
+var ProviderCatalogApiBinding2 = ProviderCatalogApiBinding;
 let MODEL_RESPONSE_STREAM_DELTA_VERSION = 1;
 function normalizeJSONValue(callback, value) {
   callback &&
@@ -386,8 +388,8 @@ let parseContentBlocksHTTPResponse = (json) => {
 };
 import { createModelResponseGenerator } from "./ModelResponseParts/ModelResponseGenerator.jsx";
 const ModelResponseGenerator = createModelResponseGenerator();
-var undefinedBinding11 = EventEmitterAdapterApiBinding;
-var undefinedBinding12 = UuidUtilitiesApiBinding;
+var EventEmitterAdapterApiBinding2 = EventEmitterAdapterApiBinding;
+var UuidUtilitiesApiBinding3 = UuidUtilitiesApiBinding;
 let BLOB_CACHE = {};
 import { createRemoteModelResponseGenerator } from "./ModelResponseParts/RemoteModelResponseGenerator.jsx";
 const RemoteModelResponseGenerator = createRemoteModelResponseGenerator();
@@ -529,22 +531,24 @@ async function executeInSession({ session, id: id, untrustedCode, timeout }) {
 import "./ModelResponseParts/runPluginSession.jsx";
 import "./ModelResponseParts/runUntrustedCode.jsx";
 import { runPlugin } from "./ModelResponseParts/runPlugin.jsx";
-var undefinedBinding14 = UuidUtilitiesApiBinding;
-var undefinedBinding15 = ChatUtilitiesSection1Binding;
-var undefinedBinding16 = UuidUtilitiesApiBinding;
-var undefinedBinding18 = ChatStorageSection8Binding;
-var undefinedBinding19 = PresignedResourceFetchApiBinding;
+var UuidUtilitiesApiBinding4 = UuidUtilitiesApiBinding;
+var ChatUtilitiesSection1Binding3 = ChatUtilitiesSection1Binding;
+var UuidUtilitiesApiBinding5 = UuidUtilitiesApiBinding;
+var ChatStorageSection8Binding2 = ChatStorageSection8Binding;
+var PresignedResourceFetchApiBinding2 = PresignedResourceFetchApiBinding;
 import { createSkillResourceCache } from "./ModelResponseParts/createSkillResourceCache.jsx";
-var undefinedBinding20 = ChatUtilitiesSection1Binding;
-var undefinedBinding21 = ChatUtilitiesApiBinding;
+var ChatUtilitiesSection1Binding4 = ChatUtilitiesSection1Binding;
+var ChatUtilitiesApiBinding4 = ChatUtilitiesApiBinding;
 let INSTALLED_PLUGINS_STORAGE_KEY = "TM_useInstalledPlugins";
 let PLUGINS_UPDATED_EVENT = "update-user-installed-plugins";
 let skillPluginNeedsBlobHydration = async (value) => {
-  if (!(0, undefinedBinding20.Z)(value)) return false;
+  if (!(0, ChatUtilitiesSection1Binding4.Z)(value)) return false;
   let sync = value?.skill?.sync;
   if (!sync?.url) return false;
   let localBlobID = value.skill?.localBlobID;
-  return !localBlobID || !(await (0, undefinedBinding18.W)(localBlobID));
+  return (
+    !localBlobID || !(await (0, ChatStorageSection8Binding2.W)(localBlobID))
+  );
 };
 let getFetchableSkillSyncUrl = async (sync) => {
   if (!sync?.url) return sync?.url || null;
@@ -564,13 +568,15 @@ let hydrateSkillPluginBlob = async (value) => {
     console.warn("Skipping skill blob hydration: no fetchable URL", value.uuid);
     return value;
   }
-  let value2 = await (0, undefinedBinding19.p)(fetchableSkillSyncUrl);
+  let value2 = await (0, PresignedResourceFetchApiBinding2.p)(
+    fetchableSkillSyncUrl,
+  );
   if (!value2?.size) {
     console.warn("Skipping skill blob hydration: empty download", value.uuid);
     return value;
   }
-  let value3 = (0, undefinedBinding16.f)();
-  await (0, undefinedBinding18.y)({
+  let value3 = (0, UuidUtilitiesApiBinding5.f)();
+  await (0, ChatStorageSection8Binding2.y)({
     id: value3,
     blob: value2,
   });
@@ -588,7 +594,7 @@ let deleteSkillPluginBlobsForPlugins = async ({ plugins }) => {
   Array.isArray(plugins) &&
     0 !== plugins.length &&
     (await Promise.all(
-      plugins.filter(undefinedBinding20.Z).map((item) =>
+      plugins.filter(ChatUtilitiesSection1Binding4.Z).map((item) =>
         deleteSkillPluginBlobs({
           plugin: item,
         }),
@@ -641,9 +647,9 @@ let loadSkillResourceFromLocalBlob = async ({ skillPlugin, path }) => {
     skillResourceCache.set(
       text,
       (async () => {
-        let value = await (0, undefinedBinding18.W)(localBlobID);
+        let value = await (0, ChatStorageSection8Binding2.W)(localBlobID);
         if (!value) throw Error("Skill resource bundle is empty.");
-        return await (0, undefinedBinding20.q)({
+        return await (0, ChatUtilitiesSection1Binding4.q)({
           zipSource: value,
           path,
         });
@@ -651,10 +657,10 @@ let loadSkillResourceFromLocalBlob = async ({ skillPlugin, path }) => {
     );
   return await skillResourceCache.get(text);
 };
-var undefinedBinding22 = ChatUtilitiesApiBinding;
-var undefinedBinding23 = ChatRuntimeContextApiBinding;
+var ChatUtilitiesApiBinding5 = ChatUtilitiesApiBinding;
+var ChatRuntimeContextApiBinding2 = ChatRuntimeContextApiBinding;
 import { useFileUploader } from "./ModelResponseParts/useFileUploader.jsx";
-var undefinedBinding24 = ProviderCatalogApiBinding;
+var ProviderCatalogApiBinding3 = ProviderCatalogApiBinding;
 import { useGenerator } from "./ModelResponseParts/useGenerator.jsx";
 export {
   UuidUtilitiesApiBinding,
@@ -665,8 +671,8 @@ export {
   PluginVariableInterpolationApiBinding,
   PublicNetworkAddressValidationApiBinding,
   readResponseText,
-  undefinedBinding,
-  undefinedBinding5,
+  ToolboxPayloadsSection1Binding2,
+  PublicNetworkAddressValidationApiBinding2,
   SENSITIVE_BODY_KEYS,
   REDACTED_PLACEHOLDER,
   redactBodyObject,
@@ -675,8 +681,8 @@ export {
   PollAbortedError,
   wait,
   ChatUtilitiesSection1Binding,
-  undefinedBinding7,
-  undefinedBinding6,
+  ChatUtilitiesApiBinding2,
+  AttachmentContentBuildersApiBinding2,
   normalizeJSONValue,
   encodeFinalMessage,
   completesStream,
@@ -686,10 +692,10 @@ export {
   getLastHumanMessage,
   resolveEffectiveAgentAndModel,
   ChatUtilitiesApiBinding,
-  undefinedBinding8,
+  ChatUtilitiesSection1Binding2,
   MemoryCommandRuntimeSection3Binding,
   ToolboxSection6Binding,
-  undefinedBinding3,
+  UuidUtilitiesApiBinding2,
   PluginTimeoutError,
   PluginAuthRequiredError,
   toPluginAuthRequiredDescriptor,
@@ -705,13 +711,13 @@ export {
   PluginOutputUploadError,
   PresignedResourceFetchApiBinding,
   AttachmentTextExtractionApiBinding,
-  undefinedBinding2,
+  PluginVariableInterpolationApiBinding2,
   BackgroundRequestTimeoutError,
-  undefinedBinding10,
+  ProviderCatalogApiBinding2,
   CONTEXT_SUMMARY_PERCENTAGE_THRESHOLD,
-  undefinedBinding11,
+  EventEmitterAdapterApiBinding2,
   MODEL_RESPONSE_STREAM_DELTA_VERSION,
-  undefinedBinding12,
+  UuidUtilitiesApiBinding3,
   BLOB_CACHE,
   getWrapper,
   sandboxError,
@@ -725,23 +731,23 @@ export {
   executeInSession,
   SESSION_IDLE_TIMEOUT,
   getSandboxParamsExpression,
-  undefinedBinding21,
-  undefinedBinding20,
-  undefinedBinding18,
+  ChatUtilitiesApiBinding4,
+  ChatUtilitiesSection1Binding4,
+  ChatStorageSection8Binding2,
   skillPluginNeedsBlobHydration,
   hydrateSkillPluginBlob,
   inflightHydrations,
   persistHydratedBlobID,
-  undefinedBinding23,
-  undefinedBinding22,
+  ChatRuntimeContextApiBinding2,
+  ChatUtilitiesApiBinding5,
   ChatRuntimeContextApiBinding,
-  undefinedBinding14,
+  UuidUtilitiesApiBinding4,
   RemoteModelResponseGenerator,
   ChatStorageSection8Binding,
   ModelResponseGenerator,
-  undefinedBinding15,
+  ChatUtilitiesSection1Binding3,
   loadSkillResourceFromLocalBlob,
-  undefinedBinding24,
+  ProviderCatalogApiBinding3,
 };
 export { MCPClient };
 export { runHTTPAction };

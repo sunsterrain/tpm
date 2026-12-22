@@ -1,6 +1,6 @@
 import {
   CONTEXT_SUMMARY_PERCENTAGE_THRESHOLD,
-  undefinedBinding3,
+  UuidUtilitiesApiBinding2,
 } from "../../ModelResponse.jsx";
 import {
   getMessageText,
@@ -105,7 +105,7 @@ export async function checkAndSummarizeContextIfNeeded({
   return {
     result: "context_summary_added",
     summaryMessage: {
-      uuid: (0, undefinedBinding3.f)(),
+      uuid: (0, UuidUtilitiesApiBinding2.f)(),
       type: "tm_context_summary",
       contextSummary: {
         content: joined,

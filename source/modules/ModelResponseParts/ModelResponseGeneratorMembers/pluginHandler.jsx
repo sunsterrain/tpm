@@ -15,7 +15,7 @@ import {
   parseContentBlocksHTTPResponse,
   PluginMCPConnectionError,
   AuthenticationRequiredError,
-  undefinedBinding3,
+  UuidUtilitiesApiBinding2,
   PluginOutputUploadError,
   PluginAuthRequiredError,
   toPluginAuthRequiredDescriptor,
@@ -293,7 +293,7 @@ export async function pluginHandler({
                 getExtensionFromMimeType(lowerCased) ||
                 lowerCased.split("/")[1];
             return {
-              id: (0, undefinedBinding3.f)(),
+              id: (0, UuidUtilitiesApiBinding2.f)(),
               type: "tm_image_file",
               metadata: {
                 name: `${text4}.${extensionFromMimeType}`,

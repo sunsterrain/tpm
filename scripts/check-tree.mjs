@@ -3,6 +3,7 @@ import path from "node:path";
 import { createRequire } from "node:module";
 import { parse } from "@babel/parser";
 import traverse from "@babel/traverse";
+import { auditContracts, auditSelfCalls } from "./api-contract.mjs";
 const dir = process.argv[2] || "source/modules";
 const requireFrom = createRequire(path.resolve("package.json"));
 const pkgJson = JSON.parse(fs.readFileSync("package.json", "utf8"));
@@ -177,6 +178,14 @@ for (const { from, spec, wants, kind } of pending) {
   if (bad.length) errors.push([from, spec, bad]);
   if (kind !== "dynamic-import") (edges.get(from) || edges.set(from, new Set()).get(from)).add(target);
 }
+// Object-level API contract: static accesses on export tables must name real keys.
+const contract = auditContracts(dir, files, resolveLocal);
+errors.push(...contract.errors);
+Object.assign(info, contract.info);
+// A wrapper that only calls itself (a local hiding the function it was meant to call).
+const selfCalls = auditSelfCalls(dir, files);
+errors.push(...selfCalls.errors);
+Object.assign(info, selfCalls.info);
 // Tarjan SCCs on static edges. Retain the historical DFS back-edge count
 // (cycles) for comparison; it does not count distinct cycles or components.
 const index = new Map(), low = new Map(), stack = [], active = new Set();

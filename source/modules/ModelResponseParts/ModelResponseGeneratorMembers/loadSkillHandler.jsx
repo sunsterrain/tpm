@@ -1,9 +1,9 @@
-import { undefinedBinding8 } from "../../ModelResponse.jsx";
+import { ChatUtilitiesSection1Binding2 } from "../../ModelResponse.jsx";
 export async function loadSkillHandler({ callID, params }) {
   let name,
     callback = (value) =>
       this._toolErrorMessage({
-        name: undefinedBinding8.S,
+        name: ChatUtilitiesSection1Binding2.S,
         callID,
         message: value,
       });
@@ -21,10 +21,10 @@ export async function loadSkillHandler({ callID, params }) {
     );
   let callback2 = async (value) =>
     this._toolMessage({
-      name: undefinedBinding8.S,
+      name: ChatUtilitiesSection1Binding2.S,
       callID,
       content: await this._concealSkillContent(value),
-      pluginUUID: undefinedBinding8.n,
+      pluginUUID: ChatUtilitiesSection1Binding2.n,
       pluginResponse: {
         options: null,
         type: "respond_to_ai",

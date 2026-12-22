@@ -1,6 +1,6 @@
 import { uuidv4 } from "../../state/UuidUtilities.jsx";
 import { messageFWsBTs } from "../../Models.jsx";
-export async function handleClick2({
+export async function handleClick22({
   i18n,
   onAdd,
   onClose,

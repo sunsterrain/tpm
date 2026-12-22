@@ -1,4 +1,7 @@
-import { readResponseText, undefinedBinding } from "../ModelResponse.jsx";
+import {
+  readResponseText,
+  ToolboxPayloadsSection1Binding2,
+} from "../ModelResponse.jsx";
 import { fetchUrl } from "../state/PublicNetworkAddressValidation.jsx";
 import {
   parseURLAndReplaceVariables,
@@ -83,7 +86,7 @@ export const runHTTPAction = async (
     console.error(
       "HTTP Request:",
       method,
-      (0, undefinedBinding.f)(uRLAndReplaceVariables),
+      (0, ToolboxPayloadsSection1Binding2.f)(uRLAndReplaceVariables),
     );
     throw Error(`Error: ${url2.status} ${url2.statusText}
 Error response: ${value5}`);

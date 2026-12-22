@@ -8,6 +8,7 @@ import { chatComposerCallback6 } from "../ChatComposerHandlers/chatComposerCallb
 import { i18n as CoreI18n } from "@lingui/core";
 import { chatComposerHandler2 } from "../ChatComposerHandlers/chatComposerHandler2.jsx";
 import { chatComposerHandler3 } from "../ChatComposerHandlers/chatComposerHandler3.jsx";
+import { appendReplyAndSubmit2 } from "../ChatComposerHandlers/appendReplyAndSubmit2.jsx";
 import { resolveStoredLocale } from "../../LocaleCookie.jsx";
 import SupportedLocaleCatalog from "../../data/SupportedLocaleCatalog.jsx";
 import { chatComposerHandler4 } from "../ChatComposerHandlers/chatComposerHandler4.jsx";

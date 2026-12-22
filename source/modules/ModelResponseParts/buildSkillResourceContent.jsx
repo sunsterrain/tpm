@@ -1,4 +1,7 @@
-import { undefinedBinding7, undefinedBinding6 } from "../ModelResponse.jsx";
+import {
+  ChatUtilitiesApiBinding2,
+  AttachmentContentBuildersApiBinding2,
+} from "../ModelResponse.jsx";
 import {
   getAttachmentFormatFromMime,
   ATTACHMENT_FORMAT,
@@ -21,7 +24,7 @@ export const buildSkillResourceContent = ({
   let base64Content = extracted?.base64Content ?? "",
     text = `data:${mimeType};base64,${base64Content}`,
     value = Math.floor((3 * base64Content.length) / 4),
-    value2 = (0, undefinedBinding7.W)(
+    value2 = (0, ChatUtilitiesApiBinding2.W)(
       [resourcePath, mimeType, base64Content].join("\n"),
     ),
     options = {
@@ -37,8 +40,8 @@ export const buildSkillResourceContent = ({
       text: `<skill_resource skill="${skillName}" path="${resourcePath}" mime="${mimeType}" size="${value}">`,
     },
     attachmentFormatFromMime === ATTACHMENT_FORMAT.IMAGE
-      ? (0, undefinedBinding6.r)(options)
-      : (0, undefinedBinding6.o)({
+      ? (0, AttachmentContentBuildersApiBinding2.r)(options)
+      : (0, AttachmentContentBuildersApiBinding2.o)({
           ...options,
           fileFormat:
             attachmentFormatFromMime === ATTACHMENT_FORMAT.BINARY

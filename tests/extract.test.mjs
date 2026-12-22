@@ -334,3 +334,57 @@ test("a hook or section file already on disk is never overwritten by a new extra
   }
   assert.ok(now.length > made.length, "the new extraction picked other names");
 });
+
+// Regression: the extracted function took the name of the local that held the callback, so the
+// wrapper `let appendReply = (...args) => appendReply({...}, ...args)` called itself forever.
+test("a handler extracted from a named local is not hidden by that local", () => {
+  const lines = Array.from({ length: 40 }, (_, i) => `    acc.push(prefix + ${i} + extra.n);`).join("\n");
+  const code = `export function useThing(prefix) {
+  const acc = [];
+  let appendReply = (extra) => {
+${lines}
+    return acc.length;
+  };
+  return { appendReply, acc };
+}
+export const out = (() => { const t = useThing("p"); return t.appendReply({ n: 1 }) + ":" + t.acc[39]; })();
+`;
+  const dir = write({ "Page.jsx": code });
+  const before = load(dir).out;
+  const r = extractHandlers(code, "Page.jsx", { minLines: 20, bigFunction: 10 });
+  assert.equal(r.created.length, 1);
+  assert.notEqual(r.created[0].file, "PageHandlers/appendReply.jsx");
+  assert.match(r.code, /let appendReply = \(?extra\)? =>\s*appendReply2\(/);
+  assert.match(r.code, /import \{ appendReply2 \} from "\.\/PageHandlers\/appendReply2\.jsx"/);
+  fs.writeFileSync(path.join(dir, "Page.jsx"), r.code);
+  for (const f of r.created) {
+    fs.mkdirSync(path.dirname(path.join(dir, f.file)), { recursive: true });
+    fs.writeFileSync(path.join(dir, f.file), f.code);
+  }
+  assert.equal(load(dir).out, before);
+});
+
+test("an extracted name also avoids parameters and variables of the enclosing function", () => {
+  const lines = Array.from({ length: 40 }, (_, i) => `    acc.push(${i});`).join("\n");
+  const code = `export function usePanel(usePanelHandler) {
+  const acc = [];
+  const go = [() => {
+${lines}
+    return acc.length + usePanelHandler;
+  }];
+  return go;
+}
+export const out = usePanel(5)[0]();
+`;
+  const dir = write({ "Page.jsx": code });
+  const before = load(dir).out;
+  const r = extractHandlers(code, "Page.jsx", { minLines: 20, bigFunction: 10 });
+  assert.equal(r.created.length, 1);
+  assert.doesNotMatch(r.created[0].file, /\/usePanelHandler\.jsx$/);
+  fs.writeFileSync(path.join(dir, "Page.jsx"), r.code);
+  for (const f of r.created) {
+    fs.mkdirSync(path.dirname(path.join(dir, f.file)), { recursive: true });
+    fs.writeFileSync(path.join(dir, f.file), f.code);
+  }
+  assert.equal(load(dir).out, before);
+});

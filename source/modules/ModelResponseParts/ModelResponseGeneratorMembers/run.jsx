@@ -2,10 +2,10 @@ import {
   MAX_EXECUTION_COUNT,
   getLastHumanMessage,
   resolveEffectiveAgentAndModel,
-  undefinedBinding8,
+  ChatUtilitiesSection1Binding2,
   MemoryCommandRuntimeSection3Binding,
   ToolboxSection6Binding,
-  undefinedBinding3,
+  UuidUtilitiesApiBinding2,
   PluginTimeoutError,
   PluginAuthRequiredError,
   toPluginAuthRequiredDescriptor,
@@ -177,11 +177,13 @@ export async function run({
               )
             : items2
           : [],
-        filtered2 = items5.filter(Boolean).filter(undefinedBinding8.Z);
-      if (filtered2.length > undefinedBinding8.E)
+        filtered2 = items5
+          .filter(Boolean)
+          .filter(ChatUtilitiesSection1Binding2.Z);
+      if (filtered2.length > ChatUtilitiesSection1Binding2.E)
         return void this._sendEvent("error", {
           code: "skills_limit_exceeded",
-          message: `Too many skills enabled in this chat (${filtered2.length}/${undefinedBinding8.E}). Please disable some skills in the Plugins panel before sending another message.`,
+          message: `Too many skills enabled in this chat (${filtered2.length}/${ChatUtilitiesSection1Binding2.E}). Please disable some skills in the Plugins panel before sending another message.`,
         });
       this._advertisedSkillsByName = new Map(
         filtered2.map((item) => [item.skill?.name, item]),
@@ -224,7 +226,7 @@ export async function run({
               ...(value6 ? [SEARCH_KB_PLUGIN, READ_KB_DOCUMENT_PLUGIN] : []),
               ...(value8 && filtered3.length > 0 ? [ATTACHMENTS_PLUGIN] : []),
               ...(filtered2.length > 0
-                ? [(0, undefinedBinding8.v)(filtered2)]
+                ? [(0, ChatUtilitiesSection1Binding2.v)(filtered2)]
                 : []),
               ...(value7 ? [value7] : []),
             ].filter(Boolean)
@@ -637,7 +639,7 @@ export async function run({
         if (this.remainingQueuedMessages.length) {
           let options3 = {
               ...this.remainingQueuedMessages.shift(),
-              uuid: (0, undefinedBinding3.f)(),
+              uuid: (0, UuidUtilitiesApiBinding2.f)(),
               createdAt: new Date(),
             },
             messageText = getMessageText(options3.content),
