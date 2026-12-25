@@ -45,7 +45,7 @@ export function MultiResponseGroup({
   searchMatchedResponseID,
   readOnly = false,
 }) {
-  const { _: _10 } = useLingui();
+  const { _: translate } = useLingui();
   const [widenMultiResponse, setWidenMultiResponse] =
     useWidenMultiResponse(false);
   const [contentWidth] = useContentWidth(DEFAULT_CONTENT_WIDTH);
@@ -53,13 +53,13 @@ export function MultiResponseGroup({
     () => (message.responses || []).filter(Boolean),
     [message.responses],
   );
-  const [_, callback] = useState(
+  const [_, setActiveResponseID] = useState(
     searchMatchedResponseID || message.primaryResponseID || items[0]?.id,
   );
   const [hasSearchMatchedResponseID, setHasSearchMatchedResponseID] = useState(
     !!searchMatchedResponseID || !message.primaryResponseID,
   );
-  const [id, setState] = useState(null);
+  const [id, setId] = useState(null);
   const [expandedResponses, setExpandedResponses] = useState({});
   const handleFindIndex = useMemo(
     () => items.findIndex((item) => item.id === _),
@@ -69,7 +69,7 @@ export function MultiResponseGroup({
   const matches2 = handleFindIndex < items.length - 1;
   const divRef = useRef(null);
   const ref = useRef(null);
-  const ref2 = useRef(false);
+  const isAutoScrollingRef = useRef(false);
   const found = items.find((item) => item.id === message.primaryResponseID);
   const getGenerator2 = useMemo(
     () => (!readOnly && found ? getGenerator(found.id) : null),
@@ -113,7 +113,7 @@ export function MultiResponseGroup({
       return;
     }
     setLoading(true);
-    const helper = (deltaMessage) => {
+    const handleStreamChunk = (deltaMessage) => {
       setDeltaMessage(deltaMessage);
       setLoading(true);
     };
@@ -121,10 +121,10 @@ export function MultiResponseGroup({
       setLoading(false);
       setDeltaMessage(null);
     };
-    getGenerator2.on("streamTextChunk", helper);
+    getGenerator2.on("streamTextChunk", handleStreamChunk);
     getGenerator2.on("closed", handleStreamClosed);
     return () => {
-      getGenerator2.off("streamTextChunk", helper);
+      getGenerator2.off("streamTextChunk", handleStreamChunk);
       getGenerator2.off("closed", handleStreamClosed);
     };
   }, [getGenerator2]);
@@ -145,8 +145,8 @@ export function MultiResponseGroup({
       return;
     }
     if (hasSearchMatchedResponseID && message.primaryResponseID) {
-      setState(message.primaryResponseID);
-      callback(message.primaryResponseID);
+      setId(message.primaryResponseID);
+      setActiveResponseID(message.primaryResponseID);
       scrollToResponse(message.primaryResponseID);
     }
   }, [hasSearchMatchedResponseID, message.primaryResponseID]);
@@ -156,7 +156,7 @@ export function MultiResponseGroup({
         hasSearchMatchedResponseIDRef.current = true;
         setHasSearchMatchedResponseID(true);
       }
-      callback(searchMatchedResponseID);
+      setActiveResponseID(searchMatchedResponseID);
       scrollToResponse(searchMatchedResponseID, {
         horizontalOnly: true,
         behavior: "auto",
@@ -177,16 +177,16 @@ export function MultiResponseGroup({
     { horizontalOnly = false, behavior = "smooth" } = {},
   ) => {
     if (!id) return;
-    const tryScroll = (value5) => {
+    const tryScroll = (attemptsLeft) => {
       const element = document.getElementById("response-" + id);
       if (!(element && element.getClientRects().length > 0)) {
-        if (value5 > 0) {
-          requestAnimationFrame(() => tryScroll(value5 - 1));
+        if (attemptsLeft > 0) {
+          requestAnimationFrame(() => tryScroll(attemptsLeft - 1));
         }
         return;
       }
       if (divRef.current) {
-        ref2.current = true;
+        isAutoScrollingRef.current = true;
         const amount = element.offsetLeft - divRef.current.offsetLeft;
         const NumberResult = Number(
           window
@@ -200,7 +200,7 @@ export function MultiResponseGroup({
         });
         clearTimeout(ref.current);
         ref.current = setTimeout(() => {
-          ref2.current = false;
+          isAutoScrollingRef.current = false;
         }, 2e3);
       }
       if (horizontalOnly) return;
@@ -211,15 +211,16 @@ export function MultiResponseGroup({
         const elements = element.querySelectorAll(
           '[data-element-id="response-block"][data-message-role="user"]',
         );
-        const element3 = elements[elements.length - 1];
-        const element4 =
+        const lastContentElement = elements[elements.length - 1];
+        const contentElement =
           element.querySelector('[data-element-id="multi-response-content"]') ||
           element;
         const scrollTop = scrollContainer.scrollTop;
         const rect = scrollContainer.getBoundingClientRect();
         const amount =
           scrollTop +
-          ((element3 || element4).getBoundingClientRect().top - rect.top) -
+          ((lastContentElement || contentElement).getBoundingClientRect().top -
+            rect.top) -
           128;
         const matches = Math.abs(scrollTop - amount) < 5;
         requestAnimationFrame(() => {
@@ -236,7 +237,7 @@ export function MultiResponseGroup({
     const current = divRef.current;
     if (!current) return;
     const handleScroll = () => {
-      if (ref2.current) return;
+      if (isAutoScrollingRef.current) return;
       const rect = current.getBoundingClientRect();
       const amount = rect.left + rect.width / 2;
       let id = null;
@@ -245,16 +246,16 @@ export function MultiResponseGroup({
         const element = document.getElementById("response-" + item.id);
         if (element) {
           const rect = element.getBoundingClientRect();
-          const value5 = Math.abs(rect.left + rect.width / 2 - amount);
-          if (value5 < closestDistance) {
-            closestDistance = value5;
+          const distance = Math.abs(rect.left + rect.width / 2 - amount);
+          if (distance < closestDistance) {
+            closestDistance = distance;
             id = item.id;
           }
         }
       });
       if (id && id !== _) {
-        callback(id);
-        setState(null);
+        setActiveResponseID(id);
+        setId(null);
       }
     };
     current.addEventListener("scroll", handleScroll);
@@ -389,14 +390,14 @@ export function MultiResponseGroup({
                   data-tooltip-id="global"
                   data-tooltip-content={
                     (item.combined
-                      ? _10({
+                      ? translate({
                           id: "ahsC2t" /* Finalized by */,
                         })
                       : "") + modelInfoByResponse[item.id]?.title || item.model
                   }
                   onClick={() => {
-                    callback(item.id);
-                    setState(item.id);
+                    setActiveResponseID(item.id);
+                    setId(item.id);
                     scrollToResponse(item.id);
                   }}
                   layout="rowStart"
@@ -454,7 +455,7 @@ export function MultiResponseGroup({
                           <PopoverButton
                             data-element-id="multi-response-add-model-button"
                             data-tooltip-id="global"
-                            data-tooltip-content={_10({
+                            data-tooltip-content={translate({
                               id: "0eL7n8" /* Add a response from a new model */,
                             })}
                             className={joinClassNames(
@@ -480,12 +481,14 @@ export function MultiResponseGroup({
                                   });
                                 close();
                                 setTimeout(() => {
-                                  callback(onAddNewResponseClickedResult.id);
+                                  setActiveResponseID(
+                                    onAddNewResponseClickedResult.id,
+                                  );
                                   setLoading(true);
                                   scrollToResponse(
                                     onAddNewResponseClickedResult.id,
                                   );
-                                  setState(onAddNewResponseClickedResult.id);
+                                  setId(onAddNewResponseClickedResult.id);
                                 }, 100);
                               }}
                               size="rounded-small"
@@ -504,7 +507,7 @@ export function MultiResponseGroup({
                           <PopoverButton
                             data-element-id="multi-response-add-finalize-button"
                             data-tooltip-id="global"
-                            data-tooltip-content={_10({
+                            data-tooltip-content={translate({
                               id: "sXf8fi" /* Add a finalize response that combine all existing responses */,
                             })}
                             className={joinClassNames(
@@ -531,7 +534,9 @@ export function MultiResponseGroup({
                                     finalizePrompt,
                                   });
                                 close();
-                                callback(onAddFinalizeResponseClickedResult.id);
+                                setActiveResponseID(
+                                  onAddFinalizeResponseClickedResult.id,
+                                );
                                 setHasSearchMatchedResponseID(false);
                                 setLoading(true);
                               }}
@@ -571,14 +576,14 @@ export function MultiResponseGroup({
                   onClick={() => {
                     if (matches) {
                       const item = items[handleFindIndex - 1];
-                      callback(item.id);
-                      setState(item.id);
+                      setActiveResponseID(item.id);
+                      setId(item.id);
                       scrollToResponse(item.id);
                     }
                   }}
                   className="z-10 w-10 h-10 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-full shadow-lg hover:shadow-xl flex items-center justify-center hover:bg-gray-50 dark:hover:bg-gray-700 transition-all pointer-events-auto"
                   data-tooltip-id="global"
-                  data-tooltip-content={_10({
+                  data-tooltip-content={translate({
                     id: "mll8XW" /* Previous response */,
                   })}
                 >
@@ -593,14 +598,14 @@ export function MultiResponseGroup({
                   onClick={() => {
                     if (matches2) {
                       const item = items[handleFindIndex + 1];
-                      callback(item.id);
-                      setState(item.id);
+                      setActiveResponseID(item.id);
+                      setId(item.id);
                       scrollToResponse(item.id);
                     }
                   }}
                   className="z-10 w-10 h-10 bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-600 rounded-full shadow-lg hover:shadow-xl flex items-center justify-center hover:bg-gray-50 dark:hover:bg-gray-700 transition-all pointer-events-auto"
                   data-tooltip-id="global"
-                  data-tooltip-content={_10({
+                  data-tooltip-content={translate({
                     id: "13MqoW" /* Next response */,
                   })}
                 >
@@ -644,8 +649,8 @@ export function MultiResponseGroup({
                 isPrimary={response.id === found?.id}
                 isHighlighted={id === response.id}
                 onTitleClick={() => {
-                  callback(response.id);
-                  setState(null);
+                  setActiveResponseID(response.id);
+                  setId(null);
                   scrollToResponse(response.id);
                 }}
                 onDelete={() => {
@@ -654,17 +659,17 @@ export function MultiResponseGroup({
                     responseID: response.id,
                   });
                   if (response.id === _) {
-                    const value4 = items.findLastIndex(
-                      (item2) => item2.id !== response.id,
+                    const fallbackResponseIndex = items.findLastIndex(
+                      (otherResponse) => otherResponse.id !== response.id,
                     );
-                    if (value4 >= 0) {
-                      const item2 = items[value4];
-                      callback(item2.id);
-                      setState(item2.id);
-                      scrollToResponse(item2.id);
+                    if (fallbackResponseIndex >= 0) {
+                      const fallbackResponse = items[fallbackResponseIndex];
+                      setActiveResponseID(fallbackResponse.id);
+                      setId(fallbackResponse.id);
+                      scrollToResponse(fallbackResponse.id);
                     } else {
-                      callback(null);
-                      setState(null);
+                      setActiveResponseID(null);
+                      setId(null);
                     }
                   }
                 }}
@@ -674,7 +679,7 @@ export function MultiResponseGroup({
                     responseID: response.id,
                   });
                   setHasSearchMatchedResponseID(false);
-                  setState(null);
+                  setId(null);
                 }}
                 renderMessage={renderMessage}
                 renderAvatar={renderAvatar}

@@ -6,7 +6,7 @@ import { PillButton } from "../components/ui/PillButton.jsx";
 import { Highlight as SharedHighlight } from "../Highlight.jsx";
 export function PluginsShareJsonCopyButton({ plugin }) {
   const { _ } = useLingui();
-  const [flag, setFlag] = useState(false);
+  const [isCopied, setIsCopied] = useState(false);
   const getRestJSON = () => {
     const { system, org, isServerPlugin, deletedAt, syncedAt, ...rest } =
       plugin;
@@ -23,14 +23,14 @@ export function PluginsShareJsonCopyButton({ plugin }) {
             data-element-id="plugins-share-json-copy-button"
             onClick={() => {
               navigator.clipboard.writeText(getRestJSON());
-              setFlag(true);
+              setIsCopied(true);
               setTimeout(() => {
-                setFlag(false);
+                setIsCopied(false);
               }, 2e3);
             }}
           >
             {_(
-              flag
+              isCopied
                 ? {
                     id: "PiH3UR" /* Copied! */,
                   }

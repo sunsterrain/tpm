@@ -128,7 +128,7 @@ export async function requestGeminiCompletion({
   headers = {},
   proxyEnabled = false,
   onStreamStarted = () => {},
-  onStreamTextChunk = (value) => {},
+  onStreamTextChunk = (chunk) => {},
   onContextSkipped = () => {},
   onAborted = () => {},
   onStreamError = () => {},
@@ -142,10 +142,10 @@ export async function requestGeminiCompletion({
   let contents;
   let tools;
   let systemInstruction;
-  const items2 = ["system", "user", "assistant", "function", "tool"];
+  const allowedRoles = ["system", "user", "assistant", "function", "tool"];
   const { contextMessages, skipped } = truncateMessagesToContext({
     model,
-    messages: messages.filter((message) => items2.includes(message.role)),
+    messages: messages.filter((message) => allowedRoles.includes(message.role)),
     contextLimit,
     allowedContextLength: reserveContextHeadroom(
       contextLengthOverride || modelInfo?.contextLength,
@@ -273,7 +273,7 @@ export async function requestGeminiCompletion({
   });
   try {
     const { apiKey, ...rest } = headers;
-    const text2 = `${modelInfo.modelID}:${stream ? "streamGenerateContent?alt=sse" : "generateContent"}`;
+    const endpointPath = `${modelInfo.modelID}:${stream ? "streamGenerateContent?alt=sse" : "generateContent"}`;
     const headers2 = {
       "Content-Type": "application/json",
       ...rest,
@@ -288,12 +288,12 @@ export async function requestGeminiCompletion({
       headers2["x-target-endpoint"] = headers2["x-target-endpoint"].endsWith(
         "/",
       )
-        ? headers2["x-target-endpoint"] + text2
-        : headers2["x-target-endpoint"] + "/" + text2;
+        ? headers2["x-target-endpoint"] + endpointPath
+        : headers2["x-target-endpoint"] + "/" + endpointPath;
     } else {
       endpoint2 = endpoint2.endsWith("/")
-        ? endpoint2 + text2
-        : endpoint2 + "/" + text2;
+        ? endpoint2 + endpointPath
+        : endpoint2 + "/" + endpointPath;
     }
     if (onRequestPrepared) {
       onRequestPrepared({
@@ -376,7 +376,7 @@ export async function requestGeminiCompletion({
       error: text,
     };
   let message = null;
-  let flag = false;
+  let isAborted = false;
   if (stream) {
     const reader = response.body
       .pipeThrough(
@@ -387,11 +387,11 @@ export async function requestGeminiCompletion({
       .getReader();
     onStreamStarted();
     try {
-      let text2 = "";
+      let pendingText = "";
       for (;;) {
-        const { value, done } = await reader.read();
+        const { value: chunk, done } = await reader.read();
         if (done) break;
-        let match = (text2 += value).match(SSE_DATA_REGEX);
+        let match = (pendingText += chunk).match(SSE_DATA_REGEX);
         for (; match; ) {
           let parsed;
           try {
@@ -428,7 +428,8 @@ export async function requestGeminiCompletion({
                 }
               : adjacentTextPart,
           );
-          const callbackResult = buildGroundingToolCalls(groundingMetadata2);
+          const groundingToolCalls =
+            buildGroundingToolCalls(groundingMetadata2);
           message = {
             ...message,
             finish,
@@ -470,9 +471,9 @@ export async function requestGeminiCompletion({
                   groundingMetadata: groundingMetadata2,
                 }
               : {}),
-            ...(callbackResult
+            ...(groundingToolCalls
               ? {
-                  webSearch: callbackResult,
+                  webSearch: groundingToolCalls,
                 }
               : {}),
           };
@@ -489,7 +490,7 @@ export async function requestGeminiCompletion({
             message._reasoning_finish = Date.now();
           }
           onStreamTextChunk(message);
-          match = (text2 = text2.substring(match[0].length)).match(
+          match = (pendingText = pendingText.substring(match[0].length)).match(
             SSE_DATA_REGEX,
           );
         }
@@ -497,7 +498,7 @@ export async function requestGeminiCompletion({
     } catch (error) {
       if (error.name === "AbortError") {
         reader.releaseLock();
-        flag = true;
+        isAborted = true;
       } else {
         console.error("Stream processing error", error);
         onStreamError(error);
@@ -567,7 +568,7 @@ export async function requestGeminiCompletion({
   return {
     response: {
       ...message,
-      ...(flag
+      ...(isAborted
         ? {
             tmMetadata: {
               incomplete: true,

@@ -13,7 +13,7 @@ const items = [
   "Nov",
   "Dec",
 ];
-function formatDateParts(date, value2 = false, value3 = false) {
+function formatDateParts(date, dayLabel = false, hideYear = false) {
   const date2 = date.getDate();
   const item = items[date.getMonth()];
   const fullYear = date.getFullYear();
@@ -22,10 +22,10 @@ function formatDateParts(date, value2 = false, value3 = false) {
   if (minutes < 10) {
     minutes = `0${minutes}`;
   }
-  if (value2) {
-    return `${value2} at ${hours}:${minutes}`;
+  if (dayLabel) {
+    return `${dayLabel} at ${hours}:${minutes}`;
   }
-  if (value3) {
+  if (hideYear) {
     return `${date2} ${item} at ${hours}:${minutes}`;
   }
   return `${date2} ${item} ${fullYear}. at ${hours}:${minutes}`;
@@ -46,29 +46,29 @@ function DateTimeFormatting(props, i18n) {
   const date2 = new Date(date - 864e5);
   const seconds = Math.round((date - date3) / 1e3);
   const minutes = Math.round(seconds / 60);
-  const value5 = Math.floor(minutes / 60);
-  const value6 = Math.floor(value5 / 24);
-  const value7 = Math.floor(value6 / 7);
-  const value8 = Math.floor(value7 / 52);
+  const elapsedHours = Math.floor(minutes / 60);
+  const elapsedDays = Math.floor(elapsedHours / 24);
+  const elapsedWeeks = Math.floor(elapsedDays / 7);
+  const elapsedYears = Math.floor(elapsedWeeks / 52);
   const matches = date.toDateString() === date3.toDateString();
   const matches2 = date2.toDateString() === date3.toDateString();
   const matches3 = date.getFullYear() === date3.getFullYear();
   if (format === "short") {
     if (seconds <= 60) return "1m";
     else if (minutes < 60) return `${minutes}m`;
-    else if (value5 < 24) return `${value5}h`;
-    else if (value6 < 7) return `${value6}d`;
-    else if (value6 < 14) return "1w";
-    else if (value6 < 21) return `${value7}w`;
-    else if (value7 < 52) return `${value7}w`;
-    else if (value8 < 2) return "1y";
-    else return `${value8}y`;
+    else if (elapsedHours < 24) return `${elapsedHours}h`;
+    else if (elapsedDays < 7) return `${elapsedDays}d`;
+    else if (elapsedDays < 14) return "1w";
+    else if (elapsedDays < 21) return `${elapsedWeeks}w`;
+    else if (elapsedWeeks < 52) return `${elapsedWeeks}w`;
+    else if (elapsedYears < 2) return "1y";
+    else return `${elapsedYears}y`;
   }
   const localeAlias = resolveLocaleAlias(i18n?.locale);
   const isMissing = !Number.isNaN(date3.getTime());
   if (localeAlias !== "en" && isMissing)
     return (function ({ locale, date, elapsed }) {
-      const callback2Result = getCachedFormatter({
+      const cachedFormatter = getCachedFormatter({
         Formatter: Intl.RelativeTimeFormat,
         locale,
         options: {
@@ -76,11 +76,11 @@ function DateTimeFormatting(props, i18n) {
         },
       });
       const { seconds, minutes, isToday, isYesterday, isThisYear } = elapsed;
-      if (seconds < 5) return callback2Result.format(0, "second");
-      if (seconds < 60) return callback2Result.format(-seconds, "second");
-      if (seconds < 90) return callback2Result.format(-1, "minute");
-      if (minutes < 60) return callback2Result.format(-minutes, "minute");
-      const value9 = getCachedFormatter({
+      if (seconds < 5) return cachedFormatter.format(0, "second");
+      if (seconds < 60) return cachedFormatter.format(-seconds, "second");
+      if (seconds < 90) return cachedFormatter.format(-1, "minute");
+      if (minutes < 60) return cachedFormatter.format(-minutes, "minute");
+      const formattedTime = getCachedFormatter({
         Formatter: Intl.DateTimeFormat,
         locale,
         options: {
@@ -89,10 +89,10 @@ function DateTimeFormatting(props, i18n) {
         },
       }).format(date);
       if (isToday) {
-        return `${callback2Result.format(0, "day")} ${value9}`;
+        return `${cachedFormatter.format(0, "day")} ${formattedTime}`;
       }
       if (isYesterday) {
-        return `${callback2Result.format(-1, "day")} ${value9}`;
+        return `${cachedFormatter.format(-1, "day")} ${formattedTime}`;
       }
       return getCachedFormatter({
         Formatter: Intl.DateTimeFormat,

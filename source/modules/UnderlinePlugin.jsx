@@ -1,17 +1,17 @@
 function UnderlinePlugin() {
-  return function e(value) {
-    if (!value.children) return;
+  return function e(tree) {
+    if (!tree.children) return;
     const items = [];
-    const items2 = [items];
-    for (const item of value.children) {
-      if (item.type === "raw" && item.value === "<u>") items2.push([]);
+    const nodeStack = [items];
+    for (const item of tree.children) {
+      if (item.type === "raw" && item.value === "<u>") nodeStack.push([]);
       else if (
         item.type === "raw" &&
         item.value === "</u>" &&
-        items2.length > 1
+        nodeStack.length > 1
       ) {
-        const last = items2.pop();
-        items2[items2.length - 1].push({
+        const last = nodeStack.pop();
+        nodeStack[nodeStack.length - 1].push({
           type: "element",
           tagName: "u",
           properties: {},
@@ -19,12 +19,12 @@ function UnderlinePlugin() {
         });
       } else {
         e(item);
-        items2[items2.length - 1].push(item);
+        nodeStack[nodeStack.length - 1].push(item);
       }
     }
-    for (; items2.length > 1; ) {
-      const last = items2.pop();
-      items2[items2.length - 1].push(
+    for (; nodeStack.length > 1; ) {
+      const last = nodeStack.pop();
+      nodeStack[nodeStack.length - 1].push(
         {
           type: "raw",
           value: "<u>",
@@ -32,7 +32,7 @@ function UnderlinePlugin() {
         ...last,
       );
     }
-    value.children = items;
+    tree.children = items;
   };
 }
 export { UnderlinePlugin };

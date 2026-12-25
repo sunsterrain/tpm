@@ -153,53 +153,53 @@ function MfaRecoveryCodesSetupPanel({
   const [state, setState] = useState(needsProof ? "proof" : "scan");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
-  const [json2, setState2] = useState(null);
+  const [json2, setJson2] = useState(null);
   const [src, setSrc] = useState(null);
-  const [state3, setState3] = useState(!needsProof);
-  const [mfaErrorMessage, setState4] = useState(null);
-  const [flag, setFlag] = useState(false);
-  const [error2, setError2] = useState(null);
-  const [flag2, setFlag2] = useState(false);
-  const [flag3, setFlag3] = useState(false);
-  const handleThemedButtonClick = async (value) => {
-    if (needsProof && !value) {
+  const [isStarting, setIsStarting] = useState(!needsProof);
+  const [mfaErrorMessage, setMfaErrorMessage] = useState(null);
+  const [isConfirming, setIsConfirming] = useState(false);
+  const [requestError, setError2] = useState(null);
+  const [isSetupExpired, setIsSetupExpired] = useState(false);
+  const [hasQRCodeFailed, setHasQRCodeFailed] = useState(false);
+  const handleThemedButtonClick = async (mfaProof) => {
+    if (needsProof && !mfaProof) {
       setState("proof");
       setError(null);
       return;
     }
-    setState3(true);
-    setState4(null);
+    setIsStarting(true);
+    setMfaErrorMessage(null);
     setError2(null);
-    setFlag2(false);
+    setIsSetupExpired(false);
     setSrc(null);
-    setFlag3(false);
+    setHasQRCodeFailed(false);
     const { ok, json } = await handlePathBody({
       path: "/totp/setup",
-      body: value || undefined,
+      body: mfaProof || undefined,
     });
     return ok
-      ? (setState2(json), setState("scan"), setState3(false), true)
-      : (value
+      ? (setJson2(json), setState("scan"), setIsStarting(false), true)
+      : (mfaProof
           ? setError(
               getMfaErrorMessage({
                 json,
-                method: value.method,
+                method: mfaProof.method,
               }),
             )
           : json?.error === "code_required"
             ? setState("proof")
-            : setState4(
+            : setMfaErrorMessage(
                 getMfaErrorMessage({
                   json,
                 }),
               ),
-        setState3(false),
+        setIsStarting(false),
         false);
   };
-  const handleSubmit = async (value) => {
+  const handleSubmit = async (mfaProof) => {
     setLoading(true);
     setError(null);
-    await handleThemedButtonClick(value);
+    await handleThemedButtonClick(mfaProof);
     setLoading(false);
   };
   useMountEffect(() => {
@@ -209,7 +209,7 @@ function MfaRecoveryCodesSetupPanel({
   });
   useEffect(() => {
     if (!json2?.otpauthURL) return;
-    let flag4 = false;
+    let isCancelled = false;
     import("qrcode")
       .then(({ default: default2 }) =>
         default2.toDataURL(json2.otpauthURL, {
@@ -219,23 +219,23 @@ function MfaRecoveryCodesSetupPanel({
         }),
       )
       .then((result) => {
-        if (!flag4) {
+        if (!isCancelled) {
           setSrc(result);
         }
       })
       .catch((error) => {
         console.error(error);
-        if (!flag4) {
-          setFlag3(true);
+        if (!isCancelled) {
+          setHasQRCodeFailed(true);
         }
       });
     return () => {
-      flag4 = true;
+      isCancelled = true;
     };
   }, [json2?.otpauthURL]);
-  const handleConfirmingChange = (flag4) => {
-    setFlag(flag4);
-    onConfirmingChange?.(flag4);
+  const handleConfirmingChange = (confirming) => {
+    setIsConfirming(confirming);
+    onConfirmingChange?.(confirming);
   };
   const handleSubmit2 = async ({ code }) => {
     handleConfirmingChange(true);
@@ -253,7 +253,7 @@ function MfaRecoveryCodesSetupPanel({
           method: "totp",
         }),
       );
-      setFlag2(json?.error === "setup_expired");
+      setIsSetupExpired(json?.error === "setup_expired");
       handleConfirmingChange(false);
       return;
     }
@@ -361,7 +361,7 @@ function MfaRecoveryCodesSetupPanel({
             gapSm="5"
           >
             <div className="flex h-40 w-40 shrink-0 items-center justify-center rounded-xl border border-slate-200 bg-white p-1 dark:border-white/10">
-              {src && !state3 ? (
+              {src && !isStarting ? (
                 <img
                   src={src}
                   alt={_({
@@ -369,7 +369,7 @@ function MfaRecoveryCodesSetupPanel({
                   })}
                   className="h-full w-full"
                 />
-              ) : flag3 ? (
+              ) : hasQRCodeFailed ? (
                 <Paragraph
                   px="2"
                   layout="center"
@@ -448,10 +448,10 @@ function MfaRecoveryCodesSetupPanel({
               }
               onSubmit={handleSubmit2}
               onCancel={onCancel}
-              loading={flag || state3}
-              error={error2}
+              loading={isConfirming || isStarting}
+              error={requestError}
               errorAction={
-                flag2 ? (
+                isSetupExpired ? (
                   <ThemedButton
                     data-element-id="mfa-setup-restart-button"
                     size="compact"

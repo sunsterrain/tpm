@@ -134,12 +134,12 @@ const DOCUMENT_FORMATS = [
 const toLowerCaseText = (text) =>
   typeof text == "string" ? text.toLowerCase() : "";
 const getFileFormatFromMimeType = (text) => {
-  const callback2Result = toLowerCaseText(text);
-  if (!callback2Result) return null;
+  const toLowerCaseTextResult = toLowerCaseText(text);
+  if (!toLowerCaseTextResult) return null;
   for (const item of DOCUMENT_FORMATS) {
     if (
-      item.mimeTypes?.has(callback2Result) ||
-      item.matchMime?.(callback2Result)
+      item.mimeTypes?.has(toLowerCaseTextResult) ||
+      item.matchMime?.(toLowerCaseTextResult)
     )
       return item.fileFormat;
   }
@@ -217,7 +217,7 @@ const hasCodeExtension = (attachment) =>
 const classifyPreviewFormat = (attachment) => {
   const fileFormat = getFileFormat(attachment);
   const { type, name } = attachment.metadata || {};
-  const options3 = {
+  const fileFormatHints = {
     extension: getFileExtension(name),
     mimeType: toLowerCaseText(type),
   };
@@ -233,7 +233,7 @@ const classifyPreviewFormat = (attachment) => {
               ? FILE_FORMAT.HTML
               : hasCodeExtension2(extension)
                 ? FILE_FORMAT.CODE
-                : FILE_FORMAT.TEXT)(options3)
+                : FILE_FORMAT.TEXT)(fileFormatHints)
     : FILE_FORMAT_BY_DOCUMENT_FORMAT[fileFormat] ||
         (({ extension, mimeType }) =>
           mimeType.startsWith("audio/")
@@ -246,7 +246,7 @@ const classifyPreviewFormat = (attachment) => {
                   ? FILE_FORMAT.AUDIO
                   : VIDEO_EXTENSIONS.has(extension)
                     ? FILE_FORMAT.VIDEO
-                    : null)(options3) ||
+                    : null)(fileFormatHints) ||
         null;
 };
 const getFileTypeLabel = (attachment) => {
@@ -259,10 +259,11 @@ const getFileTypeLabel = (attachment) => {
 const isImageAttachment = (attachment) => {
   if (attachment.type === "tm_image_file" || attachment.type === "image_url")
     return true;
-  const callback2Result = toLowerCaseText(attachment.metadata?.type);
+  const toLowerCaseTextResult = toLowerCaseText(attachment.metadata?.type);
   return (
-    !!IMAGE_MIME_TYPES.has(callback2Result) ||
-    ((!callback2Result || callback2Result === "application/octet-stream") &&
+    !!IMAGE_MIME_TYPES.has(toLowerCaseTextResult) ||
+    ((!toLowerCaseTextResult ||
+      toLowerCaseTextResult === "application/octet-stream") &&
       IMAGE_EXTENSIONS.has(getFileExtension(attachment.metadata?.name)))
   );
 };

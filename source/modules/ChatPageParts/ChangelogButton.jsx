@@ -34,17 +34,17 @@ export function ChangelogButton({
   const { inlineEndPlace } = useTextDirection();
   const [resolvedSidebarTheme] = useResolvedSidebarTheme(FOLLOW_APP_THEME);
   const newVersionAvailable = (function (vercelGitSHA) {
-    const [flag, setFlag] = useState(false);
+    const [isStale, setIsStale] = useState(false);
     useEffect(
       () =>
         isStaleVersion()
-          ? void setFlag(true)
-          : onStaleVersionBanner(() => setFlag(true)),
+          ? void setIsStale(true)
+          : onStaleVersionBanner(() => setIsStale(true)),
       [],
     );
     useEffect(() => {
       if (!vercelGitSHA) return;
-      const callback = async () => {
+      const checkForNewVersion = async () => {
         const storedValue = window.localStorage.getItem(LAST_VERSION_DATE_KEY);
         const sliced = new Date().toISOString().slice(0, 10);
         if (storedValue !== sliced) {
@@ -52,7 +52,7 @@ export function ChangelogButton({
             const response = await fetch("/api/version");
             if (!response.ok) throw Error("Failed to fetch version");
             if ((await response.json()).vercelGitSHA !== vercelGitSHA) {
-              setFlag(true);
+              setIsStale(true);
             }
             window.localStorage.setItem(LAST_VERSION_DATE_KEY, sliced);
           } catch (error) {
@@ -62,7 +62,7 @@ export function ChangelogButton({
       };
       const handleVisibilitychange = () => {
         if (document.visibilityState === "visible") {
-          callback();
+          checkForNewVersion();
         }
       };
       document.addEventListener("visibilitychange", handleVisibilitychange);
@@ -73,24 +73,24 @@ export function ChangelogButton({
         );
       };
     }, [vercelGitSHA]);
-    return flag;
+    return isStale;
   })(currentVersion);
   const { i18n } = useLingui();
   const { updates, homeURL, loading, error, loadUpdates } = (function ({
     limit,
     locale,
   }) {
-    const [updates, setItems] = useState([]);
+    const [updates, setUpdates] = useState([]);
     const [state, setState] = useState(null);
-    const [loading, setFlag] = useState(true);
-    const [error, setFlag2] = useState(false);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(false);
     const ref = useRef(null);
-    const ref2 = useRef(false);
+    const shouldReloadUpdates = useRef(false);
     const loadUpdates = useCallback(() => {
       if (ref.current !== null && ref.current.locale === locale) return;
-      ref2.current = true;
-      setFlag(true);
-      setFlag2(false);
+      shouldReloadUpdates.current = true;
+      setLoading(true);
+      setError(false);
       const options = {
         locale,
       };
@@ -103,25 +103,25 @@ export function ChangelogButton({
             if (result.isFallback) {
               ref.current = null;
             }
-            setItems(result.updates.slice(0, limit));
+            setUpdates(result.updates.slice(0, limit));
             setState({
               locale,
               homeURL: result.homeURL,
             });
-            setFlag(false);
+            setLoading(false);
           }
         },
         () => {
           if (ref.current === options) {
             ref.current = null;
-            setFlag2(true);
-            setFlag(false);
+            setError(true);
+            setLoading(false);
           }
         },
       );
     }, [limit, locale]);
     useEffect(() => {
-      if (ref2.current) {
+      if (shouldReloadUpdates.current) {
         loadUpdates();
       }
     }, [loadUpdates]);
@@ -144,7 +144,7 @@ export function ChangelogButton({
     locale: i18n.locale,
   });
   if (!showChangelog && !newVersionAvailable) return null;
-  const value3 = newVersionAvailable
+  const label = newVersionAvailable
     ? CoreI18n._({
         id: "XXMPw3" /* New update available! */,
       })
@@ -157,10 +157,10 @@ export function ChangelogButton({
       {({ open }) => (
         <>
           <PopoverButton
-            aria-label={value3}
+            aria-label={label}
             data-element-id="workspace-changelog-button"
             data-tooltip-id="global"
-            data-tooltip-content={value3}
+            data-tooltip-content={label}
             data-tooltip-hidden={open}
             data-tooltip-place={inlineEndPlace}
             onPointerEnter={beforeEnter}

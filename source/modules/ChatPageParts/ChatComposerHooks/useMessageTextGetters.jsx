@@ -43,9 +43,9 @@ export function useMessageTextGetters({
       : []),
   ];
   const findCharacterByTitle = useCallback(
-    (value6) =>
+    (title) =>
       [...(userCharacters || []), ...(systemCharacters || [])].find(
-        (item) => item.title === value6,
+        (item) => item.title === title,
       ),
     [userCharacters, systemCharacters],
   );

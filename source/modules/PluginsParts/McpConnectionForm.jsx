@@ -26,13 +26,13 @@ export function McpConnectionForm({
   connection,
   callbackURL,
 }) {
-  const { _: _10 } = useLingui();
+  const { _: translate } = useLingui();
   const isMissing = !!connection;
-  const [url, setValue] = useState("");
-  const [connectionName, setValue2] = useState("");
-  const [connectionDescription, setValue3] = useState("");
+  const [url, setUrl] = useState("");
+  const [connectionName, setConnectionName] = useState("");
+  const [connectionDescription, setConnectionDescription] = useState("");
   const [src, setSrc] = useState("");
-  const [showChevronDownIcon, setFlag] = useState(false);
+  const [showChevronDownIcon, setShowChevronDownIcon] = useState(false);
   const [enabled, setEnabled] = useState(false);
   const [enabled2, setEnabled2] = useState(false);
   const [items, setItems] = useState([
@@ -42,27 +42,27 @@ export function McpConnectionForm({
       value: "",
     },
   ]);
-  const [clientID, setValue4] = useState("");
-  const [clientSecret, setValue5] = useState("");
+  const [clientID, setClientID] = useState("");
+  const [clientSecret, setClientSecret] = useState("");
   const [locked, setLocked] = useState(false);
   const [text, setText] = useState("");
   useEffect(() => {
     if (connection) {
-      setValue(connection.url || "");
-      setValue2(connection.name || "");
-      setValue3(connection.description || "");
+      setUrl(connection.url || "");
+      setConnectionName(connection.name || "");
+      setConnectionDescription(connection.description || "");
       setSrc(connection.iconURL || "");
       const entries = Object.entries(connection.userHeaders || {});
       if (entries.length > 0) {
         setItems(
-          entries.map(([key, value7]) => ({
+          entries.map(([key, headerValue]) => ({
             id: key,
             key,
-            value: value7,
+            value: headerValue,
           })),
         );
         setEnabled(true);
-        setFlag(true);
+        setShowChevronDownIcon(true);
       } else
         setItems([
           {
@@ -73,17 +73,17 @@ export function McpConnectionForm({
         ]);
       const userOauthClient = connection.userOauthClient || {};
       if (userOauthClient.clientID || userOauthClient.clientSecret) {
-        setValue4(userOauthClient.clientID || "");
-        setValue5(userOauthClient.clientSecret || "");
+        setClientID(userOauthClient.clientID || "");
+        setClientSecret(userOauthClient.clientSecret || "");
         setEnabled2(true);
-        setFlag(true);
+        setShowChevronDownIcon(true);
       }
     }
   }, [connection]);
-  const updateItems = (index, value7, inputValue) => {
-    const items2 = [...items];
-    items2[index][value7] = inputValue;
-    setItems(items2);
+  const updateItems = (index, fieldName, inputValue) => {
+    const updatedItems = [...items];
+    updatedItems[index][fieldName] = inputValue;
+    setItems(updatedItems);
   };
   const handleSubmit = async (event) => {
     let options;
@@ -91,7 +91,7 @@ export function McpConnectionForm({
     setText("");
     if (!url.trim()) {
       setText(
-        _10({
+        translate({
           id: "HtrFfw" /* URL is required */,
         }),
       );
@@ -101,7 +101,7 @@ export function McpConnectionForm({
       new URL(url);
     } catch (error) {
       setText(
-        _10({
+        translate({
           id: "dQP_IT" /* Invalid URL format */,
         }),
       );
@@ -114,7 +114,7 @@ export function McpConnectionForm({
             clientSecret: clientSecret.trim() || undefined,
           }
         : undefined;
-    const options3 = {
+    const connectionInput = {
       url: url.trim(),
       userHeaders:
         ((options = {}),
@@ -130,16 +130,16 @@ export function McpConnectionForm({
       iconURL: src || undefined,
     };
     if (isMissing && connection?.id) {
-      options3.id = connection.id;
+      connectionInput.id = connection.id;
     }
     if (onSubmit) {
       setLocked(true);
       try {
-        await onSubmit(options3);
+        await onSubmit(connectionInput);
       } catch (error) {
         setText(
           error.message ||
-            _10({
+            translate({
               id: "ub2JFW" /* Failed to submit connection */,
             }),
         );
@@ -158,10 +158,10 @@ export function McpConnectionForm({
         mb="4"
       >
         {isMissing
-          ? _10({
+          ? translate({
               id: "d_pX-f" /* Edit MCP Connection */,
             })
-          : _10({
+          : translate({
               id: "V57Qz9" /* Add Custom MCP Server URL */,
             })}
       </Heading>
@@ -181,7 +181,7 @@ export function McpConnectionForm({
             {src ? (
               <img
                 src={src}
-                alt={_10({
+                alt={translate({
                   id: "pt2SOV" /* Connection icon */,
                 })}
                 className="w-14 h-14 rounded-lg object-cover border border-slate-900/20 dark:border-white/20"
@@ -225,7 +225,7 @@ export function McpConnectionForm({
             id="mcp-url"
             type="url"
             value={url}
-            onChange={(event) => setValue(event.target.value)}
+            onChange={(event) => setUrl(event.target.value)}
             placeholder="https://example.com/mcp"
             variant="inset"
             scale="tall"
@@ -250,8 +250,8 @@ export function McpConnectionForm({
             id="mcp-name"
             type="text"
             value={connectionName}
-            onChange={(event) => setValue2(event.target.value)}
-            placeholder={_10({
+            onChange={(event) => setConnectionName(event.target.value)}
+            placeholder={translate({
               id: "JEoqaL" /* Connection name */,
             })}
             variant="inset"
@@ -275,7 +275,7 @@ export function McpConnectionForm({
             data-element-id="mcp-new-description-textarea"
             id="mcp-description"
             value={connectionDescription}
-            onChange={(event) => setValue3(event.target.value)}
+            onChange={(event) => setConnectionDescription(event.target.value)}
             onKeyDown={(event) => {
               if (event.key === "Enter" && (event.metaKey || event.ctrlKey)) {
                 event.preventDefault();
@@ -285,7 +285,7 @@ export function McpConnectionForm({
                 }
               }
             }}
-            placeholder={_10({
+            placeholder={translate({
               id: "wDLneH" /* Enter a detailed description for this MCP connection... */,
             })}
             rows={4}
@@ -301,7 +301,7 @@ export function McpConnectionForm({
           <Button
             data-element-id="mcp-new-advanced-toggle-button"
             type="button"
-            onClick={() => setFlag(!showChevronDownIcon)}
+            onClick={() => setShowChevronDownIcon(!showChevronDownIcon)}
             layout="row"
             gap="2"
             scale="sm"
@@ -323,10 +323,10 @@ export function McpConnectionForm({
                   data-element-id="mcp-new-headers-toggle"
                   enabled={enabled}
                   setEnabled={setEnabled}
-                  label={_10({
+                  label={translate({
                     id: "rH18EA" /* Custom HTTP headers */,
                   })}
-                  description={_10({
+                  description={translate({
                     id: "OxTGZu" /* Add custom HTTP headers to send with requests to the MCP server. */,
                   })}
                   locked={locked}
@@ -350,7 +350,7 @@ export function McpConnectionForm({
                           onChange={(event) =>
                             updateItems(index, "key", event.target.value)
                           }
-                          placeholder={_10({
+                          placeholder={translate({
                             id: "HUk3sK" /* Header name */,
                           })}
                           variant="inset"
@@ -366,7 +366,7 @@ export function McpConnectionForm({
                           onChange={(event) =>
                             updateItems(index, "value", event)
                           }
-                          placeholder={_10({
+                          placeholder={translate({
                             id: "odaos8" /* Header value */,
                           })}
                           className="disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base sm:text-sm dark:placeholder:text-slate-400 px-3 py-2.5 focus:ring-blue-600 focus:ring-2 focus:ring-inset grow w-full border-none rounded-lg"
@@ -379,7 +379,7 @@ export function McpConnectionForm({
                             onClick={() => {
                               setItems(
                                 items.filter(
-                                  (item2, index2) => index2 !== index,
+                                  (row, rowIndex) => rowIndex !== index,
                                 ),
                               );
                             }}
@@ -419,10 +419,10 @@ export function McpConnectionForm({
                   data-element-id="mcp-new-oauth-toggle"
                   enabled={enabled2}
                   setEnabled={setEnabled2}
-                  label={_10({
+                  label={translate({
                     id: "UBjp3P" /* OAuth Client */,
                   })}
-                  description={_10({
+                  description={translate({
                     id: "kSDYjO" /* Some MCP connections require OAuth client credentials to connect. */,
                   })}
                   locked={locked}
@@ -467,8 +467,8 @@ export function McpConnectionForm({
                         id="oauth-client-id"
                         type="text"
                         value={clientID}
-                        onChange={(event) => setValue4(event.target.value)}
-                        placeholder={_10({
+                        onChange={(event) => setClientID(event.target.value)}
+                        placeholder={translate({
                           id: "b9Y4up" /* Client ID */,
                         })}
                         variant="inset"
@@ -495,8 +495,8 @@ export function McpConnectionForm({
                         data-element-id="mcp-new-oauth-client-secret-input"
                         id="oauth-client-secret"
                         value={clientSecret}
-                        onChange={setValue5}
-                        placeholder={_10({
+                        onChange={setClientSecret}
+                        placeholder={translate({
                           id: "Bdj4LI" /* Client Secret */,
                         })}
                         className="disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base sm:text-sm dark:placeholder:text-slate-400 px-3 py-2.5 focus:ring-blue-600 focus:ring-2 focus:ring-inset grow w-full border-none rounded-lg"

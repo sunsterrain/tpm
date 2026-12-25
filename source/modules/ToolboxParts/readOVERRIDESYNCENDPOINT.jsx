@@ -24,7 +24,7 @@ export const readOVERRIDESYNCENDPOINT = () => {
     };
   const endpoint = (() => {
     if (IS_SELF_HOSTED_BUILD) return "";
-    const value2 = ((url) => {
+    const dedicatedEndpoint = ((url) => {
       try {
         const uRL = new URL(url);
         return uRL.protocol === "https:" || uRL.protocol === "http:"
@@ -34,13 +34,13 @@ export const readOVERRIDESYNCENDPOINT = () => {
         return null;
       }
     })(SharedEnvironment.sharedEnv.NEXT_PUBLIC_DEDICATED_SYNC_ENDPOINT);
-    if (!value2) return "";
+    if (!dedicatedEndpoint) return "";
     const cloudUserFromCookie = readCloudUserFromCookie(
       "typingmindcloud_token",
     );
     if (!cloudUserFromCookie) return "";
-    const value3 = ((value4) => {
-      if (!value4.orgID)
+    const rolloutPercentage = ((cloudUser) => {
+      if (!cloudUser.orgID)
         return window.location.origin === getIndividualAppUrl()
           ? clampPercent(
               SharedEnvironment.sharedEnv
@@ -49,25 +49,25 @@ export const readOVERRIDESYNCENDPOINT = () => {
           : 0;
       const cloudUserFromCookie = readCloudUserFromCookie("org_token");
       return cloudUserFromCookie &&
-        String(cloudUserFromCookie.id) !== String(value4.id)
+        String(cloudUserFromCookie.id) !== String(cloudUser.id)
         ? 0
         : clampPercent(
             SharedEnvironment.sharedEnv.NEXT_PUBLIC_ORG_SYNC_ROLLOUT_PERCENT,
           );
     })(cloudUserFromCookie);
-    if (value3 <= 0) return "";
+    if (rolloutPercentage <= 0) return "";
     if (
-      ((value4) => {
-        const text = "dedicated-sync:" + String(value4);
+      ((userID) => {
+        const text = "dedicated-sync:" + String(userID);
         let number = 0x811c9dc5;
         for (let index = 0; index < text.length; index++) {
           number ^= text.charCodeAt(index);
           number = Math.imul(number, 0x1000193);
         }
         return (number >>> 0) % 100;
-      })(cloudUserFromCookie.id) < value3
+      })(cloudUserFromCookie.id) < rolloutPercentage
     ) {
-      return value2;
+      return dedicatedEndpoint;
     }
     return "";
   })();

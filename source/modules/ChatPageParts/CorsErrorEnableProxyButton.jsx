@@ -10,15 +10,15 @@ import { useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 export function CorsErrorEnableProxyButton({ modelID, modelInfo }) {
   const { i18n } = useLingui();
-  const [flag, setFlag] = useState(false);
-  const [flag2, setFlag2] = useState(false);
+  const [isProxyEnabled, setIsProxyEnabled] = useState(false);
+  const [isCorsBlocked, setIsCorsBlocked] = useState(false);
   const [modelsSettings, setModelsSettings] = useModelsSettings({});
   const { getProviderWithSettingsByID, isProviderOverriddenByProfile } =
     useProviders();
   useMountEffect(() => {
-    callback();
+    checkCorsBlocked();
   });
-  const callback = async () => {
+  const checkCorsBlocked = async () => {
     const url = (() => {
       if (!modelInfo || modelInfo.apiType === "setapp") return null;
       if (modelInfo.endpoint) return modelInfo.endpoint;
@@ -35,9 +35,9 @@ export function CorsErrorEnableProxyButton({ modelID, modelInfo }) {
       return null;
     })();
     if (url) {
-      setFlag2((await checkEndpointReachability(url)).isCORSBlocked);
+      setIsCorsBlocked((await checkEndpointReachability(url)).isCORSBlocked);
     } else {
-      setFlag2(false);
+      setIsCorsBlocked(false);
     }
   };
   const handleClick = async (event) => {
@@ -51,7 +51,7 @@ export function CorsErrorEnableProxyButton({ modelID, modelInfo }) {
         expireTypingMindProxyAt: amount,
       },
     }));
-    setFlag(true);
+    setIsProxyEnabled(true);
   };
   if (!modelInfo) return null;
   const provider = modelInfo.providerID
@@ -70,10 +70,10 @@ export function CorsErrorEnableProxyButton({ modelID, modelInfo }) {
     i18n,
     text: found?.label,
   });
-  if (!flag2) {
+  if (!isCorsBlocked) {
     return null;
   }
-  if (flag) {
+  if (isProxyEnabled) {
     return (
       <Stack my="4" weight="semibold" textSize="sm" className="text-green-500">
         <Trans

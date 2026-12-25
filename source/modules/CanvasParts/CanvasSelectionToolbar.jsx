@@ -8,11 +8,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 export const CanvasSelectionToolbar = ({ editorRef, children }) => {
   const [lexicalComposerContext] = useLexicalComposerContext();
-  const [flag, setFlag] = useState(false);
+  const [isVisible, setIsVisible] = useState(false);
   const divRef = useRef(null);
   const handleSelectionchange = useCallback(() => {
     lexicalComposerContext.getEditorState().read(() => {
-      setFlag(false);
+      setIsVisible(false);
       if (lexicalComposerContext.isComposing()) return;
       const node = $getSelection();
       const selection = window.getSelection();
@@ -23,30 +23,31 @@ export const CanvasSelectionToolbar = ({ editorRef, children }) => {
           element === null ||
           !element.contains(selection.anchorNode))
       ) {
-        setFlag(false);
+        setIsVisible(false);
         return;
       }
       if (!$isRangeSelection(node)) return;
       const replaced = node.getTextContent().replace(/\n/g, "");
       if (!(node.isCollapsed() || replaced === "")) {
-        setFlag(true);
+        setIsVisible(true);
       }
     });
   }, [lexicalComposerContext]);
-  const callback = useCallback(() => {
+  const updatePosition = useCallback(() => {
     if (divRef?.current && editorRef.current) {
       lexicalComposerContext.read(() => {
-        const value = $getSelection().isBackward();
+        const isBackward = $getSelection().isBackward();
         const rect = editorRef.current.getBoundingClientRect();
         const rect2 = divRef.current.getBoundingClientRect();
         const selection = window.getSelection();
         if (!selection || selection.rangeCount === 0) return;
         const list = selection.getRangeAt(0).getClientRects();
         if (!list.length) return;
-        const listEntry = value ? list[0] : list[list.length - 1];
+        const listEntry = isBackward ? list[0] : list[list.length - 1];
         if (!listEntry) return;
-        let amount = (value ? listEntry.left : listEntry.right) - rect.left;
-        let height = value
+        let amount =
+          (isBackward ? listEntry.left : listEntry.right) - rect.left;
+        let height = isBackward
           ? listEntry.top - rect.top - 30
           : listEntry.bottom - rect.top + 10;
         if (amount + rect2.width > rect.width) {
@@ -76,22 +77,22 @@ export const CanvasSelectionToolbar = ({ editorRef, children }) => {
         }),
         lexicalComposerContext.registerRootListener(() => {
           if (lexicalComposerContext.getRootElement() === null) {
-            setFlag(false);
+            setIsVisible(false);
           }
         }),
       ),
     [lexicalComposerContext, handleSelectionchange],
   );
   useEffect(() => {
-    if (flag) {
-      callback();
+    if (isVisible) {
+      updatePosition();
       return lexicalComposerContext.registerUpdateListener(() => {
-        callback();
+        updatePosition();
       });
     }
-  }, [lexicalComposerContext, flag, callback]);
+  }, [lexicalComposerContext, isVisible, updatePosition]);
   useEffect(() => {
-    if (!divRef?.current || !flag) return;
+    if (!divRef?.current || !isVisible) return;
     const handleMousemove = (event) => {
       if (
         divRef?.current &&
@@ -100,8 +101,8 @@ export const CanvasSelectionToolbar = ({ editorRef, children }) => {
       ) {
         const clientX = event.clientX;
         const clientY = event.clientY;
-        const value = document.elementFromPoint(clientX, clientY);
-        if (!divRef.current.contains(value)) {
+        const element = document.elementFromPoint(clientX, clientY);
+        if (!divRef.current.contains(element)) {
           divRef.current.style.pointerEvents = "none";
         }
       }
@@ -117,8 +118,8 @@ export const CanvasSelectionToolbar = ({ editorRef, children }) => {
       document.removeEventListener("mousemove", handleMousemove);
       document.removeEventListener("mouseup", handleMouseup);
     };
-  }, [flag]);
-  return flag && editorRef.current
+  }, [isVisible]);
+  return isVisible && editorRef.current
     ? createPortal(
         <div ref={divRef} className="absolute z-10 top-0 start-0">
           {children}

@@ -204,12 +204,12 @@ export const readOVERRIDEHOSTEDCOMPLETIONENDPOINT = async ({
             delete result.outputOrder;
             if (Array.isArray(result.content)) {
               result.content = result.content
-                .map((item2) =>
-                  item2 && typeof item2 == "object"
-                    ? item2.type === "thinking"
+                .map((contentPart) =>
+                  contentPart && typeof contentPart == "object"
+                    ? contentPart.type === "thinking"
                       ? null
-                      : omitKeysDeep(item2, signatureFieldNames)
-                    : item2,
+                      : omitKeysDeep(contentPart, signatureFieldNames)
+                    : contentPart,
                 )
                 .filter(Boolean);
             }

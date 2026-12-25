@@ -1,8 +1,8 @@
 export function chatWorkspaceEffect({
   hasSendFirstMessage,
-  recordResultCallback: callback5,
+  recordResultCallback: refreshChats,
   ref,
-  recordResultRef: ref3,
+  recordResultRef: verifyLicenseKeyRef,
   setFlag23: setFlag,
   setFlag24,
   syncEventRef,
@@ -10,41 +10,47 @@ export function chatWorkspaceEffect({
 }) {
   let current;
   current = syncEventRef.current;
-  const value = () => {
+  const handleSyncStarted = () => {
     if (!(syncInitiatedOnDevice || hasSendFirstMessage())) {
       setFlag(true);
     }
   };
-  const value3 = ({ chatsChanged = true } = {}) => {
-    const callback2 = () => {
+  const handleSyncCompleted = ({ chatsChanged = true } = {}) => {
+    const finishSync = () => {
       setFlag(false);
       setFlag24(true);
     };
     if (chatsChanged) {
-      callback5().then(callback2);
+      refreshChats().then(finishSync);
     } else {
-      callback2();
+      finishSync();
     }
-    ref3.current();
-    current.off("syncStarted", value);
+    verifyLicenseKeyRef.current();
+    current.off("syncStarted", handleSyncStarted);
   };
-  const value4 = (value6) => {
-    const value7 = ref.current[value6];
-    if (value7) {
-      value7.reloadMessages();
+  const handleChatUpdated = (chatID) => {
+    const chatController = ref.current[chatID];
+    if (chatController) {
+      chatController.reloadMessages();
     }
   };
-  const value5 = (value6) => {
-    ref.current[value6]?.reloadChatAttachmentRegistry();
+  const handleAttachmentRegistryUpdated = (chatID) => {
+    ref.current[chatID]?.reloadChatAttachmentRegistry();
   };
-  current.on("syncStarted", value);
-  current.on("syncCompleted", value3);
-  current.on("syncChatUpdated", value4);
-  current.on("syncChatAttachmentRegistryUpdated", value5);
+  current.on("syncStarted", handleSyncStarted);
+  current.on("syncCompleted", handleSyncCompleted);
+  current.on("syncChatUpdated", handleChatUpdated);
+  current.on(
+    "syncChatAttachmentRegistryUpdated",
+    handleAttachmentRegistryUpdated,
+  );
   return () => {
-    current.off("syncStarted", value);
-    current.off("syncCompleted", value3);
-    current.off("syncChatUpdated", value4);
-    current.off("syncChatAttachmentRegistryUpdated", value5);
+    current.off("syncStarted", handleSyncStarted);
+    current.off("syncCompleted", handleSyncCompleted);
+    current.off("syncChatUpdated", handleChatUpdated);
+    current.off(
+      "syncChatAttachmentRegistryUpdated",
+      handleAttachmentRegistryUpdated,
+    );
   };
 }

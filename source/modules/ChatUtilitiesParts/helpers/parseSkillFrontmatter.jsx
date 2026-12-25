@@ -1,6 +1,6 @@
 import JsYamlJsYaml from "js-yaml";
 export const parseSkillFrontmatter = (text) => {
-  let object;
+  let parsedYaml;
   const warnings = [];
   if (typeof text != "string")
     return {
@@ -23,7 +23,7 @@ export const parseSkillFrontmatter = (text) => {
   const matchEntry = match[1];
   const trimmed = (match[2] || "").trim();
   try {
-    object = JsYamlJsYaml.load(matchEntry, {
+    parsedYaml = JsYamlJsYaml.load(matchEntry, {
       schema: JsYamlJsYaml.FAILSAFE_SCHEMA,
     });
   } catch (error) {
@@ -37,8 +37,8 @@ export const parseSkillFrontmatter = (text) => {
   }
   return {
     frontmatter:
-      object && typeof object == "object" && !Array.isArray(object)
-        ? object
+      parsedYaml && typeof parsedYaml == "object" && !Array.isArray(parsedYaml)
+        ? parsedYaml
         : {},
     body: trimmed,
     rawFrontmatter: matchEntry,

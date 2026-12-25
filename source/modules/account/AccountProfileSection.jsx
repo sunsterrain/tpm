@@ -30,21 +30,21 @@ const toProfileFormValues = (profile) => ({
   aboutMe: profile?.aboutMe || "",
 });
 function AccountProfileSection() {
-  const { i18n, _: _10 } = useLingui();
+  const { i18n, _: translate } = useLingui();
   const { user, loadUser } = useHostedUser();
   const [state, setState] = useState(() => toProfileFormValues(user?.profile));
-  const [showLoadingSpinner, setFlag] = useState(false);
-  const [userMessage, setState2] = useState(null);
-  const [flag2, setFlag2] = useState(false);
+  const [showLoadingSpinner, setShowLoadingSpinner] = useState(false);
+  const [userMessage, setUserMessage] = useState(null);
+  const [showValidation, setShowValidation] = useState(false);
   const profileFormValues = toProfileFormValues(user?.profile);
   const _ = items.some((item) => state[item] !== profileFormValues[item]);
   const isMissing = !!state.firstName.trim() && !!state.lastName.trim();
-  const [flag3, setFlag3] = useState(false);
+  const [hasLoadFailed, setHasLoadFailed] = useState(false);
   const [isDisabled, setIsDisabled] = useState(false);
   const updateFlag = async () => {
-    setFlag3(false);
+    setHasLoadFailed(false);
     if (!(await loadUser())) {
-      setFlag3(true);
+      setHasLoadFailed(true);
     }
   };
   const handleClick = async () => {
@@ -62,13 +62,13 @@ function AccountProfileSection() {
   const ref = useRef(profileFormValues);
   useEffect(() => {
     const current = ref.current;
-    const callbackResult = toProfileFormValues(user?.profile);
-    ref.current = callbackResult;
+    const toProfileFormValuesResult = toProfileFormValues(user?.profile);
+    ref.current = toProfileFormValuesResult;
     if (user) {
       setState((previousState) =>
         items.some((item) => previousState[item] !== current[item])
           ? previousState
-          : callbackResult,
+          : toProfileFormValuesResult,
       );
     }
   }, [user, user?.profile]);
@@ -82,12 +82,12 @@ function AccountProfileSection() {
     event.preventDefault();
     if (_ && !isDisabled2) {
       if (!isMissing) {
-        setFlag2(true);
+        setShowValidation(true);
         return;
       }
-      setFlag2(false);
-      setFlag(true);
-      setState2(null);
+      setShowValidation(false);
+      setShowLoadingSpinner(true);
+      setUserMessage(null);
       try {
         const response = await fetch("/api/hosted-users/users/self", {
           headers: {
@@ -101,20 +101,20 @@ function AccountProfileSection() {
         });
         if (response.status >= 400) {
           const responseData = await response.json().catch(() => null);
-          setState2(responseData?.userMessage || i18n._(messageE4hqYD));
+          setUserMessage(responseData?.userMessage || i18n._(messageE4hqYD));
           return;
         }
         await loadUser();
         toast.success(
-          _10({
+          translate({
             id: "HwT181" /* Profile saved. */,
           }),
         );
       } catch (error) {
         console.error("Error on saving account information", error);
-        setState2(i18n._(messageE4hqYD));
+        setUserMessage(i18n._(messageE4hqYD));
       } finally {
-        setFlag(false);
+        setShowLoadingSpinner(false);
       }
     }
   };
@@ -126,7 +126,7 @@ function AccountProfileSection() {
       <FormTitle id="account-profile-title">
         <Trans id="vERlcd" /* Profile */ />
       </FormTitle>
-      {!user && flag3 ? (
+      {!user && hasLoadFailed ? (
         <Row
           role="alert"
           align="start"
@@ -180,9 +180,9 @@ function AccountProfileSection() {
               name="firstName"
               autoComplete="given-name"
               aria-required="true"
-              aria-invalid={flag2 && !state.firstName.trim()}
+              aria-invalid={showValidation && !state.firstName.trim()}
               aria-describedby={
-                flag2 && !state.firstName.trim()
+                showValidation && !state.firstName.trim()
                   ? "account-profile-first-name-error"
                   : undefined
               }
@@ -190,7 +190,7 @@ function AccountProfileSection() {
               onChange={handleChange}
               disabled={isDisabled2}
             />
-            {flag2 && !state.firstName.trim() ? (
+            {showValidation && !state.firstName.trim() ? (
               <Text
                 id="account-profile-first-name-error"
                 role="alert"
@@ -214,9 +214,9 @@ function AccountProfileSection() {
               name="lastName"
               autoComplete="family-name"
               aria-required="true"
-              aria-invalid={flag2 && !state.lastName.trim()}
+              aria-invalid={showValidation && !state.lastName.trim()}
               aria-describedby={
-                flag2 && !state.lastName.trim()
+                showValidation && !state.lastName.trim()
                   ? "account-profile-last-name-error"
                   : undefined
               }
@@ -224,7 +224,7 @@ function AccountProfileSection() {
               onChange={handleChange}
               disabled={isDisabled2}
             />
-            {flag2 && !state.lastName.trim() ? (
+            {showValidation && !state.lastName.trim() ? (
               <Text
                 id="account-profile-last-name-error"
                 role="alert"
@@ -245,7 +245,7 @@ function AccountProfileSection() {
             name="aboutMe"
             rows={2}
             className="py-2.5"
-            placeholder={_10({
+            placeholder={translate({
               id: "OkNqiK" /* Product designer, Growth team */,
             })}
             value={state.aboutMe}
@@ -263,8 +263,8 @@ function AccountProfileSection() {
               theme="light-slate"
               disabled={isDisabled2}
               onClick={() => {
-                setState2(null);
-                setFlag2(false);
+                setUserMessage(null);
+                setShowValidation(false);
                 setState(profileFormValues);
               }}
             >

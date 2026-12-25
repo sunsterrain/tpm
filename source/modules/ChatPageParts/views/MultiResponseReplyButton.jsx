@@ -5,20 +5,21 @@ import { Button } from "../../components/ui/Button.jsx";
 import { ReplyIcon } from "../../icons/ReplyIcon.jsx";
 import { Trans } from "@lingui/react";
 export function MultiResponseReplyButton({ onSend }) {
-  const [showDocumentUploadAndTextInput, setFlag] = useState(false);
+  const [showDocumentUploadAndTextInput, setShowDocumentUploadAndTextInput] =
+    useState(false);
   return (
     <Stack mt="2">
       {showDocumentUploadAndTextInput ? (
         <DocumentUploadAndTextInput
           onSend={(event) => {
             onSend(event);
-            setFlag(false);
+            setShowDocumentUploadAndTextInput(false);
           }}
         />
       ) : (
         <Button
           data-element-id="multi-response-reply-button"
-          onClick={() => setFlag(true)}
+          onClick={() => setShowDocumentUploadAndTextInput(true)}
           weight="semibold"
           layout="inlineRow"
           gap="2"

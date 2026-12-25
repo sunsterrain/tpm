@@ -37,7 +37,7 @@ export const AdminLimitsRulesetForm = ({
   ],
 }) => {
   const { i18n, _ } = useLingui();
-  const [groupName, setValue] = useState(group.name);
+  const [groupName, setGroupName] = useState(group.name);
   const [rules, setRules] = useState(group.rules || []);
   const [text, setText] = useState("");
   const [isDisabled, setIsDisabled] = useState("");
@@ -57,7 +57,7 @@ export const AdminLimitsRulesetForm = ({
         );
         return;
       }
-      const value2 = {
+      const savedGroup = {
         id: group.id || group.tempID || uuidv4(),
         name: groupName,
         rules: normalizeRuleNumbers(rules),
@@ -70,14 +70,14 @@ export const AdminLimitsRulesetForm = ({
                   "Content-Type": "application/json",
                 },
                 method: "PATCH",
-                body: JSON.stringify(value2),
+                body: JSON.stringify(savedGroup),
               })
             : await fetch("/api/hosted/limit-groups", {
                 headers: {
                   "Content-Type": "application/json",
                 },
                 method: "POST",
-                body: JSON.stringify(value2),
+                body: JSON.stringify(savedGroup),
               })
         ).ok
       ) {
@@ -89,7 +89,7 @@ export const AdminLimitsRulesetForm = ({
           id: "AKZN8U" /* Saved! */,
         }),
       );
-      onSaved?.(value2);
+      onSaved?.(savedGroup);
     } catch (error) {
       setText(i18n._(messageFWsBTs));
     } finally {
@@ -130,7 +130,7 @@ export const AdminLimitsRulesetForm = ({
             id: "nUY_TW" /* Ruleset name */,
           })}
           value={groupName}
-          onChange={(event) => setValue(event.target.value)}
+          onChange={(event) => setGroupName(event.target.value)}
           required={true}
         />
       </FieldLabel>

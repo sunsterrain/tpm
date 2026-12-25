@@ -58,7 +58,7 @@ export function PluginEditor({
   }));
   const [plugin2, setPlugin] = useState(null);
   const [state, setState] = useState(null);
-  const items = [
+  const tabList = [
     {
       id: "manually",
       label: _({
@@ -72,19 +72,23 @@ export function PluginEditor({
       }),
     },
   ];
-  const [text, setText] = useState("manually");
-  const [pluginFunctions2, setState2] = useState(plugin.pluginFunctions || []);
+  const [tabID, setTabID] = useState("manually");
+  const [pluginFunctions2, setPluginFunctions2] = useState(
+    plugin.pluginFunctions || [],
+  );
   const [permissions, setPermissions] = useState(plugin.permissions || []);
-  const [pluginTitle, setState3] = useState(plugin.title);
-  const [src, setState4] = useState(plugin.iconURL);
-  const [overviewMarkdown2, setState5] = useState(plugin.overviewMarkdown);
-  const [json, setState6] = useState(
+  const [pluginTitle, setPluginTitle] = useState(plugin.title);
+  const [src, setSrc] = useState(plugin.iconURL);
+  const [overviewMarkdown2, setOverviewMarkdown2] = useState(
+    plugin.overviewMarkdown,
+  );
+  const [json, setJson] = useState(
     plugin.userSettings ? JSON.stringify(plugin.userSettings, null, 2) : null,
   );
   const [dynamicContextEndpoints, setDynamicContextEndpoints] = useState(
     plugin.dynamicContextEndpoints || [],
   );
-  const [authenticationType2, setState7] = useState(
+  const [authenticationType2, setAuthenticationType2] = useState(
     plugin.authenticationType || "AUTH_TYPE_NONE",
   );
   const [oauthConfig, setOauthConfig] = useState(plugin.oauthConfig || null);
@@ -92,15 +96,15 @@ export function PluginEditor({
     plugin.sharedOAuthConnectionID || null,
   );
   const [error, setError] = useState(null);
-  const [pluginFunctionID, setState8] = useState(null);
-  const [pluginJSON, setState9] = useState(
+  const [pluginFunctionID, setPluginFunctionID] = useState(null);
+  const [pluginJSON, setPluginJSON] = useState(
     plugin ? JSON.stringify(plugin, null, 2) : "",
   );
   const { links } = useChatRuntimeContext().serverHostConfig || {};
-  const runTestHttpAction = async (value, value2 = {}) => {
-    let value3;
+  const runTestHttpAction = async (httpActionToTest, testVariables = {}) => {
+    let parsedVariables;
     try {
-      value3 = json && JSON.parse(json);
+      parsedVariables = json && JSON.parse(json);
     } catch (error) {
       throw Error(
         _({
@@ -109,13 +113,13 @@ export function PluginEditor({
       );
     }
     const options = {
-      ...resolveVariableDefaults({}, value3 || []),
-      ...value2,
+      ...resolveVariableDefaults({}, parsedVariables || []),
+      ...testVariables,
     };
-    PluginImportAndValidation.validateHTTPAction(value);
+    PluginImportAndValidation.validateHTTPAction(httpActionToTest);
     return httpActionTestFunction
-      ? await httpActionTestFunction(value, options)
-      : await runHTTPAction(value, options);
+      ? await httpActionTestFunction(httpActionToTest, options)
+      : await runHTTPAction(httpActionToTest, options);
   };
   const getPluginFunctions2 = useMemo(
     () =>
@@ -125,7 +129,7 @@ export function PluginEditor({
       }),
     [pluginFunctions2, plugin],
   );
-  const callback = useCallback(() => {
+  const buildPlugin = useCallback(() => {
     let id;
     let title;
     let iconURL;
@@ -138,7 +142,7 @@ export function PluginEditor({
     let sharedOAuthConnectionID2;
     let pluginFunctions;
     let pluginFunction;
-    if (text === "json") {
+    if (tabID === "json") {
       try {
         const parsed = JSON.parse(pluginJSON);
         ({
@@ -263,7 +267,7 @@ export function PluginEditor({
       syncedAt: null,
     };
   }, [
-    text,
+    tabID,
     pluginTitle,
     src,
     overviewMarkdown2,
@@ -282,7 +286,7 @@ export function PluginEditor({
   const handleClick = () => {
     setError("");
     try {
-      const callbackResult = callback();
+      const callbackResult = buildPlugin();
       onSaved(callbackResult);
     } catch (error) {
       if (error instanceof PluginValidationError) {
@@ -304,21 +308,21 @@ export function PluginEditor({
       ? ["OAUTH_PLUGIN_ACCESS_TOKEN"]
       : []),
   ];
-  const value7 = useMemo(() => {
+  const draftPlugin = useMemo(() => {
     try {
-      return callback();
+      return buildPlugin();
     } catch (error) {
       return null;
     }
-  }, [callback]);
-  const value8 = useMemo(
-    () => plugin2 && stableStringify(value7) !== stableStringify(plugin2),
-    [value7, plugin2],
+  }, [buildPlugin]);
+  const hasUnsavedChanges = useMemo(
+    () => plugin2 && stableStringify(draftPlugin) !== stableStringify(plugin2),
+    [draftPlugin, plugin2],
   );
   const handleClick2 = () => {
     let plugin;
     try {
-      plugin = callback();
+      plugin = buildPlugin();
     } catch (error) {
       if (error instanceof PluginValidationError) {
         toast.error(
@@ -482,24 +486,24 @@ export function PluginEditor({
         <PluginsEditorModeTab
           isSystemPlugin={isSystemPlugin}
           plugin={plugin}
-          tabList={items}
-          tabID={text}
-          setText={setText}
+          tabList={tabList}
+          tabID={tabID}
+          setText={setTabID}
           loading={loading}
           readOnly={readOnly}
-          U10={_}
+          _={_}
           pluginTitle={pluginTitle}
-          setState={setState3}
+          setState={setPluginTitle}
           src={src}
-          handleUploaded={setState4}
+          handleUploaded={setSrc}
           overviewMarkdown={overviewMarkdown2}
-          setState2={setState5}
+          setState2={setOverviewMarkdown2}
           json={json}
           links={links}
-          setState3={setState6}
+          setState3={setJson}
           mapped={mapped}
           authenticationType={authenticationType2}
-          setState4={setState7}
+          setState4={setAuthenticationType2}
           oauthConfig={oauthConfig}
           setOauthConfig={setOauthConfig}
           setSharedOAuthConnectionID={setSharedOAuthConnectionID}
@@ -516,10 +520,10 @@ export function PluginEditor({
           runTestHttpAction={runTestHttpAction}
           pluginFunctionID={pluginFunctionID}
           pluginFunctions={pluginFunctions2}
-          setState5={setState2}
-          setState6={setState8}
+          setState5={setPluginFunctions2}
+          setState6={setPluginFunctionID}
           pluginJSON={pluginJSON}
-          setState7={setState9}
+          setState7={setPluginJSON}
           error={error}
           setError={setError}
           extraHTTPActionVariables={extraHTTPActionVariables}
@@ -535,7 +539,7 @@ export function PluginEditor({
                 grow
                 className="min-h-[calc(100vh-50px)]"
               >
-                {value8 ? (
+                {hasUnsavedChanges ? (
                   <WrappingRow
                     position="absolute"
                     className="inset-0 z-10"

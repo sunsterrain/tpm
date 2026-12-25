@@ -36,18 +36,18 @@ export function AccountSecuritySectionView({
   sectionRef,
   divRef,
   activeView,
-  Z10,
+  Z10: isRequestPending,
   mfaErrorMessage,
   refreshStatus: e_2,
   json,
   isMissing,
   EnabledView,
-  isMissing2,
+  isMissing2: enabled,
   hasAuthenticator,
   addedDate,
   isMissing3,
   matches,
-  I10,
+  _,
   setFlag,
   isMissing4,
   handleUpdateState,
@@ -76,7 +76,7 @@ export function AccountSecuritySectionView({
   loading,
   error,
   handleRefreshStatus2,
-  eN: eN2,
+  eN: needsProof,
   handleMfaProofCancelButtonSubmit,
   handleMfaProofCancelButtonSubmit2,
   matches4: matches3,
@@ -86,9 +86,9 @@ export function AccountSecuritySectionView({
   finishing,
   onDone,
   handleForEach,
-  eP: eP2,
+  submitSecurityForm,
   passkeyDomains,
-  value10,
+  value10: proofKey,
   divRef2,
 }) {
   return (
@@ -115,7 +115,7 @@ export function AccountSecuritySectionView({
       >
         {activeView === "overview" ? (
           <div data-element-id="user-security-overview-panel">
-            {Z10 ? (
+            {isRequestPending ? (
               <Paragraph
                 data-element-id="account-security-pending-note"
                 role="status"
@@ -174,9 +174,9 @@ export function AccountSecuritySectionView({
                   >
                     <Trans id="EIU345" /* Two-factor authentication */ />
                   </Heading>
-                  <EnabledView enabled={isMissing2} />
+                  <EnabledView enabled={enabled} />
                 </WrappingRow>
-                {isMissing2 ? (
+                {enabled ? (
                   <dl className="mt-4 divide-y divide-slate-200 dark:divide-white/10 text-sm">
                     <Column
                       data-element-id="user-security-authenticator-row"
@@ -215,7 +215,7 @@ export function AccountSecuritySectionView({
                         <button
                           type="button"
                           data-element-id="user-security-remove-authenticator-button"
-                          aria-label={I10({
+                          aria-label={_({
                             id: "OH33zi" /* Remove authenticator app */,
                           })}
                           className={joinClassNames(
@@ -339,12 +339,12 @@ export function AccountSecuritySectionView({
                   align="center"
                   gap="3"
                   className={joinClassNames(
-                    isMissing2
+                    enabled
                       ? "mt-3 border-t border-slate-200 pt-3 dark:border-white/10"
                       : "mt-4",
                   )}
                 >
-                  {isMissing2 && isMfaSatisfied ? (
+                  {enabled && isMfaSatisfied ? (
                     <MutedText
                       as="p"
                       data-element-id="user-security-required-note"
@@ -353,7 +353,7 @@ export function AccountSecuritySectionView({
                         id="t-edqY" /* Your workspace requires 2FA, so it can't be turned off. */
                       />
                     </MutedText>
-                  ) : isMissing2 ? (
+                  ) : enabled ? (
                     <button
                       type="button"
                       data-element-id="user-security-turn-off-button"
@@ -382,7 +382,7 @@ export function AccountSecuritySectionView({
               <Stack
                 data-element-id="account-security-loading"
                 role="status"
-                aria-label={I10({
+                aria-label={_({
                   id: "GMRbKz" /* Loading security settings */,
                 })}
                 layout="row"
@@ -426,7 +426,7 @@ export function AccountSecuritySectionView({
                 releasePending(userID);
                 setFlag2(false);
                 handleRefreshStatus({
-                  message: I10({
+                  message: _({
                     id: "EkBBhW" /* Authenticator app added. */,
                   }),
                 });
@@ -455,7 +455,7 @@ export function AccountSecuritySectionView({
                 releasePending(userID);
                 setFlag2(false);
                 handleRefreshStatus({
-                  message: I10({
+                  message: _({
                     id: "vX10em" /* Passkey added. */,
                   }),
                 });
@@ -480,7 +480,7 @@ export function AccountSecuritySectionView({
                 return;
               }
               handleRefreshStatus({
-                message: I10({
+                message: _({
                   id: "vX10em" /* Passkey added. */,
                 }),
               });
@@ -496,10 +496,10 @@ export function AccountSecuritySectionView({
             </Stack>
             <UserSecurityPasskeyNameFormView
               initialName={passkey.name}
-              submitLabel={I10({
+              submitLabel={_({
                 id: "Acf6vF" /* Save name */,
               })}
-              cancelLabel={I10({
+              cancelLabel={_({
                 id: "dEgA5A" /* Cancel */,
               })}
               loading={loading}
@@ -526,10 +526,10 @@ export function AccountSecuritySectionView({
                 />
               </MutedText>
             </Stack>
-            {eN2 ? (
+            {needsProof ? (
               <MfaProofCancelButtonView
                 data-element-id="user-security-remove-passkey-code-form"
-                submitLabel={I10({
+                submitLabel={_({
                   id: "IGepJ3" /* Remove passkey */,
                 })}
                 submitTheme="red"
@@ -591,10 +591,10 @@ export function AccountSecuritySectionView({
                 />
               </MutedText>
             </Stack>
-            {eN2 ? (
+            {needsProof ? (
               <MfaProofCancelButtonView
                 data-element-id="user-security-remove-authenticator-proof-form"
-                submitLabel={I10({
+                submitLabel={_({
                   id: "OH33zi" /* Remove authenticator app */,
                 })}
                 submitTheme="red"
@@ -713,26 +713,28 @@ export function AccountSecuritySectionView({
                 data-element-id="user-security-verify-form"
                 submitLabel={
                   activeView === "newCodes"
-                    ? I10({
+                    ? _({
                         id: "xMp41t" /* Get new codes */,
                       })
-                    : I10({
+                    : _({
                         id: "hY1AcQ" /* Turn off 2FA */,
                       })
                 }
                 submitTheme={activeView === "newCodes" ? "blue" : "red"}
-                onSubmit={activeView === "newCodes" ? handleForEach : eP2}
+                onSubmit={
+                  activeView === "newCodes" ? handleForEach : submitSecurityForm
+                }
                 hasAuthenticator={hasAuthenticator}
                 canUsePasskey={e$2}
                 unavailableMessage={
                   canUsePasskeysHere
-                    ? I10({
+                    ? _({
                         id: "DlIYAK" /* Your passkey doesn't work at this web address. To turn off 2FA, open your workspace at {pa... */,
                         values: {
                           passkeyDomains,
                         },
                       })
-                    : I10({
+                    : _({
                         id: "fYHT1Q" /* Passkeys don't work in this browser or app. To turn off 2FA, open your workspace at {passk... */,
                         values: {
                           passkeyDomains,
@@ -744,7 +746,7 @@ export function AccountSecuritySectionView({
                 loading={loading}
                 disabled={activeView === "newCodes" && !isMissing6}
                 error={error}
-                key={value10}
+                key={proofKey}
               />
             )}
           </div>

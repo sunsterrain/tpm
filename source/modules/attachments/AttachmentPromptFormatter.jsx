@@ -16,10 +16,10 @@ const formatAttachmentDescription = (attachment) => {
     width: metadata.width,
     height: metadata.height,
   })
-    .filter(([, value2]) => value2 != null)
+    .filter(([, attributeValue]) => attributeValue != null)
     .map(
-      ([value2, value3]) =>
-        `${value2}="${String(value3).replace(/"/g, "&quot;")}"`,
+      ([attributeName, attributeValue]) =>
+        `${attributeName}="${String(attributeValue).replace(/"/g, "&quot;")}"`,
     )
     .join(" ");
   return `<FILE ${joined} />`;

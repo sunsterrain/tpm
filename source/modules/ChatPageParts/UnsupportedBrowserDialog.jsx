@@ -12,15 +12,15 @@ export function UnsupportedBrowserDialog() {
   const serverHostConfig = useServerHostConfig();
   const managed = serverHostConfig?.managed;
   useEffect(() => {
-    let flag = true;
+    let isMounted = true;
     (async () => {
       const isIndexedDbAvailableResult = await isIndexedDbAvailable();
-      if (flag && !isIndexedDbAvailableResult) {
+      if (isMounted && !isIndexedDbAvailableResult) {
         setIsOpen(true);
       }
     })();
     return () => {
-      flag = false;
+      isMounted = false;
     };
   }, []);
   return (

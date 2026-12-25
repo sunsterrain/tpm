@@ -2,14 +2,14 @@ import { useCallback, useEffect } from "react";
 import { parseChatHash } from "../../ChatUtilities.jsx";
 import "../ChatWorkspaceHandlers/exportChats.jsx";
 export function useChatWorkspacePart({
-  callback11,
-  callback21,
-  recordResultCallback: callback3,
-  recordResultCallback2: callback4,
+  callback11: updateChatFields,
+  callback21: openChat,
+  recordResultCallback: mergeUpdatedChats,
+  recordResultCallback2: setChatsArchived,
   chatID,
   chatStoreRef,
   chats,
-  flag12,
+  flag12: hasOpenedInitialChat,
   handleNewChatRequested,
   ref,
   scheduleSync,
@@ -17,11 +17,11 @@ export function useChatWorkspacePart({
   setFlag18,
   setIsOpen10: setIsOpen,
 }) {
-  const value19 = useCallback(
+  const startCharacterChat = useCallback(
     async (character) => {
       const chatData = await chatStoreRef.current.getChatData(chatID);
       if (chatData?.folderID && !chatData.messages?.length) {
-        await callback11(chatData.id, {
+        await updateChatFields(chatData.id, {
           character: {
             id: character.id,
             title: character.title,
@@ -31,7 +31,7 @@ export function useChatWorkspacePart({
           updatedAt: new Date(),
           syncedAt: null,
         });
-        callback21({
+        openChat({
           id: chatData.id,
           title: chatData.chatTitle,
         });
@@ -40,45 +40,45 @@ export function useChatWorkspacePart({
           character,
         });
     },
-    [chatID, handleNewChatRequested, callback11, callback21],
+    [chatID, handleNewChatRequested, updateChatFields, openChat],
   );
   useEffect(() => {
     if (
       chats.length &&
-      !flag12 &&
+      !hasOpenedInitialChat &&
       (setFlag(true), window.location.hash.startsWith("#chat="))
     ) {
       const { chatId } = parseChatHash(window.location.href);
       const found = chats.find((chat) => chat.id === chatId);
       if (found) {
-        callback21(found, undefined, {
+        openChat(found, undefined, {
           replaceURL: false,
         });
       }
     }
-  }, [chats, flag12, callback21]);
+  }, [chats, hasOpenedInitialChat, openChat]);
   const updateFlag = useCallback(() => {
     setFlag18(true);
   }, []);
-  const value21 = useCallback(
-    async (value, chatTitle) => {
-      const value4 = ref.current[value];
-      if (value4) {
-        value4?.updateChatTitle(chatTitle);
+  const renameChat = useCallback(
+    async (targetChatID, chatTitle) => {
+      const chatController = ref.current[targetChatID];
+      if (chatController) {
+        chatController?.updateChatTitle(chatTitle);
       } else {
-        callback11(value, {
+        updateChatFields(targetChatID, {
           chatTitle,
           syncedAt: null,
         });
       }
     },
-    [callback11],
+    [updateChatFields],
   );
   const handleScheduleSync = useCallback(
-    async (value, tags) => {
-      callback3(
+    async (targetChatID, tags) => {
+      mergeUpdatedChats(
         await chatStoreRef.current.bulkUpdateChatFields({
-          [value]: {
+          [targetChatID]: {
             tags,
             syncedAt: null,
           },
@@ -86,7 +86,7 @@ export function useChatWorkspacePart({
       );
       scheduleSync();
     },
-    [scheduleSync, callback3],
+    [scheduleSync, mergeUpdatedChats],
   );
   const updateIsOpen = useCallback(() => {
     setIsOpen(true);
@@ -95,48 +95,48 @@ export function useChatWorkspacePart({
     setFlag18(true);
   }, []);
   const handleScheduleSync2 = useCallback(
-    async (value) => {
-      const id = value.id;
-      callback3(
+    async (chat) => {
+      const id = chat.id;
+      mergeUpdatedChats(
         await chatStoreRef.current.bulkUpdateChatFields({
           [id]: {
-            favoritedAt: value.favoritedAt ? null : new Date(),
+            favoritedAt: chat.favoritedAt ? null : new Date(),
             syncedAt: null,
           },
         }),
       );
       scheduleSync();
     },
-    [scheduleSync, callback3],
+    [scheduleSync, mergeUpdatedChats],
   );
-  const value26 = useCallback(
-    async (value) => {
-      callback4([value], false);
+  const unarchiveChat = useCallback(
+    async (targetChatID) => {
+      setChatsArchived([targetChatID], false);
     },
-    [callback4],
+    [setChatsArchived],
   );
-  const value27 = useCallback(
-    async (value) => {
-      callback4(value, false);
+  const unarchiveChats = useCallback(
+    async (chatIDs) => {
+      setChatsArchived(chatIDs, false);
     },
-    [callback4],
+    [setChatsArchived],
   );
-  const value28 = useCallback(
-    async (value) => {
-      callback4([value], true);
+  const archiveChat = useCallback(
+    async (targetChatID) => {
+      setChatsArchived([targetChatID], true);
     },
-    [callback4],
+    [setChatsArchived],
   );
   return {
-    value19,
+    value19: startCharacterChat,
     value20: updateFlag,
-    value21,
+    value21: renameChat,
     value22: handleScheduleSync,
     value23: updateIsOpen,
     value24: updateFlag2,
     value25: handleScheduleSync2,
-    value26,
-    value27,
-    value28,
+    value26: unarchiveChat,
+    value27: unarchiveChats,
+    value28: archiveChat,
   };
 }

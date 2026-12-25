@@ -29,13 +29,13 @@ export function CloudStorageTitleButton({ showExpandControl = true }) {
   const { i18n } = useLingui();
   const [text, setText] = useState("YEARLY");
   const [isDisabled, setIsDisabled] = useState(false);
-  const [text2, setText2] = useState("");
-  const [flag, setFlag] = useState(false);
+  const [balanceText, setBalanceText] = useState("");
+  const [isShowingAll, setIsShowingAll] = useState(false);
   const [isOpen, setIsOpen] = useState(!showExpandControl);
-  const [usePaddle, setFlag2] = useState(true);
+  const [usePaddle, setUsePaddle] = useState(true);
   const handleClick = async () => {
     setIsDisabled(true);
-    setText2("");
+    setBalanceText("");
     try {
       const response = await fetch(
         resolveApiOrigin() + "/api/cloud/storage/buy-more",
@@ -54,7 +54,7 @@ export function CloudStorageTitleButton({ showExpandControl = true }) {
       );
       if (response.status >= 400) {
         const data = await response.json();
-        setText2(
+        setBalanceText(
           ((responseData) => {
             if (responseData?.errorCode === "stripe_subscription_renewing")
               return i18n._(messageWR9573);
@@ -89,19 +89,19 @@ export function CloudStorageTitleButton({ showExpandControl = true }) {
         return;
       }
       if (!response.ok) {
-        setText2(i18n._(messageFWsBTs2));
+        setBalanceText(i18n._(messageFWsBTs2));
         setIsDisabled(false);
         return;
       }
       const responseData = await response.json();
       if (!responseData || !responseData.url) {
-        setText2(i18n._(messageFWsBTs2));
+        setBalanceText(i18n._(messageFWsBTs2));
         setIsDisabled(false);
         return;
       }
       window.location.href = responseData.url;
     } catch (error) {
-      setText2(i18n._(messageFWsBTs2));
+      setBalanceText(i18n._(messageFWsBTs2));
       console.error(error);
     }
     setIsDisabled(false);
@@ -126,7 +126,7 @@ export function CloudStorageTitleButton({ showExpandControl = true }) {
           onClick={() => {
             window.__DEBUG_COUNTER = (window.__DEBUG_COUNTER || 0) + 1;
             if (window.__DEBUG_COUNTER >= 5) {
-              setFlag2(false);
+              setUsePaddle(false);
             }
           }}
           antialiased
@@ -249,7 +249,7 @@ export function CloudStorageTitleButton({ showExpandControl = true }) {
             ],
           },
         ]
-          .filter((item) => !!flag || !item.more)
+          .filter((item) => !!isShowingAll || !item.more)
           .map((item) => (
             <label
               data-element-id="cloud-storage-plan-item"
@@ -333,10 +333,10 @@ export function CloudStorageTitleButton({ showExpandControl = true }) {
           ))}
       </ResponsiveGrid>
       <SplitRow className="flex-row" gap="2">
-        {flag ? null : (
+        {isShowingAll ? null : (
           <LinkButton
             data-element-id="cloud-storage-show-more-button"
-            onClick={() => setFlag(true)}
+            onClick={() => setIsShowingAll(true)}
             variant="linkSoft"
             layout="rowCenter"
             gap="1"
@@ -370,12 +370,12 @@ export function CloudStorageTitleButton({ showExpandControl = true }) {
           </span>
         </Button>
       </SplitRow>
-      {text2 ? (
+      {balanceText ? (
         <div
           role="alert"
           className="text-sm text-red-600 dark:text-red-400 text-center text-balance"
         >
-          {text2}
+          {balanceText}
         </div>
       ) : null}
       <div className="text-start text-xs text-slate-500 dark:text-slate-300">

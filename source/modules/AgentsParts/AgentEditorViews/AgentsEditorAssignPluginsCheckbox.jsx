@@ -11,7 +11,7 @@ import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { TextLink } from "../../components/ui/TextLink.jsx";
 export function AgentsEditorAssignPluginsCheckbox({
   agentEditorRenderers,
-  D10,
+  _,
   enabled3: enabled,
   renderSpan,
   agentEditorState,
@@ -40,7 +40,7 @@ export function AgentsEditorAssignPluginsCheckbox({
       </Paragraph>
       {agentEditorRenderers({
         sectionCode: "assigned-tools",
-        title: D10({
+        title: _({
           id: "mNl4Hf" /* Assigned tools */,
         }),
         indicator: () => {
@@ -56,10 +56,10 @@ export function AgentsEditorAssignPluginsCheckbox({
             <LabeledToggleSwitch
               data-element-id="agents-editor-assign-plugins-checkbox"
               className="text-gray-200"
-              label={D10({
+              label={_({
                 id: "OW-aXt" /* Assign tools & skills for this AI agent */,
               })}
-              description={D10({
+              description={_({
                 id: "RmySwq" /* Users can't change the assigned tools, MCP connectors, skills, or plugins when using this... */,
               })}
               enabled={enabled}
@@ -105,9 +105,9 @@ export function AgentsEditorAssignPluginsCheckbox({
                                   data-element-key={item.id}
                                   type="button"
                                   onClick={() => {
-                                    setState((value) => {
+                                    setState((previous) => {
                                       const result = {
-                                        ...value,
+                                        ...previous,
                                       };
                                       delete result[item.id];
                                       return result;
@@ -115,7 +115,7 @@ export function AgentsEditorAssignPluginsCheckbox({
                                   }}
                                   className="text-sm font-semibold text-red-600 hover:underline"
                                   data-tooltip-id="global"
-                                  data-tooltip-content={D10({
+                                  data-tooltip-content={_({
                                     id: "jGH3eg" /* This item is no longer available. */,
                                   })}
                                 >
@@ -135,25 +135,25 @@ export function AgentsEditorAssignPluginsCheckbox({
                 {allPlugins?.length > 0 ? (
                   <>
                     {component({
-                      title: D10({
+                      title: _({
                         id: "7rAV9D" /* Provider tools */,
                       }),
                       plugins: agentEditorStateValue2.modelTools,
                     })}
                     {component({
-                      title: D10({
+                      title: _({
                         id: "nA8kxD" /* MCP */,
                       }),
                       plugins: agentEditorStateValue2.mcp,
                     })}
                     {component({
-                      title: D10({
+                      title: _({
                         id: "PCSkw2" /* Skills */,
                       }),
                       plugins: agentEditorStateValue2.skills,
                     })}
                     {component({
-                      title: D10({
+                      title: _({
                         id: "ohUJJM" /* Plugins */,
                       }),
                       plugins: agentEditorStateValue2.plugins,
@@ -194,22 +194,22 @@ export function AgentsEditorAssignPluginsCheckbox({
       })}
       {agentEditorRenderers({
         sectionCode: "text-to-speech",
-        title: D10({
+        title: _({
           id: "TTBVi5" /* Text-to-speech */,
         }),
         indicator: () => {
           if (enabled4)
             return renderSpan(
               speechSettings?.speechSource === "openai-text-to-speech"
-                ? D10({
+                ? _({
                     id: "GAv_8X" /* OpenAI TTS */,
                   })
                 : speechSettings?.speechSource === "elevenlabs"
-                  ? D10({
+                  ? _({
                       id: "o2is_9" /* ElevenLabs TTS */,
                     })
                   : speechSettings?.speechSource === "browser"
-                    ? D10({
+                    ? _({
                         id: "NKHjNY" /* Browser TTS */,
                       })
                     : null,
@@ -220,7 +220,7 @@ export function AgentsEditorAssignPluginsCheckbox({
             <LabeledToggleSwitch
               data-element-id="agents-editor-assign-speech-checkbox"
               className="text-gray-200"
-              label={D10({
+              label={_({
                 id: "-hGIlR" /* Assign text-to-speech settings for this AI agent */,
               })}
               enabled={enabled4}

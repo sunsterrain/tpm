@@ -9,11 +9,11 @@ export async function persistChatAfterReply(
     scrollChatTo,
     scrollChatThrottled,
     focusTextInput,
-    callback19,
+    showRecentMessages,
     getWelcomeMessages,
-    callback30,
-    callback31,
-    callback32,
+    getActiveResponseGenerators,
+    requestMultiResponses,
+    getMainResponse,
     getChatTitle,
     clearDraft,
     chatController,
@@ -22,8 +22,8 @@ export async function persistChatAfterReply(
     fallbackCharacter,
     fallbackModel,
     isTemporaryChat,
-    isMultiModel: matches,
-    isMultiModelResponseShown: matches8,
+    isMultiModel,
+    isMultiModelResponseShown,
     messages,
     modelInfo,
     onNewChatPersisted,
@@ -64,11 +64,11 @@ export async function persistChatAfterReply(
   await chatController.saveAttachments(attachments);
   const pickOutputSettingsResult =
     pickOutputSettings(activeModelParameters) || {};
-  const callback6 = (value6) => ({
-    ...value6,
+  const withOutputSettings = (queuedMessage) => ({
+    ...queuedMessage,
     outputSettings: pickOutputSettingsResult,
   });
-  const callback6Result = callback6({
+  const withOutputSettingsResult = withOutputSettings({
     ...(typeof args == "string"
       ? {
           role: "user",
@@ -78,11 +78,11 @@ export async function persistChatAfterReply(
     uuid: uuidv4(),
     createdAt: new Date(),
   });
-  queuedMessages = queuedMessages?.map(callback6);
+  queuedMessages = queuedMessages?.map(withOutputSettings);
   const mainChatGenerator = chatController.getMainChatGenerator();
   if (mainChatGenerator) {
     if (mainChatGenerator.canQueueDuringGeneration) {
-      [callback6Result, ...(queuedMessages || [])].forEach((item) => {
+      [withOutputSettingsResult, ...(queuedMessages || [])].forEach((item) => {
         mainChatGenerator.addToQueue(item);
       });
       trackVercelEvent("queue-message");
@@ -90,60 +90,62 @@ export async function persistChatAfterReply(
     return;
   }
   const items = [...(persisted ? [] : getWelcomeMessages()), ...messages];
-  callback19();
-  if (matches) {
-    if (matches8) {
-      const callback30Result = callback30();
+  showRecentMessages();
+  if (isMultiModel) {
+    if (isMultiModelResponseShown) {
+      const activeResponseGenerators = getActiveResponseGenerators();
       for (const response of (list = structuredClone([...items]))[
         list.length - 1
       ].responses) {
-        if (callback30Result[response.id]) {
-          [callback6Result, ...(queuedMessages || [])].forEach((item2) => {
-            callback30Result[response.id].addToQueue(item2);
-          });
+        if (activeResponseGenerators[response.id]) {
+          [withOutputSettingsResult, ...(queuedMessages || [])].forEach(
+            (queuedMessage) => {
+              activeResponseGenerators[response.id].addToQueue(queuedMessage);
+            },
+          );
           continue;
         }
         response.messages = [
           ...(response.messages || []),
           {
-            ...callback6Result,
+            ...withOutputSettingsResult,
             uuid: uuidv4(),
           },
         ];
       }
-    } else list = [...items, callback6Result];
+    } else list = [...items, withOutputSettingsResult];
     persistMessages(list);
-    callback31(list, {
+    requestMultiResponses(list, {
       queuedMessages,
     });
   } else {
-    list = [...items, callback6Result];
+    list = [...items, withOutputSettingsResult];
     persistMessages(list);
-    callback32(list, {
+    getMainResponse(list, {
       queuedMessages,
     });
   }
   if (!chatTitle && automaticTitle) {
     getChatTitle(list);
   }
-  if (matches8) scrollChatThrottled();
+  if (isMultiModelResponseShown) scrollChatThrottled();
   else {
-    var list2 = list;
+    var messagesSnapshot = list;
     setTimeout(() => {
-      const role = list2[list2.length - 1]?.role;
+      const role = messagesSnapshot[messagesSnapshot.length - 1]?.role;
       if (!(role !== "user" && streaming)) {
-        ((value6 = "end", value15) => {
+        ((position = "end", force) => {
           const elements = document.querySelectorAll(".response-block");
           const element = elements[elements.length - 1];
           scrollChatTo(
             Math.max(
               element?.offsetTop -
                 100 +
-                (value6 === "end" ? element?.offsetHeight : 0),
+                (position === "end" ? element?.offsetHeight : 0),
               0,
             ),
             true,
-            value15,
+            force,
           );
         })(
           role === "user" ? "end" : "beginning",

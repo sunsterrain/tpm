@@ -191,8 +191,8 @@ export function createModelResponseGenerator() {
         withCache: cacheController,
         signal: this.abortController.signal,
       });
-      this.dynamicContextManager.onEndpointsChange((value) => {
-        this._sendEvent("dynamicContextEndpointsUpdated", value);
+      this.dynamicContextManager.onEndpointsChange((endpoints) => {
+        this._sendEvent("dynamicContextEndpointsUpdated", endpoints);
       });
     }
     getID = () => this.id;
@@ -201,24 +201,24 @@ export function createModelResponseGenerator() {
     async run(...args) {
       return run.call(this, ...args);
     }
-    getFirstResponseMessage = async (value) =>
+    getFirstResponseMessage = async (runOptions) =>
       new Promise((resolve, reject) => {
-        const callback = () => {
-          this.off(INTERNAL_MESSAGES_ADDED, helper);
+        const cleanUp = () => {
+          this.off(INTERNAL_MESSAGES_ADDED, handleMessagesAdded);
           this.off("error", handleReject);
         };
-        const helper = (value2) => {
-          callback();
+        const handleMessagesAdded = (addedMessages) => {
+          cleanUp();
           this.stop();
-          resolve(value2[0]);
+          resolve(addedMessages[0]);
         };
-        const handleReject = (value2) => {
-          callback();
-          reject(value2);
+        const handleReject = (error) => {
+          cleanUp();
+          reject(error);
         };
-        this.on(INTERNAL_MESSAGES_ADDED, helper);
+        this.on(INTERNAL_MESSAGES_ADDED, handleMessagesAdded);
         this.on("error", handleReject);
-        this.run(value);
+        this.run(runOptions);
       });
     stop = () => {
       this.abortController.abort();
@@ -253,9 +253,9 @@ export function createModelResponseGenerator() {
       return this._memoryStore;
     };
     _memoryCmdHandler = (...args) => memoryCmdHandler.call(this, ...args);
-    _rehydrateActivatedSkillsFromHistory = (value) => {
-      if (Array.isArray(value)) {
-        for (const item of value) {
+    _rehydrateActivatedSkillsFromHistory = (historyMessages) => {
+      if (Array.isArray(historyMessages)) {
+        for (const item of historyMessages) {
           if (item?.type === "tm_context_summary") {
             this.activatedSkillNames.clear();
             continue;
@@ -308,10 +308,10 @@ export function createModelResponseGenerator() {
       createdAt: new Date(),
       uuid: uuidv4(),
     });
-    _concealSkillContent = async (value) =>
+    _concealSkillContent = async (content) =>
       this.getConcealPluginOutputID
-        ? await this.getConcealPluginOutputID(value)
-        : value;
+        ? await this.getConcealPluginOutputID(content)
+        : content;
     _loadSkillHandler = (...args) => loadSkillHandler.call(this, ...args);
     _readSkillResourceHandler = (...args) =>
       readSkillResourceHandler.call(this, ...args);
@@ -340,32 +340,32 @@ export function createModelResponseGenerator() {
         items.map(async (item) => {
           if (
             !Array.isArray(item.content) ||
-            !item.content.some((item2) => item2?.type === SKILL_RESOURCE_TYPE)
+            !item.content.some((part) => part?.type === SKILL_RESOURCE_TYPE)
           )
             return item;
-          const items2 = (
+          const resolvedContent = (
             await Promise.all(
-              item.content.map((item2) =>
-                item2?.type === SKILL_RESOURCE_TYPE
-                  ? this._loadSkillResourceContent(item2)
-                  : item2,
+              item.content.map((contentPart) =>
+                contentPart?.type === SKILL_RESOURCE_TYPE
+                  ? this._loadSkillResourceContent(contentPart)
+                  : contentPart,
               ),
             )
-          ).flatMap((item2) =>
-            typeof item2 == "string"
+          ).flatMap((contentPart) =>
+            typeof contentPart == "string"
               ? [
                   {
                     type: "text",
-                    text: item2,
+                    text: contentPart,
                   },
                 ]
-              : item2,
+              : contentPart,
           );
           return {
             ...item,
-            content: items2.every((item2) => item2.type === "text")
-              ? items2.map((item2) => item2.text).join("\n")
-              : items2,
+            content: resolvedContent.every((part) => part.type === "text")
+              ? resolvedContent.map((part) => part.text).join("\n")
+              : resolvedContent,
           };
         }),
       );
@@ -374,8 +374,8 @@ export function createModelResponseGenerator() {
     _pluginHandler = (...args) => pluginHandler.call(this, ...args);
     _resolveAttachmentParamsForPlugin = (...args) =>
       resolveAttachmentParamsForPlugin.call(this, ...args);
-    _processAuthorizedResourcesBeforeExposing = (value) =>
-      processAuthorizedResourcesBeforeExposing.call(this, value);
+    _processAuthorizedResourcesBeforeExposing = (resources) =>
+      processAuthorizedResourcesBeforeExposing.call(this, resources);
     getPluginAccessToken = async (plugin) => {
       const pluginCredentials = await this.getPluginUserCredentialsByUUID(
         plugin.uuid,
@@ -467,33 +467,33 @@ export function createModelResponseGenerator() {
       });
     _subtituteTextFromMessages = async (items) => {
       if (!this.substituteConcealedTexts) return items;
-      const isText = (value) => value.type === "text";
-      const value2 = items.flatMap((item) =>
+      const isText = (part) => part.type === "text";
+      const contentTexts = items.flatMap((item) =>
         typeof item.content == "string"
           ? [item.content]
           : Array.isArray(item.content)
-            ? item.content.filter(isText).map((item2) => item2.text)
+            ? item.content.filter(isText).map((textPart) => textPart.text)
             : [],
       );
-      const value3 = await this.substituteConcealedTexts(value2);
+      const revealedTexts = await this.substituteConcealedTexts(contentTexts);
       let count = 0;
-      const callback2 = () => value3[count++];
+      const nextText = () => revealedTexts[count++];
       return items.map((item) =>
         typeof item.content == "string"
           ? {
               ...item,
-              content: callback2(),
+              content: nextText(),
             }
           : Array.isArray(item.content)
             ? {
                 ...item,
-                content: item.content.map((item2) =>
-                  isText(item2)
+                content: item.content.map((contentPart) =>
+                  isText(contentPart)
                     ? {
-                        ...item2,
-                        text: callback2(),
+                        ...contentPart,
+                        text: nextText(),
                       }
-                    : item2,
+                    : contentPart,
                 ),
               }
             : item,
@@ -504,7 +504,7 @@ export function createModelResponseGenerator() {
         (item) =>
           item.role !== "system" ||
           (Array.isArray(item.content)
-            ? item.content.some((item2) => item2.text?.trim())
+            ? item.content.some((part) => part.text?.trim())
             : item.content?.trim()),
       );
     _createPresignedURLsForAttachments = (...args) =>
@@ -514,11 +514,12 @@ export function createModelResponseGenerator() {
     _cutOffContextSummaries = (items) => {
       const filtered = items.filter((item) => item.role === "system");
       const filtered2 = items.filter((item) => item.role !== "system");
-      const value = filtered2.findLast(
+      const summaryMessage = filtered2.findLast(
         (item) => item.type === "tm_context_summary",
       );
-      if (!value) return items;
-      const contextCutOffAtUUID = value.contextSummary?.contextCutOffAtUUID;
+      if (!summaryMessage) return items;
+      const contextCutOffAtUUID =
+        summaryMessage.contextSummary?.contextCutOffAtUUID;
       if (!contextCutOffAtUUID) return items;
       const index = filtered2.findIndex(
         (item) => item.uuid === contextCutOffAtUUID,
@@ -530,45 +531,45 @@ export function createModelResponseGenerator() {
             {
               uuid: uuidv4(),
               role: "user",
-              content: value.contextSummary.content,
-              appliedContextSummary: value.contextSummary,
+              content: summaryMessage.contextSummary.content,
+              appliedContextSummary: summaryMessage.contextSummary,
             },
             ...filtered2.slice(index + 1),
           ];
     };
-    _createPresignedURLsForProjectTrainingFiles = async (value) => {
-      if (!this.createPresignedBlobURLs || !value?.settings?.files?.length)
-        return value;
+    _createPresignedURLsForProjectTrainingFiles = async (project) => {
+      if (!this.createPresignedBlobURLs || !project?.settings?.files?.length)
+        return project;
       const files = await this._createPresignedURLsForAttachments(
-        value.settings.files,
+        project.settings.files,
       );
       return {
-        ...value,
+        ...project,
         settings: {
-          ...value.settings,
+          ...project.settings,
           files,
         },
       };
     };
-    _createPresignedURLsForAgentTrainingFiles = (value) =>
-      createPresignedURLsForAgentTrainingFiles.call(this, value);
-    _sendEvent = (event, value2) => {
+    _createPresignedURLsForAgentTrainingFiles = (presignedURLs) =>
+      createPresignedURLsForAgentTrainingFiles.call(this, presignedURLs);
+    _sendEvent = (event, payload) => {
       if (this.emitStreamEvent) {
         this.emitStreamEvent({
           event,
-          data: value2,
+          data: payload,
         });
       } else {
-        this._emitEvent(event, value2);
+        this._emitEvent(event, payload);
       }
       if (event === "messagesAdded") {
-        this.emit(INTERNAL_MESSAGES_ADDED, value2);
+        this.emit(INTERNAL_MESSAGES_ADDED, payload);
       }
     };
-    _emitEvent = (value, value2) => {
-      this.emit(value, value2);
+    _emitEvent = (eventName, payload) => {
+      this.emit(eventName, payload);
       if (this.onEventSent) {
-        this.onEventSent(value, value2);
+        this.onEventSent(eventName, payload);
       }
     };
     _checkDuplicatePlugins = (items) => {
@@ -587,25 +588,25 @@ export function createModelResponseGenerator() {
           }
         }
       }
-      const items2 = [];
+      const duplicates = [];
       for (const [key, list] of map.entries()) {
         if (list.length > 1) {
-          items2.push({
+          duplicates.push({
             name: key,
             titles: list,
           });
         }
       }
-      return items2;
+      return duplicates;
     };
     _extractFunctionsFromPlugin = (...args) =>
       extractFunctionsFromPlugin.call(this, ...args);
-    _getPluginMCPConnectorClient = async (value) => {
-      if (value.mcpDetails?.generated && value.mcpDetails?.connector) {
-        const { url, authToken } = value.mcpDetails?.connector || {};
+    _getPluginMCPConnectorClient = async (plugin) => {
+      if (plugin.mcpDetails?.generated && plugin.mcpDetails?.connector) {
+        const { url, authToken } = plugin.mcpDetails?.connector || {};
         if (!url || !authToken)
           throw new PluginMCPConnectionError(
-            `Plugin Error: MCP server not configured. Please check your MCP server configuration and try again. (${value.title})`,
+            `Plugin Error: MCP server not configured. Please check your MCP server configuration and try again. (${plugin.title})`,
           );
         return new McpConnectorClient({
           url,
@@ -614,10 +615,10 @@ export function createModelResponseGenerator() {
       }
       {
         const { MCP_CONNECTOR_URL, MCP_CONNECTOR_AUTH_TOKEN } =
-          (await this.getPluginSettingValuesByUUID(value.uuid)) || {};
+          (await this.getPluginSettingValuesByUUID(plugin.uuid)) || {};
         if (!MCP_CONNECTOR_URL || !MCP_CONNECTOR_AUTH_TOKEN)
           throw new PluginMCPConnectionError(
-            `Plugin Error: MCP server not configured. Please check your MCP server configuration and try again. (${value.title} / ${value.id})`,
+            `Plugin Error: MCP server not configured. Please check your MCP server configuration and try again. (${plugin.title} / ${plugin.id})`,
           );
         return new McpConnectorClient({
           url: MCP_CONNECTOR_URL,
@@ -664,14 +665,14 @@ export function createModelResponseGenerator() {
       processMessageResult.call(this, ...args);
     _processMCPResponse = async ({ mcpResponse, callID, pluginItem }) => {
       const content = mcpResponse.content || [];
-      const value = content.some(
+      const hasStructuredText = content.some(
         (item) =>
           item.type === "text" &&
           typeof item.text == "string" &&
           item.text.trim() !== "",
       );
       const items =
-        mcpResponse.structuredContent && !value
+        mcpResponse.structuredContent && !hasStructuredText
           ? [
               {
                 type: "text",
@@ -717,10 +718,10 @@ export function createModelResponseGenerator() {
             metadata: this.metadata,
           }
         : null;
-    restore = async (value) => {
-      this.id = value.id;
-      this.backgroundRequest = value.backgroundRequest;
-      this.metadata = value.metadata || {};
+    restore = async (savedState) => {
+      this.id = savedState.id;
+      this.backgroundRequest = savedState.backgroundRequest;
+      this.metadata = savedState.metadata || {};
       this.stateful = true;
       return this._pollBackgroundMessageResult();
     };

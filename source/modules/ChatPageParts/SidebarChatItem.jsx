@@ -35,16 +35,16 @@ export function createSidebarChatItem() {
     showShareMenu = true,
     depth = 0,
   }) {
-    const [flag, setFlag] = useState(false);
-    const [chatTitle, setState] = useState(
+    const [isRenaming, setIsRenaming] = useState(false);
+    const [chatTitle, setChatTitle] = useState(
       chat.title ||
         i18n._({
           id: "q2-WzE" /* New Chat */,
         }),
     );
-    const ref = useRef(null);
+    const titleInputRef = useRef(null);
     useEffect(() => {
-      setState(
+      setChatTitle(
         chat.title ||
           i18n._({
             id: "q2-WzE" /* New Chat */,
@@ -57,27 +57,27 @@ export function createSidebarChatItem() {
       event.stopPropagation();
     };
     const updateFlag = () => {
-      setFlag(true);
+      setIsRenaming(true);
       setTimeout(() => {
-        ref.current.focus();
-        ref.current.setSelectionRange(
+        titleInputRef.current.focus();
+        titleInputRef.current.setSelectionRange(
           chatTitle?.length || 0,
           chatTitle?.length || 0,
         );
       }, 100);
     };
-    const helper3 = () => {
-      setFlag(false);
-      setState(chat.title);
+    const cancelRename = () => {
+      setIsRenaming(false);
+      setChatTitle(chat.title);
     };
-    const helper4 = () => {
+    const saveTitle = () => {
       if (chatTitle) {
-        setFlag(false);
+        setIsRenaming(false);
         onEditName(chat.id, chatTitle);
       }
     };
     const [resolvedSidebarTheme] = useResolvedSidebarTheme(FOLLOW_APP_THEME);
-    const helper5 = () =>
+    const getSyncFailureLabel = () =>
       syncFailureReason === "too_large"
         ? i18n._({
             id: "JaOTT3" /* This chat exceeds the sync size limit and could not be synced. Your local copy is still av... */,
@@ -111,7 +111,7 @@ export function createSidebarChatItem() {
           <ChatItemSelectPanel
             selected={selected}
             chat={chat}
-            S10={flag}
+            isRenaming={isRenaming}
             onSelect={onSelect}
             resolvedSidebarTheme={resolvedSidebarTheme}
             thin={thin}
@@ -120,14 +120,14 @@ export function createSidebarChatItem() {
             checked={checked}
             overrideBotAvatarURL={overrideBotAvatarURL}
             fallbackAvatarURL={fallbackAvatarURL}
-            A10={ref}
+            titleInputRef={titleInputRef}
             chatTitle={chatTitle}
-            R10={helper4}
-            U10={helper3}
-            setState={setState}
+            saveTitle={saveTitle}
+            cancelRename={cancelRename}
+            setState={setChatTitle}
             highlightedTitle={highlightedTitle}
             syncFailureReason={syncFailureReason}
-            F10={helper5}
+            getSyncFailureLabel={getSyncFailureLabel}
             onDelete={onDelete}
             handleGlobal={handleGlobal}
             onUnarchive={onUnarchive}

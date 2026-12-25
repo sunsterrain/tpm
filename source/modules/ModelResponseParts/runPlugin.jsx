@@ -12,18 +12,18 @@ export async function runPlugin({
   session,
   timeout,
 }) {
-  const id2 = id || name;
+  const runID = id || name;
   const untrustedCode = `
     ${code}
 
     (async function() {
       var response = await ${name}(${getSandboxParamsExpression(params)}, ${JSON.stringify(userSettings)}, ${JSON.stringify(authorizedResources)})
-      window.parent.postMessage(JSON.stringify({ response, id: ${JSON.stringify(id2)} }, null, 2), "*")
+      window.parent.postMessage(JSON.stringify({ response, id: ${JSON.stringify(runID)} }, null, 2), "*")
     })()
   `;
   return session
     ? await runPluginSession({
-        id: id2,
+        id: runID,
         name,
         untrustedCode,
         networkAccess,
@@ -31,7 +31,7 @@ export async function runPlugin({
         timeout,
       })
     : await runUntrustedCode({
-        id: id2,
+        id: runID,
         name,
         untrustedCode,
         networkAccess,

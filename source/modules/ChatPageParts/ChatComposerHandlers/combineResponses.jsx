@@ -3,16 +3,16 @@ import { handleMessagesMessageUUID } from "../../ChatPage.jsx";
 export function combineResponses(
   {
     persistMessages,
-    callback23,
-    callback24,
+    createResponseGenerator,
+    readActiveModelParameters,
     getErrorMessage,
-    callback49,
+    applyPrimaryResponse,
     chatController,
     chatID,
     currentFolder,
     enhancedRendering,
     fallbackCharacter,
-    items5,
+    pluginsInUse,
     messages,
     trimmed,
     currentUserProfile,
@@ -32,7 +32,7 @@ export function combineResponses(
   persistMessages((items) =>
     items.map((item) =>
       item.uuid === messageUUID
-        ? callback49(
+        ? applyPrimaryResponse(
             {
               ...item,
               responses: [result, ...(item.responses || [])],
@@ -43,19 +43,19 @@ export function combineResponses(
         : item,
     ),
   );
-  const callback24Result = callback24({
+  const activeModelParameters = readActiveModelParameters({
     modelID: result.model,
   });
-  const callback23Result = callback23({
+  const responseGenerator = createResponseGenerator({
     metadata: {
       type: "GEN_MULTI_RESPONSE",
       responseID: result.id,
       messageUUID,
     },
-    customSystemPrompt: callback24Result.systemMessage,
+    customSystemPrompt: activeModelParameters.systemMessage,
   });
   chatController.setMultiResponseGenerator({
-    generator: callback23Result,
+    generator: responseGenerator,
     responseID: result.id,
     messageUUID,
     getErrorMessage,
@@ -65,11 +65,11 @@ export function combineResponses(
     messageUUID,
     finalizePrompt: trimmed2,
   });
-  callback23Result.run({
+  responseGenerator.run({
     model: result.model,
     agentID: fallbackCharacter?.id,
-    pluginUUIDs: items5.map((item) => item.uuid),
-    generationParams: callback24Result,
+    pluginUUIDs: pluginsInUse.map((item) => item.uuid),
+    generationParams: activeModelParameters,
     historyMessages: handleMessagesMessageUUIDResult,
     contextVariables: {
       chatID,

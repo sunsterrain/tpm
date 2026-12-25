@@ -48,7 +48,7 @@ export function McpServersSetupConnectorButton({
   const [savedMCPServersJSON2] = useState(savedMCPServersJSON);
   const [text, setText] = useState("");
   const [isDisabled, setIsDisabled] = useState(false);
-  const [showSplitRow, setFlag] = useState(false);
+  const [showSplitRow, setShowSplitRow] = useState(false);
   const getMcpServerKeySet = useMemo(
     () =>
       new Set(Object.keys(tryParseJson(savedMCPServersJSON)?.mcpServers || {})),
@@ -87,7 +87,7 @@ export function McpServersSetupConnectorButton({
   const handleClick = async () => {
     if (!draftMCPServersJSON) {
       setSavedMCPServersJSON(draftMCPServersJSON);
-      setFlag(false);
+      setShowSplitRow(false);
       handleThemedButtonClick();
       return;
     }
@@ -106,7 +106,7 @@ export function McpServersSetupConnectorButton({
         } catch (error) {}
         await handleThemedButtonClick(draftMCPServersJSON);
         setSavedMCPServersJSON(draftMCPServersJSON);
-        setFlag(false);
+        setShowSplitRow(false);
       } catch (error) {
         console.error("save server error", error);
         setText(error.message);
@@ -128,7 +128,7 @@ export function McpServersSetupConnectorButton({
   };
   const url = savedMCPConnectorDetails?.url;
   const handleClick2 = async () => {
-    setFlag(false);
+    setShowSplitRow(false);
     setText("");
     setDraftMCPServersJSON(savedMCPServersJSON);
   };
@@ -205,7 +205,7 @@ export function McpServersSetupConnectorButton({
               data-element-id="mcp-servers-edit-button"
               disabled={isDisabled}
               onClick={() => {
-                setFlag(true);
+                setShowSplitRow(true);
               }}
               theme="slate"
             >

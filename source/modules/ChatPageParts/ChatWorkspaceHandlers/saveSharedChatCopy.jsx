@@ -11,10 +11,13 @@ import { ObjectPathPatcher } from "../../ui/ObjectPathPatcher.jsx";
 import { getBlobPresignTokens } from "../../attachments/SyncBlobPresigning.jsx";
 import { fetchPresignedBlob } from "../../attachments/PresignedResourceFetch.jsx";
 import PQueue from "p-queue";
-export async function saveSharedChatCopy({ requiresManagedProvider }, value) {
+export async function saveSharedChatCopy(
+  { requiresManagedProvider },
+  sharedChat,
+) {
   let ErrorResult;
-  let cloneValueResult = cloneValue(value);
-  const id = value.id || value.chatID;
+  let cloneValueResult = cloneValue(sharedChat);
+  const id = sharedChat.id || sharedChat.chatID;
   listMessageEntries(cloneValueResult).forEach((item) => {
     item.uuid = uuidv4();
     item.createdAt = new Date();
@@ -52,9 +55,9 @@ export async function saveSharedChatCopy({ requiresManagedProvider }, value) {
         !ObjectPathPatcher({
           object: cloneValueResult,
           path: item,
-          patch: (value3) => ({
+          patch: (entry) => ({
             metadata: {
-              ...value3.metadata,
+              ...entry.metadata,
               localBlobID,
             },
           }),
@@ -65,7 +68,7 @@ export async function saveSharedChatCopy({ requiresManagedProvider }, value) {
         );
     }
   }
-  const items3 = [...items];
+  const blobUploads = [...items];
   const syncedBlobs = collectSyncedBlobs(cloneValueResult);
   const set = new Set(
     syncedBlobs.filter(
@@ -86,21 +89,21 @@ export async function saveSharedChatCopy({ requiresManagedProvider }, value) {
     const presignedBlob = await fetchPresignedBlob(url);
     if (!presignedBlob)
       throw Error(`Failed to clone blob from URL: ${syncedBlob.url}`);
-    items3.push({
+    blobUploads.push({
       blobInfo: syncedBlob,
       fileBlob: presignedBlob,
       id: uuidv4(),
     });
   }
   if (!requiresManagedProvider) {
-    items3.forEach(({ blobInfo, id: localBlobID }) => {
+    blobUploads.forEach(({ blobInfo, id: localBlobID }) => {
       if (
         !ObjectPathPatcher({
           object: cloneValueResult,
           path: blobInfo.path,
-          patch: (value3) => ({
+          patch: (entry) => ({
             metadata: {
-              ...value3.metadata,
+              ...entry.metadata,
               localBlobID,
             },
             sync: null,
@@ -112,7 +115,7 @@ export async function saveSharedChatCopy({ requiresManagedProvider }, value) {
         );
     });
     await Promise.all(
-      items3.map(({ id, fileBlob }) =>
+      blobUploads.map(({ id, fileBlob }) =>
         saveBlob({
           id,
           blob: fileBlob,
@@ -128,7 +131,7 @@ export async function saveSharedChatCopy({ requiresManagedProvider }, value) {
     console.error("Failed to upload forked chats attachments:", error);
     ErrorResult = Error("Failed to upload forked chats attachments");
   });
-  items3.forEach(({ blobInfo, fileBlob }) => {
+  blobUploads.forEach(({ blobInfo, fileBlob }) => {
     asyncPriorityQueue.add(async () => {
       const file = new File(
         [fileBlob],
@@ -157,9 +160,9 @@ export async function saveSharedChatCopy({ requiresManagedProvider }, value) {
           !ObjectPathPatcher({
             object: cloneValueResult,
             path: item,
-            patch: (value3) => ({
+            patch: (entry) => ({
               metadata: {
-                ...value3.metadata,
+                ...entry.metadata,
                 localBlobID: undefined,
               },
               sync: options,

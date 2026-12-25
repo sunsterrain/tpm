@@ -16,7 +16,7 @@ import { GradientDotBadge } from "../../components/blocks/GradientDotBadge.jsx";
 export function LandingBuyLicenseButton({
   p: handleThemedButtonClick,
   ctaText,
-  m: callback,
+  _,
 }) {
   return (
     <Stack px="4" pxSm="6" pxLg="8" mx="auto" space="10" spaceSm="16">
@@ -44,7 +44,7 @@ export function LandingBuyLicenseButton({
           className="group w-fit"
         >
           {ctaText ||
-            callback({
+            _({
               id: "Wc4YZZ" /* Get a lifetime license */,
             })}
           <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
@@ -52,10 +52,10 @@ export function LandingBuyLicenseButton({
       </Column>
       <FeatureGrid>
         <FeatureCard
-          title={callback({
+          title={_({
             id: "hOiMDD" /* Multi AI chat models */,
           })}
-          description={callback({
+          description={_({
             id: "8EPs3C" /* Access ChatGPT, Claude, Gemini, and any LLMs through a single interface. Seamlessly switch... */,
           })}
           contentSectionClassName="flex items-center justify-center mx-auto overflow-hidden w-full h-full"
@@ -152,11 +152,11 @@ export function LandingBuyLicenseButton({
           </CenteredRow>
         </FeatureCard>
         <FeatureCard
-          title={callback({
+          title={_({
             id: "VKHfTO" /* No monthly fee, no usage limit */,
           })}
           className="col-span-1"
-          description={callback({
+          description={_({
             id: "3uPmxM" /* Bring your own API keys and only pay for actual usage. No recurring fees, subscriptions, o... */,
           })}
           contentSectionClassName="overflow-hidden h-fit"
@@ -170,11 +170,11 @@ export function LandingBuyLicenseButton({
           </Stack>
         </FeatureCard>
         <FeatureCard
-          title={callback({
+          title={_({
             id: "AqvbUg" /* Privacy-first local storage */,
           })}
           className="col-span-1"
-          description={callback({
+          description={_({
             id: "iz6kHk" /* All your data remains securely stored on your device. Zero data collection or transmission... */,
           })}
           contentSectionClassName="overflow-hidden flex items-center justify-center h-fit w-fit mx-auto"
@@ -184,18 +184,18 @@ export function LandingBuyLicenseButton({
               loading="lazy"
               decoding="async"
               src="/assets/landing-page/privacy-first-local-storage-chat.webp"
-              alt={callback({
+              alt={_({
                 id: "895Ba6" /* Privacy-first local storage UI chat app */,
               })}
             />
           </Stack>
         </FeatureCard>
         <FeatureCard
-          title={callback({
+          title={_({
             id: "Q9JgY7" /* Best-in-class powerful features */,
           })}
           className="col-span-1"
-          description={callback({
+          description={_({
             id: "7K1Yjn" /* Complete suite of professional tools featuring Project settings, Canvas editors, Artifacts... */,
           })}
           contentSectionClassName="overflow-hidden mx-auto w-fit"
@@ -205,18 +205,18 @@ export function LandingBuyLicenseButton({
               loading="lazy"
               decoding="async"
               src="/assets/landing-page/many-powerful-features.webp"
-              alt={callback({
+              alt={_({
                 id: "Q9JgY7" /* Best-in-class powerful features */,
               })}
             />
           </Stack>
         </FeatureCard>
         <FeatureCard
-          title={callback({
+          title={_({
             id: "lMdUc4" /* Comprehensive AI Agent builder */,
           })}
           className="col-span-1"
-          description={callback({
+          description={_({
             id: "qdbGgI" /* Design custom AI agents, develop plugins, and create prompts. Seamlessly integrate with yo... */,
           })}
           contentSectionClassName="overflow-hidden flex items-center justify-center"
@@ -226,19 +226,19 @@ export function LandingBuyLicenseButton({
               loading="lazy"
               decoding="async"
               src="/assets/landing-page/smart-ai-agents.webp"
-              alt={callback({
+              alt={_({
                 id: "vCiOeW" /* Create smart AI Agents */,
               })}
             />
           </Stack>
         </FeatureCard>
         <FeatureCard
-          title={callback({
+          title={_({
             id: "cEQHs-" /* Flexible integration via plugins */,
           })}
           className="col-span-1"
           contentSectionClassName="h-full overflow-hidden flex justify-center mx-auto my-6 mx-4"
-          description={callback({
+          description={_({
             id: "cGrG-3" /* Enhance functionality by connecting your preferred tools and data sources through our comp... */,
           })}
         >

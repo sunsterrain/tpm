@@ -43,8 +43,8 @@ function MfaProofForm({
   const [state, setState] = useState(needsCode ? "code" : "intro");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
-  const [credential, setState2] = useState(null);
-  const [setup, setState3] = useState(null);
+  const [credential, setCredential] = useState(null);
+  const [setup, setSetup] = useState(null);
   const loading2 = loading || state === "name";
   useEffect(() => {
     onBusyChange?.(loading2);
@@ -67,34 +67,34 @@ function MfaProofForm({
               json,
               method,
             });
-  const updateState = async (value2) => {
+  const updateState = async (mfaProof) => {
     const { ok, json } = await handlePathBody({
       path: "/passkeys/setup",
-      body: value2 || {},
+      body: mfaProof || {},
     });
     if (!ok)
       return {
         error: json,
-        method: value2?.method,
+        method: mfaProof?.method,
       };
     const setup = {
       options: json.options,
       expiresAt: Date.now() + 1e3 * json.expiresInSeconds,
     };
-    setState3(setup);
+    setSetup(setup);
     return {
       setup,
     };
   };
-  const handleSubmit = async (value2) => {
+  const handleSubmit = async (mfaProof) => {
     setLoading(true);
     setError(null);
     const options =
-      !value2 && setup && setup.expiresAt - 15e3 > Date.now()
+      !mfaProof && setup && setup.expiresAt - 15e3 > Date.now()
         ? {
             setup,
           }
-        : await updateState(value2);
+        : await updateState(mfaProof);
     if (options.error) {
       setLoading(false);
       return options.error.error === "code_required"
@@ -108,10 +108,10 @@ function MfaProofForm({
     }
     setState("prompt");
     try {
-      const state22 = await browserSupportsWebAuthnAutofill({
+      const proofCredential = await browserSupportsWebAuthnAutofill({
         optionsJSON: options.setup.options,
       });
-      setState2(state22);
+      setCredential(proofCredential);
       setState("name");
     } catch (error) {
       console.error(error);
@@ -149,8 +149,8 @@ function MfaProofForm({
         }),
       );
       if (items.includes(json?.error)) {
-        setState2(null);
-        setState3(null);
+        setCredential(null);
+        setSetup(null);
         setState(needsCode ? "code" : "intro");
       }
       return;

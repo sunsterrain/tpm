@@ -30,9 +30,9 @@ function SkillArchiveUploader({
 }) {
   const [installedPlugins, setInstalledPlugins] = useInstalledPlugins(null);
   const { scheduleSync } = useSession();
-  const handleFetchFromGithub = async (value2) => {
+  const handleFetchFromGithub = async (githubURL) => {
     const handleUrlsResult = await handleUrls({
-      urls: [value2],
+      urls: [githubURL],
     });
     return handleFile2({
       file: handleUrlsResult,

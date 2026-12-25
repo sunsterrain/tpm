@@ -44,7 +44,7 @@ import { joinClassNames } from "../../ui/joinClassNames.jsx";
 export function ChatItemSelectPanel({
   selected,
   chat,
-  S10,
+  isRenaming,
   onSelect,
   resolvedSidebarTheme,
   thin,
@@ -53,14 +53,14 @@ export function ChatItemSelectPanel({
   checked,
   overrideBotAvatarURL,
   fallbackAvatarURL,
-  A10,
+  titleInputRef,
   chatTitle,
-  R10,
-  U10,
+  saveTitle,
+  cancelRename,
   setState,
   highlightedTitle,
   syncFailureReason,
-  F10,
+  getSyncFailureLabel,
   onDelete,
   handleGlobal,
   onUnarchive,
@@ -80,7 +80,7 @@ export function ChatItemSelectPanel({
       data-element-id={`${selected ? "selected" : "custom"}-chat-item`}
       data-element-key={chat.id}
       onClick={() => {
-        if (!S10) {
+        if (!isRenaming) {
           onSelect?.(chat);
         }
       }}
@@ -171,12 +171,12 @@ export function ChatItemSelectPanel({
       )}
       <Column gapY="1" textAlign="start" fullWidth minZero>
         <CenteredRow gap="2.5">
-          {S10 ? (
+          {isRenaming ? (
             <TextareaAutosize
               data-element-id="chat-item-title-textarea"
               dir="auto"
               type="text"
-              ref={A10}
+              ref={titleInputRef}
               value={chatTitle}
               onMouseDown={(event) => {
                 event.stopPropagation();
@@ -188,11 +188,11 @@ export function ChatItemSelectPanel({
                 event.stopPropagation();
                 if (event.key === "Enter") {
                   event.preventDefault();
-                  R10();
+                  saveTitle();
                 }
                 if (event.key === "Escape") {
                   event.preventDefault();
-                  U10();
+                  cancelRename();
                 }
               }}
               onChange={(event) => setState(event.target.value)}
@@ -226,20 +226,20 @@ export function ChatItemSelectPanel({
               className="flex-shrink-0"
               tone="error"
               role="img"
-              aria-label={F10()}
+              aria-label={getSyncFailureLabel()}
               data-tooltip-id="global"
-              data-tooltip-content={F10()}
+              data-tooltip-content={getSyncFailureLabel()}
             >
               <WarningTriangleIcon className="w-4 h-4" />
             </Text>
           ) : null}
           <Row justify="start" gap="1.5">
-            {S10 ? (
+            {isRenaming ? (
               <CenteredRow gapX="0.5">
                 <SidebarThemedIconButton
                   data-element-id="chat-item-title-confirm-button"
                   icon={CheckIcon}
-                  onClick={R10}
+                  onClick={saveTitle}
                   size="small"
                   aria-label={i18n._({
                     id: "WADQsp" /* Confirm changes */,
@@ -248,7 +248,7 @@ export function ChatItemSelectPanel({
                 <SidebarThemedIconButton
                   data-element-id="chat-item-title-cancel-button"
                   icon={CloseIcon}
-                  onClick={U10}
+                  onClick={cancelRename}
                   size="small"
                   aria-label={i18n._({
                     id: "ifkrYE" /* Cancel changes */,

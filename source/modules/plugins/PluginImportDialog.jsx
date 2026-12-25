@@ -23,7 +23,7 @@ const message2sahWU = {
 function PluginImportDialog({ open, setOpen, id, chatPlugins = [], onImport }) {
   const [isDisabled, setIsDisabled] = useState(false);
   const [state, setState] = useState(null);
-  const [userMessage, setState2] = useState(null);
+  const [userMessage, setUserMessage] = useState(null);
   const _ = useRouter();
   const [installedPlugins, setInstalledPlugins] = useInstalledPlugins(null);
   const { i18n } = useLingui();
@@ -34,9 +34,9 @@ function PluginImportDialog({ open, setOpen, id, chatPlugins = [], onImport }) {
   );
   useEffect(() => {
     if (open) {
-      if (id) callback2(id);
+      if (id) importPluginByID(id);
       else {
-        callback2(_?.query?.import_plugin);
+        importPluginByID(_?.query?.import_plugin);
         _.replace(
           {
             pathname: "/",
@@ -49,14 +49,14 @@ function PluginImportDialog({ open, setOpen, id, chatPlugins = [], onImport }) {
       }
     } else setState(null);
   }, [open, id]);
-  const value2 = useMemo(
+  const isAlreadyInstalled = useMemo(
     () => !!state && !!items.find((item) => item.id === state.data.id),
     [state, items],
   );
-  const callback2 = async (id) => {
+  const importPluginByID = async (id) => {
     if (id) {
       setIsDisabled(true);
-      setState2("");
+      setUserMessage("");
       if (PluginImportAndValidation.GITHUB_PLUGIN_REGEX.test(id)) {
         try {
           const plugin = await PluginImportAndValidation.fetchPluginFromGithub(
@@ -70,7 +70,7 @@ function PluginImportDialog({ open, setOpen, id, chatPlugins = [], onImport }) {
           });
         } catch (error) {
           console.error(error);
-          setState2(i18n._(message2sahWU));
+          setUserMessage(i18n._(message2sahWU));
         }
       } else {
         await new Promise((resolve) => setTimeout(resolve, 2e3));
@@ -88,19 +88,19 @@ function PluginImportDialog({ open, setOpen, id, chatPlugins = [], onImport }) {
           );
           if (response.status >= 400) {
             const responseData = await response.json();
-            setState2(responseData.userMessage || i18n._(message2sahWU));
+            setUserMessage(responseData.userMessage || i18n._(message2sahWU));
             setIsDisabled(false);
             return;
           }
           if (!response.ok) {
-            setState2(i18n._(message2sahWU));
+            setUserMessage(i18n._(message2sahWU));
             setIsDisabled(false);
             return;
           }
           const responseData = await response.json();
           setState(responseData);
         } catch (error) {
-          setState2(i18n._(message2sahWU));
+          setUserMessage(i18n._(message2sahWU));
           console.error(error);
         }
       }
@@ -165,7 +165,7 @@ function PluginImportDialog({ open, setOpen, id, chatPlugins = [], onImport }) {
                 <Trans id="SZw9tS" /* View Details */ />
               </TextLink>
             </Stack>
-            {value2 && (
+            {isAlreadyInstalled && (
               <Text block mt="2" className="text-orange-500" scale="sm">
                 <Trans
                   id="q1Iujb"
@@ -209,7 +209,7 @@ function PluginImportDialog({ open, setOpen, id, chatPlugins = [], onImport }) {
                 scale="base"
                 disabled={isDisabled}
               >
-                {value2 ? (
+                {isAlreadyInstalled ? (
                   <Trans id="2iY5s_" /* Import & Replace */ />
                 ) : (
                   <Trans id="T_YuOx" /* Import Plugin */ />

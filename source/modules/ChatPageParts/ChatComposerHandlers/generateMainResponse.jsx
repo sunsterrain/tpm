@@ -4,9 +4,9 @@ import { captureException } from "@sentry/browser";
 export async function generateMainResponse(
   {
     scrollChatTo,
-    callback23,
-    callback28,
-    callback34,
+    createResponseGenerator,
+    subscribeToGenerator,
+    clearErrors,
     chatController,
     chatID,
     currentFolder,
@@ -16,8 +16,8 @@ export async function generateMainResponse(
     fallbackCharacter,
     i18n,
     inputQueue,
-    canUseOwnKeys: isMissing,
-    items5,
+    canUseOwnKeys,
+    pluginsInUse,
     modelInfo,
     queueDelaySeconds,
     setPlugin,
@@ -31,22 +31,22 @@ export async function generateMainResponse(
   { queuedMessages = [] } = {},
 ) {
   try {
-    callback34();
+    clearErrors();
     chatController.setLoading(true);
     setPlugin(null);
-    const callback23Result = callback23({
+    const responseGenerator = createResponseGenerator({
       metadata: {
         type: "GEN_MAIN_CHAT",
       },
     });
-    chatController.setMainChatGenerator(callback23Result);
-    callback28(callback23Result, {
+    chatController.setMainChatGenerator(responseGenerator);
+    subscribeToGenerator(responseGenerator, {
       currentMessageCount: list.length,
     });
-    callback23Result.run({
+    responseGenerator.run({
       model: modelInfo.id,
       agentID: fallbackCharacter?.id,
-      pluginUUIDs: items5.map((item) => item.uuid),
+      pluginUUIDs: pluginsInUse.map((item) => item.uuid),
       generationParams: activeModelParameters,
       historyMessages: list,
       contextVariables: {
@@ -58,7 +58,7 @@ export async function generateMainResponse(
       runInBackground: enableBackgroundMode,
       queuedMessages: [...(inputQueue || []), ...(queuedMessages || [])],
       queueDelaySeconds,
-      enableKnowledgeBase: isMissing && enableKB,
+      enableKnowledgeBase: canUseOwnKeys && enableKB,
       memorySettings: activeMemorySettings,
       enableEnhancedRendering: enhancedRendering,
     });

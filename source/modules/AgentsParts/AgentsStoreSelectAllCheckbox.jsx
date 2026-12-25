@@ -24,16 +24,16 @@ import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 export function AgentsStoreSelectAllCheckbox({ onSelected, installedIDs }) {
   const { _ } = useLingui();
   const items = useMemo(() => getBuiltInAgents(), []);
-  const [elevenAPIKey, setValue] = useState("");
+  const [elevenAPIKey, setElevenAPIKey] = useState("");
   const debouncedValue = useDebouncedValue(elevenAPIKey, 300);
   const handleFilterAgentsBySearch = useMemo(
     () => filterAgentsBySearch(items, debouncedValue),
     [debouncedValue, items],
   );
-  const items3 = useMemo(() => {
+  const agentsByCategory = useMemo(() => {
     const total = handleFilterAgentsBySearch.reduce((accumulator, item) => {
       (item.categories || []).forEach((category) => {
-        let found = accumulator.find((item3) => item3.id === category);
+        let found = accumulator.find((group) => group.id === category);
         if (!found) {
           found = {
             id: category,
@@ -48,8 +48,8 @@ export function AgentsStoreSelectAllCheckbox({ onSelected, installedIDs }) {
     }, []);
     return sortAgentCategories(total.filter((item) => item.data.length > 0));
   }, [handleFilterAgentsBySearch]);
-  const [ids, setItems] = useState([]);
-  const [showSplitRow, setFlag] = useState(false);
+  const [ids, setIds] = useState([]);
+  const [showSplitRow, setShowSplitRow] = useState(false);
   const length = ids.length;
   const filtered = items.filter((item) => !installedIDs.includes(item.id));
   const matches = filtered.length > 0;
@@ -64,9 +64,9 @@ export function AgentsStoreSelectAllCheckbox({ onSelected, installedIDs }) {
                 checked={ids?.length === filtered.length}
                 onChange={() => {
                   if (ids?.length === filtered.length) {
-                    setItems([]);
+                    setIds([]);
                   } else {
-                    setItems(filtered.map((item) => item.id));
+                    setIds(filtered.map((item) => item.id));
                   }
                 }}
                 label={_({
@@ -77,7 +77,7 @@ export function AgentsStoreSelectAllCheckbox({ onSelected, installedIDs }) {
                 <LinkButton
                   data-element-id="agents-store-clear-selection-button"
                   onClick={() => {
-                    setItems([]);
+                    setIds([]);
                   }}
                   variant="linkAuto"
                   weight="semibold"
@@ -96,8 +96,8 @@ export function AgentsStoreSelectAllCheckbox({ onSelected, installedIDs }) {
                 data-element-id="agents-store-install-selected-button"
                 onClick={() => {
                   onSelected(ids);
-                  setItems([]);
-                  setFlag(false);
+                  setIds([]);
+                  setShowSplitRow(false);
                 }}
                 type="submit"
                 variant="success"
@@ -118,8 +118,8 @@ export function AgentsStoreSelectAllCheckbox({ onSelected, installedIDs }) {
               <ActionButton
                 data-element-id="agents-store-cancel-selection-button"
                 onClick={() => {
-                  setItems([]);
-                  setFlag(false);
+                  setIds([]);
+                  setShowSplitRow(false);
                 }}
                 type="submit"
                 variant="danger"
@@ -138,7 +138,7 @@ export function AgentsStoreSelectAllCheckbox({ onSelected, installedIDs }) {
               <CenteredRow gap="4" className="whitespace-nowrap">
                 <LinkButton
                   data-element-id="agents-store-select-multiple-button"
-                  onClick={() => setFlag(true)}
+                  onClick={() => setShowSplitRow(true)}
                   variant="linkAuto"
                   weight="semibold"
                   layout="rowCenter"
@@ -161,7 +161,7 @@ export function AgentsStoreSelectAllCheckbox({ onSelected, installedIDs }) {
                 id: "NQ-qi8" /* Search agents... */,
               })}
               value={elevenAPIKey}
-              onChange={(event) => setValue(event.target.value)}
+              onChange={(event) => setElevenAPIKey(event.target.value)}
             />
           </SplitRow>
         )}
@@ -172,7 +172,7 @@ export function AgentsStoreSelectAllCheckbox({ onSelected, installedIDs }) {
             </div>
           ) : null}
           <Stack my="4" space="8">
-            {items3.map((item) => (
+            {agentsByCategory.map((item) => (
               <div
                 className="scroll-mt-32 md:scroll-mt-[7.3rem]"
                 id={item.id}
@@ -229,14 +229,14 @@ export function AgentsStoreSelectAllCheckbox({ onSelected, installedIDs }) {
                               checked={ids.includes(character.id)}
                               onChange={() => {
                                 if (ids.includes(character.id)) {
-                                  setItems((previousItems) =>
+                                  setIds((previousItems) =>
                                     previousItems.filter(
                                       (previousItem) =>
                                         previousItem !== character.id,
                                     ),
                                   );
                                 } else {
-                                  setItems((previousItems) => [
+                                  setIds((previousItems) => [
                                     ...previousItems,
                                     character.id,
                                   ]);
@@ -249,7 +249,7 @@ export function AgentsStoreSelectAllCheckbox({ onSelected, installedIDs }) {
                               data-element-key={character.id}
                               onClick={() => {
                                 onSelected([character.id]);
-                                setItems([]);
+                                setIds([]);
                               }}
                               data-tooltip-id="global"
                               data-tooltip-content={_({

@@ -49,8 +49,8 @@ export function PromptEditor({
   editorHeaderClassName,
   showFavoriteAction = true,
 }) {
-  const { i18n, _: _10 } = useLingui();
-  const value2 = useMemo(
+  const { i18n, _: translate } = useLingui();
+  const userGroupsByID = useMemo(
     () =>
       Object.fromEntries(
         orgUserGroups.map((orgUserGroup) => [orgUserGroup.id, orgUserGroup]),
@@ -58,28 +58,28 @@ export function PromptEditor({
     [orgUserGroups],
   );
   const isMissing = !!promptItem;
-  const [title, setValue] = useState(promptItem?.title || "");
-  const [description, setValue4] = useState(promptItem?.description || "");
-  const [prompt, setValue5] = useState(promptItem?.prompt || "");
+  const [title, setTitle] = useState(promptItem?.title || "");
+  const [description, setDescription] = useState(promptItem?.description || "");
+  const [prompt, setPrompt] = useState(promptItem?.prompt || "");
   const [state, setState] = useState(error);
   const [tags, setTags] = useState(promptItem?.tags || EMPTY_TAGS);
-  const [_, callback] = useState(
+  const [isLimitedToGroups, setIsLimitedToGroups] = useState(
     showUserGroups && !!(promptItem?.userTags?.length || EMPTY_USER_TAGS),
   );
-  const [isExcludedForUserTags, setState2] = useState(
+  const [isExcludedForUserTags, setIsExcludedForUserTags] = useState(
     promptItem?.isExcludedForUserTags || false,
   );
   const [tags2, setTags2] = useState(
     promptItem?.userTags?.map((userTag) => ({
       id: userTag,
       name:
-        value2[userTag]?.title ||
-        _10({
+        userGroupsByID[userTag]?.title ||
+        translate({
           id: "cMI3m3" /* (Deleted Group) */,
         }),
     })) || EMPTY_USER_TAGS,
   );
-  const [favoritedAt, setState3] = useState(promptItem?.favoritedAt || "");
+  const [favoritedAt, setFavoritedAt] = useState(promptItem?.favoritedAt || "");
   const inputRef = useRef(null);
   useEffect(() => {
     setTimeout(() => {
@@ -89,12 +89,12 @@ export function PromptEditor({
   const handleClick = async () => {
     if (!title || !prompt) {
       setState(
-        _10({
+        translate({
           id: "oE9Wxh" /* Title and prompt cannot be empty! */,
         }),
       );
       toast.error(
-        _10({
+        translate({
           id: "oE9Wxh" /* Title and prompt cannot be empty! */,
         }),
       );
@@ -113,21 +113,21 @@ export function PromptEditor({
           }
         : {}),
     });
-    setValue("");
-    setValue4("");
-    setValue5("");
+    setTitle("");
+    setDescription("");
+    setPrompt("");
     setTags2([]);
-    setState2(false);
+    setIsExcludedForUserTags(false);
   };
   const handleClick2 = async () => {
     if (!title || !prompt) {
       setState(
-        _10({
+        translate({
           id: "oE9Wxh" /* Title and prompt cannot be empty! */,
         }),
       );
       toast.error(
-        _10({
+        translate({
           id: "oE9Wxh" /* Title and prompt cannot be empty! */,
         }),
       );
@@ -160,13 +160,13 @@ export function PromptEditor({
       handleClick2();
     }
   };
-  const text = `{{${_10({
+  const text = `{{${translate({
     id: "099VRC" /* field 1 */,
   })}}}`;
-  const field2Variable = `{{${_10({
+  const field2Variable = `{{${translate({
     id: "wWlkWH" /* field 2 */,
   })}}}`;
-  const otherVariable = `{{${_10({
+  const otherVariable = `{{${translate({
     id: "I8e-C7" /* or anything */,
   })}}}`;
   return (
@@ -189,18 +189,18 @@ export function PromptEditor({
           >
             <Stack truncate>
               {title ||
-                _10({
+                translate({
                   id: "_bH4kC" /* My Prompt */,
                 })}
             </Stack>
             {showFavoriteAction ? (
               <IconButton
                 data-element-id="prompt-library-form-favorite-button"
-                onClick={() => setState3(!favoritedAt)}
+                onClick={() => setFavoritedAt(!favoritedAt)}
                 variant="menu"
                 rounded="lg"
                 className="md:p-1 md:rounded-md"
-                aria-label={_10({
+                aria-label={translate({
                   id: "6Ki4Pv" /* Favorite */,
                 })}
               >
@@ -302,11 +302,11 @@ export function PromptEditor({
               data-element-id="add-new-prompt-title-input"
               ref={inputRef}
               type="text"
-              placeholder={_10({
+              placeholder={translate({
                 id: "3jrgtI" /* Prompt Title (e.g., 'Domain Names Inspirations') */,
               })}
               value={title}
-              onChange={(event) => setValue(event.target.value)}
+              onChange={(event) => setTitle(event.target.value)}
               onKeyDown={handleKeyDown}
               disabled={loading}
               scale="roomy"
@@ -328,11 +328,11 @@ export function PromptEditor({
             <TextareaAutosize
               data-element-id="add-new-prompt-description-input"
               type="text"
-              placeholder={_10({
+              placeholder={translate({
                 id: "xVkdoR" /* E.g., A list of domain names based on topics */,
               })}
               value={description}
-              onChange={(event) => setValue4(event.target.value)}
+              onChange={(event) => setDescription(event.target.value)}
               onKeyDown={handleKeyDown}
               disabled={loading}
               className="block w-full border border-gray-300 dark:border-gray-500 dark:focus:border-blue-600 rounded-md py-2 px-3 text-base leading-6 focus:outline-none focus:ring-blue-600 focus:border-blue-600 transition duration-150 ease-in-out dark:bg-zinc-700 disabled:opacity-50"
@@ -370,10 +370,10 @@ export function PromptEditor({
               className="block w-full border border-gray-300 dark:border-gray-500 dark:focus:border-blue-600 rounded-md py-2 px-3 text-base leading-6 focus:outline-none focus:ring-blue-600 focus:border-blue-600 transition duration-150 ease-in-out dark:bg-zinc-700 disabled:opacity-50"
               minRows={14}
               value={prompt}
-              onChange={(event) => setValue5(event.target.value)}
+              onChange={(event) => setPrompt(event.target.value)}
               onKeyDown={handleKeyDown}
               disabled={loading}
-              placeholder={_10({
+              placeholder={translate({
                 id: "ZMHXQC" /* Enter your prompt here... */,
               })}
             />
@@ -416,7 +416,7 @@ export function PromptEditor({
                   layout="animated"
                   className="border border-gray-300 focus:ring-blue-600 focus:border-blue-600 dark:bg-zinc-700"
                   value={
-                    _
+                    isLimitedToGroups
                       ? isExcludedForUserTags
                         ? "exceptTags"
                         : "onlyTags"
@@ -425,35 +425,35 @@ export function PromptEditor({
                   onChange={(event) => {
                     const inputValue = event.target.value;
                     if (inputValue === "exceptTags") {
-                      setState2(true);
+                      setIsExcludedForUserTags(true);
                     } else {
-                      setState2(false);
+                      setIsExcludedForUserTags(false);
                     }
                     if (inputValue == "all") {
-                      callback(false);
+                      setIsLimitedToGroups(false);
                       setTags2([]);
-                    } else callback(true);
+                    } else setIsLimitedToGroups(true);
                   }}
                 >
                   <option value="all">
-                    {_10({
+                    {translate({
                       id: "tIbOVw" /* Visible to all users */,
                     })}
                   </option>
                   <option value="onlyTags">
-                    {_10({
+                    {translate({
                       id: "29GlL_" /* Visible only to users in specific groups */,
                     })}
                   </option>
                   <option value="exceptTags">
-                    {_10({
+                    {translate({
                       id: "wZORIX" /* Visible to all users except users from specific groups */,
                     })}
                   </option>
                 </SelectField>
               </Stack>
             )}
-            {_ && (
+            {isLimitedToGroups && (
               <Stack space="2">
                 <Stack weight="medium">
                   <Trans id="FLoqsu" /* User Groups */ />
@@ -468,7 +468,7 @@ export function PromptEditor({
                       id: orgUserGroup.id,
                       name: orgUserGroup.title,
                     }))}
-                    placeholder={_10({
+                    placeholder={translate({
                       id: "H7uKqh" /* Select groups */,
                     })}
                   />

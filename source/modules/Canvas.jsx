@@ -116,8 +116,8 @@ function CodeHighlightPlugin() {
   useEffect(() => registerCodeHighlighting(editor), [editor]);
   return null;
 }
-function convertMarkdownImage(value) {
-  const { alt, src } = value;
+function convertMarkdownImage(image) {
+  const { alt, src } = image;
   return {
     node: createImageNode2({
       altText: alt,
@@ -155,33 +155,33 @@ const canvasMarkdownTransformers = [
       if (!$isTableNode(node)) return null;
       const items = [];
       for (const item of node.getChildren()) {
-        const items2 = [];
+        const cells = [];
         if (!$isTableRowNode(item)) continue;
-        let flag = false;
-        for (const item2 of item.getChildren()) {
-          if ($isTableCellNode(item2)) {
-            items2.push(
+        let hasHeader = false;
+        for (const cell of item.getChildren()) {
+          if ($isTableCellNode(cell)) {
+            cells.push(
               $convertToMarkdownString(
                 canvasMarkdownTransformers,
-                item2,
+                cell,
               ).replace(/\n/g, "\\n"),
             );
-            if (item2.__headerState === 1) {
-              flag = true;
+            if (cell.__headerState === 1) {
+              hasHeader = true;
             }
           }
         }
-        items.push(`| ${items2.join(" | ")} |`);
-        if (flag) {
-          items.push(`| ${items2.map((item2) => "---").join(" | ")} |`);
+        items.push(`| ${cells.join(" | ")} |`);
+        if (hasHeader) {
+          items.push(`| ${cells.map((cell) => "---").join(" | ")} |`);
         }
       }
       return items.join("\n");
     },
     regExp: TABLE_ROW_REGEX,
-    replace: (text, value, value4) => {
+    replace: (text, children, match) => {
       let firstChild;
-      if (TABLE_DIVIDER_REGEX.test(value4[0])) {
+      if (TABLE_DIVIDER_REGEX.test(match[0])) {
         const node = text.getPreviousSibling();
         if (!node || !$isTableNode(node)) return;
         const list = node.getChildren();
@@ -195,7 +195,7 @@ const canvasMarkdownTransformers = [
         text.remove();
         return;
       }
-      const tableRow = parseTableRow(value4[0]);
+      const tableRow = parseTableRow(match[0]);
       if (tableRow == null) return;
       const items = [tableRow];
       let previousSibling = text.getPreviousSibling();
@@ -242,9 +242,9 @@ const canvasMarkdownTransformers = [
   },
   {
     dependencies: [HorizontalRuleNode],
-    export: (value) => ($isHorizontalRuleNode(value) ? "***" : null),
+    export: (node) => ($isHorizontalRuleNode(node) ? "***" : null),
     regExp: /^(---|\*\*\*|___)\s?$/,
-    replace: (text, value, value4) => {
+    replace: (text, children, match) => {
       const $createHorizontalRuleNodeResult = $createHorizontalRuleNode();
       if (text.getNextSibling() != null) {
         text.replace($createHorizontalRuleNodeResult);
@@ -257,14 +257,14 @@ const canvasMarkdownTransformers = [
   },
   {
     dependencies: [ImageNode],
-    export: (value) =>
-      value instanceof ImageNode
-        ? `![${value.getAltText()}](${value.getSrc()})`
+    export: (node) =>
+      node instanceof ImageNode
+        ? `![${node.getAltText()}](${node.getSrc()})`
         : null,
     importRegExp: /!(?:\[([^[]*)\])(?:\(([^(]+)\))/,
     regExp: /!(?:\[([^[]*)\])(?:\(([^(]+)\))$/,
-    replace: (text, value) => {
-      const [, altText, src] = value;
+    replace: (text, match) => {
+      const [, altText, src] = match;
       const imageNode = createImageNode2({
         altText,
         maxWidth: 800,
@@ -290,20 +290,20 @@ const canvasMarkdownTransformers = [
   STRIKETHROUGH,
   {
     dependencies: [],
-    export: (node, value, callback3) =>
+    export: (node, exportChildren, exportFormat) =>
       $isTextNode(node) && node.hasFormat("underline")
         ? node.hasFormat("code")
-          ? `<u>${callback3(node, node.getTextContent())}</u>`
-          : callback3(node, `<u>${node.getTextContent()}</u>`)
+          ? `<u>${exportFormat(node, node.getTextContent())}</u>`
+          : exportFormat(node, `<u>${node.getTextContent()}</u>`)
         : null,
     importRegExp: /<u>(.+?)<\/u>/,
     regExp: /<u>(.+?)<\/u>$/,
-    replace: (value, value4) => {
-      value.setTextContent(value4[1]);
-      if (!value.hasFormat("underline")) {
-        value.toggleFormat("underline");
+    replace: (textNode, match) => {
+      textNode.setTextContent(match[1]);
+      if (!textNode.hasFormat("underline")) {
+        textNode.toggleFormat("underline");
       }
-      return value;
+      return textNode;
     },
     trigger: ">",
     type: "text-match",
@@ -592,8 +592,8 @@ const editorTheme = {
     inserted: "token inserted",
   },
 };
-function logEditorError(value) {
-  console.error(value);
+function logEditorError(error) {
+  console.error(error);
 }
 import { MarkdownEditor } from "./CanvasParts/MarkdownEditor.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
@@ -613,7 +613,7 @@ const Canvas = ({
       fullRewrite = "Rewrite the entire previous message.  Reply strictly with the rewritten text and nothing else. Do not include any additional commentary or explanations.",
     },
   ] = useCanvasPrompts({});
-  const helper = async ({ prompt, selectedText, content }) => {
+  const handleRewrite = async ({ prompt, selectedText, content }) => {
     const onGetAIResponseResult = await onGetAIResponse({
       content,
       prompt: [
@@ -636,7 +636,7 @@ const Canvas = ({
         maxLength={maxLength}
         onChange={onMessageContentUpdate}
         toolbarProps={{
-          onRewrite: onGetAIResponse ? helper : undefined,
+          onRewrite: onGetAIResponse ? handleRewrite : undefined,
           onClose,
         }}
         className="h-full max-h-screen p-4 py-0 overflow-auto"

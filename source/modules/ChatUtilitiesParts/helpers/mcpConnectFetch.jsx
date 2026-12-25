@@ -1,6 +1,6 @@
 import { getMcpConnectOrigin } from "../../state/RuntimeEnvironment.jsx";
 import Cookies from "js-cookie";
-export const mcpConnectFetch = async (url, value3 = {}) => {
+export const mcpConnectFetch = async (url, requestOptions = {}) => {
   const mcpConnectOrigin = getMcpConnectOrigin();
   return await fetch(mcpConnectOrigin + "/api/mcp-connect/fetch", {
     method: "POST",
@@ -10,7 +10,7 @@ export const mcpConnectFetch = async (url, value3 = {}) => {
     },
     body: JSON.stringify({
       url,
-      options: value3,
+      options: requestOptions,
     }),
   });
 };

@@ -8,7 +8,7 @@ export function PluginOAuthStatus({ pluginUUID, onAuthenticated }) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [authenticated, setAuthenticated] = useState(false);
-  const callback = async () => {
+  const completeOAuth = async () => {
     setLoading(true);
     setError("");
     try {
@@ -76,7 +76,7 @@ export function PluginOAuthStatus({ pluginUUID, onAuthenticated }) {
     setLoading(false);
   };
   useMountEffect(() => {
-    callback();
+    completeOAuth();
   });
   return (
     <PluginsOauthDisconnectButton
@@ -95,7 +95,7 @@ export function PluginOAuthStatus({ pluginUUID, onAuthenticated }) {
             uRL.data === "plugin_oauth_success"
           ) {
             console.log("Plugin OAuth Success");
-            callback();
+            completeOAuth();
             window.removeEventListener("message", handleMessage);
             setTimeout(() => {
               port.close();

@@ -6,8 +6,8 @@ import { Row } from "../../components/ui/Row.jsx";
 import { ImageUploader } from "../../attachments/ImageUploader.jsx";
 import { RequiredLabel } from "../../components/common/RequiredLabel.jsx";
 export function CustomModelNameInput({
-  callback,
-  callback2,
+  callback: formatExample,
+  callback2: setModelTitle,
   el,
   isFlag,
   locked,
@@ -26,10 +26,10 @@ export function CustomModelNameInput({
         <input
           data-element-id="custom-model-name-input"
           type="text"
-          placeholder={callback("Kimi 2.5")}
+          placeholder={formatExample("Kimi 2.5")}
           className={modelInputClasses}
           value={el}
-          onChange={(event) => callback2(event.target.value)}
+          onChange={(event) => setModelTitle(event.target.value)}
           disabled={locked}
           required={true}
         />

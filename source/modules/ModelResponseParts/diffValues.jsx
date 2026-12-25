@@ -23,8 +23,8 @@ export function diffValues({ previous, next, path = [], operations = [] }) {
     operations.push(["s", path, parsedNextJSON]);
     return operations;
   }
-  const value2 = Array.isArray(next);
-  const items = value2
+  const isNextArray = Array.isArray(next);
+  const items = isNextArray
     ? Array.from(
         {
           length: next.length,
@@ -36,7 +36,7 @@ export function diffValues({ previous, next, path = [], operations = [] }) {
   for (const item of items) {
     let jSONValue = normalizeJSONValue(next[item], item);
     if (jSONValue === undefined) {
-      if (!value2) continue;
+      if (!isNextArray) continue;
       jSONValue = null;
     }
     set.add(item);
@@ -47,7 +47,7 @@ export function diffValues({ previous, next, path = [], operations = [] }) {
       operations,
     });
   }
-  if (value2) {
+  if (isNextArray) {
     if (previous.length > next.length) {
       operations.push(["s", [...path, "length"], next.length]);
     }

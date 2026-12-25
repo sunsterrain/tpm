@@ -20,12 +20,12 @@ import { i18n } from "@lingui/core";
 export function createDocumentPreviewView() {
   return forwardRef(function (
     { src, title, blob, onLoad, onPageChange, onError },
-    value,
+    ref,
   ) {
     const iframeRef = useRef(null);
-    const [flag, setFlag] = useState(false);
+    const [isViewerReady, setIsViewerReady] = useState(false);
     useImperativeHandle(
-      value,
+      ref,
       () => ({
         scrollToPage(page) {
           postMessageToIframe({
@@ -40,29 +40,29 @@ export function createDocumentPreviewView() {
       [],
     );
     useEffect(() => {
-      const handleMessage = (value2) => {
+      const handleMessage = (messageEvent) => {
         if (
           !iframeRef.current ||
-          value2.source !== iframeRef.current.contentWindow
+          messageEvent.source !== iframeRef.current.contentWindow
         )
           return;
-        const value3 = (function (value4) {
-          switch (value4?.type) {
+        const viewerMessage = (function (messageData) {
+          switch (messageData?.type) {
             case VIEWER_READY_EVENT:
             case VIEWER_ERROR_EVENT:
               return {
-                type: value4.type,
+                type: messageData.type,
               };
             case VIEWER_LOADED_EVENT:
               return {
-                type: value4.type,
-                pageCount: toPositivePageCount(value4.pageCount) || 0,
+                type: messageData.type,
+                pageCount: toPositivePageCount(messageData.pageCount) || 0,
               };
             case VIEWER_PAGE_EVENT: {
-              const positivePageCount = toPositivePageCount(value4.page);
+              const positivePageCount = toPositivePageCount(messageData.page);
               return positivePageCount
                 ? {
-                    type: value4.type,
+                    type: messageData.type,
                     page: positivePageCount,
                   }
                 : null;
@@ -70,14 +70,14 @@ export function createDocumentPreviewView() {
             default:
               return null;
           }
-        })(value2.data);
-        if (value3?.type === VIEWER_READY_EVENT) {
-          setFlag(true);
-        } else if (value3?.type === VIEWER_LOADED_EVENT) {
-          onLoad(value3.pageCount);
-        } else if (value3?.type === VIEWER_PAGE_EVENT) {
-          onPageChange(value3.page);
-        } else if (value3?.type === VIEWER_ERROR_EVENT) {
+        })(messageEvent.data);
+        if (viewerMessage?.type === VIEWER_READY_EVENT) {
+          setIsViewerReady(true);
+        } else if (viewerMessage?.type === VIEWER_LOADED_EVENT) {
+          onLoad(viewerMessage.pageCount);
+        } else if (viewerMessage?.type === VIEWER_PAGE_EVENT) {
+          onPageChange(viewerMessage.page);
+        } else if (viewerMessage?.type === VIEWER_ERROR_EVENT) {
           onError();
         }
       };
@@ -85,16 +85,16 @@ export function createDocumentPreviewView() {
       return () => window.removeEventListener("message", handleMessage);
     }, [onLoad, onPageChange, onError]);
     useEffect(() => {
-      if (flag) return;
+      if (isViewerReady) return;
       const setTimeoutResult = setTimeout(onError, 15e3);
       return () => clearTimeout(setTimeoutResult);
-    }, [flag, onError]);
+    }, [isViewerReady, onError]);
     useEffect(() => {
-      if (!flag || !blob) return;
-      let flag2 = false;
+      if (!isViewerReady || !blob) return;
+      let isCancelled = false;
       blob.arrayBuffer().then((result) => {
         let labels;
-        if (!flag2) {
+        if (!isCancelled) {
           try {
             var locale2;
             let locale;
@@ -287,9 +287,9 @@ export function createDocumentPreviewView() {
         }
       }, onError);
       return () => {
-        flag2 = true;
+        isCancelled = true;
       };
-    }, [flag, blob, onError]);
+    }, [isViewerReady, blob, onError]);
     return (
       <iframe
         ref={iframeRef}

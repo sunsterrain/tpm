@@ -53,7 +53,7 @@ export function CharacterSummary({
       ).length,
     [chat],
   );
-  const value2 = useMemo(
+  const toolResponsesByID = useMemo(
     () =>
       new Map(
         (chat.messages || [])
@@ -70,8 +70,8 @@ export function CharacterSummary({
     [chat.messages],
   );
   const getToolResultMessage = useCallback(
-    (value3) => value2.get(value3?.id),
-    [value2],
+    (streamedToolCall) => toolResponsesByID.get(streamedToolCall?.id),
+    [toolResponsesByID],
   );
   const handleToolCallClick = useCallback(({ toolCall }) => {
     setToolCall(toolCall);
@@ -80,8 +80,8 @@ export function CharacterSummary({
     setState((previousState) => new Set(previousState).add(previousState2));
   }, []);
   const _ = useCallback(
-    (value3) => {
-      const items2 = [
+    (call) => {
+      const plugins = [
         ...BuiltInPluginCatalog,
         ...items,
         SEARCH_KB_PLUGIN,
@@ -89,20 +89,18 @@ export function CharacterSummary({
         ATTACHMENTS_PLUGIN,
         TOOLBOX_PLUGIN,
       ];
-      if (value3.pluginUUID) {
-        const found = items2.find((item) => item.uuid === value3.pluginUUID);
+      if (call.pluginUUID) {
+        const found = plugins.find((item) => item.uuid === call.pluginUUID);
         if (found) return found;
       }
-      if (value3.function)
-        return items2.find((item) =>
+      if (call.function)
+        return plugins.find((item) =>
           Array.isArray(item.mcpDetails?.tools)
-            ? item.mcpDetails.tools.some(
-                (tool) => tool === value3.function.name,
-              )
-            : item.id === value3.function.name ||
+            ? item.mcpDetails.tools.some((tool) => tool === call.function.name)
+            : item.id === call.function.name ||
               getPluginFunctions(item).some(
                 (pluginFunction) =>
-                  pluginFunction.openaiSpec?.name === value3.function.name,
+                  pluginFunction.openaiSpec?.name === call.function.name,
               ),
         );
     },
@@ -219,11 +217,11 @@ export function CharacterSummary({
                       showAvatar={showAvatar}
                       invisibleAvatar={suppressAvatar}
                       showActions={false}
-                      renderAvatar={(value3) =>
+                      renderAvatar={(props) =>
                         renderAvatar(
                           {
-                            ...value3,
-                            model: value3.model || model,
+                            ...props,
+                            model: props.model || model,
                           },
                           modelInfo?.iconUrl,
                         )

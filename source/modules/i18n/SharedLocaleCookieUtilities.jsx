@@ -15,14 +15,15 @@ const SharedLocaleCookieUtilities = {
   SHARED_LOCALE_COOKIE: "tm_lang",
   SHARED_LOCALE_COOKIE_DAYS: 365,
   SHARED_LOCALE_COOKIE_DOMAIN: ".typingmind.com",
-  canWriteSharedLocale: (text2) =>
-    typeof text2 == "string" && (text2 === text || text2.endsWith(`.${text}`)),
+  canWriteSharedLocale: (hostname) =>
+    typeof hostname == "string" &&
+    (hostname === text || hostname.endsWith(`.${text}`)),
   resolveLocaleChoice: ({ sharedLocale, hostLocale }) => {
-    const callbackResult = toSharedLocale(sharedLocale);
+    const toSharedLocaleResult = toSharedLocale(sharedLocale);
     const callbackResult2 = toSharedLocale(hostLocale);
     const hostLocale2 = callbackResult2 ? hostLocale : undefined;
-    return callbackResult && callbackResult2 !== callbackResult
-      ? callbackResult
+    return toSharedLocaleResult && callbackResult2 !== toSharedLocaleResult
+      ? toSharedLocaleResult
       : hostLocale2;
   },
   toSharedLocale,

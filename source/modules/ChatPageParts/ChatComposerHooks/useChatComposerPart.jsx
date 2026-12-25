@@ -11,7 +11,7 @@ export function useChatComposerPart({
   textInputRef,
   setContent,
   setEdittingIndex,
-  setDraftAttachments: setState,
+  setDraftAttachments,
 }) {
   const chatComposerPartValue = useCallback(
     ({ message, threadIndex }) => {
@@ -60,16 +60,16 @@ export function useChatComposerPart({
     },
     [persistMessages],
   );
-  const callback45 = useCallback(
+  const startEditingMessage = useCallback(
     (edittingIndex2) => {
       if (!isSendWaitingRef.current) {
-        persistMessages((value6) => {
-          const value6Entry = value6[edittingIndex2];
+        persistMessages((items) => {
+          const value6Entry = items[edittingIndex2];
           if (value6Entry) {
             setTimeout(() => {
               if (!isSendWaitingRef.current) {
                 setEdittingIndex(edittingIndex2);
-                setState([]);
+                setDraftAttachments([]);
                 if (
                   value6Entry.role === "system" &&
                   value6Entry.originalContent
@@ -83,7 +83,7 @@ export function useChatComposerPart({
                       ?.text || "",
                   );
                   if (value6Entry.role !== "assistant") {
-                    setState(
+                    setDraftAttachments(
                       handleContentAttachments({
                         content: value6Entry.content,
                         attachments: attachmentRegistry,
@@ -99,14 +99,14 @@ export function useChatComposerPart({
               }
             }, 200);
           }
-          return value6;
+          return items;
         });
       }
     },
     [attachmentRegistry, focusTextInput, persistMessages],
   );
   return {
-    callback45,
+    startEditingMessage,
     chatComposerPartValue,
   };
 }

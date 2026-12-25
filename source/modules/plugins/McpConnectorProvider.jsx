@@ -17,8 +17,8 @@ const useSavedMCPConnectorDetails = createPersistedState(
 );
 const useSavedMCPServersJSON = createPersistedState("useSavedMCPServersJSON");
 class McpConnectorClientNotInitializedError extends Error {
-  constructor(value2) {
-    super(value2);
+  constructor(errorMessage) {
+    super(errorMessage);
     this.name = "MCPConnectorClientNotInitializedError";
   }
 }
@@ -41,10 +41,10 @@ function McpConnectorProvider({ children }) {
         : null,
     [savedMCPConnectorDetails],
   );
-  const startServers = async (value2) => {
-    if (value2 || savedMCPServersJSON)
+  const startServers = async (serversJSON) => {
+    if (serversJSON || savedMCPServersJSON)
       return await getMcpConnectorClient().startServers(
-        JSON.parse(value2 || savedMCPServersJSON),
+        JSON.parse(serversJSON || savedMCPServersJSON),
       );
   };
   const getServers = useCallback(
@@ -52,19 +52,19 @@ function McpConnectorProvider({ children }) {
     [getMcpConnectorClient],
   );
   const stopServer = useCallback(
-    async (value2) => await getMcpConnectorClient().stopServer(value2),
+    async (serverID) => await getMcpConnectorClient().stopServer(serverID),
     [getMcpConnectorClient],
   );
   const mcpConnectFetch = useCallback(
-    async (value2, value5) => {
-      const callbackResult = getMcpConnectorClient();
-      if (!callbackResult)
+    async (requestURL, requestOptions) => {
+      const mcpConnectorClient = getMcpConnectorClient();
+      if (!mcpConnectorClient)
         throw new McpConnectorClientNotInitializedError(
           i18n._({
             id: "X6Z49I" /* MCP Connector client is not initialized */,
           }),
         );
-      return await callbackResult.fetch(value2, value5);
+      return await mcpConnectorClient.fetch(requestURL, requestOptions);
     },
     [getMcpConnectorClient],
   );

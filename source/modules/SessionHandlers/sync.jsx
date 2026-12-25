@@ -36,7 +36,7 @@ import { settleChatUploads } from "../SessionParts/handleChatUploadsAckedChatIDs
 import { SyncUploadError, UnexpectedUploadError } from "../Session.jsx";
 export async function sync(
   {
-    callback,
+    callback: setUserPrompts,
     scheduleSync,
     handleUploadLocalBlobs,
     setUserCharacters,
@@ -47,7 +47,7 @@ export async function sync(
     deletedPromptIDs,
     exampleChats,
     i18n,
-    ref4,
+    ref4: appliedRemoteSettingsRef,
     eventEmitterRef,
     serverHostConfig,
     setDefaultModelParameters,
@@ -93,8 +93,8 @@ export async function sync(
   setText("started");
   eventEmitterRef.current?.emit("syncStarted");
   const syncProgressReporter = createSyncProgressReporter({
-    onProgress: (value12) =>
-      eventEmitterRef.current?.emit("syncProgress", value12),
+    onProgress: (progress) =>
+      eventEmitterRef.current?.emit("syncProgress", progress),
   });
   const matches = new Date(lastSyncAt).getTime() === 0;
   const options = {
@@ -179,7 +179,7 @@ export async function sync(
         new Blob([json]).stream().pipeThrough(new CompressionStream("gzip")),
       ).blob();
     const getBlob2 = async (json) => (gzipUpload ? getBlob(json) : json);
-    async function callback17() {
+    async function uploadSyncBuffer() {
       const json = JSON.stringify({
         chats: allData.chats,
         folders: allData.folders,
@@ -220,8 +220,8 @@ export async function sync(
         : callback16Result2.size) > maxSyncPayloadSize
     ) {
       if (allData.chatPatches?.length) {
-        var value14;
-        const uploads = (value14 = handleChatsEpochResult).uploads.map(
+        var epochResult;
+        const uploads = (epochResult = handleChatsEpochResult).uploads.map(
           (upload) => ({
             ...upload,
             patch: null,
@@ -230,11 +230,11 @@ export async function sync(
           }),
         );
         handleChatsEpochResult = {
-          ...value14,
+          ...epochResult,
           uploads,
           requestFields: handleUploadsPatchesEnabled({
             uploads,
-            patchesEnabled: value14.patchesEnabled,
+            patchesEnabled: epochResult.patchesEnabled,
           }),
         };
         allData = {
@@ -249,7 +249,7 @@ export async function sync(
         );
       }
       try {
-        const callback17Result = await callback17();
+        const uploadSyncBufferResult = await uploadSyncBuffer();
         callback16Result = await getBlob2(
           JSON.stringify({
             allData: {
@@ -261,7 +261,7 @@ export async function sync(
               plugins: [],
               userMemories: [],
             },
-            syncBufferID: callback17Result,
+            syncBufferID: uploadSyncBufferResult,
             lastSyncAt,
           }),
         );
@@ -377,7 +377,7 @@ export async function sync(
       setFlag(false);
       return;
     }
-    for (const [value13, value15, callback18] of [
+    for (const [dataKey, storageKey, setDeletedIDs] of [
       ["deletedChatIDs", "TM_useDeletedChatIDs", setDeletedChatIDs],
       ["deletedFolderIDs", "TM_useDeletedFolderIDs", setDeletedFolderIDs],
       ["deletedPromptIDs", "TM_useDeletedPromptIDs", setDeletedPromptIDs],
@@ -389,11 +389,11 @@ export async function sync(
       ["deletedPluginIDs", "TM_useDeletedPluginIDs", setDeletedPluginIDs],
       ["deletedMemoryIDs", "TM_useDeletedMemoryIDs", setDeletedMemoryIDs],
     ]) {
-      const list = allData[value13];
+      const list = allData[dataKey];
       if (list?.length) {
-        callback18(() =>
+        setDeletedIDs(() =>
           Lodash.default.difference(
-            tryParseJson(getLocalStorage().getItem(value15)) || [],
+            tryParseJson(getLocalStorage().getItem(storageKey)) || [],
             list,
           ),
         );
@@ -442,10 +442,10 @@ export async function sync(
     );
     for (const item of mapped) {
       const chatID = item.chatID || item.id;
-      const value13 = map.get(chatID);
+      const knownChat = map.get(chatID);
       if (
         !(
-          value13?.deletedAt ||
+          knownChat?.deletedAt ||
           ackedChatIDs.has(chatID) ||
           unackedPatchChatIdSet.has(chatID)
         )
@@ -456,12 +456,12 @@ export async function sync(
         }
       }
     }
-    for (const [value13, value15] of map) {
-      if (value15.deletedAt) {
-        el.delete(value13);
+    for (const [knownChatID, knownChatInfo] of map) {
+      if (knownChatInfo.deletedAt) {
+        el.delete(knownChatID);
       }
     }
-    const set4 = new Set([
+    const chatIDsToSync = new Set([
       ...el.keys(),
       ...retryChatIDs,
       ...unackedPatchChatIdSet,
@@ -492,16 +492,16 @@ export async function sync(
         ...updatedChat.data,
         deletedAt: updatedChat.deletedAt,
       }));
-      const callback18 = async (remoteChat) => {
-        const text6 = "CHAT_" + remoteChat.chatID;
+      const mergeRemoteChat = async (remoteChat) => {
+        const chatStorageKey = "CHAT_" + remoteChat.chatID;
         if (remoteChat.deletedAt) {
-          await getAppStorage().del(text6);
+          await getAppStorage().del(chatStorageKey);
           return;
         }
-        if (set4.has(remoteChat.chatID || remoteChat.id)) return;
-        const localChat = await getAppStorage().get(text6);
+        if (chatIDsToSync.has(remoteChat.chatID || remoteChat.id)) return;
+        const localChat = await getAppStorage().get(chatStorageKey);
         if (!localChat) {
-          await getAppStorage().set(text6, remoteChat);
+          await getAppStorage().set(chatStorageKey, remoteChat);
           return;
         }
         const matches = localChat.syncedAt === null;
@@ -533,7 +533,7 @@ export async function sync(
             });
             result.messages = resolvedMessages;
           }
-          const set5 = new Set([
+          const deletedAttachmentIDs = new Set([
             ...(localChat2.syncMetadata?.deletedAttachmentIDs || []),
             ...(remoteChat2.syncMetadata?.deletedAttachmentIDs || []),
           ]);
@@ -551,13 +551,14 @@ export async function sync(
                 attachmentRegistry[key] = attachmentRegistryEntry;
               }
             }
-            for (const item of set5) delete attachmentRegistry[item];
+            for (const item of deletedAttachmentIDs)
+              delete attachmentRegistry[item];
             result.attachmentRegistry = attachmentRegistry;
           }
-          if (set5.size) {
+          if (deletedAttachmentIDs.size) {
             result.syncMetadata = {
               ...localChat2.syncMetadata,
-              deletedAttachmentIDs: [...set5].slice(-100),
+              deletedAttachmentIDs: [...deletedAttachmentIDs].slice(-100),
             };
           }
           return result;
@@ -569,7 +570,7 @@ export async function sync(
         if (!equal) {
           logResolvedChatConflict(remoteChat, remoteChat2).catch(console.error);
         }
-        await getAppStorage().set(text6, {
+        await getAppStorage().set(chatStorageKey, {
           ...remoteChat2,
           syncedAt: equal ? remoteChat.syncedAt : null,
         });
@@ -579,14 +580,14 @@ export async function sync(
       };
       await Promise.all(
         mapped
-          .map((item) => withChatLock(item.chatID, () => callback18(item)))
+          .map((item) => withChatLock(item.chatID, () => mergeRemoteChat(item)))
           .map((item) => item.then(syncProgressReporter.onChatSaved)),
       );
     }
     const filtered = mapped.filter(
       (item) =>
         ackedChatIDs.has(item.chatID || item.id) &&
-        !set4.has(item.chatID || item.id) &&
+        !chatIDsToSync.has(item.chatID || item.id) &&
         !map.has(item.chatID || item.id),
     );
     if (filtered.length) {
@@ -615,21 +616,21 @@ export async function sync(
       resync,
     });
     if (updatedFolders && updatedFolders.length) {
-      const items2 =
+      const storedFolders =
         tryParseJson(getLocalStorage().getItem("TM_useFolderList")) || [];
-      const items3 = [
+      const mergedFolders = [
         ...updatedFolders.map((updatedFolder) => ({
           ...updatedFolder.data,
           deletedAt: updatedFolder.deletedAt,
         })),
-        ...items2,
+        ...storedFolders,
       ];
       const tryParseJsonResult =
         tryParseJson(getLocalStorage().getItem("TM_useDeletedFolderIDs")) || [];
-      const mapped = items3
+      const mapped = mergedFolders
         .filter(
           (item, index, list) =>
-            index === list.findIndex((item2) => item2.id === item.id),
+            index === list.findIndex((folder) => folder.id === item.id),
         )
         .filter((item) => !item.deletedAt)
         .filter((item) => tryParseJsonResult.indexOf(item.id) === -1)
@@ -641,17 +642,17 @@ export async function sync(
       setFolderList(mapped);
     }
     if (updatedPrompts && updatedPrompts.length) {
-      await callback((items2) =>
+      await setUserPrompts((previousPrompts) =>
         [
           ...updatedPrompts.map((updatedPrompt) => ({
             ...updatedPrompt.data,
             deletedAt: updatedPrompt.deletedAt,
           })),
-          ...items2,
+          ...previousPrompts,
         ]
           .filter(
             (item, index, list) =>
-              index === list.findIndex((item2) => item2.id === item.id),
+              index === list.findIndex((prompt) => prompt.id === item.id),
           )
           .filter((item) => !item.deletedAt)
           .filter((item) => deletedPromptIDs.indexOf(item.id) === -1),
@@ -668,7 +669,7 @@ export async function sync(
         ]
           .filter(
             (item, index, list) =>
-              index === list.findIndex((item2) => item2.id === item.id),
+              index === list.findIndex((character) => character.id === item.id),
           )
           .filter((item) => !item.deletedAt)
           .filter((item) => deletedCharacterIDs.indexOf(item.id) === -1),
@@ -685,7 +686,7 @@ export async function sync(
         ]
           .filter(
             (item, index, list) =>
-              index === list.findIndex((item2) => item2.uuid === item.uuid),
+              index === list.findIndex((plugin) => plugin.uuid === item.uuid),
           )
           .filter((item) => !item.deletedAt)
           .filter((item) => deletedPluginIDs.indexOf(item.uuid) === -1),
@@ -705,7 +706,7 @@ export async function sync(
         ]
           .filter(
             (item, index, list) =>
-              index === list.findIndex((item2) => item2.id === item.id),
+              index === list.findIndex((memory) => memory.id === item.id),
           )
           .filter((item) => !item.deletedAt)
           .filter((item) => deletedMemoryIDs.indexOf(item.id) === -1);
@@ -721,79 +722,79 @@ export async function sync(
           },
         }));
       };
-      const options3 = {
+      const settingUpdaters = {
         temperature: (temperature) => {
-          ref4.current.defaultModelParameters = true;
+          appliedRemoteSettingsRef.current.defaultModelParameters = true;
           setDefaultModelParameters((previousDefaultModelParameters) => ({
             ...previousDefaultModelParameters,
             temperature,
           }));
         },
         presencePenalty: (presencePenalty) => {
-          ref4.current.defaultModelParameters = true;
+          appliedRemoteSettingsRef.current.defaultModelParameters = true;
           setDefaultModelParameters((previousDefaultModelParameters) => ({
             ...previousDefaultModelParameters,
             presencePenalty,
           }));
         },
         frequencyPenalty: (frequencyPenalty) => {
-          ref4.current.defaultModelParameters = true;
+          appliedRemoteSettingsRef.current.defaultModelParameters = true;
           setDefaultModelParameters((previousDefaultModelParameters) => ({
             ...previousDefaultModelParameters,
             frequencyPenalty,
           }));
         },
         topP: (topP) => {
-          ref4.current.defaultModelParameters = true;
+          appliedRemoteSettingsRef.current.defaultModelParameters = true;
           setDefaultModelParameters((previousDefaultModelParameters) => ({
             ...previousDefaultModelParameters,
             topP,
           }));
         },
         topK: (topK) => {
-          ref4.current.defaultModelParameters = true;
+          appliedRemoteSettingsRef.current.defaultModelParameters = true;
           setDefaultModelParameters((previousDefaultModelParameters) => ({
             ...previousDefaultModelParameters,
             topK,
           }));
         },
         maxTokens: (maxTokens) => {
-          ref4.current.defaultModelParameters = true;
+          appliedRemoteSettingsRef.current.defaultModelParameters = true;
           setDefaultModelParameters((previousDefaultModelParameters) => ({
             ...previousDefaultModelParameters,
             maxTokens,
           }));
         },
         safetySettings: (safetySettings) => {
-          ref4.current.defaultModelParameters = true;
+          appliedRemoteSettingsRef.current.defaultModelParameters = true;
           setDefaultModelParameters((previousDefaultModelParameters) => ({
             ...previousDefaultModelParameters,
             safetySettings,
           }));
         },
         promptCachingEnabled: (promptCachingEnabled) => {
-          ref4.current.defaultModelParameters = true;
+          appliedRemoteSettingsRef.current.defaultModelParameters = true;
           setDefaultModelParameters((previousDefaultModelParameters) => ({
             ...previousDefaultModelParameters,
             promptCachingEnabled,
           }));
         },
         reasoningEffort: (reasoningEffort) => {
-          ref4.current.defaultModelParameters = true;
+          appliedRemoteSettingsRef.current.defaultModelParameters = true;
           setDefaultModelParameters((previousDefaultModelParameters) => ({
             ...previousDefaultModelParameters,
             reasoningEffort,
           }));
         },
         contextLimit: (contextLimit) => {
-          ref4.current.defaultModelParameters = true;
+          appliedRemoteSettingsRef.current.defaultModelParameters = true;
           setDefaultModelParameters((previousDefaultModelParameters) => ({
             ...previousDefaultModelParameters,
             contextLimit,
           }));
         },
         openAIAPIKey: (apiKey) => {
-          ref4.current.providerSettings = true;
+          appliedRemoteSettingsRef.current.providerSettings = true;
           updateProviderSettings({
             providerID: "openai",
             updates: {
@@ -802,7 +803,7 @@ export async function sync(
           });
         },
         openAIOrgID: (openAIOrgID) => {
-          ref4.current.providerSettings = true;
+          appliedRemoteSettingsRef.current.providerSettings = true;
           updateProviderSettings({
             providerID: "openai",
             updates: {
@@ -811,7 +812,7 @@ export async function sync(
           });
         },
         currentCompletionEndpoint: (endpoint) => {
-          ref4.current.providerSettings = true;
+          appliedRemoteSettingsRef.current.providerSettings = true;
           updateProviderSettings({
             providerID: "openai",
             updates: {
@@ -820,7 +821,7 @@ export async function sync(
           });
         },
         anthropicAPIKey: (apiKey) => {
-          ref4.current.providerSettings = true;
+          appliedRemoteSettingsRef.current.providerSettings = true;
           updateProviderSettings({
             providerID: "anthropic",
             updates: {
@@ -829,7 +830,7 @@ export async function sync(
           });
         },
         currentAnthropicEndpoint: (endpoint) => {
-          ref4.current.providerSettings = true;
+          appliedRemoteSettingsRef.current.providerSettings = true;
           updateProviderSettings({
             providerID: "anthropic",
             updates: {
@@ -838,7 +839,7 @@ export async function sync(
           });
         },
         geminiAPIKey: (apiKey) => {
-          ref4.current.providerSettings = true;
+          appliedRemoteSettingsRef.current.providerSettings = true;
           updateProviderSettings({
             providerID: "google",
             updates: {
@@ -846,26 +847,26 @@ export async function sync(
             },
           });
         },
-        modelIDsOrder: (value13) => {
-          if (Array.isArray(value13)) {
-            ref4.current.userInstalledModelIDs = true;
+        modelIDsOrder: (modelIDsOrder) => {
+          if (Array.isArray(modelIDsOrder)) {
+            appliedRemoteSettingsRef.current.userInstalledModelIDs = true;
             setUserInstalledModelIDs((previousUserInstalledModelIDs) =>
               [...previousUserInstalledModelIDs].sort(
                 (left, right) =>
-                  (value13.indexOf(left) + 1 || 1e4) -
-                  (value13.indexOf(right) + 1 || 1e4),
+                  (modelIDsOrder.indexOf(left) + 1 || 1e4) -
+                  (modelIDsOrder.indexOf(right) + 1 || 1e4),
               ),
             );
           }
         },
-        hiddenModelIDs: (value13) => {
-          if (Array.isArray(value13)) {
-            ref4.current.userInstalledModelIDs = true;
+        hiddenModelIDs: (hiddenModelIDs) => {
+          if (Array.isArray(hiddenModelIDs)) {
+            appliedRemoteSettingsRef.current.userInstalledModelIDs = true;
             setUserInstalledModelIDs((previousUserInstalledModelIDs) => {
               const previousUserInstalledModelIDSet = new Set(
                 previousUserInstalledModelIDs,
               );
-              value13.forEach((item) =>
+              hiddenModelIDs.forEach((item) =>
                 previousUserInstalledModelIDSet.delete(item),
               );
               return Array.from(previousUserInstalledModelIDSet);
@@ -876,7 +877,7 @@ export async function sync(
       Object.keys(updatedUserSettings).forEach((updatedUserSettingKey) => {
         const updater =
           userSettings[updatedUserSettingKey]?.updater ||
-          options3[updatedUserSettingKey] ||
+          settingUpdaters[updatedUserSettingKey] ||
           function () {
             console.error(
               "Updater for this setting not found",
@@ -884,11 +885,11 @@ export async function sync(
               updatedUserSettings,
             );
           };
-        if (options3[updatedUserSettingKey]) {
+        if (settingUpdaters[updatedUserSettingKey]) {
           metrics.count("legacy_sync_updater_" + updatedUserSettingKey, 1);
         }
         if (options[userSettings[updatedUserSettingKey]?.section]) {
-          ref4.current[updatedUserSettingKey] = true;
+          appliedRemoteSettingsRef.current[updatedUserSettingKey] = true;
           updater(updatedUserSettings[updatedUserSettingKey]);
         }
       });
@@ -906,10 +907,10 @@ export async function sync(
       chatID,
       reason,
     }));
-    if (resync && set4.size) {
+    if (resync && chatIDsToSync.size) {
       await chatStorage.bulkUpdateChatFields(
         Object.fromEntries(
-          Array.from(set4, (item) => [
+          Array.from(chatIDsToSync, (item) => [
             item,
             {
               syncedAt: null,
@@ -1002,14 +1003,14 @@ export async function sync(
             ),
           );
         } else if (item.type === "prompt") {
-          await callback((items2) =>
-            items2.map((item2) =>
-              item2.id === item.id
+          await setUserPrompts((previousPrompts) =>
+            previousPrompts.map((previousPrompt) =>
+              previousPrompt.id === item.id
                 ? {
-                    ...item2,
+                    ...previousPrompt,
                     syncedAt: null,
                   }
-                : item2,
+                : previousPrompt,
             ),
           );
         } else if (item.type === "character") {

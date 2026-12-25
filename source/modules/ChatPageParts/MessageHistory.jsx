@@ -89,7 +89,7 @@ export function createMessageHistory() {
       setArtifactsPinned,
       onShareArtifact,
     },
-    value,
+    ref,
   ) {
     const [fontSize] = useFontSize("small");
     const [contentWidth] = useContentWidth2(DEFAULT_CONTENT_WIDTH);
@@ -112,7 +112,7 @@ export function createMessageHistory() {
             end: 1 / 0,
           },
     );
-    const [messageUUID, setState] = useState(-1);
+    const [messageUUID, setMessageUUID] = useState(-1);
     const message3 = loading ? deltaMessage : null;
     const message4 = messages.at(-1);
     const options = {
@@ -123,7 +123,7 @@ export function createMessageHistory() {
         message3?.inlineCharacterInfo ??
         (message4?.role === "user" ? message4.inlineCharacterInfo : undefined),
     };
-    const value3 = useMemo(
+    const visibleActions = useMemo(
       () => [
         "copy",
         "show-raw",
@@ -136,19 +136,19 @@ export function createMessageHistory() {
       [],
     );
     const showMoreMessages = useCallback(
-      (value4 = "previous") => {
+      (direction = "previous") => {
         if (chatScrollerRef?.current) {
           chatScrollerRef.current.scrollTo({
             top: chatScrollerRef.current.scrollTop + 1,
           });
         }
-        if (value4 === "previous") {
+        if (direction === "previous") {
           setVisibleRange((previousVisibleRange) => ({
             start: Math.max(previousVisibleRange.start - int, 0),
             end: previousVisibleRange.end,
           }));
         }
-        if (value4 === "next") {
+        if (direction === "next") {
           setVisibleRange((previousVisibleRange) => ({
             start: previousVisibleRange.start,
             end: Math.min(previousVisibleRange.end + int, messages.length - 1),
@@ -160,7 +160,7 @@ export function createMessageHistory() {
     const scrollToMessageUUID = useCallback(
       (messageUUID) => {
         if (!messageUUID) return;
-        setState(messageUUID);
+        setMessageUUID(messageUUID);
         const index = messages.findIndex(
           (message) => message.uuid === messageUUID,
         );
@@ -214,14 +214,14 @@ export function createMessageHistory() {
       [setSelectedMessageUUIDs],
     );
     const handlePinArtifact = useCallback(
-      (value4) => {
+      (artifact) => {
         setArtifactsPinned(true);
-        selectArtifact(value4);
+        selectArtifact(artifact);
       },
       [setArtifactsPinned, selectArtifact],
     );
     useImperativeHandle(
-      value,
+      ref,
       () => ({
         scrollToMessageUUID,
         showMoreMessages,
@@ -299,7 +299,9 @@ export function createMessageHistory() {
           expandAllActivityGroups={selectMode}
           visibleRange={visibleRange}
           renderAvatar={
-            selectMode ? null : (value4) => renderAvatar(value4 || options)
+            selectMode
+              ? null
+              : (avatarCharacter) => renderAvatar(avatarCharacter || options)
           }
           contentWidth={contentWidth}
           activityGroupClassName="-mx-2"
@@ -335,16 +337,16 @@ export function createMessageHistory() {
                 (message.inlineCharacterInfo
                   ? findCharacterByID(message.inlineCharacterInfo?.id)
                   : null) || character;
-              const value6 = ["thinking", "provider-tools"].includes(
+              const isActivityPart = ["thinking", "provider-tools"].includes(
                 renderOnly,
               );
               return (
                 <ArtifactErrorBoundary>
                   <ConversationMessages
-                    onlyShowActions={matches2 ? value3 : undefined}
+                    onlyShowActions={matches2 ? visibleActions : undefined}
                     showAvatar={showAvatar}
                     renderOnlyPart={renderOnly}
-                    showActions={!isStreaming && !value6 && undefined}
+                    showActions={!isStreaming && !isActivityPart && undefined}
                     invisibleAvatar={suppressAvatar}
                     index={index}
                     isEditting={!isStreaming && index === edittingIndex}
@@ -366,9 +368,9 @@ export function createMessageHistory() {
                     onEditMessage={onEditMessage}
                     onForkChat={
                       matches2
-                        ? (value7, value8) =>
-                            onForkChat(value7, {
-                              ...value8,
+                        ? (messageIndex, scrollOptions) =>
+                            onForkChat(messageIndex, {
+                              ...scrollOptions,
                               responseID,
                               responseMessageIndex: indexInGroup,
                             })
@@ -376,7 +378,7 @@ export function createMessageHistory() {
                     }
                     defaultShowAudio={
                       !isStreaming &&
-                      !value6 &&
+                      !isActivityPart &&
                       (showPlayButton ||
                         (character2?.isEnforceSpeechSettings &&
                           character2?.speechSettings?.autoSpeech))
@@ -405,11 +407,11 @@ export function createMessageHistory() {
                     onRegenerateMessage={
                       matches2
                         ? responseID
-                          ? (value7) =>
+                          ? (response) =>
                               onRegenerateResponseMessage({
                                 messageUUID: uuid,
                                 responseID,
-                                responseMessageUUID: value7.uuid,
+                                responseMessageUUID: response.uuid,
                               })
                           : undefined
                         : onRegenerateMessage

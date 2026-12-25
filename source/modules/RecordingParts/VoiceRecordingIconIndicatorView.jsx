@@ -18,13 +18,14 @@ export function VoiceRecordingIconIndicatorView({
   onCancel,
   onTextAvailable,
 }) {
-  const [flag, setFlag] = useState(false);
+  const [isListening, setIsListening] = useState(false);
   const [text, setText] = useState("");
-  const [index, setText2] = useState("");
-  const [flag2, setFlag2] = useState(false);
+  const [index, setIndex] = useState("");
+  const [isRecognitionUnavailable, setIsRecognitionUnavailable] =
+    useState(false);
   const [voiceLanguage] = useVoiceLanguage2("en-US");
   const ref = useRef(null);
-  const ref2 = useRef(false);
+  const isListeningRef = useRef(false);
   const previousTextRef = useRef("");
   useEffect(() => {
     if (ref.current) {
@@ -37,47 +38,47 @@ export function VoiceRecordingIconIndicatorView({
       ref.current.continuous = false;
       ref.current.interimResults = true;
       ref.current.onstart = function () {};
-      ref.current.onresult = function (value) {
+      ref.current.onresult = function (recognitionEvent) {
         for (
           var index =
               previousTextRef.current + (previousTextRef.current ? "\n" : ""),
-            index2 =
+            interimText =
               previousTextRef.current + (previousTextRef.current ? "\n" : ""),
-            resultIndex = value.resultIndex;
-          resultIndex < value.results.length;
+            resultIndex = recognitionEvent.resultIndex;
+          resultIndex < recognitionEvent.results.length;
           ++resultIndex
         ) {
-          if (value.results[resultIndex].isFinal) {
-            index += value.results[resultIndex][0].transcript;
+          if (recognitionEvent.results[resultIndex].isFinal) {
+            index += recognitionEvent.results[resultIndex][0].transcript;
           } else {
-            index2 += value.results[resultIndex][0].transcript;
+            interimText += recognitionEvent.results[resultIndex][0].transcript;
           }
         }
-        setText(index2);
-        setText2(index);
+        setText(interimText);
+        setIndex(index);
       };
-      ref.current.onerror = function (value) {
-        if (value.error !== "no-speech") {
-          setFlag(false);
-          ref2.current = false;
+      ref.current.onerror = function (errorEvent) {
+        if (errorEvent.error !== "no-speech") {
+          setIsListening(false);
+          isListeningRef.current = false;
           if (
-            value.error === "not-allowed" ||
-            value.error === "service-not-allowed" ||
-            value.error === "language-not-supported"
+            errorEvent.error === "not-allowed" ||
+            errorEvent.error === "service-not-allowed" ||
+            errorEvent.error === "language-not-supported"
           ) {
-            setFlag2(true);
+            setIsRecognitionUnavailable(true);
             window.alert(
               i18n._({
                 id: "ZqFmVi" /* Sorry. Voice input is not yet supported on your device/browser. */,
               }),
             );
           }
-          console.error("failed", value);
+          console.error("failed", errorEvent);
         }
       };
       ref.current.onend = function () {
-        if (ref2.current) {
-          setText2((previousText) => {
+        if (isListeningRef.current) {
+          setIndex((previousText) => {
             previousTextRef.current = previousText;
             return previousText;
           });
@@ -85,7 +86,7 @@ export function VoiceRecordingIconIndicatorView({
           ref.current?.start();
         }
       };
-    } else setFlag2(true);
+    } else setIsRecognitionUnavailable(true);
   }, [voiceLanguage]);
   useMountEffect(() => {
     if (startRecordOnMount) {
@@ -98,21 +99,21 @@ export function VoiceRecordingIconIndicatorView({
   const handleClick = async () => {
     previousTextRef.current = "";
     setText("");
-    setText2("");
-    setFlag(true);
-    ref2.current = true;
-    if (ref2.current) {
+    setIndex("");
+    setIsListening(true);
+    isListeningRef.current = true;
+    if (isListeningRef.current) {
       ref.current?.stop();
     }
     ref.current?.start();
   };
-  const updateFlag = (value) => {
-    ref2.current = false;
+  const updateFlag = (isCancelled) => {
+    isListeningRef.current = false;
     const amount =
       text && !index.includes(text.trim()) ? index + " " + text.trim() : index;
-    setFlag(false);
+    setIsListening(false);
     ref.current?.stop();
-    if (!value) {
+    if (!isCancelled) {
       onTextAvailable(amount);
     }
   };
@@ -124,10 +125,10 @@ export function VoiceRecordingIconIndicatorView({
           className="rounded-full bg-gray-300 dark:bg-zinc-600 dark:hover:bg-zinc-500 p-6 inline-flex items-center justify-center transition-all hover:bg-gray-200 space-x-2"
         >
           <MicrophoneIcon
-            className={"w-8 h-8 " + (flag ? "animate-listening" : "")}
+            className={"w-8 h-8 " + (isListening ? "animate-listening" : "")}
           />
         </div>
-        {flag ? (
+        {isListening ? (
           <div
             data-element-id="voice-recording-text-indicator"
             className="animate-listening whitespace-nowrap text-base my-2"
@@ -136,7 +137,7 @@ export function VoiceRecordingIconIndicatorView({
           </div>
         ) : null}
       </Stack>
-      {flag2 ? (
+      {isRecognitionUnavailable ? (
         <Stack
           my="2"
           className="text-red-500"
@@ -152,7 +153,7 @@ export function VoiceRecordingIconIndicatorView({
           <Stack my="4" px="2" className="max-w-[250px]" mx="auto">
             <VoiceLanguageSelectView />
           </Stack>
-          {flag ? (
+          {isListening ? (
             <div className="p-2 rounded-md border border-gray-200 dark:border-gray-700 dark:bg-gray-800 bg-gray-100 text-sm my-4 whitespace-pre-line">
               {text || index ? (
                 <div>{text || index}</div>
@@ -164,7 +165,7 @@ export function VoiceRecordingIconIndicatorView({
             </div>
           ) : null}
           <CenteredRow gap="2">
-            {flag ? (
+            {isListening ? (
               <>
                 <ActionButton
                   data-element-id="finish-voice-record-button"

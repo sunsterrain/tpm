@@ -32,7 +32,7 @@ const readSkillArchive = async ({ file }) => {
       ),
     ];
   }
-  const items2 = [
+  const skillFolderPaths = [
     ...new Set(
       allPaths
         .map((allPath) => allPath.slice(skillPrefix.length))
@@ -41,21 +41,21 @@ const readSkillArchive = async ({ file }) => {
     ),
   ];
   const list = "skills/";
-  const items3 = allPaths.some((allPath) =>
+  const skillPaths = allPaths.some((allPath) =>
     allPath.slice(skillPrefix.length).startsWith(list),
   )
-    ? items2.filter((item) => {
+    ? skillFolderPaths.filter((item) => {
         if (!item.startsWith(list)) return false;
         const sliced = item.slice(list.length);
         return sliced.length > 0 && !sliced.includes("/");
       })
-    : items2.filter((item) => item.length > 0 && !item.includes("/"));
-  if (items3.length === 0)
+    : skillFolderPaths.filter((item) => item.length > 0 && !item.includes("/"));
+  if (skillPaths.length === 0)
     throw Error(
       'No SKILL.md found in the zip. Expected a SKILL.md at the root, inside subfolders under a "skills/" folder, or directly in top-level subfolders.',
     );
   const skillArchive = [];
-  for (const item of items3) {
+  for (const item of skillPaths) {
     try {
       skillArchive.push(
         applyManifestOverrides(

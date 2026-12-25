@@ -15,7 +15,7 @@ import { MarkdownMathDetector } from "./chat/MarkdownMathDetector.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
 import { Column } from "./components/ui/Column.jsx";
 import { Button } from "./components/ui/Button.jsx";
-let value;
+let mathPluginsPromise;
 const MathRenderer = (props) => {
   const { _ } = useLingui();
   const components = useMemo(
@@ -47,9 +47,9 @@ const MathRenderer = (props) => {
     remarkPlugins,
     rehypePlugins,
   } = props;
-  const value2 = (function ({ children, remarkPlugins, rehypePlugins }) {
+  const markdownProps = (function ({ children, remarkPlugins, rehypePlugins }) {
     const [state, setState] = useState(null);
-    const value3 = useMemo(() => {
+    const mathContent = useMemo(() => {
       const result = {
         containsMath: false,
         options: {
@@ -70,39 +70,42 @@ const MathRenderer = (props) => {
       return result;
     }, [children, remarkPlugins, rehypePlugins, state]);
     useEffect(() => {
-      if (!value3.containsMath || state) return;
-      let flag = true;
-      if (!value) {
-        value = Promise.all([import("rehype-katex"), import("./MathStyles.js")])
+      if (!mathContent.containsMath || state) return;
+      let isActive = true;
+      if (!mathPluginsPromise) {
+        mathPluginsPromise = Promise.all([
+          import("rehype-katex"),
+          import("./MathStyles.js"),
+        ])
           .then(([parameters]) => parameters.default)
           .catch((error) => {
-            value = undefined;
+            mathPluginsPromise = undefined;
             throw error;
           });
       }
-      value.then(
+      mathPluginsPromise.then(
         (result) => {
-          if (flag) {
+          if (isActive) {
             setState(() => result);
           }
         },
         (error) => console.error("Failed to load math renderer", error),
       );
       return () => {
-        flag = false;
+        isActive = false;
       };
     });
-    return value3.options;
+    return mathContent.options;
   })({
     children,
     remarkPlugins,
     rehypePlugins,
   });
-  const [flag2, setFlag] = useState(false);
-  const [flag3, setFlag3] = useState(false);
+  const [isCopied, setIsCopied] = useState(false);
+  const [isRawShown, setIsRawShown] = useState(false);
   const renderReactMarkdownReactMarkdown = useMemo(
-    () => <ReactMarkdown {...value2} components={components} />,
-    [value2, components],
+    () => <ReactMarkdown {...markdownProps} components={components} />,
+    [markdownProps, components],
   );
   const renderRawContentPreview = useMemo(
     () => (
@@ -138,11 +141,11 @@ const MathRenderer = (props) => {
             position="relative"
             className={joinClassNames(
               "ring-1 ring-inset focus:z-10",
-              flag3
+              isRawShown
                 ? "bg-transparent ring-transparent"
                 : "bg-white dark:bg-gray-700 ring-gray-300 dark:ring-gray-600",
             )}
-            onClick={() => setFlag3(false)}
+            onClick={() => setIsRawShown(false)}
           >
             <EyeIcon className="w-4 h-4" />
             <span>
@@ -160,11 +163,11 @@ const MathRenderer = (props) => {
             position="relative"
             className={joinClassNames(
               "ring-1 ring-inset focus:z-10",
-              flag3
+              isRawShown
                 ? "bg-white dark:bg-gray-700 ring-gray-300 dark:ring-gray-600"
                 : "bg-transparent ring-transparent",
             )}
-            onClick={() => setFlag3(true)}
+            onClick={() => setIsRawShown(true)}
           >
             <CodeSlashIcon className="w-4 h-4" />
             <span>
@@ -184,13 +187,13 @@ const MathRenderer = (props) => {
               "ring-1 ring-inset focus:z-10 bg-white dark:bg-gray-700 ring-gray-300 dark:ring-gray-600",
             )}
             onClick={() => {
-              setFlag(true);
-              setTimeout(() => setFlag(false), 2e3);
+              setIsCopied(true);
+              setTimeout(() => setIsCopied(false), 2e3);
               navigator.clipboard.writeText(children);
             }}
             data-tooltip-id="global"
             data-tooltip-content={_(
-              flag2
+              isCopied
                 ? {
                     id: "PiH3UR" /* Copied! */,
                   }
@@ -252,7 +255,7 @@ const MathRenderer = (props) => {
         </div>
       </Column>
       <div>
-        {flag3 ? (
+        {isRawShown ? (
           renderRawContentPreview
         ) : (
           <div className={markdownClassName}>

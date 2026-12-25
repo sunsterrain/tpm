@@ -44,8 +44,8 @@ export function DataModeSelection({
       icon: () => <DevicesIcon className="h-6 w-6 text-red-500" />,
     },
   ];
-  const [value, setValue] = useState(items[0]);
-  const [showLoadingSpinner, setFlag] = useState(false);
+  const [dataMode, setDataMode] = useState(items[0]);
+  const [showLoadingSpinner, setShowLoadingSpinner] = useState(false);
   const [isChecked, setIsChecked] = useState(false);
   const [state, setState] = useState(null);
   useEffect(() => {
@@ -72,8 +72,8 @@ export function DataModeSelection({
         </legend>
         <RadioGroup
           data-element-id="data-mode-list"
-          value={value}
-          onChange={setValue}
+          value={dataMode}
+          onChange={setDataMode}
           className="mt-6 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:gap-x-4"
         >
           {items.map((item) => (
@@ -120,17 +120,17 @@ export function DataModeSelection({
                       mt="1"
                       className="text-orange-500"
                     >
-                      {(function (value2) {
-                        if (value2 === 0) return "0 B";
-                        const value3 = Math.floor(
-                          Math.log(value2) / Math.log(1024),
+                      {(function (byteCount) {
+                        if (byteCount === 0) return "0 B";
+                        const unitIndex = Math.floor(
+                          Math.log(byteCount) / Math.log(1024),
                         );
                         return (
                           parseFloat(
-                            (value2 / Math.pow(1024, value3)).toFixed(1),
+                            (byteCount / Math.pow(1024, unitIndex)).toFixed(1),
                           ) +
                           " " +
-                          ["B", "KB", "MB", "GB", "TB"][value3]
+                          ["B", "KB", "MB", "GB", "TB"][unitIndex]
                         );
                       })(state)}{" "}
                       <Trans id="4jM5os" /* available on this device */ />
@@ -152,7 +152,7 @@ export function DataModeSelection({
           ))}
         </RadioGroup>
       </fieldset>
-      {value?.id === "cloud" ? (
+      {dataMode?.id === "cloud" ? (
         <Stack py="4">
           <CloudLoginForm
             showPasskeyOption={false}
@@ -193,7 +193,7 @@ export function DataModeSelection({
             </li>
           </BulletList>
         </Stack>
-      ) : value?.id === "local" ? (
+      ) : dataMode?.id === "local" ? (
         <Stack padding="4">
           <Stack weight="semibold" my="2">
             <Trans id="rXS98F" /* Local Only Mode */ />

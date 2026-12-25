@@ -1,6 +1,6 @@
-export function readStoredAbVariant(value) {
+export function readStoredAbVariant(storageKey) {
   try {
-    return window.localStorage.getItem(value);
+    return window.localStorage.getItem(storageKey);
   } catch {
     return null;
   }

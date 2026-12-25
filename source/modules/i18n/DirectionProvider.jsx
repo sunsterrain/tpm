@@ -8,8 +8,8 @@ const Provider = (props) => {
     </DirectionContext.Provider>
   );
 };
-function useDirection(value2) {
-  const value3 = useContext(DirectionContext);
-  return value2 || value3 || "ltr";
+function useDirection(directionOverride) {
+  const contextDirection = useContext(DirectionContext);
+  return directionOverride || contextDirection || "ltr";
 }
 export { Provider };

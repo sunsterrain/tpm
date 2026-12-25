@@ -20,16 +20,16 @@ export function AttachmentItem({
   fullWidth,
   isMissing,
   loading,
-  F10,
+  hasProgress,
   ProgressNameView,
   uploadProgress,
   name,
-  R10,
+  _,
   onViewAttachment,
   error,
   isMissing2,
   isImageAttachmentResult,
-  D10,
+  isRenaming,
   inputRef,
   metadataName,
   setText,
@@ -42,10 +42,10 @@ export function AttachmentItem({
   blobURL,
   showPasteAsText,
   onPasteAsText,
-  value2,
+  value2: errorContent,
   fileTypeLabel,
   showEstimatedCost,
-  Y10,
+  Y10: estimatedCost,
   showError,
   onRemove,
 }) {
@@ -60,7 +60,7 @@ export function AttachmentItem({
           "hover:border-slate-300 hover:bg-slate-50 dark:hover:border-white/25 dark:hover:bg-white/10",
       )}
     >
-      {loading && F10 ? (
+      {loading && hasProgress ? (
         <ProgressNameView
           progress={uploadProgress}
           name={name}
@@ -71,7 +71,7 @@ export function AttachmentItem({
         <Button
           data-element-id="attachment-view-button"
           type="button"
-          aria-label={R10({
+          aria-label={_({
             id: "9_euHO" /* View {name} */,
             values: {
               name,
@@ -109,13 +109,13 @@ export function AttachmentItem({
       </div>
       <Stack minZero grow>
         <Row minZero gap="1">
-          {D10 ? (
+          {isRenaming ? (
             <input
               data-element-id="attachment-name-input"
               ref={inputRef}
               value={metadataName}
               type="text"
-              aria-label={R10({
+              aria-label={_({
                 id: "wjocwa" /* Attachment name */,
               })}
               onChange={(event) => setText(event.target.value)}
@@ -134,16 +134,16 @@ export function AttachmentItem({
               {name}
             </Text>
           )}
-          {$10.source === "clipboard" && onRename && !D10 ? (
+          {$10.source === "clipboard" && onRename && !isRenaming ? (
             <button
               data-element-id="attachment-rename-button"
               type="button"
               onClick={handleGlobal}
-              aria-label={R10({
+              aria-label={_({
                 id: "GHIVqM" /* Rename attachment */,
               })}
               data-tooltip-id="global"
-              data-tooltip-content={R10({
+              data-tooltip-content={_({
                 id: "2wxgft" /* Rename */,
               })}
               className="relative z-20 shrink-0 rounded p-1 text-slate-400 hover:bg-slate-900/10 hover:text-slate-700 dark:hover:bg-white/10 dark:hover:text-white"
@@ -160,11 +160,11 @@ export function AttachmentItem({
                   blobURL,
                 })
               }
-              aria-label={R10({
+              aria-label={_({
                 id: "ueLv9s" /* Download attachment */,
               })}
               data-tooltip-id="global"
-              data-tooltip-content={R10({
+              data-tooltip-content={_({
                 id: "mzI_c-" /* Download */,
               })}
               className="ms-1 shrink-0 text-slate-500 transition-colors hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200"
@@ -175,7 +175,7 @@ export function AttachmentItem({
           {showPasteAsText &&
           onPasteAsText &&
           $10.source === "clipboard" &&
-          !D10 ? (
+          !isRenaming ? (
             <LinkButton
               data-element-id="attachment-paste-as-text-button"
               type="button"
@@ -194,16 +194,16 @@ export function AttachmentItem({
         </Row>
         <div className="mt-0.5 truncate text-xs leading-5 text-slate-500 dark:text-slate-400">
           {error ? (
-            value2
+            errorContent
           ) : (
             <>
               <span>
                 {fileTypeLabel ||
                   (isImageAttachmentResult
-                    ? R10({
+                    ? _({
                         id: "hG89Ed" /* Image */,
                       })
-                    : R10({
+                    : _({
                         id: "J2eKUI" /* File */,
                       }))}
               </span>
@@ -248,10 +248,10 @@ export function AttachmentItem({
                   0: $10.estimatedTokens,
                 }}
               />
-              {Y10 ? (
+              {estimatedCost ? (
                 <span>
                   {" ($"}
-                  {Y10})
+                  {estimatedCost})
                 </span>
               ) : null}
             </>
@@ -265,7 +265,7 @@ export function AttachmentItem({
           noShrink
           extraClassName="text-amber-500"
           data-tooltip-id="global"
-          data-tooltip-content={R10({
+          data-tooltip-content={_({
             id: "YAbrGo" /* This attachment is not synced to the cloud */,
           })}
         >
@@ -278,7 +278,7 @@ export function AttachmentItem({
         <AttachmentRemoveButton
           type="button"
           onClick={onRemove}
-          aria-label={R10({
+          aria-label={_({
             id: "HLazKQ" /* Remove {name} */,
             values: {
               name,

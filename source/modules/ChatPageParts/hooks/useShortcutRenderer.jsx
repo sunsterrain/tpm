@@ -7,17 +7,17 @@ export function useShortcutRenderer() {
   const [keyboardShortcuts] = useKeyboardShortcuts(
     ChatUtilities_keyboardShortcuts,
   );
-  const options2 = {
+  const shortcuts = {
     ...ChatUtilities_keyboardShortcuts,
     ...keyboardShortcuts,
   };
   return {
-    renderShortcut: (value) => {
+    renderShortcut: (shortcutName) => {
       let text = "mod";
-      if (!["search", "sidebar"].includes(value)) {
+      if (!["search", "sidebar"].includes(shortcutName)) {
         text += "+alt";
       }
-      return (text += `+${options2[value]}`)
+      return (text += `+${shortcuts[shortcutName]}`)
         .replace("mod", isMacOS() ? "⌘" : "Ctrl")
         .replace("alt", isMacOS() ? "⌥" : "Alt")
         .replace("shift", isMacOS() ? "⇧" : "Shift")

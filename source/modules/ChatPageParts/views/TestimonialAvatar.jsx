@@ -1,6 +1,6 @@
 import { reviewAvatarPositions } from "../../ChatPage.jsx";
 export function TestimonialAvatar({ handle, alt, className }) {
-  const [value, value2] =
+  const [column, row] =
     reviewAvatarPositions[handle] || reviewAvatarPositions.default;
   return (
     <span
@@ -10,7 +10,7 @@ export function TestimonialAvatar({ handle, alt, className }) {
       style={{
         backgroundImage: "url(/assets/sprites/testimonial-avatars.webp)",
         backgroundSize: "900% 900%",
-        backgroundPosition: `${(100 * value) / 8}% ${(100 * value2) / 8}%`,
+        backgroundPosition: `${(100 * column) / 8}% ${(100 * row) / 8}%`,
         backgroundRepeat: "no-repeat",
       }}
     />

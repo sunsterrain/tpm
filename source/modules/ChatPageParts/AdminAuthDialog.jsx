@@ -15,10 +15,10 @@ export function AdminAuthDialog({ hostConfig, open, setOpen, orgActive }) {
   const isMissing = !!hostConfig.orgHadTrial;
   useEffect(() => {
     if (open) {
-      callback();
+      markActivatePrompted();
     }
   }, [open]);
-  const callback = async () => {
+  const markActivatePrompted = async () => {
     try {
       await fetch("/api/hosted-users/org-activate-prompted", {
         headers: {

@@ -42,7 +42,7 @@ const options = {
 export function BrandLogo({ name, alt, className }) {
   const option = options[name];
   if (!option) return null;
-  const [value, value2] = option;
+  const [column, row] = option;
   return (
     <span
       role="img"
@@ -52,7 +52,7 @@ export function BrandLogo({ name, alt, className }) {
       style={{
         backgroundImage: "url(/assets/sprites/pricing-logos.webp)",
         backgroundSize: "800% 500%",
-        backgroundPosition: `${(100 * value) / 7}% ${(100 * value2) / 4}%`,
+        backgroundPosition: `${(100 * column) / 7}% ${(100 * row) / 4}%`,
         backgroundRepeat: "no-repeat",
       }}
     />

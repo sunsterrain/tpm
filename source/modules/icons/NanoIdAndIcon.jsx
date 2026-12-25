@@ -1,10 +1,10 @@
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
-const nanoid = (value = 21) => {
+const nanoid = (length = 21) => {
   let text = "";
-  const randomValues = crypto.getRandomValues(new Uint8Array((value |= 0)));
-  for (; value--; )
+  const randomValues = crypto.getRandomValues(new Uint8Array((length |= 0)));
+  for (; length--; )
     text += "useandom-26T198340PX75pxJACKVERYMINDBUSHWOLF_GQZbfghjklqvwyzrict"[
-      63 & randomValues[value]
+      63 & randomValues[length]
     ];
   return text;
 };

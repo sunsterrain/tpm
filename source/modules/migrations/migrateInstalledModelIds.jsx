@@ -3,29 +3,35 @@ import { chatStorage } from "../ChatStorage.jsx";
 import { MODEL_CATALOG, builtInModels } from "../ProviderCatalog.jsx";
 import { getLocalStorage } from "../Storage.jsx";
 export const migrateInstalledModelIds = async () => {
-  const value = await rY();
+  const existingModelIDs = await rY();
   const list =
     tryParseJson(getLocalStorage().getItem("TM_useUserInstalledModelIDs")) ||
     [];
-  if (!value || list.length) return;
-  const value2 = tryParseJson(getLocalStorage().getItem("TM_useDefaultModel"));
+  if (!existingModelIDs || list.length) return;
+  const storedDefaultModel = tryParseJson(
+    getLocalStorage().getItem("TM_useDefaultModel"),
+  );
   const tryParseJsonResult =
     tryParseJson(getLocalStorage().getItem("TM_useHiddenModelIDs")) || [];
   const tryParseJsonResult2 =
     tryParseJson(getLocalStorage().getItem("TM_useModelIDsOrder")) ||
     MODEL_CATALOG.map((item) => item.id);
-  const items = value2 ? (Array.isArray(value2) ? value2 : [value2]) : [];
-  const items2 = [...items];
+  const items = storedDefaultModel
+    ? Array.isArray(storedDefaultModel)
+      ? storedDefaultModel
+      : [storedDefaultModel]
+    : [];
+  const usedModelIDs = [...items];
   for (const chatID of await chatStorage.getAllChatIDs()) {
     const chatData = await chatStorage.getChatData(chatID);
     if (!chatData) continue;
     const selectedMultimodelIDs = chatData.selectedMultimodelIDs || [
       chatData.model,
     ];
-    items2.push(...selectedMultimodelIDs);
+    usedModelIDs.push(...selectedMultimodelIDs);
   }
-  if (items2.length > 0) {
-    const sorted = Array.from(new Set(items2))
+  if (usedModelIDs.length > 0) {
+    const sorted = Array.from(new Set(usedModelIDs))
       .filter(
         (item) =>
           item && (items.includes(item) || !tryParseJsonResult.includes(item)),

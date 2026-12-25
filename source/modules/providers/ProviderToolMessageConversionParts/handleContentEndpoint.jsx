@@ -20,23 +20,23 @@ export const handleContentEndpoint = async ({
       (block?.type === PROVIDER_TOOL_CALL_RESULT_TYPE &&
         block?.originalResult?.type === "bash_code_execution_tool_result"),
   )) {
-    for (const item2 of (item?.type === PROVIDER_TOOL_CALL_RESULT_TYPE
+    for (const resultPart of (item?.type === PROVIDER_TOOL_CALL_RESULT_TYPE
       ? item.originalResult?.content?.content
       : item?.content?.content) || []) {
       if (
-        item2?.type === "bash_code_execution_output" &&
-        item2?.file_id &&
-        !set.has(item2.file_id)
+        resultPart?.type === "bash_code_execution_output" &&
+        resultPart?.file_id &&
+        !set.has(resultPart.file_id)
       ) {
-        set.add(item2.file_id);
+        set.add(resultPart.file_id);
         items.push({
-          file_id: item2.file_id,
+          file_id: resultPart.file_id,
         });
       }
     }
   }
   if (items.length === 0) return [];
-  const items2 = [];
+  const downloadedFiles = [];
   for (const item of items) {
     try {
       let response;
@@ -97,10 +97,10 @@ export const handleContentEndpoint = async ({
           fileID: item.file_id,
         },
       };
-      items2.push(options);
+      downloadedFiles.push(options);
     } catch (error) {
       console.error(`Error downloading file ${item.file_id}:`, error);
     }
   }
-  return items2;
+  return downloadedFiles;
 };

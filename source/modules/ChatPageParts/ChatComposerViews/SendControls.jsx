@@ -23,14 +23,14 @@ export function SendControls({
   attachmentTotals,
   cancelWaitingSend,
   focusTextInput,
-  lF: lF2,
+  lF: clientSideModel,
   handleThemedButtonClick2,
   messages,
   enterToSend,
   setEnterToSend,
   handleMessageContentUpdate,
   textInputRef,
-  callback,
+  callback: submitMessage,
   content,
   draftAttachments: a_2,
   on: handleThemedButtonClick3,
@@ -100,7 +100,7 @@ export function SendControls({
           </Button>
         </Stack>
       ) : loading ? (
-        isMissing && edittingIndex === -1 && lF2 ? (
+        isMissing && edittingIndex === -1 && clientSideModel ? (
           <ThemedButton
             size="compact"
             onClick={handleThemedButtonClick2}
@@ -184,8 +184,8 @@ export function SendControls({
                       <IconButton
                         data-element-id="chat-input-insert-separator-button"
                         onClick={() => {
-                          handleMessageContentUpdate((value2) => {
-                            const list = value2 + "\n----\n";
+                          handleMessageContentUpdate((draft) => {
+                            const list = draft + "\n----\n";
                             setTimeout(() => {
                               focusTextInput();
                               textInputRef.current?.setSelectionRange?.(
@@ -227,7 +227,7 @@ export function SendControls({
               size="compact"
               data-element-id="replace-only-button"
               onClick={() =>
-                callback({
+                submitMessage({
                   edittingIndex,
                   content,
                   attachmentFiles: a_2,

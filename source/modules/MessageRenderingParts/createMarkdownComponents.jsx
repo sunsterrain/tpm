@@ -74,14 +74,16 @@ export const createMarkdownComponents = ({
   },
   a({ node, inline, className, children, ...rest }) {
     if (rest.href && rest.href.startsWith("#tm-cite:")) {
-      const [value, text] = decodeURIComponent(
+      const [sourceIndices, setSourceIndices] = decodeURIComponent(
         rest.href.replace("#tm-cite:", ""),
       ).split("|");
-      const items = text ? text.split(",").filter(Boolean) : [];
+      const items = setSourceIndices
+        ? setSourceIndices.split(",").filter(Boolean)
+        : [];
       return (
         <span
           className="inline-flex items-center gap-0.5 px-1 py-0.5 mx-0.5 rounded bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-xs font-medium align-middle cursor-pointer hover:bg-blue-100 dark:hover:bg-blue-900/50 h-6"
-          data-source-indices={value}
+          data-source-indices={sourceIndices}
         >
           {items.slice(0, 3).map((item, index) => (
             <img
@@ -98,13 +100,13 @@ export const createMarkdownComponents = ({
       );
     }
     if (rest.href && rest.href.startsWith("#tm-file:")) {
-      const [value, value2] = decodeURIComponent(
+      const [fileIndex, fileName] = decodeURIComponent(
         rest.href.replace("#tm-file:", ""),
       ).split("|");
       return (
         <span
           className="inline-flex items-center gap-1 px-1.5 py-0.5 mx-0.5 rounded bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 text-xs font-medium align-middle h-6 ms-2 cursor-pointer hover:bg-gray-200 dark:hover:bg-gray-600"
-          data-file-index={value}
+          data-file-index={fileIndex}
         >
           <DownloadDocumentIcon className="w-3 h-3" />
         </span>

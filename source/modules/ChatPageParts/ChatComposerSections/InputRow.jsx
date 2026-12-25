@@ -13,20 +13,20 @@ export function InputRow({
   buttonRef2,
   selectModel,
   focusTextInput,
-  callback33,
-  callback37,
+  ensureReadyToSend,
+  saveEditedMessage,
   handleThemedButtonClick,
-  callback42,
-  callback43,
+  selectPrompt: selectPrompt,
+  selectNextPlaceholder: acceptAutocomplete,
   handleEditMessage,
   cancelWaitingSend,
-  callback7,
+  openDraftEditor,
   character,
   chatFeatures,
   content,
-  divRef,
-  divRef2,
-  divRef4,
+  divRef: outputSettingsMenuRef,
+  characterListRef,
+  promptLibraryRef,
   edittingIndex,
   enableBackgroundMode,
   enableKB,
@@ -34,13 +34,13 @@ export function InputRow({
   fallbackCharacter,
   fallbackModel,
   isVoiceInputButtonOpen,
-  flag3,
-  flag4,
-  flag6,
-  flag8,
+  isOutputSettingsOpen,
+  isCharacterListOpen,
+  isPromptLibraryOpen: showPromptSuggestions,
+  isTextInputFocused,
   fontSize2: fontSize,
   handleMessageContentUpdate,
-  helper4,
+  cancelEditing,
   handleThemedButtonClick2,
   handleAttachmentsParsed,
   handleSelected,
@@ -49,9 +49,9 @@ export function InputRow({
   inert,
   isChatFeatureEnabledResult3: isChatFeatureEnabledResult,
   isChatFeatureEnabledResult4,
-  isMissing10: isMissing,
+  hasDraftContent,
   hasOutputSettings: isMissing2,
-  isMissing3,
+  shouldShowDraftEditorButton,
   canUseOwnKeys: isMissing6,
   canToggleThinking: isMissing8,
   isNewChat,
@@ -74,18 +74,18 @@ export function InputRow({
   setCharacter,
   setEnableBackgroundMode,
   setEnterToSend,
-  setFlag12: setFlag,
-  setFlag3,
-  setFlag4,
-  setFlag6,
-  setFlag8,
-  setFlag9,
+  setIsVoiceInputOpen,
+  setIsOutputSettingsOpen,
+  setIsCharacterListOpen,
+  setIsPromptLibraryOpen,
+  setIsTextInputFocused,
+  setIsInputMultiline,
   setHiddenInputActions,
   setIsOpen,
   setIsOpen6,
   setOpenEditorClicked,
-  setState10: setState,
-  setDraftAttachments: setState3,
+  setSelectedPrompt,
+  setDraftAttachments,
   showEstimatedCost2: showEstimatedCost,
   showFirstMsgTooltip,
   sidebarOpen,
@@ -95,7 +95,7 @@ export function InputRow({
   systemModels,
   attachmentTotals,
   updateThinkingOptions,
-  value32,
+  clientSideModel,
   voiceAutoSend,
 }) {
   return (
@@ -120,9 +120,9 @@ export function InputRow({
         character={character}
         setCharacter={setCharacter}
         edittingIndex={edittingIndex}
-        sY={flag3}
-        divRef={divRef}
-        setFlag={setFlag3}
+        isOutputSettingsOpen={isOutputSettingsOpen}
+        outputSettingsMenuRef={outputSettingsMenuRef}
+        setIsOutputSettingsOpen={setIsOutputSettingsOpen}
         handleMessageContentUpdate={handleMessageContentUpdate}
         focusTextInput={focusTextInput}
         handleSelected={handleSelected}
@@ -148,38 +148,38 @@ export function InputRow({
         enableBackgroundMode={enableBackgroundMode}
         setEnableBackgroundMode={setEnableBackgroundMode}
         renderShortcut={renderShortcut}
-        sZ={flag4}
-        divRef2={divRef2}
-        setFlag2={setFlag4}
-        aj2={flag6}
-        divRef4={divRef4}
-        ol2={callback42}
-        setFlag3={setFlag6}
-        setState={setState}
+        isCharacterListOpen={isCharacterListOpen}
+        characterListRef={characterListRef}
+        setIsCharacterListOpen={setIsCharacterListOpen}
+        showPromptSuggestions={showPromptSuggestions}
+        promptLibraryRef={promptLibraryRef}
+        selectPrompt={selectPrompt}
+        setIsPromptLibraryOpen={setIsPromptLibraryOpen}
+        setSelectedPrompt={setSelectedPrompt}
         setIsOpen={setIsOpen6}
         textInputRef={textInputRef}
-        setFlag4={setFlag9}
+        setIsInputMultiline={setIsInputMultiline}
         onNotification={onNotification}
-        setFlag5={setFlag8}
+        setIsTextInputFocused={setIsTextInputFocused}
         handleAttachmentsParsed={handleAttachmentsParsed}
-        setState2={setState3}
+        setDraftAttachments={setDraftAttachments}
         draftAttachments={draftAttachments}
         handleThemedButtonClick={handleThemedButtonClick}
-        callback2={callback37}
+        saveEditedMessage={saveEditedMessage}
         content={content}
         enterToSend={enterToSend}
-        isMissing={isMissing}
+        isMissing={hasDraftContent}
         loading={loading}
         handleEditMessage={handleEditMessage}
         messages={messages}
-        on={helper4}
+        cancelEditing={cancelEditing}
         isNewChat={isNewChat}
         onNewChatRequested={onNewChatRequested}
         handleThemedButtonClick2={handleThemedButtonClick2}
-        oo2={callback43}
+        acceptAutocomplete={acceptAutocomplete}
         sidebarOpen={sidebarOpen}
         isChatFeatureEnabledResult={isChatFeatureEnabledResult4}
-        aW={flag8}
+        isTextInputFocused={isTextInputFocused}
         fontSize2={fontSize}
         maxLength={maxLength}
       />
@@ -191,11 +191,11 @@ export function InputRow({
         buttonRef2={buttonRef2}
         selectModel={selectModel}
         focusTextInput={focusTextInput}
-        callback33={callback33}
-        callback37={callback37}
+        ensureReadyToSend={ensureReadyToSend}
+        saveEditedMessage={saveEditedMessage}
         handleThemedButtonClick={handleThemedButtonClick}
         cancelWaitingSend={cancelWaitingSend}
-        callback7={callback7}
+        openDraftEditor={openDraftEditor}
         chatFeatures={chatFeatures}
         content={content}
         edittingIndex={edittingIndex}
@@ -206,7 +206,7 @@ export function InputRow({
         fallbackModel={fallbackModel}
         isVoiceInputButtonOpen={isVoiceInputButtonOpen}
         handleMessageContentUpdate={handleMessageContentUpdate}
-        helper4={helper4}
+        cancelEditing={cancelEditing}
         handleThemedButtonClick2={handleThemedButtonClick2}
         handleAttachmentsParsed={handleAttachmentsParsed}
         handleSelected={handleSelected}
@@ -214,9 +214,9 @@ export function InputRow({
         hiddenInputActions={hiddenInputActions}
         inert={inert}
         isChatFeatureEnabledResult3={isChatFeatureEnabledResult}
-        isMissing10={isMissing}
+        hasDraftContent={hasDraftContent}
         hasOutputSettings={isMissing2}
-        isMissing3={isMissing3}
+        shouldShowDraftEditorButton={shouldShowDraftEditorButton}
         canUseOwnKeys={isMissing6}
         canToggleThinking={isMissing8}
         supportedReasoningEfforts={supportedReasoningEfforts}
@@ -234,10 +234,10 @@ export function InputRow({
         renderShortcut={renderShortcut}
         setEnableBackgroundMode={setEnableBackgroundMode}
         setEnterToSend={setEnterToSend}
-        setFlag12={setFlag}
-        setFlag3={setFlag3}
-        setFlag4={setFlag4}
-        setFlag6={setFlag6}
+        setIsVoiceInputOpen={setIsVoiceInputOpen}
+        setIsOutputSettingsOpen={setIsOutputSettingsOpen}
+        setIsCharacterListOpen={setIsCharacterListOpen}
+        setIsPromptLibraryOpen={setIsPromptLibraryOpen}
         setIsOpen={setIsOpen}
         setOpenEditorClicked={setOpenEditorClicked}
         showEstimatedCost2={showEstimatedCost}
@@ -247,7 +247,7 @@ export function InputRow({
         systemModels={systemModels}
         attachmentTotals={attachmentTotals}
         updateThinkingOptions={updateThinkingOptions}
-        value32={value32}
+        clientSideModel={clientSideModel}
         voiceAutoSend={voiceAutoSend}
       />
     </Stack>

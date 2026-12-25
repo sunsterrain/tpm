@@ -139,6 +139,8 @@ step("give-names", "source/modules", "source/pages");
 step("shared-helpers", "source/modules");
 // The English text next to each message id, as a comment (scripts/message-comments.mjs).
 step("message-comments", "source/modules");
+// Names chosen by reading the finished code (scripts/hand-locals.mjs).
+step("hand-locals", "source/modules");
 run(
   "node_modules/prettier/bin/prettier.cjs",
   "--write",

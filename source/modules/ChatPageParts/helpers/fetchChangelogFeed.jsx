@@ -4,10 +4,10 @@ import { CHANGELOG_URL, loadChangelogUpdates } from "./changelogFeed.jsx";
 import { loadChangelogFeed } from "./loadChangelogFeed.jsx";
 import { fetchFeedOnce } from "./fetchFeedOnce.jsx";
 export const fetchChangelogFeed = async ({ locale } = {}) => {
-  const options3Entry = FEED_LOCALE_ALIASES[locale] || locale;
+  const feedLocaleAlias = FEED_LOCALE_ALIASES[locale] || locale;
   const options3Entry2 =
-    SiteLocaleAndPathUtilities.PREFIXED_SITE_LOCALES.includes(options3Entry)
-      ? options3Entry
+    SiteLocaleAndPathUtilities.PREFIXED_SITE_LOCALES.includes(feedLocaleAlias)
+      ? feedLocaleAlias
       : null;
   if (!options3Entry2) return loadChangelogFeed();
   try {

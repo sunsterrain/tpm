@@ -39,28 +39,28 @@ export function ShareChatLink({
   const { chatFeatures } = chatRuntimeContext.serverHostConfig;
   useMountEffect(() => {
     (async () => {
-      const value = await getAppStorage().get("CHAT_" + chatID);
-      if (value) {
-        const callback = (modelInfo) =>
+      const storedChat = await getAppStorage().get("CHAT_" + chatID);
+      if (storedChat) {
+        const isPublicModel = (modelInfo) =>
           modelInfo && !modelInfo.source && !modelInfo.system;
-        const modelInfo = getModelInfo(value.model);
+        const modelInfo = getModelInfo(storedChat.model);
         setChatData({
-          ...value,
-          modelInfo: callback(modelInfo)
+          ...storedChat,
+          modelInfo: isPublicModel(modelInfo)
             ? {
                 title: modelInfo.title,
                 iconUrl: modelInfo.iconUrl,
               }
             : undefined,
-          character: value.character
+          character: storedChat.character
             ? {
-                id: value.character.id,
-                title: value.character.title,
-                description: value.character.description,
-                avatarURL: value.character.avatarURL,
+                id: storedChat.character.id,
+                title: storedChat.character.title,
+                description: storedChat.character.description,
+                avatarURL: storedChat.character.avatarURL,
               }
             : undefined,
-          messages: value.messages.map((message) => {
+          messages: storedChat.messages.map((message) => {
             if (message.role === "system") {
               const { isPinned, threads, ...rest } = message;
               return {
@@ -80,7 +80,7 @@ export function ShareChatLink({
                     return {
                       id: response.id,
                       model: response.model,
-                      ...(callback(modelInfo)
+                      ...(isPublicModel(modelInfo)
                         ? {
                             modelInfo: {
                               title: modelInfo.title,

@@ -37,17 +37,17 @@ export function SharedLinks({ onBackButtonClicked }) {
   const { i18n } = useLingui();
   const chatRuntimeContext = useChatRuntimeContext();
   const [isDisabled, setIsDisabled] = useState(false);
-  const [flag, setFlag] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [state, setState] = useState(null);
-  const [record, setRecord] = useState({
+  const [itemsByType, setItemsByType] = useState({
     [shareTypes.CHAT]: [],
     [shareTypes.PLUGIN]: [],
     [shareTypes.CHARACTER]: [],
     [shareTypes.ARTIFACT]: [],
   });
-  const [id, setState2] = useState(null);
-  const [record2, setRecord2] = useState({});
-  const [sort, setRecord3] = useState({
+  const [id, setId] = useState(null);
+  const [selectedIDs, setSelectedIDs] = useState({});
+  const [sort, setSort] = useState({
     sortBy: "createdAt",
     order: "desc",
   });
@@ -69,7 +69,7 @@ export function SharedLinks({ onBackButtonClicked }) {
       id: shareTypes.ARTIFACT,
     },
   ];
-  const [chat, setState3] = useState(shareTypes.CHAT);
+  const [chat, setChat] = useState(shareTypes.CHAT);
   useEffect(() => {
     (async () => {
       try {
@@ -87,7 +87,7 @@ export function SharedLinks({ onBackButtonClicked }) {
         );
         if (!response.ok) throw Error("Error on getting shared links");
         const data = await response.json();
-        setRecord((previousRecord) => ({
+        setItemsByType((previousRecord) => ({
           ...previousRecord,
           [chat]: data,
         }));
@@ -95,22 +95,22 @@ export function SharedLinks({ onBackButtonClicked }) {
         setState(i18n._(messageFWsBTs6));
         console.error("Error on getting shared links", error);
       } finally {
-        setRecord2({});
+        setSelectedIDs({});
         setIsDisabled(false);
       }
     })();
     return () => {
-      setRecord2({});
-      setRecord3({
+      setSelectedIDs({});
+      setSort({
         sortBy: "sharedAt",
         order: "desc",
       });
-      setState2(null);
+      setId(null);
     };
   }, [chat, chatRuntimeContext.serverHostConfig, i18n]);
   const updateRecord = (checked = true) => {
-    setRecord2(
-      record[chat].reduce(
+    setSelectedIDs(
+      itemsByType[chat].reduce(
         (accumulator, item) => ({
           ...accumulator,
           [item.id]: checked,
@@ -120,13 +120,13 @@ export function SharedLinks({ onBackButtonClicked }) {
     );
   };
   const updateRecord2 = (id) => {
-    setRecord2({
-      ...record2,
-      [id]: !record2[id],
+    setSelectedIDs({
+      ...selectedIDs,
+      [id]: !selectedIDs[id],
     });
   };
   const _ = async ({ ids, isDeleteAll }) => {
-    setFlag(true);
+    setIsLoading(true);
     setState(null);
     try {
       const response = await fetch(
@@ -150,7 +150,7 @@ export function SharedLinks({ onBackButtonClicked }) {
         return;
       }
       const data = await response.json();
-      setRecord((previousRecord) => ({
+      setItemsByType((previousRecord) => ({
         ...previousRecord,
         [chat]: data,
       }));
@@ -163,13 +163,13 @@ export function SharedLinks({ onBackButtonClicked }) {
       setState(i18n._(messageFWsBTs6));
       console.error(error);
     } finally {
-      setFlag(false);
-      setRecord2({});
+      setIsLoading(false);
+      setSelectedIDs({});
     }
   };
-  const callback3 = async (sortBy) => {
-    setFlag(true);
-    setRecord3(
+  const changeSort = async (sortBy) => {
+    setIsLoading(true);
+    setSort(
       sort?.sortBy === sortBy
         ? {
             sortBy,
@@ -180,12 +180,12 @@ export function SharedLinks({ onBackButtonClicked }) {
             order: "asc",
           },
     );
-    setFlag(false);
+    setIsLoading(false);
   };
-  const length = Object.values(record2).filter(Boolean).length;
-  const items2 = useMemo(
+  const length = Object.values(selectedIDs).filter(Boolean).length;
+  const sortedItems = useMemo(
     () =>
-      [...record[chat]].sort((left, right) =>
+      [...itemsByType[chat]].sort((left, right) =>
         sort.sortBy === "createdAt"
           ? sort.order === "asc"
             ? new Date(left.createdAt) - new Date(right.createdAt)
@@ -194,9 +194,9 @@ export function SharedLinks({ onBackButtonClicked }) {
             ? (right.title || "").localeCompare(left.title || "")
             : (left.title || "").localeCompare(right.title || ""),
       ),
-    [sort, record, chat],
+    [sort, itemsByType, chat],
   );
-  const length2 = items2.length;
+  const length2 = sortedItems.length;
   return (
     <Column gapY="4" className="min-h-[450px]">
       <Column gapY="4">
@@ -217,7 +217,7 @@ export function SharedLinks({ onBackButtonClicked }) {
         role="tablist"
         className={joinClassNames(
           "w-full flex -mt-4",
-          flag ? "opacity-70" : "",
+          isLoading ? "opacity-70" : "",
           "w-full border-b border-slate-200 dark:border-white/20 flex gap-2 antialiased",
         )}
       >
@@ -237,7 +237,7 @@ export function SharedLinks({ onBackButtonClicked }) {
                   ? "border-b-2 border-blue-600 text-blue-600 disabled:border-neutral-400 dark:border-blue-500 dark:text-blue-500"
                   : "border-b-2 border-transparent text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-500",
               )}
-              onClick={() => setState3(item.id)}
+              onClick={() => setChat(item.id)}
               disabled={isDisabled}
             >
               <Text scale="sm" weight="semibold">
@@ -252,11 +252,11 @@ export function SharedLinks({ onBackButtonClicked }) {
           {state}
         </Stack>
       ) : null}
-      {items2.length > 0 ? (
+      {sortedItems.length > 0 ? (
         <Stack
           layout="column"
           gapY="4"
-          className={joinClassNames(flag ? "opacity-70" : "")}
+          className={joinClassNames(isLoading ? "opacity-70" : "")}
         >
           <SplitRow
             gap="4"
@@ -305,7 +305,7 @@ export function SharedLinks({ onBackButtonClicked }) {
                       isDeleteAll: true,
                     });
                   }}
-                  disabled={length === 0 || flag}
+                  disabled={length === 0 || isLoading}
                   confirmText={() => (
                     <Text
                       data-tooltip-id="global"
@@ -320,7 +320,7 @@ export function SharedLinks({ onBackButtonClicked }) {
                     </Text>
                   )}
                 >
-                  {flag && !id ? (
+                  {isLoading && !id ? (
                     <TrailingMutedText>
                       <LoadingSpinner />
                     </TrailingMutedText>
@@ -341,7 +341,7 @@ export function SharedLinks({ onBackButtonClicked }) {
                       data-element-id="shared-links-select-all-checkbox"
                       type="checkbox"
                       className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 bg-slate-100 rounded-lg border border-slate-400 appearance-none focus:outline-none focus:ring-0 focus:ring-offset-0 focus-visible:outline-none focus-visible:ring-0"
-                      checked={length === items2.length}
+                      checked={length === sortedItems.length}
                       onChange={(event) => {
                         updateRecord(event.target.checked);
                       }}
@@ -353,7 +353,7 @@ export function SharedLinks({ onBackButtonClicked }) {
                       type="button"
                       layout="inlineRow"
                       gap="2"
-                      onClick={() => callback3("title")}
+                      onClick={() => changeSort("title")}
                     >
                       <Trans id="MHrjPM" /* Title */ />
                       <SortIndicator
@@ -370,7 +370,7 @@ export function SharedLinks({ onBackButtonClicked }) {
                       type="button"
                       layout="inlineRow"
                       gap="2"
-                      onClick={() => callback3("createdAt")}
+                      onClick={() => changeSort("createdAt")}
                     >
                       <Trans id="4DIWvs" /* Shared At */ />
                       <SortIndicator
@@ -385,13 +385,13 @@ export function SharedLinks({ onBackButtonClicked }) {
                 </tr>
               </thead>
               <DividedTableBody>
-                {items2.map((item) => (
+                {sortedItems.map((item) => (
                   <tr
                     data-element-id="shared-links-item"
                     data-element-key={item.id}
                     className={joinClassNames(
                       "transition-all cursor-pointer",
-                      record2[item.id]
+                      selectedIDs[item.id]
                         ? "bg-slate-900/10 dark:bg-white/10"
                         : "hover:bg-slate-900/5 dark:hover:bg-white/5",
                     )}
@@ -403,7 +403,7 @@ export function SharedLinks({ onBackButtonClicked }) {
                         data-element-id="shared-links-item-checkbox"
                         type="checkbox"
                         className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 bg-slate-100 rounded-lg border border-slate-400 appearance-none focus:outline-none focus:ring-0 focus:ring-offset-0 focus-visible:outline-none focus-visible:ring-0"
-                        checked={record2[item.id]}
+                        checked={selectedIDs[item.id]}
                         onChange={(event) => {
                           event.stopPropagation();
                           updateRecord2(item.id);
@@ -463,11 +463,11 @@ export function SharedLinks({ onBackButtonClicked }) {
                               id === item.id ? "opacity-0" : "",
                             )}
                             onConfirmed={async () => {
-                              setState2(item.id);
+                              setId(item.id);
                               await _({
                                 ids: [item.id],
                               });
-                              setState2(null);
+                              setId(null);
                             }}
                           >
                             <Trans id="cnGeoo" /* Delete */ />

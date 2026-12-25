@@ -61,30 +61,30 @@ export function CustomModelEditor({
   uploadIconAsPublic,
 }) {
   const { i18n, _ } = useLingui();
-  const callback = (example) =>
+  const formatExample = (example) =>
     _({
       id: "xTs9ek" /* e.g., {example} */,
       values: {
         example,
       },
     });
-  const { items, items2 } = runCustomModelEditorPart({
+  const { items, items2: parameterDefinitions } = runCustomModelEditorPart({
     _,
   });
   const [locked, setLocked] = useState(false);
-  const [isFlag, setFlag] = useState(false);
+  const [isFlag, setIsFlag] = useState(false);
   const {
-    handleSaveCustomModel: callback11,
-    callback14,
-    callback2,
+    handleSaveCustomModel: submitCustomModel,
+    callback14: testOrSaveCustomModel,
+    callback2: setModelTitle,
     getParameterGroup,
     divRef,
-    el,
+    el: modelTitle,
     enabled,
     enabled2,
     enabled22,
     filtered2,
-    flag2,
+    flag2: isAddingModels,
     handleClick,
     isDisabled,
     isMissing,
@@ -135,23 +135,23 @@ export function CustomModelEditor({
     thinkingSupported,
     promptCachingSupported,
     providerTools,
-    state18,
+    state18: proxyExpiryHours,
     id,
     endpoint,
     supportedParameters,
     apiType,
     filteredHeaderRows,
     bodyRows,
-    state7,
+    state7: authType,
     filtered,
     pluginSupported,
     text,
-    id2,
+    id2: selectedTabID,
     customModelDescription,
     contextLength,
     modelID,
-    value5,
-    value6,
+    value5: jsonText,
+    value6: openRouterAPIKey,
   } = useCustomModelEditorHandleClick({
     _,
     customModel,
@@ -175,7 +175,7 @@ export function CustomModelEditor({
       setFlag2,
       setText,
       showPricingInput,
-      value6,
+      value6: openRouterAPIKey,
     });
   const renderDiv = ({ id, label }) => (
     <div>
@@ -225,10 +225,10 @@ export function CustomModelEditor({
     <Stack position="relative">
       <CustomModelDocsLink
         _={_}
-        callback2={callback2}
+        callback2={setModelTitle}
         getParameterGroup={getParameterGroup}
         enabled22={enabled22}
-        flag2={flag2}
+        flag2={isAddingModels}
         isDisabled={isDisabled}
         isMissing={isMissing}
         items={items}
@@ -263,27 +263,27 @@ export function CustomModelEditor({
       <CustomModelManualForm
         Component={Component}
         _={_}
-        callback={callback}
-        callback11={callback11}
-        callback14={callback14}
+        callback={formatExample}
+        callback11={submitCustomModel}
+        callback14={testOrSaveCustomModel}
         renderDiv={renderDiv}
-        callback2={callback2}
+        callback2={setModelTitle}
         getParameterGroup={getParameterGroup}
-        el={el}
+        el={modelTitle}
         enabled={enabled}
         enabled2={enabled2}
         filtered2={filtered2}
         isFlag={isFlag}
         handleClick={handleClick}
         isDisabled={isDisabled}
-        items2={items2}
+        items2={parameterDefinitions}
         locked={locked}
         models={models}
         response={response}
         selectedOrModels={selectedOrModels}
         setEnabled={setEnabled}
         setEnabled2={setEnabled2}
-        setFlag={setFlag}
+        setFlag={setIsFlag}
         setSelectedOrModels={setSelectedOrModels}
         setSrc={setSrc}
         setState10={setState}
@@ -322,23 +322,23 @@ export function CustomModelEditor({
         thinkingSupported={thinkingSupported}
         promptCachingSupported={promptCachingSupported}
         providerTools={providerTools}
-        state18={state18}
+        state18={proxyExpiryHours}
         id={id}
         endpoint={endpoint}
         supportedParameters={supportedParameters}
         apiType={apiType}
         filteredHeaderRows={filteredHeaderRows}
         bodyRows={bodyRows}
-        state7={state7}
+        state7={authType}
         filtered={filtered}
         pluginSupported={pluginSupported}
-        id2={id2}
+        selectedTabID={selectedTabID}
         uploadIconAsPublic={uploadIconAsPublic}
         customModelDescription={customModelDescription}
         contextLength={contextLength}
         modelID={modelID}
-        value5={value5}
-        value6={value6}
+        value5={jsonText}
+        value6={openRouterAPIKey}
       />
       {showBrowserRequestMessage ? (
         <Paragraph
@@ -373,9 +373,11 @@ export function CustomModelEditor({
             <ThemedButton
               data-element-id="custom-model-openrouter-import-button"
               onClick={handleClick2}
-              disabled={flag2 || loading || selectedOrModels.length === 0}
+              disabled={
+                isAddingModels || loading || selectedOrModels.length === 0
+              }
             >
-              {flag2 || loading ? <LoadingSpinner /> : null}
+              {isAddingModels || loading ? <LoadingSpinner /> : null}
               <span>
                 <Trans
                   id="zB_DkZ"

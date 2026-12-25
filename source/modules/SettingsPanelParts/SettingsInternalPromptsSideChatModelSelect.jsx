@@ -8,7 +8,7 @@ export function SettingsInternalPromptsSideChatModelSelect({
   onUpdate,
 }) {
   const [state, setState] = useState(initialValues?.model || "");
-  const value = useMemo(
+  const modelTitlesByID = useMemo(
     () =>
       Object.fromEntries(
         modelOptions.map((modelOption) => [modelOption.id, modelOption]),
@@ -37,7 +37,7 @@ export function SettingsInternalPromptsSideChatModelSelect({
         rounded="lg"
         layout="plain"
         className="mt-1"
-        value={value[state] ? state : ""}
+        value={modelTitlesByID[state] ? state : ""}
         onChange={(event) => {
           setState(event.target.value);
           onUpdate("model", event.target.value);

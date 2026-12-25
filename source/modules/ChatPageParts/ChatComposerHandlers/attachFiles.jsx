@@ -3,7 +3,7 @@ import { saveBlob as ChatStorage_y } from "../../ChatStorage.jsx";
 import { toast } from "react-hot-toast";
 import { i18n as CoreI18n } from "@lingui/core";
 export async function attachFiles(
-  { fileUploadMaxTokens, setDraftAttachments: setState, draftAttachments },
+  { fileUploadMaxTokens, setDraftAttachments, draftAttachments },
   source,
 ) {
   try {
@@ -50,7 +50,7 @@ export async function attachFiles(
           }),
         );
     }
-    setState(filtered);
+    setDraftAttachments(filtered);
   } catch (error) {
     console.error("error while parsing dropped files:", error);
     const message = error.message;

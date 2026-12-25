@@ -7,15 +7,19 @@ import { getAppStorage } from "../../Storage.jsx";
 import { USER_MEMORIES_STORAGE_KEY } from "../data/USER_MEMORIES_STORAGE_KEY.jsx";
 import { UPDATE_USER_MEMORIES_EVENT } from "../data/UPDATE_USER_MEMORIES_EVENT.jsx";
 import { serialQueue } from "../../Session.jsx";
-export const useUserMemories = (value = EMPTY_MEMORIES) => {
-  const [userMemories, setState] = useState(value);
-  const [loaded, setFlag] = useState(false);
+export const useUserMemories = (initialMemories = EMPTY_MEMORIES) => {
+  const [userMemories, setState] = useState(initialMemories);
+  const [loaded, setLoaded] = useState(false);
   useEffect(() => {
     const handleSerialQueue = () =>
       serialQueue(async () => {
-        const value2 = await getAppStorage().get(USER_MEMORIES_STORAGE_KEY);
-        setState(Array.isArray(value2) ? value2 : EMPTY_MEMORIES);
-        setFlag(true);
+        const storedMemories = await getAppStorage().get(
+          USER_MEMORIES_STORAGE_KEY,
+        );
+        setState(
+          Array.isArray(storedMemories) ? storedMemories : EMPTY_MEMORIES,
+        );
+        setLoaded(true);
       });
     handleSerialQueue();
     window.addEventListener(UPDATE_USER_MEMORIES_EVENT, handleSerialQueue);
@@ -24,14 +28,20 @@ export const useUserMemories = (value = EMPTY_MEMORIES) => {
     };
   }, []);
   const setUserMemories = useCallback(
-    (callback) =>
+    (memoriesOrUpdater) =>
       serialQueue(async () => {
-        const value2 = await getAppStorage().get(USER_MEMORIES_STORAGE_KEY);
-        const value4 = Array.isArray(value2) ? value2 : EMPTY_MEMORIES;
-        const state2 =
-          typeof callback == "function" ? callback(value4) : callback;
-        setState(state2);
-        await getAppStorage().set(USER_MEMORIES_STORAGE_KEY, state2);
+        const storedMemories = await getAppStorage().get(
+          USER_MEMORIES_STORAGE_KEY,
+        );
+        const currentMemories = Array.isArray(storedMemories)
+          ? storedMemories
+          : EMPTY_MEMORIES;
+        const nextMemories =
+          typeof memoriesOrUpdater == "function"
+            ? memoriesOrUpdater(currentMemories)
+            : memoriesOrUpdater;
+        setState(nextMemories);
+        await getAppStorage().set(USER_MEMORIES_STORAGE_KEY, nextMemories);
         window.dispatchEvent(new Event(UPDATE_USER_MEMORIES_EVENT));
       }),
     [],
@@ -39,8 +49,10 @@ export const useUserMemories = (value = EMPTY_MEMORIES) => {
   const getLatestUserMemories = useCallback(
     () =>
       serialQueue(async () => {
-        const value2 = await getAppStorage().get(USER_MEMORIES_STORAGE_KEY);
-        return Array.isArray(value2) ? value2 : EMPTY_MEMORIES;
+        const storedMemories = await getAppStorage().get(
+          USER_MEMORIES_STORAGE_KEY,
+        );
+        return Array.isArray(storedMemories) ? storedMemories : EMPTY_MEMORIES;
       }),
     [],
   );

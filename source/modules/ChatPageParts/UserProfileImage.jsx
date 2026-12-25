@@ -9,7 +9,7 @@ import { useResolvedSidebarTheme } from "../state/SidebarThemeHook.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
 export function UserProfileImage({ className }) {
-  const [flag, setFlag] = useState(false);
+  const [isMounted, setIsMounted] = useState(false);
   const [userProfiles] = useUserProfiles4([]);
   const found = userProfiles?.find?.((userProfile) => userProfile.isCurrent);
   const [resolvedSidebarTheme] = useResolvedSidebarTheme(FOLLOW_APP_THEME);
@@ -17,9 +17,9 @@ export function UserProfileImage({ className }) {
   const chatRuntimeContext = useChatRuntimeContext();
   const currentUser = chatRuntimeContext?.serverHostConfig?.currentUser;
   useEffect(() => {
-    setFlag(true);
+    setIsMounted(true);
   }, []);
-  if (!flag) return null;
+  if (!isMounted) return null;
   const text = (found?.name ||
     currentUser?.profile?.firstName ||
     currentUser?.email ||

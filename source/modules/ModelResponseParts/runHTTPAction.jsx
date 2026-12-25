@@ -11,8 +11,8 @@ export const runHTTPAction = async (
   { throwOnError, preRunCheck, passwordVariableNames = [] } = {},
 ) => {
   let options;
-  let value3;
-  const value4 = Object.fromEntries(
+  let resolvedRequestBody;
+  const safeVariables = Object.fromEntries(
     Object.entries(variables || {}).filter(
       ([key]) => !passwordVariableNames.includes(key),
     ),
@@ -50,15 +50,17 @@ export const runHTTPAction = async (
     throw Error("Parsing request headers error:", error.message);
   }
   try {
-    value3 = hasBody ? parseAndReplaceJSON(requestBody, variables) : undefined;
+    resolvedRequestBody = hasBody
+      ? parseAndReplaceJSON(requestBody, variables)
+      : undefined;
   } catch (error) {
     throw Error("Parsing request body error:", error.message);
   }
-  let formData = value3 && JSON.stringify(value3);
-  if (value3 && requestBodyFormat === "form-data") {
+  let formData = resolvedRequestBody && JSON.stringify(resolvedRequestBody);
+  if (resolvedRequestBody && requestBodyFormat === "form-data") {
     formData = new FormData();
-    Object.keys(value3).forEach((item) => {
-      formData.append(item, value3[item]);
+    Object.keys(resolvedRequestBody).forEach((item) => {
+      formData.append(item, resolvedRequestBody[item]);
     });
   }
   const params = {
@@ -96,7 +98,7 @@ Error response: ${responseText}`);
         const { default: default2 } = await import("jmespath");
         const parsed = JSON.parse(responseText);
         if (typeof parsed == "object") {
-          parsed.__VARIABLES = value4;
+          parsed.__VARIABLES = safeVariables;
         }
         const parsed2 = default2.search(parsed, resultTransform.expression);
         if (parsed2.__VARIABLES) {
@@ -105,12 +107,12 @@ Error response: ${responseText}`);
         return JSON.stringify(parsed2, null, 2);
       }
       if (resultTransform.engine === "handlebars") {
-        const value5 = await import("handlebars");
+        const handlebars = await import("handlebars");
         const parsed = JSON.parse(responseText);
         if (typeof parsed == "object") {
-          parsed.__VARIABLES = value4;
+          parsed.__VARIABLES = safeVariables;
         }
-        return value5.compile(resultTransform.templateString)(parsed);
+        return handlebars.compile(resultTransform.templateString)(parsed);
       }
       throw Error(`Unsupported transform engine: ${resultTransform.engine}`);
     } catch (error) {

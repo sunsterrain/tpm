@@ -100,12 +100,12 @@ export async function run({
     if (this.remainingQueuedMessages.length) {
       this._sendEvent("queuedMessagesChanged", this.remainingQueuedMessages);
     }
-    const items2 = await Promise.all(
+    const requestedPlugins = await Promise.all(
       pluginUUIDs.map(
         async (pluginUUID) => await this.getPluginByUUID(pluginUUID),
       ),
     );
-    const filtered = items2.filter((item) => item?.disabled);
+    const filtered = requestedPlugins.filter((item) => item?.disabled);
     if (filtered.length) {
       this._sendEvent("error", {
         code: "plugin_disabled",
@@ -115,10 +115,12 @@ export async function run({
       });
       return;
     }
-    if (items2.some((item) => !item)) {
+    if (requestedPlugins.some((item) => !item)) {
       const filtered = pluginUUIDs.filter(
         (pluginUUID) =>
-          !items2.filter(Boolean).find((item) => item.uuid === pluginUUID),
+          !requestedPlugins
+            .filter(Boolean)
+            .find((item) => item.uuid === pluginUUID),
       );
       this._sendEvent("error", {
         code: "plugin_not_found",
@@ -126,8 +128,8 @@ export async function run({
       });
       return;
     }
-    const record = {};
-    let items3 = [];
+    const fullNameByShortName = {};
+    let newMessages = [];
     let count = 0;
     for (;;) {
       let options;
@@ -142,8 +144,8 @@ export async function run({
         });
         return;
       }
-      const items4 = [...historyMessages, ...items3];
-      const { message, text } = getLastHumanMessage(items4);
+      const allMessages = [...historyMessages, ...newMessages];
+      const { message, text } = getLastHumanMessage(allMessages);
       const inlineCharacterInfo = message?.inlineCharacterInfo;
       const { effectiveAgent, effectiveModelInfo } =
         await resolveEffectiveAgentAndModel({
@@ -173,7 +175,7 @@ export async function run({
         throw Error(
           "Knowledge base is enabled but not provided with the required functions.",
         );
-      const items5 = effectiveModelInfo.pluginSupported
+      const availablePlugins = effectiveModelInfo.pluginSupported
         ? effectiveAgent?.isEnforceAssignedPlugins
           ? await Promise.all(
               Object.values(effectiveAgent.assignedPlugins)
@@ -184,9 +186,9 @@ export async function run({
                     : await this.getPluginByFunctionName(item.id),
                 ),
             )
-          : items2
+          : requestedPlugins
         : [];
-      const filtered = items5.filter(Boolean).filter(isSkillPlugin);
+      const filtered = availablePlugins.filter(Boolean).filter(isSkillPlugin);
       if (filtered.length > MAX_ENABLED_SKILLS) {
         this._sendEvent("error", {
           code: "skills_limit_exceeded",
@@ -225,15 +227,24 @@ export async function run({
         ...(await this.getChatAttachmentRegistry?.()),
         ...this._savedAttachments,
       }).filter((item) => item.source?.kind !== BLOCK_SOURCE.INTERNAL);
-      const value8 = items5.some((item) => item?.uuid === TOOLBOX_PLUGIN.uuid);
-      const items7 = [SEARCH_KB_PLUGIN.uuid, READ_KB_DOCUMENT_PLUGIN.uuid];
+      const hasToolboxPlugin = availablePlugins.some(
+        (item) => item?.uuid === TOOLBOX_PLUGIN.uuid,
+      );
+      const knowledgeBasePluginUUIDs = [
+        SEARCH_KB_PLUGIN.uuid,
+        READ_KB_DOCUMENT_PLUGIN.uuid,
+      ];
       const plugins = effectiveModelInfo.pluginSupported
         ? [
-            ...items5.filter((item) => !items7.includes(item?.uuid)),
+            ...availablePlugins.filter(
+              (item) => !knowledgeBasePluginUUIDs.includes(item?.uuid),
+            ),
             ...(enableKnowledgeBase2
               ? [SEARCH_KB_PLUGIN, READ_KB_DOCUMENT_PLUGIN]
               : []),
-            ...(value8 && filtered3.length > 0 ? [ATTACHMENTS_PLUGIN] : []),
+            ...(hasToolboxPlugin && filtered3.length > 0
+              ? [ATTACHMENTS_PLUGIN]
+              : []),
             ...(filtered.length > 0
               ? [buildSkillPluginFunctions(filtered)]
               : []),
@@ -282,8 +293,9 @@ export async function run({
                     .replace(/[^a-zA-Z0-9_-]/g, "_")
                     .slice(0, 128);
                   return sliced !== extractedOpenaiSpec.name
-                    ? (record[sliced] ||
-                        (record[sliced] = extractedOpenaiSpec.name),
+                    ? (fullNameByShortName[sliced] ||
+                        (fullNameByShortName[sliced] =
+                          extractedOpenaiSpec.name),
                       {
                         ...extractedOpenaiSpec,
                         name: sliced,
@@ -325,7 +337,8 @@ export async function run({
         })
         .filter(
           (item, index, list) =>
-            list.findIndex((item2) => item2.name === item.name) === index ||
+            list.findIndex((candidate) => candidate.name === item.name) ===
+              index ||
             (console.warn(
               `Duplicate function name detected: ${item.name}. Ignoring duplicate.`,
             ),
@@ -340,9 +353,10 @@ export async function run({
                 pluginUUID: item.uuid,
                 pluginFunctionID: extractedPluginFunction.id,
                 annotations: extractedOpenaiSpec.annotations,
-                ...(record[extractedOpenaiSpec.name]
+                ...(fullNameByShortName[extractedOpenaiSpec.name]
                   ? {
-                      originalFuncName: record[extractedOpenaiSpec.name],
+                      originalFuncName:
+                        fullNameByShortName[extractedOpenaiSpec.name],
                     }
                   : {}),
               };
@@ -350,12 +364,12 @@ export async function run({
           }
         }
       }
-      for (const [key, value10] of Object.entries(record)) {
-        if (!functionNamePluginMap[value10]) {
-          functionNamePluginMap[value10] = functionNamePluginMap[key];
+      for (const [key, setKey] of Object.entries(fullNameByShortName)) {
+        if (!functionNamePluginMap[setKey]) {
+          functionNamePluginMap[setKey] = functionNamePluginMap[key];
         }
       }
-      const value11 = mapped2.some((item) =>
+      const hasToolboxFunction = mapped2.some((item) =>
         item.extractedPluginFunctions.some((extractedPluginFunction) =>
           extractedPluginFunction.extractedOpenaiSpecs.some(
             (extractedOpenaiSpec) =>
@@ -364,8 +378,8 @@ export async function run({
           ),
         ),
       );
-      const value12 = value8 || value11;
-      const items9 = [
+      const isToolboxAvailable = hasToolboxPlugin || hasToolboxFunction;
+      const promptMessages = [
         ...(effectiveAgent?.trainingExamples?.length
           ? effectiveAgent.trainingExamples
               .map((trainingExample) => [
@@ -417,7 +431,7 @@ export async function run({
             ? await this._getMemoryStore()
             : null,
           memoryScopes: this._memoryScopes,
-          chatAttachments: value12 ? filtered3 : [],
+          chatAttachments: isToolboxAvailable ? filtered3 : [],
           cacheController: this.cacheController,
           blobStorageController: this.blobStorageController,
           getPluginSettingValuesByUUID: this.getPluginSettingValuesByUUID,
@@ -427,17 +441,20 @@ export async function run({
       const promptCachingSupported =
         effectiveModelInfo.promptCachingSupported &&
         getPriorityModelParams.promptCachingEnabled;
-      const activeMessages = await this._convertMultiResponseMessages(items4, {
-        modelID: modelInfo.id,
-      });
+      const activeMessages = await this._convertMultiResponseMessages(
+        allMessages,
+        {
+          modelID: modelInfo.id,
+        },
+      );
       const el = pipeAsync([
         this._subtituteTextFromMessages,
         this._resolveAttachmentRefs,
         this._resolveSkillResources,
         this._filterOutEmptySystemMessage,
         this._createPresignedURLsForMessageAttachments,
-        (items10) =>
-          items10.filter(
+        (requestMessages) =>
+          requestMessages.filter(
             (item) =>
               !item.contextClearedAt || item.type === "training-message",
           ),
@@ -446,7 +463,7 @@ export async function run({
       const messages = await el([
         SystemInstructionBuilderViewResult,
         ...items,
-        ...items9,
+        ...promptMessages,
         ...this._appendOutputInstructions({
           messages: activeMessages,
           generationParams,
@@ -460,11 +477,11 @@ export async function run({
           Date.now() >= new Date(pluginDeadlineAt).getTime()
         ) {
           this._sendEvent("continuationRequired", {
-            lastMessage: items4.at(-1),
+            lastMessage: allMessages.at(-1),
           });
           return;
         }
-        const value9 = await this._checkAndExecuteTools({
+        const toolExecution = await this._checkAndExecuteTools({
           message: list2Entry,
           plugins,
           agent: effectiveAgent,
@@ -476,47 +493,50 @@ export async function run({
             modelInfo: effectiveModelInfo,
           },
         });
-        if (value9.state === "executed") {
-          this._sendEvent("messagesAdded", value9.messages);
-          items3 = [...items3, ...value9.messages];
+        if (toolExecution.state === "executed") {
+          this._sendEvent("messagesAdded", toolExecution.messages);
+          newMessages = [...newMessages, ...toolExecution.messages];
           continue;
         }
-        if (value9.state === "wait_user_input" || value9.state === "cancelled")
+        if (
+          toolExecution.state === "wait_user_input" ||
+          toolExecution.state === "cancelled"
+        )
           break;
         throw Error("Unknown tool execution state");
       }
       const contextSummarySettings = await this.getContextSummarySettings?.();
       if (contextSummarySettings?.enabled ?? true) {
-        const value9 = await this._checkAndSummarizeContextIfNeeded({
+        const summarizeResult = await this._checkAndSummarizeContextIfNeeded({
           messages,
           modelInfo: effectiveModelInfo,
           providerInfo,
           characterID: id,
           contextSummarySettings,
         });
-        if (value9?.result === "context_summary_added") {
-          this._sendEvent("messagesAdded", [value9.summaryMessage]);
+        if (summarizeResult?.result === "context_summary_added") {
+          this._sendEvent("messagesAdded", [summarizeResult.summaryMessage]);
           this._sendEvent("tokenUsed", {
             model: effectiveModelInfo.id,
             characterID: id,
-            usage: value9.summaryMessage?.usage,
+            usage: summarizeResult.summaryMessage?.usage,
             type: "context_summary",
             recordedAt: new Date(),
           });
-          items3 = [...items3, value9.summaryMessage];
+          newMessages = [...newMessages, summarizeResult.summaryMessage];
           continue;
         }
-        if (value9?.result === "aborted") {
+        if (summarizeResult?.result === "aborted") {
           this._sendEvent("aborted");
           break;
         }
-        if (value9?.result === "error") {
-          const error2 = value9.error;
-          const code = value9.code || error2?.code;
+        if (summarizeResult?.result === "error") {
+          const providerError = summarizeResult.error;
+          const code = summarizeResult.code || providerError?.code;
           const error =
-            typeof error2 == "string"
-              ? error2
-              : error2?.error || error2?.message;
+            typeof providerError == "string"
+              ? providerError
+              : providerError?.error || providerError?.message;
           if (code === "client_fetch_error") {
             this._sendEvent("clientFetchFailed", {
               modelID: effectiveModelInfo.id,
@@ -526,7 +546,7 @@ export async function run({
             "summarization error",
             JSON.stringify({
               code,
-              providerStatus: value9.providerStatus,
+              providerStatus: summarizeResult.providerStatus,
             }),
           );
           this._sendEvent("error", {
@@ -534,7 +554,7 @@ export async function run({
             message:
               error ||
               "Could not summarize the conversation to fit the context window. Please try again.",
-            providerStatus: value9.providerStatus,
+            providerStatus: summarizeResult.providerStatus,
           });
           break;
         }
@@ -555,11 +575,11 @@ export async function run({
             ...getPriorityModelParams,
             stream: generationParams.streaming,
             contextLengthOverride: effectiveModelInfo.contextLength,
-            onStreamTextChunk: (value9) => {
+            onStreamTextChunk: (chunk) => {
               const providerToolTiming =
-                GeminiRequestAdapterResult.trackStream(value9);
-              const options3 = {
-                ...value9,
+                GeminiRequestAdapterResult.trackStream(chunk);
+              const streamChunk = {
+                ...chunk,
                 ...(providerToolTiming
                   ? {
                       providerToolTiming,
@@ -568,20 +588,20 @@ export async function run({
                 model: effectiveModelInfo.id,
                 inlineCharacterInfo,
               };
-              this._sendEvent("streamTextChunk", options3);
+              this._sendEvent("streamTextChunk", streamChunk);
             },
             signal: this.abortController.signal,
             functions: filtered4,
             providerTools: mapped,
             promptCachingEnabled: promptCachingSupported,
-            onContextSkipped: (value9) => {
-              this._sendEvent("contextSkipped", value9);
+            onContextSkipped: (payload) => {
+              this._sendEvent("contextSkipped", payload);
             },
             onAborted: () => {
               this._sendEvent("aborted");
             },
-            onStreamError: (value9) => {
-              this._sendEvent("streamError", value9);
+            onStreamError: (payload) => {
+              this._sendEvent("streamError", payload);
             },
             thinkingOptions,
             onRequestPrepared: this.onRequestPrepared,
@@ -652,7 +672,7 @@ export async function run({
       } finally {
         this._sendEvent("streamTextChunk", null);
       }
-      items3 = [...items3, message2];
+      newMessages = [...newMessages, message2];
       if (
         effectiveAgent?.isEnforceSpeechSettings &&
         effectiveAgent.speechSettings?.autoSpeech
@@ -669,12 +689,14 @@ export async function run({
             createdAt: new Date(),
           };
           const messageText = getMessageText(message.content);
-          const value9 = messageText.match(/@\[([^\]]+)\]/)?.[1];
-          const value10 = value9 && (await this.getAgentByName(value9));
-          if (value10) {
+          const mentionedAgentName = messageText.match(/@\[([^\]]+)\]/)?.[1];
+          const mentionedAgent =
+            mentionedAgentName &&
+            (await this.getAgentByName(mentionedAgentName));
+          if (mentionedAgent) {
             message.inlineCharacterInfo = {
-              id: value10.id,
-              title: value10.title,
+              id: mentionedAgent.id,
+              title: mentionedAgent.title,
             };
           }
           this._sendEvent(
@@ -682,7 +704,7 @@ export async function run({
             this.remainingQueuedMessages,
           );
           this._sendEvent("messagesAdded", [message]);
-          items3 = [...items3, message];
+          newMessages = [...newMessages, message];
           if (queueDelaySeconds > 0) {
             await new Promise((resolve) =>
               setTimeout(resolve, 1e3 * Math.min(queueDelaySeconds, 120)),

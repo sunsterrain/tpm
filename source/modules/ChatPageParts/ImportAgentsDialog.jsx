@@ -24,14 +24,14 @@ import { TextLink } from "../components/ui/TextLink.jsx";
 import { ActionButton } from "../components/ui/ActionButton.jsx";
 export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
   const [userCharacters, setUserCharacters] = useUserCharacters(null);
-  const [showHeading, setFlag] = useState(false);
-  const [flag2, setFlag2] = useState(false);
+  const [showHeading, setShowHeading] = useState(false);
+  const [isImporting, setIsImporting] = useState(false);
   const [state, setState] = useState(null);
-  const [state2, setState2] = useState(null);
+  const [errorText, setErrorText] = useState(null);
   const text = useRouter();
   const chatRuntimeContext = useChatRuntimeContext();
   const { i18n } = useLingui();
-  const callback2 = () => {
+  const clearImportQuery = () => {
     text.replace(
       {
         pathname: "/",
@@ -45,14 +45,14 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
   useEffect(() => {
     if (open) {
       if (text?.query?.import_character) {
-        callback5(text?.query?.import_character);
+        loadSharedCharacter(text?.query?.import_character);
       } else if (text?.query?.character) {
-        callback5(text?.query?.character);
+        loadSharedCharacter(text?.query?.character);
       }
     }
   }, [open]);
-  const callback3 = async (items = []) => {
-    const items2 = [];
+  const uploadTrainingFiles = async (items = []) => {
+    const uploadedFiles = [];
     for (const item of items) {
       const uploadAttachmentResult = await uploadAttachment(item);
       if (!uploadAttachmentResult)
@@ -64,22 +64,24 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
             },
           }),
         };
-      items2.push(uploadAttachmentResult);
+      uploadedFiles.push(uploadAttachmentResult);
     }
-    return items2;
+    return uploadedFiles;
   };
-  const callback4 = async ({ saveForLater }) => {
-    if (flag2 || !state?.data) return;
-    setFlag2(true);
-    const value2 = toast.loading(
+  const importAgents = async ({ saveForLater }) => {
+    if (isImporting || !state?.data) return;
+    setIsImporting(true);
+    const toastID = toast.loading(
       CoreI18n._({
         id: "hdsaJo" /* Importing... */,
       }),
     );
     try {
       const data = state.data;
-      const callback3Result = await callback3(data.trainingFiles || []);
-      data.trainingFiles = callback3Result;
+      const uploadTrainingFilesResult = await uploadTrainingFiles(
+        data.trainingFiles || [],
+      );
+      data.trainingFiles = uploadTrainingFilesResult;
       data.lastUsedAt = new Date();
       if (saveForLater) {
         setUserCharacters((previousUserCharacters) => [
@@ -93,19 +95,19 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
         );
       } else selectCharacter(data);
       setOpen(false);
-      callback2();
+      clearImportQuery();
     } catch (error) {
       console.error("Failed to import AI agent from popup", error);
       toast.error(error?.userMessage || i18n._(messageM9_tAq));
     } finally {
-      setFlag2(false);
-      toast.dismiss(value2);
+      setIsImporting(false);
+      toast.dismiss(toastID);
     }
   };
-  const callback5 = async (character) => {
+  const loadSharedCharacter = async (character) => {
     if (character) {
-      setFlag(true);
-      setState2("");
+      setShowHeading(true);
+      setErrorText("");
       await new Promise((resolve) => setTimeout(resolve, 2e3));
       try {
         const response = await fetch(
@@ -121,27 +123,27 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
         );
         if (response.status >= 400) {
           const responseData = await response.json();
-          setState2(
+          setErrorText(
             handleI18nMessage({
               i18n,
               message: responseData.userMessage,
             }) || i18n._(messageM9_tAq),
           );
-          setFlag(false);
+          setShowHeading(false);
           return;
         }
         if (!response.ok) {
-          setState2(i18n._(messageM9_tAq));
-          setFlag(false);
+          setErrorText(i18n._(messageM9_tAq));
+          setShowHeading(false);
           return;
         }
         const responseData = await response.json();
         setState(responseData);
       } catch (error) {
-        setState2(i18n._(messageM9_tAq));
+        setErrorText(i18n._(messageM9_tAq));
         console.error(error);
       }
-      setFlag(false);
+      setShowHeading(false);
     }
   };
   return (
@@ -153,7 +155,7 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
       setOpen={(open) => {
         setOpen(open);
         if (!open) {
-          callback2();
+          clearImportQuery();
         }
       }}
     >
@@ -173,9 +175,9 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
             </span>
           </Heading>
         ) : null}
-        {state2 ? (
+        {errorText ? (
           <Heading scale="lg" tone="error" layout="center" my="10">
-            {state2}
+            {errorText}
           </Heading>
         ) : null}
         {state ? (
@@ -207,27 +209,27 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
               <ActionButton
                 data-element-id="agents-import-use-button"
                 onClick={() =>
-                  callback4({
+                  importAgents({
                     saveForLater: false,
                   })
                 }
                 variant="success"
                 gap="2"
                 scale="base"
-                disabled={showHeading || flag2}
+                disabled={showHeading || isImporting}
               >
                 <Trans id="a_CfFR" /* → Use AI agent */ />
               </ActionButton>
               <ActionButton
                 data-element-id="agents-import-save-button"
                 onClick={() =>
-                  callback4({
+                  importAgents({
                     saveForLater: true,
                   })
                 }
                 gap="2"
                 scale="base"
-                disabled={showHeading || flag2}
+                disabled={showHeading || isImporting}
               >
                 <SaveIcon className="w-4 h-4" />
                 <span>

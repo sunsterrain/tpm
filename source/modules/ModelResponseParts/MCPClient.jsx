@@ -111,7 +111,7 @@ export function createMCPClient() {
         );
       const headers = await this._buildHeaders();
       const id = this._getCommandID();
-      const value3 = {
+      const rpcRequest = {
         jsonrpc: "2.0",
         id,
         method,
@@ -119,13 +119,13 @@ export function createMCPClient() {
       };
       this._log(`Running MCP command: ${method}`, JSON.stringify(params));
       if (this.transport === "sse") {
-        const value4 = await this._getSSEURL();
+        const sseURL = await this._getSSEURL();
         const promise = this._waitForSSEResponse(id);
-        this._log("Sending MCP command via SSE endpoint", value4);
-        const response = await this.fetchFn(value4, {
+        this._log("Sending MCP command via SSE endpoint", sseURL);
+        const response = await this.fetchFn(sseURL, {
           method: "POST",
           headers,
-          body: JSON.stringify(value3),
+          body: JSON.stringify(rpcRequest),
         });
         if (!response.ok) {
           if (response.status === 404 && this.sessionID)
@@ -145,7 +145,7 @@ export function createMCPClient() {
       const response = await this.fetchFn(this.url, {
         method: "POST",
         headers,
-        body: JSON.stringify(value3),
+        body: JSON.stringify(rpcRequest),
       });
       const headers2 = {};
       response.headers.forEach((header, index) => {
@@ -201,27 +201,27 @@ export function createMCPClient() {
         }
         {
           const reader = response.body.getReader();
-          let value4 = null;
-          let flag = false;
+          let rpcResponse = null;
+          let hasNewEndpoint = false;
           await this._parseSSEStream(reader, {
-            onEvent: (value5, value7, value8) => {
-              if (value5 === "message" && value7 && value7.id === id)
-                value4 = value7;
-              else if (value5 === "endpoint") {
+            onEvent: (eventName, eventData, eventID) => {
+              if (eventName === "message" && eventData && eventData.id === id)
+                rpcResponse = eventData;
+              else if (eventName === "endpoint") {
                 this._log(
                   "SSE endpoint event received in command response:",
-                  value7,
+                  eventData,
                 );
-                flag = true;
+                hasNewEndpoint = true;
               }
             },
             onDone: () => {},
-            onError: (value5) => {
-              console.error("SSE stream parsing error:", value5);
-              throw value5;
+            onError: (streamError) => {
+              console.error("SSE stream parsing error:", streamError);
+              throw streamError;
             },
           });
-          if (flag) {
+          if (hasNewEndpoint) {
             this._log("Switching to SSE transport as indicated by server");
             this._updateTransport("sse");
             if (reconnectOnTransportSwitch) {
@@ -234,13 +234,15 @@ export function createMCPClient() {
               reconnectOnTransportSwitch,
             });
           }
-          if (!value4) throw Error("No response received for command");
-          if (value4.error)
-            throw Error(value4.error.message || JSON.stringify(value4.error));
-          this._log("Received command response", value4);
+          if (!rpcResponse) throw Error("No response received for command");
+          if (rpcResponse.error)
+            throw Error(
+              rpcResponse.error.message || JSON.stringify(rpcResponse.error),
+            );
+          this._log("Received command response", rpcResponse);
           return {
             headers: headers2,
-            result: value4.result,
+            result: rpcResponse.result,
           };
         }
       }
@@ -250,8 +252,8 @@ export function createMCPClient() {
         result: (await response.json()).result,
       };
     };
-    disconnect = (value = "") => {
-      this._log("disconnect", value);
+    disconnect = (reason = "") => {
+      this._log("disconnect", reason);
       this._stopSSEReconnect();
       if (this.sseReader) {
         try {
@@ -276,64 +278,64 @@ export function createMCPClient() {
     _parseSSEStream = async (reader, { onEvent, onDone, onError }) => {
       const textDecoder = new TextDecoder();
       let text = "";
-      let text2 = "message";
+      let eventName = "message";
       let items = [];
-      let value3 = null;
-      const callback = (text3) => {
-        let value;
-        let text4;
-        if (text3 === "") {
+      let lastEventID = null;
+      const processLine = (line) => {
+        let fieldName;
+        let fieldValue;
+        if (line === "") {
           (() => {
             if (items.length > 0) {
               const joined = items.join("\n");
               try {
                 const parsed = JSON.parse(joined);
-                onEvent(text2, parsed, value3);
+                onEvent(eventName, parsed, lastEventID);
               } catch (error) {
-                onEvent(text2, joined, value3);
+                onEvent(eventName, joined, lastEventID);
               }
             }
-            text2 = "message";
+            eventName = "message";
             items = [];
-            value3 = null;
+            lastEventID = null;
           })();
           return;
         }
-        if (text3.startsWith(":")) return;
-        const index = text3.indexOf(":");
+        if (line.startsWith(":")) return;
+        const index = line.indexOf(":");
         if (index === -1) {
-          value = text3;
-          text4 = "";
+          fieldName = line;
+          fieldValue = "";
         } else {
-          value = text3.slice(0, index);
-          text4 = text3.slice(index + 1);
-          if (text4.startsWith(" ")) {
-            text4 = text4.slice(1);
+          fieldName = line.slice(0, index);
+          fieldValue = line.slice(index + 1);
+          if (fieldValue.startsWith(" ")) {
+            fieldValue = fieldValue.slice(1);
           }
         }
-        switch (value) {
+        switch (fieldName) {
           case "event":
-            text2 = text4;
+            eventName = fieldValue;
             break;
           case "data":
-            items.push(text4);
+            items.push(fieldValue);
             break;
           case "id":
-            value3 = text4 === "" ? null : text4;
+            lastEventID = fieldValue === "" ? null : fieldValue;
         }
       };
       try {
         for (;;) {
-          const { done, value } = await reader.read();
+          const { done, value: chunk } = await reader.read();
           if (done) {
             onDone?.();
             break;
           }
-          const parts = (text += textDecoder.decode(value, {
+          const parts = (text += textDecoder.decode(chunk, {
             stream: true,
           })).split(/\r\n|\r|\n/);
           for (const item of ((text = parts.pop() || ""), parts))
-            callback(item);
+            processLine(item);
         }
       } catch (error) {
         if (onError) onError(error);
@@ -344,14 +346,14 @@ export function createMCPClient() {
         } catch (error) {}
       }
     };
-    _onSSEEvent = (value, error, lastEventID) => {
+    _onSSEEvent = (eventName, error, lastEventID) => {
       if (lastEventID != null) {
         this.lastEventID = lastEventID;
       } else if (lastEventID === null) {
         this.lastEventID = null;
       }
-      if (value === "endpoint") this.sseSessionEndpoint = error;
-      else if (value === "message") {
+      if (eventName === "endpoint") this.sseSessionEndpoint = error;
+      else if (eventName === "message") {
         if (error && error.id) {
           const pendingSSEResponse = this.pendingSSEResponses.get(error.id);
           if (pendingSSEResponse) {
@@ -367,7 +369,7 @@ export function createMCPClient() {
             }
           }
         }
-      } else if (value === "error") {
+      } else if (eventName === "error") {
         let message = "SSE stream error";
         if (error instanceof Error) message = error.message || message;
         else if (error && typeof error == "object") {
@@ -407,13 +409,13 @@ export function createMCPClient() {
           }
         }, 6e4);
         this.pendingSSEResponses.set(pendingSSEResponse, {
-          resolve: (value2) => {
+          resolve: (result) => {
             clearTimeout(setTimeoutResult);
-            resolve(value2);
+            resolve(result);
           },
-          reject: (value2) => {
+          reject: (reason) => {
             clearTimeout(setTimeoutResult);
-            reject(value2);
+            reject(reason);
           },
         });
       });
@@ -442,7 +444,7 @@ export function createMCPClient() {
       }
       this.sseReconnecting = true;
       this.sseReconnectAttempts++;
-      const value = Math.min(
+      const reconnectDelay = Math.min(
         this.sseReconnectDelay * Math.pow(2, this.sseReconnectAttempts - 1),
         3e4,
       );
@@ -458,7 +460,7 @@ export function createMCPClient() {
           this.sseReconnecting = false;
           this._reconnectSSE();
         }
-      }, value);
+      }, reconnectDelay);
     };
     _stopSSEReconnect = () => {
       this.sseShouldReconnect = false;
@@ -504,9 +506,9 @@ export function createMCPClient() {
       this.sseShouldReconnect = true;
       try {
         await this._parseSSEStream(reader, {
-          onEvent: (value2, value3, value4) => {
-            this._log("SSE event received:", value2, value3);
-            this._onSSEEvent(value2, value3, value4);
+          onEvent: (eventName, eventData, eventID) => {
+            this._log("SSE event received:", eventName, eventData);
+            this._onSSEEvent(eventName, eventData, eventID);
           },
           onDone: () => {
             this._log("SSE event closed");
@@ -516,10 +518,10 @@ export function createMCPClient() {
               this._reconnectSSE();
             }
           },
-          onError: (value2) => {
-            this._log("SSE event error", value2);
-            console.error("SSE stream error:", value2);
-            this._onSSEEvent("error", value2);
+          onError: (streamError) => {
+            this._log("SSE event error", streamError);
+            console.error("SSE stream error:", streamError);
+            this._onSSEEvent("error", streamError);
             this.sseReader = null;
             if (this.transport === "sse" && this.sseShouldReconnect) {
               this._reconnectSSE();

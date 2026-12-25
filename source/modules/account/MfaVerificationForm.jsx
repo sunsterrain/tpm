@@ -86,7 +86,7 @@ function detectBrowserName() {
     ["Firefox", /Firefox\/|FxiOS\//],
     ["Chrome", /Chrome\/|CriOS\//],
     ["Safari", /Safari\//],
-  ].find(([, value5]) => value5.test(userAgent))?.[0];
+  ].find(([, pattern]) => pattern.test(userAgent))?.[0];
   const system = [
     ["iPhone", /iPhone/],
     ["iPad", /iPad/],
@@ -95,7 +95,7 @@ function detectBrowserName() {
     ["Windows", /Windows/],
     ["ChromeOS", /CrOS/],
     ["Linux", /Linux/],
-  ].find(([, value5]) => value5.test(userAgent))?.[0];
+  ].find(([, pattern]) => pattern.test(userAgent))?.[0];
   return browser && system
     ? i18n._({
         id: "TvSdiT" /* {browser} on {system} */,
@@ -257,20 +257,22 @@ function MfaCodeForm({
   onMethodChange,
   extraMethodAction,
   disabled = false,
-  "data-element-id": value4,
+  "data-element-id": formElementID,
 }) {
-  const { _: _10 } = useLingui();
+  const { _: translate } = useLingui();
   const [state, setState] = useState(
     allowAuthenticator ? "totp" : "recovery_code",
   );
-  const value5 = allowRecoveryCode && allowAuthenticator;
-  const [value6, setValue] = useState("");
+  const canSwitchMethod = allowRecoveryCode && allowAuthenticator;
+  const [enteredCode, setEnteredCode] = useState("");
   const styledTextInputRef = useRef(null);
   const id = useId();
-  const id2 = useId();
-  const id3 = useId();
+  const helpID = useId();
+  const errorID = useId();
   const matches = state === "recovery_code";
-  const matches2 = matches ? value6.trim().length > 0 : value6.length === 6;
+  const matches2 = matches
+    ? enteredCode.trim().length > 0
+    : enteredCode.length === 6;
   useEffect(() => {
     styledTextInputRef.current?.focus();
   }, [state]);
@@ -283,13 +285,13 @@ function MfaCodeForm({
   return (
     <Column
       as="form"
-      data-element-id={value4}
+      data-element-id={formElementID}
       onSubmit={(event) => {
         event.preventDefault();
         if (!(!matches2 || loading || disabled)) {
           onSubmit({
             method: state,
-            code: value6.trim(),
+            code: enteredCode.trim(),
           });
         }
       }}
@@ -304,7 +306,7 @@ function MfaCodeForm({
         )}
       </FormLabel>
       {showHelp ? (
-        <MutedText id={id2}>
+        <MutedText id={helpID}>
           {matches ? (
             <Trans id="qMF0D3" /* Enter one of your recovery codes. */ />
           ) : (
@@ -326,33 +328,33 @@ function MfaCodeForm({
         maxLength={matches ? 40 : 6}
         placeholder={matches ? "xxxx-xxxx-xxxx-xxxx" : "123456"}
         aria-describedby={
-          [showHelp ? id2 : null, error ? id3 : null]
+          [showHelp ? helpID : null, error ? errorID : null]
             .filter(Boolean)
             .join(" ") || undefined
         }
         aria-invalid={!!error || undefined}
         className="bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-400 px-4 focus:ring-blue-600 focus:ring-2 grow border-none rounded-xl h-11 w-full font-mono text-base tracking-widest"
-        value={value6}
+        value={enteredCode}
         readOnly={loading || disabled}
         onChange={(event) =>
-          setValue(
+          setEnteredCode(
             matches ? event.target.value : normalizeOtpCode(event.target.value),
           )
         }
       />
-      {value5 || extraMethodAction ? (
+      {canSwitchMethod || extraMethodAction ? (
         <Column align="start">
           {extraMethodAction}
-          {value5 ? (
+          {canSwitchMethod ? (
             <TextLinkButton
               type="button"
               data-element-id="mfa-switch-method-button"
               className={extraMethodAction ? "py-1" : "-my-2.5 py-2.5"}
               onClick={() => {
-                const state2 = matches ? "totp" : "recovery_code";
-                setState(state2);
-                setValue("");
-                onMethodChange?.(state2);
+                const nextMethod = matches ? "totp" : "recovery_code";
+                setState(nextMethod);
+                setEnteredCode("");
+                onMethodChange?.(nextMethod);
               }}
               disabled={loading || disabled}
             >
@@ -368,7 +370,7 @@ function MfaCodeForm({
       <div>
         {error ? (
           <Row
-            id={id3}
+            id={errorID}
             role="alert"
             align="start"
             gap="2"
@@ -401,7 +403,7 @@ function MfaCodeForm({
             disabled={loading}
           >
             {cancelLabel ||
-              _10({
+              translate({
                 id: "dEgA5A" /* Cancel */,
               })}
           </ThemedButton>
@@ -425,7 +427,7 @@ function MfaCodeForm({
             disabled={loading}
           >
             {cancelLabel ||
-              _10({
+              translate({
                 id: "dEgA5A" /* Cancel */,
               })}
           </ThemedButton>

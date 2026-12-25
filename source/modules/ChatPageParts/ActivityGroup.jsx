@@ -28,8 +28,8 @@ export function ActivityGroup({
     });
   else if (number < 60) duration = `${number}s`;
   else {
-    const value2 = Math.floor(number / 60);
-    duration = `${value2}m ${number % 60}s`;
+    const minutes = Math.floor(number / 60);
+    duration = `${minutes}m ${number % 60}s`;
   }
   const matches2 = group.parts.length === 0;
   const isMissing =
@@ -55,7 +55,7 @@ export function ActivityGroup({
     tryParseJsonResult?.[EXPLANATION_ARG_KEY];
   const matches4 =
     typeof task_description == "string" && task_description.trim().length > 0;
-  const value = group.active
+  const activityTitle = group.active
     ? matches2 || matches3
       ? _({
           id: "-VqsyR" /* Thinking… */,
@@ -110,7 +110,7 @@ export function ActivityGroup({
         truncate
         className={`${group.active ? "animate-activity-text" : ""}`}
       >
-        {value}
+        {activityTitle}
       </Text>
       <ChevronRightIcon
         aria-hidden="true"

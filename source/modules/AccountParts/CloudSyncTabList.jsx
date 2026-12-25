@@ -90,27 +90,27 @@ export function CloudSyncTabList({
     serverHostConfig?.externalAuthConfig?.type === "setapp";
   const [loading, setLoading] = useState(false);
   const [state, setState] = useState(null);
-  const [flag, setFlag] = useState(false);
+  const [isBusy, setIsBusy] = useState(false);
   const [dataType, setDataType] = useState(null);
-  const [flag2, setFlag2] = useState(false);
-  const [value2, setValue] = useState("");
+  const [isDeleteDialogOpen, setShowClearAllWarning] = useState(false);
+  const [confirmText, setConfirmText] = useState("");
   const [selectedTab, setSelectedTab] = useState(tabList[0]);
   const handleChangeType = async (dataType) => {
     setText(dataType);
     setDataType(dataType);
     setState(null);
-    setFlag2(false);
-    setFlag(false);
+    setShowClearAllWarning(false);
+    setIsBusy(false);
   };
   useEffect(() => {
-    if (!flag2) {
-      setValue("");
+    if (!isDeleteDialogOpen) {
+      setConfirmText("");
     }
-  }, [flag2]);
+  }, [isDeleteDialogOpen]);
   const handleResetUserSettings = async () => {
     setLoading(true);
     setState(null);
-    setFlag(true);
+    setIsBusy(true);
     try {
       if (
         !(
@@ -145,8 +145,8 @@ export function CloudSyncTabList({
       console.error(error);
     } finally {
       setLoading(false);
-      setFlag(false);
-      setFlag2(false);
+      setIsBusy(false);
+      setShowClearAllWarning(false);
     }
   };
   return (
@@ -172,14 +172,14 @@ export function CloudSyncTabList({
                   setSelectedTab={(selectedTab) => {
                     setSelectedTab(selectedTab);
                     setState(null);
-                    setFlag2(false);
+                    setShowClearAllWarning(false);
                   }}
                 />
               )}
               {state ? <RedBlock>{state}</RedBlock> : null}
               {selectedTab.id === "cloud-data" ? (
                 <>
-                  {flag2 ? (
+                  {isDeleteDialogOpen ? (
                     <div
                       className={joinClassNames(
                         loading ? "opacity-70" : "",
@@ -213,9 +213,11 @@ export function CloudSyncTabList({
                               data-element-id="cloud-sync-clear-all-confirm-input"
                               type="text"
                               className="sm:text-sm text-base border border-slate-300 dark:border-white/30 py-2.5 disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/20 text-slate-900 dark:text-white placeholder:text-slate-600 dark:placeholder:text-slate-400 px-3 grow sm:min-w-[300px] h-full rounded-lg"
-                              value={value2}
-                              onChange={(event) => setValue(event.target.value)}
-                              disabled={loading || flag}
+                              value={confirmText}
+                              onChange={(event) =>
+                                setConfirmText(event.target.value)
+                              }
+                              disabled={loading || isBusy}
                             />
                           </Stack>
                           <Row gap="2">
@@ -237,20 +239,21 @@ export function CloudSyncTabList({
                               onClick={() => handleResetUserSettings()}
                               disabled={
                                 loading ||
-                                flag ||
-                                value2.trim().toLowerCase() !== confirmPhrase
+                                isBusy ||
+                                confirmText.trim().toLowerCase() !==
+                                  confirmPhrase
                               }
                             >
                               <span
                                 className={joinClassNames(
-                                  flag ? "opacity-0" : "",
+                                  isBusy ? "opacity-0" : "",
                                 )}
                               >
                                 <Trans
                                   id="dz1nHT" /* Yes, Clear all storage */
                                 />
                               </span>
-                              {flag && (
+                              {isBusy && (
                                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2">
                                   <LoadingSpinner />
                                 </div>
@@ -272,10 +275,10 @@ export function CloudSyncTabList({
                               outlineOffset
                               className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 dark:bg-white dark:text-slate-900 dark:hover:bg-white/80 dark:active:bg-white/75 active:bg-slate-900/75 bg-slate-900 text-white focus-visible:outline-slate-900"
                               onClick={() => {
-                                setFlag2(false);
-                                setValue("");
+                                setShowClearAllWarning(false);
+                                setConfirmText("");
                               }}
-                              disabled={loading || flag}
+                              disabled={loading || isBusy}
                             >
                               <Trans id="dEgA5A" /* Cancel */ />
                             </Button>
@@ -288,7 +291,7 @@ export function CloudSyncTabList({
                     showSyncStorageStats={!managed}
                     showKBTab={showKBTab}
                     handleChangeType={handleChangeType}
-                    setShowClearAllWarning={setFlag2}
+                    setShowClearAllWarning={setShowClearAllWarning}
                     loading={loading}
                     cloudUser={cloudTokenPayload?.user}
                     setShowSharedLinksManagement={() => setText("SHARED_LINKS")}

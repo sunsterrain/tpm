@@ -295,15 +295,17 @@ export function ModelsTabContent({
                         RegExp(`^${replaced} copy(?: \\((\\d+)\\))?$`),
                       );
                       if (match) {
-                        const number2 = match[1] ? parseInt(match[1], 10) : 1;
-                        number = Math.max(number, number2);
+                        const copyNumber = match[1]
+                          ? parseInt(match[1], 10)
+                          : 1;
+                        number = Math.max(number, copyNumber);
                       }
                     });
-                    const value4 = number;
+                    const lastCopyNumber = number;
                     const text =
-                      value4 === 0
+                      lastCopyNumber === 0
                         ? `${replaced} copy`
-                        : `${replaced} copy (${value4 + 1})`;
+                        : `${replaced} copy (${lastCopyNumber + 1})`;
                     const options = {
                       ...cloneValue(found),
                       title: text,

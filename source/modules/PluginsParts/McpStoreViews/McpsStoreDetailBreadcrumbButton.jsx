@@ -24,17 +24,17 @@ export function McpsStoreDetailBreadcrumbButton({
   headerLeading,
   setState,
   onDetailChange,
-  O10,
-  w: value,
+  setShowAllTools,
+  selectedServer,
   handleAddConnections,
-  y: value2,
+  y: isAddingConnection,
   setFlag,
-  C10,
+  isExpanded,
   name,
   oauthCallbackURL,
-  callback2,
+  callback2: translate,
   length,
-  _,
+  showAllTools,
 }) {
   return (
     <Column fullHeight minHeightZero>
@@ -50,7 +50,7 @@ export function McpsStoreDetailBreadcrumbButton({
           onClick={() => {
             setState(null);
             onDetailChange?.(false);
-            O10(false);
+            setShowAllTools(false);
           }}
           variant="linkMuted"
         >
@@ -58,16 +58,16 @@ export function McpsStoreDetailBreadcrumbButton({
         </LinkButton>
         <Text tone="body">/</Text>
         <Paragraph tone="strong" weight="semibold">
-          {value.name}
+          {selectedServer.name}
         </Paragraph>
       </Row>
       <Stack grow overflow="yAuto" minHeightZero scrollbar mb="8">
         <SplitRow align="start" gap="4" mb="6" wrapItems>
           <Row align="start" gap="3" grow>
-            {getPluginIconUrl(value) ? (
+            {getPluginIconUrl(selectedServer) ? (
               <img
-                src={getPluginIconUrl(value)}
-                alt={value.name}
+                src={getPluginIconUrl(selectedServer)}
+                alt={selectedServer.name}
                 className="w-12 h-12 rounded-lg object-contain flex-shrink-0"
                 onError={(event) => {
                   event.target.style.display = "none";
@@ -76,21 +76,21 @@ export function McpsStoreDetailBreadcrumbButton({
             ) : null}
             <Stack grow>
               <Heading level={3} scale="xl" weight="semibold" mb="1">
-                {value.name}
+                {selectedServer.name}
               </Heading>
               <p className="text-gray-600 dark:text-gray-400">
-                {value.oneLiner}
+                {selectedServer.oneLiner}
               </p>
             </Stack>
           </Row>
           <ThemedButton
             data-element-id="mcps-store-detail-install-button"
-            onClick={() => handleAddConnections(value)}
-            disabled={value2}
+            onClick={() => handleAddConnections(selectedServer)}
+            disabled={isAddingConnection}
             theme="slate"
             className="flex-shrink-0"
           >
-            {value2 ? (
+            {isAddingConnection ? (
               <LoadingSpinner className="w-4 h-4 shrink-0" />
             ) : (
               <PlusIcon className="w-4 h-4 shrink-0" />
@@ -113,13 +113,13 @@ export function McpsStoreDetailBreadcrumbButton({
                 <Trans id="Nu4oKW" /* Description */ />
               </Heading>
               <p className="text-gray-700 dark:text-gray-300">
-                {value.description}
+                {selectedServer.description}
               </p>
             </div>
-            {value.author ||
-            value.documentation ||
-            value.support ||
-            value.privacyPolicy ? (
+            {selectedServer.author ||
+            selectedServer.documentation ||
+            selectedServer.support ||
+            selectedServer.privacyPolicy ? (
               <div>
                 <Heading level={4} weight="semibold" mb="1">
                   <Trans id="NCIYDF" /* Created by */ />
@@ -129,51 +129,53 @@ export function McpsStoreDetailBreadcrumbButton({
                   align="center"
                   gap="2"
                 >
-                  {value.author ? (
+                  {selectedServer.author ? (
                     <>
-                      {value.author.url ? (
+                      {selectedServer.author.url ? (
                         <TextLink
                           data-element-id="mcps-store-detail-author-link"
-                          href={value.author.url}
+                          href={selectedServer.author.url}
                           target="_blank"
                           rel="noopener noreferrer"
                           variant="link"
                         >
-                          {value.author.name}
+                          {selectedServer.author.name}
                         </TextLink>
                       ) : (
-                        <span>{value.author.name}</span>
+                        <span>{selectedServer.author.name}</span>
                       )}
                     </>
                   ) : null}
-                  {(value.documentation ||
-                    value.support ||
-                    value.privacyPolicy) &&
-                  value.author ? (
+                  {(selectedServer.documentation ||
+                    selectedServer.support ||
+                    selectedServer.privacyPolicy) &&
+                  selectedServer.author ? (
                     <Text tone="faintGray">•</Text>
                   ) : null}
-                  {value.documentation ? (
+                  {selectedServer.documentation ? (
                     <>
                       <TextLink
                         data-element-id="mcps-store-detail-docs-link"
-                        href={value.documentation}
+                        href={selectedServer.documentation}
                         target="_blank"
                         rel="noopener noreferrer"
                         variant="link"
                       >
                         <Trans id="TvY_XA" /* Documentation */ />
                       </TextLink>
-                      {(value.support || value.privacyPolicy) && (
+                      {(selectedServer.support ||
+                        selectedServer.privacyPolicy) && (
                         <Text tone="faintGray">•</Text>
                       )}
                     </>
                   ) : null}
-                  {value.support ? (
+                  {selectedServer.support ? (
                     <>
                       <TextLink
                         data-element-id="mcps-store-detail-support-link"
                         href={
-                          (value.support.startsWith("mailto:"), value.support)
+                          (selectedServer.support.startsWith("mailto:"),
+                          selectedServer.support)
                         }
                         target="_blank"
                         rel="noopener noreferrer"
@@ -181,13 +183,15 @@ export function McpsStoreDetailBreadcrumbButton({
                       >
                         <Trans id="XYLcNv" /* Support */ />
                       </TextLink>
-                      {value.privacyPolicy && <Text tone="faintGray">•</Text>}
+                      {selectedServer.privacyPolicy && (
+                        <Text tone="faintGray">•</Text>
+                      )}
                     </>
                   ) : null}
-                  {value.privacyPolicy ? (
+                  {selectedServer.privacyPolicy ? (
                     <TextLink
                       data-element-id="mcps-store-detail-privacy-link"
-                      href={value.privacyPolicy}
+                      href={selectedServer.privacyPolicy}
                       target="_blank"
                       rel="noopener noreferrer"
                       variant="link"
@@ -203,17 +207,17 @@ export function McpsStoreDetailBreadcrumbButton({
                 id="EJnRVT" /* Only use connectors from developers you trust. TypingMind does not control or verify the c... */
               />
             </p>
-            {value.approvedClientsOnly ? (
+            {selectedServer.approvedClientsOnly ? (
               <div className="px-3 py-3 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-700 rounded-md">
                 <Button
                   data-element-id="mcps-store-detail-warning-toggle-button"
-                  onClick={() => setFlag(!C10)}
+                  onClick={() => setFlag(!isExpanded)}
                   fullWidth
                   layout="row"
                   gap="2"
                   align="start"
                 >
-                  {C10 ? (
+                  {isExpanded ? (
                     <ChevronDownIcon className="w-4 h-4 text-red-600 dark:text-red-400 flex-shrink-0" />
                   ) : (
                     <ChevronRightIcon className="w-4 h-4 text-red-600 dark:text-red-400 flex-shrink-0" />
@@ -231,7 +235,7 @@ export function McpsStoreDetailBreadcrumbButton({
                     />
                   </Text>
                 </Button>
-                {C10 ? (
+                {isExpanded ? (
                   <Stack
                     mt="3"
                     pt="3"
@@ -271,9 +275,9 @@ export function McpsStoreDetailBreadcrumbButton({
                         </Row>
                       </Stack>
                     ) : null}
-                    {value.documentation ||
-                    value.support ||
-                    value.author?.url ? (
+                    {selectedServer.documentation ||
+                    selectedServer.support ||
+                    selectedServer.author?.url ? (
                       <div className="text-red-800 dark:text-red-300 text-sm">
                         <Text weight="medium">
                           <Trans
@@ -284,31 +288,32 @@ export function McpsStoreDetailBreadcrumbButton({
                           />{" "}
                         </Text>
                         <WrappingRow align="center" gap="2" mt="1">
-                          {value.documentation ? (
+                          {selectedServer.documentation ? (
                             <>
                               <TextLink
                                 data-element-id="mcps-store-detail-warning-docs-link"
-                                href={value.documentation}
+                                href={selectedServer.documentation}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 variant="danger"
                               >
                                 <Trans id="TvY_XA" /* Documentation */ />
                               </TextLink>
-                              {(value.support || value.author?.url) && (
+                              {(selectedServer.support ||
+                                selectedServer.author?.url) && (
                                 <span className="text-red-400 dark:text-red-500">
                                   •
                                 </span>
                               )}
                             </>
                           ) : null}
-                          {value.support ? (
+                          {selectedServer.support ? (
                             <>
                               <TextLink
                                 data-element-id="mcps-store-detail-warning-support-link"
                                 href={
-                                  (value.support.startsWith("mailto:"),
-                                  value.support)
+                                  (selectedServer.support.startsWith("mailto:"),
+                                  selectedServer.support)
                                 }
                                 target="_blank"
                                 rel="noopener noreferrer"
@@ -316,23 +321,23 @@ export function McpsStoreDetailBreadcrumbButton({
                               >
                                 <Trans id="XYLcNv" /* Support */ />
                               </TextLink>
-                              {value.author?.url && (
+                              {selectedServer.author?.url && (
                                 <span className="text-red-400 dark:text-red-500">
                                   •
                                 </span>
                               )}
                             </>
                           ) : null}
-                          {value.author?.url ? (
+                          {selectedServer.author?.url ? (
                             <TextLink
                               data-element-id="mcps-store-detail-warning-author-link"
-                              href={value.author.url}
+                              href={selectedServer.author.url}
                               target="_blank"
                               rel="noopener noreferrer"
                               variant="danger"
                             >
-                              {value.author.name ||
-                                callback2({
+                              {selectedServer.author.name ||
+                                translate({
                                   id: "VbeIOx" /* Author */,
                                 })}
                             </TextLink>
@@ -346,7 +351,7 @@ export function McpsStoreDetailBreadcrumbButton({
             ) : null}
           </Stack>
           <Stack space="4">
-            {value.url ? (
+            {selectedServer.url ? (
               <div>
                 <Heading level={4} weight="semibold" mb="1">
                   <Trans id="drkIWs" /* Connector URL */ />
@@ -354,18 +359,18 @@ export function McpsStoreDetailBreadcrumbButton({
                 <GrayBodyBlock>
                   <TextLink
                     data-element-id="mcps-store-detail-url-link"
-                    href={value.url}
+                    href={selectedServer.url}
                     target="_blank"
                     rel="noopener noreferrer"
                     variant="link"
                     className="break-all"
                   >
-                    {value.url}
+                    {selectedServer.url}
                   </TextLink>
                 </GrayBodyBlock>
               </div>
             ) : null}
-            {value.toolNames && value.toolNames.length > 0 ? (
+            {selectedServer.toolNames && selectedServer.toolNames.length > 0 ? (
               <div>
                 <Heading level={4} weight="semibold" mb="2">
                   <Trans
@@ -376,23 +381,24 @@ export function McpsStoreDetailBreadcrumbButton({
                   />
                 </Heading>
                 <WrappingRow gap="2">
-                  {(_ ? value.toolNames : value.toolNames.slice(0, 20)).map(
-                    (toolName) => (
-                      <Text
-                        px="2"
-                        py="1"
-                        className="bg-gray-100 dark:bg-gray-700 rounded"
-                        scale="sm"
-                        key={toolName}
-                      >
-                        {toolName}
-                      </Text>
-                    ),
-                  )}
-                  {value.toolNames.length > 20 && !_ && (
+                  {(showAllTools
+                    ? selectedServer.toolNames
+                    : selectedServer.toolNames.slice(0, 20)
+                  ).map((toolName) => (
+                    <Text
+                      px="2"
+                      py="1"
+                      className="bg-gray-100 dark:bg-gray-700 rounded"
+                      scale="sm"
+                      key={toolName}
+                    >
+                      {toolName}
+                    </Text>
+                  ))}
+                  {selectedServer.toolNames.length > 20 && !showAllTools && (
                     <button
                       data-element-id="mcps-store-detail-show-all-tools-button"
-                      onClick={() => O10(true)}
+                      onClick={() => setShowAllTools(true)}
                       className="px-2 py-1 text-gray-500 dark:text-gray-400 text-sm hover:text-blue-500 dark:hover:text-blue-400 hover:underline cursor-pointer"
                     >
                       <Trans

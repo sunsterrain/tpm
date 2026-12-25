@@ -50,7 +50,7 @@ export function PluginsEditorModeTab({
   setText,
   loading,
   readOnly,
-  U10,
+  _,
   pluginTitle,
   setState,
   src,
@@ -141,7 +141,7 @@ export function PluginsEditorModeTab({
                     data-element-id="plugins-editor-name-input"
                     id="plugin-name"
                     disabled={loading || readOnly}
-                    placeholder={U10({
+                    placeholder={_({
                       id: "LnnVIT" /* Web Search */,
                     })}
                     autoComplete="off"
@@ -154,7 +154,7 @@ export function PluginsEditorModeTab({
                     {src ? (
                       <CoverImage
                         src={src}
-                        alt={U10({
+                        alt={_({
                           id: "yWuxBW" /* Plugin Icon */,
                         })}
                       />
@@ -176,7 +176,7 @@ export function PluginsEditorModeTab({
                         data-element-id="plugins-editor-icon-url-input"
                         id="plugin-icon-url"
                         disabled={loading || readOnly}
-                        placeholder={U10({
+                        placeholder={_({
                           id: "0X8rUE" /* https://... */,
                         })}
                         autoComplete="off"
@@ -210,7 +210,7 @@ export function PluginsEditorModeTab({
                     data-element-id="plugins-editor-overview-textarea"
                     id="plugin-overview"
                     disabled={loading || readOnly}
-                    placeholder={U10({
+                    placeholder={_({
                       id: "F1uW_d" /* This plugin allows you to search the web... */,
                     })}
                     autoComplete="off"
@@ -244,7 +244,7 @@ export function PluginsEditorModeTab({
                     }}
                   />
                 ) : (
-                  U10({
+                  _({
                     id: "EdQY6l" /* None */,
                   })
                 )}
@@ -273,7 +273,7 @@ export function PluginsEditorModeTab({
                       if (
                         !json?.trim() ||
                         window.confirm(
-                          U10({
+                          _({
                             id: "QhTPx2" /* This will replace your existing user settings. Are you sure? */,
                           }),
                         )
@@ -292,7 +292,7 @@ export function PluginsEditorModeTab({
                     data-element-id="plugins-editor-user-settings-textarea"
                     id="plugin-user-settings"
                     disabled={loading || readOnly}
-                    placeholder={U10({
+                    placeholder={_({
                       id: "Yj2_Tk" /* Add your JSON here... */,
                     })}
                     autoComplete="off"
@@ -313,7 +313,7 @@ export function PluginsEditorModeTab({
               >
                 {mapped.find((item) => item.value === authenticationType)
                   ?.label ||
-                  U10({
+                  _({
                     id: "EdQY6l" /* None */,
                   })}
               </SettingsSectionSummary>
@@ -417,7 +417,7 @@ export function PluginsEditorModeTab({
                     }}
                   />
                 ) : (
-                  U10({
+                  _({
                     id: "EdQY6l" /* None */,
                   })
                 )}
@@ -458,7 +458,7 @@ export function PluginsEditorModeTab({
                     }}
                   />
                 ) : (
-                  U10({
+                  _({
                     id: "EdQY6l" /* None */,
                   })
                 )}
@@ -515,8 +515,10 @@ export function PluginsEditorModeTab({
                           )
                         ) {
                           setState5((items) =>
-                            items.map((item2) =>
-                              item2.id === event.id ? event : item2,
+                            items.map((existingItem) =>
+                              existingItem.id === event.id
+                                ? event
+                                : existingItem,
                             ),
                           );
                         } else {
@@ -526,7 +528,8 @@ export function PluginsEditorModeTab({
                       onDelete={() => {
                         setState5((items) =>
                           items.filter(
-                            (item2) => item2.id !== pluginFunction.id,
+                            (candidateFunction) =>
+                              candidateFunction.id !== pluginFunction.id,
                           ),
                         );
                       }}

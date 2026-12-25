@@ -5,10 +5,10 @@ import { ExternalLinkIcon } from "../../icons/ExternalLinkIcon.jsx";
 import { resetCustomModelForm } from "../CustomModelEditorHandlers/resetCustomModelForm.jsx";
 export function CustomModelDocsLink({
   _,
-  callback2,
+  callback2: setModelTitle,
   getParameterGroup,
   enabled22: enabled,
-  flag2,
+  flag2: isAddingModels,
   isDisabled,
   isMissing,
   items,
@@ -86,10 +86,10 @@ export function CustomModelDocsLink({
             {items.map((item) =>
               resetCustomModelForm(
                 {
-                  callback2,
+                  callback2: setModelTitle,
                   getParameterGroup,
                   enabled22: enabled,
-                  flag2,
+                  flag2: isAddingModels,
                   isDisabled,
                   locked,
                   setEnabled,

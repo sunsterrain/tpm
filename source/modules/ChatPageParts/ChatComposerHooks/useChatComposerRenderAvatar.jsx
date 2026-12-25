@@ -18,10 +18,10 @@ import { TOOLBOX_PLUGIN } from "../../Toolbox.jsx";
 export function useChatComposerRenderAvatar({
   allPlugins,
   persistMessages,
-  callback23,
-  callback24,
-  callback26: getErrorMessage,
-  callback27,
+  createResponseGenerator,
+  readActiveModelParameters,
+  describeError: getErrorMessage,
+  generateMultiResponse,
   chatController,
   chatID,
   currentFolder,
@@ -31,10 +31,10 @@ export function useChatComposerRenderAvatar({
   findCharacterByID,
   getModelInfo,
   handlePluginClick,
-  items5,
+  pluginsInUse,
   messages,
   onUserProfileClick,
-  setFlag10: setFlag,
+  setViewedCharacter,
   setModel,
   trimmed,
   currentUserProfile,
@@ -42,7 +42,7 @@ export function useChatComposerRenderAvatar({
   activeBotAvatarURL: fallbackAvatarURL,
   activeModelParameters,
 }) {
-  const items6 = useMemo(
+  const availablePlugins = useMemo(
     () => [
       ...allPlugins,
       SEARCH_KB_PLUGIN,
@@ -57,7 +57,7 @@ export function useChatComposerRenderAvatar({
   );
   const toolInfoLookup = useCallback(
     (id) =>
-      items6.find((item) =>
+      availablePlugins.find((item) =>
         Array.isArray(item.mcpDetails?.tools)
           ? item.mcpDetails.tools.some((tool) => tool === id)
           : item.id === id ||
@@ -65,25 +65,26 @@ export function useChatComposerRenderAvatar({
               (pluginFunction) => pluginFunction.openaiSpec?.name === id,
             ),
       ),
-    [items6],
+    [availablePlugins],
   );
   const lookupPluginByCallParam = useCallback(
-    (value6) =>
-      value6.pluginUUID
-        ? items6.find((item) => item.uuid === value6.pluginUUID)
-        : value6.function
-          ? items6.find((item) =>
+    (toolCall) =>
+      toolCall.pluginUUID
+        ? availablePlugins.find((item) => item.uuid === toolCall.pluginUUID)
+        : toolCall.function
+          ? availablePlugins.find((item) =>
               Array.isArray(item.mcpDetails?.tools)
                 ? item.mcpDetails.tools.some(
-                    (tool) => tool === value6.function.name,
+                    (tool) => tool === toolCall.function.name,
                   )
                 : !!getPluginFunctions(item).some(
                     (pluginFunction) =>
-                      pluginFunction.openaiSpec?.name === value6.function.name,
-                  ) || item.id === value6.function.name,
+                      pluginFunction.openaiSpec?.name ===
+                      toolCall.function.name,
+                  ) || item.id === toolCall.function.name,
             )
           : undefined,
-    [items6],
+    [availablePlugins],
   );
   const renderAvatar = useCallback(
     (message) => (
@@ -97,7 +98,7 @@ export function useChatComposerRenderAvatar({
         userProfilePicURL={currentUserProfile?.picURL}
         lookupPluginByCallParam={lookupPluginByCallParam}
         onUserProfileClick={onUserProfileClick}
-        onCharacterAvatarClick={setFlag}
+        onCharacterAvatarClick={setViewedCharacter}
         onBotAvatarClick={setModel}
         onPluginClick={handlePluginClick}
       />
@@ -111,13 +112,13 @@ export function useChatComposerRenderAvatar({
       currentUserProfile?.picURL,
       lookupPluginByCallParam,
       onUserProfileClick,
-      setFlag,
+      setViewedCharacter,
       setModel,
       handlePluginClick,
     ],
   );
-  const callback49 = (value6, response) => ({
-    ...value6,
+  const applyPrimaryResponse = (message, response) => ({
+    ...message,
     role: "assistant",
     primaryResponseID: response.id,
     model: response?.model,
@@ -137,7 +138,7 @@ export function useChatComposerRenderAvatar({
               const found = item.responses.find(
                 (response) => response.id === responseID,
               );
-              return callback49(item, found);
+              return applyPrimaryResponse(item, found);
             }
           }
           return item;
@@ -151,16 +152,16 @@ export function useChatComposerRenderAvatar({
       combineResponses(
         {
           persistMessages,
-          callback23,
-          callback24,
+          createResponseGenerator,
+          readActiveModelParameters,
           getErrorMessage,
-          callback49,
+          applyPrimaryResponse,
           chatController,
           chatID,
           currentFolder,
           enhancedRendering,
           fallbackCharacter,
-          items5,
+          pluginsInUse,
           messages,
           trimmed,
           currentUserProfile,
@@ -169,13 +170,13 @@ export function useChatComposerRenderAvatar({
         ...args,
       ),
     [
-      items5,
+      pluginsInUse,
       chatController,
-      callback23,
+      createResponseGenerator,
       fallbackCharacter,
       currentFolder,
       currentUserProfile,
-      callback24,
+      readActiveModelParameters,
       getErrorMessage,
       trimmed,
       chatID,
@@ -190,15 +191,15 @@ export function useChatComposerRenderAvatar({
       addModelResponse(
         {
           persistMessages,
-          callback23,
-          callback24,
+          createResponseGenerator,
+          readActiveModelParameters,
           getErrorMessage,
           chatController,
           chatID,
           currentFolder,
           enhancedRendering,
           fallbackCharacter,
-          items5,
+          pluginsInUse,
           messages,
           currentUserProfile,
           activeMemorySettings,
@@ -206,13 +207,13 @@ export function useChatComposerRenderAvatar({
         ...args,
       ),
     [
-      items5,
+      pluginsInUse,
       chatController,
-      callback23,
+      createResponseGenerator,
       fallbackCharacter,
       currentFolder,
       currentUserProfile,
-      callback24,
+      readActiveModelParameters,
       getErrorMessage,
       chatID,
       messages,
@@ -226,15 +227,15 @@ export function useChatComposerRenderAvatar({
       replyToResponse(
         {
           persistMessages,
-          callback23,
-          callback24,
+          createResponseGenerator,
+          readActiveModelParameters,
           getErrorMessage,
           chatController,
           chatID,
           currentFolder,
           enhancedRendering,
           fallbackCharacter,
-          items5,
+          pluginsInUse,
           messages,
           currentUserProfile,
           activeMemorySettings,
@@ -243,14 +244,14 @@ export function useChatComposerRenderAvatar({
         ...args,
       ),
     [
-      items5,
+      pluginsInUse,
       chatController,
-      callback23,
+      createResponseGenerator,
       fallbackCharacter,
       activeModelParameters,
       currentFolder,
       currentUserProfile,
-      callback24,
+      readActiveModelParameters,
       getErrorMessage,
       chatID,
       messages,
@@ -264,14 +265,14 @@ export function useChatComposerRenderAvatar({
       regenerateResponseReply(
         {
           persistMessages,
-          callback27,
+          generateMultiResponse,
           chatController,
           messages,
           trimmed,
         },
         ...args,
       ),
-    [chatController, callback27, trimmed, messages, persistMessages],
+    [chatController, generateMultiResponse, trimmed, messages, persistMessages],
   );
   const handleDeleteResponseItem = useCallback(
     ({ messageUUID, responseID }) => {
@@ -296,12 +297,12 @@ export function useChatComposerRenderAvatar({
     lookupPluginByCallParam,
     renderAvatar,
     toolInfoLookup,
-    value45: handlePersistMessages,
-    value46: handleCombineResponses,
-    value47: handleAddModelResponse,
-    value48: handleReplyToResponse,
-    value49: handleRegenerateResponseReply,
-    value50: handleDeleteResponseItem,
-    value51: getActiveGenerator,
+    choosePrimaryResponse: handlePersistMessages,
+    combineResponses: handleCombineResponses,
+    addModelResponse: handleAddModelResponse,
+    replyToResponse: handleReplyToResponse,
+    regenerateResponseReply: handleRegenerateResponseReply,
+    removeResponseItem: handleDeleteResponseItem,
+    getActiveGenerator: getActiveGenerator,
   };
 }

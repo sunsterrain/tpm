@@ -10,7 +10,7 @@ export function TabBar({
   className,
   theme = "blue",
   inline = false,
-  "data-element-id": value,
+  "data-element-id": elementID,
 }) {
   const options = {
     blue: {
@@ -31,7 +31,7 @@ export function TabBar({
     <Row
       as="ul"
       role="tablist"
-      data-element-id={value}
+      data-element-id={elementID}
       gap="2"
       overflow="auto"
       antialiased

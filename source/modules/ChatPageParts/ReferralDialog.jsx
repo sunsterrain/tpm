@@ -19,7 +19,7 @@ import { Heading } from "../components/ui/Heading.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { SemiboldSlateSpan } from "../components/common/SemiboldSlateSpan.jsx";
 export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
-  const [flag, setFlag] = useState(false);
+  const [isLinkCopied, setIsLinkCopied] = useState(false);
   const inputRef = useRef(null);
   const { link, friendsPurchased, totalGBEarned } = referral;
   const encodeURIComponentResult = encodeURIComponent(
@@ -33,7 +33,7 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
       id: "CXegmm" /* Try TypingMind */,
     }),
   );
-  const value = {
+  const shareLinks = {
     email: `mailto:?subject=${encodeURIComponentResult3}&body=${encodeURIComponentResult}%20${encodeURIComponentResult2}`,
     x: `https://twitter.com/intent/tweet?text=${encodeURIComponentResult}&url=${encodeURIComponentResult2}`,
     linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponentResult2}`,
@@ -41,11 +41,11 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
   const handleClick = async () => {
     try {
       await navigator.clipboard.writeText(link);
-      setFlag(true);
+      setIsLinkCopied(true);
       trackVercelEvent("referral-link-copied", {
         source: "modal",
       });
-      setTimeout(() => setFlag(false), 2e3);
+      setTimeout(() => setIsLinkCopied(false), 2e3);
     } catch (error) {
       console.error("clipboard write failed", error);
       if (inputRef.current) {
@@ -134,7 +134,7 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
             >
               <CopyIcon className="w-3.5 h-3.5" />
               <Text className="ms-1.5" scale="xs" weight="semibold">
-                {flag
+                {isLinkCopied
                   ? i18n._({
                       id: "PiH3UR" /* Copied! */,
                     })
@@ -153,7 +153,7 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
                 trackVercelEvent("referral-link-shared", {
                   channel: "email",
                 });
-                window.open(value.email, "_blank", "noopener,noreferrer");
+                window.open(shareLinks.email, "_blank", "noopener,noreferrer");
               }}
             >
               <MailIcon className="w-3.5 h-3.5" />
@@ -169,7 +169,7 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
                 trackVercelEvent("referral-link-shared", {
                   channel: "x",
                 });
-                window.open(value.x, "_blank", "noopener,noreferrer");
+                window.open(shareLinks.x, "_blank", "noopener,noreferrer");
               }}
             >
               <AccountView3 className="w-3.5 h-3.5" />
@@ -185,7 +185,11 @@ export function ReferralDialog({ show, referral, onSnooze, onDismissForever }) {
                 trackVercelEvent("referral-link-shared", {
                   channel: "linkedin",
                 });
-                window.open(value.linkedin, "_blank", "noopener,noreferrer");
+                window.open(
+                  shareLinks.linkedin,
+                  "_blank",
+                  "noopener,noreferrer",
+                );
               }}
             >
               <AccountView2 className="w-3.5 h-3.5" />

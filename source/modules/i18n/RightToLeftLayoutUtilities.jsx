@@ -1,9 +1,9 @@
 const set = new Set(["ar", "fa", "he", "ur"]);
 function getTextDirection(locale) {
-  const value2 = String(locale || "")
+  const languageCode = String(locale || "")
     .toLowerCase()
     .split(/[-_]/)[0];
-  return set.has(value2) ? "rtl" : "ltr";
+  return set.has(languageCode) ? "rtl" : "ltr";
 }
 function isRtlDocument() {
   return document.documentElement.getAttribute("dir") === "rtl";

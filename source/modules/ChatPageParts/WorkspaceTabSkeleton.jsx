@@ -9,8 +9,8 @@ export function WorkspaceTabSkeleton({ tab, error, pastDelay }) {
   if (error)
     return <DynamicImportReloadButton error={error} pastDelay={pastDelay} />;
   if (!pastDelay) return null;
-  const value = ["agents", "prompts", "plugins"].includes(tab);
-  const value2 = ["settings", "test"].includes(tab);
+  const isGridTab = ["agents", "prompts", "plugins"].includes(tab);
+  const isFormTab = ["settings", "test"].includes(tab);
   const matches = tab === "teams";
   return (
     <Stack
@@ -23,7 +23,7 @@ export function WorkspaceTabSkeleton({ tab, error, pastDelay }) {
     >
       <div
         aria-hidden="true"
-        className={`space-y-6 motion-safe:animate-pulse ${value2 ? "max-w-4xl" : ""}`}
+        className={`space-y-6 motion-safe:animate-pulse ${isFormTab ? "max-w-4xl" : ""}`}
       >
         <div
           className={
@@ -95,7 +95,7 @@ export function WorkspaceTabSkeleton({ tab, error, pastDelay }) {
               <Stack
                 grow
                 minZero
-                className={`${value ? "grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3" : "space-y-3"}`}
+                className={`${isGridTab ? "grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3" : "space-y-3"}`}
               >
                 {[0, 1, 2, 3, 4, 5].map((item) => (
                   <Row
@@ -108,7 +108,7 @@ export function WorkspaceTabSkeleton({ tab, error, pastDelay }) {
                     extraClassName="dark:border-white/10"
                     key={item}
                   >
-                    {value2 ? null : (
+                    {isFormTab ? null : (
                       <div
                         className={`${skeletonBlockClasses} h-10 w-10 shrink-0 rounded-lg`}
                       />
@@ -120,13 +120,13 @@ export function WorkspaceTabSkeleton({ tab, error, pastDelay }) {
                       <div
                         className={`${skeletonBlockClasses} h-2.5 w-full max-w-sm`}
                       />
-                      {value ? (
+                      {isGridTab ? (
                         <div
                           className={`${skeletonBlockClasses} h-2.5 w-3/4`}
                         />
                       ) : null}
                     </Stack>
-                    {value2 ? (
+                    {isFormTab ? (
                       <div
                         className={`${skeletonBlockClasses} h-6 w-10 shrink-0 rounded-full`}
                       />

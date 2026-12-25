@@ -6,7 +6,7 @@ import { EditPencilIcon } from "../../icons/EditPencilIcon.jsx";
 export function ChatConversationStarterItem({
   appendReplyAndSubmit,
   focusTextInput,
-  callback33,
+  ensureReadyToSend,
   conversationStarter,
   handleMessageContentUpdate,
 }) {
@@ -15,7 +15,7 @@ export function ChatConversationStarterItem({
       data-element-id="chat-conversation-starter-item"
       data-element-key={conversationStarter.id}
       onClick={() => {
-        if (callback33()) {
+        if (ensureReadyToSend()) {
           appendReplyAndSubmit(conversationStarter.text || "");
         }
       }}

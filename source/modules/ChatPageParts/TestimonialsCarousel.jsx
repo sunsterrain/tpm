@@ -15,11 +15,11 @@ import { Paragraph } from "../components/ui/Paragraph.jsx";
 export function TestimonialsCarousel() {
   const { _ } = useLingui();
   const [count, setCount] = useState(0);
-  const [count2, setCount2] = useState(6);
-  const value = Math.ceil(testimonials.length / count2);
+  const [pageSize, setPageSize] = useState(6);
+  const pageCount = Math.ceil(testimonials.length / pageSize);
   useEffect(() => {
     const handleResize = () => {
-      setCount2(
+      setPageSize(
         window.innerWidth <= 650 ? 1 : window.innerWidth <= 1024 ? 4 : 6,
       );
     };
@@ -33,7 +33,9 @@ export function TestimonialsCarousel() {
         <Button
           data-element-id="testimonials-previous-button"
           onClick={() => {
-            setCount((previousCount) => (previousCount - 1 + value) % value);
+            setCount(
+              (previousCount) => (previousCount - 1 + pageCount) % pageCount,
+            );
           }}
           rounded="full"
           transition="all"
@@ -54,28 +56,28 @@ export function TestimonialsCarousel() {
         <Button
           data-element-id="testimonials-next-button"
           onClick={() => {
-            setCount((previousCount) => (previousCount + 1) % value);
+            setCount((previousCount) => (previousCount + 1) % pageCount);
           }}
           rounded="full"
           transition="all"
           border
           className={joinClassNames(
             "py-2 border-slate-200",
-            count === value - 1
+            count === pageCount - 1
               ? "px-2 opacity-50"
               : "hover:bg-slate-900/5 active:bg-slate-900/10 px-7 hover:opacity-75",
           )}
           aria-label={_({
             id: "AK0FOm" /* Next testimonials */,
           })}
-          disabled={count === value - 1}
+          disabled={count === pageCount - 1}
         >
           <ArrowRightIcon className="h-6 w-6" />
         </Button>
       </Row>
       <div className="min-h-[404px] sm:min-h-0 columns-1 sm:columns-2 lg:columns-3 gap-4">
         {testimonials
-          .slice(count * count2, (count + 1) * count2)
+          .slice(count * pageSize, (count + 1) * pageSize)
           .map((testimonial, index) => (
             <Stack
               data-element-id="testimonials-item"

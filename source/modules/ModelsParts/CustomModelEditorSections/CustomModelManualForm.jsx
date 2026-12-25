@@ -6,11 +6,11 @@ import { CustomModelOpenrouterApiKeyInput } from "./CustomModelOpenrouterApiKeyI
 export function CustomModelManualForm({
   Component,
   _,
-  callback,
-  callback11,
-  callback14,
+  callback: formatExample,
+  callback11: submitCustomModel,
+  callback14: testOrSaveCustomModel,
   renderDiv,
-  callback2,
+  callback2: setModelTitle,
   getParameterGroup,
   el,
   enabled,
@@ -19,7 +19,7 @@ export function CustomModelManualForm({
   isFlag,
   handleClick,
   isDisabled,
-  items2,
+  items2: parameterDefinitions,
   locked,
   models,
   response,
@@ -65,23 +65,23 @@ export function CustomModelManualForm({
   thinkingSupported,
   promptCachingSupported,
   providerTools,
-  state18,
+  state18: proxyExpiryHours,
   id,
   endpoint,
   supportedParameters,
   apiType,
   filteredHeaderRows,
   bodyRows,
-  state7,
+  state7: authType,
   filtered,
   pluginSupported,
-  id2,
+  selectedTabID,
   uploadIconAsPublic,
   customModelDescription,
   contextLength,
   modelID,
-  value5,
-  value6,
+  value5: jsonText,
+  value6: openRouterAPIKey,
 }) {
   return (
     <Stack pt="2">
@@ -91,13 +91,13 @@ export function CustomModelManualForm({
           id="manual-form"
           onSubmit={(event) => {
             event.preventDefault();
-            callback14();
+            testOrSaveCustomModel();
           }}
         >
           <CustomModelIdInput
             _={_}
-            callback={callback}
-            callback2={callback2}
+            callback={formatExample}
+            callback2={setModelTitle}
             el={el}
             isFlag={isFlag}
             locked={locked}
@@ -118,7 +118,7 @@ export function CustomModelManualForm({
             <TabBar
               data-element-id="custom-model-section-tab-list"
               tabList={filtered2}
-              selectedTab={filtered2.find((item) => item.id === id2)}
+              selectedTab={filtered2.find((item) => item.id === selectedTabID)}
               setSelectedTab={(selectedTab) => setText(selectedTab.id)}
               disabled={locked}
               className="border-none -mb-0.5"
@@ -127,12 +127,12 @@ export function CustomModelManualForm({
           <CustomModelEditorStack
             Component={Component}
             _={_}
-            callback={callback}
+            callback={formatExample}
             renderDiv={renderDiv}
             getParameterGroup={getParameterGroup}
             enabled={enabled}
             enabled2={enabled2}
-            items2={items2}
+            items2={parameterDefinitions}
             locked={locked}
             response={response}
             setEnabled={setEnabled}
@@ -164,16 +164,16 @@ export function CustomModelManualForm({
             thinkingSupported={thinkingSupported}
             promptCachingSupported={promptCachingSupported}
             providerTools={providerTools}
-            state18={state18}
+            state18={proxyExpiryHours}
             endpoint={endpoint}
             to={supportedParameters}
             apiType={apiType}
             filteredHeaderRows={filteredHeaderRows}
             bodyRows={bodyRows}
-            state7={state7}
+            state7={authType}
             filtered={filtered}
             pluginSupported={pluginSupported}
-            id={id2}
+            id={selectedTabID}
           />
         </form>
       ) : null}
@@ -183,14 +183,14 @@ export function CustomModelManualForm({
           id="manual-form"
           onSubmit={(event) => {
             event.preventDefault();
-            callback11();
+            submitCustomModel();
           }}
         >
           <Stack space="4">
             <textarea
               dir="ltr"
               data-element-id="custom-model-json-textarea"
-              value={value5}
+              value={jsonText}
               onChange={(event) => setValue5(event.target.value)}
               name="json-file"
               id="json-file"
@@ -212,7 +212,7 @@ export function CustomModelManualForm({
           selectedOrModels={selectedOrModels}
           setSelectedOrModels={setSelectedOrModels}
           setValue6={setValue6}
-          value6={value6}
+          value6={openRouterAPIKey}
         />
       ) : null}
     </Stack>

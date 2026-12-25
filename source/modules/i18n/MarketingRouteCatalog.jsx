@@ -20,10 +20,10 @@ const getSaleBannerDismissedKey = (promotionId) =>
   `tm-sale-banner-dismissed:${promotionId}`;
 const isMarketingRoute = (text) => {
   if (!text) return false;
-  const value = OTHER_MARKETING_PATHS.includes(text);
-  const value2 = items.some(
+  const isKnownPath = OTHER_MARKETING_PATHS.includes(text);
+  const isInKnownSection = items.some(
     (item) => text === item || text.startsWith(`${item}/`),
   );
-  return value || value2;
+  return isKnownPath || isInKnownSection;
 };
 export { isMarketingRoute, getSaleBannerDismissedKey, BUY_PATH };

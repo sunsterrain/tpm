@@ -174,9 +174,9 @@ function AppDialog({
   draggable = false,
   transparentBackdrop,
   padding = true,
-  "data-element-id": value,
+  "data-element-id": dataElementID,
 }) {
-  const { _: _10 } = useLingui();
+  const { _: translate } = useLingui();
   const { openingPopupIDs, setOpeningPopupIDs } = usePopupStack();
   const id = useId();
   const [count, setCount] = useState(0);
@@ -265,7 +265,7 @@ function AppDialog({
               onClick={() => setOpen(false)}
             >
               {closeButtonText ||
-                _10({
+                translate({
                   id: "yz7wBu" /* Close */,
                 })}
             </ThemedButton>
@@ -278,7 +278,7 @@ function AppDialog({
     <Transition show={open} as={Fragment} className="custom-theme">
       <Dialog
         as="div"
-        data-element-id={value}
+        data-element-id={dataElementID}
         className={joinClassNames(
           "fixed inset-0 overflow-y-auto w-screen",
           customZ || "z-[70] ",

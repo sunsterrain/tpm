@@ -66,10 +66,10 @@ export const SetFolderOpenStateSetFolderList = ({
             const map = new Map(items.map((item) => [item.id, item]));
             const date = new Date();
             return folderOrder.map((item) => {
-              const value2 = map.get(item.id);
-              return item.order === value2.order &&
-                (item.parentID || null) === (value2.parentID || null)
-                ? value2
+              const updatedFolder = map.get(item.id);
+              return item.order === updatedFolder.order &&
+                (item.parentID || null) === (updatedFolder.parentID || null)
+                ? updatedFolder
                 : {
                     ...item,
                     updatedAt: date,
@@ -112,7 +112,7 @@ export const SetFolderOpenStateSetFolderList = ({
   const handleDragCancel = useCallback(() => {
     setState(null);
   }, []);
-  const value3 = useMemo(() => {
+  const dragPreview = useMemo(() => {
     if (!state) return null;
     if (state.data?.current?.type === "FOLDER") {
       const folder = state.data?.current?.folder;
@@ -162,7 +162,7 @@ export const SetFolderOpenStateSetFolderList = ({
                 0) * 16,
           }}
         >
-          {value3}
+          {dragPreview}
         </div>
       </DragOverlay>
     </Dragging>

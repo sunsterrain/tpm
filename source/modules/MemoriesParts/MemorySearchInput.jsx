@@ -37,14 +37,14 @@ export function MemorySearchInput() {
   const [userCharacters] = useUserCharacters(null);
   const [folderList] = useFolderList([]);
   const chatRuntimeContext = useChatRuntimeContext();
-  const [value2, setValue] = useState("all");
-  const [value3, setValue3] = useState("");
+  const [scopeFilter, setScopeFilter] = useState("all");
+  const [searchText, setSearchText] = useState("");
   const [memory, setMemory] = useState(null);
   const items = useMemo(
     () => chatRuntimeContext?.serverHostConfig?.systemCharacters || [],
     [chatRuntimeContext?.serverHostConfig?.systemCharacters],
   );
-  const value4 = useMemo(() => {
+  const agentTitlesByID = useMemo(() => {
     const map = new Map();
     for (const item of [...(userCharacters || []), ...items]) {
       if (item?.id) {
@@ -53,7 +53,7 @@ export function MemorySearchInput() {
     }
     return map;
   }, [userCharacters, items]);
-  const value5 = useMemo(() => {
+  const projectTitlesByID = useMemo(() => {
     const map = new Map();
     for (const folder of folderList || []) {
       if (folder?.id) {
@@ -66,14 +66,14 @@ export function MemorySearchInput() {
     () => (Array.isArray(userMemories) ? userMemories : EMPTY_MEMORIES),
     [userMemories],
   );
-  const value6 = useMemo(
+  const memoryDetailsByID = useMemo(
     () =>
       new Map(
         store.map((item) => [item.id, getMemoryTitleAndDescription(item)]),
       ),
     [store],
   );
-  const items3 = useMemo(
+  const agentIDs = useMemo(
     () =>
       [
         ...new Set(
@@ -82,17 +82,17 @@ export function MemorySearchInput() {
             .map((item) => item.entityID),
         ),
       ].sort((left, right) =>
-        (value4.get(left) || left).localeCompare(
-          value4.get(right) || right,
+        (agentTitlesByID.get(left) || left).localeCompare(
+          agentTitlesByID.get(right) || right,
           undefined,
           {
             sensitivity: "base",
           },
         ),
       ),
-    [store, value4],
+    [store, agentTitlesByID],
   );
-  const items4 = useMemo(
+  const projectIDs = useMemo(
     () =>
       [
         ...new Set(
@@ -101,56 +101,56 @@ export function MemorySearchInput() {
             .map((item) => item.entityID),
         ),
       ].sort((left, right) =>
-        (value5.get(left) || left).localeCompare(
-          value5.get(right) || right,
+        (projectTitlesByID.get(left) || left).localeCompare(
+          projectTitlesByID.get(right) || right,
           undefined,
           {
             sensitivity: "base",
           },
         ),
       ),
-    [store, value5],
+    [store, projectTitlesByID],
   );
-  const value7 = useMemo(
+  const scopeOptions = useMemo(
     () => [
       {
         scope: "global",
         entityID: null,
       },
-      ...items3.map((item) => ({
+      ...agentIDs.map((item) => ({
         scope: "agent",
         entityID: item,
       })),
-      ...items4.map((item) => ({
+      ...projectIDs.map((item) => ({
         scope: "project",
         entityID: item,
       })),
     ],
-    [items3, items4],
+    [agentIDs, projectIDs],
   );
   const scopes = useMemo(
     () =>
-      value2 === "all"
-        ? value7
-        : value2 === MEMORY_SCOPE_GLOBAL
+      scopeFilter === "all"
+        ? scopeOptions
+        : scopeFilter === MEMORY_SCOPE_GLOBAL
           ? [
               {
                 scope: "global",
                 entityID: null,
               },
             ]
-          : value2 === MEMORY_SCOPE_AGENT
-            ? items3.map((item) => ({
+          : scopeFilter === MEMORY_SCOPE_AGENT
+            ? agentIDs.map((item) => ({
                 scope: "agent",
                 entityID: item,
               }))
-            : value2 === MEMORY_SCOPE_PROJECT
-              ? items4.map((item) => ({
+            : scopeFilter === MEMORY_SCOPE_PROJECT
+              ? projectIDs.map((item) => ({
                   scope: "project",
                   entityID: item,
                 }))
-              : value7,
-    [value2, value7, items3, items4],
+              : scopeOptions,
+    [scopeFilter, scopeOptions, agentIDs, projectIDs],
   );
   const getScope = useCallback(
     ({ scope, entityID }) =>
@@ -159,17 +159,17 @@ export function MemorySearchInput() {
             id: "2GT3Hf" /* Global */,
           })
         : scope === "agent"
-          ? value4.get(entityID) ||
+          ? agentTitlesByID.get(entityID) ||
             i18n._({
               id: "Ef7StM" /* Unknown */,
             })
           : scope === "project"
-            ? value5.get(entityID) ||
+            ? projectTitlesByID.get(entityID) ||
               i18n._({
                 id: "Ef7StM" /* Unknown */,
               })
             : scope,
-    [value4, value5],
+    [agentTitlesByID, projectTitlesByID],
   );
   const getSorted = useMemo(() => {
     const sorted = filterMemoriesByScopes({
@@ -178,11 +178,11 @@ export function MemorySearchInput() {
     }).sort(
       (left, right) => new Date(right.updatedAt) - new Date(left.updatedAt),
     );
-    const lowerCased = value3.trim().toLowerCase();
+    const lowerCased = searchText.trim().toLowerCase();
     return lowerCased
       ? sorted.filter((item) =>
           [
-            value6.get(item.id).title,
+            memoryDetailsByID.get(item.id).title,
             item.detail,
             getMemoryScopeLabel(item.scope),
             getScope({
@@ -196,7 +196,7 @@ export function MemorySearchInput() {
             .includes(lowerCased),
         )
       : sorted;
-  }, [store, value6, scopes, value3, getScope]);
+  }, [store, memoryDetailsByID, scopes, searchText, getScope]);
   const options = useMemo(
     () => [
       {
@@ -226,21 +226,21 @@ export function MemorySearchInput() {
     ],
     [],
   );
-  const handleScheduleSync = async (value9) => {
+  const handleScheduleSync = async (memoryToDelete) => {
     await setUserMemories(
       (previousUserMemories) =>
         handleStore2({
           store: previousUserMemories,
-          id: value9.id,
+          id: memoryToDelete.id,
         }).store,
     );
     setDeletedMemoryIDs((previousDeletedMemoryIDs) => [
       ...previousDeletedMemoryIDs,
-      value9.id,
+      memoryToDelete.id,
     ]);
     scheduleSync();
   };
-  const value10 =
+  const emptyMessage =
     store.length === 0
       ? i18n._({
           id: "Tpp4Di" /* Nothing saved yet. */,
@@ -254,16 +254,16 @@ export function MemorySearchInput() {
         <SearchInput
           data-element-id="memory-search-input"
           containerClassName="min-w-0 flex-1"
-          value={value3}
-          onChange={(event) => setValue3(event.target.value)}
+          value={searchText}
+          onChange={(event) => setSearchText(event.target.value)}
           placeholder={i18n._({
             id: "r99gSl" /* Find memories */,
           })}
         />
         <PrefixedSelect
           data-element-id="memory-scope-filter-select"
-          value={value2}
-          onChange={(event) => setValue(event.target.value)}
+          value={scopeFilter}
+          onChange={(event) => setScopeFilter(event.target.value)}
           options={options}
           containerClassName="!w-auto !min-w-0 !grow-0 shrink-0"
           className="!w-auto"
@@ -271,7 +271,7 @@ export function MemorySearchInput() {
       </Row>
       {getSorted.length === 0 ? (
         <div className="text-slate-500 dark:text-slate-400 text-sm w-full py-8 px-4 text-center border-2 border-slate-300 border-dashed rounded-xl dark:border-slate-600">
-          {value10}
+          {emptyMessage}
         </div>
       ) : (
         <Stack as="ul" space="1">
@@ -283,9 +283,9 @@ export function MemorySearchInput() {
                     scope: item.scope,
                     entityID: item.entityID,
                   });
-            const updatedLabel = ((value11) => {
-              if (!value11) return "";
-              const date = new Date(value11);
+            const updatedLabel = ((timestamp) => {
+              if (!timestamp) return "";
+              const date = new Date(timestamp);
               return Number.isNaN(date.getTime())
                 ? ""
                 : formatDistanceToNow(date, {
@@ -323,7 +323,7 @@ export function MemorySearchInput() {
                   </CenteredRow>
                   <Stack minZero>
                     <div className="truncate font-semibold text-slate-900 dark:text-slate-100">
-                      {value6.get(item.id).title}
+                      {memoryDetailsByID.get(item.id).title}
                     </div>
                     <WrappingRow mt="1" align="center" gapX="2" gapY="1">
                       <Text

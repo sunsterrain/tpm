@@ -5,7 +5,7 @@ export function DraggableItem({ id, data, children, customHandlePosition }) {
     id,
     data,
   });
-  const value = useMemo(
+  const dragHandle = useMemo(
     () => ({
       listeners,
       isDragging,
@@ -24,7 +24,7 @@ export function DraggableItem({ id, data, children, customHandlePosition }) {
       className="min-w-0 w-full"
     >
       <div className="select-none lg:select-auto touch-manipulation">
-        {customHandlePosition ? children(value) : children}
+        {customHandlePosition ? children(dragHandle) : children}
       </div>
     </div>
   );

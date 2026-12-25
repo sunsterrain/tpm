@@ -19,7 +19,7 @@ const countFiles = (node) => {
   return length;
 };
 function SkillResourcesDirItemView({ name, node, depth, expanded, onToggle }) {
-  const callbackResult = countFiles(node);
+  const countFilesResult = countFiles(node);
   return (
     <li data-element-id="skill-resources-dir-item" data-element-key={node.path}>
       <button
@@ -42,7 +42,7 @@ function SkillResourcesDirItemView({ name, node, depth, expanded, onToggle }) {
           {name}
         </Text>
         <Text noShrink scale="xs" tone="faint" className="tabular-nums">
-          {callbackResult}
+          {countFilesResult}
         </Text>
       </button>
     </li>
@@ -78,12 +78,12 @@ function FileDepthView({ file, depth }) {
 function NodeDepthView({ node, depth, expandedPaths, toggle }) {
   const items = useMemo(
     () =>
-      [...node.dirs.entries()].sort(([text], [text2]) =>
-        text.toLowerCase().localeCompare(text2.toLowerCase()),
+      [...node.dirs.entries()].sort(([text], [rightName]) =>
+        text.toLowerCase().localeCompare(rightName.toLowerCase()),
       ),
     [node],
   );
-  const items2 = useMemo(
+  const sortedFiles = useMemo(
     () =>
       [...node.files].sort((left, right) =>
         left.name.toLowerCase().localeCompare(right.name.toLowerCase()),
@@ -114,7 +114,7 @@ function NodeDepthView({ node, depth, expandedPaths, toggle }) {
           </div>
         );
       })}
-      {items2.map((file) => (
+      {sortedFiles.map((file) => (
         <FileDepthView file={file} depth={depth} key={file.path} />
       ))}
     </>
@@ -170,13 +170,13 @@ function PluginView({ plugin }) {
         node={node}
         depth={0}
         expandedPaths={expandedPaths}
-        toggle={(value) => {
+        toggle={(folderPath) => {
           setExpandedPaths((previousExpandedPaths) => {
             const set = new Set(previousExpandedPaths);
-            if (set.has(value)) {
-              set.delete(value);
+            if (set.has(folderPath)) {
+              set.delete(folderPath);
             } else {
-              set.add(value);
+              set.add(folderPath);
             }
             return set;
           });
@@ -220,7 +220,7 @@ function SkillResourcesTree({ plugin }) {
     }
     return items;
   }, [length, _]);
-  const [id, setText] = useState("Overview");
+  const [id, setId] = useState("Overview");
   const found = tabList.find((tab) => tab.id === id) || tabList[0];
   return (
     <Column fullHeight minHeightZero>
@@ -229,7 +229,7 @@ function SkillResourcesTree({ plugin }) {
           data-element-id="skills-detail-tab"
           tabList={tabList}
           selectedTab={found}
-          setSelectedTab={(selectedTab) => setText(selectedTab.id)}
+          setSelectedTab={(selectedTab) => setId(selectedTab.id)}
         />
       </Stack>
       <Stack mt="4" grow minHeightZero overflow="yAuto" scrollbar>

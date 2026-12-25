@@ -24,13 +24,13 @@ export function ImportDataDialogView({
   open,
   setOpen,
   matches,
-  ec2,
-  ex2,
-  er2,
+  importStep,
+  isImporting,
+  statusMessage,
   filtered,
   i18n,
   data,
-  em2,
+  showFailedItems,
   containerClassName,
   themedButtonClassName,
   handleThemedButtonClick,
@@ -60,32 +60,32 @@ export function ImportDataDialogView({
         </Stack>
       </Row>
       <Stack mt="5" space="5">
-        {ec2 === IMPORT_STEP_PREPARING && ex2 ? (
+        {importStep === IMPORT_STEP_PREPARING && isImporting ? (
           <Row justify="center" py="6" align="none">
             <LoadingSpinner />
           </Row>
         ) : null}
         {(() => {
-          if (!er2) return null;
-          let _Viewe4 = null;
+          if (!statusMessage) return null;
+          let StatusIcon = null;
           let className = "";
-          if (ec2 === IMPORT_STEP_COMPLETED) {
-            _Viewe4 = SidebarIconButton;
+          if (importStep === IMPORT_STEP_COMPLETED) {
+            StatusIcon = SidebarIconButton;
             className = "text-green-600 dark:text-green-400";
-          } else if (ec2 === IMPORT_STEP_ERROR) {
-            _Viewe4 = AlertCircleIcon;
+          } else if (importStep === IMPORT_STEP_ERROR) {
+            StatusIcon = AlertCircleIcon;
             className = "text-red-600 dark:text-red-400";
           }
           return (
             <div className="flex items-start gap-3 text-sm sm:text-base text-slate-700 dark:text-slate-300">
-              {_Viewe4 ? (
-                <_Viewe4
+              {StatusIcon ? (
+                <StatusIcon
                   className={`w-5 h-5 mt-0.5 flex-shrink-0 ${className}`}
                   aria-hidden="true"
                 />
               ) : null}
               <Paragraph minZero className="break-words">
-                {er2}
+                {statusMessage}
               </Paragraph>
             </div>
           );
@@ -150,7 +150,7 @@ export function ImportDataDialogView({
             </p>
           </Row>
         ) : null}
-        {data?.fail?.length > 0 && em2 && (
+        {data?.fail?.length > 0 && showFailedItems && (
           <details
             data-element-id="import-data-skipped-chats-panel"
             className="!mt-4"
@@ -200,7 +200,7 @@ export function ImportDataDialogView({
           </details>
         )}
         {(() => {
-          switch (ec2) {
+          switch (importStep) {
             case IMPORT_STEP_COMPLETED:
               return (
                 <div className={containerClassName}>
@@ -208,7 +208,7 @@ export function ImportDataDialogView({
                     data-element-id="import-data-done-button"
                     theme="slate"
                     className={themedButtonClassName}
-                    disabled={ex2}
+                    disabled={isImporting}
                     onClick={() => {
                       window.location.reload();
                       setOpen(false);
@@ -225,7 +225,7 @@ export function ImportDataDialogView({
                     data-element-id="import-data-close-button"
                     theme="slate"
                     className={themedButtonClassName}
-                    disabled={ex2}
+                    disabled={isImporting}
                     onClick={() => setOpen(false)}
                   >
                     <Trans id="zga9sT" /* OK */ />
@@ -239,7 +239,7 @@ export function ImportDataDialogView({
                     data-element-id="import-data-cancel-button"
                     theme="transparent"
                     className={themedButtonClassName}
-                    disabled={ex2}
+                    disabled={isImporting}
                     onClick={() => setOpen(false)}
                   >
                     <Trans id="dEgA5A" /* Cancel */ />
@@ -248,10 +248,10 @@ export function ImportDataDialogView({
                     data-element-id="import-data-confirm-button"
                     theme="slate"
                     className={themedButtonClassName}
-                    disabled={ex2}
+                    disabled={isImporting}
                     onClick={() => handleThemedButtonClick()}
                   >
-                    {ex2 ? (
+                    {isImporting ? (
                       <LoadingSpinner width={16} height={16} />
                     ) : (
                       <UploadIcon width={16} height={16} />

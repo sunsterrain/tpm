@@ -42,16 +42,16 @@ export function EndpointList({
   additionalVariables,
 }) {
   const { _ } = useLingui();
-  const [flag, setFlag] = useState(false);
-  const [showLoadingSpinner, setFlag2] = useState(false);
+  const [isEditing, setIsEditing] = useState(false);
+  const [showLoadingSpinner, setShowLoadingSpinner] = useState(false);
   const [state, setState] = useState(null);
   useMountEffect(() => {
     if (!endpoint.name) {
-      setFlag(true);
+      setIsEditing(true);
     }
   });
-  const callback = async () => {
-    setFlag2(true);
+  const testEndpoint = async () => {
+    setShowLoadingSpinner(true);
     setState(null);
     try {
       const testFunctionResult = await testFunction({
@@ -73,7 +73,7 @@ export function EndpointList({
         error: error?.message,
       });
     }
-    setFlag2(false);
+    setShowLoadingSpinner(false);
   };
   const renderMutedText = () => (
     <MutedText>
@@ -93,7 +93,7 @@ export function EndpointList({
       ))}
     </MutedText>
   );
-  return flag ? (
+  return isEditing ? (
     <Stack
       data-element-id="dynamic-context-endpoint-item"
       data-element-key={endpoint.id}
@@ -122,7 +122,7 @@ export function EndpointList({
             data-element-id="dynamic-context-endpoint-collapse-button"
             type="button"
             onClick={() => {
-              setFlag(false);
+              setIsEditing(false);
             }}
           >
             <ChevronUpIcon className="w-4 h-4" />
@@ -399,7 +399,7 @@ export function EndpointList({
             <ThemedButton
               data-element-id="dynamic-context-endpoint-test-button"
               onClick={() => {
-                callback();
+                testEndpoint();
               }}
               type="submit"
               className="!text-sm"
@@ -465,7 +465,7 @@ export function EndpointList({
     <Button
       data-element-id="dynamic-context-endpoint-edit-button"
       data-element-key={endpoint.id}
-      onClick={() => setFlag(true)}
+      onClick={() => setIsEditing(true)}
       layout="row"
       fullWidth
       transition="colors"

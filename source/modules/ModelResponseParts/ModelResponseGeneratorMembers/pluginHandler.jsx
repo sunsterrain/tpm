@@ -82,11 +82,11 @@ export async function pluginHandler({
             passwordVariableNames: getPasswordVariableNames(
               plugin.userSettings,
             ),
-            preRunCheck: async (value3) => {
-              if (!(await isPublicUrl(value3.url))) {
+            preRunCheck: async (request) => {
+              if (!(await isPublicUrl(request.url))) {
                 console.error(
                   "error checking endpoint run plugins",
-                  ToolboxPayloads(value3.url),
+                  ToolboxPayloads(request.url),
                 );
                 throw Error("Invalid endpoint");
               }
@@ -108,14 +108,14 @@ export async function pluginHandler({
     } else if (implementationType === "mcp") {
       let parsedParams;
       let mcpResponse;
-      const value5 = await this._getPluginMCPConnectorClient(plugin);
+      const connectorClient = await this._getPluginMCPConnectorClient(plugin);
       try {
         parsedParams = JSON.parse(params);
       } catch (error) {
         throw Error("Invalid JSON format for params: " + error.message);
       }
       try {
-        mcpResponse = await value5.callTool({
+        mcpResponse = await connectorClient.callTool({
           serverID:
             mcpDetails?.staticServerID || `${plugin.uuid}_${mcpDetails?.id}`,
           serverConfig:
@@ -158,8 +158,8 @@ export async function pluginHandler({
       try {
         mcpResponse = await this.getMCPClientWithLock(
           mcpConnectionID,
-          async (value5) =>
-            await value5.runTool({
+          async (mcpClient) =>
+            await mcpClient.runTool({
               name,
               params: parsedParams,
             }),
@@ -290,7 +290,7 @@ export async function pluginHandler({
             !card.image?.url?.startsWith("data:image/")
           )
             return card;
-          const text4 =
+          const imageName =
             typeof card.image.filename == "string" && card.image.filename.trim()
               ? card.image.filename
                   .trim()
@@ -308,7 +308,7 @@ export async function pluginHandler({
             id: uuidv4(),
             type: "tm_image_file",
             metadata: {
-              name: `${text4}.${extensionFromMimeType}`,
+              name: `${imageName}.${extensionFromMimeType}`,
               type: lowerCased,
               alt: card.image.alt,
               base64: card.image.url,
@@ -329,8 +329,9 @@ export async function pluginHandler({
             ? {
                 ...block,
                 image: {
-                  alt: records.find((record) => record.id === block.id)
-                    ?.metadata?.alt,
+                  alt: records.find(
+                    (attachmentRecord) => attachmentRecord.id === block.id,
+                  )?.metadata?.alt,
                 },
               }
             : block,

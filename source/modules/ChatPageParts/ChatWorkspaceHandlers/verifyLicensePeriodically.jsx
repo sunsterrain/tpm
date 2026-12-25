@@ -5,7 +5,7 @@ import {
 import { getAppStorage } from "../../Storage.jsx";
 export async function interval(
   {
-    callback18,
+    callback18: refreshLicenseStatus,
     setFlag3: setFlag,
     setLastVerifiedToken,
     setLicenseError,
@@ -28,7 +28,7 @@ export async function interval(
       handleKeyAsNewDeviceResult.status >= 500 ||
       handleKeyAsNewDeviceResult.status === 429
     ) {
-      await callback18();
+      await refreshLicenseStatus();
       return;
     }
     if (handleKeyAsNewDeviceResult.status >= 400) {
@@ -51,13 +51,13 @@ export async function interval(
         }, 1e3);
       } else {
         console.error(responseData);
-        await callback18();
+        await refreshLicenseStatus();
       }
       return;
     }
     if (!handleKeyAsNewDeviceResult.ok) {
       console.error(handleKeyAsNewDeviceResult);
-      await callback18();
+      await refreshLicenseStatus();
       return;
     }
     const responseData = await handleKeyAsNewDeviceResult.json();
@@ -79,6 +79,6 @@ export async function interval(
     return true;
   } catch (error) {
     console.error(error);
-    await callback18();
+    await refreshLicenseStatus();
   }
 }

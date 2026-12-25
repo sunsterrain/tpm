@@ -21,8 +21,8 @@ import {
 import { Text } from "../components/ui/Text.jsx";
 import { Button } from "../components/ui/Button.jsx";
 export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
-  const [flag, setFlag] = useState(false);
-  const [position, setRecord] = useState({
+  const [isToolbarVisible, setIsToolbarVisible] = useState(false);
+  const [position, setPosition] = useState({
     x: 0,
     y: 0,
   });
@@ -32,7 +32,7 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
   const divRef = useRef(null);
   const handleClick = () => {
     setEnableFloatingToolbar(false);
-    setFlag(false);
+    setIsToolbarVisible(false);
     window.getSelection().removeAllRanges();
     toast.success(
       i18n._({
@@ -49,15 +49,15 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
           selection.rangeCount > 0
         ) {
           let target = event.target;
-          let flag2 = false;
+          let isInsideTarget = false;
           for (; target; ) {
             if (target.matches && target.matches(cssSelector)) {
-              flag2 = true;
+              isInsideTarget = true;
               break;
             }
             target = target.parentElement;
           }
-          if (!flag2) return;
+          if (!isInsideTarget) return;
           const rect = selection.getRangeAt(0).getBoundingClientRect();
           const amount =
             floatingToolbarPosition === "bottom"
@@ -69,53 +69,56 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
               let innerText;
               const selection2 = selection.toString();
               if (selection.rangeCount === 0) return selection2;
-              const value4 = selection.getRangeAt(0).cloneRange();
+              const range = selection.getRangeAt(0).cloneRange();
               const closestKatexElementResult = closestKatexElement(
-                value4.startContainer,
+                range.startContainer,
               );
               if (closestKatexElementResult) {
-                value4.setStartBefore(closestKatexElementResult);
+                range.setStartBefore(closestKatexElementResult);
               }
               const closestKatexElementResult2 = closestKatexElement(
-                value4.endContainer,
+                range.endContainer,
               );
               if (closestKatexElementResult2) {
-                value4.setEndAfter(closestKatexElementResult2);
+                range.setEndAfter(closestKatexElementResult2);
               }
-              const element2 = value4.cloneContents();
-              const elements = element2.querySelectorAll(".katex");
+              const clonedContents = range.cloneContents();
+              const elements = clonedContents.querySelectorAll(".katex");
               return elements.length === 0
                 ? selection2
-                : (elements.forEach((element3) => {
-                    const textContent = element3.querySelector(
+                : (elements.forEach((katexElement) => {
+                    const textContent = katexElement.querySelector(
                       'annotation[encoding="application/x-tex"]',
                     )?.textContent;
                     if (textContent == null) return;
-                    const element4 = element3.closest(".katex-display");
-                    const element5 = document.createElement(
-                      element4 ? "div" : "span",
+                    const displayElement =
+                      katexElement.closest(".katex-display");
+                    const replacementElement = document.createElement(
+                      displayElement ? "div" : "span",
                     );
-                    element5.style.whiteSpace = "pre";
-                    element5.textContent = `$$${textContent.trim()}$$`;
-                    (element4 || element3).replaceWith(element5);
+                    replacementElement.style.whiteSpace = "pre";
+                    replacementElement.textContent = `$$${textContent.trim()}$$`;
+                    (displayElement || katexElement).replaceWith(
+                      replacementElement,
+                    );
                   }),
                   ((element = document.createElement("div")).style.position =
                     "fixed"),
                   (element.style.left = "-100000px"),
                   (element.style.top = "0"),
-                  element.append(element2),
+                  element.append(clonedContents),
                   document.body.append(element),
                   (innerText = element.innerText),
                   element.remove(),
                   innerText);
             })(selection).trim(),
           );
-          setRecord({
+          setPosition({
             x: Math.min(rect.left + rect.width / 2, window.innerWidth - 200),
             y: amount,
           });
-          setFlag(true);
-        } else setFlag(false);
+          setIsToolbarVisible(true);
+        } else setIsToolbarVisible(false);
       }, 20);
     };
     document.addEventListener("mouseup", handleEvent);
@@ -125,7 +128,7 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
       document.removeEventListener("touchend", handleEvent);
     };
   }, [cssSelector, floatingToolbarPosition]);
-  if (flag) {
+  if (isToolbarVisible) {
     return (
       <div
         data-element-id="text-selection-panel"
@@ -143,7 +146,7 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
             className="flex min-h-8 touch-manipulation items-center gap-1.5 rounded-lg px-2 py-1.5 transition-colors hover:bg-slate-900/10 active:bg-slate-900/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:bg-white/10 dark:active:bg-white/15"
             onClick={() => {
               onQuote(text);
-              setFlag(false);
+              setIsToolbarVisible(false);
               window.getSelection().removeAllRanges();
             }}
           >
@@ -164,7 +167,7 @@ export function SelectionPanel({ cssSelector = "body", onQuote, onAsk }) {
                 selectedText: text,
                 position,
               });
-              setFlag(false);
+              setIsToolbarVisible(false);
               window.getSelection().removeAllRanges();
             }}
           >

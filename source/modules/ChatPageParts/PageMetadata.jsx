@@ -28,7 +28,7 @@ export function PageMetadata({
   const { isDarkMode } = useTheme();
   const router = useRouter();
   const siteLocale = useSiteLocale();
-  const value2 =
+  const canonicalLinks =
     siteLocale && !hostConfig
       ? (({ path: path2, canonicalURL: canonicalURL2, siteLocale }) => {
           const canonicalURL =
@@ -51,11 +51,11 @@ export function PageMetadata({
             path &&
             guidePagePatterns.some((guidePagePattern) =>
               (function ({ route, path }) {
-                const items2 = splitRouteSegments(route);
+                const routeSegments = splitRouteSegments(route);
                 const list = splitRouteSegments(path);
                 return (
-                  items2.length === list.length &&
-                  items2.every(
+                  routeSegments.length === list.length &&
+                  routeSegments.every(
                     (item, index) =>
                       item === list[index] ||
                       DYNAMIC_ROUTE_SEGMENT_PATTERN.test(item),
@@ -123,7 +123,7 @@ export function PageMetadata({
     ? hostConfig.hostname
       ? "https://" + hostConfig.hostname + "/"
       : `https://${hostConfig.subdomain}.${getInstanceBaseHostname()}/`
-    : value2?.selfURL || "https://www.typingmind.com";
+    : canonicalLinks?.selfURL || "https://www.typingmind.com";
   const text =
     hostConfig &&
     `${content2}api/poster?name=${encodeURIComponent(hostConfig.name)}&tagline=${encodeURIComponent(hostConfig.tagline || "Private AI Workspace")}&logo=${hostConfig.logoURL}`;
@@ -132,12 +132,12 @@ export function PageMetadata({
     hostConfig?.posterURL ||
     text ||
     "https://image.social/get?url=typingmind.com";
-  const value5 = _({
+  const defaultDescription = _({
     id: "_hh0en" /* Chat with AI using your API keys. Pay only for what you use. ChatGPT, Gemini, Claude, and... */,
   });
   const description2 =
     hostConfig?.description ||
-    (description === undefined ? value5 : description);
+    (description === undefined ? defaultDescription : description);
   const href = hostConfig ? "/api/manifest" : "/manifest.json";
   const logoURL = hostConfig?.logoURL;
   return (
@@ -156,7 +156,7 @@ export function PageMetadata({
       <meta property="twitter:description" content={description2} />
       <meta property="twitter:image" content={content3} />
       <meta name="viewport" content="initial-scale=1, viewport-fit=cover" />
-      {value2 ? value2.tags : null}
+      {canonicalLinks ? canonicalLinks.tags : null}
       <meta name="mobile-web-app-capable" content="yes" />
       <meta name="apple-mobile-web-app-capable" content="yes" />
       <meta name="apple-mobile-web-app-status-bar-style" content="black" />

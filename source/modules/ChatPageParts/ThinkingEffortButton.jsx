@@ -30,7 +30,7 @@ export function ThinkingEffortButton({
         supportedReasoningEfforts.includes(thinkingEffortOption.value),
       )
     : thinkingEffortOptions;
-  const value = items.some((item) => item.value === reasoningEffort);
+  const isKnownEffort = items.some((item) => item.value === reasoningEffort);
   return enabled ? (
     <Button
       onClick={() => {
@@ -60,7 +60,7 @@ export function ThinkingEffortButton({
         <Trans id="mQepIa" /* Disable thinking mode */ />
       </ScreenReaderText>
       <RadialIndicatorIcon className="w-5 h-5 flex-shrink-0" />
-      <ReasoningEffortBadge effort={value ? reasoningEffort : null} />
+      <ReasoningEffortBadge effort={isKnownEffort ? reasoningEffort : null} />
     </Button>
   ) : (
     <Menu as={Fragment}>

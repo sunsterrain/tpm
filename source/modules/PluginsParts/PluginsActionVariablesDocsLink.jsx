@@ -40,8 +40,8 @@ export function PluginsActionVariablesDocsLink({
   const [isDisabled, setIsDisabled] = useState(false);
   const [state, setState] = useState(null);
   const [isChecked, setIsChecked] = useState(false);
-  const [json, setValue] = useState("");
-  const callback = async () => {
+  const [json, setJson] = useState("");
+  const runTest = async () => {
     setIsDisabled(true);
     setState(null);
     if (
@@ -87,7 +87,7 @@ export function PluginsActionVariablesDocsLink({
     }
     setIsDisabled(false);
   };
-  const callback2 = (inputValue) =>
+  const methodHasBody = (inputValue) =>
     ["POST", "PUT", "PATCH"].includes(inputValue);
   return (
     <Stack space="4" padding="4" className={joinClassNames(CARD_BORDER_CLASS)}>
@@ -136,7 +136,10 @@ export function PluginsActionVariablesDocsLink({
                 value={httpAction.method}
                 onChange={(event) => {
                   onFieldChange("method", event.target.value);
-                  if (!callback2(event.target.value) && httpAction.hasBody) {
+                  if (
+                    !methodHasBody(event.target.value) &&
+                    httpAction.hasBody
+                  ) {
                     onFieldChange("hasBody", false);
                   }
                 }}
@@ -171,7 +174,7 @@ export function PluginsActionVariablesDocsLink({
                 labelClassName="text-sm"
                 label={<Trans id="Ghn0ZA" /* Add Request Headers */ />}
               />
-              {callback2(httpAction.method) ? (
+              {methodHasBody(httpAction.method) ? (
                 <LabeledCheckbox
                   data-element-id="plugins-action-body-checkbox"
                   checked={!!httpAction.hasBody}
@@ -365,7 +368,7 @@ export function PluginsActionVariablesDocsLink({
             rows={3}
             value={json}
             onChange={(event) => {
-              setValue(event.target.value);
+              setJson(event.target.value);
             }}
             disabled={isDisabled}
           />
@@ -375,7 +378,7 @@ export function PluginsActionVariablesDocsLink({
         <ThemedButton
           data-element-id="plugins-action-test-button"
           onClick={() => {
-            callback();
+            runTest();
           }}
           type="submit"
           className="!text-sm"
@@ -396,7 +399,7 @@ export function PluginsActionVariablesDocsLink({
           onChange={(event) => {
             setIsChecked(event.target.checked);
             if (event.target.checked && !json) {
-              setValue(
+              setJson(
                 JSON.stringify(
                   variables.reduce((accumulator, variable) => {
                     accumulator[variable] = "test value";

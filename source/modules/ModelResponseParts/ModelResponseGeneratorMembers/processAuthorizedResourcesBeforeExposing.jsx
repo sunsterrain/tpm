@@ -1,9 +1,9 @@
 import { cloneValue, extractPluginInput } from "../../ChatUtilities.jsx";
 import { ATTACHMENT_REF_TYPE } from "../../chat/AttachmentReferenceResolver.jsx";
 import { parseAttachmentWithCache } from "../../attachments/AttachmentTextExtraction.jsx";
-export async function processAuthorizedResourcesBeforeExposing(value) {
-  if (!value) return value;
-  const cloneValueResult = cloneValue(value);
+export async function processAuthorizedResourcesBeforeExposing(resources) {
+  if (!resources) return resources;
+  const cloneValueResult = cloneValue(resources);
   const { userMessage, previousRunOutput } = cloneValueResult;
   if (userMessage) {
     const [message] = await this._createPresignedURLsForMessageAttachments(
@@ -56,9 +56,10 @@ export async function processAuthorizedResourcesBeforeExposing(value) {
         : card;
     });
     if (mapped2.some((item) => item.type === "tm_image_file")) {
-      const items2 = await this._createPresignedURLsForAttachments(mapped2);
+      const presignedCards =
+        await this._createPresignedURLsForAttachments(mapped2);
       previousRunOutput.cards = await Promise.all(
-        items2.map(async (item) => {
+        presignedCards.map(async (item) => {
           if (item.type !== "tm_image_file") return item;
           const { base64 } = await parseAttachmentWithCache(item, {
             cacheController: this.cacheController,

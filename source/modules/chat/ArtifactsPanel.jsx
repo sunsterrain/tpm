@@ -40,8 +40,8 @@ const joinClassNamesResult = joinClassNames(
   BUTTON_BASE_CLASS,
   "w-9 text-slate-900 dark:text-white aria-disabled:opacity-30 aria-disabled:cursor-default aria-disabled:hover:bg-transparent",
 );
-const getTitle = (value, selectedArtifact) =>
-  value?.title ||
+const getTitle = (pluginFunction, selectedArtifact) =>
+  pluginFunction?.title ||
   selectedArtifact.name ||
   i18n._({
     id: "xdkqLV" /* Artifact */,
@@ -77,7 +77,7 @@ function ArtifactsPanel({
   const index = getArtifactsGroup.findIndex(
     (item) => item.uuid === selectedArtifact.uuid,
   );
-  const callback2 = useCallback(
+  const findPluginFunction = useCallback(
     (getArtifactsGroup) => {
       for (const item of getArtifactsGroup) {
         const toolInfoLookupResult = toolInfoLookup(item?.name);
@@ -86,27 +86,27 @@ function ArtifactsPanel({
     },
     [toolInfoLookup],
   );
-  const items4 = useMemo(
+  const artifactOptions = useMemo(
     () =>
       Array.from(artifactsGroupsMap.entries()).flatMap(([groupKey, list]) => {
-        const value2 = callback2(list);
-        if (value2?.hideUsageInUserConversation) return [];
+        const pluginFunction = findPluginFunction(list);
+        if (pluginFunction?.hideUsageInUserConversation) return [];
         const listEntry = list[list.length - 1];
         return [
           {
             groupKey,
             latestArtifactUUID: listEntry.uuid,
-            label: getTitle(value2, listEntry),
+            label: getTitle(pluginFunction, listEntry),
           },
         ];
       }),
-    [artifactsGroupsMap, callback2],
+    [artifactsGroupsMap, findPluginFunction],
   );
-  const value3 = useMemo(
-    () => callback2(getArtifactsGroup),
-    [getArtifactsGroup, callback2],
+  const selectedPluginFunction = useMemo(
+    () => findPluginFunction(getArtifactsGroup),
+    [getArtifactsGroup, findPluginFunction],
   );
-  const value4 = useMemo(
+  const artifactResult = useMemo(
     () =>
       (({ message, title } = {}) => {
         let pluginResponseData;
@@ -145,71 +145,74 @@ function ArtifactsPanel({
           : null;
       })({
         message: selectedArtifact,
-        title: value3?.title,
+        title: selectedPluginFunction?.title,
       }),
-    [selectedArtifact, value3],
+    [selectedArtifact, selectedPluginFunction],
   );
   if (index === -1) return null;
-  const menuNode = value3?.hideUsageInUserConversation ? null : (
-    <Menu as="div" className="antialiased sm:relative z-30 min-w-0">
-      <MenuButton
-        data-element-id="artifacts-panel-group-menu-button"
-        className={joinClassNames(
-          BUTTON_BASE_CLASS,
-          TAB_BUTTON_HOVER_CLASS,
-          "w-full px-2.5 data-[open]:bg-slate-900/20 dark:data-[open]:bg-white/20",
-        )}
-      >
-        <Text block weight="semibold" scale="sm" truncate minZero>
-          {getTitle(value3, selectedArtifact)}
-        </Text>
-        <ChevronDownIcon className="dark:text-slate-400 text-slate-500 h-4 w-4 flex-shrink-0" />
-      </MenuButton>
-      <Transition
-        as={Fragment}
-        enter="transition ease-out duration-100"
-        enterFrom="transform opacity-0 scale-95"
-        enterTo="transform opacity-100 scale-100"
-        leave="transition ease-in duration-75"
-        leaveFrom="transform opacity-100 scale-100"
-        leaveTo="transform opacity-0 scale-95"
-      >
-        <MenuItems
-          data-element-id="artifacts-panel-group-menu"
-          modal={false}
-          className="absolute max-h-[calc(100svh-100px)] overflow-auto start-4 end-4 sm:end-auto sm:start-0 z-10 mt-2 origin-top-right rounded-xl bg-white p-2 shadow-lg ring-1 ring-slate-200 focus:outline-none dark:bg-zinc-900 dark:text-gray-100 dark:ring-white/[15%]"
+  const menuNode =
+    selectedPluginFunction?.hideUsageInUserConversation ? null : (
+      <Menu as="div" className="antialiased sm:relative z-30 min-w-0">
+        <MenuButton
+          data-element-id="artifacts-panel-group-menu-button"
+          className={joinClassNames(
+            BUTTON_BASE_CLASS,
+            TAB_BUTTON_HOVER_CLASS,
+            "w-full px-2.5 data-[open]:bg-slate-900/20 dark:data-[open]:bg-white/20",
+          )}
         >
-          {items4.map((item) => {
-            const matches = item.groupKey === PluginIdentityResult;
-            return (
-              <MenuItem key={item.groupKey}>
-                <button
-                  data-element-id="artifacts-panel-group-menu-item"
-                  data-element-key={item.groupKey}
-                  type="button"
-                  aria-current={matches ? "true" : undefined}
-                  className={joinClassNames(
-                    MENU_ITEM_CLASS,
-                    matches ? "font-medium" : "",
-                  )}
-                  onClick={() => {
-                    if (!matches) {
-                      selectArtifact(item.latestArtifactUUID);
-                    }
-                  }}
-                >
-                  <Text block grow nowrap layout="start">
-                    {item.label}
-                  </Text>
-                  {matches ? <CheckIcon className="w-4 h-4 shrink-0" /> : null}
-                </button>
-              </MenuItem>
-            );
-          })}
-        </MenuItems>
-      </Transition>
-    </Menu>
-  );
+          <Text block weight="semibold" scale="sm" truncate minZero>
+            {getTitle(selectedPluginFunction, selectedArtifact)}
+          </Text>
+          <ChevronDownIcon className="dark:text-slate-400 text-slate-500 h-4 w-4 flex-shrink-0" />
+        </MenuButton>
+        <Transition
+          as={Fragment}
+          enter="transition ease-out duration-100"
+          enterFrom="transform opacity-0 scale-95"
+          enterTo="transform opacity-100 scale-100"
+          leave="transition ease-in duration-75"
+          leaveFrom="transform opacity-100 scale-100"
+          leaveTo="transform opacity-0 scale-95"
+        >
+          <MenuItems
+            data-element-id="artifacts-panel-group-menu"
+            modal={false}
+            className="absolute max-h-[calc(100svh-100px)] overflow-auto start-4 end-4 sm:end-auto sm:start-0 z-10 mt-2 origin-top-right rounded-xl bg-white p-2 shadow-lg ring-1 ring-slate-200 focus:outline-none dark:bg-zinc-900 dark:text-gray-100 dark:ring-white/[15%]"
+          >
+            {artifactOptions.map((item) => {
+              const matches = item.groupKey === PluginIdentityResult;
+              return (
+                <MenuItem key={item.groupKey}>
+                  <button
+                    data-element-id="artifacts-panel-group-menu-item"
+                    data-element-key={item.groupKey}
+                    type="button"
+                    aria-current={matches ? "true" : undefined}
+                    className={joinClassNames(
+                      MENU_ITEM_CLASS,
+                      matches ? "font-medium" : "",
+                    )}
+                    onClick={() => {
+                      if (!matches) {
+                        selectArtifact(item.latestArtifactUUID);
+                      }
+                    }}
+                  >
+                    <Text block grow nowrap layout="start">
+                      {item.label}
+                    </Text>
+                    {matches ? (
+                      <CheckIcon className="w-4 h-4 shrink-0" />
+                    ) : null}
+                  </button>
+                </MenuItem>
+              );
+            })}
+          </MenuItems>
+        </Transition>
+      </Menu>
+    );
   const amount = index + 1;
   const length = getArtifactsGroup.length;
   const matches = amount === 1;
@@ -318,10 +321,11 @@ function ArtifactsPanel({
           <ArtifactPreviewAndToolbar
             pluginName={selectedArtifact.name}
             data={{
-              source: value4?.source || selectedArtifact.pluginResponse?.data,
+              source:
+                artifactResult?.source || selectedArtifact.pluginResponse?.data,
               options: selectedArtifact.pluginResponse?.options,
               inputParams:
-                value4?.inputParams ||
+                artifactResult?.inputParams ||
                 selectedArtifact.pluginResponse?.inputParams,
             }}
             contentHeight="max(400px, calc(100svh - 80px - var(--artifact-panel-top-padding, 0px)))"

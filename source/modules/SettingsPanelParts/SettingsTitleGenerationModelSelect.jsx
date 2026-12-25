@@ -15,10 +15,10 @@ export function SettingsTitleGenerationModelSelect({
 }) {
   const { _ } = useLingui();
   const [state, setState] = useState(initialValues?.model || "");
-  const [chatTitlePrompt2, setValue] = useState(
+  const [chatTitlePrompt2, setChatTitlePrompt2] = useState(
     initialValues?.prompt || chatTitlePrompt,
   );
-  const value2 = useMemo(
+  const modelTitlesByID = useMemo(
     () =>
       Object.fromEntries(
         modelOptions.map((modelOption) => [modelOption.id, modelOption]),
@@ -52,7 +52,7 @@ export function SettingsTitleGenerationModelSelect({
             rounded="lg"
             layout="plain"
             className="mt-1"
-            value={value2[state] ? state : ""}
+            value={modelTitlesByID[state] ? state : ""}
             onChange={(event) => {
               setState(event.target.value);
               onUpdate("model", event.target.value);
@@ -77,7 +77,7 @@ export function SettingsTitleGenerationModelSelect({
               <LinkButton
                 data-element-id="settings-title-generation-reset-button"
                 onClick={() => {
-                  setValue(chatTitlePrompt);
+                  setChatTitlePrompt2(chatTitlePrompt);
                   onUpdate("prompt", chatTitlePrompt);
                 }}
                 scale="xs"
@@ -97,7 +97,7 @@ export function SettingsTitleGenerationModelSelect({
             className="p-3 h-full"
             value={chatTitlePrompt2}
             onChange={(event) => {
-              setValue(event.target.value);
+              setChatTitlePrompt2(event.target.value);
               onUpdate("prompt", event.target.value);
             }}
             placeholder={_({

@@ -5,14 +5,14 @@ export async function formatExecutionError({
   code,
   language = "javascript",
 }) {
-  const error2 = error?.error || error;
+  const cause = error?.error || error;
   const { name, message, stage, source, line, column } = {
-    name: error2?.name || "Error",
-    message: error2?.message || String(error2),
-    stage: error2?.stage,
-    source: error2?.source,
-    line: error2?.line,
-    column: error2?.column,
+    name: cause?.name || "Error",
+    message: cause?.message || String(cause),
+    stage: cause?.stage,
+    source: cause?.source,
+    line: cause?.line,
+    column: cause?.column,
   };
   const matches =
     source === "submitted code" &&
@@ -21,8 +21,8 @@ export async function formatExecutionError({
     Number.isInteger(column) &&
     column > 0;
   const items = [name === "Error" ? message : `${name}: ${message}`];
-  if (error2?.code) {
-    items.unshift(`Code: ${error2.code}`);
+  if (cause?.code) {
+    items.unshift(`Code: ${cause.code}`);
   }
   if (stage) {
     items.push(`Stage: ${stage}`);
@@ -65,18 +65,18 @@ export async function formatExecutionError({
       console.error("Unable to locate Toolbox syntax error:", error);
     }
   }
-  const [value, value2] = truncateTextsToBudget([
-    error2?.output ? String(error2.output) : "",
+  const [outputText, errorText] = truncateTextsToBudget([
+    cause?.output ? String(cause.output) : "",
     items.join("\n"),
   ]);
-  const items2 = [];
-  if (value) {
-    items2.push(`<TOOLBOX_OUTPUT>
-${value}
+  const sections = [];
+  if (outputText) {
+    sections.push(`<TOOLBOX_OUTPUT>
+${outputText}
 </TOOLBOX_OUTPUT>`);
   }
-  items2.push(`<TOOLBOX_ERROR>
-${value2}
+  sections.push(`<TOOLBOX_ERROR>
+${errorText}
 </TOOLBOX_ERROR>`);
-  return items2.join("\n\n");
+  return sections.join("\n\n");
 }

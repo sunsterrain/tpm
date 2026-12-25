@@ -1,27 +1,28 @@
-export function applyOperation(text, [value, list, value2]) {
+export function applyOperation(text, [operation, list, newValue]) {
   if (list.length === 0) {
-    if (value === "s") return value2;
-    if (value === "a" && typeof text == "string") return text + value2;
+    if (operation === "s") return newValue;
+    if (operation === "a" && typeof text == "string") return text + newValue;
     throw Error("Invalid model response stream delta");
   }
   if (text === null || typeof text != "object")
     throw Error("Missing model response stream delta base");
-  const [value3, ...list2] = list;
-  const value4 = Array.isArray(text)
+  const [pathKey, ...remainingPath] = list;
+  const updatedValue = Array.isArray(text)
     ? [...text]
     : {
         ...text,
       };
-  if (value === "r" && list2.length === 0) delete value4[value3];
+  if (operation === "r" && remainingPath.length === 0)
+    delete updatedValue[pathKey];
   else {
     const applyOperationResult = applyOperation(
-      Object.hasOwn(text, value3) ? text[value3] : undefined,
-      [value, list2, value2],
+      Object.hasOwn(text, pathKey) ? text[pathKey] : undefined,
+      [operation, remainingPath, newValue],
     );
-    if (Array.isArray(value4) && value3 === "length") {
-      value4.length = applyOperationResult;
+    if (Array.isArray(updatedValue) && pathKey === "length") {
+      updatedValue.length = applyOperationResult;
     } else {
-      Object.defineProperty(value4, value3, {
+      Object.defineProperty(updatedValue, pathKey, {
         value: applyOperationResult,
         enumerable: true,
         configurable: true,
@@ -29,5 +30,5 @@ export function applyOperation(text, [value, list, value2]) {
       });
     }
   }
-  return value4;
+  return updatedValue;
 }

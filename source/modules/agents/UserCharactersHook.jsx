@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from "react";
 import "../LocalState.jsx";
 import { getAppStorage } from "../Storage.jsx";
-const useUserCharacters = (value = []) => {
-  const [state, setState] = useState(value);
+const useUserCharacters = (initialCharacters = []) => {
+  const [state, setState] = useState(initialCharacters);
   useEffect(() => {
     const updateState = async () => {
       setState((await getAppStorage().get("TM_useUserCharacters")) || []);
@@ -15,13 +15,15 @@ const useUserCharacters = (value = []) => {
   }, []);
   return [
     state,
-    useCallback(async (callback) => {
-      const useUserCharacters =
+    useCallback(async (charactersOrUpdater) => {
+      const storedUserCharacters =
         (await getAppStorage().get("TM_useUserCharacters")) || [];
-      const state2 =
-        typeof callback == "function" ? callback(useUserCharacters) : callback;
-      setState(state2);
-      await getAppStorage().set("TM_useUserCharacters", state2);
+      const nextCharacters =
+        typeof charactersOrUpdater == "function"
+          ? charactersOrUpdater(storedUserCharacters)
+          : charactersOrUpdater;
+      setState(nextCharacters);
+      await getAppStorage().set("TM_useUserCharacters", nextCharacters);
       {
         const event = new Event("update-user-characters");
         window.dispatchEvent(event);

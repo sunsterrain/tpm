@@ -10,8 +10,8 @@ const isCompleteJson = (pendingLineParts) => {
     CLOSING_BRACKETS[
       ((items) => {
         for (const item of items) {
-          const value3 = item.trimStart();
-          if (value3) return value3[0];
+          const trimmedLine = item.trimStart();
+          if (trimmedLine) return trimmedLine[0];
         }
         return "";
       })(pendingLineParts)
@@ -20,8 +20,8 @@ const isCompleteJson = (pendingLineParts) => {
     !option ||
     ((list) => {
       for (let index = list.length - 1; index >= 0; index--) {
-        const list2 = list[index].trimEnd();
-        if (list2) return list2[list2.length - 1];
+        const trimmedLine = list[index].trimEnd();
+        if (trimmedLine) return trimmedLine[trimmedLine.length - 1];
       }
       return "";
     })(pendingLineParts) === option
@@ -60,12 +60,12 @@ class EventStreamParser extends EventEmitter {
           .pipeThrough(new TextDecoderStream())
           .getReader();
         for (;;) {
-          const { value, done } = await reader.read();
+          const { value: chunk, done } = await reader.read();
           if (done) {
             if (this.buffer) {
-              const value3 = this._parseOrNull(this.buffer);
-              if (value3 !== null) {
-                this.emit("fast-response", value3);
+              const parsedBuffer = this._parseOrNull(this.buffer);
+              if (parsedBuffer !== null) {
+                this.emit("fast-response", parsedBuffer);
                 return;
               }
             }
@@ -74,7 +74,7 @@ class EventStreamParser extends EventEmitter {
             return;
           }
           if (this.aborted) return;
-          this.buffer += value;
+          this.buffer += chunk;
           this._processBuffer();
         }
       } catch (error) {
@@ -96,15 +96,15 @@ class EventStreamParser extends EventEmitter {
       const filtered = [
         pendingLineParts,
         ...items.map((item) => [item]),
-      ].filter((item) => item.some((item2) => item2.trim() !== ""));
+      ].filter((item) => item.some((linePart) => linePart.trim() !== ""));
       for (let index = 0; index < filtered.length; index++) {
         const pendingLineParts = filtered[index];
         const matches = index === filtered.length - 1;
-        const value4 =
+        const parsedLine =
           !matches || isCompleteJson(pendingLineParts)
             ? this._parseOrNull(pendingLineParts.join(""))
             : null;
-        if (value4 !== null) this.emit("data", value4);
+        if (parsedLine !== null) this.emit("data", parsedLine);
         else if (matches) this.pendingLineParts = pendingLineParts;
         else {
           console.error(

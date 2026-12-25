@@ -118,7 +118,7 @@ function AccountSecurity({
   showLoadingPlaceholder = false,
   onBusyChange,
 }) {
-  const { i18n, _: _10 } = useLingui();
+  const { i18n, _: translate } = useLingui();
   const { user } = useHostedUser();
   const userID3 = user?.id || null;
   const [state, setState] = useState(() =>
@@ -142,7 +142,7 @@ function AccountSecurity({
     }
   }, [userID3]);
   const requestIDRef = useRef(0);
-  const callback6 = ({ requestID, codes, entryName }) =>
+  const deliverRecoveryCodes = ({ requestID, codes, entryName }) =>
     (({ userID, requestID, codes, entryName }) => {
       const matches = requestID <= requestID3;
       return (
@@ -164,10 +164,13 @@ function AccountSecurity({
       codes,
       entryName,
     });
-  const [state2, setState2] = useState(() => !!userID3 && userID === userID3);
-  const isMissing = !!userID4 && userID4 === userID3 && !state2;
+  const [isRequestPending, setIsRequestPending] = useState(
+    () => !!userID3 && userID === userID3,
+  );
+  const isMissing = !!userID4 && userID4 === userID3 && !isRequestPending;
   useEffect(() => {
-    const updateState = (userID) => setState2(!!userID3 && userID === userID3);
+    const updateState = (userID) =>
+      setIsRequestPending(!!userID3 && userID === userID3);
     set.add(updateState);
     updateState(userID);
     return () => {
@@ -175,11 +178,14 @@ function AccountSecurity({
     };
   }, [userID3]);
   useEffect(() => {
-    const handleRecoveryCodes = (value6) => {
-      if (value6.userID === userID4 && value6.userID === userID3) {
-        setCodes(value6.codes);
-        setEntryName(value6.entryName);
-        setFlag(false);
+    const handleRecoveryCodes = (recoveryCodesEvent) => {
+      if (
+        recoveryCodesEvent.userID === userID4 &&
+        recoveryCodesEvent.userID === userID3
+      ) {
+        setCodes(recoveryCodesEvent.codes);
+        setEntryName(recoveryCodesEvent.entryName);
+        setIsConfirmingSetup(false);
         updateState("codes");
       }
     };
@@ -195,11 +201,11 @@ function AccountSecurity({
     () => getCachedForUser(userID3)?.entryName || null,
   );
   const [loading, setLoading] = useState(false);
-  const [flag, setFlag] = useState(false);
+  const [isConfirmingSetup, setIsConfirmingSetup] = useState(false);
   const [error, setError] = useState(null);
   const [finishing, setFinishing] = useState(false);
   const divRef = useRef(null);
-  const ref3 = useRef(false);
+  const hasMountedRef = useRef(false);
   const sectionRef = useRef(null);
   const divRef2 = useRef(null);
   const topRef = useRef(null);
@@ -207,23 +213,23 @@ function AccountSecurity({
     topRef.current = sectionRef.current?.getBoundingClientRect().top ?? null;
     setState(nextView);
   };
-  const [json, setState4] = useState(MfaVerificationForm);
-  const [mfaErrorMessage, setState5] = useState(null);
-  const [flag2, setFlag2] = useState(false);
-  const [passkey, setState6] = useState(null);
-  const [flag3, setFlag3] = useState(false);
-  const [flag4, setFlag4] = useState(false);
+  const [json, setJson] = useState(MfaVerificationForm);
+  const [mfaErrorMessage, setMfaErrorMessage] = useState(null);
+  const [isStatusLoaded, setIsStatusLoaded] = useState(false);
+  const [passkey, setPasskey] = useState(null);
+  const [isPanelBusy, setIsPanelBusy] = useState(false);
+  const [needsProof, setNeedsProof] = useState(false);
   const [canUsePasskeysHere, setCanUsePasskeysHere] = useState(false);
   const refreshStatus = async () => {
-    setState5(null);
+    setMfaErrorMessage(null);
     const { ok, json } = await handlePathBody({
       path: "",
       method: "GET",
     });
-    setFlag2(true);
+    setIsStatusLoaded(true);
     if (ok) {
       if (ref.current) {
-        setState4(json);
+        setJson(json);
         setMfaVerificationState(json);
         window.dispatchEvent(
           new CustomEvent(MFA_STATUS_CHANGED_EVENT, {
@@ -232,7 +238,7 @@ function AccountSecurity({
         );
       }
     } else
-      setState5(
+      setMfaErrorMessage(
         getMfaErrorMessage({
           json,
         }),
@@ -244,7 +250,8 @@ function AccountSecurity({
   });
   const matches2 = userID4 === userID3;
   const matches3 = state === "codes" && matches2;
-  const matches = matches3 || loading || flag || flag3 || finishing;
+  const matches =
+    matches3 || loading || isConfirmingSetup || isPanelBusy || finishing;
   useEffect(() => {
     onBusyChange?.(matches);
   }, [matches, onBusyChange]);
@@ -270,8 +277,8 @@ function AccountSecurity({
   }, [state]);
   useEffect(() => {
     if (!isMissing2) return;
-    if (!ref3.current) {
-      ref3.current = true;
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
       return;
     }
     const element = divRef.current?.querySelector("[data-step-heading]");
@@ -280,15 +287,15 @@ function AccountSecurity({
     });
     const rect = divRef.current?.getBoundingClientRect();
     if (!rect) return;
-    const callback5Result = findScrollParent(divRef.current);
-    const matches = callback5Result === document.scrollingElement;
-    const top = matches ? 0 : callback5Result.getBoundingClientRect().top;
+    const scrollParent = findScrollParent(divRef.current);
+    const matches = scrollParent === document.scrollingElement;
+    const top = matches ? 0 : scrollParent.getBoundingClientRect().top;
     const innerHeight = matches
       ? window.innerHeight
-      : callback5Result.getBoundingClientRect().bottom;
+      : scrollParent.getBoundingClientRect().bottom;
     const top2 = Math.min(rect.bottom + 16 - innerHeight, rect.top - top - 16);
     if (top2 > 0) {
-      callback5Result.scrollBy({
+      scrollParent.scrollBy({
         top: top2,
         behavior: "smooth",
       });
@@ -302,7 +309,7 @@ function AccountSecurity({
     if (!isMissing) return;
     setLoading(true);
     setError(null);
-    const callback4Result = nextRequestID();
+    const nextRequestIDResult = nextRequestID();
     handleForEach(userID4);
     const { ok, json } = await handlePathBody({
       path: "/recovery-codes",
@@ -326,8 +333,8 @@ function AccountSecurity({
       return;
     }
     if (
-      callback6({
-        requestID: callback4Result,
+      deliverRecoveryCodes({
+        requestID: nextRequestIDResult,
         codes: json.recoveryCodes,
         entryName,
       })
@@ -336,7 +343,7 @@ function AccountSecurity({
       updateState("codes");
     }
   };
-  const helper3 = async (body) => {
+  const submitSecurityForm = async (body) => {
     setLoading(true);
     setError(null);
     const { ok, json } = await handlePathBody({
@@ -346,7 +353,7 @@ function AccountSecurity({
     setLoading(false);
     if (ok) {
       toast.success(
-        _10({
+        translate({
           id: "2uXa5J" /* Two-factor authentication turned off. */,
         }),
       );
@@ -361,8 +368,8 @@ function AccountSecurity({
       );
   };
   const handleUpdateState2 = ({ nextView, passkey }) => {
-    setState6(passkey || null);
-    setFlag4(!json?.canChangePasskeysWithoutCode);
+    setPasskey(passkey || null);
+    setNeedsProof(!json?.canChangePasskeysWithoutCode);
     handleUpdateState(nextView);
   };
   const handleRefreshStatus = async ({ message }) => {
@@ -371,9 +378,9 @@ function AccountSecurity({
     await refreshStatus();
     setLoading(false);
     handleUpdateState("overview");
-    setState6(null);
+    setPasskey(null);
   };
-  const callback12 = async ({ json }) =>
+  const handleMissingPasskey = async ({ json }) =>
     json?.error === "passkey_not_found" &&
     (toast.error(
       getMfaErrorMessage({
@@ -384,7 +391,7 @@ function AccountSecurity({
     await refreshStatus(),
     setLoading(false),
     handleUpdateState("overview"),
-    setState6(null),
+    setPasskey(null),
     true);
   const handleRefreshStatus2 = async ({ name }) => {
     setLoading(true);
@@ -399,7 +406,7 @@ function AccountSecurity({
     setLoading(false);
     if (!ok) {
       if (
-        await callback12({
+        await handleMissingPasskey({
           json,
         })
       )
@@ -412,75 +419,75 @@ function AccountSecurity({
       return;
     }
     await handleRefreshStatus({
-      message: _10({
+      message: translate({
         id: "E14hKK" /* Passkey renamed. */,
       }),
     });
   };
-  const handleMfaProofCancelButtonSubmit = async (value6) => {
+  const handleMfaProofCancelButtonSubmit = async (mfaProof) => {
     setLoading(true);
     setError(null);
     const { ok, json } = await handlePathBody({
       path: "/passkeys/remove",
       body: {
         passkeyID: passkey.id,
-        ...value6,
+        ...mfaProof,
       },
     });
     setLoading(false);
     if (ok) {
       await handleRefreshStatus({
-        message: _10({
+        message: translate({
           id: "fdadZs" /* Passkey removed. */,
         }),
       });
     } else if (
-      !(await callback12({
+      !(await handleMissingPasskey({
         json,
       }))
     ) {
       if (json?.error === "code_required") {
-        setFlag4(true);
+        setNeedsProof(true);
       } else {
         setError(
           getMfaErrorMessage({
             json,
-            method: value6?.method,
+            method: mfaProof?.method,
           }),
         );
       }
     }
   };
-  const handleMfaProofCancelButtonSubmit2 = async (value6) => {
+  const handleMfaProofCancelButtonSubmit2 = async (mfaProof) => {
     setLoading(true);
     setError(null);
     const { ok, json } = await handlePathBody({
       path: "/totp/remove",
-      body: value6 || {},
+      body: mfaProof || {},
     });
     setLoading(false);
     if (ok) {
       await handleRefreshStatus({
-        message: _10({
+        message: translate({
           id: "OBswWE" /* Authenticator app removed. */,
         }),
       });
     } else if (json?.error === "code_required") {
-      setFlag4(true);
+      setNeedsProof(true);
     } else {
       setError(
         getMfaErrorMessage({
           json,
-          method: value6?.method,
+          method: mfaProof?.method,
         }),
       );
     }
   };
   const handleReleasePending = ({ codes, name }) => {
     releasePending(userID4);
-    setFlag(false);
+    setIsConfirmingSetup(false);
     if (
-      callback6({
+      deliverRecoveryCodes({
         requestID: requestIDRef.current,
         codes,
         entryName: name,
@@ -491,12 +498,12 @@ function AccountSecurity({
       updateState("codes");
     }
   };
-  const handleConfirmingChange = (flag5) => {
-    if (flag5) {
+  const handleConfirmingChange = (isConfirming) => {
+    if (isConfirming) {
       requestIDRef.current = nextRequestID();
       handleForEach(userID4);
     } else releasePending(userID4);
-    setFlag(flag5);
+    setIsConfirmingSetup(isConfirming);
   };
   const onDone = async () => {
     setFinishing(true);
@@ -509,15 +516,15 @@ function AccountSecurity({
     handleUpdateState("overview");
   };
   const isMissing3 = !!json?.enabled;
-  const isMissing4 = !!json?.totp;
+  const hasAuthenticator = !!json?.totp;
   const passkeysItems = json?.passkeys?.items || [];
   const matches4 = passkeysItems.length > 0;
-  const isMissing5 = isMissing3 && matches4 && !isMissing4;
+  const isMissing5 = isMissing3 && matches4 && !hasAuthenticator;
   const matches5 = canUsePasskeysHere && MfaVerificationForm__(json).length > 0;
   const isMissing6 = canUsePasskeysHere && !!json?.passkeys?.canAddHere;
   const domainHere = json?.passkeys?.domainHere;
   const joined = getPasskeyDomains(json).join(
-    _10({
+    translate({
       id: "qEue6Q" /* or */,
     }),
   );
@@ -538,7 +545,7 @@ function AccountSecurity({
   const isMissing10 = !!json && !mfaErrorMessage && isMissing9;
   const activeView = matches3 || isMissing10 ? state : "overview";
   if (
-    ((json || flag2) && (!json || isMissing9)) ||
+    ((json || isStatusLoaded) && (!json || isMissing9)) ||
     showLoadingPlaceholder ||
     matches3
   ) {
@@ -547,19 +554,19 @@ function AccountSecurity({
         sectionRef={sectionRef}
         divRef={divRef}
         activeView={activeView}
-        Z10={state2}
+        Z10={isRequestPending}
         mfaErrorMessage={mfaErrorMessage}
         refreshStatus={refreshStatus}
         json={json}
         isMissing={isMissing9}
         EnabledView={EnabledView}
         isMissing2={isMissing3}
-        hasAuthenticator={isMissing4}
+        hasAuthenticator={hasAuthenticator}
         addedDate={addedDate}
         isMissing3={isMissing5}
         matches={matches4}
-        I10={_10}
-        setFlag={setFlag4}
+        _={translate}
+        setFlag={setNeedsProof}
         isMissing4={isMissing7}
         handleUpdateState={handleUpdateState}
         passkeysItems={passkeysItems}
@@ -578,16 +585,16 @@ function AccountSecurity({
         handleReleasePending={handleReleasePending}
         releasePending={releasePending}
         userID={userID4}
-        setFlag2={setFlag}
+        setFlag2={setIsConfirmingSetup}
         handleRefreshStatus={handleRefreshStatus}
-        handleBusyChange={setFlag3}
+        handleBusyChange={setIsPanelBusy}
         requestIDRef={requestIDRef}
         nextRequestID={nextRequestID}
         passkey={passkey}
         loading={loading}
         error={error}
         handleRefreshStatus2={handleRefreshStatus2}
-        eN={flag4}
+        eN={needsProof}
         handleMfaProofCancelButtonSubmit={handleMfaProofCancelButtonSubmit}
         handleMfaProofCancelButtonSubmit2={handleMfaProofCancelButtonSubmit2}
         matches4={matches3}
@@ -597,7 +604,7 @@ function AccountSecurity({
         finishing={finishing}
         onDone={onDone}
         handleForEach={handleForEach2}
-        eP={helper3}
+        submitSecurityForm={submitSecurityForm}
         passkeyDomains={joined}
         value10={state}
         divRef2={divRef2}

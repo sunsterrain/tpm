@@ -5,7 +5,7 @@ import {
 } from "../../ChatUtilitiesParts/helpers/buildSkillPluginFunctions.jsx";
 export async function loadSkillHandler({ callID, params }) {
   let name;
-  const callback = (message) =>
+  const returnToolError = (message) =>
     this._toolErrorMessage({
       name: LOAD_SKILL_FUNCTION,
       callID,
@@ -14,20 +14,20 @@ export async function loadSkillHandler({ callID, params }) {
   try {
     ({ name } = JSON.parse(params || "{}"));
   } catch (error) {
-    return callback("Invalid JSON arguments for load_skill.");
+    return returnToolError("Invalid JSON arguments for load_skill.");
   }
   if (typeof name != "string" || name.length === 0)
-    return callback("load_skill requires a non-empty `name` argument.");
-  const value2 = this._advertisedSkillsByName?.get(name) || null;
-  if (!value2)
-    return callback(
+    return returnToolError("load_skill requires a non-empty `name` argument.");
+  const skillPlugin = this._advertisedSkillsByName?.get(name) || null;
+  if (!skillPlugin)
+    return returnToolError(
       `Skill "${name}" is not available in this conversation. Choose one of the skills listed in the system prompt.`,
     );
-  const callback2 = async (value) =>
+  const returnToolMessage = async (content) =>
     this._toolMessage({
       name: LOAD_SKILL_FUNCTION,
       callID,
-      content: await this._concealSkillContent(value),
+      content: await this._concealSkillContent(content),
       pluginUUID: SKILL_PLUGIN_UUID,
       pluginResponse: {
         options: null,
@@ -38,15 +38,15 @@ export async function loadSkillHandler({ callID, params }) {
       },
     });
   if (this.activatedSkillNames.has(name))
-    return callback2(`<skill_content name="${name}" status="already_loaded">
+    return returnToolMessage(`<skill_content name="${name}" status="already_loaded">
 Skill "${name}" was already loaded earlier in this conversation. Refer to the previous tool message for its instructions.
 </skill_content>`);
   this.activatedSkillNames.add(name);
-  const skill = value2.skill || {};
+  const skill = skillPlugin.skill || {};
   const items = Array.isArray(skill.resourcesIndex) ? skill.resourcesIndex : [];
-  const items2 = ["", `Skill scope: skill://${name}`];
+  const resourceLines = ["", `Skill scope: skill://${name}`];
   if (items.length > 0) {
-    items2.push(
+    resourceLines.push(
       "Resource paths are relative to this scope. Use read_skill_resource to load any of the following resources on demand:",
       "<skill_resources>",
       ...items.map((item) => {
@@ -57,13 +57,13 @@ Skill "${name}" was already loaded earlier in this conversation. Refer to the pr
       "</skill_resources>",
     );
   } else {
-    items2.push("This skill bundles no additional resources.");
+    resourceLines.push("This skill bundles no additional resources.");
   }
-  return callback2(
+  return returnToolMessage(
     [
       `<skill_content name="${name}">`,
       skill.body || "",
-      ...items2,
+      ...resourceLines,
       "</skill_content>",
     ].join("\n"),
   );

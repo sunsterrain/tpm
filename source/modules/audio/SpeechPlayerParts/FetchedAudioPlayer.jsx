@@ -12,10 +12,10 @@ export function FetchedAudioPlayer({
   fetchAudio,
   allowDownload = true,
 }) {
-  const { i18n, _: _10 } = useLingui();
-  const [flag, setFlag] = useState(false);
+  const { i18n, _: translate } = useLingui();
+  const [isPlaying, setIsPlaying] = useState(false);
   const [state, setState] = useState(null);
-  const [flag2, setFlag2] = useState(false);
+  const [isDownloading, setIsDownloading] = useState(false);
   const [volume] = u();
   const audioRef = useRef(null);
   const ref = useRef(null);
@@ -34,23 +34,23 @@ export function FetchedAudioPlayer({
     if (audioRef.current) {
       audioRef.current.volume = volume;
     }
-  }, [volume, flag]);
+  }, [volume, isPlaying]);
   const handleAddSpeechRequestQueue = async () => {
-    setFlag(true);
+    setIsPlaying(true);
     ref.current = false;
     speechRequestQueue.add(() => {
       if (!ref.current) {
-        setFlag(false);
-        return callback3();
+        setIsPlaying(false);
+        return playStream();
       }
     }, undefined);
   };
-  const callback2 = async (audio) => {
+  const getErrorMessage = async (audio) => {
     if (audio.errorMessage) return audio.errorMessage;
     try {
       const responseData = await audio.json();
       return (
-        _10({
+        translate({
           id: "9OIlwU" /* Unable to play audio: */,
         }) +
         " " +
@@ -63,23 +63,23 @@ export function FetchedAudioPlayer({
     }
   };
   const _ = async (audio) => {
-    const state2 = await callback2(audio);
+    const errorText = await getErrorMessage(audio);
     if (!ref.current) {
       if (onRefused) {
-        onRefused(state2);
+        onRefused(errorText);
       } else {
-        setState(state2);
+        setState(errorText);
       }
     }
   };
   const handleClick = async () => {
     if (allowDownload) {
       try {
-        setFlag2(true);
+        setIsDownloading(true);
         const audio = await fetchAudio();
         if (!audio.ok) {
-          setState(await callback2(audio));
-          setFlag2(false);
+          setState(await getErrorMessage(audio));
+          setIsDownloading(false);
           return;
         }
         const blob = await audio.blob();
@@ -93,10 +93,10 @@ export function FetchedAudioPlayer({
       } catch (error) {
         console.error(error);
       }
-      setFlag2(false);
+      setIsDownloading(false);
     }
   };
-  const callback3 = () =>
+  const playStream = () =>
     new Promise(async (resolve, reject) => {
       try {
         const audio = await fetchAudio();
@@ -120,12 +120,12 @@ export function FetchedAudioPlayer({
             const element = mediaSource.addSourceBuffer(text);
             !(async function t() {
               try {
-                const { done, value } = await reader.read();
+                const { done, value: audioChunk } = await reader.read();
                 if (done) {
                   mediaSource.endOfStream();
                   return;
                 }
-                element.appendBuffer(value);
+                element.appendBuffer(audioChunk);
                 element.addEventListener("updateend", t, {
                   once: true,
                 });
@@ -156,7 +156,7 @@ export function FetchedAudioPlayer({
               error.name === "NotAllowedError"
             ) {
               setState(
-                _10({
+                translate({
                   id: "UrPLkb" /* Automatic audio playback was prevented by the browser. Tap the play button to start playin... */,
                 }),
               );
@@ -172,7 +172,7 @@ export function FetchedAudioPlayer({
         resolve();
       }
     });
-  return flag ? (
+  return isPlaying ? (
     <CenteredRow
       textSize="xs"
       weight="semibold"
@@ -201,7 +201,7 @@ export function FetchedAudioPlayer({
         controls={true}
       />
       {allowDownload ? (
-        flag2 ? (
+        isDownloading ? (
           <LoadingSpinner />
         ) : (
           <button

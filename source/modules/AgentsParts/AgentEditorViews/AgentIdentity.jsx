@@ -23,7 +23,7 @@ import { CaptionedHeading } from "../../components/common/CaptionedHeading.jsx";
 export function AgentIdentity({
   agentEditorRenderers,
   inputRef,
-  D10,
+  _,
   handleKeyDown,
   agentEditorState,
   setState,
@@ -57,7 +57,7 @@ export function AgentIdentity({
         {agentEditorRenderers({
           sectionCode: "general-information",
           autoFocusedRef: inputRef,
-          title: D10({
+          title: _({
             id: "a-arkZ" /* General information */,
           }),
           isOpenByDefault: true,
@@ -72,7 +72,7 @@ export function AgentIdentity({
                   onKeyDown={handleKeyDown}
                   ref={inputRef}
                   type="text"
-                  placeholder={D10({
+                  placeholder={_({
                     id: "TzYT6y" /* E.g., Life Coach */,
                   })}
                   scale="roomy"
@@ -102,7 +102,7 @@ export function AgentIdentity({
                   disabled={agentEditorStateFlag || isUpdating}
                   className="block w-full border border-gray-300 dark:border-gray-500 dark:focus:border-blue-500 rounded-md py-2 px-3 text-base leading-6 focus:outline-none focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out dark:bg-zinc-700"
                   rows={2}
-                  placeholder={D10({
+                  placeholder={_({
                     id: "XBquZG" /* E.g., A life coach who can help you set and achieve personal and professional goals. */,
                   })}
                   value={agentEditorState2}
@@ -125,11 +125,11 @@ export function AgentIdentity({
                     tags={tags}
                     setTags={setTags}
                     allowNew={true}
-                    newTagText={D10({
+                    newTagText={_({
                       id: "Z3mBOA" /* Create new category */,
                     })}
                     suggestions={suggestions}
-                    placeholder={D10({
+                    placeholder={_({
                       id: "17SKb6" /* Enter categories or create new one */,
                     })}
                   />
@@ -209,7 +209,7 @@ export function AgentIdentity({
                       }
                       className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-500 w-full border border-gray-300 dark:border-gray-500 focus:ring-1 dark:focus:border-blue-500 rounded-md py-2 px-3 text-base leading-6 focus:outline-none dark:focus:ring-blue-500 focus:ring-blue-500 focus:border-blue-500 transition duration-150 ease-in-out dark:bg-zinc-700"
                       rows={2}
-                      placeholder={D10({
+                      placeholder={_({
                         id: "vXtlks" /* https:// */,
                       })}
                       value={
@@ -233,7 +233,7 @@ export function AgentIdentity({
         {agentEditorRenderers({
           sectionCode: "system-instruction",
           autoFocusedRef: textareaRef,
-          title: D10({
+          title: _({
             id: "WUMeSt" /* System instruction */,
           }),
           isRequiredSection: true,
@@ -241,7 +241,7 @@ export function AgentIdentity({
           indicator: () => {
             if (agentEditorState4?.length > 0)
               return renderSpan(
-                D10({
+                _({
                   id: "G16TnL" /* {instructionLength} characters */,
                   values: {
                     instructionLength: agentEditorState4.length,
@@ -278,7 +278,7 @@ export function AgentIdentity({
                   layout="animated"
                   className="block border border-gray-300 dark:border-gray-500 dark:focus:border-blue-500 focus:ring-blue-500 focus:border-blue-500 dark:bg-zinc-700"
                   rows={10}
-                  placeholder={D10({
+                  placeholder={_({
                     id: "mLbNlk" /* E.g., You are a life coach, you help the user identify and achieve their goals, motivate t... */,
                   })}
                   value={agentEditorState4}
@@ -304,15 +304,15 @@ export function AgentIdentity({
               <LabeledToggleSwitch
                 data-element-id="agents-editor-override-instructions-checkbox"
                 className="text-gray-200"
-                label={D10({
+                label={_({
                   id: "kzRPrD" /* Override system instructions */,
                 })}
                 description={
                   isOrgAdmin
-                    ? D10({
+                    ? _({
                         id: "DkI3Vf" /* By default, the AI agent's instruction will be appended to the global default system instr... */,
                       })
-                    : D10({
+                    : _({
                         id: "nn8KcR" /* By default, the AI agent's instruction will be appended to the app's default system instru... */,
                       })
                 }

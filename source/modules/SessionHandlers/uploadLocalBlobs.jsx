@@ -9,7 +9,7 @@ import PQueue from "p-queue";
 import { captureException } from "@sentry/browser";
 import { SyncUploadError, UnexpectedUploadError } from "../Session.jsx";
 export async function uploadLocalBlobs({ eventEmitterRef, setFolderList }) {
-  let error2;
+  let uploadError;
   let number = 0;
   let uploaded = 0;
   let blobLocationDescription = "";
@@ -17,14 +17,14 @@ export async function uploadLocalBlobs({ eventEmitterRef, setFolderList }) {
     const folderList =
       tryParseJson(getLocalStorage().getItem("TM_useFolderList")) || [];
     const items = [];
-    await chatStorage.scanAllLocalBlobs(async (value11) => {
-      items.push(value11);
+    await chatStorage.scanAllLocalBlobs(async (localBlob) => {
+      items.push(localBlob);
     });
     const asyncPriorityQueue = new PQueue({
       concurrency: 2,
     });
-    let number3 = 1 / 0;
-    let flag2 = false;
+    let maxUploadSize = 1 / 0;
+    let isRateLimited = false;
     asyncPriorityQueue.on("error", (error) => {
       console.error("upload queue error:", error);
       captureException(error);
@@ -53,8 +53,8 @@ export async function uploadLocalBlobs({ eventEmitterRef, setFolderList }) {
             return;
           }
           number += 1;
-          const matches = file.size >= number3;
-          if (flag2 || matches) return;
+          const matches = file.size >= maxUploadSize;
+          if (isRateLimited || matches) return;
           const { blobURL, error, errorMessage, blobID } = await uploadChatFile(
             {
               file,
@@ -62,9 +62,9 @@ export async function uploadLocalBlobs({ eventEmitterRef, setFolderList }) {
           );
           if (errorMessage) {
             if (error === "storage_limit_exceeded") {
-              number3 = Math.min(number3, file.size);
+              maxUploadSize = Math.min(maxUploadSize, file.size);
             } else if (error === "upload_rate_limited") {
-              flag2 = true;
+              isRateLimited = true;
             }
             if (error) throw new SyncUploadError(errorMessage);
             throw new UnexpectedUploadError(
@@ -75,9 +75,9 @@ export async function uploadLocalBlobs({ eventEmitterRef, setFolderList }) {
           if (item.source === "blob_source_chat") {
             const id = item.chat.id || item.chat.chatID;
             await chatStorage.bulkUpdateChatFields({
-              [id]: (value11) => {
+              [id]: (storedChat) => {
                 const chat = {
-                  ...value11,
+                  ...storedChat,
                 };
                 if (
                   !recordBlobUploadOnChat({
@@ -178,7 +178,7 @@ export async function uploadLocalBlobs({ eventEmitterRef, setFolderList }) {
             );
           }
         } catch (error) {
-          error2 = error;
+          uploadError = error;
           blobLocationDescription = item.blobLocationDescription;
           if (!(error instanceof SyncUploadError)) {
             console.error("upload blob error", error);
@@ -194,13 +194,13 @@ export async function uploadLocalBlobs({ eventEmitterRef, setFolderList }) {
     await asyncPriorityQueue.onIdle();
   } catch (error) {
     console.error("general upload blob error", error);
-    error2 = error;
+    uploadError = error;
   }
   return {
     pending: number - uploaded,
     total: number,
     uploaded,
-    error: error2,
+    error: uploadError,
     blobLocationDescription,
   };
 }

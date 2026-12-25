@@ -9,11 +9,15 @@ export function LabeledToggleSwitch({
   enabled,
   setEnabled,
   small,
-  "data-element-id": value,
-  "data-element-key": value2,
+  "data-element-id": elementID,
+  "data-element-key": elementKey,
 }) {
   return (
-    <Row data-element-id={value} data-element-key={value2} justify="start">
+    <Row
+      data-element-id={elementID}
+      data-element-key={elementKey}
+      justify="start"
+    >
       <label className="inline-flex items-center justify-start flex-shrink-0 w-full">
         <Switch
           dir="ltr"

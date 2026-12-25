@@ -130,7 +130,7 @@ const mergeTextContentsWithCitations = (textContents) => {
     if (!Array.isArray(textContents)) return textContents;
     const items = [];
     let block = null;
-    const callback = () => {
+    const flushTextBlock = () => {
       if (block && block.text) {
         items.push(block);
       }
@@ -138,7 +138,7 @@ const mergeTextContentsWithCitations = (textContents) => {
     };
     for (const textContent of textContents) {
       if (textContent.type !== "text") {
-        callback();
+        flushTextBlock();
         items.push(textContent);
         continue;
       }
@@ -172,7 +172,7 @@ const mergeTextContentsWithCitations = (textContents) => {
         });
       block.textAnnotations.push(options);
     }
-    callback();
+    flushTextBlock();
     return items;
   } catch (error) {
     console.error("Failed to merge text contents with citations", error);
@@ -245,29 +245,29 @@ const handleMessageCacheController = async ({
   ];
 };
 import "./ClaudeRequestAdapterParts/handleMessagesCacheController.jsx";
-const cleanJsonSchema = (value, value2) => {
-  if (Array.isArray(value)) {
-    const mapped = value.map((item) => cleanJsonSchema(item));
-    return ["enum", "required", "type"].includes(value2) &&
+const cleanJsonSchema = (schema, parentKey) => {
+  if (Array.isArray(schema)) {
+    const mapped = schema.map((item) => cleanJsonSchema(item));
+    return ["enum", "required", "type"].includes(parentKey) &&
       mapped.every(
         (item) =>
           item === null ||
           ["string", "number", "boolean"].includes(typeof item),
       )
       ? mapped.sort((left, right) => {
-          const value3 = stableStringify(left);
-          const value4 = stableStringify(right);
-          return value3 < value4 ? -1 : +(value3 > value4);
+          const leftKey = stableStringify(left);
+          const rightKey = stableStringify(right);
+          return leftKey < rightKey ? -1 : +(leftKey > rightKey);
         })
       : mapped;
   }
-  return value && typeof value == "object"
+  return schema && typeof schema == "object"
     ? Object.fromEntries(
-        Object.keys(value)
+        Object.keys(schema)
           .sort()
-          .map((item) => [item, cleanJsonSchema(value[item], item)]),
+          .map((item) => [item, cleanJsonSchema(schema[item], item)]),
       )
-    : value;
+    : schema;
 };
 const normalizeToolParametersSchema = (parameters) => {
   if (
@@ -430,9 +430,9 @@ const sortToolDefinitions = (functions) =>
           const name2 = right?.name || right?.function?.name || "";
           if (name < name2) return -1;
           if (name > name2) return 1;
-          const value2 = stableStringify(left);
-          const value3 = stableStringify(right);
-          return value2 < value3 ? -1 : +(value2 > value3);
+          const leftKey = stableStringify(left);
+          const rightKey = stableStringify(right);
+          return leftKey < rightKey ? -1 : +(leftKey > rightKey);
         })
     : [];
 import { handleMessagesFunctions } from "./ClaudeRequestAdapterParts/handleMessagesFunctions.jsx";
@@ -440,7 +440,7 @@ const parseGeminiCandidates = (parsed) => {
   let finishReason;
   const items = [];
   const parts = parsed.candidates?.[0]?.content?.parts || [];
-  const items2 = [];
+  const toolCalls = [];
   const otherGeminiOutputs = [];
   const geminiOutputOrder = [];
   const content = [];
@@ -489,7 +489,7 @@ const parseGeminiCandidates = (parsed) => {
               }
             : {}),
         };
-        items2.push(options);
+        toolCalls.push(options);
         return;
       }
       if (typeof part.text == "string") {
@@ -588,7 +588,7 @@ const parseGeminiCandidates = (parsed) => {
         });
       }
     });
-  items2.concat(otherGeminiOutputs).forEach((item) => {
+  toolCalls.concat(otherGeminiOutputs).forEach((item) => {
     if (
       item.thoughtSignature &&
       item.thoughtSignature.length > ApplicationConstants
@@ -649,9 +649,9 @@ const parseGeminiCandidates = (parsed) => {
     )?.tokenCount || 0;
   return {
     content,
-    ...(items2.length > 0
+    ...(toolCalls.length > 0
       ? {
-          tool_calls: items2,
+          tool_calls: toolCalls,
         }
       : {}),
     ...(otherGeminiOutputs.length > 0

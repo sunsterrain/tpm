@@ -15,7 +15,7 @@ export function ModelsOpenrouterSearchInput({
   setSelectedOrModels,
 }) {
   const { _ } = useLingui();
-  const [query, setValue] = useState("");
+  const [query, setQuery] = useState("");
   const selectedOrModels2 = useMemo(
     () =>
       query === ""
@@ -38,7 +38,7 @@ export function ModelsOpenrouterSearchInput({
           id: "cxgWdM" /* Search models */,
         })}
         value={query}
-        onChange={(event) => setValue(event.target.value)}
+        onChange={(event) => setQuery(event.target.value)}
       />
       <SmallSlateCaption>
         <Trans

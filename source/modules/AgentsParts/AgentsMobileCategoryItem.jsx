@@ -11,16 +11,16 @@ import { i18n } from "@lingui/core";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
 export function AgentsMobileCategoryItem({ items, onClick, selectedCategory }) {
-  const [flag, setFlag] = useState(false);
-  const [flag2, setFlag2] = useState(true);
+  const [canScrollStart, setCanScrollStart] = useState(false);
+  const [canScrollEnd, setCanScrollEnd] = useState(true);
   const divRef = useRef(null);
   const handleEvent = () => {
     const current = divRef.current;
     if (current) {
       const absoluteScrollLeft = getAbsoluteScrollLeft(current);
       const amount = current.scrollWidth - current.clientWidth;
-      setFlag(absoluteScrollLeft > 0);
-      setFlag2(absoluteScrollLeft < amount - 1);
+      setCanScrollStart(absoluteScrollLeft > 0);
+      setCanScrollEnd(absoluteScrollLeft < amount - 1);
     }
   };
   useEffect(() => {
@@ -37,11 +37,11 @@ export function AgentsMobileCategoryItem({ items, onClick, selectedCategory }) {
       }
     };
   }, []);
-  const callback2 = (value) => {
+  const scrollByDirection = (direction) => {
     const current = divRef.current;
     if (current) {
       current.scrollBy({
-        left: RightToLeftLayoutUtilities(value === "left" ? -200 : 200),
+        left: RightToLeftLayoutUtilities(direction === "left" ? -200 : 200),
         behavior: "smooth",
       });
     }
@@ -54,7 +54,7 @@ export function AgentsMobileCategoryItem({ items, onClick, selectedCategory }) {
         overflow="xAuto"
         className={joinClassNames(
           "scrollbar-hide scroll-smooth",
-          flag ? "ps-6" : flag2 ? "pe-6" : "px-0",
+          canScrollStart ? "ps-6" : canScrollEnd ? "pe-6" : "px-0",
         )}
         style={{
           scrollbarWidth: "none",
@@ -79,25 +79,25 @@ export function AgentsMobileCategoryItem({ items, onClick, selectedCategory }) {
           </button>
         ))}
       </Row>
-      {flag && (
+      {canScrollStart && (
         <button
           data-element-id="agents-mobile-category-scroll-left-button"
           aria-label={i18n._({
             id: "K3F3RN" /* Click to scroll left */,
           })}
-          onClick={() => callback2("left")}
+          onClick={() => scrollByDirection("left")}
           className="z-10 absolute -start-0.5 top-1/2 transform -translate-y-1/2 bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 transition-all rounded-full p-1.5 aspect-square"
         >
           <ArrowRightIcon className="h-4 w-4 shrink-0 rotate-180 rtl:-scale-x-100" />
         </button>
       )}
-      {flag2 && (
+      {canScrollEnd && (
         <button
           data-element-id="agents-mobile-category-scroll-right-button"
           aria-label={i18n._({
             id: "QoDvq2" /* Click to scroll right */,
           })}
-          onClick={() => callback2("right")}
+          onClick={() => scrollByDirection("right")}
           className="z-10 absolute -end-0.5 top-1/2 transform -translate-y-1/2 bg-gray-100 hover:bg-gray-200 dark:bg-gray-700 dark:hover:bg-gray-600 transition-all rounded-full p-1.5 aspect-square"
         >
           <ArrowRightIcon className="h-4 w-4 shrink-0 rtl:-scale-x-100" />

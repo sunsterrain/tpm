@@ -15,30 +15,32 @@ import { useRef, useState } from "react";
 export function CloudSubscription({ subscription }) {
   const { i18n } = useLingui();
   const i18nLocale = resolveI18nLocale(i18n);
-  const [isR, setFlag] = useState(false);
+  const [isR, setIsR] = useState(false);
   const [text, setText] = useState("");
-  const [flag2, setFlag2] = useState(false);
-  const [text2, setText2] = useState("select");
-  const [state, setState] = useState(null);
-  const [isP, setFlag3] = useState(false);
-  const [text3, setText3] = useState("");
-  const [responseData, setState2] = useState(null);
-  const [isW, setFlag4] = useState(false);
-  const [text4, setText4] = useState("");
-  const [_, callback] = useState(1);
+  const [isPlanEditorOpen, setIsPlanEditorOpen] = useState(false);
+  const [step, setStep] = useState("select");
+  const [selectedPriceID, setSelectedPriceID] = useState(null);
+  const [isP, setIsP] = useState(false);
+  const [errorText, setErrorText] = useState("");
+  const [responseData, setResponseData] = useState(null);
+  const [isUpdating, setIsUpdating] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [_, setQuantity] = useState(1);
   const divRef = useRef(null);
   const [count, setCount] = useState(0);
-  const [responseDataUrl, setState3] = useState(null);
-  const items = subscription?.items || [];
-  const item = items[0] || null;
+  const [responseDataUrl, setResponseDataUrl] = useState(null);
+  const subscriptionItems = subscription?.items || [];
+  const item = subscriptionItems[0] || null;
   const id = item?.price?.id;
   const quantity = item?.quantity || 1;
   const status = subscription?.status;
   const matches = subscription?.scheduledChange?.action === "cancel";
   const matches2 = status === "active" && !matches;
   const matches3 = status === "canceled" || matches;
-  const filtered = CLOUD_STORAGE_ADDON_OPTIONS.filter((item2) => item2.priceId);
-  const matches4 = state === id && _ === quantity;
+  const filtered = CLOUD_STORAGE_ADDON_OPTIONS.filter(
+    (addonOption) => addonOption.priceId,
+  );
+  const matches4 = selectedPriceID === id && _ === quantity;
   const billingCycle = subscription?.billingCycle;
   const handleI18nIntervalResult = billingCycle
     ? handleI18nInterval({
@@ -47,7 +49,7 @@ export function CloudSubscription({ subscription }) {
         count: billingCycle.frequency,
       })
     : "";
-  const total = items.reduce(
+  const total = subscriptionItems.reduce(
     (accumulator, dataEntry) =>
       accumulator +
       Number(dataEntry?.price?.unitPrice?.amount || 0) *
@@ -57,7 +59,7 @@ export function CloudSubscription({ subscription }) {
   const currencyCode =
     subscription?.currencyCode || item?.price?.unitPrice?.currencyCode || "USD";
   const handleThemedButtonClick = async () => {
-    setFlag(true);
+    setIsR(true);
     setText("");
     try {
       const response = await fetch(
@@ -81,31 +83,31 @@ export function CloudSubscription({ subscription }) {
             message: responseData.userMessage,
           }) || i18n._(messageFWsBTs3),
         );
-        setFlag(false);
+        setIsR(false);
         return;
       }
       if (!response.ok) {
         setText(i18n._(messageFWsBTs3));
-        setFlag(false);
+        setIsR(false);
         return;
       }
       const responseData = await response.json();
       if (!responseData?.url) {
         setText(i18n._(messageFWsBTs3));
-        setFlag(false);
+        setIsR(false);
         return;
       }
-      setState3(responseData.url);
+      setResponseDataUrl(responseData.url);
     } catch (error) {
       setText(i18n._(messageFWsBTs3));
       console.error(error);
     }
-    setFlag(false);
+    setIsR(false);
   };
   const el = async ({ priceId, quantity }) => {
-    setFlag3(true);
-    setText3("");
-    setState2(null);
+    setIsP(true);
+    setErrorText("");
+    setResponseData(null);
     try {
       const response = await fetch(
         resolveApiOrigin() + "/api/cloud/subscriptions/paddle-preview",
@@ -124,51 +126,51 @@ export function CloudSubscription({ subscription }) {
       );
       if (response.status >= 400) {
         const responseData = await response.json();
-        setText3(
+        setErrorText(
           handleI18nMessage({
             i18n,
             message: responseData.userMessage,
           }) || i18n._(messageFWsBTs3),
         );
-        setFlag3(false);
+        setIsP(false);
         return;
       }
       if (!response.ok) {
-        setText3(i18n._(messageFWsBTs3));
-        setFlag3(false);
+        setErrorText(i18n._(messageFWsBTs3));
+        setIsP(false);
         return;
       }
       const responseData = await response.json();
-      setState2(responseData);
+      setResponseData(responseData);
     } catch (error) {
-      setText3(i18n._(messageFWsBTs3));
+      setErrorText(i18n._(messageFWsBTs3));
       console.error(error);
     }
-    setFlag3(false);
+    setIsP(false);
   };
-  const helper2 = (value) => {
-    callback(value);
-    setState2(null);
-    setText3("");
+  const changeQuantity = (nextQuantity) => {
+    setQuantity(nextQuantity);
+    setResponseData(null);
+    setErrorText("");
   };
   const handleThemedButtonClick2 = async () => {
     if (
-      state &&
+      selectedPriceID &&
       window.confirm(
         i18n._({
           id: "3VodGg" /* Are you sure you want to change your plan? Your payment method will be charged immediately... */,
         }),
       )
     ) {
-      setFlag4(true);
-      setText4("");
+      setIsUpdating(true);
+      setErrorMessage("");
       try {
         const response = await fetch(
           resolveApiOrigin() + "/api/cloud/subscriptions/paddle-change-plan",
           {
             body: JSON.stringify({
               subscriptionId: subscription.id,
-              priceId: state,
+              priceId: selectedPriceID,
               quantity: _,
             }),
             headers: {
@@ -180,29 +182,29 @@ export function CloudSubscription({ subscription }) {
         );
         if (response.status >= 400) {
           const responseData = await response.json();
-          setText4(
+          setErrorMessage(
             handleI18nMessage({
               i18n,
               message: responseData.userMessage,
             }) || i18n._(messageFWsBTs3),
           );
-          setFlag4(false);
+          setIsUpdating(false);
           return;
         }
         if (!response.ok) {
-          setText4(i18n._(messageFWsBTs3));
-          setFlag4(false);
+          setErrorMessage(i18n._(messageFWsBTs3));
+          setIsUpdating(false);
           return;
         }
-        setFlag2(false);
-        setState(null);
-        setState2(null);
+        setIsPlanEditorOpen(false);
+        setSelectedPriceID(null);
+        setResponseData(null);
         window.location.reload();
       } catch (error) {
-        setText4(i18n._(messageFWsBTs3));
+        setErrorMessage(i18n._(messageFWsBTs3));
         console.error(error);
       }
-      setFlag4(false);
+      setIsUpdating(false);
     }
   };
   const formatPaddleAmountResult = responseData?.updateSummary?.result
@@ -287,43 +289,43 @@ export function CloudSubscription({ subscription }) {
       matches2={matches2}
       i18n={i18n}
       status={status}
-      setFlag={setFlag2}
-      m={setText2}
-      setState={setState}
-      I10={callback}
-      y={setState2}
-      setText={setText3}
+      setFlag={setIsPlanEditorOpen}
+      setStep={setStep}
+      setState={setSelectedPriceID}
+      setQuantity={setQuantity}
+      y={setResponseData}
+      setText={setErrorText}
       handleThemedButtonClick={handleThemedButtonClick}
       r={isR}
-      W10={items}
+      subscriptionItems={subscriptionItems}
       currencyCode={currencyCode}
       total={total}
       handleI18nIntervalResult={handleI18nIntervalResult}
       i18nLocale={i18nLocale}
-      value3={flag2}
-      x={text2}
+      value3={isPlanEditorOpen}
+      x={step}
       divRef={divRef}
       filtered={filtered}
-      h={state}
-      setText2={setText4}
+      selectedPriceID={selectedPriceID}
+      setText2={setErrorMessage}
       priceId={id}
       quantity={quantity}
-      _={_}
-      ei2={helper2}
+      selectedQuantity={_}
+      changeQuantity={changeQuantity}
       matches3={matches4}
       setCount={setCount}
       el={el}
       p={isP}
       count={count}
-      value8={text3}
+      value8={errorText}
       responseData={responseData}
       message={message}
       handleThemedButtonClick2={handleThemedButtonClick2}
-      w={isW}
-      C10={text4}
+      isUpdating={isUpdating}
+      errorMessage={errorMessage}
       d={text}
       responseDataUrl={responseDataUrl}
-      setState2={setState3}
+      setState2={setResponseDataUrl}
     />
   );
 }

@@ -40,9 +40,9 @@ export function PluginsNavMenuButton({
   deletePreset,
   activatePlugins,
   filtered,
-  Y10,
+  renderPluginGroup,
   readyToUsePlugins,
-  w: callback,
+  setEnabledPluginsOnOpen,
   enabledPluginsMap,
   y: searchInputRef,
   allowModifyPlugins,
@@ -55,16 +55,16 @@ export function PluginsNavMenuButton({
   getPluginPresets,
   getPresetState,
   applyPreset,
-  O10,
+  enabledPlugins,
   renderPluginsNavPluginMenuItem,
-  K10,
-  H10,
-  G10,
-  L10,
-  _,
+  otherPlugins,
+  mcpPlugins,
+  skillPlugins,
+  providerPlugins,
+  plugins,
   inactive,
   onOpenPluginSettings,
-  V10,
+  shortcuts,
   setActivatePlugins,
 }) {
   return (
@@ -97,9 +97,9 @@ export function PluginsNavMenuButton({
             )}
           >
             {activatePlugins && filtered?.length > 0 ? (
-              Y10(filtered)
+              renderPluginGroup(filtered)
             ) : activatePlugins && readyToUsePlugins?.length > 0 ? (
-              Y10(readyToUsePlugins)
+              renderPluginGroup(readyToUsePlugins)
             ) : (
               <>
                 <InlineRow
@@ -119,7 +119,7 @@ export function PluginsNavMenuButton({
           </MenuButton>
           <Transition
             as={Fragment}
-            beforeEnter={() => callback(enabledPluginsMap)}
+            beforeEnter={() => setEnabledPluginsOnOpen(enabledPluginsMap)}
             enter="transition ease-out duration-100"
             enterFrom="transform opacity-0 scale-95"
             enterTo="transform opacity-100 scale-100"
@@ -254,93 +254,101 @@ export function PluginsNavMenuButton({
                           )}
                         </Disclosure>
                       ) : null}
-                      {O10.length > 0 ? (
+                      {enabledPlugins.length > 0 ? (
                         <Disclosure defaultOpen={true}>
                           {({ open }) => (
                             <>
                               <MenuSectionToggle
                                 data-element-id="plugins-nav-enabled-section-button"
                                 title={<Trans id="RxzN1M" /* Enabled */ />}
-                                count={O10.length}
+                                count={enabledPlugins.length}
                                 open={open}
                               />
                               <DisclosurePanel>
-                                {O10.map(renderPluginsNavPluginMenuItem)}
+                                {enabledPlugins.map(
+                                  renderPluginsNavPluginMenuItem,
+                                )}
                               </DisclosurePanel>
                             </>
                           )}
                         </Disclosure>
                       ) : null}
-                      {K10.length > 0 ? (
+                      {otherPlugins.length > 0 ? (
                         <Disclosure defaultOpen={true}>
                           {({ open }) => (
                             <>
                               <MenuSectionToggle
                                 data-element-id="plugins-nav-plugins-section-button"
                                 title={<Trans id="ohUJJM" /* Plugins */ />}
-                                count={K10.length}
+                                count={otherPlugins.length}
                                 open={open}
                               />
                               <DisclosurePanel>
-                                {K10.map(renderPluginsNavPluginMenuItem)}
+                                {otherPlugins.map(
+                                  renderPluginsNavPluginMenuItem,
+                                )}
                               </DisclosurePanel>
                             </>
                           )}
                         </Disclosure>
                       ) : null}
-                      {H10.length > 0 ? (
+                      {mcpPlugins.length > 0 ? (
                         <Disclosure defaultOpen={true}>
                           {({ open }) => (
                             <>
                               <MenuSectionToggle
                                 data-element-id="plugins-nav-mcp-section-button"
                                 title={<Trans id="nA8kxD" /* MCP */ />}
-                                count={H10.length}
+                                count={mcpPlugins.length}
                                 open={open}
                               />
                               <DisclosurePanel>
-                                {H10.map(renderPluginsNavPluginMenuItem)}
+                                {mcpPlugins.map(renderPluginsNavPluginMenuItem)}
                               </DisclosurePanel>
                             </>
                           )}
                         </Disclosure>
                       ) : null}
-                      {G10.length > 0 ? (
+                      {skillPlugins.length > 0 ? (
                         <Disclosure defaultOpen={true}>
                           {({ open }) => (
                             <>
                               <MenuSectionToggle
                                 data-element-id="plugins-nav-skills-section-button"
                                 title={<Trans id="PCSkw2" /* Skills */ />}
-                                count={G10.length}
+                                count={skillPlugins.length}
                                 open={open}
                               />
                               <DisclosurePanel>
-                                {G10.map(renderPluginsNavPluginMenuItem)}
+                                {skillPlugins.map(
+                                  renderPluginsNavPluginMenuItem,
+                                )}
                               </DisclosurePanel>
                             </>
                           )}
                         </Disclosure>
                       ) : null}
-                      {L10.length > 0 ? (
+                      {providerPlugins.length > 0 ? (
                         <Disclosure defaultOpen={true}>
                           {({ open }) => (
                             <>
                               <MenuSectionToggle
                                 data-element-id="plugins-nav-model-tools-section-button"
                                 title={<Trans id="7vG7kF" /* Model tools */ />}
-                                count={L10.length}
+                                count={providerPlugins.length}
                                 open={open}
                               />
                               <DisclosurePanel>
-                                {L10.map(renderPluginsNavPluginMenuItem)}
+                                {providerPlugins.map(
+                                  renderPluginsNavPluginMenuItem,
+                                )}
                               </DisclosurePanel>
                             </>
                           )}
                         </Disclosure>
                       ) : null}
                       {searchKeyword &&
-                      _.length === 0 &&
+                      plugins.length === 0 &&
                       getPluginPresets.length === 0 ? (
                         <Stack
                           textSize="sm"
@@ -399,10 +407,10 @@ export function PluginsNavMenuButton({
                         <Text truncate>
                           <Trans id="ohUJJM" /* Plugins */ />
                         </Text>
-                        {allowModifyPlugins && V10?.togglePlugins ? (
+                        {allowModifyPlugins && shortcuts?.togglePlugins ? (
                           <Text className="ms-1" tone="soft" scale="xs">
                             <PlatformShortcut showBracket={true}>
-                              {"⌘⌥" + V10.togglePlugins}
+                              {"⌘⌥" + shortcuts.togglePlugins}
                             </PlatformShortcut>
                           </Text>
                         ) : null}

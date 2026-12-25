@@ -59,7 +59,7 @@ export async function requestClaudeCompletion({
   extras = {},
   headers = {},
   onStreamStarted = () => {},
-  onStreamTextChunk = (value) => {},
+  onStreamTextChunk = (chunk) => {},
   onStreamFinished = () => {},
   onAPIStatusChanged = () => {},
   onModelUnavailable = () => {},
@@ -78,9 +78,9 @@ export async function requestClaudeCompletion({
   let el;
   let messages2;
   let stream2;
-  const items2 = ["system", "user", "assistant", "function", "tool"];
+  const allowedRoles = ["system", "user", "assistant", "function", "tool"];
   const { contextMessages, skipped } = truncateMessagesToContext({
-    messages: messages.filter((message) => items2.includes(message.role)),
+    messages: messages.filter((message) => allowedRoles.includes(message.role)),
     contextLimit,
     allowedContextLength: reserveContextHeadroom(
       contextLengthOverride || modelInfo?.contextLength,
@@ -143,16 +143,16 @@ export async function requestClaudeCompletion({
         ? {
             ...contextMessage,
             content: contextMessage.content
-              .map((item2) =>
-                item2.type === "thinking"
-                  ? thinkingSupported && item2.signature?.trim()
-                    ? Lodash.default.pick(item2, [
+              .map((contentPart) =>
+                contentPart.type === "thinking"
+                  ? thinkingSupported && contentPart.signature?.trim()
+                    ? Lodash.default.pick(contentPart, [
                         "type",
                         "signature",
                         "thinking",
                       ])
                     : null
-                  : item2,
+                  : contentPart,
               )
               .filter(Boolean),
           }
@@ -169,10 +169,10 @@ export async function requestClaudeCompletion({
   };
   try {
     messages2 = await handleMessagesCacheController({
-      messages: ((items3) => {
-        const found = items3.find((item) => item.role !== "system");
-        if (!found) return items3;
-        const filtered = items3.filter((item) => item.role === "system");
+      messages: ((allMessages) => {
+        const found = allMessages.find((item) => item.role !== "system");
+        if (!found) return allMessages;
+        const filtered = allMessages.filter((item) => item.role === "system");
         return found.role === "assistant"
           ? [
               ...filtered,
@@ -180,9 +180,9 @@ export async function requestClaudeCompletion({
                 role: "user",
                 content: "Hello",
               },
-              ...items3.filter((item) => item.role !== "system"),
+              ...allMessages.filter((item) => item.role !== "system"),
             ]
-          : items3;
+          : allMessages;
       })((filtered || []).filter((item) => item.role !== "system")).map(
         (item) =>
           Lodash.default.pick(item, [
@@ -234,13 +234,15 @@ export async function requestClaudeCompletion({
         if (
           Array.isArray(message.content) &&
           message.content.some(
-            (item2) =>
-              item2.type === "tool_use" || item2.type === "tool_result",
+            (contentPart) =>
+              contentPart.type === "tool_use" ||
+              contentPart.type === "tool_result",
           )
         ) {
           const filtered = message.content.filter(
-            (item2) =>
-              item2.type !== "tool_use" && item2.type !== "tool_result",
+            (contentPart) =>
+              contentPart.type !== "tool_use" &&
+              contentPart.type !== "tool_result",
           );
           return filtered.length
             ? {
@@ -377,7 +379,7 @@ export async function requestClaudeCompletion({
             ) {
               reasoningEffort2 = null;
             }
-            const items3 = [
+            const parameterOverrides = [
               {
                 keyName: "thinking.type",
                 value: "adaptive",
@@ -388,12 +390,12 @@ export async function requestClaudeCompletion({
               },
             ];
             if (reasoningEffort2) {
-              items3.push({
+              parameterOverrides.push({
                 keyName: "output_config.effort",
                 value: reasoningEffort2,
               });
             }
-            return items3;
+            return parameterOverrides;
           },
         },
       });
@@ -640,12 +642,12 @@ export async function requestClaudeCompletion({
   }
   let message = null;
   let usage = null;
-  let flag = false;
+  let isAborted = false;
   const isMissing = stream2 && !stream;
-  const value8 = (el.headers.get("content-type") || "").includes(
+  const isJSONResponse = (el.headers.get("content-type") || "").includes(
     "application/json",
   );
-  if (stream2 && !(isMissing && value8)) {
+  if (stream2 && !(isMissing && isJSONResponse)) {
     if (typeof TextDecoderStream === "undefined")
       return {
         error:
@@ -659,12 +661,12 @@ export async function requestClaudeCompletion({
       onStreamStarted();
     }
     let error = null;
-    const handleStreamError = (error2) => {
+    const handleStreamError = (streamError) => {
       if (isMissing) {
-        error ||= error2;
+        error ||= streamError;
         return;
       }
-      onStreamError(error2);
+      onStreamError(streamError);
     };
     const handleStreamTextChunk = (message) => {
       if (isMissing) return;
@@ -716,18 +718,18 @@ export async function requestClaudeCompletion({
     try {
       let text = "";
       let json = "";
-      let flag2 = false;
+      let isDone = false;
       for (;;) {
-        const { value, done } = await reader.read();
-        if (done || flag2) break;
-        for (const item of value) {
+        const { value: chunk, done } = await reader.read();
+        if (done || isDone) break;
+        for (const item of chunk) {
           json += item;
           if (item === ":" && json === "data:") {
             json = "";
           }
           if (item === "\n" && json) {
             if (json.trim() === "[DONE]") {
-              flag2 = true;
+              isDone = true;
               break;
             }
             if (json.startsWith("event:")) {
@@ -750,10 +752,10 @@ export async function requestClaudeCompletion({
     } catch (error) {
       if (error.name === "AbortError") {
         reader.releaseLock();
-        flag = true;
+        isAborted = true;
       } else handleStreamError(error);
     }
-    if (isMissing && flag) {
+    if (isMissing && isAborted) {
       onAborted();
       return;
     }
@@ -782,7 +784,7 @@ export async function requestClaudeCompletion({
     const _ = message2.usage?.cache_read_input_tokens || 0;
     message = {
       ...message2,
-      ...(flag
+      ...(isAborted
         ? {
             tmMetadata: {
               incomplete: true,
@@ -842,13 +844,13 @@ export async function requestClaudeCompletion({
         .join(" "),
     };
   }
-  const items4 =
+  const toolUseBlocks =
     Array.isArray(message.content) &&
     message.content.filter((item) => item.type === "tool_use");
-  if (items4?.length) {
+  if (toolUseBlocks?.length) {
     const filtered = message.content.filter((item) => item.type !== "tool_use");
     message.content = filtered.length ? filtered : "";
-    const filtered3 = items4.filter(
+    const filtered3 = toolUseBlocks.filter(
       (item) => typeof item.input_json_string != "string",
     );
     if (filtered3.length) {
@@ -869,13 +871,13 @@ export async function requestClaudeCompletion({
   }
   message.content = transformAnthropicCodeExecution(message.content);
   if (providerTools?.includes("PROVIDER_CODE_EXECUTION")) {
-    const items3 = await handleContentEndpoint({
+    const endpointContent = await handleContentEndpoint({
       content: message.content,
       endpoint: headers["x-target-endpoint"] || endpoint,
       headers,
     });
-    if (items3?.length) {
-      message.content = [...message.content, ...items3];
+    if (endpointContent?.length) {
+      message.content = [...message.content, ...endpointContent];
     }
   }
   const mergeTextContentsWithCitationsResult = mergeTextContentsWithCitations(

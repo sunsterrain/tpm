@@ -13,10 +13,10 @@ import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { ErrorMessage } from "../components/ui/ErrorMessage.jsx";
 export function SettingsExtensionsLearnMoreLink() {
   const [extensionURLs, setExtensionURLs] = useExtensionURLs([]);
-  const [extensionURL, setValue] = useState("");
+  const [extensionURL, setExtensionURL] = useState("");
   const [text, setText] = useState("");
   const [isDisabled, setIsDisabled] = useState(false);
-  const [showOrangeNote, setFlag] = useState(false);
+  const [showOrangeNote, setShowOrangeNote] = useState(false);
   return (
     <div className={""}>
       <Stack textSize="xs">
@@ -43,7 +43,7 @@ export function SettingsExtensionsLearnMoreLink() {
           data-element-id="settings-extensions-url-input"
           type="text"
           value={extensionURL}
-          onChange={(event) => setValue(event.target.value)}
+          onChange={(event) => setExtensionURL(event.target.value)}
           placeholder={i18n._({
             id: "rcyeIO" /* Enter extension URL */,
           })}
@@ -72,14 +72,14 @@ export function SettingsExtensionsLearnMoreLink() {
               script.src = extensionURL;
               script.onload = () => {
                 setExtensionURLs([...extensionURLs, extensionURL]);
-                setFlag(true);
-                setValue("");
+                setShowOrangeNote(true);
+                setExtensionURL("");
                 setIsDisabled(false);
                 setText("");
                 document.head.removeChild(script);
                 script.onload = () => {};
               };
-              script.onerror = (value3) => {
+              script.onerror = (loadError) => {
                 console.error(`Failed to load extension: ${extensionURL}`);
                 setText(
                   i18n._({
@@ -150,7 +150,7 @@ export function SettingsExtensionsLearnMoreLink() {
                     (extensionURL2) => extensionURL2 !== extensionURL,
                   ),
                 );
-                setFlag(true);
+                setShowOrangeNote(true);
               }}
               className="text-red-500 font-semibold hover:underline"
             >

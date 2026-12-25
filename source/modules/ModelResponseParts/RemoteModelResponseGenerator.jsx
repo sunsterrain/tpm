@@ -43,15 +43,15 @@ export function createRemoteModelResponseGenerator() {
     getID = () => this.id;
     getMetadata = () => this.metadata;
     isClosed = () => this.closed;
-    async run(value) {
-      let flag = false;
+    async run(request) {
+      let isRestarting = false;
       try {
         let continuationToken;
         let error;
-        const items = [...(value.historyMessages || [])];
-        let queuedMessages = value.queuedMessages || [];
-        let flag2 = false;
-        const items2 = [];
+        const items = [...(request.historyMessages || [])];
+        let queuedMessages = request.queuedMessages || [];
+        let isStreamComplete = false;
+        const pendingSaves = [];
         const clientPluginSettings = await this.getClientPluginSettings?.();
         const clientPluginCredentials =
           await this.getClientPluginCredentials?.();
@@ -59,12 +59,12 @@ export function createRemoteModelResponseGenerator() {
         const clientAttachmentRegistry =
           (await this.getChatAttachmentRegistry?.()) || {};
         const _ = await this._prepareBlobData({
-          messages: value.historyMessages,
+          messages: request.historyMessages,
           attachmentRegistry: clientAttachmentRegistry,
         });
         this.emit("started");
-        const value7 = {
-          ...value,
+        const requestBody = {
+          ...request,
           id: this.id,
           metadata: this.metadata,
           clientPluginSettings,
@@ -80,7 +80,7 @@ export function createRemoteModelResponseGenerator() {
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify(value7),
+          body: JSON.stringify(requestBody),
           signal: this.abortController.signal,
         });
         if (!response.ok) {
@@ -117,54 +117,57 @@ export function createRemoteModelResponseGenerator() {
           response,
           signal: this.abortController.signal,
         });
-        let flag3 = false;
+        let isConnectionAborted = false;
         const modelResponseStreamDecoder = createModelResponseStreamDecoder();
         eventStreamParser.on("data", (dataEvent) => {
           if (dataEvent.event === "ping") return;
-          const object = modelResponseStreamDecoder(dataEvent);
-          if (object.event === "saveChatAttachments") {
-            items2.push(
-              Promise.resolve(this.saveChatAttachments?.(object.data)).catch(
-                (error) => {
-                  console.error("Failed to save chat attachments", error);
-                  toast.error(
-                    i18n._({
-                      id: "wHEEup" /* Unable to save the files from this response. */,
-                    }),
-                  );
-                },
-              ),
+          const decodedEvent = modelResponseStreamDecoder(dataEvent);
+          if (decodedEvent.event === "saveChatAttachments") {
+            pendingSaves.push(
+              Promise.resolve(
+                this.saveChatAttachments?.(decodedEvent.data),
+              ).catch((error) => {
+                console.error("Failed to save chat attachments", error);
+                toast.error(
+                  i18n._({
+                    id: "wHEEup" /* Unable to save the files from this response. */,
+                  }),
+                );
+              }),
             );
             return;
           }
-          if (object.event) {
-            if (object.event === "messagesAdded") {
-              items.push(...object.data);
+          if (decodedEvent.event) {
+            if (decodedEvent.event === "messagesAdded") {
+              items.push(...decodedEvent.data);
             }
-            if (object.event === "queuedMessagesChanged") {
-              queuedMessages = object.data;
+            if (decodedEvent.event === "queuedMessagesChanged") {
+              queuedMessages = decodedEvent.data;
             }
-            if (object.event === "continuationRequired") {
-              if (!object.data?.continuationToken)
+            if (decodedEvent.event === "continuationRequired") {
+              if (!decodedEvent.data?.continuationToken)
                 throw Error("Missing response continuation token.");
-              continuationToken = object.data.continuationToken;
+              continuationToken = decodedEvent.data.continuationToken;
               return;
             }
             if (
-              (object.event === "closed" &&
-                ((flag2 = true), continuationToken)) ||
-              (object.event === "finished" && continuationToken)
+              (decodedEvent.event === "closed" &&
+                ((isStreamComplete = true), continuationToken)) ||
+              (decodedEvent.event === "finished" && continuationToken)
             )
               return;
-            if (object.event === "streamTextChunk") {
-              if (object.data === null && this.lastIncompleteMessage === null)
+            if (decodedEvent.event === "streamTextChunk") {
+              if (
+                decodedEvent.data === null &&
+                this.lastIncompleteMessage === null
+              )
                 return;
-              this.lastIncompleteMessage = object.data;
+              this.lastIncompleteMessage = decodedEvent.data;
             }
-            if (object.event === "backgroundModeStateChanged") {
+            if (decodedEvent.event === "backgroundModeStateChanged") {
               this.stateful = true;
             }
-            if (object.event === "background_poll_timeout") {
+            if (decodedEvent.event === "background_poll_timeout") {
               this.pendingRestart = true;
               setTimeout(() => {
                 this.pendingRestart = false;
@@ -173,31 +176,31 @@ export function createRemoteModelResponseGenerator() {
                 });
               }, 6e3);
             }
-            if (object.event === "closed" && this.pendingRestart) return;
+            if (decodedEvent.event === "closed" && this.pendingRestart) return;
             const matches =
-              object.event === "messagesAdded" &&
+              decodedEvent.event === "messagesAdded" &&
               this.lastIncompleteMessage &&
-              object.data.some((item) => item.role === "assistant");
+              decodedEvent.data.some((item) => item.role === "assistant");
             if (matches) {
               this.lastIncompleteMessage = null;
             }
-            this.emit(object.event, object.data);
+            this.emit(decodedEvent.event, decodedEvent.data);
             if (matches) {
               this.emit("streamTextChunk", null);
             }
           } else
             console.error(
               "Unknown item type",
-              object && typeof object == "object"
-                ? Object.keys(object)
-                : typeof object,
+              decodedEvent && typeof decodedEvent == "object"
+                ? Object.keys(decodedEvent)
+                : typeof decodedEvent,
             );
         });
         eventStreamParser.on("aborted", () => {
-          flag3 = true;
+          isConnectionAborted = true;
         });
-        eventStreamParser.on("error", (error2) => {
-          error = error2;
+        eventStreamParser.on("error", (streamError) => {
+          error = streamError;
           captureException(error, {
             extra: {
               source: "Parse RemoteModelResponseGenerator stream",
@@ -208,15 +211,16 @@ export function createRemoteModelResponseGenerator() {
         if (this.pendingRestart) return;
         if (error) throw error;
         if (continuationToken) {
-          await Promise.all(items2);
-          if (this.abortController.signal.aborted || flag3) return;
-          if (!flag2)
+          await Promise.all(pendingSaves);
+          if (this.abortController.signal.aborted || isConnectionAborted)
+            return;
+          if (!isStreamComplete)
             throw Error(
               "The response stream ended before plugin execution could resume.",
             );
-          flag = true;
+          isRestarting = true;
           return this.run({
-            ...value,
+            ...request,
             historyMessages: items,
             queuedMessages,
             continuationToken,
@@ -230,7 +234,7 @@ export function createRemoteModelResponseGenerator() {
         }
         const options = {
           ...this.lastIncompleteMessage,
-          ...(flag3
+          ...(isConnectionAborted
             ? {
                 tmMetadata: {
                   incomplete: true,
@@ -269,7 +273,7 @@ export function createRemoteModelResponseGenerator() {
           message: error.message,
         });
       } finally {
-        if (!(this.pendingRestart || flag)) {
+        if (!(this.pendingRestart || isRestarting)) {
           this.emit("closed");
           this.closed = true;
         }
@@ -318,7 +322,7 @@ export function createRemoteModelResponseGenerator() {
       this.abortController.abort();
       this.emit("aborted");
     };
-    getFirstResponseMessage = async (value) =>
+    getFirstResponseMessage = async (request) =>
       new Promise((resolve, reject) => {
         this.on("messagesAdded", (messagesAddedEvent) => {
           resolve(messagesAddedEvent[0]);
@@ -326,7 +330,7 @@ export function createRemoteModelResponseGenerator() {
         this.on("error", (error) => {
           reject(error);
         });
-        this.run(value);
+        this.run(request);
       });
     getSerializedState = () =>
       this.stateful
@@ -335,9 +339,9 @@ export function createRemoteModelResponseGenerator() {
             metadata: this.metadata,
           }
         : null;
-    restore = (value) => {
-      this.id = value.id;
-      this.metadata = value.metadata;
+    restore = (savedState) => {
+      this.id = savedState.id;
+      this.metadata = savedState.metadata;
       this.stateful = true;
       this.run({
         restore: true,

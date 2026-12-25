@@ -50,22 +50,22 @@ export function ChatSpaceBackground({
   selectModel,
   focusTextInput,
   getWelcomeMessages,
-  callback32,
-  callback33,
-  callback34,
-  callback35,
-  callback36,
-  callback37,
-  callback38: handleThemedButtonClick,
-  callback40,
-  callback42,
-  callback43,
-  callback45: handleEditMessage,
-  callback46: handlePinMessage,
-  callback47,
-  callback48,
+  getMainResponse,
+  ensureReadyToSend,
+  clearErrors,
+  ensureLicensedFeatures,
+  splitQueuedContent,
+  saveEditedMessage,
+  submitMessage: handleThemedButtonClick,
+  createChatTitle,
+  selectPrompt,
+  selectNextPlaceholder,
+  startEditingMessage: handleEditMessage,
+  togglePinnedMessage: handlePinMessage,
+  checkIsExampleChat,
+  scrollToMessageIndex,
   cancelWaitingSend,
-  callback7,
+  openDraftEditor,
   setSideChatSettings,
   canUseTemporaryChats,
   character,
@@ -83,11 +83,11 @@ export function ChatSpaceBackground({
   db,
   deltaMessage,
   divRef,
-  divRef2,
-  chatMessagesScrollerRef: divRef3,
-  divRef4,
-  divRef5,
-  composerContainerRef: divRef6,
+  characterListRef,
+  chatMessagesScrollerRef,
+  promptLibraryRef,
+  composerAreaRef,
+  composerContainerRef,
   dx,
   dy,
   edittingIndex,
@@ -101,16 +101,16 @@ export function ChatSpaceBackground({
   fallbackModel,
   findCharacterByID,
   flag: isAppDialogOpen,
-  flag10,
-  flag11,
-  flag12: isVoiceInputButtonOpen,
-  flag2,
-  flag3,
-  flag4,
-  flag5,
-  flag6,
-  flag7,
-  flag8,
+  viewedCharacter,
+  isMessageSplitEnabled,
+  isVoiceInputOpen: isVoiceInputButtonOpen,
+  isHeaderBusy,
+  isOutputSettingsOpen,
+  isCharacterListOpen,
+  hasSeenPromotion,
+  isPromptLibraryOpen,
+  isLicenseRequired,
+  isTextInputFocused,
   fontSize2: fontSize,
   footerMessage,
   getModelInfo,
@@ -132,11 +132,11 @@ export function ChatSpaceBackground({
   handleViewSnapshot,
   handleWebSearchSourcesClick,
   hasUsageLimits,
-  helper4,
-  helper5: handleThemedButtonClick2,
-  helper6: handleAttachmentsParsed,
-  helper7: handleSelected,
-  helper8: setEnabled,
+  cancelEditing,
+  stopGenerators: handleThemedButtonClick2,
+  addDraftAttachments: handleAttachmentsParsed,
+  handleComposerSelection: handleSelected,
+  setKnowledgeBaseEnabled: setEnabled,
   hiddenInputActions,
   inert,
   initialChatSystemMessage,
@@ -147,12 +147,12 @@ export function ChatSpaceBackground({
   isChatFeatureEnabledResult3,
   isChatFeatureEnabledResult4,
   isDragActive,
-  isMissing10: isMissing,
-  hasOutputSettings: isMissing2,
-  isMissing3,
-  usesManagedKeysOnly: isMissing5,
-  canUseOwnKeys: isMissing6,
-  canToggleThinking: isMissing8,
+  hasDraftContent,
+  hasOutputSettings,
+  shouldShowDraftEditorButton,
+  usesManagedKeysOnly,
+  canUseOwnKeys,
+  canToggleThinking,
   isNewChat,
   isOpen,
   isOpen2,
@@ -162,16 +162,16 @@ export function ChatSpaceBackground({
   isOpen6,
   isOpen7,
   isTemporaryChat,
-  items3,
+  sideChats,
   items4: supportedReasoningEfforts,
-  items5,
+  pluginsInUse,
   loading,
   lookupPluginByCallParam,
-  isAnonymousUser: matches,
-  matches4,
-  matches5,
-  canSelectMessages: matches6,
-  hasCharacterLimit: matches9,
+  isAnonymousUser,
+  isDraftEditorOpen,
+  isChatInfoOpen,
+  canSelectMessages,
+  hasCharacterLimit,
   maxLength,
   memories,
   memories2,
@@ -211,10 +211,10 @@ export function ChatSpaceBackground({
   pinArtifacts,
   plugin,
   preloadChatData,
-  record,
+  record: sourcesDialog,
   isSendWaitingRef,
   chatUploadsRef,
-  ref5: uploadDocumentButtonRef,
+  uploadButtonRef: uploadDocumentButtonRef,
   textInputRef,
   renderAvatar,
   renderShortcut,
@@ -234,16 +234,16 @@ export function ChatSpaceBackground({
   setEnableBackgroundMode,
   setEnterToSend,
   setFlag,
-  setFlag10,
-  setFlag11,
-  setFlag12,
-  setFlag2,
-  setFlag3,
-  setFlag4,
-  setFlag5,
-  setFlag6,
-  setFlag8,
-  setFlag9,
+  setViewedCharacter,
+  setIsMessageSplitEnabled,
+  setIsVoiceInputOpen,
+  setIsHeaderBusy,
+  setIsOutputSettingsOpen,
+  setIsCharacterListOpen,
+  setHasSeenPromotion,
+  setIsPromptLibraryOpen,
+  setIsTextInputFocused,
+  setIsInputMultiline,
   setHiddenInputActions,
   setIsOpen,
   setIsOpen2,
@@ -252,7 +252,7 @@ export function ChatSpaceBackground({
   setIsOpen5,
   setIsOpen6,
   setIsOpen7,
-  setItems3: setItems,
+  setSideChats,
   setModel,
   setModelParameters,
   setOpenBuy,
@@ -269,11 +269,11 @@ export function ChatSpaceBackground({
   setResponse,
   setSelectedMessageUUIDs,
   setSelectedMultimodelIDs,
-  setState10: setState,
-  setState2,
-  setDraftAttachments: setState3,
-  setPendingUploads: setState4,
-  setState8,
+  setSelectedPrompt,
+  setPluginInputRequest,
+  setDraftAttachments,
+  setPendingUploads,
+  setViewedImage,
   setIsStreaming: setStreaming,
   setActiveSystemMessage: setSystemMessage,
   showBuyButton,
@@ -288,57 +288,57 @@ export function ChatSpaceBackground({
   sidebarOpen,
   skippedMessagesCount,
   snapshotID,
-  state10,
-  state11: modelInfo2,
-  state2,
+  selectedPrompt,
+  agentError: modelInfo2,
+  pluginInputRequest,
   draftAttachments,
   pendingUploads,
   uploadProgressByFile,
-  state6,
-  state8,
+  failedUploads,
+  viewedImage,
   activeThinkingOptions,
   isStreaming: streaming,
   systemCharacters,
   activeSystemMessage: systemMessage,
   systemModels,
   text,
-  text2,
-  text4: align,
+  agentErrorType,
+  pinnedAgents: align,
   router,
   toolInfoLookup,
   useClientSideModel,
   currentUserProfile,
   attachmentTotals,
-  value12: handleToggleChatInfo,
+  toggleChatInfo: handleToggleChatInfo,
   activeBotAvatarURL,
   messageCharacterLimit,
   updateThinkingOptions,
-  value29,
-  value32,
-  value33,
-  value34: handleClearContext,
-  value35: handleDeleteMessage,
-  value36: handleRegenerateMessage,
-  value37: handleExcludeFromContext2,
-  value38: handleSetMessageThreadIndex,
-  value39: handleResetChat,
-  value40: handleToolCallClick,
-  value41: handleShowResponseInfo,
-  value43: handleCompleted,
-  value44,
-  value45: setPrimaryResponse,
-  value46: handleAddFinalizeResponseClicked,
-  value47: handleAddNewResponseClicked,
-  value48: handleResponseReplied,
-  value49: handleRegenerateResponseMessage,
-  value50: handleDeleteResponseItem,
-  value51: getGeneratorByResponseID,
-  value52: handleForkChat,
-  value53: pinnedMessages,
-  value54,
-  value55: handleShareChat,
-  value56,
-  value57: setIsTemporaryChat,
+  sideChatModel,
+  clientSideModel,
+  isProviderConfigured,
+  clearChatContext: handleClearContext,
+  deleteMessage: handleDeleteMessage,
+  regenerateMessage: handleRegenerateMessage,
+  excludeFromContext: handleExcludeFromContext2,
+  setMessageThreadIndex: handleSetMessageThreadIndex,
+  resetChat: handleResetChat,
+  openToolCall: handleToolCallClick,
+  showResponseInfo: handleShowResponseInfo,
+  markCompleted: handleCompleted,
+  canContinueResponse,
+  choosePrimaryResponse: setPrimaryResponse,
+  combineResponses: handleAddFinalizeResponseClicked,
+  addModelResponse: handleAddNewResponseClicked,
+  replyToResponse: handleResponseReplied,
+  regenerateResponseReply: handleRegenerateResponseMessage,
+  removeResponseItem: handleDeleteResponseItem,
+  getActiveGenerator: getGeneratorByResponseID,
+  forkChat: handleForkChat,
+  pinnedChatMessages: pinnedMessages,
+  openPinnedMessages,
+  openShareChatPopup: handleShareChat,
+  shareArtifact,
+  changeIsTemporaryChat: setIsTemporaryChat,
   voiceAutoSend,
   welcomeMessage,
 }) {
@@ -372,21 +372,21 @@ export function ChatSpaceBackground({
         selectModel={selectModel}
         focusTextInput={focusTextInput}
         getWelcomeMessages={getWelcomeMessages}
-        callback32={callback32}
-        callback33={callback33}
-        callback34={callback34}
-        callback35={callback35}
-        callback36={callback36}
-        callback37={callback37}
+        getMainResponse={getMainResponse}
+        ensureReadyToSend={ensureReadyToSend}
+        clearErrors={clearErrors}
+        ensureLicensedFeatures={ensureLicensedFeatures}
+        splitQueuedContent={splitQueuedContent}
+        saveEditedMessage={saveEditedMessage}
         handleThemedButtonClick={handleThemedButtonClick}
-        callback40={callback40}
-        callback42={callback42}
-        callback43={callback43}
+        createChatTitle={createChatTitle}
+        selectPrompt={selectPrompt}
+        selectNextPlaceholder={selectNextPlaceholder}
         handleEditMessage={handleEditMessage}
         handlePinMessage={handlePinMessage}
-        callback47={callback47}
+        checkIsExampleChat={checkIsExampleChat}
         cancelWaitingSend={cancelWaitingSend}
-        callback7={callback7}
+        openDraftEditor={openDraftEditor}
         canUseTemporaryChats={canUseTemporaryChats}
         character={character}
         chatFeatures={chatFeatures}
@@ -401,11 +401,11 @@ export function ChatSpaceBackground({
         db={db}
         deltaMessage={deltaMessage}
         divRef={divRef}
-        divRef2={divRef2}
-        chatMessagesScrollerRef={divRef3}
-        divRef4={divRef4}
-        divRef5={divRef5}
-        composerContainerRef={divRef6}
+        characterListRef={characterListRef}
+        chatMessagesScrollerRef={chatMessagesScrollerRef}
+        promptLibraryRef={promptLibraryRef}
+        composerAreaRef={composerAreaRef}
+        composerContainerRef={composerContainerRef}
         dx={dx}
         dy={dy}
         edittingIndex={edittingIndex}
@@ -418,15 +418,15 @@ export function ChatSpaceBackground({
         fallbackModel={fallbackModel}
         findCharacterByID={findCharacterByID}
         isAppDialogOpen={isAppDialogOpen}
-        flag11={flag11}
+        isMessageSplitEnabled={isMessageSplitEnabled}
         isVoiceInputButtonOpen={isVoiceInputButtonOpen}
-        flag2={flag2}
-        flag3={flag3}
-        flag4={flag4}
-        flag5={flag5}
-        flag6={flag6}
-        flag7={flag7}
-        flag8={flag8}
+        isHeaderBusy={isHeaderBusy}
+        isOutputSettingsOpen={isOutputSettingsOpen}
+        isCharacterListOpen={isCharacterListOpen}
+        hasSeenPromotion={hasSeenPromotion}
+        isPromptLibraryOpen={isPromptLibraryOpen}
+        isLicenseRequired={isLicenseRequired}
+        isTextInputFocused={isTextInputFocused}
         fontSize2={fontSize}
         footerMessage={footerMessage}
         getModelInfo={getModelInfo}
@@ -445,7 +445,7 @@ export function ChatSpaceBackground({
         handleSelectAll={handleSelectAll}
         handleWebSearchSourcesClick={handleWebSearchSourcesClick}
         hasUsageLimits={hasUsageLimits}
-        helper4={helper4}
+        cancelEditing={cancelEditing}
         handleThemedButtonClick2={handleThemedButtonClick2}
         handleAttachmentsParsed={handleAttachmentsParsed}
         handleSelected={handleSelected}
@@ -459,21 +459,21 @@ export function ChatSpaceBackground({
         isChatFeatureEnabledResult3={isChatFeatureEnabledResult3}
         isChatFeatureEnabledResult4={isChatFeatureEnabledResult4}
         isDragActive={isDragActive}
-        isMissing10={isMissing}
-        hasOutputSettings={isMissing2}
-        isMissing3={isMissing3}
-        usesManagedKeysOnly={isMissing5}
-        canUseOwnKeys={isMissing6}
-        canToggleThinking={isMissing8}
+        hasDraftContent={hasDraftContent}
+        hasOutputSettings={hasOutputSettings}
+        shouldShowDraftEditorButton={shouldShowDraftEditorButton}
+        usesManagedKeysOnly={usesManagedKeysOnly}
+        canUseOwnKeys={canUseOwnKeys}
+        canToggleThinking={canToggleThinking}
         isNewChat={isNewChat}
         isTemporaryChat={isTemporaryChat}
         supportedReasoningEfforts={supportedReasoningEfforts}
         loading={loading}
         lookupPluginByCallParam={lookupPluginByCallParam}
-        isAnonymousUser={matches}
-        matches4={matches4}
-        matches5={matches5}
-        canSelectMessages={matches6}
+        isAnonymousUser={isAnonymousUser}
+        isDraftEditorOpen={isDraftEditorOpen}
+        isChatInfoOpen={isChatInfoOpen}
+        canSelectMessages={canSelectMessages}
         maxLength={maxLength}
         memories={memories}
         lastMessage={message}
@@ -523,15 +523,15 @@ export function ChatSpaceBackground({
         setEnableBackgroundMode={setEnableBackgroundMode}
         setEnterToSend={setEnterToSend}
         setFlag={setFlag}
-        setFlag11={setFlag11}
-        setFlag12={setFlag12}
-        setFlag2={setFlag2}
-        setFlag3={setFlag3}
-        setFlag4={setFlag4}
-        setFlag5={setFlag5}
-        setFlag6={setFlag6}
-        setFlag8={setFlag8}
-        setFlag9={setFlag9}
+        setIsMessageSplitEnabled={setIsMessageSplitEnabled}
+        setIsVoiceInputOpen={setIsVoiceInputOpen}
+        setIsHeaderBusy={setIsHeaderBusy}
+        setIsOutputSettingsOpen={setIsOutputSettingsOpen}
+        setIsCharacterListOpen={setIsCharacterListOpen}
+        setHasSeenPromotion={setHasSeenPromotion}
+        setIsPromptLibraryOpen={setIsPromptLibraryOpen}
+        setIsTextInputFocused={setIsTextInputFocused}
+        setIsInputMultiline={setIsInputMultiline}
         setHiddenInputActions={setHiddenInputActions}
         setIsOpen={setIsOpen}
         setIsOpen2={setIsOpen2}
@@ -544,9 +544,9 @@ export function ChatSpaceBackground({
         setPinArtifacts={setPinArtifacts}
         setPlugin={setPlugin}
         setSelectedMessageUUIDs={setSelectedMessageUUIDs}
-        setState10={setState}
-        setDraftAttachments={setState3}
-        setPendingUploads={setState4}
+        setSelectedPrompt={setSelectedPrompt}
+        setDraftAttachments={setDraftAttachments}
+        setPendingUploads={setPendingUploads}
         showBuyButton={showBuyButton}
         showEstimatedCost2={showEstimatedCost}
         showFirstMsgTooltip={showFirstMsgTooltip}
@@ -561,12 +561,12 @@ export function ChatSpaceBackground({
         draftAttachments={draftAttachments}
         pendingUploads={pendingUploads}
         uploadProgressByFile={uploadProgressByFile}
-        state6={state6}
+        failedUploads={failedUploads}
         activeThinkingOptions={activeThinkingOptions}
         systemCharacters={systemCharacters}
         systemModels={systemModels}
         text={text}
-        text2={text2}
+        agentErrorType={agentErrorType}
         align={align}
         router={router}
         useClientSideModel={useClientSideModel}
@@ -575,8 +575,8 @@ export function ChatSpaceBackground({
         handleToggleChatInfo={handleToggleChatInfo}
         messageCharacterLimit={messageCharacterLimit}
         updateThinkingOptions={updateThinkingOptions}
-        value32={value32}
-        value33={value33}
+        clientSideModel={clientSideModel}
+        isProviderConfigured={isProviderConfigured}
         handleClearContext={handleClearContext}
         handleDeleteMessage={handleDeleteMessage}
         handleRegenerateMessage={handleRegenerateMessage}
@@ -586,7 +586,7 @@ export function ChatSpaceBackground({
         handleToolCallClick={handleToolCallClick}
         handleShowResponseInfo={handleShowResponseInfo}
         handleCompleted={handleCompleted}
-        value44={value44}
+        canContinueResponse={canContinueResponse}
         setPrimaryResponse={setPrimaryResponse}
         handleAddFinalizeResponseClicked={handleAddFinalizeResponseClicked}
         handleAddNewResponseClicked={handleAddNewResponseClicked}
@@ -596,9 +596,9 @@ export function ChatSpaceBackground({
         getGeneratorByResponseID={getGeneratorByResponseID}
         handleForkChat={handleForkChat}
         pinnedMessages={pinnedMessages}
-        value54={value54}
+        openPinnedMessages={openPinnedMessages}
         handleShareChat={handleShareChat}
-        value56={value56}
+        shareArtifact={shareArtifact}
         setIsTemporaryChat={setIsTemporaryChat}
         voiceAutoSend={voiceAutoSend}
         welcomeMessage={welcomeMessage}
@@ -608,7 +608,7 @@ export function ChatSpaceBackground({
         allowToShowCostEstimation={allowToShowCostEstimation}
         artifactsGroupsMap={artifactsGroupsMap}
         attachmentRegistry={attachmentRegistry}
-        callback47={callback47}
+        checkIsExampleChat={checkIsExampleChat}
         chatController={chatController}
         chatID={chatID}
         chatTitle={chatTitle}
@@ -624,9 +624,9 @@ export function ChatSpaceBackground({
         handleRegenerateTitleClicked={handleRegenerateTitleClicked}
         handleViewSnapshot={handleViewSnapshot}
         isTemporaryChat={isTemporaryChat}
-        isAnonymousUser={matches}
-        matches4={matches4}
-        matches5={matches5}
+        isAnonymousUser={isAnonymousUser}
+        isDraftEditorOpen={isDraftEditorOpen}
+        isChatInfoOpen={isChatInfoOpen}
         maxLength={maxLength}
         messages={messages}
         modelInfo={modelInfo}
@@ -637,7 +637,7 @@ export function ChatSpaceBackground({
         selectedMultimodelIDs={selectedMultimodelIDs}
         setPinArtifacts={setPinArtifacts}
         toolInfoLookup={toolInfoLookup}
-        value56={value56}
+        shareArtifact={shareArtifact}
       />
       {isChatFeatureEnabled("modelSettings", chatFeatures) && (
         <ModelSettingsDialog
@@ -682,7 +682,7 @@ export function ChatSpaceBackground({
         <PinnedMessages
           allPlugins={allPlugins}
           handlePinMessage={handlePinMessage}
-          callback48={callback48}
+          scrollToMessageIndex={scrollToMessageIndex}
           contentWidth3={contentWidth}
           fontSize2={fontSize}
           handleWebSearchSourcesClick={handleWebSearchSourcesClick}
@@ -695,23 +695,23 @@ export function ChatSpaceBackground({
         />
       </AppDialog>
       <WebSearchSourcesDialog
-        open={record.open}
+        open={sourcesDialog.open}
         setOpen={(open) =>
           setRecord((previousRecord) => ({
             ...previousRecord,
             open,
           }))
         }
-        sources={record.sources}
+        sources={sourcesDialog.sources}
       />
       <AppDialog
         data-element-id="chat-agent-info-dialog"
-        open={!!flag10}
-        setOpen={setFlag10}
+        open={!!viewedCharacter}
+        setOpen={setViewedCharacter}
         wide={true}
       >
-        {flag10
-          ? ((character2 = findCharacterByID(flag10.id)),
+        {viewedCharacter
+          ? ((character2 = findCharacterByID(viewedCharacter.id)),
             (modelInfo3 = character2?.isEnforceDefaultModel
               ? getModelInfo(character2?.defaultModel)
               : null),
@@ -749,7 +749,7 @@ export function ChatSpaceBackground({
           setOpen={setIsOpen4}
           modelID={fallbackModel}
           characterID={fallbackCharacter?.id}
-          pluginUUIDs={items5?.map((item) => item.uuid)}
+          pluginUUIDs={pluginsInUse?.map((item) => item.uuid)}
         />
       )}
       {inputQueue?.length ? (
@@ -771,7 +771,7 @@ export function ChatSpaceBackground({
         outputCustomInstructions={outputCustomInstructions}
         setOutputCustomInstructions={setOutputCustomInstructions}
         customInstructionsMaxLength={
-          matches9 ? messageCharacterLimit : undefined
+          hasCharacterLimit ? messageCharacterLimit : undefined
         }
         actionButtonClassNames={composerActionButtonClasses}
       />
@@ -794,29 +794,29 @@ export function ChatSpaceBackground({
         <SelectionPanel
           cssSelector={'[data-element-id="response-block"]'}
           onQuote={(event) => {
-            handleMessageContentUpdate((text5) => {
-              const text7 = text5 ? text5.trim() + "\n\n" : "";
-              return `${text7}> ${event.replace(/\n/g, "\n> ")}
+            handleMessageContentUpdate((draft) => {
+              const prefix = draft ? draft.trim() + "\n\n" : "";
+              return `${prefix}> ${event.replace(/\n/g, "\n> ")}
 
 `;
             });
             focusTextInput();
           }}
           onAsk={({ selectedText, position }) => {
-            setItems((previousItems) => [
+            setSideChats((previousItems) => [
               ...previousItems,
               {
                 id: uuidv4(),
                 question: selectedText,
                 historyMessages: messages,
-                modelID: value29?.id,
+                modelID: sideChatModel?.id,
                 position,
               },
             ]);
           }}
         />
       ) : null}
-      {items3.map((item) => (
+      {sideChats.map((item) => (
         <SideChat
           question={item.question}
           position={item.position}
@@ -839,7 +839,7 @@ export function ChatSpaceBackground({
             );
           }}
           onClose={() => {
-            setItems((previousItems) =>
+            setSideChats((previousItems) =>
               previousItems.filter(
                 (previousItem) => previousItem.id !== item.id,
               ),
@@ -853,7 +853,7 @@ export function ChatSpaceBackground({
         open={isOpen6}
         setOpen={setIsOpen6}
         title={
-          state10?.title ||
+          selectedPrompt?.title ||
           CoreI18n._({
             id: "mryL0B" /* Prompt Preview */,
           })
@@ -864,7 +864,7 @@ export function ChatSpaceBackground({
       >
         <Stack mt="4" space="4">
           <div className="whitespace-pre-wrap break-words text-sm">
-            {state10?.prompt || ""}
+            {selectedPrompt?.prompt || ""}
           </div>
           <Row justify="end" gap="2">
             <Button
@@ -882,8 +882,8 @@ export function ChatSpaceBackground({
               outlineOffset
               className="py-2.5 sm:text-base leading-normal"
               onClick={() => {
-                setFlag6(false);
-                callback42(state10);
+                setIsPromptLibraryOpen(false);
+                selectPrompt(selectedPrompt);
                 setIsOpen6(false);
               }}
             >
@@ -923,24 +923,24 @@ export function ChatSpaceBackground({
       />
       <AppDialog
         data-element-id="chat-share-artifact-dialog"
-        open={!!state2}
+        open={!!pluginInputRequest}
         setOpen={(open) => {
           if (!open) {
-            setState2(null);
+            setPluginInputRequest(null);
           }
         }}
         wide={true}
       >
-        {state2 ? (
+        {pluginInputRequest ? (
           <ShareArtifact
-            source={state2.source}
-            inputParams={state2.inputParams}
+            source={pluginInputRequest.source}
+            inputParams={pluginInputRequest.inputParams}
             title={chatTitle}
             onOpenManageSharedLinks={
               onOpenManageSharedLinks
-                ? (value6) => {
-                    setState2(null);
-                    onOpenManageSharedLinks(value6);
+                ? (shareType) => {
+                    setPluginInputRequest(null);
+                    onOpenManageSharedLinks(shareType);
                   }
                 : undefined
             }
@@ -959,8 +959,11 @@ export function ChatSpaceBackground({
         modelInfo={response ? getModelInfo(response.model) : undefined}
         showCostEstimation={allowToShowCostEstimation}
       />
-      {state8 ? (
-        <ImageViewerDialog {...state8} onClose={() => setState8(null)} />
+      {viewedImage ? (
+        <ImageViewerDialog
+          {...viewedImage}
+          onClose={() => setViewedImage(null)}
+        />
       ) : null}
     </ContainerBox>
   );

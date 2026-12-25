@@ -110,10 +110,10 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
   syncInitiatedOnDevice,
   unsubscribe,
   user,
-  value9,
+  value9: hasSyncedBefore,
   viewArchivedChats,
 }) {
-  const [value11] = p$(DEFAULT_SIDEBAR_COLOR_HUE);
+  const [storedSidebarColorHue] = p$(DEFAULT_SIDEBAR_COLOR_HUE);
   const [resetOpenAIProxyAt, setResetOpenAIProxyAt] = useResetOpenAIProxyAt(0);
   const [currentCompletionEndpoint, setCurrentCompletionEndpoint] =
     useCurrentCompletionEndpoint("https://api.openai.com/v1/chat/completions");
@@ -125,7 +125,7 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
       : licenseVerified === false);
   const sidebarColorHue = Number.isInteger(hostConfig?.sidebarColorHue)
     ? hostConfig?.sidebarColorHue
-    : value11;
+    : storedSidebarColorHue;
   const recordResult = useChatWorkspaceRecord({
     setDeletedMemoryIDs,
     chatStoreRef,
@@ -138,7 +138,7 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
     sidebarColorHue,
     viewArchivedChats,
   });
-  const callback6 = useCallback(() => {
+  const remindBackup = useCallback(() => {
     const cloudToken = Cookies.get("typingmindcloud_token");
     if (
       licenseVerified &&
@@ -146,14 +146,14 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
       !remindBackupDone &&
       !cloudToken
     ) {
-      callback14();
+      openBackupReminder();
     }
   }, [licenseVerified, remindBackupDone, hasValidActiveProvider]);
   const handleNewChatRequestedResult = useChatWorkspaceHandleNewChatRequested({
     recordResultCallback: recordResult.callback3,
     recordResultCallback2: recordResult.callback4,
     recordResultCallback3: recordResult.callback5,
-    callback6,
+    callback6: remindBackup,
     chatControllersRef,
     chatID,
     chatStoreRef,
@@ -180,11 +180,11 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
       autoDeleteArchivedChats,
       callback10: handleNewChatRequestedResult.callback10,
       hasSendFirstMessage,
-      callback17,
-      callback18,
+      callback17: applyLicenseToken,
+      callback18: refreshLicenseStatus,
       interval: interval2,
-      callback20,
-      callback21,
+      callback20: reloadIfSignedOut,
+      callback21: openChat,
       recordResultCallback: recordResult.callback5,
       callback9: handleNewChatRequestedResult.callback9,
       chatStoreRef,
@@ -215,7 +215,7 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
       setShowFirstMsgTooltip,
       setShowNotification,
       setThemeMode,
-      value9,
+      value9: hasSyncedBefore,
     }),
   );
   useEffect(
@@ -290,7 +290,7 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
       }
     }
   }, [licenseVerified, hostConfig, registerHandler, unsubscribe]);
-  const callback14 = () => {
+  const openBackupReminder = () => {
     if (
       [
         "https://setapp.typingcloud.com",
@@ -355,13 +355,14 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
     }
   }, [hostConfig, licenseVerified]);
   const getChatData = useCallback(
-    async (value) => await chatStoreRef.current.getChatData(value),
+    async (targetChatID) =>
+      await chatStoreRef.current.getChatData(targetChatID),
     [],
   );
   const hasSendFirstMessage = () =>
     !!new URLSearchParams(window.location.search).get("send-first-message");
-  const callback16 = useCallback(() => {
-    const { "send-first-message": value, ...query } = list.query;
+  const clearFirstMessageQuery = useCallback(() => {
+    const { "send-first-message": firstMessage, ...query } = list.query;
     list.push(
       {
         pathname: list.pathname,
@@ -373,11 +374,11 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
       },
     );
   }, [list]);
-  const callback17 = async (lastVerifiedToken) => {
+  const applyLicenseToken = async (lastVerifiedToken) => {
     setLastVerifiedToken(lastVerifiedToken);
     setLicensePayload(await verifyLicenseToken(lastVerifiedToken));
   };
-  const callback18 = useCallback(async () => {
+  const refreshLicenseStatus = useCallback(async () => {
     if (
       serverHostConfig?.managed === true &&
       !serverHostConfig?.requireLicenseKey &&
@@ -406,11 +407,11 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
       ) {
         const exp = licensePayload?.payload?.exp;
         if (exp) {
-          const value = Math.floor((exp - Date.now() / 1e3) / 86400);
+          const daysLeft = Math.floor((exp - Date.now() / 1e3) / 86400);
           console.warn(
-            `License verification failed. Current expiration date: ${value} days. `,
+            `License verification failed. Current expiration date: ${daysLeft} days. `,
           );
-          if (value < 3) {
+          if (daysLeft < 3) {
             setFlag15(true);
           }
         }
@@ -442,7 +443,7 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
     (licenseKey) =>
       interval(
         {
-          callback18,
+          callback18: refreshLicenseStatus,
           setFlag3,
           setLastVerifiedToken,
           setLicenseError,
@@ -458,7 +459,7 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
       setLicensePayload,
       setLicenseKey,
       setLastVerifiedToken,
-      callback18,
+      refreshLicenseStatus,
     ],
   );
   const nowRef = useRef(Date.now());
@@ -515,22 +516,26 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
       setIsOpen13(true);
     }
   }, [requiresManagedProvider, cloudTokenPayload, user]);
-  const callback20 = async () => {
+  const reloadIfSignedOut = async () => {
     if (requiresManagedProvider && user && !(await loadUser())) {
       window.location.reload();
     }
   };
-  const callback21 = useCallback(
-    (value, value3, { replaceURL = true } = {}) => {
+  const openChat = useCallback(
+    (chat, historyState, { replaceURL = true } = {}) => {
       if (replaceURL) {
-        window.history.replaceState(value3, undefined, "#chat=" + value.id);
+        window.history.replaceState(
+          historyState,
+          undefined,
+          "#chat=" + chat.id,
+        );
       }
-      setChatID(value.id);
+      setChatID(chat.id);
       setCurrentTab("chat");
-      setLastOpenedChatID(value.id);
-      setText(value.title);
+      setLastOpenedChatID(chat.id);
+      setText(chat.title);
       setDefaultEdittingIndex(-1);
-      if (value3?.search) {
+      if (historyState?.search) {
         setShouldScrollToMessage(Date.now());
       }
     },
@@ -544,9 +549,9 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
   );
   return {
     callback15: hasSendFirstMessage,
-    callback16,
+    callback16: clearFirstMessageQuery,
     callback19: interval2,
-    callback21,
+    callback21: openChat,
     handleNewChatRequestedResult,
     isMissing2,
     isOpen13: isOpen,

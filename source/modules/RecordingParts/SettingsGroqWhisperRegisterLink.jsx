@@ -25,15 +25,15 @@ export function SettingsGroqWhisperRegisterLink() {
   const chatRuntimeContext = useChatRuntimeContext();
   const [isDisabled, setIsDisabled] = useState(false);
   const [state, setState] = useState(null);
-  const [state2, setState2] = useState(null);
+  const [isTestSuccessful, setIsTestSuccessful] = useState(null);
   const [groqAPIKey, setGroqAPIKey] = useGroqAPIKey2("");
   const [groqWhisperModel, setGroqWhisperModel] =
     useGroqWhisperModel2("whisper-large-v3");
   const [groqWhisperPrompt, setGroqWhisperPrompt] = useGroqWhisperPrompt2("");
-  const [flag, setFlag] = useState(false);
-  const callback = async () => {
+  const [showAdvanced, setShowAdvanced] = useState(false);
+  const handleSave = async () => {
     setIsDisabled(true);
-    setState2(false);
+    setIsTestSuccessful(false);
     setState("");
     try {
       const response = await fetch(
@@ -56,7 +56,7 @@ export function SettingsGroqWhisperRegisterLink() {
         setIsDisabled(false);
         return;
       }
-      setState2(true);
+      setIsTestSuccessful(true);
     } catch (error) {
       setState(i18n._(messageFWsBTs3));
       console.error(error);
@@ -107,7 +107,7 @@ export function SettingsGroqWhisperRegisterLink() {
             />
             <ActionButton
               data-element-id="settings-groq-whisper-check-key-button"
-              onClick={() => callback()}
+              onClick={() => handleSave()}
               type="submit"
               disabled={isDisabled}
               gap="2"
@@ -119,7 +119,7 @@ export function SettingsGroqWhisperRegisterLink() {
             </ActionButton>
           </CenteredRow>
           {state ? <RedSmallNote>{state}</RedSmallNote> : null}
-          {state2 ? (
+          {isTestSuccessful ? (
             <GreenSmallBlock>
               <Trans id="eDPfNj" /* 🎉 Awesome. API Key is working! */ />
             </GreenSmallBlock>
@@ -133,15 +133,15 @@ export function SettingsGroqWhisperRegisterLink() {
       )}
       <TrailingLinkButton
         data-element-id="settings-groq-whisper-advanced-button"
-        onClick={() => setFlag(!flag)}
+        onClick={() => setShowAdvanced(!showAdvanced)}
       >
-        {flag ? (
+        {showAdvanced ? (
           <Trans id="9aHqty" /* Hide Advanced Options */ />
         ) : (
           <Trans id="PUO6ed" /* Show Advanced Options */ />
         )}
       </TrailingLinkButton>
-      {flag && (
+      {showAdvanced && (
         <>
           <Stack space="2">
             <FieldLabel weight="semibold" fixed>

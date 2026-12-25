@@ -49,11 +49,11 @@ export const ChatFilterSort = ({
 }) => {
   const [chatUniqeTags] = useChatUniqeTags([]);
   const { i18n } = useLingui();
-  const [id, setText] = useState("filter");
-  const [tags2, setState] = useState(tags);
-  const [elevenAPIKey, setValue] = useState("");
-  const [selectedModelIDs2, setState2] = useState(selectedModelIDs);
-  const [selectedOption2, setState3] = useState(selectedOption);
+  const [id, setId] = useState("filter");
+  const [tags2, setTags2] = useState(tags);
+  const [elevenAPIKey, setElevenAPIKey] = useState("");
+  const [selectedModelIDs2, setSelectedModelIDs2] = useState(selectedModelIDs);
+  const [selectedOption2, setSelectedOption2] = useState(selectedOption);
   const lowerCased = useDebouncedValue(elevenAPIKey, 500).toLowerCase();
   const items = useMemo(
     () =>
@@ -99,10 +99,10 @@ export const ChatFilterSort = ({
                   type: "filter-sort",
                 });
               }
-              setState(tags);
-              setState2(selectedModelIDs);
-              setState3(selectedOption);
-              setValue("");
+              setTags2(tags);
+              setSelectedModelIDs2(selectedModelIDs);
+              setSelectedOption2(selectedOption);
+              setElevenAPIKey("");
             }}
             aria-label={CoreI18n._({
               id: "QrWSOW" /* Filter and sort chats */,
@@ -156,7 +156,7 @@ export const ChatFilterSort = ({
                     data-element-id="chat-filter-sort-tabs"
                     tabList={tabList}
                     selectedTab={found}
-                    setSelectedTab={(selectedTab) => setText(selectedTab.id)}
+                    setSelectedTab={(selectedTab) => setId(selectedTab.id)}
                   />
                 </div>
                 {id === "filter" ? (
@@ -169,7 +169,7 @@ export const ChatFilterSort = ({
                       type="search"
                       autoComplete="off"
                       value={elevenAPIKey}
-                      onChange={(event) => setValue(event.target.value)}
+                      onChange={(event) => setElevenAPIKey(event.target.value)}
                     />
                     <Stack className="max-h-[260px]" overflow="yAuto" scrollbar>
                       {getModels.length > 0 ? (
@@ -218,7 +218,7 @@ export const ChatFilterSort = ({
                                       containerClassName={chatFilterRowClasses}
                                       labelClassName="min-w-0 truncate"
                                       onChange={() =>
-                                        setState2((previousState) =>
+                                        setSelectedModelIDs2((previousState) =>
                                           isChecked
                                             ? previousState.filter(
                                                 (getModelID) =>
@@ -287,10 +287,10 @@ export const ChatFilterSort = ({
                                       containerClassName={chatFilterRowClasses}
                                       labelClassName="min-w-0 truncate"
                                       onChange={() =>
-                                        setState((previousState) =>
+                                        setTags2((previousState) =>
                                           isChecked
                                             ? previousState.filter(
-                                                (item2) => item2.id !== item.id,
+                                                (tag) => tag.id !== item.id,
                                               )
                                             : [...previousState, item],
                                         )
@@ -340,7 +340,9 @@ export const ChatFilterSort = ({
                             type="radio"
                             checked={chatSortOption.id === selectedOption2}
                             className="h-5 w-5 bg-slate-100 border-slate-400 text-blue-600 focus:ring-blue-600 cursor-pointer"
-                            onChange={() => setState3(chatSortOption.id)}
+                            onChange={() =>
+                              setSelectedOption2(chatSortOption.id)
+                            }
                           />
                           <Text truncate weight="semibold">
                             {i18n._(chatSortOption.name)}
@@ -365,9 +367,9 @@ export const ChatFilterSort = ({
                       "me-auto",
                     )}
                     onClick={() => {
-                      setState([]);
-                      setState2([]);
-                      setState3(SORT_RECENT_FIRST);
+                      setTags2([]);
+                      setSelectedModelIDs2([]);
+                      setSelectedOption2(SORT_RECENT_FIRST);
                     }}
                   >
                     <Trans id="OfhWJH" /* Reset */ />
@@ -377,10 +379,10 @@ export const ChatFilterSort = ({
                     theme="transparent"
                     className={chatFilterButtonClasses}
                     onClick={() => {
-                      setState(tags);
-                      setState2(selectedModelIDs);
-                      setState3(selectedOption);
-                      setValue("");
+                      setTags2(tags);
+                      setSelectedModelIDs2(selectedModelIDs);
+                      setSelectedOption2(selectedOption);
+                      setElevenAPIKey("");
                       close();
                     }}
                   >
@@ -393,7 +395,7 @@ export const ChatFilterSort = ({
                       setTags(tags2);
                       setSelectedModelIDs(selectedModelIDs2);
                       setSelectedOption(selectedOption2);
-                      setValue("");
+                      setElevenAPIKey("");
                       close();
                     }}
                   >

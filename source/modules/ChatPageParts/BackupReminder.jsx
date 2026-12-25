@@ -21,7 +21,7 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
   const [lastReminded, setLastReminded] = useLastReminded(0);
   const [isChecked, setIsChecked] = useState(false);
   const [isChecked2, setIsChecked2] = useState(false);
-  const [flag, setFlag] = useState(false);
+  const [shouldRemind, setShouldRemind] = useState(false);
   useMountEffect(() => {
     if (remindBackupDone && Date.now() - (lastReminded || 0) > 2592e6) {
       setRemindBackupDone(false);
@@ -124,7 +124,7 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
           <Button
             data-element-id="remind-backup-sync-skip-button"
             onClick={() => {
-              setFlag(true);
+              setShouldRemind(true);
             }}
             type="submit"
             layout="inlineCenter"
@@ -140,7 +140,7 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
           </Button>
         </ResponsiveGrid>
       </Column>
-      {flag ? (
+      {shouldRemind ? (
         <Stack mt="4">
           <div className="text-orange-600 text-xs">
             <Trans
@@ -193,7 +193,7 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
                 setRemindBackupDone(true);
                 setLastReminded(Date.now());
               }
-              setFlag(false);
+              setShouldRemind(false);
               setIsChecked(false);
               setOpen(false);
             }}

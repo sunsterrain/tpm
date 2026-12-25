@@ -3,7 +3,7 @@ import { getLocalStorage } from "../Storage.jsx";
 export const migrateDefaultModelParameters = async () => {
   if (tryParseJson(getLocalStorage().getItem("TM_useDefaultModelParameters")))
     return;
-  const value = {};
+  const modelParameters = {};
   Object.entries({
     temperature: "TM_useDefaultTemperatureV2",
     presencePenalty: "TM_useDefaultPresencePenalty",
@@ -15,16 +15,16 @@ export const migrateDefaultModelParameters = async () => {
     promptCachingEnabled: "TM_useDefaultPromptCachingEnabled",
     reasoningEffort: "TM_useDefaultReasoningEffort",
     contextLimit: "TM_useDefaultContextLimit",
-  }).forEach(([key, value3]) => {
-    const tryParseJsonResult = getLocalStorage().getItem(value3)
-      ? tryParseJson(getLocalStorage().getItem(value3))
+  }).forEach(([key, parameterStorageKey]) => {
+    const tryParseJsonResult = getLocalStorage().getItem(parameterStorageKey)
+      ? tryParseJson(getLocalStorage().getItem(parameterStorageKey))
       : undefined;
     if (tryParseJsonResult !== undefined) {
-      value[key] = tryParseJsonResult;
+      modelParameters[key] = tryParseJsonResult;
     }
   });
   getLocalStorage().setItem(
     "TM_useDefaultModelParameters",
-    JSON.stringify(value),
+    JSON.stringify(modelParameters),
   );
 };

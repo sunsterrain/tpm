@@ -38,28 +38,28 @@ export function AdminLimitsAssignedLimitItem({
 }) {
   const { i18n, _ } = useLingui();
   const [group, setGroup] = useState(false);
-  const [limitGroups, setItems] = useState([]);
-  const [flag, setFlag] = useState(false);
-  const [flag2, setFlag2] = useState(false);
+  const [limitGroups, setLimitGroups] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isSaved, setIsSaved] = useState(false);
   const [text, setText] = useState("");
-  const callback = useCallback(async () => {
+  const loadLimits = useCallback(async () => {
     try {
-      setFlag(true);
+      setIsLoading(true);
       setText("");
       const response = await fetch("/api/hosted/limit-groups").then(
         (response) => response.json(),
       );
-      setItems(response);
+      setLimitGroups(response);
     } catch (error) {
       setText(messageFWsBTs2);
     } finally {
-      setFlag(false);
+      setIsLoading(false);
     }
   }, []);
   const handleLimitsFetching = useCallback(async () => {
     try {
       onLimitsFetching?.();
-      setFlag2(true);
+      setIsSaved(true);
       setText("");
       const uRLSearchParams = new URLSearchParams({
         entity: entity || "",
@@ -75,7 +75,7 @@ export function AdminLimitsAssignedLimitItem({
     } catch (error) {
       setText(messageFWsBTs2);
     } finally {
-      setFlag2(false);
+      setIsSaved(false);
     }
   }, []);
   const updateLimits = useCallback(
@@ -93,17 +93,17 @@ export function AdminLimitsAssignedLimitItem({
     [limitGroups],
   );
   useEffect(() => {
-    callback();
+    loadLimits();
     if (!isNewEntity) {
       handleLimitsFetching();
     }
-  }, [callback]);
+  }, [loadLimits]);
   return (
     <>
       <div>
         {text ? (
           <ErrorMessage mt="2"> {i18n._(text)}</ErrorMessage>
-        ) : flag2 ? (
+        ) : isSaved ? (
           <Stack mt="2">
             <LoadingSpinner />
           </Stack>
@@ -131,7 +131,7 @@ export function AdminLimitsAssignedLimitItem({
                         </Stack>
                         <ConfirmationButton
                           data-element-id="admin-limits-assigned-limit-delete-button"
-                          disabled={flag || disabled}
+                          disabled={isLoading || disabled}
                           onConfirmed={() => {
                             setLimits((previousLimits) =>
                               previousLimits.filter(
@@ -147,7 +147,7 @@ export function AdminLimitsAssignedLimitItem({
                       </SplitRow>
                       <SelectField
                         data-element-id="admin-limits-assigned-limit-ruleset-select"
-                        disabled={flag || disabled}
+                        disabled={isLoading || disabled}
                         variant="raisedLight"
                         scale="selectLoose"
                         rounded="md"
@@ -201,7 +201,7 @@ export function AdminLimitsAssignedLimitItem({
                     </Stack>
                     <SelectField
                       data-element-id="admin-limits-assigned-limit-target-select"
-                      disabled={flag || disabled}
+                      disabled={isLoading || disabled}
                       variant="raisedLight"
                       scale="selectLoose"
                       rounded="md"
@@ -249,7 +249,7 @@ export function AdminLimitsAssignedLimitItem({
                         <div className="relative z-10">
                           <PromptTagsInput
                             data-element-id="admin-limits-assigned-limit-user-groups-input"
-                            disabled={flag || disabled}
+                            disabled={isLoading || disabled}
                             tags={handleTagsOrgUserGroups({
                               tags: limit.userTags,
                               orgUserGroups,
@@ -299,7 +299,7 @@ export function AdminLimitsAssignedLimitItem({
             <div>
               <LinkButton
                 data-element-id="admin-limits-assigned-limit-add-button"
-                disabled={flag || disabled}
+                disabled={isLoading || disabled}
                 onClick={() => {
                   if (limitGroups.some(isNamedLimitGroup)) {
                     updateLimits();
@@ -336,7 +336,7 @@ export function AdminLimitsAssignedLimitItem({
           <AdminLimitsRulesetForm
             group={group}
             onSaved={(event) => {
-              callback();
+              loadLimits();
               setGroup(null);
               if (group.forLimitID) {
                 setLimits((previousLimits) =>

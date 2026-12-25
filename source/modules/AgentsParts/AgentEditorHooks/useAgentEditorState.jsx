@@ -42,41 +42,41 @@ export function useAgentEditorState({
   const [state, setState] = useState(
     character?.title || emptyAgentDefaults.title,
   );
-  const [avatarURL, setState2] = useState(
+  const [avatarURL, setAvatarURL] = useState(
     character?.avatarURL || pickRandomAvatarUrl(),
   );
-  const [agentEditorState, setState3] = useState(
+  const [agentEditorState, setAgentEditorState] = useState(
     character?.description || emptyAgentDefaults.description,
   );
-  const [instruction, setState4] = useState(
+  const [instruction, setInstruction] = useState(
     character?.instruction || emptyAgentDefaults.instruction,
   );
   const [enabled, setEnabled] = useState(
     character?.overrideSystemInstruction ||
       emptyAgentDefaults.overrideSystemInstruction,
   );
-  const [agentEditorState2, setState5] = useState(
+  const [agentEditorState2, setAgentEditorState2] = useState(
     character?.trainingExamples || emptyAgentDefaults.trainingExamples,
   );
-  const [agentEditorState3, setState6] = useState(
+  const [agentEditorState3, setAgentEditorState3] = useState(
     character?.conversationStarters || emptyAgentDefaults.conversationStarters,
   );
   const [dynamicContextEndpoints, setDynamicContextEndpoints] = useState(
     character?.dynamicContextEndpoints ||
       emptyAgentDefaults.dynamicContextEndpoints,
   );
-  const [trainingFiles, setState7] = useState(
+  const [trainingFiles, setTrainingFiles] = useState(
     character?.trainingFiles || emptyAgentDefaults.trainingFiles,
   );
-  const [welcomeMessage, setValue] = useState(
+  const [welcomeMessage, setWelcomeMessage] = useState(
     character?.welcomeMessage || emptyAgentDefaults.welcomeMessage,
   );
-  const [agentEditorStateFlag, setFlag] = useState(false);
-  const [agentEditorState4, setState8] = useState(
+  const [agentEditorStateFlag, setAgentEditorStateFlag] = useState(false);
+  const [agentEditorState4, setAgentEditorState4] = useState(
     showUserTags && !!character?.userTags?.length,
   );
-  const [agentEditorStateFlag2, setFlag2] = useState(false);
-  const [agentEditorState5, setState9] = useState(
+  const [agentEditorStateFlag2, setAgentEditorStateFlag2] = useState(false);
+  const [agentEditorState5, setAgentEditorState5] = useState(
     character?.userTags?.map((userTag) => ({
       id: userTag,
     })) || emptyAgentDefaults.userTags,
@@ -87,16 +87,18 @@ export function useAgentEditorState({
       name: category,
     })) || emptyAgentDefaults.categories,
   );
-  const [isExcludedForUserTags, setState10] = useState(
+  const [isExcludedForUserTags, setIsExcludedForUserTags] = useState(
     character?.isExcludedForUserTags ||
       emptyAgentDefaults.isExcludedForUserTags,
   );
-  const [defaultModel, setState11] = useState(character?.defaultModel || null);
+  const [defaultModel, setDefaultModel] = useState(
+    character?.defaultModel || null,
+  );
   const [enabled2, setEnabled2] = useState(
     character?.isEnforceDefaultModel ||
       emptyAgentDefaults.isEnforceDefaultModel,
   );
-  const [assignedPlugins, setState12] = useState(
+  const [assignedPlugins, setAssignedPlugins] = useState(
     character?.assignedPlugins || emptyAgentDefaults.assignedPlugins,
   );
   const [enabled3, setEnabled3] = useState(
@@ -159,16 +161,16 @@ export function useAgentEditorState({
       emptyAgentDefaults.isEnforceModelParameters,
   );
   const [modelParameters, setModelParameters] = useReducer(
-    (value, value5) => ({
-      ...value,
-      ...value5,
+    (parameters, changes) => ({
+      ...parameters,
+      ...changes,
     }),
     {
       ...defaultModelParameters,
       ...character?.modelParameters,
     },
   );
-  const [trainingDataAcessibility, setState13] = useState(
+  const [trainingDataAcessibility, setTrainingDataAcessibility] = useState(
     character
       ? character.trainingDataAcessibility
       : emptyAgentDefaults.trainingDataAcessibility,
@@ -179,7 +181,7 @@ export function useAgentEditorState({
       name: trainingDataTag,
     })) || emptyAgentDefaults.trainingDataTags,
   );
-  const [pinned, setState14] = useState(
+  const [pinned, setPinned] = useState(
     character?.pinned ?? emptyAgentDefaults.pinned,
   );
   const [enabled6, setEnabled6] = useState(!!character?.memoryEnabled);
@@ -187,11 +189,11 @@ export function useAgentEditorState({
     character?.temporaryChatByDefault ??
       emptyAgentDefaults.temporaryChatByDefault,
   );
-  const [agentEditorStateFlag3, setFlag3] = useState(false);
+  const [agentEditorStateFlag3, setAgentEditorStateFlag3] = useState(false);
   const [limits, setLimits] = useState(
     character?.appliedLimits || emptyAgentDefaults.appliedLimits,
   );
-  const [agentEditorStateFlag4, setFlag4] = useState(false);
+  const [agentEditorStateFlag4, setAgentEditorStateFlag4] = useState(false);
   const [modelToAutoFillCharacter, setModelToAutoFillCharacter] =
     useModelToAutoFillCharacter("gpt-5-mini");
   const getModelToAutoFillCharacter = useMemo(
@@ -206,7 +208,7 @@ export function useAgentEditorState({
   const inputRef = useRef(null);
   const textareaRef = useRef(null);
   const ref = useRef(null);
-  const value7 = useChatRuntimeContext().userCanUse("fillContentWithAI");
+  const canFillWithAI = useChatRuntimeContext().userCanUse("fillContentWithAI");
   const showModelSection2 =
     showModelSection || character?.trainingFiles?.length > 0;
   useEffect(() => {
@@ -215,7 +217,7 @@ export function useAgentEditorState({
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
-  const callback = () => ({
+  const getAgentData = () => ({
     title: state,
     pinned,
     temporaryChatByDefault: enabled7,
@@ -248,10 +250,10 @@ export function useAgentEditorState({
   });
   const {
     amount,
-    handleForEach: callback3,
-    handleSaveAgent: callback4,
-    handleUpdate: callback5,
-    callback8,
+    handleForEach: addTrainingFiles,
+    handleSaveAgent,
+    handleUpdate,
+    callback8: closeIfConfirmed,
     renderFieldset,
     handleKeyDown,
     agentEditorActionsItems,
@@ -260,7 +262,7 @@ export function useAgentEditorState({
     _,
     allowSelectModelAutoFill,
     availableModels,
-    callback,
+    callback: getAgentData,
     character,
     dynamicContextEndpoints,
     enabled2,
@@ -275,15 +277,15 @@ export function useAgentEditorState({
     onAdd,
     onCancel,
     onUpdate,
-    setFlag,
+    setFlag: setAgentEditorStateFlag,
     setModelToAutoFillCharacter,
     setState,
-    setState10,
-    setState2,
-    setState3,
-    setState4,
-    setState5,
-    setValue2: setValue,
+    setState10: setIsExcludedForUserTags,
+    setState2: setAvatarURL,
+    setState3: setAgentEditorState,
+    setState4: setInstruction,
+    setState5: setAgentEditorState2,
+    setValue2: setWelcomeMessage,
     state,
     defaultModel,
     avatarURL,
@@ -293,15 +295,15 @@ export function useAgentEditorState({
     userCategories,
     welcomeMessage,
     getModelToAutoFillCharacter,
-    value7,
+    value7: canFillWithAI,
   });
   return {
     _,
     amount,
-    callback3,
-    callback4,
-    callback5,
-    callback8,
+    callback3: addTrainingFiles,
+    callback4: handleSaveAgent,
+    callback5: handleUpdate,
+    callback8: closeIfConfirmed,
     renderFieldset,
     dynamicContextEndpoints,
     enabled,
@@ -331,29 +333,29 @@ export function useAgentEditorState({
     setEnabled5,
     setEnabled6,
     setEnabled7,
-    setFlag2,
-    setFlag3,
-    setFlag4,
+    setFlag2: setAgentEditorStateFlag2,
+    setFlag3: setAgentEditorStateFlag3,
+    setFlag4: setAgentEditorStateFlag4,
     setLimits,
     setModelParameters,
     setSpeechSettings,
     setState,
-    setState10,
-    setState11,
-    setState12,
-    setState13,
-    setState14,
-    setState2,
-    setState3,
-    setState4,
-    setState5,
-    setState6,
-    setState7,
-    setState8,
-    setState9,
+    setState10: setIsExcludedForUserTags,
+    setState11: setDefaultModel,
+    setState12: setAssignedPlugins,
+    setState13: setTrainingDataAcessibility,
+    setState14: setPinned,
+    setState2: setAvatarURL,
+    setState3: setAgentEditorState,
+    setState4: setInstruction,
+    setState5: setAgentEditorState2,
+    setState6: setAgentEditorState3,
+    setState7: setTrainingFiles,
+    setState8: setAgentEditorState4,
+    setState9: setAgentEditorState5,
     setTags,
     setTags2,
-    setValue2: setValue,
+    setValue2: setWelcomeMessage,
     speechSettings,
     state,
     isExcludedForUserTags,

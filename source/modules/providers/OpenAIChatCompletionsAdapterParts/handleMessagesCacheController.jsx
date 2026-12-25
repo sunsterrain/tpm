@@ -13,7 +13,7 @@ export const handleMessagesCacheController = async ({
 }) => {
   const { totalSizeInMB } = summarizeAttachmentSizes(messages);
   const _ = pdfSupported && totalSizeInMB <= 50;
-  const callback = async (attachment) => {
+  const convertLocalAttachment = async (attachment) => {
     let url;
     if (attachment.metadata?.localBlobID) {
       if (!blobStorageController)
@@ -52,10 +52,10 @@ export const handleMessagesCacheController = async ({
         const filtered = (
           await Promise.all(
             message.content.map(async (attachment) => {
-              const value = g(attachment);
-              if (value) return value;
+              const convertedPart = g(attachment);
+              if (convertedPart) return convertedPart;
               if (attachment.type === "tm_image_file")
-                return await callback(attachment);
+                return await convertLocalAttachment(attachment);
               if (["tm_text_file", "tm_blob_file"].includes(attachment.type)) {
                 if (
                   _ &&
@@ -113,11 +113,11 @@ export const handleMessagesCacheController = async ({
       if (message.role === "assistant") {
         const content = await Promise.all(
           message.content.map(async (attachment) => {
-            const value2 = g(attachment);
+            const convertedPart = g(attachment);
             return (
-              value2 ||
+              convertedPart ||
               (attachment.type === "tm_image_file"
-                ? await callback(attachment)
+                ? await convertLocalAttachment(attachment)
                 : attachment)
             );
           }),

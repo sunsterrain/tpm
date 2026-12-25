@@ -18,24 +18,24 @@ export function AccountDialog({
   opensAfterLogin = false,
 }) {
   const { _ } = useLingui();
-  const [flag, setFlag] = useState(false);
+  const [isBusy, setIsBusy] = useState(false);
   const { user } = useHostedUser();
   const isMissing = !!user && user.externalUserID !== "anonymous";
   useMfaVerificationStatus({
     enabled: showSecurity && isMissing,
   });
   const isOpen = !!target;
-  const [target2, setState] = useState(target);
+  const [target2, setTarget2] = useState(target);
   const [count, setCount] = useState(0);
-  const [isOpen2, setState2] = useState(isOpen);
+  const [isOpen2, setIsOpen2] = useState(isOpen);
   if (isOpen !== isOpen2) {
-    setState2(isOpen);
+    setIsOpen2(isOpen);
     if (isOpen) {
       setCount((previousCount) => previousCount + 1);
     }
   }
   if (target && target !== target2) {
-    setState(target);
+    setTarget2(target);
   }
   useMountEffect(() => {
     if (!opensAfterLogin) return;
@@ -48,11 +48,11 @@ export function AccountDialog({
     }
   });
   const setOpen = () => {
-    if (!flag) {
+    if (!isBusy) {
       setTarget(null);
     }
   };
-  const handleBusyChange = useCallback((flag2) => setFlag(flag2), []);
+  const handleBusyChange = useCallback((busy) => setIsBusy(busy), []);
   return (
     <AppDialog
       data-element-id="account-dialog"
@@ -69,7 +69,7 @@ export function AccountDialog({
         >
           <Trans id="AeXO77" /* Account */ />
         </DialogTitle>
-        {flag ? null : (
+        {isBusy ? null : (
           <ThemedButton
             data-element-id="account-dialog-close-button"
             theme="transparent"

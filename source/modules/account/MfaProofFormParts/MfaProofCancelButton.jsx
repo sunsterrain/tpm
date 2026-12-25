@@ -37,33 +37,33 @@ export function MfaProofCancelButton({
   onMethodChange,
   disabled = false,
   unavailableMessage,
-  "data-element-id": value,
+  "data-element-id": elementID,
 }) {
   const hasAuthenticator2 = hasAuthenticator || allowRecoveryCode;
-  const [_, callback] = useState(canUsePasskey ? "passkey" : "code");
-  const [flag, setFlag] = useState(false);
+  const [_, setMethod] = useState(canUsePasskey ? "passkey" : "code");
+  const [isAuthenticating, setIsAuthenticating] = useState(false);
   const [state, setState] = useState(null);
-  const [flag2, setFlag2] = useState(false);
-  const error2 = flag2 ? null : error;
+  const [isErrorDismissed, setIsErrorDismissed] = useState(false);
+  const visibleError = isErrorDismissed ? null : error;
   const handleSubmit = async (proof) => {
-    setFlag2(false);
+    setIsErrorDismissed(false);
     await onSubmit(proof);
   };
-  const callback2 = (value3) => {
+  const chooseMethod = (nextMethod) => {
     setState(null);
-    setFlag2(true);
-    callback(value3);
-    if (value3 === "passkey") {
+    setIsErrorDismissed(true);
+    setMethod(nextMethod);
+    if (nextMethod === "passkey") {
       onMethodChange?.("passkey");
     } else {
       onMethodChange?.(hasAuthenticator ? "totp" : "recovery_code");
     }
   };
   const handleClick = async () => {
-    setFlag(true);
+    setIsAuthenticating(true);
     setState(null);
     const { proof, error } = await authenticateWithPasskey();
-    setFlag(false);
+    setIsAuthenticating(false);
     if (error) {
       setState(
         getMfaErrorMessage({
@@ -76,7 +76,7 @@ export function MfaProofCancelButton({
   };
   if (!canUsePasskey && !hasAuthenticator2)
     return (
-      <Column data-element-id={value} gap="3">
+      <Column data-element-id={elementID} gap="3">
         <WarningAlert className={joinClassNames(WARNING_NOTICE_CLASS)}>
           <Stack minZero grow>
             {unavailableMessage}
@@ -98,13 +98,13 @@ export function MfaProofCancelButton({
   if (_ === "code" || !canUsePasskey)
     return (
       <MfaCodeForm
-        data-element-id={value}
+        data-element-id={elementID}
         submitLabel={submitLabel}
         submitTheme={submitTheme}
         onSubmit={handleSubmit}
         onCancel={onCancel}
         loading={loading}
-        error={error2}
+        error={visibleError}
         errorAction={errorAction}
         allowRecoveryCode={allowRecoveryCode}
         allowAuthenticator={hasAuthenticator}
@@ -119,7 +119,7 @@ export function MfaProofCancelButton({
               data-element-id="mfa-use-passkey-button"
               className="py-1"
               disabled={loading || disabled}
-              onClick={() => callback2("passkey")}
+              onClick={() => chooseMethod("passkey")}
             >
               <Trans id="IPYRha" /* Use a passkey instead */ />
             </TextLinkButton>
@@ -127,10 +127,10 @@ export function MfaProofCancelButton({
         }
       />
     );
-  const isDisabled = loading || flag;
-  const error3 = state || error2;
+  const isDisabled = loading || isAuthenticating;
+  const displayedError = state || visibleError;
   return (
-    <Column data-element-id={value} gap="2">
+    <Column data-element-id={elementID} gap="2">
       {showHelp ? (
         <MutedText as="p">
           <Trans
@@ -145,7 +145,7 @@ export function MfaProofCancelButton({
             data-element-id="mfa-use-code-button"
             className="-my-2.5 py-2.5"
             disabled={isDisabled || disabled}
-            onClick={() => callback2("code")}
+            onClick={() => chooseMethod("code")}
           >
             {hasAuthenticator ? (
               <Trans id="ThpfvJ" /* Use your authenticator app instead */ />
@@ -155,7 +155,7 @@ export function MfaProofCancelButton({
           </TextLinkButton>
         </Column>
       ) : null}
-      {error3 ? (
+      {displayedError ? (
         <Row
           role="alert"
           align="start"
@@ -165,7 +165,7 @@ export function MfaProofCancelButton({
         >
           <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
           <Stack minZero grow>
-            <div>{error3}</div>
+            <div>{displayedError}</div>
             {errorAction && !state ? <Stack mt="2">{errorAction}</Stack> : null}
           </Stack>
         </Row>

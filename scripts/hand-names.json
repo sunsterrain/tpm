@@ -823,5 +823,224 @@
       "helper3": "readKnowledgeDocument",
       "value30": "getScopedMemories"
     }
+  },
+  "props": {
+    "DocumentPreviewViews/AttachmentViewerPanel.jsx": {
+      "I10": "loadStatus",
+      "B10": "downloadFailed",
+      "h": "preview",
+      "el": "title"
+    },
+    "MessageContentViews/ResponseTimestampButton.jsx": {
+      "J10": "_",
+      "el": "editedAt"
+    },
+    "SettingsViews/AddPromptButton.jsx": {
+      "em2": "showPrompts",
+      "ef2": "allPrompts",
+      "ep2": "selectedTags",
+      "ev2": "taggedPrompts",
+      "h": "userPrompts",
+      "m": "setUserPrompts"
+    },
+    "AccountParts/CloudFilesViews/CloudFilesClearSelectionButton.jsx": {
+      "H10": "files",
+      "h": "isBusy"
+    },
+    "AccountParts/CloudFilesViews/CloudFilesSelectAllCheckbox.jsx": {
+      "H10": "files",
+      "h": "isBusy",
+      "w": "setPendingFileID"
+    },
+    "AccountParts/CloudSubscriptionViews/CloudSyncPaddleSubscriptionItem.jsx": {
+      "I10": "setQuantity",
+      "W10": "subscriptionItems",
+      "h": "selectedPriceID",
+      "ei2": "changeQuantity",
+      "w": "isUpdating",
+      "C10": "errorMessage",
+      "m": "setStep",
+      "_": "selectedQuantity"
+    },
+    "AgentsParts/AgentEditorViews/AgentHeader.jsx": {
+      "D10": "_"
+    },
+    "AgentsParts/AgentEditorViews/AgentIdentity.jsx": {
+      "D10": "_"
+    },
+    "AgentsParts/AgentEditorViews/AgentsEditorAssignPluginsCheckbox.jsx": {
+      "D10": "_"
+    },
+    "AgentsParts/AgentEditorViews/AgentMemory.jsx": {
+      "D10": "_"
+    },
+    "AgentsParts/AgentLibraryViews/StaticCategoryNavigation.jsx": {
+      "em2": "mustSignIn",
+      "F10": "showAgents",
+      "ey2": "renderAgentAction",
+      "O10": "userCharacters"
+    },
+    "ChatPageParts/ChatSearchViews/SearchInput.jsx": {
+      "G10": "closeSearch",
+      "N10": "searchText",
+      "R10": "matchingChats",
+      "W10": "matchingNavItems",
+      "H10": "matchingToggleItems"
+    },
+    "ChatPageParts/ChatSidebarViews/SidebarBeginningPart.jsx": {
+      "K10": "searchText"
+    },
+    "ChatPageParts/ChatSidebarViews/SidebarMiddlePart.jsx": {
+      "tr2": "visibleFolders",
+      "tm2": "renderFolder"
+    },
+    "ChatPageParts/EnabledPluginsViews/PluginsNavMenuButton.jsx": {
+      "Y10": "renderPluginGroup",
+      "w": "setEnabledPluginsOnOpen",
+      "O10": "enabledPlugins",
+      "K10": "otherPlugins",
+      "H10": "mcpPlugins",
+      "G10": "skillPlugins",
+      "L10": "providerPlugins",
+      "V10": "shortcuts",
+      "_": "plugins"
+    },
+    "ChatPageParts/ImportDataDialogViews/ImportDataDialog.jsx": {
+      "ec2": "importStep",
+      "ex2": "isImporting",
+      "er2": "statusMessage",
+      "em2": "showFailedItems"
+    },
+    "ChatPageParts/LicensePricingViews/PricingPlanItem.jsx": {
+      "w": "promotion"
+    },
+    "ChatPageParts/LandingPageViews/LandingBuyLicenseButton.jsx": {
+      "m": "_"
+    },
+    "ChatPageParts/LandingPageViews/LandingTrustpilotReviewLink.jsx": {
+      "m": "_"
+    },
+    "ChatPageParts/ChatWorkspaceViews/WorkspaceLayout.jsx": {
+      "m": "pageTitle"
+    },
+    "ChatPageParts/OrganizationLoginViews/OrgLoginPanel.jsx": {
+      "N10": "isSubmitting",
+      "W10": "hasCaptchaError",
+      "w": "setEmailLoginRequested",
+      "el": "showEmailLogin"
+    },
+    "ChatPageParts/SidebarChatItemViews/ChatItemSelectPanel.jsx": {
+      "S10": "isRenaming",
+      "A10": "titleInputRef",
+      "R10": "saveTitle",
+      "U10": "cancelRename",
+      "F10": "getSyncFailureLabel"
+    },
+    "MessageContentParts/ConversationMessagesViews/ResponseBlock.jsx": {
+      "tm2": "renderBlock",
+      "ta2": "toolArgumentsText",
+      "eQ": "showAudio",
+      "eG": "isTruncated"
+    },
+    "ModelsParts/CustomModelEditorSections/CustomModelManualForm.jsx": {
+      "id2": "selectedTabID"
+    },
+    "ModelsParts/CustomModelEditorViews/ModelApiOptions.jsx": {
+      "G10": "getExamplePlaceholder",
+      "eC": "authType",
+      "Z10": "_"
+    },
+    "ModelsParts/CustomModelEditorViews/CustomModelCapabilitiesAutoCheckCheckbox.jsx": {
+      "Z10": "_"
+    },
+    "ModelsParts/CustomModelEditorViews/ModelHeaders.jsx": {
+      "Z10": "_"
+    },
+    "ModelsParts/ModelDetailsViews/ModelsDetailEditButton.jsx": {
+      "O10": "isDuplicating",
+      "P10": "renderPrice",
+      "E10": "capabilities",
+      "A10": "showMore"
+    },
+    "PluginsParts/McpStoreViews/McpsStoreDetailBreadcrumbButton.jsx": {
+      "O10": "setShowAllTools",
+      "_": "showAllTools",
+      "w": "selectedServer",
+      "C10": "isExpanded"
+    },
+    "PluginsParts/PluginEditorViews/PluginsEditorModeTab.jsx": {
+      "U10": "_"
+    },
+    "PluginsParts/PluginManagerViews/PluginsManagerStoreTab.jsx": {
+      "ek2": "tabs",
+      "Y10": "searchText",
+      "G10": "selectedPluginIDs",
+      "ew2": "stopBulkAction",
+      "W10": "isBulkUpdating",
+      "ee2": "filteredPlugins",
+      "es2": "mcpPlugins",
+      "ea2": "skillPlugins",
+      "et2": "providerPlugins",
+      "el": "otherPlugins"
+    },
+    "PluginsParts/PluginManagerViews/PluginsManagerBackButton.jsx": {
+      "h": "setUserMcpConnections",
+      "W10": "isBulkUpdating"
+    },
+    "SettingsPanelParts/DataSettingsViews/SettingsDataCalculateButton.jsx": {
+      "eP": "storedDataSummary",
+      "eL": "progressText",
+      "ev2": "exportedData",
+      "e_2": "downloadLinks",
+      "ex2": "confirmationText",
+      "eE": "errorMessage"
+    },
+    "account/AccountSecuritySectionViews/AccountSecuritySection.jsx": {
+      "I10": "_",
+      "eP": "submitSecurityForm"
+    },
+    "chat/AttachmentAndImageViewerViews/ImageViewerDialog.jsx": {
+      "_": "view",
+      "F10": "isDownloading",
+      "S10": "pointersRef",
+      "O10": "isAnimating",
+      "H10": "isDragging"
+    },
+    "chat/AttachmentAndImageViewerViews/AttachmentItem.jsx": {
+      "F10": "hasProgress",
+      "R10": "_",
+      "D10": "isRenaming"
+    },
+    "chat/ChatFilesPanelViews/ChatInfoPanel.jsx": {
+      "ex2": "allMessages",
+      "em2": "usedModels",
+      "el": "tabs"
+    },
+    "plugins/McpSetupPanelViews/McpSetupLearnMoreLink.jsx": {
+      "N10": "isConnecting",
+      "W10": "connectToServer",
+      "L10": "changeServerURL",
+      "_": "serverURL",
+      "I10": "stopPolling",
+      "S10": "connectorType",
+      "V10": "selectConnectorType",
+      "T10": "connectionStatus"
+    },
+    "ChatPageParts/ChatComposerViews/ChatHeader.jsx": {
+      "oe2": "generateChatTitle"
+    },
+    "ChatPageParts/ChatComposerViews/ConversationBody.jsx": {
+      "dJ": "shareArtifact",
+      "eP": "errorText",
+      "eT": "agentErrorType"
+    },
+    "ChatPageParts/ChatComposerViews/ComposerActions.jsx": {
+      "ng2": "openEditor"
+    },
+    "ChatPageParts/ChatComposerViews/ComposerTextArea.jsx": {
+      "aj2": "showPromptSuggestions",
+      "ol2": "selectPrompt",
+      "oo2": "acceptAutocomplete"
+    }
   }
 }

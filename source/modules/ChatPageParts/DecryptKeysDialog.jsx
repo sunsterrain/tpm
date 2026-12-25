@@ -22,7 +22,7 @@ import { joinClassNames } from "../ui/joinClassNames.jsx";
 export function DecryptKeysDialog({ open, setOpen, setDecryptPassword }) {
   const { providers, getProviderSettingsByID, resetPasswordSettings } =
     useProviders();
-  const [value, setValue] = useState("");
+  const [password, setPassword] = useState("");
   const [text, setText] = useState("");
   const [userProfiles] = useUserProfiles2([]);
   const styledTextInputRef = useRef();
@@ -46,7 +46,7 @@ export function DecryptKeysDialog({ open, setOpen, setDecryptPassword }) {
       }),
     [providers, getProviderSettingsByID],
   );
-  const items2 = useMemo(
+  const providerKeys = useMemo(
     () =>
       userProfiles.flatMap((userProfile) =>
         userProfile?.providerSettings
@@ -66,20 +66,20 @@ export function DecryptKeysDialog({ open, setOpen, setDecryptPassword }) {
       ),
     [providers, userProfiles],
   );
-  const value3 = useMemo(
+  const hasEncryptedKeys = useMemo(
     () =>
-      [...items, ...items2].some(
+      [...items, ...providerKeys].some(
         (item) => typeof item == "string" && item.startsWith("encrypted-"),
       ),
-    [items, items2],
+    [items, providerKeys],
   );
   useMountEffect(() => {
     setTimeout(() => {
-      if (value3) {
+      if (hasEncryptedKeys) {
         setOpen(true);
       }
     }, 500);
-  }, [value3, setOpen]);
+  }, [hasEncryptedKeys, setOpen]);
   useEffect(() => {
     if (open) {
       setTimeout(() => {
@@ -95,20 +95,20 @@ export function DecryptKeysDialog({ open, setOpen, setDecryptPassword }) {
   };
   const handleForEach = async () => {
     try {
-      if (!value) return;
+      if (!password) return;
       setText("");
-      let flag = false;
-      [...items, ...items2]
+      let isPasswordValid = false;
+      [...items, ...providerKeys]
         .filter(
           (item) => typeof item == "string" && item.startsWith("encrypted-"),
         )
         .forEach((item) => {
-          if (decryptPayload(item, value)) {
-            flag = true;
+          if (decryptPayload(item, password)) {
+            isPasswordValid = true;
           }
         });
-      if (flag) {
-        setDecryptPassword(value);
+      if (isPasswordValid) {
+        setDecryptPassword(password);
         setOpen(false);
       } else
         setText(
@@ -156,17 +156,17 @@ export function DecryptKeysDialog({ open, setOpen, setDecryptPassword }) {
             placeholder={i18n._({
               id: "f7sXvi" /* Enter password */,
             })}
-            value={value}
+            value={password}
             autoComplete="off"
             aria-labelledby={id}
-            onChange={(event) => setValue(event.target.value)}
+            onChange={(event) => setPassword(event.target.value)}
             ref={styledTextInputRef}
           />
           {text ? <ErrorNotice role="alert">{text}</ErrorNotice> : null}
           <ThemedButton
             data-element-id="api-keys-decrypt-unlock-button"
             type="submit"
-            disabled={!value}
+            disabled={!password}
             className="w-full"
           >
             <LockIcon className="w-4 h-4" />

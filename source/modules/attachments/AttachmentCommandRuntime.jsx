@@ -57,7 +57,7 @@ const handleAttachment = async ({ attachment }) => {
   });
 };
 const handleAttachmentModelInfo = async ({ attachment, modelInfo }) => {
-  const value = (({ attachment, modelInfo }) => {
+  const unsupportedReason = (({ attachment, modelInfo }) => {
     const name = attachment.metadata?.name || attachment.id;
     if (
       attachment.type === "tm_text_file" ||
@@ -80,7 +80,7 @@ const handleAttachmentModelInfo = async ({ attachment, modelInfo }) => {
     attachment,
     modelInfo,
   });
-  if (value) throw new AttachmentCommandError(value);
+  if (unsupportedReason) throw new AttachmentCommandError(unsupportedReason);
   return [
     {
       type: "text",

@@ -8,14 +8,14 @@ export function LabeledCheckbox({
   disabled,
   labelClassName,
   containerClassName,
-  "data-element-id": value,
-  "data-element-key": value2,
+  "data-element-id": elementID,
+  "data-element-key": elementKey,
   ...rest
 }) {
   return (
     <label
-      data-element-id={value}
-      data-element-key={value2}
+      data-element-id={elementID}
+      data-element-key={elementKey}
       className={joinClassNames(
         "flex items-center gap-x-2",
         containerClassName,

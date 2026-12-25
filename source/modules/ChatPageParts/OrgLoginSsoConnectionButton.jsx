@@ -9,15 +9,15 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 export function OrgLoginSsoConnectionButton({ hostConfig }) {
   const { _ } = useLingui();
-  const [flag, setFlag] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [state, setState] = useState(null);
   const [items, setItems] = useState([]);
   const [isChecked, setIsChecked] = useState(false);
   useEffect(() => {
-    callback();
+    loadConnections();
   }, []);
-  const callback = async () => {
-    setFlag(true);
+  const loadConnections = async () => {
+    setIsLoading(true);
     setState("");
     try {
       const response = await fetch("/api/hosted/public-sso-connections", {
@@ -29,12 +29,12 @@ export function OrgLoginSsoConnectionButton({ hostConfig }) {
       if (response.status >= 400) {
         const responseData = await response.json();
         setState(responseData.userMessage || genericErrorMessage);
-        setFlag(false);
+        setIsLoading(false);
         return;
       }
       if (!response.ok) {
         setState(genericErrorMessage);
-        setFlag(false);
+        setIsLoading(false);
         return;
       }
       const responseData = await response.json();
@@ -43,12 +43,12 @@ export function OrgLoginSsoConnectionButton({ hostConfig }) {
       setState(genericErrorMessage);
       console.error(error);
     }
-    setFlag(false);
+    setIsLoading(false);
   };
   return (
     <div>
       <div className="max-w-3xl mx-auto">
-        {flag ? (
+        {isLoading ? (
           <Stack layout="row" align="center" justify="center" padding="4">
             <LoadingSpinner />
           </Stack>

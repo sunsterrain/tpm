@@ -241,30 +241,38 @@ export function sameButNames(before, after, renamedKeys = new Set()) {
  * them. scripts/hand-names.json `keys` lists, per group of files (a path prefix), what each one is. A key is renamed in
  * the whole group or not at all: a file next to the group that uses it, or a new name that is already a key there, stops the run.
  */
-export function renameGroupKeys(sources, groups) {
+export function renameGroupKeys(sources, groups, { views, apart = [] } = {}) {
   const out = new Map(sources);
-  const keysOf = (code, visit) => traverse(parseFile(code), {
+  // Components under `views` only take props of their own, so a prop there is not a key of the group (renameProps names those).
+  // Files in `apart` touch the group but use the same made-up names for things of their own.
+  const tagsFrom = (file, code, own) => new Set([...code.matchAll(/import \{([^}]+)\} from "(\.[^"]+)"/g)].filter((m) => own(path.posix.join(path.posix.dirname(file), m[2]))).flatMap((m) => m[1].split(",").map((x) => x.trim().split(" as ").pop())));
+  const viewTags = (file, code) => tagsFrom(file, code, (from) => (views && from.startsWith(views)) || apart.includes(from));
+  const keysOf = (code, visit, tags = new Set()) => traverse(parseFile(code), {
     ObjectProperty: (p) => void (!p.node.computed && p.node.key.type === "Identifier" && visit(p.node.key, p.node.shorthand, p.node.value)),
     ObjectMethod: (p) => void (!p.node.computed && p.node.key.type === "Identifier" && visit(p.node.key)),
     MemberExpression: (p) => void (!p.node.computed && visit(p.node.property)),
     OptionalMemberExpression: (p) => void (!p.node.computed && visit(p.node.property)),
-    JSXAttribute: (p) => void (p.node.name.type === "JSXIdentifier" && visit(p.node.name)),
+    JSXAttribute: (p) => void (p.node.name.type === "JSXIdentifier" && !tags.has(p.parent.name.name) && visit(p.node.name)),
   });
   const importsOf = (file, code) => [...code.matchAll(/from "(\.[^"]+)"/g)].map((m) => path.posix.join(path.posix.dirname(file), m[1]));
   for (const [prefix, table] of Object.entries(groups)) {
-    const inside = [...sources.keys()].filter((f) => f.startsWith(prefix));
+    const inside = [...sources.keys()].filter((f) => f.startsWith(prefix) && !(views && f.startsWith(views)));
     const taken = new Set(Object.values(table)), problems = new Set();
     if (taken.size !== Object.keys(table).length) throw new Error(`give-names: ${prefix}: two keys get one name`);
     const near = new Set(inside.flatMap((f) => importsOf(f, sources.get(f))));
     for (const [f, code] of sources) if (!f.startsWith(prefix) && importsOf(f, code).some((x) => x.startsWith(prefix))) near.add(f);
-    for (const f of near) if (!f.startsWith(prefix) && sources.has(f))
-      keysOf(sources.get(f), (key) => { if (Object.hasOwn(table, key.name)) problems.add(`${f} uses the key ${key.name}`); });
+    for (const f of near) if (!f.startsWith(prefix) && sources.has(f)) {
+      const complain = (key) => { if (Object.hasOwn(table, key.name)) problems.add(`${f} uses the key ${key.name}`); };
+      if (!apart.includes(f)) { keysOf(sources.get(f), complain); continue; }
+      const tags = tagsFrom(f, sources.get(f), (from) => from.startsWith(prefix));
+      traverse(parseFile(sources.get(f)), { JSXOpeningElement: (p) => { if (tags.has(p.node.name.name)) for (const a of p.node.attributes) if (a.name) complain(a.name); } });
+    }
     for (const f of inside) {
       const code = out.get(f), edits = [];
       keysOf(code, (key, shorthand, value) => {
         if (taken.has(key.name)) problems.add(`${f} already has a key ${key.name}`);
         if (Object.hasOwn(table, key.name)) edits.push([key.start, key.end, shorthand ? `${table[key.name]}: ${key.name}` : table[key.name]]);
-      });
+      }, viewTags(f, code));
       out.set(f, edits.sort((a, b) => b[0] - a[0]).reduce((text, [from, to, name]) => text.slice(0, from) + name + text.slice(to), code));
     }
     if (problems.size) throw new Error(`give-names: keys of ${prefix}: ${[...problems].join("; ")}`);
@@ -272,7 +280,96 @@ export function renameGroupKeys(sources, groups) {
   return out;
 }
 
-export function giveNamesDir(dir, pagesDir, { names: fixed = {}, components = {}, files: moves = {}, keys = {} } = {}) {
+/**
+ * A prop the minifier renamed (`W10={flag2}`) is one name in two files. scripts/hand-names.json `props` says, per
+ * component file, what each one is; the component and every place that renders it are renamed together, along with a
+ * made-up local on either side when the new name is free there. Anything unclear stops the run.
+ */
+export function renameProps(sources, table) {
+  const out = new Map(sources), used = new Map(), problems = [];
+  const made = (n) => isGeneric(n) || /^(set)?(Flag|flag|Text|text|Items|items|State|state|Value|value|Callback|callback|Count|count)\d*$/.test(n) || /^is[A-Z]$/.test(n);
+  const read = (code) => {
+    const ids = [], names = new Set(), tags = [], patterns = [];
+    traverse(parseFile(code), {
+      Function: (p) => { const q = p.node.params[0], o = q?.type === "AssignmentPattern" ? q.left : q; if (o?.type === "ObjectPattern") patterns.push(o); },
+      JSXOpeningElement: (p) => void tags.push(p.node),
+      enter(p) {
+        if (p.node.type !== "Identifier" && p.node.type !== "JSXIdentifier") return;
+        const b = bindingAt(p);
+        if (b === undefined || b) names.add(p.node.name);
+        if (b) ids.push([p, b]);
+      },
+    });
+    return { ids, names, tags, patterns };
+  };
+  const refEdits = ({ ids }, binding, name, skip) => {
+    const edits = new Map();
+    for (const [p, b] of ids) if (b === binding && p.node.start !== skip) {
+      const own = p.parent.type === "AssignmentPattern" && p.key === "left" ? p.parentPath : p;
+      const prop = own.parent.type === "ObjectProperty" ? own.parent : null, short = prop?.shorthand;
+      const same = prop && !short && !prop.computed && own.key === "value" && prop.key.name === name; // `label: text` closes up to `label`
+      edits.set(p.node.start, [same ? prop.start : p.node.start, p.node.end, short ? `${p.node.name}: ${name}` : name]);
+    }
+    return [...edits.values()];
+  };
+  const apply = (file, edits, name) => {
+    let code = out.get(file);
+    for (const [a, b, text] of edits.sort((x, y) => y[0] - x[0])) code = code.slice(0, a) + text + code.slice(b);
+    out.set(file, code);
+    if (!used.has(file)) used.set(file, new Set());
+    used.get(file).add(name);
+  };
+  for (const [child, renames] of Object.entries(table)) {
+    if (!out.has(child)) { problems.push(`${child}: no such file`); continue; }
+    const parents = [];
+    for (const [f, code] of out) for (const n of code.includes(baseOf(child)) ? parseFile(code).program.body : []) {
+      if (!n.source?.value.startsWith(".") || path.posix.join(path.posix.dirname(f), n.source.value) !== child) continue;
+      if (n.type !== "ImportDeclaration") problems.push(`${child}: passed on by ${f}`);
+      else parents.push([f, n.specifiers.map((s) => s.local.name)]);
+    }
+    for (const [key, name] of Object.entries(renames)) {
+      const at = `${child}: ${key}`, src = read(out.get(child));
+      const propsOf = (o) => o.properties.filter((x) => x.type === "ObjectProperty" && !x.computed);
+      const owners = src.patterns.filter((o) => propsOf(o).some((x) => x.key.name === key));
+      if (owners.length !== 1) { problems.push(`${at}: ${owners.length} functions take it`); continue; }
+      if (propsOf(owners[0]).some((x) => x.key.name === name) || owners[0].properties.some((x) => x.type === "RestElement")) { problems.push(`${at}: ${name} is taken`); continue; }
+      const prop = propsOf(owners[0]).find((x) => x.key.name === key);
+      const local = prop.value.type === "AssignmentPattern" ? prop.value.left : prop.value;
+      if (local.type !== "Identifier") { problems.push(`${at}: taken apart in place`); continue; }
+      const free = local.name === name || !src.names.has(name);
+      const binding = src.ids.find(([p]) => p.node.start === local.start && p.node.end === local.end)[1];
+      const edits = [[prop.start, local.end, free ? name : `${name}: ${local.name}`], ...(free ? refEdits(src, binding, name, local.start) : [])];
+      const bad = parents.flatMap(([f, locals]) => {
+        const r = read(out.get(f)), own = r.tags.filter((x) => locals.includes(x.name.name));
+        const mentions = r.ids.filter(([p]) => locals.includes(p.node.name) && !/^JSX/.test(p.parent.type) && !/^Import/.test(p.parent.type));
+        return own.some((x) => x.attributes.some((a) => a.type === "JSXSpreadAttribute" || a.name.name === name)) || mentions.length ? [f] : [];
+      });
+      if (bad.length || !parents.length) { problems.push(`${at}: cannot follow it into ${bad.join(", ") || "any parent"}`); continue; }
+      apply(child, edits, name);
+      for (const [f, locals] of parents) {
+        const r = read(out.get(f)), attrs = r.tags.filter((x) => locals.includes(x.name.name)).flatMap((x) => x.attributes.filter((a) => a.name.name === key));
+        const change = attrs.map((a) => [a.name.start, a.name.end, name]);
+        const value = attrs[0]?.value?.expression;
+        if (attrs.length === 1 && value?.type === "Identifier" && made(value.name) && name !== "_" && !r.names.has(name)) {
+          const b = r.ids.find(([p]) => p.node.start === value.start)?.[1];
+          if (b?.constant && b.kind !== "module") {
+            change.push(...refEdits(r, b, name));
+            const pair = b.path.node.type === "VariableDeclarator" && b.path.node.id.type === "ArrayPattern" ? b.path.node.id.elements : [];
+            const setter = pair[0]?.name === value.name && pair[1]?.type === "Identifier" ? pair[1] : null;
+            const next = `set${name[0].toUpperCase()}${name.slice(1)}`;
+            if (setter && made(setter.name) && !r.names.has(next)) change.push(...refEdits(r, r.ids.find(([p]) => p.node.start === setter.start)[1], next));
+          }
+        }
+        if (change.length) apply(f, change, name);
+      }
+    }
+  }
+  for (const [f, names] of used) { const wrong = sameButNames(sources.get(f), out.get(f), names); if (wrong) problems.push(`${f}: ${wrong}`); }
+  if (problems.length) throw new Error(`give-names: props:\n${problems.join("\n")}`);
+  return out;
+}
+
+export function giveNamesDir(dir, pagesDir, { names: fixed = {}, components = {}, files: moves = {}, keys = {}, props = {} } = {}) {
   let sources = new Map();
   for (const f of fs.readdirSync(dir, { recursive: true })) if (/\.jsx?$/.test(f)) sources.set(f.split(path.sep).join("/"), fs.readFileSync(path.join(dir, f), "utf8"));
   sources = renameGroupKeys(sources, keys);
@@ -293,6 +390,7 @@ export function giveNamesDir(dir, pagesDir, { names: fixed = {}, components = {}
     const problem = sameButNames(before, r.files.get(r.moved(f)), r.renamedKeys.get(f));
     if (problem) throw new Error(`give-names: ${f}: ${problem}`);
   }
+  r.files = renameProps(r.files, props);
   for (const [f] of sources) if (r.moved(f) !== f) fs.rmSync(path.join(dir, f));
   for (const [f, text] of r.files) { fs.mkdirSync(path.dirname(path.join(dir, f)), { recursive: true }); fs.writeFileSync(path.join(dir, f), text); }
   return r;

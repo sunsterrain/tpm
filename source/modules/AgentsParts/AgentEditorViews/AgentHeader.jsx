@@ -34,7 +34,7 @@ export function AgentHeader({
   editorHeaderClassName,
   agentEditorState,
   agentEditorState2,
-  D10,
+  _,
   setState,
   agentEditorState3,
   isMissing,
@@ -91,7 +91,7 @@ export function AgentHeader({
           >
             <Text truncate>
               {agentEditorState2 ||
-                D10({
+                _({
                   id: "ObO4w4" /* New AI agent */,
                 })}
             </Text>
@@ -101,10 +101,10 @@ export function AgentHeader({
               data-tooltip-id="global"
               data-tooltip-content={
                 agentEditorState3
-                  ? D10({
+                  ? _({
                       id: "Vl0t8k" /* Unpin this AI agent on the main page */,
                     })
-                  : D10({
+                  : _({
                       id: "NGcwCb" /* Pin this AI agent on the main page */,
                     })
               }

@@ -32,12 +32,12 @@ function PasskeyManagement({
   const items = passkeys.items || [];
   const matches = items.length >= passkeys.max;
   const matches2 = items.length === 0 && canUsePasskeysHere;
-  const callback = (createdAt) => i18n.date(new Date(createdAt), options);
-  let value2 = null;
+  const formatDate = (createdAt) => i18n.date(new Date(createdAt), options);
+  let addPasskeyHint = null;
   if (canUsePasskeysHere) {
     if (passkeys.canAddHere) {
       if (matches) {
-        value2 = _({
+        addPasskeyHint = _({
           id: "0pSIGv" /* You can have up to {max} passkeys. Remove one to add another. */,
           values: {
             max: passkeys.max,
@@ -45,12 +45,12 @@ function PasskeyManagement({
         });
       }
     } else {
-      value2 = _({
+      addPasskeyHint = _({
         id: "xSylY_" /* Passkeys can't be added at this web address. Ask your workspace admin which address to use... */,
       });
     }
   } else {
-    value2 = _({
+    addPasskeyHint = _({
       id: "YjvhJv" /* Passkeys can't be added here. Open your workspace in Chrome, Safari, Edge or Firefox to ad... */,
     });
   }
@@ -96,15 +96,15 @@ function PasskeyManagement({
                       <Trans
                         id="13frX3"
                         /* Added {0} · last used {1} */ values={{
-                          0: callback(item.createdAt),
-                          1: callback(item.lastUsedAt),
+                          0: formatDate(item.createdAt),
+                          1: formatDate(item.lastUsedAt),
                         }}
                       />
                     ) : (
                       <Trans
                         id="phr7Gl"
                         /* Added {0} · not used yet */ values={{
-                          0: callback(item.createdAt),
+                          0: formatDate(item.createdAt),
                         }}
                       />
                     )}
@@ -172,13 +172,13 @@ function PasskeyManagement({
             ))}
           </ul>
         ) : null}
-        {value2 ? (
+        {addPasskeyHint ? (
           <Paragraph
             data-element-id="user-security-passkey-unavailable"
             mt="2"
             className={joinClassNames(MUTED_TEXT_CLASS)}
           >
-            {value2}
+            {addPasskeyHint}
           </Paragraph>
         ) : (
           <Button

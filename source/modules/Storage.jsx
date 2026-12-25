@@ -9,27 +9,27 @@ const parseJsonOrNull = (json) => {
   }
 };
 const options = {
-  get: (value2) => parseJsonOrNull(window.localStorage.getItem(value2)),
-  set: (value2, value3) =>
-    window.localStorage.setItem(value2, JSON.stringify(value3)),
-  del: (value2) => window.localStorage.removeItem(value2),
+  get: (key) => parseJsonOrNull(window.localStorage.getItem(key)),
+  set: (key, storedValue) =>
+    window.localStorage.setItem(key, JSON.stringify(storedValue)),
+  del: (key) => window.localStorage.removeItem(key),
   getMany: (items) =>
     items.map((item) => parseJsonOrNull(window.localStorage.getItem(item))),
   setMany(items) {
-    items.forEach(([value2, value3]) =>
-      window.localStorage.setItem(value2, JSON.stringify(value3)),
+    items.forEach(([key, storedValue]) =>
+      window.localStorage.setItem(key, JSON.stringify(storedValue)),
     );
   },
   delMany(items) {
     items.forEach((item) => window.localStorage.removeItem(item));
   },
   entries() {
-    const record = {
+    const storageSnapshot = {
       ...window.localStorage,
     };
-    return Object.keys(record).map((item) => [
+    return Object.keys(storageSnapshot).map((item) => [
       item,
-      parseJsonOrNull(record[item]),
+      parseJsonOrNull(storageSnapshot[item]),
     ]);
   },
   keys: () => Object.keys(window.localStorage),
@@ -81,23 +81,23 @@ const isUsingLocalStorageFallback = async () =>
 const isIndexedDbAvailable = async () => {
   if (!("indexedDB" in window)) return false;
   try {
-    const value2 = await import("idb-keyval");
-    await value2.set("__tm_indexeddb_test__", "test");
-    await value2.del("__tm_indexeddb_test__");
+    const idbKeyval = await import("idb-keyval");
+    await idbKeyval.set("__tm_indexeddb_test__", "test");
+    await idbKeyval.del("__tm_indexeddb_test__");
     return true;
   } catch (error) {
     error instanceof DOMException;
     return false;
   }
 };
-const retryOnUnknownError = (callback5) =>
-  callback5().catch((error) => {
+const retryOnUnknownError = (operation) =>
+  operation().catch((error) => {
     if (
       error instanceof DOMException &&
       error.name === "UnknownError" &&
       error.message.includes("without an in-progress transaction")
     )
-      return callback5();
+      return operation();
     throw error;
   });
 const set = new Set();
@@ -113,25 +113,25 @@ const handleErrorKeys = ({ error, keys }) => {
   }
 };
 const getAppStorage = () => ({
-  set: (value2, value3) => {
-    noop("set", value2, value3);
-    return openDatabase().then((result) => result.set(value2, value3));
+  set: (key, storedValue) => {
+    noop("set", key, storedValue);
+    return openDatabase().then((result) => result.set(key, storedValue));
   },
-  get: (value2) => {
-    noop("get", value2);
+  get: (key) => {
+    noop("get", key);
     return retryOnUnknownError(() =>
-      openDatabase().then((result) => result.get(value2)),
+      openDatabase().then((result) => result.get(key)),
     ).catch((error) => {
       handleErrorKeys({
         error,
-        keys: [value2],
+        keys: [key],
       });
       throw error;
     });
   },
-  del: (value2) => {
-    noop("del", value2);
-    return openDatabase().then((result) => result.del(value2));
+  del: (key) => {
+    noop("del", key);
+    return openDatabase().then((result) => result.del(key));
   },
   getMany: (keys) => {
     noop("getMany", keys);
@@ -145,13 +145,13 @@ const getAppStorage = () => ({
       throw error;
     });
   },
-  setMany: (value2) => {
-    noop("setMany", value2);
-    return openDatabase().then((result) => result.setMany(value2));
+  setMany: (entries) => {
+    noop("setMany", entries);
+    return openDatabase().then((result) => result.setMany(entries));
   },
-  delMany: (value2) => {
-    noop("delMany", value2);
-    return openDatabase().then((result) => result.delMany(value2));
+  delMany: (keys) => {
+    noop("delMany", keys);
+    return openDatabase().then((result) => result.delMany(keys));
   },
   entries: () => {
     noop("entries");

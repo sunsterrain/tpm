@@ -1,8 +1,8 @@
 import { collectLocalBlobAttachments } from "../ChatStorage.jsx";
-export async function scanAllLocalBlobs(callback7) {
+export async function scanAllLocalBlobs(visit) {
   await this.scanAllChats(async (chat) => {
     for (const localBlobAttachment of collectLocalBlobAttachments(chat))
-      await callback7({
+      await visit({
         ...localBlobAttachment,
         chat: {
           id: chat.id,
@@ -15,7 +15,7 @@ export async function scanAllLocalBlobs(callback7) {
   await this.scanAllAgents(async (agent) => {
     for (const trainingFile of agent.trainingFiles || []) {
       if (trainingFile.metadata?.localBlobID) {
-        await callback7({
+        await visit({
           source: "blob_source_agent",
           agent,
           localBlobID: trainingFile.metadata.localBlobID,
@@ -28,7 +28,7 @@ export async function scanAllLocalBlobs(callback7) {
   await this.scanAllProjects(async (project) => {
     for (const file of project.settings?.files || []) {
       if (file.metadata?.localBlobID) {
-        await callback7({
+        await visit({
           source: "blob_source_project",
           project,
           localBlobID: file.metadata.localBlobID,
@@ -38,23 +38,23 @@ export async function scanAllLocalBlobs(callback7) {
       }
     }
   });
-  await this.scanDraftLocalBlobs(callback7);
-  await this.scanAllInstalledPlugins(async (value) => {
-    const localBlobID = value?.skill?.localBlobID;
+  await this.scanDraftLocalBlobs(visit);
+  await this.scanAllInstalledPlugins(async (plugin) => {
+    const localBlobID = plugin?.skill?.localBlobID;
     if (!localBlobID) return;
-    const name = value.skill?.name || value.title || "unnamed";
-    await callback7({
+    const name = plugin.skill?.name || plugin.title || "unnamed";
+    await visit({
       source: "blob_source_skill",
       plugin: {
-        uuid: value.uuid,
-        title: value.title,
-        skill: value.skill,
+        uuid: plugin.uuid,
+        title: plugin.title,
+        skill: plugin.skill,
       },
       localBlobID,
       metadata: {
         name: `skills-resources-${name}.zip`,
       },
-      blobLocationDescription: `Skill ${value.title || value.skill?.name || value.uuid}`,
+      blobLocationDescription: `Skill ${plugin.title || plugin.skill?.name || plugin.uuid}`,
     });
   });
 }

@@ -32,11 +32,13 @@ export const handleGroundingMetadataTextContent = ({
           url: groundingChunks[groundingChunkIndice]?.web?.uri || "",
           title: groundingChunks[groundingChunkIndice]?.web?.title || "",
           faviconDomain:
-            ((value) => {
-              if (value) {
+            ((domainOrURL) => {
+              if (domainOrURL) {
                 try {
                   return new URL(
-                    value.includes("://") ? value : `https://${value}`,
+                    domainOrURL.includes("://")
+                      ? domainOrURL
+                      : `https://${domainOrURL}`,
                   ).hostname;
                 } catch {
                   return;

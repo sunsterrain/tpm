@@ -18,10 +18,10 @@ export function CustomLicenseReminderDialog({
   const [count, setCount] = useState(5);
   useEffect(() => {
     if (open) {
-      callback();
+      startCountdown();
     }
   }, [open]);
-  const callback = async () => {
+  const startCountdown = async () => {
     for (let index = 10; index >= 0; index--) {
       setCount(index);
       await new Promise((resolve) => setTimeout(resolve, 1e3));

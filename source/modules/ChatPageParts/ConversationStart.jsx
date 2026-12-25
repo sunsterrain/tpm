@@ -85,7 +85,7 @@ export function createConversationStart() {
     const [showContextLengthIndicator] = useShowContextLengthIndicator(true);
     const { renderShortcut } = useShortcutRenderer();
     const { i18n } = useLingui();
-    const [showChatMinimap, setFlag] = useState(false);
+    const [showChatMinimap, setShowChatMinimap] = useState(false);
     const options = {
       ...keyboardShortcuts,
       ...keyboardShortcuts2,
@@ -94,10 +94,10 @@ export function createConversationStart() {
     const updateFlag = useCallback((event) => {
       event.preventDefault();
       event.stopPropagation();
-      setFlag((previousFlag) => !previousFlag);
+      setShowChatMinimap((previousFlag) => !previousFlag);
     }, []);
     const handleClose = useCallback(() => {
-      setFlag(false);
+      setShowChatMinimap(false);
     }, []);
     const { contextLengthImage } = ContextUsageCalculator({
       messages,
@@ -125,7 +125,7 @@ export function createConversationStart() {
                 chatFeatures,
               ),
     );
-    const callback2 = (id, event) => {
+    const runAction = (id, event) => {
       if (id === "share") {
         trackVercelEvent("action-buttons", {
           type: "share",
@@ -167,7 +167,7 @@ export function createConversationStart() {
     useKeyboardShortcut(
       `mod+alt+${options.resetChat}`,
       () => {
-        callback2("reset-chat");
+        runAction("reset-chat");
       },
       {
         enabled: !!options.resetChat,
@@ -178,7 +178,7 @@ export function createConversationStart() {
     useKeyboardShortcut(
       `mod+alt+${options.share}`,
       () => {
-        callback2("share");
+        runAction("share");
       },
       {
         enabled: !!options.share,
@@ -189,7 +189,7 @@ export function createConversationStart() {
     useKeyboardShortcut(
       `mod+alt+${options.clearContext}`,
       () => {
-        callback2("clear-context");
+        runAction("clear-context");
       },
       {
         enabled: !!options.clearContext,
@@ -197,7 +197,7 @@ export function createConversationStart() {
         preventDefault: true,
       },
     );
-    const options2 = {
+    const shortcutNames = {
       "reset-chat": "resetChat",
       share: "share",
       "clear-context": "clearContext",
@@ -313,7 +313,7 @@ export function createConversationStart() {
                       <Button
                         data-element-id="chat-info-button"
                         data-element-key={item.id}
-                        onClick={(event) => callback2(item.id, event)}
+                        onClick={(event) => runAction(item.id, event)}
                         data-tooltip-id="global"
                         data-tooltip-content={CoreI18n._({
                           id: "B8fJxx" /* About this chat */,
@@ -362,7 +362,7 @@ export function createConversationStart() {
                     ) : (
                       <Button
                         ref={item.id === "minimap" ? buttonRef : null}
-                        onClick={(event) => callback2(item.id, event)}
+                        onClick={(event) => runAction(item.id, event)}
                         data-element-key={item.id}
                         data-element-id={item.dataElementID || item.id}
                         variant="menu"
@@ -379,8 +379,8 @@ export function createConversationStart() {
                         data-tooltip-id="global"
                         data-tooltip-content={
                           i18n._(messageActionLabels[item.label]) +
-                          (options[options2[item.id]]
-                            ? ` (${renderShortcut(options2[item.id])})`
+                          (options[shortcutNames[item.id]]
+                            ? ` (${renderShortcut(shortcutNames[item.id])})`
                             : "")
                         }
                         key={item.id}
@@ -425,7 +425,7 @@ export function createConversationStart() {
                             <MenuItem key={item.id}>
                               <div
                                 onClick={(event) => {
-                                  callback2(item.id, event);
+                                  runAction(item.id, event);
                                   if (item.id === "minimap") {
                                     close();
                                   }
@@ -445,14 +445,14 @@ export function createConversationStart() {
                                   >
                                     {i18n._(messageActionLabels[item.label])}
                                   </Text>
-                                  {options[options2[item.id]] ? (
+                                  {options[shortcutNames[item.id]] ? (
                                     <Text
                                       className="font-normal"
                                       tone="soft"
                                       scale="xs"
                                     >
                                       <PlatformShortcut>
-                                        {"⌘⌥" + options[options2[item.id]]}
+                                        {"⌘⌥" + options[shortcutNames[item.id]]}
                                       </PlatformShortcut>
                                     </Text>
                                   ) : null}

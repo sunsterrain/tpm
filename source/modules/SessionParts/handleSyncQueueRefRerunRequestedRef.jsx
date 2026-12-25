@@ -9,14 +9,14 @@ const startOrQueueSync = ({
     rerunRequestedRef.current = true;
     return null;
   }
-  const callback = () => {
+  const clearSyncQueue = () => {
     if (syncQueueRef.current === syncQueue) {
       syncQueueRef.current = null;
     }
   };
   const syncQueue = runSync().then(
     () => {
-      callback();
+      clearSyncQueue();
       const current = rerunRequestedRef.current;
       rerunRequestedRef.current = false;
       onSettled({
@@ -24,7 +24,7 @@ const startOrQueueSync = ({
       });
     },
     (error) => {
-      callback();
+      clearSyncQueue();
       throw error;
     },
   );

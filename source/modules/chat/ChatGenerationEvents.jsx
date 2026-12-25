@@ -8,9 +8,9 @@ const ChatGenerationEvents__ = (props) => {
   eventEmitter.on("generating", props);
   return () => eventEmitter.off("generating", props);
 };
-const onStaleVersionBanner = (value) => {
-  eventEmitter.on("staleVersionBanner", value);
-  return () => eventEmitter.off("staleVersionBanner", value);
+const onStaleVersionBanner = (listener) => {
+  eventEmitter.on("staleVersionBanner", listener);
+  return () => eventEmitter.off("staleVersionBanner", listener);
 };
 const setChatGenerating = ({ chatID, isGenerating }) => {
   if (isGenerating !== set.has(chatID)) {

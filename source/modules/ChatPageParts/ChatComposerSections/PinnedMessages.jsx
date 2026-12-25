@@ -5,7 +5,7 @@ import { CloseCircleIcon } from "../../icons/ReactIconsMediumPack.jsx";
 export function PinnedMessages({
   allPlugins,
   handlePinMessage,
-  callback48,
+  scrollToMessageIndex,
   contentWidth3: contentWidth,
   fontSize2: fontSize,
   handleWebSearchSourcesClick,
@@ -33,7 +33,7 @@ export function PinnedMessages({
             }
             onClick={() => {
               setIsOpen(false);
-              callback48(message.index);
+              scrollToMessageIndex(message.index);
             }}
             key={message.index}
           >

@@ -54,7 +54,7 @@ export async function requestOpenAICompletion({
   extras = {},
   headers = {},
   onStreamStarted = () => {},
-  onStreamTextChunk = (value) => {},
+  onStreamTextChunk = (chunk) => {},
   onModelUnavailable = () => {},
   onContextSkipped = () => {},
   onFreeMessagesCountChanged = () => {},
@@ -99,14 +99,14 @@ export async function requestOpenAICompletion({
       )
       .map((message) => {
         if (Array.isArray(message.content)) {
-          const filtered = message.content.filter((item2) =>
-            el.includes(item2.type),
+          const filtered = message.content.filter((part) =>
+            el.includes(part.type),
           );
           if (filtered.length !== message.content.length) {
             console.warn(
               `Some content in the message is not supported: ${message.content
-                .filter((item2) => !el.includes(item2.type))
-                .map((item2) => item2.type)
+                .filter((part) => !el.includes(part.type))
+                .map((part) => part.type)
                 .join(", ")}`,
             );
           }
@@ -119,11 +119,11 @@ export async function requestOpenAICompletion({
       })
       .map((message) => {
         if (Array.isArray(message.content) && message.content.length === 1) {
-          const value = message.content[0];
-          if (value.type === "text")
+          const onlyPart = message.content[0];
+          if (onlyPart.type === "text")
             return {
               ...message,
-              content: value.text || "",
+              content: onlyPart.text || "",
             };
         }
         return message;
@@ -189,21 +189,21 @@ export async function requestOpenAICompletion({
         });
     }
     handleMessagesCacheControllerResult = ((
-      items3 = [],
+      sourceMessages = [],
       {
         extraSupportedMessageProperties = [],
         extraSupportedContentTypesByRole = {},
       } = {},
     ) =>
-      items3.map((item) => {
-        let items4;
-        const items5 = [
+      sourceMessages.map((item) => {
+        let toolCalls;
+        const allowedMessageKeys = [
           ...(_[item.role] || []),
           ...extraSupportedMessageProperties,
         ];
         const message = Lodash.default.pickBy(
-          Lodash.default.pick(item, items5),
-          (value3) => value3 != null,
+          Lodash.default.pick(item, allowedMessageKeys),
+          (fieldValue) => fieldValue != null,
         );
         if ("content" in message) {
           message.content = (({
@@ -212,40 +212,40 @@ export async function requestOpenAICompletion({
             extraSupportedContentTypesByRole,
           }) => {
             if (!Array.isArray(content)) return content;
-            const items6 = [
+            const allowedContentTypes = [
               ...(chatContentTypesByRole[role] || []),
               ...(extraSupportedContentTypesByRole[role] || []),
             ];
             return content
-              .filter((item2) => items6.includes(item2?.type))
+              .filter((part) => allowedContentTypes.includes(part?.type))
               .map((contentPart) =>
                 (({ contentPart, fieldsByType }) => {
                   const fieldsByTypeEntry = fieldsByType[contentPart?.type];
                   if (!fieldsByTypeEntry) return null;
-                  const value3 = Lodash.default.pickBy(
+                  const pickedContentPart = Lodash.default.pickBy(
                     Lodash.default.pick(contentPart, fieldsByTypeEntry),
-                    (value4) => value4 != null,
+                    (fieldValue) => fieldValue != null,
                   );
                   if (contentPart.type === "image_url") {
-                    value3.image_url = Lodash.default.pickBy(
+                    pickedContentPart.image_url = Lodash.default.pickBy(
                       Lodash.default.pick(contentPart.image_url, [
                         "url",
                         "detail",
                       ]),
-                      (value4) => value4 != null,
+                      (fieldValue) => fieldValue != null,
                     );
                   }
                   if (contentPart.type === "file") {
-                    value3.file = Lodash.default.pickBy(
+                    pickedContentPart.file = Lodash.default.pickBy(
                       Lodash.default.pick(contentPart.file, [
                         "file_data",
                         "file_id",
                         "filename",
                       ]),
-                      (value4) => value4 != null,
+                      (fieldValue) => fieldValue != null,
                     );
                   }
-                  return value3;
+                  return pickedContentPart;
                 })({
                   contentPart,
                   fieldsByType: chatContentPartFields,
@@ -259,8 +259,8 @@ export async function requestOpenAICompletion({
           });
         }
         if (message.tool_calls) {
-          message.tool_calls = Array.isArray((items4 = message.tool_calls))
-            ? items4.map((toolCall) =>
+          message.tool_calls = Array.isArray((toolCalls = message.tool_calls))
+            ? toolCalls.map((toolCall) =>
                 Lodash.default.pickBy(
                   {
                     id: toolCall.id,
@@ -271,19 +271,19 @@ export async function requestOpenAICompletion({
                             "name",
                             "arguments",
                           ]),
-                          (value3) => value3 != null,
+                          (fieldValue) => fieldValue != null,
                         )
                       : undefined,
                   },
-                  (value3) => value3 != null,
+                  (fieldValue) => fieldValue != null,
                 ),
               )
-            : items4;
+            : toolCalls;
         }
         if (message.function_call) {
           message.function_call = Lodash.default.pickBy(
             Lodash.default.pick(message.function_call, ["name", "arguments"]),
-            (value3) => value3 != null,
+            (fieldValue) => fieldValue != null,
           );
         }
         return message;
@@ -525,11 +525,11 @@ export async function requestOpenAICompletion({
   if (xRemainingFreeMessages) {
     onFreeMessagesCountChanged(Number(xRemainingFreeMessages));
   }
-  let value6 = null;
+  let finishReason = null;
   let message = null;
   let usage = null;
   let citations = null;
-  let flag = false;
+  let isAborted = false;
   if (stream) {
     if (typeof TextDecoderStream === "undefined")
       return {
@@ -545,34 +545,34 @@ export async function requestOpenAICompletion({
     onStreamStarted();
     try {
       let text = "";
-      let flag2 = false;
+      let isDone = false;
       for (;;) {
-        const { value, done } = await reader.read();
-        if (done || flag2) break;
-        for (const item of value) {
+        const { value: chunk, done } = await reader.read();
+        if (done || isDone) break;
+        for (const item of chunk) {
           text += item;
           if (item === ":" && text === "data:") {
             text = "";
           }
           if (item === "\n") {
             if (text.trim() === "[DONE]") {
-              flag2 = true;
+              isDone = true;
               text = "";
               break;
             }
             const ContextWindowTruncationResult = ContextWindowTruncation(
               options,
               text,
-              (value3) => {
+              (completionResult) => {
                 onStreamTextChunk(
                   mergeImagesIntoContent({
-                    ...value3,
+                    ...completionResult,
                   }),
                 );
               },
               onStreamError,
             );
-            value6 = value6 || ContextWindowTruncationResult;
+            finishReason = finishReason || ContextWindowTruncationResult;
             text = "";
           }
         }
@@ -580,12 +580,12 @@ export async function requestOpenAICompletion({
     } catch (error) {
       if (error.name === "AbortError") {
         reader.releaseLock();
-        flag = true;
+        isAborted = true;
       } else onStreamError(error);
     }
     message = mergeImagesIntoContent({
       ...options,
-      ...(flag
+      ...(isAborted
         ? {
             tmMetadata: {
               incomplete: true,
@@ -617,7 +617,7 @@ export async function requestOpenAICompletion({
     const data = await response.json();
     message = mergeImagesIntoContent(data.choices?.[0]?.message);
     usage = data.usage;
-    value6 = data.choices?.[0]?.finish_reason;
+    finishReason = data.choices?.[0]?.finish_reason;
     citations = data.citations || message?.annotations;
   }
   if (
@@ -715,7 +715,7 @@ export async function requestOpenAICompletion({
     response: {
       ...message,
       usage,
-      finish: value6 || "stop",
+      finish: finishReason || "stop",
       citations,
       metaBlobs,
     },

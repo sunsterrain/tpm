@@ -19,11 +19,11 @@ export function SettingsMemoryGlobalToggle() {
     ...DEFAULT_MEMORY_SETTINGS,
     ...(memorySettings || {}),
   };
-  const updateMemorySettings = (value) => {
+  const updateMemorySettings = (changes) => {
     setMemorySettings((previousMemorySettings) => ({
       ...DEFAULT_MEMORY_SETTINGS,
       ...(previousMemorySettings || {}),
-      ...value,
+      ...changes,
     }));
   };
   return (

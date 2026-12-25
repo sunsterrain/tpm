@@ -38,7 +38,7 @@ export const ProviderSettingsProviderList = ({
     }
     onSelectProvider(providerID);
   };
-  const [providerID, setState] = React.default.useState(null);
+  const [providerID, setProviderID] = React.default.useState(null);
   const found = providers.find((provider) => provider.id === providerID);
   return (
     <>
@@ -173,7 +173,7 @@ export const ProviderSettingsProviderList = ({
                     type="button"
                     onClick={(event) => {
                       event.stopPropagation();
-                      setState(provider.id);
+                      setProviderID(provider.id);
                     }}
                     className="h-9"
                     box="square"
@@ -198,7 +198,7 @@ export const ProviderSettingsProviderList = ({
         provider={found}
         settings={settingsByProviderID[found?.id]}
         open={!!found}
-        onClose={() => setState(null)}
+        onClose={() => setProviderID(null)}
         onPatchSettings={({ settings, shouldTest }) =>
           onPatchSettings({
             providerID: found?.id,

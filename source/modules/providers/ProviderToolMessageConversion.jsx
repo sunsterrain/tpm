@@ -45,9 +45,9 @@ const convertAnthropicCodeExecutionContent = ({ content }) =>
             id: item.id,
             name: PROVIDER_TOOL_IDS.ANTHROPIC_CODE_EXECUTION,
             input: {
-              code: ((value) => {
-                const name = value?.name;
-                const input = value?.input;
+              code: ((toolCallBlock) => {
+                const name = toolCallBlock?.name;
+                const input = toolCallBlock?.input;
                 if (name === "bash_code_execution") return input?.command || "";
                 if (name === "text_editor_code_execution") {
                   if (input?.file_text) return input.file_text;
@@ -166,49 +166,56 @@ const sanitizeClaudeContentBlocks = (content = [], { role } = {}) =>
             !block.text.trim())
         )
           return null;
-        const options2Entry = CONTENT_BLOCK_KEYS[block?.type];
-        if (!options2Entry) return null;
-        const value = Lodash.default.pickBy(
-          Lodash.default.pick(block, options2Entry),
-          (value2) => value2 != null,
+        const contentBlockKey = CONTENT_BLOCK_KEYS[block?.type];
+        if (!contentBlockKey) return null;
+        const pickedBlock = Lodash.default.pickBy(
+          Lodash.default.pick(block, contentBlockKey),
+          (fieldValue) => fieldValue != null,
         );
-        if (value.cache_control) {
-          value.cache_control = (cache_control = value.cache_control)
+        if (pickedBlock.cache_control) {
+          pickedBlock.cache_control = (cache_control =
+            pickedBlock.cache_control)
             ? Lodash.default.pickBy(
                 Lodash.default.pick(cache_control, ["type", "ttl"]),
-                (value2) => value2 != null,
+                (fieldValue) => fieldValue != null,
               )
             : cache_control;
         }
-        if (value.source) {
-          value.source = ((object2) => {
-            if (!object2 || typeof object2 != "object") return object2;
+        if (pickedBlock.source) {
+          pickedBlock.source = ((blockSource) => {
+            if (!blockSource || typeof blockSource != "object")
+              return blockSource;
             const message = Lodash.default.pickBy(
-              Lodash.default.pick(object2, SOURCE_KEYS[object2.type] || []),
-              (value3) => value3 != null,
+              Lodash.default.pick(
+                blockSource,
+                SOURCE_KEYS[blockSource.type] || [],
+              ),
+              (fieldValue) => fieldValue != null,
             );
             if (Array.isArray(message.content)) {
               message.content = sanitizeClaudeContentBlocks(message.content);
             }
             return message;
-          })(value.source);
+          })(pickedBlock.source);
         }
-        if (value.caller) {
-          value.caller =
-            (caller = value.caller) && typeof caller == "object"
+        if (pickedBlock.caller) {
+          pickedBlock.caller =
+            (caller = pickedBlock.caller) && typeof caller == "object"
               ? Lodash.default.pickBy(
                   Lodash.default.pick(caller, CALLER_KEYS[caller.type] || []),
-                  (value2) => value2 != null,
+                  (fieldValue) => fieldValue != null,
                 )
               : caller;
         }
         if (
-          Array.isArray(value.content) &&
+          Array.isArray(pickedBlock.content) &&
           block.type !== "web_search_tool_result"
         ) {
-          value.content = sanitizeClaudeContentBlocks(value.content);
+          pickedBlock.content = sanitizeClaudeContentBlocks(
+            pickedBlock.content,
+          );
         }
-        return value;
+        return pickedBlock;
       })({
         block: item,
         role,
@@ -222,8 +229,8 @@ const ProviderToolMessageConversion = (
   props,
   message2,
   json,
-  callback,
-  callback2,
+  onUpdate,
+  onError,
 ) => {
   let error;
   if (json.trim()) {
@@ -238,7 +245,7 @@ const ProviderToolMessageConversion = (
               error.error.message
             : "Claude is currently experiencing a problem. This could be a temporary issue caused by high demand. Please try again. Original error message: " +
               error.error.message;
-        callback2(Error(text));
+        onError(Error(text));
         return;
       }
       if (props === "message_start") {
@@ -257,33 +264,33 @@ const ProviderToolMessageConversion = (
           if (typeof message2.content == "string")
             message2.content += delta.text;
           else {
-            const value3 = message2.content[message2.content.length - 1];
-            value3.text += delta.text;
+            const lastBlock = message2.content[message2.content.length - 1];
+            lastBlock.text += delta.text;
           }
         } else if (delta?.type === "citations_delta") {
           if (typeof message2.content == "string");
           else {
-            const value3 = message2.content[message2.content.length - 1];
-            if (!Array.isArray(value3.citations)) {
-              value3.citations = [];
+            const lastBlock = message2.content[message2.content.length - 1];
+            if (!Array.isArray(lastBlock.citations)) {
+              lastBlock.citations = [];
             }
             if (delta.citation) {
-              value3.citations.push(delta.citation);
+              lastBlock.citations.push(delta.citation);
             }
           }
         } else if (delta?.type === "input_json_delta") {
-          const value3 = message2.content[message2.content.length - 1];
-          value3.input_json_string = value3.input_json_string || "";
-          value3.input_json_string += delta.partial_json;
+          const lastBlock = message2.content[message2.content.length - 1];
+          lastBlock.input_json_string = lastBlock.input_json_string || "";
+          lastBlock.input_json_string += delta.partial_json;
         } else if (delta?.type === "thinking_delta") {
-          const value3 = message2.content[message2.content.length - 1];
-          value3.thinking += delta.thinking || "";
-          if (!value3._reasoning_start) {
-            value3._reasoning_start = Date.now();
+          const lastBlock = message2.content[message2.content.length - 1];
+          lastBlock.thinking += delta.thinking || "";
+          if (!lastBlock._reasoning_start) {
+            lastBlock._reasoning_start = Date.now();
           }
         } else if (delta?.type === "signature_delta") {
-          const value3 = message2.content[message2.content.length - 1];
-          value3.signature += delta.signature || "";
+          const lastBlock = message2.content[message2.content.length - 1];
+          lastBlock.signature += delta.signature || "";
         }
       } else if (props === "content_block_start") {
         const content_block = error.content_block;
@@ -315,7 +322,7 @@ const ProviderToolMessageConversion = (
           message._reasoning_finish = Date.now();
         }
       }
-      callback(message2);
+      onUpdate(message2);
       return message2?.stop_reason;
     } catch (error) {
       console.error("stream error", error);

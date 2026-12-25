@@ -13,17 +13,17 @@ export function SparklesText({
 }) {
   const [items, setItems] = useState([]);
   useEffect(() => {
-    const callback = () => {
-      const text2 = `${100 * Math.random()}%`;
-      const text3 = `${100 * Math.random()}%`;
+    const createSparkle = () => {
+      const left = `${100 * Math.random()}%`;
+      const top = `${100 * Math.random()}%`;
       const first = Math.random() > 0.5 ? colors.first : colors.second;
       const amount = 2 * Math.random();
       const scale = +Math.random() + 0.3;
       const lifespan = 10 * Math.random() + 5;
       return {
-        id: `${text2}-${text3}-${Date.now()}`,
-        x: text2,
-        y: text3,
+        id: `${left}-${top}-${Date.now()}`,
+        x: left,
+        y: top,
         color: first,
         delay: amount,
         scale,
@@ -35,14 +35,14 @@ export function SparklesText({
         {
           length: sparklesCount,
         },
-        callback,
+        createSparkle,
       ),
     );
     const setIntervalResult = setInterval(() => {
       setItems((previousItems) =>
         previousItems.map((previousItem) =>
           previousItem.lifespan <= 0
-            ? callback()
+            ? createSparkle()
             : {
                 ...previousItem,
                 lifespan: previousItem.lifespan - 0.1,

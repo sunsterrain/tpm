@@ -35,9 +35,9 @@ import { TextButton } from "../../components/common/TextButton.jsx";
 import { SortIndicator } from "../../components/common/SortIndicator.jsx";
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
 export function CloudFilesSelectAllCheckbox({
-  h: value,
+  isBusy,
   length,
-  H10,
+  files,
   updateSelectedFiles,
   dataType,
   changeSort,
@@ -48,16 +48,16 @@ export function CloudFilesSelectAllCheckbox({
   id,
   setState,
   handleScheduleSync,
-  y: id2,
-  w: callback2,
+  y: pendingFileID,
+  setPendingFileID,
   handleScheduleSync2,
-  p: id3,
+  p: busyFileID,
   setState2,
   handleScheduleSync3,
   count,
   totalCount,
   changePage,
-  amount: eE2,
+  amount: pageCount,
 }) {
   return (
     <div>
@@ -68,10 +68,10 @@ export function CloudFilesSelectAllCheckbox({
               <RelativePaddedHeaderCell scope="col">
                 <input
                   data-element-id="cloud-files-select-all-checkbox"
-                  disabled={value}
+                  disabled={isBusy}
                   type="checkbox"
                   className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 bg-slate-100 rounded-lg border border-slate-400 appearance-none focus:outline-none focus:ring-0 focus:ring-offset-0 focus-visible:outline-none focus-visible:ring-0 disabled:opacity-50"
-                  checked={length === H10.length}
+                  checked={length === files.length}
                   onChange={(event) => {
                     updateSelectedFiles(event.target.checked);
                   }}
@@ -132,7 +132,7 @@ export function CloudFilesSelectAllCheckbox({
             </tr>
           </thead>
           <DividedTableBody data-element-id="cloud-files-list">
-            {H10.map((item) => (
+            {files.map((item) => (
               <tr
                 data-element-id="cloud-files-item"
                 data-element-key={item.id}
@@ -148,7 +148,7 @@ export function CloudFilesSelectAllCheckbox({
                 <RelativePaddedCell>
                   <input
                     data-element-id="cloud-files-select-checkbox"
-                    disabled={value}
+                    disabled={isBusy}
                     type="checkbox"
                     className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 bg-slate-100 rounded-lg border border-slate-400 appearance-none focus:outline-none focus:ring-0 focus:ring-offset-0 focus-visible:outline-none focus-visible:ring-0 disabled:opacity-50"
                     checked={selectedFiles[item.id]}
@@ -280,7 +280,7 @@ export function CloudFilesSelectAllCheckbox({
                             className={joinClassNames(
                               "text-red-600 dark:text-red-400 font-semibold hover:underline disabled:pointer-events-none disabled:text-gray-400",
                             )}
-                            disabled={value}
+                            disabled={isBusy}
                             onConfirmed={async () => {
                               setState(item.id);
                               await handleScheduleSync([item]);
@@ -305,7 +305,7 @@ export function CloudFilesSelectAllCheckbox({
                         )}
                       </Stack>
                       <Stack position="relative">
-                        {id2 === item.id ? (
+                        {pendingFileID === item.id ? (
                           <CenteredRow>
                             <LoadingSpinner />
                           </CenteredRow>
@@ -315,12 +315,12 @@ export function CloudFilesSelectAllCheckbox({
                             className={joinClassNames(
                               "text-green-600 dark:text-green-400 font-semibold hover:underline disabled:pointer-events-none disabled:text-gray-400",
                             )}
-                            disabled={value}
+                            disabled={isBusy}
                             onClick={async (event) => {
                               event.stopPropagation();
-                              callback2(item.id);
+                              setPendingFileID(item.id);
                               await handleScheduleSync2([item]);
-                              callback2(null);
+                              setPendingFileID(null);
                             }}
                           >
                             <Trans id="yKu_3Y" /* Restore */ />
@@ -333,7 +333,7 @@ export function CloudFilesSelectAllCheckbox({
                   <td className="whitespace-nowrap p-3 text-sm text-slate-500 dark:text-slate-400 min-w-[80px]">
                     <Row justify="end">
                       <Stack position="relative">
-                        {id3 === item.id && (
+                        {busyFileID === item.id && (
                           <CenteredRow
                             fullWidth
                             position="absolute"
@@ -347,9 +347,9 @@ export function CloudFilesSelectAllCheckbox({
                           data-element-id="cloud-files-delete-button"
                           className={joinClassNames(
                             "text-red-600 dark:text-red-400 font-semibold hover:underline disabled:pointer-events-none disabled:text-gray-400",
-                            id3 === item.id ? "opacity-0" : "",
+                            busyFileID === item.id ? "opacity-0" : "",
                           )}
-                          disabled={value}
+                          disabled={isBusy}
                           onConfirmed={async () => {
                             setState2(item.id);
                             await handleScheduleSync3([item]);
@@ -406,8 +406,8 @@ export function CloudFilesSelectAllCheckbox({
             <ChevronLeftIcon className="h-3 w-3 shrink-0" />
           </TextButton>
           {range(
-            Math.max(0, Math.min(eE2 - 4, count - 2)),
-            Math.min(eE2, Math.max(4, count + 2)) + 1,
+            Math.max(0, Math.min(pageCount - 4, count - 2)),
+            Math.min(pageCount, Math.max(4, count + 2)) + 1,
           ).map((item) => (
             <button
               data-element-id="cloud-files-page-button"
@@ -425,14 +425,14 @@ export function CloudFilesSelectAllCheckbox({
           <TextButton
             data-element-id="cloud-files-next-page-button"
             onClick={() => changePage(count + 1)}
-            disabled={count > eE2 - 1}
+            disabled={count > pageCount - 1}
           >
             <ChevronRightIcon className="h-3 w-3 shrink-0" />
           </TextButton>
           <TextButton
             data-element-id="cloud-files-last-page-button"
-            onClick={() => changePage(eE2)}
-            disabled={count > eE2 - 1}
+            onClick={() => changePage(pageCount)}
+            disabled={count > pageCount - 1}
           >
             <DoubleChevronRightIcon className="h-3.5 w-3.5 shrink-0" />
           </TextButton>

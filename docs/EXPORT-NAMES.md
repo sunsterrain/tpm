@@ -23,7 +23,7 @@ Translation ids (`<Trans id="Ank_43" />`) look like generated names but are cata
 
 ## Local names
 
-Variables and props are named by `scripts/give-names.mjs`: 6595 renamed, 2864 left generic. Names chosen by reading the code are in `scripts/hand-names.json` (104 files). The tables below list export names from regeneration `s`; later passes moved or removed some of those files.
+Variables and props are named by `scripts/give-names.mjs`: 6595 renamed. `scripts/hand-locals.mjs` then applies 2424 names chosen by reading and 1056 that follow from them; 10 stay generic on purpose. Names chosen by reading the code are in `scripts/hand-names.json` (104 files) and `scripts/hand-locals.json`. The tables below list export names from regeneration `s`; later passes moved or removed some of those files.
 
 ## Method
 

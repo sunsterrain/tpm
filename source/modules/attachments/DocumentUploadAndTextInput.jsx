@@ -71,26 +71,28 @@ const DocumentUploadAndTextInput = forwardRef(function (
     defaultInputText,
     onEscapeWithoutContent,
   },
-  value,
+  forwardedRef,
 ) {
-  const { i18n, _: _10 } = useLingui();
+  const { i18n, _: translate } = useLingui();
   const [items, setItems] = useState([]);
-  const [defaultInputText2, setValue] = useState(defaultInputText || "");
+  const [defaultInputText2, setDefaultInputText2] = useState(
+    defaultInputText || "",
+  );
   const ref = useRef();
-  useImperativeHandle(value, () => ({
+  useImperativeHandle(forwardedRef, () => ({
     focus: () => {
       ref.current?.focus();
     },
   }));
   useEffect(() => {
     if (defaultInputText) {
-      setValue(defaultInputText);
+      setDefaultInputText2(defaultInputText);
       ref.current?.focus();
       const length = defaultInputText.length;
       ref.current?.setSelectionRange(length, length);
     }
   }, [defaultInputText]);
-  const callback = () => {
+  const submitDocuments = () => {
     const list = [
       ...(defaultInputText2.trim()
         ? [
@@ -103,7 +105,7 @@ const DocumentUploadAndTextInput = forwardRef(function (
       ...items,
     ];
     if (list.length) {
-      setValue("");
+      setDefaultInputText2("");
       setItems([]);
       onSend(list);
     }
@@ -139,7 +141,7 @@ const DocumentUploadAndTextInput = forwardRef(function (
       event.preventDefault();
       event.stopPropagation();
       try {
-        const items2 = await Promise.all(
+        const pastedAttachments = await Promise.all(
           Array.from(event.clipboardData.files).map((file) =>
             fileToAttachment(file, {
               saveBlob: ChatStorage_y,
@@ -147,7 +149,7 @@ const DocumentUploadAndTextInput = forwardRef(function (
           ),
         );
         setItems((previousItems) =>
-          [...previousItems, ...items2].filter(Boolean),
+          [...previousItems, ...pastedAttachments].filter(Boolean),
         );
       } catch (error) {
         console.error("error while parsing files from clipboard:", error);
@@ -156,7 +158,7 @@ const DocumentUploadAndTextInput = forwardRef(function (
           message: error.message,
         });
         toast.error(
-          _10({
+          translate({
             id: "Uhcg5w" /* Error: {errorMessage} */,
             values: {
               errorMessage: handleI18nMessageResult,
@@ -180,22 +182,22 @@ const DocumentUploadAndTextInput = forwardRef(function (
             <AttachmentAndImageViewer
               attachmentFile={attachmentFile}
               onRemove={() =>
-                setItems(
-                  items.filter((item2) => item2.id !== attachmentFile.id),
-                )
+                setItems(items.filter((file) => file.id !== attachmentFile.id))
               }
               onPasteAsText={() =>
-                ((value3) => {
-                  const text = value3.text || "";
+                ((pastedContent) => {
+                  const text = pastedContent.text || "";
                   const current = ref.current;
                   const selectionStart = current?.selectionStart;
                   const selectionEnd = current?.selectionEnd;
-                  setItems(items.filter((item2) => item2.id !== value3.id));
+                  setItems(
+                    items.filter((file) => file.id !== pastedContent.id),
+                  );
                   if (
                     selectionStart !== undefined &&
                     selectionEnd !== undefined
                   ) {
-                    setValue(
+                    setDefaultInputText2(
                       defaultInputText2.slice(0, selectionStart) +
                         text +
                         defaultInputText2.slice(selectionEnd),
@@ -209,7 +211,7 @@ const DocumentUploadAndTextInput = forwardRef(function (
                     }, 300);
                     return;
                   }
-                  setValue(text);
+                  setDefaultInputText2(text);
                   setTimeout(() => {
                     ref.current?.focus();
                     const length = ref.current?.value.length || 0;
@@ -236,17 +238,17 @@ const DocumentUploadAndTextInput = forwardRef(function (
           className="bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 text-base dark:placeholder:text-slate-400 px-4 focus:ring-blue-600 focus:ring-2 grow border-none rounded-xl w-full resize-none max-h-[200px] sm:text-sm"
           ref={ref}
           autoFocus={true}
-          placeholder={_10({
+          placeholder={translate({
             id: "Dqo8sL" /* Enter message... */,
           })}
           value={defaultInputText2}
-          onChange={(event) => setValue(event.target.value)}
+          onChange={(event) => setDefaultInputText2(event.target.value)}
           disabled={disabled}
           onPaste={handlePaste}
           onKeyDown={(event) => {
             if (!(event.key !== "Enter" || event.shiftKey)) {
               event.preventDefault();
-              callback();
+              submitDocuments();
             }
             if (event.key === "Escape" && defaultInputText2.length === 0) {
               onEscapeWithoutContent?.();
@@ -259,7 +261,7 @@ const DocumentUploadAndTextInput = forwardRef(function (
           disabled={disabled}
           type="submit"
           onClick={() => {
-            callback();
+            submitDocuments();
           }}
         >
           <Trans id="JlFcis" /* Send */ />
@@ -271,7 +273,7 @@ const DocumentUploadAndTextInput = forwardRef(function (
             type="submit"
             onClick={onRegenerate}
             data-tooltip-id="global"
-            data-tooltip-content={_10({
+            data-tooltip-content={translate({
               id: "6exX-8" /* Regenerate */,
             })}
           >

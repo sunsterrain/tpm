@@ -57,12 +57,12 @@ import { TextLink } from "../../components/ui/TextLink.jsx";
 export function WorkspaceLayout({
   hostConfig,
   showNotification,
-  m: value,
+  pageTitle,
   currentTab,
   isChatFeatureEnabledResult: showWorkspaceBar,
   chatWorkspaceViewFlag,
   handleNewChatRequested,
-  callback2,
+  callback2: selectWorkspaceTab,
   chatID,
   setOpenBackupSync,
   setOpenCloudLoginPopup,
@@ -191,8 +191,8 @@ export function WorkspaceLayout({
           showNotification={showNotification}
           hostConfig={hostConfig}
           title={
-            value
-              ? `${value} - ${hostConfig?.name || "TypingMind.com"}`
+            pageTitle
+              ? `${pageTitle} - ${hostConfig?.name || "TypingMind.com"}`
               : undefined
           }
           key="hosted"
@@ -201,8 +201,8 @@ export function WorkspaceLayout({
         <PageMetadata
           showNotification={showNotification}
           title={
-            value
-              ? `${value} - ${hostConfig?.name || "TypingMind.com"}`
+            pageTitle
+              ? `${pageTitle} - ${hostConfig?.name || "TypingMind.com"}`
               : undefined
           }
           key="cloud"
@@ -221,7 +221,7 @@ export function WorkspaceLayout({
                   onOpenSidebar={() => setSidebarOpen(true)}
                   currentTab={currentTab}
                   onClickChat={() => {
-                    callback2("chat");
+                    selectWorkspaceTab("chat");
                     if (chatID) {
                       window.history.replaceState(
                         {},
@@ -230,14 +230,16 @@ export function WorkspaceLayout({
                       );
                     }
                   }}
-                  setOpenCharacterList={() => callback2("agents")}
-                  setOpenGlobalModelSettings={() => callback2("models")}
-                  openPluginsSettings={() => callback2("plugins")}
-                  onClickTeams={() => callback2("teams")}
-                  onClickTestPage={() => callback2("test")}
-                  onClickFiles={() => callback2("files")}
-                  onClickMemories={() => callback2("memories")}
-                  onClickSettings={() => callback2("settings")}
+                  setOpenCharacterList={() => selectWorkspaceTab("agents")}
+                  setOpenGlobalModelSettings={() =>
+                    selectWorkspaceTab("models")
+                  }
+                  openPluginsSettings={() => selectWorkspaceTab("plugins")}
+                  onClickTeams={() => selectWorkspaceTab("teams")}
+                  onClickTestPage={() => selectWorkspaceTab("test")}
+                  onClickFiles={() => selectWorkspaceTab("files")}
+                  onClickMemories={() => selectWorkspaceTab("memories")}
+                  onClickSettings={() => selectWorkspaceTab("settings")}
                   hostConfig={hostConfig}
                   setOpenBackupSync={setOpenBackupSync}
                   setOpenCloudLoginPopup={setOpenCloudLoginPopup}
@@ -253,7 +255,7 @@ export function WorkspaceLayout({
                       hostConfig.chatFeatures,
                     ) && !orgForcedCharacter
                   }
-                  setOpenPrompts={() => callback2("prompts")}
+                  setOpenPrompts={() => selectWorkspaceTab("prompts")}
                   onExpand={() => setSidebarOpen(true)}
                 />
               )
@@ -394,8 +396,8 @@ export function WorkspaceLayout({
                       }
                       sidebarOpen={sidebarOpen}
                       sidebarWidth={sidebarWidth}
-                      onChatSelected={(event, value14) => {
-                        handleChatSelected(event, value14);
+                      onChatSelected={(event, historyState) => {
+                        handleChatSelected(event, historyState);
                       }}
                       allowChangeModel={
                         !serverHostConfig?.useDefaultModelSettings
@@ -430,10 +432,10 @@ export function WorkspaceLayout({
                           chatController = new ChatController({
                             chatID: chatID2,
                             saveChatData,
-                            getLatestChatWithLock: (value15) =>
+                            getLatestChatWithLock: (readChat) =>
                               getChatController(chatID2).getChatDataWithLock(
                                 chatID2,
-                                value15,
+                                readChat,
                               ),
                             createGenerator,
                             getModelInfo,
@@ -522,7 +524,9 @@ export function WorkspaceLayout({
                       requireSelectCharacterBeforeChat={
                         hostConfig.requireSelectCharacterBeforeChat
                       }
-                      onGlobalModelSettingsClick={() => callback2("models")}
+                      onGlobalModelSettingsClick={() =>
+                        selectWorkspaceTab("models")
+                      }
                       onOpenPluginsSetings={handleOpenPluginsSetings}
                       onForkChat={handleForkChat}
                       onOpenManageSharedLinks={
@@ -531,7 +535,7 @@ export function WorkspaceLayout({
                           : undefined
                       }
                       shouldScrollToMessage={shouldScrollToMessage}
-                      setOpenCharacterList={() => callback2("agents")}
+                      setOpenCharacterList={() => selectWorkspaceTab("agents")}
                       onOpenShareChatPopup={handleOpenShareChatPopup}
                       onExportChat={(event) => handleExportChats([event])}
                       allowToShowCostEstimation={
@@ -583,7 +587,7 @@ export function WorkspaceLayout({
               ) : currentTab === "files" ? (
                 <LazyFiles
                   goToAgentPage={() => {
-                    callback2("agents");
+                    selectWorkspaceTab("agents");
                   }}
                   onLoginCloudSync={() => {
                     setOpenCloudLoginPopup(true);
@@ -625,26 +629,26 @@ export function WorkspaceLayout({
                   }}
                   onViewArchivedChats={() => {
                     setViewArchivedChats(true);
-                    callback2("chat");
+                    selectWorkspaceTab("chat");
                     handleImportDone({
                       withArchived: true,
                     });
                     handleNewChatRequested();
                   }}
                   onPluginShortcutClick={() => {
-                    callback2("plugins");
+                    selectWorkspaceTab("plugins");
                   }}
-                  onNavigateToKB={() => callback2("files")}
+                  onNavigateToKB={() => selectWorkspaceTab("files")}
                 />
               ) : currentTab === "prompts" ? (
                 <LazySettings
-                  usePrompt={(value14) => {
-                    callback2("chat");
+                  usePrompt={(prompt) => {
+                    selectWorkspaceTab("chat");
                     chatWorkspaceViewList.replace(
                       {
                         pathname: "/",
                         query: {
-                          message: value14?.prompt,
+                          message: prompt?.prompt,
                         },
                       },
                       undefined,
@@ -846,7 +850,7 @@ export function WorkspaceLayout({
         licensePayload={licensePayload}
         onNavigateToKB={() => {
           setOpenBackupSync(false);
-          callback2("files");
+          selectWorkspaceTab("files");
         }}
       />
       <CloudStorageLimitDialog

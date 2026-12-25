@@ -89,10 +89,10 @@ export function AgentEditor({
   const {
     _,
     amount,
-    callback3,
-    callback4,
-    callback5,
-    callback8,
+    callback3: addTrainingFiles,
+    callback4: handleSaveAgent,
+    callback5: handleUpdate,
+    callback8: closeIfConfirmed,
     renderFieldset,
     dynamicContextEndpoints,
     enabled,
@@ -183,9 +183,9 @@ export function AgentEditor({
   const renderSpan = () => (
     <span className="bg-gray-100 dark:bg-zinc-700 w-full h-px mb-2.5" />
   );
-  const renderSpan2 = (value) => (
+  const renderSpan2 = (label) => (
     <span className="ms-1 sm:ms-2 inline-flex items-center rounded-md bg-gray-500/10 px-2 py-0.5 text-xs font-medium text-gray-600 dark:bg-gray-700 dark:text-gray-300">
-      {value}
+      {label}
     </span>
   );
   const { component, agentEditorRenderers } = createAgentEditorRenderers({
@@ -234,20 +234,20 @@ export function AgentEditor({
           editorHeaderClassName={editorHeaderClassName}
           agentEditorState={agentEditorState7}
           agentEditorState2={agentEditorState}
-          D10={_}
+          _={_}
           setState={setState14}
           agentEditorState3={agentEditorState6}
           isMissing={isMissing}
           showUpdateHistory={showUpdateHistory}
           historyVersions={historyVersions}
           onSelectHistoryVersion={onSelectHistoryVersion}
-          handleThemedButtonClick={callback5}
+          handleThemedButtonClick={handleUpdate}
           agentEditorStateFlag={agentEditorStateFlag}
           isUpdating={isUpdating}
           agentEditorStateFlag2={agentEditorStateFlag2}
           agentEditorStateFlag3={agentEditorStateFlag4}
-          handleThemedButtonClick2={callback4}
-          handleThemedButtonClick3={callback8}
+          handleThemedButtonClick2={handleSaveAgent}
+          handleThemedButtonClick3={closeIfConfirmed}
         />
         <ContainerBox>
           <ResponsiveGrid
@@ -259,7 +259,7 @@ export function AgentEditor({
             <AgentIdentity
               agentEditorRenderers={agentEditorRenderers}
               inputRef={inputRef}
-              D10={_}
+              _={_}
               handleKeyDown={handleKeyDown}
               agentEditorState={agentEditorState}
               setState={setState}
@@ -311,7 +311,7 @@ export function AgentEditor({
                 ) : null}
                 <AgentsEditorAssignPluginsCheckbox
                   agentEditorRenderers={agentEditorRenderers}
-                  D10={_}
+                  _={_}
                   enabled3={enabled3}
                   renderSpan={renderSpan2}
                   agentEditorState={agentEditorState4}
@@ -331,7 +331,7 @@ export function AgentEditor({
                 <AgentMemory
                   showMemorySection={showMemorySection}
                   agentEditorRenderers={agentEditorRenderers}
-                  D10={_}
+                  _={_}
                   enabled6={enabled6}
                   renderSpan={renderSpan2}
                   setEnabled6={setEnabled6}
@@ -344,7 +344,7 @@ export function AgentEditor({
                   shouldSyncTrainingFiles={shouldSyncTrainingFiles}
                   amount={amount}
                   setState={setState7}
-                  tG={callback3}
+                  tG={addTrainingFiles}
                   knowledgeBaseTags={knowledgeBaseTags}
                   showKnowledgeBaseSection={showKnowledgeBaseSection}
                   agentEditorState3={agentEditorState5}

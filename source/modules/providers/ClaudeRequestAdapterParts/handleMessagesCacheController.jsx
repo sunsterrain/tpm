@@ -31,7 +31,7 @@ export const handleMessagesCacheController = async ({
           const isMissing =
             !!Array.isArray(message.content) &&
             message.content.some((item) => item.type === "tm_image_file");
-          const items2 = Array.isArray(message.content)
+          const contentParts = Array.isArray(message.content)
             ? await Promise.all(
                 message.content.map(async (item) => {
                   if (item.image_url?.url) {
@@ -82,7 +82,7 @@ export const handleMessagesCacheController = async ({
                     item.type === PROVIDER_TOOL_CALL_TYPE ||
                     item.type === PROVIDER_TOOL_CALL_RESULT_TYPE
                   ) {
-                    const value = (({ block }) =>
+                    const cachedPart = (({ block }) =>
                       block
                         ? block.type === PROVIDER_TOOL_CALL_TYPE &&
                           block.name === PROVIDER_TOOL_IDS.GEMINI_CODE_EXECUTION
@@ -95,7 +95,7 @@ export const handleMessagesCacheController = async ({
                         : null)({
                       block: item,
                     });
-                    if (!value) return null;
+                    if (!cachedPart) return null;
                     const metaBlobText = await resolveMetaBlobText(
                       item.thoughtSignature,
                       message.metaBlobs,
@@ -111,7 +111,7 @@ export const handleMessagesCacheController = async ({
                           ? "executableCode"
                           : "codeExecutionResult",
                       part: {
-                        ...value,
+                        ...cachedPart,
                         ...(metaBlobText
                           ? {
                               thoughtSignature: metaBlobText,
@@ -153,7 +153,7 @@ export const handleMessagesCacheController = async ({
                   },
                 ]
               : [];
-          const items3 = await Promise.all(
+          const otherOutputParts = await Promise.all(
             (message.otherGeminiOutputs || []).map(
               async (otherGeminiOutput) => {
                 const { id, ...part } = otherGeminiOutput;
@@ -187,7 +187,7 @@ export const handleMessagesCacheController = async ({
             ),
           );
           const tool_calls = message.tool_calls || [];
-          const items4 = tool_calls?.length
+          const toolCallParts = tool_calls?.length
             ? await Promise.all(
                 tool_calls.map(async (tool_call) => {
                   const metaBlobText = await resolveMetaBlobText(
@@ -241,9 +241,9 @@ export const handleMessagesCacheController = async ({
             );
           })({
             items: [
-              ...items2.filter(Boolean),
-              ...items3.filter(Boolean),
-              ...items4.filter(Boolean),
+              ...contentParts.filter(Boolean),
+              ...otherOutputParts.filter(Boolean),
+              ...toolCallParts.filter(Boolean),
             ],
             geminiOutputOrder: message.geminiOutputOrder,
           }).map((item) => item.part);

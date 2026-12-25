@@ -23,7 +23,7 @@ export function useChatComposerMaxLength({
   fallbackCharacter,
   getProviderInfoByID,
   numberOfMessagesToLoad: int,
-  usesManagedKeysOnly: isMissing,
+  usesManagedKeysOnly,
   isNewChat,
   isOpen,
   isTemporaryChat,
@@ -41,11 +41,11 @@ export function useChatComposerMaxLength({
   searchTarget,
   setDefaultModelParameters,
   setModelParameters,
-  setActiveThinkingOptions: setState,
+  setActiveThinkingOptions,
   setThinkingOptions,
   draftAttachments,
   pendingUploads,
-  state6,
+  failedUploads,
   activeThinkingOptions,
   isStreaming: streaming,
   syncSettingsEnabledMap,
@@ -57,19 +57,19 @@ export function useChatComposerMaxLength({
     isChatFeatureEnabled("showThinkingProcess", chatFeatures);
   useEffect(() => {
     if (!thinkingSupported) {
-      setState(null);
+      setActiveThinkingOptions(null);
     }
-  }, [thinkingSupported, setState]);
+  }, [thinkingSupported, setActiveThinkingOptions]);
   useEffect(() => {
     if (!modelParameters.reasoningEffort && activeThinkingOptions) {
-      setState(null);
+      setActiveThinkingOptions(null);
     }
   }, [modelParameters.reasoningEffort, activeThinkingOptions]);
   const attachments =
     syncSettingsEnabledMap.attachments ?? defaultExportSelections.attachments;
   useEffect(() => {
     if (
-      (!isTemporaryChat || isMissing) &&
+      (!isTemporaryChat || usesManagedKeysOnly) &&
       syncStats?.apis?.blobv2 &&
       attachments &&
       Cookies.get("typingmindcloud_token")
@@ -81,7 +81,7 @@ export function useChatComposerMaxLength({
             draftAttachment.type !== ATTACHMENT_REF_TYPE &&
             !attachmentRegistry[draftAttachment.id] &&
             !pendingUploads.has(draftAttachment.id) &&
-            !state6.has(draftAttachment.id),
+            !failedUploads.has(draftAttachment.id),
         )
         .forEach((draftAttachment) => {
           chatUploadsRef.current.queueUpload(draftAttachment, {
@@ -95,9 +95,9 @@ export function useChatComposerMaxLength({
     attachments,
     syncStats,
     pendingUploads,
-    state6,
+    failedUploads,
     isTemporaryChat,
-    isMissing,
+    usesManagedKeysOnly,
   ]);
   const messageIndex = searchTarget?.messageIndex ?? -1;
   useEffect(() => {
@@ -204,14 +204,14 @@ export function useChatComposerMaxLength({
     (!getFoundOptions ||
       getFoundOptions.some((getFoundOption) => getFoundOption !== "none"));
   const updateThinkingOptions = useCallback(
-    (value6) => {
-      const reasoningEffort = value6?.reasoningEffort || null;
-      const thinkingOptions = value6?.enabled
+    (options) => {
+      const reasoningEffort = options?.reasoningEffort || null;
+      const thinkingOptions = options?.enabled
         ? {
             enabled: true,
           }
         : null;
-      setState(thinkingOptions);
+      setActiveThinkingOptions(thinkingOptions);
       setModelParameters((previousModelParameters) => ({
         ...previousModelParameters,
         reasoningEffort,
@@ -279,7 +279,7 @@ export function useChatComposerMaxLength({
   return {
     canToggleThinking,
     items4: getFoundOptions,
-    items5: getEnabledPlugins,
+    pluginsInUse: getEnabledPlugins,
     hasCharacterLimit,
     maxLength,
     messageIndex,

@@ -243,10 +243,10 @@ function assertInlineContentFits({
 }
 const estimateBase64Length = (metadataSize) =>
   4 * Math.ceil(metadataSize / 3) + 128;
-const estimateExecutionPayloadLength = (value) =>
-  value.code.length +
-  JSON.stringify(value.params).length +
-  value.libraries.reduce(
+const estimateExecutionPayloadLength = (payload) =>
+  payload.code.length +
+  JSON.stringify(payload.params).length +
+  payload.libraries.reduce(
     (accumulator, library) => accumulator + library.code.length + 3,
     0,
   );

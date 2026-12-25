@@ -38,25 +38,25 @@ export function ChatHeader({
   setChatTitle,
   preloadChatData,
   onEditChatTitle,
-  value4,
-  setFlag2,
-  oe2,
+  isHeaderBusy,
+  setIsHeaderBusy,
+  generateChatTitle,
   messages,
   showBuyButton,
   campaign,
   setOpenBuy,
-  setFlag3,
-  af2,
+  setHasSeenPromotion,
+  hasSeenPromotion,
   percentOff,
   endDateShort,
   showNavBar,
-  matches,
+  isChatInfoOpen,
   handleToggleChatInfo,
   handleRegenerateTitleClicked,
   modelInfo: t_2,
   allowToShowCostEstimation,
   pinnedMessages,
-  d$2,
+  openPinnedMessages,
   estimatedCost,
   handleMessageSelected,
   currentUserProfile,
@@ -68,7 +68,7 @@ export function ChatHeader({
   setIsTemporaryChat,
   canUseTemporaryChats,
   selectMode,
-  matches2,
+  canSelectMessages,
   handleExit,
 }) {
   return (
@@ -179,7 +179,7 @@ export function ChatHeader({
                     type="text"
                     value={chatTitle}
                     onChange={(event) => setChatTitle(event.target.value)}
-                    disabled={value4}
+                    disabled={isHeaderBusy}
                     variant="insetSelect"
                     rounded="xl"
                     layout="plain"
@@ -196,9 +196,9 @@ export function ChatHeader({
                     })}
                     onClick={async (event) => {
                       event.preventDefault();
-                      setFlag2(true);
+                      setIsHeaderBusy(true);
                       try {
-                        const chatTitle = await oe2(messages);
+                        const chatTitle = await generateChatTitle(messages);
                         if (chatTitle) {
                           setChatTitle(chatTitle);
                         }
@@ -210,10 +210,10 @@ export function ChatHeader({
                           }),
                         );
                       } finally {
-                        setFlag2(false);
+                        setIsHeaderBusy(false);
                       }
                     }}
-                    disabled={value4}
+                    disabled={isHeaderBusy}
                     data-tooltip-id="global"
                     data-tooltip-content={i18n._({
                       id: "X6WaFo" /* Regenerate title */,
@@ -233,7 +233,7 @@ export function ChatHeader({
                   <ThemedButton
                     data-element-id="chat-edit-title-save-button"
                     type="submit"
-                    disabled={value4}
+                    disabled={isHeaderBusy}
                   >
                     <Trans id="tfDRzk" /* Save */ />
                   </ThemedButton>
@@ -247,7 +247,7 @@ export function ChatHeader({
                           preloadChatData?.chatTitle || previousChatTitle,
                       );
                     }}
-                    disabled={value4}
+                    disabled={isHeaderBusy}
                   >
                     <Trans id="dEgA5A" /* Cancel */ />
                   </ThemedButton>
@@ -271,7 +271,7 @@ export function ChatHeader({
             )}
             onClick={() => {
               setOpenBuy(true);
-              setFlag3(true);
+              setHasSeenPromotion(true);
             }}
           >
             <span
@@ -280,7 +280,7 @@ export function ChatHeader({
             />
             <span className="relative flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/25">
               <GiftIcon className="h-5 w-5" aria-hidden="true" />
-              {af2 ? null : (
+              {hasSeenPromotion ? null : (
                 <span
                   className="absolute inset-0 animate-ping rounded-xl bg-white/35"
                   aria-hidden="true"
@@ -350,14 +350,14 @@ export function ChatHeader({
       ) : null}
       {showNavBar ? (
         <ConversationStart
-          isChatInfoOpen={matches}
+          isChatInfoOpen={isChatInfoOpen}
           onToggleChatInfo={handleToggleChatInfo}
           onRegenerateTitleClicked={handleRegenerateTitleClicked}
           modelInfo={t_2}
           showCostEstimation={allowToShowCostEstimation}
           messages={messages}
           pinnedMessages={pinnedMessages}
-          onOpenPinnedMessages={d$2}
+          onOpenPinnedMessages={openPinnedMessages}
           showBuyButton={showBuyButton}
           hasSaleBuyButton={!!campaign}
           estimatedCost={estimatedCost}
@@ -374,7 +374,7 @@ export function ChatHeader({
           persisted={persisted}
           currentFolder={folder}
           selectMode={selectMode}
-          onToggleSelectMode={matches2 ? handleExit : undefined}
+          onToggleSelectMode={canSelectMessages ? handleExit : undefined}
         />
       ) : null}
     </div>

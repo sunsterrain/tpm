@@ -28,23 +28,23 @@ import { KeyboardKey } from "../../components/common/KeyboardKey.jsx";
 import { ResultGroup } from "../../components/blocks/ResultGroup.jsx";
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
 export function SearchInput({
-  G10,
+  closeSearch,
   onSelected,
-  N10,
+  searchText,
   setText,
-  callback,
+  callback: recordPromptUse,
   chatFeatures,
   comboboxInputRef,
-  value,
-  value2,
-  R10,
-  W10,
+  value: chatResults,
+  value2: libraryResults,
+  matchingChats,
+  matchingNavItems,
   i18n,
   hasOutputEffect,
   renderShortcut,
   hiddenInputActions,
   setHiddenInputActions,
-  H10,
+  matchingToggleItems,
   toggleActions,
   showFooter,
 }) {
@@ -52,13 +52,13 @@ export function SearchInput({
     <Combobox
       onChange={(event) => {
         if (event) {
-          G10();
+          closeSearch();
           setTimeout(() => {
-            onSelected(event, N10);
+            onSelected(event, searchText);
           }, 10);
           setText("");
           if (event?.isFromOrg && ["prompt"].includes(event.type)) {
-            callback({
+            recordPromptUse({
               promptID: event.id,
             });
           }
@@ -87,10 +87,10 @@ export function SearchInput({
                 })}
                 onKeyDownCapture={(event) => {
                   if (event.key === "Escape") {
-                    G10();
+                    closeSearch();
                   }
-                  if (event.key === "Backspace" && N10.length === 0) {
-                    G10({
+                  if (event.key === "Backspace" && searchText.length === 0) {
+                    closeSearch({
                       reset: true,
                     });
                   }
@@ -107,22 +107,22 @@ export function SearchInput({
               static={true}
               className="w-full text-base focus:outline-none sm:text-sm"
             >
-              {N10.length >= 1 ? (
+              {searchText.length >= 1 ? (
                 <div className="h-[300px] mt-2">
-                  {N10.length < 2 ? (
+                  {searchText.length < 2 ? (
                     <Paragraph layout="center" tone="soft">
                       <Trans
                         id="4elSI1" /* Type 2 or more characters to search... */
                       />
                     </Paragraph>
-                  ) : value.filteredChats?.length ||
-                    value2.prompts?.length ||
-                    value2.characters?.length ||
-                    R10.length ? (
+                  ) : chatResults.filteredChats?.length ||
+                    libraryResults.prompts?.length ||
+                    libraryResults.characters?.length ||
+                    matchingChats.length ? (
                     <Stack space="4">
-                      {R10.length > 0 && (
+                      {matchingChats.length > 0 && (
                         <ResultGroup title={<Trans id="__nm2_" /* Models */ />}>
-                          {R10.map((item) => (
+                          {matchingChats.map((item) => (
                             <div key={item.id}>
                               <ComboboxOption
                                 data-element-id="search-model-option"
@@ -144,11 +144,11 @@ export function SearchInput({
                           ))}
                         </ResultGroup>
                       )}
-                      {value2.prompts?.length > 0 && (
+                      {libraryResults.prompts?.length > 0 && (
                         <ResultGroup
                           title={<Trans id="Qmr3jO" /* Prompts */ />}
                         >
-                          {value2.prompts.map((prompt) => (
+                          {libraryResults.prompts.map((prompt) => (
                             <div key={prompt.id}>
                               <ComboboxOption
                                 data-element-id="search-prompt-option"
@@ -162,11 +162,11 @@ export function SearchInput({
                               >
                                 <TitleWithDescription
                                   title={
-                                    value2.highlighted[prompt.id]?.title ||
-                                    prompt.title
+                                    libraryResults.highlighted[prompt.id]
+                                      ?.title || prompt.title
                                   }
                                   description={
-                                    value2.highlighted[prompt.id]
+                                    libraryResults.highlighted[prompt.id]
                                       ?.description ||
                                     prompt.description?.substring(0, 50)
                                   }
@@ -176,11 +176,11 @@ export function SearchInput({
                           ))}
                         </ResultGroup>
                       )}
-                      {value2.characters?.length > 0 && (
+                      {libraryResults.characters?.length > 0 && (
                         <ResultGroup
                           title={<Trans id="uHkL3b" /* AI Agents */ />}
                         >
-                          {value2.characters.map((character) => (
+                          {libraryResults.characters.map((character) => (
                             <div key={character.id}>
                               <ComboboxOption
                                 data-element-id="search-agent-option"
@@ -194,11 +194,11 @@ export function SearchInput({
                               >
                                 <TitleWithDescription
                                   title={
-                                    value2.highlighted[character.id]?.title ||
-                                    character.title
+                                    libraryResults.highlighted[character.id]
+                                      ?.title || character.title
                                   }
                                   description={
-                                    value2.highlighted[character.id]
+                                    libraryResults.highlighted[character.id]
                                       ?.description ||
                                     character.description?.substring(0, 50)
                                   }
@@ -208,9 +208,9 @@ export function SearchInput({
                           ))}
                         </ResultGroup>
                       )}
-                      {value.filteredChats?.length > 0 && (
+                      {chatResults.filteredChats?.length > 0 && (
                         <ResultGroup title={<Trans id="8Q-lLG" /* Chats */ />}>
-                          {value.filteredChats.map((filteredChat) => (
+                          {chatResults.filteredChats.map((filteredChat) => (
                             <div key={filteredChat.id}>
                               <ComboboxOption
                                 data-element-id="search-chat-option"
@@ -221,14 +221,15 @@ export function SearchInput({
                               >
                                 <TitleWithDescription
                                   title={
-                                    value.highlighted[filteredChat.id]?.title ||
+                                    chatResults.highlighted[filteredChat.id]
+                                      ?.title ||
                                     filteredChat.title ||
                                     CoreI18n._({
                                       id: "q2-WzE" /* New Chat */,
                                     })
                                   }
                                   description={
-                                    value.highlighted[filteredChat.id]
+                                    chatResults.highlighted[filteredChat.id]
                                       ?.preview ||
                                     filteredChat.preview?.substring(0, 50)
                                   }
@@ -246,11 +247,11 @@ export function SearchInput({
                   )}
                 </div>
               ) : null}
-              {N10.length >= 1 ? null : (
+              {searchText.length >= 1 ? null : (
                 <>
-                  {W10?.length > 0 ? (
+                  {matchingNavItems?.length > 0 ? (
                     <div>
-                      {W10.map((item) => (
+                      {matchingNavItems.map((item) => (
                         <ComboboxOption
                           data-element-key={item.id}
                           data-element-id={`search-action-${item.id}`}
@@ -338,15 +339,16 @@ export function SearchInput({
                       ))}
                     </div>
                   ) : null}
-                  {W10?.length > 0 && H10?.length > 0 ? (
+                  {matchingNavItems?.length > 0 &&
+                  matchingToggleItems?.length > 0 ? (
                     <span
                       aria-hidden="true"
                       className="border-t border-slate-200 dark:border-slate-700 my-2 block"
                     />
                   ) : null}
-                  {H10?.length > 0 ? (
+                  {matchingToggleItems?.length > 0 ? (
                     <div>
-                      {H10.map((item) => (
+                      {matchingToggleItems.map((item) => (
                         <div
                           data-element-id="search-toggle-action-item"
                           data-element-key={item.id}

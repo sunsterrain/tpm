@@ -32,15 +32,15 @@ import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 import { MobileOnlyText } from "../../components/common/MobileOnlyText.jsx";
 export function PricingPlanItem({
   showBranding,
-  callback,
-  w: campaign,
+  callback: translate,
+  promotion: campaign,
   mapped: plans,
   i18n,
   activePromotion: promotion,
   handleRememberPageLocale,
   onChangeLicenseKey,
-  value3,
-  m: callback2,
+  value3: isExpanded,
+  m: setIsExpanded,
 }) {
   return (
     <section>
@@ -77,7 +77,7 @@ export function PricingPlanItem({
           >
             <img
               src="/assets/onboarding/four-half-stars-trustpilot.svg"
-              alt={callback({
+              alt={translate({
                 id: "QuiHOK" /* 4.6 stars */,
               })}
               width="512"
@@ -358,13 +358,13 @@ export function PricingPlanItem({
             data-element-id="pricing-compare-plans-button"
             className="!text-sm group"
             theme="transparent"
-            aria-expanded={value3}
-            onClick={() => callback2((value4) => !value4)}
+            aria-expanded={isExpanded}
+            onClick={() => setIsExpanded((wasExpanded) => !wasExpanded)}
           >
             <ArrowDownIcon
               className={joinClassNames(
                 "w-4 h-4 transition-transform duration-300",
-                value3
+                isExpanded
                   ? "rotate-180"
                   : "group-hover:translate-y-0.5 duration-200",
               )}
@@ -372,22 +372,22 @@ export function PricingPlanItem({
             <Trans id="qCo0Wf" /* Compare all plan features */ />
           </ThemedButton>
         </WrappingRow>
-        {value3 ? (
+        {isExpanded ? (
           <PlansRenderBuyButton
             plans={plans}
-            renderBuyButton={(value4) => {
-              const theme = value4?.isPopular ? "blue" : "slate";
+            renderBuyButton={(plan) => {
+              const theme = plan?.isPopular ? "blue" : "slate";
               return (
                 <ThemedButton
                   data-element-id="pricing-comparison-buy-button"
-                  data-element-key={value4.id}
+                  data-element-key={plan.id}
                   className="w-full !h-9 !px-2 !text-sm"
                   theme={theme}
-                  onClick={() => handleRememberPageLocale(value4)}
+                  onClick={() => handleRememberPageLocale(plan)}
                 >
                   <Trans id="jlui7X" /* Buy */ />
                   <Text hidden className="sm:inline">
-                    {value4.name}
+                    {plan.name}
                   </Text>
                 </ThemedButton>
               );

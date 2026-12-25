@@ -3,15 +3,15 @@ import { v4 as uuidv4 } from "uuid";
 const UsageLimitUtilities_w = 1e10;
 const REFERRAL_FRIENDS_PURCHASED_THRESHOLD = 3;
 const TWO_WEEKS_MS = 12096e5;
-function roundToBillions(value) {
-  return value ? Math.round((value / 1e9) * 100) / 100 : 0;
+function roundToBillions(amount) {
+  return amount ? Math.round((amount / 1e9) * 100) / 100 : 0;
 }
 function maskEmail(text) {
   if (typeof text != "string" || !text.includes("@")) return text;
-  const [value, value2] = text.split("@");
-  return value.length <= 2
-    ? `${value[0] || "*"}***@${value2}`
-    : `${value.slice(0, 2)}***@${value2}`;
+  const [localPart, domain] = text.split("@");
+  return localPart.length <= 2
+    ? `${localPart[0] || "*"}***@${domain}`
+    : `${localPart.slice(0, 2)}***@${domain}`;
 }
 const LIMIT_RULE_TYPE = {
   MESSAGES_BY_TIME: "messagesByTime",

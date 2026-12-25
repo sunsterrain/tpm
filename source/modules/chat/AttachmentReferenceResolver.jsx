@@ -14,7 +14,10 @@ const extractAttachmentRefIds = (text) =>
     : [];
 const replaceAttachmentReferences = ({ html, urls }) =>
   typeof html == "string"
-    ? html.replace(handleRegExp(), (match, value2) => urls?.[value2] || match)
+    ? html.replace(
+        handleRegExp(),
+        (match, attachmentID) => urls?.[attachmentID] || match,
+      )
     : html;
 const ATTACHMENT_REF_TYPE = "tm_attachment_ref";
 const handleContentAttachments = ({ content, attachments }) =>
@@ -41,9 +44,9 @@ const handleContentAttachments = ({ content, attachments }) =>
         )
         .filter(Boolean)
     : content;
-const getIds = (value) =>
-  Array.isArray(value)
-    ? value
+const getIds = (idList) =>
+  Array.isArray(idList)
+    ? idList
         .filter((item) => item?.type === ATTACHMENT_REF_TYPE && item.id)
         .map((item) => item.id)
     : [];

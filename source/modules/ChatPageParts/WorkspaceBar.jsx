@@ -139,11 +139,11 @@ export function WorkspaceBar({
     <div
       data-element-id="workspace-bar"
       onClick={(event) => {
-        const value2 = event.currentTarget.contains(event.target);
+        const isInsideTarget = event.currentTarget.contains(event.target);
         if (
           !(
             expandedMode ||
-            !value2 ||
+            !isInsideTarget ||
             event.target.closest("button") ||
             event.target.closest('[role="button"]')
           )

@@ -43,15 +43,15 @@ export function WhisperRecorderDownloadLink({
   startRecordOnMount,
   transcribeService,
 }) {
-  const [flag, setFlag] = useState(false);
-  const [showCenteredRow, setFlag2] = useState(false);
+  const [isRecording, setIsRecording] = useState(false);
+  const [showCenteredRow, setShowCenteredRow] = useState(false);
   const [href, setHref] = useState(null);
   const [text, setText] = useState("");
   const [state, setState] = useState(null);
   const { i18n } = useLingui();
   const ref = useRef(null);
-  const ref2 = useRef(null);
-  const ref3 = useRef(true);
+  const streamRef = useRef(null);
+  const isMountedRef = useRef(true);
   const inputRef = useRef(null);
   const chatRuntimeContext = useChatRuntimeContext();
   const { getProviderSettingsByID } = useProviders();
@@ -67,29 +67,29 @@ export function WhisperRecorderDownloadLink({
     useAzureWhisperEndpoint("");
   const [azureWhisperPrompt, setAzureWhisperPrompt] = useAzureWhisperPrompt("");
   useEffect(() => {
-    ref3.current = true;
+    isMountedRef.current = true;
     return () => {
-      ref3.current = false;
+      isMountedRef.current = false;
     };
   }, []);
   useMountEffect(() => {
     (async () => {
-      await callback();
+      await loadRecorder();
       if (startRecordOnMount) {
-        callback2();
+        startRecording();
       }
     })();
   });
   useEffect(
     () => () => {
-      callback3();
+      stopRecording();
     },
     [],
   );
-  const callback = async () => {
+  const loadRecorder = async () => {
     await import("../Recorder.js");
   };
-  function callback2() {
+  function startRecording() {
     setState("");
     if (
       transcribeService !== speechRecognitionProviders.OPENAI_WHISPER ||
@@ -99,7 +99,7 @@ export function WhisperRecorderDownloadLink({
           "setapp")
     ) {
       if (window.navigator.mediaDevices) {
-        setFlag(true);
+        setIsRecording(true);
         window.navigator.mediaDevices
           .getUserMedia({
             audio: true,
@@ -107,23 +107,23 @@ export function WhisperRecorderDownloadLink({
           })
           .then(function (result) {
             const audioContext = new AudioContext();
-            ref2.current = result;
+            streamRef.current = result;
             const mediaStreamSource =
               audioContext.createMediaStreamSource(result);
             ref.current = new window.WebAudioRecorder(mediaStreamSource, {
               workerDir: "/lib/audio-recorder/js/",
               encoding: "mp3",
               numChannels: 2,
-              onEncoderLoading: function (value2, value3) {
-                console.log("Loading " + value3 + " encoder...");
+              onEncoderLoading: function (recorder, encoderName) {
+                console.log("Loading " + encoderName + " encoder...");
               },
-              onEncoderLoaded: function (value2, value3) {
-                console.log(value3 + " encoder loaded");
+              onEncoderLoaded: function (recorder, encoderName) {
+                console.log(encoderName + " encoder loaded");
               },
             });
-            ref.current.onComplete = function (value2, blob) {
+            ref.current.onComplete = function (recorder, blob) {
               console.log("Encoding complete");
-              if (ref3.current) {
+              if (isMountedRef.current) {
                 el(blob, ref.current.encoding);
               } else {
                 console.log("not mounted, canceling");
@@ -158,22 +158,22 @@ export function WhisperRecorderDownloadLink({
         }),
       );
   }
-  function callback3() {
-    if (!ref2.current) {
+  function stopRecording() {
+    if (!streamRef.current) {
       setState(
         CoreI18n._({
           id: "fWsBTs" /* Something went wrong. Please try again. */,
         }),
       );
-      setFlag(false);
+      setIsRecording(false);
       return;
     }
-    ref2.current.getAudioTracks()[0].stop();
+    streamRef.current.getAudioTracks()[0].stop();
     ref.current.finishRecording();
-    setFlag(false);
+    setIsRecording(false);
   }
-  async function el(blob, encoding, value2) {
-    setFlag2(true);
+  async function el(blob, encoding, transcriptOptions) {
+    setShowCenteredRow(true);
     const groqWhisperModel2 =
       transcribeService === speechRecognitionProviders.GROQ_WHISPER
         ? groqWhisperModel
@@ -210,7 +210,7 @@ export function WhisperRecorderDownloadLink({
         });
         if (!blobKey || errorMessage) {
           setState(errorMessage || i18n._(messageFWsBTs));
-          setFlag2(false);
+          setShowCenteredRow(false);
           const objectUrl = URL.createObjectURL(blob);
           setHref(objectUrl);
           return;
@@ -277,34 +277,35 @@ export function WhisperRecorderDownloadLink({
             responseData.error?.message ||
             i18n._(messageFWsBTs),
         );
-        setFlag2(false);
+        setShowCenteredRow(false);
         const objectUrl = URL.createObjectURL(blob);
         setHref(objectUrl);
         return;
       }
       if (!fetchResult.ok) {
         setState(i18n._(messageFWsBTs));
-        setFlag2(false);
+        setShowCenteredRow(false);
         const objectUrl = URL.createObjectURL(blob);
         setHref(objectUrl);
         return;
       }
       const responseData = await fetchResult.json();
-      if (onTextAvailable) onTextAvailable(responseData.text, value2);
+      if (onTextAvailable)
+        onTextAvailable(responseData.text, transcriptOptions);
       else {
         setText(responseData.text);
-        setFlag2(false);
+        setShowCenteredRow(false);
       }
     } catch (error) {
       console.error(error);
       setState(i18n._(messageFWsBTs));
-      setFlag2(false);
+      setShowCenteredRow(false);
       setHref(URL.createObjectURL(blob));
     }
   }
   return (
     <Column align="center" justify="center" gap="4" fullWidth padding="2">
-      {showCenteredRow || text ? null : flag ? (
+      {showCenteredRow || text ? null : isRecording ? (
         <div className="text-gray-500 text-lg font-light p-4">
           <Stack
             textAlign="center"
@@ -407,7 +408,7 @@ export function WhisperRecorderDownloadLink({
         </a>
       )}
       <CenteredRow gap="2" wrapItems>
-        {flag ? (
+        {isRecording ? (
           <>
             <ActionButton
               data-element-id="whisper-recorder-finish-button"
@@ -415,7 +416,7 @@ export function WhisperRecorderDownloadLink({
               gap="2"
               scale="base"
               onClick={() => {
-                callback3();
+                stopRecording();
               }}
               autoFocus={true}
               data-autofocus={true}
@@ -452,7 +453,7 @@ export function WhisperRecorderDownloadLink({
             onClick={() => {
               setText("");
               setHref(null);
-              callback2();
+              startRecording();
             }}
             autoFocus={true}
             data-autofocus={true}
@@ -470,7 +471,7 @@ export function WhisperRecorderDownloadLink({
           </ActionButton>
         )}
       </CenteredRow>
-      {!showCenteredRow && !flag && (
+      {!showCenteredRow && !isRecording && (
         <div>
           <Trans
             id="mp5yqd"
@@ -482,7 +483,7 @@ export function WhisperRecorderDownloadLink({
                   disabledCursor
                   className="disabled:no-underline"
                   onClick={() => inputRef.current?.click()}
-                  disabled={flag || showCenteredRow}
+                  disabled={isRecording || showCenteredRow}
                 />
               ),
             }}

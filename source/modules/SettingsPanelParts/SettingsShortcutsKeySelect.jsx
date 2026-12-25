@@ -99,10 +99,10 @@ export const SettingsShortcutsKeySelect = () => {
                 className="w-fit min-w-[140px] py-1.5 ps-3 pe-10 sm:text-sm sm:leading-6"
                 value={keyboardShortcuts2 ? keyboardShortcuts2[item.field] : ""}
                 onChange={(event) =>
-                  (({ type, value }) => {
+                  (({ type, value: shortcutKey }) => {
                     setKeyboardShortcuts((previousKeyboardShortcuts) => ({
                       ...previousKeyboardShortcuts,
-                      [type]: value,
+                      [type]: shortcutKey,
                     }));
                   })({
                     type: item.field,
@@ -113,11 +113,11 @@ export const SettingsShortcutsKeySelect = () => {
                 <option value={""}>
                   <Trans id="EdQY6l" /* None */ />
                 </option>
-                {KEYBOARD_SHORTCUT_LETTERS.map((item2) => (
-                  <option value={item2} key={item2}>
+                {KEYBOARD_SHORTCUT_LETTERS.map((letter) => (
+                  <option value={letter} key={letter}>
                     {item.modifierKeys}
                     {" + "}
-                    {item2}
+                    {letter}
                   </option>
                 ))}
               </SelectField>

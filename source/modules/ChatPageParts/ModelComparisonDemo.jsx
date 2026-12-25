@@ -34,13 +34,13 @@ export function ModelComparisonDemo() {
     },
   ];
   const [count, setCount] = useState(0);
-  const [flag, setFlag] = useState(true);
+  const [isVisible, setIsVisible] = useState(true);
   useEffect(() => {
     const setIntervalResult = setInterval(() => {
-      setFlag(false);
+      setIsVisible(false);
       setTimeout(() => {
         setCount((previousCount) => (previousCount + 1) % items.length);
-        setFlag(true);
+        setIsVisible(true);
       }, 150);
     }, 1e3);
     return () => clearInterval(setIntervalResult);
@@ -129,12 +129,12 @@ export function ModelComparisonDemo() {
             decoding="async"
             src={items[count].logo}
             alt={items[count].model}
-            className={`transition-opacity duration-300 ${flag ? "opacity-100" : "opacity-0"}`}
+            className={`transition-opacity duration-300 ${isVisible ? "opacity-100" : "opacity-0"}`}
           />
         </Text>
         <Text fullWidth layout="start" flex gap="2" className="flex-col">
           <span
-            className={`text-xs text-slate-600 font-medium tracking-tight transition-opacity duration-300 ${flag ? "opacity-100" : "opacity-0"}`}
+            className={`text-xs text-slate-600 font-medium tracking-tight transition-opacity duration-300 ${isVisible ? "opacity-100" : "opacity-0"}`}
           >
             {items[count].model}
           </span>
@@ -142,21 +142,21 @@ export function ModelComparisonDemo() {
             className={joinClassNames(
               items[count].bars[0],
               "h-2 bg-slate-900/5 rounded-full animate-pulse transition-all duration-500",
-              flag ? "opacity-100" : "opacity-0",
+              isVisible ? "opacity-100" : "opacity-0",
             )}
           />
           <span
             className={joinClassNames(
               items[count].bars[1],
               "h-2 bg-slate-900/10 rounded-full animate-pulse transition-all duration-500",
-              flag ? "opacity-100" : "opacity-0",
+              isVisible ? "opacity-100" : "opacity-0",
             )}
           />
           <span
             className={joinClassNames(
               items[count].bars[2],
               "h-2 bg-slate-900/15 rounded-full animate-pulse transition-all duration-500",
-              flag ? "opacity-100" : "opacity-0",
+              isVisible ? "opacity-100" : "opacity-0",
             )}
           />
         </Text>

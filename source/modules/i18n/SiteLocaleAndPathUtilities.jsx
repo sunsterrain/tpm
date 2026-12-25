@@ -21,33 +21,33 @@ const LOCALIZED_SECTION_PATHS = [
   "/skills",
 ];
 const text = "/home";
-const isLocalizedMarketingPath = (text2) => {
-  if (!text2) return false;
-  const matches = text2 === text;
-  const value = items.includes(text2);
-  const value2 = LOCALIZED_SECTION_PATHS.some(
-    (item) => text2 === item || text2.startsWith(`${item}/`),
+const isLocalizedMarketingPath = (pathname) => {
+  if (!pathname) return false;
+  const matches = pathname === text;
+  const isListedPath = items.includes(pathname);
+  const isInLocalizedSection = LOCALIZED_SECTION_PATHS.some(
+    (item) => pathname === item || pathname.startsWith(`${item}/`),
   );
-  return matches || value || value2;
+  return matches || isListedPath || isInLocalizedSection;
 };
-const isSiteLocale = (value) => mapped.includes(value);
-const splitPathAndSuffix = (value) => {
-  const value2 = value.search(/[?#]/);
-  return value2 === -1
-    ? [value, ""]
-    : [value.slice(0, value2), value.slice(value2)];
+const isSiteLocale = (locale) => mapped.includes(locale);
+const splitPathAndSuffix = (pathWithSuffix) => {
+  const suffixIndex = pathWithSuffix.search(/[?#]/);
+  return suffixIndex === -1
+    ? [pathWithSuffix, ""]
+    : [pathWithSuffix.slice(0, suffixIndex), pathWithSuffix.slice(suffixIndex)];
 };
-const getSiteLocaleFromPath = (value) => {
-  const [text2] = splitPathAndSuffix(value || "");
-  const [, value2] = text2.split("/");
-  return filtered2.includes(value2) ? value2 : "en";
+const getSiteLocaleFromPath = (pathWithSuffix) => {
+  const [pathname] = splitPathAndSuffix(pathWithSuffix || "");
+  const [, firstSegment] = pathname.split("/");
+  return filtered2.includes(firstSegment) ? firstSegment : "en";
 };
-const removeSiteLocaleFromPath = (value) => {
-  const [value2, value3] = splitPathAndSuffix(value || "/");
-  const list = getSiteLocaleFromPath(value2);
+const removeSiteLocaleFromPath = (pathWithSuffix) => {
+  const [pathname, suffix] = splitPathAndSuffix(pathWithSuffix || "/");
+  const list = getSiteLocaleFromPath(pathname);
   return list === "en"
-    ? value2 + value3
-    : (value2.slice(list.length + 1) || text) + value3;
+    ? pathname + suffix
+    : (pathname.slice(list.length + 1) || text) + suffix;
 };
 const _ = "siteLocale";
 const SiteLocaleAndPathUtilities = {
@@ -56,10 +56,10 @@ const SiteLocaleAndPathUtilities = {
     const uRLSearchParams = new URLSearchParams();
     Object.entries(query || {})
       .filter(([key]) => key !== _)
-      .forEach(([value, value2]) => {
+      .forEach(([queryKey, queryValue]) => {
         []
-          .concat(value2)
-          .forEach((item) => uRLSearchParams.append(value, item));
+          .concat(queryValue)
+          .forEach((item) => uRLSearchParams.append(queryKey, item));
       });
     const uRLSearchParams2 = uRLSearchParams.toString();
     return uRLSearchParams2 ? `${pathname}?${uRLSearchParams2}` : pathname;
@@ -74,13 +74,17 @@ const SiteLocaleAndPathUtilities = {
   SITE_LOCALES: mapped,
   SITE_LOCALE_COOKIE: "locale",
   SITE_LOCALE_COOKIE_DAYS: 30,
-  getLocalizedPath: (value, value2) => {
-    const [text2, value3] = splitPathAndSuffix(removeSiteLocaleFromPath(value));
-    return value2 !== "en" &&
-      isSiteLocale(value2) &&
-      isLocalizedMarketingPath(text2)
-      ? (text2 === text ? `/${value2}` : `/${value2}${text2}`) + value3
-      : text2 + value3;
+  getLocalizedPath: (pathWithSuffix, targetLocale) => {
+    const [pathname, suffix] = splitPathAndSuffix(
+      removeSiteLocaleFromPath(pathWithSuffix),
+    );
+    return targetLocale !== "en" &&
+      isSiteLocale(targetLocale) &&
+      isLocalizedMarketingPath(pathname)
+      ? (pathname === text
+          ? `/${targetLocale}`
+          : `/${targetLocale}${pathname}`) + suffix
+      : pathname + suffix;
   },
   getSiteLocaleFromPath,
   isLocalizedMarketingPath,

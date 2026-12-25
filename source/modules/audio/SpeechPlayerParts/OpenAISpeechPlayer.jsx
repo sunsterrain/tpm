@@ -34,7 +34,7 @@ export function OpenAISpeechPlayer({
       onCancelled={onCancelled}
       onRefused={onRefused}
       fetchAudio={() => {
-        const value = {
+        const speechRequest = {
           model: speechSettings?.openAISpeechModel ?? openAISpeechModel,
           input: content,
           voice: speechSettings?.openAISpeechVoice ?? openAISpeechVoice,
@@ -52,7 +52,7 @@ export function OpenAISpeechPlayer({
         ) {
           return fetch("/api/hosted/voice/openai", {
             method: "POST",
-            body: JSON.stringify(value),
+            body: JSON.stringify(speechRequest),
           });
         }
         if (apiKey) {
@@ -62,7 +62,7 @@ export function OpenAISpeechPlayer({
               Authorization: `Bearer ${apiKey}`,
               "Content-Type": "application/json",
             },
-            body: JSON.stringify(value),
+            body: JSON.stringify(speechRequest),
           });
         }
         return {

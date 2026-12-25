@@ -12,17 +12,17 @@ export function useChatComposerAppendReplyAndSubmit({
   scrollChatTo,
   scrollChatThrottled,
   focusTextInput,
-  callback19,
+  showRecentMessages,
   getWelcomeMessages,
   findCharacterByTitle,
-  callback23,
-  callback30,
-  callback31,
-  callback32,
-  callback33,
-  callback35,
-  callback36,
-  callback37,
+  createResponseGenerator,
+  getActiveResponseGenerators,
+  requestMultiResponses,
+  getMainResponse,
+  ensureReadyToSend,
+  ensureLicensedFeatures,
+  splitQueuedContent,
+  saveEditedMessage,
   cancelWaitingSend,
   clearDraft,
   character,
@@ -34,15 +34,15 @@ export function useChatComposerAppendReplyAndSubmit({
   enableBackgroundMode,
   fallbackCharacter,
   fallbackModel,
-  flag11,
+  isMessageSplitEnabled,
   handleClose,
   handleMessageContentUpdate,
   inert,
   isTemporaryChat,
   loading,
-  matches4: matches,
-  isMultiModel: matches7,
-  isMultiModelResponseShown: matches8,
+  isDraftEditorOpen,
+  isMultiModel,
+  isMultiModelResponseShown,
   messages,
   metadata,
   modelInfo,
@@ -56,42 +56,42 @@ export function useChatComposerAppendReplyAndSubmit({
   setPersisted,
   setShowFirstMsgTooltip,
   setState,
-  setDraftAttachments: setState3,
+  setDraftAttachments,
   draftAttachments,
   pendingUploads,
   isStreaming: streaming,
   titleGenerationSettings,
   activeModelParameters,
-  value28,
-  value32,
+  titleModel,
+  clientSideModel,
 }) {
   const handleSubmitMessage = () =>
     submitMessage({
       appendReplyAndSubmit,
       findCharacterByTitle,
-      callback33,
-      callback35,
-      callback36,
-      callback37,
+      ensureReadyToSend,
+      ensureLicensedFeatures,
+      splitQueuedContent,
+      saveEditedMessage,
       character,
       content,
       edittingIndex,
       enableBackgroundMode,
-      flag11,
+      isMessageSplitEnabled,
       handleClose,
       handleMessageContentUpdate,
       loading,
-      matches4: matches,
+      isDraftEditorOpen,
       isSendWaitingRef,
       chatUploadsRef,
       setInert,
       setShowFirstMsgTooltip,
-      setDraftAttachments: setState3,
+      setDraftAttachments,
       draftAttachments,
       pendingUploads,
-      value32,
+      clientSideModel,
     });
-  const callback39 = useEffectEvent(() => {
+  const submitWhenReady = useEffectEvent(() => {
     if (
       isSendWaitingRef.current &&
       !chatUploadsRef.current.pendingAttachmentSet.size
@@ -102,7 +102,7 @@ export function useChatComposerAppendReplyAndSubmit({
   });
   useEffect(() => {
     if (inert && pendingUploads.size === 0) {
-      callback39();
+      submitWhenReady();
     }
   }, [inert, pendingUploads.size]);
   const appendReplyAndSubmit = (...args) =>
@@ -113,11 +113,11 @@ export function useChatComposerAppendReplyAndSubmit({
         scrollChatTo,
         scrollChatThrottled,
         focusTextInput,
-        callback19,
+        showRecentMessages,
         getWelcomeMessages,
-        callback30,
-        callback31,
-        callback32,
+        getActiveResponseGenerators,
+        requestMultiResponses,
+        getMainResponse,
         getChatTitle,
         clearDraft,
         chatController,
@@ -126,8 +126,8 @@ export function useChatComposerAppendReplyAndSubmit({
         fallbackCharacter,
         fallbackModel,
         isTemporaryChat,
-        isMultiModel: matches7,
-        isMultiModelResponseShown: matches8,
+        isMultiModel,
+        isMultiModelResponseShown,
         messages,
         modelInfo,
         onNewChatPersisted,
@@ -151,18 +151,25 @@ export function useChatComposerAppendReplyAndSubmit({
       const isMissing = !!prompt && prompt !== chatTitlePrompt;
       const chatTitleGenerationPrompt =
         metadata?.chatTitleGenerationPrompt || (isMissing ? prompt : "");
-      const text5 =
+      const languageHint =
         chatTitleGenerationPrompt || !found ? "" : `Answer in ${found.name}`;
-      chatController.updateCreateGenerator(callback23);
+      chatController.updateCreateGenerator(createResponseGenerator);
       return await chatController.generateChatTitle({
         messages,
-        modelID: value28.id,
-        prompt: [chatTitleGenerationPrompt || chatTitlePrompt, text5].join(
-          "\n",
-        ),
+        modelID: titleModel.id,
+        prompt: [
+          chatTitleGenerationPrompt || chatTitlePrompt,
+          languageHint,
+        ].join("\n"),
       });
     },
-    [chatController, value28, metadata, titleGenerationSettings, callback23],
+    [
+      chatController,
+      titleModel,
+      metadata,
+      titleGenerationSettings,
+      createResponseGenerator,
+    ],
   );
   return {
     appendReplyAndSubmit,

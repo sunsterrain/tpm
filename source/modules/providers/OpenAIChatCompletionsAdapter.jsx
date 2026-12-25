@@ -78,12 +78,12 @@ const mergeByName = (...args) => {
   return Array.from(map.values());
 };
 import { handleBodyModelParameters } from "./OpenAIChatCompletionsAdapterParts/handleBodyModelParameters.jsx";
-const pickAllowedParameters = (record = {}, supportedParameters) => {
+const pickAllowedParameters = (parameters = {}, supportedParameters) => {
   const result = {};
   const toolNames = getToolNames(supportedParameters);
-  Object.keys(record).forEach((item) => {
+  Object.keys(parameters).forEach((item) => {
     if (toolNames.includes(item)) {
-      result[item] = record[item];
+      result[item] = parameters[item];
     }
   });
   return result;
@@ -251,8 +251,8 @@ function formatProviderError(error) {
   if (!raw) return message;
   const raw2 = typeof raw == "string" ? raw : JSON.stringify(raw);
   const text = raw2.length > 1e3 ? raw2.slice(0, 1e3) + "…" : raw2;
-  const text2 = provider_name ? `${provider_name}: ${text}` : text;
-  return message ? `${message} (${text2})` : text2;
+  const providerMessage = provider_name ? `${provider_name}: ${text}` : text;
+  return message ? `${message} (${providerMessage})` : providerMessage;
 }
 import { requestOpenAICompletion } from "./OpenAIChatCompletionsAdapterParts/requestOpenAICompletion.jsx";
 export {

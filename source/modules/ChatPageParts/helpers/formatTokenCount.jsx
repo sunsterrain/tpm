@@ -1,2 +1,2 @@
-export const formatTokenCount = (value) =>
-  value == null ? "0" : value.toLocaleString("en-US");
+export const formatTokenCount = (count) =>
+  count == null ? "0" : count.toLocaleString("en-US");

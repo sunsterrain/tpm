@@ -12,14 +12,14 @@ function FadeScaleContainer({ children }) {
 export function AnimatedList({ children, className, delay = 1e3, ...rest }) {
   const handleToArray = useMemo(() => Children.toArray(children), [children]);
   const [count, setCount] = useState(0);
-  const [count2, setCount2] = useState(0);
+  const [loopCount, setLoopCount] = useState(0);
   useEffect(() => {
     const setTimeoutResult = setTimeout(() => {
       if (count < handleToArray.length - 1)
         setCount((previousCount) => previousCount + 1);
       else {
         setCount(0);
-        setCount2((previousCount) => previousCount + 1);
+        setLoopCount((previousCount) => previousCount + 1);
       }
     }, delay);
     return () => clearTimeout(setTimeoutResult);
@@ -34,7 +34,7 @@ export function AnimatedList({ children, className, delay = 1e3, ...rest }) {
       {...rest}
     >
       {items.map((item, index) => (
-        <FadeScaleContainer key={String(item.key || index) + "-" + count2}>
+        <FadeScaleContainer key={String(item.key || index) + "-" + loopCount}>
           {item}
         </FadeScaleContainer>
       ))}

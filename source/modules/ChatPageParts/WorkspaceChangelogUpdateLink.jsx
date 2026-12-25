@@ -7,14 +7,14 @@ import { Text } from "../components/ui/Text.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 export function WorkspaceChangelogUpdateLink({ update }) {
   const { i18n } = useLingui();
-  const [value] = update.tags;
-  const [value2] = update.tagLabels;
-  const value3 = changelogLabelMessages[value]
-    ? i18n._(changelogLabelMessages[value])
-    : value2;
+  const [tag] = update.tags;
+  const [tagLabel] = update.tagLabels;
+  const translatedTag = changelogLabelMessages[tag]
+    ? i18n._(changelogLabelMessages[tag])
+    : tagLabel;
   const date = new Date(update.publishedAt);
   const matches = date.getFullYear() === new Date().getFullYear();
-  const value4 = i18n.date(date, {
+  const dateLabel = i18n.date(date, {
     month: "short",
     day: "numeric",
     year: matches ? undefined : "numeric",
@@ -36,11 +36,11 @@ export function WorkspaceChangelogUpdateLink({ update }) {
             dateTime={date.toISOString()}
             className="shrink-0 text-[11px] font-medium leading-5 text-slate-500 dark:text-slate-400"
           >
-            {value4}
+            {dateLabel}
           </time>
         ) : null}
       </SplitRow>
-      {value || update.summary ? (
+      {tag || update.summary ? (
         <Paragraph
           mt="0.5"
           layout="row"
@@ -49,7 +49,7 @@ export function WorkspaceChangelogUpdateLink({ update }) {
           className="leading-[18px]"
           tone="soft"
         >
-          {value ? (
+          {tag ? (
             <Text
               weight="medium"
               noShrink
@@ -57,11 +57,11 @@ export function WorkspaceChangelogUpdateLink({ update }) {
               px="1.5"
               className={joinClassNames(
                 "text-[10px] leading-4",
-                changelogLabelClasses[value] ||
+                changelogLabelClasses[tag] ||
                   "bg-slate-900/5 text-slate-600 dark:bg-white/10 dark:text-slate-300",
               )}
             >
-              {value3}
+              {translatedTag}
             </Text>
           ) : null}
           <Text truncate>{update.summary}</Text>

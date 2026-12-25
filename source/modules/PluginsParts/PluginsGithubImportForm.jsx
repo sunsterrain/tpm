@@ -10,7 +10,7 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
 export const PluginsGithubImportForm = ({ onSuccess }) => {
   const { _ } = useLingui();
-  const [value, setValue] = useState("");
+  const [githubURL, setGithubURL] = useState("");
   const [text, setText] = useState("");
   const [isDisabled, setIsDisabled] = useState(false);
   const handleSubmit = async (event) => {
@@ -19,7 +19,7 @@ export const PluginsGithubImportForm = ({ onSuccess }) => {
       setText("");
       setIsDisabled(true);
       const plugin =
-        await PluginImportAndValidation.fetchPluginFromGithub(value);
+        await PluginImportAndValidation.fetchPluginFromGithub(githubURL);
       onSuccess(plugin);
     } catch (error) {
       console.error(error);
@@ -49,8 +49,8 @@ export const PluginsGithubImportForm = ({ onSuccess }) => {
           placeholder={_({
             id: "c6C22d" /* Enter the github repo URL */,
           })}
-          value={value}
-          onChange={(event) => setValue(event.target.value)}
+          value={githubURL}
+          onChange={(event) => setGithubURL(event.target.value)}
           disabled={isDisabled}
         />
         <ThemedButton

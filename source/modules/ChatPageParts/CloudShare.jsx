@@ -33,17 +33,17 @@ export function CloudShare({
   showManageSharedLinks,
 }) {
   const [state, setState] = useState(null);
-  const [flag, setFlag] = useState(false);
-  const [flag2, setFlag2] = useState(false);
-  const [flag3, setFlag3] = useState(false);
-  const [userMessage, setState2] = useState(null);
+  const [isShareLinkCopied, setIsShareLinkCopied] = useState(false);
+  const [isDeleteLinkCopied, setIsDeleteLinkCopied] = useState(false);
+  const [isSharing, setIsSharing] = useState(false);
+  const [userMessage, setUserMessage] = useState(null);
   const [isChecked, setIsChecked] = useState(false);
   const chatRuntimeContext = useChatRuntimeContext();
   const { i18n } = useLingui();
   const { allPlugins } = useAvailablePlugins();
   const handleClick = async () => {
-    setFlag3(true);
-    setState2("");
+    setIsSharing(true);
+    setUserMessage("");
     try {
       const apiOrigin = getApiOrigin(
         chatRuntimeContext.serverHostConfig?.orgURL,
@@ -85,7 +85,7 @@ export function CloudShare({
         cloneValueResult.attachmentRegistry,
         collectReferencedAttachmentIds(cloneValueResult.messages),
       );
-      let flag4 = false;
+      let hasMissingAttachment = false;
       for (const localBlobAttachment of collectLocalBlobAttachments(
         cloneValueResult,
       )) {
@@ -102,14 +102,14 @@ export function CloudShare({
           ObjectPathPatcher({
             object: cloneValueResult,
             path,
-            patch: (value2) => {
-              const base64 = value2.metadata?.base64 || blobAsDataURL;
-              if (!(base64 || value2.sync?.url || value2.text)) {
-                flag4 = true;
+            patch: (attachment) => {
+              const base64 = attachment.metadata?.base64 || blobAsDataURL;
+              if (!(base64 || attachment.sync?.url || attachment.text)) {
+                hasMissingAttachment = true;
               }
               return {
                 metadata: {
-                  ...value2.metadata,
+                  ...attachment.metadata,
                   localBlobID: undefined,
                   base64,
                 },
@@ -130,28 +130,28 @@ export function CloudShare({
         }),
       });
       if (response.status === 413) {
-        setState2(
+        setUserMessage(
           CoreI18n._({
             id: "3IkOye" /* Share failed: Your chat is too large to share. Please contact support. */,
           }),
         );
-        setFlag3(false);
+        setIsSharing(false);
         return;
       }
       if (response.status >= 400) {
         const responseData = await response.json();
-        setState2(responseData.userMessage || i18n._(messageFWsBTs7));
-        setFlag3(false);
+        setUserMessage(responseData.userMessage || i18n._(messageFWsBTs7));
+        setIsSharing(false);
         return;
       }
       if (!response.ok) {
-        setState2(i18n._(messageFWsBTs7));
-        setFlag3(false);
+        setUserMessage(i18n._(messageFWsBTs7));
+        setIsSharing(false);
         return;
       }
       const responseData = await response.json();
       setState(responseData);
-      if (flag4) {
+      if (hasMissingAttachment) {
         toast(
           CoreI18n._({
             id: "Ixs_M0" /* Some attachments are not available in the shared chat. */,
@@ -159,10 +159,10 @@ export function CloudShare({
         );
       }
     } catch (error) {
-      setState2(i18n._(messageFWsBTs7));
+      setUserMessage(i18n._(messageFWsBTs7));
       console.error(error);
     }
-    setFlag3(false);
+    setIsSharing(false);
   };
   const apiOrigin = getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL);
   return (
@@ -204,7 +204,7 @@ export function CloudShare({
                 />
               </Stack>
               <div>
-                {flag
+                {isShareLinkCopied
                   ? CoreI18n._({
                       id: "PiH3UR" /* Copied! */,
                     })
@@ -214,7 +214,7 @@ export function CloudShare({
             <Field
               data-element-id="cloud-share-share-link-input"
               onClick={() => {
-                setFlag(true);
+                setIsShareLinkCopied(true);
                 navigator.clipboard?.writeText(apiOrigin + state.shareLink);
               }}
               variant="raisedLight"
@@ -236,7 +236,7 @@ export function CloudShare({
                 <Trans id="J5C0cq" /* To delete the link above, go here: */ />
               </Stack>
               <div>
-                {flag2
+                {isDeleteLinkCopied
                   ? CoreI18n._({
                       id: "PiH3UR" /* Copied! */,
                     })
@@ -246,7 +246,7 @@ export function CloudShare({
             <Field
               data-element-id="cloud-share-delete-link-input"
               onClick={() => {
-                setFlag2(true);
+                setIsDeleteLinkCopied(true);
                 navigator.clipboard?.writeText(apiOrigin + state.deleteLink);
               }}
               variant="raisedLight"
@@ -333,7 +333,7 @@ export function CloudShare({
           <Stack my="4" textAlign="center">
             <ActionButton
               data-element-id="cloud-share-create-button"
-              disabled={flag3 || !isChecked}
+              disabled={isSharing || !isChecked}
               onClick={handleClick}
               gap="space1"
             >

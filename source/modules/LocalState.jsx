@@ -1,16 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import stableStringify from "fast-json-stable-stringify";
-function useEventListener(value, event, element, value3) {
+function useEventListener(eventName, event, element, listenerOptions) {
   if (element === undefined) {
     element = globalThis;
   }
-  if (value3 === undefined) {
-    value3 = {};
+  if (listenerOptions === undefined) {
+    listenerOptions = {};
   }
   const ref = useRef();
-  const capture = value3.capture;
-  const passive = value3.passive;
-  const once = value3.once;
+  const capture = listenerOptions.capture;
+  const passive = listenerOptions.passive;
+  const once = listenerOptions.once;
   useEffect(
     function () {
       ref.current = event;
@@ -20,21 +20,21 @@ function useEventListener(value, event, element, value3) {
   useEffect(
     function () {
       if (element && element.addEventListener) {
-        var handleEvent = function (value4) {
-          return ref.current(value4);
+        var handleEvent = function (storageEvent) {
+          return ref.current(storageEvent);
         };
         var options = {
           capture,
           passive,
           once,
         };
-        element.addEventListener(value, handleEvent, options);
+        element.addEventListener(eventName, handleEvent, options);
         return function () {
-          element.removeEventListener(value, handleEvent, options);
+          element.removeEventListener(eventName, handleEvent, options);
         };
       }
     },
-    [value, element, capture, passive, once],
+    [eventName, element, capture, passive, once],
   );
 }
 const sharedStates = {};
@@ -50,14 +50,17 @@ const getLocalStorage = () =>
           ? localStorage
           : null;
 const createPersistedState = (props) =>
-  ((value, value2 = getLocalStorage()) => {
-    if (value2) {
+  ((storageKey, storage = getLocalStorage()) => {
+    if (storage) {
       const options = {
-        get(value3, callback2) {
-          const storedValue = value2.getItem(value3);
+        get(itemKey, getDefaultValue) {
+          const storedValue = storage.getItem(itemKey);
           const callback2Result =
-            typeof callback2 == "function" ? callback2() : callback2;
-          if (storedValue === "null" && callback2 === undefined) return null;
+            typeof getDefaultValue == "function"
+              ? getDefaultValue()
+              : getDefaultValue;
+          if (storedValue === "null" && getDefaultValue === undefined)
+            return null;
           if (
             storedValue === null ||
             storedValue === "null" ||
@@ -65,31 +68,33 @@ const createPersistedState = (props) =>
           ) {
             return callback2Result;
           }
-          return ((json, value4) => {
+          return ((json, fallbackValue) => {
             try {
               return JSON.parse(json);
             } catch (error) {
-              return value4;
+              return fallbackValue;
             }
           })(storedValue, callback2Result);
         },
-        set(value3, value4) {
-          value2.setItem(value3, JSON.stringify(value4));
+        set(itemKey, newValue) {
+          storage.setItem(itemKey, JSON.stringify(newValue));
         },
       };
-      return (value3) =>
-        ((value4, value5, { get, set }) => {
+      return (stateKey) =>
+        ((initialValue, sharedStateKey, { get, set }) => {
           const ref = useRef(null);
-          const [state, setState] = useState(() => get(value5, value4));
-          const ref2 = useRef([]);
+          const [state, setState] = useState(() =>
+            get(sharedStateKey, initialValue),
+          );
+          const subscriptionRef = useRef([]);
           useEventListener("storage", ({ key, newValue }) => {
-            if (key === value5) {
+            if (key === sharedStateKey) {
               let parsedNewValue;
               try {
                 parsedNewValue = JSON.parse(newValue);
               } catch (error) {
                 console.error("usePersistedState failed to parse", key, error);
-                parsedNewValue = value4;
+                parsedNewValue = initialValue;
               }
               if (state !== parsedNewValue) {
                 setState(parsedNewValue);
@@ -97,120 +102,130 @@ const createPersistedState = (props) =>
             }
           });
           useEffect(() => {
-            if (!sharedStates[value5]) {
-              sharedStates[value5] = {
+            if (!sharedStates[sharedStateKey]) {
+              sharedStates[sharedStateKey] = {
                 callbacks: [],
                 value: state,
               };
             }
-            sharedStates[value5].callbacks.push(setState);
+            sharedStates[sharedStateKey].callbacks.push(setState);
             ref.current = {
               deregister() {
-                const callbacks = sharedStates[value5].callbacks;
+                const callbacks = sharedStates[sharedStateKey].callbacks;
                 const index = callbacks.indexOf(setState);
                 if (index > -1) {
                   callbacks.splice(index, 1);
                 }
               },
-              emit(value6) {
-                if (sharedStates[value5].value !== value6) {
-                  sharedStates[value5].value = value6;
-                  sharedStates[value5].callbacks.forEach((callback2) => {
-                    if (setState !== callback2) {
-                      setTimeout(() => {
-                        callback2(value6);
-                      }, 0);
-                    }
-                  });
+              emit(nextValue) {
+                if (sharedStates[sharedStateKey].value !== nextValue) {
+                  sharedStates[sharedStateKey].value = nextValue;
+                  sharedStates[sharedStateKey].callbacks.forEach(
+                    (notifySubscriber) => {
+                      if (setState !== notifySubscriber) {
+                        setTimeout(() => {
+                          notifySubscriber(nextValue);
+                        }, 0);
+                      }
+                    },
+                  );
                 }
               },
             };
             return () => {
-              if (ref2.current.length > 0) {
+              if (subscriptionRef.current.length > 0) {
                 console.warn(
                   "usePersistedState is unmounting with pending updates, flushing to storage",
                 );
-                let getResult = get(value5, value4);
-                for (const item of ref2.current) getResult = item(getResult);
-                set(value5, getResult);
+                let getResult = get(sharedStateKey, initialValue);
+                for (const item of subscriptionRef.current)
+                  getResult = item(getResult);
+                set(sharedStateKey, getResult);
                 ref.current.emit(getResult);
               }
               ref.current.deregister();
             };
-          }, [value5]);
+          }, [sharedStateKey]);
           return [
             state,
             useCallback(
-              (callback2) => {
+              (nextStateOrUpdater) => {
                 {
                   const event = new Event("local-storage");
-                  event.key = value5;
+                  event.key = sharedStateKey;
                   window.dispatchEvent(event);
                 }
-                if (typeof callback2 == "function") {
-                  ref2.current.push(callback2);
+                if (typeof nextStateOrUpdater == "function") {
+                  subscriptionRef.current.push(nextStateOrUpdater);
                   setState((previousState) => {
                     try {
-                      let callback2Result = callback2(previousState);
-                      if (callback2Result === null && value4 !== undefined) {
-                        if (value4 !== null) {
+                      let nextStateOrUpdaterResult =
+                        nextStateOrUpdater(previousState);
+                      if (
+                        nextStateOrUpdaterResult === null &&
+                        initialValue !== undefined
+                      ) {
+                        if (initialValue !== null) {
                           console.warn(
-                            `[usePersistedState Note] A persisted state with null value will be set to the default non-null value. ${value5} is now set to:`,
-                            value4,
+                            `[usePersistedState Note] A persisted state with null value will be set to the default non-null value. ${sharedStateKey} is now set to:`,
+                            initialValue,
                           );
                         }
-                        callback2Result = value4;
+                        nextStateOrUpdaterResult = initialValue;
                       }
-                      set(value5, callback2Result);
-                      ref.current.emit(callback2Result);
-                      return callback2Result;
+                      set(sharedStateKey, nextStateOrUpdaterResult);
+                      ref.current.emit(nextStateOrUpdaterResult);
+                      return nextStateOrUpdaterResult;
                     } finally {
-                      const index = ref2.current.findIndex(
-                        (item) => item === callback2,
+                      const index = subscriptionRef.current.findIndex(
+                        (item) => item === nextStateOrUpdater,
                       );
                       if (index !== -1) {
-                        ref2.current.splice(index, 1);
+                        subscriptionRef.current.splice(index, 1);
                       }
                     }
                   });
                 } else {
-                  let state2 = callback2;
-                  if (state2 === null && value4 !== undefined) {
-                    if (value4 !== null) {
+                  let nextState = nextStateOrUpdater;
+                  if (nextState === null && initialValue !== undefined) {
+                    if (initialValue !== null) {
                       console.warn(
-                        `[usePersistedState Note] A persisted state with null value will be set to the default non-null value. ${value5} is now set to:`,
-                        value4,
+                        `[usePersistedState Note] A persisted state with null value will be set to the default non-null value. ${sharedStateKey} is now set to:`,
+                        initialValue,
                       );
                     }
-                    state2 = value4;
+                    nextState = initialValue;
                   }
-                  set(value5, state2);
-                  setState(state2);
-                  ref.current.emit(state2);
+                  set(sharedStateKey, nextState);
+                  setState(nextState);
+                  ref.current.emit(nextState);
                 }
               },
-              [value4, set, value5],
+              [initialValue, set, sharedStateKey],
             ),
           ];
         })(
-          ((value4, value5) => {
-            if (!(value4 in initialStates)) {
-              initialStates[value4] = value5;
-              return value5;
+          ((registeredKey, initialValue) => {
+            if (!(registeredKey in initialStates)) {
+              initialStates[registeredKey] = initialValue;
+              return initialValue;
             }
             {
-              if (value5 === initialStates[value4]) return value5;
-              const value6 = stableStringify(value5);
-              const value7 = stableStringify(initialStates[value4]);
-              return value6 === value7
-                ? initialStates[value4]
+              if (initialValue === initialStates[registeredKey])
+                return initialValue;
+              const initialValueJson = stableStringify(initialValue);
+              const knownValueJson = stableStringify(
+                initialStates[registeredKey],
+              );
+              return initialValueJson === knownValueJson
+                ? initialStates[registeredKey]
                 : (console.error(
-                    `⚠️ createPersistedState: inconsistant initialState provided for key ${value4} (changed from ${value7} to ${value6}). This can lead to unexpected behavior. usePersistedState should always be created with the same initialState for the same key.`,
+                    `⚠️ createPersistedState: inconsistant initialState provided for key ${registeredKey} (changed from ${knownValueJson} to ${initialValueJson}). This can lead to unexpected behavior. usePersistedState should always be created with the same initialState for the same key.`,
                   ),
-                  value5);
+                  initialValue);
             }
-          })(value, value3),
-          value,
+          })(storageKey, stateKey),
+          storageKey,
           options,
         );
     }

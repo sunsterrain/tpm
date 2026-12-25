@@ -17,7 +17,7 @@ export const handleStoreQuery = ({
     items = items.filter((item) => item.scope === scope);
   }
   const lowerCased = trimmed.toLowerCase();
-  const items2 = [];
+  const matchingMemories = [];
   for (const memory of items) {
     const { title, description } = c(memory);
     const detail = memory.detail;
@@ -28,24 +28,24 @@ ${detail}`
         .includes(lowerCased)
     )
       continue;
-    const value = detail.toLowerCase().includes(lowerCased);
+    const isDetailMatch = detail.toLowerCase().includes(lowerCased);
     const handleTextQueryResult = handleTextQuery({
-      text: value ? detail : title,
+      text: isDetailMatch ? detail : title,
       query: trimmed,
     });
-    items2.push({
+    matchingMemories.push({
       id: memory.id,
       title,
       description,
       scope: memory.scope,
-      ...(value
+      ...(isDetailMatch
         ? {
             line: handleTextQueryResult.line,
           }
         : {}),
-      snippet: value ? handleTextQueryResult.snippet : title,
+      snippet: isDetailMatch ? handleTextQueryResult.snippet : title,
     });
-    if (items2.length >= limit) break;
+    if (matchingMemories.length >= limit) break;
   }
-  return items2;
+  return matchingMemories;
 };

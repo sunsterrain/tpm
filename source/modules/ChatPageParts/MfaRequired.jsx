@@ -37,51 +37,52 @@ export function MfaRequired({
   onLogout,
   logoutClearsLocalData = false,
 }) {
-  const { _: _10 } = useLingui();
+  const { _: translate } = useLingui();
   const matches = requirement?.state === "verify_required";
   const [state, setState] = useState(matches ? "verify" : "intro");
   const [codes, setCodes] = useState(null);
   const [entryName, setEntryName] = useState(null);
-  const [flag, setFlag] = useState(false);
+  const [isVerifying, setIsVerifying] = useState(false);
   const [error, setError] = useState(null);
-  const [remainingCodes, setState2] = useState(null);
+  const [remainingCodes, setRemainingCodes] = useState(null);
   const [isDisabled, setIsDisabled] = useState(false);
   const [isDisabled2, setIsDisabled2] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
-  const [_, value] = useState(null);
-  const [json, setState3] = useState(null);
-  const [flag2, setFlag2] = useState(false);
-  const [flag3, setFlag3] = useState(false);
+  const [_, setSelectedMethod] = useState(null);
+  const [json, setJson] = useState(null);
+  const [hasAuthenticator, setHasAuthenticator] = useState(false);
+  const [passkeysSupported, setPasskeysSupported] = useState(false);
   useEffect(() => {
     setIsOpen(true);
   }, []);
   const updateFlag = async () => {
-    setFlag2(false);
+    setHasAuthenticator(false);
     const { ok, json } = await handlePathBody({
       path: "",
       method: "GET",
     });
     if (ok) {
-      setState3(json);
+      setJson(json);
     } else {
-      setFlag2(true);
+      setHasAuthenticator(true);
     }
   };
   useMountEffect(() => {
-    setFlag3(isPasskeySupported());
+    setPasskeysSupported(isPasskeySupported());
     updateFlag();
   });
   const isMissing = !!json?.totp;
   const canUsePasskey =
-    flag3 && (flag2 || MfaVerificationForm__(json).length > 0);
+    passkeysSupported &&
+    (hasAuthenticator || MfaVerificationForm__(json).length > 0);
   const isMissing2 =
     !!json &&
     !isMissing &&
     (json.passkeys?.items || []).length > 0 &&
     !canUsePasskey;
-  const isMissing3 = flag3 && !!json?.passkeys?.canAddHere;
-  const isMissing4 = !!json || flag2;
-  const callback2 = ({ codes, name }) => {
+  const isMissing3 = passkeysSupported && !!json?.passkeys?.canAddHere;
+  const isMissing4 = !!json || hasAuthenticator;
+  const showRecoveryCodes = ({ codes, name }) => {
     if (codes) {
       setEntryName(name);
       setCodes(codes);
@@ -96,7 +97,7 @@ export function MfaRequired({
     if (
       !logoutClearsLocalData ||
       window.confirm(
-        _10({
+        translate({
           id: "R446Bm" /* Logging out clears all local data on this device, including chats and drafts that haven't... */,
         }),
       )
@@ -106,7 +107,7 @@ export function MfaRequired({
     }
   };
   const handleSubmit = async (body) => {
-    setFlag(true);
+    setIsVerifying(true);
     setError(null);
     const { ok, json } = await handlePathBody({
       path: "/verify",
@@ -119,21 +120,25 @@ export function MfaRequired({
           method: body.method,
         }),
       );
-      setFlag(false);
+      setIsVerifying(false);
       return;
     }
     if (typeof json.recoveryCodesRemaining == "number") {
-      setFlag(false);
-      setState2(json.recoveryCodesRemaining);
+      setIsVerifying(false);
+      setRemainingCodes(json.recoveryCodesRemaining);
       setState("codesLeft");
       return;
     }
     handleThemedButtonClick();
   };
   const workspaceLabel = workspaceName || "TypingMind";
-  const value4 =
+  const method =
     _ ||
-    (canUsePasskey ? "passkey" : isMissing || flag2 ? "totp" : "recovery_code");
+    (canUsePasskey
+      ? "passkey"
+      : isMissing || hasAuthenticator
+        ? "totp"
+        : "recovery_code");
   const message = workspaceName ? (
     <Trans
       id="3hDrj-"
@@ -216,7 +221,7 @@ export function MfaRequired({
           <MfaMethodChooser
             inDialog={true}
             passkeyDomain={json?.passkeys?.domainHere}
-            cancelLabel={_10({
+            cancelLabel={translate({
               id: "iH8pgl" /* Back */,
             })}
             onCancel={() => setState("intro")}
@@ -230,7 +235,7 @@ export function MfaRequired({
             inDialog={true}
             onCancel={() => setState("intro")}
             onConfirmed={({ recoveryCodes, entryName }) =>
-              callback2({
+              showRecoveryCodes({
                 codes: recoveryCodes,
                 name: entryName,
               })
@@ -245,7 +250,7 @@ export function MfaRequired({
             needsCode={false}
             onCancel={() => setState("intro")}
             onAdded={({ recoveryCodes }) =>
-              callback2({
+              showRecoveryCodes({
                 codes: recoveryCodes,
                 name: null,
               })
@@ -278,9 +283,9 @@ export function MfaRequired({
               className={joinClassNames(MUTED_TEXT_CLASS)}
             >
               {isMissing4 ? (
-                value4 === "passkey" ? (
+                method === "passkey" ? (
                   <Trans id="hxKpuw" /* Use your passkey to continue. */ />
-                ) : value4 === "recovery_code" ? (
+                ) : method === "recovery_code" ? (
                   <Trans
                     id="Cdqn2p" /* Enter one of your recovery codes to continue. */
                   />
@@ -294,22 +299,22 @@ export function MfaRequired({
             {isMissing4 ? (
               <MfaProofCancelButtonView
                 data-element-id="mfa-required-verify-form"
-                submitLabel={_10({
+                submitLabel={translate({
                   id: "xGVfLh" /* Continue */,
                 })}
                 showHelp={false}
-                hasAuthenticator={isMissing || flag2}
+                hasAuthenticator={isMissing || hasAuthenticator}
                 canUsePasskey={canUsePasskey}
-                onMethodChange={value}
+                onMethodChange={setSelectedMethod}
                 fullWidthSubmit={true}
                 onSubmit={handleSubmit}
-                loading={flag || isDisabled}
+                loading={isVerifying || isDisabled}
                 error={error}
               />
             ) : (
               <CenteredRow
                 role="status"
-                aria-label={_10({
+                aria-label={translate({
                   id: "yQE2r9" /* Loading */,
                 })}
                 className="min-h-[8rem]"
@@ -323,7 +328,7 @@ export function MfaRequired({
                 mt="4"
                 className={joinClassNames(MUTED_TEXT_CLASS)}
               >
-                {flag3 ? (
+                {passkeysSupported ? (
                   <Trans
                     id="UwgguB"
                     /* Your passkey doesn't work here. Open {workspaceLabel} at the web address where you added i... */ values={{
@@ -340,7 +345,7 @@ export function MfaRequired({
                 )}
               </Paragraph>
             ) : null}
-            {isMissing4 && value4 === "recovery_code" ? (
+            {isMissing4 && method === "recovery_code" ? (
               <MutedText
                 as="p"
                 className="mt-4 border-t border-slate-200 pt-4 dark:border-white/10"

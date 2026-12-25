@@ -6,7 +6,7 @@ export { SORT_TITLE_A_Z };
 const SORT_TITLE_Z_A = "opt-title-z-a";
 export { SORT_TITLE_Z_A };
 export const sortChatsBySelectedOption = (items, selectedChatSortOption) => {
-  const callback2 = (lastMessageCreatedAt, lastMessageCreatedAt2) =>
+  const compareDates = (lastMessageCreatedAt, lastMessageCreatedAt2) =>
     !lastMessageCreatedAt && lastMessageCreatedAt2
       ? 1
       : lastMessageCreatedAt && !lastMessageCreatedAt2
@@ -22,15 +22,15 @@ export const sortChatsBySelectedOption = (items, selectedChatSortOption) => {
     const lastMessageCreatedAt2 = right.lastMessageCreatedAt ?? right.updatedAt;
     switch (selectedChatSortOption) {
       case SORT_RECENT_FIRST:
-        return callback2(lastMessageCreatedAt, lastMessageCreatedAt2);
+        return compareDates(lastMessageCreatedAt, lastMessageCreatedAt2);
       case SORT_OLDEST_FIRST:
-        return callback2(lastMessageCreatedAt2, lastMessageCreatedAt);
+        return compareDates(lastMessageCreatedAt2, lastMessageCreatedAt);
       case SORT_TITLE_A_Z:
         return handleLocaleCompare(left.title, right.title);
       case SORT_TITLE_Z_A:
         return handleLocaleCompare(right.title, left.title);
       default:
-        return callback2(lastMessageCreatedAt, lastMessageCreatedAt2);
+        return compareDates(lastMessageCreatedAt, lastMessageCreatedAt2);
     }
   });
 };

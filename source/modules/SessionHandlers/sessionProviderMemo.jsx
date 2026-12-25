@@ -130,10 +130,10 @@ export function sessionProviderMemo({
       localStorageKey: "TM_useDefaultSystemMessage",
     },
     defaultModelParameters: {
-      updater: (value10) =>
+      updater: (updates) =>
         setDefaultModelParameters((previousDefaultModelParameters) => ({
           ...previousDefaultModelParameters,
-          ...value10,
+          ...updates,
         })),
       section: "modelSettings",
       localStorageKey: "TM_useDefaultModelParameters",
@@ -144,10 +144,10 @@ export function sessionProviderMemo({
       localStorageKey: "TM_useUserInstalledModelIDs",
     },
     modelsSettings: {
-      updater: (value10) =>
+      updater: (updates) =>
         setModelsSettings((previousModelsSettings) => ({
           ...previousModelsSettings,
-          ...value10,
+          ...updates,
         })),
       section: "modelSettings",
       localStorageKey: "TM_useModelsSettings",
@@ -188,10 +188,10 @@ export function sessionProviderMemo({
       localStorageKey: "TM_useCustomSearchAPIKey",
     },
     userPluginSettings: {
-      updater: (value10) =>
+      updater: (updates) =>
         setUserPluginSettings((previousUserPluginSettings) => ({
           ...previousUserPluginSettings,
-          ...value10,
+          ...updates,
         })),
       section: "pluginSettings",
       localStorageKey: "TM_useUserPluginSettings",
@@ -202,10 +202,10 @@ export function sessionProviderMemo({
       localStorageKey: "TM_usePluginPresets",
     },
     characterSettings: {
-      updater: (value10) =>
+      updater: (updates) =>
         setCharacterSettings((previousCharacterSettings) => ({
           ...previousCharacterSettings,
-          ...value10,
+          ...updates,
         })),
       section: "characters",
       localStorageKey: "TM_useCharacterSettings",
@@ -221,10 +221,10 @@ export function sessionProviderMemo({
       localStorageKey: "TM_usePinnedCharacterLayout",
     },
     promptSettings: {
-      updater: (value10) =>
+      updater: (updates) =>
         setPromptSettings((previousPromptSettings) => ({
           ...previousPromptSettings,
-          ...value10,
+          ...updates,
         })),
       section: "prompts",
       localStorageKey: "TM_usePromptSettings",

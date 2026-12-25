@@ -15,18 +15,18 @@ export const PageFooterLink = ({
         ...item,
         newTab: item.newTab || false,
       };
-    let flag = true;
+    let isExternal = true;
     try {
       if (link) {
         const uRL = new URL(link);
-        flag = uRL.hostname !== "typingmind.com";
+        isExternal = uRL.hostname !== "typingmind.com";
       }
     } catch (error) {
-      flag = true;
+      isExternal = true;
     }
     return {
       ...item,
-      newTab: item.newTab || flag,
+      newTab: item.newTab || isExternal,
     };
   });
   return (
@@ -35,19 +35,19 @@ export const PageFooterLink = ({
         {name}
       </Paragraph>
       <ul>
-        {mapped.map((item2, index) => (
+        {mapped.map((link, index) => (
           <li key={index}>
             <a
               data-element-id="page-footer-link"
-              data-element-key={item2.link}
-              target={item2.newTab ? "_blank" : ""}
+              data-element-key={link.link}
+              target={link.newTab ? "_blank" : ""}
               className="text-sm relative group py-1 block h-full w-full text-white hover:text-blue-500 transition-all"
               href={
-                item2.newTab
-                  ? localizeHref(item2.link) + "/?ref=typingmind"
-                  : localizeHref(item2.link)
+                link.newTab
+                  ? localizeHref(link.link) + "/?ref=typingmind"
+                  : localizeHref(link.link)
               }
-              onClick={item2.link === "/" ? rememberPageLocale : undefined}
+              onClick={link.link === "/" ? rememberPageLocale : undefined}
             >
               {(({ i18n, item }) => {
                 const footerNameMsg = item.footerName
@@ -58,9 +58,9 @@ export const PageFooterLink = ({
                   : item.footerName || item.name;
               })({
                 i18n,
-                item: item2,
+                item: link,
               })}
-              {item2.newTab ? (
+              {link.newTab ? (
                 <ArrowUpRightIcon className="absolute inset-y-0 mt-2 end-2.5 opacity-0 group-hover:opacity-100 h-4 w-4" />
               ) : null}
             </a>

@@ -152,14 +152,14 @@ const handleEndpointVariables = async ({
 };
 const interpolateVariables = (text, variables) =>
   text
-    ? text.replace(/{(.+?)}/g, (match, value2) => {
+    ? text.replace(/{(.+?)}/g, (match, variableName) => {
         const escapeJsonStringResult =
-          typeof variables[value2] == "string"
-            ? escapeJsonString(variables[value2])
-            : typeof variables[value2] == "object" ||
-                typeof variables[value2] == "array"
-              ? JSON.stringify(variables[value2])
-              : variables[value2];
+          typeof variables[variableName] == "string"
+            ? escapeJsonString(variables[variableName])
+            : typeof variables[variableName] == "object" ||
+                typeof variables[variableName] == "array"
+              ? JSON.stringify(variables[variableName])
+              : variables[variableName];
         return escapeJsonStringResult !== undefined
           ? escapeJsonStringResult
           : match;

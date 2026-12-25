@@ -35,8 +35,8 @@ export function ModelsDetailEditButton({
   modelInfo,
   isDefault,
   onEdit,
-  callback,
-  O10,
+  callback: translate,
+  isDuplicating,
   updateModelSettingLoading,
   handleGlobal,
   onDelete,
@@ -50,13 +50,13 @@ export function ModelsDetailEditButton({
   setSelectedTab,
   showModelPricing,
   modelPricingEntry,
-  P10,
-  E10,
+  renderPrice,
+  capabilities,
   filtered,
   setFlag,
-  A10,
+  showMore,
   setFlag2,
-  N10,
+  N10: isCopied,
   extraTabs,
 }) {
   return (
@@ -105,20 +105,20 @@ export function ModelsDetailEditButton({
                   type="submit"
                   className={joinClassNames("w-10", detailEditButtonClasses)}
                   data-tooltip-id="global"
-                  data-tooltip-content={callback({
+                  data-tooltip-content={translate({
                     id: "ePK91l" /* Edit */,
                   })}
-                  disabled={O10 || updateModelSettingLoading}
+                  disabled={isDuplicating || updateModelSettingLoading}
                 >
                   <EditPencilIcon className="w-5 h-5" />
                 </button>
                 <button
                   data-element-id="models-detail-duplicate-button"
-                  disabled={O10 || updateModelSettingLoading}
+                  disabled={isDuplicating || updateModelSettingLoading}
                   onClick={handleGlobal}
                   className={joinClassNames("w-10", detailEditButtonClasses)}
                   data-tooltip-id="global"
-                  data-tooltip-content={callback({
+                  data-tooltip-content={translate({
                     id: "euc6Ns" /* Duplicate */,
                   })}
                 >
@@ -130,10 +130,10 @@ export function ModelsDetailEditButton({
                   type="submit"
                   className={joinClassNames("px-2.5", detailEditButtonClasses)}
                   data-tooltip-id="global"
-                  data-tooltip-content={callback({
+                  data-tooltip-content={translate({
                     id: "cnGeoo" /* Delete */,
                   })}
-                  disabled={O10 || updateModelSettingLoading}
+                  disabled={isDuplicating || updateModelSettingLoading}
                 >
                   <TrashIcon className="w-5 h-5" />
                 </ConfirmationButton>
@@ -152,9 +152,9 @@ export function ModelsDetailEditButton({
                       ? "!rounded-e-none !px-3"
                       : "",
                   )}
-                  disabled={O10 || updateModelSettingLoading}
+                  disabled={isDuplicating || updateModelSettingLoading}
                   data-tooltip-id="global"
-                  data-tooltip-content={callback({
+                  data-tooltip-content={translate({
                     id: "5ofznM" /* Set this as the only default model */,
                   })}
                 >
@@ -178,7 +178,7 @@ export function ModelsDetailEditButton({
                   >
                     <ThemedButton
                       data-element-id="models-detail-multi-default-menu-button"
-                      disabled={O10 || updateModelSettingLoading}
+                      disabled={isDuplicating || updateModelSettingLoading}
                       theme="slate"
                       size="size10"
                       className="w-fit whitespace-nowrap rounded-s-none !px-3"
@@ -242,7 +242,7 @@ export function ModelsDetailEditButton({
           tabList={tabList}
           selectedTab={selectedTab}
           setSelectedTab={setSelectedTab}
-          disabled={O10 || updateModelSettingLoading}
+          disabled={isDuplicating || updateModelSettingLoading}
         />
       </Stack>
       <Stack px="4" pb="6" grow overflow="yAuto" scrollbar>
@@ -255,23 +255,23 @@ export function ModelsDetailEditButton({
               <Column gap="4">
                 {[
                   {
-                    label: callback({
+                    label: translate({
                       id: "IzB3v0" /* Model ID */,
                     }),
                     value: modelInfo.modelID,
                   },
                   {
-                    label: callback({
+                    label: translate({
                       id: "aemBRq" /* Provider */,
                     }),
                     value:
                       modelInfo.source ||
-                      callback({
+                      translate({
                         id: "8Tg_JR" /* Custom */,
                       }),
                   },
                   {
-                    label: callback({
+                    label: translate({
                       id: "KVpqIC" /* Context length */,
                     }),
                     value: modelInfo.contextLength
@@ -279,7 +279,7 @@ export function ModelsDetailEditButton({
                       : "?",
                   },
                   {
-                    label: callback({
+                    label: translate({
                       id: "FWZpK9" /* API type */,
                     }),
                     value: modelInfo.apiType,
@@ -287,7 +287,7 @@ export function ModelsDetailEditButton({
                   ...(modelInfo.releaseDate
                     ? [
                         {
-                          label: callback({
+                          label: translate({
                             id: "-yA1gj" /* Release date */,
                           }),
                           value: modelInfo.releaseDate,
@@ -297,7 +297,7 @@ export function ModelsDetailEditButton({
                   ...(modelInfo.knowledgeCutoffDate
                     ? [
                         {
-                          label: callback({
+                          label: translate({
                             id: "t1kI6Z" /* Knowledge cutoff */,
                           }),
                           value: modelInfo.knowledgeCutoffDate,
@@ -307,7 +307,7 @@ export function ModelsDetailEditButton({
                   ...(modelInfo.endpoint && !modelInfo.system
                     ? [
                         {
-                          label: callback({
+                          label: translate({
                             id: "RrAETR" /* API endpoint */,
                           }),
                           value: modelInfo.endpoint,
@@ -356,11 +356,11 @@ export function ModelsDetailEditButton({
                         modelPricingEntry?.completion ? (
                           <Row gap="4">
                             {modelPricingEntry?.prompt
-                              ? P10({
+                              ? renderPrice({
                                   price: (
                                     1e3 * modelPricingEntry.prompt
                                   ).toLocaleString(),
-                                  label: callback({
+                                  label: translate({
                                     id: "jEYe4x" /* Input price */,
                                   }),
                                   tooltip: modelPricingEntry?.prompt_tooltip,
@@ -368,11 +368,11 @@ export function ModelsDetailEditButton({
                                 })
                               : null}
                             {modelPricingEntry?.completion
-                              ? P10({
+                              ? renderPrice({
                                   price: (
                                     1e3 * modelPricingEntry.completion
                                   ).toLocaleString(),
-                                  label: callback({
+                                  label: translate({
                                     id: "EgVu-4" /* Output price */,
                                   }),
                                   tooltip:
@@ -381,11 +381,11 @@ export function ModelsDetailEditButton({
                                 })
                               : null}
                             {modelPricingEntry?.cache_creation
-                              ? P10({
+                              ? renderPrice({
                                   price: (
                                     1e3 * modelPricingEntry.cache_creation
                                   ).toLocaleString(),
-                                  label: callback({
+                                  label: translate({
                                     id: "apmNUd" /* Cache creation price */,
                                   }),
                                   tooltip:
@@ -394,11 +394,11 @@ export function ModelsDetailEditButton({
                                 })
                               : null}
                             {modelPricingEntry?.cache_read
-                              ? P10({
+                              ? renderPrice({
                                   price: (
                                     1e3 * modelPricingEntry.cache_read
                                   ).toLocaleString(),
-                                  label: callback({
+                                  label: translate({
                                     id: "YCXpaX" /* Cache read price */,
                                   }),
                                   tooltip:
@@ -419,20 +419,20 @@ export function ModelsDetailEditButton({
                             modelInfo?.pricePerMillionTokens?.completion ? (
                             <Row gap="4">
                               {modelInfo?.pricePerMillionTokens?.prompt
-                                ? P10({
+                                ? renderPrice({
                                     price:
                                       modelInfo?.pricePerMillionTokens.prompt?.toLocaleString(),
-                                    label: callback({
+                                    label: translate({
                                       id: "jEYe4x" /* Input price */,
                                     }),
                                     id: "input_price",
                                   })
                                 : null}
                               {modelInfo?.pricePerMillionTokens?.completion
-                                ? P10({
+                                ? renderPrice({
                                     price:
                                       modelInfo.pricePerMillionTokens.completion?.toLocaleString(),
-                                    label: callback({
+                                    label: translate({
                                       id: "EgVu-4" /* Output price */,
                                     }),
                                     id: "output_price",
@@ -458,7 +458,7 @@ export function ModelsDetailEditButton({
                     }}
                     gap={2}
                   >
-                    {E10.map((item) => {
+                    {capabilities.map((item) => {
                       const _Views = item.icon;
                       return (
                         <Row gap="2" cursor="default" key={item.label}>
@@ -472,10 +472,10 @@ export function ModelsDetailEditButton({
                             )}
                             aria-label={
                               item.isSupported
-                                ? callback({
+                                ? translate({
                                     id: "LLMkAZ" /* supported */,
                                   })
-                                : callback({
+                                : translate({
                                     id: "Q6cB11" /* not supported */,
                                   })
                             }
@@ -540,11 +540,11 @@ export function ModelsDetailEditButton({
                     <div className="col-span-2">
                       <LinkButton
                         data-element-id="models-detail-json-toggle-button"
-                        onClick={() => setFlag(!A10)}
+                        onClick={() => setFlag(!showMore)}
                         variant="linkAuto"
                         weight="semibold"
                       >
-                        {A10 ? (
+                        {showMore ? (
                           <Trans id="OSyEAt" /* Hide source */ />
                         ) : (
                           <Trans id="Y6SK9K" /* Show source */ />
@@ -554,7 +554,7 @@ export function ModelsDetailEditButton({
                   </ResponsiveGrid>
                 )}
               </Column>
-              {A10 ? (
+              {showMore ? (
                 <Stack mt="2" position="relative">
                   <button
                     data-element-id="models-detail-copy-json-button"
@@ -567,11 +567,11 @@ export function ModelsDetailEditButton({
                       }, 2e3);
                     }}
                     className="absolute top-2 end-2"
-                    aria-label={callback({
+                    aria-label={translate({
                       id: "kjMqSj" /* Copy JSON */,
                     })}
                   >
-                    {N10 ? (
+                    {isCopied ? (
                       <ClipboardCheckIcon className="w-5 h-5 text-green-600 dark:text-green-500" />
                     ) : (
                       <ClipboardIcon className="w-5 h-5" />

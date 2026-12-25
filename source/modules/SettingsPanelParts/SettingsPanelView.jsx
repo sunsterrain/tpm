@@ -80,11 +80,11 @@ export function SettingsPanelView() {
               <SettingsTitleGenerationModelSelect
                 modelOptions={installedModels}
                 initialValues={titleGenerationSettings}
-                onUpdate={(event, value) =>
+                onUpdate={(event, fieldValue) =>
                   setTitleGenerationSettings(
                     (previousTitleGenerationSettings) => ({
                       ...previousTitleGenerationSettings,
-                      [event]: value,
+                      [event]: fieldValue,
                     }),
                   )
                 }
@@ -120,14 +120,14 @@ export function SettingsPanelView() {
             <NestedNote>
               <SettingsContextSummaryResetButton
                 initialValues={contextSummarySettings}
-                onUpdate={(event, value) =>
+                onUpdate={(event, fieldValue) =>
                   setContextSummarySettings(
                     (previousContextSummarySettings) => ({
                       ...(previousContextSummarySettings || {
                         enabled: true,
                         prompt: CONTEXT_LIMIT_SUMMARY_PROMPT,
                       }),
-                      [event]: value,
+                      [event]: fieldValue,
                     }),
                   )
                 }
@@ -167,13 +167,13 @@ export function SettingsPanelView() {
           <NestedNote>
             <SettingsFinalizeResponseResetButton
               initialValues={finalizeResponseSettings}
-              onUpdate={(event, value) =>
+              onUpdate={(event, fieldValue) =>
                 setFinalizeResponseSettings(
                   (previousFinalizeResponseSettings) => ({
                     ...(previousFinalizeResponseSettings || {
                       prompt: FINALIZE_RESPONSES_PROMPT,
                     }),
-                    [event]: value,
+                    [event]: fieldValue,
                   }),
                 )
               }
@@ -184,10 +184,10 @@ export function SettingsPanelView() {
       <SettingsInternalPromptsSideChatModelSelect
         modelOptions={installedModels}
         initialValues={sideChatSettings}
-        onUpdate={(event, value) =>
+        onUpdate={(event, fieldValue) =>
           setSideChatSettings((previousSideChatSettings) => ({
             ...previousSideChatSettings,
-            [event]: value,
+            [event]: fieldValue,
           }))
         }
       />

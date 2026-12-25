@@ -33,7 +33,7 @@ export async function extractFunctionsFromPlugin({ plugin, contextVariables }) {
               fn: () =>
                 this.getMCPClientWithLock(
                   plugin.id,
-                  async (value) => await value.getTools(),
+                  async (client) => await client.getTools(),
                 ),
               expireInSeconds: 300,
             });
@@ -49,24 +49,25 @@ export async function extractFunctionsFromPlugin({ plugin, contextVariables }) {
             name: pluginFunction.name,
             extractedOpenaiSpecs: items
               .filter(
-                (item2) =>
+                (tool) =>
                   !pluginFunction.disabledToolNames?.length ||
-                  !pluginFunction.disabledToolNames.includes(item2.name),
+                  !pluginFunction.disabledToolNames.includes(tool.name),
               )
-              .map((item2) => ({
-                name: item2.name,
-                parameters: item2.inputSchema,
-                description: item2.description,
-                annotations: item2.annotations,
+              .map((tool) => ({
+                name: tool.name,
+                parameters: tool.inputSchema,
+                description: tool.description,
+                annotations: tool.annotations,
               })),
           };
         }
         if (pluginFunction.implementationType === "mcp") {
           let items;
-          const value = await this._getPluginMCPConnectorClient(plugin);
+          const connectorClient =
+            await this._getPluginMCPConnectorClient(plugin);
           const oauthToken = await this._getPluginOAuthToken(plugin);
           try {
-            items = await value.getTools({
+            items = await connectorClient.getTools({
               serverID:
                 pluginFunction.mcpDetails?.staticServerID ||
                 `${plugin.uuid}_${pluginFunction.mcpDetails?.id}`,
@@ -95,11 +96,11 @@ export async function extractFunctionsFromPlugin({ plugin, contextVariables }) {
             );
           return {
             id: pluginFunction.id,
-            extractedOpenaiSpecs: items.map((item2) => ({
-              name: item2.name,
-              parameters: item2.inputSchema,
-              description: item2.description,
-              annotations: item2.annotations,
+            extractedOpenaiSpecs: items.map((tool) => ({
+              name: tool.name,
+              parameters: tool.inputSchema,
+              description: tool.description,
+              annotations: tool.annotations,
             })),
           };
         }

@@ -10,10 +10,11 @@ export function createAgentEditorRenderers({
   agentEditorState,
 }) {
   const Component = (plugin) => {
-    const state12Entry = agentEditorState[plugin.id];
+    const agentEditorStateEntry = agentEditorState[plugin.id];
     const enabled =
-      !!state12Entry &&
-      (!state12Entry.uuid || state12Entry.uuid === plugin.uuid);
+      !!agentEditorStateEntry &&
+      (!agentEditorStateEntry.uuid ||
+        agentEditorStateEntry.uuid === plugin.uuid);
     return (
       <LabeledToggleSwitch
         data-element-id="agents-editor-plugin-checkbox"

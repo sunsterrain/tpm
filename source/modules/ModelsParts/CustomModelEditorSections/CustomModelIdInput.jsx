@@ -8,8 +8,8 @@ import { RequiredLabel } from "../../components/common/RequiredLabel.jsx";
 import { ModelFieldLabel } from "../../components/blocks/ModelFieldLabel.jsx";
 export function CustomModelIdInput({
   _,
-  callback,
-  callback2,
+  callback: formatExample,
+  callback2: setModelTitle,
   el,
   isFlag,
   locked,
@@ -29,8 +29,8 @@ export function CustomModelIdInput({
   return (
     <Stack space="3">
       <CustomModelNameInput
-        callback={callback}
-        callback2={callback2}
+        callback={formatExample}
+        callback2={setModelTitle}
         el={el}
         isFlag={isFlag}
         locked={locked}
@@ -55,7 +55,7 @@ export function CustomModelIdInput({
             data-element-id="custom-model-id-input"
             dir="ltr"
             type="text"
-            placeholder={callback("kimi-2.5")}
+            placeholder={formatExample("kimi-2.5")}
             className={modelInputClasses}
             autoComplete="off"
             value={modelID}
@@ -71,7 +71,7 @@ export function CustomModelIdInput({
           <input
             data-element-id="custom-model-context-length-input"
             type="text"
-            placeholder={callback("128000")}
+            placeholder={formatExample("128000")}
             className={modelInputClasses}
             autoComplete="off"
             value={contextLength}

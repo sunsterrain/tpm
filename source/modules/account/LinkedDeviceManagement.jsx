@@ -48,7 +48,7 @@ function LinkedDeviceManagement({
   const [licenseKey, setValue] = useState("");
   const [isDisabled, setIsDisabled] = useState(false);
   const [text, setText] = useState("");
-  const [showThemedButton, setFlag] = useState(true);
+  const [showThemedButton, setShowThemedButton] = useState(true);
   const { i18n } = useLingui();
   const chatRuntimeContext = useChatRuntimeContext();
   const isMissing =
@@ -70,17 +70,17 @@ function LinkedDeviceManagement({
   });
   useMountEffect(() => {
     if (licenseKey2) {
-      setFlag(true);
+      setShowThemedButton(true);
     } else {
-      setFlag(false);
+      setShowThemedButton(false);
     }
   });
   useMountEffect(() => {
     setText("");
     if (licenseKey2) {
-      setFlag(true);
+      setShowThemedButton(true);
     } else {
-      setFlag(false);
+      setShowThemedButton(false);
     }
     setValue("");
     setTimeout(() => {
@@ -218,7 +218,7 @@ function LinkedDeviceManagement({
       }
       await verifyLicenseKey(licenseKey);
       setLicenseKey(licenseKey);
-      setFlag(true);
+      setShowThemedButton(true);
       onActivated?.();
       onLicenseKeyActivated?.();
     } catch (error) {
@@ -292,7 +292,7 @@ function LinkedDeviceManagement({
             <TextLinkButton
               data-element-id="settings-license-change-key-button"
               onClick={() => {
-                setFlag(false);
+                setShowThemedButton(false);
                 setValue("");
                 setTimeout(() => {
                   styledTextInputRef.current?.focus();

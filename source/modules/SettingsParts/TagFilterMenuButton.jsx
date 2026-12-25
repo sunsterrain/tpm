@@ -24,15 +24,15 @@ export function TagFilterMenuButton({
     tagsForFilter.forEach((item) => map.set(item.id, true));
     return map;
   }, [tagsForFilter]);
-  const [value2, setValue] = useState("");
+  const [tagSearchText, setTagSearchText] = useState("");
   const items = useMemo(
     () =>
-      value2.trim()
+      tagSearchText.trim()
         ? allTags.filter((allTag) =>
-            allTag.name.toLowerCase().includes(value2.toLowerCase()),
+            allTag.name.toLowerCase().includes(tagSearchText.toLowerCase()),
           )
         : allTags,
-    [allTags, value2],
+    [allTags, tagSearchText],
   );
   return (
     <Menu
@@ -82,8 +82,8 @@ export function TagFilterMenuButton({
             placeholder={i18n._({
               id: "PTtf3y" /* Search tags... */,
             })}
-            value={value2}
-            onChange={(event) => setValue(event.target.value)}
+            value={tagSearchText}
+            onChange={(event) => setTagSearchText(event.target.value)}
           />
           {items?.length > 0 ? (
             items.map((item) => (
@@ -99,7 +99,7 @@ export function TagFilterMenuButton({
                   setTagsForFilter((previousTagsForFilter) =>
                     handleForEach.has(item.id)
                       ? previousTagsForFilter.filter(
-                          (item2) => item2.id !== item.id,
+                          (tag) => tag.id !== item.id,
                         )
                       : [...previousTagsForFilter, item],
                   );
@@ -124,7 +124,7 @@ export function TagFilterMenuButton({
           )}
         </Stack>
         {tagsForFilter.length > 0 &&
-        (value2.trim() === "" || items.length > 0) ? (
+        (tagSearchText.trim() === "" || items.length > 0) ? (
           <Stack
             px="2"
             py="1"

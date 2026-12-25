@@ -16,7 +16,7 @@ const PromptTagsInput = ({
   autoFocus,
   newTagText,
   allowBackspace = true,
-  "data-element-id": value2 = "tag-input-text-input",
+  "data-element-id": inputElementID = "tag-input-text-input",
 }) => {
   const { _ } = useLingui();
   const placeholder2 =
@@ -29,8 +29,8 @@ const PromptTagsInput = ({
     _({
       id: "uFQF6u" /* Create new tag: */,
     });
-  const [tagName, setValue] = useState("");
-  const [flag, setFlag] = useState(false);
+  const [tagName, setTagName] = useState("");
+  const [showSuggestions, setShowSuggestions] = useState(false);
   const [state, setState] = useState(-1);
   const inputRef = useRef(null);
   const ulRef = useRef(null);
@@ -48,7 +48,7 @@ const PromptTagsInput = ({
         : suggestions,
     [tagName, tags, suggestions],
   );
-  const value6 = useMemo(
+  const canCreateTag = useMemo(
     () =>
       !!allowNew &&
       !!tagName.trim() &&
@@ -70,7 +70,7 @@ const PromptTagsInput = ({
         inputRef.current &&
         !inputRef.current.contains(event.target)
       ) {
-        setFlag(false);
+        setShowSuggestions(false);
       }
     };
     document.addEventListener("mousedown", handleMousedown);
@@ -78,7 +78,7 @@ const PromptTagsInput = ({
       document.removeEventListener("mousedown", handleMousedown);
     };
   }, []);
-  const callback2 = (text) => {
+  const addTag = (text) => {
     if (typeof text == "string") {
       const trimmed = text.trim();
       if (!trimmed) return;
@@ -95,15 +95,15 @@ const PromptTagsInput = ({
       )
     ) {
       setTags([...tags, text]);
-      setValue("");
+      setTagName("");
       setState(-1);
       setTimeout(() => {
         inputRef.current?.focus();
       }, 0);
     }
   };
-  const updateTags = (index2) => {
-    setTags(tags.filter((tag, index) => index !== index2));
+  const updateTags = (removedIndex) => {
+    setTags(tags.filter((tag, index) => index !== removedIndex));
   };
   useEffect(() => {
     if (state > -1) {
@@ -133,7 +133,7 @@ const PromptTagsInput = ({
                 group
                 cursor="pointer"
                 onClick={() => {
-                  setValue(tag.name);
+                  setTagName(tag.name);
                   updateTags(index);
                   inputRef.current?.focus();
                 }}
@@ -166,30 +166,30 @@ const PromptTagsInput = ({
         ) : null}
         <Stack position="relative" fullWidth>
           <input
-            data-element-id={value2}
+            data-element-id={inputElementID}
             ref={inputRef}
             type="text"
             value={tagName}
             onChange={(event) => {
               const inputValue = event.target.value;
-              setValue(inputValue);
+              setTagName(inputValue);
               if (inputValue.trim()) {
-                setFlag(true);
+                setShowSuggestions(true);
                 setState(-1);
               }
             }}
             onKeyDown={(event) => {
               if (event.key === "Escape") {
-                setFlag(false);
+                setShowSuggestions(false);
                 setState(-1);
                 return;
               }
               if (event.key === "Enter") {
                 event.preventDefault();
                 if (state >= 0 && items[state]) {
-                  callback2(items[state]);
-                } else if (value6) {
-                  callback2(tagName);
+                  addTag(items[state]);
+                } else if (canCreateTag) {
+                  addTag(tagName);
                 }
                 return;
               }
@@ -202,26 +202,26 @@ const PromptTagsInput = ({
                 updateTags(tags.length - 1);
                 return;
               }
-              if (!flag && items.length > 0) {
-                setFlag(true);
+              if (!showSuggestions && items.length > 0) {
+                setShowSuggestions(true);
               }
               if (event.key === "ArrowDown") {
                 event.preventDefault();
-                const amount = items.length + (value6 ? 0 : -1);
+                const amount = items.length + (canCreateTag ? 0 : -1);
                 setState((previousState) =>
                   previousState < amount ? previousState + 1 : 0,
                 );
               }
               if (event.key === "ArrowUp") {
                 event.preventDefault();
-                const amount = items.length + (value6 ? 0 : -1);
+                const amount = items.length + (canCreateTag ? 0 : -1);
                 setState((previousState) =>
                   previousState > 0 ? previousState - 1 : amount,
                 );
               }
             }}
             onFocus={() => {
-              setFlag(true);
+              setShowSuggestions(true);
             }}
             placeholder={placeholder2}
             className={joinClassNames(
@@ -232,7 +232,7 @@ const PromptTagsInput = ({
             aria-autocomplete="list"
             aria-controls="tag-suggestions"
           />
-          {flag && (items.length > 0 || value6) && (
+          {showSuggestions && (items.length > 0 || canCreateTag) && (
             <ul
               data-element-id="tag-input-suggestion-list"
               ref={ulRef}
@@ -251,8 +251,8 @@ const PromptTagsInput = ({
                       : "hover:bg-blue-100 dark:hover:bg-blue-900",
                   )}
                   onClick={() => {
-                    callback2(item);
-                    setFlag(false);
+                    addTag(item);
+                    setShowSuggestions(false);
                   }}
                   onMouseEnter={() => setState(index)}
                   role="option"
@@ -262,7 +262,7 @@ const PromptTagsInput = ({
                   {item.name}
                 </li>
               ))}
-              {value6 && (
+              {canCreateTag && (
                 <li
                   data-element-id="tag-input-new-tag-item"
                   className={joinClassNames(
@@ -272,8 +272,8 @@ const PromptTagsInput = ({
                       : "hover:bg-blue-100 dark:hover:bg-blue-900",
                   )}
                   onClick={() => {
-                    callback2(tagName);
-                    setFlag(false);
+                    addTag(tagName);
+                    setShowSuggestions(false);
                   }}
                   onMouseEnter={() => setState(items.length)}
                   role="option"

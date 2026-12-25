@@ -8,7 +8,7 @@ export async function addSelectedModels({
   setFlag2: setFlag,
   setText,
   showPricingInput,
-  value6,
+  value6: openRouterAPIKey,
 }) {
   setFlag(true);
   setText("");
@@ -25,7 +25,7 @@ export async function addSelectedModels({
           {
             id: uuidv4(),
             key: "Authorization",
-            value: `Bearer ${value6}`,
+            value: `Bearer ${openRouterAPIKey}`,
             isAuthHeader: true,
           },
           {

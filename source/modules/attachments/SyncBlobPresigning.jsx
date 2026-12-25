@@ -74,20 +74,20 @@ const getPresignToken = async (url) => {
   return presignToken;
 };
 const getBlobPresignTokens = async (items) => {
-  const items2 = [
+  const blobOrigins = [
     ...new Set(items.map((item) => item.url).map((url) => new URL(url).origin)),
   ];
-  const options3 = {};
+  const presignTokensByOrigin = {};
   await Promise.all(
-    items2.map(async (item) => {
+    blobOrigins.map(async (item) => {
       if (options[item] && options[item].expiresAt > new Date())
-        options3[item] = options[item].token;
+        presignTokensByOrigin[item] = options[item].token;
       else {
-        const callback2Result = await getPresignToken(item);
-        if (callback2Result) {
-          options3[item] = callback2Result;
+        const presignToken = await getPresignToken(item);
+        if (presignToken) {
+          presignTokensByOrigin[item] = presignToken;
           options[item] = {
-            token: callback2Result,
+            token: presignToken,
             expiresAt: new Date(Date.now() + 36e5),
           };
         }
@@ -97,23 +97,23 @@ const getBlobPresignTokens = async (items) => {
   return items
     .map((item) => {
       const origin = new URL(item.url).origin;
-      const options3Entry = options3[origin];
-      return options3Entry
+      const presignToken = presignTokensByOrigin[origin];
+      return presignToken
         ? {
             blobID: item.blobID,
-            url: ((url, value, value2) => {
+            url: ((url, paramName, paramValue) => {
               const uRL = new URL(url);
               if (!isTrustedOrigin(uRL.origin)) {
                 const uRL2 = new URL(
                   `${uRL.pathname}${uRL.search}${uRL.hash}`,
                   window.location.origin,
                 );
-                uRL2.searchParams.append(value, value2);
+                uRL2.searchParams.append(paramName, paramValue);
                 return uRL2.toString();
               }
-              uRL.searchParams.append(value, value2);
+              uRL.searchParams.append(paramName, paramValue);
               return uRL.toString();
-            })(item.url, "presign_token", options3Entry),
+            })(item.url, "presign_token", presignToken),
           }
         : (console.warn("No presign token for baseURL", origin), null);
     })

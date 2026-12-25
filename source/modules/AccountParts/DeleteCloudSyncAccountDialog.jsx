@@ -22,14 +22,14 @@ export function DeleteCloudSyncAccountDialog({ open, setOpen, cloudUser }) {
   const { i18n } = useLingui();
   const [isDisabled, setIsDisabled] = useState(false);
   const [state, setState] = useState(null);
-  const [value, setValue] = useState("");
+  const [typedConfirmation, setTypedConfirmation] = useState("");
   const confirmationValue = useMemo(
     () => cloudUser?.email || cloudUser?.externalUserID || "",
     [cloudUser?.email, cloudUser?.externalUserID],
   );
   useEffect(() => {
     if (open) {
-      setValue("");
+      setTypedConfirmation("");
       setState(null);
       setIsDisabled(false);
     }
@@ -135,9 +135,9 @@ export function DeleteCloudSyncAccountDialog({ open, setOpen, cloudUser }) {
           disabled={isDisabled}
           type="text"
           className="max-w-[400px] mx-auto relative block w-full rounded-md border-0 text-gray-900 shadow-sm ring-1 ring-inset ring-gray-300 placeholder:text-gray-400 focus:ring-2 focus:ring-inset focus:ring-blue-600 sm:py-1.5 sm:text-sm sm:leading-6 min-h-[36px] max-h-[500px] resize-none dark:bg-zinc-600 dark:text-white dark:ring-gray-500 dark:focus:ring-blue-500"
-          value={value}
+          value={typedConfirmation}
           onChange={(event) => {
-            setValue(event.target.value);
+            setTypedConfirmation(event.target.value);
           }}
         />
       </Stack>
@@ -152,7 +152,9 @@ export function DeleteCloudSyncAccountDialog({ open, setOpen, cloudUser }) {
           data-element-id="delete-cloud-sync-account-confirm-button"
           onClick={handleClick}
           disabled={
-            isDisabled || !confirmationValue || value !== confirmationValue
+            isDisabled ||
+            !confirmationValue ||
+            typedConfirmation !== confirmationValue
           }
           variant="danger"
           rounded="md"

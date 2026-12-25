@@ -3,12 +3,14 @@ import { getAppStorage } from "../Storage.jsx";
 const CLIENT_CACHE_PREFIX = "CLIENT_CACHE_";
 const pendingCacheCalls = new Map();
 const getCachedValue = async (blobCacheKey) => {
-  const value3 = await getAppStorage().get(CLIENT_CACHE_PREFIX + blobCacheKey);
-  if (!value3) return null;
-  const { expireAt, value } = value3;
+  const cachedEntry = await getAppStorage().get(
+    CLIENT_CACHE_PREFIX + blobCacheKey,
+  );
+  if (!cachedEntry) return null;
+  const { expireAt, value: cachedValue } = cachedEntry;
   return !expireAt || expireAt < Date.now()
     ? (await getAppStorage().del(CLIENT_CACHE_PREFIX + blobCacheKey), null)
-    : value3;
+    : cachedEntry;
 };
 async function purgeExpiredClientCache() {
   const appStorage = getAppStorage();
@@ -20,12 +22,14 @@ async function purgeExpiredClientCache() {
       deleted: 0,
       total: 0,
     };
-  const value = await appStorage.getMany(filtered);
+  const cachedEntries = await appStorage.getMany(filtered);
   const now = Date.now();
   const items = [];
   for (let index = 0; index < filtered.length; index++) {
-    const valueEntry = value[index];
-    if (!(valueEntry && valueEntry.expireAt && !(valueEntry.expireAt < now))) {
+    const cachedEntry = cachedEntries[index];
+    if (
+      !(cachedEntry && cachedEntry.expireAt && !(cachedEntry.expireAt < now))
+    ) {
       items.push(filtered[index]);
     }
   }
@@ -66,14 +70,14 @@ async function getOrCreateCachedValue({
         pendingCalls: pendingCacheCalls,
         key: cacheKey,
         fn: async () => {
-          const value = await fn();
+          const freshValue = await fn();
           await setCachedValue({
             cacheKey,
             cacheGroup,
             expireInSeconds,
-            value,
+            value: freshValue,
           });
-          return value;
+          return freshValue;
         },
       });
 }

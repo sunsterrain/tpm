@@ -39,7 +39,7 @@ export const handleMessagesCacheController = async ({
             : []);
         const message = Lodash.default.pickBy(
           Lodash.default.pick(item, responsesItemAllowedField),
-          (value2) => value2 != null,
+          (fieldValue) => fieldValue != null,
         );
         if ("content" in message) {
           message.content = filterResponsesContentParts({
@@ -169,34 +169,34 @@ export const handleMessagesCacheController = async ({
         Array.isArray(item.content)
           ? {
               ...item,
-              content: item.content.map((item2) => {
-                if (item2.type === "text") {
-                  const { textAnnotations, ...rest } = item2;
+              content: item.content.map((contentPart) => {
+                if (contentPart.type === "text") {
+                  const { textAnnotations, ...rest } = contentPart;
                   return {
                     ...rest,
                     type:
                       item.role === "assistant" ? "output_text" : "input_text",
                   };
                 }
-                if (item2.type === "file")
+                if (contentPart.type === "file")
                   return {
-                    ...item2.file,
+                    ...contentPart.file,
                     type: "input_file",
                   };
-                if (item2.type === "refusal") {
-                  const { text, ...rest } = item2;
+                if (contentPart.type === "refusal") {
+                  const { text, ...rest } = contentPart;
                   return {
                     ...rest,
                     refusal: text,
                   };
                 }
-                return item2.type === "image_url"
+                return contentPart.type === "image_url"
                   ? {
                       type: "input_image",
-                      image_url: item2.image_url?.url,
-                      detail: item2.image_url?.detail || "auto",
+                      image_url: contentPart.image_url?.url,
+                      detail: contentPart.image_url?.detail || "auto",
                     }
-                  : item2;
+                  : contentPart;
               }),
             }
           : item,
@@ -206,9 +206,9 @@ export const handleMessagesCacheController = async ({
           ? {
               ...item,
               content: item.content.filter(
-                (item2) =>
-                  !SYNCABLE_BLOCK_TYPES.includes(item2.type) ||
-                  item2.type === PROVIDER_TOOL_CALL_TYPE,
+                (contentPart) =>
+                  !SYNCABLE_BLOCK_TYPES.includes(contentPart.type) ||
+                  contentPart.type === PROVIDER_TOOL_CALL_TYPE,
               ),
             }
           : item,
@@ -223,15 +223,17 @@ export const handleMessagesCacheController = async ({
                 call_id: message.tool_call_id,
                 output:
                   Array.isArray((text = message.content)) && text.length
-                    ? text.map((item2) =>
-                        responsesContentTypesByRole.tool.includes(item2?.type)
+                    ? text.map((contentPart) =>
+                        responsesContentTypesByRole.tool.includes(
+                          contentPart?.type,
+                        )
                           ? filterResponsesContentParts({
-                              content: [item2],
+                              content: [contentPart],
                               role: "tool",
                             })[0]
                           : {
                               type: "input_text",
-                              text: JSON.stringify(item2),
+                              text: JSON.stringify(contentPart),
                             },
                       )
                     : typeof text == "string"
@@ -248,11 +250,11 @@ export const handleMessagesCacheController = async ({
             outputOrder,
             ...rest
           } = message;
-          const items2 =
+          const reasoningItems =
             reasoningSupported && Array.isArray(reasoning_summary)
               ? reasoning_summary
               : [];
-          const items3 = Array.isArray(tool_calls)
+          const functionCallItems = Array.isArray(tool_calls)
             ? tool_calls.map((tool_call) => ({
                 id: tool_call.output_item_id,
                 arguments: tool_call.function.arguments,
@@ -261,14 +263,14 @@ export const handleMessagesCacheController = async ({
                 type: "function_call",
               }))
             : [];
-          const items4 =
+          const contentMessages =
             rest.content &&
             (!Array.isArray(rest.content) || rest.content.length > 0)
               ? ((message) => {
                   if (
                     !Array.isArray(message.content) ||
                     !message.content.some(
-                      (item2) => item2.type === PROVIDER_TOOL_CALL_TYPE,
+                      (part) => part.type === PROVIDER_TOOL_CALL_TYPE,
                     )
                   )
                     return [message];
@@ -317,10 +319,10 @@ export const handleMessagesCacheController = async ({
             );
           })({
             items: [
-              ...items2,
+              ...reasoningItems,
               ...(Array.isArray(otherOutputs) ? otherOutputs : []),
-              ...items4,
-              ...items3,
+              ...contentMessages,
+              ...functionCallItems,
             ].map((message) => ({
               ...message,
               id: getResponsesOutputItemId(message),

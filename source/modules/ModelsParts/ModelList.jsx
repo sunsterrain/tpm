@@ -59,14 +59,14 @@ export function ModelList({
   modelsWithLimits = [],
   showModelSettingIndicators = true,
 }) {
-  const { i18n, _: _10 } = useLingui();
-  const [showHandle, setFlag] = useState(false);
-  const [value, setValue] = useState("");
-  const [showLabeledCheckbox, setFlag2] = useState(false);
+  const { i18n, _: translate } = useLingui();
+  const [showHandle, setShowHandle] = useState(false);
+  const [searchText, setSearchText] = useState("");
+  const [showLabeledCheckbox, setShowLabeledCheckbox] = useState(false);
   const [state, setState] = useState(new Set());
-  const [flag3, setFlag3] = useState(false);
-  const [ids, setState2] = useState(null);
-  const [_, callback] = useState(false);
+  const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
+  const [ids, setIds] = useState(null);
+  const [isDeleting, setIsDeleting] = useState(false);
   const getAllModelIDs = useMemo(
     () => allModels.map((allModel) => allModel.id),
     [showHandle],
@@ -75,7 +75,7 @@ export function ModelList({
     (allModel) => !allModel.source && !allModel.system,
   );
   const items = useMemo(() => {
-    if (showLabeledCheckbox) return filterByTitleSearch(filtered, value);
+    if (showLabeledCheckbox) return filterByTitleSearch(filtered, searchText);
     if (showHandle) {
       const filtered = allModels.filter((allModel) => allModel.installed);
       if (ids) {
@@ -90,11 +90,11 @@ export function ModelList({
         (left, right) =>
           getAllModelIDs.indexOf(left.id) - getAllModelIDs.indexOf(right.id),
       ),
-      value,
+      searchText,
     );
   }, [
     allModels,
-    value,
+    searchText,
     showLabeledCheckbox,
     filtered,
     showHandle,
@@ -103,28 +103,28 @@ export function ModelList({
   ]);
   useEffect(() => {
     let setTimeoutResult;
-    if (flag3) {
+    if (isConfirmingDelete) {
       setTimeoutResult = setTimeout(() => {
-        setFlag3(false);
+        setIsConfirmingDelete(false);
       }, 2e3);
       return () => {
         clearTimeout(setTimeoutResult);
       };
     }
-  }, [flag3]);
+  }, [isConfirmingDelete]);
   const size = state.size;
   const handleDeleteModels = async () => {
-    callback(true);
+    setIsDeleting(true);
     try {
       await onDeleteModels([...state]);
       setState(new Set());
-      setFlag2(false);
-      setValue("");
+      setShowLabeledCheckbox(false);
+      setSearchText("");
     } catch (error) {
       toast.error(i18n._(messageFWsBTs2));
       console.error("Error while deleting models", error);
     } finally {
-      callback(false);
+      setIsDeleting(false);
     }
   };
   const isMissing = !showHandle;
@@ -139,7 +139,7 @@ export function ModelList({
           <ThemedButton
             data-element-id="models-list-sort-by-name-button"
             onClick={() => {
-              setState2(
+              setIds(
                 allModels
                   .filter((allModel) => allModel.installed)
                   .sort((left, right) =>
@@ -166,14 +166,14 @@ export function ModelList({
           <ConfirmationButton
             data-element-id="models-list-sort-reset-button"
             onConfirmed={() => {
-              setState2(null);
-              setFlag(false);
+              setIds(null);
+              setShowHandle(false);
             }}
             className="antialiased h-10 px-4 rounded-xl bg-red-600 text-white hover:bg-red-600/80 active:bg-red-600/75 font-semibold"
             confirmText={() => (
               <span
                 data-tooltip-id="global"
-                data-tooltip-content={_10({
+                data-tooltip-content={translate({
                   id: "GdhD7H" /* Click again to confirm */,
                 })}
               >
@@ -189,8 +189,8 @@ export function ModelList({
               if (ids) {
                 await onUpdateInstalledModelsOrder(ids);
               }
-              setState2(null);
-              setFlag(false);
+              setIds(null);
+              setShowHandle(false);
             }}
             theme="slate"
             size="size10"
@@ -204,16 +204,16 @@ export function ModelList({
             <SearchInput
               data-element-id="models-list-search-input"
               type="search"
-              placeholder={_10({
+              placeholder={translate({
                 id: "YIix5Y" /* Search... */,
               })}
               containerClassName="w-full"
-              value={value}
+              value={searchText}
               autoComplete="off"
-              onChange={(event) => setValue(event.target.value)}
+              onChange={(event) => setSearchText(event.target.value)}
               disabled={updateModelSettingLoading}
             />
-            {value || !showMoreActionButtons ? null : (
+            {searchText || !showMoreActionButtons ? null : (
               <Menu
                 data-element-id="models-list-more-actions-menu"
                 as="div"
@@ -243,8 +243,8 @@ export function ModelList({
                         <MenuItemButton
                           data-element-id="models-list-reorder-menu-item"
                           onClick={() => {
-                            setFlag(true);
-                            setValue("");
+                            setShowHandle(true);
+                            setSearchText("");
                           }}
                           mutedWhenDisabled
                           rounded="lg"
@@ -264,7 +264,7 @@ export function ModelList({
                         <MenuItemButton
                           data-element-id="models-list-bulk-select-menu-item"
                           onClick={() => {
-                            setFlag2(true);
+                            setShowLabeledCheckbox(true);
                             setState(new Set());
                           }}
                           mutedWhenDisabled
@@ -300,7 +300,7 @@ export function ModelList({
                     setState(new Set());
                   }
                 }}
-                disabled={_}
+                disabled={isDeleting}
               />
               <Menu
                 data-element-id="models-list-bulk-action-menu"
@@ -310,7 +310,7 @@ export function ModelList({
               >
                 <MenuButton
                   data-element-id="models-list-bulk-action-menu-button"
-                  disabled={!size || _}
+                  disabled={!size || isDeleting}
                   className="group focus-visible:outline-blue-600 w-full truncate rounded-xl bg-slate-100 text-slate-900 whitespace-nowrap py-2.5 p-2 gap-2 inline-flex justify-between items-center disabled:cursor-default disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-500 dark:bg-white/20 dark:text-white"
                 >
                   <InlineRow gap="2" px="2" minZero>
@@ -334,10 +334,10 @@ export function ModelList({
                       <IconButton
                         data-element-id="models-list-bulk-delete-menu-item"
                         onClickCapture={(event) => {
-                          if (flag3) handleDeleteModels();
+                          if (isConfirmingDelete) handleDeleteModels();
                           else {
                             event.stopPropagation();
-                            setFlag3(true);
+                            setIsConfirmingDelete(true);
                           }
                         }}
                         rounded="lg"
@@ -347,15 +347,15 @@ export function ModelList({
                         className={joinClassNames(
                           "disabled:opacity-50 hover:bg-red-600 text-red-600 active:bg-red-600/25",
                           focus ? "bg-red-600 text-white" : "text-red-500",
-                          flag3 && "!bg-red-500 text-white",
+                          isConfirmingDelete && "!bg-red-500 text-white",
                         )}
-                        disabled={_}
+                        disabled={isDeleting}
                       >
                         <span className="ps-0.5">
                           <TrashIcon className="w-4 h-4" aria-hidden="true" />
                         </span>
                         <span>
-                          {flag3 ? (
+                          {isConfirmingDelete ? (
                             <Trans id="Aqw8Kb" /* Sure? */ />
                           ) : (
                             <Trans id="cnGeoo" /* Delete */ />
@@ -369,18 +369,18 @@ export function ModelList({
               <SidebarThemedIconButton
                 data-element-id="models-list-bulk-action-close-button"
                 onClick={() => {
-                  setFlag2(false);
+                  setShowLabeledCheckbox(false);
                   setState(new Set());
                 }}
                 icon={CloseIcon}
                 followSidebarTheme={false}
-                disabled={_}
+                disabled={isDeleting}
               />
             </Row>
           ) : null}
         </Stack>
       )}
-      {value && items.length === 0 ? (
+      {searchText && items.length === 0 ? (
         <Stack
           textSize="sm"
           my="4"
@@ -390,7 +390,7 @@ export function ModelList({
         >
           <Trans id="N89cp7" /* No models found for */ />
           {' "'}
-          {value}"
+          {searchText}"
         </Stack>
       ) : null}
       {items.length > 0 ? (
@@ -405,7 +405,7 @@ export function ModelList({
           const mapped = items.map((item) => item.id);
           const index = mapped.findIndex((item) => item === active.id);
           const mappedIndex = mapped.findIndex((item) => item === over.id);
-          setState2(arrayMove(mapped, index, mappedIndex));
+          setIds(arrayMove(mapped, index, mappedIndex));
         }}
       >
         <SortableContext items={items} strategy={verticalListSortingStrategy}>
@@ -554,7 +554,7 @@ export function ModelList({
                                         rounded="full"
                                         extraClassName="justify-center"
                                         data-tooltip-id="global"
-                                        data-tooltip-content={_10({
+                                        data-tooltip-content={translate({
                                           id: "OtTlfU" /* Default model */,
                                         })}
                                       >
@@ -619,7 +619,7 @@ export function ModelList({
                                   data-tooltip-content={
                                     getDefaultModel.includes(modelInfo?.id) &&
                                     modelInfo.installed
-                                      ? _10({
+                                      ? translate({
                                           id: "t620--" /* You can't disable the default model */,
                                         })
                                       : null

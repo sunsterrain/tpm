@@ -17,7 +17,7 @@ import { InlineRow } from "../components/ui/InlineRow.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 export function PluginsDialog({ open, setOpen, plugin }) {
   const [enabledPluginsMap, setEnabledPluginsMap] = useEnabledPluginsMap4({});
-  const [flag, setFlag] = useState(false);
+  const [showNotAllowed, setShowNotAllowed] = useState(false);
   const chatRuntimeContext = useChatRuntimeContext();
   const internalPlugin = plugin?.internalPlugin && !plugin.userSettings?.length;
   const isPluginAllowedResult = isPluginAllowed(
@@ -41,9 +41,9 @@ export function PluginsDialog({ open, setOpen, plugin }) {
             allowShrink={true}
             enabled={!!enabledPluginsMap[plugin.id]?.enabled}
             setEnabled={(enabled) => {
-              if (!isPluginAllowedResult && enabled) setFlag(true);
+              if (!isPluginAllowedResult && enabled) setShowNotAllowed(true);
               else {
-                setFlag(false);
+                setShowNotAllowed(false);
                 setEnabledPluginsMap((previousEnabledPluginsMap) => ({
                   ...previousEnabledPluginsMap,
                   [plugin.id]: {
@@ -89,7 +89,7 @@ export function PluginsDialog({ open, setOpen, plugin }) {
             }
             labelOrder="last"
           />
-          {!isPluginAllowedResult && flag ? (
+          {!isPluginAllowedResult && showNotAllowed ? (
             <Stack my="4">
               <FeatureUpgradeNotice name={`"${plugin.title}" plugin`} />
             </Stack>

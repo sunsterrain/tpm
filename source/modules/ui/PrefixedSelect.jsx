@@ -4,7 +4,7 @@ import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 export function PrefixedSelect({
   id,
-  value,
+  value: selectedValue,
   onChange,
   disabled,
   prefix,
@@ -37,7 +37,7 @@ export function PrefixedSelect({
           className,
         )}
         id={id}
-        value={value}
+        value={selectedValue}
         onChange={onChange}
         disabled={disabled}
         {...rest}
@@ -62,7 +62,7 @@ export function PrefixedSelect({
           className,
         )}
         id={id}
-        value={value}
+        value={selectedValue}
         onChange={onChange}
         disabled={disabled}
         {...rest}

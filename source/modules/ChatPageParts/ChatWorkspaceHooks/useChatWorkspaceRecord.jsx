@@ -23,7 +23,7 @@ export function useChatWorkspaceRecord({
   sidebarColorHue,
   viewArchivedChats,
 }) {
-  const value12 = useCallback(
+  const handleMemoryAction = useCallback(
     ({ action, memory } = {}) => {
       if (memory?.id) {
         if (action === "delete") {
@@ -48,7 +48,7 @@ export function useChatWorkspaceRecord({
     },
     [setUserMemories, setDeletedMemoryIDs, scheduleSync],
   );
-  const record = useMemo(
+  const sidebarColorVariables = useMemo(
     () => ({
       "--sidebar-menu-color": hueToColor({
         hue: sidebarColorHue,
@@ -77,14 +77,14 @@ export function useChatWorkspaceRecord({
     }),
     [sidebarColorHue, isDarkMode],
   );
-  const ref3 = useRef(() => {});
-  const callback3 = useCallback((value) => {
-    if (value) {
+  const verifyLicenseKeyRef = useRef(() => {});
+  const mergeUpdatedChats = useCallback((updatedChats) => {
+    if (updatedChats) {
       setChats((previousChats) =>
         previousChats.map((previousChat) => {
-          const valueEntry = value[previousChat.id];
-          if (!valueEntry) return previousChat;
-          const chat = normalizeChats([valueEntry])[0];
+          const updatedChat = updatedChats[previousChat.id];
+          if (!updatedChat) return previousChat;
+          const chat = normalizeChats([updatedChat])[0];
           return {
             ...previousChat,
             ...chat,
@@ -98,12 +98,12 @@ export function useChatWorkspaceRecord({
     }
   }, []);
   const handleScheduleSync = useCallback(
-    async (items, value = true) => {
-      callback3(
+    async (items, isArchived = true) => {
+      mergeUpdatedChats(
         await chatStoreRef.current.bulkUpdateChatFields(
           items.reduce((accumulator, item) => {
             accumulator[item] = {
-              archivedAt: value ? new Date() : null,
+              archivedAt: isArchived ? new Date() : null,
               syncedAt: null,
             };
             return accumulator;
@@ -112,22 +112,22 @@ export function useChatWorkspaceRecord({
       );
       scheduleSync();
     },
-    [callback3, scheduleSync, chatStoreRef],
+    [mergeUpdatedChats, scheduleSync, chatStoreRef],
   );
-  const callback5 = useCallback(
+  const refreshChats = useCallback(
     async ({ withArchived = viewArchivedChats } = {}) => {
       try {
         const allChats = await chatStoreRef.current.getAllChats({
           withArchived,
         });
-        let flag16 = false;
+        let didChatsChange = false;
         setChats((previousChats) =>
           haveChatsChanged(previousChats, allChats)
-            ? ((flag16 = true), allChats)
+            ? ((didChatsChange = true), allChats)
             : previousChats,
         );
         setChatsLoaded(true);
-        if (flag16) {
+        if (didChatsChange) {
           setChatUniqeTags(uniqueTagsByName(allChats));
         }
         return allChats;
@@ -143,11 +143,11 @@ export function useChatWorkspaceRecord({
     [setChatUniqeTags, viewArchivedChats],
   );
   return {
-    callback3,
+    callback3: mergeUpdatedChats,
     callback4: handleScheduleSync,
-    callback5,
-    record,
-    ref3,
-    value12,
+    callback5: refreshChats,
+    record: sidebarColorVariables,
+    ref3: verifyLicenseKeyRef,
+    value12: handleMemoryAction,
   };
 }

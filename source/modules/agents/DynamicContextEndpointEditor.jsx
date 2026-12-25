@@ -49,7 +49,7 @@ function DynamicContextEndpointEditor({
   additionalVariables,
 }) {
   const chatRuntimeContext = useChatRuntimeContext();
-  const helper = async ({ endpoint, variables }) => {
+  const testDynamicContextEndpoint = async ({ endpoint, variables }) => {
     const response = await fetch("/api/hosted/dynamic-context-endpoint-test", {
       method: "POST",
       body: JSON.stringify({
@@ -99,8 +99,10 @@ function DynamicContextEndpointEditor({
             }}
             hasUserIDVariable={isOrgAdmin}
             hasCharacterIDVariable={hasCharacterIDVariable}
-            testFunction={isOrgAdmin ? helper : handleEndpointVariables}
-            onFieldChange={(event, value) => {
+            testFunction={
+              isOrgAdmin ? testDynamicContextEndpoint : handleEndpointVariables
+            }
+            onFieldChange={(event, fieldValue) => {
               setDynamicContextEndpoints((previousDynamicContextEndpoints) =>
                 previousDynamicContextEndpoints.map(
                   (previousDynamicContextEndpoint) =>
@@ -108,7 +110,7 @@ function DynamicContextEndpointEditor({
                     dynamicContextEndpoint.id
                       ? {
                           ...previousDynamicContextEndpoint,
-                          [event]: value,
+                          [event]: fieldValue,
                         }
                       : previousDynamicContextEndpoint,
                 ),

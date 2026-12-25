@@ -30,20 +30,20 @@ export function useCustomModelTesting({
   thinkingSupported,
   promptCachingSupported,
   providerTools,
-  state18,
+  state18: proxyExpiryHours,
   id,
   endpoint,
   supportedParameters,
   apiType,
   filteredHeaderRows,
   bodyRows,
-  state7,
+  state7: authType,
   filtered,
   pluginSupported,
   customModelDescription,
   contextLength,
   modelID,
-  value5,
+  value5: jsonText,
 }) {
   const filtered2 = [
     {
@@ -87,7 +87,7 @@ export function useCustomModelTesting({
     apiType,
     contextLength,
     headerRows:
-      state7 === "no-auth"
+      authType === "no-auth"
         ? filteredHeaderRows
         : [
             ...filtered
@@ -125,7 +125,9 @@ export function useCustomModelTesting({
       ? {
           useTypingMindProxy: enabled,
           expireTypingMindProxyAt:
-            enabled && state18 ? Date.now() + 60 * state18 * 6e4 : null,
+            enabled && proxyExpiryHours
+              ? Date.now() + 60 * proxyExpiryHours * 6e4
+              : null,
         }
       : {}),
   };
@@ -157,23 +159,23 @@ export function useCustomModelTesting({
     modelID,
     apiType,
     contextLength,
-    state7,
+    authType,
     filtered,
     filteredHeaderRows,
     bodyRows,
     enabled,
-    state18,
+    proxyExpiryHours,
   ]);
-  const callback5 = (value) =>
+  const hasAWSCredentials = (customModelInfo) =>
     !!(
-      value.headerRows?.length &&
+      customModelInfo.headerRows?.length &&
       ["awsAccessKey", "awsSecretKey", "awsRegion"].every((item) =>
-        value.headerRows.some(
+        customModelInfo.headerRows.some(
           (headerRow) => headerRow.key === item && headerRow.value,
         ),
       )
     );
-  const callback6 = async ({ modelInfo, messages, options = {} }) => {
+  const runModelTest = async ({ modelInfo, messages, options = {} }) => {
     const modelID = modelInfo.modelID;
     if (runTestFromServer) {
       const response = await fetch("/api/hosted/run_test_completions", {
@@ -208,7 +210,7 @@ export function useCustomModelTesting({
     probeModelCapabilities(
       {
         getParameterGroup,
-        callback6,
+        callback6: runModelTest,
         setRecord2: setRecord,
       },
       modelInfo,
@@ -216,18 +218,18 @@ export function useCustomModelTesting({
   const handleImportModelJson = () =>
     importModelJson({
       _,
-      callback5,
-      callback6,
+      callback5: hasAWSCredentials,
+      callback6: runModelTest,
       customModelTestingOptions,
       runTestFromServer,
       setText2,
       showPricingInput,
       id,
       apiType,
-      value5,
+      value5: jsonText,
     });
   return {
-    callback5,
+    callback5: hasAWSCredentials,
     handleProbeModelCapabilities,
     handleImportModelJson,
     filtered2,

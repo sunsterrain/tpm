@@ -9,16 +9,16 @@ function SaleCouponButton({ campaign }) {
 }
 function CouponCodeCopyButton({ code }) {
   const { _ } = useLingui();
-  const [flag, setFlag] = useState(false);
+  const [isCopied, setIsCopied] = useState(false);
   useEffect(() => {
-    if (!flag) return;
-    const setTimeoutResult = setTimeout(() => setFlag(false), 1500);
+    if (!isCopied) return;
+    const setTimeoutResult = setTimeout(() => setIsCopied(false), 1500);
     return () => clearTimeout(setTimeoutResult);
-  }, [flag]);
+  }, [isCopied]);
   const handleClick = async () => {
     try {
       await navigator.clipboard.writeText(code);
-      setFlag(true);
+      setIsCopied(true);
     } catch (error) {
       console.error(error);
     }
@@ -36,7 +36,7 @@ function CouponCodeCopyButton({ code }) {
       })}
       data-tooltip-id="global"
       data-tooltip-content={_(
-        flag
+        isCopied
           ? {
               id: "6V3Ea3" /* Copied */,
             }
@@ -48,12 +48,14 @@ function CouponCodeCopyButton({ code }) {
     >
       <span
         className={
-          flag ? "invisible col-start-1 row-start-1" : "col-start-1 row-start-1"
+          isCopied
+            ? "invisible col-start-1 row-start-1"
+            : "col-start-1 row-start-1"
         }
       >
         {code}
       </span>
-      {flag ? (
+      {isCopied ? (
         <span className="col-start-1 row-start-1 font-sans" aria-live="polite">
           <Trans id="6V3Ea3" /* Copied */ />
         </span>

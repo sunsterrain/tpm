@@ -27,9 +27,9 @@ export function ModelSettingsOverrideGlobalToggle({
     modelSettings?.overrideGlobalParams ?? false,
   );
   const [modelParameters, setModelParameters] = useReducer(
-    (value, value2) => ({
-      ...value,
-      ...value2,
+    (parameters, changes) => ({
+      ...parameters,
+      ...changes,
     }),
     {
       ...defaultModelParameters,

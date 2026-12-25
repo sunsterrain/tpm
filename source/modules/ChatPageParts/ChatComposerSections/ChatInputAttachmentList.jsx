@@ -9,25 +9,25 @@ import { Trans } from "@lingui/react";
 export function ChatInputAttachmentList({
   allowToShowCostEstimation,
   focusTextInput,
-  callback36,
+  splitQueuedContent,
   chatFeatures,
   content,
   edittingIndex,
   fallbackModel,
-  flag11,
+  isMessageSplitEnabled,
   handleMessageContentUpdate,
   inert,
   modelInfo,
   chatUploadsRef,
   textInputRef,
-  setFlag11: setFlag,
-  setDraftAttachments: setState,
-  setPendingUploads: setState4,
+  setIsMessageSplitEnabled,
+  setDraftAttachments,
+  setPendingUploads,
   showEstimatedCost2: showEstimatedCost,
   draftAttachments,
   pendingUploads,
   uploadProgressByFile,
-  state6,
+  failedUploads,
 }) {
   return (
     <div inert={inert} className={inert ? "opacity-50" : ""}>
@@ -53,13 +53,13 @@ export function ChatInputAttachmentList({
                 modelInfo,
                 chatUploadsRef,
                 textInputRef,
-                setDraftAttachments: setState,
-                setPendingUploads: setState4,
+                setDraftAttachments,
+                setPendingUploads,
                 showEstimatedCost2: showEstimatedCost,
                 draftAttachments,
                 pendingUploads,
                 uploadProgressByFile,
-                state6,
+                failedUploads,
               },
               draftAttachment,
               index,
@@ -67,7 +67,7 @@ export function ChatInputAttachmentList({
           )}
         </WrappingRow>
       ) : null}
-      {flag11 && (content || "").indexOf("\n----") > -1 ? (
+      {isMessageSplitEnabled && (content || "").indexOf("\n----") > -1 ? (
         <div className="w-full antialiased dark:text-white text-slate-900 p-3 mb-2 bg-white dark:bg-[--main-dark-color] rounded-xl ring-inset ring-1 ring-slate-400 dark:ring-slate-600 justify-start inline-flex gap-2">
           <InfoCircleIcon className="w-5 h-5 flex-shrink-0" />
           <Column gap="1">
@@ -75,12 +75,12 @@ export function ChatInputAttachmentList({
               <Trans
                 id="A8sVYP"
                 /* {0} messages will be queued */ values={{
-                  0: callback36(content).queueItems?.length + 1 || 0,
+                  0: splitQueuedContent(content).queueItems?.length + 1 || 0,
                 }}
               />{" "}
               <button
                 data-element-id="chat-input-queue-disable-button"
-                onClick={() => setFlag(false)}
+                onClick={() => setIsMessageSplitEnabled(false)}
                 className="dark:text-red-500 text-red-600 font-semibold hover:underline"
               >
                 (<Trans id="cO9-2L" /* Disable */ />)

@@ -38,8 +38,8 @@ export function createChatController() {
       this._mainChatGenerator = null;
       this._multiResponseLoadingStates = new Set();
     }
-    restore = (value) => {
-      this.setLoading(value?.isLoading || false);
+    restore = (savedState) => {
+      this.setLoading(savedState?.isLoading || false);
     };
     getActiveGenerators = () => this._activeResponseGenerators;
     addGenerator = (activeResponseGenerator) => {
@@ -58,10 +58,11 @@ export function createChatController() {
             const positiveNumber2 = toPositiveNumber(
               usage.cache_read_input_tokens,
             );
-            const amount2 =
+            const cacheWriteTokens =
               toPositiveNumber(usage.cache_creation_input_tokens) +
               toPositiveNumber(usage.extended_cache_creation_input_tokens);
-            const total = positiveNumber + amount + positiveNumber2 + amount2;
+            const total =
+              positiveNumber + amount + positiveNumber2 + cacheWriteTokens;
             if (!total) return null;
             const providerID = builtInModels[model]?.providerID;
             return {
@@ -76,7 +77,7 @@ export function createChatController() {
               input: positiveNumber,
               output: amount,
               cache_read: positiveNumber2,
-              cache_write: amount2,
+              cache_write: cacheWriteTokens,
             };
           })(tokenUsedEvent);
           if (captureAttributionFromUrlResult) {
@@ -85,8 +86,8 @@ export function createChatController() {
           this.recordChatTokenUsage(tokenUsedEvent);
         });
         activeResponseGenerator.on("backgroundModeStateChanged", () => {
-          this.saveChat((value2) => ({
-            ...value2,
+          this.saveChat((chat) => ({
+            ...chat,
             savedControllerState: this.getSerializedState(),
           }));
         });
@@ -103,7 +104,10 @@ export function createChatController() {
         throw Error("Only one main chat generator can be set at a time.");
       this._mainChatGenerator = mainChatGenerator;
       mainChatGenerator.on("messagesAdded", (items) => {
-        this.saveMessages((items2) => [...items2, ...items]);
+        this.saveMessages((previousMessages) => [
+          ...previousMessages,
+          ...items,
+        ]);
       });
       mainChatGenerator.on("started", () => {
         this.setLoading(true);
@@ -125,20 +129,22 @@ export function createChatController() {
       getErrorMessage = (error) => error.message,
     }) => {
       this._multiResponseLoadingStates.add(responseID);
-      const callback = () => {
+      const clearLoadingState = () => {
         this._multiResponseLoadingStates.delete(responseID);
         if (this._multiResponseLoadingStates.size === 0) {
           this.setLoading(false);
         }
       };
-      const handleSaveMessages = (responseID, callback3) => {
+      const handleSaveMessages = (responseID, updateResponse) => {
         this.saveMessages((items) =>
           items.map((item) =>
             item.uuid === messageUUID
               ? {
                   ...item,
                   responses: item.responses.map((response) =>
-                    response.id === responseID ? callback3(response) : response,
+                    response.id === responseID
+                      ? updateResponse(response)
+                      : response,
                   ),
                 }
               : item,
@@ -146,35 +152,35 @@ export function createChatController() {
         );
       };
       const handleSaveMessages2 = (responseID) => {
-        handleSaveMessages(responseID, (value2) => {
-          const messageIndex = value2.messages.findLastIndex(
+        handleSaveMessages(responseID, (response) => {
+          const messageIndex = response.messages.findLastIndex(
             (message) => message.role === "user" || message.role === "tool",
           );
-          const sliced = value2.messages.slice(0, messageIndex + 1);
+          const sliced = response.messages.slice(0, messageIndex + 1);
           return {
-            ...value2,
+            ...response,
             messages: sliced,
           };
         });
       };
       generator.on("messagesAdded", (items) => {
-        handleSaveMessages(responseID, (value) => ({
-          ...value,
-          messages: [...value.messages, ...items],
+        handleSaveMessages(responseID, (response) => ({
+          ...response,
+          messages: [...response.messages, ...items],
         }));
       });
       generator.on("started", () => {
-        handleSaveMessages(responseID, (value) => ({
-          ...value,
+        handleSaveMessages(responseID, (response) => ({
+          ...response,
           error: undefined,
         }));
       });
       generator.on("tokenUsed", (tokenUsedEvent) => {
         const modelInfo = this._getModelInfo(tokenUsedEvent.model);
         if (modelInfo && !modelInfo.system) {
-          handleSaveMessages(responseID, (value3) => ({
-            ...value3,
-            tokenUsage: accumulateTokenUsage(value3.tokenUsage, {
+          handleSaveMessages(responseID, (response) => ({
+            ...response,
+            tokenUsage: accumulateTokenUsage(response.tokenUsage, {
               ...tokenUsedEvent,
               chatID: this._chatID,
               modelInfo,
@@ -183,18 +189,18 @@ export function createChatController() {
         }
       });
       generator.on("finished", () => {
-        callback();
+        clearLoadingState();
       });
       generator.on("error", (error) => {
-        callback();
-        handleSaveMessages(responseID, (value2) => ({
-          ...value2,
+        clearLoadingState();
+        handleSaveMessages(responseID, (response) => ({
+          ...response,
           error: getErrorMessage(error),
         }));
       });
       generator.on("streamError", (error) => {
-        handleSaveMessages(responseID, (value2) => ({
-          ...value2,
+        handleSaveMessages(responseID, (response) => ({
+          ...response,
           error: error.message,
         }));
       });
@@ -202,18 +208,18 @@ export function createChatController() {
         handleSaveMessages2(responseID);
       });
       generator.on("aborted", () => {
-        callback();
+        clearLoadingState();
         handleSaveMessages2(responseID);
       });
     };
-    removeGenerator = (value) => {
-      if (value) {
-        if (this._mainChatGenerator?.getID() === value.getID()) {
+    removeGenerator = (generator) => {
+      if (generator) {
+        if (this._mainChatGenerator?.getID() === generator.getID()) {
           this._mainChatGenerator = null;
         }
         this._activeResponseGenerators = this._activeResponseGenerators.filter(
           (_activeResponseGenerator) =>
-            _activeResponseGenerator.getID() !== value.getID(),
+            _activeResponseGenerator.getID() !== generator.getID(),
         );
         if (this._activeResponseGenerators.length === 0) {
           this._clearSavedControllerState();
@@ -225,13 +231,13 @@ export function createChatController() {
         _activeResponseGenerator.stop();
       });
     };
-    saveChat = async (value) => await this._saveChatData(this._chatID, value);
+    saveChat = async (chat) => await this._saveChatData(this._chatID, chat);
     getAttachmentRegistry = async () => this._attachmentRegistry;
     saveAttachments = async (items) => {
       if (items?.length)
-        return await this.saveChat((value) => {
+        return await this.saveChat((chat) => {
           const options = {
-            ...value.attachmentRegistry,
+            ...chat.attachmentRegistry,
           };
           for (const item of items) options[item.id] ||= item;
           this._attachmentRegistry = options;
@@ -243,63 +249,67 @@ export function createChatController() {
         });
     };
     deleteAttachment = async ({ attachmentID, localBlobID, blobID }) =>
-      await this.saveChat((value) => {
-        const value2 = attachmentID
-          ? value.attachmentRegistry?.[attachmentID]
+      await this.saveChat((chat) => {
+        const attachment = attachmentID
+          ? chat.attachmentRegistry?.[attachmentID]
           : null;
         const set = new Set(
-          [localBlobID, value2?.metadata?.localBlobID].filter(Boolean),
+          [localBlobID, attachment?.metadata?.localBlobID].filter(Boolean),
         );
-        const set2 = new Set([blobID, value2?.sync?.blobID].filter(Boolean));
-        const callback = (card) =>
+        const syncedBlobIDs = new Set(
+          [blobID, attachment?.sync?.blobID].filter(Boolean),
+        );
+        const isRemovedCard = (card) =>
           (card?.metadata?.localBlobID && set.has(card.metadata.localBlobID)) ||
-          (card?.sync?.blobID && set2.has(card.sync.blobID));
-        const structuredCloneResult = structuredClone(value.messages || []);
+          (card?.sync?.blobID && syncedBlobIDs.has(card.sync.blobID));
+        const structuredCloneResult = structuredClone(chat.messages || []);
         listMessageEntries({
           messages: structuredCloneResult,
         }).forEach(({ message }) => {
           if (Array.isArray(message.content)) {
-            message.content = message.content.filter((item) => !callback(item));
+            message.content = message.content.filter(
+              (item) => !isRemovedCard(item),
+            );
           }
           if (Array.isArray(message.pluginResponse?.data?.cards)) {
             message.pluginResponse.data.cards =
               message.pluginResponse.data.cards.filter(
-                (card) => !callback(card),
+                (card) => !isRemovedCard(card),
               );
           }
           message.threads?.forEach((thread) => {
             if (Array.isArray(thread.userMessageContent)) {
               thread.userMessageContent = thread.userMessageContent.filter(
-                (item) => !callback(item),
+                (item) => !isRemovedCard(item),
               );
             }
           });
         });
         set.forEach((item) => deleteBlob(item));
         const options = {
-          ...(value.attachmentRegistry || {}),
+          ...(chat.attachmentRegistry || {}),
         };
         delete options[attachmentID];
         this._attachmentRegistry = options;
         const sliced = Array.from(
           new Set([
-            ...(value.syncMetadata?.deletedAttachmentIDs || []),
+            ...(chat.syncMetadata?.deletedAttachmentIDs || []),
             ...(attachmentID ? [attachmentID] : []),
           ]),
         ).slice(-100);
         this._sendEvent("attachmentRegistryUpdated", options);
         this._sendEvent("messagesUpdated", structuredCloneResult);
         return {
-          ...value,
+          ...chat,
           messages: structuredCloneResult,
           attachmentRegistry: options,
           syncMetadata: {
-            ...value.syncMetadata,
+            ...chat.syncMetadata,
             deletedAttachmentIDs: sliced,
             deletedSyncedBlobIDs: Array.from(
               new Set([
-                ...(value.syncMetadata?.deletedSyncedBlobIDs || []),
-                ...set2,
+                ...(chat.syncMetadata?.deletedSyncedBlobIDs || []),
+                ...syncedBlobIDs,
               ]),
             ).slice(-100),
           },
@@ -325,8 +335,8 @@ export function createChatController() {
     };
     excludeMessagesFromContext = async ({ messageUUIDs, exclude = true }) => {
       if (Array.isArray(messageUUIDs) && messageUUIDs.length !== 0)
-        return await this.saveMessages((value) => {
-          const structuredCloneResult = structuredClone(value);
+        return await this.saveMessages((messages) => {
+          const structuredCloneResult = structuredClone(messages);
           const items = listMessageEntries({
             messages: structuredCloneResult,
           });
@@ -343,38 +353,37 @@ export function createChatController() {
           return structuredCloneResult;
         });
     };
-    saveMessages = async (callback) => {
-      this._sendEvent("messagesUpdated", callback);
-      const value = await this._saveChatData(
+    saveMessages = async (updater) => {
+      this._sendEvent("messagesUpdated", updater);
+      const savedChats = await this._saveChatData(
         this._chatID,
         ({ messages = [] }) => ({
-          messages:
-            typeof callback == "function" ? callback(messages) : callback,
+          messages: typeof updater == "function" ? updater(messages) : updater,
           updatedAt: new Date(),
           syncedAt: null,
         }),
       );
-      return value[this._chatID]?.messages;
+      return savedChats[this._chatID]?.messages;
     };
-    deleteMessageByUUID = async (value) =>
-      value
-        ? await this.deleteMessagesByUUIDs([value])
+    deleteMessageByUUID = async (messageUUID) =>
+      messageUUID
+        ? await this.deleteMessagesByUUIDs([messageUUID])
         : void console.error("deleteMessageByUUID: messageUUID is required");
-    deleteMessagesByUUIDs = async (value) =>
-      value && Array.isArray(value) && value.length !== 0
-        ? await this._saveChatData(this._chatID, (value2) => {
-            const structuredCloneResult = structuredClone(value2);
+    deleteMessagesByUUIDs = async (messageUUIDs) =>
+      messageUUIDs && Array.isArray(messageUUIDs) && messageUUIDs.length !== 0
+        ? await this._saveChatData(this._chatID, (chat) => {
+            const structuredCloneResult = structuredClone(chat);
             const items = listMessageEntries(structuredCloneResult);
-            const set = new Set(value);
+            const set = new Set(messageUUIDs);
             const filtered = items.filter(
               (item) => item.message.uuid && set.has(item.message.uuid),
             );
-            if (filtered.length === 0) return value2;
-            const set2 = new Set();
-            const set3 = new Set();
+            if (filtered.length === 0) return chat;
+            const deletedMessageUUIDs = new Set();
+            const deletedToolCallIDs = new Set();
             filtered.forEach((item) => {
               const message = item.message;
-              set2.add(message.uuid);
+              deletedMessageUUIDs.add(message.uuid);
               message._markedForDeletion = true;
               if (message.type === "clear-context") {
                 const parentArray = item.parentArray;
@@ -382,41 +391,42 @@ export function createChatController() {
                   (parent) => parent === message,
                 );
                 for (
-                  let index2 = index - 1;
-                  index2 >= 0 && parentArray[index2].type !== "clear-context";
-                  index2--
+                  let previousIndex = index - 1;
+                  previousIndex >= 0 &&
+                  parentArray[previousIndex].type !== "clear-context";
+                  previousIndex--
                 ) {
-                  parentArray[index2] = {
-                    ...parentArray[index2],
+                  parentArray[previousIndex] = {
+                    ...parentArray[previousIndex],
                   };
-                  delete parentArray[index2].contextClearedAt;
+                  delete parentArray[previousIndex].contextClearedAt;
                 }
               }
               if (message.tool_calls?.length) {
                 message.tool_calls.forEach((tool_call) => {
-                  set3.add(tool_call.id);
+                  deletedToolCallIDs.add(tool_call.id);
                 });
               }
             });
-            if (set3.size > 0) {
+            if (deletedToolCallIDs.size > 0) {
               items.forEach((item) => {
                 const message = item.message;
                 if (
                   message.role === "tool" &&
                   message.tool_call_id &&
-                  set3.has(message.tool_call_id)
+                  deletedToolCallIDs.has(message.tool_call_id)
                 ) {
                   message._markedForDeletion = true;
-                  set2.add(message.uuid);
+                  deletedMessageUUIDs.add(message.uuid);
                 }
               });
             }
             const messages = [];
-            const set4 = new Set();
+            const visitedArrays = new Set();
             items.forEach((item) => {
               const parentArray = item.parentArray;
-              if (!set4.has(parentArray)) {
-                set4.add(parentArray);
+              if (!visitedArrays.has(parentArray)) {
+                visitedArrays.add(parentArray);
                 for (let index = parentArray.length - 1; index >= 0; index--) {
                   if (parentArray[index]._markedForDeletion) {
                     const [message] = parentArray.splice(index, 1);
@@ -426,8 +436,8 @@ export function createChatController() {
               }
             });
             const filtered2 = [
-              ...(value2.syncMetadata?.deletedMessageUUIDs || []),
-              ...Array.from(set2),
+              ...(chat.syncMetadata?.deletedMessageUUIDs || []),
+              ...Array.from(deletedMessageUUIDs),
             ].filter((item, index, list) => list.indexOf(item) === index);
             collectLocalBlobAttachments({
               messages,
@@ -439,15 +449,15 @@ export function createChatController() {
             });
             this._sendEvent("messagesUpdated", structuredCloneResult.messages);
             return {
-              ...value2,
+              ...chat,
               messages: structuredCloneResult.messages,
               syncMetadata: {
-                ...value2.syncMetadata,
+                ...chat.syncMetadata,
                 deletedMessageUUIDs: filtered2.slice(-100),
                 deletedSyncedBlobIDs: Array.from(
                   new Set(
                     [
-                      ...(value2.syncMetadata?.deletedSyncedBlobIDs || []),
+                      ...(chat.syncMetadata?.deletedSyncedBlobIDs || []),
                       ...syncedBlobs.map((syncedBlob) => syncedBlob.blobID),
                     ].slice(-100),
                   ),
@@ -462,18 +472,18 @@ export function createChatController() {
           );
     deleteResponseItem = async ({ messageUUID, responseID }) =>
       messageUUID && responseID
-        ? await this._saveChatData(this._chatID, (value) => {
-            const structuredCloneResult = structuredClone(value);
+        ? await this._saveChatData(this._chatID, (chat) => {
+            const structuredCloneResult = structuredClone(chat);
             const found = listMessageEntries(structuredCloneResult).find(
               (item) => item.message.uuid === messageUUID,
             );
-            if (!found) return value;
+            if (!found) return chat;
             const message = found.message;
             if (message.type !== "tm_multi_responses") {
               console.error(
                 `deleteResponseItem: message ${messageUUID} is not a multi-response message`,
               );
-              return value;
+              return chat;
             }
             const found2 = message.responses.find(
               (response) => response.id === responseID,
@@ -482,7 +492,7 @@ export function createChatController() {
               console.error(
                 `deleteResponseItem: response ${responseID} not found in message ${messageUUID}`,
               );
-              return value;
+              return chat;
             }
             message.responses = message.responses.filter(
               (response) => response.id !== responseID,
@@ -510,27 +520,27 @@ export function createChatController() {
             });
             this._sendEvent("messagesUpdated", structuredCloneResult.messages);
             return {
-              ...value,
+              ...chat,
               messages: structuredCloneResult.messages,
               syncMetadata: {
-                ...value.syncMetadata,
+                ...chat.syncMetadata,
                 deletedMessageUUIDs: matches
                   ? Array.from(
                       new Set([
-                        ...(value.syncMetadata?.deletedMessageUUIDs || []),
+                        ...(chat.syncMetadata?.deletedMessageUUIDs || []),
                         messageUUID,
                       ]),
                     ).slice(-100)
-                  : value.syncMetadata?.deletedMessageUUIDs,
+                  : chat.syncMetadata?.deletedMessageUUIDs,
                 deletedSyncedBlobIDs: Array.from(
                   new Set([
-                    ...(value.syncMetadata?.deletedSyncedBlobIDs || []),
+                    ...(chat.syncMetadata?.deletedSyncedBlobIDs || []),
                     ...syncedBlobs.map((syncedBlob) => syncedBlob.blobID),
                   ]),
                 ).slice(-100),
                 deletedResponseIDs: Array.from(
                   new Set([
-                    ...(value.syncMetadata?.deletedResponseIDs || []),
+                    ...(chat.syncMetadata?.deletedResponseIDs || []),
                     responseID,
                   ]),
                 ).slice(-100),
@@ -543,10 +553,10 @@ export function createChatController() {
             "deleteResponseItem: messageUUID and responseID are required",
           );
     reloadMessages = () =>
-      this._getLatestChatWithLock((value) => {
-        if (value) {
-          this._sendEvent("messagesUpdated", value.messages || []);
-          this._attachmentRegistry = value.attachmentRegistry || {};
+      this._getLatestChatWithLock((chat) => {
+        if (chat) {
+          this._sendEvent("messagesUpdated", chat.messages || []);
+          this._attachmentRegistry = chat.attachmentRegistry || {};
           this._sendEvent(
             "attachmentRegistryUpdated",
             this._attachmentRegistry,
@@ -554,9 +564,9 @@ export function createChatController() {
         }
       });
     reloadChatAttachmentRegistry = () =>
-      this._getLatestChatWithLock((value) => {
-        if (value) {
-          this._attachmentRegistry = value.attachmentRegistry || {};
+      this._getLatestChatWithLock((chat) => {
+        if (chat) {
+          this._attachmentRegistry = chat.attachmentRegistry || {};
           this._sendEvent(
             "attachmentRegistryUpdated",
             this._attachmentRegistry,
@@ -572,12 +582,12 @@ export function createChatController() {
       this._sendEvent("loadingStateUpdated", isGenerating);
     };
     newGenerator = () => {
-      const value = this._createGenerator();
-      this.addGenerator(value);
-      return value;
+      const generator = this._createGenerator();
+      this.addGenerator(generator);
+      return generator;
     };
-    updateCreateGenerator = (value) => {
-      this._createGenerator = value;
+    updateCreateGenerator = (createGenerator) => {
+      this._createGenerator = createGenerator;
     };
     generateChatTitle = async ({ messages, modelID, prompt }) => {
       try {
@@ -627,40 +637,40 @@ export function createChatController() {
       }
     };
     updateChatTitle = async (chatTitle) => {
-      await this.saveChat((value2) => ({
-        ...value2,
+      await this.saveChat((chat) => ({
+        ...chat,
         chatTitle,
         syncedAt: null,
       }));
       this._sendEvent("titleUpdated", chatTitle);
     };
-    recordChatTokenUsage = (value) => {
-      const modelInfo = this._getModelInfo(value.model);
+    recordChatTokenUsage = (usage) => {
+      const modelInfo = this._getModelInfo(usage.model);
       if (modelInfo && !modelInfo.system) {
-        this.saveChat((value3) => {
+        this.saveChat((chat) => {
           const accumulateTokenUsageResult = accumulateTokenUsage(
-            value3.tokenUsage,
+            chat.tokenUsage,
             {
-              ...value,
+              ...usage,
               chatID: this._chatID,
               modelInfo,
             },
           );
           this._sendEvent("tokenUsageUpdated", accumulateTokenUsageResult);
           return {
-            ...value3,
+            ...chat,
             tokenUsage: accumulateTokenUsageResult,
           };
         });
       }
     };
-    _sendEvent = (value, value2) => {
-      this.emit(value, value2);
+    _sendEvent = (eventName, payload) => {
+      this.emit(eventName, payload);
     };
     _clearSavedControllerState = () => {
-      this.saveChat((value) => {
-        if (!value.savedControllerState) return value;
-        const { savedControllerState, ...rest } = value;
+      this.saveChat((chat) => {
+        if (!chat.savedControllerState) return chat;
+        const { savedControllerState, ...rest } = chat;
         return rest;
       });
     };

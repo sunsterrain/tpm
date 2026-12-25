@@ -3,10 +3,10 @@ import { dataUrlToFile } from "../../attachments/AttachmentContentBuilders.jsx";
 import { saveBlob, getBlob } from "../../ChatStorage.jsx";
 import { fetchPresignedBlob } from "../../attachments/PresignedResourceFetch.jsx";
 import { uploadChatFile } from "../uploadChatFile.jsx";
-export function cloneValue(value2) {
+export function cloneValue(original) {
   return typeof structuredClone !== "undefined"
-    ? structuredClone(value2)
-    : JSON.parse(JSON.stringify(value2));
+    ? structuredClone(original)
+    : JSON.parse(JSON.stringify(original));
 }
 export const uploadAttachment = async (
   trainingFile,

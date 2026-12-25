@@ -50,7 +50,7 @@ export function SidebarBeginningPart({
   onProfileClick,
   isMissing,
   setSidebarOpen,
-  K10,
+  searchText,
   setText,
   isSelecting,
   stopSelecting,
@@ -168,7 +168,7 @@ export function SidebarBeginningPart({
               placeholder={i18n._({
                 id: "a4xYoA" /* Search chats */,
               })}
-              value={K10}
+              value={searchText}
               onChange={(event) => setText(event.target.value)}
               onKeyDown={(event) => {
                 if (event.keyCode === 27) {
@@ -210,7 +210,7 @@ export function SidebarBeginningPart({
                   resolvedSidebarTheme === "always-dark"
                     ? "text-white"
                     : "dark:text-white text-slate-500",
-                  K10 ? "block" : "hidden",
+                  searchText ? "block" : "hidden",
                   "ms-auto transition-all me-2 w-4 h-4 absolute inset-x-0 self-center justify-self-end focus-visible:outline-blue-600",
                 ) || "")
               }
@@ -400,10 +400,12 @@ export function SidebarBeginningPart({
                         data-element-id="sidebar-bulk-move-menu-item"
                         onClick={() => {
                           moveToFolder({
-                            onFolderSelected: async (value) => {
+                            onFolderSelected: async (targetFolderID) => {
                               await moveChatsToFolder(
                                 selectedChatIDs,
-                                value === "ROOT" ? null : value,
+                                targetFolderID === "ROOT"
+                                  ? null
+                                  : targetFolderID,
                               );
                               stopSelecting();
                             },

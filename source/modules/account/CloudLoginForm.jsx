@@ -49,29 +49,29 @@ function CloudLoginForm({
 }) {
   const { i18n } = useLingui();
   const { notifyTokenChanged } = useCloudToken();
-  const [_, callback] = useState(null);
-  const [defaultEmail2, setValue] = useState(defaultEmail);
-  const [flag, setFlag] = useState(false);
-  const [code, setValue2] = useState("");
+  const [_, setErrorMessage] = useState(null);
+  const [defaultEmail2, setDefaultEmail2] = useState(defaultEmail);
+  const [isCodeSent, setIsCodeSent] = useState(false);
+  const [code, setCode] = useState("");
   const [isDisabled, setIsDisabled] = useState(false);
-  const [useAltLogin, setFlag2] = useState(false);
+  const [useAltLogin, setUseAltLogin] = useState(false);
   const [text, setText] = useState("email");
-  const [flag3, setFlag3] = useState(false);
+  const [isPasskeySuggested, setIsPasskeySuggested] = useState(false);
   const ref = useRef(false);
-  const [cfToken, setText2] = useState("");
-  const [flag4, setFlag4] = useState(false);
+  const [cfToken, setCfToken] = useState("");
+  const [isCaptchaDisabled, setIsCaptchaDisabled] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
-  const [flag5, setFlag5] = useState(false);
-  const handleOff = useCallback(() => setFlag4(true), []);
-  const handleVerify = useCallback((text22) => {
-    setText2(text22);
-    if (text22) {
-      setFlag5(false);
+  const [isWaitingForCaptcha, setIsWaitingForCaptcha] = useState(false);
+  const handleOff = useCallback(() => setIsCaptchaDisabled(true), []);
+  const handleVerify = useCallback((token) => {
+    setCfToken(token);
+    if (token) {
+      setIsWaitingForCaptcha(false);
     }
   }, []);
-  const isReady = flag4 || !!cfToken;
-  const callback2 = () => {
-    setFlag5(false);
+  const isReady = isCaptchaDisabled || !!cfToken;
+  const resetCaptcha = () => {
+    setIsWaitingForCaptcha(false);
     setRefreshKey((previousRefreshKey) => previousRefreshKey + 1);
   };
   const inputRef = useRef(null);
@@ -83,23 +83,23 @@ function CloudLoginForm({
       onLoggedIn?.();
     }
   };
-  const callback3 = useEffectEvent(() => {
+  const finishOnUnmount = useEffectEvent(() => {
     handleClick();
   });
   useEffect(
     () => () => {
-      callback3();
+      finishOnUnmount();
     },
     [],
   );
   useEffect(() => {
-    setValue(defaultEmail);
+    setDefaultEmail2(defaultEmail);
   }, [defaultEmail]);
   useMountEffect(() => {
-    setValue(defaultEmail);
-    setFlag(false);
-    setValue2("");
-    callback(null);
+    setDefaultEmail2(defaultEmail);
+    setIsCodeSent(false);
+    setCode("");
+    setErrorMessage(null);
     setTimeout(() => {
       inputRef.current?.focus();
     }, 300);
@@ -109,7 +109,7 @@ function CloudLoginForm({
       try {
         setText("email");
         setIsDisabled(true);
-        callback("");
+        setErrorMessage("");
         const response = await fetch(resolveApiOrigin() + "/api/login", {
           method: "POST",
           headers: {
@@ -123,39 +123,39 @@ function CloudLoginForm({
         });
         if (response.status >= 400) {
           const responseData = await response.json();
-          callback(
+          setErrorMessage(
             handleI18nMessage({
               i18n,
               message: responseData.userMessage,
             }) || i18n._(messageFWsBTs),
           );
-          callback2();
+          resetCaptcha();
           setIsDisabled(false);
           return;
         }
         if (!response.ok) {
-          callback(i18n._(messageFWsBTs));
-          callback2();
+          setErrorMessage(i18n._(messageFWsBTs));
+          resetCaptcha();
           setIsDisabled(false);
           return;
         }
-        setFlag(true);
-        setText2("");
+        setIsCodeSent(true);
+        setCfToken("");
         setTimeout(() => {
           inputRef2.current.focus();
         }, 100);
       } catch (error) {
         console.error(error);
-        callback(i18n._(messageFWsBTs));
+        setErrorMessage(i18n._(messageFWsBTs));
       }
-      callback2();
+      resetCaptcha();
       setIsDisabled(false);
     }
   };
   const defaultEmailRef = useRef("");
   const { isQueued, requestSend, cancelQueuedSend } = useQueuedSend({
     isReady,
-    isBusy: isDisabled || flag5,
+    isBusy: isDisabled || isWaitingForCaptcha,
     send: () => {
       if (defaultEmail2 === defaultEmailRef.current) {
         el();
@@ -167,13 +167,13 @@ function CloudLoginForm({
     requestSend();
   };
   const handleError = useCallback(() => {
-    setFlag5(true);
+    setIsWaitingForCaptcha(true);
     cancelQueuedSend();
   }, [cancelQueuedSend]);
   const handleClick3 = async () => {
     try {
       setIsDisabled(true);
-      callback("");
+      setErrorMessage("");
       const attributionParams = getAttributionParams();
       const matches = Object.keys(attributionParams).length > 0;
       const response = await fetch(resolveApiOrigin() + "/api/verify", {
@@ -193,7 +193,7 @@ function CloudLoginForm({
       });
       if (response.status >= 400) {
         const responseData = await response.json();
-        callback(
+        setErrorMessage(
           handleI18nMessage({
             i18n,
             message: responseData.userMessage,
@@ -203,7 +203,7 @@ function CloudLoginForm({
         return;
       }
       if (!response.ok) {
-        callback(i18n._(messageFWsBTs));
+        setErrorMessage(i18n._(messageFWsBTs));
         setIsDisabled(false);
         return;
       }
@@ -216,14 +216,14 @@ function CloudLoginForm({
       await changeLocale(responseData.locale);
       ref.current = true;
       if (responseData.suggestPasskey) {
-        setFlag3(true);
+        setIsPasskeySuggested(true);
         setIsDisabled(false);
         return;
       }
       handleClick();
     } catch (error) {
       console.error(error);
-      callback(i18n._(messageFWsBTs));
+      setErrorMessage(i18n._(messageFWsBTs));
     }
     setIsDisabled(false);
   };
@@ -347,7 +347,7 @@ function CloudLoginForm({
   };
   return (
     <div>
-      {flag3 ? (
+      {isPasskeySuggested ? (
         <div>
           <Stack textSize="xl" weight="semibold" textAlign="center" my="4">
             <Trans id="zCP5Au" /* Faster Login with Passkeys */ />
@@ -381,7 +381,7 @@ function CloudLoginForm({
             </ThemedButton>
           </CenteredActions>
         </div>
-      ) : flag ? (
+      ) : isCodeSent ? (
         <div>
           <Stack my="4">
             <div>
@@ -417,7 +417,7 @@ function CloudLoginForm({
               fullWidth
               className="px-3 text-xl text-center"
               value={code}
-              onChange={(event) => setValue2(event.target.value)}
+              onChange={(event) => setCode(event.target.value)}
               onKeyDown={(event) => {
                 if (event.key === "Enter") {
                   event.preventDefault();
@@ -436,8 +436,8 @@ function CloudLoginForm({
                       data-element-id="login-alternative-method-button"
                       weight="medium"
                       onClick={() => {
-                        setFlag2(true);
-                        setFlag(false);
+                        setUseAltLogin(true);
+                        setIsCodeSent(false);
                       }}
                     />
                   ),
@@ -477,7 +477,7 @@ function CloudLoginForm({
             </Button>
             <Button
               data-element-id="login-cancel-code-button"
-              onClick={() => setFlag(false)}
+              onClick={() => setIsCodeSent(false)}
               disabled={isDisabled}
               rounded="md"
               weight="medium"
@@ -538,7 +538,7 @@ function CloudLoginForm({
               className="disabled:text-gray-500 dark:border-zinc-500"
               value={defaultEmail2}
               onChange={(event) => {
-                setValue(event.target.value);
+                setDefaultEmail2(event.target.value);
                 cancelQueuedSend();
               }}
               onKeyDown={(event) => {
@@ -579,7 +579,12 @@ function CloudLoginForm({
                 <Button
                   data-element-id="login-send-email-button"
                   onClick={handleClick2}
-                  disabled={isDisabled || isQueued || flag5 || !defaultEmail2}
+                  disabled={
+                    isDisabled ||
+                    isQueued ||
+                    isWaitingForCaptcha ||
+                    !defaultEmail2
+                  }
                   variant="primary"
                   rounded="md"
                   weight="medium"

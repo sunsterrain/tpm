@@ -16,13 +16,13 @@ import { LinkButton } from "../../components/ui/LinkButton.jsx";
 export function SkillsZipFileInput({ file, setFile, disabled }) {
   const { _ } = useLingui();
   const inputRef = useRef(null);
-  const [flag, setFlag] = useState(false);
+  const [isDraggingOver, setIsDraggingOver] = useState(false);
   const handleClick = () => {
     if (!disabled) {
       inputRef.current?.click();
     }
   };
-  const callback = (files) => {
+  const selectZipFile = (files) => {
     const file = files?.[0];
     if (file) {
       if (
@@ -56,7 +56,7 @@ export function SkillsZipFileInput({ file, setFile, disabled }) {
         type="file"
         accept=".zip,.skill,application/zip,.md,text/markdown"
         disabled={disabled}
-        onChange={(event) => callback(event.target.files)}
+        onChange={(event) => selectZipFile(event.target.files)}
       />
       {file ? (
         <Row
@@ -113,21 +113,21 @@ export function SkillsZipFileInput({ file, setFile, disabled }) {
           onDragOver={(event) => {
             event.preventDefault();
             if (!disabled) {
-              setFlag(true);
+              setIsDraggingOver(true);
             }
           }}
-          onDragLeave={() => setFlag(false)}
+          onDragLeave={() => setIsDraggingOver(false)}
           onDrop={(event) => {
             event.preventDefault();
-            setFlag(false);
+            setIsDraggingOver(false);
             if (!disabled) {
-              callback(event.dataTransfer.files);
+              selectZipFile(event.dataTransfer.files);
             }
           }}
           disabled={disabled}
           className={
             "flex flex-col items-center justify-center gap-2 rounded-xl border-2 border-dashed px-4 py-6 transition-colors disabled:opacity-60 " +
-            (flag
+            (isDraggingOver
               ? "border-blue-500 bg-blue-50 dark:bg-blue-500/10"
               : "border-slate-300 dark:border-white/15 hover:border-slate-400 dark:hover:border-white/25 bg-slate-50 dark:bg-white/5")
           }

@@ -12,12 +12,12 @@ export function CustomLicenseBuyDialog({
   setOpen,
   setOpenLicenseKey,
 }) {
-  const [flag, setFlag] = useState(false);
+  const [isBuyingAnother, setIsBuyingAnother] = useState(false);
   const [licenseKey, setLicenseKey] = useLicenseKey3("");
   const chatRuntimeContext = useChatRuntimeContext();
   useEffect(() => {
     if (open) {
-      setFlag(false);
+      setIsBuyingAnother(false);
     }
   }, [open]);
   const handleClick = () => {
@@ -35,7 +35,7 @@ export function CustomLicenseBuyDialog({
       showCloseButton={false}
       customZ="z-[110]"
     >
-      {licenseKey && handleClick && !flag ? (
+      {licenseKey && handleClick && !isBuyingAnother ? (
         <Stack my="2" textAlign="center">
           <Stack textSize="sm" textAlign="center" my="2">
             <div className="text-green-500 font-bold">
@@ -78,7 +78,7 @@ export function CustomLicenseBuyDialog({
           <Stack my="2" textAlign="center">
             <Button
               data-element-id="custom-license-buy-another-button"
-              onClick={() => setFlag(true)}
+              onClick={() => setIsBuyingAnother(true)}
               rounded="md"
               weight="medium"
               layout="inlineRow"

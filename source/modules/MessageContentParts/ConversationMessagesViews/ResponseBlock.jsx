@@ -50,9 +50,9 @@ export function ResponseBlock({
   inView,
   index,
   rawContent,
-  isMissing,
+  isMissing: showEdit,
   onRegenerateMessage,
-  matches,
+  matches: editDisabled,
   audioEnabled,
   isMissing2,
   showRaw,
@@ -75,7 +75,7 @@ export function ResponseBlock({
   generalInstructions,
   isMissing3,
   name,
-  divRef,
+  divRef: containerRef,
   isMissing4,
   showThinkingBlock,
   renderTextContent,
@@ -90,14 +90,14 @@ export function ResponseBlock({
   isMissing5,
   isMissing6,
   getContent,
-  tm2,
+  renderBlock,
   functionInfo,
-  ta2,
+  toolArgumentsText,
   to,
   getToolResultMessage,
   lookupPluginByCallParam,
   onToolCallClick,
-  eQ: eQ2,
+  showAudio,
   onSpeechSettingClick,
   playOnMount,
   speechSettings,
@@ -106,7 +106,7 @@ export function ResponseBlock({
   onSetMessageThreadIndex,
   amount: threadIndex,
   reason,
-  eG: eG2,
+  isTruncated,
   fileAttachments,
 }) {
   return (
@@ -180,9 +180,9 @@ export function ResponseBlock({
           <MessageItem
             index={index}
             textContent={rawContent}
-            showRegenerate={isMissing && !!onRegenerateMessage}
-            showEdit={isMissing}
-            editDisabled={matches}
+            showRegenerate={showEdit && !!onRegenerateMessage}
+            showEdit={showEdit}
+            editDisabled={editDisabled}
             showCopy={
               message.type !== "attachment" &&
               message.type !== "tool-response" &&
@@ -343,7 +343,7 @@ export function ResponseBlock({
             </div>
           ) : (
             <div
-              ref={divRef}
+              ref={containerRef}
               data-element-id="ai-response"
               data-message-uuid={message.uuid}
               dir="auto"
@@ -457,7 +457,7 @@ export function ResponseBlock({
                   {message.content &&
                   (isMissing6 || isMissing4 || isMissing5) ? (
                     Array.isArray(message.content) ? (
-                      getContent.map(tm2)
+                      getContent.map(renderBlock)
                     ) : isMissing6 ? (
                       renderTextContent(rawContent)
                     ) : null
@@ -494,7 +494,7 @@ export function ResponseBlock({
                             />
                           </div>
                           <Stack fullWidth truncate>
-                            <i>{ta2}</i>
+                            <i>{toolArgumentsText}</i>
                           </Stack>
                         </Stack>
                       </Row>
@@ -527,7 +527,7 @@ export function ResponseBlock({
                             );
                           })
                       : null}
-                    {audioEnabled && eQ2 && isMissing2 ? (
+                    {audioEnabled && showAudio && isMissing2 ? (
                       <SpeechPlayer
                         onSettingClick={onSpeechSettingClick}
                         content={rawContent}
@@ -608,11 +608,13 @@ export function ResponseBlock({
           ) : null}
         </Stack>
         {reason ? <ResponseTruncatedNotice reason={reason} /> : null}
-        {eG2 && message.finish === "incomplete" ? <MessageContentView /> : null}
+        {isTruncated && message.finish === "incomplete" ? (
+          <MessageContentView />
+        ) : null}
       </div>
       {sources.length > 0 || fileAttachments.length > 0 ? (
         <SearchSourcesPopover
-          containerRef={divRef}
+          containerRef={containerRef}
           webSearchSources={sources}
           fileAttachments={fileAttachments}
         />

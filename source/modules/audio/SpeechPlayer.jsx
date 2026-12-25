@@ -64,7 +64,7 @@ const useElevenVoice2 = createPersistedState("useElevenVoice");
 const useElevenModelID2 = createPersistedState("useElevenModelID");
 const SpeechPlayer = forwardRef(function (
   { content, onSettingClick, playOnMount, speechSettings, isOrgAdmin },
-  value,
+  forwardedRef,
 ) {
   const { _ } = useLingui();
   const content2 = useMemo(
@@ -91,11 +91,11 @@ const SpeechPlayer = forwardRef(function (
     [content],
   );
   const [speechSource, setSpeechSource] = useSpeechSource("disabled");
-  const [flag, setFlag] = useState(false);
+  const [isPlaying, setIsPlaying] = useState(false);
   const [state, setState] = useState(null);
   const [elevenAPIKey] = useElevenAPIKey2("");
   const [elevenStability] = useElevenStability2();
-  const [value2] = persistedState();
+  const [elevenClarity] = persistedState();
   const [elevenVoice] = useElevenVoice2();
   const [elevenModelID] = useElevenModelID2();
   const [openAISpeechVoice] = useOpenAISpeechVoice2();
@@ -104,7 +104,7 @@ const SpeechPlayer = forwardRef(function (
   const chatRuntimeContext = useChatRuntimeContext();
   const speechSource2 = speechSettings?.speechSource ?? speechSource;
   useMountEffect(() => {
-    if (playOnMount && !flag) {
+    if (playOnMount && !isPlaying) {
       handleClick();
     }
     if (speechSource2 === "browser" && window.speechSynthesis) {
@@ -112,7 +112,7 @@ const SpeechPlayer = forwardRef(function (
     }
   });
   useEffect(() => {
-    setFlag(false);
+    setIsPlaying(false);
   }, [
     speechSource2,
     openAISpeechVoice,
@@ -120,13 +120,13 @@ const SpeechPlayer = forwardRef(function (
     openAISpeechSpeed,
     elevenVoice,
     elevenStability,
-    value2,
+    elevenClarity,
     elevenModelID,
     speechSettings,
   ]);
-  const handleRefused = (state2) => {
-    setFlag(false);
-    setState(state2);
+  const handleRefused = (refusalMessage) => {
+    setIsPlaying(false);
+    setState(refusalMessage);
   };
   const handleClick = async () => {
     setState(null);
@@ -147,7 +147,7 @@ const SpeechPlayer = forwardRef(function (
         chatRuntimeContext.serverHostConfig?.hasElevenLabsAPIKey ||
         isOrgAdmin
       ) {
-        setFlag(true);
+        setIsPlaying(true);
       } else if (speechSettings) {
         setState(
           _({
@@ -165,12 +165,12 @@ const SpeechPlayer = forwardRef(function (
       );
     }
   };
-  useImperativeHandle(value, () => ({
+  useImperativeHandle(forwardedRef, () => ({
     play: handleClick,
   }));
   return (
     <Row justify="start" gap="2" wrapItems fullWidth group>
-      {flag ? null : (
+      {isPlaying ? null : (
         <button
           data-element-id="in-message-play-button"
           onClick={handleClick}
@@ -184,33 +184,33 @@ const SpeechPlayer = forwardRef(function (
         </button>
       )}
       {speechSource2 === "browser" ? (
-        flag ? (
+        isPlaying ? (
           <SpeechPlayerPauseButton
             content={content2}
             onStopped={() => {
-              setFlag(false);
+              setIsPlaying(false);
             }}
             playOnMount={true}
             speechSettings={speechSettings}
           />
         ) : null
       ) : speechSource2 === "openai-text-to-speech" ? (
-        flag ? (
+        isPlaying ? (
           <OpenAISpeechPlayer
             content={content2}
             onStopped={() => {
-              setFlag(false);
+              setIsPlaying(false);
             }}
             onRefused={handleRefused}
             speechSettings={speechSettings}
             useOrgEndpoint={isOrgAdmin}
           />
         ) : null
-      ) : flag ? (
+      ) : isPlaying ? (
         <ElevenLabsSpeechPlayer
           content={content2}
           onCancelled={() => {
-            setFlag(false);
+            setIsPlaying(false);
           }}
           onRefused={handleRefused}
           speechSettings={speechSettings}

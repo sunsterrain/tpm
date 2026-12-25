@@ -25,10 +25,10 @@ const buildLocalizedUrl = (url, siteLocale) => {
 const useLocalizedPath = () => {
   const siteLocale = useSiteLocale();
   return useCallback(
-    (value) =>
+    (path) =>
       siteLocale
-        ? SiteLocaleAndPathUtilities.getLocalizedPath(value, siteLocale)
-        : value,
+        ? SiteLocaleAndPathUtilities.getLocalizedPath(path, siteLocale)
+        : path,
     [siteLocale],
   );
 };

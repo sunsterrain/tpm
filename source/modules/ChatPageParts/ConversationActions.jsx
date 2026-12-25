@@ -29,7 +29,7 @@ export function createConversationActions() {
       ...keyboardShortcuts,
       ...keyboardShortcuts4,
     };
-    const options2 = {
+    const shortcutNames = {
       "new-chat": "newChat",
       regenerate: "regenerate",
     };
@@ -37,7 +37,7 @@ export function createConversationActions() {
       `mod+alt+${options.newChat}`,
       (event) => {
         event.preventDefault();
-        callback("new-chat");
+        runAction("new-chat");
       },
       {
         enabled: !!options.newChat,
@@ -48,7 +48,7 @@ export function createConversationActions() {
     useKeyboardShortcut(
       `mod+alt+${options.regenerate}`,
       () => {
-        callback("regenerate");
+        runAction("regenerate");
       },
       {
         enabled: !!options.regenerate,
@@ -59,7 +59,7 @@ export function createConversationActions() {
     useKeyboardShortcut(
       `mod+alt+${options.search}`,
       () => {
-        callback("prompts");
+        runAction("prompts");
       },
       {
         enabled: !!options.search,
@@ -68,16 +68,19 @@ export function createConversationActions() {
       },
     );
     const content = messages[messages.length - 1]?.content;
-    const value = ((text) => {
+    const hasListItems = ((text) => {
       if (!text) return false;
-      const value2 = /^((\d+\. )|([\*-] )).+/gm;
-      return text.split("\n").filter((line) => value2.test(line)).length >= 3;
+      const listItemPattern = /^((\d+\. )|([\*-] )).+/gm;
+      return (
+        text.split("\n").filter((line) => listItemPattern.test(line)).length >=
+        3
+      );
     })(
       Array.isArray(content)
         ? content.find((item) => item.type === "text")?.text
         : content,
     );
-    const callback = (id) =>
+    const runAction = (id) =>
       id === "regenerate"
         ? (trackVercelEvent("action-buttons", {
             type: "regenerate",
@@ -88,7 +91,7 @@ export function createConversationActions() {
               type: "new-chat",
             }),
             onNewChatRequested())
-          : id === "list-more" && value
+          : id === "list-more" && hasListItems
             ? (trackVercelEvent("action-buttons", {
                 type: "list-more",
               }),
@@ -101,7 +104,7 @@ export function createConversationActions() {
             `actionButtons.${compactMessageAction.id}`,
             chatFeatures,
           ) &&
-          (compactMessageAction.id !== "list-more" || !!value),
+          (compactMessageAction.id !== "list-more" || !!hasListItems),
       )
       .sort((left, right) =>
         left.id === "regenerate" ? 1 : right.id === "regenerate" ? -1 : 0,
@@ -122,7 +125,7 @@ export function createConversationActions() {
         {sorted.map((item) => (
           <Button
             aria-label={i18n._(messageActionLabels[item.label])}
-            onClick={() => callback(item.id)}
+            onClick={() => runAction(item.id)}
             data-element-id={item.dataElementID || item.id}
             data-element-key={item.id}
             rounded="lg"
@@ -143,8 +146,8 @@ export function createConversationActions() {
               data-tooltip-id="global"
               data-tooltip-content={
                 i18n._(messageActionLabels[item.label]) +
-                (options[options2[item.id]]
-                  ? ` (${renderShortcut(options2[item.id])})`
+                (options[shortcutNames[item.id]]
+                  ? ` (${renderShortcut(shortcutNames[item.id])})`
                   : "")
               }
               className="w-9 aspect-square @[640px]/chat-composer:hidden flex items-center justify-center"

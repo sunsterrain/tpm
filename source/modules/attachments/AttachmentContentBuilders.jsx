@@ -159,8 +159,8 @@ const fileToAttachment = async (blob, { saveBlob }) => {
         let list = "";
         readResult.SheetNames.forEach((SheetName) => {
           const sheet = readResult.Sheets[SheetName];
-          const value4 = utils.sheet_to_txt(sheet);
-          list += value4;
+          const sheetText = utils.sheet_to_txt(sheet);
+          list += sheetText;
         });
         return buildFileAttachment({
           ...options,
@@ -200,17 +200,17 @@ async function readFileContent(dataUrlToFileResult) {
     items.includes(
       dataUrlToFileResult.name.slice(dataUrlToFileResult.name.lastIndexOf(".")),
     )
-      ? (callback) => {
+      ? (resolveFile) => {
           const fileReader = new FileReader();
           fileReader.onload = function (event) {
-            callback(event.target.result);
+            resolveFile(event.target.result);
           };
           fileReader.onerror = function () {
-            callback(null);
+            resolveFile(null);
           };
           fileReader.readAsText(dataUrlToFileResult);
         }
-      : (callback) => {
+      : (resolveFile) => {
           const fileReader = new FileReader();
           fileReader.onload = function (event) {
             const targetResult = event.target.result;
@@ -218,14 +218,14 @@ async function readFileContent(dataUrlToFileResult) {
               const decoded = new TextDecoder("utf-8", {
                 fatal: true,
               }).decode(targetResult);
-              callback(decoded);
+              resolveFile(decoded);
             } catch (error) {
               console.error(error);
-              callback(null);
+              resolveFile(null);
             }
           };
           fileReader.onerror = function () {
-            callback(null);
+            resolveFile(null);
           };
           fileReader.readAsArrayBuffer(dataUrlToFileResult);
         },
@@ -246,8 +246,8 @@ function readFileAsDataURL(blob) {
     fileReader.onload = function (event) {
       resolve(event.target.result);
     };
-    fileReader.onerror = function (value2) {
-      reject(value2);
+    fileReader.onerror = function (error) {
+      reject(error);
     };
     fileReader.readAsDataURL(blob);
   });
@@ -272,7 +272,7 @@ const items = [
 ];
 const getExtensionFromMimeType = (mimeType) => {
   const found = Object.entries(MIME_TYPES_BY_EXTENSION).find(
-    ([, value2]) => value2 === mimeType,
+    ([, knownMimeType]) => knownMimeType === mimeType,
   );
   return found?.[0];
 };
@@ -291,23 +291,23 @@ function dataUrlToFile(text, metadataName = "") {
   const lowerCased = partPart.split(";")[0].trim().toLowerCase();
   const extensionFromMimeType =
     getExtensionFromMimeType(lowerCased) || lowerCased.split("/")[1];
-  const text4 = `${metadataName || uuidv4()}.${extensionFromMimeType}`;
+  const fileName = `${metadataName || uuidv4()}.${extensionFromMimeType}`;
   const uint8Array = new Uint8Array(length);
   for (let index = 0; index < length; ++index)
     uint8Array[index] = match.charCodeAt(index);
-  return new File([uint8Array], text4, {
+  return new File([uint8Array], fileName, {
     type: partPart,
   });
 }
 const textToBase64 = (thoughtSignature, mimeType = "text/plain") => {
   if (!thoughtSignature) throw Error("No text provided for base64 conversion");
-  const value3 = (function (value4) {
-    const encoded = new TextEncoder().encode(value4);
+  const base64Text = (function (plainText) {
+    const encoded = new TextEncoder().encode(plainText);
     let text = "";
     for (const item of encoded) text += String.fromCharCode(item);
     return btoa(text);
   })(thoughtSignature);
-  return `data:${mimeType};base64,${value3}`;
+  return `data:${mimeType};base64,${base64Text}`;
 };
 const getMimeTypeFromExtension = (filename) =>
   MIME_TYPES_BY_EXTENSION[(filename || "").split(".").pop()?.toLowerCase()] ||

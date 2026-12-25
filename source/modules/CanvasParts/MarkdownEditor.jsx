@@ -51,7 +51,7 @@ export const MarkdownEditor = ({
   toolbarProps,
   className,
 }) => {
-  const divRef = useRef(null);
+  const editorRef = useRef(null);
   const textareaRef = useRef(null);
   const ref = useRef({
     undo: [],
@@ -64,8 +64,8 @@ export const MarkdownEditor = ({
     setState(null);
     setIsRaw(true);
   };
-  const [_, callback] = useState(value ?? defaultValue);
-  const rawContent = value ?? _;
+  const [localContent, setLocalContent] = useState(value ?? defaultValue);
+  const rawContent = value ?? localContent;
   const handleNormalizationWarning = useCallback(
     (onContinue) => {
       setState({
@@ -77,16 +77,16 @@ export const MarkdownEditor = ({
   );
   const handleChange = useCallback(
     (inputValue) => {
-      callback(inputValue);
+      setLocalContent(inputValue);
       onChange(inputValue);
     },
     [onChange],
   );
-  const callback2 = (value3) => {
+  const undoOrRedo = (direction) => {
     const current = ref.current;
-    if (current[value3].length) {
-      current[value3 === "undo" ? "redo" : "undo"].push(rawContent);
-      handleChange(current[value3].pop());
+    if (current[direction].length) {
+      current[direction === "undo" ? "redo" : "undo"].push(rawContent);
+      handleChange(current[direction].pop());
       current.lastEdit = null;
       textareaRef.current?.focus();
     }
@@ -101,7 +101,7 @@ export const MarkdownEditor = ({
           const lowerCased = event.key.toLowerCase();
           if (lowerCased === "z" || lowerCased === "y") {
             event.preventDefault();
-            callback2(event.shiftKey || lowerCased === "y" ? "redo" : "undo");
+            undoOrRedo(event.shiftKey || lowerCased === "y" ? "redo" : "undo");
           }
         }
       }}
@@ -134,7 +134,7 @@ export const MarkdownEditor = ({
       >
         <EditorToolbar
           {...toolbarProps}
-          editorRef={divRef}
+          editorRef={editorRef}
           isRaw={isRaw}
           rawContent={rawContent}
           onToggleEditor={() => {
@@ -145,8 +145,8 @@ export const MarkdownEditor = ({
             };
             setIsRaw((previousIsRaw) => !previousIsRaw);
           }}
-          onRawUndo={() => callback2("undo")}
-          onRawRedo={() => callback2("redo")}
+          onRawUndo={() => undoOrRedo("undo")}
+          onRawRedo={() => undoOrRedo("redo")}
         />
         <AppDialog
           data-element-id="markdown-editor-normalize-dialog"
@@ -227,7 +227,7 @@ export const MarkdownEditor = ({
           contentEditable={
             <div
               data-element-id="markdown-editor-rich-panel"
-              ref={divRef}
+              ref={editorRef}
               className={joinClassNames(
                 "markdown-editor mt-4 relative grow",
                 isRaw ? "hidden" : "",

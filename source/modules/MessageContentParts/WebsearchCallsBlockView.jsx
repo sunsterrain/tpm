@@ -27,7 +27,7 @@ export function WebsearchCallsBlockView({ calls }) {
           typeof item?.description == "string" ? item.description : "";
         const query = typeof item?.query == "string" ? item.query : "";
         const status = typeof item?.status == "string" ? item.status : "";
-        const value = description
+        const searchLabel = description
           ? (function ({ description, i18n }) {
               const match = description.match(SEARCH_ACTION_PATTERN);
               if (match) {
@@ -148,7 +148,7 @@ export function WebsearchCallsBlockView({ calls }) {
                 italic
                 truncate
               >
-                {value}
+                {searchLabel}
               </Text>
             </Row>
           </Row>

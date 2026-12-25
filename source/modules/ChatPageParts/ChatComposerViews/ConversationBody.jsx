@@ -62,7 +62,7 @@ export function ConversationBody({
   messages,
   allowResetCharacter,
   router: r_2,
-  callback,
+  clearErrors,
   allPlugins,
   responseModels,
   memories,
@@ -93,7 +93,7 @@ export function ConversationBody({
   selectMode,
   selectedMessageUUIDs,
   setSelectedMessageUUIDs,
-  matches,
+  canSelectMessages,
   handleExit,
   getGeneratorByResponseID,
   getModelInfo,
@@ -119,29 +119,29 @@ export function ConversationBody({
   setPrimaryResponse,
   selectArtifact,
   setPinArtifacts,
-  matches2,
-  dJ: dJ2,
+  isAnonymousUser,
+  shareArtifact,
   composerContainerRef: divRef6,
   plugin,
   setPlugin,
-  lX: lX2,
+  getMainResponse,
   skippedMessagesCount,
   searchEngine,
-  dv2,
+  checkIsExampleChat,
   useClientSideModel,
   handleCompleted,
   content,
-  d_2,
-  callback2,
-  callback3,
+  canContinueResponse,
+  ensureReadyToSend,
+  ensureLicensedFeatures,
   message,
   appendReplyAndSubmit,
-  eP: eP2,
-  value3,
-  aS: aS2,
+  errorText,
+  isProviderConfigured,
+  isLicenseRequired,
   isMissing,
   modelInfo2: modelInfo,
-  eT: eT2,
+  agentErrorType,
   os,
   handleRegenerate,
   setOpenBuy,
@@ -258,7 +258,7 @@ export function ConversationBody({
             }}
             onChange={() => {
               setOpenCharacterList(true);
-              callback();
+              clearErrors();
             }}
             allowChange={
               isChatFeatureEnabled("pickCharacters", chatFeatures) &&
@@ -361,7 +361,7 @@ export function ConversationBody({
           selectMode={selectMode}
           selectedMessageUUIDs={selectedMessageUUIDs}
           setSelectedMessageUUIDs={setSelectedMessageUUIDs}
-          onToggleSelectMode={matches ? handleExit : undefined}
+          onToggleSelectMode={canSelectMessages ? handleExit : undefined}
           getGeneratorByResponseID={getGeneratorByResponseID}
           getModelInfo={getModelInfo}
           findCharacterByID={findCharacterByID}
@@ -387,7 +387,7 @@ export function ConversationBody({
           setPrimaryResponse={setPrimaryResponse}
           selectArtifact={selectArtifact}
           setArtifactsPinned={setPinArtifacts}
-          onShareArtifact={matches2 ? undefined : dJ2}
+          onShareArtifact={isAnonymousUser ? undefined : shareArtifact}
         />
       </Stack>
       <Stack
@@ -433,7 +433,7 @@ export function ConversationBody({
               <PluginOAuthAuthentication
                 onAuthenticated={() => {
                   setPlugin(null);
-                  lX2(messages);
+                  getMainResponse(messages);
                 }}
                 plugin={plugin}
               />
@@ -521,7 +521,7 @@ export function ConversationBody({
             </Row>
           </Stack>
         ) : null}
-        {dv2() ? (
+        {checkIsExampleChat() ? (
           <Stack textAlign="center" my="8">
             <hr className="my-10" />
             <GrayNote>
@@ -551,7 +551,7 @@ export function ConversationBody({
             </Stack>
           </Stack>
         ) : null}
-        {useClientSideModel && !dv2() ? (
+        {useClientSideModel && !checkIsExampleChat() ? (
           <ApiKeyProviders
             providerID={t_2.providerID}
             onCompleted={handleCompleted}
@@ -567,7 +567,7 @@ export function ConversationBody({
               theme="slate"
               size="size10"
               onClick={() => {
-                lX2(messages);
+                getMainResponse(messages);
               }}
               type="submit"
               className="inline-flex items-center px-4 py-2 border border-transparent text-base font-semibold rounded-full shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"
@@ -580,14 +580,14 @@ export function ConversationBody({
             </ThemedButton>
           </div>
         ) : null}
-        {d_2 ? (
+        {canContinueResponse ? (
           <div className="ps-14 pe-4">
             <ThemedButton
               data-element-id="chat-continue-cutoff-button"
               theme="slate"
               size="size10"
               onClick={() => {
-                if (!callback2() || !callback3()) return;
+                if (!ensureReadyToSend() || !ensureLicensedFeatures()) return;
                 const inlineCharacterInfo = message.inlineCharacterInfo;
                 appendReplyAndSubmit({
                   role: "user",
@@ -618,7 +618,7 @@ export function ConversationBody({
             </ThemedButton>
           </div>
         ) : null}
-        {eP2 ? (
+        {errorText ? (
           <Stack mt="4">
             <Stack
               className="text-red-500"
@@ -627,9 +627,9 @@ export function ConversationBody({
               px="4"
               weight="medium"
             >
-              {eP2}
+              {errorText}
             </Stack>
-            {messages.length && value3 && !aS2 ? (
+            {messages.length && isProviderConfigured && !isLicenseRequired ? (
               <Stack textAlign="center" my="4">
                 {!isMissing && modelInfo ? (
                   <CorsErrorEnableProxyButton
@@ -637,11 +637,11 @@ export function ConversationBody({
                     modelInfo={t_2}
                   />
                 ) : null}
-                {eT2 === "max_execution_reached" ? (
+                {agentErrorType === "max_execution_reached" ? (
                   <Button
                     data-element-id="chat-error-continue-button"
                     onClick={() => {
-                      lX2(messages);
+                      getMainResponse(messages);
                     }}
                     type="submit"
                     variant="primary"
@@ -659,11 +659,11 @@ export function ConversationBody({
                       <Trans id="xGVfLh" /* Continue */ />
                     </span>
                   </Button>
-                ) : eT2 === "agent_not_found" ? (
+                ) : agentErrorType === "agent_not_found" ? (
                   <Button
                     data-element-id="chat-error-remove-agent-button"
                     onClick={() => {
-                      callback();
+                      clearErrors();
                       os();
                     }}
                     type="submit"
@@ -710,7 +710,7 @@ export function ConversationBody({
                 )}
               </Stack>
             ) : null}
-            {aS2 ? (
+            {isLicenseRequired ? (
               <Stack textAlign="center" my="4">
                 <Button
                   data-element-id="chat-error-buy-license-button"

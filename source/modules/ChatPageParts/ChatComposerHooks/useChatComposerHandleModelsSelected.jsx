@@ -5,7 +5,7 @@ export function useChatComposerHandleModelsSelected({
   _ViewlSRef,
   selectModel,
   focusTextInput,
-  callback40,
+  createChatTitle,
   clearDraft,
   chatID,
   enableKB,
@@ -25,7 +25,7 @@ export function useChatComposerHandleModelsSelected({
   setRecord,
   setSelectedMultimodelIDs,
   setSnapshotID,
-  setState2: setState,
+  setPluginInputRequest,
   setUserInstalledModelIDs,
 }) {
   const availableProviderToolIDs = useMemo(() => {
@@ -38,7 +38,9 @@ export function useChatComposerHandleModelsSelected({
             Array.isArray(item.providerTools) ? item.providerTools : [],
           )
           .reduce((accumulator, providerTool) =>
-            accumulator.filter((item2) => providerTool.includes(item2)),
+            accumulator.filter((commonTool) =>
+              providerTool.includes(commonTool),
+            ),
           )
       : [];
   }, [selectedMultimodelIDs, getModelInfo]);
@@ -61,16 +63,16 @@ export function useChatComposerHandleModelsSelected({
       sources: sources || [],
     });
   }, []);
-  const handleMessageSelected = useCallback((value6) => {
-    _ViewlSRef.current?.scrollToMessageUUID(value6);
+  const handleMessageSelected = useCallback((messageUUID) => {
+    _ViewlSRef.current?.scrollToMessageUUID(messageUUID);
   }, []);
   const getMessages = useMemo(
     () => messages.filter((message) => message.isPinned),
     [messages],
   );
   const handleRegenerateTitleClicked = useCallback(
-    () => callback40(messages),
-    [callback40, messages],
+    () => createChatTitle(messages),
+    [createChatTitle, messages],
   );
   const updateIsOpen = useCallback(() => {
     setIsOpen3(true);
@@ -79,7 +81,7 @@ export function useChatComposerHandleModelsSelected({
     onOpenShareChatPopup?.(chatID);
   }, [chatID, onOpenShareChatPopup]);
   const updateState = useCallback(({ source, inputParams }) => {
-    setState({
+    setPluginInputRequest({
       source,
       inputParams,
     });
@@ -103,7 +105,7 @@ export function useChatComposerHandleModelsSelected({
   const handleModelSettingsClick = useCallback(() => {
     setIsOpen(true);
   }, []);
-  function helper8(enableKB2) {
+  function setKnowledgeBaseEnabled(enableKB2) {
     if (Cookies.get("typingmindcloud_token")) {
       setEnableKB(enableKB2);
     } else if (enableKB) {
@@ -113,10 +115,10 @@ export function useChatComposerHandleModelsSelected({
     }
   }
   const handleModelsSelected = useCallback(
-    (value6) => {
-      const filtered = (Array.isArray(value6) ? value6 : []).filter((item) =>
-        getModelInfo(item),
-      );
+    (selectedModels) => {
+      const filtered = (
+        Array.isArray(selectedModels) ? selectedModels : []
+      ).filter((item) => getModelInfo(item));
       if (filtered.length) {
         setUserInstalledModelIDs((previousUserInstalledModelIDs) => {
           const items = previousUserInstalledModelIDs || [];
@@ -151,13 +153,13 @@ export function useChatComposerHandleModelsSelected({
     handleRegenerateTitleClicked,
     handleViewSnapshot,
     handleWebSearchSourcesClick,
-    helper8,
+    setKnowledgeBaseEnabled,
     responseModels,
-    value52: handleForkChat,
-    value53: getMessages,
-    value54: updateIsOpen,
-    value55: handleOpenShareChatPopup,
-    value56: updateState,
-    value57: updateIsTemporaryChat,
+    forkChat: handleForkChat,
+    pinnedChatMessages: getMessages,
+    openPinnedMessages: updateIsOpen,
+    openShareChatPopup: handleOpenShareChatPopup,
+    shareArtifact: updateState,
+    changeIsTemporaryChat: updateIsTemporaryChat,
   };
 }

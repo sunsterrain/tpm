@@ -8,32 +8,37 @@ export function WebSearchSourcesList({
   compact = false,
   emptyState = null,
 }) {
-  const items = (function (value) {
-    const items2 = Array.isArray(value) ? value.filter(Boolean) : [];
-    const record = {};
-    for (const item of items2) {
+  const items = (function (sourceItems) {
+    const validSources = Array.isArray(sourceItems)
+      ? sourceItems.filter(Boolean)
+      : [];
+    const sourcesByURL = {};
+    for (const item of validSources) {
       const url = item?.url || "";
       if (url) {
-        if (!record[url]) {
-          record[url] = {
+        if (!sourcesByURL[url]) {
+          sourcesByURL[url] = {
             url,
             title: item?.title,
             faviconDomain: item?.faviconDomain,
             snippets: [],
           };
         }
-        if (item?.snippet && !record[url].snippets.includes(item.snippet)) {
-          record[url].snippets.push(item.snippet);
+        if (
+          item?.snippet &&
+          !sourcesByURL[url].snippets.includes(item.snippet)
+        ) {
+          sourcesByURL[url].snippets.push(item.snippet);
         }
-        if (!record[url].title && item?.title) {
-          record[url].title = item.title;
+        if (!sourcesByURL[url].title && item?.title) {
+          sourcesByURL[url].title = item.title;
         }
-        if (!record[url].faviconDomain && item?.faviconDomain) {
-          record[url].faviconDomain = item.faviconDomain;
+        if (!sourcesByURL[url].faviconDomain && item?.faviconDomain) {
+          sourcesByURL[url].faviconDomain = item.faviconDomain;
         }
       }
     }
-    return Object.values(record);
+    return Object.values(sourcesByURL);
   })(sources);
   return items.length ? (
     <div

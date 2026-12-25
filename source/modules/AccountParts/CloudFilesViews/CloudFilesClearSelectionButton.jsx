@@ -28,14 +28,14 @@ export function CloudFilesClearSelectionButton({
   totalCount,
   updateSelectedFiles,
   handleScheduleSync,
-  H10,
+  files,
   selectedFiles,
-  h: value2,
+  isBusy,
   id,
-  y: value4,
+  y: pendingFileID,
   handleScheduleSync2,
   handleScheduleSync3,
-  p: value5,
+  p: busyFileID,
   matches2,
   isDeleting,
   setFlag,
@@ -101,10 +101,10 @@ export function CloudFilesClearSelectionButton({
                 data-element-id="cloud-files-bulk-permanent-delete-button"
                 onConfirmed={() => {
                   handleScheduleSync(
-                    H10.filter((item) => selectedFiles[item.id]),
+                    files.filter((item) => selectedFiles[item.id]),
                   );
                 }}
-                disabled={length === 0 || value2 || id}
+                disabled={length === 0 || isBusy || id}
                 className="gap-1.5 disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 hover:bg-red-600/80 active:bg-red-600/75 transition-colors text-center text-sm font-medium px-3 py-2 whitespace-nowrap rounded-lg bg-red-600 text-white justify-center items-center inline-flex focus-visible:outline-red-600 focus-visible:outline-offset-2 overflow-hidden relative"
                 confirmText={() => (
                   <Text
@@ -120,7 +120,7 @@ export function CloudFilesClearSelectionButton({
                   </Text>
                 )}
               >
-                {value2 && !id && !value4 && length > 0 ? (
+                {isBusy && !id && !pendingFileID && length > 0 ? (
                   <TrailingMutedText>
                     <LoadingSpinner />
                   </TrailingMutedText>
@@ -134,10 +134,12 @@ export function CloudFilesClearSelectionButton({
               <Button
                 data-element-id="cloud-files-bulk-restore-button"
                 onClick={async () => {
-                  const filtered = H10.filter((item) => selectedFiles[item.id]);
+                  const filtered = files.filter(
+                    (item) => selectedFiles[item.id],
+                  );
                   await handleScheduleSync2(filtered);
                 }}
-                disabled={length === 0 || value2 || value4}
+                disabled={length === 0 || isBusy || pendingFileID}
                 rounded="lg"
                 weight="medium"
                 layout="inlineCenter"
@@ -152,7 +154,7 @@ export function CloudFilesClearSelectionButton({
                 outlineOffset
                 className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 hover:bg-green-600/80 active:bg-green-600/75 bg-green-600 text-white focus-visible:outline-green-600"
               >
-                {value2 && !value4 && length > 0 ? (
+                {isBusy && !pendingFileID && length > 0 ? (
                   <TrailingMutedText>
                     <LoadingSpinner />
                   </TrailingMutedText>
@@ -170,10 +172,10 @@ export function CloudFilesClearSelectionButton({
                 data-element-id="cloud-files-bulk-delete-button"
                 onConfirmed={() => {
                   handleScheduleSync3(
-                    H10.filter((item) => selectedFiles[item.id]),
+                    files.filter((item) => selectedFiles[item.id]),
                   );
                 }}
-                disabled={length === 0 || value2 || value5}
+                disabled={length === 0 || isBusy || busyFileID}
                 className={joinClassNames(
                   "gap-1.5 disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 hover:bg-red-600/80 active:bg-red-600/75 transition-colors text-center text-sm font-medium px-3 py-2 whitespace-nowrap rounded-lg bg-red-600 text-white justify-center items-center inline-flex focus-visible:outline-red-600 focus-visible:outline-offset-2 overflow-hidden relative",
                   matches2 ? "rounded-e-none" : "",
@@ -192,7 +194,7 @@ export function CloudFilesClearSelectionButton({
                   </Text>
                 )}
               >
-                {value2 && !value5 && length > 0 ? (
+                {isBusy && !busyFileID && length > 0 ? (
                   <TrailingMutedText>
                     <LoadingSpinner />
                   </TrailingMutedText>
@@ -207,7 +209,7 @@ export function CloudFilesClearSelectionButton({
                 <Menu as="div" className="relative">
                   <MenuButton
                     data-element-id="cloud-files-bulk-actions-menu-button"
-                    disabled={value2 || isDeleting || value5}
+                    disabled={isBusy || isDeleting || busyFileID}
                     className="h-full px-2 rounded-lg justify-center items-center inline-flex text-center text-sm font-medium disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-200 hover:bg-red-600/80 active:bg-red-600/75 transition-colors text-white bg-red-600 focus-visible:outline-red-600 focus-visible:outline-offset-2 rounded-s-none border-s border-black/40 disabled:border-black/5"
                   >
                     <ChevronDownIcon className="w-4 h-4" />

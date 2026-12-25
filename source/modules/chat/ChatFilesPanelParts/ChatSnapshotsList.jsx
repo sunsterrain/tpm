@@ -22,7 +22,7 @@ export function ChatSnapshotsList({
   onRequestCloudLogin,
   onViewSnapshot,
 }) {
-  const [flag, setFlag] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [state, setState] = useState(null);
   const [items, setItems] = useState([]);
   const { cloudTokenPayload } = useHostedUser();
@@ -32,7 +32,7 @@ export function ChatSnapshotsList({
       (async () => {
         try {
           let fetchResult;
-          setFlag(true);
+          setIsLoading(true);
           setState("");
           const cloudToken = Cookies.get("typingmindcloud_token");
           const text = isAnonymousCloudUser() ? "" : resolveApiOrigin();
@@ -76,7 +76,7 @@ export function ChatSnapshotsList({
           setState(i18n._(messageFWsBTs));
           console.error(error);
         } finally {
-          setFlag(false);
+          setIsLoading(false);
         }
       })();
     }
@@ -122,7 +122,7 @@ export function ChatSnapshotsList({
       </Stack>
     );
   }
-  if (flag) {
+  if (isLoading) {
     return (
       <Stack layout="row" align="center" justify="center" py="8">
         <LoadingSpinner className="w-6 h-6 text-slate-500" />

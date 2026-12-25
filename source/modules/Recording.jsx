@@ -120,7 +120,7 @@ function Recording({
   const [voiceAutoSend, setVoiceAutoSend] = useVoiceAutoSend(false);
   const [autoStartRecord, setAutoStartRecord] = useAutoStartRecord(false);
   const chatRuntimeContext = useChatRuntimeContext();
-  const [flag, setFlag] = useState(false);
+  const [showAdvanced, setShowAdvanced] = useState(false);
   const [whisperPrompt, setWhisperPrompt] = useWhisperPrompt2("");
   useMountEffect(() => {
     if (
@@ -178,9 +178,9 @@ function Recording({
       {transcribeService === speechRecognitionProviders.OPENAI_WHISPER && (
         <TrailingLinkButton
           data-element-id="voice-input-advanced-button"
-          onClick={() => setFlag(!flag)}
+          onClick={() => setShowAdvanced(!showAdvanced)}
         >
-          {flag ? (
+          {showAdvanced ? (
             <Trans id="9aHqty" /* Hide Advanced Options */ />
           ) : (
             <Trans id="PUO6ed" /* Show Advanced Options */ />
@@ -188,7 +188,7 @@ function Recording({
         </TrailingLinkButton>
       )}
       {transcribeService === speechRecognitionProviders.OPENAI_WHISPER &&
-        flag && (
+        showAdvanced && (
           <HintedField
             label={<Trans id="t8fFLT" /* OpenAI Whisper Prompt: */ />}
             data-element-id="voice-input-prompt-input"

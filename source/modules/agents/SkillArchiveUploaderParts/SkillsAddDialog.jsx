@@ -33,7 +33,7 @@ export function SkillsAddDialog({
   onSignIn,
 }) {
   const { i18n, _ } = useLingui();
-  const [id, setState] = useState(SOURCE_GITHUB);
+  const [id, setId] = useState(SOURCE_GITHUB);
   const [url, setUrl] = useState("");
   const [file, setFile] = useState(null);
   const [previews, setPreviews] = useState([]);
@@ -44,11 +44,11 @@ export function SkillsAddDialog({
   const [completedNames, setCompletedNames] = useState(() => new Set());
   const [failedName, setFailedName] = useState(null);
   const [message, setMessage] = useState("");
-  const [showRow, setFlag] = useState(false);
+  const [showRow, setShowRow] = useState(false);
   useEffect(() => {
     if (!open) {
-      setFlag(false);
-      setState(SOURCE_GITHUB);
+      setShowRow(false);
+      setId(SOURCE_GITHUB);
       setUrl("");
       setFile(null);
       setPreviews([]);
@@ -61,14 +61,14 @@ export function SkillsAddDialog({
       setFailedName(null);
     }
   }, [open]);
-  const callback = () => {
+  const resetPreviews = () => {
     setPreviews([]);
     setSelectedNames(new Set());
     setInstallingName(null);
     setCompletedNames(new Set());
     setFailedName(null);
     setMessage("");
-    setFlag(false);
+    setShowRow(false);
   };
   const canSubmit =
     !validating &&
@@ -79,7 +79,7 @@ export function SkillsAddDialog({
     const matches = id === SOURCE_GITHUB;
     if (!validating && !installing && (matches ? !!githubUrl.trim() : !!file)) {
       setMessage("");
-      setFlag(false);
+      setShowRow(false);
       setValidating(true);
       try {
         const previews = matches
@@ -116,7 +116,7 @@ export function SkillsAddDialog({
           error?.code === SIGN_IN_REQUIRED_CODE &&
           typeof onSignIn == "function"
         ) {
-          setFlag(true);
+          setShowRow(true);
           return;
         }
         console.error("Skill validation failed", error);
@@ -138,7 +138,7 @@ export function SkillsAddDialog({
   ref.current = handleSubmit;
   useEffect(() => {
     if (open && initialGithubUrl) {
-      setState(SOURCE_GITHUB);
+      setId(SOURCE_GITHUB);
       setUrl(initialGithubUrl);
       ref.current(null, {
         githubUrl: initialGithubUrl,
@@ -299,8 +299,8 @@ export function SkillsAddDialog({
           tabList={tabList}
           selectedTab={found}
           setSelectedTab={(selectedTab) => {
-            setState(selectedTab.id);
-            callback();
+            setId(selectedTab.id);
+            resetPreviews();
           }}
           disabled={validating || installing}
         />
@@ -309,7 +309,7 @@ export function SkillsAddDialog({
             url={url}
             setUrl={(url) => {
               setUrl(url);
-              callback();
+              resetPreviews();
             }}
             disabled={validating || installing}
           />
@@ -318,7 +318,7 @@ export function SkillsAddDialog({
             file={file}
             setFile={(file) => {
               setFile(file);
-              callback();
+              resetPreviews();
             }}
             disabled={validating || installing}
           />

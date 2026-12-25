@@ -18,7 +18,7 @@ function MfaMethodChooser({
   cancelLabel,
   inDialog = false,
 }) {
-  const [value, setValue] = useState("passkey");
+  const [selectedMethod, setSelectedMethod] = useState("passkey");
   const items = [
     {
       id: "passkey",
@@ -56,8 +56,8 @@ function MfaMethodChooser({
       </Stack>
       <RadioGroup
         data-element-id="mfa-method-options"
-        value={value}
-        onChange={setValue}
+        value={selectedMethod}
+        onChange={setSelectedMethod}
         className="flex flex-col gap-2"
       >
         {items.map((item) => (
@@ -132,7 +132,7 @@ function MfaMethodChooser({
         </ThemedButton>
         <ThemedButton
           data-element-id="mfa-method-continue-button"
-          onClick={() => onChoose(value)}
+          onClick={() => onChoose(selectedMethod)}
         >
           <Trans id="xGVfLh" /* Continue */ />
         </ThemedButton>

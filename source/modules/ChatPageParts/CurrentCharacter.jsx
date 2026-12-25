@@ -99,8 +99,8 @@ export function CurrentCharacter({
           })
       : [];
   if (compact) {
-    const value = items.some(({ available }) => !available);
-    const value2 = i18n._({
+    const hasUnavailablePlugins = items.some(({ available }) => !available);
+    const unavailableMessage = i18n._({
       id: "wNkqsH" /* Some assigned plugins aren't available. Open the details to see why. */,
     });
     return (
@@ -120,8 +120,10 @@ export function CurrentCharacter({
           role="button"
           tabIndex={0}
           data-element-id="current-character-details-button"
-          data-tooltip-id={value ? "global" : undefined}
-          data-tooltip-content={value ? value2 : undefined}
+          data-tooltip-id={hasUnavailablePlugins ? "global" : undefined}
+          data-tooltip-content={
+            hasUnavailablePlugins ? unavailableMessage : undefined
+          }
           onClick={onOpenDetails}
           onKeyDown={(event) => {
             if (event.key === "Enter" || event.key === " ") {
@@ -151,10 +153,10 @@ export function CurrentCharacter({
               </Text>
             ) : null}
           </Text>
-          {value ? (
+          {hasUnavailablePlugins ? (
             <Text
               role="img"
-              aria-label={value2}
+              aria-label={unavailableMessage}
               className="ms-auto"
               noShrink
               padding="1"

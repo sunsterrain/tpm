@@ -26,14 +26,14 @@ export const redactRequestBody = (body) => {
     } catch {
       try {
         const uRLSearchParams = new URLSearchParams(body);
-        let flag = false;
+        let hasRedacted = false;
         for (const item of SENSITIVE_BODY_KEYS) {
           if (uRLSearchParams.has(item)) {
             uRLSearchParams.set(item, REDACTED_PLACEHOLDER);
-            flag = true;
+            hasRedacted = true;
           }
         }
-        if (flag) return uRLSearchParams.toString();
+        if (hasRedacted) return uRLSearchParams.toString();
       } catch {}
     }
   }

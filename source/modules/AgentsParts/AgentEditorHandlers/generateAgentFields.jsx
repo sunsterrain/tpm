@@ -16,11 +16,11 @@ export async function generateAgentFields(
     instruction,
     welcomeMessage,
     getModelToAutoFillCharacter,
-    value7,
+    value7: canFillWithAI,
   },
-  value,
+  fieldName,
 ) {
-  if (!value7) {
+  if (!canFillWithAI) {
     toast.error(
       _({
         id: "GhBsU-" /* You need to buy a license key to use this feature. */,
@@ -77,13 +77,13 @@ Only output the JSON object for the new character. Your answer must be a strictl
       console.error("Error on auto-filling content", simpleCompletion.content);
       throw Error("Error on auto-filling content");
     }
-    if (value === "description") {
+    if (fieldName === "description") {
       setState(agentEditorState || tryParseJsonResult.description || "");
     }
-    if (value === "system-instruction") {
+    if (fieldName === "system-instruction") {
       setState4(instruction || tryParseJsonResult.instruction || "");
     }
-    if (value === "welcome-message") {
+    if (fieldName === "welcome-message") {
       setValue(welcomeMessage || tryParseJsonResult.welcomeMessage || "");
     }
   } catch (error) {

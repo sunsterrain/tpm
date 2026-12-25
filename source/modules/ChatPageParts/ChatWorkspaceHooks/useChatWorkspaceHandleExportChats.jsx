@@ -6,10 +6,10 @@ import {
 } from "../../ChatUtilities.jsx";
 import { exportChats } from "../ChatWorkspaceHandlers/exportChats.jsx";
 export function useChatWorkspaceHandleExportChats({
-  callback15,
-  callback16,
-  recordResultCallback: callback3,
-  callback8,
+  callback15: hasSendFirstMessage,
+  callback16: clearFirstMessageQuery,
+  recordResultCallback: mergeUpdatedChats,
+  callback8: updateCurrentTab,
   chatStoreRef,
   count,
   hostConfig,
@@ -32,24 +32,24 @@ export function useChatWorkspaceHandleExportChats({
   setPlugin,
   decryptPassword,
 }) {
-  const callback22 = useCallback(() => {
-    const value = Math.floor((Date.now() - count) / 1e3);
-    if (licenseVerified === false && value > 120) {
+  const remindUnlicensedUse = useCallback(() => {
+    const elapsedSeconds = Math.floor((Date.now() - count) / 1e3);
+    if (licenseVerified === false && elapsedSeconds > 120) {
       setFlag6(true);
       setCount2(Date.now());
     }
   }, [count, licenseVerified]);
-  const value29 = useCallback(
-    (value) => {
-      if (value > 3) {
-        callback22();
+  const handleElapsedTime = useCallback(
+    (elapsedSeconds) => {
+      if (elapsedSeconds > 3) {
+        remindUnlicensedUse();
       }
-      if (callback15() && value > 0) {
+      if (hasSendFirstMessage() && elapsedSeconds > 0) {
         setFlag25(true);
-        callback16();
+        clearFirstMessageQuery();
       }
     },
-    [callback16, callback22],
+    [clearFirstMessageQuery, remindUnlicensedUse],
   );
   const updateFlag = () => {
     setFlag8(true);
@@ -66,33 +66,33 @@ export function useChatWorkspaceHandleExportChats({
     setChatID(chatID);
   }, []);
   const handleExportChats = useCallback(
-    (value) =>
+    (chatIDs) =>
       exportChats(
         {
           chatStoreRef,
           serverHostConfig,
         },
-        value,
+        chatIDs,
       ),
     [serverHostConfig],
   );
   const handleSearchChats = useCallback(
-    async (value, value3) =>
-      await chatStoreRef.current.searchChats(value, value3),
+    async (query, options) =>
+      await chatStoreRef.current.searchChats(query, options),
     [],
   );
   const updateFlag2 = useCallback(() => {
     setFlag(true);
   }, []);
-  const value33 = useCallback((plugin) => {
+  const openPlugins = useCallback((plugin) => {
     if (plugin) {
       setIsOpen(true);
       setPlugin(plugin);
-    } else callback8("plugins");
+    } else updateCurrentTab("plugins");
   }, []);
   const handleScheduleSync = useCallback(
     async (items, folderID) => {
-      callback3(
+      mergeUpdatedChats(
         await chatStoreRef.current.bulkUpdateChatFields(
           items.reduce((accumulator, item) => {
             accumulator[item] = {
@@ -106,10 +106,11 @@ export function useChatWorkspaceHandleExportChats({
       );
       scheduleSync();
     },
-    [scheduleSync, callback3],
+    [scheduleSync, mergeUpdatedChats],
   );
   const hasManaged = useCallback(
-    (value) => !!hostConfig.managed || hasPlanFeature(value, licensePayload),
+    (feature) =>
+      !!hostConfig.managed || hasPlanFeature(feature, licensePayload),
     [licensePayload, hostConfig],
   );
   const getSystemCharacter = hostConfig.defaultCharacterID
@@ -122,7 +123,7 @@ export function useChatWorkspaceHandleExportChats({
     "showWorkspaceBar",
     hostConfig.chatFeatures,
   );
-  const value37 = useMemo(
+  const licenseContext = useMemo(
     () => ({
       serverHostConfig,
       licensePayload,
@@ -144,13 +145,13 @@ export function useChatWorkspaceHandleExportChats({
     handleOpenManageSharedLinks,
     helper: updateFlag,
     isChatFeatureEnabledResult,
-    value29,
+    value29: handleElapsedTime,
     value30: updateChatID,
     value31: handleSearchChats,
     value32: updateFlag2,
-    value33,
+    value33: openPlugins,
     value34: handleScheduleSync,
     value36: getSystemCharacter,
-    value37,
+    value37: licenseContext,
   };
 }

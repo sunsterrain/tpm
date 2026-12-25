@@ -23,11 +23,11 @@ export function UserSecurityPasskeyNameForm({
   loading,
   error,
 }) {
-  const [initialName2, setValue] = useState(initialName || "");
+  const [initialName2, setInitialName2] = useState(initialName || "");
   const styledTextInputRef = useRef(null);
   const id = useId();
-  const id2 = useId();
-  const id3 = useId();
+  const hintID = useId();
+  const errorID = useId();
   const trimmed = initialName2.trim();
   const matches =
     trimmed.length > 0 && trimmed.length <= PASSKEY_NAME_MAX_LENGTH;
@@ -53,7 +53,7 @@ export function UserSecurityPasskeyNameForm({
       <FormLabel htmlFor={id}>
         <Trans id="6YtxFj" /* Name */ />
       </FormLabel>
-      <MutedText id={id2}>
+      <MutedText id={hintID}>
         <Trans
           id="J2UgiK" /* Name it after the device or key, so you can tell it apart. */
         />
@@ -64,16 +64,16 @@ export function UserSecurityPasskeyNameForm({
         id={id}
         maxLength={PASSKEY_NAME_MAX_LENGTH}
         autoComplete="off"
-        aria-describedby={error ? `${id2} ${id3}` : id2}
+        aria-describedby={error ? `${hintID} ${errorID}` : hintID}
         aria-invalid={!!error || undefined}
         className="bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-400 px-4 focus:ring-blue-600 focus:ring-2 grow border-none rounded-xl h-11 w-full text-base"
         value={initialName2}
         readOnly={loading}
-        onChange={(event) => setValue(event.target.value)}
+        onChange={(event) => setInitialName2(event.target.value)}
       />
       {error ? (
         <Row
-          id={id3}
+          id={errorID}
           role="alert"
           align="start"
           gap="2"

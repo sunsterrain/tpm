@@ -38,10 +38,11 @@ export function OnboardingChecklist({
   const [dismissedOnboarding, setDismissedOnboarding] =
     useDismissedOnboarding(false);
   const { cloudTokenPayload } = useHostedUser();
-  const [showSidebarThemedIconButton, setFlag] = useState(false);
+  const [showSidebarThemedIconButton, setShowSidebarThemedIconButton] =
+    useState(false);
   const [resolvedSidebarTheme] = useResolvedSidebarTheme(FOLLOW_APP_THEME);
   const isMissing = !!cloudTokenPayload?.user;
-  const [showCenteredRow, setFlag2] = useState(false);
+  const [showCenteredRow, setShowCenteredRow] = useState(false);
   const isFirstRender = useIsFirstRender();
   const iat = Math.round(new Date("2024-09-03").getTime() / 1e3);
   const items = [
@@ -90,19 +91,19 @@ export function OnboardingChecklist({
     left.value && !right.value ? -1 : !left.value && right.value ? 1 : 0,
   );
   const amount = items.length + 1;
-  const amount2 = 1 + items.filter((item) => item.value).length;
+  const completedCount = 1 + items.filter((item) => item.value).length;
   useEffect(() => {
     if (!isFirstRender) {
-      setFlag2(true);
+      setShowCenteredRow(true);
       setTimeout(() => {
-        setFlag2(false);
+        setShowCenteredRow(false);
       }, 4e3);
     }
-  }, [amount2]);
-  const value3 = Math.round((100 * amount2) / amount);
+  }, [completedCount]);
+  const completedPercent = Math.round((100 * completedCount) / amount);
   const _ = resolvedSidebarTheme === FOLLOW_APP_THEME;
   if (dismissedOnboarding) return null;
-  if (value3 >= 100) {
+  if (completedPercent >= 100) {
     return (
       <Stack padding="2">
         <div
@@ -211,7 +212,9 @@ export function OnboardingChecklist({
             <CenteredRow gapX="0.5" shrinkNone className="overflow-visible">
               <SidebarThemedIconButton
                 data-element-id="onboarding-checklist-minimize-button"
-                onClick={() => setFlag(!showSidebarThemedIconButton)}
+                onClick={() =>
+                  setShowSidebarThemedIconButton(!showSidebarThemedIconButton)
+                }
                 icon={CollapseDiagonalIcon}
                 size="small"
                 aria-label={i18n._({
@@ -245,7 +248,7 @@ export function OnboardingChecklist({
           >
             <div
               style={{
-                width: `${value3}%`,
+                width: `${completedPercent}%`,
               }}
               className="bg-green-600 rounded-full h-2 transition-all duration-[4000ms]"
             >
@@ -259,7 +262,9 @@ export function OnboardingChecklist({
           {showSidebarThemedIconButton ? (
             <SidebarThemedIconButton
               data-element-id="onboarding-checklist-expand-button"
-              onClick={() => setFlag(!showSidebarThemedIconButton)}
+              onClick={() =>
+                setShowSidebarThemedIconButton(!showSidebarThemedIconButton)
+              }
               icon={MermaidView_WidthHeightView}
               size="small"
               aria-label={i18n._({

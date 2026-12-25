@@ -47,7 +47,7 @@ export function useChatWorkspaceView() {
   const { hasValidActiveProvider } = useProviders();
   const { createGenerator } = useGenerator();
   const { getModelInfo } = useInstalledModels();
-  const [chatWorkspaceViewFlag, setFlag] = useState(false);
+  const [chatWorkspaceViewFlag, setChatWorkspaceViewFlag] = useState(false);
   const [text, setText] = useState("");
   const [lastOpenedChatID, setLastOpenedChatID] = useLastOpenedChatID();
   const [reopenPreviousChat] = useReopenPreviousChat(false);
@@ -57,14 +57,14 @@ export function useChatWorkspaceView() {
   const [licenseVerified, setLicenseVerified] = useState(
     (!!serverHostConfig.managed && !!serverHostConfig.licenseToken) || null,
   );
-  const [chatWorkspaceViewFlag2, setFlag2] = useState(false);
-  const [chatWorkspaceViewFlag3, setFlag3] = useState(false);
-  const [chatWorkspaceViewFlag4, setFlag4] = useState(false);
-  const [chatWorkspaceViewFlag5, setFlag5] = useState(false);
+  const [chatWorkspaceViewFlag2, setChatWorkspaceViewFlag2] = useState(false);
+  const [chatWorkspaceViewFlag3, setChatWorkspaceViewFlag3] = useState(false);
+  const [chatWorkspaceViewFlag4, setChatWorkspaceViewFlag4] = useState(false);
+  const [chatWorkspaceViewFlag5, setChatWorkspaceViewFlag5] = useState(false);
   const [initialType, setInitialType] = useState(null);
   const [count, setCount] = useState(0);
-  const [chatWorkspaceViewFlag6, setFlag6] = useState(false);
-  const [count2, setCount2] = useState(0);
+  const [chatWorkspaceViewFlag6, setChatWorkspaceViewFlag6] = useState(false);
+  const [lastLicenseReminderAt, setLastLicenseReminderAt] = useState(0);
   const [hostConfig, setHostConfig] = useState(
     serverHostConfig || {
       hosted: false,
@@ -73,17 +73,17 @@ export function useChatWorkspaceView() {
   const [showNotification, setShowNotification] = useState(false);
   const [licensePayload, setLicensePayload] = useState(null);
   const [licenseError, setLicenseError] = useState(null);
-  const [chatWorkspaceViewFlag7, setFlag7] = useState(false);
+  const [chatWorkspaceViewFlag7, setChatWorkspaceViewFlag7] = useState(false);
   const [data, setData] = useState(null);
   const [deletedChatIDs, setDeletedChatIDs] = useDeletedChatIDs([]);
   const [defaultEdittingIndex, setDefaultEdittingIndex] = useState(-1);
   const [lastVerifiedToken, setLastVerifiedToken] = useLastVerifiedToken(null);
-  const [chatWorkspaceViewFlag8, setFlag8] = useState(false);
-  const [chatWorkspaceViewFlag9, setFlag9] = useState(false);
+  const [chatWorkspaceViewFlag8, setChatWorkspaceViewFlag8] = useState(false);
+  const [chatWorkspaceViewFlag9, setChatWorkspaceViewFlag9] = useState(false);
   const [globalLoading, setGlobalLoading] = useState({});
   useScreenWakeLock(Object.keys(globalLoading).length > 0);
-  const [chatWorkspaceViewFlag10, setFlag10] = useState(false);
-  const [chatWorkspaceViewFlag11, setFlag11] = useState(false);
+  const [chatWorkspaceViewFlag10, setChatWorkspaceViewFlag10] = useState(false);
+  const [chatWorkspaceViewFlag11, setChatWorkspaceViewFlag11] = useState(false);
   const { scheduleSync, syncEventRef, syncDetails, syncStats } = useSession();
   const unsyncedChats = syncDetails?.unsyncedChats;
   const chatWorkspaceViewValue = useMemo(
@@ -96,14 +96,14 @@ export function useChatWorkspaceView() {
   const { setUserMemories } = useUserMemories();
   const [, setDeletedMemoryIDs] = useDeletedMemoryIDs([]);
   const ref = useRef({});
-  const [flag12, setFlag12] = useState(false);
-  const [chatWorkspaceViewFlag12, setFlag13] = useState(false);
+  const [hasOpenedInitialChat, setHasOpenedInitialChat] = useState(false);
+  const [chatWorkspaceViewFlag12, setChatWorkspaceViewFlag12] = useState(false);
   const [initialGithubUrl, setInitialGithubUrl] = useState(null);
-  const [chatWorkspaceViewFlag13, setFlag14] = useState(false);
+  const [chatWorkspaceViewFlag13, setChatWorkspaceViewFlag13] = useState(false);
   const list = useRouter();
   const query = list.query;
   const [chatWorkspaceViewData, setData2] = useState(null);
-  const [chatWorkspaceViewFlag14, setFlag15] = useState(false);
+  const [chatWorkspaceViewFlag14, setChatWorkspaceViewFlag14] = useState(false);
   const { registerHandler, unsubscribe } = useExitIntent();
   const { isDarkMode, setThemeMode } = useTheme("system");
   const {
@@ -118,38 +118,42 @@ export function useChatWorkspaceView() {
     : null;
   const [enabledPluginsMap, setEnabledPluginsMap] = useEnabledPluginsMap5({});
   const [activatePlugins, setActivatePlugins] = useActivatePlugins2(true);
-  const [chatWorkspaceViewFlag15, setFlag18] = useState(false);
+  const [chatWorkspaceViewFlag15, setChatWorkspaceViewFlag15] = useState(false);
   const [chatsLoaded, setChatsLoaded] = useState(false);
   const [chatUniqeTags, setChatUniqeTags] = useChatUniqeTags2([]);
-  const [chatWorkspaceViewFlag16, setFlag19] = useState(false);
-  const [chatWorkspaceViewFlag17, setFlag20] = useState(false);
-  const [chatWorkspaceViewFlag18, setFlag21] = useState(false);
+  const [chatWorkspaceViewFlag16, setChatWorkspaceViewFlag16] = useState(false);
+  const [chatWorkspaceViewFlag17, setChatWorkspaceViewFlag17] = useState(false);
+  const [chatWorkspaceViewFlag18, setChatWorkspaceViewFlag18] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   const [plugin, setPlugin] = useState(null);
-  const [chatWorkspaceViewFlag19, setFlag22] = useState(false);
+  const [chatWorkspaceViewFlag19, setChatWorkspaceViewFlag19] = useState(false);
   const [extensionURLs] = useExtensionURLs([]);
-  const [chatWorkspaceViewState, setState] = useState(null);
+  const [chatWorkspaceViewState, setChatWorkspaceViewState] = useState(null);
   const chatWorkspaceViewValue2 = useCallback(
-    (value) => setState(value ? "security" : null),
+    (nextOpen) => setChatWorkspaceViewState(nextOpen ? "security" : null),
     [],
   );
   const [autoArchiveOldChats] = useAutoArchiveOldChats("");
   const [autoDeleteArchivedChats] = useAutoDeleteArchivedChats("");
   const [isOpen2, setIsOpen2] = useState(false);
   const [remindBackupDone] = useRemindBackupDone2(false);
-  const [chatWorkspaceViewFlag20, setFlag23] = useState(false);
+  const [chatWorkspaceViewFlag20, setChatWorkspaceViewFlag20] = useState(false);
   const [shouldScrollToMessage, setShouldScrollToMessage] = useState("");
   const [syncInitiatedOnDevice, setSyncInitiatedOnDevice] =
     useSyncInitiatedOnDevice(false);
-  const [value9] = useState(() => !!syncStats?.lastSyncAt);
-  const [flag24, setFlag24] = useState(false);
+  const [hasSyncedBefore] = useState(() => !!syncStats?.lastSyncAt);
+  const [isInitialSyncDone, setIsInitialSyncDone] = useState(false);
   const isMissing = !!(
     serverHostConfig.managed &&
     user &&
     user.externalUserID !== "anonymous"
   );
-  const isOpen3 = isMissing && !!cloudTokenPayload?.user && !value9 && !flag24;
-  const [decryptPassword, setText3] = useState("");
+  const isOpen3 =
+    isMissing &&
+    !!cloudTokenPayload?.user &&
+    !hasSyncedBefore &&
+    !isInitialSyncDone;
+  const [decryptPassword, setDecryptPassword] = useState("");
   const [character, setCharacter] = useState(null);
   const [userCharacters] = useUserCharacters(null);
   const getSystemCharacters = useMemo(
@@ -174,17 +178,17 @@ export function useChatWorkspaceView() {
       ),
     [userCharacters, getSystemCharacters],
   );
-  const [chatWorkspaceViewState2, setState3] = useState(
+  const [chatWorkspaceViewState2, setChatWorkspaceViewState2] = useState(
     query?.agent ? findCharacterByID(query.agent) : null,
   );
   const [viewArchivedChats, setViewArchivedChats] = useState(false);
   const [showFirstMsgTooltip, setShowFirstMsgTooltip] = useState(false);
-  const [chatWorkspaceViewFlag21, setFlag25] = useState(false);
+  const [chatWorkspaceViewFlag21, setChatWorkspaceViewFlag21] = useState(false);
   const [isOpen10, setIsOpen10] = useState(false);
   const [initialChatSystemMessage, setInitialChatSystemMessage] = useState("");
   const [isOpen11, setIsOpen11] = useState(false);
   const [isOpen12, setIsOpen12] = useState(false);
-  const [chatWorkspaceViewState3, setState4] = useState(null);
+  const [chatWorkspaceViewState3, setChatWorkspaceViewState3] = useState(null);
   const handleNewChatRequestedResultResult =
     useChatWorkspaceHandleNewChatRequestedResult({
       autoArchiveOldChats,
@@ -228,17 +232,17 @@ export function useChatWorkspaceView() {
       setDefaultEdittingIndex,
       setDeletedChatIDs,
       setEnabledPluginsMap5: setEnabledPluginsMap,
-      setFlag,
-      setFlag13,
-      setFlag14,
-      setFlag15,
-      setFlag19,
-      setFlag2,
-      setFlag20,
-      setFlag22,
-      setFlag23,
-      setFlag24,
-      setFlag3,
+      setFlag: setChatWorkspaceViewFlag,
+      setFlag13: setChatWorkspaceViewFlag12,
+      setFlag14: setChatWorkspaceViewFlag13,
+      setFlag15: setChatWorkspaceViewFlag14,
+      setFlag19: setChatWorkspaceViewFlag16,
+      setFlag2: setChatWorkspaceViewFlag2,
+      setFlag20: setChatWorkspaceViewFlag17,
+      setFlag22: setChatWorkspaceViewFlag19,
+      setFlag23: setChatWorkspaceViewFlag20,
+      setFlag24: setIsInitialSyncDone,
+      setFlag3: setChatWorkspaceViewFlag3,
       setHostConfig,
       setInitialGithubUrl,
       setIsOpen10,
@@ -256,8 +260,8 @@ export function useChatWorkspaceView() {
       setShouldScrollToMessage,
       setShowFirstMsgTooltip,
       setShowNotification,
-      setState3,
-      setState4,
+      setState3: setChatWorkspaceViewState2,
+      setState4: setChatWorkspaceViewState3,
       setText,
       setThemeMode,
       setUserMemories,
@@ -267,7 +271,7 @@ export function useChatWorkspaceView() {
       syncInitiatedOnDevice,
       unsubscribe,
       user,
-      value9,
+      value9: hasSyncedBefore,
       viewArchivedChats,
     });
   const part = useChatWorkspacePart({
@@ -282,14 +286,14 @@ export function useChatWorkspaceView() {
     chatID,
     chatStoreRef,
     chats,
-    flag12,
+    flag12: hasOpenedInitialChat,
     handleNewChatRequested:
       handleNewChatRequestedResultResult.handleNewChatRequestedResult
         .handleNewChatRequested,
     ref,
     scheduleSync,
-    setFlag12,
-    setFlag18,
+    setFlag12: setHasOpenedInitialChat,
+    setFlag18: setChatWorkspaceViewFlag15,
     setIsOpen10,
   });
   const handleExportChatsResult = useChatWorkspaceHandleExportChats({
@@ -300,7 +304,7 @@ export function useChatWorkspaceView() {
     callback8:
       handleNewChatRequestedResultResult.handleNewChatRequestedResult.callback8,
     chatStoreRef,
-    count: count2,
+    count: lastLicenseReminderAt,
     hostConfig,
     getSystemCharacters,
     lastVerifiedToken,
@@ -310,12 +314,12 @@ export function useChatWorkspaceView() {
     serverHostConfig,
     setChatID2,
     setCount,
-    setCount2,
-    setFlag10,
-    setFlag25,
-    setFlag5,
-    setFlag6,
-    setFlag8,
+    setCount2: setLastLicenseReminderAt,
+    setFlag10: setChatWorkspaceViewFlag10,
+    setFlag25: setChatWorkspaceViewFlag21,
+    setFlag5: setChatWorkspaceViewFlag5,
+    setFlag6: setChatWorkspaceViewFlag6,
+    setFlag8: setChatWorkspaceViewFlag8,
     setInitialType,
     setIsOpen,
     setPlugin,
@@ -401,23 +405,23 @@ export function useChatWorkspaceView() {
     setCurrentOpenProjectSettingsPopup,
     setData,
     setData2,
-    setFlag10,
-    setFlag11,
-    setFlag13,
-    setFlag14,
-    setFlag18,
-    setFlag2,
-    setFlag21,
-    setFlag22,
-    setFlag23,
-    setFlag25,
-    setFlag3,
-    setFlag4,
-    setFlag5,
-    setFlag6,
-    setFlag7,
-    setFlag8,
-    setFlag9,
+    setFlag10: setChatWorkspaceViewFlag10,
+    setFlag11: setChatWorkspaceViewFlag11,
+    setFlag13: setChatWorkspaceViewFlag12,
+    setFlag14: setChatWorkspaceViewFlag13,
+    setFlag18: setChatWorkspaceViewFlag15,
+    setFlag2: setChatWorkspaceViewFlag2,
+    setFlag21: setChatWorkspaceViewFlag18,
+    setFlag22: setChatWorkspaceViewFlag19,
+    setFlag23: setChatWorkspaceViewFlag20,
+    setFlag25: setChatWorkspaceViewFlag21,
+    setFlag3: setChatWorkspaceViewFlag3,
+    setFlag4: setChatWorkspaceViewFlag4,
+    setFlag5: setChatWorkspaceViewFlag5,
+    setFlag6: setChatWorkspaceViewFlag6,
+    setFlag7: setChatWorkspaceViewFlag7,
+    setFlag8: setChatWorkspaceViewFlag8,
+    setFlag9: setChatWorkspaceViewFlag9,
     setGlobalLoading,
     setInitialChatSystemMessage,
     setInitialGithubUrl,
@@ -434,11 +438,11 @@ export function useChatWorkspaceView() {
     setIsOpen9,
     setShowFirstMsgTooltip,
     setShowNotification,
-    setState2: setState,
-    setState4,
+    setState2: setChatWorkspaceViewState,
+    setState4: setChatWorkspaceViewState3,
     setSyncInitiatedOnDevice,
     setText,
-    setText3,
+    setText3: setDecryptPassword,
     setViewArchivedChats,
     shouldScrollToMessage,
     showFirstMsgTooltip,

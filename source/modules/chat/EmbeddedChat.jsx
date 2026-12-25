@@ -44,14 +44,14 @@ function EmbeddedChat({
     initialAttachmentRegistry,
   );
   const attachmentRegistryRef = useRef(attachmentRegistry);
-  const [chatID, setState] = useState(uuidv4);
-  const [errorMessage, setState2] = useState(null);
+  const [chatID, setChatID] = useState(uuidv4);
+  const [errorMessage, setErrorMessage] = useState(null);
   useScreenWakeLock(isDisabled);
   const divRef = useRef();
   const generatorRef = useRef(null);
   const documentUploadAndTextInputRef = useRef(null);
   const { availableModels, createGenerator } = useGenerator();
-  const callback = useCallback(() => {
+  const scrollToBottom = useCallback(() => {
     if (divRef.current) {
       setTimeout(() => {
         divRef.current.scrollTo({
@@ -70,36 +70,36 @@ function EmbeddedChat({
       pluginsUserSettings,
       plugins,
       getChatAttachmentRegistry: async () => attachmentRegistryRef.current,
-      saveChatAttachments: async (items2) => {
-        if (generatorRef.current !== generator) return items2;
+      saveChatAttachments: async (newAttachments) => {
+        if (generatorRef.current !== generator) return newAttachments;
         const attachmentRegistry = {
           ...attachmentRegistryRef.current,
         };
-        for (const item of items2) attachmentRegistry[item.id] ||= item;
+        for (const item of newAttachments) attachmentRegistry[item.id] ||= item;
         attachmentRegistryRef.current = attachmentRegistry;
         setAttachmentRegistry(attachmentRegistry);
-        return items2;
+        return newAttachments;
       },
     });
     generatorRef.current = generator;
-    const items3 = [];
-    function callback3(value, value2) {
-      generator.on(value, value2);
-      items3.push(() => generator.off(value, value2));
+    const cleanUpCallbacks = [];
+    function subscribe(eventName, eventHandler) {
+      generator.on(eventName, eventHandler);
+      cleanUpCallbacks.push(() => generator.off(eventName, eventHandler));
     }
-    callback3("messagesAdded", (items2) => {
-      setItems((previousItems) => [...previousItems, ...items2]);
-      callback();
+    subscribe("messagesAdded", (addedMessages) => {
+      setItems((previousItems) => [...previousItems, ...addedMessages]);
+      scrollToBottom();
     });
-    callback3("closed", () => {
+    subscribe("closed", () => {
       setIsDisabled(false);
       setTimeout(() => {
         documentUploadAndTextInputRef.current?.focus();
       }, 100);
     });
-    callback3("error", (error) => {
+    subscribe("error", (error) => {
       console.error("Error in generator:", error);
-      setState2(
+      setErrorMessage(
         error?.message ||
           _({
             id: "Vw8l6h" /* An error occurred */,
@@ -107,7 +107,14 @@ function EmbeddedChat({
       );
     });
     return generator;
-  }, [chatID, plugins, pluginsUserSettings, callback, createGenerator, _]);
+  }, [
+    chatID,
+    plugins,
+    pluginsUserSettings,
+    scrollToBottom,
+    createGenerator,
+    _,
+  ]);
   useEffect(
     () => () => {
       generatorRef.current?.stop();
@@ -139,16 +146,16 @@ function EmbeddedChat({
     [getToolResultMessage, onToolCallDetailsClick, _],
   );
   const lookupPluginByCallParam = useCallback(
-    (value) =>
-      value.pluginUUID
-        ? plugins.find((plugin) => plugin.uuid === value.pluginUUID)
-        : value.function
+    (toolCall) =>
+      toolCall.pluginUUID
+        ? plugins.find((plugin) => plugin.uuid === toolCall.pluginUUID)
+        : toolCall.function
           ? plugins.find((plugin) =>
               Array.isArray(plugin.mcpDetails?.tools)
                 ? plugin.mcpDetails.tools.some(
-                    (tool) => tool === value.function.name,
+                    (tool) => tool === toolCall.function.name,
                   )
-                : plugin.id === value.function.name,
+                : plugin.id === toolCall.function.name,
             )
           : undefined,
     [plugins],
@@ -214,9 +221,9 @@ function EmbeddedChat({
                 <ThemedButton
                   data-element-id="simple-chat-clear-context-button"
                   onClick={() => {
-                    setState(uuidv4());
+                    setChatID(uuidv4());
                     setItems([]);
-                    setState2("");
+                    setErrorMessage("");
                     setIsDisabled(false);
                     generatorRef.current?.stop();
                     generatorRef.current = null;
@@ -320,11 +327,11 @@ function EmbeddedChat({
                   },
                 });
                 setItems((previousItems) => [...previousItems, options]);
-                callback();
+                scrollToBottom();
                 setIsDisabled(true);
-                setState2(null);
+                setErrorMessage(null);
               } else
-                setState2(
+                setErrorMessage(
                   _({
                     id: "vxdlS2" /* Invalid message format */,
                   }),
@@ -350,7 +357,7 @@ function EmbeddedChat({
               },
             });
             setItems(sliced);
-            setState2("");
+            setErrorMessage("");
             setIsDisabled(true);
           }}
           disabled={isDisabled}

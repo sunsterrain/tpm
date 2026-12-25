@@ -24,7 +24,7 @@ export function useComposerShortcuts({
   persisted,
   selectedMultimodelIDs,
   setActivatePlugins,
-  setFlag12: setFlag,
+  setIsVoiceInputOpen,
   setIsTemporaryChat,
   activeThinkingOptions,
   usedToolNames,
@@ -87,7 +87,7 @@ export function useComposerShortcuts({
   useKeyboardShortcut(
     `mod+alt+${options.openVoiceInput}`,
     () => {
-      setFlag(true);
+      setIsVoiceInputOpen(true);
     },
     {
       enabled: !inert && !!options.openVoiceInput,
@@ -98,8 +98,8 @@ export function useComposerShortcuts({
   useEffect(() => {
     if (!(isFirstRender || !chatID || !persisted || isTemporaryChat)) {
       ChatUtilities__3("saveChat");
-      chatController.saveChat((value6) => ({
-        createdAt: value6.createdAt || new Date(),
+      chatController.saveChat((previousChat) => ({
+        createdAt: previousChat.createdAt || new Date(),
         model: fallbackModel,
         modelInfo: Lodash.default.pick(modelInfo, ["title", "id", "iconUrl"]),
         character: fallbackCharacter

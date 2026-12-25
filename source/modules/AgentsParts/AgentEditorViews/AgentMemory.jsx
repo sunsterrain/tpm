@@ -26,7 +26,7 @@ import { LinkButton } from "../../components/ui/LinkButton.jsx";
 export function AgentMemory({
   showMemorySection,
   agentEditorRenderers,
-  D10,
+  _,
   enabled6: enabled,
   renderSpan,
   setEnabled6: setEnabled,
@@ -37,9 +37,9 @@ export function AgentMemory({
   agentEditorState2,
   enabled2,
   shouldSyncTrainingFiles,
-  amount: value,
+  amount,
   setState,
-  tG: tG2,
+  tG: addTrainingFiles,
   knowledgeBaseTags,
   showKnowledgeBaseSection,
   agentEditorState3,
@@ -70,13 +70,13 @@ export function AgentMemory({
       {showMemorySection
         ? agentEditorRenderers({
             sectionCode: "memory",
-            title: D10({
+            title: _({
               id: "v8o-Rn" /* Memory */,
             }),
             indicator: () => {
               if (enabled)
                 return renderSpan(
-                  D10({
+                  _({
                     id: "Z5HWHd" /* On */,
                   }),
                 );
@@ -86,10 +86,10 @@ export function AgentMemory({
                 <LabeledToggleSwitch
                   data-element-id="agents-editor-memory-checkbox"
                   className="text-gray-200"
-                  label={D10({
+                  label={_({
                     id: "E-mN6o" /* Use memory for this agent */,
                   })}
-                  description={D10({
+                  description={_({
                     id: "wuBXUn" /* Allow this agent to use its own private memories. */,
                   })}
                   enabled={enabled}
@@ -109,7 +109,7 @@ export function AgentMemory({
       {agentEditorStateValue
         ? agentEditorRenderers({
             sectionCode: "training-files",
-            title: D10({
+            title: _({
               id: "cy9hKy" /* Training files */,
             }),
             indicator: () => {
@@ -154,10 +154,10 @@ export function AgentMemory({
                               accumulator + item.metadata?.estimatedTokens || 0,
                             0,
                           ) >
-                        value
+                        amount
                       ) {
                         toast.error(
-                          D10({
+                          _({
                             id: "vhyRqG" /* The total length of your training files is too big for the selected model. Please remove s... */,
                           }),
                         );
@@ -178,7 +178,7 @@ export function AgentMemory({
                       className="text-red-500 font-semibold hover:underline"
                       onConfirmed={() => {
                         setState([]);
-                        tG2(agentEditorState);
+                        addTrainingFiles(agentEditorState);
                       }}
                     >
                       <Trans id="yYxB17" /* Clear all */ />
@@ -193,9 +193,11 @@ export function AgentMemory({
                         showDownload={true}
                         onRemove={() => {
                           setState((items) =>
-                            items.filter((item2, index2) => index2 !== index),
+                            items.filter(
+                              (file, fileIndex) => fileIndex !== index,
+                            ),
                           );
-                          tG2([attachmentFile]);
+                          addTrainingFiles([attachmentFile]);
                         }}
                         key={attachmentFile.id}
                       />
@@ -209,22 +211,22 @@ export function AgentMemory({
       {knowledgeBaseTags && showKnowledgeBaseSection
         ? agentEditorRenderers({
             sectionCode: "knowledge-base-access",
-            title: D10({
+            title: _({
               id: "P0InwF" /* Knowledge base access */,
             }),
             indicator: () =>
               renderSpan(
                 agentEditorState3 === "NONE"
-                  ? D10({
+                  ? _({
                       id: "oPoLg-" /* No access */,
                     })
                   : agentEditorState3 === "WITH_TAGS"
-                    ? D10({
+                    ? _({
                         id: "7M6lLY" /* Access with tags */,
                       })
                     : agentEditorState3 === "ALL" ||
                         agentEditorState3 === undefined
-                      ? D10({
+                      ? _({
                           id: "y24CQi" /* Access all data */,
                         })
                       : "?",
@@ -285,10 +287,10 @@ export function AgentMemory({
                         }))}
                         placeholder={
                           knowledgeBaseTags?.loading
-                            ? D10({
+                            ? _({
                                 id: "Z3FXyt" /* Loading... */,
                               })
-                            : D10({
+                            : _({
                                 id: "eCy9ZM" /* Please select tags */,
                               })
                         }
@@ -316,7 +318,7 @@ export function AgentMemory({
       {showDynamicContextSection
         ? agentEditorRenderers({
             sectionCode: "dynamic-context",
-            title: D10({
+            title: _({
               id: "tonI3H" /* Dynamic context */,
             }),
             indicator: () => {
@@ -346,7 +348,7 @@ export function AgentMemory({
         : null}
       {agentEditorRenderers({
         sectionCode: "few-shot-prompting",
-        title: D10({
+        title: _({
           id: "ZFQJCK" /* Few-shot prompting */,
         }),
         indicator: () => {
@@ -386,7 +388,8 @@ export function AgentMemory({
                             onConfirmed={() => {
                               setState3((items) =>
                                 items.filter(
-                                  (item2, index2) => index2 !== index,
+                                  (example, exampleIndex) =>
+                                    exampleIndex !== index,
                                 ),
                               );
                             }}
@@ -405,16 +408,16 @@ export function AgentMemory({
                           layout="animated"
                           className="dark:border-gray-500 dark:focus:border-blue-500"
                           rows={3}
-                          placeholder={D10({
+                          placeholder={_({
                             id: "QOqjv5" /* User message */,
                           })}
                           onKeyDown={handleTextAreaFieldKeyDown}
                           value={item.userText}
                           onChange={(event) => {
                             setState3((items) => {
-                              const items2 = [...items];
-                              items2[index].userText = event.target.value;
-                              return items2;
+                              const nextItems = [...items];
+                              nextItems[index].userText = event.target.value;
+                              return nextItems;
                             });
                           }}
                         />
@@ -433,16 +436,17 @@ export function AgentMemory({
                           layout="animated"
                           className="dark:border-gray-600"
                           rows={3}
-                          placeholder={D10({
+                          placeholder={_({
                             id: "4rpXj6" /* Assistant response */,
                           })}
                           onKeyDown={handleTextAreaFieldKeyDown}
                           value={item.assistantText}
                           onChange={(event) => {
                             setState3((items) => {
-                              const items2 = [...items];
-                              items2[index].assistantText = event.target.value;
-                              return items2;
+                              const nextItems = [...items];
+                              nextItems[index].assistantText =
+                                event.target.value;
+                              return nextItems;
                             });
                           }}
                         />

@@ -12,23 +12,23 @@ import { TOOLBOX_PLUGIN } from "../Toolbox.jsx";
 export function InitializeDefaultPlugins() {
   const [enabledPluginsMap, setEnabledPluginsMap] = useEnabledPluginsMap3({});
   const [pluginsFilled, setPluginsFilled] = usePluginsFilled(false);
-  const [installedPlugins, setInstalledPlugins, value2] =
+  const [installedPlugins, setInstalledPlugins, arePluginsLoaded] =
     useInstalledPlugins(null);
   const [userPluginSettings, setUserPluginSettings] = useUserPluginSettings2(
     {},
   );
   const { managed } = useChatRuntimeContext().serverHostConfig;
   useEffect(() => {
-    if (!managed && value2 && installedPlugins !== null) {
+    if (!managed && arePluginsLoaded && installedPlugins !== null) {
       try {
         setEnabledPluginsMap((previousEnabledPluginsMap = {}) => {
-          const record = {};
+          const addedSettings = {};
           const found = getProviderTools().find(
             (providerTool) =>
               providerTool.providerToolID === "PROVIDER_WEB_SEARCH",
           );
           if (found && previousEnabledPluginsMap[found.id] === undefined) {
-            record[found.id] = {
+            addedSettings[found.id] = {
               enabled: true,
             };
           }
@@ -36,14 +36,14 @@ export function InitializeDefaultPlugins() {
             TOOLBOX_PLUGIN.turnedOnByDefault &&
             previousEnabledPluginsMap[TOOLBOX_PLUGIN.id] === undefined
           ) {
-            record[TOOLBOX_PLUGIN.id] = {
+            addedSettings[TOOLBOX_PLUGIN.id] = {
               enabled: true,
             };
           }
-          return Object.keys(record).length
+          return Object.keys(addedSettings).length
             ? {
                 ...previousEnabledPluginsMap,
-                ...record,
+                ...addedSettings,
               }
             : previousEnabledPluginsMap;
         });
@@ -55,7 +55,7 @@ export function InitializeDefaultPlugins() {
         setInstalledPlugins((previousInstalledPlugins) =>
           [...filtered, ...previousInstalledPlugins].filter(
             (item, index, list) =>
-              list.findIndex((item2) => item2.uuid === item.uuid) === index,
+              list.findIndex((plugin) => plugin.uuid === item.uuid) === index,
           ),
         );
         setPluginsFilled(true);
@@ -63,6 +63,6 @@ export function InitializeDefaultPlugins() {
         console.error(error);
       }
     }
-  }, [installedPlugins, value2, userPluginSettings]);
+  }, [installedPlugins, arePluginsLoaded, userPluginSettings]);
   return null;
 }

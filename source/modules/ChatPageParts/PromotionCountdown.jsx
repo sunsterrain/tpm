@@ -32,14 +32,14 @@ export function PromotionCountdown({ className, promotion = null }) {
     return () => clearInterval(setIntervalResult);
   }, [endsAt, advertisedEndDate]);
   if (state === null) return null;
-  const value = Math.max(0, Math.floor(state / 1e3));
+  const totalSeconds = Math.max(0, Math.floor(state / 1e3));
   const { days, hours, minutes, seconds } = {
-    days: Math.floor(value / 86400),
-    hours: (handlePadStart = (value2) => String(value2).padStart(2, "0"))(
-      Math.floor((value % 86400) / 3600),
+    days: Math.floor(totalSeconds / 86400),
+    hours: (handlePadStart = (amount) => String(amount).padStart(2, "0"))(
+      Math.floor((totalSeconds % 86400) / 3600),
     ),
-    minutes: handlePadStart(Math.floor((value % 3600) / 60)),
-    seconds: handlePadStart(value % 60),
+    minutes: handlePadStart(Math.floor((totalSeconds % 3600) / 60)),
+    seconds: handlePadStart(totalSeconds % 60),
   };
   return (
     <div

@@ -3,13 +3,13 @@ import { keyCodeToKey } from "../ChatPage.jsx";
 import { captureException } from "@sentry/browser";
 export function useKeyboardShortcut(
   text,
-  value,
+  handler,
   { enabled = true, preventDefault = true, enableOnFormTags = false } = {},
 ) {
-  const ref = useRef(value);
+  const ref = useRef(handler);
   useEffect(() => {
-    ref.current = value;
-  }, [value]);
+    ref.current = handler;
+  }, [handler]);
   useEffect(() => {
     if (!enabled || !ref.current) return;
     const handleKeydown = (event) => {

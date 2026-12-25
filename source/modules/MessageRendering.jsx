@@ -24,8 +24,8 @@ const REMARK_PLUGINS = [
     },
   ],
   function () {
-    return (value) => {
-      value.children = value.children.map((item) =>
+    return (tree) => {
+      tree.children = tree.children.map((item) =>
         item.type === "definition"
           ? {
               type: "paragraph",
@@ -41,13 +41,13 @@ const REMARK_PLUGINS = [
     };
   },
   function () {
-    return (value) => {
-      const callback = (value2) => {
-        if (value2.type === "tableCell" && value2.children) {
-          for (let index = value2.children.length - 1; index >= 0; index--) {
-            const value3 = value2.children[index];
-            if (value3.type === "html") {
-              const parts = value3.value.split(/(<br\s*\/?>)/gi);
+    return (tree) => {
+      const visitNode = (node) => {
+        if (node.type === "tableCell" && node.children) {
+          for (let index = node.children.length - 1; index >= 0; index--) {
+            const childNode = node.children[index];
+            if (childNode.type === "html") {
+              const parts = childNode.value.split(/(<br\s*\/?>)/gi);
               if (parts.length > 1) {
                 const mapped = parts.filter(Boolean).map((part) =>
                   /<br\s*\/?>/i.test(part)
@@ -59,16 +59,16 @@ const REMARK_PLUGINS = [
                         value: part,
                       },
                 );
-                value2.children.splice(index, 1, ...mapped);
+                node.children.splice(index, 1, ...mapped);
               }
             }
           }
         }
-        if (value2.children) {
-          value2.children.forEach(callback);
+        if (node.children) {
+          node.children.forEach(visitNode);
         }
       };
-      callback(value);
+      visitNode(tree);
     };
   },
 ];

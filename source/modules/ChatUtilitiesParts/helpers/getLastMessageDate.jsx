@@ -1,7 +1,7 @@
 import * as Lodash from "lodash";
 export const latestDate = (items) =>
-  Lodash.default.maxBy(items.filter(Boolean), (value2) =>
-    new Date(value2).getTime(),
+  Lodash.default.maxBy(items.filter(Boolean), (date) =>
+    new Date(date).getTime(),
   );
 export const getLastMessageDate = (message) => {
   if (message?.type !== "tm_multi_responses") return message?.createdAt;

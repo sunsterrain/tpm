@@ -220,7 +220,7 @@ function SkillPreviewList({
   completedNames,
   failedName,
 }) {
-  const { _: _10 } = useLingui();
+  const { _: translate } = useLingui();
   const completedNames2 = completedNames || new Set();
   const filtered = previews
     .map((preview) => preview.catalogueEntry?.skill?.name)
@@ -293,7 +293,7 @@ function SkillPreviewList({
                   <SidebarIconButton
                     className="w-5 h-5 text-green-600 dark:text-green-400"
                     data-tooltip-id="global"
-                    data-tooltip-content={_10({
+                    data-tooltip-content={translate({
                       id: "eQkgKV" /* Installed */,
                     })}
                   />
@@ -303,7 +303,7 @@ function SkillPreviewList({
                   <AlertCircleIcon
                     className="w-5 h-5 text-red-600 dark:text-red-400"
                     data-tooltip-id="global"
-                    data-tooltip-content={_10({
+                    data-tooltip-content={translate({
                       id: "Eje-qh" /* Install failed */,
                     })}
                   />

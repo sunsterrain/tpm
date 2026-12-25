@@ -20,7 +20,7 @@ import { ModelFieldLabel } from "../../components/blocks/ModelFieldLabel.jsx";
 import { ModelSectionHeading } from "../../components/blocks/ModelSectionHeading.jsx";
 export function ModelHeaders({
   filteredHeaderRows,
-  Z10,
+  _,
   locked,
   setState,
   bodyRows,
@@ -28,7 +28,7 @@ export function ModelHeaders({
   showProxyOptions,
   enabled,
   setEnabled,
-  eQ: eQ2,
+  eQ: proxyExpiryHours,
   setState3,
 }) {
   return (
@@ -53,7 +53,7 @@ export function ModelHeaders({
                 dir="ltr"
                 data-element-id="custom-model-header-key-input"
                 type="text"
-                placeholder={Z10({
+                placeholder={_({
                   id: "F6Go3M" /* Header Key */,
                 })}
                 className={joinClassNames(
@@ -73,7 +73,7 @@ export function ModelHeaders({
                 <SecretInput
                   data-element-id="custom-model-header-value-input"
                   type="text"
-                  placeholder={Z10({
+                  placeholder={_({
                     id: "BCL8Ot" /* Header Value */,
                   })}
                   className={modelInputClasses}
@@ -168,7 +168,7 @@ export function ModelHeaders({
                   dir="ltr"
                   data-element-id="custom-model-body-param-key-input"
                   type="text"
-                  placeholder={Z10({
+                  placeholder={_({
                     id: "8B-pY5" /* Property */,
                   })}
                   className={modelInputClasses}
@@ -186,7 +186,7 @@ export function ModelHeaders({
                 dir="ltr"
                 data-element-id="custom-model-body-param-value-input"
                 type="text"
-                placeholder={Z10({
+                placeholder={_({
                   id: "i-CFi4" /* Property Value */,
                 })}
                 className={joinClassNames(
@@ -258,7 +258,7 @@ export function ModelHeaders({
               data-element-id="custom-model-proxy-checkbox"
               enabled={enabled}
               setEnabled={setEnabled}
-              label={Z10({
+              label={_({
                 id: "7aE5UL" /* Route requests via TypingMind Cloud */,
               })}
             />
@@ -274,24 +274,24 @@ export function ModelHeaders({
                       modelInputClasses,
                       "!w-auto !pe-8",
                     )}
-                    value={eQ2 === null ? "never" : "custom"}
+                    value={proxyExpiryHours === null ? "never" : "custom"}
                     onChange={(event) =>
                       setState3(event.target.value === "never" ? null : 24)
                     }
                     disabled={locked}
                   >
                     <option value="never">
-                      {Z10({
+                      {_({
                         id: "O1Aswy" /* Never expires */,
                       })}
                     </option>
                     <option value="custom">
-                      {Z10({
+                      {_({
                         id: "80MShm" /* Custom duration */,
                       })}
                     </option>
                   </select>
-                  {eQ2 !== null ? (
+                  {proxyExpiryHours !== null ? (
                     <>
                       <input
                         data-element-id="custom-model-proxy-expiration-hours-input"
@@ -299,7 +299,7 @@ export function ModelHeaders({
                         min="1"
                         max="720"
                         className={joinClassNames(modelInputClasses, "!w-24")}
-                        value={eQ2}
+                        value={proxyExpiryHours}
                         onChange={(event) =>
                           setState3(
                             Math.max(
@@ -317,7 +317,7 @@ export function ModelHeaders({
                   ) : null}
                 </Row>
                 <Paragraph scale="xs" tone="soft">
-                  {eQ2 !== null ? (
+                  {proxyExpiryHours !== null ? (
                     <Trans
                       id="YRSh_F" /* TypingMind AI Gateway will be automatically disabled after this time (1-720 hours). */
                     />

@@ -14,10 +14,10 @@ import "../../ChatPage.jsx";
 import "../../Account.jsx";
 import "../../LocaleCookie.jsx";
 export function useChatWorkspaceHandleNewChatRequested({
-  recordResultCallback: callback3,
-  recordResultCallback2: callback4,
-  recordResultCallback3: callback5,
-  callback6,
+  recordResultCallback: mergeUpdatedChats,
+  recordResultCallback2: setChatsArchived,
+  recordResultCallback3: refreshChats,
+  callback6: remindBackup,
   chatControllersRef,
   chatID,
   chatStoreRef,
@@ -49,21 +49,21 @@ export function useChatWorkspaceHandleNewChatRequested({
     ]);
   }, []);
   const handleAddChats2 = useCallback(
-    async (value) => {
+    async (chat) => {
       initialChatIdRef.current = createShortId();
       setSentFirstMessage(true);
-      await chatStoreRef.current.addChats([value]);
-      await callback5();
+      await chatStoreRef.current.addChats([chat]);
+      await refreshChats();
       setViewArchivedChats(false);
-      if (value.title) {
-        setText(value.title);
+      if (chat.title) {
+        setText(chat.title);
       }
       if (!window.location.hash.startsWith("#chat=")) {
-        window.location.hash = "#chat=" + value.id;
+        window.location.hash = "#chat=" + chat.id;
       }
-      callback6();
+      remindBackup();
     },
-    [callback6, setText, setSentFirstMessage, callback5],
+    [remindBackup, setText, setSentFirstMessage, refreshChats],
   );
   const updateCurrentTab = (currentTab) => {
     setCurrentTab(currentTab);
@@ -114,15 +114,15 @@ export function useChatWorkspaceHandleNewChatRequested({
     [handleAddChats2, setLastOpenedChatID],
   );
   const handleNewChatRequested2 = useCallback(
-    (value) => {
+    (folder) => {
       const shortId = createShortId();
       const characterByID = findCharacterByID?.(
-        value.settings?.assignedAgentID,
+        folder.settings?.assignedAgentID,
       );
       handleNewChatRequested({
         clonedChat: {
           newID: shortId,
-          folderID: value.id,
+          folderID: folder.id,
           messages: [],
           preview: i18n._({
             id: "hIQkLb" /* New chat */,
@@ -158,7 +158,7 @@ export function useChatWorkspaceHandleNewChatRequested({
         ...previousDeletedChatIDs,
         ...items,
       ]);
-      await callback5();
+      await refreshChats();
       setChatID((previousChatID) => {
         if (items.includes(previousChatID)) {
           handleNewChatRequested();
@@ -167,35 +167,35 @@ export function useChatWorkspaceHandleNewChatRequested({
       });
       scheduleSync();
     },
-    [callback5, scheduleSync, setDeletedChatIDs, handleNewChatRequested],
+    [refreshChats, scheduleSync, setDeletedChatIDs, handleNewChatRequested],
   );
-  const callback10 = useCallback(
-    async (value) => {
-      callback4(value, true);
+  const archiveChats = useCallback(
+    async (chatIDs) => {
+      setChatsArchived(chatIDs, true);
     },
-    [callback4],
+    [setChatsArchived],
   );
-  const callback11 = useCallback(
-    async (value, value3) => {
-      const chatController = getChatController(value);
-      const value4 = await chatController.bulkUpdateChatFields({
-        [value]: value3,
+  const updateChatFields = useCallback(
+    async (targetChatID, fields) => {
+      const chatController = getChatController(targetChatID);
+      const updatedChat = await chatController.bulkUpdateChatFields({
+        [targetChatID]: fields,
       });
       if (!(chatController === chatControllersRef.current)) {
-        callback3(value4);
+        mergeUpdatedChats(updatedChat);
         scheduleSync();
       }
-      return value4;
+      return updatedChat;
     },
-    [callback3, scheduleSync],
+    [mergeUpdatedChats, scheduleSync],
   );
   const handleSaveSharedChatCopy = useCallback(
-    (value) =>
+    (sharedChat) =>
       saveSharedChatCopy(
         {
           requiresManagedProvider,
         },
-        value,
+        sharedChat,
       ),
     [requiresManagedProvider],
   );
@@ -215,7 +215,7 @@ export function useChatWorkspaceHandleNewChatRequested({
     [chatID, handleNewChatRequested, handleSaveSharedChatCopy],
   );
   const handleRestoreChatSnapshot = useCallback(
-    (value) =>
+    (snapshot) =>
       restoreChatSnapshot(
         {
           handleSaveSharedChatCopy,
@@ -224,7 +224,7 @@ export function useChatWorkspaceHandleNewChatRequested({
           setIsOpen12: setIsOpen,
           setState4,
         },
-        value,
+        snapshot,
       ),
     [chatID, handleNewChatRequested, handleSaveSharedChatCopy],
   );
@@ -265,8 +265,8 @@ export function useChatWorkspaceHandleNewChatRequested({
     [handleNewChatRequested, handleSaveSharedChatCopy],
   );
   return {
-    callback10,
-    callback11,
+    callback10: archiveChats,
+    callback11: updateChatFields,
     callback7: handleAddChats2,
     callback8: updateCurrentTab,
     callback9: handleDeleteChatsByIDs,

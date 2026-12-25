@@ -1,7 +1,7 @@
 import { getAppStorage } from "../../Storage.jsx";
 export async function clearAllStorageEntries() {
   const mapped = (await getAppStorage().entries()).map(
-    ([value2, value3]) => value2,
+    ([key, entryValue]) => key,
   );
   await getAppStorage().delMany(mapped);
 }

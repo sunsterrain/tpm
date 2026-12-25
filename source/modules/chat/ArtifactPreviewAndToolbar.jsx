@@ -70,7 +70,7 @@ const presignSyncedAttachments = async (items) => {
             : [item.id, null];
         }),
       )
-    ).filter(([, value]) => value),
+    ).filter(([, entryValue]) => entryValue),
   );
 };
 function WidthHeightView({
@@ -181,8 +181,8 @@ function ArtifactPreviewAndToolbar({
   const { _ } = useLingui();
   const contentHeight2 =
     contentHeight || Math.min(data.inputParams?.canvasHeight || 400, 1e3);
-  const [flag, setFlag] = useState(false);
-  const [selected, setFlag2] = useState(false);
+  const [isCopied, setIsCopied] = useState(false);
+  const [selected, setSelected] = useState(false);
   const isMissing = !IS_SELF_HOSTED_BUILD;
   const iframeRef = useRef(null);
   const { html, hasMissingAttachments } = (function (html) {
@@ -192,11 +192,11 @@ function ArtifactPreviewAndToolbar({
     const [state, setState] = useState(null);
     useEffect(() => {
       if (!items.length) return;
-      let flag3 = false;
+      let isCancelled = false;
       presignSyncedAttachments(
         items.map((item) => attachmentRegistry?.[item]).filter(Boolean),
       ).then((urls) => {
-        if (!flag3) {
+        if (!isCancelled) {
           setState({
             source: html,
             knownIDsKey: joined,
@@ -209,7 +209,7 @@ function ArtifactPreviewAndToolbar({
         }
       });
       return () => {
-        flag3 = true;
+        isCancelled = true;
       };
     }, [html, joined]);
     if (!items.length) {
@@ -231,7 +231,7 @@ function ArtifactPreviewAndToolbar({
       iframeRef.current.srcdoc = html;
     }
   }, [selected, html]);
-  const items2 = [
+  const viewOptions = [
     {
       key: "preview",
       label: _({
@@ -239,7 +239,7 @@ function ArtifactPreviewAndToolbar({
       }),
       icon: <EyeIcon className="w-4 h-4 shrink-0" />,
       selected: !selected,
-      onClick: () => setFlag2(false),
+      onClick: () => setSelected(false),
     },
     {
       key: "code",
@@ -248,28 +248,28 @@ function ArtifactPreviewAndToolbar({
       }),
       icon: <CodeFileIcon className="w-4 h-4 shrink-0" />,
       selected,
-      onClick: () => setFlag2(true),
+      onClick: () => setSelected(true),
     },
   ];
   const filtered = [
     {
       key: "copy",
-      label: flag
+      label: isCopied
         ? _({
             id: "PiH3UR" /* Copied! */,
           })
         : _({
             id: "NmPNJJ" /* Copy code */,
           }),
-      icon: flag ? (
+      icon: isCopied ? (
         <CheckIcon className="w-4 h-4 shrink-0 text-green-600 dark:text-green-400" />
       ) : (
         <OverlappingSquaresIcon className="w-4 h-4 shrink-0" />
       ),
       onClick: () => {
         if (html !== null) {
-          setFlag(true);
-          setTimeout(() => setFlag(false), 2e3);
+          setIsCopied(true);
+          setTimeout(() => setIsCopied(false), 2e3);
           navigator.clipboard.writeText(html);
           toast.success(
             _({
@@ -297,18 +297,18 @@ function ArtifactPreviewAndToolbar({
             } else {
               (({ source }) => {
                 const url = (({ host } = {}) => {
-                  let value2;
-                  const text3 = String(
-                    (value2 = String(
+                  let hostWithPort;
+                  const hostname = String(
+                    (hostWithPort = String(
                       (host ?? window.location.host) || "",
                     ).toLowerCase()) || "",
                   )
                     .split(":")[0]
                     .toLowerCase();
                   if (
-                    LOCAL_SANDBOX_HOSTS.includes(value2) ||
-                    text3 === LOCAL_SANDBOX_DOMAIN ||
-                    text3.endsWith("." + LOCAL_SANDBOX_DOMAIN)
+                    LOCAL_SANDBOX_HOSTS.includes(hostWithPort) ||
+                    hostname === LOCAL_SANDBOX_DOMAIN ||
+                    hostname.endsWith("." + LOCAL_SANDBOX_DOMAIN)
                   )
                     return "http://localhost:8151/sandbox";
                   const lowerCased = crypto
@@ -327,10 +327,13 @@ function ArtifactPreviewAndToolbar({
                 port.moveTo(0, 0);
                 port.resizeTo(screen.availWidth, screen.availHeight);
                 const origin = new URL(url).origin;
-                const handleMessage = (value2) => {
+                const handleMessage = (messageEvent) => {
                   if (
-                    !(value2.source !== port || value2.origin !== origin) &&
-                    value2.data?.type === "tm-artifact-sandbox-ready"
+                    !(
+                      messageEvent.source !== port ||
+                      messageEvent.origin !== origin
+                    ) &&
+                    messageEvent.data?.type === "tm-artifact-sandbox-ready"
                   ) {
                     port.postMessage(
                       {
@@ -420,7 +423,7 @@ function ArtifactPreviewAndToolbar({
           />
         ) : null}
         <div className="ms-auto hidden gap-0.5 rounded-[9.5px] bg-slate-100 p-0.5 dark:bg-white/15 sm:inline-flex">
-          {items2.map((item) => (
+          {viewOptions.map((item) => (
             <button
               data-element-id="artifact-toolbar-view-button"
               data-element-key={item.key}
@@ -490,7 +493,7 @@ function ArtifactPreviewAndToolbar({
             transition={true}
             className="z-[80] w-60 origin-top-right rounded-xl bg-white p-2 shadow-lg ring-1 ring-slate-200 transition focus:outline-none [--anchor-gap:4px] data-[closed]:scale-95 data-[closed]:opacity-0 data-[enter]:duration-100 data-[enter]:ease-out data-[leave]:duration-75 data-[leave]:ease-in dark:bg-zinc-900 dark:text-gray-100 dark:ring-white/[15%]"
           >
-            {items2.map((item) => (
+            {viewOptions.map((item) => (
               <MenuItem key={item.key}>
                 <button
                   data-element-id="artifact-toolbar-view-menu-item"

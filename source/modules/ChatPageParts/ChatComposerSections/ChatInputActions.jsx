@@ -11,11 +11,11 @@ export function ChatInputActions({
   buttonRef2,
   selectModel,
   focusTextInput,
-  callback33,
-  callback37,
+  ensureReadyToSend,
+  saveEditedMessage,
   handleThemedButtonClick,
   cancelWaitingSend,
-  callback7,
+  openDraftEditor: openEditor,
   chatFeatures,
   content,
   edittingIndex,
@@ -26,7 +26,7 @@ export function ChatInputActions({
   fallbackModel,
   isVoiceInputButtonOpen,
   handleMessageContentUpdate,
-  helper4,
+  cancelEditing,
   handleThemedButtonClick2,
   handleAttachmentsParsed,
   handleSelected,
@@ -34,11 +34,11 @@ export function ChatInputActions({
   hiddenInputActions,
   inert,
   isChatFeatureEnabledResult3: isChatFeatureEnabledResult,
-  isMissing10: isMissing,
-  hasOutputSettings: isMissing2,
-  isMissing3,
-  canUseOwnKeys: isMissing6,
-  canToggleThinking: isMissing8,
+  hasDraftContent,
+  hasOutputSettings,
+  shouldShowDraftEditorButton,
+  canUseOwnKeys,
+  canToggleThinking,
   supportedReasoningEfforts,
   loading,
   messages,
@@ -54,10 +54,10 @@ export function ChatInputActions({
   renderShortcut,
   setEnableBackgroundMode,
   setEnterToSend,
-  setFlag12: setFlag,
-  setFlag3,
-  setFlag4,
-  setFlag6,
+  setIsVoiceInputOpen,
+  setIsOutputSettingsOpen,
+  setIsCharacterListOpen,
+  setIsPromptLibraryOpen,
   setIsOpen,
   setOpenEditorClicked,
   showEstimatedCost2: showEstimatedCost,
@@ -67,7 +67,7 @@ export function ChatInputActions({
   systemModels,
   attachmentTotals,
   updateThinkingOptions,
-  value32,
+  clientSideModel,
   voiceAutoSend,
 }) {
   return (
@@ -84,7 +84,7 @@ export function ChatInputActions({
         edittingIndex={edittingIndex}
         isChatFeatureEnabledResult={isChatFeatureEnabledResult}
         handleSelected={handleSelected}
-        setFlag={setFlag3}
+        setIsOutputSettingsOpen={setIsOutputSettingsOpen}
         systemCharacters={systemCharacters}
         orgPrompts={orgPrompts}
         orgModelSettings={orgModelSettings}
@@ -96,11 +96,11 @@ export function ChatInputActions({
         fallbackCharacter={fallbackCharacter}
         hiddenInputActions={hiddenInputActions}
         buttonRef2={buttonRef2}
-        setFlag2={setFlag4}
+        setIsCharacterListOpen={setIsCharacterListOpen}
         buttonRef={buttonRef}
-        setFlag3={setFlag6}
+        setIsPromptLibraryOpen={setIsPromptLibraryOpen}
         setIsOpen={setIsOpen}
-        isMissing={isMissing2}
+        hasOutputSettings={hasOutputSettings}
         uploadDocumentButtonRef={uploadDocumentButtonRef}
         handleAttachmentsParsed={handleAttachmentsParsed}
         messages={messages}
@@ -111,15 +111,15 @@ export function ChatInputActions({
         handleMessageContentUpdate={handleMessageContentUpdate}
         textInputRef={textInputRef}
         focusTextInput={focusTextInput}
-        callback={callback33}
+        ensureReadyToSend={ensureReadyToSend}
         appendReplyAndSubmit={appendReplyAndSubmit}
-        setFlag4={setFlag}
+        setIsVoiceInputOpen={setIsVoiceInputOpen}
         isVoiceInputButtonOpen={isVoiceInputButtonOpen}
         renderShortcut={renderShortcut}
-        isMissing2={isMissing6}
+        canUseOwnKeys={canUseOwnKeys}
         enableKB={enableKB}
         setEnableKB={setEnableKB}
-        isMissing3={isMissing8}
+        canToggleThinking={canToggleThinking}
         activeThinkingOptions={activeThinkingOptions}
         modelParameters={modelParameters}
         supportedReasoningEfforts={supportedReasoningEfforts}
@@ -127,8 +127,8 @@ export function ChatInputActions({
         modelInfo={modelInfo}
         enableBackgroundMode={enableBackgroundMode}
         setEnableBackgroundMode={setEnableBackgroundMode}
-        isMissing4={isMissing3}
-        ng2={callback7}
+        shouldShowDraftEditorButton={shouldShowDraftEditorButton}
+        openEditor={openEditor}
         setOpenEditorClicked={setOpenEditorClicked}
         openEditorClicked={openEditorClicked}
         fallbackModel={fallbackModel}
@@ -138,23 +138,23 @@ export function ChatInputActions({
       <SendControls
         loading={loading}
         edittingIndex={edittingIndex}
-        isMissing={isMissing}
+        isMissing={hasDraftContent}
         handleThemedButtonClick={handleThemedButtonClick2}
         inert={inert}
         attachmentTotals={attachmentTotals}
         cancelWaitingSend={cancelWaitingSend}
         focusTextInput={focusTextInput}
-        lF={value32}
+        lF={clientSideModel}
         handleThemedButtonClick2={handleThemedButtonClick}
         messages={messages}
         enterToSend={enterToSend}
         setEnterToSend={setEnterToSend}
         handleMessageContentUpdate={handleMessageContentUpdate}
         textInputRef={textInputRef}
-        callback={callback37}
+        callback={saveEditedMessage}
         content={content}
         draftAttachments={draftAttachments}
-        on={helper4}
+        on={cancelEditing}
       />
     </SplitRow>
   );

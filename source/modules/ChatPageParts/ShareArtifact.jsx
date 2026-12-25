@@ -30,34 +30,34 @@ export function ShareArtifact({
   onOpenManageSharedLinks,
   showManageSharedLinks,
 }) {
-  const [showLoadingSpinner, setFlag] = useState(false);
+  const [showLoadingSpinner, setShowLoadingSpinner] = useState(false);
   const [text, setText] = useState("");
-  const [text2, setText2] = useState("");
-  const [flag2, setFlag2] = useState(false);
+  const [warningText, setWarningText] = useState("");
+  const [isStorageLimitReached, setIsStorageLimitReached] = useState(false);
   const { i18n } = useLingui();
   const chatRuntimeContext = useChatRuntimeContext();
   const { attachmentRegistry } = useAttachmentViewer();
-  const [value, setValue] = useState("");
-  const [flag3, setFlag3] = useState(false);
-  const [title, setValue2] = useState(
+  const [shareURL, setShareURL] = useState("");
+  const [isCopied, setIsCopied] = useState(false);
+  const [title, setTitle] = useState(
     title2 ||
       CoreI18n._({
         id: "xdkqLV" /* Artifact */,
       }),
   );
-  const [value3, setValue3] = useState("");
+  const [description, setDescription] = useState("");
   const isMissing = !chatRuntimeContext.userCanUse?.("share");
   const handleClick = () => onOpenManageSharedLinks?.(shareTypes.ARTIFACT);
   const handleClick2 = () => {
-    navigator.clipboard?.writeText(value);
-    setFlag3(true);
-    setTimeout(() => setFlag3(false), 2e3);
+    navigator.clipboard?.writeText(shareURL);
+    setIsCopied(true);
+    setTimeout(() => setIsCopied(false), 2e3);
   };
   const handleClick3 = async () => {
-    setFlag(true);
+    setShowLoadingSpinner(true);
     setText("");
-    setFlag2(false);
-    setText2("");
+    setIsStorageLimitReached(false);
+    setWarningText("");
     try {
       const options = {};
       for (const attachmentRefId of extractAttachmentRefIds(source)) {
@@ -101,7 +101,7 @@ export function ShareArtifact({
             );
           }
           if (!metadata.base64) {
-            setText2(
+            setWarningText(
               CoreI18n._({
                 id: "DmQp1t" /* Some attachments are not available. The artifact will be shared without them. */,
               }),
@@ -125,7 +125,7 @@ export function ShareArtifact({
             attachmentRegistry: options,
             inputParams,
             title: title.trim() || title2 || "Artifact",
-            description: value3.trim(),
+            description: description.trim(),
           }),
           headers: {
             "Content-Type": "application/json",
@@ -184,7 +184,7 @@ export function ShareArtifact({
           return;
         }
         if (responseData.error === "artifact_storage_limit") {
-          setFlag2(true);
+          setIsStorageLimitReached(true);
         }
         const NumberResult2 = Number(responseData.maxBytes);
         if (
@@ -210,16 +210,16 @@ export function ShareArtifact({
         return;
       }
       const responseData = await response.json();
-      const value4 =
+      const artifactURL =
         getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
         "/artifacts/" +
         responseData.id;
-      setValue(value4);
+      setShareURL(artifactURL);
     } catch (error) {
       setText(i18n._(messageFWsBTs3));
       console.error(error);
     } finally {
-      setFlag(false);
+      setShowLoadingSpinner(false);
     }
   };
   return (
@@ -227,19 +227,19 @@ export function ShareArtifact({
       <div>
         <Heading layout="row" gap="2" scale="lg" weight="semibold">
           <Trans id="P11XmC" /* Share artifact */ />
-          {text2 ? (
+          {warningText ? (
             <WarningTriangleIcon
               role="img"
               tabIndex={0}
-              aria-label={text2}
+              aria-label={warningText}
               data-tooltip-id="global"
-              data-tooltip-content={text2}
+              data-tooltip-content={warningText}
               className="w-4 h-4 shrink-0 cursor-help text-amber-700 dark:text-amber-400"
             />
           ) : null}
         </Heading>
         <Paragraph mt="1" scale="sm" tone="grayMuted">
-          {value ? (
+          {shareURL ? (
             <Trans
               id="zSQM3H" /* Anyone with this link can view a snapshot of the artifact. */
             />
@@ -251,7 +251,7 @@ export function ShareArtifact({
         </Paragraph>
       </div>
       {isMissing ? <FeatureUpgradeNotice /> : null}
-      {value ? null : (
+      {shareURL ? null : (
         <Stack space="3">
           <div>
             <FieldLabel
@@ -266,7 +266,7 @@ export function ShareArtifact({
               data-element-id="share-artifact-name-input"
               type="text"
               value={title}
-              onChange={(event) => setValue2(event.target.value)}
+              onChange={(event) => setTitle(event.target.value)}
               maxLength={120}
               disabled={showLoadingSpinner || isMissing}
               className="w-full px-3 py-2 border border-gray-300 dark:border-zinc-600 rounded-xl shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-sm dark:bg-zinc-800"
@@ -283,8 +283,8 @@ export function ShareArtifact({
             </FieldLabel>
             <textarea
               data-element-id="share-artifact-description-textarea"
-              value={value3}
-              onChange={(event) => setValue3(event.target.value)}
+              value={description}
+              onChange={(event) => setDescription(event.target.value)}
               maxLength={500}
               rows={3}
               disabled={showLoadingSpinner || isMissing}
@@ -296,14 +296,14 @@ export function ShareArtifact({
           </div>
         </Stack>
       )}
-      {value ? (
+      {shareURL ? (
         <Stack space="4">
           <div>
             <SplitRow mb="1.5">
               <FieldLabel scale="sm" weight="medium">
                 <Trans id="UmPgGd" /* Public link */ />
               </FieldLabel>
-              {flag3 ? (
+              {isCopied ? (
                 <Text scale="xs" tone="success" className="dark:text-green-400">
                   <Trans id="6V3Ea3" /* Copied */ />
                 </Text>
@@ -314,7 +314,7 @@ export function ShareArtifact({
                 data-element-id="share-artifact-link-input"
                 onClick={handleClick2}
                 className="min-w-0 flex-1 px-3 py-2 border border-gray-300 dark:border-zinc-600 rounded-xl shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 text-sm dark:bg-zinc-800 cursor-pointer"
-                value={value}
+                value={shareURL}
                 readOnly={true}
               />
               <ThemedButton
@@ -377,7 +377,7 @@ export function ShareArtifact({
           className="text-sm font-medium text-red-600 dark:text-red-400"
         >
           {text}
-          {flag2 && showManageSharedLinks ? (
+          {isStorageLimitReached && showManageSharedLinks ? (
             <>
               {" "}
               <LinkButton

@@ -35,9 +35,10 @@ export async function resolveAttachmentParamsForPlugin({
       ),
     );
   }
-  const items3 = await this._createPresignedURLsForAttachments(attachments);
+  const presignedAttachments =
+    await this._createPresignedURLsForAttachments(attachments);
   const attachmentParams = await Promise.all(
-    items3.map(async (item) => {
+    presignedAttachments.map(async (item) => {
       const matches =
         item.type === "tm_text_file" && typeof item.text == "string";
       let url = item.sync?.url || item.metadata?.base64;

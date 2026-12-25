@@ -6,37 +6,37 @@ const mergeMessages = ({
   deletedResponseIDs = [],
 }) => {
   const resolvedMessages = [...remoteMessages];
-  const value = ((items2) => {
+  const remoteMessagesByID = ((messages) => {
     const result = {};
-    const callback = (message) => {
+    const indexMessage = (message) => {
       for (const item of ((result[message.uuid] = message),
       message.threads || [])) {
-        for (const message of item.messages) callback(message);
+        for (const message of item.messages) indexMessage(message);
       }
     };
-    for (const item of items2) callback(item);
+    for (const item of messages) indexMessage(item);
     return result;
   })(remoteMessages);
   let hasChanges2 = false;
   const set = new Set(deletedMessageUUIDs);
   for (const localMessage of localMessages) {
-    const valueEntry = value[localMessage.uuid];
+    const remoteMessage = remoteMessagesByID[localMessage.uuid];
     if (!set.has(localMessage.uuid)) {
-      if (!valueEntry) {
+      if (!remoteMessage) {
         resolvedMessages.push(localMessage);
         hasChanges2 = true;
         continue;
       }
-      if (valueEntry && localMessage.type === "tm_multi_responses") {
+      if (remoteMessage && localMessage.type === "tm_multi_responses") {
         const { hasChanges, resolvedResponses } = mergeResponses({
-          remoteResponses: valueEntry.responses || [],
+          remoteResponses: remoteMessage.responses || [],
           localResponses: localMessage.responses || [],
           deletedMessageUUIDs,
           deletedResponseIDs,
         });
         if (hasChanges) {
           const index = resolvedMessages.findIndex(
-            (resolvedMessage) => resolvedMessage.uuid === valueEntry.uuid,
+            (resolvedMessage) => resolvedMessage.uuid === remoteMessage.uuid,
           );
           if (index !== -1) {
             resolvedMessages[index] = {

@@ -43,9 +43,9 @@ export function SkillsStoreSelectMultipleButton({
 }) {
   let uuid;
   let uuid2;
-  const { _: _10 } = useLingui();
+  const { _: translate } = useLingui();
   const [plugin, setPlugin] = useState(null);
-  const [_, callback] = useState([]);
+  const [selectedUUIDs, setSelectedUUIDs] = useState([]);
   const [text, setText] = useState("");
   const searchQuery2 = searchQuery ?? text;
   const [multiSelectMode, setMultiSelectMode] = useState(false);
@@ -57,7 +57,7 @@ export function SkillsStoreSelectMultipleButton({
       ref.current = false;
     };
   }, []);
-  const handleSelected = async (items, value2) => {
+  const handleSelected = async (items, selectOptions) => {
     if (!items || items.length === 0) return false;
     setState((previousState) => {
       const set = new Set(previousState);
@@ -66,7 +66,7 @@ export function SkillsStoreSelectMultipleButton({
     });
     try {
       await onSelected(items, {
-        ...value2,
+        ...selectOptions,
         onSignInRequired: onLoginCloudSync,
         throwOnError: true,
       });
@@ -87,7 +87,7 @@ export function SkillsStoreSelectMultipleButton({
   const filtered = skillCatalog.filter(
     (item) => !installedUUIDs.includes(item.uuid),
   );
-  const items2 = useMemo(() => {
+  const visibleSkills = useMemo(() => {
     const items = multiSelectMode ? filtered : skillCatalog;
     if (searchQuery2 === "") return items;
     const lowerCased = searchQuery2.toLowerCase();
@@ -110,10 +110,10 @@ export function SkillsStoreSelectMultipleButton({
       noShrink
       className="h-10"
       data-tooltip-id="global"
-      data-tooltip-content={_10({
+      data-tooltip-content={translate({
         id: "xwI_lX" /* Select multiple */,
       })}
-      aria-label={_10({
+      aria-label={translate({
         id: "xwI_lX" /* Select multiple */,
       })}
     >
@@ -146,7 +146,7 @@ export function SkillsStoreSelectMultipleButton({
             <SearchExpandButtonView
               data-element-id="skills-store-search-input"
               type="search"
-              placeholder={_10({
+              placeholder={translate({
                 id: "A1taO8" /* Search */,
               })}
               value={searchQuery2}
@@ -217,15 +217,15 @@ export function SkillsStoreSelectMultipleButton({
             <Row gap="8">
               <LabeledCheckbox
                 data-element-id="skills-store-select-all-checkbox"
-                checked={_.length === items2.length}
+                checked={selectedUUIDs.length === visibleSkills.length}
                 onChange={() => {
-                  if (_.length === items2.length) {
-                    callback([]);
+                  if (selectedUUIDs.length === visibleSkills.length) {
+                    setSelectedUUIDs([]);
                   } else {
-                    callback(items2.map((item) => item.uuid));
+                    setSelectedUUIDs(visibleSkills.map((item) => item.uuid));
                   }
                 }}
-                label={_10({
+                label={translate({
                   id: "wgNoIs" /* Select all */,
                 })}
                 disabled={isDisabled}
@@ -234,13 +234,13 @@ export function SkillsStoreSelectMultipleButton({
                 <ThemedButton
                   data-element-id="skills-store-install-selected-button"
                   onClick={async () => {
-                    if ((await handleSelected(_)) && ref.current) {
-                      callback([]);
+                    if ((await handleSelected(selectedUUIDs)) && ref.current) {
+                      setSelectedUUIDs([]);
                       setMultiSelectMode(false);
                     }
                   }}
                   type="button"
-                  disabled={_.length === 0 || isDisabled}
+                  disabled={selectedUUIDs.length === 0 || isDisabled}
                   theme="green"
                 >
                   {isDisabled ? (
@@ -251,7 +251,7 @@ export function SkillsStoreSelectMultipleButton({
                       <>
                         <Trans id="TKQ7K-" /* Install */ />
                         {" ("}
-                        {_.length})
+                        {selectedUUIDs.length})
                       </>
                     )}
                   </span>
@@ -259,7 +259,7 @@ export function SkillsStoreSelectMultipleButton({
                 <ThemedButton
                   data-element-id="skills-store-cancel-select-button"
                   onClick={() => {
-                    callback([]);
+                    setSelectedUUIDs([]);
                     setMultiSelectMode(false);
                   }}
                   type="button"
@@ -274,7 +274,7 @@ export function SkillsStoreSelectMultipleButton({
             </Row>
           ) : null}
           <ContainerBox overflow="auto">
-            {searchQuery2 && items2.length === 0 ? (
+            {searchQuery2 && visibleSkills.length === 0 ? (
               <EmptyStateText>
                 <Trans id="RLsYrv" /* No skills found for */ />"{searchQuery2}"
               </EmptyStateText>
@@ -288,7 +288,7 @@ export function SkillsStoreSelectMultipleButton({
               }}
               gap={4}
             >
-              {items2.map((plugin) => {
+              {visibleSkills.map((plugin) => {
                 let uuid;
                 return (
                   <SkillsStoreItem
@@ -296,7 +296,7 @@ export function SkillsStoreSelectMultipleButton({
                     installed={installedUUIDs.includes(plugin.uuid)}
                     installing={((uuid = plugin.uuid), state.has(uuid))}
                     multiSelectMode={multiSelectMode}
-                    checked={_.includes(plugin.uuid)}
+                    checked={selectedUUIDs.includes(plugin.uuid)}
                     onCardClick={() => {
                       const plugin2 = allPlugins?.find(
                         (allPlugin) =>
@@ -311,9 +311,11 @@ export function SkillsStoreSelectMultipleButton({
                     }}
                     onCheckboxChange={() => {
                       const uuid = plugin.uuid;
-                      callback((items) =>
+                      setSelectedUUIDs((items) =>
                         items.includes(uuid)
-                          ? items.filter((item2) => item2 !== uuid)
+                          ? items.filter(
+                              (selectedUUID) => selectedUUID !== uuid,
+                            )
                           : [...items, uuid],
                       );
                     }}

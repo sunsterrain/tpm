@@ -26,7 +26,7 @@ export function ComposerActions({
   edittingIndex,
   isChatFeatureEnabledResult,
   handleSelected,
-  setFlag,
+  setIsOutputSettingsOpen,
   systemCharacters,
   orgPrompts,
   orgModelSettings,
@@ -38,11 +38,11 @@ export function ComposerActions({
   fallbackCharacter,
   hiddenInputActions,
   buttonRef2,
-  setFlag2,
+  setIsCharacterListOpen,
   buttonRef,
-  setFlag3,
+  setIsPromptLibraryOpen,
   setIsOpen,
-  isMissing,
+  hasOutputSettings,
   uploadDocumentButtonRef,
   handleAttachmentsParsed,
   messages,
@@ -53,15 +53,15 @@ export function ComposerActions({
   handleMessageContentUpdate,
   textInputRef,
   focusTextInput,
-  callback,
+  ensureReadyToSend,
   appendReplyAndSubmit,
-  setFlag4: setOpen,
+  setIsVoiceInputOpen,
   isVoiceInputButtonOpen,
   renderShortcut,
-  isMissing2,
+  canUseOwnKeys,
   enableKB,
   setEnableKB,
-  isMissing3,
+  canToggleThinking,
   activeThinkingOptions,
   modelParameters,
   supportedReasoningEfforts,
@@ -69,8 +69,8 @@ export function ComposerActions({
   modelInfo: t_2,
   enableBackgroundMode,
   setEnableBackgroundMode,
-  isMissing4,
-  ng2,
+  shouldShowDraftEditorButton,
+  openEditor,
   setOpenEditorClicked,
   openEditorClicked,
   fallbackModel,
@@ -95,7 +95,7 @@ export function ComposerActions({
             canUseCommunityPrompts={isChatFeatureEnabledResult}
             onSelected={handleSelected}
             controlled={true}
-            setOpen={setFlag}
+            setOpen={setIsOutputSettingsOpen}
             systemCharacters={systemCharacters}
             orgPrompts={orgPrompts}
             modelEnabledMap={orgModelSettings}
@@ -133,7 +133,7 @@ export function ComposerActions({
               trackVercelEvent("pinned-input-actions", {
                 type: "ai-characters",
               });
-              setFlag2((value2) => !value2);
+              setIsCharacterListOpen((wasOpen) => !wasOpen);
             }}
             className={composerActionButtonClasses.default}
           >
@@ -157,7 +157,7 @@ export function ComposerActions({
             })}
             data-tooltip-id="global"
             onClick={() => {
-              setFlag3((value2) => !value2);
+              setIsPromptLibraryOpen((wasOpen) => !wasOpen);
               trackVercelEvent("pinned-input-actions", {
                 type: "prompt-library",
               });
@@ -195,7 +195,7 @@ export function ComposerActions({
               <ScreenReaderText>
                 <Trans id="WKm6XW" /* Style & Instructions */ />
               </ScreenReaderText>
-              {isMissing ? (
+              {hasOutputSettings ? (
                 <span className="bg-orange-500 w-2 h-2 rounded-full inline-block absolute bottom-[0.9px] -end-[0.8px]" />
               ) : null}
             </Text>
@@ -222,12 +222,12 @@ export function ComposerActions({
         ) : null}
         {isChatFeatureEnabled("voiceInput", chatFeatures) ? (
           <VoiceInputButton
-            onCompleted={(event, value2) => {
+            onCompleted={(event, options) => {
               if (
                 !isSendWaitingRef.current &&
                 (event = (content || "") + event)
               ) {
-                if (!voiceAutoSend || loading || value2?.preventAutoSend) {
+                if (!voiceAutoSend || loading || options?.preventAutoSend) {
                   handleMessageContentUpdate(event);
                   setTimeout(() => {
                     if (textInputRef.current) {
@@ -240,7 +240,7 @@ export function ComposerActions({
                     }
                   }, 300);
                 } else {
-                  if (!callback()) return;
+                  if (!ensureReadyToSend()) return;
                   appendReplyAndSubmit(event);
                 }
               }
@@ -253,7 +253,7 @@ export function ComposerActions({
                   : null,
               composerActionButtonClasses.default,
             )}
-            setOpen={setOpen}
+            setOpen={setIsVoiceInputOpen}
             open={isVoiceInputButtonOpen}
             shortcut={renderShortcut("openVoiceInput")}
             onTrack={() => {
@@ -264,7 +264,7 @@ export function ComposerActions({
           />
         ) : null}
         {edittingIndex === -1 &&
-        isMissing2 &&
+        canUseOwnKeys &&
         !hiddenInputActions.includes("toggle-kb") ? (
           <div>
             <ToggleKbButton
@@ -280,7 +280,7 @@ export function ComposerActions({
         ) : null}
         {edittingIndex === -1 &&
         !hiddenInputActions.includes("toggle-thinking") &&
-        isMissing3 ? (
+        canToggleThinking ? (
           <div>
             <ThinkingEffortButton
               thinkingOptions={{
@@ -313,7 +313,7 @@ export function ComposerActions({
             />
           </div>
         ) : null}
-        {isMissing4 ||
+        {shouldShowDraftEditorButton ||
         (edittingIndex === -1 &&
           !hiddenInputActions.includes("open-editor")) ? (
           <button
@@ -323,15 +323,15 @@ export function ComposerActions({
               id: "-2KIdc" /* Open Editor */,
             })}
             data-tooltip-content={
-              isMissing4
+              shouldShowDraftEditorButton
                 ? undefined
                 : i18n._({
                     id: "-2KIdc" /* Open Editor */,
                   })
             }
-            data-tooltip-id={isMissing4 ? undefined : "global"}
+            data-tooltip-id={shouldShowDraftEditorButton ? undefined : "global"}
             onClick={() => {
-              ng2();
+              openEditor();
               setOpenEditorClicked(true);
               trackVercelEvent("pinned-input-actions", {
                 type: "open-editor",
@@ -339,13 +339,13 @@ export function ComposerActions({
             }}
             className={joinClassNames(
               composerActionButtonClasses.default,
-              isMissing4
+              shouldShowDraftEditorButton
                 ? "!w-auto px-2 bg-white/70 ring-1 ring-inset ring-slate-900/10 dark:bg-white/5 dark:ring-white/15"
                 : "",
             )}
           >
             <PencilLineIcon className="w-5 h-5 shrink-0" />
-            {isMissing4 ? (
+            {shouldShowDraftEditorButton ? (
               <Text
                 scale="sm"
                 nowrap

@@ -37,10 +37,10 @@ export function createChatUploads() {
       progress,
       total = attachment.metadata?.size || 0,
     }) {
-      const value = this.uploadProgressByAttachment.get(attachment.id);
+      const uploadProgress = this.uploadProgressByAttachment.get(attachment.id);
       if (
-        value?.total !== total ||
-        Math.floor(100 * value.progress) !== Math.floor(100 * progress)
+        uploadProgress?.total !== total ||
+        Math.floor(100 * uploadProgress.progress) !== Math.floor(100 * progress)
       ) {
         this.uploadProgressByAttachment.set(attachment.id, {
           progress,
@@ -63,15 +63,15 @@ export function createChatUploads() {
       this.pendingAttachmentSet.delete(attachment.id);
       this.onPendingCallback?.(this.pendingAttachmentSet);
     }
-    cancelUpload(value) {
-      const uploadController = this.uploadControllers.get(value.id);
+    cancelUpload(attachment) {
+      const uploadController = this.uploadControllers.get(attachment.id);
       if (uploadController) {
         uploadController.abort();
-        this.uploadControllers.delete(value.id);
-        this.removeFromPending(value);
+        this.uploadControllers.delete(attachment.id);
+        this.removeFromPending(attachment);
       }
     }
-    queueUpload(attachment, value2) {
+    queueUpload(attachment, options) {
       if (this.pendingAttachmentSet.has(attachment.id)) return;
       const abortController = new AbortController();
       const { signal } = abortController;
@@ -83,7 +83,7 @@ export function createChatUploads() {
             const { url, errorMessage, error, blobID } = await this.uploadFile(
               attachment,
               {
-                ...value2,
+                ...options,
                 signal,
               },
             );
@@ -173,11 +173,11 @@ export function createChatUploads() {
         uploadEndpoint: this.uploadEndpoint,
         temporary,
         signal,
-        onProgress: (value2) => {
+        onProgress: (fraction) => {
           if (!signal?.aborted) {
             this.updateProgress({
               attachment,
-              progress: Math.min(0.99, Math.max(0, value2)),
+              progress: Math.min(0.99, Math.max(0, fraction)),
               total: handleTextFilenameResult.size,
             });
           }

@@ -19,17 +19,17 @@ export function SideChat({
 }) {
   const { attachmentRegistry } = useAttachmentViewer();
   const [state, setState] = useState(position);
-  const [rect, setRecord] = useState({
+  const [rect, setRect] = useState({
     width: 400,
     height: 500,
   });
-  const [flag, setFlag] = useState(false);
-  const [flag2, setFlag2] = useState(false);
+  const [isDragging, setIsDragging] = useState(false);
+  const [isResizing, setIsResizing] = useState(false);
   const ref = useRef({
     x: 0,
     y: 0,
   });
-  const ref2 = useRef({
+  const resizeStartRef = useRef({
     width: 0,
     height: 0,
     x: 0,
@@ -42,7 +42,7 @@ export function SideChat({
     });
   }, [position]);
   useEffect(() => {
-    if (!flag) return;
+    if (!isDragging) return;
     const handleMousemove = (event) => {
       setState({
         x: event.clientX - ref.current.x,
@@ -50,7 +50,7 @@ export function SideChat({
       });
     };
     const handleMouseup = () => {
-      setFlag(false);
+      setIsDragging(false);
     };
     document.addEventListener("mousemove", handleMousemove);
     document.addEventListener("mouseup", handleMouseup);
@@ -58,19 +58,25 @@ export function SideChat({
       document.removeEventListener("mousemove", handleMousemove);
       document.removeEventListener("mouseup", handleMouseup);
     };
-  }, [flag]);
+  }, [isDragging]);
   useEffect(() => {
-    if (!flag2) return;
+    if (!isResizing) return;
     const handleMousemove = (event) => {
-      const amount = event.clientX - ref2.current.x;
-      const height = event.clientY - ref2.current.y;
-      setRecord({
-        width: Math.max(300, Math.min(800, ref2.current.width + amount)),
-        height: Math.max(300, Math.min(800, ref2.current.height + height)),
+      const amount = event.clientX - resizeStartRef.current.x;
+      const height = event.clientY - resizeStartRef.current.y;
+      setRect({
+        width: Math.max(
+          300,
+          Math.min(800, resizeStartRef.current.width + amount),
+        ),
+        height: Math.max(
+          300,
+          Math.min(800, resizeStartRef.current.height + height),
+        ),
       });
     };
     const handleMouseup = () => {
-      setFlag2(false);
+      setIsResizing(false);
     };
     document.addEventListener("mousemove", handleMousemove);
     document.addEventListener("mouseup", handleMouseup);
@@ -78,7 +84,7 @@ export function SideChat({
       document.removeEventListener("mousemove", handleMousemove);
       document.removeEventListener("mouseup", handleMouseup);
     };
-  }, [flag2]);
+  }, [isResizing]);
   const defaultInputText = `> ${question.replace(/\n/g, "\n> ")}
 
 `;
@@ -95,7 +101,7 @@ export function SideChat({
     >
       <div
         onMouseDown={(event) => {
-          setFlag(true);
+          setIsDragging(true);
           ref.current = {
             x: event.clientX - state.x,
             y: event.clientY - state.y,
@@ -151,8 +157,8 @@ export function SideChat({
       <div
         onMouseDown={(event) => {
           event.stopPropagation();
-          setFlag2(true);
-          ref2.current = {
+          setIsResizing(true);
+          resizeStartRef.current = {
             width: rect.width,
             height: rect.height,
             x: event.clientX,

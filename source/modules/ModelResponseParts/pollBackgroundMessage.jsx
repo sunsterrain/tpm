@@ -18,31 +18,31 @@ export const pollBackgroundMessage = async ({
       (item) => [item.key, item.value],
     ),
   );
-  const callback =
+  const pollEndpoint =
     apiType === "openai-response-api" ? handleEndpointRequestID : null;
-  if (!callback) throw Error(`Unsupported API type: ${apiType}`);
+  if (!pollEndpoint) throw Error(`Unsupported API type: ${apiType}`);
   let number = 1e3;
   for (;;) {
     try {
       if (signal?.aborted) throw new PollAbortedError("Poll aborted");
       await wait(number, signal);
-      const callbackResult = await callback({
+      const pollEndpointResult = await pollEndpoint({
         endpoint: modelInfo.endpoint || providerApiType?.endpoint,
         headers,
         requestID,
         signal,
       });
-      if (callbackResult.status === "pending") {
+      if (pollEndpointResult.status === "pending") {
         number = Math.min(2 * number, 15e3);
         pollProgressCallback?.();
         continue;
       }
       if (
-        callbackResult.status === "failed" &&
-        callbackResult.error === "aborted"
+        pollEndpointResult.status === "failed" &&
+        pollEndpointResult.error === "aborted"
       )
         throw new PollAbortedError("Poll aborted due to cancellation request");
-      return callbackResult;
+      return pollEndpointResult;
     } catch (error) {
       console.error("Error polling background message:", error);
       throw error;

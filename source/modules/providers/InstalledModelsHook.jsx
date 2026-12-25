@@ -41,7 +41,7 @@ const useInstalledModels = () => {
     [getInstalledModelIDs],
   );
   const items = useMemo(() => {
-    const items2 = managed
+    const organizationModels = managed
       ? (systemModels || []).map((systemModel) => ({
           ...systemModel,
           system: true,
@@ -52,12 +52,14 @@ const useInstalledModels = () => {
             system: true,
           }))
         : [];
-    const combined = MODEL_CATALOG.concat(items2);
-    const value3 = Object.fromEntries(combined.map((item) => [item.id, item]));
+    const combined = MODEL_CATALOG.concat(organizationModels);
+    const modelsByID = Object.fromEntries(
+      combined.map((item) => [item.id, item]),
+    );
     return (
       managed
         ? installedModelIDs
-            .map((installedModelID) => value3[installedModelID])
+            .map((installedModelID) => modelsByID[installedModelID])
             .filter((item) => item)
         : combined
     ).sort((left, right) =>

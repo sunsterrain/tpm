@@ -1,7 +1,7 @@
 import { messageFWsBTs } from "../../Models.jsx";
 export async function testCustomModel({
-  callback7,
-  callback9,
+  callback7: probeCapabilities,
+  callback9: importModelInfo,
   divRef,
   i18n,
   setLocked,
@@ -33,18 +33,18 @@ export async function testCustomModel({
     result: null,
   });
   try {
-    const value = await callback9();
-    var callback7Result = await callback7(value);
-    setState13(!!callback7Result.systemMessageSupported);
-    setState14(!!callback7Result.streamOutputSupported);
-    setState9(!!callback7Result.pluginSupported);
-    setState(!!callback7Result.visionSupported);
-    setState11(!!callback7Result.pdfSupported);
-    setState12(!!callback7Result.externalImageURLSupported);
-    setState15(!!callback7Result.thinkingSupported);
-    setState16(!!callback7Result.promptCachingSupported);
-    setState17(callback7Result.providerTools || []);
-    setState20(callback7Result.supportedParameters || []);
+    const importedModelInfo = await importModelInfo();
+    var probeCapabilitiesResult = await probeCapabilities(importedModelInfo);
+    setState13(!!probeCapabilitiesResult.systemMessageSupported);
+    setState14(!!probeCapabilitiesResult.streamOutputSupported);
+    setState9(!!probeCapabilitiesResult.pluginSupported);
+    setState(!!probeCapabilitiesResult.visionSupported);
+    setState11(!!probeCapabilitiesResult.pdfSupported);
+    setState12(!!probeCapabilitiesResult.externalImageURLSupported);
+    setState15(!!probeCapabilitiesResult.thinkingSupported);
+    setState16(!!probeCapabilitiesResult.promptCachingSupported);
+    setState17(probeCapabilitiesResult.providerTools || []);
+    setState20(probeCapabilitiesResult.supportedParameters || []);
   } catch (error) {
     console.error(error);
     setRecord({

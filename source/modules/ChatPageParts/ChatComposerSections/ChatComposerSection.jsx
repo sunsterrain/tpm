@@ -17,34 +17,34 @@ export function ChatComposerSection({
   buttonRef2,
   selectModel,
   focusTextInput,
-  callback33,
-  callback36,
-  callback37,
+  ensureReadyToSend,
+  splitQueuedContent,
+  saveEditedMessage,
   handleThemedButtonClick,
-  callback42,
-  callback43,
+  selectPrompt,
+  selectNextPlaceholder,
   handleEditMessage,
   cancelWaitingSend,
-  callback7,
+  openDraftEditor,
   character,
   chatFeatures,
   content,
   contentWidth3: contentWidth,
   divRef,
-  divRef2,
-  divRef4,
+  characterListRef,
+  promptLibraryRef,
   edittingIndex,
   enableBackgroundMode,
   enableKB,
   enterToSend,
   fallbackCharacter,
   fallbackModel,
-  flag11,
+  isMessageSplitEnabled,
   isVoiceInputButtonOpen,
-  flag3,
-  flag4,
-  flag6,
-  flag8,
+  isOutputSettingsOpen,
+  isCharacterListOpen,
+  isPromptLibraryOpen,
+  isTextInputFocused,
   fontSize2: fontSize,
   footerMessage,
   getModelInfo,
@@ -54,7 +54,7 @@ export function ChatComposerSection({
   handleModelsSelected,
   handleRegenerate,
   hasUsageLimits,
-  helper4,
+  cancelEditing,
   handleThemedButtonClick2,
   handleAttachmentsParsed,
   handleSelected,
@@ -64,11 +64,11 @@ export function ChatComposerSection({
   isChatFeatureEnabledResult3: isChatFeatureEnabledResult,
   isChatFeatureEnabledResult4,
   isDragActive,
-  isMissing10: isMissing,
-  hasOutputSettings: isMissing2,
-  isMissing3,
-  canUseOwnKeys: isMissing6,
-  canToggleThinking: isMissing8,
+  hasDraftContent,
+  hasOutputSettings,
+  shouldShowDraftEditorButton,
+  canUseOwnKeys,
+  canToggleThinking,
   isNewChat,
   supportedReasoningEfforts,
   loading,
@@ -94,21 +94,21 @@ export function ChatComposerSection({
   setCharacter,
   setEnableBackgroundMode,
   setEnterToSend,
-  setFlag11: setFlag,
-  setFlag12,
-  setFlag3,
-  setFlag4,
-  setFlag6,
-  setFlag8,
-  setFlag9,
+  setIsMessageSplitEnabled,
+  setIsVoiceInputOpen,
+  setIsOutputSettingsOpen,
+  setIsCharacterListOpen,
+  setIsPromptLibraryOpen,
+  setIsTextInputFocused,
+  setIsInputMultiline,
   setHiddenInputActions,
   setIsOpen,
   setIsOpen4,
   setIsOpen6,
   setOpenEditorClicked,
-  setState10: setState,
-  setDraftAttachments: setState3,
-  setPendingUploads: setState4,
+  setSelectedPrompt,
+  setDraftAttachments,
+  setPendingUploads,
   showBuyButton,
   showEstimatedCost2: showEstimatedCost,
   showFirstMsgTooltip,
@@ -116,14 +116,14 @@ export function ChatComposerSection({
   draftAttachments,
   pendingUploads,
   uploadProgressByFile,
-  state6,
+  failedUploads,
   activeThinkingOptions,
   systemCharacters,
   systemModels,
   attachmentTotals,
   messageCharacterLimit,
   updateThinkingOptions,
-  value32,
+  clientSideModel,
   voiceAutoSend,
 }) {
   return (
@@ -138,7 +138,7 @@ export function ChatComposerSection({
       {isNewChat &&
       fallbackCharacter &&
       fallbackCharacter.conversationStarters?.length &&
-      !isMissing ? (
+      !hasDraftContent ? (
         <Stack
           layout="grid"
           gap="2"
@@ -174,7 +174,7 @@ export function ChatComposerSection({
                 <ChatConversationStarterItem
                   appendReplyAndSubmit={appendReplyAndSubmit}
                   focusTextInput={focusTextInput}
-                  callback33={callback33}
+                  ensureReadyToSend={ensureReadyToSend}
                   conversationStarter={conversationStarter}
                   handleMessageContentUpdate={handleMessageContentUpdate}
                 />
@@ -189,25 +189,25 @@ export function ChatComposerSection({
       <ChatInputAttachmentList
         allowToShowCostEstimation={allowToShowCostEstimation}
         focusTextInput={focusTextInput}
-        callback36={callback36}
+        splitQueuedContent={splitQueuedContent}
         chatFeatures={chatFeatures}
         content={content}
         edittingIndex={edittingIndex}
         fallbackModel={fallbackModel}
-        flag11={flag11}
+        isMessageSplitEnabled={isMessageSplitEnabled}
         handleMessageContentUpdate={handleMessageContentUpdate}
         inert={inert}
         modelInfo={modelInfo}
         chatUploadsRef={chatUploadsRef}
         textInputRef={textInputRef}
-        setFlag11={setFlag}
-        setDraftAttachments={setState3}
-        setPendingUploads={setState4}
+        setIsMessageSplitEnabled={setIsMessageSplitEnabled}
+        setDraftAttachments={setDraftAttachments}
+        setPendingUploads={setPendingUploads}
         showEstimatedCost2={showEstimatedCost}
         draftAttachments={draftAttachments}
         pendingUploads={pendingUploads}
         uploadProgressByFile={uploadProgressByFile}
-        state6={state6}
+        failedUploads={failedUploads}
       />
       <ChatComposerStack
         allowChangeModel={allowChangeModel}
@@ -221,7 +221,7 @@ export function ChatComposerSection({
         handleModelsSelected={handleModelsSelected}
         handleRegenerate={handleRegenerate}
         inert={inert}
-        isMissing10={isMissing}
+        hasDraftContent={hasDraftContent}
         isNewChat={isNewChat}
         loading={loading}
         messages={messages}
@@ -241,20 +241,20 @@ export function ChatComposerSection({
         buttonRef2={buttonRef2}
         selectModel={selectModel}
         focusTextInput={focusTextInput}
-        callback33={callback33}
-        callback37={callback37}
+        ensureReadyToSend={ensureReadyToSend}
+        saveEditedMessage={saveEditedMessage}
         handleThemedButtonClick={handleThemedButtonClick}
-        callback42={callback42}
-        callback43={callback43}
+        selectPrompt={selectPrompt}
+        selectNextPlaceholder={selectNextPlaceholder}
         handleEditMessage={handleEditMessage}
         cancelWaitingSend={cancelWaitingSend}
-        callback7={callback7}
+        openDraftEditor={openDraftEditor}
         character={character}
         chatFeatures={chatFeatures}
         content={content}
         divRef={divRef}
-        divRef2={divRef2}
-        divRef4={divRef4}
+        characterListRef={characterListRef}
+        promptLibraryRef={promptLibraryRef}
         edittingIndex={edittingIndex}
         enableBackgroundMode={enableBackgroundMode}
         enableKB={enableKB}
@@ -262,16 +262,16 @@ export function ChatComposerSection({
         fallbackCharacter={fallbackCharacter}
         fallbackModel={fallbackModel}
         isVoiceInputButtonOpen={isVoiceInputButtonOpen}
-        flag3={flag3}
-        flag4={flag4}
-        flag6={flag6}
-        flag8={flag8}
+        isOutputSettingsOpen={isOutputSettingsOpen}
+        isCharacterListOpen={isCharacterListOpen}
+        isPromptLibraryOpen={isPromptLibraryOpen}
+        isTextInputFocused={isTextInputFocused}
         fontSize2={fontSize}
         footerMessage={footerMessage}
         getRootProps={getRootProps}
         handleMessageContentUpdate={handleMessageContentUpdate}
         hasUsageLimits={hasUsageLimits}
-        helper4={helper4}
+        cancelEditing={cancelEditing}
         handleThemedButtonClick2={handleThemedButtonClick2}
         handleAttachmentsParsed={handleAttachmentsParsed}
         handleSelected={handleSelected}
@@ -281,11 +281,11 @@ export function ChatComposerSection({
         isChatFeatureEnabledResult3={isChatFeatureEnabledResult}
         isChatFeatureEnabledResult4={isChatFeatureEnabledResult4}
         isDragActive={isDragActive}
-        isMissing10={isMissing}
-        hasOutputSettings={isMissing2}
-        isMissing3={isMissing3}
-        canUseOwnKeys={isMissing6}
-        canToggleThinking={isMissing8}
+        hasDraftContent={hasDraftContent}
+        hasOutputSettings={hasOutputSettings}
+        shouldShowDraftEditorButton={shouldShowDraftEditorButton}
+        canUseOwnKeys={canUseOwnKeys}
+        canToggleThinking={canToggleThinking}
         isNewChat={isNewChat}
         supportedReasoningEfforts={supportedReasoningEfforts}
         loading={loading}
@@ -306,19 +306,19 @@ export function ChatComposerSection({
         setCharacter={setCharacter}
         setEnableBackgroundMode={setEnableBackgroundMode}
         setEnterToSend={setEnterToSend}
-        setFlag12={setFlag12}
-        setFlag3={setFlag3}
-        setFlag4={setFlag4}
-        setFlag6={setFlag6}
-        setFlag8={setFlag8}
-        setFlag9={setFlag9}
+        setIsVoiceInputOpen={setIsVoiceInputOpen}
+        setIsOutputSettingsOpen={setIsOutputSettingsOpen}
+        setIsCharacterListOpen={setIsCharacterListOpen}
+        setIsPromptLibraryOpen={setIsPromptLibraryOpen}
+        setIsTextInputFocused={setIsTextInputFocused}
+        setIsInputMultiline={setIsInputMultiline}
         setHiddenInputActions={setHiddenInputActions}
         setIsOpen={setIsOpen}
         setIsOpen4={setIsOpen4}
         setIsOpen6={setIsOpen6}
         setOpenEditorClicked={setOpenEditorClicked}
-        setState10={setState}
-        setDraftAttachments={setState3}
+        setSelectedPrompt={setSelectedPrompt}
+        setDraftAttachments={setDraftAttachments}
         showEstimatedCost2={showEstimatedCost}
         showFirstMsgTooltip={showFirstMsgTooltip}
         sidebarOpen={sidebarOpen}
@@ -329,7 +329,7 @@ export function ChatComposerSection({
         attachmentTotals={attachmentTotals}
         messageCharacterLimit={messageCharacterLimit}
         updateThinkingOptions={updateThinkingOptions}
-        value32={value32}
+        clientSideModel={clientSideModel}
         voiceAutoSend={voiceAutoSend}
       />
     </div>

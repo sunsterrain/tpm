@@ -28,17 +28,17 @@ export function ConfirmationButton({
         <Trans id="Aqw8Kb" /* Sure? */ />
       </Text>
     ));
-  const [flag, setFlag] = useState(false);
+  const [isConfirming, setIsConfirming] = useState(false);
   const ref = useRef(null);
   useEffect(() => {
-    if (flag) {
+    if (isConfirming) {
       clearTimeout(ref.current);
       ref.current = setTimeout(() => {
-        setFlag(false);
+        setIsConfirming(false);
       }, 2e3);
     }
     return () => clearTimeout(ref.current);
-  }, [flag]);
+  }, [isConfirming]);
   return (
     <button
       type={type}
@@ -46,18 +46,18 @@ export function ConfirmationButton({
       onClick={(event) => {
         event.stopPropagation();
         if (!disabled) {
-          if (flag) {
+          if (isConfirming) {
             if (onConfirmed) {
               onConfirmed();
             }
-            setFlag(false);
-          } else setFlag(true);
+            setIsConfirming(false);
+          } else setIsConfirming(true);
         }
       }}
       className={className}
       {...rest}
     >
-      {flag
+      {isConfirming
         ? confirmText2({
             disabled,
             loading,

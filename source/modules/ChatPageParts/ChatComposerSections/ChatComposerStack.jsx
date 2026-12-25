@@ -16,7 +16,7 @@ export function ChatComposerStack({
   handleModelsSelected,
   handleRegenerate,
   inert,
-  isMissing10: isMissing,
+  hasDraftContent,
   isNewChat,
   loading,
   messages,
@@ -80,7 +80,7 @@ export function ChatComposerStack({
       <div
         className={joinClassNames(
           "transition-all ms-auto shrink-0",
-          isMissing || loading || edittingIndex !== -1
+          hasDraftContent || loading || edittingIndex !== -1
             ? "opacity-0 pointer-events-none"
             : "opacity-100",
           selectMode ? "hidden" : "",

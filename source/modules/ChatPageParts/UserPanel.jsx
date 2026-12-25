@@ -63,7 +63,7 @@ export function UserPanel({
     clearAllLocalData,
   } = useHostedUser();
   const [isOpen2, setIsOpen2] = useState(false);
-  const [flag, setFlag] = useState(false);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
   const managed = hostConfig?.managed && !hostConfig.allowGuests;
   const _ =
     !user ||
@@ -80,7 +80,7 @@ export function UserPanel({
     }
   });
   const handleConfirmed = async () => {
-    setFlag(true);
+    setIsLoggingOut(true);
     logoutCloudSyncOnly();
     if (user2) {
       logout();
@@ -121,7 +121,7 @@ export function UserPanel({
               )}
             </Row>
             {hasUser ? (
-              flag ? (
+              isLoggingOut ? (
                 <span className="text-white/50">
                   <LoadingSpinner />
                 </span>

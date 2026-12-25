@@ -20,9 +20,9 @@ export function MobileAppTipDismissButton({ requestShowTip }) {
   const serverHostConfig = useServerHostConfig();
   const managed = serverHostConfig.managed && !serverHostConfig.allowUserAPIKey;
   useMountEffect(() => {
-    callback();
+    checkShouldShow();
   });
-  const callback = async () => {
+  const checkShouldShow = async () => {
     if (
       !(installMobileTipDismissed || managed || (await countUserChats()) < 2) &&
       isWideViewport()

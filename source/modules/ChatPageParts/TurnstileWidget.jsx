@@ -6,14 +6,14 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { ErrorMessage } from "../components/ui/ErrorMessage.jsx";
 export function TurnstileWidget({ onVerify, refreshKey = 0 }) {
   const divRef = useRef(null);
-  const [flag, setFlag] = useState(false);
+  const [isScriptLoaded, setIsScriptLoaded] = useState(false);
   const [text, setText] = useState("");
   const [state, setState] = useState(null);
   useEffect(() => {
     const current = divRef.current;
     if (!current) return;
-    const resizeObserver = new ResizeObserver(([value]) => {
-      setState(value.contentRect.width < 300 ? "compact" : "flexible");
+    const resizeObserver = new ResizeObserver(([entry]) => {
+      setState(entry.contentRect.width < 300 ? "compact" : "flexible");
     });
     resizeObserver.observe(current);
     return () => resizeObserver.disconnect();
@@ -21,7 +21,7 @@ export function TurnstileWidget({ onVerify, refreshKey = 0 }) {
   useEffect(() => {
     onVerify("");
     if (
-      !flag ||
+      !isScriptLoaded ||
       !state ||
       !NEXT_PUBLIC_NEWSLETTER_CLOUDFLARE_TURNSTILE_SITE_KEY ||
       !divRef.current
@@ -33,35 +33,35 @@ export function TurnstileWidget({ onVerify, refreshKey = 0 }) {
       return;
     }
     setText("");
-    const value = turnstile.render(divRef.current, {
+    const widgetID = turnstile.render(divRef.current, {
       sitekey: NEXT_PUBLIC_NEWSLETTER_CLOUDFLARE_TURNSTILE_SITE_KEY,
       action: "newsletter",
       size: state,
-      callback: (value2) => {
+      callback: (token) => {
         setText("");
-        onVerify(value2);
+        onVerify(token);
       },
       "expired-callback": () => {
         onVerify("");
-        turnstile.reset(value);
+        turnstile.reset(widgetID);
       },
       "timeout-callback": () => {
         onVerify("");
-        turnstile.reset(value);
+        turnstile.reset(widgetID);
       },
       "error-callback": () => {
         onVerify("");
         setText("failed");
       },
     });
-    return () => turnstile.remove(value);
-  }, [onVerify, flag, refreshKey, state]);
+    return () => turnstile.remove(widgetID);
+  }, [onVerify, isScriptLoaded, refreshKey, state]);
   return NEXT_PUBLIC_NEWSLETTER_CLOUDFLARE_TURNSTILE_SITE_KEY ? (
     <Stack fullWidth minZero>
       <NextScript.default
         src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
-        onLoad={() => setFlag(true)}
-        onReady={() => setFlag(true)}
+        onLoad={() => setIsScriptLoaded(true)}
+        onReady={() => setIsScriptLoaded(true)}
         onError={() => {
           onVerify("");
           setText("load");

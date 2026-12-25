@@ -20,9 +20,11 @@ export function ProviderSettingsList({
   showActionsMenu = true,
 }) {
   const { i18n, _ } = useLingui();
-  const [record, setRecord] = useState({});
-  const [record2, setRecord2] = useState({});
-  const [record3, setRecord3] = useState({});
+  const [testingByProviderID, setTestingByProviderID] = useState({});
+  const [errorsByProviderID, setErrorsByProviderID] = useState({});
+  const [draftSettingsByProviderID, setDraftSettingsByProviderID] = useState(
+    {},
+  );
   const items = useMemo(
     () =>
       (providers || []).filter((provider) =>
@@ -33,19 +35,19 @@ export function ProviderSettingsList({
     [providers],
   );
   const updateRecord = ({ providerID, loading }) => {
-    setRecord((previousRecord) => ({
+    setTestingByProviderID((previousRecord) => ({
       ...previousRecord,
       [providerID]: loading,
     }));
   };
   const updateRecord2 = ({ providerID, error }) => {
-    setRecord2((previousRecord) => ({
+    setErrorsByProviderID((previousRecord) => ({
       ...previousRecord,
       [providerID]: error,
     }));
   };
   const updateRecord3 = (providerID) => {
-    setRecord3((previousRecord) => {
+    setDraftSettingsByProviderID((previousRecord) => {
       const result = {
         ...previousRecord,
       };
@@ -53,7 +55,7 @@ export function ProviderSettingsList({
       return result;
     });
   };
-  const callback4 = ({ provider, settings }) =>
+  const shouldTestSettings = ({ provider, settings }) =>
     !!(provider.testModelID || provider.testAPIKeyEndpoint) &&
     Object.values(settings).some(Boolean);
   const handleUpdateRecord = async ({
@@ -62,7 +64,7 @@ export function ProviderSettingsList({
     shouldTest,
     successMessage,
   }) => {
-    if (record[provider.id]) return false;
+    if (testingByProviderID[provider.id]) return false;
     updateRecord2({
       providerID: provider.id,
       error: "",
@@ -97,12 +99,12 @@ export function ProviderSettingsList({
       });
     }
   };
-  const callback6 = async ({ event, provider }) => {
+  const handleSubmit = async ({ event, provider }) => {
     event.preventDefault();
-    const record3Entry = record3[provider.id] || {};
+    const draftSetting = draftSettingsByProviderID[provider.id] || {};
     const providedRequiredSetting = getProvidedRequiredSettings({
       provider,
-      draftSettings: record3Entry,
+      draftSettings: draftSetting,
     })[0];
     if (providedRequiredSetting) {
       updateRecord2({
@@ -121,14 +123,14 @@ export function ProviderSettingsList({
     }
     const draftSettings = normalizeDraftSettings({
       provider,
-      draftSettings: record3Entry,
+      draftSettings: draftSetting,
     });
     if (Object.keys(draftSettings).length) {
       if (
         await handleUpdateRecord({
           provider,
           settings: draftSettings,
-          shouldTest: callback4({
+          shouldTest: shouldTestSettings({
             provider,
             settings: draftSettings,
           }),
@@ -148,8 +150,8 @@ export function ProviderSettingsList({
       });
     }
   };
-  const callback7 = async (provider) => {
-    if (!record[provider.id]) {
+  const handleTestSettings = async (provider) => {
+    if (!testingByProviderID[provider.id]) {
       updateRecord2({
         providerID: provider.id,
         error: "",
@@ -163,7 +165,7 @@ export function ProviderSettingsList({
           providerID: provider.id,
           settings: normalizeDraftSettings({
             provider,
-            draftSettings: record3[provider.id] || {},
+            draftSettings: draftSettingsByProviderID[provider.id] || {},
           }),
         });
         toast.success(
@@ -191,7 +193,7 @@ export function ProviderSettingsList({
   return (
     <Stack mt="6" space="3">
       {items.map((provider) => {
-        const draftSettings = record3[provider.id] || {};
+        const draftSettings = draftSettingsByProviderID[provider.id] || {};
         const draftSettings2 = normalizeDraftSettings({
           provider,
           draftSettings,
@@ -206,34 +208,34 @@ export function ProviderSettingsList({
             requiredSettings={requiredSettings}
             optionalSettings={optionalSettings}
             editing={Object.keys(draftSettings).length > 0}
-            loading={!!record[provider.id]}
-            shouldTest={callback4({
+            loading={!!testingByProviderID[provider.id]}
+            shouldTest={shouldTestSettings({
               provider,
               settings: draftSettings2,
             })}
-            error={record2[provider.id]}
+            error={errorsByProviderID[provider.id]}
             showActionsMenu={showActionsMenu}
-            onSettingFieldChange={(event, value2) => {
-              (({ providerID, field, value }) => {
+            onSettingFieldChange={(event, fieldValue) => {
+              (({ providerID, field, value: settingValue }) => {
                 updateRecord2({
                   providerID,
                   error: "",
                 });
-                setRecord3((previousRecord) => ({
+                setDraftSettingsByProviderID((previousRecord) => ({
                   ...previousRecord,
                   [providerID]: {
                     ...(previousRecord[providerID] || {}),
-                    [field]: value,
+                    [field]: settingValue,
                   },
                 }));
               })({
                 providerID: provider.id,
                 field: event,
-                value: value2,
+                value: fieldValue,
               });
             }}
             onSubmit={(event) =>
-              callback6({
+              handleSubmit({
                 event,
                 provider,
               })
@@ -263,7 +265,7 @@ export function ProviderSettingsList({
               });
             }}
             onTestConnection={
-              onTestSettings ? () => callback7(provider) : undefined
+              onTestSettings ? () => handleTestSettings(provider) : undefined
             }
             key={provider.id}
           />

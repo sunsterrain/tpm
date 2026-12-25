@@ -1,0 +1,4035 @@
+{
+  "keys": {
+    "ChatPageParts/ChatComposer": {
+      "callback19": "showRecentMessages",
+      "callback23": "createResponseGenerator",
+      "callback24": "readActiveModelParameters",
+      "callback26": "describeError",
+      "callback27": "generateMultiResponse",
+      "callback28": "subscribeToGenerator",
+      "callback30": "getActiveResponseGenerators",
+      "callback31": "requestMultiResponses",
+      "callback32": "getMainResponse",
+      "callback33": "ensureReadyToSend",
+      "callback34": "clearErrors",
+      "callback35": "ensureLicensedFeatures",
+      "callback36": "splitQueuedContent",
+      "callback37": "saveEditedMessage",
+      "callback38": "submitMessage",
+      "callback40": "createChatTitle",
+      "callback42": "selectPrompt",
+      "callback43": "selectNextPlaceholder",
+      "callback45": "startEditingMessage",
+      "callback46": "togglePinnedMessage",
+      "callback47": "checkIsExampleChat",
+      "callback48": "scrollToMessageIndex",
+      "callback49": "applyPrimaryResponse",
+      "callback7": "openDraftEditor",
+      "helper4": "cancelEditing",
+      "helper5": "stopGenerators",
+      "helper6": "addDraftAttachments",
+      "helper7": "handleComposerSelection",
+      "helper8": "setKnowledgeBaseEnabled",
+      "flag7": "isLicenseRequired",
+      "setFlag7": "setIsLicenseRequired",
+      "flag4": "isCharacterListOpen",
+      "setFlag4": "setIsCharacterListOpen",
+      "flag6": "isPromptLibraryOpen",
+      "setFlag6": "setIsPromptLibraryOpen",
+      "flag3": "isOutputSettingsOpen",
+      "setFlag3": "setIsOutputSettingsOpen",
+      "flag12": "isVoiceInputOpen",
+      "setFlag12": "setIsVoiceInputOpen",
+      "flag10": "viewedCharacter",
+      "setFlag10": "setViewedCharacter",
+      "flag11": "isMessageSplitEnabled",
+      "setFlag11": "setIsMessageSplitEnabled",
+      "flag2": "isHeaderBusy",
+      "setFlag2": "setIsHeaderBusy",
+      "flag5": "hasSeenPromotion",
+      "setFlag5": "setHasSeenPromotion",
+      "flag8": "isTextInputFocused",
+      "setFlag8": "setIsTextInputFocused",
+      "flag9": "isInputMultiline",
+      "setFlag9": "setIsInputMultiline",
+      "state2": "pluginInputRequest",
+      "setState2": "setPluginInputRequest",
+      "state10": "selectedPrompt",
+      "setState10": "setSelectedPrompt",
+      "state11": "agentError",
+      "setState11": "setAgentError",
+      "state6": "failedUploads",
+      "setState6": "setFailedUploads",
+      "state8": "viewedImage",
+      "setState8": "setViewedImage",
+      "items3": "sideChats",
+      "setItems3": "setSideChats",
+      "items5": "pluginsInUse",
+      "text2": "agentErrorType",
+      "setText2": "setAgentErrorType",
+      "text4": "pinnedAgents",
+      "divRef2": "characterListRef",
+      "divRef4": "promptLibraryRef",
+      "divRef5": "composerAreaRef",
+      "isMissing3": "shouldShowDraftEditorButton",
+      "isMissing7": "canUseOwnKeysInChat",
+      "isMissing10": "hasDraftContent",
+      "matches4": "isDraftEditorOpen",
+      "matches5": "isChatInfoOpen",
+      "ref5": "uploadButtonRef",
+      "ref7": "textFieldRef",
+      "value12": "toggleChatInfo",
+      "value28": "titleModel",
+      "value29": "sideChatModel",
+      "value32": "clientSideModel",
+      "value33": "isProviderConfigured",
+      "value34": "clearChatContext",
+      "value35": "deleteMessage",
+      "value36": "regenerateMessage",
+      "value37": "excludeFromContext",
+      "value38": "setMessageThreadIndex",
+      "value39": "resetChat",
+      "value40": "openToolCall",
+      "value41": "showResponseInfo",
+      "value43": "markCompleted",
+      "value44": "canContinueResponse",
+      "value45": "choosePrimaryResponse",
+      "value46": "combineResponses",
+      "value47": "addModelResponse",
+      "value48": "replyToResponse",
+      "value49": "regenerateResponseReply",
+      "value50": "removeResponseItem",
+      "value51": "getActiveGenerator",
+      "value52": "forkChat",
+      "value53": "pinnedChatMessages",
+      "value54": "openPinnedMessages",
+      "value55": "openShareChatPopup",
+      "value56": "shareArtifact",
+      "value57": "changeIsTemporaryChat"
+    }
+  },
+  "views": "ChatPageParts/ChatComposerViews/",
+  "apart": [
+    "chat/AttachmentAndImageViewer.jsx",
+    "ChatPageParts/ChatWorkspaceViews/WorkspaceLayout.jsx"
+  ],
+  "props": {
+    "ChatPageParts/ChatComposerViews/ChatHeader.jsx": {
+      "value4": "isHeaderBusy",
+      "setFlag2": "setIsHeaderBusy",
+      "setFlag3": "setHasSeenPromotion",
+      "af2": "hasSeenPromotion",
+      "matches2": "canSelectMessages",
+      "matches": "isChatInfoOpen",
+      "d$2": "openPinnedMessages"
+    },
+    "ChatPageParts/ChatComposerViews/ConversationBody.jsx": {
+      "callback": "clearErrors",
+      "matches": "canSelectMessages",
+      "matches2": "isAnonymousUser",
+      "lX": "getMainResponse",
+      "dv2": "checkIsExampleChat",
+      "d_2": "canContinueResponse",
+      "callback2": "ensureReadyToSend",
+      "callback3": "ensureLicensedFeatures",
+      "value3": "isProviderConfigured",
+      "aS": "isLicenseRequired"
+    },
+    "ChatPageParts/ChatComposerViews/ComposerActions.jsx": {
+      "setFlag": "setIsOutputSettingsOpen",
+      "setFlag2": "setIsCharacterListOpen",
+      "setFlag3": "setIsPromptLibraryOpen",
+      "isMissing": "hasOutputSettings",
+      "callback": "ensureReadyToSend",
+      "setFlag4": "setIsVoiceInputOpen",
+      "isMissing2": "canUseOwnKeys",
+      "isMissing3": "canToggleThinking",
+      "isMissing4": "shouldShowDraftEditorButton"
+    },
+    "ChatPageParts/ChatComposerViews/ComposerTextArea.jsx": {
+      "sY": "isOutputSettingsOpen",
+      "setFlag": "setIsOutputSettingsOpen",
+      "sZ": "isCharacterListOpen",
+      "setFlag2": "setIsCharacterListOpen",
+      "setFlag3": "setIsPromptLibraryOpen",
+      "setState": "setSelectedPrompt",
+      "setFlag4": "setIsInputMultiline",
+      "setFlag5": "setIsTextInputFocused",
+      "setState2": "setDraftAttachments",
+      "callback2": "saveEditedMessage",
+      "aW": "isTextInputFocused",
+      "on": "cancelEditing",
+      "divRef": "outputSettingsMenuRef",
+      "divRef2": "characterListRef",
+      "divRef4": "promptLibraryRef"
+    }
+  },
+  "locals": {
+    "Account.jsx": {
+      "value": "statusLabel",
+      "object": "source",
+      "value#2": "keyMap",
+      "object2": "entryValue",
+      "object#2": "trackingEvent",
+      "value4": "payload",
+      "value5": "trackedEvent",
+      "text2": "serverTrackMessage",
+      "value6": "trackData",
+      "record3": "properties",
+      "value7": "sendOptions",
+      "value8": "cleaned",
+      "items2": "invalidKeys",
+      "object#3": "propertyValue",
+      "value10": "omittedKey",
+      "value11": "omittedValue"
+    },
+    "AccountParts/CloudFiles.jsx": {
+      "state3": "pendingFileID",
+      "flag2": "isDeleteDialogOpen",
+      "value3": "isSelected",
+      "value3#2": "fileID",
+      "items2": "files",
+      "items2#2": "files",
+      "items2#3": "files",
+      "value3#3": "result",
+      "value3#4": "result",
+      "callback2": "loadFiles",
+      "items2#4": "options",
+      "items2#5": "cachedPage"
+    },
+    "AccountParts/CloudFilesViews/CloudFilesClearSelectionButton.jsx": {
+      "value4": "pendingFileID",
+      "value5": "busyFileID"
+    },
+    "AccountParts/CloudFilesViews/CloudFilesSelectAllCheckbox.jsx": {
+      "id2": "pendingFileID",
+      "id3": "busyFileID",
+      "eE2": "pageCount"
+    },
+    "AccountParts/CloudStorageTitleButton.jsx": {
+      "flag": "isShowingAll",
+      "text2": "balanceText"
+    },
+    "AccountParts/CloudSubscription.jsx": {
+      "text2": "step",
+      "text3": "errorText",
+      "value": "nextQuantity"
+    },
+    "AccountParts/CloudSubscriptionViews/CloudSyncPaddleSubscriptionItem.jsx": {
+      "value": "isLoading",
+      "value4": "step",
+      "value8": "errorText"
+    },
+    "AccountParts/CloudSyncTabList.jsx": {
+      "flag": "isBusy",
+      "flag2": "isDeleteDialogOpen",
+      "value2": "confirmText"
+    },
+    "AccountParts/DeleteCloudSyncAccountDialog.jsx": {
+      "value": "typedConfirmation"
+    },
+    "AccountParts/SettingsReferralLinkInput.jsx": {
+      "flag": "isLoading",
+      "flag2": "isCopied",
+      "flag3": "isCancelled",
+      "value2": "shareLinks"
+    },
+    "AccountParts/SharedLinks.jsx": {
+      "flag": "isLoading",
+      "record": "itemsByType",
+      "record2": "selectedIDs",
+      "callback3": "changeSort",
+      "items2": "sortedItems"
+    },
+    "AgentsParts/AdminLimitsAssignedLimitItem.jsx": {
+      "flag": "isLoading",
+      "flag2": "isSaved",
+      "callback": "loadLimits"
+    },
+    "AgentsParts/AdminLimitsRuleItem.jsx": {
+      "value": "updatedRule",
+      "item2": "option"
+    },
+    "AgentsParts/AdminLimitsRulesetForm.jsx": {
+      "value2": "savedGroup"
+    },
+    "AgentsParts/AgentEditor.jsx": {
+      "callback3": "addTrainingFiles",
+      "callback4": "handleSaveAgent",
+      "callback5": "handleUpdate",
+      "callback8": "closeIfConfirmed",
+      "value": "label"
+    },
+    "AgentsParts/AgentEditorHandlers/generateAgentFields.jsx": {
+      "value7": "canFillWithAI",
+      "value": "fieldName"
+    },
+    "AgentsParts/AgentEditorHandlers/prepareTrainingFiles.jsx": {
+      "callback": "getAgentData"
+    },
+    "AgentsParts/AgentEditorHooks/useAgentEditorActions.jsx": {
+      "callback": "getAgentData",
+      "value7": "canFillWithAI",
+      "value": "fieldName",
+      "callback7": "hasUnsavedChanges",
+      "record": "agentData",
+      "callback8": "closeIfConfirmed",
+      "value#2": "fieldName"
+    },
+    "AgentsParts/AgentEditorHooks/useAgentEditorState.jsx": {
+      "value7": "canFillWithAI",
+      "callback": "getAgentData",
+      "callback3": "addTrainingFiles",
+      "callback4": "handleSaveAgent",
+      "callback5": "handleUpdate",
+      "callback8": "closeIfConfirmed"
+    },
+    "AgentsParts/AgentEditorViews/AgentMemory.jsx": {
+      "tG2": "addTrainingFiles",
+      "items2": "nextItems",
+      "items2#2": "nextItems"
+    },
+    "AgentsParts/AgentEditorViews/AgentsEditorAssignPluginsCheckbox.jsx": {
+      "value": "previous"
+    },
+    "AgentsParts/AgentLibrary.jsx": {
+      "value3": "characterID",
+      "value3#2": "versions",
+      "items2": "nextVersions",
+      "value3#3": "characterID",
+      "value3#4": "character",
+      "item2": "candidate",
+      "index2": "rightIndex",
+      "value3#5": "character"
+    },
+    "AgentsParts/AgentLibraryViews/StaticCategoryNavigation.jsx": {
+      "eu2": "handleSelectAgent",
+      "value2": "agents",
+      "value3": "categoryAgent"
+    },
+    "AgentsParts/AgentsMobileCategoryItem.jsx": {
+      "flag": "canScrollStart",
+      "flag2": "canScrollEnd",
+      "callback2": "scrollByDirection",
+      "value": "direction"
+    },
+    "AgentsParts/AgentsStoreSelectAllCheckbox.jsx": {
+      "items3": "agentsByCategory"
+    },
+    "AgentsParts/AgentsWidgetDirectUrlLink.jsx": {
+      "text2": "copyStatus",
+      "text3": "url"
+    },
+    "AgentsParts/SettingsCharacterSpeechSourceSelect.jsx": {
+      "value": "changes",
+      "value#2": "changes",
+      "value#3": "changes"
+    },
+    "AgentsParts/TrainingExamples.jsx": {
+      "callback": "renderSection"
+    },
+    "AppProviders.jsx": {
+      "value2": "localeModule",
+      "set2": "loadingLocales",
+      "value2#2": "unsubscribe",
+      "value3": "localeMessages",
+      "value4": "siteI18n",
+      "value5": "appI18n",
+      "callback": "loadStoredLocale"
+    },
+    "AppProvidersParts/StorageErrorNotice.jsx": {
+      "value": "props",
+      "value2": "errorInfo"
+    },
+    "Canvas.jsx": {
+      "value": "image",
+      "items2": "cells",
+      "flag": "hasHeader",
+      "item2": "cell",
+      "value#2": "children",
+      "value4": "match",
+      "value#4": "children",
+      "value4#2": "match",
+      "value#5": "node",
+      "value#6": "match",
+      "value#7": "exportChildren",
+      "callback3": "exportFormat",
+      "value#8": "textNode",
+      "value4#3": "match",
+      "helper": "handleRewrite"
+    },
+    "CanvasParts/CanvasCustomPromptForm.jsx": {
+      "value": "promptText"
+    },
+    "CanvasParts/CanvasFormattingToolbar.jsx": {
+      "record": "toolbarState",
+      "value": "linkURL",
+      "flag": "isLinkEditorOpen",
+      "callback2": "setLinkError",
+      "callback4": "applyLink",
+      "item2": "action",
+      "value3#2": "command"
+    },
+    "CanvasParts/CanvasSelectionToolbar.jsx": {
+      "flag": "isVisible",
+      "callback": "updatePosition",
+      "value": "isBackward",
+      "value#2": "element"
+    },
+    "CanvasParts/CustomBlockNode.jsx": {
+      "value": "serializedNode",
+      "value#2": "serializedNode",
+      "value#3": "ids",
+      "value2": "key",
+      "value#4": "config",
+      "value2#2": "element",
+      "value3": "config",
+      "value#5": "id",
+      "value#6": "selection",
+      "value2#3": "restoreSelection",
+      "value#7": "child",
+      "value2#4": "destination"
+    },
+    "CanvasParts/DraftSync.jsx": {
+      "list2": "previousMarkdown"
+    },
+    "CanvasParts/EditorToolbar.jsx": {
+      "callback": "requestRewrite"
+    },
+    "CanvasParts/ImageNode.jsx": {
+      "value": "src",
+      "value2": "altText",
+      "value3": "key",
+      "value#2": "node",
+      "value#3": "serializedNode",
+      "value#4": "element",
+      "value#5": "config"
+    },
+    "CanvasParts/MarkdownEditor.jsx": {
+      "callback": "setLocalContent",
+      "callback2": "undoOrRedo",
+      "value3": "direction",
+      "_": "localContent"
+    },
+    "ChatPage.jsx": {
+      "value#3": "chatID",
+      "callback2": "task",
+      "record": "updates",
+      "callback2#2": "update",
+      "value2": "chat",
+      "options2": "updatedChat",
+      "value#13": "cookieValue"
+    },
+    "ChatPageParts/ActivityGroup.jsx": {
+      "value2": "minutes",
+      "value": "activityTitle"
+    },
+    "ChatPageParts/AdminAuthDialog.jsx": {
+      "callback": "markActivatePrompted"
+    },
+    "ChatPageParts/AgentCombobox.jsx": {
+      "items2": "allCharacters",
+      "items3": "matchingCharacters",
+      "value2": "visibleCharacters",
+      "callback2": "resetSearch"
+    },
+    "ChatPageParts/ApiKeyProviders.jsx": {
+      "value": "fieldValue",
+      "callback": "saveApiKeys"
+    },
+    "ChatPageParts/ChangelogButton.jsx": {
+      "flag": "isStale",
+      "callback": "checkForNewVersion",
+      "ref2": "shouldReloadUpdates",
+      "value3": "label"
+    },
+    "ChatPageParts/CharacterSummary.jsx": {
+      "value3#2": "call",
+      "items2": "plugins",
+      "value3#3": "props",
+      "value2": "toolResponsesByID"
+    },
+    "ChatPageParts/ChatAvatarContainer.jsx": {
+      "record": "expandedGroups",
+      "callback": "isInVisibleRange"
+    },
+    "ChatPageParts/ChatComposer.jsx": {
+      "value6": "lastUserIndex",
+      "value6#3": "chatMessage",
+      "value6#5": "index",
+      "callback20": "isModelAvailable"
+    },
+    "ChatPageParts/ChatComposerHandlers/chatComposerMountEffect.jsx": {
+      "value14": "showToast",
+      "callback6": "subscribe",
+      "value6#2": "eventName",
+      "value14#2": "listener",
+      "flag13": "isFirstResize",
+      "value6#3": "handleResize",
+      "callback6#2": "debounce",
+      "value15": "delay",
+      "value16": "callback"
+    },
+    "ChatPageParts/ChatComposerHandlers/createResponseGenerator.jsx": {
+      "value15": "modelID",
+      "value15#2": "modelID",
+      "value16": "task"
+    },
+    "ChatPageParts/ChatComposerHandlers/getPromptSearchRange.jsx": {
+      "callback6": "isValidOffset",
+      "list2": "leadingGap",
+      "text7": "trailingGap"
+    },
+    "ChatPageParts/ChatComposerHandlers/persistChatAfterReply.jsx": {
+      "callback6": "withOutputSettings",
+      "value6": "queuedMessage",
+      "item2": "queuedMessage",
+      "list2": "messagesSnapshot",
+      "value6#2": "position",
+      "value15": "force"
+    },
+    "ChatPageParts/ChatComposerHandlers/renderAttachmentFile.jsx": {
+      "index2#4": "draftIndex"
+    },
+    "ChatPageParts/ChatComposerHandlers/saveChatAttachments.jsx": {
+      "items2": "filesToUpload"
+    },
+    "ChatPageParts/ChatComposerHandlers/saveEditedMessage.jsx": {
+      "items2": "newAttachments",
+      "item2": "part"
+    },
+    "ChatPageParts/ChatComposerHandlers/submitMessage.jsx": {
+      "value6": "mentionedTitle"
+    },
+    "ChatPageParts/ChatComposerHandlers/subscribeToGenerator.jsx": {
+      "flag13": "hasPlayedAudio",
+      "callback6": "listen",
+      "value15": "eventName",
+      "value16": "handler",
+      "items2": "newMessages",
+      "value15#2": "delta",
+      "state112": "agentError"
+    },
+    "ChatPageParts/ChatComposerHandlers/useArtifactSelection.jsx": {
+      "ref3": "shouldShowLatest",
+      "items2": "versions",
+      "item2": "artifact"
+    },
+    "ChatPageParts/ChatComposerHooks/useChatComposerAppendReplyAndSubmit.jsx": {
+      "callback39": "submitWhenReady",
+      "text5": "languageHint"
+    },
+    "ChatPageParts/ChatComposerHooks/useChatComposerCharactersByMessageLimits.jsx": {
+      "number": "loadedBytes",
+      "number2": "totalBytes",
+      "value6": "progress",
+      "record": "webSearchSources"
+    },
+    "ChatPageParts/ChatComposerHooks/useChatComposerFallbackCharacter.jsx": {
+      "callback2": "getEnforcedModel",
+      "value8": "baseModelParameters"
+    },
+    "ChatPageParts/ChatComposerHooks/useChatComposerHandleExcludeFromContext.jsx": {
+      "value6#2": "messageIndex",
+      "items2": "nextItems",
+      "value6#3": "messageUUID",
+      "set2": "stillSelected",
+      "value42": "toolResponsesByID",
+      "value6": "toolCall"
+    },
+    "ChatPageParts/ChatComposerHooks/useChatComposerHandleMessageContentUpdate.jsx": {
+      "value6": "removedDraft"
+    },
+    "ChatPageParts/ChatComposerHooks/useChatComposerHandleModelsSelected.jsx": {
+      "value6": "messageUUID",
+      "value6#2": "selectedModels"
+    },
+    "ChatPageParts/ChatComposerHooks/useChatComposerMaxLength.jsx": {
+      "value6": "options"
+    },
+    "ChatPageParts/ChatComposerHooks/useChatComposerPart.jsx": {
+      "value6": "items"
+    },
+    "ChatPageParts/BackupReminder.jsx": {
+      "flag": "shouldRemind"
+    },
+    "ChatPageParts/ChatComposerHooks/useChatComposerRenderAvatar.jsx": {
+      "items6": "availablePlugins",
+      "value6": "toolCall",
+      "value6#2": "message"
+    },
+    "ChatPageParts/ChatComposerHooks/useChatScroll.jsx": {
+      "value6": "scrollTop",
+      "value14": "isSmooth",
+      "value15": "force",
+      "value6#2": "scrollTop",
+      "value14#2": "force",
+      "value6#3": "position",
+      "value14#3": "force"
+    },
+    "ChatPageParts/ChatComposerHooks/useChatSpaceBackground.jsx": {
+      "flag10": "viewedCharacter",
+      "flag11": "isMessageSplitEnabled",
+      "flag12": "isVoiceInputOpen",
+      "flag2": "isHeaderBusy",
+      "flag8": "isTextInputFocused",
+      "ref5": "uploadButtonRef",
+      "state10": "selectedPrompt",
+      "state11": "agentError",
+      "state2": "pluginInputRequest",
+      "state6": "failedUploads"
+    },
+    "ChatPageParts/ChatComposerHooks/useComposerShortcuts.jsx": {
+      "value6": "previousChat"
+    },
+    "ChatPageParts/ChatComposerHooks/useMessageTextGetters.jsx": {
+      "value6": "title"
+    },
+    "ChatPageParts/ChatComposerSections/ChatSpaceBackground.jsx": {
+      "record": "sourcesDialog",
+      "text5": "draft",
+      "text7": "prefix"
+    },
+    "ChatPageParts/ChatComposerSections/ChatSpaceEndPart.jsx": {
+      "text5": "contentText",
+      "text7": "draftText"
+    },
+    "ChatPageParts/ChatComposerViews/ComposerActions.jsx": {
+      "value2#3": "options"
+    },
+    "ChatPageParts/ChatComposerViews/ComposerTextArea.jsx": {
+      "amount2": "borderHeight",
+      "event2": "contentHeight"
+    },
+    "ChatPageParts/ChatComposerViews/SendControls.jsx": {
+      "callback": "submitMessage",
+      "value2": "draft"
+    },
+    "ChatPageParts/ChatFolder.jsx": {
+      "ref2": "hasAutoStartedEditRef",
+      "callback": "startEditing"
+    },
+    "ChatPageParts/ChatLimitsDialog.jsx": {
+      "flag2": "errorText",
+      "callback": "loadLimits"
+    },
+    "ChatPageParts/ChatMinimap.jsx": {
+      "value": "searchValue",
+      "value2": "excerptStart",
+      "value3": "excerptEnd",
+      "text3": "excerpt",
+      "text4": "query",
+      "item2": "segment"
+    },
+    "ChatPageParts/ChatRightPanel.jsx": {
+      "state3": "panelElement",
+      "number2": "minWidth",
+      "callback": "clampWidth",
+      "text2": "shrinkKey"
+    },
+    "ChatPageParts/ChatSearch.jsx": {
+      "record": "chatResults",
+      "value3": "libraryResults"
+    },
+    "ChatPageParts/ChatSearchViews/SearchInput.jsx": {
+      "value": "chatResults",
+      "value2": "libraryResults"
+    },
+    "ChatPageParts/ChatSidebar.jsx": {
+      "value2": "listedChat",
+      "value3": "targetFolderID",
+      "value3#2": "parentID",
+      "items2": "updatedFolders",
+      "value2#2": "folder",
+      "callback2": "collectDescendantIDs",
+      "items2#2": "folderIDs",
+      "items3": "descendantIDs",
+      "value3#3": "targetFolderID",
+      "value2#3": "folderID",
+      "value2#4": "folder",
+      "items2#3": "updatedFolders",
+      "callback5": "collectDescendantFolderIDs",
+      "items2#4": "folderIDs",
+      "id2": "targetChatID",
+      "value2#5": "listedChat",
+      "value3#4": "event",
+      "value2#9": "listedChat",
+      "id2#2": "newFolderID"
+    },
+    "ChatPageParts/ChatSidebarViews/SidebarBeginningPart.jsx": {
+      "value": "targetFolderID"
+    },
+    "ChatPageParts/ChatUploads.jsx": {
+      "value": "uploadProgress",
+      "value#2": "attachment",
+      "value2": "options",
+      "value2#2": "fraction"
+    },
+    "ChatPageParts/ChatWorkspaceHandlers/chatWorkspaceEffect.jsx": {
+      "callback5": "refreshChats",
+      "value": "handleSyncStarted",
+      "value3": "handleSyncCompleted",
+      "callback2": "finishSync",
+      "value4": "handleChatUpdated",
+      "value6": "chatID",
+      "value7": "chatController",
+      "value5": "handleAttachmentRegistryUpdated",
+      "value6#2": "chatID"
+    },
+    "ChatPageParts/ChatWorkspaceHandlers/chatWorkspaceMountEffect.jsx": {
+      "value": "pendingSkillURL",
+      "value#2": "areCookiesEnabled",
+      "callback13": "cleanUpOldChats",
+      "callback10": "archiveChats",
+      "callback9": "deleteStaleArchivedChats",
+      "callback5": "refreshChats"
+    },
+    "ChatPageParts/ChatWorkspaceHandlers/exportChats.jsx": {
+      "value": "chatIDs",
+      "value3": "exportData",
+      "value4": "copiedMessage",
+      "value5": "toastItem",
+      "text4": "brandSuffix",
+      "text5": "fileName"
+    },
+    "ChatPageParts/ChatWorkspaceHandlers/restoreChatSnapshot.jsx": {
+      "value": "snapshot"
+    },
+    "ChatPageParts/ChatWorkspaceHandlers/saveSharedChatCopy.jsx": {
+      "value": "sharedChat",
+      "value3": "entry",
+      "value3#2": "entry",
+      "value3#3": "entry",
+      "items3": "blobUploads"
+    },
+    "ChatPageParts/ChatWorkspaceHooks/useChatWorkspaceHandleExportChats.jsx": {
+      "value": "elapsedSeconds",
+      "value#2": "elapsedSeconds",
+      "value#3": "chatIDs",
+      "value#4": "query",
+      "value3": "options",
+      "value33": "openPlugins",
+      "value#5": "feature",
+      "value37": "licenseContext",
+      "value29": "handleElapsedTime",
+      "callback3": "mergeUpdatedChats"
+    },
+    "ChatPageParts/ChatWorkspaceHooks/useChatWorkspaceHandleNewChatRequested.jsx": {
+      "value": "chat",
+      "value#2": "folder",
+      "value#4": "targetChatID",
+      "value3": "fields",
+      "value4": "updatedChat",
+      "value#5": "sharedChat",
+      "value#6": "snapshot",
+      "callback11": "updateChatFields",
+      "callback3": "mergeUpdatedChats",
+      "callback4": "setChatsArchived",
+      "callback5": "refreshChats",
+      "callback10": "archiveChats"
+    },
+    "ChatPageParts/ChatWorkspaceHooks/useChatWorkspaceHandleNewChatRequestedResult.jsx": {
+      "callback16": "clearFirstMessageQuery",
+      "value#2": "firstMessage",
+      "callback17": "applyLicenseToken",
+      "value#3": "daysLeft",
+      "callback20": "reloadIfSignedOut",
+      "callback21": "openChat",
+      "value#4": "chat",
+      "value3": "historyState",
+      "value11": "storedSidebarColorHue"
+    },
+    "ChatPageParts/ChatWorkspaceHooks/useChatWorkspacePart.jsx": {
+      "callback11": "updateChatFields",
+      "callback21": "openChat",
+      "callback3": "mergeUpdatedChats",
+      "callback4": "setChatsArchived",
+      "value26": "unarchiveChat",
+      "value27": "unarchiveChats",
+      "value28": "archiveChat",
+      "value21": "renameChat",
+      "value": "targetChatID",
+      "value4": "chatController",
+      "value#2": "targetChatID",
+      "value#3": "chat"
+    },
+    "ChatPageParts/ChatWorkspaceHooks/useChatWorkspaceRecord.jsx": {
+      "callback3": "mergeUpdatedChats",
+      "value": "updatedChats",
+      "value#2": "isArchived",
+      "callback5": "refreshChats",
+      "flag16": "didChatsChange",
+      "value12": "handleMemoryAction",
+      "record": "sidebarColorVariables"
+    },
+    "ChatPageParts/ChatWorkspaceHooks/useChatWorkspaceView.jsx": {
+      "value9": "hasSyncedBefore",
+      "flag24": "isInitialSyncDone"
+    },
+    "ChatPageParts/ChatWorkspaceViews/WorkspaceLayout.jsx": {
+      "callback2": "selectWorkspaceTab",
+      "value14#2": "prompt"
+    },
+    "ChatPageParts/CloudShare.jsx": {
+      "value2": "attachment"
+    },
+    "ChatPageParts/CloudUserIDHasSentFirstMessageView.jsx": {
+      "flag2": "isCancelled"
+    },
+    "ChatPageParts/ConversationActions.jsx": {
+      "options2": "shortcutNames",
+      "value": "hasListItems",
+      "value2": "listItemPattern",
+      "callback": "runAction"
+    },
+    "ChatPageParts/ConversationStart.jsx": {
+      "callback2": "runAction",
+      "options2": "shortcutNames"
+    },
+    "ChatPageParts/CurrentCharacter.jsx": {
+      "value": "hasUnavailablePlugins",
+      "value2": "unavailableMessage"
+    },
+    "ChatPageParts/CustomLicenseReminderDialog.jsx": {
+      "callback": "startCountdown"
+    },
+    "ChatPageParts/DataModeSelection.jsx": {
+      "value": "dataMode",
+      "value2": "byteCount",
+      "value3": "unitIndex"
+    },
+    "ChatPageParts/DecryptKeysDialog.jsx": {
+      "value": "password",
+      "items2": "providerKeys",
+      "value3": "hasEncryptedKeys",
+      "flag": "isPasswordValid"
+    },
+    "ChatPageParts/DeepResearchDemo.jsx": {
+      "value": "section"
+    },
+    "ChatPageParts/DraggableItem.jsx": {
+      "value": "dragHandle"
+    },
+    "ChatPageParts/DynamicContextResultsExpandButton.jsx": {
+      "flag": "isExpanded",
+      "result2": "contextResult"
+    },
+    "ChatPageParts/EnabledPlugins.jsx": {
+      "value3": "availableToolIDs",
+      "items2": "presets",
+      "value6": "chosenPreset"
+    },
+    "ChatPageParts/ExitIntentDialog.jsx": {
+      "flag": "isSubmitting",
+      "flag2": "isSubmitted"
+    },
+    "ChatPageParts/IconTextButton.jsx": {
+      "text3": "paddingClassName"
+    },
+    "ChatPageParts/ImportAgentsDialog.jsx": {
+      "flag2": "isImporting",
+      "state2": "errorText",
+      "callback2": "clearImportQuery",
+      "callback3": "uploadTrainingFiles",
+      "items2": "uploadedFiles",
+      "callback4": "importAgents",
+      "value2": "toastID",
+      "callback5": "loadSharedCharacter"
+    },
+    "ChatPageParts/ImportDataDialog.jsx": {
+      "map7": "restoredBlobIDs",
+      "value": "storeKey",
+      "value2": "idMap",
+      "text2": "newPromptID",
+      "text2#2": "newAgentID",
+      "map7#2": "restoredBlobIDs",
+      "map7#3": "restoredBlobIDs",
+      "map7#4": "restoredBlobIDs",
+      "value4": "entry",
+      "value#2": "attachment",
+      "text2#3": "entryPath",
+      "value#3": "bytes",
+      "record2": "foldersByID",
+      "record2#2": "promptsByID",
+      "record2#3": "charactersByID",
+      "record2#4": "pluginsByUUID",
+      "record2#5": "modelsByID",
+      "record2#6": "profilesByID",
+      "value#4": "settings",
+      "value#5": "presets",
+      "value#6": "parameters",
+      "value#7": "settings",
+      "value#8": "settings",
+      "items6": "modelIDs",
+      "items6#2": "attachmentPaths",
+      "text2#4": "entryPath"
+    },
+    "ChatPageParts/ImportDataDialogViews/ImportDataDialog.jsx": {
+      "_Viewe4": "StatusIcon"
+    },
+    "ChatPageParts/InitialContextErrorDialog.jsx": {
+      "value": "initialMessage",
+      "text2": "dataURL",
+      "text3": "header",
+      "value3": "payload",
+      "value4": "mimeType",
+      "text4": "base64Text",
+      "value6": "payloadBytes",
+      "text5": "encodedText",
+      "items2": "bytes",
+      "item2": "byte",
+      "value7": "decodedBytes",
+      "value5": "charsetParameter"
+    },
+    "ChatPageParts/InitialSync.jsx": {
+      "callback": "startStallTimer",
+      "helper": "handleSyncStarted",
+      "helper2": "handleSyncProgress",
+      "state3": "nextProgress",
+      "value2": "progressPercent",
+      "index2": "currentStepIndex",
+      "value": "stepStatus"
+    },
+    "ChatPageParts/InitializeDefaultPlugins.jsx": {
+      "record": "addedSettings"
+    },
+    "ChatPageParts/LandingPage.jsx": {
+      "callback": "renderBanner",
+      "_10": "translate"
+    },
+    "ChatPageParts/LazyRenderInView.jsx": {
+      "value2": "elementHeight"
+    },
+    "ChatPageParts/LicensePricing.jsx": {
+      "flag2": "isPlansExpanded",
+      "callback2": "initializeCheckout",
+      "value": "event",
+      "value#2": "plan",
+      "value3": "storedReferralCode"
+    },
+    "ChatPageParts/LicensePricingViews/PricingPlanItem.jsx": {
+      "callback": "translate",
+      "value3": "isExpanded",
+      "callback2": "setIsExpanded",
+      "value4#2": "plan"
+    },
+    "ChatPageParts/LicenseReminderDialog.jsx": {
+      "callback": "startCountdown"
+    },
+    "ChatPageParts/ManageSharedLinks.jsx": {
+      "record": "linksByType",
+      "record2": "selectedIDs",
+      "callback": "loadSharedLinks",
+      "callback4": "toggleSort"
+    },
+    "ChatPageParts/MarketingFooter.jsx": {
+      "flag": "isSubmitting"
+    },
+    "ChatPageParts/MessageHistory.jsx": {
+      "value": "ref",
+      "value3": "visibleActions",
+      "value4": "direction",
+      "value4#2": "artifact",
+      "value8": "scrollOptions",
+      "value7#2": "response"
+    },
+    "ChatPageParts/MfaLogin.jsx": {
+      "_10": "translate",
+      "callback": "setHasPasskeySupport"
+    },
+    "ChatPageParts/MfaRequired.jsx": {
+      "_10": "translate",
+      "value": "setSelectedMethod",
+      "callback2": "showRecoveryCodes",
+      "value4": "method",
+      "flag2": "hasAuthenticator"
+    },
+    "ChatPageParts/MfaRequiredBanner.jsx": {
+      "value": "storageKey",
+      "value#2": "event"
+    },
+    "ChatPageParts/MobileAppTipDismissButton.jsx": {
+      "callback": "checkShouldShow"
+    },
+    "ChatPageParts/MultiResponseGroup.jsx": {
+      "_10": "translate",
+      "callback": "setActiveResponseID",
+      "ref2": "isAutoScrollingRef",
+      "helper": "handleStreamChunk",
+      "value5": "attemptsLeft",
+      "element3": "lastContentElement",
+      "element4": "contentElement",
+      "value5#2": "distance",
+      "value4": "fallbackResponseIndex",
+      "item2#2": "fallbackResponse"
+    },
+    "ChatPageParts/Navigation.jsx": {
+      "value2": "pointerEvent",
+      "value3": "sidebarWidth",
+      "number2": "swipeDistance"
+    },
+    "ChatPageParts/OauthCallbackDialog.jsx": {
+      "value2": "callbackPayload"
+    },
+    "ChatPageParts/OnboardingChecklist.jsx": {
+      "amount2": "completedCount",
+      "value3": "completedPercent"
+    },
+    "ChatPageParts/OrbitingCircles.jsx": {
+      "value": "child",
+      "value2": "index",
+      "amount2": "angle"
+    },
+    "ChatPageParts/OrgLoginGoogleButton.jsx": {
+      "value2": "errorCode",
+      "value": "event"
+    },
+    "ChatPageParts/OrgLoginSsoConnectionButton.jsx": {
+      "callback": "loadConnections"
+    },
+    "ChatPageParts/OrganizationLogin.jsx": {
+      "_10": "translate",
+      "text22": "token",
+      "callback8": "finishPasskeySignIn",
+      "flag11": "isCancelled",
+      "value3": "refreshDelaySeconds",
+      "flag11#2": "hasSignedIn"
+    },
+    "ChatPageParts/OrganizationLoginViews/OrgLoginPanel.jsx": {
+      "value3": "email",
+      "value5": "loginCode"
+    },
+    "ChatPageParts/PageFooterLink.jsx": {
+      "flag": "isExternal",
+      "item2": "link"
+    },
+    "ChatPageParts/PageMetadata.jsx": {
+      "value2": "canonicalLinks",
+      "items2": "routeSegments",
+      "value5": "defaultDescription"
+    },
+    "ChatPageParts/PageMetadataFunctions/buildPageMetadataCss.jsx": {
+      "text11": "sideBarButtonColor",
+      "text16": "chatItemColor"
+    },
+    "ChatPageParts/PinnedCharacters.jsx": {
+      "flag": "isEditing",
+      "record": "removedIDs",
+      "items2": "allCharacters",
+      "value3": "visibleCharacters",
+      "items3": "sortedCharacters",
+      "value4": "character"
+    },
+    "ChatPageParts/PluginPresetDialog.jsx": {
+      "value2": "searchValue",
+      "items3": "sortedPlugins",
+      "items4": "matchingPlugins"
+    },
+    "ChatPageParts/ProfileSettings.jsx": {
+      "id2": "nameInputID",
+      "callback": "updateProfile",
+      "callback2": "updater",
+      "callback3": "updateProfileField",
+      "value4": "fieldName",
+      "value6": "profile",
+      "value4#2": "targetProviderID",
+      "value5": "profile",
+      "value5#2": "profile"
+    },
+    "ChatPageParts/ProjectInfo.jsx": {
+      "value": "projectMemories"
+    },
+    "ChatPageParts/ProjectSettings.jsx": {
+      "callback2": "uploadFiles"
+    },
+    "ChatPageParts/PromotionCountdown.jsx": {
+      "value": "totalSeconds"
+    },
+    "ChatPageParts/PromptCombobox.jsx": {
+      "items2": "availablePrompts",
+      "items3": "matchingPrompts",
+      "callback3": "closeCombobox"
+    },
+    "ChatPageParts/ProviderFormField.jsx": {
+      "value": "hasDraftSetting"
+    },
+    "ChatPageParts/PurchaseConfirmation.jsx": {
+      "callback": "loadPurchase",
+      "callback2": "activateLicense",
+      "flag3": "isLoading",
+      "flag4": "isLicenseActivated"
+    },
+    "ChatPageParts/ReferralDialog.jsx": {
+      "value": "shareLinks"
+    },
+    "ChatPageParts/ResponseItem.jsx": {
+      "helper2": "stopLoading"
+    },
+    "ChatPageParts/ReviewWidget.jsx": {
+      "value": "reviewState"
+    },
+    "ChatPageParts/SelectionPanel.jsx": {
+      "flag2": "isInsideTarget",
+      "value4": "range",
+      "element2": "clonedContents",
+      "element3": "katexElement",
+      "element4": "displayElement",
+      "element5": "replacementElement"
+    },
+    "ChatPageParts/SetFolderOpenStateSetFolderList.jsx": {
+      "value2": "updatedFolder",
+      "value3": "dragPreview"
+    },
+    "ChatPageParts/ShareAgent.jsx": {
+      "callback": "buildSharedCharacter"
+    },
+    "ChatPageParts/ShareArtifact.jsx": {
+      "text2": "warningText",
+      "value": "shareURL",
+      "flag3": "isCopied",
+      "value3": "description",
+      "value4": "artifactURL"
+    },
+    "ChatPageParts/ShareChatLink.jsx": {
+      "value": "storedChat",
+      "callback": "isPublicModel"
+    },
+    "ChatPageParts/ShareFineTuneCopyButton.jsx": {
+      "flag": "isCopied"
+    },
+    "ChatPageParts/SideChat.jsx": {
+      "flag": "isDragging",
+      "flag2": "isResizing",
+      "ref2": "resizeStartRef"
+    },
+    "ChatPageParts/SparklesText.jsx": {
+      "callback": "createSparkle",
+      "text2": "left",
+      "text3": "top"
+    },
+    "ChatPageParts/SyncErrorDialog.jsx": {
+      "amount2": "hoursSinceDismissed"
+    },
+    "ChatPageParts/TestimonialsCarousel.jsx": {
+      "count2": "pageSize",
+      "value": "pageCount"
+    },
+    "ChatPageParts/TextShareCopyButton.jsx": {
+      "flag": "isCopied"
+    },
+    "ChatPageParts/ThinkingEffortButton.jsx": {
+      "value": "isKnownEffort"
+    },
+    "ChatPageParts/ToolCallDetails.jsx": {
+      "_10": "translate",
+      "value3": "durationSeconds",
+      "value4": "isPluginOutput",
+      "value6": "parsedJson"
+    },
+    "ChatPageParts/TrustConnection.jsx": {
+      "_10": "translate",
+      "id2": "descriptionID",
+      "id3": "errorID",
+      "text3": "genericErrorText"
+    },
+    "ChatPageParts/TurnstileWidget.jsx": {
+      "value": "entry",
+      "value#2": "widgetID"
+    },
+    "ChatPageParts/UnsupportedBrowserDialog.jsx": {
+      "flag": "isMounted"
+    },
+    "ChatPageParts/UnsyncedChatsDialog.jsx": {
+      "flag3": "isCancelled"
+    },
+    "ChatPageParts/UpgradeLicenseButton.jsx": {
+      "value": "event"
+    },
+    "ChatPageParts/VoiceInputButton.jsx": {
+      "value": "options"
+    },
+    "ChatPageParts/WorkspaceBar.jsx": {
+      "value2": "isInsideTarget"
+    },
+    "ChatPageParts/WorkspaceChangelogUpdateLink.jsx": {
+      "value": "tag",
+      "value2": "tagLabel",
+      "value3": "translatedTag",
+      "value4": "dateLabel"
+    },
+    "ChatPageParts/WorkspaceTabSkeleton.jsx": {
+      "value": "isGridTab",
+      "value2": "isFormTab"
+    },
+    "ChatPageParts/createChatController.jsx": {
+      "amount2": "cacheWriteTokens",
+      "value2": "chat",
+      "callback": "clearLoadingState",
+      "callback3": "updateResponse",
+      "value2#2": "response",
+      "value#2": "response",
+      "value#3": "response",
+      "value3": "response",
+      "value2#3": "response",
+      "value2#4": "response",
+      "value#4": "generator",
+      "value#6": "chat",
+      "value#7": "chat",
+      "value2#5": "attachment",
+      "set2": "syncedBlobIDs",
+      "callback#2": "isRemovedCard",
+      "value#8": "messages",
+      "callback#3": "updater",
+      "value#9": "savedChats",
+      "value#10": "messageUUID",
+      "value#11": "messageUUIDs",
+      "value2#6": "chat",
+      "set2#2": "deletedMessageUUIDs",
+      "set3": "deletedToolCallIDs",
+      "index2": "previousIndex",
+      "set4": "visitedArrays",
+      "value#12": "chat",
+      "value#13": "chat",
+      "value#14": "chat",
+      "value#15": "generator",
+      "value2#7": "chat",
+      "value#17": "usage",
+      "value3#2": "chat",
+      "value#19": "chat"
+    },
+    "ChatPageParts/filterAndHighlightResults.jsx": {
+      "value": "limit",
+      "value2": "minLength",
+      "value3": "isTitleMatch",
+      "value4": "isDescriptionMatch",
+      "items2": "titleParts",
+      "items2#2": "descriptionParts"
+    },
+    "ChatPageParts/handleEnabled.jsx": {
+      "flag": "isCancelled"
+    },
+    "ChatPageParts/helpers/folderCollisionDetection.jsx": {
+      "value": "collisionArgs",
+      "value2": "pointerCollision"
+    },
+    "ChatPageParts/helpers/getOrAssignAbVariant.jsx": {
+      "value": "storageKey"
+    },
+    "ChatPageParts/helpers/hasRoomForSidePanel.jsx": {
+      "value3": "panelWidth"
+    },
+    "ChatPageParts/helpers/mergeIntoMessageField.jsx": {
+      "value3": "changes",
+      "object": "draft",
+      "value4": "removedDraft"
+    },
+    "ChatPageParts/helpers/normalizeFolderOrder.jsx": {
+      "items4": "orderedFolders",
+      "callback2": "visitFolder",
+      "value": "folder"
+    },
+    "ChatPageParts/helpers/readStoredAbVariant.jsx": {
+      "value": "storageKey"
+    },
+    "ChatPageParts/helpers/replaceFirstTextPart.jsx": {
+      "index2": "partIndex"
+    },
+    "ChatPageParts/helpers/sortChatsBySelectedOption.jsx": {
+      "callback2": "compareDates"
+    },
+    "ChatPageParts/hooks/useShortcutRenderer.jsx": {
+      "options2": "shortcuts",
+      "value": "shortcutName"
+    },
+    "ChatPageParts/localeFlags.jsx": {
+      "value": "props",
+      "value#2": "props",
+      "value#3": "props",
+      "value#4": "props",
+      "value#5": "props",
+      "value#6": "props",
+      "value#7": "props",
+      "value#8": "props",
+      "value#9": "props",
+      "value#10": "props",
+      "value#11": "props",
+      "value#12": "props",
+      "value#13": "props",
+      "value#14": "props",
+      "value#15": "props"
+    },
+    "ChatPageParts/useKeyboardShortcut.jsx": {
+      "value": "handler"
+    },
+    "ChatPageParts/views/BrandLogo.jsx": {
+      "value": "column",
+      "value2": "row"
+    },
+    "ChatPageParts/views/MessageCostEstimate.jsx": {
+      "value2": "estimatedCost"
+    },
+    "ChatPageParts/views/TestimonialAvatar.jsx": {
+      "value": "column",
+      "value2": "row"
+    },
+    "ChatPageParts/views/TipSlot.jsx": {
+      "value": "tipID"
+    },
+    "ChatStorage.jsx": {
+      "value": "chat",
+      "value3": "matchIndex",
+      "value4": "excerptStart",
+      "value5": "excerptEnd",
+      "text2": "suffix",
+      "value6": "matchedChat",
+      "value#2": "chat",
+      "value#3": "chatID",
+      "value#4": "chatID",
+      "value#5": "chat",
+      "items2": "parentPath",
+      "item2": "contentPart",
+      "index2": "partIndex",
+      "index2#2": "partIndex",
+      "number2": "secondHash",
+      "value#7": "charCode",
+      "value2#2": "sharedLength",
+      "value#11": "lockName",
+      "callback7": "readChat",
+      "record": "updatesByChatID",
+      "callback7#2": "update",
+      "value2#4": "storedChat",
+      "value#13": "results",
+      "value#14": "storedBases",
+      "callback7#3": "visit",
+      "value#16": "updatesByID",
+      "callback7#4": "visit",
+      "callback7#5": "visit",
+      "callback7#6": "visit",
+      "object": "drafts",
+      "value2#6": "draft",
+      "value#17": "updatesByUUID",
+      "callback7#7": "visit",
+      "value2#7": "requestOptions"
+    },
+    "ChatStorageMembers/scanAllLocalBlobs.jsx": {
+      "callback7": "visit",
+      "value": "plugin"
+    },
+    "ChatUtilities.jsx": {
+      "value2": "zipEntry",
+      "value3": "featureName",
+      "value4": "subFeatureName",
+      "value2#3": "storedPrompts",
+      "value2#4": "storedCharacters",
+      "value2#5": "storedPlugins",
+      "value3#2": "dateFormat",
+      "value2#6": "orgInfo",
+      "value3#3": "organization",
+      "value3#4": "isExtraPluginAllowed"
+    },
+    "ChatUtilitiesParts/collectMatchingResourceIds.jsx": {
+      "items2": "folders",
+      "items6": "resourceGroups"
+    },
+    "ChatUtilitiesParts/getModelPrice.jsx": {
+      "value": "usage"
+    },
+    "ChatUtilitiesParts/helpers/accumulateTokenUsage.jsx": {
+      "value3": "message"
+    },
+    "ChatUtilitiesParts/helpers/assertNoInfiniteLoop.jsx": {
+      "value2": "functionName",
+      "value3": "maxCalls",
+      "value4": "timeWindowMs",
+      "value5": "callMonitor"
+    },
+    "ChatUtilitiesParts/helpers/buildFolderTree.jsx": {
+      "callback": "flattenFolders",
+      "items4": "flattened",
+      "options3": "folderWithDepth"
+    },
+    "ChatUtilitiesParts/helpers/buildSkillPluginFunctions.jsx": {
+      "value2": "plugin"
+    },
+    "ChatUtilitiesParts/helpers/buildSkillsPrompt.jsx": {
+      "value2": "skillPlugins"
+    },
+    "ChatUtilitiesParts/helpers/countOutputSettingsChars.jsx": {
+      "record": "filledSettings"
+    },
+    "ChatUtilitiesParts/helpers/createImageThumbnail.jsx": {
+      "value2": "maxWidth",
+      "value3": "maxHeight",
+      "value4": "quality"
+    },
+    "ChatUtilitiesParts/helpers/createSerialQueue.jsx": {
+      "value2": "lastPromise",
+      "callback": "runTask"
+    },
+    "ChatUtilitiesParts/helpers/createSyncExecutor.jsx": {
+      "callback": "runQuery"
+    },
+    "ChatUtilitiesParts/helpers/decryptPayload.jsx": {
+      "value2": "passphrase"
+    },
+    "ChatUtilitiesParts/helpers/encryptSecret.jsx": {
+      "value2": "secret",
+      "value3": "passphrase",
+      "value4": "cipherText"
+    },
+    "ChatUtilitiesParts/helpers/filterByTitleOrDescription.jsx": {
+      "item2#2": "searchWord"
+    },
+    "ChatUtilitiesParts/helpers/formatBytes.jsx": {
+      "value2": "byteCount",
+      "value3": "decimals",
+      "value4": "unitIndex"
+    },
+    "ChatUtilitiesParts/helpers/getDeviceInstanceName.jsx": {
+      "value2": "userAgentParser"
+    },
+    "ChatUtilitiesParts/helpers/getMimeTypeForPath.jsx": {
+      "value2": "filePath"
+    },
+    "ChatUtilitiesParts/helpers/getToolCallsFromMessage.jsx": {
+      "value3": "toolUseBlock"
+    },
+    "ChatUtilitiesParts/helpers/handleMessagesPercentageToCompress.jsx": {
+      "value2": "compressUntilIndex"
+    },
+    "ChatUtilitiesParts/helpers/hasPlanFeature.jsx": {
+      "value2": "featureName"
+    },
+    "ChatUtilitiesParts/helpers/loadExportArchive.jsx": {
+      "value5": "zipArchive",
+      "callback": "onFileExtracted",
+      "value4": "fileBlob"
+    },
+    "ChatUtilitiesParts/helpers/mcpConnectFetch.jsx": {
+      "value3": "requestOptions"
+    },
+    "ChatUtilitiesParts/helpers/migrateUserProfileAPIKeys.jsx": {
+      "record": "keyFieldsByProvider",
+      "record2": "apiKeysByProvider",
+      "value4": "keyFieldName",
+      "value4#2": "providerKeys"
+    },
+    "ChatUtilitiesParts/helpers/parseChatHash.jsx": {
+      "value2": "queryPart"
+    },
+    "ChatUtilitiesParts/helpers/parseSkillFrontmatter.jsx": {
+      "object": "parsedYaml"
+    },
+    "ChatUtilitiesParts/helpers/pipeAsync.jsx": {
+      "value2": "initialValue"
+    },
+    "ChatUtilitiesParts/helpers/polyfillFindLastIndex.jsx": {
+      "callback": "predicate",
+      "value2": "listLength"
+    },
+    "ChatUtilitiesParts/helpers/summarizeAttachmentSizes.jsx": {
+      "item2": "contentPart"
+    },
+    "ChatUtilitiesParts/helpers/toPlainChatMessages.jsx": {
+      "item2#2": "attachmentPart"
+    },
+    "ChatUtilitiesParts/helpers/uploadAttachment.jsx": {
+      "value2": "original"
+    },
+    "ChatUtilitiesParts/processMessages.jsx": {
+      "index2": "partIndex",
+      "value": "contentPart"
+    },
+    "ChatUtilitiesParts/verifyLicenseToken.jsx": {
+      "value": "licenseToken",
+      "value2": "publicKeyPem",
+      "value3": "publicKey"
+    },
+    "CodeBlock.jsx": {
+      "flag": "isViewerOpen",
+      "count2": "retryCount",
+      "value": "currentDiagram",
+      "value3": "svgMarkup",
+      "value4": "svgWidth",
+      "value5": "svgHeight"
+    },
+    "Dialog.jsx": {
+      "value": "dataElementID",
+      "_10": "translate"
+    },
+    "DocumentPreview.jsx": {
+      "value3": "pluralCategory",
+      "flag2": "isGlobalViewerOpen",
+      "flag3": "isSourceShown",
+      "flag4": "isCancelled"
+    },
+    "DocumentPreviewParts/DocumentPreviewView.jsx": {
+      "value": "ref",
+      "flag": "isViewerReady",
+      "value2": "messageEvent",
+      "value3": "viewerMessage",
+      "value4": "messageData",
+      "flag2": "isCancelled"
+    },
+    "DocumentPreviewParts/TextBlobPreview.jsx": {
+      "flag": "isCancelled"
+    },
+    "DocumentPreviewViews/AttachmentViewerPanel.jsx": {
+      "Y10": "isSourceShown"
+    },
+    "Files.jsx": {
+      "callback": "loadCloudFiles"
+    },
+    "LocalState.jsx": {
+      "value": "eventName",
+      "value3": "listenerOptions",
+      "value#2": "storageKey",
+      "value2": "storage",
+      "value3#2": "itemKey",
+      "callback2": "getDefaultValue",
+      "value4#2": "fallbackValue",
+      "value3#3": "itemKey",
+      "value4#3": "newValue",
+      "value3#4": "stateKey",
+      "value4#4": "initialValue",
+      "value5": "sharedStateKey",
+      "ref2": "subscriptionRef",
+      "value6": "nextValue",
+      "callback2#2": "notifySubscriber",
+      "callback2#3": "nextStateOrUpdater",
+      "state2": "nextState",
+      "value4#5": "registeredKey",
+      "value5#2": "initialValue",
+      "value6#2": "initialValueJson",
+      "value7": "knownValueJson"
+    },
+    "LocaleCookie.jsx": {
+      "value": "siteLocale",
+      "value2": "savedLocale",
+      "value#2": "languageCode"
+    },
+    "Localization.jsx": {
+      "value2": "catalog",
+      "object": "input",
+      "record2": "cleanAttribution",
+      "value2#2": "pattern",
+      "text3": "rawValue",
+      "value": "pathWithoutLocale",
+      "value#2": "storageKey",
+      "value#3": "storageKey",
+      "value#4": "paramName",
+      "value#5": "attribution"
+    },
+    "MathRenderer.jsx": {
+      "value": "mathPluginsPromise",
+      "value2": "markdownProps",
+      "value3": "mathContent",
+      "flag": "isActive",
+      "flag2": "isCopied",
+      "flag3": "isRawShown"
+    },
+    "MemoriesParts/MemorySearchInput.jsx": {
+      "value2": "scopeFilter",
+      "value3": "searchText",
+      "value4": "agentTitlesByID",
+      "value5": "projectTitlesByID",
+      "value6": "memoryDetailsByID",
+      "items3": "agentIDs",
+      "items4": "projectIDs",
+      "value7": "scopeOptions",
+      "value9": "memoryToDelete",
+      "value10": "emptyMessage",
+      "value11": "timestamp"
+    },
+    "MemoriesParts/SettingsMemoryGlobalToggle.jsx": {
+      "value": "changes"
+    },
+    "MessageContent.jsx": {
+      "flag": "isCopied",
+      "flag2": "isConfirmingDelete",
+      "value": "planState",
+      "value#2": "planState",
+      "value#3": "planState",
+      "value3": "isStandaloneMessage",
+      "value4": "isAssistantSide",
+      "value2": "planState",
+      "value#4": "planState",
+      "items2": "segments",
+      "text2": "segmentText",
+      "callback6": "flushSegment",
+      "value3#2": "openingFence",
+      "text3": "line",
+      "value4#2": "fenceInfo",
+      "text2#2": "converted"
+    },
+    "MessageContentParts/ConversationMessages.jsx": {
+      "state2": "typedText",
+      "value5": "fileReference",
+      "item3": "attachment",
+      "value10": "blockKey",
+      "value5#2": "fallbackKey",
+      "value10#2": "annotatedText",
+      "value12": "isInsideMarkdownLink",
+      "text3": "fileLink",
+      "item2": "sourceIndex",
+      "text3#2": "citeLink",
+      "text4": "separator"
+    },
+    "MessageContentParts/PluginOauthDisconnectButton.jsx": {
+      "flag": "isConnected"
+    },
+    "MessageContentParts/ToolUseDetailsButton.jsx": {
+      "value": "commandDescription",
+      "value2": "taskDetails"
+    },
+    "MessageContentParts/WebsearchCallsBlockView.jsx": {
+      "value": "searchLabel"
+    },
+    "MessageRendering.jsx": {
+      "value": "tree",
+      "value#2": "tree",
+      "callback": "visitNode",
+      "value2": "node",
+      "value3": "childNode"
+    },
+    "MessageRenderingParts/createMarkdownComponents.jsx": {
+      "value": "sourceIndices",
+      "value#2": "fileIndex",
+      "value2": "fileName"
+    },
+    "ModelResponse.jsx": {
+      "value": "message",
+      "value#2": "message",
+      "value#3": "chunk",
+      "object": "requestParams",
+      "value#4": "message",
+      "value#5": "delayMs",
+      "value#6": "message",
+      "value#7": "attachment",
+      "value2": "plainText",
+      "value#8": "messages",
+      "value#9": "jsonKey",
+      "value#10": "streamEvent",
+      "value#11": "streamEvent",
+      "value2#2": "streamEvent",
+      "value#12": "createdFiles",
+      "flag": "hasLoaded",
+      "flag#2": "hasChanged"
+    },
+    "ModelResponseParts/MCPClient.jsx": {
+      "value3": "rpcRequest",
+      "value4": "sseURL",
+      "value4#2": "rpcResponse",
+      "flag": "hasNewEndpoint",
+      "value5": "eventName",
+      "value7": "eventData",
+      "value8": "eventID",
+      "value5#2": "streamError",
+      "value": "reason",
+      "text2": "eventName",
+      "value3#2": "lastEventID",
+      "callback": "processLine",
+      "text3": "line",
+      "value#2": "fieldName",
+      "text4": "fieldValue",
+      "value#3": "chunk",
+      "value#4": "eventName",
+      "value2": "result",
+      "value2#2": "reason",
+      "value#5": "reconnectDelay",
+      "value2#3": "eventName",
+      "value3#3": "eventData",
+      "value4#3": "eventID",
+      "value2#4": "streamError"
+    },
+    "ModelResponseParts/ModelResponseGenerator.jsx": {
+      "value": "endpoints",
+      "value#2": "runOptions",
+      "callback": "cleanUp",
+      "helper": "handleMessagesAdded",
+      "value2": "addedMessages",
+      "value2#2": "error",
+      "value#3": "historyMessages",
+      "value#4": "content",
+      "items2": "resolvedContent",
+      "item2#2": "contentPart",
+      "item2#3": "contentPart",
+      "value#5": "resources",
+      "value2#3": "contentTexts",
+      "value3": "revealedTexts",
+      "callback2": "nextText",
+      "item2#7": "contentPart",
+      "value#7": "summaryMessage",
+      "value#8": "project",
+      "value#9": "presignedURLs",
+      "value2#4": "payload",
+      "value#10": "eventName",
+      "value2#5": "payload",
+      "items2#2": "duplicates",
+      "value#11": "plugin",
+      "value#12": "hasStructuredText",
+      "value#13": "savedState"
+    },
+    "ModelResponseParts/ModelResponseGeneratorMembers/attachmentCmdHandler.jsx": {
+      "value": "attachmentIDs"
+    },
+    "ModelResponseParts/ModelResponseGeneratorMembers/checkAndExecuteTools.jsx": {
+      "callback": "executeTool",
+      "callback2": "toolHandler",
+      "object": "toolResult"
+    },
+    "ModelResponseParts/ModelResponseGeneratorMembers/createPresignedURLsForAgentTrainingFiles.jsx": {
+      "items2": "hostedFiles",
+      "callback": "isSyncableLink",
+      "callback2": "isHostedBlobURL",
+      "items4": "presignedAdminFiles",
+      "items5": "presignedHostedFiles",
+      "items6": "presignedRemainingFiles"
+    },
+    "ModelResponseParts/ModelResponseGeneratorMembers/createPresignedURLsForMessageAttachments.jsx": {
+      "value": "presignedURLsByBlobID",
+      "callback": "applyPresignedURLs"
+    },
+    "ModelResponseParts/ModelResponseGeneratorMembers/extractFunctionsFromPlugin.jsx": {
+      "item2": "tool",
+      "item2#2": "tool",
+      "value#2": "connectorClient",
+      "item2#3": "tool"
+    },
+    "ModelResponseParts/ModelResponseGeneratorMembers/knowledgeBaseChunksContentHandler.jsx": {
+      "callback": "returnToolError",
+      "value": "message"
+    },
+    "ModelResponseParts/ModelResponseGeneratorMembers/knowledgeBaseHandler.jsx": {
+      "callback": "returnToolError",
+      "value": "message"
+    },
+    "ModelResponseParts/ModelResponseGeneratorMembers/loadSkillHandler.jsx": {
+      "callback": "returnToolError",
+      "value2": "skillPlugin",
+      "callback2": "returnToolMessage",
+      "value": "content",
+      "items2": "resourceLines"
+    },
+    "ModelResponseParts/ModelResponseGeneratorMembers/pluginHandler.jsx": {
+      "value3": "request",
+      "value5": "connectorClient",
+      "value5#2": "mcpClient",
+      "text4": "imageName"
+    },
+    "ModelResponseParts/ModelResponseGeneratorMembers/pollBackgroundMessageResult.jsx": {
+      "value3": "pollResult"
+    },
+    "ModelResponseParts/ModelResponseGeneratorMembers/processAuthorizedResourcesBeforeExposing.jsx": {
+      "value": "resources",
+      "items2": "presignedCards"
+    },
+    "ModelResponseParts/ModelResponseGeneratorMembers/processMessageResult.jsx": {
+      "value": "messageResult"
+    },
+    "ModelResponseParts/ModelResponseGeneratorMembers/processToolContentBlocks.jsx": {
+      "callback": "resolveFileName"
+    },
+    "ModelResponseParts/ModelResponseGeneratorMembers/readSkillResourceHandler.jsx": {
+      "callback": "returnToolError"
+    },
+    "ModelResponseParts/ModelResponseGeneratorMembers/resolveAttachmentParamsForPlugin.jsx": {
+      "items3": "presignedAttachments"
+    },
+    "ModelResponseParts/ModelResponseGeneratorMembers/run.jsx": {
+      "items2": "requestedPlugins",
+      "items3": "newMessages",
+      "items4": "allMessages",
+      "items5": "availablePlugins",
+      "value8": "hasToolboxPlugin",
+      "items7": "knowledgeBasePluginUUIDs",
+      "value11": "hasToolboxFunction",
+      "value12": "isToolboxAvailable",
+      "items9": "promptMessages",
+      "items10": "requestMessages",
+      "value9": "toolExecution",
+      "value9#2": "summarizeResult",
+      "error2": "providerError",
+      "value9#3": "chunk",
+      "options3": "streamChunk",
+      "value9#4": "payload",
+      "value9#5": "payload",
+      "value9#6": "mentionedAgentName",
+      "value10#2": "mentionedAgent"
+    },
+    "ModelResponseParts/RemoteModelResponseGenerator.jsx": {
+      "value": "request",
+      "flag2": "isStreamComplete",
+      "items2": "pendingSaves",
+      "value7": "requestBody",
+      "flag3": "isConnectionAborted",
+      "object": "decodedEvent",
+      "error2": "streamError",
+      "value#2": "request",
+      "value#3": "savedState"
+    },
+    "ModelResponseParts/applyOperation.jsx": {
+      "value": "operation",
+      "value2": "newValue",
+      "value3": "pathKey",
+      "list2": "remainingPath",
+      "value4": "updatedValue"
+    },
+    "ModelResponseParts/buildSkillResourceContent.jsx": {
+      "value2": "contentHash"
+    },
+    "ModelResponseParts/createModelResponseStreamDecoder.jsx": {
+      "value": "lastValue",
+      "value2": "streamEvent"
+    },
+    "ModelResponseParts/createModelResponseStreamEmitter.jsx": {
+      "value4": "streamEvent"
+    },
+    "ModelResponseParts/createPluginSandbox.jsx": {
+      "flag": "isDestroyed",
+      "callback3": "settleExecution"
+    },
+    "ModelResponseParts/createSkillResourceCache.jsx": {
+      "callback": "removeEntry",
+      "value": "cacheKey",
+      "value2": "cacheEntry",
+      "value#3": "cacheKey",
+      "value2#2": "cacheEntry",
+      "value#4": "cacheKey"
+    },
+    "ModelResponseParts/diffValues.jsx": {
+      "value2": "isNextArray"
+    },
+    "ModelResponseParts/ensureSkillPluginBlobHydrated.jsx": {
+      "value3": "hydration"
+    },
+    "ModelResponseParts/pollBackgroundMessage.jsx": {
+      "callback": "pollEndpoint"
+    },
+    "ModelResponseParts/redactRequestBody.jsx": {
+      "flag": "hasRedacted"
+    },
+    "ModelResponseParts/refreshOAuthAccessToken.jsx": {
+      "value": "tokenRequest"
+    },
+    "ModelResponseParts/runHTTPAction.jsx": {
+      "value3": "resolvedRequestBody",
+      "value4": "safeVariables",
+      "value5": "handlebars"
+    },
+    "ModelResponseParts/runPlugin.jsx": {
+      "id2": "runID"
+    },
+    "ModelResponseParts/runUntrustedCode.jsx": {
+      "value": "executionResult"
+    },
+    "ModelResponseParts/useGenerator.jsx": {
+      "value": "usesServerKeys",
+      "value3#2": "ownProviderID"
+    },
+    "Models.jsx": {
+      "value": "openRouterModel",
+      "value3#2": "connectionProviderID"
+    },
+    "ModelsParts/CustomModelEditor.jsx": {
+      "callback": "formatExample",
+      "items2": "parameterDefinitions",
+      "callback11": "submitCustomModel",
+      "callback14": "testOrSaveCustomModel",
+      "callback2": "setModelTitle",
+      "el": "modelTitle",
+      "flag2": "isAddingModels",
+      "state18": "proxyExpiryHours",
+      "state7": "authType",
+      "value5": "jsonText",
+      "value6": "openRouterAPIKey"
+    },
+    "ModelsParts/CustomModelEditorHandlers/addSelectedModels.jsx": {
+      "value6": "openRouterAPIKey"
+    },
+    "ModelsParts/CustomModelEditorHandlers/component.jsx": {
+      "value": "statusDetails"
+    },
+    "ModelsParts/CustomModelEditorHandlers/importModelJson.jsx": {
+      "callback5": "hasAWSCredentials",
+      "callback6": "runModelTest",
+      "value5": "jsonText",
+      "items3": "headerKeys",
+      "items4": "bodyKeys"
+    },
+    "ModelsParts/CustomModelEditorHandlers/probeModelCapabilities.jsx": {
+      "callback6": "runModelTest",
+      "callback8": "checkSupport",
+      "items4": "capabilityChecks",
+      "value8#2": "providerToolID",
+      "value9": "isToolSupported",
+      "options3": "testParameters",
+      "value9#2": "isParameterSupported"
+    },
+    "ModelsParts/CustomModelEditorHandlers/resetCustomModelForm.jsx": {
+      "callback2": "setModelTitle",
+      "flag2": "isAddingModels"
+    },
+    "ModelsParts/CustomModelEditorHandlers/saveCustomModel.jsx": {
+      "callback2": "setModelTitle",
+      "callback5": "hasAWSCredentials"
+    },
+    "ModelsParts/CustomModelEditorHandlers/testCustomModel.jsx": {
+      "callback7": "probeCapabilities",
+      "callback9": "importModelInfo",
+      "value": "importedModelInfo"
+    },
+    "ModelsParts/CustomModelEditorHooks/runCustomModelEditorPart.jsx": {
+      "items2": "parameterDefinitions"
+    },
+    "ModelsParts/CustomModelEditorHooks/useCustomModelEditorHandleClick.jsx": {
+      "callback2": "setModelTitle",
+      "el": "modelTitle",
+      "state7": "authType",
+      "state18": "proxyExpiryHours",
+      "value5": "jsonText",
+      "value6": "openRouterAPIKey",
+      "flag2": "isAddingModels",
+      "callback5": "hasAWSCredentials",
+      "callback14": "testOrSaveCustomModel"
+    },
+    "ModelsParts/CustomModelEditorHooks/useCustomModelTesting.jsx": {
+      "state18": "proxyExpiryHours",
+      "state7": "authType",
+      "value5": "jsonText",
+      "callback5": "hasAWSCredentials",
+      "value": "customModelInfo",
+      "callback6": "runModelTest"
+    },
+    "ModelsParts/CustomModelEditorSections/CustomModelDocsLink.jsx": {
+      "callback2": "setModelTitle",
+      "flag2": "isAddingModels"
+    },
+    "ModelsParts/CustomModelEditorSections/CustomModelEditorStack.jsx": {
+      "items2": "parameterDefinitions",
+      "state18": "proxyExpiryHours"
+    },
+    "ModelsParts/CustomModelEditorSections/CustomModelIdInput.jsx": {
+      "callback": "formatExample",
+      "callback2": "setModelTitle"
+    },
+    "ModelsParts/CustomModelEditorSections/CustomModelManualForm.jsx": {
+      "callback": "formatExample",
+      "callback11": "submitCustomModel",
+      "callback14": "testOrSaveCustomModel",
+      "callback2": "setModelTitle",
+      "items2": "parameterDefinitions",
+      "state18": "proxyExpiryHours",
+      "state7": "authType",
+      "value5": "jsonText",
+      "value6": "openRouterAPIKey"
+    },
+    "ModelsParts/CustomModelEditorSections/CustomModelNameInput.jsx": {
+      "callback": "formatExample",
+      "callback2": "setModelTitle"
+    },
+    "ModelsParts/CustomModelEditorSections/CustomModelOpenrouterApiKeyInput.jsx": {
+      "value6": "openRouterAPIKey"
+    },
+    "ModelsParts/CustomModelEditorViews/CustomModelCapabilitiesAutoCheckCheckbox.jsx": {
+      "tD2": "renderCapabilityCheckbox",
+      "Q10": "parameterDefinitions"
+    },
+    "ModelsParts/CustomModelEditorViews/ModelHeaders.jsx": {
+      "eQ2": "proxyExpiryHours"
+    },
+    "ModelsParts/GlobalModelSettings.jsx": {
+      "value2": "isMultiModel"
+    },
+    "ModelsParts/ModelDetails.jsx": {
+      "flag": "isCopied"
+    },
+    "ModelsParts/ModelDetailsViews/ModelsDetailEditButton.jsx": {
+      "callback": "translate",
+      "N10": "isCopied"
+    },
+    "ModelsParts/ModelList.jsx": {
+      "_10": "translate",
+      "value": "searchText",
+      "flag3": "isConfirmingDelete",
+      "callback": "setIsDeleting",
+      "_": "isDeleting"
+    },
+    "ModelsParts/ProviderSettingsDialog.jsx": {
+      "value": "fieldName",
+      "value2": "fieldValue"
+    },
+    "ModelsViews/ModelsTabContent.jsx": {
+      "number2": "copyNumber",
+      "value4": "lastCopyNumber"
+    },
+    "Plugins.jsx": {
+      "value": "message",
+      "value#2": "elementID",
+      "value#3": "searchText",
+      "flag": "isExpanded",
+      "value#4": "plugin"
+    },
+    "PluginsParts/McpConnectionForm.jsx": {
+      "_10": "translate",
+      "value7": "headerValue",
+      "value7#2": "fieldName",
+      "items2": "updatedItems",
+      "options3": "connectionInput"
+    },
+    "PluginsParts/McpStore.jsx": {
+      "_10": "translate",
+      "flag3": "isCreatingConnection",
+      "items2": "filteredServers",
+      "items3": "servers",
+      "value2": "addOptions",
+      "value2#2": "server"
+    },
+    "PluginsParts/McpStoreViews/McpsStoreDetailBreadcrumbButton.jsx": {
+      "value2": "isAddingConnection",
+      "callback2": "translate"
+    },
+    "PluginsParts/PluginEditor.jsx": {
+      "value": "httpActionToTest",
+      "value2": "testVariables",
+      "value3": "parsedVariables",
+      "callback": "buildPlugin",
+      "value7": "draftPlugin",
+      "value8": "hasUnsavedChanges"
+    },
+    "PluginsParts/PluginEditorViews/PluginsEditorModeTab.jsx": {
+      "item2": "existingItem"
+    },
+    "PluginsParts/PluginFunctions.jsx": {
+      "_10": "translate",
+      "_": "isCollapsed",
+      "callback": "setIsCollapsed",
+      "el": "savedFunction",
+      "callback2": "setSavedFunction",
+      "value6": "fieldValue"
+    },
+    "PluginsParts/PluginManager.jsx": {
+      "flag": "showUpgradeNotice",
+      "value5": "installOptions",
+      "items3": "currentPlugins",
+      "value5#2": "pluginUUID"
+    },
+    "PluginsParts/PluginManagerViews/PluginsManagerBackButton.jsx": {
+      "value": "showUpgradeNotice"
+    },
+    "PluginsParts/PluginsActionVariablesDocsLink.jsx": {
+      "callback": "runTest",
+      "callback2": "methodHasBody"
+    },
+    "PluginsParts/PluginsGithubImportForm.jsx": {
+      "value": "githubURL"
+    },
+    "PluginsParts/PluginsJsonDocsLink.jsx": {
+      "value2": "isHTTPPlugin"
+    },
+    "PluginsParts/PluginsOauthDocsLink.jsx": {
+      "_10": "translate",
+      "value7": "sharedConnection"
+    },
+    "PluginsParts/PluginsPreviewSettingsButton.jsx": {
+      "state2": "areSettingsOpen"
+    },
+    "PluginsParts/PluginsShareJsonCopyButton.jsx": {
+      "flag": "isCopied"
+    },
+    "PluginsParts/PluginsShareLinkButton.jsx": {
+      "flag": "isSharingLink",
+      "flag2": "isSharingJSON"
+    },
+    "PluginsParts/PluginsStoreSelectMultipleButton.jsx": {
+      "_10": "translate",
+      "_": "selectedUUIDs",
+      "callback": "setSelectedUUIDs",
+      "items2": "createOptions",
+      "items3": "previousUUIDs"
+    },
+    "PluginsParts/SkillsStoreSelectMultipleButton.jsx": {
+      "_10": "translate",
+      "_": "selectedUUIDs",
+      "callback": "setSelectedUUIDs",
+      "items2": "visibleSkills",
+      "value2": "selectOptions"
+    },
+    "PluginsParts/SplitButtonMenuButton.jsx": {
+      "value": "elementID"
+    },
+    "ProviderCatalog.jsx": {
+      "value": "settingName",
+      "value2": "settingValue",
+      "value#2": "defaultValues"
+    },
+    "ProviderSettings.jsx": {
+      "value2": "settingsProviderID"
+    },
+    "ProviderSettingsParts/ApiKeysEncryptCheckbox.jsx": {
+      "callback": "collectSecrets",
+      "items2": "profileSecrets",
+      "value2": "hasEncryptedSecret",
+      "value3": "hasEncryptedProfileSecret",
+      "value4": "encryptionPassword",
+      "items3": "allSecrets",
+      "value2#3": "encryptedText",
+      "value3#2": "password",
+      "value2#4": "profile",
+      "value22": "secret",
+      "value2#5": "secret"
+    },
+    "ProviderSettingsParts/ProviderSettingsActionsMenu.jsx": {
+      "flag": "isConfirming"
+    },
+    "ProviderSettingsParts/ProviderSettingsCardEditButton.jsx": {
+      "_10": "translate"
+    },
+    "ProviderSettingsParts/ProviderSettingsList.jsx": {
+      "record": "testingByProviderID",
+      "record2": "errorsByProviderID",
+      "record3": "draftSettingsByProviderID",
+      "callback4": "shouldTestSettings",
+      "callback6": "handleSubmit",
+      "callback7": "handleTestSettings",
+      "value2": "fieldValue",
+      "value": "settingValue"
+    },
+    "Recording.jsx": {
+      "flag": "showAdvanced"
+    },
+    "RecordingParts/SettingsAzureWhisperAdvancedButton.jsx": {
+      "state2": "isTestSuccessful",
+      "flag": "showAdvanced",
+      "callback": "handleSave"
+    },
+    "RecordingParts/SettingsGroqWhisperRegisterLink.jsx": {
+      "state2": "isTestSuccessful",
+      "flag": "showAdvanced",
+      "callback": "handleSave"
+    },
+    "RecordingParts/VoiceRecordingIconIndicatorView.jsx": {
+      "flag": "isListening",
+      "flag2": "isRecognitionUnavailable",
+      "ref2": "isListeningRef",
+      "value": "recognitionEvent",
+      "index2": "interimText",
+      "value#2": "errorEvent",
+      "value#3": "isCancelled"
+    },
+    "RecordingParts/WhisperRecorderDownloadLink.jsx": {
+      "flag": "isRecording",
+      "ref2": "streamRef",
+      "ref3": "isMountedRef",
+      "callback": "loadRecorder",
+      "callback2": "startRecording",
+      "value3": "encoderName",
+      "value3#2": "encoderName",
+      "callback3": "stopRecording"
+    },
+    "SessionHandlers/sessionProviderMemo.jsx": {
+      "value10": "updates",
+      "value10#2": "updates",
+      "value10#3": "updates",
+      "value10#4": "updates",
+      "value10#5": "updates"
+    },
+    "SessionHandlers/sync.jsx": {
+      "callback": "setUserPrompts",
+      "ref4": "appliedRemoteSettingsRef",
+      "value12": "progress",
+      "callback17": "uploadSyncBuffer",
+      "value14": "epochResult",
+      "value13": "dataKey",
+      "value15": "storageKey",
+      "callback18": "setDeletedIDs",
+      "value13#2": "knownChat",
+      "value13#3": "knownChatID",
+      "value15#2": "knownChatInfo",
+      "set4": "chatIDsToSync",
+      "callback18#2": "mergeRemoteChat",
+      "text6": "chatStorageKey",
+      "set5": "deletedAttachmentIDs",
+      "items2": "storedFolders",
+      "items3": "mergedFolders",
+      "items2#2": "previousPrompts",
+      "options3": "settingUpdaters",
+      "value13#4": "modelIDsOrder",
+      "value13#5": "hiddenModelIDs",
+      "items2#3": "previousPrompts",
+      "item2#6": "previousPrompt"
+    },
+    "SessionHandlers/uploadLocalBlobs.jsx": {
+      "error2": "uploadError",
+      "number3": "maxUploadSize",
+      "flag2": "isRateLimited",
+      "value11#2": "storedChat"
+    },
+    "SessionParts/handleEpochUpdatedChats.jsx": {
+      "value": "chatID"
+    },
+    "SessionParts/handleRemoteMessagesLocalMessages.jsx": {
+      "value": "remoteMessagesByID",
+      "items2": "messages",
+      "callback": "indexMessage"
+    },
+    "SessionParts/handleRemoteResponsesLocalResponses.jsx": {
+      "value": "remoteResponsesByID"
+    },
+    "SessionParts/handleSyncQueueRefRerunRequestedRef.jsx": {
+      "callback": "clearSyncQueue"
+    },
+    "SessionParts/helpers/compareChatsForSync.jsx": {
+      "value": "inputValue",
+      "text3": "numberText",
+      "value2": "integerPart",
+      "text4": "decimalPart"
+    },
+    "SessionParts/hooks/useUserMemories.jsx": {
+      "value": "initialMemories",
+      "value2": "storedMemories",
+      "callback": "memoriesOrUpdater",
+      "value2#2": "storedMemories",
+      "value4": "currentMemories",
+      "state2": "nextMemories",
+      "value2#3": "storedMemories"
+    },
+    "SessionParts/views/SessionProvider.jsx": {
+      "value": "userPrompts",
+      "callback": "setUserPrompts",
+      "ref4": "appliedRemoteSettingsRef",
+      "ref5": "queuedSyncOptionsRef",
+      "value5": "syncDelaySeconds",
+      "value10": "customEvent",
+      "value24": "sessionContextValue"
+    },
+    "Settings.jsx": {
+      "value": "searchText",
+      "helper2": "toggleFavorite",
+      "value2": "promptToToggle",
+      "value2#2": "promptToCopy",
+      "options2": "copiedPrompt"
+    },
+    "SettingsPanel.jsx": {
+      "value": "writerOptions",
+      "value2": "fileOptions",
+      "callback": "onProgress",
+      "value#2": "progressInfo",
+      "value#3": "mimeType",
+      "callback#2": "addBlobEntry",
+      "value2#2": "existingEntry",
+      "index2": "fileIndex",
+      "index2#2": "fileIndex",
+      "map2": "presignTokensByBlobID"
+    },
+    "SettingsPanelParts/DataSettings.jsx": {
+      "flag2": "showDeleteConfirmation",
+      "flag3": "showExportSelections",
+      "flag4": "showOpenAIExportHelp",
+      "flag5": "isCopied",
+      "flag6": "isProcessing"
+    },
+    "SettingsPanelParts/DataSettingsViews/SettingsDataCalculateButton.jsx": {
+      "value2": "isCalculating",
+      "eC2": "isProcessing",
+      "eb2": "showOpenAIExportHelp",
+      "ef2": "showExportSelections",
+      "ek2": "isCopied",
+      "ec2": "showDeleteConfirmation",
+      "record": "selectedData",
+      "value4#3": "exportPayload",
+      "value5": "itemsToChunk",
+      "items2": "chunks",
+      "value6": "endIndex",
+      "value5#2": "progressEvent"
+    },
+    "SettingsPanelParts/SettingsExtensionsLearnMoreLink.jsx": {
+      "value3": "loadError"
+    },
+    "SettingsPanelParts/SettingsInternalPromptsSideChatModelSelect.jsx": {
+      "value": "modelTitlesByID"
+    },
+    "SettingsPanelParts/SettingsNavigation.jsx": {
+      "flag": "isMobile",
+      "record": "openSections"
+    },
+    "SettingsPanelParts/SettingsPanelView.jsx": {
+      "value": "fieldValue",
+      "value#2": "fieldValue",
+      "value#3": "fieldValue",
+      "value#4": "fieldValue"
+    },
+    "SettingsPanelParts/SettingsShortcutsKeySelect.jsx": {
+      "value": "shortcutKey",
+      "item2": "letter"
+    },
+    "SettingsPanelParts/SettingsTitleGenerationModelSelect.jsx": {
+      "value2": "modelTitlesByID"
+    },
+    "SettingsPanelParts/StorageStatsReportToggleButton.jsx": {
+      "state2": "storageEstimate",
+      "state3": "showStorageDebug",
+      "flag": "isExpanded",
+      "state22": "estimateResult"
+    },
+    "SettingsParts/PromptEditor.jsx": {
+      "_10": "translate",
+      "value2": "userGroupsByID",
+      "callback": "setIsLimitedToGroups",
+      "_": "isLimitedToGroups"
+    },
+    "SettingsParts/PromptStoreSelectAllCheckbox.jsx": {
+      "items2": "visiblePrompts",
+      "items3": "matchingPrompts"
+    },
+    "SettingsParts/TagFilterMenuButton.jsx": {
+      "value2": "tagSearchText"
+    },
+    "SettingsViews/AddPromptButton.jsx": {
+      "value": "searchText",
+      "ew2": "toggleFavorite",
+      "items2": "previousTags",
+      "item2#2": "tag",
+      "items2#2": "previousTags",
+      "items2#3": "previousPrompts",
+      "items3": "updatedPrompts"
+    },
+    "Storage.jsx": {
+      "value2#2": "key",
+      "value3": "storedValue",
+      "value2#4": "key",
+      "value3#2": "storedValue",
+      "record": "storageSnapshot",
+      "value2#5": "idbKeyval",
+      "callback5": "operation",
+      "value2#6": "key",
+      "value3#3": "storedValue",
+      "value2#7": "key",
+      "value2#8": "key",
+      "value2#9": "entries",
+      "value2#10": "keys"
+    },
+    "StorageDebug.jsx": {
+      "flag": "isLoading",
+      "callback": "loadReport",
+      "value": "browserInfo",
+      "text2": "fileName",
+      "callback3": "handleDownload"
+    },
+    "Toolbox.jsx": {
+      "value3": "charIndex",
+      "value4": "charCode",
+      "value3#2": "remainingBudget",
+      "value4#2": "fairShare",
+      "value5": "textBudget",
+      "value4#3": "maxLength",
+      "value5#2": "headLength",
+      "amount2": "cutLength",
+      "value3#3": "truncatedText",
+      "value3#4": "firstLine",
+      "number2": "sliceStart",
+      "text5": "lineText",
+      "value3#5": "secret",
+      "value3#6": "percent",
+      "value3#7": "cookieName",
+      "flag": "isSettled",
+      "callback6": "settle",
+      "value9": "settleReason",
+      "callback9": "schedulePing",
+      "value3#8": "word",
+      "value4#4": "bits",
+      "text5#2": "previousChecksum"
+    },
+    "ToolboxParts/formatExecutionError.jsx": {
+      "error2": "cause",
+      "value": "outputText",
+      "value2": "errorText",
+      "items2": "sections"
+    },
+    "ToolboxParts/readOVERRIDESYNCENDPOINT.jsx": {
+      "value2": "dedicatedEndpoint",
+      "value3": "rolloutPercentage",
+      "value4": "cloudUser",
+      "value4#2": "userID"
+    },
+    "ToolboxPayloads.jsx": {
+      "value": "payload"
+    },
+    "UnderlinePlugin.jsx": {
+      "value": "tree",
+      "items2": "nodeStack"
+    },
+    "account/AccountProfileSection.jsx": {
+      "_10": "translate",
+      "flag2": "showValidation",
+      "flag3": "hasLoadFailed"
+    },
+    "account/AccountSecuritySection.jsx": {
+      "_10": "translate",
+      "callback6": "deliverRecoveryCodes",
+      "value6": "recoveryCodesEvent",
+      "callback12": "handleMissingPasskey",
+      "value6#2": "mfaProof",
+      "value6#3": "mfaProof",
+      "flag5": "isConfirming"
+    },
+    "account/AccountSecuritySectionViews/AccountSecuritySection.jsx": {
+      "value10": "proofKey"
+    },
+    "account/CloudLoginForm.jsx": {
+      "callback": "setErrorMessage",
+      "flag": "isCodeSent",
+      "flag4": "isCaptchaDisabled",
+      "flag5": "isWaitingForCaptcha",
+      "text22": "token",
+      "callback2": "resetCaptcha"
+    },
+    "account/CloudLoginFormParts/CloudLoginCaptcha.jsx": {
+      "value": "messageEvent"
+    },
+    "account/HostedUserProvider.jsx": {
+      "value5": "contextValue"
+    },
+    "account/LinkedDeviceManagementParts/UnlinkDeviceButton.jsx": {
+      "flag": "isConfirming"
+    },
+    "account/MfaMethodChooser.jsx": {
+      "value": "selectedMethod"
+    },
+    "account/MfaProofForm.jsx": {
+      "value2": "mfaProof",
+      "value2#2": "mfaProof"
+    },
+    "account/MfaProofFormParts/MfaProofCancelButton.jsx": {
+      "value": "elementID",
+      "callback": "setMethod",
+      "flag": "isAuthenticating",
+      "flag2": "isErrorDismissed",
+      "error2": "visibleError",
+      "callback2": "chooseMethod",
+      "value3": "nextMethod",
+      "error3": "displayedError"
+    },
+    "account/MfaProofFormParts/UserSecurityPasskeyNameForm.jsx": {
+      "id2": "hintID",
+      "id3": "errorID"
+    },
+    "account/MfaRecoveryCodesPanel.jsx": {
+      "state3": "isStarting",
+      "error2": "requestError",
+      "flag3": "hasQRCodeFailed",
+      "value": "mfaProof",
+      "value#2": "mfaProof",
+      "flag4": "isCancelled"
+    },
+    "account/MfaVerificationForm.jsx": {
+      "value4": "formElementID",
+      "_10": "translate",
+      "value5#3": "canSwitchMethod",
+      "value6": "enteredCode",
+      "id2": "helpID",
+      "id3": "errorID",
+      "state2": "nextMethod"
+    },
+    "account/PasskeyManagement.jsx": {
+      "callback": "formatDate",
+      "value2": "addPasskeyHint"
+    },
+    "agents/BuiltInAgentRegistry.jsx": {
+      "value": "agentCategories",
+      "index2": "rightIndex",
+      "value#2": "agentsToSort"
+    },
+    "agents/DynamicContextEndpointEditor.jsx": {
+      "helper": "testDynamicContextEndpoint",
+      "value": "fieldValue"
+    },
+    "agents/DynamicContextEndpointEditorParts/EndpointList.jsx": {
+      "flag": "isEditing",
+      "callback": "testEndpoint"
+    },
+    "agents/MemoryCommandRuntime.jsx": {
+      "object": "frontmatter",
+      "value": "fieldName",
+      "value2": "maxLength",
+      "text2": "fieldText",
+      "value#2": "memoryScope",
+      "record2": "memoryAttributes",
+      "value2#2": "attributeValue",
+      "items3": "promptLines",
+      "number2": "usedLength",
+      "number3": "includedCount",
+      "to2": "lastLine"
+    },
+    "agents/MemoryCommandRuntimeParts/handleStoreQuery.jsx": {
+      "items2": "matchingMemories",
+      "value": "isDetailMatch"
+    },
+    "agents/MemoryCommandRuntimeParts/handleTextQuery.jsx": {
+      "value": "snippetStart",
+      "value2": "snippetEnd",
+      "text2": "leadingEllipsis",
+      "text3": "trailingEllipsis"
+    },
+    "agents/MemoryDetailDialog.jsx": {
+      "value4": "updatedAt"
+    },
+    "agents/PromptTagsInput.jsx": {
+      "value2": "inputElementID",
+      "flag": "showSuggestions",
+      "value6": "canCreateTag",
+      "callback2": "addTag",
+      "index2": "removedIndex"
+    },
+    "agents/SkillArchiveUploader.jsx": {
+      "value2": "githubURL"
+    },
+    "agents/SkillArchiveUploaderParts/SkillsAddDialog.jsx": {
+      "callback": "resetPreviews"
+    },
+    "agents/SkillArchiveUploaderParts/SkillsZipFileInput.jsx": {
+      "flag": "isDraggingOver",
+      "callback": "selectZipFile"
+    },
+    "agents/SkillArchiveUtilities.jsx": {
+      "items2": "zipEntries",
+      "items3": "skillFiles",
+      "value2": "fileBytes",
+      "value2#2": "manifestFile",
+      "value2#3": "fallbackMessage",
+      "value4": "pluginUUIDs",
+      "value5": "installedPluginUUIDs"
+    },
+    "agents/SkillArchiveUtilitiesParts/handleInputZipAllPaths.jsx": {
+      "value": "skillFile",
+      "value2": "skillMarkdown",
+      "value3": "resourcesZip",
+      "value4": "resourceBytes"
+    },
+    "agents/SkillArchiveUtilitiesParts/readSkillArchive.jsx": {
+      "items2": "skillFolderPaths",
+      "items3": "skillPaths"
+    },
+    "agents/SkillInstallationDialog.jsx": {
+      "_10": "translate"
+    },
+    "agents/SkillInstallationDialogParts/SkillsSourceLink.jsx": {
+      "value": "githubRepo"
+    },
+    "agents/SkillResourcesTree.jsx": {
+      "text2": "rightName",
+      "items2": "sortedFiles",
+      "value": "folderPath"
+    },
+    "agents/UserCharactersHook.jsx": {
+      "value": "initialCharacters",
+      "callback": "charactersOrUpdater",
+      "state2": "nextCharacters"
+    },
+    "attachments/AttachmentBlobUrlHook.jsx": {
+      "flag2": "isLoaded",
+      "flag3": "isCancelled",
+      "callback": "loadBlob"
+    },
+    "attachments/AttachmentCommandRuntime.jsx": {
+      "value": "unsupportedReason"
+    },
+    "attachments/AttachmentContentBuilders.jsx": {
+      "value4": "sheetText",
+      "callback": "resolveFile",
+      "callback#2": "resolveFile",
+      "text4": "fileName",
+      "value3": "base64Text",
+      "value4#2": "plainText"
+    },
+    "attachments/AttachmentPromptFormatter.jsx": {
+      "value2#2": "attributeName",
+      "value3": "attributeValue"
+    },
+    "attachments/AttachmentTextExtraction.jsx": {
+      "value3": "attributeValue",
+      "value3#2": "sheetText",
+      "callback3": "extractText"
+    },
+    "attachments/DocumentUploadAndTextInput.jsx": {
+      "value": "forwardedRef",
+      "_10": "translate",
+      "callback": "submitDocuments",
+      "items2": "pastedAttachments",
+      "value3": "pastedContent"
+    },
+    "attachments/DocumentUploadAndTextInputParts/UploadDocumentButtonView.jsx": {
+      "value": "forwardedRef"
+    },
+    "attachments/FileFormatAndMimeUtilities.jsx": {
+      "options3": "fileFormatHints"
+    },
+    "attachments/LocalizedFileSizeFormatter.jsx": {
+      "number2": "unitIndex"
+    },
+    "attachments/PdfTextExtraction.jsx": {
+      "value5": "pdfjs",
+      "index2": "textItemIndex",
+      "value9": "currentY"
+    },
+    "attachments/PresignedResourceFetch.jsx": {
+      "flag": "isDirectFetchBlocked",
+      "callback6": "operation",
+      "value#2": "maxAttempts",
+      "value2": "retryDelayMs",
+      "value3": "delayMs"
+    },
+    "attachments/ResolvedImageAndCharacterAvatar.jsx": {
+      "flag": "isCancelled",
+      "value2": "avatarSizeClass"
+    },
+    "attachments/SyncBlobPresigning.jsx": {
+      "items2": "blobOrigins",
+      "options3": "presignTokensByOrigin",
+      "value": "paramName",
+      "value2": "paramValue"
+    },
+    "attachments/TextRangeExtractor.jsx": {
+      "index2": "nextStartLine",
+      "value5": "columnBudget",
+      "value6": "sliceEnd"
+    },
+    "attachments/TrainingDataFileUploader.jsx": {
+      "items2": "filesToUpload"
+    },
+    "audio/BrowserSpeechSettings.jsx": {
+      "flag": "isSpeechSupported"
+    },
+    "audio/ElevenLabsSpeechSettings.jsx": {
+      "state2": "isTestSuccessful",
+      "callback": "loadVoices",
+      "callback2": "testVoice"
+    },
+    "audio/SpeechPlayer.jsx": {
+      "value": "forwardedRef",
+      "flag": "isPlaying",
+      "value2": "elevenClarity"
+    },
+    "audio/SpeechPlayerParts/FetchedAudioPlayer.jsx": {
+      "_10": "translate",
+      "flag": "isPlaying",
+      "flag2": "isDownloading",
+      "callback2": "getErrorMessage",
+      "state2": "errorText",
+      "callback3": "playStream",
+      "value": "audioChunk"
+    },
+    "audio/SpeechPlayerParts/OpenAISpeechPlayer.jsx": {
+      "value": "speechRequest"
+    },
+    "audio/SpeechPlayerParts/SpeechPlayerPauseButton.jsx": {
+      "record": "playbackState",
+      "callback": "startSpeaking"
+    },
+    "chat/ArtifactCardsAndSearchSources.jsx": {
+      "value": "componentProps",
+      "value#2": "caughtError",
+      "value#3": "caughtError",
+      "value2": "errorInfo",
+      "record": "popoverState",
+      "callback": "scheduleHide",
+      "callback2": "getPopoverPosition",
+      "value#4": "anchorElement",
+      "value#5": "popoverX",
+      "value2#2": "popoverY",
+      "element2": "fileElement",
+      "value#6": "popoverX",
+      "value2#3": "popoverY",
+      "element2#2": "fileElement",
+      "value2#4": "storedCards",
+      "flag": "isExpanded",
+      "value#7": "toolCallResult"
+    },
+    "chat/ArtifactCardsAndSearchSourcesParts/WebSearchSourcesList.jsx": {
+      "value": "sourceItems",
+      "items2": "validSources",
+      "record": "sourcesByURL"
+    },
+    "chat/ArtifactPreviewAndToolbar.jsx": {
+      "flag": "isCopied",
+      "flag3": "isCancelled",
+      "items2": "viewOptions",
+      "value2": "hostWithPort",
+      "text3": "hostname",
+      "value2#2": "messageEvent"
+    },
+    "chat/ArtifactsPanel.jsx": {
+      "value": "pluginFunction",
+      "callback2": "findPluginFunction",
+      "items4": "artifactOptions",
+      "value2": "pluginFunction",
+      "value3": "selectedPluginFunction",
+      "value4": "artifactResult"
+    },
+    "chat/AttachmentAndImageViewer.jsx": {
+      "value2": "contextValue",
+      "number2": "limit",
+      "value2#2": "maxOffsetX",
+      "value3": "maxOffsetY",
+      "value2#3": "firstPoint",
+      "value3#2": "secondPoint",
+      "_10": "translate",
+      "_10#2": "translate",
+      "ref3": "lastTapRef",
+      "callback6": "setView",
+      "value3#3": "estimatedCost"
+    },
+    "chat/AttachmentAndImageViewerViews/AttachmentItem.jsx": {
+      "value2": "errorContent",
+      "Y10": "estimatedCost"
+    },
+    "chat/AttachmentAndImageViewerViews/ImageViewerDialog.jsx": {
+      "callback": "translate",
+      "amount2": "deltaY"
+    },
+    "chat/AttachmentReferenceResolver.jsx": {
+      "value": "idList"
+    },
+    "chat/ChatFilesPanel.jsx": {
+      "items2": "internalFiles",
+      "value2": "attachmentFile"
+    },
+    "chat/ChatFilesPanelParts/ChatFileActions.jsx": {
+      "state2": "viewMode",
+      "value": "searchText",
+      "items2": "fileEntries",
+      "value2": "internalFileHint",
+      "callback": "openFileMessage",
+      "callback2": "matchesFilter",
+      "items3": "visibleFiles",
+      "value5": "fileCountByFilter",
+      "value4": "textClassName",
+      "callback6": "closeSearch"
+    },
+    "chat/ChatFilesPanelParts/ChatSnapshotsList.jsx": {
+      "flag": "isLoading"
+    },
+    "chat/ChatFilesPanelViews/ChatInfoPanel.jsx": {
+      "item2": "contentPart"
+    },
+    "chat/ChatGenerationEvents.jsx": {
+      "value": "listener"
+    },
+    "chat/ContextWindowTruncation.jsx": {
+      "callback3": "truncateUnitMessages",
+      "value": "truncationOptions",
+      "value#3": "charCode",
+      "value#4": "charCode",
+      "value#5": "charCode",
+      "value2": "reservedTokens",
+      "callback7": "countPartTokens",
+      "flag": "hasDigit",
+      "callback8": "closeRun",
+      "value2#2": "charCode",
+      "amount2": "lastUnitStart",
+      "value#6": "endIndex",
+      "flag3": "isLastUnitTruncated",
+      "value4": "unitStart",
+      "amount3": "lastUnitIndex",
+      "index2": "systemIndex",
+      "value#7": "startIndex",
+      "callback8#2": "exceedsContextLength",
+      "callback13": "dropContextMessage",
+      "flag#2": "hasDroppedMessage",
+      "callback7#2": "onDelta",
+      "value#8": "deltaValue",
+      "value3": "lastTextPart",
+      "object": "deltaEntry",
+      "value2#3": "separator",
+      "text2": "itemText",
+      "value2#4": "separator"
+    },
+    "chat/ContextWindowTruncationParts/handleMessageSlots.jsx": {
+      "value": "truncationNotice",
+      "text2": "cutDescription",
+      "value2": "keptLength"
+    },
+    "chat/ContextWindowTruncationParts/handleTextStart.jsx": {
+      "flag": "isSameSymbolRun",
+      "value2": "charCode"
+    },
+    "chat/ContextWindowTruncationParts/handleUnitMessagesUnitTokens.jsx": {
+      "callback": "truncateToBudget",
+      "value2": "characterLimits",
+      "value4": "fairShare",
+      "value5": "allottedLength",
+      "value3": "safeLength",
+      "value4#2": "cutIndex",
+      "value5#2": "lastCharCode"
+    },
+    "chat/EmbeddedChat.jsx": {
+      "callback": "scrollToBottom",
+      "items2": "newAttachments",
+      "items3": "cleanUpCallbacks",
+      "callback3": "subscribe",
+      "value": "eventName",
+      "value2": "eventHandler",
+      "items2#2": "addedMessages",
+      "value#2": "toolCall"
+    },
+    "chat/ImageAltTextToggle.jsx": {
+      "flag": "isAltTextShown"
+    },
+    "chat/ShareChatHtml.jsx": {
+      "flag": "isCopied",
+      "callback": "getShareHTML"
+    },
+    "chat/SystemInstructionBuilder.jsx": {
+      "value2": "projectContext",
+      "value2#2": "trainingAttachments"
+    },
+    "chat/TableViewerDialog.jsx": {
+      "value": "cellElement",
+      "value#2": "tableElement",
+      "value2": "sourceTable",
+      "value3": "tableCopy",
+      "value#3": "copyLabel"
+    },
+    "components/ui/breakpoints.js": {
+      "value": "responsiveValue"
+    },
+    "i18n/DateTimeFormatting.jsx": {
+      "value2": "dayLabel",
+      "value3": "hideYear",
+      "value5": "elapsedHours",
+      "value6": "elapsedDays",
+      "value7": "elapsedWeeks",
+      "value8": "elapsedYears",
+      "value9": "formattedTime"
+    },
+    "i18n/DirectionProvider.jsx": {
+      "value2": "directionOverride",
+      "value3": "contextDirection"
+    },
+    "i18n/LocalizedRouteUtilities.jsx": {
+      "value": "crossSiteURL",
+      "value2": "targetLocale",
+      "value4": "firstSegment"
+    },
+    "i18n/MarketingRouteCatalog.jsx": {
+      "value": "isKnownPath",
+      "value2": "isInKnownSection"
+    },
+    "i18n/RightToLeftLayoutUtilities.jsx": {
+      "value2": "languageCode"
+    },
+    "i18n/SharedLocaleCookieUtilities.jsx": {
+      "text2": "hostname"
+    },
+    "i18n/SiteLocaleAndPathUtilities.jsx": {
+      "text2": "pathname",
+      "value": "isListedPath",
+      "value2": "isInLocalizedSection",
+      "value#3": "pathWithSuffix",
+      "value2#2": "suffixIndex",
+      "value#4": "pathWithSuffix",
+      "text2#2": "pathname",
+      "value2#3": "firstSegment",
+      "value#5": "pathWithSuffix",
+      "value2#4": "pathname",
+      "value3": "suffix",
+      "value#6": "queryKey",
+      "value2#5": "queryValue",
+      "value#7": "pathWithSuffix",
+      "value2#6": "targetLocale",
+      "text2#3": "pathname",
+      "value3#2": "suffix"
+    },
+    "i18n/SiteLocaleHook.jsx": {
+      "value3": "pathname",
+      "value2": "sheetIndex",
+      "value3#2": "spriteX",
+      "value4": "spriteY"
+    },
+    "icons/NanoIdAndIcon.jsx": {
+      "value": "length"
+    },
+    "marketing/PromotionPricingRules.jsx": {
+      "value2": "timestamp",
+      "value3": "promotionStart",
+      "value4": "year",
+      "value5": "month",
+      "value6": "dayOfMonth",
+      "value": "fromTimestamp"
+    },
+    "marketing/SaleBanner.jsx": {
+      "value2": "storageKey"
+    },
+    "marketing/SaleCouponButton.jsx": {
+      "flag": "isCopied"
+    },
+    "migrations/migrateBlobStorage.jsx": {
+      "items2": "updatedChatIDs",
+      "items3": "blobsToStore",
+      "item2": "contentPart",
+      "item2#2": "contentPart",
+      "item2#3": "contentPart",
+      "index2": "contentIndex",
+      "items5": "updatedAgentIDs",
+      "value2": "storedFolders",
+      "items3#2": "blobsToStore",
+      "items6": "latestFolders"
+    },
+    "migrations/migrateChatAgentReferences.jsx": {
+      "items2": "updatedChatIDs"
+    },
+    "migrations/migrateChatList.jsx": {
+      "value": "storedChats"
+    },
+    "migrations/migrateCustomModels.jsx": {
+      "value": "storedCustomModels"
+    },
+    "migrations/migrateDefaultModel.jsx": {
+      "text2": "storedDefaultModel"
+    },
+    "migrations/migrateDefaultModelParameters.jsx": {
+      "value": "modelParameters",
+      "value3": "parameterStorageKey"
+    },
+    "migrations/migrateFolderChatIds.jsx": {
+      "object": "chatsInFolder",
+      "item2": "chatID",
+      "value": "chatInfo"
+    },
+    "migrations/migrateFolderList.jsx": {
+      "value": "storedFolders"
+    },
+    "migrations/migrateInstalledModelIds.jsx": {
+      "value": "existingModelIDs",
+      "value2": "storedDefaultModel",
+      "items2": "usedModelIDs"
+    },
+    "migrations/migrateMessageAnnotations.jsx": {
+      "items2": "updatedChatIDs",
+      "items3": "messageEntries",
+      "flag": "hasChanged"
+    },
+    "migrations/migrateProviderSettings.jsx": {
+      "value": "providerSettings"
+    },
+    "migrations/migrateUserCharacters.jsx": {
+      "value": "storedCharacters",
+      "value2": "migratedCharacters"
+    },
+    "migrations/normalizeUserProfiles.jsx": {
+      "value": "storedUserProfiles"
+    },
+    "migrations/removeUnusedOpenRouterImages.jsx": {
+      "items2": "updatedChatIDs",
+      "items3": "messageEntries",
+      "flag": "hasChanged"
+    },
+    "plugins/AttachmentParameterUtilities.jsx": {
+      "value#2": "parameterValue"
+    },
+    "plugins/DynamicContextManager.jsx": {
+      "value2": "variableName"
+    },
+    "plugins/InstalledPluginsHook.jsx": {
+      "flag": "isLoaded",
+      "value2": "builtInPluginsByUUID",
+      "callback": "pluginsOrUpdater",
+      "value2#2": "storedPlugins",
+      "state2": "nextPlugins"
+    },
+    "plugins/McpConnectionAuthentication.jsx": {
+      "flag": "isAuthorizing",
+      "flag2": "isConnecting",
+      "flag3": "isDisconnecting",
+      "value": "missingParametersMessage",
+      "callback": "disconnect"
+    },
+    "plugins/McpConnectorClient.jsx": {
+      "value": "errorMessage",
+      "value#2": "errorMessage",
+      "value#3": "serverConfigs",
+      "value#4": "clientID",
+      "value2": "fetchOptions"
+    },
+    "plugins/McpConnectorDialog.jsx": {
+      "flag2": "isConnecting",
+      "flag3": "needsAuthorization"
+    },
+    "plugins/McpConnectorDialogParts/ConnectorDialog.jsx": {
+      "record": "statusByConnectorID",
+      "record2": "checkingByConnectorID",
+      "flag2": "isLoading",
+      "callback": "loadConnectors",
+      "callback3": "recheckConnector"
+    },
+    "plugins/McpConnectorProvider.jsx": {
+      "value2": "errorMessage",
+      "value2#2": "serversJSON",
+      "value2#4": "requestURL",
+      "value5": "requestOptions"
+    },
+    "plugins/McpConnectorSettings.jsx": {
+      "callback": "hasUnsavedChanges"
+    },
+    "plugins/McpSetupPanel.jsx": {
+      "text7": "selectedType",
+      "item2": "scheme"
+    },
+    "plugins/McpToolsList.jsx": {
+      "value": "isExpanded",
+      "items2": "updatedDisabledToolNames"
+    },
+    "plugins/OAuthClient.jsx": {
+      "value": "message",
+      "value#2": "message",
+      "value#3": "message",
+      "value#4": "registrationRequest",
+      "record": "authorizationParams",
+      "value2": "paramValue",
+      "value#5": "authHeader",
+      "callback5": "getLatestConnections",
+      "value7": "result"
+    },
+    "plugins/PluginDetailsAndSettings.jsx": {
+      "value": "userMcpConnection"
+    },
+    "plugins/PluginImportAndValidation.jsx": {
+      "value2": "message",
+      "text2": "githubURL",
+      "value2#2": "pluginOverrides",
+      "value3": "repositoryPath",
+      "text3": "branchPath",
+      "value4": "queryString",
+      "text4": "resolvedBranchPath"
+    },
+    "plugins/PluginImportDialog.jsx": {
+      "value2": "isAlreadyInstalled",
+      "callback2": "importPluginByID"
+    },
+    "plugins/PluginOAuthAuthenticationParts/PluginOAuthStatus.jsx": {
+      "callback": "completeOAuth"
+    },
+    "plugins/PluginOAuthAuthenticationParts/PluginUserSettingEntriesView.jsx": {
+      "callback": "refreshConnectionStatus",
+      "callback2": "exchangeAuthorizationCode",
+      "value": "tokenRequestBody"
+    },
+    "plugins/PluginUserSettingsForm.jsx": {
+      "value": "hasChanges",
+      "item2": "optionValue"
+    },
+    "plugins/PluginVariableInterpolation.jsx": {
+      "text2": "variableExpression",
+      "value3": "options",
+      "value5": "variableName",
+      "value4": "variableName"
+    },
+    "plugins/UserMcpConnectionsHook.jsx": {
+      "value": "initialConnections",
+      "flag": "isLoaded",
+      "callback": "connectionsOrUpdater",
+      "state2": "nextConnections"
+    },
+    "providers/ClaudeRequestAdapter.jsx": {
+      "callback": "flushTextBlock",
+      "value": "schema",
+      "value2": "parentKey",
+      "value3": "leftKey",
+      "value4": "rightKey",
+      "value2#2": "leftKey",
+      "value3#2": "rightKey",
+      "items2": "toolCalls"
+    },
+    "providers/ClaudeRequestAdapterParts/handleMessagesCacheController.jsx": {
+      "items2": "contentParts",
+      "value": "cachedPart",
+      "items3": "otherOutputParts",
+      "items4": "toolCallParts"
+    },
+    "providers/ClaudeRequestAdapterParts/requestClaudeCompletion.jsx": {
+      "items2": "allowedRoles",
+      "item2": "contentPart",
+      "items3": "allMessages",
+      "item2#2": "contentPart",
+      "item2#3": "contentPart",
+      "items3#2": "parameterOverrides",
+      "flag": "isAborted",
+      "value8": "isJSONResponse",
+      "error2": "streamError",
+      "flag2": "isDone",
+      "value#2": "chunk",
+      "items4": "toolUseBlocks",
+      "items3#3": "endpointContent"
+    },
+    "providers/GeminiRequestAdapter.jsx": {
+      "items2": "latestOutputItems",
+      "value3": "outputItems",
+      "index2": "lastUserMessageIndex",
+      "item2": "contentPart",
+      "items3": "toolCallBlocks",
+      "items2#2": "supportedContentTypes",
+      "items3#2": "allowedRoles",
+      "value4": "usesFlexTier",
+      "flag": "isAborted",
+      "text2": "pendingText",
+      "value#2": "chunk",
+      "items5": "endpointContent"
+    },
+    "providers/GeminiRequestAdapterParts/handleContentEndpoint.jsx": {
+      "items2": "downloadedFiles"
+    },
+    "providers/GeminiRequestAdapterParts/handleDataBuffer.jsx": {
+      "item2": "existingPart",
+      "item2#2": "existingPart",
+      "item2#3": "existingPart"
+    },
+    "providers/GeminiRequestAdapterParts/handleGroundingMetadataTextContent.jsx": {
+      "value": "domainOrURL"
+    },
+    "providers/GeminiRequestAdapterParts/handleMessagesCacheController.jsx": {
+      "item2": "contentPart",
+      "item2#2": "contentPart",
+      "item2#3": "contentPart",
+      "items2": "reasoningItems",
+      "items3": "functionCallItems",
+      "items4": "contentMessages"
+    },
+    "providers/GeminiRequestAdapterParts/helpers/omitKeysDeep.jsx": {
+      "value4": "entryKey",
+      "value5": "entryValue"
+    },
+    "providers/GeminiRequestAdapterParts/helpers/requestGeminiCompletion.jsx": {
+      "items2": "allowedRoles",
+      "text2": "endpointPath",
+      "flag": "isAborted",
+      "text2#2": "pendingText",
+      "value#2": "chunk"
+    },
+    "providers/GeminiRequestAdapterParts/readOVERRIDEHOSTEDCOMPLETIONENDPOINT.jsx": {
+      "item2": "contentPart"
+    },
+    "providers/InstalledModelsHook.jsx": {
+      "items2": "organizationModels",
+      "value3": "modelsByID"
+    },
+    "providers/ModelParametersEditor.jsx": {
+      "value2": "parameterDefinitionsByName",
+      "items4": "reasoningEffortOptions",
+      "item2": "presetOption"
+    },
+    "providers/OpenAIChatCompletionsAdapter.jsx": {
+      "record": "parameters",
+      "text2": "providerMessage"
+    },
+    "providers/OpenAIChatCompletionsAdapterParts/handleBodyModelParameters.jsx": {
+      "value4": "transformedParameter"
+    },
+    "providers/OpenAIChatCompletionsAdapterParts/handleMessagesCacheController.jsx": {
+      "callback": "convertLocalAttachment",
+      "value": "convertedPart",
+      "value2": "convertedPart"
+    },
+    "providers/OpenAIChatCompletionsAdapterParts/requestOpenAICompletion.jsx": {
+      "value#2": "onlyPart",
+      "items3": "sourceMessages",
+      "items4": "toolCalls",
+      "items5": "allowedMessageKeys",
+      "items6": "allowedContentTypes",
+      "value3#2": "pickedContentPart",
+      "value6": "finishReason",
+      "flag": "isAborted",
+      "flag2": "isDone",
+      "value#3": "chunk",
+      "value3#6": "completionResult"
+    },
+    "providers/OpenAIChatCompletionsAdapterParts/restoreReasoningDetails.jsx": {
+      "callback": "restoreMessageReasoning"
+    },
+    "providers/ProviderSettingsHook.jsx": {
+      "value": "providersByID",
+      "text2": "storedValue",
+      "value8": "encryptionKey",
+      "value2#3": "providerID",
+      "value4": "settingOverrides"
+    },
+    "providers/ProviderToolMessageConversion.jsx": {
+      "value": "toolCallBlock",
+      "value#2": "pickedBlock",
+      "object2": "blockSource",
+      "callback": "onUpdate",
+      "callback2": "onError",
+      "value3#2": "lastBlock",
+      "value3#3": "lastBlock",
+      "value3#4": "lastBlock",
+      "value3#5": "lastBlock",
+      "value3#6": "lastBlock"
+    },
+    "providers/ProviderToolMessageConversionParts/handleBlockCacheController.jsx": {
+      "data2": "base64Data"
+    },
+    "providers/ProviderToolMessageConversionParts/handleContentEndpoint.jsx": {
+      "item2": "resultPart",
+      "items2": "downloadedFiles"
+    },
+    "providers/UsageLimitUtilities.jsx": {
+      "value": "amount",
+      "value#2": "localPart",
+      "value2": "domain"
+    },
+    "state/ClientCache.jsx": {
+      "value3": "cachedEntry",
+      "value": "cachedValue",
+      "value#2": "cachedEntries",
+      "value#4": "freshValue"
+    },
+    "state/EventStreamParser.jsx": {
+      "value3": "trimmedLine",
+      "list2": "trimmedLine",
+      "value": "chunk",
+      "value3#2": "parsedBuffer",
+      "value4": "parsedLine"
+    },
+    "state/PopupStackContext.jsx": {
+      "value2": "contextValue"
+    },
+    "state/PublicNetworkAddressValidation.jsx": {
+      "value": "firstOctet",
+      "value2": "secondOctet",
+      "value3": "thirdOctet",
+      "value#2": "bytes",
+      "value#3": "hostname",
+      "value2#2": "lookupOptions",
+      "value3#2": "ipv6Bytes",
+      "value4": "ipv6Address",
+      "text2": "expandedAddress",
+      "value5": "octet1",
+      "value6": "octet2",
+      "value7": "octet3",
+      "value8": "octet4",
+      "items7": "addressBytes",
+      "value9": "embeddedIPv4Bytes",
+      "value#4": "hostname",
+      "value2#3": "lookupOptions",
+      "callback4": "onLookupDone"
+    },
+    "state/ScreenWakeLockAndIcon.jsx": {
+      "flag": "isActive",
+      "flag2": "isRequesting",
+      "value": "wakeLock",
+      "callback": "requestWakeLock"
+    },
+    "state/SidebarThemeHook.jsx": {
+      "value": "defaultTheme"
+    },
+    "state/SiteLocationContext.jsx": {
+      "value": "path"
+    },
+    "state/StaleVersionReloadDialog.jsx": {
+      "ref2": "isCheckingRef",
+      "value2": "reloadAction",
+      "value3": "buildSHA",
+      "value2#2": "intervalID",
+      "callback6": "startInterval",
+      "value#2": "buildSHA",
+      "flag": "isReloading",
+      "flag2": "hasReloadFailed",
+      "state2": "dialogElement",
+      "item2#2": "siblingElement"
+    },
+    "state/SyncResponseParser.jsx": {
+      "error2": "parserError",
+      "callback2": "reportProgress",
+      "value2": "receivedItem",
+      "amount2": "fractionGained",
+      "value": "initialPrompts",
+      "callback2#2": "promptsOrUpdater",
+      "state2": "nextPrompts"
+    },
+    "ui/ConfirmationButton.jsx": {
+      "flag": "isConfirming"
+    },
+    "ui/CopyContentButton.jsx": {
+      "value": "elementID",
+      "flag": "isCopied",
+      "value2": "copyLabel"
+    },
+    "ui/DebouncedValueHook.jsx": {
+      "value": "delay",
+      "value2": "initialValue",
+      "props": "currentValue"
+    },
+    "ui/InteractionHooks.jsx": {
+      "value2": "delay",
+      "callback": "onClickOutside",
+      "elevenAPIKey": "currentValue"
+    },
+    "ui/LabeledCheckbox.jsx": {
+      "value": "elementID",
+      "value2": "elementKey"
+    },
+    "ui/LabeledToggleSwitch.jsx": {
+      "value": "elementID",
+      "value2": "elementKey"
+    },
+    "ui/ObjectPathPatcher.jsx": {
+      "object": "rootObject",
+      "value2": "targetObject",
+      "value3": "startObject",
+      "value4": "parentPath",
+      "value5": "currentObject"
+    },
+    "ui/PrefixedSelect.jsx": {
+      "value": "selectedValue"
+    },
+    "ui/SearchInput.jsx": {
+      "value": "searchText"
+    },
+    "ui/SecretInput.jsx": {
+      "value2": "isMasked",
+      "value3": "nextValue"
+    },
+    "ui/TabBar.jsx": {
+      "value": "elementID"
+    },
+    "ui/ThemedButton.jsx": {
+      "value": "ThemedButtonWithRef"
+    }
+  },
+  "more": {
+    "Account.jsx": {
+      "value2": "code",
+      "value2#2": "code"
+    },
+    "AccountParts/CloudSubscription.jsx": {
+      "flag2": "isPlanEditorOpen",
+      "item2": "addonOption"
+    },
+    "AccountParts/CloudSubscriptionViews/CloudSyncPaddleSubscriptionItem.jsx": {
+      "value3": "isPlanEditorOpen",
+      "value12": "wasOpen",
+      "callback4": "setPricePreview",
+      "value7": "isPreviewLoading",
+      "value11": "updateError"
+    },
+    "AgentsParts/AgentEditorHooks/useAgentEditorActions.jsx": {
+      "item2": "emptyValue"
+    },
+    "AgentsParts/AgentEditorHooks/useAgentEditorState.jsx": {
+      "value": "parameters",
+      "value5": "changes"
+    },
+    "AgentsParts/AgentEditorViews/AgentMemory.jsx": {
+      "item2": "file",
+      "index2": "fileIndex",
+      "item2#2": "example",
+      "index2#2": "exampleIndex"
+    },
+    "AgentsParts/AgentLibrary.jsx": {
+      "item3": "group",
+      "item2": "builtInAgent"
+    },
+    "AgentsParts/AgentsStoreSelectAllCheckbox.jsx": {
+      "item3": "group"
+    },
+    "AgentsParts/TrainingExamples.jsx": {
+      "item2": "tag"
+    },
+    "AppProvidersParts/AppCrashReloadButton.jsx": {
+      "flag": "isConfirmingClear"
+    },
+    "Canvas.jsx": {
+      "item2": "cell",
+      "value": "node",
+      "value#2": "error"
+    },
+    "CanvasParts/CanvasFormattingToolbar.jsx": {
+      "value3": "ancestor"
+    },
+    "CanvasParts/CustomBlockNode.jsx": {
+      "value": "destination"
+    },
+    "ChatPage.jsx": {
+      "value": "chatID",
+      "value#2": "chatID",
+      "value#3": "loadingProps",
+      "value#4": "loadingProps",
+      "value#5": "loadingProps",
+      "value#6": "loadingProps",
+      "value#7": "loadingProps",
+      "value#8": "loadingProps",
+      "value#9": "loadingProps",
+      "value#10": "loadingProps",
+      "value#11": "loadingProps"
+    },
+    "ChatPageParts/AccountDialog.jsx": {
+      "flag": "isBusy",
+      "flag2": "busy"
+    },
+    "ChatPageParts/AgentSelector.jsx": {
+      "value": "agent"
+    },
+    "ChatPageParts/CharacterSummary.jsx": {
+      "value3": "streamedToolCall"
+    },
+    "ChatPageParts/ChatComposer.jsx": {
+      "value6": "messageUUID",
+      "value6#2": "pluginID"
+    },
+    "ChatPageParts/ChatComposerHandlers/chatComposerMountEffect.jsx": {
+      "value6": "pendingAttachments",
+      "callback": "task"
+    },
+    "ChatPageParts/ChatComposerHandlers/createResponseGenerator.jsx": {
+      "value15": "agentID",
+      "value15#2": "agentName",
+      "value15#3": "pluginUUID"
+    },
+    "ChatPageParts/ChatComposerHandlers/regenerateFromMessage.jsx": {
+      "callback32": "getMainResponse"
+    },
+    "ChatPageParts/ChatComposerHandlers/renderAttachmentFile.jsx": {
+      "index2": "draftIndex",
+      "index2#2": "draftIndex",
+      "index2#3": "draftIndex"
+    },
+    "ChatPageParts/ChatComposerHooks/useChatComposerHandleModelsSelected.jsx": {
+      "item2": "commonTool"
+    },
+    "ChatPageParts/ChatComposerHooks/useChatComposerIsDragActive.jsx": {
+      "value6": "forceFocus"
+    },
+    "ChatPageParts/ChatComposerHooks/useChatComposerSelectArtifact.jsx": {
+      "value6": "nextMessages",
+      "flag": "isAppDialogOpen"
+    },
+    "ChatPageParts/ChatComposerHooks/useChatSpaceBackground.jsx": {
+      "flag": "isAppDialogOpen"
+    },
+    "ChatPageParts/ChatComposerSections/ChatSpaceBackground.jsx": {
+      "value6": "shareType"
+    },
+    "ChatPageParts/ChatComposerViews/ComposerActions.jsx": {
+      "value2": "wasOpen",
+      "value2#2": "wasOpen"
+    },
+    "ChatPageParts/ChatComposerViews/SendControls.jsx": {
+      "lF2": "clientSideModel"
+    },
+    "ChatPageParts/ChatFilterSort.jsx": {
+      "item2": "tag"
+    },
+    "ChatPageParts/ChatFolder.jsx": {
+      "flag2": "isTitleTruncated"
+    },
+    "ChatPageParts/ChatLimitsDialog.jsx": {
+      "value": "paramValue",
+      "value#2": "paramName",
+      "value2": "paramValue"
+    },
+    "ChatPageParts/ChatSearchViews/SearchInput.jsx": {
+      "callback": "recordPromptUse"
+    },
+    "ChatPageParts/ChatSidebar.jsx": {
+      "flag": "isMounted",
+      "item2": "childFolder",
+      "item3": "catalogModel",
+      "item2#2": "childFolder",
+      "value2": "targetChatID",
+      "value2#2": "tag",
+      "value2#3": "targetChatID",
+      "flag3": "isConfirmingBulkDelete"
+    },
+    "ChatPageParts/ChatSidebarViews/SidebarMiddlePart.jsx": {
+      "item2": "visibleFolder"
+    },
+    "ChatPageParts/ChatSnapshotViewerDialog.jsx": {
+      "flag": "isLoading"
+    },
+    "ChatPageParts/ChatWorkspaceHandlers/chatWorkspaceEffect.jsx": {
+      "ref3": "verifyLicenseKeyRef"
+    },
+    "ChatPageParts/ChatWorkspaceHandlers/chatWorkspaceMountEffect.jsx": {
+      "callback17": "applyLicenseToken",
+      "callback2": "loadHostConfig",
+      "callback18": "refreshLicenseStatus",
+      "callback20": "reloadIfSignedOut",
+      "callback21": "openChat",
+      "value9": "hasSyncedBefore"
+    },
+    "ChatPageParts/ChatWorkspaceHandlers/verifyLicensePeriodically.jsx": {
+      "callback18": "refreshLicenseStatus"
+    },
+    "ChatPageParts/ChatWorkspaceHooks/useChatWorkspaceHandleExportChats.jsx": {
+      "callback15": "hasSendFirstMessage",
+      "callback16": "clearFirstMessageQuery",
+      "callback8": "updateCurrentTab",
+      "callback22": "remindUnlicensedUse"
+    },
+    "ChatPageParts/ChatWorkspaceHooks/useChatWorkspaceHandleNewChatRequested.jsx": {
+      "value": "chatIDs",
+      "callback6": "remindBackup"
+    },
+    "ChatPageParts/ChatWorkspaceHooks/useChatWorkspaceHandleNewChatRequestedResult.jsx": {
+      "value": "targetChatID",
+      "value9": "hasSyncedBefore",
+      "callback6": "remindBackup",
+      "callback14": "openBackupReminder",
+      "callback18": "refreshLicenseStatus"
+    },
+    "ChatPageParts/ChatWorkspaceHooks/useChatWorkspacePart.jsx": {
+      "value": "targetChatID",
+      "value#2": "chatIDs",
+      "value#3": "targetChatID",
+      "flag12": "hasOpenedInitialChat",
+      "value19": "startCharacterChat"
+    },
+    "ChatPageParts/ChatWorkspaceHooks/useChatWorkspaceRecord.jsx": {
+      "ref3": "verifyLicenseKeyRef"
+    },
+    "ChatPageParts/ChatWorkspaceHooks/useChatWorkspaceView.jsx": {
+      "count2": "lastLicenseReminderAt",
+      "value": "nextOpen",
+      "flag12": "hasOpenedInitialChat"
+    },
+    "ChatPageParts/ChatWorkspaceViews/WorkspaceLayout.jsx": {
+      "value15": "readChat",
+      "value14": "historyState"
+    },
+    "ChatPageParts/CloudShare.jsx": {
+      "flag": "isShareLinkCopied",
+      "flag2": "isDeleteLinkCopied",
+      "flag3": "isSharing",
+      "flag4": "hasMissingAttachment"
+    },
+    "ChatPageParts/CloudUserIDHasSentFirstMessageView.jsx": {
+      "flag": "isReferralDismissed"
+    },
+    "ChatPageParts/CorsErrorEnableProxyButton.jsx": {
+      "flag": "isProxyEnabled",
+      "flag2": "isCorsBlocked",
+      "callback": "checkCorsBlocked"
+    },
+    "ChatPageParts/CustomLicenseBuyDialog.jsx": {
+      "flag": "isBuyingAnother"
+    },
+    "ChatPageParts/FinalizeResponseResetPromptButton.jsx": {
+      "flag": "isEditingPrompt"
+    },
+    "ChatPageParts/ImportDataDialog.jsx": {
+      "item2": "preset"
+    },
+    "ChatPageParts/InitializeDefaultPlugins.jsx": {
+      "value2": "arePluginsLoaded",
+      "item2": "plugin"
+    },
+    "ChatPageParts/LandingSaleBannerButton.jsx": {
+      "flag": "isOutOfView",
+      "value": "entry"
+    },
+    "ChatPageParts/LicensePricing.jsx": {
+      "flag": "isBuyingAnother",
+      "callback3": "startCheckout",
+      "value": "wasExpanded"
+    },
+    "ChatPageParts/LicensePricingViews/PricingPlanItem.jsx": {
+      "value4": "wasExpanded"
+    },
+    "ChatPageParts/MacAppDialog.jsx": {
+      "flag": "isDismissed"
+    },
+    "ChatPageParts/ManageSharedLinks.jsx": {
+      "flag": "isBusy"
+    },
+    "ChatPageParts/MessageHistory.jsx": {
+      "value4": "avatarCharacter",
+      "value6": "isActivityPart",
+      "value7": "messageIndex"
+    },
+    "ChatPageParts/MfaLogin.jsx": {
+      "flag": "isSessionExpired",
+      "flag2": "isPasskeySupportChecked"
+    },
+    "ChatPageParts/MfaRequired.jsx": {
+      "flag": "isVerifying",
+      "flag3": "passkeysSupported"
+    },
+    "ChatPageParts/MfaRequiredBanner.jsx": {
+      "flag": "isDismissed",
+      "flag2": "isMfaEnabled",
+      "flag3": "isAccountDialogOpen"
+    },
+    "ChatPageParts/ModelComparisonDemo.jsx": {
+      "flag": "isVisible"
+    },
+    "ChatPageParts/ModelSettingsDialog.jsx": {
+      "flag": "isAdvancedOpen"
+    },
+    "ChatPageParts/ModelSettingsPresetNameInput.jsx": {
+      "flag": "isRenaming"
+    },
+    "ChatPageParts/MultiResponseGroup.jsx": {
+      "item2": "otherResponse"
+    },
+    "ChatPageParts/Navigation.jsx": {
+      "flag2": "isSidebarReady",
+      "flag3": "isResizing"
+    },
+    "ChatPageParts/OrgLoginSsoConnectionButton.jsx": {
+      "flag": "isLoading"
+    },
+    "ChatPageParts/OrganizationLogin.jsx": {
+      "flag": "isCodeSent",
+      "flag4": "isSsoSelected",
+      "state3": "unverifiedOrg",
+      "state4": "pendingTrust",
+      "callback6": "requestLoginCode",
+      "flag9": "passkeysSupported"
+    },
+    "ChatPageParts/OrganizationLoginViews/OrgLoginPanel.jsx": {
+      "value": "isSsoSelected",
+      "value2": "isCodeSent",
+      "value4": "isBusy",
+      "value6": "useAltLogin",
+      "callback3": "setIsCodeSent",
+      "value8": "unverifiedOrg",
+      "value9": "emailLoginRequested"
+    },
+    "ChatPageParts/PluginsDialog.jsx": {
+      "flag": "showNotAllowed"
+    },
+    "ChatPageParts/ProfileSettings.jsx": {
+      "flag": "isAddingProfile"
+    },
+    "ChatPageParts/ProjectSettings.jsx": {
+      "flag": "isEditingTitle",
+      "item2": "file",
+      "index2": "fileIndex"
+    },
+    "ChatPageParts/PromotionCountdown.jsx": {
+      "value2": "amount"
+    },
+    "ChatPageParts/PublicChatGate.jsx": {
+      "flag": "isUnlocked",
+      "flag2": "isMemberLogin"
+    },
+    "ChatPageParts/PurchaseConfirmation.jsx": {
+      "flag": "showConfetti",
+      "flag2": "isLicenseNotFound",
+      "flag5": "isLicenseKeyShown"
+    },
+    "ChatPageParts/ReferralDialog.jsx": {
+      "flag": "isLinkCopied"
+    },
+    "ChatPageParts/RemindUnsyncedChatsReviewButton.jsx": {
+      "flag": "isReminderDue"
+    },
+    "ChatPageParts/ResponseDeltaMessageView.jsx": {
+      "value": "avatarCharacter"
+    },
+    "ChatPageParts/ReviewWidget.jsx": {
+      "flag": "isFrameLoaded"
+    },
+    "ChatPageParts/SelectionPanel.jsx": {
+      "flag": "isToolbarVisible"
+    },
+    "ChatPageParts/ShareAgent.jsx": {
+      "item2": "builtInPlugin"
+    },
+    "ChatPageParts/ShareArtifact.jsx": {
+      "flag2": "isStorageLimitReached"
+    },
+    "ChatPageParts/TrustConnection.jsx": {
+      "flag": "isResending",
+      "text2": "resendNotice",
+      "flag2": "isExpired"
+    },
+    "ChatPageParts/TurnstileWidget.jsx": {
+      "flag": "isScriptLoaded",
+      "value2": "token"
+    },
+    "ChatPageParts/UpgradeOfferBadge.jsx": {
+      "flag": "isOwnApp"
+    },
+    "ChatPageParts/UserPanel.jsx": {
+      "flag": "isLoggingOut"
+    },
+    "ChatPageParts/UserProfileImage.jsx": {
+      "flag": "isMounted"
+    },
+    "ChatPageParts/createChatController.jsx": {
+      "value": "savedState",
+      "items2": "previousMessages",
+      "value#2": "chat",
+      "value#3": "createGenerator",
+      "value#4": "eventName",
+      "value2": "payload"
+    },
+    "ChatPageParts/handleEnabled.jsx": {
+      "value": "event"
+    },
+    "ChatPageParts/helpers/formatTokenCount.jsx": {
+      "value": "count"
+    },
+    "ChatPageParts/helpers/sleep.jsx": {
+      "value": "delayMs"
+    },
+    "ChatPageParts/views/AnimatedList.jsx": {
+      "count2": "loopCount"
+    },
+    "ChatStorage.jsx": {
+      "value2": "error",
+      "value": "chatID",
+      "value#4": "entity",
+      "value2#2": "chat",
+      "value#5": "chatID",
+      "value#6": "chatID",
+      "value2#3": "syncBase",
+      "callback7": "visitBlob"
+    },
+    "ChatUtilities.jsx": {
+      "value2": "data"
+    },
+    "ChatUtilitiesParts/buildSyncChangeSet.jsx": {
+      "item2": "section"
+    },
+    "ChatUtilitiesParts/collectMatchingResourceIds.jsx": {
+      "item2": "prefix"
+    },
+    "ChatUtilitiesParts/helpers/clearAllStorageEntries.jsx": {
+      "value2": "key",
+      "value3": "entryValue"
+    },
+    "ChatUtilitiesParts/helpers/filterByTitleOrDescription.jsx": {
+      "item2": "searchTerm"
+    },
+    "ChatUtilitiesParts/helpers/getLastMessageDate.jsx": {
+      "value2": "date"
+    },
+    "ChatUtilitiesParts/helpers/sha256Hex.jsx": {
+      "value2": "text"
+    },
+    "ChatUtilitiesParts/helpers/toPlainChatMessages.jsx": {
+      "item2": "part",
+      "item2#2": "attachmentLabel",
+      "item2#3": "part",
+      "item2#4": "textPart"
+    },
+    "ChatUtilitiesParts/helpers/uniqueTagsByName.jsx": {
+      "value2": "name",
+      "value3": "tag"
+    },
+    "DocumentPreviewViews/AttachmentViewerPanel.jsx": {
+      "value4": "wasShown"
+    },
+    "LocalState.jsx": {
+      "value4": "storageEvent"
+    },
+    "Localization.jsx": {
+      "items2": "keys",
+      "value4": "attributionValue"
+    },
+    "MessageContent.jsx": {
+      "value2": "formula",
+      "value2#2": "formula"
+    },
+    "MessageContentParts/ConversationMessages.jsx": {
+      "amount2": "threadPosition"
+    },
+    "MessageContentViews/ResponseTimestampButton.jsx": {
+      "ee2": "isCopied"
+    },
+    "ModelResponseParts/ModelResponseGenerator.jsx": {
+      "item2": "part",
+      "item2#2": "part",
+      "item2#3": "part",
+      "value": "part",
+      "item2#4": "textPart",
+      "item2#5": "part"
+    },
+    "ModelResponseParts/ModelResponseGeneratorMembers/extractFunctionsFromPlugin.jsx": {
+      "value": "client"
+    },
+    "ModelResponseParts/ModelResponseGeneratorMembers/pluginHandler.jsx": {
+      "record": "attachmentRecord"
+    },
+    "ModelResponseParts/ModelResponseGeneratorMembers/processToolContentBlocks.jsx": {
+      "record": "attachmentRecord"
+    },
+    "ModelResponseParts/ModelResponseGeneratorMembers/run.jsx": {
+      "record": "fullNameByShortName",
+      "item2": "candidate"
+    },
+    "ModelResponseParts/RemoteModelResponseGenerator.jsx": {
+      "flag": "isRestarting"
+    },
+    "ModelResponseParts/createSkillResourceCache.jsx": {
+      "value": "cacheKey"
+    },
+    "ModelResponseParts/useGenerator.jsx": {
+      "value3": "modelID",
+      "value3#2": "pluginUUID"
+    },
+    "Models.jsx": {
+      "value3": "modelID"
+    },
+    "ModelsParts/CustomModelEditorHandlers/probeModelCapabilities.jsx": {
+      "value8": "capability",
+      "value8#2": "toolName"
+    },
+    "ModelsParts/CustomModelEditorHooks/useCustomModelEditorHandleClick.jsx": {
+      "id2": "selectedTabID"
+    },
+    "ModelsParts/ModelSettingsOverrideGlobalToggle.jsx": {
+      "value": "parameters",
+      "value2": "changes"
+    },
+    "Plugins.jsx": {
+      "item2": "otherPlugin",
+      "value3": "match",
+      "value4": "sharedID",
+      "value5": "legacyID"
+    },
+    "PluginsParts/McpConnectionForm.jsx": {
+      "item2": "row",
+      "index2": "rowIndex"
+    },
+    "PluginsParts/PluginEditorViews/PluginsEditorModeTab.jsx": {
+      "item2": "candidateFunction"
+    },
+    "PluginsParts/PluginManager.jsx": {
+      "item2": "pluginKey",
+      "item2#2": "pluginKey"
+    },
+    "PluginsParts/PluginsStoreSelectMultipleButton.jsx": {
+      "items3": "previousUUIDs"
+    },
+    "PluginsParts/SkillsStoreSelectMultipleButton.jsx": {
+      "item2": "selectedUUID"
+    },
+    "ProviderSettingsParts/ApiKeysEncryptCheckbox.jsx": {
+      "value2": "secret"
+    },
+    "RecordingParts/WhisperRecorderDownloadLink.jsx": {
+      "value2": "recorder",
+      "value2#2": "recorder",
+      "value2#3": "recorder",
+      "value2#4": "transcriptOptions"
+    },
+    "SessionHandlers/sync.jsx": {
+      "item2": "folder",
+      "item2#2": "prompt",
+      "item2#3": "character",
+      "item2#4": "plugin",
+      "item2#5": "memory"
+    },
+    "SessionHandlers/uploadLocalBlobs.jsx": {
+      "value11": "localBlob"
+    },
+    "Settings.jsx": {
+      "item2": "selectedTag"
+    },
+    "SettingsPanelParts/DataSettingsViews/SettingsDataCalculateButton.jsx": {
+      "value4": "wasOpen",
+      "value4#2": "wasOpen",
+      "value": "isDataCalculated"
+    },
+    "SettingsParts/PromptStoreSelectAllCheckbox.jsx": {
+      "item2": "tag"
+    },
+    "SettingsParts/TagFilterMenuButton.jsx": {
+      "item2": "tag"
+    },
+    "SettingsViews/AddPromptButton.jsx": {
+      "item2": "tag",
+      "item2#2": "tag",
+      "item2#3": "tag",
+      "item2#4": "storePrompt",
+      "eI2": "renderPromptActions"
+    },
+    "Storage.jsx": {
+      "value2": "key",
+      "value2#2": "key"
+    },
+    "Theme.jsx": {
+      "value": "event"
+    },
+    "Toolbox.jsx": {
+      "item2": "field"
+    },
+    "account/AccountSecuritySection.jsx": {
+      "flag": "isConfirmingSetup",
+      "ref3": "hasMountedRef",
+      "flag2": "isStatusLoaded",
+      "flag3": "isPanelBusy",
+      "flag4": "needsProof",
+      "state2": "isRequestPending"
+    },
+    "account/AccountSecuritySectionViews/AccountSecuritySection.jsx": {
+      "eN2": "needsProof",
+      "Z10": "isRequestPending"
+    },
+    "account/CloudLoginForm.jsx": {
+      "flag3": "isPasskeySuggested",
+      "callback3": "finishOnUnmount"
+    },
+    "account/MfaProofForm.jsx": {
+      "state22": "proofCredential"
+    },
+    "account/MfaRecoveryCodesPanel.jsx": {
+      "flag": "isConfirming",
+      "flag2": "isSetupExpired",
+      "flag4": "confirming"
+    },
+    "account/MfaVerificationForm.jsx": {
+      "value5": "pattern",
+      "value5#2": "pattern"
+    },
+    "agents/BuiltInAgentRegistry.jsx": {
+      "item2": "agent"
+    },
+    "agents/SkillArchiveUtilities.jsx": {
+      "item2": "builtInPlugin"
+    },
+    "attachments/AttachmentContentBuilders.jsx": {
+      "value2": "error",
+      "value2#2": "knownMimeType"
+    },
+    "attachments/AttachmentPromptFormatter.jsx": {
+      "value2": "attributeValue"
+    },
+    "attachments/DocumentUploadAndTextInput.jsx": {
+      "item2": "file",
+      "item2#2": "file"
+    },
+    "attachments/PresignedResourceFetch.jsx": {
+      "value": "delayMs",
+      "value2": "error"
+    },
+    "audio/SpeechPlayer.jsx": {
+      "state2": "refusalMessage"
+    },
+    "chat/ArtifactPreviewAndToolbar.jsx": {
+      "value": "entryValue"
+    },
+    "chat/AttachmentReferenceResolver.jsx": {
+      "value2": "attachmentID"
+    },
+    "chat/ChatFilesPanel.jsx": {
+      "value": "count"
+    },
+    "chat/ContextWindowTruncation.jsx": {
+      "value": "charCode"
+    },
+    "chat/ImageAltTextToggle.jsx": {
+      "flag2": "hasLoadFailed"
+    },
+    "chat/PublicShareLinkPanel.jsx": {
+      "flag": "isLinkCopied",
+      "flag2": "isDeleteLinkCopied"
+    },
+    "i18n/SiteLocaleAndPathUtilities.jsx": {
+      "value": "locale"
+    },
+    "migrations/migrateBlobStorage.jsx": {
+      "item3": "part",
+      "item2": "folder",
+      "item2#2": "folder"
+    },
+    "plugins/AttachmentParameterUtilities.jsx": {
+      "value2": "parameterName",
+      "item2": "attachmentID",
+      "value": "attachmentID"
+    },
+    "plugins/McpConnectorDialog.jsx": {
+      "value2": "client"
+    },
+    "plugins/McpConnectorDialogParts/ConnectorDialog.jsx": {
+      "callback2": "checkConnectorStatus"
+    },
+    "plugins/McpConnectorProvider.jsx": {
+      "value2": "serverID"
+    },
+    "plugins/McpSetupPanel.jsx": {
+      "_10": "translate",
+      "flag": "selectedConnectorType"
+    },
+    "plugins/McpSetupPanelViews/McpSetupLearnMoreLink.jsx": {
+      "callback": "translate",
+      "id": "selectedConnectorType"
+    },
+    "plugins/OAuthClient.jsx": {
+      "value3": "mcpConnection",
+      "value3#2": "sessionData",
+      "value2": "areConnectionsLoaded"
+    },
+    "plugins/OAuthClientParts/handleClientInfoMcpConnection.jsx": {
+      "value": "nextSessionData"
+    },
+    "providers/ClaudeRequestAdapterParts/handleMessagesFunctions.jsx": {
+      "item2": "part",
+      "item2#2": "part"
+    },
+    "providers/ClaudeRequestAdapterParts/requestClaudeCompletion.jsx": {
+      "value": "chunk"
+    },
+    "providers/GeminiRequestAdapter.jsx": {
+      "item2": "summaryPart",
+      "value3": "fieldValue",
+      "value": "chunk",
+      "item2#2": "part",
+      "item2#3": "part",
+      "item2#4": "part"
+    },
+    "providers/GeminiRequestAdapterParts/handleDataBuffer.jsx": {
+      "item2": "outputItem"
+    },
+    "providers/GeminiRequestAdapterParts/handleMessagesCacheController.jsx": {
+      "value2": "fieldValue",
+      "item2": "part"
+    },
+    "providers/GeminiRequestAdapterParts/helpers/filterResponsesContentParts.jsx": {
+      "value": "fieldValue"
+    },
+    "providers/GeminiRequestAdapterParts/helpers/requestGeminiCompletion.jsx": {
+      "value": "chunk"
+    },
+    "providers/ModelSelector.jsx": {
+      "value": "selectedModel"
+    },
+    "providers/OpenAIChatCompletionsAdapterParts/requestOpenAICompletion.jsx": {
+      "value": "chunk",
+      "item2": "part",
+      "item2#2": "part",
+      "item2#3": "part",
+      "item2#4": "part",
+      "value3": "fieldValue",
+      "value3#2": "fieldValue",
+      "value3#3": "fieldValue",
+      "value3#4": "fieldValue",
+      "value4": "fieldValue",
+      "value4#2": "fieldValue",
+      "value4#3": "fieldValue"
+    },
+    "providers/ProviderSettingsHook.jsx": {
+      "value2": "providerID",
+      "value2#2": "providerID",
+      "item2": "settingName"
+    },
+    "providers/ProviderToolMessageConversion.jsx": {
+      "value2": "fieldValue",
+      "value2#2": "fieldValue",
+      "value2#3": "fieldValue",
+      "value3": "fieldValue"
+    },
+    "providers/ProviderToolMessageConversionParts/handleMessagesCacheController.jsx": {
+      "value2": "fieldValue"
+    },
+    "state/EventStreamParser.jsx": {
+      "item2": "linePart"
+    },
+    "state/StaleVersionReloadDialog.jsx": {
+      "value": "version",
+      "item2": "siblingElement"
+    }
+  }
+}

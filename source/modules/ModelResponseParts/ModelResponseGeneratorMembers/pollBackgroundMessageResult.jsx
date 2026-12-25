@@ -39,7 +39,7 @@ export async function pollBackgroundMessageResult() {
           this.abortController.abort();
         }, this.backgroundRequestTimeout);
       });
-      const value3 = await Promise.race([
+      const pollResult = await Promise.race([
         pollBackgroundMessage({
           modelInfo,
           providerInfo,
@@ -51,18 +51,18 @@ export async function pollBackgroundMessageResult() {
         }),
         promise,
       ]).finally(() => clearTimeout(setTimeoutResult));
-      if (!value3) {
+      if (!pollResult) {
         this._sendEvent("aborted");
         return;
       }
-      if (value3.error) {
+      if (pollResult.error) {
         this._sendEvent("error", {
           code: "model_provider_error",
-          message: value3.error,
+          message: pollResult.error,
         });
         return;
       }
-      await this._processMessageResult(value3, {
+      await this._processMessageResult(pollResult, {
         modelInfo,
         characterID,
         inlineCharacterInfo,

@@ -10,7 +10,7 @@ import {
 const headers = {
   "Cache-Control": "no-cache",
 };
-let flag = false;
+let isDirectFetchBlocked = false;
 const getBlobCacheKey = (url) => {
   const uRL = new URL(url);
   uRL.searchParams.delete("presign_token");
@@ -43,7 +43,7 @@ const readCachedFileBlob = async (url) => {
 const getResponse = async (url, abortController) => {
   if (
     (!abortController.redirect || abortController.redirect === "follow") &&
-    !flag
+    !isDirectFetchBlocked
   ) {
     try {
       const uRL = new URL(url, window.location.href);
@@ -52,7 +52,7 @@ const getResponse = async (url, abortController) => {
       if (!(response.redirected && !response.ok)) return response;
     } catch (error) {
       if (error.name === "AbortError") throw error;
-      flag = true;
+      isDirectFetchBlocked = true;
     }
   }
   return fetch(url, {
@@ -88,24 +88,25 @@ const getUrl = async (url, abortController = {}) => {
     headers,
   });
 };
-const sleep = (value) => new Promise((resolve) => setTimeout(resolve, value));
-const retry = async (callback6, value = 3, value2 = 2e3) => {
-  for (let index = 0; index < value; index++) {
+const sleep = (delayMs) =>
+  new Promise((resolve) => setTimeout(resolve, delayMs));
+const retry = async (operation, maxAttempts = 3, retryDelayMs = 2e3) => {
+  for (let index = 0; index < maxAttempts; index++) {
     try {
-      return await callback6();
+      return await operation();
     } catch (error) {
       if (
         error.name === "AbortError" ||
         error instanceof BlockedAddressError ||
-        index === value - 1
+        index === maxAttempts - 1
       )
         throw error;
-      const value3 = index * value2;
+      const delayMs = index * retryDelayMs;
       console.warn(
-        `Attempt ${index + 1} failed, retrying in ${value3}ms...`,
+        `Attempt ${index + 1} failed, retrying in ${delayMs}ms...`,
         error,
       );
-      await sleep(value3);
+      await sleep(delayMs);
     }
   }
 };
@@ -114,25 +115,25 @@ const dedupeInFlight = (downloadPresignedBlob) => {
   return async (...args) => {
     const json = JSON.stringify(args);
     if (map.has(json)) return map.get(json);
-    const callback6Result = await downloadPresignedBlob(...args);
-    map.set(json, callback6Result);
-    return callback6Result;
+    const downloadPresignedBlobResult = await downloadPresignedBlob(...args);
+    map.set(json, downloadPresignedBlobResult);
+    return downloadPresignedBlobResult;
   };
 };
 const downloadPresignedBlob = async function (url, abortController = {}) {
   return await retry(async () => {
     abortController.signal?.throwIfAborted();
-    const callback3Result = await getUrl(url, abortController);
-    if (!callback3Result.ok)
-      throw Error(`HTTP error! status: ${callback3Result.status}`);
-    const blob = await callback3Result.blob();
+    const getUrlResult = await getUrl(url, abortController);
+    if (!getUrlResult.ok)
+      throw Error(`HTTP error! status: ${getUrlResult.status}`);
+    const blob = await getUrlResult.blob();
     const fileReader = new FileReader();
     return new Promise((resolve, reject) => {
       fileReader.onload = function (event) {
         resolve(event.target.result);
       };
-      fileReader.onerror = function (value2) {
-        reject(value2);
+      fileReader.onerror = function (error) {
+        reject(error);
       };
       fileReader.readAsDataURL(blob);
     });
@@ -141,18 +142,18 @@ const downloadPresignedBlob = async function (url, abortController = {}) {
 const downloadPresignedBlobOnce = dedupeInFlight(downloadPresignedBlob);
 const fetchPresignedText = dedupeInFlight(async function (url) {
   return await retry(async () => {
-    const callback3Result = await getUrl(url);
-    if (!callback3Result.ok)
-      throw Error(`HTTP error! status: ${callback3Result.status}`);
-    return await callback3Result.text();
+    const getUrlResult = await getUrl(url);
+    if (!getUrlResult.ok)
+      throw Error(`HTTP error! status: ${getUrlResult.status}`);
+    return await getUrlResult.text();
   });
 });
 const fetchPresignedBlob = dedupeInFlight(async function (url) {
   return await retry(async () => {
-    const callback3Result = await getUrl(url);
-    if (!callback3Result.ok)
-      throw Error(`HTTP error! status: ${callback3Result.status}`);
-    return await callback3Result.blob();
+    const getUrlResult = await getUrl(url);
+    if (!getUrlResult.ok)
+      throw Error(`HTTP error! status: ${getUrlResult.status}`);
+    return await getUrlResult.blob();
   });
 });
 const fetchResourceBlob = (url, abortController) =>

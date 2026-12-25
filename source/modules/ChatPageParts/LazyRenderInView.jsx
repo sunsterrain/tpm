@@ -18,9 +18,9 @@ export function LazyRenderInView({ children, className, style, forceRender }) {
         }
       });
       resizeObserver.observe(element);
-      const value2 = Math.round(element.offsetHeight);
+      const elementHeight = Math.round(element.offsetHeight);
       setCount((previousCount) => {
-        if (!previousCount) return value2;
+        if (!previousCount) return elementHeight;
       });
     }
     return () => {

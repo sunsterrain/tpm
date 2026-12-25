@@ -21,7 +21,7 @@ export function PluginsMcpConfigExampleButton({
   disabled,
 }) {
   const { _ } = useLingui();
-  const [json, setValue] = useState(
+  const [json, setJson] = useState(
     details?.serverConfig ? JSON.stringify(details.serverConfig, null, 2) : "",
   );
   const parser = useCallback(
@@ -105,7 +105,7 @@ export function PluginsMcpConfigExampleButton({
                   }),
                 ))
             ) {
-              setValue(MCP_CONFIG_EXAMPLE);
+              setJson(MCP_CONFIG_EXAMPLE);
             }
           }}
           className="flex items-end ms-auto"
@@ -121,7 +121,7 @@ export function PluginsMcpConfigExampleButton({
             className="font-mono h-72"
             autoComplete="off"
             value={json}
-            onChange={(event) => setValue(event.target.value)}
+            onChange={(event) => setJson(event.target.value)}
             rows={5}
           />
           <ParserOverridingErrorMessageView json={json} parser={parser} />
@@ -159,7 +159,7 @@ export function PluginsMcpConfigExampleButton({
             data-element-id="plugins-mcp-config-discard-button"
             theme="light-slate"
             onClick={() => {
-              setValue(
+              setJson(
                 details?.serverConfig
                   ? JSON.stringify(details?.serverConfig, null, 2)
                   : "",

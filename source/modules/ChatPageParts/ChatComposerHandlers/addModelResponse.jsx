@@ -2,15 +2,15 @@ import { v4 as uuidv4 } from "uuid";
 export function addModelResponse(
   {
     persistMessages,
-    callback23,
-    callback24,
+    createResponseGenerator,
+    readActiveModelParameters,
     getErrorMessage,
     chatController,
     chatID,
     currentFolder,
     enhancedRendering,
     fallbackCharacter,
-    items5,
+    pluginsInUse,
     messages,
     currentUserProfile,
     activeMemorySettings,
@@ -33,19 +33,19 @@ export function addModelResponse(
         : item,
     ),
   );
-  const callback24Result = callback24({
+  const activeModelParameters = readActiveModelParameters({
     modelID: result.model,
   });
-  const callback23Result = callback23({
+  const responseGenerator = createResponseGenerator({
     metadata: {
       type: "GEN_MULTI_RESPONSE",
       responseID: result.id,
       messageUUID,
     },
-    customSystemPrompt: callback24Result.systemMessage,
+    customSystemPrompt: activeModelParameters.systemMessage,
   });
   chatController.setMultiResponseGenerator({
-    generator: callback23Result,
+    generator: responseGenerator,
     responseID: result.id,
     messageUUID,
     getErrorMessage,
@@ -55,11 +55,11 @@ export function addModelResponse(
     if (message.uuid === messageUUID) break;
     historyMessages.push(message);
   }
-  callback23Result.run({
+  responseGenerator.run({
     model: result.model,
     agentID: fallbackCharacter?.id,
-    pluginUUIDs: items5.map((item) => item.uuid),
-    generationParams: callback24Result,
+    pluginUUIDs: pluginsInUse.map((item) => item.uuid),
+    generationParams: activeModelParameters,
     historyMessages,
     contextVariables: {
       chatID,

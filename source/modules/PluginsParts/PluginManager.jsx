@@ -47,7 +47,7 @@ export function PluginManager({
   onImportPlugin,
   onLoginCloudSync,
 }) {
-  const [items, setUserMcpConnections] = useUserMcpConnections();
+  const [userMcpConnections, setUserMcpConnections] = useUserMcpConnections();
   const [installedPlugins, setInstalledPlugins] = useInstalledPlugins(null);
   const [enabledPluginsMap, setEnabledPluginsMap] = useEnabledPluginsMap({});
   const [selectedUUID, setSelectedUUID] = useState(null);
@@ -61,15 +61,15 @@ export function PluginManager({
   const managed =
     chatRuntimeContext?.serverHostConfig?.managed &&
     !chatRuntimeContext?.serverHostConfig?.allowUserAPIKey;
-  const [text, setText] = useState("");
+  const [searchText, setSearchText] = useState("");
   const [isBulkActionMode, setIsBulkActionMode] = useState(false);
-  const [state, setState] = useState(new Set());
-  const [flag, setFlag] = useState(false);
+  const [selectedPluginIDs, setSelectedPluginIDs] = useState(new Set());
+  const [showUpgradeNotice, setShowUpgradeNotice] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
-  const [flag2, setFlag2] = useState(false);
-  const items2 = useMemo(
+  const [isBulkUpdating, setIsBulkUpdating] = useState(false);
+  const filteredPlugins = useMemo(
     () =>
-      filterByTitleOrDescription(allPlugins, text).sort((left, right) => {
+      filterByTitleOrDescription(allPlugins, searchText).sort((left, right) => {
         const amount =
           Number(!!right.internalPlugin) - Number(!!left.internalPlugin);
         if (amount) return amount;
@@ -78,36 +78,39 @@ export function PluginManager({
           (right.createdAt ? new Date(right.createdAt).getTime() : 0) - number
         );
       }),
-    [allPlugins, text],
+    [allPlugins, searchText],
   );
-  const value2 = useMemo(
+  const providerPlugins = useMemo(
     () =>
-      items2.filter((item) => item.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL"),
-    [items2],
+      filteredPlugins.filter(
+        (item) => item.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL",
+      ),
+    [filteredPlugins],
   );
-  const value3 = useMemo(
+  const mcpPlugins = useMemo(
     () =>
-      items2.filter(
+      filteredPlugins.filter(
         (item) =>
           item.pluginType === "PLUGIN_TYPE_MCP" ||
           item.pluginType === "PLUGIN_TYPE_MCP_HTTP",
       ),
-    [items2],
+    [filteredPlugins],
   );
-  const value4 = useMemo(
-    () => items2.filter((item) => item.pluginType === PLUGIN_TYPE_SKILL),
-    [items2],
+  const skillPlugins = useMemo(
+    () =>
+      filteredPlugins.filter((item) => item.pluginType === PLUGIN_TYPE_SKILL),
+    [filteredPlugins],
   );
   const el = useMemo(
     () =>
-      items2.filter(
+      filteredPlugins.filter(
         (item) =>
           item.pluginType !== "PLUGIN_TYPE_PROVIDER_TOOL" &&
           item.pluginType !== "PLUGIN_TYPE_MCP" &&
           item.pluginType !== "PLUGIN_TYPE_MCP_HTTP" &&
           item.pluginType !== PLUGIN_TYPE_SKILL,
       ),
-    [items2],
+    [filteredPlugins],
   );
   useEffect(() => {
     if (
@@ -130,7 +133,7 @@ export function PluginManager({
     }
   });
   const handleConfirmed = async () => {
-    setFlag2(true);
+    setIsBulkUpdating(true);
     try {
       if (found) {
         await deleteSkillPluginBlobs({
@@ -177,16 +180,16 @@ export function PluginManager({
       setIsEditMode(false);
       scheduleSync();
     } finally {
-      setFlag2(false);
+      setIsBulkUpdating(false);
     }
   };
   const found = allPlugins.find((allPlugin) => allPlugin.uuid === selectedUUID);
-  const Component = async (props, value5 = {}) => {
+  const Component = async (props, installOptions = {}) => {
     const {
       openSettings = false,
       onSignInRequired,
       throwOnError = false,
-    } = value5;
+    } = installOptions;
     const length = BuiltInPluginCatalog.filter(
       (item) =>
         props.includes(item.uuid) && item.pluginType === PLUGIN_TYPE_SKILL,
@@ -206,9 +209,9 @@ export function PluginManager({
                 }),
           )
         : null;
-    let items3 = [];
+    let currentPlugins = [];
     try {
-      items3 = await installBuiltInPlugins(props);
+      currentPlugins = await installBuiltInPlugins(props);
     } catch (error) {
       console.error("Failed to install plugin", error);
       (({ error, loadingToastID, onSignInRequired }) => {
@@ -279,8 +282,8 @@ export function PluginManager({
         },
       );
     }
-    if (openSettings && items3.length === 1) {
-      setSelectedUUID(items3[0].uuid);
+    if (openSettings && currentPlugins.length === 1) {
+      setSelectedUUID(currentPlugins[0].uuid);
     }
     scheduleSync();
   };
@@ -292,25 +295,25 @@ export function PluginManager({
     }
   };
   const getMCPConnectionByPluginID = (id) =>
-    items.find((item) => item.id === id);
-  const handleToggleSelection = (value5) => {
-    setState((previousState) => {
+    userMcpConnections.find((item) => item.id === id);
+  const handleToggleSelection = (pluginUUID) => {
+    setSelectedPluginIDs((previousState) => {
       const set = new Set(previousState);
-      if (set.has(value5)) {
-        set.delete(value5);
+      if (set.has(pluginUUID)) {
+        set.delete(pluginUUID);
       } else {
-        set.add(value5);
+        set.add(pluginUUID);
       }
       return set;
     });
   };
-  const filtered = items2.filter(
+  const filtered = filteredPlugins.filter(
     (item) => item.pluginType !== "PLUGIN_TYPE_PROVIDER_TOOL",
   );
   const handleConfirmed2 = async () => {
-    setFlag2(true);
+    setIsBulkUpdating(true);
     try {
-      const array = Array.from(state);
+      const array = Array.from(selectedPluginIDs);
       const filtered = allPlugins.filter(
         (allPlugin) =>
           array.includes(allPlugin.uuid) &&
@@ -338,8 +341,8 @@ export function PluginManager({
           ...previousUserPluginSettings,
         };
         filtered.forEach((item) => {
-          [item.id, item.uuid].filter(Boolean).forEach((item2) => {
-            delete result[item2];
+          [item.id, item.uuid].filter(Boolean).forEach((pluginKey) => {
+            delete result[pluginKey];
           });
         });
         return result;
@@ -349,8 +352,8 @@ export function PluginManager({
           ...previousEnabledPluginsMap,
         };
         filtered.forEach((item) => {
-          [item.id, item.uuid].filter(Boolean).forEach((item2) => {
-            delete result[item2];
+          [item.id, item.uuid].filter(Boolean).forEach((pluginKey) => {
+            delete result[pluginKey];
           });
         });
         return result;
@@ -359,17 +362,17 @@ export function PluginManager({
         ...previousDeletedPluginIDs,
         ...mapped,
       ]);
-      callback4();
+      stopBulkAction();
       scheduleSync();
     } finally {
-      setFlag2(false);
+      setIsBulkUpdating(false);
     }
   };
-  const callback4 = () => {
+  const stopBulkAction = () => {
     setIsBulkActionMode(false);
-    setState(new Set());
+    setSelectedPluginIDs(new Set());
   };
-  const items4 = [
+  const tabs = [
     {
       id: "STORE",
       title: i18n._({
@@ -405,31 +408,31 @@ export function PluginManager({
         preSelectedPlugin={preSelectedPlugin}
         isEditMode={isEditMode}
         showPluginsStore={showPluginsStore}
-        ek2={items4}
+        tabs={tabs}
         setSelectedUUID={setSelectedUUID}
-        Y10={text}
-        setText={setText}
+        searchText={searchText}
+        setText={setSearchText}
         setIsBulkActionMode={setIsBulkActionMode}
         isBulkActionMode={isBulkActionMode}
         filtered={filtered}
-        G10={state}
-        setState={setState}
+        selectedPluginIDs={selectedPluginIDs}
+        setState={setSelectedPluginIDs}
         allPlugins={allPlugins}
         setEnabledPluginsMap={setEnabledPluginsMap}
-        ew2={callback4}
+        stopBulkAction={stopBulkAction}
         scheduleSync={scheduleSync}
         managed={managed}
-        W10={flag2}
+        isBulkUpdating={isBulkUpdating}
         handleConfirmed={handleConfirmed2}
-        ee2={items2}
-        el={el}
+        filteredPlugins={filteredPlugins}
+        otherPlugins={el}
         enabledPluginsMap={enabledPluginsMap}
         getMCPConnectionByPluginID={getMCPConnectionByPluginID}
         userPluginSettings={userPluginSettings}
         handleToggleSelection={handleToggleSelection}
-        es2={value3}
-        ea2={value4}
-        et2={value2}
+        mcpPlugins={mcpPlugins}
+        skillPlugins={skillPlugins}
+        providerPlugins={providerPlugins}
       />
       <PluginsManagerBackButton
         selectedUUID={selectedUUID}
@@ -444,20 +447,20 @@ export function PluginManager({
         onImportPlugin={onImportPlugin}
         setIsOpen={setIsOpen}
         onLoginCloudSync={onLoginCloudSync}
-        h={setUserMcpConnections}
+        setUserMcpConnections={setUserMcpConnections}
         plugin={found}
         setInstalledPlugins={setInstalledPlugins}
         setIsEditMode={setIsEditMode}
         scheduleSync={scheduleSync}
         enabledPluginsMap={enabledPluginsMap}
         chatRuntimeContext={chatRuntimeContext}
-        setFlag={setFlag}
+        setFlag={setShowUpgradeNotice}
         setEnabledPluginsMap={setEnabledPluginsMap}
         chatFeatures={chatFeatures}
         onShare={onShare}
-        W10={flag2}
+        isBulkUpdating={isBulkUpdating}
         handleConfirmed={handleConfirmed}
-        value={flag}
+        value={showUpgradeNotice}
       />
       <SkillArchiveUploader
         open={isOpen}

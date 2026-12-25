@@ -6,20 +6,20 @@ export const migrateMessageAnnotations = async () => {
   if (getLocalStorage().getItem("TM_MIGRATE_MESSAGE_ANNOTATIONS") === "done")
     return;
   const items = await chatStorage.getAllChatIDs();
-  const items2 = [];
+  const updatedChatIDs = [];
   for (const item of items) {
     const chatData = await chatStorage.getChatData(item);
     if (!chatData) continue;
-    const items3 = listMessageEntries(chatData);
-    let flag = false;
-    for (const { message } of items3) {
+    const messageEntries = listMessageEntries(chatData);
+    let hasChanged = false;
+    for (const { message } of messageEntries) {
       if (message.annotations) {
         delete message.annotations;
-        flag = true;
+        hasChanged = true;
       }
     }
-    if (flag) {
-      items2.push(item);
+    if (hasChanged) {
+      updatedChatIDs.push(item);
       await chatStorage.bulkUpdateChatFields({
         [item]: {
           messages: chatData.messages,
@@ -28,8 +28,8 @@ export const migrateMessageAnnotations = async () => {
       });
     }
   }
-  if (items2.length > 0) {
-    console.log("Migrated message annotations for chats:", items2);
+  if (updatedChatIDs.length > 0) {
+    console.log("Migrated message annotations for chats:", updatedChatIDs);
   }
   getLocalStorage().setItem("TM_MIGRATE_MESSAGE_ANNOTATIONS", "done");
 };

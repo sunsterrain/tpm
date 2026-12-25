@@ -3,7 +3,7 @@ import "../SkillInstallationDialog.jsx";
 import { GitHubIcon } from "../../icons/ReactIconsLargeSolidPack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 export function SkillsSourceLink({ sourceURL, className = "" }) {
-  const value = useMemo(() => {
+  const githubRepo = useMemo(() => {
     if (
       !sourceURL ||
       !((url) => {
@@ -39,11 +39,11 @@ export function SkillsSourceLink({ sourceURL, className = "" }) {
       return null;
     }
   }, [sourceURL]);
-  if (!sourceURL || !value) return null;
+  if (!sourceURL || !githubRepo) return null;
   const linkClassName =
     "inline-flex items-center gap-1.5 text-blue-600 dark:text-blue-400 hover:underline truncate " +
     className;
-  return value?.kind === "github" ? (
+  return githubRepo?.kind === "github" ? (
     <a
       data-element-id="skills-source-link"
       href={sourceURL}
@@ -54,7 +54,7 @@ export function SkillsSourceLink({ sourceURL, className = "" }) {
     >
       <GitHubIcon className="w-4 h-4 shrink-0" aria-hidden="true" />
       <Text truncate>
-        {value.user}/{value.repo}
+        {githubRepo.user}/{githubRepo.repo}
       </Text>
     </a>
   ) : (
@@ -66,7 +66,7 @@ export function SkillsSourceLink({ sourceURL, className = "" }) {
       title={sourceURL}
       className={linkClassName}
     >
-      <Text truncate>{value?.hostname || sourceURL}</Text>
+      <Text truncate>{githubRepo?.hostname || sourceURL}</Text>
     </a>
   );
 }

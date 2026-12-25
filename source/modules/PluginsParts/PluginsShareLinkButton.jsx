@@ -20,16 +20,16 @@ export function PluginsShareLinkButton({
   showManageSharedLinks,
   isOrgAdmin,
 }) {
-  const [flag, setFlag] = useState(false);
+  const [isSharingLink, setIsSharingLink] = useState(false);
   const [text, setText] = useState("");
   const { i18n } = useLingui();
   const chatRuntimeContext = useChatRuntimeContext();
   const [link, setLink] = useState("");
   const [deleteLink, setDeleteLink] = useState("");
-  const [flag2, setFlag2] = useState(false);
+  const [isSharingJSON, setIsSharingJSON] = useState(false);
   const isMissing = !chatRuntimeContext.userCanUse("share");
   const handleClick = async () => {
-    setFlag(true);
+    setIsSharingLink(true);
     setText("");
     try {
       const response = await fetch(
@@ -51,12 +51,12 @@ export function PluginsShareLinkButton({
       if (response.status >= 400) {
         const responseData = await response.json();
         setText(responseData.userMessage || i18n._(messageFWsBTs));
-        setFlag(false);
+        setIsSharingLink(false);
         return;
       }
       if (!response.ok) {
         setText(i18n._(messageFWsBTs));
-        setFlag(false);
+        setIsSharingLink(false);
         return;
       }
       const responseData = await response.json();
@@ -70,7 +70,7 @@ export function PluginsShareLinkButton({
       setText(i18n._(messageFWsBTs));
       console.error(error);
     }
-    setFlag(false);
+    setIsSharingLink(false);
   };
   return (
     <div>
@@ -89,7 +89,7 @@ export function PluginsShareLinkButton({
           link={link}
           deleteLink={deleteLink}
         />
-      ) : flag2 ? (
+      ) : isSharingJSON ? (
         <PluginsShareJsonCopyButton plugin={plugin} />
       ) : (
         <div>
@@ -107,7 +107,7 @@ export function PluginsShareLinkButton({
               <Row justify="end">
                 <ActionButton
                   data-element-id="plugins-share-link-button"
-                  disabled={flag || isMissing}
+                  disabled={isSharingLink || isMissing}
                   onClick={handleClick}
                   gap="space1"
                 >
@@ -125,8 +125,8 @@ export function PluginsShareLinkButton({
               <Row justify="end">
                 <ActionButton
                   data-element-id="plugins-share-json-button"
-                  disabled={flag || isMissing}
-                  onClick={() => setFlag2(true)}
+                  disabled={isSharingLink || isMissing}
+                  onClick={() => setIsSharingJSON(true)}
                   gap="space1"
                 >
                   <JsonFileIcon className="h-5 w-5" />

@@ -70,12 +70,12 @@ export function AgentLibrary({
   const { i18n } = useLingui();
   const { scheduleSync, syncStats } = useSession();
   const { installedModels, allModels } = useInstalledModels();
-  const [elevenAPIKey, setValue] = useState("");
+  const [elevenAPIKey, setElevenAPIKey] = useState("");
   const debouncedValue = useDebouncedValue(elevenAPIKey, 300);
-  const [items, setUserCharacters] = useUserCharacters(null);
+  const [userCharacters, setUserCharacters] = useUserCharacters(null);
   const getCharacterVersions2 = useCallback(
-    async (value3) =>
-      (await getAppStorage().get("CHARACTER_VERSIONS_" + value3)) || [],
+    async (characterID) =>
+      (await getAppStorage().get("CHARACTER_VERSIONS_" + characterID)) || [],
     [],
   );
   const {
@@ -86,24 +86,27 @@ export function AgentLibrary({
     getCharacterVersions: getCharacterVersions2,
     recordNewCharacterVersion: useCallback(
       async ({ characterID, versionData, revertedFromID }) => {
-        const value3 = await getAppStorage().get(
+        const versions = await getAppStorage().get(
           "CHARACTER_VERSIONS_" + characterID,
         );
-        const items2 = [
+        const nextVersions = [
           {
             id: uuidv4(),
             createdAt: Date.now(),
             data: versionData,
             revertedFromID,
           },
-          ...(value3 || []),
+          ...(versions || []),
         ];
-        await getAppStorage().set("CHARACTER_VERSIONS_" + characterID, items2);
+        await getAppStorage().set(
+          "CHARACTER_VERSIONS_" + characterID,
+          nextVersions,
+        );
       },
       [],
     ),
-    deleteAllCharacterVersions: useCallback(async (value3) => {
-      await getAppStorage().del("CHARACTER_VERSIONS_" + value3);
+    deleteAllCharacterVersions: useCallback(async (characterID) => {
+      await getAppStorage().del("CHARACTER_VERSIONS_" + characterID);
     }, []),
   };
   const [deletedCharacterIDs, setDeletedCharacterIDs] = useDeletedCharacterIDs(
@@ -115,7 +118,7 @@ export function AgentLibrary({
   const { chatFeatures } = chatRuntimeContext.serverHostConfig;
   const [characterListSortBy, setCharacterListSortBy] =
     useCharacterListSortBy("title");
-  const [flag, setFlag] = useState(false);
+  const [showAgents, setShowAgents] = useState(false);
   const [pinnedCharacterOrder, setPinnedCharacterOrder] =
     usePinnedCharacterOrder(null);
   const [isOpen, setIsOpen] = useState(false);
@@ -129,7 +132,7 @@ export function AgentLibrary({
   const [syncSettingsEnabledMap] = useSyncSettingsEnabledMap({});
   const { cloudTokenPayload, user } = useHostedUser();
   const [state, setState] = useState(null);
-  const [characterVersions, setItems] = useState([]);
+  const [characterVersions, setCharacterVersions] = useState([]);
   const [memorySettings] = useMemorySettings({
     ...DEFAULT_MEMORY_SETTINGS,
   });
@@ -144,7 +147,7 @@ export function AgentLibrary({
   );
   useEffect(() => {
     const setTimeoutResult = setTimeout(() => {
-      setFlag(true);
+      setShowAgents(true);
     }, 50);
     updateKnowledgeBaseTags();
     return () => clearTimeout(setTimeoutResult);
@@ -193,7 +196,7 @@ export function AgentLibrary({
       setSelectedCategory(selectedCategory);
     }
   };
-  const value5 = useMemo(
+  const mustSignIn = useMemo(
     () =>
       !!(
         !user &&
@@ -202,13 +205,13 @@ export function AgentLibrary({
     [user, chatFeatures],
   );
   const allAgents = useMemo(
-    () => [...(items || []), ...(systemCharacters || [])],
-    [items, systemCharacters],
+    () => [...(userCharacters || []), ...(systemCharacters || [])],
+    [userCharacters, systemCharacters],
   );
   const isChatFeatureEnabledResult =
     allowEditCreate && isChatFeatureEnabled("addNewCharacters", chatFeatures);
   const isChatFeatureEnabledResult2 =
-    isChatFeatureEnabled("defaultCharacters", chatFeatures) && !value5;
+    isChatFeatureEnabled("defaultCharacters", chatFeatures) && !mustSignIn;
   const allowSettingModelParameters = isChatFeatureEnabled(
     "modelParametersSettings",
     chatFeatures,
@@ -217,14 +220,14 @@ export function AgentLibrary({
     () => filterAgentsBySearch(allAgents, debouncedValue),
     [debouncedValue, allAgents],
   );
-  const handleUpdate = (value3) => {
+  const handleUpdate = (character) => {
     const options = {
-      ...items.find((item) => item.id === value3.id),
-      ...value3,
+      ...userCharacters.find((item) => item.id === character.id),
+      ...character,
       syncedAt: null,
     };
     setUserCharacters(
-      items.map((item) => (item.id === value3.id ? options : item)),
+      userCharacters.map((item) => (item.id === character.id ? options : item)),
     );
     scheduleSync();
     recordNewCharacterVersion({
@@ -234,7 +237,7 @@ export function AgentLibrary({
   };
   const userCategories = useMemo(
     () =>
-      [...(items || []), ...(systemCharacters || [])]
+      [...(userCharacters || []), ...(systemCharacters || [])]
         .reduce((accumulator, item) => {
           if (Array.isArray(item.categories)) {
             item.categories.forEach((category) => {
@@ -247,7 +250,7 @@ export function AgentLibrary({
         }, [])
         .filter(Boolean)
         .sort((left, right) => left.localeCompare(right)),
-    [items, systemCharacters],
+    [userCharacters, systemCharacters],
   );
   const filteredAgents = useMemo(
     () =>
@@ -258,7 +261,7 @@ export function AgentLibrary({
               ? item.categories
               : [UNCATEGORIZED_CATEGORY]
             ).forEach((category) => {
-              let found = accumulator.find((item3) => item3.id === category);
+              let found = accumulator.find((group) => group.id === category);
               if (!found) {
                 found = {
                   id: category,
@@ -283,10 +286,11 @@ export function AgentLibrary({
         )
         .map((item) => {
           const filtered = item.data.filter(
-            (item2, index, list) =>
+            (candidate, index, list) =>
               index ===
               list.findIndex(
-                (agent) => agent.id === item2.id || agent.sourceID === item2.id,
+                (agent) =>
+                  agent.id === candidate.id || agent.sourceID === candidate.id,
               ),
           );
           return {
@@ -299,13 +303,13 @@ export function AgentLibrary({
           if (left.id === UNCATEGORIZED_CATEGORY) return -1;
           if (right.id === UNCATEGORIZED_CATEGORY) return 1;
           const index = AGENT_CATEGORY_ORDER.indexOf(left.id);
-          const index2 = AGENT_CATEGORY_ORDER.indexOf(right.id);
-          if (index === -1 && index2 === -1) {
+          const rightIndex = AGENT_CATEGORY_ORDER.indexOf(right.id);
+          if (index === -1 && rightIndex === -1) {
             return left.title.localeCompare(right.title);
           }
           if (index === -1) return -1;
-          if (index2 === -1) return 1;
-          return index - index2;
+          if (rightIndex === -1) return 1;
+          return index - rightIndex;
         }),
     [handleFilterAgentsBySearch],
   );
@@ -353,11 +357,11 @@ export function AgentLibrary({
         id: "4IdIIf" /* Search AI agents... */,
       })}
       value={elevenAPIKey}
-      onChange={(event) => setValue(event.target.value)}
+      onChange={(event) => setElevenAPIKey(event.target.value)}
       onKeyDown={(event) => {
         if (event.key === "Escape" && elevenAPIKey !== "") {
           event.preventDefault();
-          setValue("");
+          setElevenAPIKey("");
         }
       }}
     />
@@ -379,9 +383,9 @@ export function AgentLibrary({
     }
     return uploadedFiles;
   };
-  const handleAdd = (value3) => {
+  const handleAdd = (character) => {
     const options = {
-      ...value3,
+      ...character,
       id: "a-" + uuidv4(),
       type: "user",
       color: "#fff",
@@ -389,7 +393,7 @@ export function AgentLibrary({
       lastUsedAt: new Date(),
       syncedAt: null,
     };
-    setUserCharacters([options, ...(items || [])]);
+    setUserCharacters([options, ...(userCharacters || [])]);
     scheduleSync();
     recordNewCharacterVersion({
       characterID: options.id,
@@ -424,10 +428,10 @@ export function AgentLibrary({
             return;
           }
           const data = parsed.data;
-          const callback5Result = await importTrainingFiles(
+          const importTrainingFilesResult = await importTrainingFiles(
             data.trainingFiles || [],
           );
-          data.trainingFiles = callback5Result;
+          data.trainingFiles = importTrainingFilesResult;
           handleAdd(data);
           toast.success(
             CoreI18n._({
@@ -491,7 +495,7 @@ export function AgentLibrary({
   );
   const updateItems = useCallback(
     async (editingCharacterID) => {
-      setItems(await getCharacterVersions(editingCharacterID));
+      setCharacterVersions(await getCharacterVersions(editingCharacterID));
     },
     [getCharacterVersions],
   );
@@ -499,7 +503,7 @@ export function AgentLibrary({
     if (editingCharacter) {
       updateItems(editingCharacter.id);
     } else {
-      setItems([]);
+      setCharacterVersions([]);
     }
   }, [editingCharacter, updateItems]);
   return (
@@ -675,7 +679,7 @@ export function AgentLibrary({
                 </Row>
               ) : null}
             </SplitRow>
-            {value5 || !flag ? null : (
+            {mustSignIn || !showAgents ? null : (
               <AgentsMobileCategoryItem
                 items={filteredAgents}
                 onClick={handleClick}
@@ -684,8 +688,8 @@ export function AgentLibrary({
             )}
           </div>
           <StaticCategoryNavigation
-            em2={value5}
-            F10={flag}
+            mustSignIn={mustSignIn}
+            showAgents={showAgents}
             filteredAgents={filteredAgents}
             handleClick={handleClick}
             selectedCategory={selectedCategory}
@@ -695,9 +699,9 @@ export function AgentLibrary({
             setCharacterListSortBy={setCharacterListSortBy}
             setEditingCharacter={setEditingCharacter}
             canUsePremiumAgents={canUsePremiumAgents}
-            ey2={Component}
+            renderAgentAction={Component}
             setUserCharacters={setUserCharacters}
-            O10={items}
+            userCharacters={userCharacters}
             scheduleSync={scheduleSync}
             onShare={onShare}
             setDeletedCharacterIDs={setDeletedCharacterIDs}
@@ -722,7 +726,9 @@ export function AgentLibrary({
           onSelected={(event) => {
             const mapped = event
               .map((id) => {
-                const found = getBuilt.find((item2) => item2.id === id);
+                const found = getBuilt.find(
+                  (builtInAgent) => builtInAgent.id === id,
+                );
                 if (
                   !(allAgents || []).find(
                     (agent) => agent.id === id || agent.sourceID === id,
@@ -736,7 +742,7 @@ export function AgentLibrary({
                 id: "a-" + uuidv4(),
                 sourceID: item.id,
               }));
-            setUserCharacters([...(items || []), ...mapped]);
+            setUserCharacters([...(userCharacters || []), ...mapped]);
             scheduleSync();
             mapped.forEach((item) => {
               recordNewCharacterVersion({
@@ -790,7 +796,7 @@ export function AgentLibrary({
                     <SaveAiCharacterChangesButton
                       onClick={() => {
                         if (!state || !editingCharacter) return;
-                        const found = items.find(
+                        const found = userCharacters.find(
                           (item) => item.id === editingCharacter.id,
                         );
                         if (!found) return;

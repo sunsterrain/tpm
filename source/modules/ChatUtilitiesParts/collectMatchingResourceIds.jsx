@@ -3,49 +3,50 @@ import { getLocalStorage, getAppStorage } from "../Storage.jsx";
 import { chatStorage } from "../ChatStorage.jsx";
 export const collectMatchingResourceIds = async (items) => {
   const allChatIDs = await chatStorage.getAllChatIDs();
-  const items2 =
+  const folders =
     tryParseJson(getLocalStorage().getItem("TM_useFolderList")) || [];
-  const useUserPrompts = (await getAppStorage().get("TM_useUserPrompts")) || [];
-  const useUserCharacters =
+  const storedUserPrompts =
+    (await getAppStorage().get("TM_useUserPrompts")) || [];
+  const storedUserCharacters =
     (await getAppStorage().get("TM_useUserCharacters")) || [];
-  const useInstalledPlugins =
+  const storedInstalledPlugins =
     (await getAppStorage().get("TM_useInstalledPlugins")) || [];
-  const useUserMemories =
+  const storedUserMemories =
     (await getAppStorage().get("TM_useUserMemories")) || [];
-  const items6 = [
+  const resourceGroups = [
     {
       type: "chat",
       ids: allChatIDs,
     },
     {
       type: "folder",
-      ids: items2.map((item) => item.id),
+      ids: folders.map((item) => item.id),
     },
     {
       type: "prompt",
-      ids: useUserPrompts.map((useUserPrompt) => useUserPrompt.id),
+      ids: storedUserPrompts.map((userPrompt) => userPrompt.id),
     },
     {
       type: "character",
-      ids: useUserCharacters.map((useUserCharacter) => useUserCharacter.id),
+      ids: storedUserCharacters.map((userCharacter) => userCharacter.id),
     },
     {
       type: "plugin",
-      ids: useInstalledPlugins.map(
-        (useInstalledPlugin) => useInstalledPlugin.uuid,
+      ids: storedInstalledPlugins.map(
+        (installedPlugin) => installedPlugin.uuid,
       ),
     },
     {
       type: "memory",
-      ids: (Array.isArray(useUserMemories) ? useUserMemories : []).map(
-        (useUserMemory) => useUserMemory.id,
+      ids: (Array.isArray(storedUserMemories) ? storedUserMemories : []).map(
+        (userMemory) => userMemory.id,
       ),
     },
   ];
   const matchingResourceIds = [];
-  for (const { type, ids } of items6) {
+  for (const { type, ids } of resourceGroups) {
     for (const id of ids) {
-      if (items.find((item2) => id.startsWith(item2))) {
+      if (items.find((prefix) => id.startsWith(prefix))) {
         matchingResourceIds.push({
           type,
           id,

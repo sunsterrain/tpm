@@ -21,11 +21,11 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
 export function ResponseTimestampButton({
-  J10,
+  _,
   showTimestamp,
   message,
   formatLocalizedDateResult,
-  el,
+  editedAt,
   pinMessageToUrl,
   chatFeatures,
   showRegenerate,
@@ -36,7 +36,7 @@ export function ResponseTimestampButton({
   onEditMessage,
   index,
   showCopy,
-  ee2,
+  ee2: isCopied,
   textContent,
   setFlag,
   filtered,
@@ -47,7 +47,7 @@ export function ResponseTimestampButton({
       {({ open, close }) => (
         <div
           role="group"
-          aria-label={J10({
+          aria-label={_({
             id: "-nYs0G" /* Message actions */,
           })}
           className={joinClassNames(
@@ -81,7 +81,7 @@ export function ResponseTimestampButton({
                       <Trans
                         id="F0M4Lo"
                         /* Edited at {editedAt} */ values={{
-                          editedAt: el,
+                          editedAt,
                         }}
                       />
                     </div>
@@ -110,12 +110,12 @@ export function ResponseTimestampButton({
           onlyShowActions.includes("regenerate") ? (
             <Button
               type="button"
-              aria-label={J10({
+              aria-label={_({
                 id: "MGQhyW" /* Regenerate message */,
               })}
               data-element-id="regenerate-message-button"
               data-tooltip-id="global"
-              data-tooltip-content={J10({
+              data-tooltip-content={_({
                 id: "6exX-8" /* Regenerate */,
               })}
               data-tooltip-place="top"
@@ -137,17 +137,17 @@ export function ResponseTimestampButton({
           showEdit &&
           onlyShowActions.includes("edit") ? (
             <Button
-              aria-label={J10({
+              aria-label={_({
                 id: "QjH-ZX" /* Edit message */,
               })}
               data-element-id="edit-message-button"
               data-tooltip-id="global"
               data-tooltip-content={
                 editDisabled
-                  ? J10({
+                  ? _({
                       id: "SEDPsr" /* Edit is not supported */,
                     })
-                  : J10({
+                  : _({
                       id: "ePK91l" /* Edit */,
                     })
               }
@@ -169,17 +169,17 @@ export function ResponseTimestampButton({
           onlyShowActions.includes("copy") ? (
             <Button
               aria-label={
-                ee2
-                  ? J10({
+                isCopied
+                  ? _({
                       id: "oXMJEz" /* Copied message */,
                     })
-                  : J10({
+                  : _({
                       id: "kPOw9O" /* Copy message */,
                     })
               }
               data-element-id="copy-message-button"
               data-tooltip-id="global"
-              data-tooltip-content={J10({
+              data-tooltip-content={_({
                 id: "he3ygx" /* Copy */,
               })}
               data-tooltip-place="top"
@@ -196,10 +196,10 @@ export function ResponseTimestampButton({
               transition="all"
               scale="sm"
               overflowHidden
-              className={joinClassNames("h-9", ee2 ? "w-fit px-2" : "w-9")}
+              className={joinClassNames("h-9", isCopied ? "w-fit px-2" : "w-9")}
             >
               <OverlappingSquaresIcon className="w-5 h-5 shrink-0" />
-              {ee2 ? (
+              {isCopied ? (
                 <span>
                   <Trans id="PiH3UR" /* Copied! */ />
                 </span>
@@ -208,7 +208,7 @@ export function ResponseTimestampButton({
           ) : null}
           {filtered.length > 0 && (
             <MenuButton
-              aria-label={J10({
+              aria-label={_({
                 id: "3x-XhI" /* More message actions */,
               })}
               data-element-id="more-actions-menu-button"

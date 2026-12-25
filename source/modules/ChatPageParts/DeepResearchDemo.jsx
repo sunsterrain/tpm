@@ -29,10 +29,10 @@ export const DeepResearchDemo = () => {
     }, 800);
     return () => clearInterval(setIntervalResult);
   }, []);
-  const handleJoinClassNames = (value, className) =>
+  const handleJoinClassNames = (section, className) =>
     joinClassNames(
       className,
-      state.has(value)
+      state.has(section)
         ? "visible max-h-20 translate-y-0 transition-all duration-500"
         : "invisible max-h-0 translate-y-2 overflow-hidden",
     );

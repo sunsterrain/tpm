@@ -23,9 +23,9 @@ export function UnsyncedChatsDialog({
   const { syncDetails } = useSession();
   const [, setLastRemindedUnsyncedChats] = useLastRemindedUnsyncedChats2(0);
   const [items, setItems] = useState([]);
-  const [showRow, setFlag] = useState(false);
+  const [showRow, setShowRow] = useState(false);
   const [text, setText] = useState("");
-  const [showLoadingSpinner, setFlag2] = useState(false);
+  const [showLoadingSpinner, setShowLoadingSpinner] = useState(false);
   const unsyncedChats = syncDetails?.unsyncedChats;
   const list = useMemo(
     () => (unsyncedChats || []).map(({ chatID }) => chatID),
@@ -42,19 +42,19 @@ export function UnsyncedChatsDialog({
   );
   useEffect(() => {
     if (!open) return;
-    let flag3 = false;
-    setFlag(true);
+    let isCancelled = false;
+    setShowRow(true);
     setText("");
     setItems([]);
     (async () => {
       try {
         const chats = await chatStorage.getChatsByIDs(list || []);
-        if (!flag3) {
+        if (!isCancelled) {
           setItems(chats);
         }
       } catch (error) {
         console.error("Unable to load unsynced chats", error);
-        if (!flag3) {
+        if (!isCancelled) {
           setText(
             i18n._({
               id: "r0lCQR" /* Unable to load chats. Please close this dialog and try again. */,
@@ -62,17 +62,17 @@ export function UnsyncedChatsDialog({
           );
         }
       } finally {
-        if (!flag3) {
-          setFlag(false);
+        if (!isCancelled) {
+          setShowRow(false);
         }
       }
     })();
     return () => {
-      flag3 = true;
+      isCancelled = true;
     };
   }, [list, open]);
   const handleClick = async () => {
-    setFlag2(true);
+    setShowLoadingSpinner(true);
     setText("");
     try {
       await onExportChats(list);
@@ -85,7 +85,7 @@ export function UnsyncedChatsDialog({
         }),
       );
     } finally {
-      setFlag2(false);
+      setShowLoadingSpinner(false);
     }
   };
   const matches = items.length > 0;

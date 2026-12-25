@@ -61,8 +61,8 @@ export function UpgradeLicenseButton() {
         const initializePaddleResult = await initializePaddle({
           environment: getBillingEnvironment(),
           token: SharedEnvironment.sharedEnv.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN,
-          eventCallback: function (value) {
-            if (value.name === "checkout.completed") {
+          eventCallback: function (event) {
+            if (event.name === "checkout.completed") {
               window.alert(
                 _({
                   id: "AuQKQz" /* Thank you for upgrading! The Premium plan will be applied to your current license key with... */,

@@ -86,11 +86,11 @@ export const buildSyncChangeSet = async ({
     const list =
       tryParseJson(getLocalStorage().getItem("TM_useDeletedPromptIDs")) || [];
     const filtered = ((await getAppStorage().get("TM_useUserPrompts")) || [])
-      .map((useUserPrompt) => {
-        toolbox.addItemID(useUserPrompt.id);
-        return useUserPrompt;
+      .map((userPrompt) => {
+        toolbox.addItemID(userPrompt.id);
+        return userPrompt;
       })
-      .filter((useUserPrompt) => resync || !useUserPrompt.syncedAt);
+      .filter((userPrompt) => resync || !userPrompt.syncedAt);
     result.userPrompts = filtered;
     result.deletedPromptIDs = list;
     number += filtered.length + list.length;
@@ -100,11 +100,11 @@ export const buildSyncChangeSet = async ({
       tryParseJson(getLocalStorage().getItem("TM_useDeletedCharacterIDs")) ||
       [];
     const filtered = ((await getAppStorage().get("TM_useUserCharacters")) || [])
-      .map((useUserCharacter) => {
-        toolbox.addItemID(useUserCharacter.id);
-        return useUserCharacter;
+      .map((userCharacter) => {
+        toolbox.addItemID(userCharacter.id);
+        return userCharacter;
       })
-      .filter((useUserCharacter) => resync || !useUserCharacter.syncedAt);
+      .filter((userCharacter) => resync || !userCharacter.syncedAt);
     result.userCharacters = filtered;
     result.deletedCharacterIDs = list;
     number += filtered.length + list.length;
@@ -115,11 +115,11 @@ export const buildSyncChangeSet = async ({
     const filtered = (
       (await getAppStorage().get("TM_useInstalledPlugins")) || []
     )
-      .map((useInstalledPlugin) => {
-        toolbox.addItemID(useInstalledPlugin.uuid);
-        return useInstalledPlugin;
+      .map((installedPlugin) => {
+        toolbox.addItemID(installedPlugin.uuid);
+        return installedPlugin;
       })
-      .filter((useInstalledPlugin) => resync || !useInstalledPlugin.syncedAt);
+      .filter((installedPlugin) => resync || !installedPlugin.syncedAt);
     result.plugins = filtered;
     result.deletedPluginIDs = list;
     number += filtered.length + list.length;
@@ -127,20 +127,22 @@ export const buildSyncChangeSet = async ({
   if (settingsEnabledMap.preferences) {
     const list =
       tryParseJson(getLocalStorage().getItem("TM_useDeletedMemoryIDs")) || [];
-    const useUserMemories =
+    const storedUserMemories =
       (await getAppStorage().get("TM_useUserMemories")) || [];
-    const filtered = (Array.isArray(useUserMemories) ? useUserMemories : [])
-      .map((useUserMemory) => {
-        toolbox.addItemID(useUserMemory.id);
-        return useUserMemory;
+    const filtered = (
+      Array.isArray(storedUserMemories) ? storedUserMemories : []
+    )
+      .map((userMemory) => {
+        toolbox.addItemID(userMemory.id);
+        return userMemory;
       })
-      .filter((useUserMemory) => resync || !useUserMemory.syncedAt);
+      .filter((userMemory) => resync || !userMemory.syncedAt);
     result.userMemories = filtered;
     result.deletedMemoryIDs = list;
     number += filtered.length + list.length;
   }
   for (const item of ((result.userSettings = {}),
-  e3.filter((item2) => item2 !== "apiKeys" || !skipAPIKeys))) {
+  e3.filter((section) => section !== "apiKeys" || !skipAPIKeys))) {
     if (settingsEnabledMap[item]) {
       for (const userSettingKey of Object.keys(userSettings).filter(
         (userSettingKey) => userSettings[userSettingKey].section === item,

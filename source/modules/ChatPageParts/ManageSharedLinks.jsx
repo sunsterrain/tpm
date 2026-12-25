@@ -28,23 +28,23 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
   const { i18n } = useLingui();
   const chatRuntimeContext = useChatRuntimeContext();
   const [isDisabled, setIsDisabled] = useState(false);
-  const [flag, setFlag] = useState(false);
+  const [isBusy, setIsBusy] = useState(false);
   const [state, setState] = useState(null);
-  const [record, setRecord] = useState({
+  const [linksByType, setLinksByType] = useState({
     [shareTypes.CHAT]: [],
     [shareTypes.PLUGIN]: [],
     [shareTypes.CHARACTER]: [],
     [shareTypes.ARTIFACT]: [],
   });
-  const [id, setState2] = useState(null);
-  const [record2, setRecord2] = useState({});
-  const [sort, setRecord3] = useState({
+  const [id, setId] = useState(null);
+  const [selectedIDs, setSelectedIDs] = useState({});
+  const [sort, setSort] = useState({
     sortBy: "createdAt",
     order: "desc",
   });
-  const [character, setState3] = useState(initialType || shareTypes.CHAT);
+  const [character, setCharacter] = useState(initialType || shareTypes.CHAT);
   useEffect(() => {
-    const callback = async () => {
+    const loadSharedLinks = async () => {
       try {
         setIsDisabled(true);
         setState(null);
@@ -60,7 +60,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
         );
         if (!response.ok) throw Error("Error on getting shared links");
         const data = await response.json();
-        setRecord((previousRecord) => ({
+        setLinksByType((previousRecord) => ({
           ...previousRecord,
           [character]: data,
         }));
@@ -68,25 +68,25 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
         setState(i18n._(messageFWsBTs6));
         console.error("Error on getting shared links", error);
       } finally {
-        setRecord2({});
+        setSelectedIDs({});
         setIsDisabled(false);
       }
     };
     if (open) {
-      callback();
+      loadSharedLinks();
     }
     return () => {
-      setRecord2({});
-      setRecord3({
+      setSelectedIDs({});
+      setSort({
         sortBy: "sharedAt",
         order: "desc",
       });
-      setState2(null);
+      setId(null);
     };
   }, [open, character, chatRuntimeContext.serverHostConfig, i18n]);
   const updateRecord = (checked = true) => {
-    setRecord2(
-      record[character].reduce(
+    setSelectedIDs(
+      linksByType[character].reduce(
         (accumulator, item) => ({
           ...accumulator,
           [item.id]: checked,
@@ -96,13 +96,13 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
     );
   };
   const updateRecord2 = (id) => {
-    setRecord2({
-      ...record2,
-      [id]: !record2[id],
+    setSelectedIDs({
+      ...selectedIDs,
+      [id]: !selectedIDs[id],
     });
   };
   const _ = async ({ ids, isDeleteAll }) => {
-    setFlag(true);
+    setIsBusy(true);
     setState(null);
     try {
       const response = await fetch(
@@ -126,7 +126,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
         return;
       }
       const data = await response.json();
-      setRecord((previousRecord) => ({
+      setLinksByType((previousRecord) => ({
         ...previousRecord,
         [character]: data,
       }));
@@ -139,13 +139,13 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
       setState(i18n._(messageFWsBTs6));
       console.error(error);
     } finally {
-      setFlag(false);
-      setRecord2({});
+      setIsBusy(false);
+      setSelectedIDs({});
     }
   };
-  const callback4 = async (sortBy) => {
-    setFlag(true);
-    setRecord3(
+  const toggleSort = async (sortBy) => {
+    setIsBusy(true);
+    setSort(
       sort?.sortBy === sortBy
         ? {
             sortBy,
@@ -156,12 +156,12 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
             order: "asc",
           },
     );
-    setFlag(false);
+    setIsBusy(false);
   };
-  const length = Object.values(record2).filter(Boolean).length;
+  const length = Object.values(selectedIDs).filter(Boolean).length;
   const items = useMemo(
     () =>
-      [...record[character]].sort((left, right) =>
+      [...linksByType[character]].sort((left, right) =>
         sort.sortBy === "createdAt"
           ? sort.order === "asc"
             ? new Date(left.createdAt) - new Date(right.createdAt)
@@ -170,7 +170,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
             ? (right.title || "").localeCompare(left.title || "")
             : (left.title || "").localeCompare(right.title || ""),
       ),
-    [sort, record, character],
+    [sort, linksByType, character],
   );
   return (
     <AppDialog
@@ -182,16 +182,16 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
         id: "4-XAJf" /* Shared Links */,
       })}
       position="top"
-      closeButtonClassName={flag ? "opacity-50" : ""}
+      closeButtonClassName={isBusy ? "opacity-50" : ""}
     >
-      {flag && (
+      {isBusy && (
         <div className="absolute top-0 start-0 w-full h-full bg-opacity-5 bg-black flex items-center justify-center z-10" />
       )}
       <Row
         fullWidth
         mb="4"
         mt="6"
-        className={joinClassNames(flag ? "opacity-70" : "")}
+        className={joinClassNames(isBusy ? "opacity-70" : "")}
         align="none"
       >
         <Stack mx="auto" overflow="hidden">
@@ -225,7 +225,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
               <Button
                 data-element-id="manage-shared-links-type-tab"
                 data-element-key={item.value}
-                onClick={() => setState3(item.value)}
+                onClick={() => setCharacter(item.value)}
                 rounded="md"
                 layout="inlineRow"
                 gap="2"
@@ -256,7 +256,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
         </Stack>
       )}
       {items.length > 0 ? (
-        <div className={joinClassNames(flag ? "opacity-70" : "")}>
+        <div className={joinClassNames(isBusy ? "opacity-70" : "")}>
           <SplitRow>
             <Row position="relative">
               <Row
@@ -307,7 +307,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                   />
                   :
                 </Paragraph>
-                {flag && !id ? (
+                {isBusy && !id ? (
                   <Stack mx="4" className="text-gray-500" weight="semibold">
                     <LoadingSpinner />
                   </Stack>
@@ -317,8 +317,8 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                     className="text-red-500 mx-2 font-semibold hover:underline disabled:pointer-events-none disabled:text-gray-400"
                     onConfirmed={() => {
                       _({
-                        ids: Object.keys(record2).filter(
-                          (item) => record2[item],
+                        ids: Object.keys(selectedIDs).filter(
+                          (item) => selectedIDs[item],
                         ),
                       });
                     }}
@@ -365,7 +365,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                       data-element-id="manage-shared-links-sort-title-button"
                       type="button"
                       className="group inline-flex"
-                      onClick={() => callback4("title")}
+                      onClick={() => toggleSort("title")}
                     >
                       <Trans id="MHrjPM" /* Title */ />
                       <span
@@ -392,7 +392,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                       data-element-id="manage-shared-links-sort-created-button"
                       type="button"
                       className="group inline-flex"
-                      onClick={() => callback4("createdAt")}
+                      onClick={() => toggleSort("createdAt")}
                     >
                       <Trans id="4DIWvs" /* Shared At */ />
                       <span
@@ -421,7 +421,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                     data-element-key={item.id}
                     className={joinClassNames(
                       "cursor-pointer",
-                      record2[item.id]
+                      selectedIDs[item.id]
                         ? "bg-blue-50 dark:bg-gray-900"
                         : "hover:bg-gray-50 dark:hover:bg-zinc-900",
                     )}
@@ -433,7 +433,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                         data-element-id="manage-shared-links-item-checkbox"
                         type="checkbox"
                         className="absolute start-4 top-1/2 -mt-2 h-4 w-4 rounded border-gray-300 text-blue-500 focus:ring-blue-500"
-                        checked={record2[item.id]}
+                        checked={selectedIDs[item.id]}
                         onChange={(event) => {
                           event.stopPropagation();
                           updateRecord2(item.id);
@@ -491,11 +491,11 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                               id === item.id ? "opacity-0" : "",
                             )}
                             onConfirmed={async () => {
-                              setState2(item.id);
+                              setId(item.id);
                               await _({
                                 ids: [item.id],
                               });
-                              setState2(null);
+                              setId(null);
                             }}
                           >
                             <Trans id="cnGeoo" /* Delete */ />

@@ -407,9 +407,9 @@ const filterPrompts = (items, text) =>
 function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
   const { scheduleSync } = useSession();
   const organizationUsageMetrics = useOrganizationUsageMetrics();
-  const [items, setStoredUserPrompts] = useStoredUserPrompts(null);
+  const [userPrompts, setStoredUserPrompts] = useStoredUserPrompts(null);
   const [promptItem, setPromptItem] = useState(null);
-  const [value, setValue] = useState("");
+  const [searchText, setSearchText] = useState("");
   const [show, setShow] = useState(false);
   const [deletedPromptIDs, setDeletedPromptIDs] = useDeletedPromptIDs([]);
   const { user, loading } = useHostedUser();
@@ -419,19 +419,19 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
     usePromptLibrarySortBy("title");
   const [promptSettings, setPromptSettings] = usePromptSettings({});
   const [promptListLayout, setPromptListLayout] = usePromptListLayout("grid");
-  const [isPromptStoreDialogOpen, setFlag] = useState(false);
-  const [items2, setItems] = useState([]);
-  const [flag2, setFlag2] = useState(false);
+  const [isPromptStoreDialogOpen, setIsPromptStoreDialogOpen] = useState(false);
+  const [selectedTags, setSelectedTags] = useState([]);
+  const [showPrompts, setShowPrompts] = useState(false);
   const localePromptStore = getLocalePromptStore(i18n.locale);
   useEffect(() => {
     const setTimeoutResult = setTimeout(() => {
-      setFlag2(true);
+      setShowPrompts(true);
     }, 50);
     return () => clearTimeout(setTimeoutResult);
   }, []);
-  const items3 = useMemo(
+  const allPrompts = useMemo(
     () =>
-      items
+      userPrompts
         ? [
             ...(orgPrompts || []).map((orgPrompt) => ({
               ...orgPrompt,
@@ -439,24 +439,24 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
               favoritedAt: promptSettings[orgPrompt.id]?.favoritedAt,
               lastUsedAt: promptSettings[orgPrompt.id]?.lastUsedAt,
             })),
-            ...items,
+            ...userPrompts,
           ]
         : [],
-    [items, orgPrompts, promptSettings],
+    [userPrompts, orgPrompts, promptSettings],
   );
-  const helper2 = (value2) => {
-    if (value2.isOrgPrompt) {
+  const toggleFavorite = (promptToToggle) => {
+    if (promptToToggle.isOrgPrompt) {
       setPromptSettings({
         ...promptSettings,
-        [value2.id]: {
-          ...(promptSettings[value2.id] || {}),
-          favoritedAt: value2.favoritedAt ? undefined : new Date(),
+        [promptToToggle.id]: {
+          ...(promptSettings[promptToToggle.id] || {}),
+          favoritedAt: promptToToggle.favoritedAt ? undefined : new Date(),
         },
       });
     } else {
       setStoredUserPrompts(
-        items.map((item) => {
-          if (item.id === value2.id) {
+        userPrompts.map((item) => {
+          if (item.id === promptToToggle.id) {
             if (item.favoritedAt) {
               delete item.favoritedAt;
             } else {
@@ -470,7 +470,7 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
   };
   const tagSuggestions = useMemo(() => {
     const map = new Map();
-    items3.forEach(({ tags }) => {
+    allPrompts.forEach(({ tags }) => {
       if (tags) {
         tags.forEach((tag) => {
           if (!map.has(tag.id)) {
@@ -480,17 +480,17 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
       }
     });
     return Array.from(map.values());
-  }, [items3]);
-  const value4 = useMemo(
+  }, [allPrompts]);
+  const taggedPrompts = useMemo(
     () =>
-      items2.length === 0
-        ? items3
-        : items3.filter((item) =>
+      selectedTags.length === 0
+        ? allPrompts
+        : allPrompts.filter((item) =>
             item.tags?.some((tag) =>
-              items2.find((item2) => item2.id === tag.id),
+              selectedTags.find((selectedTag) => selectedTag.id === tag.id),
             ),
           ),
-    [items3, items2],
+    [allPrompts, selectedTags],
   );
   const hasSystemPromptsForOnlyMembers = useMemo(
     () => !!chatFeatures?.systemPromptsForOnlyMembers,
@@ -548,7 +548,7 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
           });
         } else {
           setStoredUserPrompts(
-            items.map((item) => {
+            userPrompts.map((item) => {
               if (item.id === prompt.id) {
                 item.lastUsedAt = Date.now();
               }
@@ -580,10 +580,10 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
         id: "9UQ730" /* Clone */,
       }),
       onClick: () => {
-        ((value2) => {
-          const { title } = value2;
-          const options2 = {
-            ...value2,
+        ((promptToCopy) => {
+          const { title } = promptToCopy;
+          const copiedPrompt = {
+            ...promptToCopy,
             id: "pr-" + uuidv4(),
             title: sharedI18n._({
               id: "d3xB1J" /* {originalTitle} (New Copy) */,
@@ -600,7 +600,7 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
               id: "-ZJAD0" /* Prompt cloned successfully */,
             }),
           );
-          setStoredUserPrompts([...items, options2]);
+          setStoredUserPrompts([...userPrompts, copiedPrompt]);
           scheduleSync();
         })(prompt);
       },
@@ -621,7 +621,9 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
       data-element-id="prompt-library-delete-button"
       data-element-key={prompt.id}
       onConfirmed={() => {
-        setStoredUserPrompts(items.filter((item) => item.id !== prompt.id));
+        setStoredUserPrompts(
+          userPrompts.filter((item) => item.id !== prompt.id),
+        );
         setDeletedPromptIDs((previousDeletedPromptIDs) => [
           ...previousDeletedPromptIDs,
           prompt.id,
@@ -668,12 +670,12 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
           id: "9Bfco2" /* Search your prompts */,
         })}
         className="sm:text-sm text-base w-full border border-gray-300 dark:border-gray-700 rounded-lg ps-9 pe-3 py-2 dark:bg-zinc-800"
-        value={value}
-        onChange={(event) => setValue(event.target.value)}
+        value={searchText}
+        onChange={(event) => setSearchText(event.target.value)}
         onKeyDown={(event) => {
-          if (event.key === "Escape" && value !== "") {
+          if (event.key === "Escape" && searchText !== "") {
             event.preventDefault();
-            setValue("");
+            setSearchText("");
           }
         }}
       />
@@ -686,16 +688,16 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
     <AddPromptButton
       promptItem={promptItem}
       show={show}
-      em2={flag2}
-      ef2={items3}
+      showPrompts={showPrompts}
+      allPrompts={allPrompts}
       renderStack={renderStack}
       setShow={setShow}
       canUseCommunityPrompts={canUseCommunityPrompts}
-      setFlag={setFlag}
-      value={value}
+      setFlag={setIsPromptStoreDialogOpen}
+      value={searchText}
       tagSuggestions={tagSuggestions}
-      setItems={setItems}
-      ep2={items2}
+      setItems={setSelectedTags}
+      selectedTags={selectedTags}
       promptLibrarySortBy={promptLibrarySortBy}
       setPromptLibrarySortBy={setPromptLibrarySortBy}
       setPromptListLayout={setPromptListLayout}
@@ -703,20 +705,20 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
       hasSystemPromptsForOnlyMembers={hasSystemPromptsForOnlyMembers}
       user={user}
       filterPrompts={filterPrompts}
-      ev2={value4}
+      taggedPrompts={taggedPrompts}
       setPromptItem={setPromptItem}
       i18n={i18n}
       WidthHeightView2={HexagonCircleIcon}
       WidthHeightView3={WidthHeightView}
       renderButton={renderButton}
-      ew2={helper2}
+      ew2={toggleFavorite}
       getButton={getButton}
       getButton2={getButton2}
       renderConfirmationButton={renderConfirmationButton}
       eI={Component}
-      m={setStoredUserPrompts}
+      setUserPrompts={setStoredUserPrompts}
       scheduleSync={scheduleSync}
-      h={items}
+      userPrompts={userPrompts}
       PromptStoreDialogView={PromptStoreDialogView}
       isPromptStoreDialogOpen={isPromptStoreDialogOpen}
       localePromptStore={localePromptStore}

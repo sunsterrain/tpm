@@ -10,20 +10,20 @@ function useMfaVerificationStatus({ enabled }) {
   const [state, setState] = useState(MfaVerificationForm);
   useEffect(() => {
     if (!enabled) return;
-    let flag = false;
-    const updateState = (value) => setState(value.detail);
+    let isCancelled = false;
+    const updateState = (event) => setState(event.detail);
     window.addEventListener(MFA_STATUS_CHANGED_EVENT, updateState);
     handlePathBody({
       path: "",
       method: "GET",
     }).then(({ ok, json }) => {
-      if (!flag && ok) {
+      if (!isCancelled && ok) {
         setMfaVerificationState(json);
         setState(json);
       }
     });
     return () => {
-      flag = true;
+      isCancelled = true;
       window.removeEventListener(MFA_STATUS_CHANGED_EVENT, updateState);
     };
   }, [enabled]);

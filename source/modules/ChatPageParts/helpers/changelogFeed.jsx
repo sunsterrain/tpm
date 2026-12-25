@@ -43,7 +43,7 @@ const fetchChangelogFeed = async (url) => {
 };
 export { fetchChangelogFeed };
 export const loadChangelogUpdates = async (url) => {
-  const callback6Result = await fetchChangelogFeed(url);
-  if (!callback6Result.updates.length) throw Error("Empty changelog feed");
-  return callback6Result;
+  const changelogFeed = await fetchChangelogFeed(url);
+  if (!changelogFeed.updates.length) throw Error("Empty changelog feed");
+  return changelogFeed;
 };

@@ -17,12 +17,12 @@ export function OauthCallbackDialog() {
   useEffect(() => {
     if (query.state) {
       try {
-        const value2 = {
+        const callbackPayload = {
           ...query,
           timestamp: Date.now(),
         };
         const oAuthStorageKey = getOAuthStorageKey(query.state);
-        localStorage.setItem(oAuthStorageKey, JSON.stringify(value2));
+        localStorage.setItem(oAuthStorageKey, JSON.stringify(callbackPayload));
         setIsOpen(true);
       } catch (error) {
         console.error("Failed to save OAuth callback params", error);

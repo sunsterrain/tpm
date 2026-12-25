@@ -33,11 +33,11 @@ export function ChatSearch({
   renderShortcut,
 }) {
   const OrganizationUsageMetricsHookResult = useOrganizationUsageMetrics();
-  const [text, setText] = useState("");
+  const [searchText, setSearchText] = useState("");
   const [_] = useStoredUserPrompts([]);
   const [userCharacters] = useUserCharacters(null);
-  const ref = useRef();
-  const debouncedValue = useDebouncedValue(text, 500);
+  const comboboxInputRef = useRef();
+  const debouncedValue = useDebouncedValue(searchText, 500);
   const chatRuntimeContext = useChatRuntimeContext();
   const { chatFeatures } = chatRuntimeContext.serverHostConfig;
   const { installedModels } = useInstalledModels();
@@ -57,21 +57,21 @@ export function ChatSearch({
         : [],
     [installedModels, allowChangeModel, showModel],
   );
-  const value2 = useMemo(
+  const matchingChats = useMemo(
     () =>
-      text.length < 2
+      searchText.length < 2
         ? []
         : items.filter((item) =>
-            item.formattedTitle.includes(text.toLowerCase()),
+            item.formattedTitle.includes(searchText.toLowerCase()),
           ),
-    [items, text],
+    [items, searchText],
   );
-  const [record, setRecord] = useState({
+  const [chatResults, setChatResults] = useState({
     filteredChats: [],
     highlighted: {},
   });
   const { i18n } = useLingui();
-  const value3 = useMemo(() => {
+  const libraryResults = useMemo(() => {
     let filteredList2 = [];
     let options = {};
     if (showPromptsLibrary) {
@@ -83,7 +83,7 @@ export function ChatSearch({
             isFromOrg: true,
           })),
         ],
-        text,
+        searchText,
       );
       filteredList2 = filteredList;
       options = highlighted;
@@ -103,7 +103,7 @@ export function ChatSearch({
             isFromOrg: true,
           })),
         ],
-        text,
+        searchText,
       );
       filteredList3 = filteredList;
       highlighted2 = highlighted;
@@ -119,14 +119,14 @@ export function ChatSearch({
   }, [
     _,
     userCharacters,
-    text,
+    searchText,
     systemCharacters,
     orgPrompts,
     chatFeatures,
     showPromptsLibrary,
     showCharacters,
   ]);
-  const value4 = useMemo(
+  const matchingNavItems = useMemo(
     () =>
       SIDEBAR_NAV_ITEMS.filter(
         (item) =>
@@ -146,7 +146,7 @@ export function ChatSearch({
       showVoiceInput,
     ],
   );
-  const value5 = useMemo(
+  const matchingToggleItems = useMemo(
     () =>
       SIDEBAR_NAV_ITEMS.filter(
         (item) =>
@@ -157,8 +157,8 @@ export function ChatSearch({
       ),
     [showKBToggle, showThinkingToggle, showBackgroundModeToggle],
   );
-  function helper({ reset } = {}) {
-    setText("");
+  function closeSearch({ reset } = {}) {
+    setSearchText("");
     if (onEscape) {
       onEscape({
         reset,
@@ -167,10 +167,10 @@ export function ChatSearch({
   }
   useEffect(() => {
     (async () => {
-      if (text.length >= 2) {
-        setRecord(await userDataStoreRef.current.searchChats(text));
+      if (searchText.length >= 2) {
+        setChatResults(await userDataStoreRef.current.searchChats(searchText));
       } else {
-        setRecord({
+        setChatResults({
           filteredChats: [],
           highlighted: {},
         });
@@ -178,27 +178,27 @@ export function ChatSearch({
     })();
   }, [debouncedValue]);
   useEffect(() => {
-    ref.current?.focus();
+    comboboxInputRef.current?.focus();
   }, []);
   return (
     <SearchInput
-      G10={helper}
+      closeSearch={closeSearch}
       onSelected={onSelected}
-      N10={text}
-      setText={setText}
+      searchText={searchText}
+      setText={setSearchText}
       callback={OrganizationUsageMetricsHookResult}
       chatFeatures={chatFeatures}
-      comboboxInputRef={ref}
-      value={record}
-      value2={value3}
-      R10={value2}
-      W10={value4}
+      comboboxInputRef={comboboxInputRef}
+      value={chatResults}
+      value2={libraryResults}
+      matchingChats={matchingChats}
+      matchingNavItems={matchingNavItems}
       i18n={i18n}
       hasOutputEffect={hasOutputEffect}
       renderShortcut={renderShortcut}
       hiddenInputActions={hiddenInputActions}
       setHiddenInputActions={setHiddenInputActions}
-      H10={value5}
+      matchingToggleItems={matchingToggleItems}
       toggleActions={toggleActions}
       showFooter={showFooter}
     />

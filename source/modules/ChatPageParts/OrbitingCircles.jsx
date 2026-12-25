@@ -25,14 +25,14 @@ export function OrbitingCircles({
           "z-10 rounded-full border border-dashed absolute self-center mx-auto inset-x-0 aspect-square",
         )}
       />
-      {Children.map(children, (value, value2) => {
-        const amount2 = (360 / Children.count(children)) * value2;
+      {Children.map(children, (child, index) => {
+        const angle = (360 / Children.count(children)) * index;
         return (
           <div
             style={{
               "--duration": `${amount}s`,
               "--radius": `${radius}px`,
-              "--angle": `${amount2}deg`,
+              "--angle": `${angle}deg`,
               "--icon-size": `${iconSize}px`,
               animation: `orbit var(--duration) linear infinite ${reverse ? "reverse" : ""}`,
             }}
@@ -43,7 +43,7 @@ export function OrbitingCircles({
             )}
             {...rest}
           >
-            {value}
+            {child}
           </div>
         );
       })}

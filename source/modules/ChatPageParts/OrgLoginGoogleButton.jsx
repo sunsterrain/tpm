@@ -18,8 +18,8 @@ export function OrgLoginGoogleButton() {
     if (searchParam) {
       setText(
         i18n._(
-          ((value2) => {
-            switch (value2) {
+          ((errorCode) => {
+            switch (errorCode) {
               case "not_admin":
                 return {
                   id: "v61gW6" /* There is no admin account for this Google email in this workspace. Log in with your email... */,
@@ -49,8 +49,8 @@ export function OrgLoginGoogleButton() {
     }
   }, [i18n]);
   useEffect(() => {
-    const handlePageshow = (value) => {
-      if (value.persisted) {
+    const handlePageshow = (event) => {
+      if (event.persisted) {
         setIsDisabled(false);
       }
     };

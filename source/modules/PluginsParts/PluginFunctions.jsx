@@ -49,29 +49,31 @@ export function PluginFunctions({
   showDeleteButton,
   defaultExpanded = false,
 }) {
-  const { i18n, _: _10 } = useLingui();
+  const { i18n, _: translate } = useLingui();
   const mapped = pluginFunctionTypeOptions.map(({ labelMsg, ...rest }) => ({
     ...rest,
     label: labelMsg ? i18n._(labelMsg) : rest.label,
   }));
-  const [_, callback] = useState(!defaultExpanded);
-  const [name, setValue] = useState(pluginFunction.name || "");
+  const [isCollapsed, setIsCollapsed] = useState(!defaultExpanded);
+  const [name, setName] = useState(pluginFunction.name || "");
   const [type, setType] = useState(
     pluginFunction.implementationType || "javascript",
   );
-  const [json, setValue2] = useState(
+  const [json, setJson] = useState(
     pluginFunction.openaiSpec
       ? JSON.stringify(pluginFunction.openaiSpec, null, 2)
       : "",
   );
-  const [code, setValue3] = useState(pluginFunction.code || "");
-  const [networkAccess, setState] = useState(pluginFunction.networkAccess);
+  const [code, setCode] = useState(pluginFunction.code || "");
+  const [networkAccess, setNetworkAccess] = useState(
+    pluginFunction.networkAccess,
+  );
   const [httpAction, setHttpAction] = useState(pluginFunction.httpAction);
   const [details, setDetails] = useState(pluginFunction.mcpDetails);
-  const [outputType, setValue4] = useState(
+  const [outputType, setOutputType] = useState(
     pluginFunction.outputType || "respond_to_ai",
   );
-  const [el, callback2] = useState({
+  const [savedFunction, setSavedFunction] = useState({
     ...pluginFunction,
   });
   const elevenAPIKey = useMemo(
@@ -126,42 +128,43 @@ export function PluginFunctions({
   const options = [
     {
       value: "respond_to_ai",
-      label: _10({
+      label: translate({
         id: "as3prL" /* Give output to the AI */,
       }),
     },
     {
       value: "content_blocks",
-      label: _10({
+      label: translate({
         id: "DK3lOI" /* Give text and files to the AI */,
       }),
     },
     {
       value: "render_markdown",
-      label: _10({
+      label: translate({
         id: "1WgNFX" /* Render output as markdown */,
       }),
     },
     {
       value: "render_html",
-      label: _10({
+      label: translate({
         id: "lt7xdv" /* Render output as interactive HTML */,
       }),
     },
     {
       value: "cards",
-      label: _10({
+      label: translate({
         id: "FLPgqR" /* Render as TypingMind Cards */,
       }),
     },
   ];
-  const matches = stableStringify(elevenAPIKey) !== stableStringify(el);
-  return _ ? (
+  const matches =
+    stableStringify(elevenAPIKey) !== stableStringify(savedFunction);
+  return isCollapsed ? (
     <Button
       data-element-id="plugins-function-expand-button"
       data-element-key={pluginFunction.id}
       type="button"
-      onClick={() => callback(false)}
+      onClick={() => setIsCollapsed(false)}
       rounded="xl"
       layout="row"
       fullWidth
@@ -209,17 +212,19 @@ export function PluginFunctions({
               <ConfirmationButton
                 data-element-id="plugins-function-discard-button"
                 onConfirmed={() => {
-                  onChange(el);
-                  setValue(el.name || "");
-                  setType(el.implementationType || "javascript");
-                  setValue2(
-                    el.openaiSpec ? JSON.stringify(el.openaiSpec, null, 2) : "",
+                  onChange(savedFunction);
+                  setName(savedFunction.name || "");
+                  setType(savedFunction.implementationType || "javascript");
+                  setJson(
+                    savedFunction.openaiSpec
+                      ? JSON.stringify(savedFunction.openaiSpec, null, 2)
+                      : "",
                   );
-                  setValue3(el.code || "");
-                  setState(el.networkAccess);
-                  setHttpAction(el.httpAction);
-                  setDetails(el.mcpDetails);
-                  setValue4(el.outputType || "respond_to_ai");
+                  setCode(savedFunction.code || "");
+                  setNetworkAccess(savedFunction.networkAccess);
+                  setHttpAction(savedFunction.httpAction);
+                  setDetails(savedFunction.mcpDetails);
+                  setOutputType(savedFunction.outputType || "respond_to_ai");
                 }}
                 confirmText={() => (
                   <ThemedButton
@@ -271,10 +276,10 @@ export function PluginFunctions({
                       }
                       throw error;
                     }
-                    callback2({
+                    setSavedFunction({
                       ...elevenAPIKey,
                     });
-                    callback(true);
+                    setIsCollapsed(true);
                   })();
                 }}
               >
@@ -290,7 +295,7 @@ export function PluginFunctions({
                 data-element-id="plugins-function-collapse-button"
                 type="button"
                 onClick={() => {
-                  callback(true);
+                  setIsCollapsed(true);
                 }}
               >
                 <ChevronUpIcon className="w-4 h-4" />
@@ -341,11 +346,11 @@ export function PluginFunctions({
             dir="ltr"
             data-element-id="plugins-function-name-input"
             disabled={disabled}
-            placeholder={_10({
+            placeholder={translate({
               id: "YoxD8i" /* Add your JS code here... */,
             })}
             value={name}
-            onChange={(event) => setValue(event.target.value)}
+            onChange={(event) => setName(event.target.value)}
           />
         </Stack>
         <Stack space="2">
@@ -426,12 +431,12 @@ export function PluginFunctions({
                     JSON.stringify(DEFAULT_FUNCTION_SPEC, null, 2) &&
                   (!json.trim() ||
                     window.confirm(
-                      _10({
+                      translate({
                         id: "cKyvOf" /* This will overwrite your current OpenAI Function Spec. Are you sure? */,
                       }),
                     ))
                 ) {
-                  setValue2(JSON.stringify(DEFAULT_FUNCTION_SPEC, null, 2));
+                  setJson(JSON.stringify(DEFAULT_FUNCTION_SPEC, null, 2));
                 }
               }}
               className="flex items-end ms-auto"
@@ -444,18 +449,18 @@ export function PluginFunctions({
                 dir="ltr"
                 data-element-id="plugins-function-spec-textarea"
                 disabled={disabled}
-                placeholder={_10({
+                placeholder={translate({
                   id: "T3l2_7" /* Put your OpenAI Function Spec here... */,
                 })}
                 autoComplete="off"
                 value={json}
-                onChange={(event) => setValue2(event.target.value)}
+                onChange={(event) => setJson(event.target.value)}
                 rows={5}
               />
               <ParserOverridingErrorMessageView
                 json={json}
                 parser={JSON.parse}
-                overridingErrorMessage={_10({
+                overridingErrorMessage={translate({
                   id: "svQd1q" /* Invalid OpenAI Function Spec. Please check your JSON. */,
                 })}
               />
@@ -491,18 +496,18 @@ export function PluginFunctions({
               dir="ltr"
               data-element-id="plugins-function-code-textarea"
               disabled={disabled}
-              placeholder={_10({
+              placeholder={translate({
                 id: "YoxD8i" /* Add your JS code here... */,
               })}
               autoComplete="off"
               rows={5}
               value={code}
-              onChange={(event) => setValue3(event.target.value)}
+              onChange={(event) => setCode(event.target.value)}
             />
             <LabeledCheckbox
               data-element-id="plugins-function-network-access-checkbox"
               checked={networkAccess !== false}
-              onChange={(event) => setState(event.target.checked)}
+              onChange={(event) => setNetworkAccess(event.target.checked)}
               disabled={disabled}
               labelClassName="text-sm"
               label={<Trans id="F-nyPd" /* Allow network access */ />}
@@ -519,10 +524,10 @@ export function PluginFunctions({
               <PluginsActionVariablesDocsLink
                 readOnly={disabled}
                 httpAction={httpAction}
-                onFieldChange={(event, value6) => {
+                onFieldChange={(event, fieldValue) => {
                   setHttpAction((previousHttpAction) => ({
                     ...previousHttpAction,
-                    [event]: value6,
+                    [event]: fieldValue,
                   }));
                 }}
                 testFunction={runTestHttpAction}
@@ -545,7 +550,7 @@ export function PluginFunctions({
               data-element-id="plugins-function-output-type-select"
               value={outputType}
               onChange={(event) => {
-                setValue4(event.target.value);
+                setOutputType(event.target.value);
               }}
               disabled={disabled}
               options={options}

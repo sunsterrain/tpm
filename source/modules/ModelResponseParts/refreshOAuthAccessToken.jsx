@@ -8,7 +8,7 @@ export const refreshOAuthAccessToken = async ({
 }) => {
   if (oauthCredentials && oauthConfig) {
     try {
-      const value = {
+      const tokenRequest = {
         client_id: oauthCredentials?.clientID,
         client_secret: oauthCredentials?.clientSecret,
         grant_type: "refresh_token",
@@ -16,9 +16,9 @@ export const refreshOAuthAccessToken = async ({
       };
       const searchParams =
         oauthConfig.contentType === "urlencoded"
-          ? new URLSearchParams(value)
+          ? new URLSearchParams(tokenRequest)
           : oauthConfig.contentType === "json"
-            ? JSON.stringify(value)
+            ? JSON.stringify(tokenRequest)
             : null;
       const response = await fetchUrl(oauthConfig.tokenURL, {
         method: "POST",

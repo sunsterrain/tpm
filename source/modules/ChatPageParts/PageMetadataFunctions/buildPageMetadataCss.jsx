@@ -10,12 +10,12 @@ export function buildPageMetadataCss(selected) {
     let color7 = "#2f2e33";
     let color8 = "#84838d";
     let color9 = "#260840";
-    let text11 = "rgb(168, 85, 247)";
+    let sideBarButtonColor = "rgb(168, 85, 247)";
     let color10 = "#795bc7";
     let color11 = "#f8f6fb";
     let color12 = "#e59dfe";
     let color13 = "#5b02cd";
-    let text16 = "rgba(117, 89, 197, 0.6)";
+    let chatItemColor = "rgba(117, 89, 197, 0.6)";
     if (selected === "green") {
       color = "#1C2C0B";
       color2 = "#131B09";
@@ -26,12 +26,12 @@ export function buildPageMetadataCss(selected) {
       color7 = "#2f2e33";
       color8 = "#84838d";
       color9 = "#263B0C";
-      text11 = "rgb(101 163 13)";
+      sideBarButtonColor = "rgb(101 163 13)";
       color10 = "#6EAF41";
       color11 = "#f8f6fb";
       color12 = "#FBD46B";
       color13 = "#43672D";
-      text16 = "rgba(125, 200, 69, 0.35)";
+      chatItemColor = "rgba(125, 200, 69, 0.35)";
     }
     return `:root {
     --dark-bg-workspace: ${color};
@@ -42,12 +42,12 @@ export function buildPageMetadataCss(selected) {
     --text-dark: ${color7};
     --text-light: ${color8};
     --side-bar-bg: ${color9};
-    --side-bar-btn: ${text11};
+    --side-bar-btn: ${sideBarButtonColor};
     --side-bar-hover: ${color10};
     --placeholder-text: ${color11};
     --gradient-stop-1: ${color12};
     --gradient-stop-2: ${color13};
-    --chat-item-bg: ${text16};
+    --chat-item-bg: ${chatItemColor};
     --dark-btn-bg: rgb(24 24 27);
     --light-bg: ${color4 + "40"}
   }

@@ -44,26 +44,29 @@ const parseResponsesApiOutput = (buffer) => {
       tool_calls: [],
     };
   }
-  const items2 = ((value3) => {
-    if (!Array.isArray(value3)) return [];
-    let index2 = -1;
-    value3.forEach((item, index) => {
+  const latestOutputItems = ((outputItems) => {
+    if (!Array.isArray(outputItems)) return [];
+    let lastUserMessageIndex = -1;
+    outputItems.forEach((item, index) => {
       if (item?.type === "message" && item?.role === "user") {
-        index2 = index;
+        lastUserMessageIndex = index;
       }
     });
-    return index2 === -1 ? value3 : value3.slice(index2 + 1);
+    return lastUserMessageIndex === -1
+      ? outputItems
+      : outputItems.slice(lastUserMessageIndex + 1);
   })(buffer.output);
-  const content = items2.flatMap((item) => {
+  const content = latestOutputItems.flatMap((item) => {
     if (item.type === "message")
-      return (item.content || []).map((item2) => ({
+      return (item.content || []).map((contentPart) => ({
         id: item.id,
         output_item_id: item.id,
-        type: item2.type === "refusal" ? "refusal" : "text",
-        text: item2.text || item2.refusal || "",
-        ...(Array.isArray(item2.annotations) && item2.annotations.length
+        type: contentPart.type === "refusal" ? "refusal" : "text",
+        text: contentPart.text || contentPart.refusal || "",
+        ...(Array.isArray(contentPart.annotations) &&
+        contentPart.annotations.length
           ? {
-              textAnnotations: item2.annotations.map((annotation) =>
+              textAnnotations: contentPart.annotations.map((annotation) =>
                 annotation.type === "url_citation"
                   ? {
                       apiType: "openai",
@@ -99,8 +102,8 @@ const parseResponsesApiOutput = (buffer) => {
       }));
     if (item.type === "code_interpreter_call") {
       if (!item || item.type !== "code_interpreter_call") return [];
-      const items3 = [];
-      items3.push({
+      const toolCallBlocks = [];
+      toolCallBlocks.push({
         type: PROVIDER_TOOL_CALL_TYPE,
         id: item.id,
         name: PROVIDER_TOOL_IDS.OPENAI_CODE_EXECUTION,
@@ -111,7 +114,7 @@ const parseResponsesApiOutput = (buffer) => {
       });
       if (item.status && item.status !== "in_progress") {
         const matches = item.status === "completed";
-        items3.push({
+        toolCallBlocks.push({
           type: PROVIDER_TOOL_CALL_RESULT_TYPE,
           callID: item.id,
           name: PROVIDER_TOOL_IDS.OPENAI_CODE_EXECUTION,
@@ -122,15 +125,19 @@ const parseResponsesApiOutput = (buffer) => {
           originalResult: item,
         });
       }
-      return items3;
+      return toolCallBlocks;
     }
     return [];
   });
-  const filtered = items2.filter((item) => item.type === "reasoning");
+  const filtered = latestOutputItems.filter(
+    (item) => item.type === "reasoning",
+  );
   const joined = filtered
-    .flatMap((item) => (item.summary || []).map((item2) => item2.text || ""))
+    .flatMap((item) =>
+      (item.summary || []).map((summaryPart) => summaryPart.text || ""),
+    )
     .join("\n\n");
-  const mapped = items2
+  const mapped = latestOutputItems
     .filter((item) => item.type === "function_call")
     .map((item) => ({
       id: item.call_id,
@@ -161,14 +168,14 @@ const parseResponsesApiOutput = (buffer) => {
   const processedResponse = {
     content,
     tool_calls: mapped,
-    otherOutputs: items2.filter(
+    otherOutputs: latestOutputItems.filter(
       (item) =>
         item.type !== "message" &&
         item.type !== "function_call" &&
         item.type !== "reasoning" &&
         item.type !== "code_interpreter_call",
     ),
-    outputOrder: items2.map((item, index) =>
+    outputOrder: latestOutputItems.map((item, index) =>
       Lodash.default.pickBy(
         {
           index,
@@ -176,7 +183,7 @@ const parseResponsesApiOutput = (buffer) => {
           id: item?.id,
           call_id: item?.call_id,
         },
-        (value3) => value3 !== undefined,
+        (fieldValue) => fieldValue !== undefined,
       ),
     ),
     usage: options,
@@ -309,7 +316,7 @@ async function requestOpenAIResponsesCompletion({
   extras = {},
   headers = {},
   onStreamStarted = () => {},
-  onStreamTextChunk = (value) => {},
+  onStreamTextChunk = (chunk) => {},
   onModelUnavailable = () => {},
   onContextSkipped = () => {},
   onFreeMessagesCountChanged = () => {},
@@ -324,7 +331,7 @@ async function requestOpenAIResponsesCompletion({
 } = {}) {
   let response;
   let handleMessagesCacheControllerResult;
-  const items2 = [
+  const supportedContentTypes = [
     "text",
     "image_url",
     "input_audio",
@@ -333,10 +340,10 @@ async function requestOpenAIResponsesCompletion({
     "file",
     ...SYNCABLE_BLOCK_TYPES,
   ];
-  const items3 = ["system", "user", "assistant", "function", "tool"];
+  const allowedRoles = ["system", "user", "assistant", "function", "tool"];
   const { contextMessages, skipped } = truncateMessagesToContext({
     messages: messages
-      .filter((message) => items3.includes(message.role))
+      .filter((message) => allowedRoles.includes(message.role))
       .map((message) => ({
         ...message,
         type: undefined,
@@ -358,14 +365,14 @@ async function requestOpenAIResponsesCompletion({
       )
       .map((item) => {
         if (Array.isArray(item.content)) {
-          const filtered = item.content.filter((item2) =>
-            items2.includes(item2.type),
+          const filtered = item.content.filter((part) =>
+            supportedContentTypes.includes(part.type),
           );
           if (filtered.length !== item.content.length) {
             console.warn(
               `Some content in the message is not supported: ${item.content
-                .filter((item2) => !items2.includes(item2.type))
-                .map((item2) => item2.type)
+                .filter((part) => !supportedContentTypes.includes(part.type))
+                .map((part) => part.type)
                 .join(", ")}`,
             );
           }
@@ -419,7 +426,7 @@ async function requestOpenAIResponsesCompletion({
       error: error.message,
     };
   }
-  const value4 = runInBackground && ["o3", "o4-mini"].includes(model);
+  const usesFlexTier = runInBackground && ["o3", "o4-mini"].includes(model);
   const runInBackground2 =
     runInBackground || providerTools?.includes("PROVIDER_CODE_EXECUTION");
   const matches = model !== "gpt-5-chat-latest";
@@ -442,7 +449,7 @@ async function requestOpenAIResponsesCompletion({
       input: handleMessagesCacheControllerResult,
       store: !!runInBackground2 || undefined,
       background: !!runInBackground || undefined,
-      service_tier: value4 ? "flex" : undefined,
+      service_tier: usesFlexTier ? "flex" : undefined,
       ...(functions?.length || providerTools?.length
         ? {
             tools: [
@@ -668,7 +675,7 @@ async function requestOpenAIResponsesCompletion({
   }
   let message = null;
   let usage = null;
-  let flag = false;
+  let isAborted = false;
   if (isMissing) {
     if (typeof TextDecoderStream === "undefined")
       return {
@@ -685,11 +692,11 @@ async function requestOpenAIResponsesCompletion({
     onStreamStarted();
     let buffer = {};
     try {
-      let text2 = "";
+      let pendingText = "";
       for (;;) {
-        const { value, done } = await reader.read();
+        const { value: chunk, done } = await reader.read();
         if (done) break;
-        let match = (text2 += value).match(SSE_EVENT_REGEX);
+        let match = (pendingText += chunk).match(SSE_EVENT_REGEX);
         for (; match && match[1].trim() !== "[DONE]"; ) {
           const parsed = JSON.parse(match[1]);
           buffer = handleDataBuffer({
@@ -723,23 +730,23 @@ async function requestOpenAIResponsesCompletion({
                 : {}),
             });
           }
-          match = (text2 = text2.slice(match.index + match[0].length)).match(
-            SSE_EVENT_REGEX,
-          );
+          match = (pendingText = pendingText.slice(
+            match.index + match[0].length,
+          )).match(SSE_EVENT_REGEX);
         }
       }
     } catch (error) {
       console.error("Error while reading streaming response:", error);
       if (error.name === "AbortError") {
         reader.releaseLock();
-        flag = true;
+        isAborted = true;
       } else onStreamError(error);
     }
     const responsesApiOutput = parseResponsesApiOutput(buffer);
     message = {
       role: "assistant",
       ...responsesApiOutput,
-      ...(flag
+      ...(isAborted
         ? {
             tmMetadata: {
               incomplete: true,
@@ -785,13 +792,13 @@ async function requestOpenAIResponsesCompletion({
     delete message.tool_calls;
   }
   if (providerTools?.includes("PROVIDER_CODE_EXECUTION")) {
-    const items5 = await handleContentEndpoint({
+    const endpointContent = await handleContentEndpoint({
       content: message.content,
       endpoint,
       headers,
     });
-    if (items5?.length) {
-      message.content = [...message.content, ...items5];
+    if (endpointContent?.length) {
+      message.content = [...message.content, ...endpointContent];
     }
   }
   return {

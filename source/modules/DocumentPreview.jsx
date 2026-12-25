@@ -38,9 +38,9 @@ function handleLocaleRenderCount({ locale, renderCount }) {
   const numberFormat = new Intl.NumberFormat([i18n.locale || "en", "en"]);
   const result = {};
   for (let index = 0; index <= 200; index++) {
-    const value3 = pluralRules.select(index);
-    if (!result[value3]) {
-      result[value3] = renderCount(index).replace(
+    const pluralCategory = pluralRules.select(index);
+    if (!result[pluralCategory]) {
+      result[pluralCategory] = renderCount(index).replace(
         numberFormat.format(index),
         COUNT_VALUE_PLACEHOLDER,
       );
@@ -138,15 +138,15 @@ function DocumentPreview({ attachment, onClose }) {
   const url = blobURL || attachment.metadata?.base64;
   const _ViewxRef = useRef(null);
   const [blob, setBlob] = useState(null);
-  const [state, setState] = useState(null);
+  const [preview, setPreview] = useState(null);
   const [href, setHref] = useState(null);
-  const [flag, setFlag] = useState(false);
-  const [text, setText] = useState("loading");
-  const [flag2, setFlag2] = useState(false);
-  const [count, setCount] = useState(1);
-  const [pageCount, setCount2] = useState(0);
+  const [downloadFailed, setDownloadFailed] = useState(false);
+  const [loadStatus, setLoadStatus] = useState("loading");
+  const [isGlobalViewerOpen, setIsGlobalViewerOpen] = useState(false);
+  const [pageNumber, setPageNumber] = useState(1);
+  const [pageCount, setPageCount] = useState(0);
   const classifyPreviewFormatResult = classifyPreviewFormat(attachment);
-  const [flag3, setFlag3] = useState(false);
+  const [isSourceShown, setIsSourceShown] = useState(false);
   const matches = classifyPreviewFormatResult === FILE_FORMAT.PDF;
   const matches2 = classifyPreviewFormatResult === FILE_FORMAT.PPTX;
   const isImageAttachmentResult = isImageAttachment(attachment);
@@ -161,7 +161,7 @@ function DocumentPreview({ attachment, onClose }) {
           id: "UY1vmE" /* Attachment */,
         }));
   const metadata = attachment.metadata || {};
-  const count2 = pageCount || metadata.numPages;
+  const totalPages = pageCount || metadata.numPages;
   const isMissing = !loading && !error && !!url;
   const classifyPreviewFormatResult2 = isMissing
     ? classifyPreviewFormatResult
@@ -178,12 +178,12 @@ function DocumentPreview({ attachment, onClose }) {
   const isMissing2 =
     !!classifyPreviewFormatResult2 && !isImageAttachmentResult && !matches3;
   const isMissing3 = !!HIGHLIGHT_LANGUAGES[classifyPreviewFormatResult2];
-  const isSourceView = isMissing3 && flag3;
+  const isSourceView = isMissing3 && isSourceShown;
   const matches4 =
     classifyPreviewFormatResult2 === FILE_FORMAT.HTML && !isSourceView;
   const isSourceView2 =
     isSourceView || TEXT_PREVIEW_FORMATS.has(classifyPreviewFormatResult2);
-  const matches5 =
+  const isMarkdown =
     classifyPreviewFormatResult2 === FILE_FORMAT.MARKDOWN && !isSourceView;
   const language = (function ({ attachment, format, isSourceView }) {
     if (isSourceView) {
@@ -199,15 +199,15 @@ function DocumentPreview({ attachment, onClose }) {
     isSourceView,
   });
   const handleDocumentPreviewLoad = useCallback((count) => {
-    setCount2(count);
-    setText("loaded");
+    setPageCount(count);
+    setLoadStatus("loaded");
   }, []);
-  const onError = useCallback(() => setText("error"), []);
-  const onLoad = useCallback(() => setText("loaded"), []);
+  const onError = useCallback(() => setLoadStatus("error"), []);
+  const onLoad = useCallback(() => setLoadStatus("loaded"), []);
   const handleGlobal = async () => {
     let objectURL;
-    setFlag2(true);
-    setFlag(false);
+    setIsGlobalViewerOpen(true);
+    setDownloadFailed(false);
     try {
       const blob2 =
         blob ||
@@ -223,17 +223,17 @@ function DocumentPreview({ attachment, onClose }) {
       element.remove();
     } catch (error) {
       console.error("Failed to download attachment:", error);
-      setFlag(true);
+      setDownloadFailed(true);
     } finally {
       if (objectURL) {
         URL.revokeObjectURL(objectURL);
       }
-      setFlag2(false);
+      setIsGlobalViewerOpen(false);
     }
   };
   useEffect(() => {
     if (!classifyPreviewFormatResult3) return;
-    let flag4 = false;
+    let isCancelled = false;
     (function (props) {
       if (!map.has(props)) {
         const list = DocumentPreviewView2(props).then((result) =>
@@ -249,19 +249,19 @@ function DocumentPreview({ attachment, onClose }) {
       return map.get(props);
     })(classifyPreviewFormatResult3).then(
       (result) => {
-        if (!flag4) {
-          setState(result);
+        if (!isCancelled) {
+          setPreview(result);
         }
       },
       (error) => {
-        if (!flag4) {
+        if (!isCancelled) {
           console.error("Failed to load document viewer:", error);
-          setText("error");
+          setLoadStatus("error");
         }
       },
     );
     return () => {
-      flag4 = true;
+      isCancelled = true;
     };
   }, [classifyPreviewFormatResult3]);
   useEffect(() => {
@@ -288,7 +288,7 @@ function DocumentPreview({ attachment, onClose }) {
       .catch((error) => {
         if (!abortController.signal.aborted) {
           console.error("Failed to load attachment:", error);
-          setText("error");
+          setLoadStatus("error");
         }
       });
     return () => {
@@ -300,45 +300,45 @@ function DocumentPreview({ attachment, onClose }) {
   }, [isMissing2, url, matches]);
   return (
     <AttachmentViewerPanel
-      el={el}
+      title={el}
       fileTypeLabel={fileTypeLabel}
       isImageAttachmentResult={isImageAttachmentResult}
       metadata={metadata}
       matches={matches}
-      totalPages={count2}
+      totalPages={totalPages}
       matches2={matches2}
       pageCount={pageCount}
-      pageNumber={count}
+      pageNumber={pageNumber}
       _ViewxRef={_ViewxRef}
       isMissing={isMissing3}
-      I10={text}
-      setFlag={setFlag3}
-      Y10={flag3}
+      loadStatus={loadStatus}
+      setFlag={setIsSourceShown}
+      Y10={isSourceShown}
       href={href}
       isMissing2={isMissing}
       handleGlobal={handleGlobal}
-      value={flag2}
+      value={isGlobalViewerOpen}
       onClose={onClose}
-      B10={flag}
+      downloadFailed={downloadFailed}
       loading={loading}
       matches3={matches3}
       src={url}
       classifyPreviewFormatResult={classifyPreviewFormatResult2}
-      setFlag2={setFlag}
+      setFlag2={setDownloadFailed}
       classifyPreviewFormatResult2={classifyPreviewFormatResult}
       onError={onError}
       isSourceView={isSourceView2}
       blob={blob}
-      isMarkdown={matches5}
+      isMarkdown={isMarkdown}
       language={language}
       onLoad={onLoad}
       matches4={matches4}
       BlobNameView={BlobNameView}
       classifyPreviewFormatResult3={classifyPreviewFormatResult3}
-      h={state}
+      preview={preview}
       DocumentPreviewView={DocumentPreviewView}
       handleDocumentPreviewLoad={handleDocumentPreviewLoad}
-      handlePageChange={setCount}
+      handlePageChange={setPageNumber}
       attachment={attachment}
     />
   );

@@ -58,14 +58,14 @@ export function DraftSync({
               const list = editorState.read(() =>
                 $convertToMarkdownString(canvasMarkdownTransformers),
               );
-              const list2 = prevEditorState.read(() =>
+              const previousMarkdown = prevEditorState.read(() =>
                 $convertToMarkdownString(canvasMarkdownTransformers),
               );
-              if (list === list2) return;
+              if (list === previousMarkdown) return;
               if (
                 typeof maxLength == "number" &&
                 list.length > maxLength &&
-                list.length > list2.length
+                list.length > previousMarkdown.length
               ) {
                 lexicalComposerContext.update(
                   () =>
@@ -81,7 +81,7 @@ export function DraftSync({
                 return;
               }
               const current = rawContentRef.current;
-              if (onNormalizationWarning && list2 !== current) {
+              if (onNormalizationWarning && previousMarkdown !== current) {
                 lexicalComposerContext.update(
                   () =>
                     $restoreEditorState(

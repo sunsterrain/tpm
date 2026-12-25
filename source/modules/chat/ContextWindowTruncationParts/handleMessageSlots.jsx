@@ -6,7 +6,7 @@ export const handleMessageSlots = ({ message, slots, keptLengths }) => {
     0,
   );
   if (total === 0) return message;
-  const value = (({
+  const truncationNotice = (({
     cutCharacters,
     totalCharacters,
     cutSubject,
@@ -17,10 +17,10 @@ export const handleMessageSlots = ({ message, slots, keptLengths }) => {
       const amount = text.charAt(0).toUpperCase() + text.slice(1);
       return `[${amount} removed (${totalCharacters.toLocaleString("en-US")} characters) to fit the context window.]`;
     }
-    const text2 = isBlockContent
+    const cutDescription = isBlockContent
       ? `of text from this ${cutSubject}`
       : `from the end of this ${cutSubject}`;
-    return `[TypingMind cut ${cutCharacters.toLocaleString("en-US")} of ${totalCharacters.toLocaleString("en-US")} characters ${text2} to fit the model's context window.]`;
+    return `[TypingMind cut ${cutCharacters.toLocaleString("en-US")} of ${totalCharacters.toLocaleString("en-US")} characters ${cutDescription} to fit the model's context window.]`;
   })({
     cutCharacters: total,
     totalCharacters: getTextParts(message).reduce(
@@ -37,8 +37,8 @@ export const handleMessageSlots = ({ message, slots, keptLengths }) => {
       content: sliced
         ? `${sliced}
 
-${value}`
-        : value,
+${truncationNotice}`
+        : truncationNotice,
     };
   }
   const map = new Map(
@@ -48,14 +48,14 @@ ${value}`
     .map((item, index) => {
       if (!map.has(index)) return item;
       const StringResult = String(item.text ?? "");
-      const value2 = map.get(index);
-      if (value2 === StringResult.length) {
+      const keptLength = map.get(index);
+      if (keptLength === StringResult.length) {
         return item;
       }
-      if (value2 > 0) {
+      if (keptLength > 0) {
         return {
           ...item,
-          text: StringResult.slice(0, value2),
+          text: StringResult.slice(0, keptLength),
         };
       }
       return null;
@@ -67,7 +67,7 @@ ${value}`
       ...filtered,
       {
         type: "text",
-        text: value,
+        text: truncationNotice,
       },
     ],
   };

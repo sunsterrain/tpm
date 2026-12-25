@@ -71,9 +71,9 @@ export function LicensePricing({
   const { i18n, _ } = useLingui();
   const { localizeHref, rememberPageLocale } = useSiteLocale();
   const [licenseKey, setLicenseKey] = useLicenseKey2("");
-  const [flag, setFlag] = useState(false);
-  const [flag2, setFlag2] = useState(false);
-  const [x, callback] = useState(false);
+  const [isBuyingAnother, setIsBuyingAnother] = useState(false);
+  const [isPlansExpanded, setIsPlansExpanded] = useState(false);
+  const [x, setX] = useState(false);
   const ref = useRef(null);
   const activePromotion = getActivePromotion();
   const mapped = licensePlans.map((licensePlan) =>
@@ -85,14 +85,14 @@ export function LicensePricing({
       : licensePlan,
   );
   const ActivePromotionHookResult = useActivePromotion();
-  const callback2 = async () => {
+  const initializeCheckout = async () => {
     try {
       ref.current = await initializePaddle({
         environment: getBillingEnvironment(),
         token: SharedEnvironment.sharedEnv.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN,
-        eventCallback: function (value) {
-          if (value.name === "checkout.completed") {
-            const transaction_id = value.data?.transaction_id;
+        eventCallback: function (event) {
+          if (event.name === "checkout.completed") {
+            const transaction_id = event.data?.transaction_id;
             window.location.href = "/?paddle_transaction_id=" + transaction_id;
           }
         },
@@ -103,16 +103,16 @@ export function LicensePricing({
       captureException(error);
     }
   };
-  const callback3 = useEffectEvent(() => callback2());
+  const startCheckout = useEffectEvent(() => initializeCheckout());
   useEffect(() => {
-    callback3();
+    startCheckout();
     captureAttributionFromUrl();
     trackVercelEvent("show-pricing-page", {
       [AB_LANDING_CTA_KEY]: readStoredAbVariant(AB_LANDING_CTA_KEY),
       [AB_PRICING_TIERS_KEY]: getOrAssignAbVariant(AB_PRICING_TIERS_KEY),
     });
   }, []);
-  const handleRememberPageLocale = (value) => {
+  const handleRememberPageLocale = (plan) => {
     let pricingLocaleMapEntry;
     if (!isOwnAppUrl(window.location.origin)) {
       window.location.href = `${getNormalizedIndividualAppUrl()}/buy`;
@@ -122,7 +122,7 @@ export function LicensePricing({
     const decodeURIComponentResult = match
       ? decodeURIComponent(match[1])
       : null;
-    const value3 = (() => {
+    const storedReferralCode = (() => {
       try {
         return window.localStorage.getItem("tmReferralCode") || null;
       } catch {
@@ -130,7 +130,7 @@ export function LicensePricing({
       }
     })();
     const decodeURIComponentResult2 =
-      decodeURIComponentResult || value3 || null;
+      decodeURIComponentResult || storedReferralCode || null;
     const storedAbVariant = readStoredAbVariant(AB_LANDING_CTA_KEY);
     const storedAbVariant2 = readStoredAbVariant(AB_PRICING_TIERS_KEY);
     const customData = {
@@ -160,10 +160,10 @@ export function LicensePricing({
             },
           }
         : {}),
-      discountCode: value.paddleDiscountCode,
+      discountCode: plan.paddleDiscountCode,
       items: [
         {
-          priceId: value.paddlePriceID,
+          priceId: plan.paddlePriceID,
           quantity: 1,
         },
       ],
@@ -179,7 +179,7 @@ export function LicensePricing({
   );
   return (
     <div className="text-slate-900 dark:text-white antialiased">
-      {licenseKey && onChangeLicenseKey && !flag ? (
+      {licenseKey && onChangeLicenseKey && !isBuyingAnother ? (
         <Stack
           as="section"
           textAlign="center"
@@ -242,9 +242,9 @@ export function LicensePricing({
             data-element-id="buy-another-license-button"
             theme={isPaidLicensePlan ? "slate" : "blue"}
             onClick={() => {
-              setFlag(true);
+              setIsBuyingAnother(true);
               setTimeout(() => {
-                callback2();
+                initializeCheckout();
               }, 500);
             }}
             className="!text-sm"
@@ -257,14 +257,14 @@ export function LicensePricing({
         <PricingPlanItem
           showBranding={showBranding}
           callback={_}
-          w={ActivePromotionHookResult}
+          promotion={ActivePromotionHookResult}
           mapped={mapped}
           i18n={i18n}
           activePromotion={activePromotion}
           handleRememberPageLocale={handleRememberPageLocale}
           onChangeLicenseKey={onChangeLicenseKey}
-          value3={flag2}
-          m={setFlag2}
+          value3={isPlansExpanded}
+          m={setIsPlansExpanded}
         />
       )}
       <Stack
@@ -320,7 +320,7 @@ export function LicensePricing({
                   theme="transparent"
                   className="!text-sm"
                   aria-expanded={x}
-                  onClick={() => callback((value) => !value)}
+                  onClick={() => setX((wasExpanded) => !wasExpanded)}
                 >
                   {x ? (
                     <Trans id="6lGV3K" /* Show less */ />

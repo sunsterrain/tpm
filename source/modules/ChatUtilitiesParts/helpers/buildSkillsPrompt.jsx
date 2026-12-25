@@ -1,6 +1,6 @@
-export const buildSkillsPrompt = (value2) => {
-  if (!Array.isArray(value2) || value2.length === 0) return "";
-  const filtered = value2
+export const buildSkillsPrompt = (skillPlugins) => {
+  if (!Array.isArray(skillPlugins) || skillPlugins.length === 0) return "";
+  const filtered = skillPlugins
     .map((item) => {
       const name = item?.skill?.name;
       const trimmed = String(item?.skill?.description || "")

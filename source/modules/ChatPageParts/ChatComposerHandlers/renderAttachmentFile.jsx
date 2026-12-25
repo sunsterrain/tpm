@@ -15,13 +15,13 @@ export function renderAttachmentFile(
     modelInfo,
     chatUploadsRef,
     textInputRef,
-    setDraftAttachments: setState,
-    setPendingUploads: setState4,
+    setDraftAttachments,
+    setPendingUploads,
     showEstimatedCost2: showEstimatedCost,
     draftAttachments,
     pendingUploads,
     uploadProgressByFile,
-    state6,
+    failedUploads,
   },
   attachmentFile,
   index,
@@ -31,13 +31,13 @@ export function renderAttachmentFile(
       attachmentFile={attachmentFile}
       allowPreview={false}
       loading={attachmentFile.id && pendingUploads.has(attachmentFile.id)}
-      showError={state6.has(attachmentFile.id)}
+      showError={failedUploads.has(attachmentFile.id)}
       uploadProgress={uploadProgressByFile.get(attachmentFile.id)?.progress}
       onRemove={() => {
         chatUploadsRef.current.cancelUpload(attachmentFile);
-        setState(
+        setDraftAttachments(
           draftAttachments.filter(
-            (draftAttachment, index2) => index2 !== index,
+            (draftAttachment, draftIndex) => draftIndex !== index,
           ),
         );
       }}
@@ -45,7 +45,7 @@ export function renderAttachmentFile(
         let attachmentFileText = attachmentFile.text || "";
         if (!attachmentFileText && attachmentFile.sync?.url) {
           try {
-            setState4((previousState) => {
+            setPendingUploads((previousState) => {
               const set = new Set(previousState);
               set.add(attachmentFile.id);
               return set;
@@ -62,7 +62,7 @@ export function renderAttachmentFile(
             );
             return;
           } finally {
-            setState4((previousState) => {
+            setPendingUploads((previousState) => {
               const set = new Set(previousState);
               set.delete(attachmentFile.id);
               return set;
@@ -80,9 +80,9 @@ export function renderAttachmentFile(
               attachmentFileText +
               content.slice(selectionEnd),
           );
-          setState(
+          setDraftAttachments(
             draftAttachments.filter(
-              (draftAttachment, index2) => index2 !== index,
+              (draftAttachment, draftIndex) => draftIndex !== index,
             ),
           );
           setTimeout(() => {
@@ -95,9 +95,9 @@ export function renderAttachmentFile(
           return;
         }
         handleMessageContentUpdate(attachmentFileText);
-        setState(
+        setDraftAttachments(
           draftAttachments.filter(
-            (draftAttachment, index2) => index2 !== index,
+            (draftAttachment, draftIndex) => draftIndex !== index,
           ),
         );
         if (textInputRef.current) {
@@ -117,9 +117,9 @@ export function renderAttachmentFile(
       onRename={
         edittingIndex === -1
           ? (name) => {
-              setState(
-                draftAttachments.map((draftAttachment, index2) =>
-                  index2 === index
+              setDraftAttachments(
+                draftAttachments.map((draftAttachment, draftIndex) =>
+                  draftIndex === index
                     ? {
                         ...draftAttachment,
                         metadata: {

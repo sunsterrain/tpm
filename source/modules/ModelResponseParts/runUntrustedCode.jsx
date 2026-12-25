@@ -13,18 +13,18 @@ export async function runUntrustedCode({
     networkAccess,
   });
   try {
-    const value = await pluginSandbox.execute({
+    const executionResult = await pluginSandbox.execute({
       id,
       untrustedCode,
       timeout,
     });
-    if (value.errorDetails?.name === "SyntaxError") {
+    if (executionResult.errorDetails?.name === "SyntaxError") {
       try {
         const handleCodeFunctionBodyResult = await handleCodeFunctionBody({
           code: untrustedCode,
         });
         if (handleCodeFunctionBodyResult) {
-          value.errorDetails = {
+          executionResult.errorDetails = {
             ...handleCodeFunctionBodyResult,
             source: "plugin wrapper",
           };
@@ -33,7 +33,7 @@ export async function runUntrustedCode({
         console.error("Unable to locate plugin syntax error:", error);
       }
     }
-    return value;
+    return executionResult;
   } finally {
     pluginSandbox.destroy();
   }

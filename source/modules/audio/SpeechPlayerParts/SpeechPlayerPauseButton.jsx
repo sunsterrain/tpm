@@ -23,7 +23,7 @@ export function SpeechPlayerPauseButton({
   const [browserVoiceRate, setBrowserVoiceRate] = useBrowserVoiceRate(1);
   const [browserVoicePitch, setBrowserVoicePitch] = useBrowserVoicePitch(1);
   const [volume] = u();
-  const [record, setRecord] = useState({
+  const [playbackState, setPlaybackState] = useState({
     paused: false,
     pending: false,
     speaking: false,
@@ -31,7 +31,7 @@ export function SpeechPlayerPauseButton({
   const ref = useRef(null);
   const speechSynthesisUtteranceRef = useRef(null);
   useMountEffect(() => {
-    callback();
+    startSpeaking();
   });
   useMountEffect(() => {
     updateRecord();
@@ -46,7 +46,7 @@ export function SpeechPlayerPauseButton({
       window.speechSynthesis.cancel();
     };
   });
-  const callback = async () => {
+  const startSpeaking = async () => {
     try {
       return new Promise((resolve, reject) => {
         speechSynthesisUtteranceRef.current =
@@ -80,7 +80,7 @@ export function SpeechPlayerPauseButton({
   };
   const updateRecord = () => {
     const paused = window.speechSynthesis.paused;
-    setRecord({
+    setPlaybackState({
       paused,
       pending: window.speechSynthesis.pending,
       speaking: window.speechSynthesis.speaking,
@@ -88,7 +88,7 @@ export function SpeechPlayerPauseButton({
   };
   return (
     <CenteredRow gap="2" wrapItems>
-      {record.speaking && !record.paused && (
+      {playbackState.speaking && !playbackState.paused && (
         <PillButton
           data-element-id="speech-player-pause-button"
           onClick={() => {
@@ -108,7 +108,7 @@ export function SpeechPlayerPauseButton({
           </span>
         </PillButton>
       )}
-      {record.paused && (
+      {playbackState.paused && (
         <PillButton
           data-element-id="speech-player-resume-button"
           onClick={() => {
@@ -128,7 +128,7 @@ export function SpeechPlayerPauseButton({
           </span>
         </PillButton>
       )}
-      {record.speaking && (
+      {playbackState.speaking && (
         <PillButton
           data-element-id="speech-player-stop-button"
           onClick={() => {

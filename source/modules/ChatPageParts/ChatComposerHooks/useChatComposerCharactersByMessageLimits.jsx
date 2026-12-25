@@ -86,8 +86,8 @@ export function useChatComposerCharactersByMessageLimits({
   const [skippedMessagesCount, setSkippedMessagesCount] = useState(0);
   const [showPlayButton] = useShowPlayButton(false);
   const [autoSpeech] = useAutoSpeech(false);
-  const [flag3, setFlag] = useState(false);
-  const [flag4, setFlag4] = useState(false);
+  const [isOutputSettingsOpen, setIsOutputSettingsOpen] = useState(false);
+  const [isCharacterListOpen, setIsCharacterListOpen] = useState(false);
   const [enabledPluginsMap] = useEnabledPluginsMap2({});
   const [activatePlugins, setActivatePlugins] = useActivatePlugins(true);
   const [userPluginSettings] = useUserPluginSettings({});
@@ -111,11 +111,11 @@ export function useChatComposerCharactersByMessageLimits({
     metadata?.finalizeResponsePrompt?.trim() ||
     finalizeResponseSettings?.prompt?.trim() ||
     FINALIZE_RESPONSES_PROMPT;
-  const [flag5, setFlag5] = useState(false);
-  const [flag6, setFlag6] = useState(false);
+  const [hasSeenPromotion, setHasSeenPromotion] = useState(false);
+  const [isPromptLibraryOpen, setIsPromptLibraryOpen] = useState(false);
   const [fontSize] = useFontSize2("small");
   const [isOpen3, setIsOpen3] = useState(false);
-  const [record, setRecord] = useState({
+  const [webSearchSources, setWebSearchSources] = useState({
     open: false,
     sources: [],
   });
@@ -129,21 +129,21 @@ export function useChatComposerCharactersByMessageLimits({
       getAttachmentFiles(draftContentEntry) ||
       [],
   );
-  const [flag7, setFlag7] = useState(false);
+  const [isLicenseRequired, setIsLicenseRequired] = useState(false);
   const [lastMessageMinHeight, setLastMessageMinHeight] = useState(0);
   const [pendingUploads, setPendingUploads] = useState(new Set());
   const [uploadProgressByFile, setUploadProgressByFile] = useState(new Map());
   const attachmentTotals = useMemo(() => {
-    let number = 0;
-    let number2 = 0;
+    let loadedBytes = 0;
+    let totalBytes = 0;
     for (const draftAttachment of draftAttachments) {
-      const value6 = uploadProgressByFile.get(draftAttachment.id);
-      if (value6) {
-        number += value6.progress * value6.total;
-        number2 += value6.total;
+      const progress = uploadProgressByFile.get(draftAttachment.id);
+      if (progress) {
+        loadedBytes += progress.progress * progress.total;
+        totalBytes += progress.total;
       }
     }
-    return number2 ? Math.floor((number / number2) * 100) : 0;
+    return totalBytes ? Math.floor((loadedBytes / totalBytes) * 100) : 0;
   }, [draftAttachments, uploadProgressByFile]);
   const [inert, setInert] = useState(false);
   const isSendWaitingRef = useRef(false);
@@ -169,11 +169,11 @@ export function useChatComposerCharactersByMessageLimits({
     exampleChats,
     fileUploadMaxTokens,
     firstAssistantMessage,
-    flag3,
-    flag4,
-    flag5,
-    flag6,
-    flag7,
+    isOutputSettingsOpen,
+    isCharacterListOpen,
+    hasSeenPromotion,
+    isPromptLibraryOpen,
+    isLicenseRequired,
     fontSize2: fontSize,
     hasUsageLimits,
     inert,
@@ -190,18 +190,18 @@ export function useChatComposerCharactersByMessageLimits({
     outputLanguage,
     outputStyle,
     outputTone,
-    record,
+    record: webSearchSources,
     isSendWaitingRef,
     searchEngine,
     setActivatePlugins,
     setCount: setLastMessageMinHeight,
     setEdittingIndex,
     setEnterToSend,
-    setFlag3: setFlag,
-    setFlag4,
-    setFlag5,
-    setFlag6,
-    setFlag7,
+    setIsOutputSettingsOpen,
+    setIsCharacterListOpen,
+    setHasSeenPromotion,
+    setIsPromptLibraryOpen,
+    setIsLicenseRequired,
     setInert,
     setIsOpen,
     setIsOpen2,
@@ -211,7 +211,7 @@ export function useChatComposerCharactersByMessageLimits({
     setOutputLanguage,
     setOutputStyle,
     setOutputTone,
-    setRecord,
+    setRecord: setWebSearchSources,
     setSkippedMessagesCount,
     setDraftAttachments,
     setPendingUploads,

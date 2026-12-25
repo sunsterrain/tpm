@@ -68,7 +68,7 @@ export async function checkAndExecuteTools({
             item.function.name;
           const pluginUUID =
             functionNamePluginMap[originalFuncName]?.pluginUUID;
-          const callback = async () => {
+          const executeTool = async () => {
             const plugin =
               pluginUUID &&
               plugins.find((plugin) => plugin.uuid === pluginUUID);
@@ -101,7 +101,7 @@ export async function checkAndExecuteTools({
                 [MEMORY_COMMAND_FUNCTION_ID]: this._memoryCmdHandler,
               },
             };
-            const callback2 =
+            const toolHandler =
               _[plugin.uuid]?.[originalFuncName] || this._pluginHandler;
             if (
               this.checkPluginUsageLimit &&
@@ -133,7 +133,7 @@ export async function checkAndExecuteTools({
                 pluginFunction.id ===
                 functionNamePluginMap[originalFuncName].pluginFunctionID,
             );
-            return await callback2({
+            return await toolHandler({
               callID: item.id,
               plugin,
               targetPluginFunction: found,
@@ -149,29 +149,29 @@ export async function checkAndExecuteTools({
             });
           };
           const _ = Date.now();
-          let object = await callback();
+          let toolResult = await executeTool();
           const now = Date.now();
-          if (!(object && typeof object == "object")) {
+          if (!(toolResult && typeof toolResult == "object")) {
             console.error(
               `Plugin (${item.function.name}) response is not valid:`,
-              typeof object,
+              typeof toolResult,
             );
-            object = this._toolErrorMessage({
+            toolResult = this._toolErrorMessage({
               name: item.function.name,
               callID: item.id,
               message: "Error: Plugin response is not valid",
               pluginUUID,
             });
           }
-          return object.type === "tool-response"
+          return toolResult.type === "tool-response"
             ? {
-                ...object,
+                ...toolResult,
                 toolExecution: {
                   startedAt: _,
                   finishedAt: now,
                 },
               }
-            : object;
+            : toolResult;
         }),
       ),
     ]);

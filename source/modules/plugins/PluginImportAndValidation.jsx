@@ -1,7 +1,7 @@
 import { PLUGIN_VARIABLES_REGEX } from "./PluginVariableInterpolation.jsx";
 class PluginFunctionValidationError extends Error {
-  constructor(value2) {
-    super(value2);
+  constructor(message) {
+    super(message);
     this.name = "PluginFunctionValidationError";
   }
 }
@@ -11,19 +11,21 @@ const regExp = new RegExp(text);
 const RegExpResult = RegExp(
   `https://[^\\s]+/plugins/([^\\s?]+)\\??.*|(${text})`,
 );
-const fetchPluginFromGithub = async (text2, value2) => {
-  const value3 = regExp.test(text2) ? text2.replace(regExp, "$1/$2") : text2;
+const fetchPluginFromGithub = async (githubURL, pluginOverrides) => {
+  const repositoryPath = regExp.test(githubURL)
+    ? githubURL.replace(regExp, "$1/$2")
+    : githubURL;
   regExp.lastIndex = 0;
-  const [, , , text3, , value4] = regExp.exec(text2) || [];
-  const text4 =
-    text3.startsWith("/tree") && !text3.startsWith("/tree/main")
-      ? text3.replace("/tree", "")
+  const [, , , branchPath, , queryString] = regExp.exec(githubURL) || [];
+  const resolvedBranchPath =
+    branchPath.startsWith("/tree") && !branchPath.startsWith("/tree/main")
+      ? branchPath.replace("/tree", "")
       : "/main";
-  const token = new URLSearchParams(value4).get("token");
+  const token = new URLSearchParams(queryString).get("token");
   const getResponse = async (codeFile) =>
     token
       ? fetch(
-          `https://api.github.com/repos/${value3}/contents/${codeFile}?ref=${encodeURIComponent(text4.slice(1))}&time=${Date.now()}`,
+          `https://api.github.com/repos/${repositoryPath}/contents/${codeFile}?ref=${encodeURIComponent(resolvedBranchPath.slice(1))}&time=${Date.now()}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -34,13 +36,17 @@ const fetchPluginFromGithub = async (text2, value2) => {
           if (!data.download_url) throw Error(`Failed to fetch ${codeFile}`);
           return data.download_url;
         })
-      : `https://raw.githubusercontent.com/${value3}${text4}/${codeFile}?time=${Date.now()}`;
+      : `https://raw.githubusercontent.com/${repositoryPath}${resolvedBranchPath}/${codeFile}?time=${Date.now()}`;
   const [pluginFunction, overviewMarkdown, code] = await Promise.all([
     fetch(await getResponse("plugin.json")).then(async (response) => {
       try {
         return await response.json();
       } catch (error) {
-        console.error("Failed to parse plugin.json from", value3, error);
+        console.error(
+          "Failed to parse plugin.json from",
+          repositoryPath,
+          error,
+        );
       }
     }),
     fetch(await getResponse("README.md")).then(async (result) => result.text()),
@@ -51,7 +57,9 @@ const fetchPluginFromGithub = async (text2, value2) => {
             text: () => "",
           };
         if (!response.ok)
-          throw Error("Failed to fetch implementation file at " + value3);
+          throw Error(
+            "Failed to fetch implementation file at " + repositoryPath,
+          );
         return response;
       })
       .then((result) => result.text())
@@ -92,10 +100,10 @@ const fetchPluginFromGithub = async (text2, value2) => {
           code,
         }
       : {}),
-    githubURL: `https://github.com/${value3}${text3}`,
+    githubURL: `https://github.com/${repositoryPath}${branchPath}`,
     system: false,
     org: null,
-    ...value2,
+    ...pluginOverrides,
   };
 };
 const parsedVariablesFromSpec = (openaiSpec, json) => {

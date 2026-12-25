@@ -9,7 +9,7 @@ export function LayoutSwitcherOptionButton({
   defaultLayout = "list",
   className,
 }) {
-  const [id, setState] = useState(defaultLayout);
+  const [id, setId] = useState(defaultLayout);
   return (
     <Row
       gap="1"
@@ -27,7 +27,7 @@ export function LayoutSwitcherOptionButton({
           onClick={() => {
             let id;
             id = item.id;
-            setState(id);
+            setId(id);
             onLayoutChange?.(id);
           }}
           rounded="md"

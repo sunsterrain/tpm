@@ -117,7 +117,7 @@ Still open (not merged, listed for a manual pass):
 
 Each of these appears only twice, so a shared component would mostly move markup around. They are left inline.
 
-## Regenerations `ba` to `bc`: named components instead of option lists
+## Regenerations `ba` to `be`: named components instead of option lists
 
 `Text`, `Stack`, `Button`, `ContainerBox` and `LabeledCheckbox` are normal React components from this project, not bundler output. They were hard to read because each use listed its styling. Now:
 

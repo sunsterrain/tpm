@@ -65,21 +65,21 @@ const filterAgentsBySearch = (items, text) =>
       )
   ).filter(
     (item, index, list) =>
-      index === list.findIndex((item2) => item2.id === item.id),
+      index === list.findIndex((agent) => agent.id === item.id),
   );
-const sortAgentCategories = (items, value) =>
+const sortAgentCategories = (items, agentCategories) =>
   [...items].sort((left, right) => {
     const index = AGENT_CATEGORY_ORDER.indexOf(left.title);
-    const index2 = AGENT_CATEGORY_ORDER.indexOf(right.title);
-    if (index === -1 && index2 === -1) {
+    const rightIndex = AGENT_CATEGORY_ORDER.indexOf(right.title);
+    if (index === -1 && rightIndex === -1) {
       return left.title.localeCompare(right.title);
     }
     if (index === -1) return -1;
-    if (index2 === -1) return 1;
-    return index - index2;
+    if (rightIndex === -1) return 1;
+    return index - rightIndex;
   });
-const sortAgents = (value, characterListSortBy) =>
-  [...(value || [])].sort((left, right) =>
+const sortAgents = (agentsToSort, characterListSortBy) =>
+  [...(agentsToSort || [])].sort((left, right) =>
     characterListSortBy === "title"
       ? left.title.localeCompare(right.title)
       : characterListSortBy === "createdAt"

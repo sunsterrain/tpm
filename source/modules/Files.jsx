@@ -26,7 +26,7 @@ const messageFWsBTs = {
   id: "fWsBTs" /* Something went wrong. Please try again. */,
 };
 function Files({ goToAgentPage, onLoginCloudSync }) {
-  const [showLoadingSpinner, setFlag] = useState(true);
+  const [showLoadingSpinner, setShowLoadingSpinner] = useState(true);
   const [state, setState] = useState(null);
   const [src, setSrc] = useState(null);
   const { cloudTokenPayload } = useHostedUser();
@@ -35,12 +35,12 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
   allPlugins.find((allPlugin) => allPlugin.id === SEARCH_KB_PLUGIN_ID);
   useEffect(() => {
     if (cloudTokenPayload) {
-      callback();
+      loadCloudFiles();
     }
   }, [cloudTokenPayload]);
-  const callback = async () => {
+  const loadCloudFiles = async () => {
     try {
-      setFlag(true);
+      setShowLoadingSpinner(true);
       setState("");
       const response = await fetch(
         resolveApiOrigin() + "/api/cloud/knowledge/portal",
@@ -66,7 +66,7 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
       setState(i18n._(messageFWsBTs));
       console.error(error);
     } finally {
-      setFlag(false);
+      setShowLoadingSpinner(false);
     }
   };
   return (

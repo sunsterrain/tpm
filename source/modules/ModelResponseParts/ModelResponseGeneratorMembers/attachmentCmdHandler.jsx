@@ -11,9 +11,9 @@ export async function attachmentCmdHandler({ callID, params, modelInfo }) {
     const handleParamsGetAttachmentsByIDsResult =
       await handleParamsGetAttachmentsByIDs({
         params: tryParseJsonResult,
-        getAttachmentsByIDs: async (value) =>
+        getAttachmentsByIDs: async (attachmentIDs) =>
           await this._createPresignedURLsForAttachments(
-            await this.getAttachmentsByIDs(value),
+            await this.getAttachmentsByIDs(attachmentIDs),
           ),
         modelInfo,
         cacheController: this.cacheController,

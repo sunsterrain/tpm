@@ -10,14 +10,14 @@ function ChatTitleRegeneration({
   onRegenerateTitleClicked,
   containerClassName,
 }) {
-  const [isDisabled, setFlag] = useState(false);
+  const [isDisabled, setIsDisabled] = useState(false);
   const handleClick = async () => {
     if (!isDisabled && onRegenerateTitleClicked) {
-      setFlag(true);
+      setIsDisabled(true);
       try {
         await onRegenerateTitleClicked();
       } finally {
-        setFlag(false);
+        setIsDisabled(false);
       }
     }
   };

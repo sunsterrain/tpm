@@ -41,14 +41,14 @@ let sharedWrapper;
 import { createDynamicContextManager } from "./ModelResponseParts/DynamicContextManager.jsx";
 const DynamicContextManager = createDynamicContextManager();
 class MCPSessionTerminatedError extends Error {
-  constructor(value) {
-    super(value);
+  constructor(message) {
+    super(message);
     this.name = "MCPSessionTerminatedError";
   }
 }
 class AuthenticationRequiredError extends Error {
-  constructor(value, { responseHeaders, responseBodyText }) {
-    super(value);
+  constructor(message, { responseHeaders, responseBodyText }) {
+    super(message);
     this.responseHeaders = responseHeaders;
     this.responseBodyText = responseBodyText;
     this.name = "AuthenticationRequiredError";
@@ -65,15 +65,15 @@ const readServerResponseTextWithinLimit = async (response) => {
   let text = "";
   let number = 0;
   for (;;) {
-    const { done, value } = await reader.read();
+    const { done, value: chunk } = await reader.read();
     if (done) return text + textDecoder.decode();
-    if ((number += value.byteLength) > MAX_SERVER_HTTP_ACTION_RESPONSE_BYTES) {
+    if ((number += chunk.byteLength) > MAX_SERVER_HTTP_ACTION_RESPONSE_BYTES) {
       reader.cancel().catch(() => {});
       throw Error(
         `The HTTP response is larger than ${MAX_SERVER_HTTP_ACTION_RESPONSE_BYTES} bytes, the limit for a plugin's HTTP action.`,
       );
     }
-    text += textDecoder.decode(value, {
+    text += textDecoder.decode(chunk, {
       stream: true,
     });
   }
@@ -116,10 +116,10 @@ const redactBodyObject = (parsed) => {
   return result;
 };
 import { redactRequestBody } from "./ModelResponseParts/redactRequestBody.jsx";
-const redactOAuthRequestParams = (object) => {
-  if (!object || typeof object != "object") return object;
+const redactOAuthRequestParams = (requestParams) => {
+  if (!requestParams || typeof requestParams != "object") return requestParams;
   const result = {
-    ...object,
+    ...requestParams,
   };
   if (result.headers && typeof result.headers == "object") {
     const headers = {
@@ -169,17 +169,17 @@ const toPluginAuthRequiredDescriptor = (plugin) =>
       }
     : plugin;
 class PollAbortedError extends Error {
-  constructor(value) {
-    super(value);
+  constructor(message) {
+    super(message);
     this.name = "PollAbortedError";
   }
 }
-const wait = (value, element) =>
+const wait = (delayMs, element) =>
   new Promise((resolve, reject) => {
     const setTimeoutResult = setTimeout(() => {
       element?.removeEventListener("abort", handleReject);
       resolve();
-    }, value);
+    }, delayMs);
     const handleReject = () => {
       clearTimeout(setTimeoutResult);
       reject(new PollAbortedError("Poll aborted during wait"));
@@ -190,8 +190,8 @@ const wait = (value, element) =>
   });
 import "./ModelResponseParts/pollBackgroundMessage.jsx";
 class NoMCPConnectorError extends Error {
-  constructor(value) {
-    super(value);
+  constructor(message) {
+    super(message);
     this.name = "NoMCPConnectorError";
   }
 }
@@ -204,9 +204,11 @@ class MCPConnectionTokenRefreshError extends Error {
   }
 }
 import "./ModelResponseParts/buildSkillResourceContent.jsx";
-const estimateFileAttachmentCharacters = (value) => {
-  const { metadata = {} } = value;
-  return metadata?.characters || metadata?.size || value?.text?.length || 0;
+const estimateFileAttachmentCharacters = (attachment) => {
+  const { metadata = {} } = attachment;
+  return (
+    metadata?.characters || metadata?.size || attachment?.text?.length || 0
+  );
 };
 const getFileAttachmentsCharacterLength = (messageContent) =>
   messageContent && Array.isArray(messageContent)
@@ -225,14 +227,14 @@ const getFileAttachmentsCharacterLength = (messageContent) =>
     : 0;
 const getLastHumanMessage = (items = []) => {
   const message = items.filter((item) => item.role === "user").slice(-1)[0];
-  const value2 = stripFileAttachmentTags(getMessageText(message?.content));
+  const plainText = stripFileAttachmentTags(getMessageText(message?.content));
   return {
     message,
-    text: value2,
+    text: plainText,
   };
 };
-const getLastHumanMessageCharacterLength = (value = []) => {
-  const { message, text } = getLastHumanMessage(value);
+const getLastHumanMessageCharacterLength = (messages = []) => {
+  const { message, text } = getLastHumanMessage(messages);
   return (
     (text?.length || 0) + getFileAttachmentsCharacterLength(message?.content)
   );
@@ -258,9 +260,9 @@ const resolveEffectiveAgentAndModel = async ({
   };
 };
 const MODEL_RESPONSE_STREAM_DELTA_VERSION = 1;
-function normalizeJSONValue(json, value) {
+function normalizeJSONValue(json, jsonKey) {
   if (json && typeof json.toJSON == "function") {
-    json = json.toJSON(value);
+    json = json.toJSON(jsonKey);
   }
   if (
     json !== undefined &&
@@ -276,39 +278,42 @@ function completesStream({ event, data }) {
     event === "messagesAdded" && data.some((item) => item.role === "assistant")
   );
 }
-function encodeFinalMessage(value, previous) {
+function encodeFinalMessage(streamEvent, previous) {
   return previous === null ||
-    value.event !== "messagesAdded" ||
-    value.data.length !== 1 ||
-    value.data[0].role !== "assistant"
-    ? value
+    streamEvent.event !== "messagesAdded" ||
+    streamEvent.data.length !== 1 ||
+    streamEvent.data[0].role !== "assistant"
+    ? streamEvent
     : {
         event: "f",
         data: diffValues({
           previous,
-          next: normalizeJSONValue(value.data[0], "0"),
+          next: normalizeJSONValue(streamEvent.data[0], "0"),
         }),
       };
 }
-function toModelResponseStreamWireEvent(value) {
-  return value.event === "d" || value.event === "f"
-    ? [value.event, value.data]
-    : value;
+function toModelResponseStreamWireEvent(streamEvent) {
+  return streamEvent.event === "d" || streamEvent.event === "f"
+    ? [streamEvent.event, streamEvent.data]
+    : streamEvent;
 }
 function createModelResponseStreamEncoder() {
   let previous = null;
-  return (value2) => {
-    if (completesStream(value2)) {
-      const encodeFinalMessageResult = encodeFinalMessage(value2, previous);
+  return (streamEvent) => {
+    if (completesStream(streamEvent)) {
+      const encodeFinalMessageResult = encodeFinalMessage(
+        streamEvent,
+        previous,
+      );
       previous = null;
       return encodeFinalMessageResult;
     }
-    if (value2.event !== "streamTextChunk") return value2;
-    if (value2.data === null) {
+    if (streamEvent.event !== "streamTextChunk") return streamEvent;
+    if (streamEvent.data === null) {
       previous = null;
-      return value2;
+      return streamEvent;
     }
-    const jSONValue = normalizeJSONValue(value2.data, "");
+    const jSONValue = normalizeJSONValue(streamEvent.data, "");
     const items = diffValues({
       previous,
       next: jSONValue,
@@ -336,9 +341,9 @@ class PluginMCPConnectionError extends Error {}
 class PluginOutputUploadError extends Error {}
 class BackgroundRequestTimeoutError extends Error {}
 class UnsupportedPluginModelError extends Error {}
-const getCreatedFileRefs = (value) =>
-  Array.isArray(value)
-    ? value
+const getCreatedFileRefs = (createdFiles) =>
+  Array.isArray(createdFiles)
+    ? createdFiles
         .filter((item) => item?.type === ATTACHMENT_REF_TYPE)
         .map(({ type, id }) => ({
           type,
@@ -413,7 +418,7 @@ function getWrapper() {
     resolve2 = resolve;
     reject2 = reject;
   });
-  let flag = false;
+  let hasLoaded = false;
   const result = {
     iframe,
     ready: promise,
@@ -440,9 +445,9 @@ function getWrapper() {
     }
   });
   iframe.onload = () => {
-    if (flag) result.destroy();
+    if (hasLoaded) result.destroy();
     else {
-      flag = true;
+      hasLoaded = true;
       resolve2();
     }
   };
@@ -573,11 +578,11 @@ const deleteSkillPluginBlobsForPlugins = async ({ plugins }) => {
 const persistHydratedBlobID = async ({ pluginUUID, localBlobID }) => {
   const items =
     (await getAppStorage().get(INSTALLED_PLUGINS_STORAGE_KEY)) || [];
-  let flag = false;
+  let hasChanged = false;
   const mapped = items.map((item) =>
     item.uuid !== pluginUUID || item?.skill?.localBlobID === localBlobID
       ? item
-      : ((flag = true),
+      : ((hasChanged = true),
         {
           ...item,
           skill: {
@@ -586,7 +591,7 @@ const persistHydratedBlobID = async ({ pluginUUID, localBlobID }) => {
           },
         }),
   );
-  if (flag) {
+  if (hasChanged) {
     await getAppStorage().set(INSTALLED_PLUGINS_STORAGE_KEY, mapped);
     window.dispatchEvent(new Event(PLUGINS_UPDATED_EVENT));
   }

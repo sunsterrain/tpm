@@ -8,11 +8,11 @@ import { CenteredActions } from "../components/ui/CenteredActions.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { CenteredTitle } from "../components/blocks/CenteredTitle.jsx";
 export function MacAppDialog() {
-  const [flag, setFlag] = useState(false);
+  const [isDismissed, setIsDismissed] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
   useMountEffect(() => {
     if (
-      !flag &&
+      !isDismissed &&
       window.navigator.userAgent.includes("TypingMindMac") &&
       window.location.origin === "https://www.typingmind.com"
     ) {
@@ -54,7 +54,7 @@ export function MacAppDialog() {
         <Button
           data-element-id="mac-app-dismiss-button"
           onClick={() => {
-            setFlag(true);
+            setIsDismissed(true);
             setIsOpen(false);
           }}
           rounded="md"

@@ -2,9 +2,9 @@ import { useRef } from "react";
 export function TipSlot({ children }) {
   const ref = useRef(null);
   return children({
-    requestShowTip: (value, { durationSeconds = 0 } = {}) =>
+    requestShowTip: (tipID, { durationSeconds = 0 } = {}) =>
       !ref.current &&
-      ((ref.current = value),
+      ((ref.current = tipID),
       durationSeconds > 0 &&
         setTimeout(() => {
           ref.current = null;

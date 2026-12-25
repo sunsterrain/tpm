@@ -40,17 +40,17 @@ export function McpStore({
   onAddNew,
   locked = false,
 }) {
-  const { _: _10 } = useLingui();
+  const { _: translate } = useLingui();
   const [text, setText] = useState("");
   const searchKeyword = searchQuery ?? text;
-  const [state, setState] = useState(null);
+  const [selectedServer, setSelectedServer] = useState(null);
   const [isDisabled, setIsDisabled] = useState(false);
-  const [_, callback] = useState(false);
-  const [flag, setFlag] = useState(false);
-  const [showRow, setFlag2] = useState(false);
+  const [_, setShowAllTools] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
+  const [showRow, setShowRow] = useState(false);
   const [items, setItems] = useState([]);
-  const [flag3, setFlag3] = useState(false);
-  const items2 = useMemo(
+  const [isCreatingConnection, setIsCreatingConnection] = useState(false);
+  const filteredServers = useMemo(
     () =>
       McpIntegrationCatalog.filter((item) => {
         if (searchKeyword === "") return true;
@@ -64,45 +64,45 @@ export function McpStore({
     [searchKeyword],
   );
   useEffect(() => {
-    callback(false);
-    setFlag(false);
-  }, [state]);
-  const handleAddConnections = async (items3, value2) => {
+    setShowAllTools(false);
+    setIsExpanded(false);
+  }, [selectedServer]);
+  const handleAddConnections = async (servers, addOptions) => {
     setIsDisabled(true);
     try {
       await onAddConnections(
-        items3.map((item) => ({
+        servers.map((item) => ({
           url: item.url,
           name: item.name,
           description: item.description || undefined,
           iconURL: getPluginIconUrl(item) || undefined,
           createdAt: new Date(),
         })),
-        value2,
+        addOptions,
       );
     } catch (error) {
       console.error("Error creating MCP connection:", error);
       toast.error(
         error.message ||
-          _10({
+          translate({
             id: "G1kxnu" /* Failed to create MCP connection */,
           }),
       );
     }
     setIsDisabled(false);
   };
-  const handleAddConnections2 = (value2) =>
-    handleAddConnections([value2], {
+  const handleAddConnections2 = (server) =>
+    handleAddConnections([server], {
       openSettings: true,
     });
-  const mapped = items2.map((item) => item.url);
+  const mapped = filteredServers.map((item) => item.url);
   const isChecked =
     mapped.length > 0 && mapped.every((item) => items.includes(item));
   const buttonNode = (
     <Button
       data-element-id="mcps-store-select-multiple-button"
       type="button"
-      onClick={() => setFlag2(true)}
+      onClick={() => setShowRow(true)}
       variant="menu"
       rounded="xl"
       layout="rowCenter"
@@ -111,10 +111,10 @@ export function McpStore({
       noShrink
       className="h-10"
       data-tooltip-id="global"
-      data-tooltip-content={_10({
+      data-tooltip-content={translate({
         id: "xwI_lX" /* Select multiple */,
       })}
-      aria-label={_10({
+      aria-label={translate({
         id: "xwI_lX" /* Select multiple */,
       })}
     >
@@ -124,7 +124,7 @@ export function McpStore({
   const themedButtonNode = hideAddButton ? null : (
     <ThemedButton
       data-element-id="mcps-store-add-button"
-      onClick={() => setFlag3(true)}
+      onClick={() => setIsCreatingConnection(true)}
       className="sm:w-fit w-full max-w-sm whitespace-nowrap"
     >
       <PlusIcon className="w-4 h-4 shrink-0" />
@@ -133,7 +133,7 @@ export function McpStore({
       </span>
     </ThemedButton>
   );
-  if (flag3)
+  if (isCreatingConnection)
     return (
       <Column fullHeight minHeightZero>
         <LeadingHiddenView leading={headerLeading} />
@@ -141,7 +141,7 @@ export function McpStore({
           <LinkButton
             data-element-id="mcps-store-new-breadcrumb-button"
             onClick={() => {
-              setFlag3(false);
+              setIsCreatingConnection(false);
             }}
             variant="linkMuted"
           >
@@ -161,36 +161,36 @@ export function McpStore({
         >
           <McpConnectionForm
             callbackURL={oauthCallbackURL}
-            onClose={() => setFlag3(false)}
+            onClose={() => setIsCreatingConnection(false)}
             onSubmit={async (event) => {
               await onAddConnections([event], {
                 openSettings: true,
               });
-              setFlag3(false);
+              setIsCreatingConnection(false);
             }}
           />
         </Stack>
       </Column>
     );
-  if (state) {
-    const { name } = state;
-    const length = state.toolNames?.length || 0;
+  if (selectedServer) {
+    const { name } = selectedServer;
+    const length = selectedServer.toolNames?.length || 0;
     return (
       <McpsStoreDetailBreadcrumbButton
         headerLeading={headerLeading}
-        setState={setState}
+        setState={setSelectedServer}
         onDetailChange={onDetailChange}
-        O10={callback}
-        w={state}
+        setShowAllTools={setShowAllTools}
+        selectedServer={selectedServer}
         handleAddConnections={handleAddConnections2}
         y={isDisabled}
-        setFlag={setFlag}
-        C10={flag}
+        setFlag={setIsExpanded}
+        isExpanded={isExpanded}
         name={name}
         oauthCallbackURL={oauthCallbackURL}
-        callback2={_10}
+        callback2={translate}
         length={length}
-        _={_}
+        showAllTools={_}
       />
     );
   }
@@ -205,7 +205,7 @@ export function McpStore({
         <SearchExpandButtonView
           data-element-id="mcps-store-search-input"
           type="search"
-          placeholder={_10({
+          placeholder={translate({
             id: "A1taO8" /* Search */,
           })}
           value={searchKeyword}
@@ -232,7 +232,7 @@ export function McpStore({
                   return isChecked ? filtered : [...filtered, ...mapped];
                 });
               }}
-              label={_10({
+              label={translate({
                 id: "wgNoIs" /* Select all */,
               })}
             />
@@ -246,7 +246,7 @@ export function McpStore({
                     ),
                   );
                   setItems([]);
-                  setFlag2(false);
+                  setShowRow(false);
                 }}
                 disabled={items.length === 0}
                 theme="green"
@@ -264,7 +264,7 @@ export function McpStore({
                 data-element-id="mcps-store-cancel-select-button"
                 onClick={() => {
                   setItems([]);
-                  setFlag2(false);
+                  setShowRow(false);
                 }}
                 theme="white"
               >
@@ -276,7 +276,7 @@ export function McpStore({
           </Row>
         ) : null}
         <ContainerBox overflow="auto">
-          {searchKeyword && items2.length === 0 ? (
+          {searchKeyword && filteredServers.length === 0 ? (
             <EmptyStateText>
               <Trans
                 id="RPBPwu"
@@ -295,7 +295,7 @@ export function McpStore({
             }}
             gap={4}
           >
-            {items2.map((item) => (
+            {filteredServers.map((item) => (
               <SplitRow
                 data-element-id="mcps-store-item"
                 data-element-key={item.url}
@@ -308,7 +308,7 @@ export function McpStore({
                 group
                 cursor="pointer"
                 onClick={() => {
-                  setState(item);
+                  setSelectedServer(item);
                   onDetailChange?.(true);
                 }}
                 key={item.url}

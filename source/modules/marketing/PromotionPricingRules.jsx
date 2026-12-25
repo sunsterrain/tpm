@@ -88,10 +88,8 @@ const handleStartsAtEndsAtResult = handleStartsAtEndsAt({
 });
 const getActivePromotion = (startsAt = Date.now()) => {
   const found = mapped.find((item) =>
-    (({ startsAt, endsAt }, value2) => startsAt <= value2 && value2 <= endsAt)(
-      item,
-      startsAt,
-    ),
+    (({ startsAt, endsAt }, timestamp) =>
+      startsAt <= timestamp && timestamp <= endsAt)(item, startsAt),
   );
   if (!found)
     return {
@@ -118,12 +116,14 @@ const getTimestamp2 = (date) =>
 const getPromotionEnd = (activePromotion, startsAt = Date.now()) => {
   if (!activePromotion.endsAt) return null;
   if (!activePromotion.advertisedEndDate) return activePromotion.endsAt;
-  const value3 = ((text) => {
-    const [value4, value5, value6] = text.split("-").map(Number);
-    return getTimestamp2(new Date(value4, value5 - 1, value6));
+  const promotionStart = ((text) => {
+    const [year, month, dayOfMonth] = text.split("-").map(Number);
+    return getTimestamp2(new Date(year, month - 1, dayOfMonth));
   })(activePromotion.advertisedEndDate);
   return Math.min(
-    startsAt > value3 ? getTimestamp2(new Date(startsAt)) : value3,
+    startsAt > promotionStart
+      ? getTimestamp2(new Date(startsAt))
+      : promotionStart,
     activePromotion.endsAt,
   );
 };
@@ -144,8 +144,8 @@ const getNextPromotionChangeTime = (startsAt = Date.now()) => {
 };
 const getPromotionUpgradePrice = ({ promotion, plan }) =>
   promotion.upgrade[plan] || null;
-const getNextWeeklyPromotionDate = (value = Date.now()) => {
-  const date = new Date(value);
+const getNextWeeklyPromotionDate = (fromTimestamp = Date.now()) => {
+  const date = new Date(fromTimestamp);
   const date2 = new Date(date.getFullYear(), date.getMonth(), date.getDate());
   const matches = date2.getDay() === 0;
   const amount = (8 - date2.getDay()) % 7 || 7;

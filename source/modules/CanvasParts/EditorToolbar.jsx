@@ -48,7 +48,7 @@ export function EditorToolbar({
 }) {
   const [lexicalComposerContext] = useLexicalComposerContext();
   const [loading, setLoading] = useState(false);
-  const callback = ({ prompt, fullyRewrite = true } = {}) => {
+  const requestRewrite = ({ prompt, fullyRewrite = true } = {}) => {
     lexicalComposerContext.update(async () => {
       const node = $getSelection();
       if ($isRangeSelection(node)) {
@@ -135,7 +135,7 @@ export function EditorToolbar({
               variant="black"
               loading={loading}
               onRewrite={(event) =>
-                callback({
+                requestRewrite({
                   prompt: event,
                   fullyRewrite: false,
                 })
@@ -186,12 +186,12 @@ export function EditorToolbar({
                       label: i18n._({
                         id: "HLaotW" /* Rewrite */,
                       }),
-                      onClick: () => callback(),
+                      onClick: () => requestRewrite(),
                     },
                     ..._.map((item) => ({
                       label: item.label,
                       onClick: () =>
-                        callback({
+                        requestRewrite({
                           prompt: item.prompt,
                         }),
                     })),
@@ -213,7 +213,7 @@ export function EditorToolbar({
                   <CanvasRewriteActions
                     loading={loading || isRaw}
                     onRewrite={(event) =>
-                      callback({
+                      requestRewrite({
                         prompt: event,
                       })
                     }
@@ -441,7 +441,7 @@ export function EditorToolbar({
           <Row position="absolute" className="inset-0" py="2">
             <CanvasCustomPromptForm
               onSubmit={(event) => {
-                callback({
+                requestRewrite({
                   prompt: event,
                   fullyRewrite: state.fullyRewrite,
                 });

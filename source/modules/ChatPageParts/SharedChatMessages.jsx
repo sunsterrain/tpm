@@ -11,7 +11,7 @@ export function SharedChatMessages({
   shouldScrollToMessage,
 }) {
   const [state, setState] = useState(undefined);
-  const [preloadUserData, setState2] = useState(undefined);
+  const [preloadUserData, setPreloadUserData] = useState(undefined);
   const [userCharacters] = useUserCharacters(null);
   const [installedPlugins] = useInstalledPlugins(null);
   useEffect(() => {
@@ -40,7 +40,7 @@ export function SharedChatMessages({
   }, [chatID, userCharacters]);
   useEffect(() => {
     if (userCharacters !== null && installedPlugins !== null) {
-      setState2({
+      setPreloadUserData({
         userCharacters,
         installedPlugins,
       });

@@ -26,7 +26,7 @@ export const useGenerator = () => {
   const { uploadFileToCurrentUserStorage } = useFileUploader();
   const { getProviderWithSettingsByID } = useProviders();
   const [items] = useInstalledPlugins();
-  const value = useMemo(
+  const usesServerKeys = useMemo(
     () => serverHostConfig.managed && !serverHostConfig.allowUserAPIKey,
     [serverHostConfig],
   );
@@ -41,7 +41,7 @@ export const useGenerator = () => {
         getProviderWithSettingsByID2 = getProviderWithSettingsByID,
     } = {}) => {
       const uuid = uuidv4();
-      return value
+      return usesServerKeys
         ? new RemoteModelResponseGenerator({
             id: uuid,
             getChatAttachmentRegistry,
@@ -64,9 +64,9 @@ export const useGenerator = () => {
             getChatAttachmentRegistry,
             saveChatAttachments,
             getSystemPrompt: () => "",
-            getModelByID: (value3) => getModelInfo(value3),
-            getProviderWithSettingsByID: (value3) =>
-              getProviderWithSettingsByID2(value3, {
+            getModelByID: (modelID) => getModelInfo(modelID),
+            getProviderWithSettingsByID: (ownProviderID) =>
+              getProviderWithSettingsByID2(ownProviderID, {
                 chatID: chatID || uuid,
               }),
             getContextSummarySettings: async () => ({
@@ -82,8 +82,8 @@ export const useGenerator = () => {
               ? {
                   getPluginByFunctionName: (pluginID) =>
                     plugins.find((plugin) => plugin.id === pluginID),
-                  getPluginSettingValuesByUUID: (value3) =>
-                    pluginsUserSettings[value3] || {},
+                  getPluginSettingValuesByUUID: (pluginUUID) =>
+                    pluginsUserSettings[pluginUUID] || {},
                   pluginRunner: {
                     runPlugin,
                   },
@@ -98,16 +98,16 @@ export const useGenerator = () => {
     [
       getModelInfo,
       items,
-      value,
+      usesServerKeys,
       uploadFileToCurrentUserStorage,
       getProviderWithSettingsByID,
     ],
   );
   const getSimpleCompletion = useCallback(
     async ({ modelID, messages, onGeneratorCreated }) => {
-      const callbackResult = createGenerator();
-      onGeneratorCreated?.(callbackResult);
-      return await callbackResult.getFirstResponseMessage({
+      const generator = createGenerator();
+      onGeneratorCreated?.(generator);
+      return await generator.getFirstResponseMessage({
         model: modelID,
         historyMessages: messages,
       });

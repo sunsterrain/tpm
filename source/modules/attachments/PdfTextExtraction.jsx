@@ -4,12 +4,12 @@ async function extractPdfText(blob) {
   try {
     if (!pdfJsPromise) {
       pdfJsPromise = (async () => {
-        const value5 = await import("pdfjs-dist");
+        const pdfjs = await import("pdfjs-dist");
         {
           const { default: default2 } = await import("../PdfWorker.js");
-          value5.GlobalWorkerOptions.workerSrc = default2;
+          pdfjs.GlobalWorkerOptions.workerSrc = default2;
         }
-        return value5;
+        return pdfjs;
       })().catch((error) => {
         pdfJsPromise = undefined;
         throw error;
@@ -55,18 +55,22 @@ async function extractPdfText(blob) {
       const textContent = await node.getTextContent();
       let strs = "";
       try {
-        for (let index2 = 0; index2 < textContent.items.length; index2++) {
-          const textContentItem = textContent.items[index2];
-          const textContentItem2 = textContent.items[index2 + 1];
+        for (
+          let textItemIndex = 0;
+          textItemIndex < textContent.items.length;
+          textItemIndex++
+        ) {
+          const textContentItem = textContent.items[textItemIndex];
+          const textContentItem2 = textContent.items[textItemIndex + 1];
           strs += textContentItem.str;
           if (textContentItem2) {
-            const value9 = textContentItem.transform[5];
+            const currentY = textContentItem.transform[5];
             const nextY = textContentItem2.transform[5];
             const currentX = textContentItem.transform[4];
             const nextX = textContentItem2.transform[4];
             const fontHeight = textContentItem.transform[3];
             const width = textContentItem.width || 0;
-            const verticalGap = Math.abs(value9 - nextY);
+            const verticalGap = Math.abs(currentY - nextY);
             const amount = nextX - (currentX + width);
             if (verticalGap > 0.5 * fontHeight) {
               if (verticalGap > 1.5 * fontHeight) {

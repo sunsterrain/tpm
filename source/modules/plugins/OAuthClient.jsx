@@ -32,27 +32,27 @@ function toBase64Url(source) {
 }
 async function sha256Digest(codeVerifier) {
   const encoded = new TextEncoder().encode(codeVerifier);
-  const callbackResult = getCrypto();
-  if (!callbackResult.subtle) throw Error("Crypto.subtle not available");
+  const crypto = getCrypto();
+  if (!crypto.subtle) throw Error("Crypto.subtle not available");
   return toBase64Url(
-    new Uint8Array(await callbackResult.subtle.digest("SHA-256", encoded)),
+    new Uint8Array(await crypto.subtle.digest("SHA-256", encoded)),
   );
 }
 class OAuthClientRequiredError extends Error {
-  constructor(value) {
-    super(value);
+  constructor(message) {
+    super(message);
     this.name = "OAuthClientRequiredError";
   }
 }
 class OAuthClientRegistrationError extends Error {
-  constructor(value) {
-    super(value);
+  constructor(message) {
+    super(message);
     this.name = "OAuthClientRegistrationError";
   }
 }
 class OAuthRefreshTokenError extends Error {
-  constructor(value) {
-    super(value);
+  constructor(message) {
+    super(message);
     this.name = "OAuthRefreshTokenError";
   }
 }
@@ -78,7 +78,7 @@ class OAuthFlowClient {
           client_secret: userOauthClient.clientSecret,
         };
       else if (registration_endpoint) {
-        const value = {
+        const registrationRequest = {
           redirect_uris: [clientInfo.redirectURI],
           token_endpoint_auth_method: "none",
           grant_types: ["authorization_code", "refresh_token"],
@@ -91,7 +91,7 @@ class OAuthFlowClient {
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify(value),
+          body: JSON.stringify(registrationRequest),
         });
         if (!response.ok) {
           const text = await response.clone().text();
@@ -146,7 +146,7 @@ class OAuthFlowClient {
     };
     const matches =
       new URL(authorization_endpoint).hostname === "accounts.google.com";
-    const record = {
+    const authorizationParams = {
       response_type: "code",
       client_id: options.client_id,
       redirect_uri: redirectURI,
@@ -166,12 +166,12 @@ class OAuthFlowClient {
         : {}),
     };
     if (items && items.length > 0) {
-      record.scope = items.join(" ");
+      authorizationParams.scope = items.join(" ");
     }
     const uRL = new URL(authorization_endpoint);
-    Object.entries(record).forEach(([key, value2]) => {
-      if (value2 != null && value2 !== "") {
-        uRL.searchParams.set(key, value2);
+    Object.entries(authorizationParams).forEach(([key, paramValue]) => {
+      if (paramValue != null && paramValue !== "") {
+        uRL.searchParams.set(key, paramValue);
       }
     });
     return {
@@ -206,17 +206,17 @@ class OAuthFlowClient {
     userOauthClient,
     clientInfo,
   }) => {
-    let value;
+    let authHeader;
     let oauthInfo;
     let resource;
     let scopes_supported;
     const responseHeader = responseHeaders["www-authenticate"];
     if (responseHeader) {
       try {
-        value = AuthHeader.parse(responseHeader);
+        authHeader = AuthHeader.parse(responseHeader);
       } catch (error) {}
     }
-    const resource_metadata = value?.params?.resource_metadata;
+    const resource_metadata = authHeader?.params?.resource_metadata;
     const responseData = resource_metadata
       ? await this.fetchFn(resource_metadata).then((result) => result.json())
       : await this._discoverResourceMetadata(mcpURL);
@@ -413,8 +413,12 @@ const useUserPreferredConnectorID = createPersistedState(
 );
 const _ = {};
 function useMcpClients() {
-  const [mcpConnections, setMCPConnections, value2, callback5] =
-    useUserMcpConnections();
+  const [
+    mcpConnections,
+    setMCPConnections,
+    areConnectionsLoaded,
+    getLatestConnections,
+  ] = useUserMcpConnections();
   const [userPreferredConnectorID, setUserPreferredConnectorID] =
     useUserPreferredConnectorID("");
   const { mcpConnectFetch, getReadyStatus } = useMcpConnector();
@@ -460,23 +464,23 @@ function useMcpClients() {
   );
   const getFetchFn = useCallback(
     (mcpConnection) => {
-      const callback7Result = getConnectorByID(
+      const connectorByID = getConnectorByID(
         mcpConnection.connectorID || userPreferredConnectorID,
       );
-      if (!callback7Result)
+      if (!connectorByID)
         throw new NoMCPConnectorError(
           i18n._({
             id: "5hyMKr" /* No MCP connector found. Please check your MCP connection settings. */,
           }),
         );
-      return callback7Result.fetchFn;
+      return connectorByID.fetchFn;
     },
     [getConnectorByID, userPreferredConnectorID],
   );
   const getMCPOAuthUtils = useCallback(
-    (value3) =>
+    (mcpConnection) =>
       new OAuthFlowClient({
-        fetchFn: getFetchFn(value3),
+        fetchFn: getFetchFn(mcpConnection),
       }),
     [getFetchFn],
   );
@@ -485,14 +489,16 @@ function useMcpClients() {
       async ({ mcpConnection, key, autoDisconnect = true, fn }) => {
         const text = `k=${key}:c=${mcpConnection.id}`;
         const oAuthClientMetadata = getOAuthClientMetadata();
-        const callback8Result = getFetchFn(mcpConnection);
+        const fetchFn = getFetchFn(mcpConnection);
         const handleClientInfoMcpConnectionResult =
           await handleClientInfoMcpConnection({
             mcpConnection,
             getLatestMCPConnection: async () =>
-              (await callback5()).find((item) => item.id === mcpConnection.id),
+              (await getLatestConnections()).find(
+                (item) => item.id === mcpConnection.id,
+              ),
             clientInfo: oAuthClientMetadata,
-            fetchFn: callback8Result,
+            fetchFn,
             onTokenRefreshed: async (tokenData) => {
               const tokenCreatedAt = new Date().toISOString();
               await setMCPConnections((previousMCPConnections) =>
@@ -507,18 +513,18 @@ function useMcpClients() {
                 ),
               );
             },
-            saveSessionData: async (value3) => {
-              _[text] = value3;
+            saveSessionData: async (sessionData) => {
+              _[text] = sessionData;
             },
             getSessionData: async () => _[text],
           });
-        const value7 = await fn(handleClientInfoMcpConnectionResult);
+        const result = await fn(handleClientInfoMcpConnectionResult);
         if (autoDisconnect) {
           handleClientInfoMcpConnectionResult.disconnect();
         }
-        return value7;
+        return result;
       },
-      [getFetchFn, setMCPConnections, callback5],
+      [getFetchFn, setMCPConnections, getLatestConnections],
     ),
     mcpConnections,
     setMCPConnections,

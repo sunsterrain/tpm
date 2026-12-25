@@ -47,7 +47,7 @@ export function PluginsManagerBackButton({
   onImportPlugin,
   setIsOpen,
   onLoginCloudSync,
-  h: callback,
+  setUserMcpConnections,
   plugin,
   setInstalledPlugins,
   setIsEditMode,
@@ -58,9 +58,9 @@ export function PluginsManagerBackButton({
   setEnabledPluginsMap,
   chatFeatures,
   onShare,
-  W10,
+  isBulkUpdating,
   handleConfirmed,
-  value,
+  value: showUpgradeNotice,
 }) {
   return (
     <div className="w-full sm:h-full sm:flex sm:flex-col sm:min-h-0">
@@ -130,7 +130,7 @@ export function PluginsManagerBackButton({
               createdAt: new Date(),
               ...item,
             }));
-            callback((items) => [...mapped, ...items]);
+            setUserMcpConnections((items) => [...mapped, ...items]);
             if (openSettings && mapped.length === 1) {
               setSelectedUUID(mapped[0].id);
             }
@@ -300,7 +300,7 @@ export function PluginsManagerBackButton({
                       </Button>
                     )}
                     {plugin.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL" ||
-                    W10 ? null : (
+                    isBulkUpdating ? null : (
                       <ConfirmationButton
                         data-element-id="plugins-manager-uninstall-button"
                         as="div"
@@ -335,7 +335,7 @@ export function PluginsManagerBackButton({
                   </Row>
                 )}
               </SplitRow>
-              {value ? (
+              {showUpgradeNotice ? (
                 <Stack my="4" noShrink>
                   <FeatureUpgradeNotice name={`"${plugin.title}" plugin`} />
                 </Stack>

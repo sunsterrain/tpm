@@ -21,7 +21,7 @@ const options = {
 };
 function CodeBlock({ code, children, language, showOpenInCodePen = true }) {
   const { _ } = useLingui();
-  const [showCheckIcon, setFlag] = useState(false);
+  const [showCheckIcon, setShowCheckIcon] = useState(false);
   const divRef = useRef(null);
   return (
     <Stack
@@ -42,9 +42,9 @@ function CodeBlock({ code, children, language, showOpenInCodePen = true }) {
           data-element-id="response-code-block-copy-button"
           onClick={() => {
             navigator.clipboard.writeText(code);
-            setFlag(true);
+            setShowCheckIcon(true);
             setTimeout(() => {
-              setFlag(false);
+              setShowCheckIcon(false);
             }, 2e3);
           }}
           rounded="full"
@@ -135,17 +135,17 @@ function MermaidDiagram({ code }) {
   const { _ } = useLingui();
   const { isDarkMode } = useTheme();
   const [state, setState] = useState(null);
-  const [flag, setFlag] = useState(false);
-  const [count2, setCount] = useState(0);
-  const value =
+  const [isViewerOpen, setIsViewerOpen] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
+  const currentDiagram =
     state?.code === code && state?.isDarkMode === isDarkMode ? state : null;
-  const isMissing = !!value?.error;
+  const isMissing = !!currentDiagram?.error;
   useEffect(() => {
     let objectURL;
     const abortController = new AbortController();
     const setTimeoutResult = setTimeout(async () => {
       try {
-        const value3 = await (function ({ source, isDarkMode, signal }) {
+        const svgMarkup = await (function ({ source, isDarkMode, signal }) {
           const list = promise.then(async () => {
             signal?.throwIfAborted();
             if (source.length > 5e4)
@@ -197,10 +197,10 @@ function MermaidDiagram({ code }) {
                 ?.split(/[\s,]+/)
                 .map(Number);
               if (mapped?.length === 4 && mapped.every(Number.isFinite)) {
-                const [, , value4, value5] = mapped;
-                if (value4 > 0 && value5 > 0) {
-                  documentElement.setAttribute("width", String(value4));
-                  documentElement.setAttribute("height", String(value5));
+                const [, , svgWidth, svgHeight] = mapped;
+                if (svgWidth > 0 && svgHeight > 0) {
+                  documentElement.setAttribute("width", String(svgWidth));
+                  documentElement.setAttribute("height", String(svgHeight));
                 }
               }
               return documentElement.outerHTML;
@@ -217,7 +217,7 @@ function MermaidDiagram({ code }) {
         });
         if (abortController.signal.aborted) return;
         objectURL = URL.createObjectURL(
-          new Blob([value3], {
+          new Blob([svgMarkup], {
             type: "image/svg+xml",
           }),
         );
@@ -243,7 +243,7 @@ function MermaidDiagram({ code }) {
         URL.revokeObjectURL(objectURL);
       }
     };
-  }, [code, isDarkMode, count2]);
+  }, [code, isDarkMode, retryCount]);
   return (
     <div className="not-prose group/mermaid relative my-4 font-sans" dir="ltr">
       <div className="pointer-events-none absolute end-0 top-0 z-10 flex items-center gap-1 rounded-lg bg-white/95 p-1 opacity-0 shadow-sm transition-opacity empty:hidden group-hover/mermaid:pointer-events-auto group-hover/mermaid:opacity-100 group-focus-within/mermaid:pointer-events-auto group-focus-within/mermaid:opacity-100 dark:bg-slate-800/95 [@media(hover:none)]:pointer-events-auto [@media(hover:none)]:opacity-100">
@@ -254,17 +254,17 @@ function MermaidDiagram({ code }) {
             className={buttonClassName}
             onClick={() => {
               setState(null);
-              setCount((previousCount) => previousCount + 1);
+              setRetryCount((previousCount) => previousCount + 1);
             }}
           >
             <Trans id="6gRgw8" /* Retry */ />
           </button>
         ) : null}
-        {value?.url ? (
+        {currentDiagram?.url ? (
           <button
             data-element-id="mermaid-block-fullscreen-button"
             type="button"
-            onClick={() => setFlag(true)}
+            onClick={() => setIsViewerOpen(true)}
             className={buttonClassName}
             aria-label={_({
               id: "OwIqiD" /* Full screen */,
@@ -296,10 +296,10 @@ function MermaidDiagram({ code }) {
         <pre className="m-0 max-h-96 overflow-auto whitespace-pre rounded-lg bg-slate-50 p-4 pt-12 text-xs leading-relaxed text-slate-800 dark:bg-slate-900/50 dark:text-slate-200">
           <code>{code}</code>
         </pre>
-      ) : value?.url ? (
+      ) : currentDiagram?.url ? (
         <Stack overflow="auto" py="2" className="[@media(hover:none)]:pt-10">
           <img
-            src={value.url}
+            src={currentDiagram.url}
             alt={_({
               id: "8PifYj" /* Mermaid diagram */,
             })}
@@ -328,16 +328,16 @@ function MermaidDiagram({ code }) {
           <LoadingSpinner />
         </Stack>
       )}
-      {flag && value?.url ? (
+      {isViewerOpen && currentDiagram?.url ? (
         <ImageViewerDialog
-          src={value.url}
+          src={currentDiagram.url}
           alt={_({
             id: "8PifYj" /* Mermaid diagram */,
           })}
           name="diagram.svg"
           imageClassName={isDarkMode ? "bg-slate-900" : "bg-white"}
-          onClose={() => setFlag(false)}
-          key={value.url}
+          onClose={() => setIsViewerOpen(false)}
+          key={currentDiagram.url}
         />
       ) : null}
     </div>

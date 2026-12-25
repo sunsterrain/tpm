@@ -12,15 +12,15 @@ import { UnderlineButton } from "../components/common/UnderlineButton.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
 export function StorageStatsReportToggleButton() {
   const [state, setState] = useState(null);
-  const [state2, setState2] = useState(null);
-  const [state3, setState3] = useState(null);
-  const [flag, setFlag] = useState(false);
+  const [storageEstimate, setStorageEstimate] = useState(null);
+  const [showStorageDebug, setShowStorageDebug] = useState(null);
+  const [isExpanded, setIsExpanded] = useState(false);
   const chatRuntimeContext = useChatRuntimeContext();
   useEffect(() => {
     (async () => {
-      const state22 = await navigator?.storage?.estimate?.();
-      if (state22) {
-        setState2(state22);
+      const estimateResult = await navigator?.storage?.estimate?.();
+      if (estimateResult) {
+        setStorageEstimate(estimateResult);
       }
     })();
   }, []);
@@ -57,13 +57,13 @@ export function StorageStatsReportToggleButton() {
             <UnderlineButton
               data-element-id="storage-stats-report-toggle-button"
               onClick={() => {
-                setState3((previousState) => !previousState);
+                setShowStorageDebug((previousState) => !previousState);
               }}
             >
               <Trans id="in4V91" /* (View Report) */ />
             </UnderlineButton>
           </Stack>
-          {state3 ? <StorageDebug /> : null}
+          {showStorageDebug ? <StorageDebug /> : null}
           <div>
             <Stack
               my="2"
@@ -98,7 +98,7 @@ export function StorageStatsReportToggleButton() {
           </div>
         </Stack>
       ) : null}
-      {state2 ? (
+      {storageEstimate ? (
         <Stack my="4" textSize="xs">
           <Stack weight="semibold" textSize="sm">
             <Trans id="2tuzFd" /* Local Chat Data: */ />
@@ -115,7 +115,7 @@ export function StorageStatsReportToggleButton() {
             >
               <div
                 style={{
-                  width: `${(state2.usage / state2.quota) * 100}%`,
+                  width: `${(storageEstimate.usage / storageEstimate.quota) * 100}%`,
                 }}
                 className="h-4 w-full bg-red-500 absolute top-0 start-0 bottom-0"
               />
@@ -125,13 +125,17 @@ export function StorageStatsReportToggleButton() {
                 <Trans id="bV4ePT" /* IndexedDB: */ />{" "}
                 <b>
                   {LocalizedFileSizeFormatter(
-                    state2?.usageDetails?.indexedDB || state2?.usage || 0,
+                    storageEstimate?.usageDetails?.indexedDB ||
+                      storageEstimate?.usage ||
+                      0,
                   )}
                 </b>{" "}
               </div>
               <div>
                 <Trans id="ml4bvW" /* Limit: */ />{" "}
-                <b>{LocalizedFileSizeFormatter(state2.quota || 0)}</b>{" "}
+                <b>
+                  {LocalizedFileSizeFormatter(storageEstimate.quota || 0)}
+                </b>{" "}
               </div>
             </SplitRow>
           </div>
@@ -164,16 +168,16 @@ export function StorageStatsReportToggleButton() {
           data-element-id="storage-stats-debug-pages-button"
           type="button"
           className="flex items-center text-sm text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"
-          onClick={() => setFlag((previousFlag) => !previousFlag)}
+          onClick={() => setIsExpanded((previousFlag) => !previousFlag)}
         >
           <ChevronRightIcon
             width={16}
             height={16}
-            className={`me-1 transition-transform ${flag ? "rotate-90 rtl:-rotate-90" : ""}`}
+            className={`me-1 transition-transform ${isExpanded ? "rotate-90 rtl:-rotate-90" : ""}`}
           />
           <Trans id="7lIehl" /* Debug pages */ />
         </button>
-        {flag ? (
+        {isExpanded ? (
           <Stack mt="2" className="ms-5" textSize="sm">
             <TextLink
               data-element-id="storage-stats-debug-storage-link"

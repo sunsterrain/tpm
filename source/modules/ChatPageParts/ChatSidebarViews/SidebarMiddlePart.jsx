@@ -34,7 +34,7 @@ export function SidebarMiddlePart({
   setViewArchivedChats,
   resolvedSidebarTheme,
   getChats,
-  tr2,
+  visibleFolders,
   setFolderCategoryExpanded,
   folderCategoryExpanded,
   setFolderList,
@@ -43,7 +43,7 @@ export function SidebarMiddlePart({
   setSavedFolderOpenState,
   filteredChats,
   moveChatsToFolder,
-  tm2,
+  renderFolder,
   compactSidebarLine,
   renderFolderChildren,
 }) {
@@ -99,7 +99,7 @@ export function SidebarMiddlePart({
             </p>
           </>
         ) : null}
-        {!(viewArchivedChats && tr2.length === 0) && (
+        {!(viewArchivedChats && visibleFolders.length === 0) && (
           <div
             onClick={() => {
               setFolderCategoryExpanded(
@@ -148,7 +148,7 @@ export function SidebarMiddlePart({
                   ) || "")
                 }
               >
-                {tr2.filter((item) => !item.parentID).length}
+                {visibleFolders.filter((item) => !item.parentID).length}
               </span>
             </span>
             <CenteredRow className="jsx-7078ffb922cb3c38" px="2" gap="2">
@@ -349,13 +349,15 @@ export function SidebarMiddlePart({
           moveChatsToFolder={moveChatsToFolder}
         >
           {folderCategoryExpanded
-            ? tr2
+            ? visibleFolders
                 .filter(
                   (item) =>
                     !item.parentID ||
-                    !tr2.some((item2) => item2.id === item.parentID),
+                    !visibleFolders.some(
+                      (visibleFolder) => visibleFolder.id === item.parentID,
+                    ),
                 )
-                .map(tm2)
+                .map(renderFolder)
             : null}
           <DroppableArea
             id="ROOT"

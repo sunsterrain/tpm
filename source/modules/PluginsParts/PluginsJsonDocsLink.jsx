@@ -23,13 +23,13 @@ export function PluginsJsonDocsLink({
   const { serverHostConfig } = useChatRuntimeContext() || {};
   const [isChecked, setIsChecked] = useState(false);
   const [httpAction, setHttpAction] = useState(null);
-  const value2 = useMemo(
+  const isHTTPPlugin = useMemo(
     () => /"implementationType":\s*"http"/g.test(json),
     [json],
   );
   const [variables, setVariables] = useState([]);
   useEffect(() => {
-    if (value2 && isChecked) {
+    if (isHTTPPlugin && isChecked) {
       try {
         const parsed = JSON.parse(json);
         setError("");
@@ -49,8 +49,9 @@ export function PluginsJsonDocsLink({
         );
       }
     }
-  }, [json, value2, isChecked]);
-  const [showPluginsGithubImportForm, setFlag] = useState(false);
+  }, [json, isHTTPPlugin, isChecked]);
+  const [showPluginsGithubImportForm, setShowPluginsGithubImportForm] =
+    useState(false);
   return (
     <Stack fullWidth>
       <div>
@@ -78,7 +79,7 @@ export function PluginsJsonDocsLink({
           data-element-id="plugins-json-github-import-button"
           theme="light-slate"
           onClick={() => {
-            setFlag((previousFlag) => !previousFlag);
+            setShowPluginsGithubImportForm((previousFlag) => !previousFlag);
           }}
         >
           <span>
@@ -89,7 +90,7 @@ export function PluginsJsonDocsLink({
           <PluginsGithubImportForm
             onSuccess={(event) => {
               setValue(JSON.stringify(event, null, 4));
-              setFlag(false);
+              setShowPluginsGithubImportForm(false);
             }}
           />
         ) : null}
@@ -109,7 +110,7 @@ export function PluginsJsonDocsLink({
           rows={10}
         />
       </Stack>
-      {value2 ? (
+      {isHTTPPlugin ? (
         <Stack mt="4">
           <LabeledCheckbox
             data-element-id="plugins-json-test-http-action-checkbox"
@@ -129,7 +130,7 @@ export function PluginsJsonDocsLink({
           />
         </Stack>
       ) : null}
-      {value2 && isChecked && httpAction && !error ? (
+      {isHTTPPlugin && isChecked && httpAction && !error ? (
         <Stack mt="4">
           <PluginsActionVariablesDocsLink
             hideDetails={true}

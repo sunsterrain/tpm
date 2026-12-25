@@ -48,15 +48,17 @@ function McpConnectorCredentialsForm({
   connectionTestFunction,
 }) {
   const { _ } = useLingui();
-  const [showLoadingSpinner, setFlag] = useState(false);
+  const [showLoadingSpinner, setShowLoadingSpinner] = useState(false);
   const [text, setText] = useState("");
-  const [connectorURL, setValue] = useState(credentials?.connectorURL || "");
-  const [connectorAuthToken, setValue2] = useState(
+  const [connectorURL, setConnectorURL] = useState(
+    credentials?.connectorURL || "",
+  );
+  const [connectorAuthToken, setConnectorAuthToken] = useState(
     credentials?.connectorAuthToken || "",
   );
   const [state, setState] = useState(!connectionTestFunction);
   const handleClick = async () => {
-    setFlag(true);
+    setShowLoadingSpinner(true);
     setText("");
     try {
       await connectionTestFunction?.({
@@ -77,10 +79,10 @@ function McpConnectorCredentialsForm({
       );
       setState(false);
     } finally {
-      setFlag(false);
+      setShowLoadingSpinner(false);
     }
   };
-  const callback = () =>
+  const hasUnsavedChanges = () =>
     connectorURL !== (credentials?.connectorURL || "") ||
     connectorAuthToken !== (credentials?.connectorAuthToken || "");
   return (
@@ -109,7 +111,7 @@ function McpConnectorCredentialsForm({
       <div
         className={joinClassNames(
           "text-sm space-y-4 p-4 rounded-lg border border-gray-300 dark:border-gray-500 bg-white dark:bg-zinc-800 shadow-md",
-          callback() ? "outline outline-2 outline-orange-500" : "",
+          hasUnsavedChanges() ? "outline outline-2 outline-orange-500" : "",
         )}
       >
         <Stack fullWidth>
@@ -131,7 +133,7 @@ function McpConnectorCredentialsForm({
               className="dark:border-gray-500 dark:focus:border-blue-500"
               autoComplete="off"
               value={connectorURL}
-              onChange={(event) => setValue(event.target.value)}
+              onChange={(event) => setConnectorURL(event.target.value)}
             />
           </Stack>
         </Stack>
@@ -148,7 +150,7 @@ function McpConnectorCredentialsForm({
               })}
               className="w-full px-3 py-2 border border-gray-300 dark:border-gray-500 dark:focus:border-blue-500 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm dark:bg-zinc-700"
               value={connectorAuthToken}
-              onChange={setValue2}
+              onChange={setConnectorAuthToken}
             />
           </Stack>
         </Stack>
@@ -160,7 +162,7 @@ function McpConnectorCredentialsForm({
         {text ? (
           <div className="text-red-500 text-sm line-clamp-3">{text}</div>
         ) : null}
-        {callback() ? (
+        {hasUnsavedChanges() ? (
           <SplitRow gap="2" my="4">
             <Row justify="start" gap="2">
               {connectionTestFunction ? (
@@ -203,8 +205,8 @@ function McpConnectorCredentialsForm({
               data-element-id="plugins-mcp-connector-discard-button"
               onClick={() => {
                 setState(!connectionTestFunction);
-                setValue(credentials?.connectorURL || "");
-                setValue2(credentials?.connectorAuthToken || "");
+                setConnectorURL(credentials?.connectorURL || "");
+                setConnectorAuthToken(credentials?.connectorAuthToken || "");
               }}
               type="submit"
               variant="danger"

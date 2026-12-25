@@ -1,7 +1,7 @@
 import { SYNCABLE_BLOCK_TYPES } from "../../state/ApplicationConstants.jsx";
 import { captureException } from "@sentry/browser";
 export async function createPresignedURLsForMessageAttachments(presignedURLs) {
-  let value;
+  let presignedURLsByBlobID;
   if (!this.createPresignedBlobURLs) return presignedURLs;
   const filtered = presignedURLs
     .flatMap((presignedURL) => [
@@ -21,7 +21,7 @@ export async function createPresignedURLsForMessageAttachments(presignedURLs) {
       blobIDs: mapped,
       syncedAttachments: filtered,
     });
-    value = new Map(
+    presignedURLsByBlobID = new Map(
       presignedBlobURLs.map((presignedBlobURL) => [
         presignedBlobURL.blobID,
         presignedBlobURL.url,
@@ -35,9 +35,9 @@ export async function createPresignedURLsForMessageAttachments(presignedURLs) {
     captureException(error);
     return presignedURLs;
   }
-  const callback = (presignedURLContent) =>
+  const applyPresignedURLs = (presignedURLContent) =>
     presignedURLContent.map((item) => {
-      const url = value.get(item.sync?.blobID);
+      const url = presignedURLsByBlobID.get(item.sync?.blobID);
       return url
         ? {
             ...item,
@@ -50,10 +50,10 @@ export async function createPresignedURLsForMessageAttachments(presignedURLs) {
     });
   return presignedURLs.map((presignedURL) => {
     const callbackResult = Array.isArray(presignedURL.content)
-      ? callback(presignedURL.content)
+      ? applyPresignedURLs(presignedURL.content)
       : presignedURL.content;
     const callbackResult2 = Array.isArray(presignedURL.metaBlobs)
-      ? callback(presignedURL.metaBlobs)
+      ? applyPresignedURLs(presignedURL.metaBlobs)
       : presignedURL.metaBlobs;
     return {
       ...presignedURL,

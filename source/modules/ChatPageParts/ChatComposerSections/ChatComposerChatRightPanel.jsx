@@ -10,7 +10,7 @@ export function ChatComposerChatRightPanel({
   allowToShowCostEstimation,
   artifactsGroupsMap,
   attachmentRegistry,
-  callback47,
+  checkIsExampleChat,
   chatController,
   chatID,
   chatTitle,
@@ -26,9 +26,9 @@ export function ChatComposerChatRightPanel({
   handleRegenerateTitleClicked,
   handleViewSnapshot,
   isTemporaryChat,
-  isAnonymousUser: matches,
-  matches4,
-  matches5,
+  isAnonymousUser,
+  isDraftEditorOpen,
+  isChatInfoOpen,
   maxLength,
   messages,
   modelInfo,
@@ -39,14 +39,14 @@ export function ChatComposerChatRightPanel({
   selectedMultimodelIDs,
   setPinArtifacts,
   toolInfoLookup,
-  value56,
+  shareArtifact,
 }) {
   return (
     <ChatRightPanel
       open={activePanel !== null}
       maxWidth={activePanel?.maxWidth}
     >
-      {matches4 ? (
+      {isDraftEditorOpen ? (
         <LazyCanvas
           value={content}
           maxLength={maxLength}
@@ -72,10 +72,10 @@ export function ChatComposerChatRightPanel({
             setPinArtifacts(false);
             closePanel();
           }}
-          onShareArtifact={matches ? undefined : value56}
-          isExampleChat={callback47()}
+          onShareArtifact={isAnonymousUser ? undefined : shareArtifact}
+          isExampleChat={checkIsExampleChat()}
         />
-      ) : matches5 ? (
+      ) : isChatInfoOpen ? (
         <LazyChatFilesPanel
           chatID={chatID}
           modelInfo={modelInfo}

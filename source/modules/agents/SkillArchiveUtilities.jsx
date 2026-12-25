@@ -25,27 +25,27 @@ const indexResourcesFromZipBlob = async (prebuiltZip) => {
     throw Error("indexResourcesFromZipBlob: expected a Blob.");
   const jSZip = await loadJSZip();
   const items = await jSZip.loadAsync(await prebuiltZip.arrayBuffer());
-  const items2 = [];
+  const zipEntries = [];
   items.forEach((item, index) => {
     if (!index.dir) {
-      items2.push({
+      zipEntries.push({
         relPath: item,
         entry: index,
       });
     }
   });
-  const items3 = await Promise.all(
-    items2.map(async ({ relPath, entry }) => {
-      const value2 = await entry.async("uint8array");
+  const skillFiles = await Promise.all(
+    zipEntries.map(async ({ relPath, entry }) => {
+      const fileBytes = await entry.async("uint8array");
       return {
         path: relPath,
         mimeType: getMimeTypeForPath(relPath),
-        size: value2.byteLength,
+        size: fileBytes.byteLength,
       };
     }),
   );
-  items3.sort((left, right) => left.path.localeCompare(right.path));
-  return items3;
+  skillFiles.sort((left, right) => left.path.localeCompare(right.path));
+  return skillFiles;
 };
 const readSkillZip = async (file) => {
   let inputZip;
@@ -71,10 +71,10 @@ const readSkillZip = async (file) => {
 };
 import "./SkillArchiveUtilitiesParts/handleInputZipAllPaths.jsx";
 const readSkillManifest = async (inputZip) => {
-  const value2 = inputZip.file("manifest.json");
-  if (!value2) return new Map();
+  const manifestFile = inputZip.file("manifest.json");
+  if (!manifestFile) return new Map();
   try {
-    const parsed = JSON.parse(await value2.async("string"));
+    const parsed = JSON.parse(await manifestFile.async("string"));
     if (!Array.isArray(parsed?.skills)) return new Map();
     return new Map(
       parsed.skills
@@ -126,9 +126,9 @@ const readSkillMarkdownFile = async ({ file }) => {
 };
 import { readSkillArchive } from "./SkillArchiveUtilitiesParts/readSkillArchive.jsx";
 const SIGN_IN_REQUIRED_CODE = "sign_in_required";
-const readResponseUserMessage = async (fetchResult, value2) => {
+const readResponseUserMessage = async (fetchResult, fallbackMessage) => {
   const responseData = await fetchResult.json().catch(() => ({}));
-  return responseData?.userMessage || value2;
+  return responseData?.userMessage || fallbackMessage;
 };
 import { fetchSkillsFromGithub } from "./SkillArchiveUtilitiesParts/handleUrls.jsx";
 const saveBlobAndGetID = async (blob) => {
@@ -206,7 +206,9 @@ const useAvailablePlugins = ({ preloadedInstalledPlugins = null } = {}) => {
             deprecatedMessage,
           };
         const found = BuiltInPluginCatalog.find(
-          (item2) => item2.uuid === item.sourceUUID || item2.uuid === item.uuid,
+          (builtInPlugin) =>
+            builtInPlugin.uuid === item.sourceUUID ||
+            builtInPlugin.uuid === item.uuid,
         );
         return found
           ? {
@@ -250,9 +252,9 @@ const useAvailablePlugins = ({ preloadedInstalledPlugins = null } = {}) => {
     activatePlugins,
     setActivatePlugins,
     pluginsLoaded,
-    installBuiltInPlugins: async (value4) => {
+    installBuiltInPlugins: async (pluginUUIDs) => {
       const filtered = BuiltInPluginCatalog.filter((item) =>
-        value4.includes(item.uuid),
+        pluginUUIDs.includes(item.uuid),
       );
       const filtered2 = filtered.filter((item) => isSkillPlugin(item));
       for (const item of filtered2) {
@@ -285,7 +287,7 @@ const useAvailablePlugins = ({ preloadedInstalledPlugins = null } = {}) => {
             },
       );
       setInstalledPlugins((previousInstalledPlugins) => {
-        const value5 = previousInstalledPlugins.flatMap(
+        const installedPluginUUIDs = previousInstalledPlugins.flatMap(
           (previousInstalledPlugin) =>
             [
               previousInstalledPlugin.uuid,
@@ -294,7 +296,9 @@ const useAvailablePlugins = ({ preloadedInstalledPlugins = null } = {}) => {
         );
         return [
           ...previousInstalledPlugins,
-          ...mapped2.filter((item) => !value5.includes(item.sourceUUID)),
+          ...mapped2.filter(
+            (item) => !installedPluginUUIDs.includes(item.sourceUUID),
+          ),
         ];
       });
       return mapped2;

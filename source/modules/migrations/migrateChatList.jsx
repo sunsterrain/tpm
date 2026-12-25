@@ -1,10 +1,10 @@
 import { tryParseJson } from "../ChatUtilities.jsx";
 import { getLocalStorage } from "../Storage.jsx";
 export const migrateChatList = async () => {
-  const value = tryParseJson(getLocalStorage().getItem("TM_useChatList"));
-  if (!value || !Array.isArray(value)) return;
+  const storedChats = tryParseJson(getLocalStorage().getItem("TM_useChatList"));
+  if (!storedChats || !Array.isArray(storedChats)) return;
   let count = 0;
-  value.forEach((item) => {
+  storedChats.forEach((item) => {
     if (item?.documentText) {
       delete item.documentText;
       count++;
@@ -16,6 +16,6 @@ export const migrateChatList = async () => {
   });
   if (count > 0) {
     console.log("migrateDeleteDocumentTextOutOfChatListLocalStorage:", count);
-    getLocalStorage().setItem("TM_useChatList", JSON.stringify(value));
+    getLocalStorage().setItem("TM_useChatList", JSON.stringify(storedChats));
   }
 };

@@ -1,8 +1,8 @@
 const PLUGIN_VARIABLES_REGEX = /{(\w+)}/;
 const splitUrlTemplate = (text) => {
-  const [text2, ...items] = text.split("?");
+  const [variableExpression, ...items] = text.split("?");
   const joined = items.join("?");
-  const parts = text2.split(/(?<![/])[/](?![/])/);
+  const parts = variableExpression.split(/(?<![/])[/](?![/])/);
   const part = parts[0];
   const joined2 = parts.slice(1).join("/");
   return {
@@ -10,22 +10,24 @@ const splitUrlTemplate = (text) => {
     path: (joined2 ? "/" + joined2 : "") + (joined ? "?" + joined : ""),
   };
 };
-const interpolatePluginVariables = (text, settingValues = {}, value3) => {
+const interpolatePluginVariables = (text, settingValues = {}, options) => {
   if (!text || typeof text != "string") return "";
   const RegExpResult = RegExp(PLUGIN_VARIABLES_REGEX, "g");
-  return text.replace(RegExpResult, (match, value5) => {
+  return text.replace(RegExpResult, (match, variableName) => {
     const match2 =
-      settingValues[value5] !== undefined ? settingValues[value5] : match;
-    return value3?.urlEncoding ? encodeURIComponent(match2) : match2;
+      settingValues[variableName] !== undefined
+        ? settingValues[variableName]
+        : match;
+    return options?.urlEncoding ? encodeURIComponent(match2) : match2;
   });
 };
 function parseAndReplaceJSON(text, variables) {
   const RegExpResult = RegExp(PLUGIN_VARIABLES_REGEX, "g");
   return JSON.parse(
-    text.replace(RegExpResult, (match, value4) => {
+    text.replace(RegExpResult, (match, variableName) => {
       const value2Entry =
-        typeof variables[value4] == "string"
-          ? variables[value4].replace(
+        typeof variables[variableName] == "string"
+          ? variables[variableName].replace(
               /[\\"\u0000-\u001F\u2028\u2029]/g,
               function (match) {
                 switch (match) {
@@ -55,10 +57,10 @@ function parseAndReplaceJSON(text, variables) {
                 }
               },
             )
-          : typeof variables[value4] == "object" ||
-              typeof variables[value4] == "array"
-            ? JSON.stringify(variables[value4])
-            : variables[value4];
+          : typeof variables[variableName] == "object" ||
+              typeof variables[variableName] == "array"
+            ? JSON.stringify(variables[variableName])
+            : variables[variableName];
       return value2Entry !== undefined ? value2Entry : match;
     }),
   );

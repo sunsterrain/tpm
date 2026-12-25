@@ -14,25 +14,25 @@ export const buildFolderTree = (items, { folderOpenState } = {}) => {
       children.push(options[item.id]);
     }
   });
-  const callback = (children, depth = 0) => {
-    let items4 = [];
+  const flattenFolders = (children, depth = 0) => {
+    let flattened = [];
     for (const item of children.sort(
       (left, right) => (left.order || 0) - (right.order || 0),
     )) {
-      const options3 = {
+      const folderWithDepth = {
         ...item,
         depth,
       };
-      items4.push(options3);
+      flattened.push(folderWithDepth);
       if (
         folderOpenState
           ? folderOpenState[item.id] && item.children.length > 0
           : item.children.length > 0
       ) {
-        items4 = items4.concat(callback(item.children, depth + 1));
+        flattened = flattened.concat(flattenFolders(item.children, depth + 1));
       }
     }
-    return items4;
+    return flattened;
   };
-  return callback(children);
+  return flattenFolders(children);
 };

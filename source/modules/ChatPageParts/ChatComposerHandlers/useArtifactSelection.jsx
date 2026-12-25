@@ -8,7 +8,7 @@ function useArtifactSelection({
   onSelect,
   onClose,
 }) {
-  const ref3 = useRef(false);
+  const shouldShowLatest = useRef(false);
   const items = useMemo(
     () =>
       messages
@@ -25,9 +25,9 @@ function useArtifactSelection({
     for (let index = items.length - 1; index >= 0; index--) {
       const item = items[index];
       const PluginIdentityResult = PluginIdentity(item);
-      const items2 = map.get(PluginIdentityResult);
-      if (items2) {
-        items2.unshift(item);
+      const versions = map.get(PluginIdentityResult);
+      if (versions) {
+        versions.unshift(item);
       } else {
         map.set(PluginIdentityResult, [item]);
       }
@@ -37,8 +37,8 @@ function useArtifactSelection({
   const artifactVersions = useMemo(() => {
     const map = new Map();
     for (const artifactsGroup of artifactsGroupsMap.values())
-      artifactsGroup.forEach((item2, index) => {
-        map.set(item2.uuid, {
+      artifactsGroup.forEach((artifact, index) => {
+        map.set(artifact.uuid, {
           versionNumber: index + 1,
           versionCount: artifactsGroup.length,
         });
@@ -54,11 +54,11 @@ function useArtifactSelection({
     [items, onSelect],
   );
   const showNextLatestArtifact = useCallback(() => {
-    ref3.current = true;
+    shouldShowLatest.current = true;
   }, []);
   useEffect(() => {
-    if (ref3.current) {
-      ref3.current = false;
+    if (shouldShowLatest.current) {
+      shouldShowLatest.current = false;
       if (items.length && autoOpenEnabled && window.innerWidth >= 1024) {
         onSelect(items[items.length - 1].uuid);
       }

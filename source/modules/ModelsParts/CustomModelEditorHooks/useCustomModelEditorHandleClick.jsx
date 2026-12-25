@@ -23,30 +23,30 @@ export function useCustomModelEditorHandleClick({
   showProxyOptions,
 }) {
   const [state, setState] = useState(customModel?.id || uuidv4());
-  const [el, callback2] = useState(customModel?.title || "");
-  const [customModelDescription, setValue] = useState(
+  const [modelTitle, setModelTitle] = useState(customModel?.title || "");
+  const [customModelDescription, setCustomModelDescription] = useState(
     customModel?.description || "",
   );
   const [src, setSrc] = useState(customModel?.iconUrl || "");
-  const [endpoint, setState2] = useState(customModel?.endpoint || "");
-  const [contextLength, setValue3] = useState(
+  const [endpoint, setEndpoint] = useState(customModel?.endpoint || "");
+  const [contextLength, setContextLength] = useState(
     customModel?.contextLength || 128e3,
   );
-  const [modelID, setValue4] = useState(customModel?.modelID || "");
-  const [apiType, setState3] = useState(customModel?.apiType || "openai");
-  const [useProxy, setState4] = useState(customModel?.useProxy ?? false);
+  const [modelID, setModelID] = useState(customModel?.modelID || "");
+  const [apiType, setApiType] = useState(customModel?.apiType || "openai");
+  const [useProxy, setUseProxy] = useState(customModel?.useProxy ?? false);
   const [text, setText] = useState("");
   const filtered =
     customModel?.headerRows?.filter(
       (headerRow) => headerRow.isAuthHeader === true,
     ) || [];
-  const [filteredHeaderRows, setState5] = useState(
+  const [filteredHeaderRows, setFilteredHeaderRows] = useState(
     customModel?.headerRows?.filter(
       (headerRow) => headerRow.isAuthHeader !== true,
     ) || [],
   );
-  const [bodyRows, setState6] = useState(customModel?.bodyRows || []);
-  const [state7, setState7] = useState(
+  const [bodyRows, setBodyRows] = useState(customModel?.bodyRows || []);
+  const [authType, setAuthType] = useState(
     filtered.length === 0
       ? "no-auth"
       : filtered.some(
@@ -58,7 +58,7 @@ export function useCustomModelEditorHandleClick({
         ? "aws-credentials"
         : "api-key-header",
   );
-  const [filtered3, setState8] = useState(
+  const [filtered3, setFiltered3] = useState(
     filtered.length > 0
       ? filtered
       : [
@@ -69,37 +69,37 @@ export function useCustomModelEditorHandleClick({
           },
         ],
   );
-  const [pluginSupported, setState9] = useState(
+  const [pluginSupported, setPluginSupported] = useState(
     customModel?.pluginSupported ?? false,
   );
-  const [visionSupported, setState10] = useState(
+  const [visionSupported, setVisionSupported] = useState(
     customModel?.visionSupported ?? false,
   );
-  const [pdfSupported, setState11] = useState(
+  const [pdfSupported, setPdfSupported] = useState(
     customModel?.pdfSupported ?? false,
   );
-  const [externalImageURLSupported, setState12] = useState(
+  const [externalImageURLSupported, setExternalImageURLSupported] = useState(
     customModel?.externalImageURLSupported ?? true,
   );
-  const [systemMessageSupported, setState13] = useState(
+  const [systemMessageSupported, setSystemMessageSupported] = useState(
     customModel?.systemMessageSupported ?? true,
   );
-  const [streamOutputSupported, setState14] = useState(
+  const [streamOutputSupported, setStreamOutputSupported] = useState(
     customModel?.streamOutputSupported ?? true,
   );
-  const [thinkingSupported, setState15] = useState(
+  const [thinkingSupported, setThinkingSupported] = useState(
     customModel?.thinkingSupported ?? false,
   );
-  const [promptCachingSupported, setState16] = useState(
+  const [promptCachingSupported, setPromptCachingSupported] = useState(
     customModel?.promptCachingSupported ?? false,
   );
-  const [providerTools, setState17] = useState(
+  const [providerTools, setProviderTools] = useState(
     customModel?.providerTools || [],
   );
   const [enabled, setEnabled] = useState(
     customModel?.useTypingMindProxy ?? false,
   );
-  const [state18, setState18] = useState(
+  const [proxyExpiryHours, setProxyExpiryHours] = useState(
     customModel?.expireTypingMindProxyAt
       ? Math.max(
           0,
@@ -107,14 +107,14 @@ export function useCustomModelEditorHandleClick({
         )
       : null,
   );
-  const [id, setState19] = useState(items[0].id);
-  const [value5, setValue5] = useState("");
-  const [value6, setValue6] = useState("");
+  const [id, setId] = useState(items[0].id);
+  const [jsonText, setJsonText] = useState("");
+  const [openRouterAPIKey, setOpenRouterAPIKey] = useState("");
   const [models, setModels] = useState([]);
   const [selectedOrModels, setSelectedOrModels] = useState([]);
   const [isDisabled, setIsDisabled] = useState(false);
-  const [flag2, setFlag] = useState(false);
-  const [modelPricingEntry, setRecord] = useState({
+  const [isAddingModels, setIsAddingModels] = useState(false);
+  const [modelPricingEntry, setModelPricingEntry] = useState({
     prompt: customModel?.pricePerMillionTokens?.prompt?.toString() || "",
     completion:
       customModel?.pricePerMillionTokens?.completion?.toString() || "",
@@ -128,35 +128,35 @@ export function useCustomModelEditorHandleClick({
   const enabled22 =
     !customModel || (customModel?.capabilitiesAutoCheck ?? false);
   const [enabled2, setEnabled2] = useState(enabled22);
-  const [supportedParameters, setState20] = useState(
+  const [supportedParameters, setSupportedParameters] = useState(
     customModel?.supportedParameters || getParameterGroup(apiType) || [],
   );
-  const [id2, setText2] = useState("authentication");
-  const [response, setRecord2] = useState({
+  const [selectedTabID, setSelectedTabID] = useState("authentication");
+  const [response, setResponse] = useState({
     status: "idle",
     result: null,
   });
   const divRef = useRef(null);
   const isMissing = !!customModel;
   const {
-    callback5,
-    handleProbeModelCapabilities: callback7,
-    handleImportModelJson: callback9,
+    callback5: hasAWSCredentials,
+    handleProbeModelCapabilities,
+    handleImportModelJson,
     filtered2,
     customModelTestingOptions,
   } = useCustomModelTesting({
     _,
     getParameterGroup,
-    el,
+    el: modelTitle,
     enabled,
     enabled2,
     error,
     i18n,
     modelPricingEntry,
     runTestFromServer,
-    setRecord2,
+    setRecord2: setResponse,
     setText,
-    setText2,
+    setText2: setSelectedTabID,
     showPricingInput,
     showProxyOptions,
     src,
@@ -169,29 +169,29 @@ export function useCustomModelEditorHandleClick({
     thinkingSupported,
     promptCachingSupported,
     providerTools,
-    state18,
+    state18: proxyExpiryHours,
     id,
     endpoint,
     supportedParameters,
     apiType,
     filteredHeaderRows,
     bodyRows,
-    state7,
+    state7: authType,
     filtered: filtered3,
     pluginSupported,
     customModelDescription,
     contextLength,
     modelID,
-    value5,
+    value5: jsonText,
   });
   const handleSaveCustomModel = (customModelTestingOptions) =>
     saveCustomModel(
       {
         _,
-        callback2,
+        callback2: setModelTitle,
         getParameterGroup,
-        callback5,
-        el,
+        callback5: hasAWSCredentials,
+        el: modelTitle,
         enabled22,
         isMissing,
         onAdd,
@@ -199,21 +199,21 @@ export function useCustomModelEditorHandleClick({
         onUpdate,
         setEnabled,
         setEnabled2,
-        setRecord,
+        setRecord: setModelPricingEntry,
         setSrc,
         setState,
-        setState12,
-        setState18,
-        setState2,
-        setState20,
-        setState3,
-        setState4,
-        setState5,
-        setState6,
+        setState12: setExternalImageURLSupported,
+        setState18: setProxyExpiryHours,
+        setState2: setEndpoint,
+        setState20: setSupportedParameters,
+        setState3: setApiType,
+        setState4: setUseProxy,
+        setState5: setFilteredHeaderRows,
+        setState6: setBodyRows,
         setText,
-        setValue2: setValue,
-        setValue3,
-        setValue4,
+        setValue2: setCustomModelDescription,
+        setValue3: setContextLength,
+        setValue4: setModelID,
         id,
         endpoint,
         apiType,
@@ -225,7 +225,7 @@ export function useCustomModelEditorHandleClick({
     setLocked(true);
     setText("");
     try {
-      const customModelTestingOptions = await callback9();
+      const customModelTestingOptions = await handleImportModelJson();
       await handleSaveCustomModel(customModelTestingOptions);
     } catch (error) {
       console.error(error);
@@ -236,24 +236,24 @@ export function useCustomModelEditorHandleClick({
   };
   const handleTestCustomModel = () =>
     testCustomModel({
-      callback7,
-      callback9,
+      callback7: handleProbeModelCapabilities,
+      callback9: handleImportModelJson,
       divRef,
       i18n,
       setLocked,
-      setRecord2,
-      setState10,
-      setState11,
-      setState12,
-      setState13,
-      setState14,
-      setState15,
-      setState16,
-      setState17,
-      setState20,
-      setState9,
+      setRecord2: setResponse,
+      setState10: setVisionSupported,
+      setState11: setPdfSupported,
+      setState12: setExternalImageURLSupported,
+      setState13: setSystemMessageSupported,
+      setState14: setStreamOutputSupported,
+      setState15: setThinkingSupported,
+      setState16: setPromptCachingSupported,
+      setState17: setProviderTools,
+      setState20: setSupportedParameters,
+      setState9: setPluginSupported,
       setText,
-      setText2,
+      setText2: setSelectedTabID,
     });
   const handleSaveCustomModel3 = async () => {
     setLocked(true);
@@ -267,7 +267,7 @@ export function useCustomModelEditorHandleClick({
       setLocked(false);
     }
   };
-  const callback14 = async () => {
+  const testOrSaveCustomModel = async () => {
     if (id === "input-manually" && enabled2) {
       if (response.status === "completed") {
         await handleSaveCustomModel3();
@@ -285,7 +285,7 @@ export function useCustomModelEditorHandleClick({
       const response = await fetch("https://openrouter.ai/api/v1/models/user", {
         method: "GET",
         headers: {
-          Authorization: `Bearer ${value6}`,
+          Authorization: `Bearer ${openRouterAPIKey}`,
           "Content-Type": "application/json",
         },
       });
@@ -320,16 +320,16 @@ export function useCustomModelEditorHandleClick({
   };
   return {
     handleSaveCustomModel: handleSaveCustomModel2,
-    callback14,
-    callback2,
+    callback14: testOrSaveCustomModel,
+    callback2: setModelTitle,
     getParameterGroup,
     divRef,
-    el,
+    el: modelTitle,
     enabled,
     enabled2,
     enabled22,
     filtered2,
-    flag2,
+    flag2: isAddingModels,
     handleClick,
     isDisabled,
     isMissing,
@@ -339,38 +339,38 @@ export function useCustomModelEditorHandleClick({
     selectedOrModels,
     setEnabled,
     setEnabled2,
-    setFlag2: setFlag,
+    setFlag2: setIsAddingModels,
     setModels,
-    setRecord,
-    setRecord2,
+    setRecord: setModelPricingEntry,
+    setRecord2: setResponse,
     setSelectedOrModels,
     setSrc,
-    setState10,
-    setState11,
-    setState12,
-    setState13,
-    setState14,
-    setState15,
-    setState16,
-    setState17,
-    setState18,
-    setState19,
-    setState2,
-    setState20,
-    setState3,
-    setState4,
-    setState5,
-    setState6,
-    setState7,
-    setState8,
-    setState9,
+    setState10: setVisionSupported,
+    setState11: setPdfSupported,
+    setState12: setExternalImageURLSupported,
+    setState13: setSystemMessageSupported,
+    setState14: setStreamOutputSupported,
+    setState15: setThinkingSupported,
+    setState16: setPromptCachingSupported,
+    setState17: setProviderTools,
+    setState18: setProxyExpiryHours,
+    setState19: setId,
+    setState2: setEndpoint,
+    setState20: setSupportedParameters,
+    setState3: setApiType,
+    setState4: setUseProxy,
+    setState5: setFilteredHeaderRows,
+    setState6: setBodyRows,
+    setState7: setAuthType,
+    setState8: setFiltered3,
+    setState9: setPluginSupported,
     setText,
-    setText2,
-    setValue2: setValue,
-    setValue3,
-    setValue4,
-    setValue5,
-    setValue6,
+    setText2: setSelectedTabID,
+    setValue2: setCustomModelDescription,
+    setValue3: setContextLength,
+    setValue4: setModelID,
+    setValue5: setJsonText,
+    setValue6: setOpenRouterAPIKey,
     src,
     visionSupported,
     pdfSupported,
@@ -380,22 +380,22 @@ export function useCustomModelEditorHandleClick({
     thinkingSupported,
     promptCachingSupported,
     providerTools,
-    state18,
+    state18: proxyExpiryHours,
     id,
     endpoint,
     supportedParameters,
     apiType,
     filteredHeaderRows,
     bodyRows,
-    state7,
+    state7: authType,
     filtered: filtered3,
     pluginSupported,
     text,
-    id2,
+    id2: selectedTabID,
     customModelDescription,
     contextLength,
     modelID,
-    value5,
-    value6,
+    value5: jsonText,
+    value6: openRouterAPIKey,
   };
 }

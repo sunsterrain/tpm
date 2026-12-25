@@ -18,16 +18,20 @@ export function processMessages({ messages, mode }) {
       break;
     }
     if (Array.isArray(listEntry.content)) {
-      for (let index2 = listEntry.content.length - 1; index2 >= 0; index2--) {
-        const value = listEntry.content[index2];
+      for (
+        let partIndex = listEntry.content.length - 1;
+        partIndex >= 0;
+        partIndex--
+      ) {
+        const contentPart = listEntry.content[partIndex];
         if (
-          value.type !== "thinking" &&
-          (value.type !== "text" ||
-            typeof value.text != "string" ||
-            value.text.trim())
+          contentPart.type !== "thinking" &&
+          (contentPart.type !== "text" ||
+            typeof contentPart.text != "string" ||
+            contentPart.text.trim())
         ) {
-          listEntry.content[index2] = {
-            ...value,
+          listEntry.content[partIndex] = {
+            ...contentPart,
             cache_control: options,
           };
           return list;

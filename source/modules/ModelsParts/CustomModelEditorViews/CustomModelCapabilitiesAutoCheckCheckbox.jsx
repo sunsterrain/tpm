@@ -13,8 +13,8 @@ export function CustomModelCapabilitiesAutoCheckCheckbox({
   enabled2,
   setEnabled2: setEnabled,
   locked,
-  Z10,
-  tD: tD2,
+  _,
+  tD: renderCapabilityCheckbox,
   enabled,
   setState,
   response,
@@ -34,7 +34,7 @@ export function CustomModelCapabilitiesAutoCheckCheckbox({
   setState8: setState7,
   providerTools,
   setState9: setState8,
-  Q10,
+  Q10: parameterDefinitions,
   getParameterGroup,
   apiType,
   to,
@@ -47,10 +47,10 @@ export function CustomModelCapabilitiesAutoCheckCheckbox({
         enabled={enabled2}
         setEnabled={(enabled) => setEnabled(enabled)}
         locked={locked}
-        label={Z10({
+        label={_({
           id: "h4bebP" /* Auto check capabilities on save */,
         })}
-        description={Z10({
+        description={_({
           id: "QNEYi_" /* A few test requests will be sent when saving to detect supported features. This may use a... */,
         })}
       />
@@ -60,98 +60,98 @@ export function CustomModelCapabilitiesAutoCheckCheckbox({
             <Trans id="PpZkda" /* Features */ />
           </ModelSectionHeading>
           <Stack mt="3" space="3">
-            {tD2({
+            {renderCapabilityCheckbox({
               key: "systemMessageSupported",
               enabled,
               setEnabled: setState,
-              label: Z10({
+              label: _({
                 id: "0PIl7J" /* Support System Role */,
               }),
-              description: Z10({
+              description: _({
                 id: "gLOEtC" /* Enable if the model supports the "system" role. */,
               }),
               checkValue: response.result?.features?.systemMessageSupported,
             })}
-            {tD2({
+            {renderCapabilityCheckbox({
               key: "streamOutputSupported",
               enabled: enabled3,
               setEnabled: setState2,
-              label: Z10({
+              label: _({
                 id: "BxntUw" /* Support Streaming Output */,
               }),
-              description: Z10({
+              description: _({
                 id: "jdrKSV" /* Enable if the model supports streaming output ("stream": true). */,
               }),
               checkValue: response.result?.features?.streamOutputSupported,
             })}
-            {tD2({
+            {renderCapabilityCheckbox({
               key: "pluginSupported",
               enabled: enabled4,
               setEnabled: setState3,
-              label: Z10({
+              label: _({
                 id: "tPXGEg" /* Support Plugins */,
               }),
-              description: Z10({
+              description: _({
                 id: "JU7IcQ" /* Enable if the model supports the functions or tools call. */,
               }),
               checkValue: response.result?.features?.pluginSupported,
             })}
-            {tD2({
+            {renderCapabilityCheckbox({
               key: "visionSupported",
               enabled: enabled5,
               setEnabled: setState4,
-              label: Z10({
+              label: _({
                 id: "UfnV0Z" /* Support Image Input */,
               }),
-              description: Z10({
+              description: _({
                 id: "oOoBur" /* Enable if the model supports image input. */,
               }),
               checkValue: response.result?.features?.visionSupported,
             })}
-            {tD2({
+            {renderCapabilityCheckbox({
               key: "pdfSupported",
               enabled: enabled6,
               setEnabled: setState5,
-              label: Z10({
+              label: _({
                 id: "dFwe1M" /* Support PDF Input */,
               }),
-              description: Z10({
+              description: _({
                 id: "n3Q6KL" /* Enable if the model accepts PDF files as native input. */,
               }),
               checkValue: response.result?.features?.pdfSupported,
             })}
-            {tD2({
+            {renderCapabilityCheckbox({
               key: "externalImageURLSupported",
               enabled: enabled7,
               setEnabled: e_2,
-              label: Z10({
+              label: _({
                 id: "-CTlT4" /* Support External Image URLs */,
               }),
-              description: Z10({
+              description: _({
                 id: "uNbXuf" /* Enable if the model accepts images provided as URLs. */,
               }),
               checkValue: response.result?.features?.externalImageURLSupported,
             })}
-            {tD2({
+            {renderCapabilityCheckbox({
               key: "thinkingSupported",
               enabled: enabled8,
               setEnabled: setState6,
-              label: Z10({
+              label: _({
                 id: "UNtDNS" /* Support Thinking */,
               }),
-              description: Z10({
+              description: _({
                 id: "RmQpTX" /* Enable if the model supports extended thinking/reasoning mode. */,
               }),
               checkValue: response.result?.features?.thinkingSupported,
             })}
-            {tD2({
+            {renderCapabilityCheckbox({
               key: "promptCachingSupported",
               enabled: enabled9,
               setEnabled: setState7,
-              label: Z10({
+              label: _({
                 id: "VRXmOS" /* Support Prompt Caching */,
               }),
-              description: Z10({
+              description: _({
                 id: "7r867J" /* Enable if the model supports prompt caching to reduce latency and cost. */,
               }),
               checkValue: response.result?.features?.promptCachingSupported,
@@ -175,7 +175,7 @@ export function CustomModelCapabilitiesAutoCheckCheckbox({
           </Paragraph>
           <Stack mt="3" space="3">
             {providerToolDefinitions.map((providerToolDefinition) =>
-              tD2({
+              renderCapabilityCheckbox({
                 key: providerToolDefinition.id,
                 enabled: providerTools.includes(providerToolDefinition.id),
                 setEnabled: () => {
@@ -210,32 +210,32 @@ export function CustomModelCapabilitiesAutoCheckCheckbox({
             gap={3}
             mt="3"
           >
-            {Q10.filter((item) =>
-              getParameterGroup(apiType).includes(item.id),
-            ).map((item) => (
-              <Row gap="1" key={item.id}>
-                {tD2({
-                  key: item.id,
-                  enabled: to.includes(item.id),
-                  setEnabled: () => {
-                    setState9((items) =>
-                      items.includes(item.id)
-                        ? items.filter((id) => id !== item.id)
-                        : [...items, item.id],
-                    );
-                  },
-                  label: item.title,
-                  checkValue: response.result?.supportedParameters?.[item.id],
-                })}
-                <span
-                  data-tooltip-id="global"
-                  data-tooltip-content={item.description}
-                  data-tooltip-place="top"
-                >
-                  <HelpCircleIcon className="text-gray-400" />
-                </span>
-              </Row>
-            ))}
+            {parameterDefinitions
+              .filter((item) => getParameterGroup(apiType).includes(item.id))
+              .map((item) => (
+                <Row gap="1" key={item.id}>
+                  {renderCapabilityCheckbox({
+                    key: item.id,
+                    enabled: to.includes(item.id),
+                    setEnabled: () => {
+                      setState9((items) =>
+                        items.includes(item.id)
+                          ? items.filter((id) => id !== item.id)
+                          : [...items, item.id],
+                      );
+                    },
+                    label: item.title,
+                    checkValue: response.result?.supportedParameters?.[item.id],
+                  })}
+                  <span
+                    data-tooltip-id="global"
+                    data-tooltip-content={item.description}
+                    data-tooltip-place="top"
+                  >
+                    <HelpCircleIcon className="text-gray-400" />
+                  </span>
+                </Row>
+              ))}
           </ResponsiveGrid>
         </Stack>
       </Stack>

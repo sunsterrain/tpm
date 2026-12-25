@@ -13,10 +13,10 @@ export function UsageLimitProgress({ userID }) {
       ? `/api/hosted/usage-limit-progress?userID=${encodeURIComponent(userID)}`
       : "/api/hosted-users/usage-limit-progress";
     const [state, setState] = useState(null);
-    const [loading, setFlag] = useState(true);
+    const [loading, setLoading] = useState(true);
     const [text, setText] = useState("");
     const refresh = useCallback(async () => {
-      setFlag(true);
+      setLoading(true);
       setText("");
       try {
         const response = await fetch(url);
@@ -33,7 +33,7 @@ export function UsageLimitProgress({ userID }) {
         setText(i18n._(messageFWsBTs));
         console.error(error);
       } finally {
-        setFlag(false);
+        setLoading(false);
       }
     }, [url]);
     useEffect(() => {

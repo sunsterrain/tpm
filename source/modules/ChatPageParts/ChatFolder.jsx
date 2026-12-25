@@ -57,7 +57,7 @@ export const ChatFolder = ({
   setOpen,
   compactStyle,
 }) => {
-  const [showCenteredRow, setFlag] = useState(false);
+  const [showCenteredRow, setShowCenteredRow] = useState(false);
   const [state, setState] = useState(
     folder?.title ||
       i18n._({
@@ -66,8 +66,8 @@ export const ChatFolder = ({
   );
   const ref = useRef(null);
   const spanRef = useRef(null);
-  const ref2 = useRef(false);
-  const [flag2, setFlag2] = useState(false);
+  const hasAutoStartedEditRef = useRef(false);
+  const [isTitleTruncated, setIsTitleTruncated] = useState(false);
   const chatRuntimeContext = useChatRuntimeContext();
   const model = isChatFeatureEnabled(
     "modelSettings",
@@ -84,14 +84,14 @@ export const ChatFolder = ({
       syncedAt: null,
     });
     setState(undefined);
-    setFlag(false);
+    setShowCenteredRow(false);
   };
   const handleClick2 = () => {
     setState(undefined);
-    setFlag(false);
+    setShowCenteredRow(false);
   };
-  const callback = useCallback(() => {
-    setFlag(true);
+  const startEditing = useCallback(() => {
+    setShowCenteredRow(true);
     setState(folder.title);
     setTimeout(() => {
       ref.current.focus();
@@ -99,17 +99,19 @@ export const ChatFolder = ({
     }, 100);
   }, [folder.title]);
   useEffect(() => {
-    if (!(!isNewlyCreated || ref2.current || showCenteredRow)) {
-      ref2.current = true;
-      callback();
+    if (
+      !(!isNewlyCreated || hasAutoStartedEditRef.current || showCenteredRow)
+    ) {
+      hasAutoStartedEditRef.current = true;
+      startEditing();
       onEditStarted?.();
     }
-  }, [isNewlyCreated, showCenteredRow, onEditStarted, callback]);
+  }, [isNewlyCreated, showCenteredRow, onEditStarted, startEditing]);
   const localizeExamplesFolderTitleResult = localizeExamplesFolderTitle(folder);
   useEffect(() => {
     if (spanRef.current) {
       const current = spanRef.current;
-      setFlag2(current.scrollWidth > current.clientWidth);
+      setIsTitleTruncated(current.scrollWidth > current.clientWidth);
     }
   }, [localizeExamplesFolderTitleResult]);
   return (
@@ -196,7 +198,7 @@ export const ChatFolder = ({
                 <span
                   ref={spanRef}
                   className="truncate min-w-0 [unicode-bidi:plaintext]"
-                  {...(flag2
+                  {...(isTitleTruncated
                     ? {
                         "data-tooltip-id": "global",
                         "data-tooltip-content":
@@ -390,7 +392,7 @@ export const ChatFolder = ({
                         data-element-id="chat-folder-rename-menu-item"
                         onClick={(event) => {
                           event.stopPropagation();
-                          callback();
+                          startEditing();
                         }}
                         menuFocus
                         rounded="md"

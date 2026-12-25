@@ -2,14 +2,14 @@ export const loadJSZip = async () => (await import("jszip")).default;
 export const readZipEntryAsString = async (attachmentsFile, chunk) => {
   try {
     const jSZip = new (await loadJSZip())();
-    const value5 = await jSZip.loadAsync(attachmentsFile);
-    return await value5.file(chunk).async("string");
+    const zipArchive = await jSZip.loadAsync(attachmentsFile);
+    return await zipArchive.file(chunk).async("string");
   } catch (error) {
     console.error("Error reading file from zip:", error);
     throw Error(`Could not read the file: ${chunk}`);
   }
 };
-export const loadExportArchive = async (attachmentsFile, callback) => {
+export const loadExportArchive = async (attachmentsFile, onFileExtracted) => {
   const jSZip = new (await loadJSZip())();
   try {
     const files = (await jSZip.loadAsync(attachmentsFile)).files;
@@ -24,8 +24,8 @@ export const loadExportArchive = async (attachmentsFile, callback) => {
     }
     for (const key in files) {
       const file = files[key];
-      if (!file.dir && key !== "metadata.json" && callback) {
-        const value4 = await file.async("blob");
+      if (!file.dir && key !== "metadata.json" && onFileExtracted) {
+        const fileBlob = await file.async("blob");
         const option = options[key] || {};
         const type =
           option.type ||
@@ -56,11 +56,11 @@ export const loadExportArchive = async (attachmentsFile, callback) => {
           "application/octet-stream";
         const lastModified =
           option.lastModified || (file.date ? file.date.getTime() : Date.now());
-        const file2 = new File([value4], key, {
+        const file2 = new File([fileBlob], key, {
           type,
           lastModified,
         });
-        await callback(key, file2);
+        await onFileExtracted(key, file2);
       }
     }
   } catch (error) {

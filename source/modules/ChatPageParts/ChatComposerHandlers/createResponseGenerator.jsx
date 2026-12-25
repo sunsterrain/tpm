@@ -40,10 +40,10 @@ export function createResponseGenerator(
     ? new ModelResponseGenerator({
         id: generatorID2,
         metadata,
-        getModelByID: (value15) => {
-          const modelInfo = getModelInfo(value15);
+        getModelByID: (modelID) => {
+          const modelInfo = getModelInfo(modelID);
           if (!modelInfo) return null;
-          const modelsSettings2Entry = modelsSettings[value15];
+          const modelsSettings2Entry = modelsSettings[modelID];
           return modelsSettings2Entry?.useTypingMindProxy
             ? {
                 ...modelInfo,
@@ -53,12 +53,12 @@ export function createResponseGenerator(
               }
             : modelInfo;
         },
-        getProviderWithSettingsByID: (value15) =>
-          getProviderWithSettingsByID(value15, {
+        getProviderWithSettingsByID: (modelID) =>
+          getProviderWithSettingsByID(modelID, {
             chatID,
           }),
-        getAgentByID: (value15) => findCharacterByID(value15),
-        getAgentByName: (value15) => findCharacterByTitle(value15),
+        getAgentByID: (agentID) => findCharacterByID(agentID),
+        getAgentByName: (agentName) => findCharacterByTitle(agentName),
         getPluginByUUID: (allPluginUUID) =>
           allPlugins.find((allPlugin) => allPlugin.uuid === allPluginUUID),
         getPluginByFunctionName: (allPluginID) =>
@@ -69,8 +69,8 @@ export function createResponseGenerator(
           );
           return (found && userPluginSettings[found.id]) || {};
         },
-        getPluginUserCredentialsByUUID: (value15) =>
-          pluginOAuthTokens?.[value15],
+        getPluginUserCredentialsByUUID: (pluginUUID) =>
+          pluginOAuthTokens?.[pluginUUID],
         getSystemPrompt: () =>
           customSystemPrompt ?? activeModelParameters.systemMessage,
         getKnowledgeBaseIndex: listKnowledgeDocuments,
@@ -93,14 +93,14 @@ export function createResponseGenerator(
         pluginExecutionTimeout: 0x3b9ac9ff,
         saveChatAttachments,
         backgroundRequestTimeout: 0x3b9ac9ff,
-        getMCPClientWithLock: async (mcpConnectionID, value16) => {
+        getMCPClientWithLock: async (mcpConnectionID, task) => {
           const found = mcpConnections.find(
             (mcpConnection) => mcpConnection.id === mcpConnectionID,
           );
           return await getClientSideMCPClient({
             mcpConnection: found,
             key: `chat:${chatID}`,
-            fn: value16,
+            fn: task,
           });
         },
         createPresignedBlobURLs: async ({ syncedAttachments }) =>

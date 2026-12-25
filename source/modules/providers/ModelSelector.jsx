@@ -108,7 +108,7 @@ function ModelSelector({
         <ComboboxInput
           data-element-id="model-search-input"
           disabled={disabled || allModels.length === 0}
-          displayValue={(value) => value?.title || ""}
+          displayValue={(selectedModel) => selectedModel?.title || ""}
           onChange={(event) => setText(event.target.value)}
           placeholder={_(
             allModels.length === 0

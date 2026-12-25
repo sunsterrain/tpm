@@ -74,9 +74,9 @@ const number = 2e4;
 const OUTPUT_LIMIT_LABEL = `${number.toLocaleString("en-US")} characters`;
 const OUTPUT_FILE_HINT = "Use output.file to hand over large data.";
 const OUTPUT_LIMIT_NOTE = `Text output (returned values, printed text and logs together) is capped at ${OUTPUT_LIMIT_LABEL}: the start and the end are kept and the middle is cut. ${OUTPUT_FILE_HINT}`;
-const isLowSurrogate = (match, value3) => {
-  const value4 = match.charCodeAt(value3);
-  return value4 >= 56320 && value4 <= 57343;
+const isLowSurrogate = (match, charIndex) => {
+  const charCode = match.charCodeAt(charIndex);
+  return charCode >= 56320 && charCode <= 57343;
 };
 const truncateTextsToBudget = (items) => {
   if (
@@ -84,31 +84,31 @@ const truncateTextsToBudget = (items) => {
   )
     return items;
   const map = new Map();
-  let value3 = number;
+  let remainingBudget = number;
   const sorted = items
     .map((item, index) => index)
     .sort((left, right) => items[left].length - items[right].length);
   sorted.forEach((item, index) => {
-    const value4 = Math.floor(value3 / (sorted.length - index));
-    const value5 = Math.min(items[item].length, value4);
-    map.set(item, value5);
-    value3 -= value5;
+    const fairShare = Math.floor(remainingBudget / (sorted.length - index));
+    const textBudget = Math.min(items[item].length, fairShare);
+    map.set(item, textBudget);
+    remainingBudget -= textBudget;
   });
   return items.map((item, index) =>
-    ((match, value4 = number) => {
-      if (typeof match != "string" || match.length <= value4) return match;
-      let value5 = Math.floor(value4 / 2);
-      if (isLowSurrogate(match, value5)) {
-        value5--;
+    ((match, maxLength = number) => {
+      if (typeof match != "string" || match.length <= maxLength) return match;
+      let headLength = Math.floor(maxLength / 2);
+      if (isLowSurrogate(match, headLength)) {
+        headLength--;
       }
-      let amount = match.length - (value4 - value5);
+      let amount = match.length - (maxLength - headLength);
       if (isLowSurrogate(match, amount)) {
         amount++;
       }
-      const amount2 = amount - value5;
+      const cutLength = amount - headLength;
       return [
-        match.slice(0, value5),
-        `[Toolbox cut ${amount2.toLocaleString("en-US")} of ${match.length.toLocaleString("en-US")} characters from the middle of this output: text output is capped at ${OUTPUT_LIMIT_LABEL}. ${OUTPUT_FILE_HINT}]`,
+        match.slice(0, headLength),
+        `[Toolbox cut ${cutLength.toLocaleString("en-US")} of ${match.length.toLocaleString("en-US")} characters from the middle of this output: text output is capped at ${OUTPUT_LIMIT_LABEL}. ${OUTPUT_FILE_HINT}]`,
         match.slice(amount),
       ].join("\n\n");
     })(item, map.get(index)),
@@ -123,12 +123,12 @@ const Toolbox_W = (props) => {
     filtered.map((item, index) => [item, truncateTextsToBudgetResult[index]]),
   );
   return props.map((prop) => {
-    const value3 = map.get(prop);
-    return value3 === undefined || value3 === prop.text
+    const truncatedText = map.get(prop);
+    return truncatedText === undefined || truncatedText === prop.text
       ? prop
       : {
           ...prop,
-          text: value3,
+          text: truncatedText,
         };
   });
 };
@@ -598,22 +598,22 @@ ${JS_LIBRARY_LOADER_SOURCE}
 import { handleCodeFunctionBody } from "./ToolboxParts/handleCodeFunctionBody.jsx";
 function handleCodeLine({ code, line, column }) {
   const parts = code.split(/\r\n|[\r\n\u2028\u2029]/);
-  const value3 = Math.max(0, line - 2);
+  const firstLine = Math.max(0, line - 2);
   return parts
-    .slice(value3, line + 1)
+    .slice(firstLine, line + 1)
     .flatMap((part, index) => {
-      const amount = value3 + index + 1;
-      const number2 = amount === line ? Math.max(0, column - 101) : 0;
-      const list = `${amount} | ${number2 ? "…" : ""}`;
-      const text5 = `${list}${part.slice(number2, number2 + 300)}${part.length > number2 + 300 ? "…" : ""}`;
+      const amount = firstLine + index + 1;
+      const sliceStart = amount === line ? Math.max(0, column - 101) : 0;
+      const list = `${amount} | ${sliceStart ? "…" : ""}`;
+      const lineText = `${list}${part.slice(sliceStart, sliceStart + 300)}${part.length > sliceStart + 300 ? "…" : ""}`;
       return amount === line
         ? [
-            text5,
+            lineText,
             " ".repeat(list.length) +
-              part.slice(number2, column - 1).replace(/[^\t]/g, " ") +
+              part.slice(sliceStart, column - 1).replace(/[^\t]/g, " ") +
               "^",
           ]
-        : [text5];
+        : [lineText];
     })
     .join("\n");
 }
@@ -685,7 +685,7 @@ const resolveVariableDefaults = (pluginSettingValues, userSettings = []) => {
   const result = {};
   const mapped = PLUGIN_OAUTH_CREDENTIAL_FIELDS.map((item) => item.name);
   for (const item of [...(userSettings || []), ...MCP_CREDENTIAL_FIELDS].filter(
-    (item2) => !mapped.includes(item2?.name),
+    (field) => !mapped.includes(field?.name),
   )) {
     if (
       item.name in pluginSettingValues &&
@@ -709,9 +709,9 @@ const getPasswordVariableNames = (userSettings = []) =>
     .filter((item) => item?.type === "password")
     .map((item) => item.name);
 const MASKED_SECRET_PREFIX = "__TM_MASKED_SECRET__";
-const maskSecret = (value3) => {
-  if (!value3) return value3;
-  const StringResult = String(value3);
+const maskSecret = (secret) => {
+  if (!secret) return secret;
+  const StringResult = String(secret);
   return (
     MASKED_SECRET_PREFIX +
     (StringResult.length > 3 ? StringResult.slice(-3) : "")
@@ -733,14 +733,14 @@ const decodeJwtOrNull = (cloudToken) => {
     return null;
   }
 };
-const clampPercent = (value3) => {
-  const NumberResult = Number(value3);
+const clampPercent = (percent) => {
+  const NumberResult = Number(percent);
   return Number.isFinite(NumberResult)
     ? Math.min(100, Math.max(0, NumberResult))
     : 0;
 };
-const readCloudUserFromCookie = (value3) => {
-  const cloudToken = Cookies.get(value3);
+const readCloudUserFromCookie = (cookieName) => {
+  const cloudToken = Cookies.get(cookieName);
   if (!cloudToken) return null;
   const user = decodeJwtOrNull(cloudToken)?.user;
   return user?.id ? user : null;
@@ -797,12 +797,12 @@ const fetchSyncEndpoint = async ({ path, init = {} }) => {
       new Promise((resolve, reject) => {
         const abortController = new AbortController();
         const signal = init.signal;
-        let flag = false;
+        let isSettled = false;
         let timer = null;
         let timer2 = null;
-        const callback6 = (reject, requestFailureError) => {
-          if (!flag) {
-            flag = true;
+        const settle = (reject, requestFailureError) => {
+          if (!isSettled) {
+            isSettled = true;
             clearTimeout(timer);
             clearTimeout(timer2);
             signal?.removeEventListener("abort", handleEvent);
@@ -817,30 +817,30 @@ const fetchSyncEndpoint = async ({ path, init = {} }) => {
         } else {
           signal?.addEventListener("abort", handleEvent);
         }
-        const handleAbortAbortController = (value9) => {
-          callback6(reject, new RequestFailureError(value9));
+        const handleAbortAbortController = (settleReason) => {
+          settle(reject, new RequestFailureError(settleReason));
           abortController.abort();
         };
-        const callback9 = () => {
+        const schedulePing = () => {
           timer = setTimeout(async () => {
-            const callback5Result = await pingMcpServer(endpoint);
-            if (!flag) {
-              if (callback5Result) {
-                callback9();
+            const pingMcpServerResult = await pingMcpServer(endpoint);
+            if (!isSettled) {
+              if (pingMcpServerResult) {
+                schedulePing();
                 return;
               }
               handleAbortAbortController("timeout");
             }
           }, 2e4);
         };
-        callback9();
+        schedulePing();
         timer2 = setTimeout(() => handleAbortAbortController("max_wait"), 6e5);
         fetch(endpoint + path, {
           ...init,
           signal: abortController.signal,
         }).then(
-          (result) => callback6(resolve, result),
-          (error) => callback6(reject, error),
+          (result) => settle(resolve, result),
+          (error) => settle(reject, error),
         );
       }))({
       endpoint,
@@ -865,8 +865,8 @@ const fetchSyncEndpoint = async ({ path, init = {} }) => {
     reason,
   });
 };
-function rotateRight(value3, value4) {
-  return (value3 << value4) | (value3 >>> (32 - value4));
+function rotateRight(word, bits) {
+  return (word << bits) | (word >>> (32 - bits));
 }
 const Toolbox = class {
   constructor() {
@@ -881,8 +881,8 @@ const Toolbox = class {
   getChecksum() {
     return this.getShortIDs().sort().join("\n");
   }
-  getChecksumDiff(text5) {
-    const parts = text5.split("\n");
+  getChecksumDiff(previousChecksum) {
+    const parts = previousChecksum.split("\n");
     const items = this.getShortIDs();
     return {
       extra: items.filter((item) => !parts.includes(item)),

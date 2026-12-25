@@ -1,7 +1,7 @@
 export function getPromptSearchRange(
   {
     focusTextInput,
-    callback43,
+    selectNextPlaceholder,
     content,
     handleMessageContentUpdate,
     textInputRef,
@@ -23,23 +23,25 @@ export function getPromptSearchRange(
         promptEnd: list.length,
       };
     const length = draft2.length;
-    const callback6 = (selectionStart) =>
+    const isValidOffset = (selectionStart) =>
       Number.isInteger(selectionStart) &&
       selectionStart >= 0 &&
       selectionStart <= length;
-    const selectionStart2 = callback6(selectionStart) ? selectionStart : length;
+    const selectionStart2 = isValidOffset(selectionStart)
+      ? selectionStart
+      : length;
     const selectionEnd2 =
-      callback6(selectionEnd) && selectionEnd >= selectionStart2
+      isValidOffset(selectionEnd) && selectionEnd >= selectionStart2
         ? selectionEnd
         : selectionStart2;
     const sliced = draft2.slice(0, selectionStart2);
     const sliced2 = draft2.slice(selectionEnd2);
-    const list2 = sliced && !/\s$/.test(sliced) ? "\n\n" : "";
-    const text7 = sliced2 && !/^\s/.test(sliced2) ? "\n\n" : "";
-    const amount = sliced.length + list2.length;
+    const leadingGap = sliced && !/\s$/.test(sliced) ? "\n\n" : "";
+    const trailingGap = sliced2 && !/^\s/.test(sliced2) ? "\n\n" : "";
+    const amount = sliced.length + leadingGap.length;
     const promptEnd = amount + list.length;
     return {
-      content: sliced + list2 + list + text7 + sliced2,
+      content: sliced + leadingGap + list + trailingGap + sliced2,
       promptStart: amount,
       promptEnd,
     };
@@ -53,7 +55,7 @@ export function getPromptSearchRange(
   setTimeout(() => {
     focusTextInput(true);
     if (
-      !callback43({
+      !selectNextPlaceholder({
         promptRange: {
           start: promptStart,
           end: promptEnd,

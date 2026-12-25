@@ -23,7 +23,7 @@ const parseVersionNumber = (number) => {
     ? NumberResult
     : null;
 };
-const getForcedReloadKey = (value) => `TM_FORCED_RELOAD_${value}`;
+const getForcedReloadKey = (version) => `TM_FORCED_RELOAD_${version}`;
 const setOpen = () => {};
 function StaleVersionReloadDialog() {
   const serverHostConfig = useServerHostConfig();
@@ -33,10 +33,10 @@ function StaleVersionReloadDialog() {
   }) {
     const [state, setState] = useState(null);
     const ref = useRef(false);
-    const ref2 = useRef(false);
+    const isCheckingRef = useRef(false);
     const interval = useCallback(async () => {
-      if (!ref.current && !ref2.current) {
-        ref2.current = true;
+      if (!ref.current && !isCheckingRef.current) {
+        isCheckingRef.current = true;
         try {
           const response = await fetch("/api/version", {
             cache: "no-store",
@@ -50,16 +50,17 @@ function StaleVersionReloadDialog() {
             serverSHA,
             serverBuildTime,
           }) {
-            const callback2Result = parseVersionNumber(loadedBuildTime);
+            const parseVersionNumberResult =
+              parseVersionNumber(loadedBuildTime);
             const callback2Result2 = parseVersionNumber(serverBuildTime);
             return (
               !!isFirstParty &&
               !!isReleasedVersion(loadedSHA) &&
               !!isReleasedVersion(serverSHA) &&
-              callback2Result !== null &&
+              parseVersionNumberResult !== null &&
               callback2Result2 !== null &&
               serverSHA !== loadedSHA &&
-              callback2Result2 - callback2Result > 12096e5
+              callback2Result2 - parseVersionNumberResult > 12096e5
             );
           })({
             isFirstParty,
@@ -68,7 +69,7 @@ function StaleVersionReloadDialog() {
             serverSHA: vercelGitSHA,
             serverBuildTime: buildTime,
           });
-          const value2 = (function ({ isStale, hasForcedReloadForSHA }) {
+          const reloadAction = (function ({ isStale, hasForcedReloadForSHA }) {
             if (!isStale) {
               return "none";
             }
@@ -78,11 +79,11 @@ function StaleVersionReloadDialog() {
             isStale,
             hasForcedReloadForSHA:
               isStale &&
-              ((value3) => {
+              ((buildSHA) => {
                 try {
                   return (
                     window.sessionStorage.getItem(
-                      getForcedReloadKey(value3),
+                      getForcedReloadKey(buildSHA),
                     ) === "1"
                   );
                 } catch {
@@ -90,9 +91,9 @@ function StaleVersionReloadDialog() {
                 }
               })(vercelGitSHA),
           });
-          if (value2 === "none") return;
+          if (reloadAction === "none") return;
           ref.current = true;
-          if (value2 === "banner") {
+          if (reloadAction === "banner") {
             emitStaleVersionBanner();
             return;
           }
@@ -100,7 +101,7 @@ function StaleVersionReloadDialog() {
         } catch (error) {
           console.error("Error checking the app version:", error);
         } finally {
-          ref2.current = false;
+          isCheckingRef.current = false;
         }
       }
     }, [isFirstParty, loadedSHA]);
@@ -112,24 +113,24 @@ function StaleVersionReloadDialog() {
         window.history.replaceState(window.history.state, "", uRL.toString());
       }
       interval();
-      let value2 = null;
+      let intervalID = null;
       const handleClearInterval = () => {
-        window.clearInterval(value2);
-        value2 = null;
+        window.clearInterval(intervalID);
+        intervalID = null;
       };
-      const callback6 = () => {
-        if (value2 === null) {
-          value2 = window.setInterval(interval, 36e5);
+      const startInterval = () => {
+        if (intervalID === null) {
+          intervalID = window.setInterval(interval, 36e5);
         }
       };
       const handleVisibilitychange = () => {
         if (document.visibilityState === "visible") {
           interval();
-          callback6();
+          startInterval();
         } else handleClearInterval();
       };
       if (document.visibilityState === "visible") {
-        callback6();
+        startInterval();
       }
       document.addEventListener("visibilitychange", handleVisibilitychange);
       return () => {
@@ -143,9 +144,9 @@ function StaleVersionReloadDialog() {
     const reloadToLatestVersion = useCallback(() => {
       if (!state) return;
       if (
-        !((value) => {
+        !((buildSHA) => {
           try {
-            window.sessionStorage.setItem(getForcedReloadKey(value), "1");
+            window.sessionStorage.setItem(getForcedReloadKey(buildSHA), "1");
             return true;
           } catch {
             return false;
@@ -168,18 +169,18 @@ function StaleVersionReloadDialog() {
     isFirstParty: !!serverHostConfig?.firstParty,
     loadedSHA: serverHostConfig?.vercelGitSHA,
   });
-  const [flag, setFlag] = useState(false);
-  const [flag2, setFlag2] = useState(false);
+  const [isReloading, setIsReloading] = useState(false);
+  const [hasReloadFailed, setHasReloadFailed] = useState(false);
   const themedButtonRef = useRef(null);
-  const [state2, setState] = useState(null);
-  const isMissing = mustReload && !flag && !flag2;
+  const [dialogElement, setDialogElement] = useState(null);
+  const isMissing = mustReload && !isReloading && !hasReloadFailed;
   useEffect(() => {
     if (isMissing) {
       themedButtonRef.current?.focus();
     }
   }, [isMissing]);
   useEffect(() => {
-    const element = state2?.closest('[data-element-id="pop-up-modal"]');
+    const element = dialogElement?.closest('[data-element-id="pop-up-modal"]');
     if (!mustReload || !element) return;
     const set = new Set();
     const items = [];
@@ -192,10 +193,13 @@ function StaleVersionReloadDialog() {
     const handleForEach = () => {
       items.forEach((item) => {
         [...item.parentElement.children]
-          .filter((item2) => item2 !== item && !item2.inert)
-          .forEach((item2) => {
-            item2.inert = true;
-            set.add(item2);
+          .filter(
+            (siblingElement) =>
+              siblingElement !== item && !siblingElement.inert,
+          )
+          .forEach((siblingElement) => {
+            siblingElement.inert = true;
+            set.add(siblingElement);
           });
       });
     };
@@ -206,7 +210,7 @@ function StaleVersionReloadDialog() {
       if (themedButtonRef.current && !themedButtonRef.current.disabled) {
         themedButtonRef.current.focus();
       } else {
-        state2.focus();
+        dialogElement.focus();
       }
     };
     handleForEach();
@@ -245,12 +249,12 @@ function StaleVersionReloadDialog() {
         item.inert = false;
       });
     };
-  }, [mustReload, state2]);
+  }, [mustReload, dialogElement]);
   useEffect(() => {
     if (mustReload) {
-      setFlag(hasActiveGenerations());
+      setIsReloading(hasActiveGenerations());
       return ChatGenerationEvents__(() =>
-        queueMicrotask(() => setFlag(hasActiveGenerations())),
+        queueMicrotask(() => setIsReloading(hasActiveGenerations())),
       );
     }
   }, [mustReload]);
@@ -263,7 +267,7 @@ function StaleVersionReloadDialog() {
       customZ="z-[400]"
     >
       <Stack
-        ref={setState}
+        ref={setDialogElement}
         tabIndex={-1}
         mb="5"
         space="0.5"
@@ -283,7 +287,7 @@ function StaleVersionReloadDialog() {
             />
           </Text>
           <Text block aria-live="polite">
-            {flag ? (
+            {isReloading ? (
               <Trans
                 id="zdoxn9" /* You can reload when the response finishes. */
               />
@@ -298,16 +302,16 @@ function StaleVersionReloadDialog() {
           ref={themedButtonRef}
           data-element-id="stale-version-reload-button"
           type="button"
-          disabled={flag || flag2}
+          disabled={isReloading || hasReloadFailed}
           onClick={() => {
-            setFlag2(true);
+            setHasReloadFailed(true);
             reloadToLatestVersion();
           }}
         >
-          {flag || flag2 ? (
+          {isReloading || hasReloadFailed ? (
             <LoadingSpinner className="h-4 w-4" aria-hidden="true" />
           ) : null}
-          {flag2 ? (
+          {hasReloadFailed ? (
             <Trans id="zfx4nP" /* Reloading… */ />
           ) : (
             <Trans id="tF5Smn" /* Reload page */ />

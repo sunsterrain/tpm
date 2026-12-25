@@ -2,9 +2,9 @@ import { v4 as uuidv4 } from "uuid";
 export async function saveCustomModel(
   {
     _,
-    callback2,
+    callback2: setModelTitle,
     getParameterGroup,
-    callback5,
+    callback5: hasAWSCredentials,
     el,
     enabled22: enabled,
     isMissing,
@@ -45,7 +45,7 @@ export async function saveCustomModel(
     onClose?.();
   } else if (
     (customModelTestingOptions.apiType === "bedrock-claude"
-      ? callback5(customModelTestingOptions)
+      ? hasAWSCredentials(customModelTestingOptions)
       : endpoint) &&
     el &&
     modelID &&
@@ -63,7 +63,7 @@ export async function saveCustomModel(
       ]);
     }
     setState("");
-    callback2("");
+    setModelTitle("");
     setValue("");
     setSrc("");
     setState2("");

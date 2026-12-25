@@ -15,10 +15,10 @@ export function chatComposerMountEffect({
   content,
   customModels2: customModels,
   defaultModel,
-  divRef5: divRef,
-  composerContainerRef: divRef6,
+  composerAreaRef,
+  composerContainerRef,
   id,
-  isMissing7: isMissing,
+  canUseOwnKeysInChat,
   messages,
   orgDefaultModel,
   orgModelSettings,
@@ -34,10 +34,10 @@ export function chatComposerMountEffect({
   setEstimatedCost,
   setLoading,
   setMessages,
-  setDraftAttachments: setState,
-  setPendingUploads: setState4,
-  setUploadProgressByFile: setState5,
-  setState6,
+  setDraftAttachments,
+  setPendingUploads,
+  setUploadProgressByFile,
+  setFailedUploads,
 }) {
   const { exec, returnValues } = createSyncExecutor();
   exec(
@@ -53,12 +53,12 @@ export function chatComposerMountEffect({
   exec(() => {
     let current;
     current = chatUploadsRef.current;
-    current.onProgress(setState5);
-    current.onPendingAttachmentsChanged((value6) => {
-      setState4(new Set(value6));
+    current.onProgress(setUploadProgressByFile);
+    current.onPendingAttachmentsChanged((pendingAttachments) => {
+      setPendingUploads(new Set(pendingAttachments));
     });
     current.onUploaded(({ attachment, url, blobID }) => {
-      setState((previousState) =>
+      setDraftAttachments((previousState) =>
         previousState.map((item) =>
           item.id === attachment.id
             ? {
@@ -79,8 +79,8 @@ export function chatComposerMountEffect({
         ),
       );
     });
-    current.onError((errorMessage, value14) => {
-      if (value14) {
+    current.onError((errorMessage, showToast) => {
+      if (showToast) {
         toast.error(errorMessage);
       } else {
         toast.error(
@@ -100,13 +100,13 @@ export function chatComposerMountEffect({
           exceededAttachment: attachment,
         });
       }
-      if (isMissing) {
-        setState6((previousState) => {
+      if (canUseOwnKeysInChat) {
+        setFailedUploads((previousState) => {
           previousState.add(attachment.id);
           return new Set(previousState);
         });
       } else {
-        setState((previousState) =>
+        setDraftAttachments((previousState) =>
           previousState.filter((item) => item.id !== attachment.id),
         );
       }
@@ -125,23 +125,23 @@ export function chatComposerMountEffect({
   exec(() =>
     (function () {
       const items = [];
-      const callback6 = (value6, value14) => {
-        chatController.on(value6, value14);
-        items.push(() => chatController.off(value6, value14));
+      const subscribe = (eventName, listener) => {
+        chatController.on(eventName, listener);
+        items.push(() => chatController.off(eventName, listener));
       };
-      callback6("messagesUpdated", (messages) => {
+      subscribe("messagesUpdated", (messages) => {
         setMessages(messages);
       });
-      callback6("attachmentRegistryUpdated", (attachmentRegistry) => {
+      subscribe("attachmentRegistryUpdated", (attachmentRegistry) => {
         setAttachmentRegistry(attachmentRegistry);
       });
-      callback6("loadingStateUpdated", (loading) => {
+      subscribe("loadingStateUpdated", (loading) => {
         setLoading(loading);
       });
-      callback6("titleUpdated", (chatTitle) => {
+      subscribe("titleUpdated", (chatTitle) => {
         setChatTitle(chatTitle);
       });
-      callback6("tokenUsageUpdated", (estimatedCost) => {
+      subscribe("tokenUsageUpdated", (estimatedCost) => {
         setEstimatedCost(estimatedCost);
       });
       if (preloadChatData?.savedControllerState) {
@@ -190,33 +190,30 @@ export function chatComposerMountEffect({
     })(),
   );
   exec(() => {
-    let flag13 = true;
-    const value6 = (list) => {
+    let isFirstResize = true;
+    const handleResize = (list) => {
       if (list && list.length) {
-        if (flag13) {
-          flag13 = false;
+        if (isFirstResize) {
+          isFirstResize = false;
           return;
         }
         updateCount();
       }
     };
     let resizeObserver = null;
-    const callback6 = function (value15, value16) {
+    const debounce = function (delay, task) {
       let setTimeoutResult;
       return function () {
         clearTimeout(setTimeoutResult);
         const items = Array.prototype.slice.call(arguments);
         items.unshift(this);
-        setTimeoutResult = setTimeout(
-          value16.bind.apply(value16, items),
-          value15,
-        );
+        setTimeoutResult = setTimeout(task.bind.apply(task, items), delay);
       };
     };
     const setTimeoutResult = setTimeout(() => {
-      resizeObserver = new ResizeObserver(callback6(500, value6));
-      resizeObserver.observe(divRef.current);
-      resizeObserver.observe(divRef6.current);
+      resizeObserver = new ResizeObserver(debounce(500, handleResize));
+      resizeObserver.observe(composerAreaRef.current);
+      resizeObserver.observe(composerContainerRef.current);
     }, 1e3);
     return () => {
       resizeObserver?.disconnect();

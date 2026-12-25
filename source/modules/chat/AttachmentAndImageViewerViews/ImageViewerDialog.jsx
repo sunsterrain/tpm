@@ -21,23 +21,23 @@ export function ImageViewerDialogView({
   onClose,
   handleDialogClose,
   name2,
-  d: callback,
+  d: translate,
   zoomBy,
   imageStatus,
   matches,
   buttonClassName,
   loadingSpinnerClassName,
-  _,
+  view,
   resetView,
   WidthHeightView,
   setFlag,
   handleSrcName,
   src,
   name,
-  F10,
+  isDownloading,
   divRef,
   getStagePoint,
-  S10,
+  pointersRef,
   startGesture,
   gestureRef,
   imgRef,
@@ -50,9 +50,9 @@ export function ImageViewerDialogView({
   isMissing,
   alt,
   setText: $10,
-  O10,
+  isAnimating,
   imageClassName,
-  H10,
+  isDragging,
 }) {
   return (
     <Transition appear={true} show={show} afterLeave={onClose}>
@@ -79,7 +79,7 @@ export function ImageViewerDialogView({
             </DialogTitle>
             <Row
               role="group"
-              aria-label={callback({
+              aria-label={translate({
                 id: "ACjxWW" /* Zoom */,
               })}
               noShrink
@@ -92,7 +92,7 @@ export function ImageViewerDialogView({
                 type="button"
                 onClick={() => zoomBy(1 / 1.5)}
                 disabled={imageStatus !== "loaded" || !matches}
-                aria-label={callback({
+                aria-label={translate({
                   id: "FjkaiT" /* Zoom out */,
                 })}
                 className={buttonClassName}
@@ -103,8 +103,8 @@ export function ImageViewerDialogView({
                 data-element-id="image-viewer-zoom-in-button"
                 type="button"
                 onClick={() => zoomBy(1.5)}
-                disabled={imageStatus !== "loaded" || _.scale >= 8}
-                aria-label={callback({
+                disabled={imageStatus !== "loaded" || view.scale >= 8}
+                aria-label={translate({
                   id: "AWOSPo" /* Zoom in */,
                 })}
                 className={buttonClassName}
@@ -116,7 +116,7 @@ export function ImageViewerDialogView({
                 type="button"
                 onClick={resetView}
                 disabled={imageStatus !== "loaded" || !matches}
-                aria-label={callback({
+                aria-label={translate({
                   id: "1xdJD7" /* Fit to screen */,
                 })}
                 className={buttonClassName}
@@ -136,13 +136,13 @@ export function ImageViewerDialogView({
                   });
                   setFlag(false);
                 }}
-                disabled={F10}
-                aria-label={callback({
+                disabled={isDownloading}
+                aria-label={translate({
                   id: "dhu12h" /* Download image */,
                 })}
                 className={buttonClassName}
               >
-                {F10 ? (
+                {isDownloading ? (
                   <LoadingSpinner className={loadingSpinnerClassName} />
                 ) : (
                   <DownloadIcon className={loadingSpinnerClassName} />
@@ -152,7 +152,7 @@ export function ImageViewerDialogView({
                 data-element-id="image-viewer-close-button"
                 type="button"
                 onClick={handleDialogClose}
-                aria-label={callback({
+                aria-label={translate({
                   id: "l49ujN" /* Close image viewer */,
                 })}
                 data-autofocus={true}
@@ -167,14 +167,14 @@ export function ImageViewerDialogView({
             onPointerDown={(event) => {
               if (event.pointerType === "mouse" && event.button !== 0) return;
               event.currentTarget.setPointerCapture(event.pointerId);
-              const callback2Result = getStagePoint(event);
-              S10.current.set(event.pointerId, callback2Result);
+              const stagePoint = getStagePoint(event);
+              pointersRef.current.set(event.pointerId, stagePoint);
               startGesture();
-              const matches = S10.current.size === 1;
+              const matches = pointersRef.current.size === 1;
               if (gestureRef.current) {
                 gestureRef.current.tap = matches
                   ? {
-                      point: callback2Result,
+                      point: stagePoint,
                       moved: false,
                       onImage: event.target === imgRef.current,
                     }
@@ -182,35 +182,35 @@ export function ImageViewerDialogView({
               }
             }}
             onPointerMove={(event) => {
-              if (!S10.current.has(event.pointerId)) return;
-              const callback2Result = getStagePoint(event);
-              S10.current.set(event.pointerId, callback2Result);
+              if (!pointersRef.current.has(event.pointerId)) return;
+              const stagePoint = getStagePoint(event);
+              pointersRef.current.set(event.pointerId, stagePoint);
               const current = gestureRef.current;
               if (!current) return;
-              const list = [...S10.current.values()];
+              const list = [...pointersRef.current.values()];
               if (
                 current.tap &&
-                getDistance(callback2Result, current.tap.point) > 8
+                getDistance(stagePoint, current.tap.point) > 8
               ) {
                 current.tap.moved = true;
               }
               if (imageStatus === "loaded") {
                 if (current.type === "pan") {
-                  const amount = callback2Result.x - current.start.x;
-                  const amount2 = callback2Result.y - current.start.y;
+                  const amount = stagePoint.x - current.start.x;
+                  const deltaY = stagePoint.y - current.start.y;
                   if (current.startView.scale <= 1) return;
                   setFlag2(true);
                   applyView({
                     nextView: {
                       ...current.startView,
                       x: current.startView.x + amount,
-                      y: current.startView.y + amount2,
+                      y: current.startView.y + deltaY,
                     },
                     animated: false,
                   });
                 } else if (current.type === "pinch" && list.length === 2) {
                   const U10Result = getMidpoint(list[0], list[1]);
-                  const callback3Result = zoomAtPoint({
+                  const zoomAtPointResult = zoomAtPoint({
                     view: current.startView,
                     scale:
                       (current.startView.scale *
@@ -220,13 +220,13 @@ export function ImageViewerDialogView({
                   });
                   applyView({
                     nextView: {
-                      ...callback3Result,
+                      ...zoomAtPointResult,
                       x:
-                        callback3Result.x +
+                        zoomAtPointResult.x +
                         U10Result.x -
                         current.startMidpoint.x,
                       y:
-                        callback3Result.y +
+                        zoomAtPointResult.y +
                         U10Result.y -
                         current.startMidpoint.y,
                     },
@@ -258,15 +258,15 @@ export function ImageViewerDialogView({
                 onLoad={() => $10("loaded")}
                 onError={() => $10("error")}
                 style={{
-                  transform: `translate3d(${_.x}px, ${_.y}px, 0) scale(${_.scale})`,
-                  transition: O10 ? "transform 150ms ease-out" : "none",
+                  transform: `translate3d(${view.x}px, ${view.y}px, 0) scale(${view.scale})`,
+                  transition: isAnimating ? "transform 150ms ease-out" : "none",
                 }}
                 className={joinClassNames(
                   "max-h-full max-w-full object-contain",
                   imageClassName,
                   imageStatus === "loaded" ? "" : "opacity-0",
                   matches
-                    ? H10
+                    ? isDragging
                       ? "cursor-grabbing"
                       : "cursor-grab"
                     : "cursor-zoom-in",

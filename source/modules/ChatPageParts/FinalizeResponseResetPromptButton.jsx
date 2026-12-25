@@ -23,11 +23,11 @@ export function FinalizeResponseResetPromptButton({
     serverHostConfig?.metadata?.finalizeResponsePrompt?.trim() ||
     finalizeResponseSettings?.prompt?.trim() ||
     FINALIZE_RESPONSES_PROMPT;
-  const [trimmed2, setValue] = useState(trimmed);
-  const [flag, setFlag] = useState(false);
+  const [trimmed2, setTrimmed2] = useState(trimmed);
+  const [isEditingPrompt, setIsEditingPrompt] = useState(false);
   return (
     <Stack space="3">
-      {flag ? (
+      {isEditingPrompt ? (
         <Stack space="2">
           <Stack
             textSize="sm"
@@ -41,7 +41,7 @@ export function FinalizeResponseResetPromptButton({
             {trimmed2 !== trimmed ? (
               <LinkButton
                 data-element-id="finalize-response-reset-prompt-button"
-                onClick={() => setValue(trimmed)}
+                onClick={() => setTrimmed2(trimmed)}
                 weight="normal"
                 scale="xs"
               >
@@ -54,7 +54,7 @@ export function FinalizeResponseResetPromptButton({
             data-element-id="finalize-prompt-input"
             rows={3}
             value={trimmed2}
-            onChange={(event) => setValue(event.target.value)}
+            onChange={(event) => setTrimmed2(event.target.value)}
             placeholder={_({
               id: "RswDuF" /* E.g., Combine the best parts of each response into one answer. */,
             })}
@@ -64,7 +64,7 @@ export function FinalizeResponseResetPromptButton({
       ) : (
         <LinkButton
           data-element-id="edit-finalize-prompt-button"
-          onClick={() => setFlag(true)}
+          onClick={() => setIsEditingPrompt(true)}
           layout="rowStart"
           gap="1.5"
           scale="sm"
@@ -76,7 +76,9 @@ export function FinalizeResponseResetPromptButton({
       <Stack
         space="2"
         className={joinClassNames(
-          flag ? "border-t border-gray-200 dark:border-gray-600 pt-3" : "",
+          isEditingPrompt
+            ? "border-t border-gray-200 dark:border-gray-600 pt-3"
+            : "",
         )}
       >
         <MutedCaptionBlock>

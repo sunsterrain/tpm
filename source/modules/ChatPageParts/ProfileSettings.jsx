@@ -57,7 +57,7 @@ import { FieldHeading } from "../components/common/FieldHeading.jsx";
 export function ProfileSettings({ hostConfig, onDone }) {
   const { i18n } = useLingui();
   const [userProfiles, setUserProfiles] = useUserProfiles5([]);
-  const [flag, setFlag] = useState(false);
+  const [isAddingProfile, setIsAddingProfile] = useState(false);
   const { providers, getProviderInfoByID, getProviderWithSettingsByID } =
     useProviders();
   const { createGenerator } = useGenerator();
@@ -77,7 +77,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
   const [isDisabled, setIsDisabled] = useState(false);
   const styledTextInputRef = useRef(null);
   const divRef = useRef(null);
-  const id2 = useId();
+  const nameInputID = useId();
   const htmlFor = useId();
   const htmlFor2 = useId();
   const id = selectedProfile?.id ?? null;
@@ -103,28 +103,28 @@ export function ProfileSettings({ hostConfig, onDone }) {
       divRef.current?.querySelector("button")?.focus();
     }
   }, [id]);
-  const callback = (selectedProfileID, callback2) => {
+  const updateProfile = (selectedProfileID, updater) => {
     setUserProfiles((previousUserProfiles) =>
       Array.isArray(previousUserProfiles)
-        ? previousUserProfiles.map(callback2)
+        ? previousUserProfiles.map(updater)
         : previousUserProfiles,
     );
     setSelectedProfile((previousSelectedProfile) =>
       previousSelectedProfile &&
       previousSelectedProfile.id === selectedProfileID
-        ? callback2(previousSelectedProfile)
+        ? updater(previousSelectedProfile)
         : previousSelectedProfile,
     );
   };
-  const callback3 = (value4, inputValue) => {
+  const updateProfileField = (fieldName, inputValue) => {
     const selectedProfileID = selectedProfile?.id;
     if (selectedProfileID) {
-      callback(selectedProfileID, (value6) =>
-        value6.id !== selectedProfileID
-          ? value6
+      updateProfile(selectedProfileID, (profile) =>
+        profile.id !== selectedProfileID
+          ? profile
           : {
-              ...value6,
-              [value4]: inputValue,
+              ...profile,
+              [fieldName]: inputValue,
             },
       );
     }
@@ -143,10 +143,10 @@ export function ProfileSettings({ hostConfig, onDone }) {
         }),
       });
       const generator = createGenerator({
-        getProviderWithSettingsByID: (value4) =>
-          value4 === providerID
+        getProviderWithSettingsByID: (targetProviderID) =>
+          targetProviderID === providerID
             ? providerEndpoints
-            : getProviderWithSettingsByID(value4),
+            : getProviderWithSettingsByID(targetProviderID),
       });
       await handleProviderInfoWithSettingsTestModel({
         providerInfoWithSettings: providerEndpoints,
@@ -179,15 +179,15 @@ export function ProfileSettings({ hostConfig, onDone }) {
     }
     const selectedProfileID = selectedProfile?.id;
     if (selectedProfileID) {
-      callback(selectedProfileID, (value5) =>
-        value5.id !== selectedProfileID
-          ? value5
+      updateProfile(selectedProfileID, (profile) =>
+        profile.id !== selectedProfileID
+          ? profile
           : {
-              ...value5,
+              ...profile,
               providerSettings: {
-                ...(value5.providerSettings || {}),
+                ...(profile.providerSettings || {}),
                 [providerID]: {
-                  ...(value5.providerSettings?.[providerID] || {}),
+                  ...(profile.providerSettings?.[providerID] || {}),
                   ...settings,
                 },
               },
@@ -211,7 +211,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
     <Stack antialiased>
       <DialogHeading data-element-id="profile-setting-title" tone="strong">
         {selectedProfile ? (
-          flag ? (
+          isAddingProfile ? (
             <Trans id="aoFVdB" /* Add profile */ />
           ) : (
             <Trans id="9OpVZg" /* Edit profile */ />
@@ -237,7 +237,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
               disabled={isDisabled}
               onClick={() => {
                 setSelectedProfile(null);
-                setFlag(false);
+                setIsAddingProfile(false);
               }}
               layout="inlineRow"
               gap="1"
@@ -249,19 +249,24 @@ export function ProfileSettings({ hostConfig, onDone }) {
               </span>
             </Button>
             <Stack space="2">
-              <FormLabel data-element-id="profile-setting-name" htmlFor={id2}>
+              <FormLabel
+                data-element-id="profile-setting-name"
+                htmlFor={nameInputID}
+              >
                 <Trans id="q8yluz" /* Your name */ />
               </FormLabel>
               <StyledTextInput
                 data-element-id="profile-setting-name-input"
-                id={id2}
+                id={nameInputID}
                 ref={styledTextInputRef}
                 name="name"
                 value={selectedProfile.name || ""}
                 placeholder={CoreI18n._({
                   id: "Yo1JjQ" /* e.g., John */,
                 })}
-                onChange={(event) => callback3("name", event.target.value)}
+                onChange={(event) =>
+                  updateProfileField("name", event.target.value)
+                }
               />
             </Stack>
             <Row align="start" gap="4">
@@ -285,7 +290,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
                     isPublic={true}
                     disabled={!isMissing}
                     onLoadingStateChanged={setIsDisabled}
-                    onUploaded={(event) => callback3("picURL", event)}
+                    onUploaded={(event) => updateProfileField("picURL", event)}
                   />
                   {selectedProfile.picURL ? (
                     <NeutralButton
@@ -293,7 +298,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
                       type="button"
                       disabled={isDisabled}
                       className="disabled:text-neutral-400 disabled:hover:bg-transparent"
-                      onClick={() => callback3("picURL", "")}
+                      onClick={() => updateProfileField("picURL", "")}
                     >
                       <Trans id="t_YqKh" /* Remove */ />
                     </NeutralButton>
@@ -329,7 +334,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
                   id: "SO1bqa" /* e.g., I am a sales manager, I live in New York, I love playing guitar... */,
                 })}
                 onChange={(event) =>
-                  callback3("information", event.target.value)
+                  updateProfileField("information", event.target.value)
                 }
               />
             </Stack>
@@ -354,7 +359,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
                   id: "7VW6TH" /* e.g., Respond casually. Use professional tone. Use short responses... */,
                 })}
                 onChange={(event) =>
-                  callback3("customInstruction", event.target.value)
+                  updateProfileField("customInstruction", event.target.value)
                 }
               />
             </Stack>
@@ -375,12 +380,12 @@ export function ProfileSettings({ hostConfig, onDone }) {
                   setEnabled={() => {
                     const selectedProfileID = selectedProfile?.id;
                     if (selectedProfileID) {
-                      callback(selectedProfileID, (value5) =>
-                        value5.id !== selectedProfileID
-                          ? value5
+                      updateProfile(selectedProfileID, (profile) =>
+                        profile.id !== selectedProfileID
+                          ? profile
                           : {
-                              ...value5,
-                              providerSettings: value5.providerSettings
+                              ...profile,
+                              providerSettings: profile.providerSettings
                                 ? null
                                 : {},
                             },
@@ -412,7 +417,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
                 disabled={isDisabled}
                 onClick={() => {
                   setSelectedProfile(null);
-                  setFlag(false);
+                  setIsAddingProfile(false);
                 }}
               >
                 <Trans id="DPfwMq" /* Done */ />
@@ -659,7 +664,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
                   };
                   setUserProfiles([...userProfiles, selectedProfile]);
                   setSelectedProfile(selectedProfile);
-                  setFlag(true);
+                  setIsAddingProfile(true);
                 }}
               >
                 <PlusIcon className="h-6 w-6 text-blue-600 dark:text-blue-400" />

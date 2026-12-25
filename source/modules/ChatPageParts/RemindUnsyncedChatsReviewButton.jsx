@@ -15,15 +15,19 @@ export function RemindUnsyncedChatsReviewButton({
   const { syncDetails } = useSession();
   const [lastRemindedUnsyncedChats, setLastRemindedUnsyncedChats] =
     useLastRemindedUnsyncedChats(0);
-  const [flag, setFlag] = useState(false);
+  const [isReminderDue, setIsReminderDue] = useState(false);
   useEffect(() => {
     if (Date.now() - (lastRemindedUnsyncedChats || 0) > 6048e5) {
-      setFlag(true);
+      setIsReminderDue(true);
     } else {
-      setFlag(false);
+      setIsReminderDue(false);
     }
   }, [lastRemindedUnsyncedChats]);
-  if (cloudTokenPayload?.user && syncDetails?.unsyncedChats?.length && flag) {
+  if (
+    cloudTokenPayload?.user &&
+    syncDetails?.unsyncedChats?.length &&
+    isReminderDue
+  ) {
     return (
       <Stack padding="2" textSize="xs">
         <WrappingRow align="center" gap="2">

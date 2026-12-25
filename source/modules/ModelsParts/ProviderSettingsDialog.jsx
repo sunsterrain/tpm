@@ -40,20 +40,20 @@ export const ProviderSettingsDialog = ({
   const shouldTest =
     !!(provider?.testModelID || provider?.testAPIKeyEndpoint) &&
     Object.values(draftSettings2).some(Boolean);
-  const handleSettingFieldChange = useCallback((value, value2) => {
+  const handleSettingFieldChange = useCallback((fieldName, fieldValue) => {
     setError("");
-    if (value2 === null) {
+    if (fieldValue === null) {
       setDraftSettings((previousDraftSettings) => {
         const result = {
           ...previousDraftSettings,
         };
-        delete result[value];
+        delete result[fieldName];
         return result;
       });
     } else {
       setDraftSettings((previousDraftSettings) => ({
         ...previousDraftSettings,
-        [value]: value2,
+        [fieldName]: fieldValue,
       }));
     }
   }, []);

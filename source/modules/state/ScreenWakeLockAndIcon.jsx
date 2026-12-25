@@ -4,42 +4,47 @@ import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 function useScreenWakeLock(props) {
   useEffect(() => {
     if (!props || !navigator.wakeLock) return;
-    let flag = true;
-    let flag2 = false;
-    let value = null;
-    const callback = async () => {
-      if (flag && !flag2 && !value && document.visibilityState === "visible") {
-        flag2 = true;
+    let isActive = true;
+    let isRequesting = false;
+    let wakeLock = null;
+    const requestWakeLock = async () => {
+      if (
+        isActive &&
+        !isRequesting &&
+        !wakeLock &&
+        document.visibilityState === "visible"
+      ) {
+        isRequesting = true;
         try {
           const element = await navigator.wakeLock.request("screen");
-          if (!flag) {
+          if (!isActive) {
             await element.release();
             return;
           }
-          value = element;
+          wakeLock = element;
           element.addEventListener("release", () => {
-            if (value === element) {
-              value = null;
+            if (wakeLock === element) {
+              wakeLock = null;
             }
           });
         } catch {
         } finally {
-          flag2 = false;
+          isRequesting = false;
         }
       }
     };
     const handleVisibilitychange = () => {
       if (document.visibilityState === "visible") {
-        callback();
+        requestWakeLock();
       }
     };
-    callback();
+    requestWakeLock();
     document.addEventListener("visibilitychange", handleVisibilitychange);
     return () => {
-      flag = false;
+      isActive = false;
       document.removeEventListener("visibilitychange", handleVisibilitychange);
-      value?.release().catch(() => {});
-      value = null;
+      wakeLock?.release().catch(() => {});
+      wakeLock = null;
     };
   }, [props]);
 }

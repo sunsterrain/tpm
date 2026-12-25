@@ -3,11 +3,11 @@ import SharedEnvironment from "../state/SharedEnvironment.jsx";
 const { sharedEnv } = SharedEnvironment ?? SharedEnvironmentApiImport;
 const firstBaseUrl = (...args) =>
   String(args.find(Boolean) || "").replace(/\/+$/, "");
-const callbackResult = firstBaseUrl(
+const firstBaseUrlResult = firstBaseUrl(
   sharedEnv.INDIVIDUAL_APP_URL,
   sharedEnv.NEXT_PUBLIC_INDIVIDUAL_APP_URL,
 );
-const callbackResult2 = callbackResult || "https://www.typingmind.com";
+const callbackResult2 = firstBaseUrlResult || "https://www.typingmind.com";
 const getHostname = (url) => {
   try {
     return new URL(url).hostname.toLowerCase();
@@ -16,7 +16,7 @@ const getHostname = (url) => {
   }
 };
 const filtered = [
-  getHostname(callbackResult),
+  getHostname(firstBaseUrlResult),
   getHostname(firstBaseUrl(sharedEnv.CHECKOUT_URL)),
 ].filter(Boolean);
 const text = `(?:${[...filtered.map((item) => item.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")), "(?:[a-z0-9-]+\\.)*typingmind\\.com", "(?:[a-z0-9-]+\\.)+vercel\\.app", "localhost", "\\d{1,3}(?:\\.\\d{1,3}){3}"].join("|")})`;

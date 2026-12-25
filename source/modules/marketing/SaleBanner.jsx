@@ -24,9 +24,9 @@ function SaleBanner() {
     if (saleBannerDismissedKey) {
       setState({
         key: saleBannerDismissedKey,
-        dismissed: ((value2) => {
+        dismissed: ((storageKey) => {
           try {
-            return window.localStorage.getItem(value2) === "1";
+            return window.localStorage.getItem(storageKey) === "1";
           } catch (error) {
             return false;
           }

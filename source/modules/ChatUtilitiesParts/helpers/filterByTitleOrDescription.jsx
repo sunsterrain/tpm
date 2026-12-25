@@ -7,15 +7,15 @@ export const filterByTitleSearch = (items, text) => {
     .split(/\s+/)
     .filter(Boolean)
     .map((item) => normalizeForSearch(item));
-  const callback4Result = normalizeForSearch(text);
+  const normalizedForSearch = normalizeForSearch(text);
   return items
     .filter((item) => {
       const callback4Result = normalizeForSearch(item.title || "");
-      return mapped.every((item2) => callback4Result.includes(item2));
+      return mapped.every((searchTerm) => callback4Result.includes(searchTerm));
     })
     .map((item) => {
       const score = +!!normalizeForSearch(item.title || "").includes(
-        callback4Result,
+        normalizedForSearch,
       );
       return {
         model: item,
@@ -32,17 +32,17 @@ export const filterByTitleOrDescription = (items, text) => {
     .split(/\s+/)
     .filter(Boolean)
     .map((item) => normalizeForSearch(item));
-  const callback4Result = normalizeForSearch(text);
+  const normalizedForSearch = normalizeForSearch(text);
   return items
     .filter((item) => {
       const callback4Result = normalizeForSearch(item.title || "");
       const callback4Result3 = normalizeForSearch(item.description || "");
       const callback4Result4 = normalizeForSearch(item.id || "");
       return mapped.every(
-        (item2) =>
-          callback4Result.includes(item2) ||
-          callback4Result3.includes(item2) ||
-          callback4Result4.includes(item2),
+        (searchWord) =>
+          callback4Result.includes(searchWord) ||
+          callback4Result3.includes(searchWord) ||
+          callback4Result4.includes(searchWord),
       );
     })
     .map((item) => {
@@ -51,8 +51,8 @@ export const filterByTitleOrDescription = (items, text) => {
       return {
         plugin: item,
         score:
-          callback4Result2.includes(callback4Result) ||
-          callback4Result3.includes(callback4Result)
+          callback4Result2.includes(normalizedForSearch) ||
+          callback4Result3.includes(normalizedForSearch)
             ? 1
             : 0,
       };

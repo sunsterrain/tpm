@@ -52,13 +52,13 @@ export const handleBlockCacheController = async ({
           cacheController,
           blobStorageController,
         });
-        const { mimeType, data: data2 } = Base64DataUrlParser(base);
+        const { mimeType, data: base64Data } = Base64DataUrlParser(base);
         return {
           type: "image",
           source: {
             type: "base64",
             media_type: mimeType,
-            data: data2,
+            data: base64Data,
           },
         };
       }

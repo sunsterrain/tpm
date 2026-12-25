@@ -94,11 +94,11 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
   const [promptSettings, setPromptSettings] = usePromptSettings2({});
   const [userInstalledModelIDs, setUserInstalledModelIDs] =
     useUserInstalledModelIDs(suggestedModelIds);
-  const [text, setText] = useState("");
-  const [filtered, setItems5] = useState([]);
-  const [state, setState] = useState(IMPORT_STEP_PREPARING);
-  const [flag, setFlag] = useState(false);
-  const [flag2, setFlag2] = useState(false);
+  const [statusMessage, setStatusMessage] = useState("");
+  const [filtered, setFiltered] = useState([]);
+  const [importStep, setImportStep] = useState(IMPORT_STEP_PREPARING);
+  const [showFailedItems, setShowFailedItems] = useState(false);
+  const [isImporting, setIsImporting] = useState(false);
   const handleThemedButtonClick = async () => {
     try {
       const success = data?.success;
@@ -108,36 +108,36 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
         },
       );
       if (isEmptyImportData(allData)) return;
-      setFlag2(true);
+      setIsImporting(true);
       const map = new Map();
       const agentIDs = new Map();
       const folderIDs = new Map();
       const pluginUUIDs = new Map();
       const pluginIDs = new Map();
       const blobIDs = new Map();
-      const getNewBlobID = (localBlobID, map7) => {
-        if (!map7.has(localBlobID)) {
+      const getNewBlobID = (localBlobID, restoredBlobIDs) => {
+        if (!restoredBlobIDs.has(localBlobID)) {
           const uuidv4Result = uuidv4();
-          map7.set(localBlobID, uuidv4Result);
+          restoredBlobIDs.set(localBlobID, uuidv4Result);
           const blobID = blobIDs.get(localBlobID) || [];
           blobID.push(uuidv4Result);
           blobIDs.set(localBlobID, blobID);
         }
-        return map7.get(localBlobID);
+        return restoredBlobIDs.get(localBlobID);
       };
-      for (const [value, value2] of (allData.userPrompts?.forEach(
+      for (const [storeKey, idMap] of (allData.userPrompts?.forEach(
         (userPrompt) => {
-          const text2 = "pr-" + uuidv4();
-          map.set(userPrompt.id, text2);
-          userPrompt.id = text2;
+          const newPromptID = "pr-" + uuidv4();
+          map.set(userPrompt.id, newPromptID);
+          userPrompt.id = newPromptID;
           userPrompt.syncedAt = null;
           delete userPrompt.deletedAt;
         },
       ),
       (allData.userCharacters || []).forEach((userCharacter) => {
-        const text2 = "a-" + uuidv4();
-        agentIDs.set(userCharacter.id, text2);
-        userCharacter.id = text2;
+        const newAgentID = "a-" + uuidv4();
+        agentIDs.set(userCharacter.id, newAgentID);
+        userCharacter.id = newAgentID;
         userCharacter.syncedAt = null;
         delete userCharacter.deletedAt;
       }),
@@ -184,12 +184,12 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
           },
         );
         if (data?.attachmentsFile) {
-          const map7 = new Map();
+          const restoredBlobIDs = new Map();
           userCharacter.trainingFiles?.forEach((trainingFile) => {
             if (trainingFile.metadata?.localBlobID) {
               trainingFile.metadata.localBlobID = getNewBlobID(
                 trainingFile.metadata.localBlobID,
-                map7,
+                restoredBlobIDs,
               );
             }
           });
@@ -203,12 +203,12 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
             folder.settings.assignedAgentID;
         }
         if (data?.attachmentsFile) {
-          const map7 = new Map();
+          const restoredBlobIDs = new Map();
           folder.settings?.files?.forEach((file) => {
             if (file.metadata?.localBlobID) {
               file.metadata.localBlobID = getNewBlobID(
                 file.metadata.localBlobID,
-                map7,
+                restoredBlobIDs,
               );
             }
           });
@@ -218,11 +218,11 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
         ["characterSettings", agentIDs],
         ["promptSettings", map],
       ])) {
-        if (allData[value]) {
-          allData[value] = Object.fromEntries(
-            Object.entries(allData[value]).map(([key, value4]) => [
-              value2.get(key) || key,
-              value4,
+        if (allData[storeKey]) {
+          allData[storeKey] = Object.fromEntries(
+            Object.entries(allData[storeKey]).map(([key, entry]) => [
+              idMap.get(key) || key,
+              entry,
             ]),
           );
         }
@@ -287,11 +287,11 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
           },
         );
         if (data?.attachmentsFile) {
-          const map7 = new Map();
+          const restoredBlobIDs = new Map();
           for (const localBlobAttachment of collectLocalBlobAttachments(chat)) {
-            const callback4Result = getNewBlobID(
+            const newBlobID = getNewBlobID(
               localBlobAttachment.localBlobID,
-              map7,
+              restoredBlobIDs,
             );
             for (const path of [
               localBlobAttachment.path,
@@ -301,10 +301,10 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
                 !ObjectPathPatcher({
                   object: chat,
                   path,
-                  patch: (value) => ({
+                  patch: (attachment) => ({
                     metadata: {
-                      ...value.metadata,
-                      localBlobID: callback4Result,
+                      ...attachment.metadata,
+                      localBlobID: newBlobID,
                     },
                   }),
                 })
@@ -317,21 +317,24 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
         }
       });
       if (data?.attachmentsFile) {
-        await loadExportArchive(data?.attachmentsFile, async (text2, value) => {
-          if (text2.startsWith("attachments/")) {
-            const replaced = text2
-              .replace("attachments/", "")
-              .replace(".blob", "");
-            const blob = new Blob([value], {
-              type: value.type || "application/octet-stream",
-            });
-            for (const item of blobIDs.get(replaced) || [uuidv4()])
-              await saveBlob({
-                blob,
-                id: item,
+        await loadExportArchive(
+          data?.attachmentsFile,
+          async (entryPath, bytes) => {
+            if (entryPath.startsWith("attachments/")) {
+              const replaced = entryPath
+                .replace("attachments/", "")
+                .replace(".blob", "");
+              const blob = new Blob([bytes], {
+                type: bytes.type || "application/octet-stream",
               });
-          }
-        });
+              for (const item of blobIDs.get(replaced) || [uuidv4()])
+                await saveBlob({
+                  blob,
+                  id: item,
+                });
+            }
+          },
+        );
       }
       if (allData.chats?.length > 0) {
         await getAppStorage().setMany(
@@ -340,62 +343,62 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
       }
       let folderList = [];
       if (allData.folders?.length) {
-        const record2 = {};
+        const foldersByID = {};
         folderList3.forEach((folder) => {
-          record2[folder.id] = folder;
+          foldersByID[folder.id] = folder;
         });
         allData.folders.forEach((folder) => {
-          record2[folder.id] = folder;
+          foldersByID[folder.id] = folder;
         });
-        folderList = Object.values(record2);
+        folderList = Object.values(foldersByID);
         setFolderList(folderList);
       }
       let storedUserPrompts2 = [];
       if (allData.userPrompts?.length) {
-        const record2 = {};
+        const promptsByID = {};
         storedUserPrompts.forEach((storedUserPrompt) => {
-          record2[storedUserPrompt.id] = storedUserPrompt;
+          promptsByID[storedUserPrompt.id] = storedUserPrompt;
         });
         allData.userPrompts.forEach((userPrompt) => {
-          record2[userPrompt.id] = userPrompt;
+          promptsByID[userPrompt.id] = userPrompt;
         });
-        storedUserPrompts2 = Object.values(record2);
+        storedUserPrompts2 = Object.values(promptsByID);
         setStoredUserPrompts(storedUserPrompts2);
       }
       let userCharacters2 = [];
       if (allData.userCharacters?.length) {
-        const record2 = {};
+        const charactersByID = {};
         userCharacters.forEach((userCharacter) => {
-          record2[userCharacter.id] = userCharacter;
+          charactersByID[userCharacter.id] = userCharacter;
         });
         allData.userCharacters.forEach((userCharacter) => {
-          record2[userCharacter.id] = userCharacter;
+          charactersByID[userCharacter.id] = userCharacter;
         });
-        userCharacters2 = Object.values(record2);
+        userCharacters2 = Object.values(charactersByID);
         setUserCharacters(userCharacters2);
       }
       let installedPlugins2 = [];
       if (allData.installedPlugins?.length) {
-        const record2 = {};
+        const pluginsByUUID = {};
         installedPlugins.forEach((installedPlugin) => {
-          record2[installedPlugin.uuid] = installedPlugin;
+          pluginsByUUID[installedPlugin.uuid] = installedPlugin;
         });
         allData.installedPlugins.forEach((installedPlugin) => {
-          record2[installedPlugin.uuid] = installedPlugin;
+          pluginsByUUID[installedPlugin.uuid] = installedPlugin;
         });
-        installedPlugins2 = Object.values(record2);
+        installedPlugins2 = Object.values(pluginsByUUID);
         setInstalledPlugins(installedPlugins2);
       }
       let customModels = [];
       if (allData.customModels?.length) {
-        const record2 = {};
+        const modelsByID = {};
         customModels3.forEach((customModel) => {
-          record2[customModel.id] = customModel;
+          modelsByID[customModel.id] = customModel;
         });
         allData.customModels.forEach((customModel) => {
-          record2[customModel.id] = customModel;
+          modelsByID[customModel.id] = customModel;
         });
-        customModels = Object.values(record2);
+        customModels = Object.values(modelsByID);
         setCustomModels(customModels);
       }
       let userProfiles2 = [];
@@ -404,39 +407,41 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
         const { userProfiles } = migrateUserProfileAPIKeys(
           allData.userProfiles,
         );
-        const record2 = {};
+        const profilesByID = {};
         userProfiles3.forEach((userProfile2) => {
-          record2[userProfile2.id] = userProfile2;
+          profilesByID[userProfile2.id] = userProfile2;
           if (userProfile2.isCurrent) {
             userProfile = userProfile2;
           }
         });
         userProfiles.forEach((userProfile) => {
-          record2[userProfile.id] = userProfile;
+          profilesByID[userProfile.id] = userProfile;
         });
         if (userProfile) {
-          record2[userProfile.id].isCurrent = true;
+          profilesByID[userProfile.id].isCurrent = true;
         }
-        userProfiles2 = Object.values(record2);
+        userProfiles2 = Object.values(profilesByID);
         setUserProfiles(userProfiles2);
       }
       const options = {
         customSearchEngineID: setCustomSearchEngineID,
         customSearchAPIKey: setCustomSearchAPIKey,
-        userPluginSettings: (value) => {
+        userPluginSettings: (settings) => {
           setUserPluginSettings((previousUserPluginSettings) => ({
             ...previousUserPluginSettings,
-            ...value,
+            ...settings,
           }));
         },
-        pluginPresets: (value) => {
-          if (Array.isArray(value)) {
+        pluginPresets: (presets) => {
+          if (Array.isArray(presets)) {
             setPluginPresets((previousPluginPresets) => [
               ...previousPluginPresets.filter(
                 (previousPluginPreset) =>
-                  !value.some((item2) => item2.id === previousPluginPreset.id),
+                  !presets.some(
+                    (preset) => preset.id === previousPluginPreset.id,
+                  ),
               ),
-              ...value,
+              ...presets,
             ]);
           }
         },
@@ -448,10 +453,10 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
         searchEngine: setSearchEngine,
         defaultModel: setDefaultModel,
         defaultSystemMessage: setDefaultSystemMessage,
-        defaultModelParameters: (value) => {
+        defaultModelParameters: (parameters) => {
           setDefaultModelParameters((previousDefaultModelParameters) => ({
             ...previousDefaultModelParameters,
-            ...value,
+            ...parameters,
           }));
         },
         defaultTemperature: (temperature) => {
@@ -515,21 +520,23 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
           }));
         },
         keyboardShortcuts: setKeyboardShortcuts,
-        characterSettings: (value) => {
+        characterSettings: (settings) => {
           setCharacterSettings((previousCharacterSettings) => ({
             ...previousCharacterSettings,
-            ...value,
+            ...settings,
           }));
         },
-        promptSettings: (value) => {
+        promptSettings: (settings) => {
           setPromptSettings((previousPromptSettings) => ({
             ...previousPromptSettings,
-            ...value,
+            ...settings,
           }));
         },
-        userInstalledModelIDs: (items6) => {
+        userInstalledModelIDs: (modelIDs) => {
           setUserInstalledModelIDs((previousUserInstalledModelIDs) =>
-            Array.from(new Set([...previousUserInstalledModelIDs, ...items6])),
+            Array.from(
+              new Set([...previousUserInstalledModelIDs, ...modelIDs]),
+            ),
           );
         },
       };
@@ -620,7 +627,7 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
         );
       }
       const fail = data?.fail;
-      setText(
+      setStatusMessage(
         [
           CoreI18n._({
             id: "Bbn1qh" /* Imported {0} */,
@@ -642,22 +649,22 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
           .filter(Boolean)
           .join(". "),
       );
-      setState(IMPORT_STEP_COMPLETED);
-      setFlag(!!fail?.length);
+      setImportStep(IMPORT_STEP_COMPLETED);
+      setShowFailedItems(!!fail?.length);
       onImportDone?.();
     } catch (error) {
       console.error(error);
       alert(i18n._(messageFWsBTs4));
     } finally {
-      setFlag2(false);
+      setIsImporting(false);
     }
   };
   useEffect(() => {
     if (!open) {
-      setState(IMPORT_STEP_PREPARING);
-      setText("");
-      setItems5([]);
-      setFlag(false);
+      setImportStep(IMPORT_STEP_PREPARING);
+      setStatusMessage("");
+      setFiltered([]);
+      setShowFailedItems(false);
     }
   }, [open]);
   useEffect(() => {
@@ -668,38 +675,38 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
   const updateFlag = async () => {
     const success = data?.success;
     if (!success || !(success.data || success.chats)) {
-      setText(
+      setStatusMessage(
         CoreI18n._({
           id: "UFFTVk" /* This is not a valid archive file or it has been corrupted. */,
         }),
       );
-      setState(IMPORT_STEP_ERROR);
+      setImportStep(IMPORT_STEP_ERROR);
       return;
     }
     const allData = success.data || {
       chats: success.chats,
     };
     if (isEmptyImportData(allData)) {
-      setText(
+      setStatusMessage(
         CoreI18n._({
           id: "e50-si" /* This archive file is empty. */,
         }),
       );
-      setState(IMPORT_STEP_ERROR);
+      setImportStep(IMPORT_STEP_ERROR);
       return;
     }
     try {
-      setFlag2(true);
-      const items6 = [];
+      setIsImporting(true);
+      const attachmentPaths = [];
       if (data?.attachmentsFile) {
-        await loadExportArchive(data?.attachmentsFile, (text2) => {
-          if (text2.startsWith("attachments/")) {
-            items6.push(text2);
+        await loadExportArchive(data?.attachmentsFile, (entryPath) => {
+          if (entryPath.startsWith("attachments/")) {
+            attachmentPaths.push(entryPath);
           }
         });
       }
       const length = allData.chats?.length || 0;
-      const length2 = items6.length;
+      const length2 = attachmentPaths.length;
       const length3 = allData.userPrompts?.length || 0;
       const length4 = allData.userCharacters?.length || 0;
       const length5 = allData.folders?.length || 0;
@@ -761,29 +768,29 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
         },
       ].filter((item) => item.count > 0);
       if (filtered.length > 0) {
-        setItems5(filtered);
-        setState(IMPORT_STEP_CONFIRM);
+        setFiltered(filtered);
+        setImportStep(IMPORT_STEP_CONFIRM);
         return;
       }
     } finally {
-      setFlag2(false);
+      setIsImporting(false);
     }
   };
   const className = "flex flex-col-reverse gap-2 sm:flex-row sm:justify-end";
   const className2 = "w-full sm:w-auto";
-  const matches = state === IMPORT_STEP_CONFIRM;
+  const matches = importStep === IMPORT_STEP_CONFIRM;
   return (
     <ImportDataDialogView
       open={open}
       setOpen={setOpen}
       matches={matches}
-      ec2={state}
-      ex2={flag2}
-      er2={text}
+      importStep={importStep}
+      isImporting={isImporting}
+      statusMessage={statusMessage}
       filtered={filtered}
       i18n={i18n}
       data={data}
-      em2={flag}
+      showFailedItems={showFailedItems}
       containerClassName={className}
       themedButtonClassName={className2}
       handleThemedButtonClick={handleThemedButtonClick}

@@ -19,42 +19,42 @@ export function ChatLimitsDialog({
   characterID,
   pluginUUIDs = [],
 }) {
-  const [showRow, setFlag] = useState(false);
-  const [flag2, setFlag2] = useState(false);
+  const [showRow, setShowRow] = useState(false);
+  const [errorText, setErrorText] = useState(false);
   const [items, setItems] = useState([]);
   const pluginUUIDs2 = pluginUUIDs.length ? pluginUUIDs.join(",") : "";
-  const callback = useCallback(async () => {
+  const loadLimits = useCallback(async () => {
     try {
-      setFlag(true);
-      setFlag2("");
+      setShowRow(true);
+      setErrorText("");
       const uRLSearchParams = new URLSearchParams(
         Object.entries({
           characterID,
           modelID,
           pluginUUIDs: pluginUUIDs2,
         })
-          .filter(([, value]) => value != null && value !== "")
-          .map(([value, value2]) => [value, String(value2)]),
+          .filter(([, paramValue]) => paramValue != null && paramValue !== "")
+          .map(([paramName, paramValue]) => [paramName, String(paramValue)]),
       );
       const response = await fetch(
         `/api/hosted-users/applicable-limits?${uRLSearchParams.toString()}`,
       ).then((response) => response.json());
       setItems(response?.applicableLimits || []);
     } catch (error) {
-      setFlag2(
+      setErrorText(
         i18n._({
           id: "fWsBTs" /* Something went wrong. Please try again. */,
         }),
       );
     } finally {
-      setFlag(false);
+      setShowRow(false);
     }
   }, [modelID, characterID, pluginUUIDs2]);
   useEffect(() => {
     if (open) {
-      callback();
+      loadLimits();
     }
-  }, [open, callback]);
+  }, [open, loadLimits]);
   return (
     <AppDialog
       data-element-id="chat-limits-dialog"
@@ -70,9 +70,9 @@ export function ChatLimitsDialog({
           <Row justify="center" align="none">
             <LoadingSpinner />
           </Row>
-        ) : flag2 ? (
+        ) : errorText ? (
           <Paragraph layout="center" tone="error">
-            {flag2}
+            {errorText}
           </Paragraph>
         ) : items.length === 0 ? (
           <Paragraph layout="center">

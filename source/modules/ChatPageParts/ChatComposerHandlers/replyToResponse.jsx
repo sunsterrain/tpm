@@ -3,15 +3,15 @@ import { pickOutputSettings } from "../../ChatUtilities.jsx";
 export function replyToResponse(
   {
     persistMessages,
-    callback23,
-    callback24,
+    createResponseGenerator,
+    readActiveModelParameters,
     getErrorMessage,
     chatController,
     chatID,
     currentFolder,
     enhancedRendering,
     fallbackCharacter,
-    items5,
+    pluginsInUse,
     messages,
     currentUserProfile,
     activeMemorySettings,
@@ -62,10 +62,10 @@ export function replyToResponse(
       : message,
   );
   persistMessages(mapped);
-  const callback24Result = callback24({
+  const callback24Result = readActiveModelParameters({
     modelID: found.model,
   });
-  const callback23Result = callback23({
+  const responseGenerator = createResponseGenerator({
     metadata: {
       type: "GEN_MULTI_RESPONSE",
       responseID,
@@ -74,7 +74,7 @@ export function replyToResponse(
     customSystemPrompt: callback24Result.systemMessage,
   });
   chatController.setMultiResponseGenerator({
-    generator: callback23Result,
+    generator: responseGenerator,
     responseID,
     messageUUID,
     getErrorMessage,
@@ -90,10 +90,10 @@ export function replyToResponse(
     }
     historyMessages.push(item);
   }
-  callback23Result.run({
+  responseGenerator.run({
     model: found.model,
     agentID: fallbackCharacter?.id,
-    pluginUUIDs: items5.map((item) => item.uuid),
+    pluginUUIDs: pluginsInUse.map((item) => item.uuid),
     generationParams: callback24Result,
     historyMessages,
     contextVariables: {

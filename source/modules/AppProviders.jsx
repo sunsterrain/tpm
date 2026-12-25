@@ -31,12 +31,12 @@ import { ServerHostConfigProvider } from "./state/ServerHostConfigContext.jsx";
 import { SiteLocationProvider } from "./state/SiteLocationContext.jsx";
 const map = new Map([["en", English.messages]]);
 const renderNothing = () => null;
-const registerLocaleMessages = (locale) => (value2) => {
+const registerLocaleMessages = (locale) => (localeModule) => {
   (({ locale, messages }) => {
     map.set(locale, messages);
   })({
     locale,
-    messages: value2.messages,
+    messages: localeModule.messages,
   });
   return renderNothing;
 };
@@ -98,7 +98,7 @@ const LazySaleBanner = dynamic(
 );
 let isServiceWorkerSetUp = false;
 const set = new Set();
-const set2 = new Set();
+const loadingLocales = new Set();
 function AppProviders2({ Component: _Viewe, pageProps = {} } = {}) {
   const chatRuntimeContext = pageProps._superjson
     ? superjson.deserialize(pageProps)
@@ -112,13 +112,13 @@ function AppProviders2({ Component: _Viewe, pageProps = {} } = {}) {
   }, []);
   useEffect(() => {
     applyLocaleToDocument(i18n.locale);
-    const value2 = i18n.on("change", () => {
+    const unsubscribe = i18n.on("change", () => {
       applyLocaleToDocument(i18n.locale);
     });
     if (isMissing3) {
-      callback();
+      loadStoredLocale();
     }
-    return value2;
+    return unsubscribe;
   }, [isMissing3]);
   if (!isMissing && !isServiceWorkerSetUp) {
     isServiceWorkerSetUp = true;
@@ -142,21 +142,21 @@ function AppProviders2({ Component: _Viewe, pageProps = {} } = {}) {
   if (isMissing2) {
     ((locale) => {
       if (i18n.locale === locale) return;
-      const value3 = map.get(locale) || null;
-      if (!value3) {
-        if (!set2.has(locale)) {
-          set2.add(locale);
-          loadLocale(locale).finally(() => set2.delete(locale));
+      const localeMessages = map.get(locale) || null;
+      if (!localeMessages) {
+        if (!loadingLocales.has(locale)) {
+          loadingLocales.add(locale);
+          loadLocale(locale).finally(() => loadingLocales.delete(locale));
         }
         return;
       }
-      i18n.load(locale, value3);
+      i18n.load(locale, localeMessages);
       i18n.activate(locale, resolveLocaleAlias(locale));
     })(appLocale);
   }
-  const value4 = useMemo(() => null, [isMissing, siteLocale, siteMessages]);
-  const value5 = useMemo(() => null, [isMissing2, appLocale]);
-  const callback = async () => {
+  const siteI18n = useMemo(() => null, [isMissing, siteLocale, siteMessages]);
+  const appI18n = useMemo(() => null, [isMissing2, appLocale]);
+  const loadStoredLocale = async () => {
     const storedLocale = resolveStoredLocale();
     if (storedLocale && storedLocale !== "en") {
       await loadLocale(storedLocale);
@@ -175,7 +175,7 @@ function AppProviders2({ Component: _Viewe, pageProps = {} } = {}) {
         serverHostConfig={chatRuntimeContext.serverHostConfig}
       >
         <SiteLocationProvider siteLocale={siteLocale}>
-          <I18nProvider i18n={value4 || value5 || i18n}>
+          <I18nProvider i18n={siteI18n || appI18n || i18n}>
             {isMissing2 ? <Component locale={appLocale} /> : null}
             <AppProvidersView>
               <SessionProvider>

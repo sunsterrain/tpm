@@ -32,9 +32,9 @@ export const handleMessagesFunctions = async ({
     .flatMap((message) =>
       Array.isArray(message.content)
         ? message.content
-            .filter((item2) => item2.text)
-            .map((item2) => ({
-              text: item2.text,
+            .filter((part) => part.text)
+            .map((part) => ({
+              text: part.text,
             }))
         : {
             text: message.content,

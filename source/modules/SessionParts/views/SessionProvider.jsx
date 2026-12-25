@@ -101,14 +101,16 @@ export function SessionProvider({ children }) {
   const [syncInitiatedOnDevice, setSyncInitiatedOnDevice] =
     useSyncInitiatedOnDevice(false);
   const [syncStats, setSyncStats] = useSyncStats(null);
-  const [syncLoading, setFlag] = useState(false);
+  const [syncLoading, setSyncLoading] = useState(false);
   const [state, setState] = useState(null);
   const [folderList, setFolderList] = useFolderList([]);
   const [deletedFolderIDs, setDeletedFolderIDs] = useDeletedFolderIDs([]);
   const [deletedChatIDs, setDeletedChatIDs] = useDeletedChatIDs([]);
-  const [syncStatus, setText] = useState("init");
-  const [syncDetails, setRecord] = useState({});
-  const [value, callback] = SyncResponseParser_SyncResponseParser_f([]);
+  const [syncStatus, setSyncStatus] = useState("init");
+  const [syncDetails, setSyncDetails] = useState({});
+  const [userPrompts, setUserPrompts] = SyncResponseParser_SyncResponseParser_f(
+    [],
+  );
   const [deletedPromptIDs, setDeletedPromptIDs] = useDeletedPromptIDs([]);
   const [userCharacters, setUserCharacters] = useUserCharacters(null);
   const [deletedCharacterIDs, setDeletedCharacterIDs] = useDeletedCharacterIDs(
@@ -128,8 +130,8 @@ export function SessionProvider({ children }) {
   const syncQueueRef = useRef(null);
   const rerunRequestedRef = useRef(false);
   const { i18n } = useLingui();
-  const ref4 = useRef({});
-  const ref5 = useRef(null);
+  const appliedRemoteSettingsRef = useRef({});
+  const queuedSyncOptionsRef = useRef(null);
   const [keyboardShortcuts, setKeyboardShortcuts] = useKeyboardShortcuts(
     ChatUtilities_keyboardShortcuts,
   );
@@ -197,7 +199,9 @@ export function SessionProvider({ children }) {
     useAutoDeleteArchivedChats("");
   const [customNumberMessagesToLoad, setCustomNumberMessagesToLoad] =
     useCustomNumberMessagesToLoad(DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD);
-  const [value5, updater] = persistedState(DEFAULT_QUEUE_DELAY_SECONDS);
+  const [syncDelaySeconds, updater] = persistedState(
+    DEFAULT_QUEUE_DELAY_SECONDS,
+  );
   const [sidebarColorHue, setSidebarColorHue] = useSidebarColorHue(
     DEFAULT_SIDEBAR_COLOR_HUE,
   );
@@ -319,14 +323,14 @@ export function SessionProvider({ children }) {
   const event = ({ key }) => {
     const keyPart = key.split("TM_use")[1];
     const amount = keyPart ? keyPart[0].toLowerCase() + keyPart.slice(1) : "";
-    if (ref4.current[amount]) {
-      ref4.current[amount] = false;
+    if (appliedRemoteSettingsRef.current[amount]) {
+      appliedRemoteSettingsRef.current[amount] = false;
       return;
     }
     if (userSettings[amount]) {
       if (syncQueueRef.current) {
-        ref5.current = {
-          ...(ref5.current || {}),
+        queuedSyncOptionsRef.current = {
+          ...(queuedSyncOptionsRef.current || {}),
           [amount]: true,
         };
         return;
@@ -340,9 +344,9 @@ export function SessionProvider({ children }) {
   };
   useEventListener("local-storage", event);
   useEffect(() => {
-    const handleEvent = (value10) => {
+    const handleEvent = (customEvent) => {
       event({
-        key: value10.detail.name,
+        key: customEvent.detail.name,
       });
     };
     window.addEventListener("async-storage-updated", handleEvent);
@@ -369,16 +373,18 @@ export function SessionProvider({ children }) {
               rerunRequestedRef,
               runSync: () => window.__SYNC_WITH_LATEST_VALUES(),
               onSettled: ({ rerunRequested }) => {
-                if (ref5.current) {
+                if (queuedSyncOptionsRef.current) {
                   setStateUpdateHistory((previousStateUpdateHistory) => {
-                    const total = Object.keys(ref5.current).reduce(
+                    const total = Object.keys(
+                      queuedSyncOptionsRef.current,
+                    ).reduce(
                       (accumulator, item) => ({
                         ...accumulator,
                         [item]: new Date().toISOString(),
                       }),
                       previousStateUpdateHistory,
                     );
-                    ref5.current = null;
+                    queuedSyncOptionsRef.current = null;
                     return total;
                   });
                   scheduleSync();
@@ -393,7 +399,7 @@ export function SessionProvider({ children }) {
             console.debug("Sync already in progress, will run again after it");
           }
         }, debounceMs || 3e3);
-        setText("scheduled");
+        setSyncStatus("scheduled");
       }
     },
     [setStateUpdateHistory],
@@ -410,7 +416,7 @@ export function SessionProvider({ children }) {
     (...args) =>
       sync(
         {
-          callback,
+          callback: setUserPrompts,
           scheduleSync,
           handleUploadLocalBlobs,
           setUserCharacters,
@@ -421,7 +427,7 @@ export function SessionProvider({ children }) {
           deletedPromptIDs,
           exampleChats,
           i18n,
-          ref4,
+          ref4: appliedRemoteSettingsRef,
           eventEmitterRef,
           serverHostConfig,
           setDefaultModelParameters,
@@ -431,15 +437,15 @@ export function SessionProvider({ children }) {
           setDeletedMemoryIDs,
           setDeletedPluginIDs,
           setDeletedPromptIDs,
-          setFlag,
+          setFlag: setSyncLoading,
           setFolderList,
           setProviderSettings,
-          setRecord,
+          setRecord: setSyncDetails,
           setState,
           setStateUpdateHistory,
           setSyncInitiatedOnDevice,
           setSyncStats,
-          setText3: setText,
+          setText3: setSyncStatus,
           setUserInstalledModelIDs,
           setUserMemories,
           syncSettingsEnabledMap,
@@ -457,13 +463,13 @@ export function SessionProvider({ children }) {
       setDeletedPluginIDs,
       setDeletedMemoryIDs,
       setUserCharacters,
-      callback,
+      setUserPrompts,
       serverHostConfig,
       setState,
-      setText,
-      setRecord,
+      setSyncStatus,
+      setSyncDetails,
       setSyncInitiatedOnDevice,
-      setFlag,
+      setSyncLoading,
       setDeletedCharacterIDs,
       setDeletedPromptIDs,
       setStateUpdateHistory,
@@ -616,7 +622,7 @@ export function SessionProvider({ children }) {
   useEffect(() => {
     window.__SYNC_WITH_LATEST_VALUES = sync3;
   }, [sync3]);
-  const value24 = useMemo(
+  const sessionContextValue = useMemo(
     () => ({
       syncLoading,
       syncError: state,
@@ -647,7 +653,7 @@ export function SessionProvider({ children }) {
     ],
   );
   return (
-    <SessionContext.Provider value={value24}>
+    <SessionContext.Provider value={sessionContextValue}>
       {children}
     </SessionContext.Provider>
   );

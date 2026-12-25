@@ -9,7 +9,7 @@ import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 function SrcView({ src, className, ...rest }) {
   const [src2, setSrc] = useState(src);
   useEffect(() => {
-    let flag = false;
+    let isCancelled = false;
     return ((url) => {
       if (!url) return false;
       try {
@@ -27,17 +27,17 @@ function SrcView({ src, className, ...rest }) {
                 url: src,
               },
             ]);
-            if (flag) return;
+            if (isCancelled) return;
             setSrc(blobPresignTokens?.[0]?.url || src);
           } catch (error) {
             console.error("Failed to resolve image URL", error);
-            if (!flag) {
+            if (!isCancelled) {
               setSrc(src);
             }
           }
         })(),
         () => {
-          flag = true;
+          isCancelled = true;
         })
       : void setSrc(
           ((url) => {
@@ -71,7 +71,7 @@ function SrcView({ src, className, ...rest }) {
 function ResolvedImageAndCharacterAvatar({ character, size }) {
   const avatarURL = character?.avatarURL;
   const [resolvedSidebarTheme] = useResolvedSidebarTheme(FOLLOW_APP_THEME);
-  const value2 = {
+  const avatarSizeClass = {
     small: "w-5 h-5 rounded-sm",
     "rounded-small": "w-5 h-5 rounded-full",
     "rounded-medium": "w-8 h-8 rounded-full",
@@ -91,7 +91,7 @@ function ResolvedImageAndCharacterAvatar({ character, size }) {
       src={avatarURL}
       className={joinClassNames(
         "error-fallback-gray flex-shrink-0 object-cover",
-        value2,
+        avatarSizeClass,
       )}
     />
   ) : (
@@ -102,7 +102,7 @@ function ResolvedImageAndCharacterAvatar({ character, size }) {
         resolvedSidebarTheme === "always-dark"
           ? "text-slate-500 bg-slate-200"
           : "text-slate-700 bg-slate-300 dark:text-slate-500 dark:bg-slate-200",
-        value2,
+        avatarSizeClass,
       )}
     >
       <UserFilledIcon

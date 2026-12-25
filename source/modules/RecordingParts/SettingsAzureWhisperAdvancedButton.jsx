@@ -26,18 +26,18 @@ export function SettingsAzureWhisperAdvancedButton() {
   const chatRuntimeContext = useChatRuntimeContext();
   const [isDisabled, setIsDisabled] = useState(false);
   const [state, setState] = useState(null);
-  const [state2, setState2] = useState(null);
+  const [isTestSuccessful, setIsTestSuccessful] = useState(null);
   const [azureWhisperAPIKey, setAzureWhisperAPIKey] =
     useAzureWhisperAPIKey2("");
   const [azureWhisperEndpoint, setAzureWhisperEndpoint] =
     useAzureWhisperEndpoint2("");
   const [azureWhisperPrompt, setAzureWhisperPrompt] =
     useAzureWhisperPrompt2("");
-  const [flag, setFlag] = useState(false);
+  const [showAdvanced, setShowAdvanced] = useState(false);
   const links = chatRuntimeContext.serverHostConfig?.links;
-  const callback = async () => {
+  const handleSave = async () => {
     setIsDisabled(true);
-    setState2(false);
+    setIsTestSuccessful(false);
     setState("");
     if (!azureWhisperEndpoint) {
       setState(
@@ -85,7 +85,7 @@ export function SettingsAzureWhisperAdvancedButton() {
         setIsDisabled(false);
         return;
       }
-      setState2(true);
+      setIsTestSuccessful(true);
     } catch (error) {
       setState(i18n._(messageFWsBTs2));
       console.error(error);
@@ -172,7 +172,7 @@ export function SettingsAzureWhisperAdvancedButton() {
               </TextLink>
               <ActionButton
                 data-element-id="settings-azure-whisper-check-key-button"
-                onClick={() => callback()}
+                onClick={() => handleSave()}
                 type="submit"
                 disabled={isDisabled}
                 gap="2"
@@ -184,7 +184,7 @@ export function SettingsAzureWhisperAdvancedButton() {
               </ActionButton>
             </SplitRow>
             {state ? <RedSmallNote>{state}</RedSmallNote> : null}
-            {state2 ? (
+            {isTestSuccessful ? (
               <GreenSmallBlock>
                 <Trans
                   id="gMX609" /* 🎉 Awesome. API Key and API Endpoint are working! */
@@ -201,15 +201,15 @@ export function SettingsAzureWhisperAdvancedButton() {
       )}
       <TrailingLinkButton
         data-element-id="settings-azure-whisper-advanced-button"
-        onClick={() => setFlag(!flag)}
+        onClick={() => setShowAdvanced(!showAdvanced)}
       >
-        {flag ? (
+        {showAdvanced ? (
           <Trans id="9aHqty" /* Hide Advanced Options */ />
         ) : (
           <Trans id="PUO6ed" /* Show Advanced Options */ />
         )}
       </TrailingLinkButton>
-      {flag && (
+      {showAdvanced && (
         <>
           <HintedField
             label={<Trans id="FP3F7G" /* Azure Whisper Prompt: */ />}

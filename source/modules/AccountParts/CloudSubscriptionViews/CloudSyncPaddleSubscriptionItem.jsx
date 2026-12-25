@@ -32,40 +32,40 @@ export function CloudSyncPaddleSubscriptionItem({
   i18n,
   status,
   setFlag,
-  m: callback2,
+  setStep,
   setState,
-  I10,
-  y: callback4,
+  setQuantity,
+  y: setPricePreview,
   setText,
   handleThemedButtonClick,
-  r: value,
-  W10,
+  r: isLoading,
+  subscriptionItems,
   currencyCode,
   total,
   handleI18nIntervalResult,
   i18nLocale,
-  value3,
-  x: value4,
+  value3: isPlanEditorOpen,
+  x: step,
   divRef,
   filtered: $10,
-  h: priceId,
+  selectedPriceID,
   setText2,
   priceId: priceId2,
   quantity,
-  _,
-  ei2,
+  selectedQuantity,
+  changeQuantity,
   matches3,
   setCount,
   el,
-  p: value7,
+  p: isPreviewLoading,
   count,
-  value8,
+  value8: errorText,
   responseData,
   message,
   handleThemedButtonClick2,
-  w: value10,
-  C10,
-  d: value11,
+  isUpdating,
+  errorMessage,
+  d: updateError,
   responseDataUrl,
   setState2,
 }) {
@@ -114,11 +114,11 @@ export function CloudSyncPaddleSubscriptionItem({
               data-element-id="cloud-sync-subscription-update-plan-button"
               theme="slate"
               onClick={() => {
-                setFlag((value12) => !value12);
-                callback2("select");
+                setFlag((wasOpen) => !wasOpen);
+                setStep("select");
                 setState(null);
-                I10(1);
-                callback4(null);
+                setQuantity(1);
+                setPricePreview(null);
                 setText("");
               }}
               className="whitespace-nowrap"
@@ -129,17 +129,17 @@ export function CloudSyncPaddleSubscriptionItem({
           <ThemedButton
             data-element-id="cloud-sync-subscription-manage-billing-button"
             onClick={handleThemedButtonClick}
-            disabled={value}
+            disabled={isLoading}
             className="whitespace-nowrap"
           >
-            {value ? <LoadingSpinner /> : null}
+            {isLoading ? <LoadingSpinner /> : null}
             <span>
               <Trans id="53hao2" /* Manage Billing */ />
             </span>
           </ThemedButton>
         </Stack>
       </SplitRow>
-      {W10.length > 0 ? (
+      {subscriptionItems.length > 0 ? (
         <Column gap="2">
           <Paragraph
             className="text-[10px]"
@@ -154,7 +154,7 @@ export function CloudSyncPaddleSubscriptionItem({
             textSize="sm"
             className="text-slate-700 dark:text-slate-200"
           >
-            {W10.map((item, index) => (
+            {subscriptionItems.map((item, index) => (
               <SplitRow align="start" gap="3" key={item.product?.id || index}>
                 <Text minZero className="break-words">
                   {item.product?.name || <Trans id="HX5SVx" /* Item */ />}
@@ -218,7 +218,7 @@ export function CloudSyncPaddleSubscriptionItem({
           </SlateSpan>
         </MutedCaptionBlock>
       ) : null}
-      {value3 ? (
+      {isPlanEditorOpen ? (
         <Column
           mt="1"
           gap="3"
@@ -226,7 +226,7 @@ export function CloudSyncPaddleSubscriptionItem({
           borderTop
           className="border-slate-200 dark:border-white/10"
         >
-          {value4 === "select" ? (
+          {step === "select" ? (
             <Column ref={divRef} gap="3">
               <Paragraph scale="sm" weight="medium">
                 <Trans id="lS-PQK" /* Select a plan: */ />
@@ -241,7 +241,7 @@ export function CloudSyncPaddleSubscriptionItem({
                     data-element-key={plan.priceId}
                     className={joinClassNames(
                       "flex flex-col gap-2 p-3 rounded-lg border cursor-pointer transition-colors",
-                      priceId === plan.priceId
+                      selectedPriceID === plan.priceId
                         ? "border-blue-600 ring-1 ring-blue-600 bg-blue-50 dark:bg-blue-500/10"
                         : "border-slate-200 dark:border-white/10 hover:bg-slate-50 dark:hover:bg-white/5",
                     )}
@@ -253,13 +253,13 @@ export function CloudSyncPaddleSubscriptionItem({
                         type="radio"
                         name={`change-plan-${subscription.id}`}
                         value={plan.priceId}
-                        checked={priceId === plan.priceId}
+                        checked={selectedPriceID === plan.priceId}
                         onChange={() =>
                           (({ priceId, quantity = 1 }) => {
                             setState(priceId);
-                            I10(quantity);
+                            setQuantity(quantity);
                             setText2("");
-                            callback4(null);
+                            setPricePreview(null);
                             setText("");
                           })({
                             priceId: plan.priceId,
@@ -290,9 +290,9 @@ export function CloudSyncPaddleSubscriptionItem({
                         </InlineRow>
                         <Text scale="sm" tone="soft">
                           {plan.allowQuantity &&
-                          priceId === plan.priceId &&
-                          _ > 1
-                            ? `${plan.unitPrice} x ${_}`
+                          selectedPriceID === plan.priceId &&
+                          selectedQuantity > 1
+                            ? `${plan.unitPrice} x ${selectedQuantity}`
                             : (function ({ i18n, plan }) {
                                 const planIntervalPerLabel =
                                   planIntervalPerLabels[plan?.interval];
@@ -308,7 +308,7 @@ export function CloudSyncPaddleSubscriptionItem({
                         </Text>
                       </SplitRow>
                     </Row>
-                    {plan.allowQuantity && priceId === plan.priceId ? (
+                    {plan.allowQuantity && selectedPriceID === plan.priceId ? (
                       <SplitRow
                         data-element-id="cloud-sync-subscription-quantity-panel"
                         gap="2"
@@ -326,8 +326,10 @@ export function CloudSyncPaddleSubscriptionItem({
                             <Button
                               data-element-id="cloud-sync-subscription-quantity-decrease-button"
                               type="button"
-                              disabled={_ <= 1}
-                              onClick={() => ei2(_ - 1)}
+                              disabled={selectedQuantity <= 1}
+                              onClick={() =>
+                                changeQuantity(selectedQuantity - 1)
+                              }
                               className="w-7 h-7"
                               rounded="md"
                               layout="rowCenter"
@@ -346,13 +348,15 @@ export function CloudSyncPaddleSubscriptionItem({
                               weight="medium"
                               extraClassName="tabular-nums"
                             >
-                              {_}
+                              {selectedQuantity}
                             </Text>
                             <Button
                               data-element-id="cloud-sync-subscription-quantity-increase-button"
                               type="button"
-                              disabled={_ >= 10}
-                              onClick={() => ei2(_ + 1)}
+                              disabled={selectedQuantity >= 10}
+                              onClick={() =>
+                                changeQuantity(selectedQuantity + 1)
+                              }
                               className="w-7 h-7"
                               rounded="md"
                               layout="rowCenter"
@@ -366,7 +370,7 @@ export function CloudSyncPaddleSubscriptionItem({
                             </Button>
                           </Row>
                           <Text scale="xs" tone="soft">
-                            ({_ * (plan.storageGB || 1)}
+                            ({selectedQuantity * (plan.storageGB || 1)}
                             {" GB)"}
                           </Text>
                         </Row>
@@ -379,18 +383,18 @@ export function CloudSyncPaddleSubscriptionItem({
                 <ThemedButton
                   data-element-id="cloud-sync-subscription-plan-next-button"
                   onClick={() => {
-                    if (priceId && !matches3) {
+                    if (selectedPriceID && !matches3) {
                       if (divRef.current) {
                         setCount(divRef.current.offsetHeight);
                       }
-                      callback2("preview");
+                      setStep("preview");
                       el({
-                        priceId,
-                        quantity: _,
+                        priceId: selectedPriceID,
+                        quantity: selectedQuantity,
                       });
                     }
                   }}
-                  disabled={!priceId || matches3}
+                  disabled={!selectedPriceID || matches3}
                 >
                   <Trans id="hXzOVo" /* Next */ />
                 </ThemedButton>
@@ -400,7 +404,7 @@ export function CloudSyncPaddleSubscriptionItem({
             <Column
               gap="3"
               style={
-                value7
+                isPreviewLoading
                   ? {
                       minHeight: count,
                     }
@@ -410,7 +414,7 @@ export function CloudSyncPaddleSubscriptionItem({
               <Paragraph scale="sm" weight="medium">
                 <Trans id="aOa8yK" /* Review changes */ />
               </Paragraph>
-              {value7 ? (
+              {isPreviewLoading ? (
                 <CenteredRow
                   grow
                   gap="2"
@@ -421,7 +425,7 @@ export function CloudSyncPaddleSubscriptionItem({
                   <Trans id="WdmJIX" /* Loading preview... */ />
                 </CenteredRow>
               ) : null}
-              {value8 ? <RedSmallBlock>{value8}</RedSmallBlock> : null}
+              {errorText ? <RedSmallBlock>{errorText}</RedSmallBlock> : null}
               {responseData ? (
                 <Column
                   gap="2"
@@ -605,8 +609,8 @@ export function CloudSyncPaddleSubscriptionItem({
                       data-element-id="cloud-sync-subscription-plan-back-button"
                       theme="transparent"
                       onClick={() => {
-                        callback2("select");
-                        callback4(null);
+                        setStep("select");
+                        setPricePreview(null);
                         setText("");
                         setText2("");
                       }}
@@ -616,22 +620,24 @@ export function CloudSyncPaddleSubscriptionItem({
                     <ThemedButton
                       data-element-id="cloud-sync-subscription-confirm-plan-button"
                       onClick={handleThemedButtonClick2}
-                      disabled={value10}
+                      disabled={isUpdating}
                     >
-                      {value10 ? <LoadingSpinner /> : null}
+                      {isUpdating ? <LoadingSpinner /> : null}
                       <Trans id="7-Ik_w" /* Confirm change plan */ />
                     </ThemedButton>
                   </Row>
-                  {C10 ? <RedSmallBlock>{C10}</RedSmallBlock> : null}
+                  {errorMessage ? (
+                    <RedSmallBlock>{errorMessage}</RedSmallBlock>
+                  ) : null}
                 </Column>
               ) : null}
             </Column>
           )}
         </Column>
       ) : null}
-      {value11 ? (
+      {updateError ? (
         <Stack textSize="sm" className="text-red-500" textAlign="center">
-          {value11}
+          {updateError}
         </Stack>
       ) : null}
       <AppDialog

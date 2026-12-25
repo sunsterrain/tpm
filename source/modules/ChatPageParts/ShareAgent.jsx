@@ -30,11 +30,13 @@ export function ShareAgent({
   const [deleteLink, setDeleteLink] = useState("");
   const { allPlugins } = useAvailablePlugins();
   const isMissing = !chatRuntimeContext.userCanUse("share");
-  const callback = () => {
+  const buildSharedCharacter = () => {
     const filtered = Object.values(character.assignedPlugins || {})
       .filter(
         (assignedPlugin) =>
-          !BuiltInPluginCatalog.find((item2) => item2.id === assignedPlugin.id),
+          !BuiltInPluginCatalog.find(
+            (builtInPlugin) => builtInPlugin.id === assignedPlugin.id,
+          ),
       )
       .map((item) => allPlugins.find((allPlugin) => allPlugin.id === item.id))
       .filter(Boolean);
@@ -55,7 +57,7 @@ export function ShareAgent({
           "/api/shared_characters",
         {
           body: JSON.stringify({
-            character: callback(),
+            character: buildSharedCharacter(),
             isOrgAdmin,
           }),
           headers: {
@@ -156,7 +158,7 @@ export function ShareAgent({
                         type,
                         userTags,
                         ...rest
-                      } = callback();
+                      } = buildSharedCharacter();
                       const json = JSON.stringify(rest);
                       const md5HashResult = md5Hash(json);
                       element.setAttribute(

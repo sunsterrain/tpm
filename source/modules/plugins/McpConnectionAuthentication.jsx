@@ -34,14 +34,14 @@ function McpConnectionAuthentication({
   onViaTextClicked,
 }) {
   const { _ } = useLingui();
-  const [flag, setFlag] = useState(false);
-  const [flag2, setFlag2] = useState(false);
-  const [flag3, setFlag3] = useState(false);
-  const [date, setState] = useState(new Date());
+  const [isAuthorizing, setIsAuthorizing] = useState(false);
+  const [isConnecting, setIsConnecting] = useState(false);
+  const [isDisconnecting, setIsDisconnecting] = useState(false);
+  const [date, setDate] = useState(new Date());
   useEffect(() => {
     if (!connection.accessExpiredAt) return;
     const setIntervalResult = setInterval(() => {
-      setState(new Date());
+      setDate(new Date());
     }, 3e4);
     return () => clearInterval(setIntervalResult);
   }, [connection.accessExpiredAt]);
@@ -100,8 +100,8 @@ function McpConnectionAuthentication({
   const { connectedAccountName } = connection;
   const { name, email, preferred_username, sub } = connection.openID || {};
   const handleClick = async () => {
-    if (authURL && !flag) {
-      setFlag(true);
+    if (authURL && !isAuthorizing) {
+      setIsAuthorizing(true);
       try {
         const initiateOAuthAndWaitForCallbackResult =
           await initiateOAuthAndWaitForCallback(authURL);
@@ -122,42 +122,42 @@ function McpConnectionAuthentication({
         )
           onAuthenticated(initiateOAuthAndWaitForCallbackResult);
         else {
-          const value = _({
+          const missingParametersMessage = _({
             id: "xpeG98" /* Missing OAuth parameters */,
           });
-          console.error("MCP OAuth Error:", value);
-          toast.error(value);
+          console.error("MCP OAuth Error:", missingParametersMessage);
+          toast.error(missingParametersMessage);
         }
       } catch (error) {
         toast.error(error.message);
       } finally {
         onAuthURLUsed?.();
-        setFlag(false);
+        setIsAuthorizing(false);
       }
     }
   };
   const handleClick2 = async (event) => {
     event.stopPropagation();
-    if (onConnect && !flag2 && !disabled) {
+    if (onConnect && !isConnecting && !disabled) {
       try {
-        setFlag2(true);
+        setIsConnecting(true);
         await onConnect();
       } catch (error) {
         console.error("Refresh error:", error);
       } finally {
-        setFlag2(false);
+        setIsConnecting(false);
       }
     }
   };
-  const callback = async () => {
-    if (onDisconnect && !flag3 && !disabled) {
+  const disconnect = async () => {
+    if (onDisconnect && !isDisconnecting && !disabled) {
       try {
-        setFlag3(true);
+        setIsDisconnecting(true);
         await onDisconnect();
       } catch (error) {
         console.error("Disconnect error:", error);
       } finally {
-        setFlag3(false);
+        setIsDisconnecting(false);
       }
     }
   };
@@ -241,11 +241,11 @@ function McpConnectionAuthentication({
             <ThemedButton
               data-element-id="mcp-connection-authenticate-button"
               onClick={handleClick}
-              disabled={flag || disabled}
+              disabled={isAuthorizing || disabled}
               theme="slate"
               className="whitespace-nowrap"
             >
-              {flag ? (
+              {isAuthorizing ? (
                 <>
                   <RefreshIcon className="w-5 h-5 animate-spin" />
                   <Trans id="2FwEm8" /* Authenticating... */ />
@@ -261,11 +261,11 @@ function McpConnectionAuthentication({
             <ThemedButton
               data-element-id="mcp-connection-refresh-button"
               onClick={handleClick2}
-              disabled={flag2 || disabled}
+              disabled={isConnecting || disabled}
               theme="slate"
               className="whitespace-nowrap"
             >
-              {flag2 ? (
+              {isConnecting ? (
                 <>
                   <RefreshIcon className="w-5 h-5 animate-spin" />
                   <Trans id="J28zul" /* Connecting... */ />
@@ -421,13 +421,13 @@ function McpConnectionAuthentication({
             <SidebarThemedIconButton
               data-element-id="mcp-connection-refresh-button"
               onClick={handleClick2}
-              disabled={flag2 || disabled}
+              disabled={isConnecting || disabled}
               icon={RefreshIcon}
               tooltipContent={_({
                 id: "sEw0Tv" /* Refresh connection */,
               })}
               size="medium"
-              iconClassName={flag2 && "animate-spin"}
+              iconClassName={isConnecting && "animate-spin"}
               followSidebarTheme={false}
             />
             <Popover className="relative">
@@ -452,17 +452,17 @@ function McpConnectionAuthentication({
                       <ConfirmationButton
                         data-element-id="mcp-connection-disconnect-button"
                         onConfirmed={() => {
-                          callback();
+                          disconnect();
                           close();
                         }}
-                        disabled={flag3 || disabled}
+                        disabled={isDisconnecting || disabled}
                         className={joinClassNames(
                           "w-full text-start px-4 py-2 text-sm text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 flex items-center gap-2 rounded-md",
-                          (flag3 || disabled) &&
+                          (isDisconnecting || disabled) &&
                             "opacity-50 cursor-not-allowed",
                         )}
                       >
-                        {flag3 ? (
+                        {isDisconnecting ? (
                           <>
                             <RefreshIcon className="w-4 h-4 animate-spin" />
                             <span>

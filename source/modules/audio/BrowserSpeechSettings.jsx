@@ -12,14 +12,14 @@ const useBrowserVoice = createPersistedState("useBrowserVoice");
 const useBrowserVoiceRate = createPersistedState("useBrowserVoiceRate");
 const useBrowserVoicePitch = createPersistedState("useBrowserVoicePitch");
 function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSetting }) {
-  const [flag, setFlag] = useState(false);
+  const [isSpeechSupported, setIsSpeechSupported] = useState(false);
   const [items, setItems] = useState([]);
   const [browserVoice, setBrowserVoice] = useBrowserVoice();
   const [browserVoiceRate, setBrowserVoiceRate] = useBrowserVoiceRate(1);
   const [browserVoicePitch, setBrowserVoicePitch] = useBrowserVoicePitch(1);
   useEffect(() => {
     if ("speechSynthesis" in window) {
-      setFlag(true);
+      setIsSpeechSupported(true);
       handleVoiceschanged();
       if (window.speechSynthesis && window.speechSynthesis.addEventListener) {
         window.speechSynthesis.addEventListener(
@@ -49,7 +49,7 @@ function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSetting }) {
       })),
     );
   };
-  return flag ? (
+  return isSpeechSupported ? (
     <Stack space="4">
       <Stack space="2">
         <CenteredRow gap="2">

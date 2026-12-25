@@ -8,7 +8,7 @@ export async function restoreChatSnapshot(
     setIsOpen12: setIsOpen,
     setState4: setState,
   },
-  value,
+  snapshot,
 ) {
   let setTimeoutResult;
   try {
@@ -16,12 +16,12 @@ export async function restoreChatSnapshot(
       setIsOpen(true);
     }, 150);
     const chatTitle =
-      value.chatTitle ||
+      snapshot.chatTitle ||
       i18n._({
         id: "q2-WzE" /* New Chat */,
       });
     const callback12Result = await handleSaveSharedChatCopy({
-      ...value,
+      ...snapshot,
       chatTitle: i18n._({
         id: "gxplCC" /* (Restored) {restoredChatTitle} */,
         values: {

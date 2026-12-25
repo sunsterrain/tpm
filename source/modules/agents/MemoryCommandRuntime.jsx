@@ -23,7 +23,7 @@ const MemoryCommandRuntime_M = 1e3;
 const MEMORY_PAGE_MAX_CHARS = 1e5;
 const MemoryCommandRuntime_T = 100;
 const parseMemoryPage = (text) => {
-  let object;
+  let frontmatter;
   if (typeof text != "string" || text.length > 1e5)
     throw Error("Memory page must be a string of at most 100000 characters.");
   const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
@@ -32,29 +32,33 @@ const parseMemoryPage = (text) => {
       "Memory page must start with YAML frontmatter containing title and description, enclosed in --- lines.",
     );
   try {
-    object = load(match[1], {
+    frontmatter = load(match[1], {
       schema: JSON_SCHEMA,
     });
   } catch (error) {
     throw Error(`Invalid memory frontmatter: ${error.message}`);
   }
-  if (!object || typeof object != "object" || Array.isArray(object))
+  if (
+    !frontmatter ||
+    typeof frontmatter != "object" ||
+    Array.isArray(frontmatter)
+  )
     throw Error(
       "Memory frontmatter must be a mapping with title and description.",
     );
-  for (const [value, value2] of [
+  for (const [fieldName, maxLength] of [
     ["title", 100],
     ["description", 300],
   ]) {
-    const text2 = object[value];
+    const fieldText = frontmatter[fieldName];
     if (
-      typeof text2 != "string" ||
-      !text2.trim() ||
-      text2.length > value2 ||
-      /[\r\n]/.test(text2)
+      typeof fieldText != "string" ||
+      !fieldText.trim() ||
+      fieldText.length > maxLength ||
+      /[\r\n]/.test(fieldText)
     )
       throw Error(
-        `Memory ${value} must be a single-line string of 1–${value2} characters.`,
+        `Memory ${fieldName} must be a single-line string of 1–${maxLength} characters.`,
       );
   }
   const sliced = text.slice(match[0].length);
@@ -63,8 +67,8 @@ const parseMemoryPage = (text) => {
       "Memory page must contain a Markdown body after the frontmatter.",
     );
   return {
-    title: object.title.trim(),
-    description: object.description.trim(),
+    title: frontmatter.title.trim(),
+    description: frontmatter.description.trim(),
     body: sliced,
   };
 };
@@ -84,8 +88,9 @@ const cloneMemoryList = (store) =>
   (store || []).map((item) => ({
     ...item,
   }));
-const matchesMemoryScope = (value, { scope, entityID }) =>
-  value.scope === scope && (scope === "global" || value.entityID === entityID);
+const matchesMemoryScope = (memoryScope, { scope, entityID }) =>
+  memoryScope.scope === scope &&
+  (scope === "global" || memoryScope.entityID === entityID);
 const handleGetMemoriesByEntityScopes = async ({
   getMemoriesByEntity,
   scopes,
@@ -245,17 +250,17 @@ description: "User prefers concise responses."
 - User prefers concise responses.`;
 const MemoryCommandRuntimeView = (memory) => {
   const detail = memory.detail;
-  const record2 = {
+  const memoryAttributes = {
     id: memory.id,
     scope: memory.scope || "global",
     ...getMemoryTitleAndDescription(memory),
     characters: detail.length,
     lines: detail.split("\n").length,
   };
-  return `<MEMORY ${Object.entries(record2)
+  return `<MEMORY ${Object.entries(memoryAttributes)
     .map(
-      ([key, value2]) =>
-        `${key}="${String(value2 ?? "")
+      ([key, attributeValue]) =>
+        `${key}="${String(attributeValue ?? "")
           .replace(/&/g, "&amp;")
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;")
@@ -273,25 +278,25 @@ const buildMemoryScopesPrompt = ({ store, scopes }) => {
   const items = getAllowedMemoryScopes(scopes);
   const hasAgent = items.includes("agent");
   const hasProject = items.includes("project");
-  const items3 = [
+  const promptLines = [
     `Available scopes: ${items.join(", ")}. This is the complete list for this chat; a project or agent name cannot enable an unlisted scope.`,
   ];
   if (hasAgent) {
-    items3.push(
+    promptLines.push(
       '- agent = only this agent across chats; use for "only you" or agent-specific preferences, not broadly applicable preferences for every chat.',
     );
   }
   if (hasProject) {
-    items3.push(
+    promptLines.push(
       "- project = this project across chats and agents; use for project-specific context.",
     );
   }
   if (items.includes("global")) {
-    items3.push(
+    promptLines.push(
       '- global = every chat and agent; use for broadly applicable facts or preferences. "In every chat", "in all chats", and "for all future chats" mean global unless the user restricts them to a particular agent or project.',
     );
   }
-  items3.push(
+  promptLines.push(
     "- Match scope to relevance and user restrictions, not the order of the available scopes. If scope is unclear, skip proactive saves or clarify explicit requests.",
     "- If the requested scope is not listed, explain that it is unavailable and make no memory changes. Never substitute global for agent-only or project-only requests, even with a note restricting its use. For an unavailable move destination, leave the source unchanged; do not ask for a name as though that would enable the scope.",
     "- Move memories only on explicit request, using separate tool turns: (1) read the source and any related destination page; (2) add or edit the destination, preserving all facts; (3) wait for the destination tool result with ok=true, then delete the source in the NEXT turn. Never issue destination save and source delete together, even if the save is listed first. If the save fails, keep the source. A move creates or uses a different memory ID.",
@@ -300,7 +305,7 @@ const buildMemoryScopesPrompt = ({ store, scopes }) => {
     "<MEMORY_CONTEXT>\n<MEMORY_INSTRUCTIONS>",
     MEMORY_INSTRUCTIONS,
     "",
-    items3.join("\n"),
+    promptLines.join("\n"),
     "</MEMORY_INSTRUCTIONS>\n<MEMORY_INDEX>",
     (({ store, scopes, budget = number }) => {
       const mapped = filterMemoriesByScopes({
@@ -312,15 +317,15 @@ const buildMemoryScopesPrompt = ({ store, scopes }) => {
         )
         .map(MemoryCommandRuntimeView);
       let text = "";
-      let number2 = 0;
-      let number3 = 0;
+      let usedLength = 0;
+      let includedCount = 0;
       for (const item of mapped) {
-        if (number2 + item.length + 1 > budget) break;
+        if (usedLength + item.length + 1 > budget) break;
         text += (text ? "\n" : "") + item;
-        number2 += item.length + 1;
-        number3 += 1;
+        usedLength += item.length + 1;
+        includedCount += 1;
       }
-      const amount = mapped.length - number3;
+      const amount = mapped.length - includedCount;
       if (amount > 0) {
         text +=
           (text ? "\n" : "") +
@@ -537,16 +542,16 @@ Link related entries with [[m-xxxxxxxx]] or [[m-xxxxxxxx|label]], using actual I
             throw Error(
               `\`from\` ${from} is past the end of the detail (${parts.length} lines).`,
             );
-          const to2 = Math.min(to, from + 1e3 - 1, parts.length);
+          const lastLine = Math.min(to, from + 1e3 - 1, parts.length);
           return JSON.stringify({
             id: handleStoreResult.memory.id,
             title: getMemoryTitleAndDescription(handleStoreResult.memory).title,
             from,
-            to: to2,
+            to: lastLine,
             totalLines: parts.length,
-            truncated: to2 < Math.min(to, parts.length),
+            truncated: lastLine < Math.min(to, parts.length),
             content: parts
-              .slice(from - 1, to2)
+              .slice(from - 1, lastLine)
               .map((part, index) => `${from + index}|${part}`)
               .join("\n"),
           });

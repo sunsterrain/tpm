@@ -11,12 +11,12 @@ import { Text } from "../components/ui/Text.jsx";
 export const LandingSaleBannerButton = ({ onClick }) => {
   const campaign = useActivePromotion();
   const { percentOff, endDate } = campaign || {};
-  const [flag, setFlag] = useState(false);
+  const [isOutOfView, setIsOutOfView] = useState(false);
   const divRef = useRef(null);
   useEffect(() => {
     const intersectionObserver = new IntersectionObserver(
-      ([value]) => {
-        setFlag(!value.isIntersecting);
+      ([entry]) => {
+        setIsOutOfView(!entry.isIntersecting);
       },
       {
         threshold: [1],
@@ -45,7 +45,7 @@ export const LandingSaleBannerButton = ({ onClick }) => {
         className={joinClassNames(
           "sticky top-0 text-white z-[100]",
           campaign ? "bg-gradient-to-r from-pink-500 to-red-600" : "bg-red-700",
-          flag ? "" : "rounded-t-2xl",
+          isOutOfView ? "" : "rounded-t-2xl",
         )}
       >
         {campaign ? (

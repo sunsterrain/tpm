@@ -23,7 +23,7 @@ export function PluginUserSettingEntriesView({
   const [userPluginSettings] = useUserPluginSettings({});
   const [loading, setLoading] = useState(true);
   const ref = useRef(new Set());
-  const callback = async () => {
+  const refreshConnectionStatus = async () => {
     setLoading(true);
     const pluginOAuthToken = pluginOAuthTokens?.[plugin.uuid] || {};
     const pluginOAuthAccessToken = await getPluginOAuthAccessToken({
@@ -60,7 +60,7 @@ export function PluginUserSettingEntriesView({
     });
     setAuthenticated(false);
   };
-  const callback2 = async ({ code, state, stateRecord }) => {
+  const exchangeAuthorizationCode = async ({ code, state, stateRecord }) => {
     if (!stateRecord) {
       console.error("Invalid state record");
       return;
@@ -69,7 +69,7 @@ export function PluginUserSettingEntriesView({
     ref.current.add(state);
     const userPluginSetting = userPluginSettings?.[plugin.id] || {};
     const oauthConfig = plugin?.oauthConfig;
-    const value = {
+    const tokenRequestBody = {
       code,
       client_id: userPluginSetting?.PLUGIN_OAUTH_CLIENT_ID,
       client_secret: userPluginSetting?.PLUGIN_OAUTH_CLIENT_SECRET,
@@ -78,9 +78,9 @@ export function PluginUserSettingEntriesView({
     };
     const searchParams =
       oauthConfig.contentType === "urlencoded"
-        ? new URLSearchParams(value)
+        ? new URLSearchParams(tokenRequestBody)
         : oauthConfig.contentType === "json"
-          ? JSON.stringify(value)
+          ? JSON.stringify(tokenRequestBody)
           : null;
     if (!searchParams) {
       console.error("Invalid connection contentType");
@@ -135,7 +135,7 @@ export function PluginUserSettingEntriesView({
         delete result[state];
         return result;
       });
-      await callback();
+      await refreshConnectionStatus();
     } catch (error) {
       console.error("Failed to exchange token", error);
     } finally {
@@ -143,7 +143,7 @@ export function PluginUserSettingEntriesView({
     }
   };
   useEffect(() => {
-    callback();
+    refreshConnectionStatus();
   }, [pluginOAuthTokens]);
   const handleAuthenticate = async () => {
     const uuidv4Result = uuidv4();
@@ -183,7 +183,7 @@ export function PluginUserSettingEntriesView({
         });
         return;
       }
-      await callback2({
+      await exchangeAuthorizationCode({
         code: initiateOAuthAndWaitForCallbackResult.code,
         state: initiateOAuthAndWaitForCallbackResult.state,
         stateRecord,

@@ -93,8 +93,8 @@ const useShowNextMessageContentTokens = createPersistedState(
 const messageFWsBTs2 = {
   id: "fWsBTs" /* Something went wrong. Please try again. */,
 };
-const getLocaleString = (value) =>
-  value == null ? "0" : value.toLocaleString("en-US");
+const getLocaleString = (count) =>
+  count == null ? "0" : count.toLocaleString("en-US");
 function ChatFilesPanel({
   chatID,
   modelInfo,
@@ -175,7 +175,7 @@ function ChatFilesPanel({
         });
     }
   }, [chatID]);
-  const items = useMemo(
+  const allMessages = useMemo(
     () =>
       messages
         .map((message) =>
@@ -186,26 +186,26 @@ function ChatFilesPanel({
         .flat(),
     [messages],
   );
-  const value = useMemo(
+  const usedModels = useMemo(
     () =>
-      items
+      allMessages
         .map((item) => item.model)
         .filter(Boolean)
         .filter((item, index, list) => list.indexOf(item) === index)
         .map((item) => getModelInfo(item))
         .filter(Boolean),
-    [items, getModelInfo],
+    [allMessages, getModelInfo],
   );
   const { attachments, internalDataSize } = useMemo(() => {
     const map = new Map();
-    const items2 = [];
+    const internalFiles = [];
     const chat = {
       messages,
     };
     Object.entries(attachmentRegistry || {}).forEach(
       ([attachmentID, attachmentRegistryEntry]) => {
         if (attachmentRegistryEntry.source?.kind === BLOCK_SOURCE.INTERNAL) {
-          items2.push(attachmentRegistryEntry);
+          internalFiles.push(attachmentRegistryEntry);
           return;
         }
         const blobID =
@@ -251,18 +251,18 @@ function ChatFilesPanel({
         });
       }
     });
-    const hasInternalBlob = (value2) =>
+    const hasInternalBlob = (attachmentFile) =>
       !!(
-        value2.metadata?.name?.match(/^thought-signature-.*\.txt$/) ||
-        value2.metadata?.name?.match(/^reasoning_details_.*\.txt$/) ||
-        value2.internalBlob
+        attachmentFile.metadata?.name?.match(/^thought-signature-.*\.txt$/) ||
+        attachmentFile.metadata?.name?.match(/^reasoning_details_.*\.txt$/) ||
+        attachmentFile.internalBlob
       );
     const array = Array.from(map.values());
-    items2.push(...array.filter(hasInternalBlob));
+    internalFiles.push(...array.filter(hasInternalBlob));
     return {
       attachments: array.filter((item) => !hasInternalBlob(item)),
-      internalDataSize: items2.length
-        ? items2.reduce(
+      internalDataSize: internalFiles.length
+        ? internalFiles.reduce(
             (accumulator, item) => accumulator + (item.metadata?.size || 0),
             0,
           )
@@ -321,7 +321,7 @@ function ChatFilesPanel({
   };
   return (
     <ChatInfoPanel
-      el={el}
+      tabs={el}
       selectedTab={selectedTab}
       setSelectedTab={setSelectedTab}
       onClose={onClose}
@@ -346,7 +346,7 @@ function ChatFilesPanel({
       contextLengthImage={contextLengthImage}
       currentContextLength={currentContextLength}
       currentContextLengthPercent={currentContextLengthPercent}
-      ex2={items}
+      allMessages={allMessages}
       getLocaleString={getLocaleString}
       totalTokens={totalTokens}
       estimatedCost={estimatedCost}
@@ -355,7 +355,7 @@ function ChatFilesPanel({
       isTemporaryChat={isTemporaryChat}
       count={count}
       showCostEstimation={showCostEstimation}
-      em2={value}
+      usedModels={usedModels}
       setShowContextLengthIndicator={setShowContextLengthIndicator}
       showNextMessageContentTokens={showNextMessageContentTokens}
       setShowNextMessageContentTokens={setShowNextMessageContentTokens}

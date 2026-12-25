@@ -31,7 +31,7 @@ export function useChatComposerIsDragActive({
   setFallbackModel,
   setIsTemporaryChat,
   setSelectedMultimodelIDs,
-  setDraftAttachments: setState,
+  setDraftAttachments,
   draftAttachments,
 }) {
   const selectCharacter = (fallbackCharacter) => {
@@ -77,7 +77,7 @@ export function useChatComposerIsDragActive({
         attachFiles(
           {
             fileUploadMaxTokens,
-            setDraftAttachments: setState,
+            setDraftAttachments,
             draftAttachments,
           },
           source,
@@ -90,18 +90,18 @@ export function useChatComposerIsDragActive({
   });
   const { i18n } = useLingui();
   const textInputRef = useRef(null);
-  const divRef = useRef(null);
+  const composerAreaRef = useRef(null);
   const composerContainerRef = useRef(null);
   const isFirstRender = useIsFirstRender();
-  const ref7 = useRef(false);
+  const textFieldRef = useRef(false);
   const router = useRouter();
   const query = router.query;
   const isChatFeatureEnabledResult = isChatFeatureEnabled(
     "communityPrompts",
     chatFeatures,
   );
-  const focusTextInput = useCallback((value6) => {
-    if (value6 || isWideViewport()) {
+  const focusTextInput = useCallback((forceFocus) => {
+    if (forceFocus || isWideViewport()) {
       textInputRef.current?.focus();
     }
   }, []);
@@ -130,7 +130,7 @@ export function useChatComposerIsDragActive({
     selectCharacter,
     selectModel,
     focusTextInput,
-    divRef5: divRef,
+    composerAreaRef,
     composerContainerRef,
     getRootProps,
     handleClose,
@@ -140,14 +140,14 @@ export function useChatComposerIsDragActive({
     isFirstRender,
     usesManagedKeysOnly,
     canUseOwnKeys,
-    isMissing7: canUseOwnKeys2,
+    canUseOwnKeysInChat: canUseOwnKeys2,
     isMultiModel,
     isMultiModelResponseShown,
     lastMessage,
     options,
     query,
     textInputRef,
-    ref7,
+    textFieldRef,
     router,
   };
 }

@@ -9,8 +9,8 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { PillButton } from "../components/ui/PillButton.jsx";
 import { BorderedPre } from "../components/common/BorderedPre.jsx";
 function ShareChatHtml({ chatData }) {
-  const [flag, setFlag] = useState(false);
-  const callback = () =>
+  const [isCopied, setIsCopied] = useState(false);
+  const getShareHTML = () =>
     chatData.messages
       .filter((message) => message.type !== "clear-context")
       .map((message) => {
@@ -28,14 +28,14 @@ function ShareChatHtml({ chatData }) {
         <PillButton
           data-element-id="share-html-copy-button"
           onClick={() => {
-            navigator.clipboard.writeText(callback());
-            setFlag(true);
+            navigator.clipboard.writeText(getShareHTML());
+            setIsCopied(true);
             setTimeout(() => {
-              setFlag(false);
+              setIsCopied(false);
             }, 2e3);
           }}
         >
-          {flag
+          {isCopied
             ? i18n._({
                 id: "PiH3UR" /* Copied! */,
               })
@@ -49,7 +49,8 @@ function ShareChatHtml({ chatData }) {
             const element = window.document.createElement("a");
             element.setAttribute(
               "href",
-              "data:text/plain;charset=utf-8," + encodeURIComponent(callback()),
+              "data:text/plain;charset=utf-8," +
+                encodeURIComponent(getShareHTML()),
             );
             element.setAttribute("download", `chat-${chatData.chatID}.html`);
             element.click();
@@ -58,7 +59,7 @@ function ShareChatHtml({ chatData }) {
           <Trans id="7NkkFS" /* Download .html */ />
         </PillButton>
       </Stack>
-      <BorderedPre>{callback()}</BorderedPre>
+      <BorderedPre>{getShareHTML()}</BorderedPre>
     </div>
   );
 }

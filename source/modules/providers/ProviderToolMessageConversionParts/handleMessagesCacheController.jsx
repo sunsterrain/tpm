@@ -21,7 +21,7 @@ export const handleMessagesCacheController = async ({
     items.map((item) => {
       const message = Lodash.default.pickBy(
         Lodash.default.pick(item, claudeMessageFields[item.role] || []),
-        (value2) => value2 != null,
+        (fieldValue) => fieldValue != null,
       );
       if (Array.isArray(message.content)) {
         message.content = sanitizeClaudeContentBlocks(message.content, {

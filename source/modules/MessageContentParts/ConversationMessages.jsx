@@ -111,21 +111,21 @@ export function createConversationMessages() {
   }) {
     const { _ } = useLingui();
     const isMissing = !renderOnlyPart || renderOnlyPart === "content";
-    const value = isMissing && eb(message);
-    const truncationReason = value ? getTruncationReason(message) : null;
+    const isTruncated = isMissing && eb(message);
+    const truncationReason = isTruncated ? getTruncationReason(message) : null;
     const isMissing2 = !renderOnlyPart || renderOnlyPart === "thinking";
     const isMissing3 = !renderOnlyPart || renderOnlyPart === "tools";
     const isMissing4 = !renderOnlyPart || renderOnlyPart === "provider-tools";
     const { attachmentRegistry } = useAttachmentViewer();
     const { getImageProps } = useViewableImageProps();
     const [showRaw, setShowRaw] = useState(false);
-    const [state, setState] = useState(defaultShowAudio);
+    const [showAudio, setShowAudio] = useState(defaultShowAudio);
     const [playOnMount, setPlayOnMount] = useState(false);
-    const [state2, setState2] = useState(animateCharacters ? "" : null);
+    const [typedText, setTypedText] = useState(animateCharacters ? "" : null);
     const divRef = useRef(null);
     useEffect(() => {
       if (defaultShowAudio) {
-        setState(true);
+        setShowAudio(true);
       }
     }, [defaultShowAudio]);
     const webSearchSources = useMemo(
@@ -225,18 +225,18 @@ export function createConversationMessages() {
                 const text = `${apiType}:${fileID || fileName}`;
                 if (text.trim()) {
                   if (map.has(text)) {
-                    const value5 = map.get(text);
+                    const fileReference = map.get(text);
                     map.set(text, {
-                      ...value5,
-                      fileID: value5?.fileID || fileID,
-                      fileName: value5?.fileName || fileName,
-                      apiType: value5?.apiType || apiType,
+                      ...fileReference,
+                      fileID: fileReference?.fileID || fileID,
+                      fileName: fileReference?.fileName || fileName,
+                      apiType: fileReference?.apiType || apiType,
                     });
                   } else {
                     const found = filtered.find(
-                      (item3) =>
-                        item3?.metadata?.fileID === fileID ||
-                        (fileName && item3?.metadata?.name === fileName),
+                      (attachment) =>
+                        attachment?.metadata?.fileID === fileID ||
+                        (fileName && attachment?.metadata?.name === fileName),
                     );
                     map.set(text, {
                       id: `tm_file_${md5Hash(text)}`,
@@ -293,7 +293,7 @@ export function createConversationMessages() {
     useMountEffect(() => {
       if (!animateCharacters) return;
       const setIntervalResult = setInterval(() => {
-        setState2((previousState) => {
+        setTypedText((previousState) => {
           if (
             previousState === null ||
             !(previousState.length < messageText.length)
@@ -312,7 +312,7 @@ export function createConversationMessages() {
       };
     });
     const isMissing5 = !!messageText;
-    const value7 = useMemo(
+    const toolArgumentsText = useMemo(
       () =>
         message.function_call?.arguments
           ? handleArgsToolInfo({
@@ -396,7 +396,7 @@ export function createConversationMessages() {
       (message.type === "tool-response" &&
         message?.pluginResponse?.type === "respond_to_ai") ||
       (isMissing3 &&
-        !value &&
+        !isTruncated &&
         !(isMissing && getMessageText(message.content)) &&
         !(isMissing4 && hasProviderToolCalls(message)) &&
         message.tool_calls &&
@@ -521,17 +521,17 @@ export function createConversationMessages() {
         </div>
       );
     }
-    const renderTextContent = (blockText, value10) => (
+    const renderTextContent = (blockText, blockKey) => (
       <MathRenderer
         remarkPlugins={REMARK_PLUGINS}
         rehypePlugins={REHYPE_PLUGINS}
         components={components}
-        key={value10}
+        key={blockKey}
       >
-        {state2 !== null ? state2 : wrapJsonInCodeFence(blockText)}
+        {typedText !== null ? typedText : wrapJsonInCodeFence(blockText)}
       </MathRenderer>
     );
-    const Component = (block, value5) =>
+    const Component = (block, fallbackKey) =>
       block.type === "text" ? (
         renderTextContent(
           block.textAnnotations
@@ -542,14 +542,14 @@ export function createConversationMessages() {
                 const sorted = [...textAnnotations].sort(
                   (left, right) => right.endIndex - left.endIndex,
                 );
-                let value10 = text;
+                let annotatedText = text;
                 for (const item of sorted) {
                   const startIndex = item.startIndex;
                   const endIndex = item.endIndex;
                   if (
                     typeof endIndex == "number" &&
                     !(endIndex < 0) &&
-                    !(endIndex > value10.length)
+                    !(endIndex > annotatedText.length)
                   ) {
                     if (item.type === "tm_file_attachment") {
                       const fileName = item.fileName || "file";
@@ -563,18 +563,21 @@ export function createConversationMessages() {
                                 fileAttachment.fileName === fileName,
                             )
                           : -1;
-                      const value12 = value10
+                      const isInsideMarkdownLink = annotatedText
                         .slice(0, startIndex)
                         .endsWith("](");
                       let endIndex2 = endIndex;
-                      if (value12 && value10[endIndex] === ")") {
+                      if (
+                        isInsideMarkdownLink &&
+                        annotatedText[endIndex] === ")"
+                      ) {
                         endIndex2 = endIndex + 1;
                       }
-                      const text3 = `[file](#tm-file:${fileAttachmentIndex}%7C${encodeURIComponent(fileName)})`;
-                      value10 =
-                        value10.slice(0, endIndex2) +
-                        text3 +
-                        value10.slice(endIndex2);
+                      const fileLink = `[file](#tm-file:${fileAttachmentIndex}%7C${encodeURIComponent(fileName)})`;
+                      annotatedText =
+                        annotatedText.slice(0, endIndex2) +
+                        fileLink +
+                        annotatedText.slice(endIndex2);
                       continue;
                     }
                     if (item.type === "tm_web_search_source") {
@@ -602,8 +605,9 @@ export function createConversationMessages() {
                       const items = [
                         ...new Set(
                           filtered
-                            .map((item2) => {
-                              const webSearchSource = webSearchSources[item2];
+                            .map((sourceIndex) => {
+                              const webSearchSource =
+                                webSearchSources[sourceIndex];
                               if (webSearchSource?.faviconDomain)
                                 return webSearchSource.faviconDomain;
                               try {
@@ -617,28 +621,30 @@ export function createConversationMessages() {
                       ];
                       const joined = filtered.join(",");
                       const joined2 = items.join(",");
-                      const text3 = `[cite](#tm-cite:${joined}%7C${joined2})`;
-                      const text4 =
-                        value10.slice(Math.max(0, endIndex - 3), endIndex) ===
-                        "```"
+                      const citeLink = `[cite](#tm-cite:${joined}%7C${joined2})`;
+                      const separator =
+                        annotatedText.slice(
+                          Math.max(0, endIndex - 3),
+                          endIndex,
+                        ) === "```"
                           ? "\n"
                           : "";
-                      value10 =
-                        value10.slice(0, endIndex) +
-                        text4 +
-                        text3 +
-                        value10.slice(endIndex);
+                      annotatedText =
+                        annotatedText.slice(0, endIndex) +
+                        separator +
+                        citeLink +
+                        annotatedText.slice(endIndex);
                     }
                   }
                 }
-                return value10;
+                return annotatedText;
               })({
                 block,
                 webSearchSources,
                 fileAttachments,
               })
             : block.text,
-          value5,
+          fallbackKey,
         )
       ) : block.type === "thinking" ? (
         showThinkingBlock && block.thinking ? (
@@ -648,12 +654,15 @@ export function createConversationMessages() {
             )}
             renderTextContent={renderTextContent}
             content={block.thinking}
-            key={value5}
+            key={fallbackKey}
           />
         ) : null
       ) : block.type === "tool_use" ? null : block.type ===
         ATTACHMENT_REF_TYPE ? (
-        <ImageContentBlock attachmentID={block.id} key={block.id || value5} />
+        <ImageContentBlock
+          attachmentID={block.id}
+          key={block.id || fallbackKey}
+        />
       ) : block.type === "image_url" ? (
         <Stack fullWidth>
           <img
@@ -684,7 +693,7 @@ export function createConversationMessages() {
         <ToolCodeBlock
           block={block}
           content={message.content}
-          key={block.id || value5}
+          key={block.id || fallbackKey}
         />
       ) : block.type ===
         PROVIDER_TOOL_CALL_RESULT_TYPE ? null : ATTACHMENT_BLOCK_TYPES.includes(
@@ -704,7 +713,7 @@ export function createConversationMessages() {
       ) : (
         <div
           className="text-gray-500 text-xs my-2 italic p-2 bg-gray-100 dark:bg-gray-800 rounded-md w-fit"
-          key={value5}
+          key={fallbackKey}
         >
           <Trans id="Orqrxx" /* Unsupported Content Type */ />
         </div>
@@ -719,7 +728,7 @@ export function createConversationMessages() {
       Array.isArray(message.content) &&
       message.content.filter((item) => item.type === "text").length !== 1;
     const name = message.function_call?.name;
-    const amount2 = message.threads?.length
+    const threadPosition = message.threads?.length
       ? message.threads.findLastIndex(
           (thread) => new Date(thread.createdAt) <= new Date(message.createdAt),
         ) + 1
@@ -750,7 +759,7 @@ export function createConversationMessages() {
         setShowRaw={setShowRaw}
         onDeleteMessage={onDeleteMessage}
         onEditMessage={onEditMessage}
-        setState={setState}
+        setState={setShowAudio}
         setPlayOnMount={setPlayOnMount}
         speechPlayerRef={speechPlayerRef}
         onPinMessage={onPinMessage}
@@ -781,23 +790,23 @@ export function createConversationMessages() {
         isMissing5={isMissing4}
         isMissing6={isMissing}
         getContent={getContent}
-        tm2={Component}
+        renderBlock={Component}
         functionInfo={functionInfo}
-        ta2={value7}
+        toolArgumentsText={toolArgumentsText}
         to={to}
         getToolResultMessage={getToolResultMessage}
         lookupPluginByCallParam={lookupPluginByCallParam}
         onToolCallClick={onToolCallClick}
-        eQ={state}
+        showAudio={showAudio}
         onSpeechSettingClick={onSpeechSettingClick}
         playOnMount={playOnMount}
         speechSettings={speechSettings}
         sources={webSearchSources}
         onWebSearchSourcesClick={onWebSearchSourcesClick}
         onSetMessageThreadIndex={onSetMessageThreadIndex}
-        amount={amount2}
+        amount={threadPosition}
         reason={truncationReason}
-        eG={value}
+        isTruncated={isTruncated}
         fileAttachments={fileAttachments}
       />
     );

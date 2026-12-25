@@ -51,9 +51,9 @@ const SystemInstructionBuilderView = async (
   text = character?.overrideSystemInstruction ? "" : systemPrompt;
   const settings = currentProject?.settings;
   if (currentProject) {
-    let value2;
+    let projectContext;
     if (settings?.dynamicContextEndpoints?.length) {
-      value2 = await dynamicContextManager.run({
+      projectContext = await dynamicContextManager.run({
         source: {
           type: "project",
           name: currentProject.title,
@@ -85,7 +85,7 @@ const SystemInstructionBuilderView = async (
             "</FILES>",
           ]
         : []),
-      ...(value2 ? [value2] : []),
+      ...(projectContext ? [projectContext] : []),
       "</PROJECT_SPECIFIC_CONTEXT>",
       "",
     ].join("\n");
@@ -114,10 +114,10 @@ const SystemInstructionBuilderView = async (
     });
   }
   if (character?.trainingFiles?.length) {
-    const value2 = await Promise.all(
+    const trainingAttachments = await Promise.all(
       character.trainingFiles.map(getAttachment),
     );
-    text += buildTrainingFilesPrompt(value2 || []);
+    text += buildTrainingFilesPrompt(trainingAttachments || []);
   }
   if (currentProfile?.information || currentProfile?.customInstruction) {
     text += ["\n", buildUserProfilePrompt(currentProfile), ""].join("\n");

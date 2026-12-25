@@ -40,18 +40,18 @@ export function MarketingFooter({
   showTeamAdCTA = true,
   showBuyCTA = true,
 }) {
-  const [email, setValue] = useState("");
-  const [flag, setFlag] = useState(false);
+  const [email, setEmail] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [text, setText] = useState("");
   const [refreshKey, setRefreshKey] = useState(0);
-  const [showOnVerifyRefreshKey, setFlag2] = useState(false);
+  const [showOnVerifyRefreshKey, setShowOnVerifyRefreshKey] = useState(false);
   const { i18n, _ } = useLingui();
   const { localizeHref, rememberPageLocale } = useSiteLocale();
   const handleSubmit = async (event) => {
     event.preventDefault();
-    if (!flag && text) {
+    if (!isSubmitting && text) {
       try {
-        setFlag(true);
+        setIsSubmitting(true);
         const response = await fetch("/api/subsystems/subscribe-newsletter", {
           method: "POST",
           headers: {
@@ -63,7 +63,7 @@ export function MarketingFooter({
           }),
         });
         if (!response.ok) {
-          setFlag(false);
+          setIsSubmitting(false);
           const responseData = await response.json();
           toast.error(
             handleI18nMessage({
@@ -79,8 +79,8 @@ export function MarketingFooter({
           );
           return;
         }
-        setFlag(false);
-        setValue("");
+        setIsSubmitting(false);
+        setEmail("");
         toast.success(
           _({
             id: "hIaynT" /* Successfully subscribed to the newsletter! */,
@@ -91,7 +91,7 @@ export function MarketingFooter({
         );
       } catch (error) {
         console.error("Error subscribing to newsletter:", error);
-        setFlag(false);
+        setIsSubmitting(false);
         toast.error(
           _({
             id: "kXRNtI" /* Failed to subscribe to the newsletter. Please try again. */,
@@ -189,17 +189,19 @@ export function MarketingFooter({
                       name="email"
                       id="email"
                       value={email}
-                      onChange={(event) => setValue(event.target.value)}
-                      onFocus={() => setFlag2(true)}
+                      onChange={(event) => setEmail(event.target.value)}
+                      onFocus={() => setShowOnVerifyRefreshKey(true)}
                       required={true}
                     />
                     <button
                       data-element-id="page-footer-newsletter-submit-button"
                       className="whitespace-nowrap sm:w-fit w-full rounded-md bg-slate-50 text-slate-900 border border-transparent px-3.5 py-2.5 text-sm font-semibold hover:bg-slate-200 active:bg-slate-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                       type="submit"
-                      disabled={flag || (showOnVerifyRefreshKey && !text)}
+                      disabled={
+                        isSubmitting || (showOnVerifyRefreshKey && !text)
+                      }
                     >
-                      {flag
+                      {isSubmitting
                         ? _({
                             id: "GDNcGc" /* Subscribing */,
                           })

@@ -11,8 +11,8 @@ const useTheme = () => {
   useEffect(() => {
     if (themeMode === "system") {
       try {
-        const handleChange = (value) => {
-          setState(value.matches);
+        const handleChange = (event) => {
+          setState(event.matches);
         };
         const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
         if (mediaQuery?.addEventListener) {

@@ -12,12 +12,12 @@ export function SplitButtonMenuButton({
   items,
   className,
   disabled = false,
-  "data-element-id": value,
+  "data-element-id": elementID,
 }) {
   return (
     <Stack layout="inline" align="center" className={joinClassNames(className)}>
       <ThemedButton
-        data-element-id={value}
+        data-element-id={elementID}
         onClick={onClick}
         className="grow rounded-e-none"
         disabled={disabled}

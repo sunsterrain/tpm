@@ -9,8 +9,8 @@ export function replaceFirstTextPart(messageContent, content) {
         },
         ...messageContent,
       ]
-    : messageContent.map((item, index2) =>
-        index2 === index
+    : messageContent.map((item, partIndex) =>
+        partIndex === index
           ? {
               ...item,
               text: content,

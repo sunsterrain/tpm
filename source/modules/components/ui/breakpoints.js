@@ -6,8 +6,10 @@ export const variantOf = (key) =>
     : /^@\d+(\.\d+)?$/.test(key)
       ? `@[${key.slice(1)}px]:`
       : key + ":";
-export function breakpointClasses(prefix, value) {
-  if (value === undefined || value === null) return [];
-  if (typeof value !== "object") return [prefix + value];
-  return Object.entries(value).map(([key, v]) => variantOf(key) + prefix + v);
+export function breakpointClasses(prefix, responsiveValue) {
+  if (responsiveValue === undefined || responsiveValue === null) return [];
+  if (typeof responsiveValue !== "object") return [prefix + responsiveValue];
+  return Object.entries(responsiveValue).map(
+    ([key, v]) => variantOf(key) + prefix + v,
+  );
 }

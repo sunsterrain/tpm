@@ -22,9 +22,9 @@ const MIME_TYPES_BY_EXTENSION = {
   ts: "application/typescript",
   sh: "application/x-shellscript",
 };
-export const getMimeTypeForPath = (value2) =>
+export const getMimeTypeForPath = (filePath) =>
   MIME_TYPES_BY_EXTENSION[
-    String(value2 || "")
+    String(filePath || "")
       .toLowerCase()
       .split(".")
       .pop()

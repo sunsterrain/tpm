@@ -3,5 +3,5 @@ export const uniqueTagsByName = (items) =>
     new Map(
       items?.flatMap((item) => item.tags || []).map((tag) => [tag.name, tag]),
     ),
-    ([value2, value3]) => value3,
+    ([name, tag]) => tag,
   );

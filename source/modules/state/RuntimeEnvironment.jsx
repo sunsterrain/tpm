@@ -20,11 +20,11 @@ const url = "http://localhost:8151";
 const getConfiguredURL = (configuredURL) =>
   String(configuredURL || "").replace(/\/+$/, "");
 const getIndividualAppUrl = () => {
-  const callback2Result = getConfiguredURL(
+  const configuredURL = getConfiguredURL(
     SharedEnvironment.sharedEnv.INDIVIDUAL_APP_URL ||
       SharedEnvironment.sharedEnv.NEXT_PUBLIC_INDIVIDUAL_APP_URL,
   );
-  return callback2Result || (isDevelopment() ? url : text);
+  return configuredURL || (isDevelopment() ? url : text);
 };
 const getNormalizedIndividualAppUrl2 = (url) => {
   try {
@@ -60,11 +60,11 @@ const getLicenseFallbackUrl = () =>
     productionURL: "https://www.typingcloud.com",
   });
 const getMcpConnectOrigin = () => {
-  const callback2Result = getConfiguredURL(
+  const configuredURL = getConfiguredURL(
     SharedEnvironment.sharedEnv.NEXT_PUBLIC_MCP_CONNECT_URL,
   );
   return (
-    callback2Result ||
+    configuredURL ||
     (isProduction() ? "https://mcp-connect.typingmind.com" : "")
   );
 };
@@ -80,11 +80,11 @@ const getIndividualAppBaseUrl = () => {
   return isDevelopment() && !isMissing ? "" : getIndividualAppUrl();
 };
 const getTrackingApiOrigin = () => {
-  const callback2Result = getConfiguredURL(
+  const configuredURL = getConfiguredURL(
     SharedEnvironment.sharedEnv.NEXT_PUBLIC_TRACKING_API_URL,
   );
   return (
-    callback2Result || (isProduction() ? "https://track.typingmind.com" : "")
+    configuredURL || (isProduction() ? "https://track.typingmind.com" : "")
   );
 };
 const isOwnAppUrl = (origin) =>

@@ -3,10 +3,10 @@ import { BLOCK_SOURCE } from "../../ChatStorage.jsx";
 import { CUSTOM_PROVIDER } from "../../ProviderCatalog.jsx";
 import { v4 as uuidv4 } from "uuid";
 export async function processMessageResult(
-  value,
+  messageResult,
   { inlineCharacterInfo, functionNamePluginMap, modelInfo, characterID },
 ) {
-  const response = value.response;
+  const response = messageResult.response;
   const usage = response.usage;
   const finish = response.finish;
   this._sendEvent("tokenUsed", {
@@ -17,15 +17,15 @@ export async function processMessageResult(
     recordedAt: new Date(),
   });
   const result = {
-    ...value.response,
+    ...messageResult.response,
     model: modelInfo?.id,
     provider: modelInfo?.providerID || CUSTOM_PROVIDER.id,
     inlineCharacterInfo,
     createdAt: new Date(),
     uuid: uuidv4(),
-    ...(value.response.tool_calls
+    ...(messageResult.response.tool_calls
       ? {
-          tool_calls: (value.response.tool_calls || []).map((item) => ({
+          tool_calls: (messageResult.response.tool_calls || []).map((item) => ({
             ...item,
             pluginUUID: functionNamePluginMap[item.function?.name]?.pluginUUID,
             pluginFunctionID:

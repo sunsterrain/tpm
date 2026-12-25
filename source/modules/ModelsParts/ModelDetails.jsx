@@ -32,7 +32,7 @@ export function ModelDetails({
   showAddMultipleModelsAsDefault = true,
 }) {
   const { _ } = useLingui();
-  const items = [
+  const tabList = [
     {
       id: "overview",
       label: _({
@@ -45,15 +45,15 @@ export function ModelDetails({
       hasIndicator,
     })),
   ];
-  const [selectedTab, setSelectedTab] = useState(items[0]);
-  const [flag, setFlag] = useState(false);
-  const [flag2, setFlag2] = useState(false);
-  const [flag3, setFlag3] = useState(false);
+  const [selectedTab, setSelectedTab] = useState(tabList[0]);
+  const [isCopied, setIsCopied] = useState(false);
+  const [showMore, setShowMore] = useState(false);
+  const [isDuplicating, setIsDuplicating] = useState(false);
   if (!modelInfo) return null;
   const handleGlobal = async () => {
-    setFlag3(true);
+    setIsDuplicating(true);
     await onDuplicate();
-    setFlag3(false);
+    setIsDuplicating(false);
   };
   const modelPricingEntry = modelPricing[modelInfo?.id] || {};
   const Component = ({ price, label, tooltip, id }) => (
@@ -80,7 +80,7 @@ export function ModelDetails({
       <span>${price}</span>
     </InlineRow>
   );
-  const items2 = [
+  const capabilities = [
     {
       label: _({
         id: "ohUJJM" /* Plugins */,
@@ -138,7 +138,7 @@ export function ModelDetails({
       ),
     )
     .filter(Boolean);
-  if (flag3)
+  if (isDuplicating)
     return (
       <CenteredRow fullWidth fullHeight>
         <LoadingSpinner />
@@ -152,7 +152,7 @@ export function ModelDetails({
       isDefault={isDefault}
       onEdit={onEdit}
       callback={_}
-      O10={flag3}
+      isDuplicating={isDuplicating}
       updateModelSettingLoading={updateModelSettingLoading}
       handleGlobal={handleGlobal}
       onDelete={onDelete}
@@ -161,18 +161,18 @@ export function ModelDetails({
       showAddMultipleModelsAsDefault={showAddMultipleModelsAsDefault}
       multiModelsSelected={multiModelsSelected}
       onToggleMultiDefault={onToggleMultiDefault}
-      tabList={items}
+      tabList={tabList}
       selectedTab={selectedTab}
       setSelectedTab={setSelectedTab}
       showModelPricing={showModelPricing}
       modelPricingEntry={modelPricingEntry}
-      P10={Component}
-      E10={items2}
+      renderPrice={Component}
+      capabilities={capabilities}
       filtered={filtered}
-      setFlag={setFlag2}
-      A10={flag2}
-      setFlag2={setFlag}
-      N10={flag}
+      setFlag={setShowMore}
+      showMore={showMore}
+      setFlag2={setIsCopied}
+      N10={isCopied}
       extraTabs={extraTabs}
     />
   );

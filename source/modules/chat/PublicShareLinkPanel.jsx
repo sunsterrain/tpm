@@ -11,8 +11,8 @@ function PublicShareLinkPanel({
   showManageSharedLinks,
 }) {
   const { _ } = useLingui();
-  const [flag, setFlag] = useState(false);
-  const [flag2, setFlag2] = useState(false);
+  const [isLinkCopied, setIsLinkCopied] = useState(false);
+  const [isDeleteLinkCopied, setIsDeleteLinkCopied] = useState(false);
   return (
     <div>
       <div className={""}>
@@ -49,7 +49,7 @@ function PublicShareLinkPanel({
               <Trans id="uYL3GC" /* Your Public Link: (tap below to copy) */ />
             </Stack>
             <div>
-              {flag
+              {isLinkCopied
                 ? _({
                     id: "PiH3UR" /* Copied! */,
                   })
@@ -59,7 +59,7 @@ function PublicShareLinkPanel({
           <Field
             data-element-id="share-link-public-link-input"
             onClick={() => {
-              setFlag(true);
+              setIsLinkCopied(true);
               navigator.clipboard?.writeText(link);
             }}
             variant="raisedLight"
@@ -81,7 +81,7 @@ function PublicShareLinkPanel({
               <Trans id="J5C0cq" /* To delete the link above, go here: */ />
             </Stack>
             <div>
-              {flag2
+              {isDeleteLinkCopied
                 ? _({
                     id: "PiH3UR" /* Copied! */,
                   })
@@ -91,7 +91,7 @@ function PublicShareLinkPanel({
           <Field
             data-element-id="share-link-delete-link-input"
             onClick={() => {
-              setFlag2(true);
+              setIsDeleteLinkCopied(true);
               navigator.clipboard?.writeText(deleteLink);
             }}
             variant="raisedLight"

@@ -34,7 +34,9 @@ export function ResponseDeltaMessageView({
         messages={messages}
         loading={loading}
         deltaMessage={deltaMessage}
-        renderAvatar={(value) => renderAvatar(value || options)}
+        renderAvatar={(avatarCharacter) =>
+          renderAvatar(avatarCharacter || options)
+        }
         showAvatar={showAvatar}
         showThinkingBlock={showThinkingBlock}
         contentWidth={contentWidth}

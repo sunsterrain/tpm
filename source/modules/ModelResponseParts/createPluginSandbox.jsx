@@ -10,12 +10,12 @@ export function createPluginSandbox({ name, networkAccess, onClose }) {
   let reject2;
   const wrapper = getWrapper();
   const { port1: port, port2 } = new MessageChannel();
-  let flag = false;
+  let isDestroyed = false;
   const promise = new Promise((resolve, reject) => {
     resolve2 = resolve;
     reject2 = reject;
   });
-  const callback3 = ({ result, error }) => {
+  const settleExecution = ({ result, error }) => {
     if (!options) return;
     clearTimeout(options.timer);
     const pendingSSEResponse = options;
@@ -27,17 +27,17 @@ export function createPluginSandbox({ name, networkAccess, onClose }) {
     }
   };
   const _ = {
-    isConnected: () => !flag && wrapper.iframe.isConnected,
+    isConnected: () => !isDestroyed && wrapper.iframe.isConnected,
     fail(error) {
       reject2(error);
-      callback3({
+      settleExecution({
         error,
       });
       _.destroy();
     },
     destroy() {
-      if (!flag) {
-        flag = true;
+      if (!isDestroyed) {
+        isDestroyed = true;
         wrapper.clients.delete(_);
         port.postMessage({
           type: "destroy",
@@ -45,7 +45,7 @@ export function createPluginSandbox({ name, networkAccess, onClose }) {
         port.close();
         port2.close();
         reject2(sandboxError("Plugin execution frame was removed."));
-        callback3({
+        settleExecution({
           error: sandboxError("Plugin execution frame was removed."),
         });
         onClose?.();
@@ -70,7 +70,7 @@ export function createPluginSandbox({ name, networkAccess, onClose }) {
               };
               promise
                 .then(() => {
-                  if (options && !flag) {
+                  if (options && !isDestroyed) {
                     port.postMessage({
                       type: "execute",
                       id,
@@ -90,7 +90,7 @@ export function createPluginSandbox({ name, networkAccess, onClose }) {
     } else if (data?.type === "closed") {
       _.fail(sandboxError(data.message));
     } else if (data?.type === "result" && data.result?.id === options?.id) {
-      callback3({
+      settleExecution({
         result: data.result,
       });
     }
@@ -101,7 +101,7 @@ export function createPluginSandbox({ name, networkAccess, onClose }) {
   promise.catch(() => {});
   wrapper.ready
     .then(() => {
-      if (!flag) {
+      if (!isDestroyed) {
         wrapper.iframe.contentWindow.postMessage(
           {
             type: "typingmind-plugin-create",

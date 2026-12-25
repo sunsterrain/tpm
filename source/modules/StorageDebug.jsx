@@ -16,12 +16,12 @@ import { CompactTableHeaderCell } from "./components/common/CompactTableHeaderCe
 import { PaddedCellCompact } from "./components/common/PaddedCellCompact.jsx";
 const StorageDebug = () => {
   const [state, setState] = useState(null);
-  const [flag, setFlag] = useState(true);
-  const [uRL, setState2] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [uRL, setURL] = useState(null);
   const [isDisabled, setIsDisabled] = useState(null);
-  const callback = useCallback(async () => {
+  const loadReport = useCallback(async () => {
     try {
-      setFlag(true);
+      setIsLoading(true);
       const userAgent = navigator.userAgent;
       let browser = i18n._({
         id: "Ef7StM" /* Unknown */,
@@ -43,7 +43,7 @@ const StorageDebug = () => {
         browser = "Safari";
         version = userAgent.match(/Version\/([\d.]+)/)?.[1] || "";
       }
-      const value = {
+      const browserInfo = {
         browser,
         version,
         platform: navigator.platform,
@@ -58,9 +58,9 @@ const StorageDebug = () => {
         }
       })();
       const isIndexedDbAvailableResult = await isIndexedDbAvailable();
-      setState2({
-        browser: `${value.browser} ${value.version}`,
-        platform: value.platform,
+      setURL({
+        browser: `${browserInfo.browser} ${browserInfo.version}`,
+        platform: browserInfo.platform,
         hostname: window.location.hostname,
         port: window.location.port,
         protocol: window.location.protocol,
@@ -113,14 +113,14 @@ const StorageDebug = () => {
       console.error("Error analyzing storage:", error);
       setState(null);
     } finally {
-      setFlag(false);
+      setIsLoading(false);
     }
   }, []);
   const handleAppendChild = useCallback(async (localItemData) => {
     if (!localItemData) return;
     const date = new Date();
     const text = window.location.hostname ? `_${window.location.hostname}` : "";
-    const text2 = `${format(date, "yyyyMMdd_HHmmss")}${text}_chat.json`;
+    const fileName = `${format(date, "yyyyMMdd_HHmmss")}${text}_chat.json`;
     const blob = new Blob(
       [
         JSON.stringify({
@@ -136,13 +136,13 @@ const StorageDebug = () => {
     const objectUrl = URL.createObjectURL(blob);
     const element = document.createElement("a");
     element.setAttribute("href", objectUrl);
-    element.setAttribute("download", text2);
+    element.setAttribute("download", fileName);
     document.body.appendChild(element);
     element.click();
     element.remove();
     URL.revokeObjectURL(objectUrl);
   }, []);
-  const callback3 = useCallback(
+  const handleDownload = useCallback(
     async (event) => {
       if (event?.key) {
         try {
@@ -153,7 +153,7 @@ const StorageDebug = () => {
               id: "JDsqyg" /* Item deleted. */,
             }),
           );
-          await callback();
+          await loadReport();
         } catch (error) {
           console.error(error);
           toast.error(
@@ -166,12 +166,12 @@ const StorageDebug = () => {
         }
       }
     },
-    [callback],
+    [loadReport],
   );
   useEffect(() => {
-    callback();
-  }, [callback]);
-  if (flag)
+    loadReport();
+  }, [loadReport]);
+  if (isLoading)
     return (
       <Stack layout="row" align="center" justify="center" className="h-48">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500 dark:border-blue-400" />
@@ -358,7 +358,7 @@ const StorageDebug = () => {
                           type="button"
                           className="text-red-600 hover:underline text-xs"
                           disabled={isDisabled}
-                          onClick={() => callback3(localItem)}
+                          onClick={() => handleDownload(localItem)}
                         >
                           {i18n._({
                             id: "cnGeoo" /* Delete */,

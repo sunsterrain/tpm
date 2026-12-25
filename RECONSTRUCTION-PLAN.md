@@ -295,12 +295,11 @@ Component survey: see `docs/COMPONENT-SURVEY.md`, "Regeneration aw (promoted as 
 
 Results: the active tree is regeneration `ax`, digest `64c73cb5366743f91bcec7c1584d5cd625fc411e00bef687a71bd4f93dfe118a`; regeneration `ay` gave the same digest, and the promoted tree digests to the same value. Regeneration `aw` stopped at the appearance check on the measuring textarea described above; after the fix its parity run matched, and it was not promoted. On the promoted tree: unit tests 247 of 247, audit-source 1487 files and 0 issues, orphans 0 (1487 modules), utility audit 31 entries, 146 table keys, 0 contract errors, `next build source` exit 0, `npm run test-start` (with `npm start` running) no page errors, `npm run test-send -- source/out ../src` passed with identical request payloads, and parity matched (49 33 296, appearance entries 2701 417 2636) on the second and third of three runs. The prerendered page keeps the same preload and script tags as `av` (1 and 40). The first parity run on the promoted tree failed once on the mobile dark look: at element 283 of 2457, a 390-pixel-wide block at y 440 was 102 tall in the original and 56 tall in the rebuilt page, with every following element in the same place. It did not repeat in the next two runs or in the `ax` and `ay` candidate runs, so it is recorded as an open timing flake, not fixed and not explained. Rollbacks outside the project: `modules.pre-ax` and `recovery.pre-ax.json`.
 
-## 22. Status on 2026-12-22 (regeneration `bc`)
+## 22. Status on 2026-12-25 (`bf`)
 
 Done: named presets, class components, parameterised blocks, plain npm imports, natural code, variable names, shared helpers and English text beside translation ids. Details and results are in HANDOFF section 22.
 
 Remaining:
 
-1. Repeat the full rebuild for `bc` and compare the last line with `69e676dc1ce69563621b6a0729185e713f128163b04296ad8593d141b5bad402`.
-2. 2864 local variables still have generic names. Each needs someone to read the code around it and add an entry to `scripts/hand-names.json`.
-3. Screens behind a login have no automated comparison. That needs a mocked account.
+1. Repeat the full rebuild for `bf` and compare the last line with `41c4d47354c59e799f20e2bcb08f87b040121f71401fafc65aed63918e7fe6ba`.
+2. Screens behind a login have no automated comparison. That needs a mocked account.

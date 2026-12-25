@@ -22,9 +22,9 @@ export function useChatScroll({
   setIsStreaming,
   setActiveSystemMessage,
 }) {
-  const scrollChatTo = useCallback((value6, value14 = true, value15) => {
+  const scrollChatTo = useCallback((scrollTop, isSmooth = true, force) => {
     if (!chatMessagesScrollerRef.current) return;
-    let scrollHeight = value6;
+    let scrollHeight = scrollTop;
     if (!scrollHeight) {
       scrollHeight = chatMessagesScrollerRef.current.scrollHeight;
     }
@@ -37,29 +37,29 @@ export function useChatScroll({
           } catch (error) {
             return true;
           }
-        })() || !value14
+        })() || !isSmooth
           ? undefined
           : "smooth",
     });
   }, []);
   const scrollChatInstantly = useCallback(
-    (value6, value14) => {
-      scrollChatTo(value6, false, value14);
+    (scrollTop, force) => {
+      scrollChatTo(scrollTop, false, force);
     },
     [scrollChatTo],
   );
   const scrollToFirstResponse = useCallback(
-    (value6 = "end", value14) => {
+    (position = "end", force) => {
       const element = document.querySelectorAll(".response-block")[0];
       scrollChatTo(
         Math.max(
           element?.offsetTop -
             100 +
-            (value6 === "end" ? element?.offsetHeight : 0),
+            (position === "end" ? element?.offsetHeight : 0),
           0,
         ),
         true,
-        value14,
+        force,
       );
     },
     [scrollChatTo],

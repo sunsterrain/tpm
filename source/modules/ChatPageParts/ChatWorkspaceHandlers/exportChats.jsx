@@ -6,18 +6,18 @@ import { Text } from "../../components/ui/Text.jsx";
 import { Trans } from "@lingui/react";
 import { ActionButton } from "../../components/ui/ActionButton.jsx";
 import { format } from "date-fns";
-export async function exportChats({ chatStoreRef, serverHostConfig }, value) {
-  const value3 = {
+export async function exportChats({ chatStoreRef, serverHostConfig }, chatIDs) {
+  const exportData = {
     data: {
-      chats: await chatStoreRef.current.getChatsByIDs(value),
+      chats: await chatStoreRef.current.getChatsByIDs(chatIDs),
     },
   };
   if (IS_TYPINGMIND_MAC_APP) {
-    const value4 = i18n._({
+    const copiedMessage = i18n._({
       id: "N1xAiY" /* Export data copied to clipboard. Please save it to a file manually. */,
     });
     try {
-      toast((value5) => (
+      toast((toastItem) => (
         <SplitRow gap="2" className="text-red-500" weight="semibold">
           <Text scale="sm">
             <Trans
@@ -30,9 +30,9 @@ export async function exportChats({ chatStoreRef, serverHostConfig }, value) {
             padding="compact"
             wrap="nowrap"
             onClick={() => {
-              navigator.clipboard.writeText(JSON.stringify(value3));
-              toast.dismiss(value5.id);
-              toast.success(value4);
+              navigator.clipboard.writeText(JSON.stringify(exportData));
+              toast.dismiss(toastItem.id);
+              toast.success(copiedMessage);
             }}
           >
             <Trans id="kjMqSj" /* Copy JSON */ />
@@ -48,21 +48,21 @@ export async function exportChats({ chatStoreRef, serverHostConfig }, value) {
     }
   } else {
     const date = new Date();
-    const text4 =
+    const brandSuffix =
       serverHostConfig?.displayBrand === "TypingMind" ||
       serverHostConfig?.displayBrand === "Typing Mind"
         ? "_typingmind"
         : serverHostConfig?.subdomain
           ? "_" + serverHostConfig?.subdomain
           : "";
-    const text5 = `${format(date, "yyyyMMdd_HHmmss")}${text4}_chats.json`;
-    const blob = new Blob([JSON.stringify(value3)], {
+    const fileName = `${format(date, "yyyyMMdd_HHmmss")}${brandSuffix}_chats.json`;
+    const blob = new Blob([JSON.stringify(exportData)], {
       type: "application/json",
     });
     const objectUrl = URL.createObjectURL(blob);
     const element = document.createElement("a");
     element.setAttribute("href", objectUrl);
-    element.setAttribute("download", text5);
+    element.setAttribute("download", fileName);
     document.body.appendChild(element);
     element.click();
     element.remove();

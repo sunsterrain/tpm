@@ -18,9 +18,9 @@ function HostedUserProvider({ children }) {
   const serverHostConfig = useServerHostConfig();
   const currentUser = serverHostConfig?.currentUser;
   const [state, setState] = useState(null);
-  const [user, setState2] = useState(currentUser);
-  const [loading, setFlag] = useState(true);
-  const [userMessage, setState3] = useState(null);
+  const [user, setUser] = useState(currentUser);
+  const [loading, setLoading] = useState(true);
+  const [userMessage, setUserMessage] = useState(null);
   const clearAllLocalData = useCallback(async () => {
     window.localStorage.clear();
     await clearAllStorageEntries();
@@ -37,8 +37,8 @@ function HostedUserProvider({ children }) {
     window.location.reload();
   }, [clearAllLocalData]);
   const loadUser = useCallback(async () => {
-    setFlag(true);
-    setState3("");
+    setLoading(true);
+    setUserMessage("");
     try {
       const response = await fetch("/api/hosted-users/users/self", {
         headers: {
@@ -51,23 +51,23 @@ function HostedUserProvider({ children }) {
       }
       if (response.status >= 400) {
         const responseData = await response.json();
-        setState3(responseData.userMessage || messageLkE00_);
-        setFlag(false);
+        setUserMessage(responseData.userMessage || messageLkE00_);
+        setLoading(false);
         return;
       }
       if (!response.ok) {
-        setState3(messageLkE00_);
-        setFlag(false);
+        setUserMessage(messageLkE00_);
+        setLoading(false);
         return;
       }
       const responseData = await response.json();
-      setState2(responseData);
+      setUser(responseData);
       return responseData;
     } catch (error) {
-      setState3(messageLkE00_);
+      setUserMessage(messageLkE00_);
       console.error(error);
     }
-    setFlag(false);
+    setLoading(false);
     return null;
   }, [logout]);
   const handleTypingmindcloud_token_changed = useCallback(() => {
@@ -96,13 +96,13 @@ function HostedUserProvider({ children }) {
       );
     };
   });
-  const value5 = useMemo(
+  const contextValue = useMemo(
     () => ({
       user,
       loading,
       loadUser,
       logout,
-      setUser: setState2,
+      setUser,
       cloudTokenPayload: state,
       loadCloudSyncTokenFromCookie: handleTypingmindcloud_token_changed,
       logoutCloudSyncOnly,
@@ -113,7 +113,7 @@ function HostedUserProvider({ children }) {
       loading,
       loadUser,
       logout,
-      setState2,
+      setUser,
       state,
       handleTypingmindcloud_token_changed,
       logoutCloudSyncOnly,
@@ -121,7 +121,7 @@ function HostedUserProvider({ children }) {
     ],
   );
   return (
-    <HostedUserContext.Provider value={value5}>
+    <HostedUserContext.Provider value={contextValue}>
       {children}
     </HostedUserContext.Provider>
   );

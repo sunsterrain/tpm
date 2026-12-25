@@ -40,8 +40,8 @@ const parseSyncResponse = async (response, { onItem } = {}) => {
   eventStreamParser.on("fast-response", (fastResponseEvent2) => {
     fastResponseEvent = fastResponseEvent2;
   });
-  eventStreamParser.on("error", (error2) => {
-    error = error2;
+  eventStreamParser.on("error", (parserError) => {
+    error = parserError;
     captureException(error, {
       extra: {
         source: "parseSyncResponse",
@@ -69,7 +69,7 @@ const createSyncProgressReporter = ({ onProgress }) => {
   let totalChats = 0;
   let completedChats = 0;
   let now2 = 0;
-  const callback2 = ({ force = false } = {}) => {
+  const reportProgress = ({ force = false } = {}) => {
     const now = Date.now();
     if (force || !(now - now2 < 200)) {
       now2 = now;
@@ -117,33 +117,33 @@ const createSyncProgressReporter = ({ onProgress }) => {
     }
   };
   return {
-    onItemReceived: (value2) => {
-      if (value2.type === "stats") {
-        chatsToDownload = value2.data?.chatsToDownload || null;
+    onItemReceived: (receivedItem) => {
+      if (receivedItem.type === "stats") {
+        chatsToDownload = receivedItem.data?.chatsToDownload || null;
         preparing = SYNC_PHASE.downloading;
-        callback2({
+        reportProgress({
           force: true,
         });
-      } else if (value2.type === "chat") {
+      } else if (receivedItem.type === "chat") {
         number += 1;
-        totalBytes += Number(value2.data?.size) || 0;
-        callback2();
+        totalBytes += Number(receivedItem.data?.size) || 0;
+        reportProgress();
       }
     },
     onSavingStarted: ({ chatsCount }) => {
       preparing = SYNC_PHASE.saving;
       totalChats = chatsCount;
-      callback2({
+      reportProgress({
         force: true,
       });
     },
     onChatSaved: () => {
       completedChats += 1;
-      callback2();
+      reportProgress();
     },
     onFinished: () => {
       preparing = SYNC_PHASE.finishing;
-      callback2({
+      reportProgress({
         force: true,
       });
     },
@@ -154,13 +154,13 @@ const estimateSyncEta = (list) => {
   const listEntry = list[0];
   const listEntry2 = list[list.length - 1];
   const amount = listEntry2.at - listEntry.at;
-  const amount2 = listEntry2.fraction - listEntry.fraction;
-  return amount < 2e3 || amount2 <= 0
+  const fractionGained = listEntry2.fraction - listEntry.fraction;
+  return amount < 2e3 || fractionGained <= 0
     ? null
-    : ((1 - listEntry2.fraction) * amount) / amount2 / 1e3;
+    : ((1 - listEntry2.fraction) * amount) / fractionGained / 1e3;
 };
-const useStoredUserPrompts = (value = []) => {
-  const [state, setState] = useState(value);
+const useStoredUserPrompts = (initialPrompts = []) => {
+  const [state, setState] = useState(initialPrompts);
   useEffect(() => {
     const updateState = async () => {
       setState((await getAppStorage().get("TM_useUserPrompts")) || []);
@@ -173,13 +173,15 @@ const useStoredUserPrompts = (value = []) => {
   }, []);
   return [
     state,
-    useCallback(async (callback2) => {
-      const useUserPrompts =
+    useCallback(async (promptsOrUpdater) => {
+      const storedUserPrompts =
         (await getAppStorage().get("TM_useUserPrompts")) || [];
-      const state2 =
-        typeof callback2 == "function" ? callback2(useUserPrompts) : callback2;
-      setState(state2);
-      await getAppStorage().set("TM_useUserPrompts", state2);
+      const nextPrompts =
+        typeof promptsOrUpdater == "function"
+          ? promptsOrUpdater(storedUserPrompts)
+          : promptsOrUpdater;
+      setState(nextPrompts);
+      await getAppStorage().set("TM_useUserPrompts", nextPrompts);
       {
         const event = new Event("update-user-prompts");
         window.dispatchEvent(event);

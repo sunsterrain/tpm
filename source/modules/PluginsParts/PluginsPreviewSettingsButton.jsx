@@ -27,8 +27,10 @@ export function PluginsPreviewSettingsButton({ plugin }) {
     userPluginSettings: cachedPluginPreviewSettings,
     idField: "uuid",
   });
-  const [state2, setState2] = useState(!hasRequiredPluginSettingsResult);
-  const [showChevronRightIcon, setFlag] = useState(false);
+  const [areSettingsOpen, setAreSettingsOpen] = useState(
+    !hasRequiredPluginSettingsResult,
+  );
+  const [showChevronRightIcon, setShowChevronRightIcon] = useState(false);
   const variableDefaults = resolveVariableDefaults(
     cachedPluginPreviewSettings[plugin.uuid] || {},
     plugin.userSettings || [],
@@ -45,7 +47,9 @@ export function PluginsPreviewSettingsButton({ plugin }) {
         <SplitRow gap="2">
           <Button
             data-element-id="plugins-preview-settings-button"
-            onClick={() => setState2((previousState) => !previousState)}
+            onClick={() =>
+              setAreSettingsOpen((previousState) => !previousState)
+            }
             rounded="md"
             weight="semibold"
             layout="row"
@@ -55,7 +59,7 @@ export function PluginsPreviewSettingsButton({ plugin }) {
             align="start"
             className="min-w-0 text-slate-900 dark:text-white"
           >
-            {state2 ? (
+            {areSettingsOpen ? (
               <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400 rotate-90 rtl:-rotate-90" />
             ) : (
               <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400" />
@@ -96,7 +100,7 @@ export function PluginsPreviewSettingsButton({ plugin }) {
             </Text>
           )}
         </SplitRow>
-        {state2 ? (
+        {areSettingsOpen ? (
           <Stack className="ps-7 pe-2" pt="2" pb="2" space="4">
             <PluginUserSettingsForm
               userSettings={(plugin.userSettings || []).map((setting) =>
@@ -130,7 +134,7 @@ export function PluginsPreviewSettingsButton({ plugin }) {
                     idField: "uuid",
                   })
                 ) {
-                  setState2(false);
+                  setAreSettingsOpen(false);
                 }
               }}
             />
@@ -174,7 +178,9 @@ export function PluginsPreviewSettingsButton({ plugin }) {
         >
           <Button
             data-element-id="plugins-preview-debug-button"
-            onClick={() => setFlag((previousFlag) => !previousFlag)}
+            onClick={() =>
+              setShowChevronRightIcon((previousFlag) => !previousFlag)
+            }
             rounded="md"
             weight="semibold"
             layout="row"
@@ -265,7 +271,7 @@ export function PluginsPreviewSettingsButton({ plugin }) {
           }}
           onToolCallDetailsClick={(event) => {
             setState(event);
-            setFlag(true);
+            setShowChevronRightIcon(true);
           }}
         />
       </div>

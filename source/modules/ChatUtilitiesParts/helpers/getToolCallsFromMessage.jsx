@@ -1,10 +1,10 @@
 export const getToolCallsFromMessage = (message) => {
   if (!message) return [];
   const function_call = message.function_call || message.tool_calls;
-  const value3 =
+  const toolUseBlock =
     Array.isArray(message.content) &&
     message.content.find((item) => item.type === "tool_use");
-  if (!function_call && !value3) return [];
+  if (!function_call && !toolUseBlock) return [];
   let items = [];
   if (function_call)
     items = message.function_call
@@ -16,7 +16,7 @@ export const getToolCallsFromMessage = (message) => {
           },
         ]
       : message.tool_calls;
-  else if (value3) {
+  else if (toolUseBlock) {
     const found = message.content.find((item) => item.type === "tool_use");
     if (typeof found.input_json_string == "string") return [];
     items = [found].map((item) => ({

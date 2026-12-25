@@ -4,10 +4,10 @@ import { pickOutputSettings } from "../../ChatUtilities.jsx";
 export function regenerateFromMessage(
   {
     persistMessages,
-    partCallback: callback31,
-    partCallback2: callback32,
+    partCallback,
+    partCallback2: getMainResponse,
     loading,
-    isMultiModel: matches,
+    isMultiModel,
     messages,
     activeModelParameters,
   },
@@ -113,9 +113,9 @@ export function regenerateFromMessage(
     },
   ];
   persistMessages(items);
-  if (matches) {
-    callback31(items);
+  if (isMultiModel) {
+    partCallback(items);
   } else {
-    callback32(items);
+    getMainResponse(items);
   }
 }

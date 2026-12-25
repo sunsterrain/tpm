@@ -21,9 +21,9 @@ export function SyncErrorDialog({ onOpenSync }) {
     if (lastSyncAt && pendingChangesCount) {
       const date = new Date(lastSyncAt);
       const amount = (new Date() - date) / 1e3 / 60;
-      const amount2 =
+      const hoursSinceDismissed =
         (new Date() - new Date(lastDismissedSyncErrorAt)) / 1e3 / 60 / 60;
-      if (amount > 60 && amount2 > 24) {
+      if (amount > 60 && hoursSinceDismissed > 24) {
         setIsOpen(true);
       }
     }

@@ -26,8 +26,8 @@ function PluginOAuthCredentialsForm({
   const { _ } = useLingui();
   const clientID = oauthCredentials?.clientID || "";
   const clientSecret = oauthCredentials?.clientSecret || "";
-  const [clientID2, setValue] = useState(clientID);
-  const [clientSecret2, setValue2] = useState(clientSecret);
+  const [clientID2, setClientID2] = useState(clientID);
+  const [clientSecret2, setClientSecret2] = useState(clientSecret);
   const isMissing =
     !sharedOAuthConnection &&
     (clientID2 !== clientID || clientSecret2 !== clientSecret);
@@ -78,7 +78,7 @@ function PluginOAuthCredentialsForm({
             })}
             disabled={disabled}
             value={clientID2}
-            onChange={(event) => setValue(event.target.value)}
+            onChange={(event) => setClientID2(event.target.value)}
           />
         </Column>
         <Column gap="2">
@@ -95,7 +95,7 @@ function PluginOAuthCredentialsForm({
             })}
             disabled={disabled}
             value={clientSecret2}
-            onChange={setValue2}
+            onChange={setClientSecret2}
           />
         </Column>
       </Stack>
@@ -118,8 +118,8 @@ function PluginOAuthCredentialsForm({
           <ThemedButton
             data-element-id="plugins-oauth-credentials-discard-button"
             onClick={() => {
-              setValue(clientID);
-              setValue2(clientSecret);
+              setClientID2(clientID);
+              setClientSecret2(clientSecret);
             }}
             theme="transparent"
             disabled={disabled}

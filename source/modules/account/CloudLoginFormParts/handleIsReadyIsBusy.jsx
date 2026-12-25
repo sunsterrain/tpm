@@ -11,11 +11,11 @@ import {
   LOGIN_EVENT_REQUEST,
 } from "../CloudLoginForm.jsx";
 function useQueuedSend({ isReady, isBusy, send }) {
-  const [isQueued, setFlag] = useState(false);
+  const [isQueued, setIsQueued] = useState(false);
   const ref = useRef(false);
   const updateFlag = (isQueued) => {
     ref.current = isQueued;
-    setFlag(isQueued);
+    setIsQueued(isQueued);
   };
   const handleUpdateFlag = useEffectEvent((event) => {
     const handleIsQueuedIsReadyResult = reduceQueuedSend({
@@ -48,7 +48,7 @@ function useQueuedSend({ isReady, isBusy, send }) {
     },
     cancelQueuedSend: useCallback(() => {
       ref.current = false;
-      setFlag(false);
+      setIsQueued(false);
     }, []),
   };
 }

@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import Cookies from "js-cookie";
 import { decodeJwtOrNull } from "../Toolbox.jsx";
 const useCloudToken = () => {
-  const [cloudTokenPayload, setState] = useState(null);
+  const [cloudTokenPayload, setCloudTokenPayload] = useState(null);
   useEffect(() => {
     handleTypingmindcloud_token_changed();
     window.addEventListener(
@@ -20,7 +20,7 @@ const useCloudToken = () => {
     try {
       const cloudToken = Cookies.get("typingmindcloud_token");
       const jwtOrNull = decodeJwtOrNull(cloudToken);
-      setState(jwtOrNull);
+      setCloudTokenPayload(jwtOrNull);
     } catch (error) {
       console.error("cloud token decoded error:", error);
     }

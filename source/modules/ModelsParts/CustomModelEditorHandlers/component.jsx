@@ -33,7 +33,7 @@ export function component(
           ? "supported"
           : "unsupported"
       : response.status;
-  const value = {
+  const statusDetails = {
     idle: {
       className: "text-slate-400 dark:text-slate-500",
       tooltip: _({
@@ -82,13 +82,13 @@ export function component(
         <span
           className={joinClassNames(
             "inline-flex shrink-0 h-6 w-11 items-center justify-center",
-            value.className,
+            statusDetails.className,
           )}
           data-tooltip-id="global"
-          data-tooltip-content={value.tooltip}
+          data-tooltip-content={statusDetails.tooltip}
           data-tooltip-place="top"
         >
-          {value.icon}
+          {statusDetails.icon}
         </span>
         <Stack fullWidth>
           <div className="ms-2">{label}</div>

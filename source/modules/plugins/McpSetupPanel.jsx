@@ -28,24 +28,24 @@ const handleConnectorURLAuthToken = ({ connectorURL, authToken }) => {
   return (text += `npx @typingmind/mcp ${authToken}`);
 };
 function McpSetupPanel({ onDoneClick }) {
-  const { i18n, _: _10 } = useLingui();
-  const [flag, setFlag] = useState(false);
+  const { i18n, _: translate } = useLingui();
+  const [selectedConnectorType, setSelectedConnectorType] = useState(false);
   const [lastConnectorChecked, setLastConnectorChecked] =
     useLastConnectorChecked();
-  const [flag2, setFlag2] = useState(false);
-  const [text, setText] = useState("");
-  const [_, callback] = useState("");
-  const [text2, setText2] = useState("waiting");
-  const [errorMessage, setText3] = useState("");
-  const [connectorURL, setText4] = useState("");
-  const [connectorURL2, setText5] = useState("");
-  const [connectorCheckError, setText6] = useState("");
+  const [isConnecting, setIsConnecting] = useState(false);
+  const [connectorType, setConnectorType] = useState("");
+  const [_, changeServerURL] = useState("");
+  const [connectionStatus, setConnectionStatus] = useState("waiting");
+  const [errorMessage, setErrorMessage] = useState("");
+  const [connectorURL, setConnectorURL] = useState("");
+  const [connectorURL2, setConnectorURL2] = useState("");
+  const [connectorCheckError, setConnectorCheckError] = useState("");
   const { savedMCPConnectorDetails, setSavedMCPConnectorDetails } =
     useMcpConnector();
   const ref = useRef(null);
   useEffect(
     () => () => {
-      callback3();
+      stopPolling();
     },
     [],
   );
@@ -53,17 +53,17 @@ function McpSetupPanel({ onDoneClick }) {
     setSavedMCPConnectorDetails({
       url: connectorURL2,
       token: _,
-      lastSetupServerMode: text,
+      lastSetupServerMode: connectorType,
     });
-    callback2({
+    connectToServer({
       connectorURL: connectorURL2,
       authToken: _,
     });
   };
-  const callback2 = async ({ connectorURL, authToken }) => {
+  const connectToServer = async ({ connectorURL, authToken }) => {
     try {
-      setText6("");
-      setFlag2(true);
+      setConnectorCheckError("");
+      setIsConnecting(true);
       await new Promise((resolve) =>
         setTimeout(resolve, 500 + 1500 * Math.random()),
       );
@@ -76,8 +76,8 @@ function McpSetupPanel({ onDoneClick }) {
       if (!response.ok) {
         const status = response.status;
         const responseText = (await response.text()).substring(0, 100);
-        setText6(
-          _10({
+        setConnectorCheckError(
+          translate({
             id: "HwILdj" /* Server returned status: {status} - {text} */,
             values: {
               status,
@@ -90,42 +90,42 @@ function McpSetupPanel({ onDoneClick }) {
       setLastConnectorChecked(new Date());
       return true;
     } catch (error) {
-      setText6(error.message);
+      setConnectorCheckError(error.message);
     } finally {
-      setFlag2(false);
+      setIsConnecting(false);
     }
   };
-  const callback3 = () => {
+  const stopPolling = () => {
     if (ref.current) {
       clearInterval(ref.current);
       ref.current = null;
     }
   };
   const updateText = (connectorURL) => {
-    setText5(connectorURL);
+    setConnectorURL2(connectorURL);
   };
   const updateText2 = async () => {
     if (!connectorURL) {
-      setText3(
-        _10({
+      setErrorMessage(
+        translate({
           id: "uNn7c1" /* Please enter a server URL */,
         }),
       );
-      setText2("error");
+      setConnectionStatus("error");
       return;
     }
     try {
       new URL(connectorURL);
     } catch (error) {
-      setText3(
-        _10({
+      setErrorMessage(
+        translate({
           id: "dQP_IT" /* Invalid URL format */,
         }),
       );
-      setText2("error");
+      setConnectionStatus("error");
       return;
     }
-    setText2("waiting");
+    setConnectionStatus("waiting");
     await new Promise((resolve) =>
       setTimeout(resolve, 3e3 * Math.random() + 2e3),
     );
@@ -140,64 +140,64 @@ function McpSetupPanel({ onDoneClick }) {
         signal: AbortSignal.timeout(5e3),
       });
       if (response.ok) {
-        setText2("connected");
+        setConnectionStatus("connected");
         updateText(connectorURL);
       } else {
         const { status } = response;
-        setText3(
-          _10({
+        setErrorMessage(
+          translate({
             id: "stPAUx" /* Server returned status: {status} */,
             values: {
               status,
             },
           }),
         );
-        setText2("error");
+        setConnectionStatus("error");
       }
     } catch (error) {
       const { message } = error;
-      setText3(
-        _10({
+      setErrorMessage(
+        translate({
           id: "w0zKT8" /* Connection failed: {message} */,
           values: {
             message,
           },
         }),
       );
-      setText2("error");
+      setConnectionStatus("error");
     }
   };
-  const helper3 = (text7) => {
+  const selectConnectorType = (selectedType) => {
     const NanoIdAndIconResult = NanoIdAndIcon();
-    setText(text7);
-    callback3();
-    callback("");
-    if (text7 === "local") {
-      callback(NanoIdAndIconResult);
-      setText2("waiting");
-      setText3("");
+    setConnectorType(selectedType);
+    stopPolling();
+    changeServerURL("");
+    if (selectedType === "local") {
+      changeServerURL(NanoIdAndIconResult);
+      setConnectionStatus("waiting");
+      setErrorMessage("");
       ref.current = setInterval(async () => {
         for (const item of items) {
-          for (const item2 of ALLOWED_URL_SCHEMES) {
-            const connectorURL = `${item2}://localhost:${item}`;
+          for (const scheme of ALLOWED_URL_SCHEMES) {
+            const connectorURL = `${scheme}://localhost:${item}`;
             if (
-              await callback2({
+              await connectToServer({
                 connectorURL,
                 authToken: NanoIdAndIconResult,
               })
             ) {
-              setText2("connected");
+              setConnectionStatus("connected");
               updateText(connectorURL);
-              callback3();
+              stopPolling();
               break;
             }
           }
         }
       }, 3e3);
-    } else if (text7 === "remote") {
-      callback(NanoIdAndIconResult);
-      setText2("input");
-      setText3("");
+    } else if (selectedType === "remote") {
+      changeServerURL(NanoIdAndIconResult);
+      setConnectionStatus("input");
+      setErrorMessage("");
     }
   };
   const DateTimeFormattingResult = lastConnectorChecked
@@ -211,29 +211,29 @@ function McpSetupPanel({ onDoneClick }) {
     <McpSetupLearnMoreLink
       savedMCPConnectorDetails={savedMCPConnectorDetails}
       handleConnectorURLAuthToken={handleConnectorURLAuthToken}
-      N10={flag2}
-      W10={callback2}
+      isConnecting={isConnecting}
+      connectToServer={connectToServer}
       lastConnectorChecked={lastConnectorChecked}
       connectorCheckError={connectorCheckError}
       lastCheckedTimeAgo={DateTimeFormattingResult}
       setSavedMCPConnectorDetails={setSavedMCPConnectorDetails}
-      setText={setText}
-      L10={callback}
-      setText2={setText2}
-      setText3={setText3}
-      I10={callback3}
+      setText={setConnectorType}
+      changeServerURL={changeServerURL}
+      setText2={setConnectionStatus}
+      setText3={setErrorMessage}
+      stopPolling={stopPolling}
       onDoneClick={onDoneClick}
-      S10={text}
-      callback={_10}
-      y={flag}
-      setFlag={setFlag}
-      V10={helper3}
+      connectorType={connectorType}
+      callback={translate}
+      y={selectedConnectorType}
+      setFlag={setSelectedConnectorType}
+      selectConnectorType={selectConnectorType}
       updateText={updateText2}
       content={content2}
       connectorURL={connectorURL}
-      setText4={setText4}
-      _={_}
-      T10={text2}
+      setText4={setConnectorURL}
+      serverURL={_}
+      connectionStatus={connectionStatus}
       handleThemedButtonClick={handleThemedButtonClick}
       errorMessage={errorMessage}
       content2={content}

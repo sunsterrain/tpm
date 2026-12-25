@@ -1,6 +1,6 @@
 import { joinClassNames } from "./joinClassNames.jsx";
 import { forwardRef } from "react";
-const value = forwardRef(function (
+const ThemedButtonWithRef = forwardRef(function (
   {
     children,
     theme = "blue",
@@ -47,4 +47,4 @@ const value = forwardRef(function (
     </_Viewi>
   );
 });
-export const ThemedButton = value;
+export const ThemedButton = ThemedButtonWithRef;

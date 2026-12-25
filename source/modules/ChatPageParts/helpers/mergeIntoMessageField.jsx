@@ -11,25 +11,25 @@ export const getAttachmentFiles = (draftContentEntry) =>
 export const mergeIntoMessageField = (
   previousDraftContent,
   draftKey,
-  value3,
+  changes,
 ) => {
-  const object = previousDraftContent?.[draftKey];
+  const draft = previousDraftContent?.[draftKey];
   const text =
-    object && typeof object == "object"
+    draft && typeof draft == "object"
       ? {
-          ...object,
-          ...value3,
+          ...draft,
+          ...changes,
         }
       : {
-          content: getTextOrContent(object),
-          ...value3,
+          content: getTextOrContent(draft),
+          ...changes,
         };
   const textOrContent = getTextOrContent(text);
   const attachmentFiles = getAttachmentFiles(text);
   const matches = textOrContent.length > 0 && textOrContent.length <= 16e3;
   const matches2 = attachmentFiles.length > 0;
   if (!matches && !matches2) {
-    const { [draftKey]: value4, ...rest } = previousDraftContent || {};
+    const { [draftKey]: removedDraft, ...rest } = previousDraftContent || {};
     return rest;
   }
   return {

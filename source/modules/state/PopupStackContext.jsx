@@ -2,7 +2,7 @@ import { createContext, useContext, useMemo, useState } from "react";
 const PopupStackContext = createContext();
 function PopupStackProvider({ children }) {
   const [items, setItems] = useState([]);
-  const value2 = useMemo(
+  const contextValue = useMemo(
     () => ({
       openingPopupIDs: items,
       setOpeningPopupIDs: setItems,
@@ -10,7 +10,7 @@ function PopupStackProvider({ children }) {
     [items, setItems],
   );
   return (
-    <PopupStackContext.Provider value={value2}>
+    <PopupStackContext.Provider value={contextValue}>
       {children}
     </PopupStackContext.Provider>
   );

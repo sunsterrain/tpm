@@ -16,20 +16,20 @@ export function ChatSpaceEndPart({
   buttonRef2,
   selectModel,
   focusTextInput,
-  callback33,
-  callback37,
+  ensureReadyToSend,
+  saveEditedMessage,
   handleThemedButtonClick,
-  callback42,
-  callback43,
+  selectPrompt,
+  selectNextPlaceholder,
   handleEditMessage,
   cancelWaitingSend,
-  callback7,
+  openDraftEditor,
   character,
   chatFeatures,
   content,
   divRef,
-  divRef2,
-  divRef4,
+  characterListRef,
+  promptLibraryRef,
   edittingIndex,
   enableBackgroundMode,
   enableKB,
@@ -37,16 +37,16 @@ export function ChatSpaceEndPart({
   fallbackCharacter,
   fallbackModel,
   isVoiceInputButtonOpen,
-  flag3,
-  flag4,
-  flag6,
-  flag8,
+  isOutputSettingsOpen,
+  isCharacterListOpen,
+  isPromptLibraryOpen,
+  isTextInputFocused,
   fontSize2: fontSize,
   footerMessage,
   getRootProps,
   handleMessageContentUpdate,
   hasUsageLimits,
-  helper4,
+  cancelEditing,
   handleThemedButtonClick2,
   handleAttachmentsParsed,
   handleSelected,
@@ -56,11 +56,11 @@ export function ChatSpaceEndPart({
   isChatFeatureEnabledResult3: isChatFeatureEnabledResult,
   isChatFeatureEnabledResult4,
   isDragActive,
-  isMissing10: isMissing,
-  hasOutputSettings: isMissing2,
-  isMissing3,
-  canUseOwnKeys: isMissing6,
-  canToggleThinking: isMissing8,
+  hasDraftContent,
+  hasOutputSettings,
+  shouldShowDraftEditorButton,
+  canUseOwnKeys,
+  canToggleThinking,
   isNewChat,
   supportedReasoningEfforts,
   loading,
@@ -81,19 +81,19 @@ export function ChatSpaceEndPart({
   setCharacter,
   setEnableBackgroundMode,
   setEnterToSend,
-  setFlag12: setFlag,
-  setFlag3,
-  setFlag4,
-  setFlag6,
-  setFlag8,
-  setFlag9,
+  setIsVoiceInputOpen,
+  setIsOutputSettingsOpen,
+  setIsCharacterListOpen,
+  setIsPromptLibraryOpen,
+  setIsTextInputFocused,
+  setIsInputMultiline,
   setHiddenInputActions,
   setIsOpen,
   setIsOpen4,
   setIsOpen6,
   setOpenEditorClicked,
-  setState10: setState,
-  setDraftAttachments: setState3,
+  setSelectedPrompt,
+  setDraftAttachments,
   showEstimatedCost2: showEstimatedCost,
   showFirstMsgTooltip,
   sidebarOpen,
@@ -104,7 +104,7 @@ export function ChatSpaceEndPart({
   attachmentTotals,
   messageCharacterLimit,
   updateThinkingOptions,
-  value32,
+  clientSideModel,
   voiceAutoSend,
 }) {
   return (
@@ -165,20 +165,20 @@ export function ChatSpaceEndPart({
             buttonRef2={buttonRef2}
             selectModel={selectModel}
             focusTextInput={focusTextInput}
-            callback33={callback33}
-            callback37={callback37}
+            ensureReadyToSend={ensureReadyToSend}
+            saveEditedMessage={saveEditedMessage}
             handleThemedButtonClick={handleThemedButtonClick}
-            callback42={callback42}
-            callback43={callback43}
+            selectPrompt={selectPrompt}
+            selectNextPlaceholder={selectNextPlaceholder}
             handleEditMessage={handleEditMessage}
             cancelWaitingSend={cancelWaitingSend}
-            callback7={callback7}
+            openDraftEditor={openDraftEditor}
             character={character}
             chatFeatures={chatFeatures}
             content={content}
             divRef={divRef}
-            divRef2={divRef2}
-            divRef4={divRef4}
+            characterListRef={characterListRef}
+            promptLibraryRef={promptLibraryRef}
             edittingIndex={edittingIndex}
             enableBackgroundMode={enableBackgroundMode}
             enableKB={enableKB}
@@ -186,13 +186,13 @@ export function ChatSpaceEndPart({
             fallbackCharacter={fallbackCharacter}
             fallbackModel={fallbackModel}
             isVoiceInputButtonOpen={isVoiceInputButtonOpen}
-            flag3={flag3}
-            flag4={flag4}
-            flag6={flag6}
-            flag8={flag8}
+            isOutputSettingsOpen={isOutputSettingsOpen}
+            isCharacterListOpen={isCharacterListOpen}
+            isPromptLibraryOpen={isPromptLibraryOpen}
+            isTextInputFocused={isTextInputFocused}
             fontSize2={fontSize}
             handleMessageContentUpdate={handleMessageContentUpdate}
-            helper4={helper4}
+            cancelEditing={cancelEditing}
             handleThemedButtonClick2={handleThemedButtonClick2}
             handleAttachmentsParsed={handleAttachmentsParsed}
             handleSelected={handleSelected}
@@ -201,11 +201,11 @@ export function ChatSpaceEndPart({
             inert={inert}
             isChatFeatureEnabledResult3={isChatFeatureEnabledResult}
             isChatFeatureEnabledResult4={isChatFeatureEnabledResult4}
-            isMissing10={isMissing}
-            hasOutputSettings={isMissing2}
-            isMissing3={isMissing3}
-            canUseOwnKeys={isMissing6}
-            canToggleThinking={isMissing8}
+            hasDraftContent={hasDraftContent}
+            hasOutputSettings={hasOutputSettings}
+            shouldShowDraftEditorButton={shouldShowDraftEditorButton}
+            canUseOwnKeys={canUseOwnKeys}
+            canToggleThinking={canToggleThinking}
             isNewChat={isNewChat}
             supportedReasoningEfforts={supportedReasoningEfforts}
             loading={loading}
@@ -226,18 +226,18 @@ export function ChatSpaceEndPart({
             setCharacter={setCharacter}
             setEnableBackgroundMode={setEnableBackgroundMode}
             setEnterToSend={setEnterToSend}
-            setFlag12={setFlag}
-            setFlag3={setFlag3}
-            setFlag4={setFlag4}
-            setFlag6={setFlag6}
-            setFlag8={setFlag8}
-            setFlag9={setFlag9}
+            setIsVoiceInputOpen={setIsVoiceInputOpen}
+            setIsOutputSettingsOpen={setIsOutputSettingsOpen}
+            setIsCharacterListOpen={setIsCharacterListOpen}
+            setIsPromptLibraryOpen={setIsPromptLibraryOpen}
+            setIsTextInputFocused={setIsTextInputFocused}
+            setIsInputMultiline={setIsInputMultiline}
             setHiddenInputActions={setHiddenInputActions}
             setIsOpen={setIsOpen}
             setIsOpen6={setIsOpen6}
             setOpenEditorClicked={setOpenEditorClicked}
-            setState10={setState}
-            setDraftAttachments={setState3}
+            setSelectedPrompt={setSelectedPrompt}
+            setDraftAttachments={setDraftAttachments}
             showEstimatedCost2={showEstimatedCost}
             showFirstMsgTooltip={showFirstMsgTooltip}
             sidebarOpen={sidebarOpen}
@@ -247,20 +247,20 @@ export function ChatSpaceEndPart({
             systemModels={systemModels}
             attachmentTotals={attachmentTotals}
             updateThinkingOptions={updateThinkingOptions}
-            value32={value32}
+            clientSideModel={clientSideModel}
             voiceAutoSend={voiceAutoSend}
           />
         </Stack>
-        {isMissing &&
-        ((text5) => {
-          const text7 =
-            typeof text5 == "string"
-              ? text5
-              : Array.isArray(text5)
-                ? text5.find((item) => item.type === "text")?.text
+        {hasDraftContent &&
+        ((contentText) => {
+          const draftText =
+            typeof contentText == "string"
+              ? contentText
+              : Array.isArray(contentText)
+                ? contentText.find((item) => item.type === "text")?.text
                 : "";
-          if (!text7) return false;
-          const match = text7.match(/{{(.*?)}}/g);
+          if (!draftText) return false;
+          const match = draftText.match(/{{(.*?)}}/g);
           return !!match && !!(match.length > 1);
         })(content) ? (
           <Stack textSize="xs" padding="2">
@@ -275,7 +275,7 @@ export function ChatSpaceEndPart({
       footerMessage ||
       isChatFeatureEnabled("showUsageLimitsMessage", chatFeatures) ? (
         <CenteredRow wrapItems className="text-gray-500" gap="2" px="4" pb="2">
-          {isMissing && messageCharacterLimit ? (
+          {hasDraftContent && messageCharacterLimit ? (
             <Stack textSize="xs" textAlign="center">
               ({content?.length || 0}/{maxLength})
             </Stack>

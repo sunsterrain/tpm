@@ -42,8 +42,8 @@ export function ProviderSettingsCardEditButton({
   onClearSettings,
   onTestConnection,
 }) {
-  const { i18n, _: _10 } = useLingui();
-  const [showChevronDownIcon, setFlag] = useState(false);
+  const { i18n, _: translate } = useLingui();
+  const [showChevronDownIcon, setShowChevronDownIcon] = useState(false);
   const found = requiredSettings.find(
     (requiredSetting) => settings?.[requiredSetting.name],
   );
@@ -104,10 +104,10 @@ export function ProviderSettingsCardEditButton({
             onClick={() => onSettingFieldChange?.(found.name, "")}
             className={joinClassNames("shrink-0", secretEditButtonClasses)}
             data-tooltip-id="global"
-            data-tooltip-content={_10({
+            data-tooltip-content={translate({
               id: "ePK91l" /* Edit */,
             })}
-            aria-label={_10({
+            aria-label={translate({
               id: "ePK91l" /* Edit */,
             })}
           >
@@ -188,10 +188,10 @@ export function ProviderSettingsCardEditButton({
               rel="noopener noreferrer"
               className="shrink-0 text-slate-400 transition-colors hover:text-blue-600 dark:text-slate-500 dark:hover:text-blue-400"
               data-tooltip-id="global"
-              data-tooltip-content={_10({
+              data-tooltip-content={translate({
                 id: "R70oN4" /* Learn how to get your API key */,
               })}
-              aria-label={_10({
+              aria-label={translate({
                 id: "R70oN4" /* Learn how to get your API key */,
               })}
             >
@@ -213,7 +213,9 @@ export function ProviderSettingsCardEditButton({
             data-element-id="provider-settings-card-advanced-button"
             type="button"
             disabled={loading}
-            onClick={() => setFlag((previousFlag) => !previousFlag)}
+            onClick={() =>
+              setShowChevronDownIcon((previousFlag) => !previousFlag)
+            }
             weight="semibold"
             layout="row"
             gap="1.5"

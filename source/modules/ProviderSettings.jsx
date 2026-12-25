@@ -239,10 +239,10 @@ function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
         }),
       });
       const generator = createGenerator({
-        getProviderWithSettingsByID: (value2) =>
-          value2 === providerID
+        getProviderWithSettingsByID: (settingsProviderID) =>
+          settingsProviderID === providerID
             ? providerEndpoints
-            : getProviderWithSettingsByID(value2),
+            : getProviderWithSettingsByID(settingsProviderID),
       });
       await handleProviderInfoWithSettingsTestModel({
         providerInfoWithSettings: providerEndpoints,

@@ -18,7 +18,7 @@ export function IconTextButton({
   const isDisabled2 = isDisabled || loading;
   const className2 =
     size === "small" ? "w-4 h-4" : size === "medium" ? "w-5 h-5" : "";
-  const text3 =
+  const paddingClassName =
     Icon && text && size === "medium"
       ? iconPosition === "first"
         ? "ps-3 pe-4"
@@ -35,7 +35,7 @@ export function IconTextButton({
           : size === "medium"
             ? "h-11 rounded-xl"
             : "",
-        text3,
+        paddingClassName,
         isActive
           ? "bg-blue-700 text-white"
           : loading

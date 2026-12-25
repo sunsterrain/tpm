@@ -215,9 +215,9 @@ const total = MODEL_CATALOG.filter(
     item.apiType === "claude" &&
     item.maxOutputTokens,
 ).reduce((accumulator, item) => {
-  const callbackResult = normalizeAnthropicModelID(item.modelID);
-  if (!accumulator.has(callbackResult)) {
-    accumulator.set(callbackResult, item.maxOutputTokens);
+  const normalizedAnthropicModelID = normalizeAnthropicModelID(item.modelID);
+  if (!accumulator.has(normalizedAnthropicModelID)) {
+    accumulator.set(normalizedAnthropicModelID, item.maxOutputTokens);
   }
   return accumulator;
 }, new Map());
@@ -1040,11 +1040,11 @@ const normalizeDraftSettings = ({ provider, draftSettings }) =>
   Object.fromEntries(
     Object.entries(draftSettings || {})
       .map(([key, text]) => [key, trimIfString(text)])
-      .filter(([value, value2]) => {
+      .filter(([settingName, settingValue]) => {
         const found = provider?.settingDefinitions?.find(
-          (settingDefinition) => settingDefinition.name === value,
+          (settingDefinition) => settingDefinition.name === settingName,
         );
-        return found?.type !== "password" || !!value2;
+        return found?.type !== "password" || !!settingValue;
       }),
   );
 const maskSecret = (savedValue) => {
@@ -1057,7 +1057,7 @@ const getDefaultProviderSettings = ({
   settingDefinitions = [],
   settingsValues = {},
 }) => {
-  const value = Object.fromEntries(
+  const defaultValues = Object.fromEntries(
     settingDefinitions
       .filter((settingDefinition) => "defaultValue" in settingDefinition)
       .filter((settingDefinition) => {
@@ -1070,7 +1070,7 @@ const getDefaultProviderSettings = ({
   );
   return {
     ...settingsValues,
-    ...value,
+    ...defaultValues,
   };
 };
 const resolveProviderEndpoints = ({ providerInfo, settingValues }) => {

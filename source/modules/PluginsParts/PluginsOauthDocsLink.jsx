@@ -28,23 +28,25 @@ export function PluginsOauthDocsLink({
   sharedOAuthConnections,
   isAdmin,
 }) {
-  const { i18n, _: _10 } = useLingui();
-  const [sharedOAuthConnectionID2, setState] = useState(
+  const { i18n, _: translate } = useLingui();
+  const [sharedOAuthConnectionID2, setSharedOAuthConnectionID2] = useState(
     sharedOAuthConnectionID,
   );
-  const [scopes, setValue] = useState(oauthConfig?.scopes || "");
-  const [contentType, setValue2] = useState(oauthConfig?.contentType || "json");
-  const [tokenURL, setValue3] = useState(oauthConfig?.tokenURL || "");
-  const [authorizationURL, setValue4] = useState(
+  const [scopes, setScopes] = useState(oauthConfig?.scopes || "");
+  const [contentType, setContentType] = useState(
+    oauthConfig?.contentType || "json",
+  );
+  const [tokenURL, setTokenURL] = useState(oauthConfig?.tokenURL || "");
+  const [authorizationURL, setAuthorizationURL] = useState(
     oauthConfig?.authorizationURL || "",
   );
-  const [accessType, setValue5] = useState(
+  const [accessType, setAccessType] = useState(
     oauthConfig?.accessType || "offline",
   );
-  const [prompt, setValue6] = useState(oauthConfig?.prompt || "");
+  const [prompt, setPrompt] = useState(oauthConfig?.prompt || "");
   const matches = sharedOAuthConnectionID2 === null;
   const isDisabled = !matches;
-  const value7 = useMemo(() => {
+  const sharedConnection = useMemo(() => {
     if (sharedOAuthConnectionID2 !== null) {
       sharedOAuthConnections?.find(
         (sharedOAuthConnection) =>
@@ -53,18 +55,18 @@ export function PluginsOauthDocsLink({
     }
   }, [sharedOAuthConnectionID2, sharedOAuthConnections]);
   useEffect(() => {
-    if (value7) {
-      setValue(value7.oauthConfig?.scopes || "");
-      setValue2(value7.oauthConfig?.contentType || "json");
-      setValue3(value7.oauthConfig?.tokenURL || "");
-      setValue4(value7.oauthConfig?.authorizationURL || "");
+    if (sharedConnection) {
+      setScopes(sharedConnection.oauthConfig?.scopes || "");
+      setContentType(sharedConnection.oauthConfig?.contentType || "json");
+      setTokenURL(sharedConnection.oauthConfig?.tokenURL || "");
+      setAuthorizationURL(sharedConnection.oauthConfig?.authorizationURL || "");
     } else {
-      setValue(oauthConfig?.scopes || "");
-      setValue2(oauthConfig?.contentType || "json");
-      setValue3(oauthConfig?.tokenURL || "");
-      setValue4(oauthConfig?.authorizationURL || "");
+      setScopes(oauthConfig?.scopes || "");
+      setContentType(oauthConfig?.contentType || "json");
+      setTokenURL(oauthConfig?.tokenURL || "");
+      setAuthorizationURL(oauthConfig?.authorizationURL || "");
     }
-  }, [value7, oauthConfig]);
+  }, [sharedConnection, oauthConfig]);
   return (
     <Stack space="4" padding="4" className={joinClassNames(CARD_BORDER_CLASS)}>
       {sharedOAuthConnections?.length > 0 ? (
@@ -107,11 +109,13 @@ export function PluginsOauthDocsLink({
           <PrefixedSelect
             data-element-id="plugins-oauth-source-select"
             value={sharedOAuthConnectionID2 || ""}
-            onChange={(event) => setState(event.target.value || null)}
+            onChange={(event) =>
+              setSharedOAuthConnectionID2(event.target.value || null)
+            }
             options={[
               {
                 value: "",
-                label: _10({
+                label: translate({
                   id: "Y3v3wr" /* Manual Configuration */,
                 }),
               },
@@ -135,7 +139,7 @@ export function PluginsOauthDocsLink({
             placeholder="https://example.com/oauth/authorize"
             disabled={isDisabled}
             value={authorizationURL}
-            onChange={(event) => setValue4(event.target.value)}
+            onChange={(event) => setAuthorizationURL(event.target.value)}
           />
         </FieldLabel>
         <FieldLabel layout="block" spaceY="2">
@@ -175,7 +179,7 @@ export function PluginsOauthDocsLink({
             placeholder="https://example.com/oauth/token"
             disabled={isDisabled}
             value={tokenURL}
-            onChange={(event) => setValue3(event.target.value)}
+            onChange={(event) => setTokenURL(event.target.value)}
           />
         </FieldLabel>
         <FieldLabel layout="block" spaceY="2">
@@ -188,7 +192,7 @@ export function PluginsOauthDocsLink({
             data-element-id="plugins-oauth-content-type-select"
             disabled={isDisabled}
             value={contentType}
-            onChange={(event) => setValue2(event.target.value)}
+            onChange={(event) => setContentType(event.target.value)}
             options={oauthBodyFormatOptions.map(({ labelMsg, ...rest }) => ({
               ...rest,
               label: labelMsg ? i18n._(labelMsg) : rest.label,
@@ -206,7 +210,7 @@ export function PluginsOauthDocsLink({
             placeholder="openid email profile"
             disabled={isDisabled}
             value={scopes}
-            onChange={(event) => setValue(event.target.value)}
+            onChange={(event) => setScopes(event.target.value)}
           />
         </FieldLabel>
         <FieldLabel layout="block" spaceY="2">
@@ -219,7 +223,7 @@ export function PluginsOauthDocsLink({
             data-element-id="plugins-oauth-access-type-input"
             placeholder="offline"
             value={accessType}
-            onChange={(event) => setValue5(event.target.value)}
+            onChange={(event) => setAccessType(event.target.value)}
             disabled={isDisabled}
           />
         </FieldLabel>
@@ -233,7 +237,7 @@ export function PluginsOauthDocsLink({
             data-element-id="plugins-oauth-prompt-input"
             placeholder="consent"
             value={prompt}
-            onChange={(event) => setValue6(event.target.value)}
+            onChange={(event) => setPrompt(event.target.value)}
             disabled={isDisabled}
           />
         </FieldLabel>
@@ -274,13 +278,13 @@ export function PluginsOauthDocsLink({
             data-element-id="plugins-oauth-discard-button"
             theme="light-slate"
             onClick={() => {
-              setState(sharedOAuthConnectionID);
-              setValue(oauthConfig?.scopes || "");
-              setValue2(oauthConfig?.contentType || "json");
-              setValue3(oauthConfig?.tokenURL || "");
-              setValue4(oauthConfig?.authorizationURL || "");
-              setValue6(oauthConfig?.prompt || "");
-              setValue5(oauthConfig?.accessType || "offline");
+              setSharedOAuthConnectionID2(sharedOAuthConnectionID);
+              setScopes(oauthConfig?.scopes || "");
+              setContentType(oauthConfig?.contentType || "json");
+              setTokenURL(oauthConfig?.tokenURL || "");
+              setAuthorizationURL(oauthConfig?.authorizationURL || "");
+              setPrompt(oauthConfig?.prompt || "");
+              setAccessType(oauthConfig?.accessType || "offline");
             }}
             type="submit"
             className="!text-sm"

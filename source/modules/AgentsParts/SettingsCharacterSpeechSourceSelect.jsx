@@ -93,10 +93,10 @@ export function SettingsCharacterSpeechSourceSelect({
             showAdvanced={showAdvanced}
             setShowAdvanced={setShowAdvanced}
             speechSettings={speechSettings}
-            handleChangeSpeechSetting={(value) =>
+            handleChangeSpeechSetting={(changes) =>
               setSpeechSettings({
                 ...speechSettings,
-                ...value,
+                ...changes,
               })
             }
             useOrgEndpoint={isOrgAdmin}
@@ -106,20 +106,20 @@ export function SettingsCharacterSpeechSourceSelect({
             showAdvanced={showAdvanced}
             setShowAdvanced={setShowAdvanced}
             speechSettings={speechSettings}
-            handleChangeSpeechSetting={(value) =>
+            handleChangeSpeechSetting={(changes) =>
               setSpeechSettings({
                 ...speechSettings,
-                ...value,
+                ...changes,
               })
             }
           />
         ) : speechSource === "browser" ? (
           <BrowserSpeechSettings
             speechSettings={speechSettings}
-            handleChangeSpeechSetting={(value) =>
+            handleChangeSpeechSetting={(changes) =>
               setSpeechSettings({
                 ...speechSettings,
-                ...value,
+                ...changes,
               })
             }
           />

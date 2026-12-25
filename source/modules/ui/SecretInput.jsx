@@ -24,12 +24,12 @@ export function SecretInput({
   ...rest
 }) {
   const { _ } = useLingui();
-  const [showEyeOffIcon, setFlag] = useState(false);
+  const [showEyeOffIcon, setShowEyeOffIcon] = useState(false);
   const [state, setState] = useState(null);
-  const value2 = isMaskedSecret(lastSentValue);
+  const isMasked = isMaskedSecret(lastSentValue);
   const autoFocus = state !== null && state.lastSentValue === lastSentValue;
-  const matches = type === "password" && !!lastSentValue && !value2;
-  return value2 && !autoFocus ? (
+  const matches = type === "password" && !!lastSentValue && !isMasked;
+  return isMasked && !autoFocus ? (
     <Stack
       data-element-id={rest["data-element-id"]}
       layout="row"
@@ -93,16 +93,16 @@ export function SecretInput({
           autoFocus ? "pe-28" : matches ? "pe-12" : "",
         )}
         placeholder={placeholder}
-        required={!value2 && required}
+        required={!isMasked && required}
         disabled={disabled}
-        value={value2 ? "" : lastSentValue || ""}
+        value={isMasked ? "" : lastSentValue || ""}
         onChange={(event) =>
-          ((value3) => {
+          ((nextValue) => {
             if (!autoFocus) {
-              onChange(value3);
+              onChange(nextValue);
               return;
             }
-            const lastSentValue = value3 || state.storedValue;
+            const lastSentValue = nextValue || state.storedValue;
             setState({
               ...state,
               lastSentValue,
@@ -117,7 +117,7 @@ export function SecretInput({
             data-element-id="secret-input-reveal-button"
             type="button"
             className={buttonClassName}
-            onClick={() => setFlag(!showEyeOffIcon)}
+            onClick={() => setShowEyeOffIcon(!showEyeOffIcon)}
             data-tooltip-id="global"
             data-tooltip-content={_(
               showEyeOffIcon

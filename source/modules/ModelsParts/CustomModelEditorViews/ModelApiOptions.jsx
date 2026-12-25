@@ -22,11 +22,11 @@ export function ModelApiOptions({
   getParameterGroup,
   locked,
   showClaudeBedrockOption,
-  G10,
+  getExamplePlaceholder,
   endpoint,
   setState5,
-  eC: eC2,
-  Z10,
+  authType,
+  _,
   filtered,
 }) {
   return (
@@ -95,7 +95,7 @@ export function ModelApiOptions({
             data-element-id="custom-model-endpoint-input"
             dir="ltr"
             type="text"
-            placeholder={G10(
+            placeholder={getExamplePlaceholder(
               apiType === "gemini"
                 ? "https://generativelanguage.googleapis.com/v1beta/models"
                 : "http://localhost:8080/v1/completions",
@@ -135,7 +135,7 @@ export function ModelApiOptions({
         <select
           data-element-id="custom-model-auth-type-select"
           className={modelInputClasses}
-          value={eC2}
+          value={authType}
           onChange={(event) => {
             const inputValue = event.target.value;
             setState(inputValue);
@@ -170,23 +170,23 @@ export function ModelApiOptions({
           disabled={locked}
         >
           <option value="no-auth">
-            {Z10({
+            {_({
               id: "TL52aU" /* No authentication */,
             })}
           </option>
           <option value="api-key-header">
-            {Z10({
+            {_({
               id: "X9UlCG" /* API Key via HTTP Header */,
             })}
           </option>
           <option value="aws-credentials">
-            {Z10({
+            {_({
               id: "McONsA" /* AWS Credentials */,
             })}
           </option>
         </select>
       </div>
-      {eC2 === "api-key-header" ? (
+      {authType === "api-key-header" ? (
         <ResponsiveGrid
           columns={{
             base: 1,
@@ -202,7 +202,7 @@ export function ModelApiOptions({
               dir="ltr"
               data-element-id="custom-model-auth-header-key-input"
               type="text"
-              placeholder={G10("Authorization")}
+              placeholder={getExamplePlaceholder("Authorization")}
               className={modelInputClasses}
               value={filtered[0]?.key || ""}
               onChange={(event) => {
@@ -230,7 +230,7 @@ export function ModelApiOptions({
             </ModelFieldLabel>
             <SecretInput
               data-element-id="custom-model-auth-header-value-input"
-              placeholder={G10("Bearer sk-...")}
+              placeholder={getExamplePlaceholder("Bearer sk-...")}
               className={modelInputClasses}
               value={filtered[0]?.value}
               onChange={(event) => {
@@ -254,7 +254,7 @@ export function ModelApiOptions({
           </div>
         </ResponsiveGrid>
       ) : null}
-      {eC2 === "aws-credentials" ? (
+      {authType === "aws-credentials" ? (
         <Stack space="4">
           <div>
             <ModelFieldLabel>
@@ -263,7 +263,7 @@ export function ModelApiOptions({
             <SecretInput
               data-element-id="custom-model-aws-access-key-input"
               type="text"
-              placeholder={G10("AKIAIOSFODNN7EXAMPLE")}
+              placeholder={getExamplePlaceholder("AKIAIOSFODNN7EXAMPLE")}
               className={modelInputClasses}
               value={
                 filtered.find((item) => item.key === "awsAccessKey")?.value
@@ -289,7 +289,9 @@ export function ModelApiOptions({
             </ModelFieldLabel>
             <SecretInput
               data-element-id="custom-model-aws-secret-key-input"
-              placeholder={G10("wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY")}
+              placeholder={getExamplePlaceholder(
+                "wJalrXUtnFEMI/K7MDENG/bPxRfiCYEXAMPLEKEY",
+              )}
               className={modelInputClasses}
               value={
                 filtered.find((item) => item.key === "awsSecretKey")?.value
@@ -316,7 +318,7 @@ export function ModelApiOptions({
             <SecretInput
               data-element-id="custom-model-aws-region-input"
               type="text"
-              placeholder={G10("us-east-1")}
+              placeholder={getExamplePlaceholder("us-east-1")}
               className={modelInputClasses}
               value={filtered.find((item) => item.key === "awsRegion")?.value}
               onChange={(event) => {

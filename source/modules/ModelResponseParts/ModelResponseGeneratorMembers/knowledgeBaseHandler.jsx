@@ -4,12 +4,12 @@ import {
 } from "../../state/ApplicationConstants.jsx";
 import { getTrainingDataQuery, handleQueryData } from "../../ChatUtilities.jsx";
 export async function knowledgeBaseHandler({ callID, params, agent }) {
-  const callback = (value) =>
+  const returnToolError = (message) =>
     this._toolErrorMessage({
       name: SEARCH_KB_PLUGIN.id,
       callID,
       message:
-        value ||
+        message ||
         "Unable to search for training data. Please try again or contact support.",
     });
   try {
@@ -30,6 +30,6 @@ export async function knowledgeBaseHandler({ callID, params, agent }) {
     });
   } catch (error) {
     console.error("knowledge base error", error);
-    return callback();
+    return returnToolError();
   }
 }

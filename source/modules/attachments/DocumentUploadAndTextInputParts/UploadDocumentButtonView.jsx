@@ -12,11 +12,14 @@ import { toast } from "react-hot-toast";
 import { HiddenInput } from "../../components/common/HiddenInput.jsx";
 export function createUploadDocumentButtonView() {
   return memo(
-    forwardRef(function ({ onAttachmentsParsed, className, onTrack }, value) {
+    forwardRef(function (
+      { onAttachmentsParsed, className, onTrack },
+      forwardedRef,
+    ) {
       const { i18n, _ } = useLingui();
       const [isDisabled, setIsDisabled] = useState(false);
       const inputRef = useRef(null);
-      useImperativeHandle(value, () => ({
+      useImperativeHandle(forwardedRef, () => ({
         click: () => {
           inputRef.current?.click();
         },

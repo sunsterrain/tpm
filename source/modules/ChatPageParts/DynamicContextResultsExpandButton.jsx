@@ -19,7 +19,7 @@ import { IconButton } from "../components/ui/IconButton.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function DynamicContextResultsExpandButton({ results }) {
   const { i18n } = useLingui();
-  const [flag, setFlag] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
   const [result, setResult] = useState(null);
   const hasMatchingResult = results.some(
     (response) => response.status === "pending",
@@ -32,13 +32,13 @@ export function DynamicContextResultsExpandButton({ results }) {
       <Stack pxAt750="2">
         <Button
           data-element-id="dynamic-context-results-expand-button"
-          onClick={() => setFlag((previousFlag) => !previousFlag)}
+          onClick={() => setIsExpanded((previousFlag) => !previousFlag)}
           layout="rowStart"
           gap="2"
           scale="sm"
           className={joinClassNames(
             "text-gray-500 hover:underline",
-            flag ? "flex w-full" : "inline-flex",
+            isExpanded ? "flex w-full" : "inline-flex",
           )}
         >
           {hasMatchingResult2 ? (
@@ -74,30 +74,32 @@ export function DynamicContextResultsExpandButton({ results }) {
             </>
           )}
         </Button>
-        {flag ? (
+        {isExpanded ? (
           <Stack className="ms-1" padding="2" textSize="xs" space="1">
-            {results.map((result2) => {
+            {results.map((contextResult) => {
               const localeString = (
-                result2.details?.result?.length || 0
+                contextResult.details?.result?.length || 0
               ).toLocaleString();
               return (
-                <Row justify="start" gap="2" key={result2.source.id}>
-                  {result2.status === "pending" ? (
+                <Row justify="start" gap="2" key={contextResult.source.id}>
+                  {contextResult.status === "pending" ? (
                     <LoadingSpinner />
-                  ) : result2.status === "done" ? (
+                  ) : contextResult.status === "done" ? (
                     <CheckIcon className="text-green-600 dark:text-green-500 h-5 w-5 shrink-0" />
-                  ) : result2.status === "error" ? (
+                  ) : contextResult.status === "error" ? (
                     <CloseIcon className="text-red-600 dark:text-red-500 h-5 w-5 shrink-0" />
                   ) : null}
                   <span className="cursor-default bg-slate-900/10 dark:bg-white/10 text-slate-600 dark:text-white/70 px-1.5 py-0.5 text-xs rounded-md font-semibold capitalize">
-                    {dynamicContextSourceLabels[result2.source.type]
-                      ? i18n._(dynamicContextSourceLabels[result2.source.type])
-                      : result2.source.type}
+                    {dynamicContextSourceLabels[contextResult.source.type]
+                      ? i18n._(
+                          dynamicContextSourceLabels[contextResult.source.type],
+                        )
+                      : contextResult.source.type}
                   </span>
                   <IconButton
                     data-element-id="dynamic-context-result-details-button"
-                    data-element-key={result2.source.id}
-                    onClick={() => setResult(result2)}
+                    data-element-key={contextResult.source.id}
+                    onClick={() => setResult(contextResult)}
                     rounded="lg"
                     layout="rowCenter"
                     gap="2"
@@ -105,12 +107,12 @@ export function DynamicContextResultsExpandButton({ results }) {
                     className="focus-visible:outline-slate-600 dark:focus-visible:outline-slate-400 -ms-1 hover:underline"
                   >
                     <Text weight="medium">
-                      {result2.source.name ||
+                      {contextResult.source.name ||
                         CoreI18n._({
                           id: "pBfwxq" /* (Unnamed context) */,
                         })}
                     </Text>
-                    {result2.details?.result?.length ? (
+                    {contextResult.details?.result?.length ? (
                       <span className="text-slate-500 dark:text-white/70 text-xs">
                         <Trans
                           id="8P3dUL"

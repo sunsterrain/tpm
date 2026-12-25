@@ -27,16 +27,16 @@ export function AgentsWidgetDirectUrlLink({
       }
     ]
   }'`;
-  const [text2, setText] = useState("idle");
-  const handleWriteText = async (text3) => {
+  const [copyStatus, setCopyStatus] = useState("idle");
+  const handleWriteText = async (url) => {
     try {
-      await navigator.clipboard.writeText(text3);
-      setText("copied");
+      await navigator.clipboard.writeText(url);
+      setCopyStatus("copied");
       setTimeout(() => {
-        setText("idle");
+        setCopyStatus("idle");
       }, 500);
     } catch (error) {
-      setText("failed");
+      setCopyStatus("failed");
     }
   };
   const options = {
@@ -112,7 +112,7 @@ export function AgentsWidgetDirectUrlLink({
               onClick={() => handleWriteText(text)}
             >
               <CodeBracketsIcon className="size-4" />
-              {options[text2]}
+              {options[copyStatus]}
             </Button>
           </CenteredRow>
         </Column>

@@ -10,16 +10,16 @@ import { DialogHeading } from "../components/ui/DialogHeading.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Button } from "../components/ui/Button.jsx";
 export function ExitIntentDialog({ open, setOpen }) {
-  const [email, setValue] = useState("");
-  const [flag, setFlag] = useState(false);
+  const [email, setEmail] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [text, setText] = useState("");
   const [refreshKey, setRefreshKey] = useState(0);
-  const [flag2, setFlag2] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
   const handleSubmit = async (event) => {
     event.preventDefault();
-    if (!flag && text) {
+    if (!isSubmitting && text) {
       try {
-        setFlag(true);
+        setIsSubmitting(true);
         const response = await fetch("/api/subsystems/subscribe-newsletter", {
           method: "POST",
           headers: {
@@ -31,7 +31,7 @@ export function ExitIntentDialog({ open, setOpen }) {
           }),
         });
         if (!response.ok) {
-          setFlag(false);
+          setIsSubmitting(false);
           const responseData = await response.json();
           toast.error(
             handleI18nMessage({
@@ -47,8 +47,8 @@ export function ExitIntentDialog({ open, setOpen }) {
           );
           return;
         }
-        setFlag(false);
-        setValue("");
+        setIsSubmitting(false);
+        setEmail("");
         setOpen(false);
         toast.success(
           i18n._({
@@ -60,7 +60,7 @@ export function ExitIntentDialog({ open, setOpen }) {
         );
       } catch (error) {
         console.error("Error subscribing to newsletter:", error);
-        setFlag(false);
+        setIsSubmitting(false);
         toast.error(
           i18n._({
             id: "kXRNtI" /* Failed to subscribe to the newsletter. Please try again. */,
@@ -116,8 +116,8 @@ export function ExitIntentDialog({ open, setOpen }) {
             name="email"
             id="email"
             value={email}
-            onChange={(event) => setValue(event.target.value)}
-            onFocus={() => setFlag2(true)}
+            onChange={(event) => setEmail(event.target.value)}
+            onFocus={() => setIsSubmitted(true)}
             required={true}
           />
         </div>
@@ -133,15 +133,15 @@ export function ExitIntentDialog({ open, setOpen }) {
           align="center"
           className="mt-4 focus:ring-blue-500"
           type="submit"
-          disabled={flag || (flag2 && !text)}
+          disabled={isSubmitting || (isSubmitted && !text)}
         >
-          {flag ? (
+          {isSubmitting ? (
             <Trans id="GDNcGc" /* Subscribing */ />
           ) : (
             <Trans id="qmm0gd" /* Notify Me */ />
           )}
         </Button>
-        {open && flag2 ? (
+        {open && isSubmitted ? (
           <Stack mt="4">
             <TurnstileWidget onVerify={setText} refreshKey={refreshKey} />
           </Stack>

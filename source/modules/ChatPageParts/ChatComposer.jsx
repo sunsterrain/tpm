@@ -207,7 +207,7 @@ export function ChatComposer({
   const { percentOff, endDateShort } = ActivePromotionHookResult || {};
   const [loading, setLoading] = useState(!!chatController?.getIsLoading());
   const [text, setText] = useState("");
-  const [text2, setText2] = useState("");
+  const [agentErrorType, setAgentErrorType] = useState("");
   const composer = useChatComposerSelectArtifact({
     allowChangeModel,
     chatController,
@@ -240,10 +240,10 @@ export function ChatComposer({
       content: composer.content,
       customModels2: composer.chatModel.customModels2,
       defaultModel: composer.chatModel.defaultModel,
-      divRef5: composer.composerInput.divRef5,
+      composerAreaRef: composer.composerInput.composerAreaRef,
       composerContainerRef: composer.composerInput.composerContainerRef,
       id: composer.id,
-      isMissing7: composer.composerInput.isMissing7,
+      canUseOwnKeysInChat: composer.composerInput.canUseOwnKeysInChat,
       messages: composer.messages,
       orgDefaultModel,
       orgModelSettings,
@@ -251,7 +251,7 @@ export function ChatComposer({
       isSendWaitingRef: composer.composerState.isSendWaitingRef,
       chatUploadsRef: composer.chatUploadsRef,
       textInputRef: composer.composerInput.textInputRef,
-      composerInputRef: composer.composerInput.ref7,
+      composerInputRef: composer.composerInput.textFieldRef,
       setAttachmentRegistry: composer.setAttachmentRegistry,
       setChatTitle: composer.setChatTitle,
       setCloudStorageExceedPopupData,
@@ -262,7 +262,7 @@ export function ChatComposer({
       setDraftAttachments: composer.composerState.setDraftAttachments,
       setPendingUploads: composer.composerState.setPendingUploads,
       setUploadProgressByFile: composer.composerState.setUploadProgressByFile,
-      setState6: composer.setState6,
+      setFailedUploads: composer.setFailedUploads,
     }),
   );
   useEffect(() => {
@@ -305,7 +305,7 @@ export function ChatComposer({
     searchTarget,
     setModelParameters: composer.setModelParameters,
     setActiveThinkingOptions: composer.setActiveThinkingOptions,
-    state6: composer.state6,
+    failedUploads: composer.failedUploads,
     activeThinkingOptions: composer.activeThinkingOptions,
     isStreaming: composer.isStreaming,
     syncSettingsEnabledMap: composer.syncSettingsEnabledMap,
@@ -345,13 +345,13 @@ export function ChatComposer({
     isTemporaryChat: composer.isTemporaryChat,
     persisted: composer.persisted,
     setActivatePlugins: composer.composerState.setActivatePlugins,
-    setFlag12: composer.setFlag12,
+    setIsVoiceInputOpen: composer.setIsVoiceInputOpen,
     setIsTemporaryChat: composer.setIsTemporaryChat,
     activeThinkingOptions: composer.activeThinkingOptions,
     usedToolNames: composerSettings.usedToolNames,
     activeModelParameters: composerSettings.activeModelParameters,
   });
-  const callback19 = useCallback(() => {
+  const showRecentMessages = useCallback(() => {
     if (composer.numberOfMessagesToLoad) {
       composer._ViewlSRef.current?.setVisibleMessagesRange({
         start: Math.max(
@@ -362,7 +362,7 @@ export function ChatComposer({
       });
     }
   }, [composer.numberOfMessagesToLoad, composer.messages]);
-  const callback20 = (modelInfo) =>
+  const isModelAvailable = (modelInfo) =>
     !!modelInfo &&
     !!composer.chatModel.installedModels.find(
       (installedModel) => installedModel.id === modelInfo.id,
@@ -371,7 +371,7 @@ export function ChatComposer({
   const modelInfo = composer.chatModel.getModelInfo(
     composer.chatModel.modelInfo.fastCheapFallback,
   );
-  const modelInfo2 = callback20(modelInfo)
+  const modelInfo2 = isModelAvailable(modelInfo)
     ? modelInfo
     : composer.chatModel.modelInfo;
   const modelInfo3 = composer.chatModel.getModelInfo(
@@ -379,14 +379,14 @@ export function ChatComposer({
       composer.titleGenerationSettings?.model,
   );
   const modelInfo4 = composer.composerInput.usesManagedKeysOnly
-    ? callback20(modelInfo3)
+    ? isModelAvailable(modelInfo3)
       ? modelInfo3
       : modelInfo2
     : modelInfo3 || modelInfo2;
   const showModelPicker =
     isChatFeatureEnabled("showSideChatModel", chatFeatures) &&
     isChatFeatureEnabled("modelSettings", chatFeatures);
-  const value29 = (() => {
+  const sideChatModel = (() => {
     if (!showModelPicker) return composer.chatModel.modelInfo;
     const modelInfo = composer.chatModel.getModelInfo(
       composer.sideChatSettings?.model,
@@ -394,7 +394,7 @@ export function ChatComposer({
     if (!composer.composerInput.usesManagedKeysOnly) {
       return modelInfo || composer.chatModel.modelInfo;
     }
-    if (callback20(modelInfo)) {
+    if (isModelAvailable(modelInfo)) {
       return modelInfo;
     }
     return composer.chatModel.modelInfo;
@@ -527,10 +527,10 @@ export function ChatComposer({
   );
   const handlePersistMessages = useCallback(() => {
     composer.persistMessages((items) => {
-      const value6 = items.findLastIndex(
+      const lastUserIndex = items.findLastIndex(
         (item) => item.role === "user" || item.role === "tool",
       );
-      return items.slice(0, value6 + 1);
+      return items.slice(0, lastUserIndex + 1);
     });
   }, [composer.persistMessages]);
   const getErrorMessage = useCallback(
@@ -561,7 +561,7 @@ export function ChatComposer({
           enhancedRendering: composer.composerState.enhancedRendering,
           fallbackCharacter: composer.chatModel.fallbackCharacter,
           canUseOwnKeys: composer.composerInput.canUseOwnKeys,
-          composerSettingsItems: composerSettings.items5,
+          composerSettingsItems: composerSettings.pluginsInUse,
           queueDelaySeconds: composer.queueDelaySeconds,
           activeThinkingOptions: composer.activeThinkingOptions,
           currentUserProfile: composer.composerState.currentUserProfile,
@@ -577,7 +577,7 @@ export function ChatComposer({
       composer.chatModel.currentFolder,
       composer.composerState.currentUserProfile,
       composer.enableKB,
-      composerSettings.items5,
+      composerSettings.pluginsInUse,
       getActiveModelParameters,
       getErrorMessage,
       composer.activeThinkingOptions,
@@ -609,9 +609,9 @@ export function ChatComposer({
           setResults: composer.setResults,
           setSkippedMessagesCount:
             composer.composerState.setSkippedMessagesCount,
-          setState11: composer.setState11,
+          setAgentError: composer.setAgentError,
           setText,
-          setText2,
+          setAgentErrorType,
           showNextLatestArtifact: composer.showNextLatestArtifact,
           soundMode: composer.composerState.soundMode,
         },
@@ -634,9 +634,9 @@ export function ChatComposer({
     authenticated,
     persistMessages: composer.persistMessages,
     scrollChatTo: composer.scrollChatTo,
-    callback23: getResponseGenerator,
-    callback27: getMultiResponse,
-    callback28: handleSubscribeToGenerator,
+    createResponseGenerator: getResponseGenerator,
+    generateMultiResponse: getMultiResponse,
+    subscribeToGenerator: handleSubscribeToGenerator,
     chatController,
     chatID,
     ...composer.composerState,
@@ -646,13 +646,13 @@ export function ChatComposer({
     i18n: composer.composerInput.i18n,
     inputQueue: composer.inputQueue,
     canUseOwnKeys: composer.composerInput.canUseOwnKeys,
-    items5: composerSettings.items5,
+    pluginsInUse: composerSettings.pluginsInUse,
     onUnauthorized,
     queueDelaySeconds: composer.queueDelaySeconds,
     setInputQueue: composer.setInputQueue,
     setPlugin: composer.setPlugin,
     setText,
-    setText2,
+    setAgentErrorType,
     activeThinkingOptions: composer.activeThinkingOptions,
     activeMemorySettings: composer.draftActions.activeMemorySettings,
     activeModelParameters: composerSettings.activeModelParameters,
@@ -673,7 +673,7 @@ export function ChatComposer({
     );
   const {
     appendReplyAndSubmit,
-    handleSubmitMessage: callback38,
+    handleSubmitMessage: submitMessage,
     getChatTitle,
   } = useChatComposerAppendReplyAndSubmit({
     ...composer.composerState,
@@ -681,12 +681,12 @@ export function ChatComposer({
     scrollChatTo: composer.scrollChatTo,
     scrollChatThrottled: composer.scrollChatThrottled,
     ...composer.composerInput,
-    callback19,
+    showRecentMessages,
     getWelcomeMessages: part.getWelcomeMessages,
     findCharacterByTitle: part.findCharacterByTitle,
-    callback23: getResponseGenerator,
+    createResponseGenerator: getResponseGenerator,
     ...part4,
-    callback37: handleSaveEditedMessage,
+    saveEditedMessage: handleSaveEditedMessage,
     clearDraft: composer.draftActions.clearDraft,
     character: composer.character,
     chatController,
@@ -695,12 +695,12 @@ export function ChatComposer({
     content: composer.content,
     enableBackgroundMode: composer.enableBackgroundMode,
     ...composer.chatModel,
-    flag11: composer.flag11,
+    isMessageSplitEnabled: composer.isMessageSplitEnabled,
     handleMessageContentUpdate:
       composer.draftActions.handleMessageContentUpdate,
     isTemporaryChat: composer.isTemporaryChat,
     loading,
-    matches4: composer.sidePanel.matches4,
+    isDraftEditorOpen: composer.sidePanel.isDraftEditorOpen,
     messages: composer.messages,
     onNewChatPersisted,
     onTemporaryChatStarted,
@@ -712,8 +712,8 @@ export function ChatComposer({
     isStreaming: composer.isStreaming,
     titleGenerationSettings: composer.titleGenerationSettings,
     activeModelParameters: composerSettings.activeModelParameters,
-    value28: modelInfo4,
-    value32: useClientSideModel2,
+    titleModel: modelInfo4,
+    clientSideModel: useClientSideModel2,
   });
   const playLatestSpeech = () => {
     setTimeout(() => {
@@ -729,7 +729,7 @@ export function ChatComposer({
     composer.composerInput.selectCharacter(null);
   };
   const handleRegenerate = async () => {
-    if (part4.callback33() && composer.messages.length !== 0) {
+    if (part4.ensureReadyToSend() && composer.messages.length !== 0) {
       handleRegenerateFromMessage({
         index: composer.messages.length - 1,
       });
@@ -740,7 +740,7 @@ export function ChatComposer({
       updateCount();
     }, 0);
   }, [composer.messages]);
-  const helper4 = () => {
+  const cancelEditing = () => {
     if (!composer.composerState.isSendWaitingRef.current) {
       composer.draftActions.handleMessageContentUpdate("");
       composer.composerState.setDraftAttachments([]);
@@ -757,21 +757,21 @@ export function ChatComposer({
     chatController.clearContext();
     composer.composerState.setSkippedMessagesCount(0);
     composer.scrollChatThrottled();
-    callback19();
+    showRecentMessages();
     setTimeout(() => {
       composer.composerInput.focusTextInput();
     }, 200);
   }, [
     chatController,
     composer.composerInput.focusTextInput,
-    callback19,
+    showRecentMessages,
     composer.scrollChatThrottled,
   ]);
   const getPromptSearchRange2 = (character) =>
     getPromptSearchRange(
       {
         focusTextInput: composer.composerInput.focusTextInput,
-        callback43,
+        selectNextPlaceholder,
         content: composer.content,
         handleMessageContentUpdate:
           composer.draftActions.handleMessageContentUpdate,
@@ -779,7 +779,7 @@ export function ChatComposer({
       },
       character,
     );
-  const callback43 = ({ promptRange } = {}) => {
+  const selectNextPlaceholder = ({ promptRange } = {}) => {
     const textInputValue =
       composer.composerInput.textInputRef.current?.value || "";
     const start = promptRange
@@ -802,8 +802,8 @@ export function ChatComposer({
     );
   };
   const handleDeleteMessageByUUID = useCallback(
-    (value6) => {
-      chatController.deleteMessageByUUID(value6);
+    (messageUUID) => {
+      chatController.deleteMessageByUUID(messageUUID);
     },
     [chatController],
   );
@@ -812,8 +812,8 @@ export function ChatComposer({
       regenerateFromMessage(
         {
           persistMessages: composer.persistMessages,
-          partCallback: part4.callback31,
-          partCallback2: part4.callback32,
+          partCallback: part4.requestMultiResponses,
+          partCallback2: part4.getMainResponse,
           loading,
           isMultiModel: composer.composerInput.isMultiModel,
           messages: composer.messages,
@@ -822,19 +822,19 @@ export function ChatComposer({
         ...args,
       ),
     [
-      part4.callback32,
+      part4.getMainResponse,
       composer.composerInput.isMultiModel,
-      part4.callback31,
+      part4.requestMultiResponses,
       composer.messages,
       loading,
       composer.persistMessages,
       composerSettings.activeModelParameters,
     ],
   );
-  const value36 = useCallback(
-    (value6) => {
+  const regenerateMessage = useCallback(
+    (chatMessage) => {
       const index = composer.messages.findIndex(
-        (message) => message.uuid === value6.uuid,
+        (message) => message.uuid === chatMessage.uuid,
       );
       if (index !== -1) {
         handleRegenerateFromMessage({
@@ -853,7 +853,7 @@ export function ChatComposer({
     },
     [chatController],
   );
-  const { callback45, chatComposerPartValue } = useChatComposerPart({
+  const { startEditingMessage, chatComposerPartValue } = useChatComposerPart({
     attachmentRegistry: composer.attachmentRegistry,
     persistMessages: composer.persistMessages,
     focusTextInput: composer.composerInput.focusTextInput,
@@ -864,14 +864,14 @@ export function ChatComposer({
     setDraftAttachments: composer.composerState.setDraftAttachments,
   });
   const handleScrollToFirstResponse = useCallback(() => {
-    callback45(
+    startEditingMessage(
       composer.messages.findIndex((message) => message.role === "user"),
     );
     composer.scrollToFirstResponse();
-  }, [composer.messages, callback45, composer.scrollToFirstResponse]);
+  }, [composer.messages, startEditingMessage, composer.scrollToFirstResponse]);
   const handlePluginClick = useCallback(
-    (value6) => {
-      onOpenPluginsSetings(value6);
+    (pluginID) => {
+      onOpenPluginsSetings(pluginID);
     },
     [onOpenPluginsSetings],
   );
@@ -908,9 +908,9 @@ export function ChatComposer({
     )
       .map((exampleChat) => exampleChat.chatID)
       .includes(chatID);
-  const value43 = useCallback(() => {
+  const markCompleted = useCallback(() => {
     setTimeout(() => {
-      part4.callback34();
+      part4.clearErrors();
       composer.composerInput.focusTextInput();
     }, 500);
   }, [composer.composerInput.focusTextInput]);
@@ -935,17 +935,17 @@ export function ChatComposer({
         composer.draftActions.handleMessageContentUpdate("");
       }
       if (character.action === "open-prompt-library") {
-        composer.composerState.setFlag6(true);
+        composer.composerState.setIsPromptLibraryOpen(true);
       } else if (character.action === "open-ai-characters") {
-        composer.composerState.setFlag4(true);
+        composer.composerState.setIsCharacterListOpen(true);
       } else if (character.action === "open-output-settings") {
         composer.composerState.setIsOpen(true);
       } else if (character.action === "upload-files") {
-        composer.ref5.current?.click();
+        composer.uploadButtonRef.current?.click();
       } else if (character.action === "voice-input") {
-        composer.setFlag12(true);
+        composer.setIsVoiceInputOpen(true);
       } else if (character.action === "open-editor") {
-        composer.sidePanel.callback7();
+        composer.sidePanel.openDraftEditor();
       }
       return;
     }
@@ -963,9 +963,9 @@ export function ChatComposer({
       }, 100);
     }
   };
-  const callback48 = useCallback(
-    (value6) => {
-      const message = composer.messages[value6];
+  const scrollToMessageIndex = useCallback(
+    (index) => {
+      const message = composer.messages[index];
       if (message) {
         composer._ViewlSRef.current?.scrollToMessageUUID(message.uuid);
       }
@@ -986,7 +986,7 @@ export function ChatComposer({
       0 &&
     composer.chatModel.modelInfo.contextLength > 0 &&
     total_tokens < composer.chatModel.modelInfo.contextLength;
-  const value44 = !loading && !content && matches && matches2;
+  const canContinueResponse = !loading && !content && matches && matches2;
   const { chatSpaceBackgroundValue: chatComposerViewValue } =
     useChatComposerView({
       ActivePromotionHookResult,
@@ -1000,13 +1000,13 @@ export function ChatComposer({
       getErrorMessage,
       getMultiResponse,
       handleSaveEditedMessage,
-      callback38,
+      submitMessage,
       getChatTitle,
       getPromptSearchRange: getPromptSearchRange2,
-      callback43,
-      callback45,
+      selectNextPlaceholder,
+      startEditingMessage,
       isChatID,
-      callback48,
+      scrollToMessageIndex,
       chatController,
       chatFeatures,
       chatID,
@@ -1019,7 +1019,7 @@ export function ChatComposer({
       handleGetAIResponse,
       handlePluginClick,
       handleRegenerate,
-      helper4,
+      cancelEditing,
       handleStopAllGenerators,
       handleFocusTextInput,
       selectAgentOrModel,
@@ -1066,20 +1066,20 @@ export function ChatComposer({
       systemCharacters,
       systemModels,
       text,
-      text2,
+      agentErrorType,
       useClientSideModel,
-      value29,
+      sideChatModel,
       useClientSideModel2,
       handleClearContext,
       handleDeleteMessageByUUID,
-      value36,
+      regenerateMessage,
       handleExcludeMessagesFromContext,
       chatComposerPartValue,
       handleScrollToFirstResponse,
       updateIsOpen,
       updateResponse,
-      value43,
-      value44,
+      markCompleted,
+      canContinueResponse,
       welcomeMessage,
     });
   return (

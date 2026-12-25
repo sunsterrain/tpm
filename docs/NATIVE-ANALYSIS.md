@@ -51,7 +51,7 @@ The project exports a static site (`output: "export"` in `next.config.mjs`). Tha
 - Whether each `render*` helper would keep its identity and re-render cost as a component.
 - Items 2, 4 and 15 touch licence, payments and the marketing site. They are marked leave because the brief says not to change those flows.
 
-## Update for regeneration `bc`
+## Update for regeneration `be`
 
 - Export tables and `(0, Package.member)()` calls are gone where they could be proven safe: 306 files now use plain named imports from npm packages.
 - Libraries that had been compiled into app files are imported from npm again (14 files removed). The list with the matched exports is `PACKAGES` in `scripts/bundled-packages.mjs`; `tests/bundled-packages.test.mjs` compares both on the same inputs.

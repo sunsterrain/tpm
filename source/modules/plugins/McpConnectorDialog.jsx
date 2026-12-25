@@ -40,7 +40,7 @@ import { Row } from "../components/ui/Row.jsx";
 function McpConnectorDialog({ connectionID }) {
   const [authURL, setAuthURL] = useState(null);
   const [isOpen, setIsOpen] = useState(false);
-  const [showRow, setFlag] = useState(false);
+  const [showRow, setShowRow] = useState(false);
   const {
     mcpConnections,
     setMCPConnections,
@@ -50,7 +50,7 @@ function McpConnectorDialog({ connectionID }) {
     getConnectorByID,
     setUserPreferredConnectorID,
   } = useMcpClients();
-  const [flag2, setFlag2] = useState(false);
+  const [isConnecting, setIsConnecting] = useState(false);
   const found = mcpConnections.find(
     (mcpConnection) => mcpConnection.id === connectionID,
   );
@@ -65,12 +65,12 @@ function McpConnectorDialog({ connectionID }) {
         return;
       }
       try {
-        setFlag2(true);
+        setIsConnecting(true);
         try {
           const clientSideMCPClient = await getClientSideMCPClient({
             mcpConnection,
             key: "test-connection",
-            fn: async (value2) => await value2.getTools(),
+            fn: async (client) => await client.getTools(),
           });
           if (needsOAuthAuthorization(mcpConnection))
             throw new AuthenticationRequiredError("OAuth sign-in required", {
@@ -176,7 +176,7 @@ function McpConnectorDialog({ connectionID }) {
           }),
         );
       } finally {
-        setFlag2(false);
+        setIsConnecting(false);
       }
     },
     [
@@ -234,7 +234,7 @@ function McpConnectorDialog({ connectionID }) {
   );
   const handleAuthenticated = async (params) => {
     try {
-      setFlag(true);
+      setShowRow(true);
       const mCPOAuthUtils = getMCPOAuthUtils(found);
       const { openID, tokenData } = await mCPOAuthUtils.handleOauthCallback({
         oauthConfig: found.lastUsedOauthConfig,
@@ -247,19 +247,19 @@ function McpConnectorDialog({ connectionID }) {
         tokenCreatedAt,
         status: "MCP_AUTHENTICATED",
       };
-      let flag3 = true;
+      let needsAuthorization = true;
       if (tokenData.refresh_token && found.lastUsedOauthConfig) {
         try {
           options.tokenData = await mCPOAuthUtils.getRefreshToken({
             refreshToken: tokenData.refresh_token,
             oauthConfig: found.lastUsedOauthConfig,
           });
-          flag3 = false;
+          needsAuthorization = false;
         } catch (error) {
           console.error("Refresh token test failed:", error);
         }
       }
-      if (flag3) {
+      if (needsAuthorization) {
         options.accessExpiredAt = computeTokenExpiryDate(
           tokenCreatedAt,
           tokenData,
@@ -285,7 +285,7 @@ function McpConnectorDialog({ connectionID }) {
       console.error("Error exchanging token:", error);
       throw error;
     } finally {
-      setFlag(false);
+      setShowRow(false);
     }
   };
   return (
@@ -315,7 +315,7 @@ function McpConnectorDialog({ connectionID }) {
             onConnect={async () => {
               await updateFlag(found);
             }}
-            disabled={flag2 || showRow}
+            disabled={isConnecting || showRow}
             via={via}
             onViaTextClicked={() => {
               setIsOpen(true);

@@ -12,7 +12,7 @@ import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { MutedCaptionBlock } from "../components/common/MutedCaptionBlock.jsx";
 import { SelectField } from "../components/ui/SelectField.jsx";
-const text =
+const className =
   "disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base sm:text-sm dark:placeholder:text-slate-400 px-3 py-2.5 focus:ring-blue-600 focus:ring-2 focus:ring-inset grow w-full border-none rounded-lg";
 function PluginUserSettingsForm({
   userSettings,
@@ -22,20 +22,20 @@ function PluginUserSettingsForm({
   showInput = true,
 }) {
   const [state, setState] = useState(entries);
-  const [showLoadingSpinner, setFlag] = useState(false);
+  const [showLoadingSpinner, setShowLoadingSpinner] = useState(false);
   const handleClick = async () => {
-    setFlag(true);
+    setShowLoadingSpinner(true);
     try {
       await onSave(state);
     } catch (error) {
       console.error(error);
     }
-    setFlag(false);
+    setShowLoadingSpinner(false);
   };
   useEffect(() => {
     setState(entries);
   }, [entries]);
-  const value = Object.keys(state).some(
+  const hasChanges = Object.keys(state).some(
     (item) => state[item] !== entries[item],
   );
   return (
@@ -94,9 +94,9 @@ function PluginUserSettingsForm({
                     <option value={""}>
                       <Trans id="nMAlk3" /* (Default) */ />
                     </option>
-                    {(userSetting.values || []).map((item2, index) => (
-                      <option value={item2} key={index}>
-                        {userSetting.valueLabels?.[item2] ?? item2}
+                    {(userSetting.values || []).map((optionValue, index) => (
+                      <option value={optionValue} key={index}>
+                        {userSetting.valueLabels?.[optionValue] ?? optionValue}
                       </option>
                     ))}
                   </SelectField>
@@ -106,7 +106,7 @@ function PluginUserSettingsForm({
                     data-element-id="plugins-user-settings-secret-input"
                     type={userSetting.type || "text"}
                     placeholder={userSetting.placeholder || userSetting.label}
-                    className={text}
+                    className={className}
                     value={state[userSetting.name]}
                     disabled={showLoadingSpinner || readOnly}
                     onChange={(event) => {
@@ -121,7 +121,7 @@ function PluginUserSettingsForm({
                     data-element-id="plugins-user-settings-input"
                     type={userSetting.type || "text"}
                     placeholder={userSetting.placeholder || userSetting.label}
-                    className={text}
+                    className={className}
                     autoComplete="new-password"
                     data-1p-ignore={true}
                     data-lpignore="true"
@@ -148,7 +148,7 @@ function PluginUserSettingsForm({
         <ThemedButton
           data-element-id="plugins-user-settings-save-button"
           onClick={handleClick}
-          disabled={!value || showLoadingSpinner || readOnly}
+          disabled={!hasChanges || showLoadingSpinner || readOnly}
           type="submit"
           theme="blue"
           className="w-fit"

@@ -99,18 +99,18 @@ const getAttachmentFormatFromMime = (text) =>
     : getFileFormatFromMimeType(text) || ATTACHMENT_FORMAT.BINARY;
 const handleZipSourcePath = async ({ zipSource, path }) => {
   const jSZip = await loadJSZip();
-  const value2 = (await jSZip.loadAsync(zipSource)).file(path);
-  if (!value2) throw Error(`Resource "${path}" not present in skill bundle.`);
+  const zipEntry = (await jSZip.loadAsync(zipSource)).file(path);
+  if (!zipEntry) throw Error(`Resource "${path}" not present in skill bundle.`);
   const mimeTypeForPath = getMimeTypeForPath(path);
   return getAttachmentFormatFromMime(mimeTypeForPath) === ATTACHMENT_FORMAT.TEXT
     ? {
-        textContent: await value2.async("string"),
+        textContent: await zipEntry.async("string"),
         base64Content: null,
         mimeType: mimeTypeForPath,
       }
     : {
         textContent: null,
-        base64Content: await value2.async("base64"),
+        base64Content: await zipEntry.async("base64"),
         mimeType: mimeTypeForPath,
       };
 };
@@ -144,8 +144,8 @@ const colorHashColorHash = new ColorHashColorHash({
   lightness: 0.4,
 });
 const textEncoder = new TextEncoder();
-const jsonByteLength = (value2) =>
-  textEncoder.encode(JSON.stringify(value2)).length;
+const jsonByteLength = (data) =>
+  textEncoder.encode(JSON.stringify(data)).length;
 import { verifyLicenseToken } from "./ChatUtilitiesParts/verifyLicenseToken.jsx";
 import { normalizeChats } from "./ChatUtilitiesParts/normalizeChats.jsx";
 const resolveApiOrigin = (orgURL) =>
@@ -168,11 +168,12 @@ import { buildSyncChangeSet } from "./ChatUtilitiesParts/buildSyncChangeSet.jsx"
 import "./ChatUtilitiesParts/getModelPrice.jsx";
 const isChatFeatureEnabled = (text, chatFeatures) => {
   let chatFeature;
-  const [value3, value4] = text.split(".");
-  return typeof (chatFeature = value4
-    ? (chatFeatures?.[value3]?.[value4] ??
-      defaultChatFeatures[value3]?.[value4])
-    : (chatFeatures?.[value3] ?? defaultChatFeatures[value3])) == "object"
+  const [featureName, subFeatureName] = text.split(".");
+  return typeof (chatFeature = subFeatureName
+    ? (chatFeatures?.[featureName]?.[subFeatureName] ??
+      defaultChatFeatures[featureName]?.[subFeatureName])
+    : (chatFeatures?.[featureName] ?? defaultChatFeatures[featureName])) ==
+    "object"
     ? Object.keys(chatFeature).some((chatFeatureKey) =>
         isChatFeatureEnabled(`${text}.${chatFeatureKey}`, chatFeatures),
       )
@@ -181,41 +182,43 @@ const isChatFeatureEnabled = (text, chatFeatures) => {
 import { migrateBlobStorage } from "./migrations/migrateBlobStorage.jsx";
 import { migrateChatAgentReferences } from "./migrations/migrateChatAgentReferences.jsx";
 const migrateUserPromptsToIndexedDB = async () => {
-  const value2 = tryParseJson(getLocalStorage().getItem("TM_useUserPrompts"));
+  const storedPrompts = tryParseJson(
+    getLocalStorage().getItem("TM_useUserPrompts"),
+  );
   if (
-    value2 &&
-    Array.isArray(value2) &&
+    storedPrompts &&
+    Array.isArray(storedPrompts) &&
     !(await isUsingLocalStorageFallback())
   ) {
-    await getAppStorage().set("TM_useUserPrompts", value2);
+    await getAppStorage().set("TM_useUserPrompts", storedPrompts);
     getLocalStorage().removeItem("TM_useUserPrompts");
   }
 };
 const migrateUserCharactersToIndexedDB = async () => {
-  const value2 = tryParseJson(
+  const storedCharacters = tryParseJson(
     getLocalStorage().getItem("TM_useUserCharacters"),
   );
   if (
-    value2 &&
-    Array.isArray(value2) &&
+    storedCharacters &&
+    Array.isArray(storedCharacters) &&
     !(await isUsingLocalStorageFallback())
   ) {
-    await getAppStorage().set("TM_useUserCharacters", value2);
+    await getAppStorage().set("TM_useUserCharacters", storedCharacters);
     getLocalStorage().removeItem("TM_useUserCharacters");
   }
 };
 import { restoreBuiltInAgentTypes } from "./migrations/restoreBuiltInAgentTypes.jsx";
 import { migrateCustomModels } from "./migrations/migrateCustomModels.jsx";
 const migrateInstalledPluginsToIndexedDB = async () => {
-  const value2 = tryParseJson(
+  const storedPlugins = tryParseJson(
     getLocalStorage().getItem("TM_useInstalledPlugins"),
   );
   if (
-    value2 &&
-    Array.isArray(value2) &&
+    storedPlugins &&
+    Array.isArray(storedPlugins) &&
     !(await isUsingLocalStorageFallback())
   ) {
-    await getAppStorage().set("TM_useInstalledPlugins", value2);
+    await getAppStorage().set("TM_useInstalledPlugins", storedPlugins);
     getLocalStorage().removeItem("TM_useInstalledPlugins");
   }
 };
@@ -302,9 +305,9 @@ const dateFnsLocales = {
   pt,
   lb,
 };
-const formatLocalizedDate = (date, value3) => {
+const formatLocalizedDate = (date, dateFormat) => {
   const storedLocale = resolveStoredLocale();
-  return DateFnsFormat(date, value3, {
+  return DateFnsFormat(date, dateFormat, {
     locale: dateFnsLocales[storedLocale?.replace("-", "")],
   });
 };
@@ -740,23 +743,24 @@ const SIDEBAR_NAV_ITEMS = [
 const DEFAULT_HIDDEN_INPUT_ACTIONS = SIDEBAR_NAV_ITEMS.filter(
   (item) => item.defaultUnpinned,
 ).map((item) => item.id);
-const getOAuthClientMetadata = (value2) => ({
+const getOAuthClientMetadata = (orgInfo) => ({
   name: "TypingMind",
   title: "TypingMind - All-in-one AI Workspace",
   version: APP_VERSION || "1.0.0",
-  redirectURI: value2
+  redirectURI: orgInfo
     ? (isDevelopment()
         ? "http://localhost:9571"
-        : ((value3, { allowCustomDomain = true } = {}) => {
+        : ((organization, { allowCustomDomain = true } = {}) => {
             let hostname;
             let text = "https";
-            if (value3) {
+            if (organization) {
               if (
-                value3.hostname &&
+                organization.hostname &&
                 (allowCustomDomain || IS_SELF_HOSTED_BUILD)
               ) {
                 if (
-                  (hostname = value3.hostname).split(":")[0] === "localhost"
+                  (hostname = organization.hostname).split(":")[0] ===
+                  "localhost"
                 ) {
                   text = "http";
                 }
@@ -765,7 +769,7 @@ const getOAuthClientMetadata = (value2) => ({
                   ? SharedEnvironment.sharedEnv.INSTANCE_BASE_HOSTNAME ||
                     "typingcloud.local:18151"
                   : getInstanceBaseHostname();
-                hostname = `${value3.subdomain}.${INSTANCE_BASE_HOSTNAME}`;
+                hostname = `${organization.subdomain}.${INSTANCE_BASE_HOSTNAME}`;
               }
             } else {
               const uRL = new URL(getIndividualAppUrl());
@@ -773,7 +777,7 @@ const getOAuthClientMetadata = (value2) => ({
               hostname = uRL.host;
             }
             return `${text}://${hostname}`;
-          })(value2)) + "/oauth/callback"
+          })(orgInfo)) + "/oauth/callback"
     : isDevelopment()
       ? "http://localhost:8151"
       : window.location.origin,
@@ -801,7 +805,7 @@ const getProviderTools = () =>
       pluginType: "PLUGIN_TYPE_PROVIDER_TOOL",
       providerToolID: providerToolDefinition.id,
     }));
-function isPluginAllowed(plugin, value3) {
+function isPluginAllowed(plugin, isExtraPluginAllowed) {
   return (
     !!plugin &&
     (plugin.uuid === TOOLBOX_PLUGIN.uuid ||
@@ -809,7 +813,7 @@ function isPluginAllowed(plugin, value3) {
       plugin.id === "get_web_search_results" ||
       plugin.id === "gpt_image_editor" ||
       plugin.id === "get_calculation_result" ||
-      value3)
+      isExtraPluginAllowed)
   );
 }
 export { publicKeyBytes, jose, tryParseJson, jsonByteLength, messageActions };

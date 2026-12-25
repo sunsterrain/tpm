@@ -24,14 +24,14 @@ export function useChatComposerClosePanel({
     sidebarWidth,
     onCloseDesktopSidebar,
   }) {
-    const [activePanel, setState] = useState(null);
-    const closePanel = useCallback(() => setState(null), []);
+    const [activePanel, setActivePanel] = useState(null);
+    const closePanel = useCallback(() => setActivePanel(null), []);
     const openPanel = useCallback(
       (activePanel) => {
         if (!hasRoomForSidePanel(activePanel, sidebarWidth)) {
           onCloseDesktopSidebar();
         }
-        setState(activePanel);
+        setActivePanel(activePanel);
       },
       [onCloseDesktopSidebar, sidebarWidth],
     );
@@ -59,7 +59,7 @@ export function useChatComposerClosePanel({
     sidebarWidth,
     onCloseDesktopSidebar,
   });
-  const matches = activePanel?.type === "draft";
+  const isDraftEditorOpen = activePanel?.type === "draft";
   const handleOpenPanel = useCallback(() => {
     openPanel({
       type: "draft",
@@ -67,14 +67,14 @@ export function useChatComposerClosePanel({
     });
   }, [openPanel, edittingIndex]);
   useEffect(() => {
-    if (matches && activePanel.editingIndex !== edittingIndex) {
+    if (isDraftEditorOpen && activePanel.editingIndex !== edittingIndex) {
       closePanel();
     }
-  }, [matches, activePanel, edittingIndex, closePanel]);
-  const [state8, setState] = useState(null);
+  }, [isDraftEditorOpen, activePanel, edittingIndex, closePanel]);
+  const [viewedImage, setViewedImage] = useState(null);
   const handleViewImage = useCallback(
     ({ src, alt, name }) =>
-      setState({
+      setViewedImage({
         src,
         alt,
         name,
@@ -84,7 +84,7 @@ export function useChatComposerClosePanel({
   const handleViewAttachment = useCallback(
     ({ attachment }) => {
       if (isImageAttachment(attachment)) {
-        setState({
+        setViewedImage({
           attachment,
         });
         return;
@@ -102,9 +102,9 @@ export function useChatComposerClosePanel({
     },
     [activePanel, openPanel, closePanel],
   );
-  const matches5 = activePanel?.type === "chat-info";
-  const value12 = useCallback(() => {
-    if (matches5) {
+  const isChatInfoOpen = activePanel?.type === "chat-info";
+  const toggleChatInfo = useCallback(() => {
+    if (isChatInfoOpen) {
       closePanel();
     } else {
       openPanel({
@@ -112,7 +112,7 @@ export function useChatComposerClosePanel({
         maxWidth: 450,
       });
     }
-  }, [matches5, openPanel, closePanel]);
+  }, [isChatInfoOpen, openPanel, closePanel]);
   const openArtifact = useCallback(
     (id) =>
       openPanel({
@@ -123,15 +123,15 @@ export function useChatComposerClosePanel({
   );
   return {
     activePanel,
-    callback7: handleOpenPanel,
+    openDraftEditor: handleOpenPanel,
     closePanel,
     handleViewAttachment,
     handleViewImage,
-    matches4: matches,
-    matches5,
-    setState8: setState,
-    state8,
-    value12,
+    isDraftEditorOpen,
+    isChatInfoOpen,
+    setViewedImage,
+    viewedImage,
+    toggleChatInfo,
     openArtifact,
   };
 }

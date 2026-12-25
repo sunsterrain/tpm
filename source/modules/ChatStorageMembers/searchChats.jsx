@@ -15,9 +15,9 @@ export async function searchChats(text, { limit = 50, onFilter } = {}) {
   const items = [];
   for (const item of filtered) {
     if (items.length >= limit) break;
-    const callback6Result = getChatSearchMatch(item, searchRegex);
-    if (callback6Result) {
-      options[item.id || item.chatID] = callback6Result;
+    const chatSearchMatch = getChatSearchMatch(item, searchRegex);
+    if (chatSearchMatch) {
+      options[item.id || item.chatID] = chatSearchMatch;
       items.push(item);
     }
   }

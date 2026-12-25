@@ -45,13 +45,13 @@ export const handleDataBuffer = ({ data, buffer = {} }) => {
         output: (buffer.output || []).map((item, index) => {
           if (index !== output_index) return item;
           const items = [...(item.content || [])];
-          const item2 = items[content_index] || {
+          const existingPart = items[content_index] || {
             type: "output_text",
             text: "",
           };
           items[content_index] = {
-            ...item2,
-            text: (item2.text || "") + (delta || ""),
+            ...existingPart,
+            text: (existingPart.text || "") + (delta || ""),
           };
           return {
             ...item,
@@ -67,13 +67,15 @@ export const handleDataBuffer = ({ data, buffer = {} }) => {
         output: (buffer.output || []).map((item, index) => {
           if (index !== output_index) return item;
           const items = [...(item.content || [])];
-          const item2 = items[content_index] || {
+          const existingPart = items[content_index] || {
             type: "output_text",
             text: "",
           };
           items[content_index] = {
-            ...item2,
-            annotations: (item2.annotations || []).concat(annotation || []),
+            ...existingPart,
+            annotations: (existingPart.annotations || []).concat(
+              annotation || [],
+            ),
           };
           return {
             ...item,
@@ -109,13 +111,13 @@ export const handleDataBuffer = ({ data, buffer = {} }) => {
         output: (buffer.output || []).map((item, index) => {
           if (index !== output_index) return item;
           const items = [...(item.summary || [])];
-          const item2 = items[summary_index] || {
+          const existingPart = items[summary_index] || {
             type: "summary_text",
             text: "",
           };
           items[summary_index] = {
-            ...item2,
-            text: (item2.text || "") + (delta || ""),
+            ...existingPart,
+            text: (existingPart.text || "") + (delta || ""),
           };
           return {
             ...item,
@@ -182,8 +184,8 @@ export const handleDataBuffer = ({ data, buffer = {} }) => {
               _reasoning_finish: Date.now(),
             }
           : {}),
-        output: (buffer.output || []).map((item2) =>
-          item2.id === item.id ? item : item2,
+        output: (buffer.output || []).map((outputItem) =>
+          outputItem.id === item.id ? item : outputItem,
         ),
       };
     }

@@ -48,12 +48,12 @@ export function PluginsStoreSelectMultipleButton({
   onAddNew,
   locked = false,
 }) {
-  const { i18n, _: _10 } = useLingui();
+  const { i18n, _: translate } = useLingui();
   const [plugin, setPlugin] = useState(null);
-  const [_, callback] = useState([]);
+  const [selectedUUIDs, setSelectedUUIDs] = useState([]);
   const [text, setText] = useState("");
   const searchQuery2 = searchQuery ?? text;
-  const [showRow, setFlag] = useState(false);
+  const [showRow, setShowRow] = useState(false);
   const handleDetailChange = (plugin) => {
     setPlugin(plugin);
     onDetailChange?.(!!plugin);
@@ -77,7 +77,7 @@ export function PluginsStoreSelectMultipleButton({
         ),
     [searchQuery2, showRow, filtered, showInternalPlugins],
   );
-  const items2 = onImportPlugin
+  const createOptions = onImportPlugin
     ? [
         {
           id: "import",
@@ -91,7 +91,7 @@ export function PluginsStoreSelectMultipleButton({
     <Button
       data-element-id="plugins-store-select-multiple-button"
       type="button"
-      onClick={() => setFlag(true)}
+      onClick={() => setShowRow(true)}
       variant="menu"
       rounded="xl"
       layout="rowCenter"
@@ -100,10 +100,10 @@ export function PluginsStoreSelectMultipleButton({
       noShrink
       className="h-10"
       data-tooltip-id="global"
-      data-tooltip-content={_10({
+      data-tooltip-content={translate({
         id: "xwI_lX" /* Select multiple */,
       })}
-      aria-label={_10({
+      aria-label={translate({
         id: "xwI_lX" /* Select multiple */,
       })}
     >
@@ -114,7 +114,7 @@ export function PluginsStoreSelectMultipleButton({
     <SplitButtonMenuButton
       data-element-id="plugins-store-create-plugin-button"
       onClick={() => onCreatePlugin()}
-      items={items2}
+      items={createOptions}
       className="sm:w-fit w-full max-w-sm whitespace-nowrap"
     >
       <PlusIcon className="w-4 h-4 shrink-0" />
@@ -137,7 +137,7 @@ export function PluginsStoreSelectMultipleButton({
             <SearchExpandButtonView
               data-element-id="plugins-store-search-input"
               type="search"
-              placeholder={_10({
+              placeholder={translate({
                 id: "A1taO8" /* Search */,
               })}
               value={searchQuery2}
@@ -184,7 +184,7 @@ export function PluginsStoreSelectMultipleButton({
                 onSelected([plugin.uuid], {
                   openSettings: true,
                 });
-                callback([]);
+                setSelectedUUIDs([]);
                 handleDetailChange(null);
               }}
               type="submit"
@@ -232,15 +232,15 @@ export function PluginsStoreSelectMultipleButton({
             <Row gap="8">
               <LabeledCheckbox
                 data-element-id="plugins-store-select-all-checkbox"
-                checked={_?.length === items.length}
+                checked={selectedUUIDs?.length === items.length}
                 onChange={() => {
-                  if (_?.length === items.length) {
-                    callback([]);
+                  if (selectedUUIDs?.length === items.length) {
+                    setSelectedUUIDs([]);
                   } else {
-                    callback(items.map((item) => item.uuid));
+                    setSelectedUUIDs(items.map((item) => item.uuid));
                   }
                 }}
-                label={_10({
+                label={translate({
                   id: "wgNoIs" /* Select all */,
                 })}
               />
@@ -248,25 +248,25 @@ export function PluginsStoreSelectMultipleButton({
                 <ThemedButton
                   data-element-id="plugins-store-install-selected-button"
                   onClick={() => {
-                    onSelected(_);
-                    callback([]);
-                    setFlag(false);
+                    onSelected(selectedUUIDs);
+                    setSelectedUUIDs([]);
+                    setShowRow(false);
                   }}
                   type="submit"
-                  disabled={_.length === 0}
+                  disabled={selectedUUIDs.length === 0}
                   theme="green"
                 >
                   <span>
                     <Trans id="TKQ7K-" /* Install */ />
                     {" ("}
-                    {_.length})
+                    {selectedUUIDs.length})
                   </span>
                 </ThemedButton>
                 <ThemedButton
                   data-element-id="plugins-store-cancel-selection-button"
                   onClick={() => {
-                    callback([]);
-                    setFlag(false);
+                    setSelectedUUIDs([]);
+                    setShowRow(false);
                   }}
                   type="submit"
                   theme="white"
@@ -366,16 +366,19 @@ export function PluginsStoreSelectMultipleButton({
                       >
                         <LabeledCheckbox
                           data-element-id="plugins-store-item-checkbox"
-                          checked={_.includes(plugin.uuid)}
+                          checked={selectedUUIDs.includes(plugin.uuid)}
                           onChange={() => {
-                            if (_.includes(plugin.uuid)) {
-                              callback((items3) =>
-                                items3.filter(
+                            if (selectedUUIDs.includes(plugin.uuid)) {
+                              setSelectedUUIDs((previousUUIDs) =>
+                                previousUUIDs.filter(
                                   (pluginUUID) => pluginUUID !== plugin.uuid,
                                 ),
                               );
                             } else {
-                              callback((items3) => [...items3, plugin.uuid]);
+                              setSelectedUUIDs((previousUUIDs) => [
+                                ...previousUUIDs,
+                                plugin.uuid,
+                              ]);
                             }
                           }}
                         />
@@ -402,7 +405,7 @@ export function PluginsStoreSelectMultipleButton({
                             onSelected([plugin.uuid], {
                               openSettings: true,
                             });
-                            callback([]);
+                            setSelectedUUIDs([]);
                             handleDetailChange(null);
                           }}
                           mutedWhenDisabled

@@ -164,7 +164,7 @@ function ModelParametersEditor({
     () => new Set(getToolNames(supportedParameters)),
     [supportedParameters],
   );
-  const value2 = useMemo(
+  const parameterDefinitionsByName = useMemo(
     () =>
       Object.fromEntries(
         supportedParameters
@@ -176,17 +176,20 @@ function ModelParametersEditor({
       ),
     [supportedParameters],
   );
-  const items4 = useMemo(
+  const reasoningEffortOptions = useMemo(
     () =>
-      value2.reasoningEffort?.options
+      parameterDefinitionsByName.reasoningEffort?.options
         ? REASONING_EFFORT_OPTIONS.filter((item) =>
-            value2.reasoningEffort.options.includes(item.value),
+            parameterDefinitionsByName.reasoningEffort.options.includes(
+              item.value,
+            ),
           )
         : REASONING_EFFORT_OPTIONS,
-    [value2],
+    [parameterDefinitionsByName],
   );
   const isMissing =
-    !reasoningEffort || items4.some((item) => item.value === reasoningEffort);
+    !reasoningEffort ||
+    reasoningEffortOptions.some((item) => item.value === reasoningEffort);
   return (
     <fieldset disabled={readOnly} className="space-y-4">
       {getToolNameSet.has("contextLimit") && (
@@ -317,8 +320,8 @@ function ModelParametersEditor({
                 type="range"
                 className="transparent cursor-pointer appearance-none"
                 value={temperature}
-                min={value2.temperature?.min ?? 0}
-                max={value2.temperature?.max ?? 2}
+                min={parameterDefinitionsByName.temperature?.min ?? 0}
+                max={parameterDefinitionsByName.temperature?.max ?? 2}
                 step={0.01}
                 onChange={(event) =>
                   onPatchModelParameters({
@@ -404,8 +407,8 @@ function ModelParametersEditor({
                 type="range"
                 className="transparent cursor-pointer appearance-none"
                 value={presencePenalty}
-                min={value2.presencePenalty?.min ?? 0}
-                max={value2.presencePenalty?.max ?? 2}
+                min={parameterDefinitionsByName.presencePenalty?.min ?? 0}
+                max={parameterDefinitionsByName.presencePenalty?.max ?? 2}
                 step={0.01}
                 onChange={(event) =>
                   onPatchModelParameters({
@@ -481,8 +484,8 @@ function ModelParametersEditor({
                 type="range"
                 className="transparent cursor-pointer appearance-none"
                 value={frequencyPenalty}
-                min={value2.frequencyPenalty?.min ?? 0}
-                max={value2.frequencyPenalty?.max ?? 2}
+                min={parameterDefinitionsByName.frequencyPenalty?.min ?? 0}
+                max={parameterDefinitionsByName.frequencyPenalty?.max ?? 2}
                 step={0.01}
                 onChange={(event) =>
                   onPatchModelParameters({
@@ -558,8 +561,8 @@ function ModelParametersEditor({
                 type="range"
                 className="transparent cursor-pointer appearance-none"
                 value={topP}
-                min={value2.topP?.min ?? 0}
-                max={value2.topP?.max ?? 1}
+                min={parameterDefinitionsByName.topP?.min ?? 0}
+                max={parameterDefinitionsByName.topP?.max ?? 1}
                 step={0.01}
                 onChange={(event) =>
                   onPatchModelParameters({
@@ -634,8 +637,8 @@ function ModelParametersEditor({
               type="number"
               className="mt-2 block w-full rounded-lg border-0 py-2 px-3 text-gray-900 ring-1 ring-inset ring-slate-200 dark:ring-white/20 focus:ring-2 focus:ring-blue-600 sm:text-sm sm:leading-6 dark:bg-zinc-700 dark:text-white disabled:text-slate-600 dark:text-slate-400"
               value={topK}
-              min={value2.topK?.min ?? 0}
-              max={value2.topK?.max}
+              min={parameterDefinitionsByName.topK?.min ?? 0}
+              max={parameterDefinitionsByName.topK?.max}
               step={1}
               onChange={(event) =>
                 onPatchModelParameters({
@@ -706,8 +709,8 @@ function ModelParametersEditor({
               type="number"
               className="mt-2 block w-full rounded-lg border-0 py-2 px-3 text-gray-900 ring-1 ring-inset ring-slate-200 dark:ring-white/20 focus:ring-2 focus:ring-blue-600 sm:text-sm sm:leading-6 dark:bg-zinc-700 dark:text-white disabled:text-slate-600 dark:text-slate-400"
               value={maxTokens}
-              min={value2.maxTokens?.min ?? 0}
-              max={value2.maxTokens?.max}
+              min={parameterDefinitionsByName.maxTokens?.min ?? 0}
+              max={parameterDefinitionsByName.maxTokens?.max}
               onChange={(event) =>
                 onPatchModelParameters({
                   maxTokens: event.target.value,
@@ -814,7 +817,7 @@ function ModelParametersEditor({
                       className="text-slate-600 dark:text-slate-400"
                       textSize="xs"
                     >
-                      {items.map((item2, index) => (
+                      {items.map((presetOption, index) => (
                         <Stack
                           minZero
                           textAlign="center"
@@ -824,9 +827,9 @@ function ModelParametersEditor({
                             index === items.length - 1 &&
                               "!text-end !col-span-1",
                           )}
-                          key={item2.label}
+                          key={presetOption.label}
                         >
-                          {i18n._(item2.labelMsg)}
+                          {i18n._(presetOption.labelMsg)}
                         </Stack>
                       ))}
                     </ResponsiveGrid>
@@ -892,7 +895,8 @@ function ModelParametersEditor({
           ) : null}
         </ParameterField>
       )}
-      {getToolNameSet.has("reasoningEffort") && items4.length ? (
+      {getToolNameSet.has("reasoningEffort") &&
+      reasoningEffortOptions.length ? (
         <ParameterField
           labelClassName={labelClassName}
           label={
@@ -966,7 +970,7 @@ function ModelParametersEditor({
                   {reasoningEffort} <Trans id="leFaL_" /* (Unsupported) */ />
                 </option>
               )}
-              {items4.map((item) => (
+              {reasoningEffortOptions.map((item) => (
                 <option value={item.value} key={item.value}>
                   {i18n._(item.label)}
                 </option>
@@ -1042,13 +1046,17 @@ function ModelParametersEditor({
                 })
               }
             >
-              {(value2.imageSize?.options || ["1K", "2K", "4K"]).map(
-                (imageSizeOption) => (
-                  <option value={imageSizeOption} key={imageSizeOption}>
-                    {imageSizeOption}
-                  </option>
-                ),
-              )}
+              {(
+                parameterDefinitionsByName.imageSize?.options || [
+                  "1K",
+                  "2K",
+                  "4K",
+                ]
+              ).map((imageSizeOption) => (
+                <option value={imageSizeOption} key={imageSizeOption}>
+                  {imageSizeOption}
+                </option>
+              ))}
             </SelectField>
           )}
         </ParameterField>

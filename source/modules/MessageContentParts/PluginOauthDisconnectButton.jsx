@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { Text } from "../components/ui/Text.jsx";
 export function PluginOauthDisconnectButton({ plugin }) {
   const { i18n, _ } = useLingui();
-  const [flag, setFlag] = useState(false);
+  const [isConnected, setIsConnected] = useState(false);
   const [isDisabled, setIsDisabled] = useState(false);
   const [pluginOAuthTokens, setPluginOAuthTokens] = usePluginOAuthTokens({});
   const handleConfirmed = async () => {
@@ -27,7 +27,7 @@ export function PluginOauthDisconnectButton({ plugin }) {
           return;
         }
         const responseData = await response.json();
-        setFlag(responseData?.authenticated);
+        setIsConnected(responseData?.authenticated);
       } catch (error) {
         toast.error(i18n._(messageLkE00_));
         console.error(error);
@@ -42,13 +42,13 @@ export function PluginOauthDisconnectButton({ plugin }) {
         delete result[plugin.uuid];
         return result;
       });
-      setFlag(false);
+      setIsConnected(false);
     }
   };
   useEffect(() => {
     (async () => {
       if (plugin?.authenticationType !== "AUTH_TYPE_OAUTH") {
-        setFlag(false);
+        setIsConnected(false);
         return;
       }
       if (plugin.isServerPlugin) {
@@ -65,7 +65,7 @@ export function PluginOauthDisconnectButton({ plugin }) {
           );
           if (!response.ok) return;
           const responseData = await response.json();
-          setFlag(responseData?.authenticated);
+          setIsConnected(responseData?.authenticated);
         } catch (error) {
           console.error(error);
         } finally {
@@ -80,11 +80,11 @@ export function PluginOauthDisconnectButton({ plugin }) {
           Math.floor(Date.now() / 1e3) > createdAtUnixTime + expiresIn
         )
           return;
-        setFlag(true);
+        setIsConnected(true);
       }
     })();
   }, [pluginOAuthTokens, plugin]);
-  if (flag) {
+  if (isConnected) {
     return (
       <>
         (

@@ -7,32 +7,32 @@ import { getBlobPresignTokens } from "./SyncBlobPresigning.jsx";
 import { getBlobObjectURL } from "../ChatStorage.jsx";
 import { Column } from "../components/ui/Column.jsx";
 function useAttachmentBlobUrl(attachment) {
-  const [blobURL, setState] = useState(null);
-  const [error, setFlag] = useState(false);
-  const [flag2, setFlag2] = useState(false);
+  const [blobURL, setBlobURL] = useState(null);
+  const [error, setError] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(false);
   useEffect(() => {
     let objectURL;
-    let flag3 = false;
+    let isCancelled = false;
     (async () => {
       const cachedFileBlob = await readCachedFileBlob(attachment?.sync?.url);
-      if (flag3) return;
-      const blob = cachedFileBlob || (await callback());
-      if (!flag3 && blob) {
+      if (isCancelled) return;
+      const blob = cachedFileBlob || (await loadBlob());
+      if (!isCancelled && blob) {
         objectURL = URL.createObjectURL(blob);
-        setState(objectURL);
-        setFlag2(true);
+        setBlobURL(objectURL);
+        setIsLoaded(true);
       }
     })();
     return () => {
-      flag3 = true;
+      isCancelled = true;
       if (objectURL) {
         URL.revokeObjectURL(objectURL);
       }
     };
   }, []);
-  const callback = async () => {
+  const loadBlob = async () => {
     if (!attachment) {
-      setFlag2(true);
+      setIsLoaded(true);
       return;
     }
     if (!SYNCABLE_BLOCK_TYPES.includes(attachment.type)) {
@@ -46,29 +46,29 @@ function useAttachmentBlobUrl(attachment) {
           attachment.sync.url.includes("presign_token=") ||
           new URL(attachment.sync.url).origin === window.location.origin
         ) {
-          setState(attachment.sync.url);
-          setFlag2(true);
+          setBlobURL(attachment.sync.url);
+          setIsLoaded(true);
           return;
         }
         const blobPresignTokens = await getBlobPresignTokens([attachment.sync]);
         if (blobPresignTokens?.[0]?.url) {
-          setState(blobPresignTokens[0].url);
-          setFlag2(true);
+          setBlobURL(blobPresignTokens[0].url);
+          setIsLoaded(true);
         } else {
-          setFlag("Failed to get access URL for this attachment.");
-          setFlag2(true);
+          setError("Failed to get access URL for this attachment.");
+          setIsLoaded(true);
           return;
         }
       } catch (error) {
         console.error("Error loading synced blob:", error);
-        setFlag("Failed to load synced attachment.");
-        setFlag2(true);
+        setError("Failed to load synced attachment.");
+        setIsLoaded(true);
       }
     } else if (attachment.metadata?.localBlobID)
       await updateFlag(attachment.metadata.localBlobID);
     else if (attachment.metadata?.memoryBlobURL) {
-      setState(attachment.metadata.memoryBlobURL);
-      setFlag2(true);
+      setBlobURL(attachment.metadata.memoryBlobURL);
+      setIsLoaded(true);
     } else {
       if (
         attachment.type === "tm_text_file" &&
@@ -80,9 +80,9 @@ function useAttachmentBlobUrl(attachment) {
       if (
         !(attachment.metadata?.base64 || typeof attachment.text == "string")
       ) {
-        setFlag("No valid blob source found for this attachment.");
+        setError("No valid blob source found for this attachment.");
       }
-      setFlag2(true);
+      setIsLoaded(true);
     }
   };
   const updateFlag = async (localBlobID) => {
@@ -90,21 +90,21 @@ function useAttachmentBlobUrl(attachment) {
       try {
         const blobObjectURL = await getBlobObjectURL(localBlobID);
         if (blobObjectURL) {
-          setState(blobObjectURL);
+          setBlobURL(blobObjectURL);
         } else {
-          setFlag(`Blob with ID ${localBlobID} not found.`);
+          setError(`Blob with ID ${localBlobID} not found.`);
         }
       } catch (error) {
         console.error(`Error loading blob ${localBlobID}:`, error);
-        setFlag(`Error loading blob ${localBlobID}: ${error?.message}`);
+        setError(`Error loading blob ${localBlobID}: ${error?.message}`);
       }
     }
-    setFlag2(true);
+    setIsLoaded(true);
   };
   return {
     blobURL,
     error,
-    loading: !flag2,
+    loading: !isLoaded,
   };
 }
 function AttachmentBlobUrlHook({

@@ -205,19 +205,19 @@ function ResponseTruncatedNotice({ message, reason = "answer" }) {
   );
 }
 class ArtifactErrorBoundary extends React.default.Component {
-  constructor(value) {
-    super(value);
+  constructor(componentProps) {
+    super(componentProps);
     this.state = {
       hasError: false,
     };
   }
-  static getDerivedStateFromError(value) {
+  static getDerivedStateFromError(caughtError) {
     return {
       hasError: true,
     };
   }
-  componentDidCatch(value, value2) {
-    console.error("render error", value, value2);
+  componentDidCatch(caughtError, errorInfo) {
+    console.error("render error", caughtError, errorInfo);
   }
   render() {
     return this.state.hasError ? (
@@ -253,7 +253,7 @@ function SearchSourcesPopover({
   webSearchSources,
   fileAttachments,
 }) {
-  const [record, setRecord] = useState({
+  const [popoverState, setPopoverState] = useState({
     visible: false,
     x: 0,
     y: 0,
@@ -264,12 +264,12 @@ function SearchSourcesPopover({
   });
   const ref = useRef(null);
   const handleMouseLeave = useCallback(() => {
-    setRecord((previousRecord) => ({
+    setPopoverState((previousRecord) => ({
       ...previousRecord,
       visible: false,
     }));
   }, []);
-  const callback = useCallback(() => {
+  const scheduleHide = useCallback(() => {
     if (ref.current) {
       clearTimeout(ref.current);
     }
@@ -291,8 +291,8 @@ function SearchSourcesPopover({
     },
     [],
   );
-  const callback2 = useCallback((value) => {
-    const rect = value.getBoundingClientRect();
+  const getPopoverPosition = useCallback((anchorElement) => {
+    const rect = anchorElement.getBoundingClientRect();
     const innerWidth = window.innerWidth;
     const innerHeight = window.innerHeight;
     let left = rect.left;
@@ -326,11 +326,15 @@ function SearchSourcesPopover({
           .map((item) => webSearchSources[item])
           .filter(Boolean);
         if (filtered.length) {
-          const { x: value, y: value2, openAbove } = callback2(element);
-          setRecord({
+          const {
+            x: popoverX,
+            y: popoverY,
+            openAbove,
+          } = getPopoverPosition(element);
+          setPopoverState({
             visible: true,
-            x: value,
-            y: value2,
+            x: popoverX,
+            y: popoverY,
             openAbove,
             sources: filtered,
             file: null,
@@ -339,18 +343,22 @@ function SearchSourcesPopover({
         }
         return;
       }
-      const element2 = event.target.closest("[data-file-index]");
-      if (element2) {
+      const fileElement = event.target.closest("[data-file-index]");
+      if (fileElement) {
         handleMouseEnter();
-        const int = parseInt(element2.getAttribute("data-file-index"), 10);
+        const int = parseInt(fileElement.getAttribute("data-file-index"), 10);
         const items = Array.isArray(fileAttachments) ? fileAttachments : [];
         const item = !isNaN(int) && int >= 0 ? items[int] : null;
         if (item) {
-          const { x: value, y: value2, openAbove } = callback2(element2);
-          setRecord({
+          const {
+            x: popoverX,
+            y: popoverY,
+            openAbove,
+          } = getPopoverPosition(fileElement);
+          setPopoverState({
             visible: true,
-            x: value,
-            y: value2,
+            x: popoverX,
+            y: popoverY,
             openAbove,
             sources: [],
             file: item,
@@ -361,9 +369,9 @@ function SearchSourcesPopover({
     };
     const handleMouseout = (event) => {
       const element = event.target.closest("[data-source-indices]");
-      const element2 = event.target.closest("[data-file-index]");
-      if (element || element2) {
-        callback();
+      const fileElement = event.target.closest("[data-file-index]");
+      if (element || fileElement) {
+        scheduleHide();
       }
     };
     current.addEventListener("mouseover", handleMouseover);
@@ -376,46 +384,50 @@ function SearchSourcesPopover({
     webSearchSources,
     fileAttachments,
     handleMouseEnter,
-    callback,
-    callback2,
+    scheduleHide,
+    getPopoverPosition,
     containerRef,
   ]);
   if (
-    record.visible &&
-    ((record.popupType === "webSearch" && record.sources.length > 0) ||
-      (record.popupType === "file" && record.file))
+    popoverState.visible &&
+    ((popoverState.popupType === "webSearch" &&
+      popoverState.sources.length > 0) ||
+      (popoverState.popupType === "file" && popoverState.file))
   ) {
     return (
       <div
         id="annotation-popup"
         className="fixed z-50 flex flex-col"
         style={{
-          left: record.x,
-          ...(record.openAbove
+          left: popoverState.x,
+          ...(popoverState.openAbove
             ? {
-                bottom: window.innerHeight - record.y + 4,
+                bottom: window.innerHeight - popoverState.y + 4,
               }
             : {
-                top: record.y - 8,
+                top: popoverState.y - 8,
               }),
         }}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
       >
-        {record.openAbove ? null : <div className="h-2" />}
+        {popoverState.openAbove ? null : <div className="h-2" />}
         <div className="bg-white dark:bg-zinc-800 rounded-2xl shadow-lg border border-gray-200 dark:border-zinc-700 p-2 max-w-sm w-80 max-h-64 overflow-y-auto">
-          {record.popupType === "webSearch" ? (
-            <WebSearchSourcesListView sources={record.sources} compact={true} />
+          {popoverState.popupType === "webSearch" ? (
+            <WebSearchSourcesListView
+              sources={popoverState.sources}
+              compact={true}
+            />
           ) : null}
-          {record.popupType === "file" && record.file ? (
+          {popoverState.popupType === "file" && popoverState.file ? (
             <AttachmentAndImageViewer
               previewImage={false}
               fullWidth={true}
               attachmentFile={
-                record.file.attachmentFile || {
+                popoverState.file.attachmentFile || {
                   type: "tm_blob_file",
                   metadata: {
-                    name: record.file.fileName || "File",
+                    name: popoverState.file.fileName || "File",
                   },
                 }
               }
@@ -423,7 +435,7 @@ function SearchSourcesPopover({
             />
           ) : null}
         </div>
-        {record.openAbove ? <div className="h-2" /> : null}
+        {popoverState.openAbove ? <div className="h-2" /> : null}
       </div>
     );
   }
@@ -434,12 +446,12 @@ function ArtifactCards({ cards, title }) {
   const { getImageProps } = useViewableImageProps();
   const filtered = cards
     .map((card) =>
-      ((card, value2) => {
+      ((card, storedCards) => {
         if (card?.type !== ATTACHMENT_REF_TYPE) return card;
-        const value2Entry = value2?.[card.id];
-        return value2Entry
+        const storedCard = storedCards?.[card.id];
+        return storedCard
           ? {
-              ...value2Entry,
+              ...storedCard,
               image: card.image,
             }
           : null;
@@ -567,10 +579,10 @@ function Component({ status }) {
 }
 function ToolCodeBlock({ block, content }) {
   const { _ } = useLingui();
-  const [flag, setFlag] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
   const code = block?.input?.code || "";
   const text = code.length > 100 ? `${code.slice(0, 100)}...` : code;
-  const value = Array.isArray(content)
+  const toolCallResult = Array.isArray(content)
     ? content.find(
         (item) =>
           item?.type === PROVIDER_TOOL_CALL_RESULT_TYPE &&
@@ -606,7 +618,7 @@ function ToolCodeBlock({ block, content }) {
       <IconButton
         data-element-id="provider-tool-call-toggle-button"
         type="button"
-        onClick={() => setFlag(!flag)}
+        onClick={() => setIsExpanded(!isExpanded)}
         layout="rowStart"
         gap="2"
         fullWidth
@@ -618,7 +630,7 @@ function ToolCodeBlock({ block, content }) {
         transition="colors"
       >
         <ChevronRightIcon
-          className={`w-3 h-3 text-gray-400 transition-transform ${flag ? "rotate-90 rtl:-rotate-90" : ""}`}
+          className={`w-3 h-3 text-gray-400 transition-transform ${isExpanded ? "rotate-90 rtl:-rotate-90" : ""}`}
         />
         <IconTile>
           <PluginIcon size="extra-small" plugin={found} />
@@ -635,7 +647,7 @@ function ToolCodeBlock({ block, content }) {
             {found?.title || <Trans id="tyxkc0" /* Code Execution */ />}
             <Component status={status} />
           </InlineRow>
-          {flag ? null : (
+          {isExpanded ? null : (
             <code
               style={{
                 fontFeatureSettings: "tnum",
@@ -648,7 +660,7 @@ function ToolCodeBlock({ block, content }) {
           )}
         </Row>
       </IconButton>
-      {flag ? (
+      {isExpanded ? (
         <Stack mt="2" className="ms-5" position="relative">
           <button
             data-element-id="provider-tool-call-copy-button"
@@ -673,23 +685,23 @@ function ToolCodeBlock({ block, content }) {
           <pre className="text-xs bg-gray-100 dark:bg-gray-800 p-3 pe-10 rounded-md overflow-x-auto whitespace-pre-wrap break-words">
             <code>{code}</code>
           </pre>
-          {value?.output?.stdout ? (
+          {toolCallResult?.output?.stdout ? (
             <Stack mt="2">
               <div className="text-xs text-gray-500 dark:text-gray-400 mb-1">
                 <Trans id="xmmt-l" /* Output: */ />
               </div>
               <pre className="text-xs bg-gray-50 dark:bg-gray-900 p-2 rounded-md overflow-x-auto whitespace-pre-wrap break-words text-gray-700 dark:text-gray-300">
-                {value.output.stdout}
+                {toolCallResult.output.stdout}
               </pre>
             </Stack>
           ) : null}
-          {value?.output?.stderr ? (
+          {toolCallResult?.output?.stderr ? (
             <Stack mt="2">
               <Stack textSize="xs" className="text-red-500" mb="1">
                 <Trans id="4BITzH" /* Error: */ />
               </Stack>
               <pre className="text-xs bg-red-50 dark:bg-red-900/20 p-2 rounded-md overflow-x-auto whitespace-pre-wrap break-words text-red-700 dark:text-red-300">
-                {value.output.stderr}
+                {toolCallResult.output.stderr}
               </pre>
             </Stack>
           ) : null}

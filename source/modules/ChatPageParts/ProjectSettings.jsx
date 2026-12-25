@@ -56,16 +56,16 @@ export function ProjectSettings({
   const dynamicContextEndpoints2 =
     folder?.settings?.dynamicContextEndpoints || [];
   const enabled2 = !!folder?.settings?.memoryEnabled;
-  const [systemMessage2, setValue] = useState(systemMessage);
+  const [systemMessage2, setSystemMessage2] = useState(systemMessage);
   const [model, setModel] = useState(model2);
-  const [files, setState] = useState(files2);
+  const [files, setFiles] = useState(files2);
   const [selectedAgentID, setSelectedAgentID] = useState(assignedAgentID);
   const [dynamicContextEndpoints, setDynamicContextEndpoints] = useState(
     dynamicContextEndpoints2,
   );
   const [enabled, setEnabled] = useState(enabled2);
-  const [folderTitle, setValue2] = useState(folder?.title || "");
-  const [flag, setFlag] = useState(false);
+  const [folderTitle, setFolderTitle] = useState(folder?.title || "");
+  const [isEditingTitle, setIsEditingTitle] = useState(false);
   const [memorySettings] = useMemorySettings2({
     ...DEFAULT_MEMORY_SETTINGS,
   });
@@ -98,7 +98,7 @@ export function ProjectSettings({
     () => (items ? [...items, ...getSystemCharacters] : getSystemCharacters),
     [items, getSystemCharacters],
   );
-  const callback2 = async () => {
+  const uploadFiles = async () => {
     const memoryBlobURLs = [];
     return {
       files: await Promise.all(
@@ -171,7 +171,7 @@ export function ProjectSettings({
       return;
     }
     try {
-      const { files, memoryBlobURLs } = await callback2();
+      const { files, memoryBlobURLs } = await uploadFiles();
       onSaved({
         title: folderTitle,
         settings: {
@@ -234,20 +234,20 @@ export function ProjectSettings({
           <div className="text-slate-600 dark:text-slate-400 text-xs">
             <Trans id="e0NrBM" /* Project */ />
           </div>
-          {flag ? (
+          {isEditingTitle ? (
             <input
               data-element-id="project-settings-title-input"
               type="text"
               value={folderTitle}
-              onChange={(event) => setValue2(event.target.value)}
-              onBlur={() => setFlag(false)}
+              onChange={(event) => setFolderTitle(event.target.value)}
+              onBlur={() => setIsEditingTitle(false)}
               onKeyDown={(event) => {
                 if (event.key === "Enter") {
-                  setFlag(false);
+                  setIsEditingTitle(false);
                 }
                 if (event.key === "Escape") {
-                  setValue2(folder?.title || "");
-                  setFlag(false);
+                  setFolderTitle(folder?.title || "");
+                  setIsEditingTitle(false);
                 }
               }}
               autoFocus={true}
@@ -263,7 +263,7 @@ export function ProjectSettings({
               extraClassName="hover:text-blue-600 dark:hover:text-blue-400"
               group
               gap="1"
-              onClick={() => !isMissing && setFlag(true)}
+              onClick={() => !isMissing && setIsEditingTitle(true)}
             >
               {folderTitle && folderTitle !== folder.title
                 ? folderTitle
@@ -302,7 +302,7 @@ export function ProjectSettings({
             })}
             className="disabled:text-neutral-400 disabled:bg-gray-200 dark:disabled:bg-gray-700 dark:disabled:opacity-50 dark:disabled:text-neutral-500 border-none w-full focus:ring-2 focus:ring-blue-600 bg-slate-100 dark:bg-white/15 rounded-xl p-2.5 text-slate-900 dark:text-white dark:placeholder:text-slate-400 placeholder:text-slate-600 text-base sm:text-sm font-normal leading-normal mt-2 flex-grow min-h-[280px] max-h-[400px] block"
             value={systemMessage2}
-            onChange={(event) => setValue(event.target.value)}
+            onChange={(event) => setSystemMessage2(event.target.value)}
             disabled={isMissing}
           />
         </Column>
@@ -414,7 +414,7 @@ export function ProjectSettings({
                 storeAsMemoryBlob={!forceUploadFile}
                 disabled={isMissing}
                 onAttachmentsParsed={(event) => {
-                  setState((previousState) => [
+                  setFiles((previousState) => [
                     ...previousState,
                     ...event.map((item) => ({
                       id: uuidv4(),
@@ -432,9 +432,9 @@ export function ProjectSettings({
                     showDownload={true}
                     onRemove={() => {
                       revokeBlobUrls([attachmentFile]);
-                      setState((previousState) =>
+                      setFiles((previousState) =>
                         previousState.filter(
-                          (item2, index2) => index2 !== index,
+                          (file, fileIndex) => fileIndex !== index,
                         ),
                       );
                     }}
@@ -470,14 +470,14 @@ export function ProjectSettings({
             data-element-id="project-settings-discard-button"
             onConfirmed={() =>
               void (revokeBlobUrls(files),
-              setValue2(folder?.title || ""),
-              setValue(systemMessage),
+              setFolderTitle(folder?.title || ""),
+              setSystemMessage2(systemMessage),
               setModel(model2),
-              setState(files2),
+              setFiles(files2),
               setDynamicContextEndpoints(dynamicContextEndpoints2),
               setSelectedAgentID(assignedAgentID),
               setEnabled(enabled2),
-              setFlag(false))
+              setIsEditingTitle(false))
             }
             className="text-sm sm:text-base whitespace-nowrap antialiased h-10 px-4 rounded-xl bg-red-600 text-white hover:bg-red-600/80 active:bg-red-600/75 font-semibold"
             confirmText={() => (

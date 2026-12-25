@@ -29,7 +29,7 @@ export function ProviderFormField({
   autoFocus = false,
 }) {
   const { i18n } = useLingui();
-  const [showChevronUpIcon, setFlag] = useState(false);
+  const [showChevronUpIcon, setShowChevronUpIcon] = useState(false);
   const ref = useRef(null);
   const { optionalSettings, requiredSettings } = useMemo(
     () => splitProviderSettings(provider),
@@ -52,20 +52,20 @@ export function ProviderFormField({
     showGuideURL,
   }) => {
     const setting2 = settings?.[setting.name] || "";
-    const value = draftSettings?.hasOwnProperty(setting.name);
+    const hasDraftSetting = draftSettings?.hasOwnProperty(setting.name);
     const matches = setting.type === "password";
     const draftSetting = draftSettings?.[setting.name];
-    const draftSetting2 = value
+    const draftSetting2 = hasDraftSetting
       ? draftSetting !== undefined
         ? draftSetting
         : ""
       : setting2;
-    const isMissing = setting2 && !value;
+    const isMissing = setting2 && !hasDraftSetting;
     const maskSecretResult = matches ? maskSecret(setting2) : setting2;
-    const isMissing2 = setting2 && !value;
+    const isMissing2 = setting2 && !hasDraftSetting;
     if (setting.type === "boolean") {
       const setting2 = settings?.[setting.name];
-      const enabled = value
+      const enabled = hasDraftSetting
         ? !!draftSetting
         : !!(typeof setting2 == "boolean" ? setting2 : setting.defaultValue);
       return (
@@ -234,9 +234,9 @@ export function ProviderFormField({
               autoComplete="off"
               placeholder={setting.placeholder || ""}
               disabled={disabled}
-              autoFocus={value || autoFocus}
+              autoFocus={hasDraftSetting || autoFocus}
             />
-            {showCancelEditButton && value ? (
+            {showCancelEditButton && hasDraftSetting ? (
               <ThemedButton
                 data-element-id="provider-settings-form-cancel-edit-button"
                 type="button"
@@ -276,7 +276,9 @@ export function ProviderFormField({
           <Button
             data-element-id="provider-settings-form-optional-fields-button"
             type="button"
-            onClick={() => setFlag((previousFlag) => !previousFlag)}
+            onClick={() =>
+              setShowChevronUpIcon((previousFlag) => !previousFlag)
+            }
             disabled={disabled}
             weight="semibold"
             layout="row"

@@ -21,7 +21,7 @@ export async function processToolContentBlocks({
 }) {
   let blocks;
   let records;
-  const callback = (mimeType, text) => {
+  const resolveFileName = (mimeType, text) => {
     if (text) {
       try {
         return decodeURIComponent(text);
@@ -41,14 +41,14 @@ export async function processToolContentBlocks({
     if (item.type === "image" && item.data) {
       const lowerCased = item.mimeType?.split(";")[0].trim().toLowerCase();
       return handleNameType2({
-        name: callback(lowerCased),
+        name: resolveFileName(lowerCased),
         type: lowerCased,
         base64: `data:${lowerCased};base64,${item.data}`,
       });
     }
     if (item.type === "audio" && item.data)
       return handleNameType({
-        name: callback(item.mimeType),
+        name: resolveFileName(item.mimeType),
         type: item.mimeType,
         base64: `data:${item.mimeType};base64,${item.data}`,
         fileFormat: getFileFormatFromMimeType(item.mimeType),
@@ -58,7 +58,7 @@ export async function processToolContentBlocks({
       if (typeof text == "string") {
         const mimeType2 = mimeType || "text/plain";
         return handleNameType({
-          name: callback(mimeType2, uri?.split("/").pop()),
+          name: resolveFileName(mimeType2, uri?.split("/").pop()),
           type: mimeType2,
           size: new TextEncoder().encode(text).length,
           base64: text
@@ -78,12 +78,12 @@ export async function processToolContentBlocks({
           "image/svg+xml",
         ].includes(lowerCased)
           ? handleNameType2({
-              name: callback(lowerCased, uri?.split("/").pop()),
+              name: resolveFileName(lowerCased, uri?.split("/").pop()),
               type: lowerCased,
               base64: `data:${lowerCased};base64,${blob}`,
             })
           : handleNameType({
-              name: callback(mimeType, uri?.split("/").pop()),
+              name: resolveFileName(mimeType, uri?.split("/").pop()),
               type: mimeType,
               base64: `data:${mimeType || "application/octet-stream"};base64,${blob}`,
               fileFormat: getFileFormatFromMimeType(mimeType),
@@ -111,7 +111,7 @@ export async function processToolContentBlocks({
   return blocks.flatMap((block) => {
     const matches =
       block.type === ATTACHMENT_REF_TYPE &&
-      records.find((record) => record.id === block.id);
+      records.find((attachmentRecord) => attachmentRecord.id === block.id);
     return matches
       ? [
           block,

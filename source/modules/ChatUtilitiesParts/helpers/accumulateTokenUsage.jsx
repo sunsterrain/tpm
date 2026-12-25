@@ -8,10 +8,10 @@ export const accumulateTokenUsage = (
     messageTokens: 0,
     messageCostUSD: 0,
   },
-  value3,
+  message,
 ) => {
   try {
-    const modelPrice = getModelPrice(value3);
+    const modelPrice = getModelPrice(message);
     return {
       totalCostUSD: modelPrice.totalCostUSD + (modelPrice2?.totalCostUSD || 0),
       totalTokens: modelPrice.totalTokens + (modelPrice2?.totalTokens || 0),
@@ -28,7 +28,7 @@ export const accumulateTokenUsage = (
       totalReasoningTokens:
         modelPrice.totalReasoningTokens +
         (modelPrice2?.totalReasoningTokens || 0),
-      recordedAt: value3.recordedAt,
+      recordedAt: message.recordedAt,
     };
   } catch (error) {
     console.error("failed to update new token usage:", error);

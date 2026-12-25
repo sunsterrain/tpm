@@ -20,13 +20,13 @@ export function UpgradeOfferBadge({
 }) {
   const { _ } = useLingui();
   const ActivePromotionHookResult = useActivePromotion();
-  const [flag, setFlag] = useState(false);
+  const [isOwnApp, setIsOwnApp] = useState(false);
   const [
     dismissedUpgradeOfferPromotionIDs,
     setDismissedUpgradeOfferPromotionIDs,
   ] = useDismissedUpgradeOfferPromotionIDs({});
   useEffect(() => {
-    setFlag(isOwnAppUrl(window.location.origin));
+    setIsOwnApp(isOwnAppUrl(window.location.origin));
   }, []);
   const promotionId = ActivePromotionHookResult?.promotionId || null;
   const promotionUpgradePrice =
@@ -43,7 +43,7 @@ export function UpgradeOfferBadge({
     !(
       promotionUpgradePrice &&
       licenseVerified === true &&
-      flag &&
+      isOwnApp &&
       !hosted &&
       !isMissing
     )

@@ -7,12 +7,12 @@ const getAttachmentParameterNames = (parameters) =>
         (property?.type === "array" &&
           property.items?.type === TYPINGMIND_ATTACHMENT_TYPE),
     )
-    .map(([value2]) => value2);
+    .map(([parameterName]) => parameterName);
 const collectAttachmentParameterIDs = ({ parameters, params }) =>
   getAttachmentParameterNames(parameters).flatMap((attachmentParameterName) => {
     const param = params?.[attachmentParameterName];
     return (Array.isArray(param) ? param : [param]).filter(
-      (item2) => typeof item2 == "string" && item2,
+      (attachmentID) => typeof attachmentID == "string" && attachmentID,
     );
   });
 const resolveAttachmentParameters = ({
@@ -22,16 +22,16 @@ const resolveAttachmentParameters = ({
 }) => {
   const attachmentParameterNames = getAttachmentParameterNames(parameters);
   if (!attachmentParameterNames.length || !params) return params;
-  const getMetadataName = (value) =>
-    attachmentRegistry?.[value]?.metadata?.name || value;
+  const getMetadataName = (attachmentID) =>
+    attachmentRegistry?.[attachmentID]?.metadata?.name || attachmentID;
   const result = {
     ...params,
   };
   for (const attachmentParameterName of attachmentParameterNames) {
-    const value = result[attachmentParameterName];
-    result[attachmentParameterName] = Array.isArray(value)
-      ? value.map(getMetadataName)
-      : getMetadataName(value);
+    const parameterValue = result[attachmentParameterName];
+    result[attachmentParameterName] = Array.isArray(parameterValue)
+      ? parameterValue.map(getMetadataName)
+      : getMetadataName(parameterValue);
   }
   return result;
 };

@@ -48,12 +48,12 @@ export function SettingsCloudAccountSyncButton({
     refresh,
   } = (({ enabled = true } = {}) => {
     const [state, setState] = useState(null);
-    const [loading, setFlag] = useState(false);
-    const [error, setState2] = useState(null);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState(null);
     const refresh = useCallback(async () => {
       try {
-        setFlag(true);
-        setState2(null);
+        setLoading(true);
+        setError(null);
         const response = await fetch(
           resolveApiOrigin() + "/api/cloud/subscriptions",
           {
@@ -65,7 +65,7 @@ export function SettingsCloudAccountSyncButton({
         );
         if (response.status >= 400) {
           const responseData = await response.json();
-          setState2(
+          setError(
             handleI18nMessage({
               i18n: CoreI18n,
               message: responseData.userMessage,
@@ -77,7 +77,7 @@ export function SettingsCloudAccountSyncButton({
           return;
         }
         if (!response.ok) {
-          setState2(
+          setError(
             CoreI18n._({
               id: "fWsBTs" /* Something went wrong. Please try again. */,
             }),
@@ -87,13 +87,13 @@ export function SettingsCloudAccountSyncButton({
         setState(await response.json());
       } catch (error) {
         console.error("failed to load cloud subscriptions", error);
-        setState2(
+        setError(
           CoreI18n._({
             id: "fWsBTs" /* Something went wrong. Please try again. */,
           }),
         );
       } finally {
-        setFlag(false);
+        setLoading(false);
       }
     }, []);
     useEffect(() => {

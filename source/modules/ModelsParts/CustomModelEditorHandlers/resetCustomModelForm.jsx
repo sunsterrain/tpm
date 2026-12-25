@@ -4,10 +4,10 @@ import { joinClassNames } from "../../ui/joinClassNames.jsx";
 import "../../ChatUtilities.jsx";
 export function resetCustomModelForm(
   {
-    callback2,
+    callback2: setModelTitle,
     getParameterGroup,
     enabled22: enabled,
-    flag2,
+    flag2: isAddingModels,
     isDisabled,
     locked,
     setEnabled,
@@ -47,7 +47,7 @@ export function resetCustomModelForm(
       onClick={() => {
         setState19(item.id);
         setText2("authentication");
-        callback2("");
+        setModelTitle("");
         setValue("");
         setSrc("");
         setState2("");
@@ -86,7 +86,7 @@ export function resetCustomModelForm(
           result: null,
         });
       }}
-      disabled={locked || isDisabled || flag2}
+      disabled={locked || isDisabled || isAddingModels}
       rounded="md"
       weight="medium"
       transition="colors"

@@ -7,7 +7,7 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { PillButton } from "../components/ui/PillButton.jsx";
 import { Highlight as SharedHighlight } from "../Highlight.jsx";
 export function ShareFineTuneCopyButton({ chatData }) {
-  const [flag, setFlag] = useState(false);
+  const [isCopied, setIsCopied] = useState(false);
   const getJson = () =>
     JSON.stringify({
       messages: chatData.messages.map((message) =>
@@ -29,13 +29,13 @@ export function ShareFineTuneCopyButton({ chatData }) {
           data-element-id="share-fine-tune-copy-button"
           onClick={() => {
             navigator.clipboard.writeText(getJson());
-            setFlag(true);
+            setIsCopied(true);
             setTimeout(() => {
-              setFlag(false);
+              setIsCopied(false);
             }, 2e3);
           }}
         >
-          {flag
+          {isCopied
             ? i18n._({
                 id: "PiH3UR" /* Copied! */,
               })

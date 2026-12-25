@@ -35,7 +35,7 @@ export const handleContentEndpoint = async ({
     }
   }
   if (items.length === 0) return [];
-  const items2 = [];
+  const downloadedFiles = [];
   for (const item of items) {
     try {
       const url2 = `${replaced}/containers/${item.container_id}/files/${item.file_id}/content`;
@@ -71,10 +71,10 @@ export const handleContentEndpoint = async ({
           containerID: item.container_id,
         },
       };
-      items2.push(options);
+      downloadedFiles.push(options);
     } catch (error) {
       console.error(`Error downloading file ${item.file_id}:`, error);
     }
   }
-  return items2;
+  return downloadedFiles;
 };

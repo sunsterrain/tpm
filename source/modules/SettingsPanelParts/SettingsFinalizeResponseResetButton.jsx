@@ -10,7 +10,7 @@ export function SettingsFinalizeResponseResetButton({
   onUpdate,
 }) {
   const { _ } = useLingui();
-  const [prompt, setValue] = useState(
+  const [prompt, setPrompt] = useState(
     initialValues?.prompt || FINALIZE_RESPONSES_PROMPT,
   );
   return (
@@ -23,7 +23,7 @@ export function SettingsFinalizeResponseResetButton({
           <LinkButton
             data-element-id="settings-finalize-response-reset-button"
             onClick={() => {
-              setValue(FINALIZE_RESPONSES_PROMPT);
+              setPrompt(FINALIZE_RESPONSES_PROMPT);
               onUpdate("prompt", FINALIZE_RESPONSES_PROMPT);
             }}
             scale="xs"
@@ -43,7 +43,7 @@ export function SettingsFinalizeResponseResetButton({
         className="p-3"
         value={prompt}
         onChange={(event) => {
-          setValue(event.target.value);
+          setPrompt(event.target.value);
           onUpdate("prompt", event.target.value);
         }}
         placeholder={_({

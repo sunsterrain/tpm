@@ -1,6 +1,6 @@
 import { handleMessagesMessageUUID } from "../../ChatPage.jsx";
 export function regenerateResponseReply(
-  { persistMessages, callback27, chatController, messages, trimmed },
+  { persistMessages, generateMultiResponse, chatController, messages, trimmed },
   { messageUUID, responseID, responseMessageUUID },
 ) {
   const found = messages
@@ -62,7 +62,7 @@ export function regenerateResponseReply(
       items.push(item);
     }
   }
-  callback27({
+  generateMultiResponse({
     response: found,
     messageUUID,
     historyMessages: items,

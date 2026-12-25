@@ -25,7 +25,7 @@ export function runCustomModelEditorPart({ _ }) {
       }),
     },
   ];
-  const items2 = [
+  const parameterDefinitions = [
     {
       id: "temperature",
       title: _({
@@ -110,6 +110,6 @@ export function runCustomModelEditorPart({ _ }) {
   ];
   return {
     items,
-    items2,
+    items2: parameterDefinitions,
   };
 }

@@ -71,11 +71,11 @@ export function ChatFileActions({
   const attachments2 =
     ["scheduled", "started"].includes(syncStatus) &&
     (syncSettingsEnabledMap.attachments ?? defaultExportSelections.attachments);
-  const [id, setState] = useState(FILE_FILTER.ALL);
-  const [state2, setState2] = useState(VIEW_LIST);
-  const [showSearchInput, setFlag] = useState(false);
-  const [value, setValue] = useState("");
-  const items2 = useMemo(
+  const [id, setId] = useState(FILE_FILTER.ALL);
+  const [viewMode, setViewMode] = useState(VIEW_LIST);
+  const [showSearchInput, setShowSearchInput] = useState(false);
+  const [searchText, setSearchText] = useState("");
+  const fileEntries = useMemo(
     () => [
       ...attachments.map((attachment) => ({
         ...attachment,
@@ -101,25 +101,25 @@ export function ChatFileActions({
     ],
     [attachments, internalDataSize],
   );
-  const value2 = i18n._({
+  const internalFileHint = i18n._({
     id: "xNzQOd" /* Data the AI provider needs to continue this chat, such as reasoning signatures. It is not... */,
   });
-  const callback = (attachment) => {
+  const openFileMessage = (attachment) => {
     if (!attachment.internal) {
       onOpenMessage(attachment);
     }
   };
-  const callback2 = (attachment, id) =>
+  const matchesFilter = (attachment, id) =>
     id === FILE_FILTER.ALL ||
     (!attachment.internal &&
       (id === FILE_FILTER.MEDIA) ===
         isMediaMimeType(attachment.metadata?.type));
-  const items3 = useMemo(() => {
-    const lowerCased = value.trim().toLowerCase();
-    return items2
+  const visibleFiles = useMemo(() => {
+    const lowerCased = searchText.trim().toLowerCase();
+    return fileEntries
       .filter(
         (item) =>
-          callback2(item, id) &&
+          matchesFilter(item, id) &&
           (!lowerCased ||
             (item.metadata?.name || "").toLowerCase().includes(lowerCased)),
       )
@@ -127,18 +127,19 @@ export function ChatFileActions({
         (left, right) =>
           toTimestamp(right.createdAt) - toTimestamp(left.createdAt),
       );
-  }, [items2, id, value]);
-  const value5 = useMemo(
+  }, [fileEntries, id, searchText]);
+  const fileCountByFilter = useMemo(
     () =>
       Object.fromEntries(
         Object.values(FILE_FILTER).map((item) => [
           item,
-          items2.filter((attachment) => callback2(attachment, item)).length,
+          fileEntries.filter((attachment) => matchesFilter(attachment, item))
+            .length,
         ]),
       ),
-    [items2],
+    [fileEntries],
   );
-  const renderText = (attachment, value4) => {
+  const renderText = (attachment, textClassName) => {
     const isMissing = !!attachment.blobID;
     const isMissing2 = !isMissing && attachments2;
     return (
@@ -159,7 +160,7 @@ export function ChatFileActions({
         }
         layout="inlineFlex"
         noShrink
-        className={joinClassNames(value4)}
+        className={joinClassNames(textClassName)}
       >
         {isMissing ? (
           <CloudFilledIcon className="w-4 h-4 text-blue-600 dark:text-blue-500" />
@@ -302,9 +303,9 @@ export function ChatFileActions({
         ? "bg-slate-900/10 text-slate-900 dark:bg-white/20 dark:text-white"
         : "text-slate-500 hover:bg-slate-900/10 dark:text-slate-400 dark:hover:bg-white/10",
     );
-  const callback6 = () => {
-    setFlag(false);
-    setValue("");
+  const closeSearch = () => {
+    setShowSearchInput(false);
+    setSearchText("");
   };
   return (
     <Column data-element-id="chat-files-filter-list" gap="4">
@@ -318,7 +319,7 @@ export function ChatFileActions({
                 data-element-key={item.id}
                 type="button"
                 aria-pressed={matches}
-                onClick={() => setState(item.id)}
+                onClick={() => setId(item.id)}
                 rounded="full"
                 weight="medium"
                 transition="all"
@@ -336,7 +337,7 @@ export function ChatFileActions({
               >
                 {item.label}
                 {" ("}
-                {value5[item.id]})
+                {fileCountByFilter[item.id]})
               </Button>
             );
           })}
@@ -352,7 +353,9 @@ export function ChatFileActions({
             data-tooltip-content={i18n._({
               id: "A1taO8" /* Search */,
             })}
-            onClick={() => (showSearchInput ? callback6() : setFlag(true))}
+            onClick={() =>
+              showSearchInput ? closeSearch() : setShowSearchInput(true)
+            }
             className={el(showSearchInput)}
           >
             <SearchIcon className="w-4 h-4" />
@@ -363,13 +366,13 @@ export function ChatFileActions({
             aria-label={i18n._({
               id: "5gqNQl" /* Grid view */,
             })}
-            aria-pressed={state2 === VIEW_GRID}
+            aria-pressed={viewMode === VIEW_GRID}
             data-tooltip-id="global"
             data-tooltip-content={i18n._({
               id: "5gqNQl" /* Grid view */,
             })}
-            onClick={() => setState2(VIEW_GRID)}
-            className={el(state2 === VIEW_GRID)}
+            onClick={() => setViewMode(VIEW_GRID)}
+            className={el(viewMode === VIEW_GRID)}
           >
             <WidgetsIcon className="w-4 h-4" />
           </button>
@@ -379,13 +382,13 @@ export function ChatFileActions({
             aria-label={i18n._({
               id: "5NZpX8" /* List view */,
             })}
-            aria-pressed={state2 === VIEW_LIST}
+            aria-pressed={viewMode === VIEW_LIST}
             data-tooltip-id="global"
             data-tooltip-content={i18n._({
               id: "5NZpX8" /* List view */,
             })}
-            onClick={() => setState2(VIEW_LIST)}
-            className={el(state2 === VIEW_LIST)}
+            onClick={() => setViewMode(VIEW_LIST)}
+            className={el(viewMode === VIEW_LIST)}
           >
             <EqualsIcon className="w-4 h-4" />
           </button>
@@ -398,29 +401,29 @@ export function ChatFileActions({
           placeholder={i18n._({
             id: "tKpj8Q" /* Search by file name */,
           })}
-          value={value}
-          onChange={(event) => setValue(event.target.value)}
+          value={searchText}
+          onChange={(event) => setSearchText(event.target.value)}
           onKeyDown={(event) => {
             if (event.key === "Escape") {
-              callback6();
+              closeSearch();
             }
           }}
         />
       ) : null}
-      {items3.length === 0 ? (
+      {visibleFiles.length === 0 ? (
         <Stack
           py="10"
           textAlign="center"
           textSize="sm"
           className="text-slate-500 dark:text-slate-400"
         >
-          {items2.length === 0 ? (
+          {fileEntries.length === 0 ? (
             <Trans id="hxASOt" /* No files in this chat yet. */ />
           ) : (
             <Trans id="sVa9ZP" /* No files match your search. */ />
           )}
         </Stack>
-      ) : state2 === VIEW_GRID ? (
+      ) : viewMode === VIEW_GRID ? (
         <ResponsiveGrid
           columns={{
             base: 3,
@@ -429,7 +432,7 @@ export function ChatFileActions({
           }}
           gap={2}
         >
-          {items3.map((attachment) => (
+          {visibleFiles.map((attachment) => (
             <Stack
               data-element-id="chat-files-item"
               data-element-key={attachment.key}
@@ -445,15 +448,17 @@ export function ChatFileActions({
               )}
               role={attachment.internal ? undefined : "button"}
               tabIndex={attachment.internal ? undefined : 0}
-              onClick={() => callback(attachment)}
+              onClick={() => openFileMessage(attachment)}
               onKeyDown={(event) => {
                 if (event.key === "Enter" || event.key === " ") {
-                  callback(attachment);
+                  openFileMessage(attachment);
                 }
               }}
               data-tooltip-id="global"
               data-tooltip-content={
-                attachment.internal ? value2 : attachment.metadata?.name || ""
+                attachment.internal
+                  ? internalFileHint
+                  : attachment.metadata?.name || ""
               }
               key={attachment.key}
             >
@@ -508,7 +513,7 @@ export function ChatFileActions({
         </ResponsiveGrid>
       ) : (
         <DividedColumn>
-          {items3.map((attachment) => (
+          {visibleFiles.map((attachment) => (
             <div
               data-element-id="chat-files-item"
               data-element-key={attachment.key}
@@ -521,11 +526,11 @@ export function ChatFileActions({
                   "py-2 px-2 flex items-center gap-3 flex-1 min-w-0",
                   attachment.internal ? "cursor-default" : "",
                 )}
-                onClick={() => callback(attachment)}
+                onClick={() => openFileMessage(attachment)}
                 {...(attachment.internal
                   ? {
                       "data-tooltip-id": "global",
-                      "data-tooltip-content": value2,
+                      "data-tooltip-content": internalFileHint,
                     }
                   : {})}
               >

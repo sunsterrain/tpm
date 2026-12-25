@@ -20,7 +20,7 @@ const extractTextRange = ({
   const list = splitLines(text);
   const lines = [];
   let maxCharacters2 = maxCharacters;
-  let index2 = null;
+  let nextStartLine = null;
   let nextStartColumn = null;
   for (
     let index = startLine;
@@ -42,61 +42,61 @@ const extractTextRange = ({
     const length = numbered ? `${index}:${listEntry.length + 1}: `.length : 0;
     const number = maxCharacters2 - length;
     if (lines.length >= maxLines || number <= 1) {
-      index2 = index;
+      nextStartLine = index;
       nextStartColumn = pattern !== undefined ? 1 : amount + 1;
       break;
     }
-    const value5 =
+    const columnBudget =
       pattern !== undefined
         ? Math.min(number, Math.max(500, pattern.length + 100))
         : number;
-    if (pattern !== undefined && value5 < pattern.length) {
-      index2 = index;
+    if (pattern !== undefined && columnBudget < pattern.length) {
+      nextStartLine = index;
       nextStartColumn = 1;
       break;
     }
     if (
       pattern !== undefined &&
-      listEntryIndex + pattern.length > amount + value5
+      listEntryIndex + pattern.length > amount + columnBudget
     ) {
       amount = listEntryIndex;
     }
     if (amount > 0 && /[\uDC00-\uDFFF]/.test(listEntry[amount])) {
       amount--;
     }
-    let value6 = Math.min(listEntry.length, amount + value5);
+    let sliceEnd = Math.min(listEntry.length, amount + columnBudget);
     if (
-      value6 < listEntry.length &&
-      /[\uD800-\uDBFF]/.test(listEntry[value6 - 1])
+      sliceEnd < listEntry.length &&
+      /[\uD800-\uDBFF]/.test(listEntry[sliceEnd - 1])
     ) {
-      value6--;
+      sliceEnd--;
     }
     lines.push({
       lineNumber: index,
-      text: listEntry.slice(amount, value6),
+      text: listEntry.slice(amount, sliceEnd),
       ...(amount
         ? {
             startColumn: amount + 1,
           }
         : {}),
-      ...(amount || value6 < listEntry.length
+      ...(amount || sliceEnd < listEntry.length
         ? {
             truncated: true,
           }
         : {}),
     });
-    maxCharacters2 -= value6 - amount + length + 1;
-    if (pattern === undefined && value6 < listEntry.length) {
-      index2 = index;
-      nextStartColumn = value6 + 1;
+    maxCharacters2 -= sliceEnd - amount + length + 1;
+    if (pattern === undefined && sliceEnd < listEntry.length) {
+      nextStartLine = index;
+      nextStartColumn = sliceEnd + 1;
       break;
     }
   }
   return {
     totalLines: list.length,
     lines,
-    truncated: index2 !== null || lines.some((line) => line.truncated),
-    nextStartLine: index2,
+    truncated: nextStartLine !== null || lines.some((line) => line.truncated),
+    nextStartLine,
     nextStartColumn,
   };
 };

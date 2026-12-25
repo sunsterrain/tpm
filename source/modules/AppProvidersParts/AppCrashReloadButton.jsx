@@ -6,11 +6,11 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { ActionButton } from "../components/ui/ActionButton.jsx";
 import { Text } from "../components/ui/Text.jsx";
 export function AppCrashReloadButton() {
-  const [flag, setFlag] = useState(false);
-  const [json, setValue] = useState("");
+  const [isConfirmingClear, setIsConfirmingClear] = useState(false);
+  const [json, setJson] = useState("");
   const handleClick = async () => {
     const entries = await getAppStorage().entries();
-    setValue(
+    setJson(
       JSON.stringify({
         localStorage: window.localStorage,
         indexedDbData: entries,
@@ -99,7 +99,7 @@ export function AppCrashReloadButton() {
           <ActionButton
             data-element-id="app-crash-clear-data-button"
             onClick={() => {
-              setFlag(true);
+              setIsConfirmingClear(true);
             }}
             variant="danger"
             gap="2"
@@ -116,7 +116,7 @@ export function AppCrashReloadButton() {
               id: "UNK4YR" /* This will return the app to its factory settings. All local data will be deleted and the a... */,
             })}
           </Stack>
-          {flag ? (
+          {isConfirmingClear ? (
             <Stack textSize="sm" my="2" className="text-red-500">
               {i18n._({
                 id: "hDPtsF" /* Are you sure you want to do this? This will cause data loss! */,

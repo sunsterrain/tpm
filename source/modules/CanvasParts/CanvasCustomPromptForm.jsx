@@ -7,7 +7,7 @@ import { Trans } from "@lingui/react";
 import { Row } from "../components/ui/Row.jsx";
 import { Button } from "../components/ui/Button.jsx";
 export const CanvasCustomPromptForm = ({ onSubmit, onCancel }) => {
-  const [value, setValue] = useState("");
+  const [promptText, setPromptText] = useState("");
   const [lexicalComposerContext] = useLexicalComposerContext();
   const inputRef = useRef(null);
   useEffect(() => {
@@ -24,7 +24,7 @@ export const CanvasCustomPromptForm = ({ onSubmit, onCancel }) => {
       as="form"
       onSubmit={(event) => {
         event.preventDefault();
-        onSubmit(value);
+        onSubmit(promptText);
       }}
       className="h-9"
       fullWidth
@@ -34,9 +34,9 @@ export const CanvasCustomPromptForm = ({ onSubmit, onCancel }) => {
     >
       <input
         ref={inputRef}
-        value={value}
+        value={promptText}
         type="text"
-        onChange={(event) => setValue(event.target.value)}
+        onChange={(event) => setPromptText(event.target.value)}
         className={joinClassNames(
           "relative p-0 px-2 block min-w-0 flex-1 rounded-md border-0 text-gray-900 placeholder:text-gray-400 resize-none bg-transparent dark:text-white main-chat-input focus:ring-0",
         )}

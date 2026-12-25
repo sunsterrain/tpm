@@ -23,7 +23,7 @@ export const MessageCostEstimate = ({
         : 0,
     [debouncedValue, showNextMessageContentTokens],
   );
-  const value2 = useMemo(
+  const estimatedCost = useMemo(
     () =>
       estimatedTokens && model && showEstimatedCost
         ? estimatePromptCostUSD(estimatedTokens, model, modelInfo)
@@ -43,7 +43,7 @@ export const MessageCostEstimate = ({
             estimatedTokens,
           }}
         />{" "}
-        {value2 ? <span>(${value2})</span> : null}
+        {estimatedCost ? <span>(${estimatedCost})</span> : null}
       </Paragraph>
     );
   }

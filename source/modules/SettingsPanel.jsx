@@ -193,23 +193,23 @@ function SettingsArchivedChatsViewButtonView({ onViewArchivedChats }) {
   );
 }
 class ZipBatchWriter {
-  constructor(value = {}) {
+  constructor(writerOptions = {}) {
     this.zip = new Jszip.default();
     this.pendingFiles = [];
     this.fileCount = 0;
-    this.batchSize = value.batchSize || 10;
-    this.filename = value.filename || `download_${Date.now()}.zip`;
+    this.batchSize = writerOptions.batchSize || 10;
+    this.filename = writerOptions.filename || `download_${Date.now()}.zip`;
     this.metadata = {};
-    this.includeMetadata = value.includeMetadata !== false;
+    this.includeMetadata = writerOptions.includeMetadata !== false;
   }
-  queueFile(path, text, value2 = {}) {
+  queueFile(path, text, fileOptions = {}) {
     if (!(typeof text != "string" || path.includes("."))) {
       path = `${path}.txt`;
     }
     this.pendingFiles.push({
       path,
       contentProvider: text,
-      options: value2,
+      options: fileOptions,
     });
     return this;
   }
@@ -288,13 +288,13 @@ class ZipBatchWriter {
     }
     return items.length;
   }
-  async generateZipStreaming(callback) {
+  async generateZipStreaming(onProgress) {
     const length = this.pendingFiles.length;
     let number = 0;
     for (; this.pendingFiles.length > 0; ) {
       number += await this._processBatch();
-      if (callback) {
-        callback({
+      if (onProgress) {
+        onProgress({
           phase: "processing",
           processed: number,
           total: length,
@@ -310,8 +310,8 @@ class ZipBatchWriter {
         },
       });
     }
-    if (callback) {
-      callback({
+    if (onProgress) {
+      onProgress({
         phase: "generating",
         percentage: 0,
       });
@@ -325,11 +325,11 @@ class ZipBatchWriter {
         },
         streamFiles: true,
       },
-      (value) => {
-        if (callback) {
-          callback({
+      (progressInfo) => {
+        if (onProgress) {
+          onProgress({
             phase: "generating",
-            percentage: Math.round(value.percent),
+            percentage: Math.round(progressInfo.percent),
           });
         }
       },
@@ -346,7 +346,7 @@ class ZipBatchWriter {
     document.body.removeChild(element);
     setTimeout(() => URL.revokeObjectURL(objectUrl), 1e3);
   }
-  _isCompressedType(value) {
+  _isCompressedType(mimeType) {
     return [
       "image/jpeg",
       "image/png",
@@ -357,7 +357,7 @@ class ZipBatchWriter {
       "audio/mpeg",
       "application/zip",
       "application/pdf",
-    ].includes(value);
+    ].includes(mimeType);
   }
   getMetadata() {
     return {
@@ -505,12 +505,12 @@ const exportSectionDataGroups = [
 ];
 const collectBlobEntries = async (allData) => {
   const map = new Map();
-  const callback = ({ blobID, metadata, sync, path }) => {
-    const value2 = map.get(blobID);
-    if (value2) {
-      value2.metadata = value2.metadata || metadata;
-      value2.sync = value2.sync?.url ? value2.sync : sync;
-      value2.blobPaths.push(path);
+  const addBlobEntry = ({ blobID, metadata, sync, path }) => {
+    const existingEntry = map.get(blobID);
+    if (existingEntry) {
+      existingEntry.metadata = existingEntry.metadata || metadata;
+      existingEntry.sync = existingEntry.sync?.url ? existingEntry.sync : sync;
+      existingEntry.blobPaths.push(path);
       return;
     }
     const options = {
@@ -525,7 +525,7 @@ const collectBlobEntries = async (allData) => {
     allData.chats.forEach((chat, index) => {
       collectSyncedBlobs(chat).forEach((syncedBlob) => {
         const blobID = syncedBlob.blobID;
-        callback({
+        addBlobEntry({
           blobID,
           metadata: syncedBlob.metadata,
           sync: {
@@ -540,13 +540,13 @@ const collectBlobEntries = async (allData) => {
   }
   if (Array.isArray(allData.userCharacters)) {
     allData.userCharacters.forEach((userCharacter, index) => {
-      (userCharacter.trainingFiles || []).forEach((trainingFile, index2) => {
+      (userCharacter.trainingFiles || []).forEach((trainingFile, fileIndex) => {
         if (trainingFile?.sync?.blobID) {
-          callback({
+          addBlobEntry({
             blobID: trainingFile.sync.blobID,
             metadata: trainingFile.metadata,
             sync: trainingFile.sync,
-            path: ["userCharacters", index, "trainingFiles", index2],
+            path: ["userCharacters", index, "trainingFiles", fileIndex],
           });
         }
       });
@@ -554,13 +554,13 @@ const collectBlobEntries = async (allData) => {
   }
   if (Array.isArray(allData.folders)) {
     allData.folders.forEach((folder, index) => {
-      (folder.settings?.files || []).forEach((file, index2) => {
+      (folder.settings?.files || []).forEach((file, fileIndex) => {
         if (file?.sync?.blobID) {
-          callback({
+          addBlobEntry({
             blobID: file.sync.blobID,
             metadata: file.metadata,
             sync: file.sync,
-            path: ["folders", index, "settings", "files", index2],
+            path: ["folders", index, "settings", "files", fileIndex],
           });
         }
       });
@@ -572,9 +572,9 @@ const collectBlobEntries = async (allData) => {
       (sync) =>
         sync?.url && new URL(sync.url).origin !== window.location.origin,
     );
-  const map2 = new Map();
+  const presignTokensByBlobID = new Map();
   (await getBlobPresignTokens(filtered)).forEach((blobPresignToken) => {
-    map2.set(blobPresignToken.blobID, blobPresignToken.url);
+    presignTokensByBlobID.set(blobPresignToken.blobID, blobPresignToken.url);
   });
   return Array.from(map.values()).map((item) => ({
     ...item,
@@ -584,7 +584,7 @@ const collectBlobEntries = async (allData) => {
         item.sync?.url &&
         new URL(item.sync.url).origin === window.location.origin
           ? item.sync.url
-          : map2.get(item.sync?.blobID),
+          : presignTokensByBlobID.get(item.sync?.blobID),
     },
   }));
 };

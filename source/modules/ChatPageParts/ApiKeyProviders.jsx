@@ -26,7 +26,7 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
   const [autoFocus, setAutoFocus] = useState(false);
   const [text, setText] = useState("");
   const [isDisabled, setIsDisabled] = useState(false);
-  const [showCenteredRow, setFlag] = useState(false);
+  const [showCenteredRow, setShowCenteredRow] = useState(false);
   const [draftSettings, setDraftSettings] = useState({});
   const { createGenerator } = useGenerator();
   const providerInfoByID = getProviderInfoByID(providerID);
@@ -36,7 +36,7 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
     setAutoFocus(true);
   };
   const [providerSettings, setProviderSettings] = useProviderSettings({});
-  const callback = async () => {
+  const saveApiKeys = async () => {
     setText("");
     setIsDisabled(true);
     try {
@@ -95,7 +95,7 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
   };
   const handleSubmit = async (event) => {
     event.preventDefault();
-    if (await callback()) {
+    if (await saveApiKeys()) {
       setProviderSettings((previousProviderSettings = {}) => ({
         ...previousProviderSettings,
         [providerID]: {
@@ -104,9 +104,9 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
         },
       }));
       setAutoFocus(false);
-      setFlag(true);
+      setShowCenteredRow(true);
       setTimeout(() => {
-        setFlag(false);
+        setShowCenteredRow(false);
       }, 5e3);
       if (onCompleted) {
         onCompleted();
@@ -202,8 +202,8 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
                 provider={providerInfoByID}
                 settings={providerSettings[providerID] || {}}
                 draftSettings={draftSettings}
-                onSettingFieldChange={(event, value) => {
-                  if (value === null) {
+                onSettingFieldChange={(event, fieldValue) => {
+                  if (fieldValue === null) {
                     setDraftSettings((previousDraftSettings) => {
                       const result = {
                         ...previousDraftSettings,
@@ -214,7 +214,7 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
                   } else {
                     setDraftSettings((previousDraftSettings) => ({
                       ...previousDraftSettings,
-                      [event]: value,
+                      [event]: fieldValue,
                     }));
                   }
                 }}

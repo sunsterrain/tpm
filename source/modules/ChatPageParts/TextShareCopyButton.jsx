@@ -7,7 +7,7 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { PillButton } from "../components/ui/PillButton.jsx";
 import { BorderedPre } from "../components/common/BorderedPre.jsx";
 export function TextShareCopyButton({ chatData }) {
-  const [flag, setFlag] = useState(false);
+  const [isCopied, setIsCopied] = useState(false);
   const getMessagesAsTranscript = () =>
     formatMessagesAsTranscript(chatData.messages);
   return (
@@ -20,13 +20,13 @@ export function TextShareCopyButton({ chatData }) {
           data-element-id="text-share-copy-button"
           onClick={() => {
             navigator.clipboard.writeText(getMessagesAsTranscript());
-            setFlag(true);
+            setIsCopied(true);
             setTimeout(() => {
-              setFlag(false);
+              setIsCopied(false);
             }, 2e3);
           }}
         >
-          {flag
+          {isCopied
             ? i18n._({
                 id: "PiH3UR" /* Copied! */,
               })

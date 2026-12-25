@@ -21,9 +21,9 @@ export function ComposerTextArea({
   character,
   setCharacter,
   edittingIndex,
-  sY: sY2,
-  divRef,
-  setFlag,
+  isOutputSettingsOpen,
+  outputSettingsMenuRef,
+  setIsOutputSettingsOpen,
   handleMessageContentUpdate,
   focusTextInput,
   handleSelected,
@@ -49,38 +49,38 @@ export function ComposerTextArea({
   enableBackgroundMode,
   setEnableBackgroundMode,
   renderShortcut,
-  sZ: sZ2,
-  divRef2,
-  setFlag2,
-  aj2,
-  divRef4,
-  ol2,
-  setFlag3,
-  setState,
+  isCharacterListOpen,
+  characterListRef,
+  setIsCharacterListOpen,
+  showPromptSuggestions,
+  promptLibraryRef,
+  selectPrompt,
+  setIsPromptLibraryOpen,
+  setSelectedPrompt,
   setIsOpen,
   textInputRef,
-  setFlag4,
+  setIsInputMultiline,
   onNotification,
-  setFlag5,
+  setIsTextInputFocused,
   handleAttachmentsParsed,
-  setState2,
+  setDraftAttachments,
   draftAttachments: a_2,
   handleThemedButtonClick,
-  callback2,
+  saveEditedMessage,
   content,
   enterToSend,
   isMissing,
   loading,
   handleEditMessage,
   messages,
-  on: on2,
+  cancelEditing,
   isNewChat,
   onNewChatRequested,
   handleThemedButtonClick2,
-  oo2,
+  acceptAutocomplete,
   sidebarOpen,
   isChatFeatureEnabledResult,
-  aW: aW2,
+  isTextInputFocused,
   fontSize2: fontSize,
   maxLength,
 }) {
@@ -131,14 +131,14 @@ export function ComposerTextArea({
           position="relative"
           className={joinClassNames(edittingIndex > -1 ? "editing" : "")}
         >
-          {edittingIndex === -1 && sY2 ? (
+          {edittingIndex === -1 && isOutputSettingsOpen ? (
             <div
-              ref={divRef}
+              ref={outputSettingsMenuRef}
               className="h-fit mx-0 p-2 ring-1 ring-slate-200 dark:ring-white/[15%] dark:bg-[--main-dark-popup-color] z-50 w-[calc(100vw-2rem)] sm:w-[330px] rounded-xl bg-white shadow-lg focus:outline-none dark:bg-zinc-900 overflow-hidden absolute bottom-full start-0 -translate-y-2"
             >
               <ChatSearch
                 onEscape={({ reset } = {}) => {
-                  setFlag(false);
+                  setIsOutputSettingsOpen(false);
                   if (reset) {
                     handleMessageContentUpdate("");
                   }
@@ -214,15 +214,15 @@ export function ComposerTextArea({
               />
             </div>
           ) : null}
-          {edittingIndex === -1 && sZ2 && (
+          {edittingIndex === -1 && isCharacterListOpen && (
             <div
-              ref={divRef2}
+              ref={characterListRef}
               className="flex flex-col gap-y-3 antialiased p-3 w-full h-fit bg-white dark:bg-[--main-dark-popup-color] overflow-hidden border border-slate-200 dark:border-white/[15%] rounded-[18px] shadow-lg absolute bottom-full start-0"
             >
               <AgentCombobox
                 systemCharacters={systemCharacters}
                 onEscape={({ reset } = {}) => {
-                  setFlag2(false);
+                  setIsCharacterListOpen(false);
                   focusTextInput();
                 }}
                 onSelected={(event) => {
@@ -248,23 +248,23 @@ export function ComposerTextArea({
               />
             </div>
           )}
-          {edittingIndex === -1 && aj2 ? (
+          {edittingIndex === -1 && showPromptSuggestions ? (
             <div
-              ref={divRef4}
+              ref={promptLibraryRef}
               className="flex flex-col gap-y-3 antialiased p-3 w-full h-fit bg-white dark:bg-[--main-dark-popup-color] overflow-hidden border border-slate-200 dark:border-white/[15%] rounded-[18px] shadow-lg absolute bottom-full start-0"
             >
               <PromptCombobox
                 onApply={(event) => {
-                  ol2(event);
-                  setFlag3(false);
+                  selectPrompt(event);
+                  setIsPromptLibraryOpen(false);
                 }}
                 orgPrompts={orgPrompts}
                 onEscape={({ reset } = {}) => {
-                  setFlag3(false);
+                  setIsPromptLibraryOpen(false);
                   focusTextInput();
                 }}
                 onPreview={(event) => {
-                  setState(event);
+                  setSelectedPrompt(event);
                   setIsOpen(true);
                 }}
               />
@@ -279,21 +279,23 @@ export function ComposerTextArea({
               const style = window.getComputedStyle(current);
               const amount =
                 parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
-              const amount2 =
+              const borderHeight =
                 parseFloat(style.borderTopWidth) +
                 parseFloat(style.borderBottomWidth);
-              const event2 =
+              const contentHeight =
                 style.boxSizing === "border-box"
-                  ? event - amount - amount2
+                  ? event - amount - borderHeight
                   : event;
-              setFlag4((rowHeight > 0 ? event2 / rowHeight : 0) >= 2.5);
+              setIsInputMultiline(
+                (rowHeight > 0 ? contentHeight / rowHeight : 0) >= 2.5,
+              );
             }}
             onFocus={() => {
               onNotification?.(false);
-              setFlag5(true);
+              setIsTextInputFocused(true);
             }}
             onBlur={() => {
-              setFlag5(false);
+              setIsTextInputFocused(false);
             }}
             onPaste={async (event) => {
               if (
@@ -333,7 +335,7 @@ export function ComposerTextArea({
                   return;
                 }
                 try {
-                  setState2(
+                  setDraftAttachments(
                     [
                       ...a_2,
                       ...(await Promise.all(
@@ -379,7 +381,7 @@ export function ComposerTextArea({
                   event.altKey &&
                   edittingIndex > -1
                 ) {
-                  callback2({
+                  saveEditedMessage({
                     edittingIndex,
                     content,
                     attachmentFiles: a_2,
@@ -403,7 +405,7 @@ export function ComposerTextArea({
                 }
                 if (event.key === "Escape" && edittingIndex > -1) {
                   event.preventDefault();
-                  on2();
+                  cancelEditing();
                   return;
                 }
                 if (event.key === "Escape" && character) {
@@ -416,14 +418,14 @@ export function ComposerTextArea({
                   onNewChatRequested();
                   return;
                 }
-                if (event.key === "Escape" && sZ2) {
+                if (event.key === "Escape" && isCharacterListOpen) {
                   event.preventDefault();
-                  setFlag2(false);
+                  setIsCharacterListOpen(false);
                   return;
                 }
-                if (event.key === "Escape" && sY2) {
+                if (event.key === "Escape" && isOutputSettingsOpen) {
                   event.preventDefault();
-                  setFlag(false);
+                  setIsOutputSettingsOpen(false);
                   return;
                 }
                 if (event.key === "Escape" && loading && !content) {
@@ -431,7 +433,7 @@ export function ComposerTextArea({
                   handleThemedButtonClick2();
                   return;
                 }
-                if (event.key === "Tab" && content && oo2()) {
+                if (event.key === "Tab" && content && acceptAutocomplete()) {
                   event.preventDefault();
                 }
               }
@@ -443,19 +445,19 @@ export function ComposerTextArea({
             onChange={(event) => {
               const inputValue = event.target.value || "";
               if (inputValue === "/" && edittingIndex === -1) {
-                setFlag(true);
+                setIsOutputSettingsOpen(true);
               }
               if (
                 isChatFeatureEnabledResult &&
                 (inputValue.endsWith(" @") || inputValue === "@") &&
                 edittingIndex === -1
               ) {
-                setFlag2(true);
+                setIsCharacterListOpen(true);
               }
               handleMessageContentUpdate(inputValue);
             }}
             placeholder={
-              aW2
+              isTextInputFocused
                 ? isChatFeatureEnabled("commandK", chatFeatures)
                   ? isChatFeatureEnabledResult
                     ? i18n._({

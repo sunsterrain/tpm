@@ -9,27 +9,27 @@ export function toPlainChatMessages(items) {
     .map((item) => {
       if (Array.isArray(item.content)) {
         const joined = item.content
-          .filter((item2) => item2.type !== "text")
-          .map((item2) => {
+          .filter((part) => part.type !== "text")
+          .map((attachmentPart) => {
             let text = "";
-            if (item2.metadata?.name) {
-              text += "File " + item2.metadata.name;
+            if (attachmentPart.metadata?.name) {
+              text += "File " + attachmentPart.metadata.name;
             } else {
-              text += "Type: " + item2.type;
+              text += "Type: " + attachmentPart.type;
             }
-            if (item2.metadata?.type) {
-              text += ` (${item2.metadata.type})`;
+            if (attachmentPart.metadata?.type) {
+              text += ` (${attachmentPart.metadata.type})`;
             }
             return text;
           })
-          .map((item2) => ` - [${item2}]`)
+          .map((attachmentLabel) => ` - [${attachmentLabel}]`)
           .join("\n");
         return {
           ...item,
           content:
             item.content
-              .filter((item2) => item2.type === "text" && item2.text)
-              .map((item2) => item2.text)
+              .filter((part) => part.type === "text" && part.text)
+              .map((textPart) => textPart.text)
               .join("\n") +
             (joined
               ? `

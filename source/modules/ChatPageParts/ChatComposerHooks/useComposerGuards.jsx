@@ -14,9 +14,9 @@ export function useComposerGuards({
   authenticated,
   persistMessages,
   scrollChatTo,
-  callback23,
-  callback27,
-  callback28,
+  createResponseGenerator,
+  generateMultiResponse,
+  subscribeToGenerator,
   chatController,
   chatID,
   chatRuntimeContext,
@@ -28,17 +28,17 @@ export function useComposerGuards({
   fallbackCharacter,
   i18n,
   inputQueue,
-  canUseOwnKeys: isMissing,
-  items5,
+  canUseOwnKeys,
+  pluginsInUse,
   modelInfo,
   onUnauthorized,
   queueDelaySeconds,
   selectedMultimodelIDs,
-  setFlag7: setFlag,
+  setIsLicenseRequired,
   setInputQueue,
   setPlugin,
   setText,
-  setText2,
+  setAgentErrorType,
   draftAttachments,
   pendingUploads,
   activeThinkingOptions,
@@ -46,7 +46,7 @@ export function useComposerGuards({
   activeMemorySettings,
   activeModelParameters,
 }) {
-  const callback30 = useCallback(
+  const getActiveResponseGenerators = useCallback(
     () =>
       chatController
         .getActiveGenerators()
@@ -63,7 +63,7 @@ export function useComposerGuards({
         }, {}),
     [chatController],
   );
-  const callback31 = useCallback(
+  const requestMultiResponses = useCallback(
     (historyMessages, { queuedMessages = [] } = {}) => {
       let listEntry2;
       const listEntry = historyMessages[historyMessages.length - 1];
@@ -81,13 +81,13 @@ export function useComposerGuards({
         };
         persistMessages((items) => [...items, listEntry2]);
       }
-      const callback30Result = callback30();
+      const activeResponseGenerators = getActiveResponseGenerators();
       const queuedMessages2 = [...(inputQueue || []), ...queuedMessages];
       for (const item of (setInputQueue([]),
       chatController.setLoading(true),
       listEntry2.responses)) {
-        if (!callback30Result[item.id]) {
-          callback27({
+        if (!activeResponseGenerators[item.id]) {
+          generateMultiResponse({
             response: item,
             messageUUID: listEntry2.uuid,
             historyMessages: handleHistoryMessagesResponseID({
@@ -101,9 +101,9 @@ export function useComposerGuards({
     },
     [
       persistMessages,
-      callback27,
+      generateMultiResponse,
       chatController,
-      callback30,
+      getActiveResponseGenerators,
       selectedMultimodelIDs,
       inputQueue,
     ],
@@ -113,9 +113,9 @@ export function useComposerGuards({
       generateMainResponse(
         {
           scrollChatTo,
-          callback23,
-          callback28,
-          callback34,
+          createResponseGenerator,
+          subscribeToGenerator,
+          clearErrors,
           chatController,
           chatID,
           currentFolder,
@@ -125,8 +125,8 @@ export function useComposerGuards({
           fallbackCharacter,
           i18n,
           inputQueue,
-          canUseOwnKeys: isMissing,
-          items5,
+          canUseOwnKeys,
+          pluginsInUse,
           modelInfo,
           queueDelaySeconds,
           setPlugin,
@@ -139,16 +139,16 @@ export function useComposerGuards({
         ...args,
       ),
     [
-      callback28,
-      isMissing,
+      subscribeToGenerator,
+      canUseOwnKeys,
       fallbackCharacter,
       chatID,
       activeModelParameters,
-      callback23,
+      createResponseGenerator,
       currentFolder,
       currentUserProfile,
       enableKB,
-      items5,
+      pluginsInUse,
       i18n,
       inputQueue,
       scrollChatTo,
@@ -161,16 +161,16 @@ export function useComposerGuards({
       enhancedRendering,
     ],
   );
-  const value33 = useMemo(
+  const isProviderConfigured = useMemo(
     () =>
       !modelInfo.providerID || checkProviderConfigured(modelInfo.providerID),
     [modelInfo?.providerID, checkProviderConfigured],
   );
-  const callback33 = ({ allowPendingAttachments = false } = {}) => {
+  const ensureReadyToSend = ({ allowPendingAttachments = false } = {}) => {
     if (!pendingUploads.size || allowPendingAttachments)
       return !authenticated && onUnauthorized
         ? void onUnauthorized()
-        : !!value33 ||
+        : !!isProviderConfigured ||
             void (!authenticated && onUnauthorized
               ? onUnauthorized()
               : (window.document.getElementById("enter-api-key-btn")?.click(),
@@ -181,13 +181,13 @@ export function useComposerGuards({
                 ),
                 scrollChatTo(undefined, true, "after_enter_apikey")));
   };
-  const callback34 = () => {
+  const clearErrors = () => {
     setText("");
-    setText2("");
+    setAgentErrorType("");
   };
-  const callback35 = () =>
-    (callback34(),
-    setFlag(false),
+  const ensureLicensedFeatures = () =>
+    (clearErrors(),
+    setIsLicenseRequired(false),
     fallbackCharacter &&
       fallbackCharacter.premium &&
       !chatRuntimeContext.userCanUse("premiumCharacters"))
@@ -196,7 +196,7 @@ export function useComposerGuards({
             id: "QJz_m1" /* Please buy a license to start chatting with this character. */,
           }),
         ),
-        setFlag(true),
+        setIsLicenseRequired(true),
         setTimeout(() => {
           scrollChatTo(undefined, true, "after_premium_character_error");
         }, 300),
@@ -209,7 +209,7 @@ export function useComposerGuards({
               id: "tb6hYw" /* Uploading images requires a license with the Premium plan. Please buy or upgrade your lice... */,
             }),
           ),
-          setFlag(true),
+          setIsLicenseRequired(true),
           setTimeout(() => {
             scrollChatTo(undefined, true, "after_vision_error");
           }, 300),
@@ -221,12 +221,12 @@ export function useComposerGuards({
               id: "k39Ghd" /* Uploading documents requires a license. Please buy a license to continue using this featur... */,
             }),
           ),
-          setFlag(true),
+          setIsLicenseRequired(true),
           setTimeout(() => {
             scrollChatTo(undefined, true, "after_upload_documents_error");
           }, 300),
           false);
-  const callback36 = (content) => {
+  const splitQueuedContent = (content) => {
     if (!content || content.indexOf("\n----\n") === -1)
       return {
         content,
@@ -245,13 +245,13 @@ export function useComposerGuards({
     };
   };
   return {
-    callback30,
-    callback31,
-    callback32: getMainResponse,
-    callback33,
-    callback34,
-    callback35,
-    callback36,
-    value33,
+    getActiveResponseGenerators,
+    requestMultiResponses,
+    getMainResponse: getMainResponse,
+    ensureReadyToSend,
+    clearErrors,
+    ensureLicensedFeatures,
+    splitQueuedContent,
+    isProviderConfigured,
   };
 }

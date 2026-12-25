@@ -4,49 +4,49 @@ import { trackVercelEvent } from "../../Account.jsx";
 export async function submitMessage({
   appendReplyAndSubmit,
   findCharacterByTitle,
-  callback33,
-  callback35,
-  callback36,
-  callback37,
+  ensureReadyToSend,
+  ensureLicensedFeatures,
+  splitQueuedContent,
+  saveEditedMessage,
   character,
   content,
   edittingIndex,
   enableBackgroundMode,
-  flag11,
+  isMessageSplitEnabled,
   handleClose,
   handleMessageContentUpdate,
   loading,
-  matches4: matches,
+  isDraftEditorOpen,
   isSendWaitingRef,
   chatUploadsRef,
   setInert,
   setShowFirstMsgTooltip,
-  setDraftAttachments: setState,
+  setDraftAttachments,
   draftAttachments,
   pendingUploads,
-  value32,
+  clientSideModel,
 }) {
   let message;
   if (
     isSendWaitingRef.current ||
     (!content && !draftAttachments.length) ||
-    !callback33({
+    !ensureReadyToSend({
       allowPendingAttachments: true,
     }) ||
-    !callback35() ||
-    (loading && !value32)
+    !ensureLicensedFeatures() ||
+    (loading && !clientSideModel)
   )
     return;
   if (pendingUploads.size || chatUploadsRef.current.pendingAttachmentSet.size) {
     isSendWaitingRef.current = true;
     setInert(true);
-    if (matches) {
+    if (isDraftEditorOpen) {
       handleClose();
     }
     return;
   }
   if (edittingIndex > -1) {
-    callback37({
+    saveEditedMessage({
       edittingIndex,
       content,
       attachmentFiles: draftAttachments,
@@ -65,9 +65,9 @@ export async function submitMessage({
     }),
   );
   const mapped2 = mapped.map(toAttachmentReference);
-  const callback36Result = callback36(content);
-  if (flag11 && callback36Result.queueItems.length) {
-    items = callback36Result.queueItems.map((queueItem) => ({
+  const splitQueuedContentResult = splitQueuedContent(content);
+  if (isMessageSplitEnabled && splitQueuedContentResult.queueItems.length) {
+    items = splitQueuedContentResult.queueItems.map((queueItem) => ({
       content: [
         {
           type: "text",
@@ -81,12 +81,12 @@ export async function submitMessage({
       content: [
         {
           type: "text",
-          text: callback36Result.content,
+          text: splitQueuedContentResult.content,
         },
         ...mapped2,
       ],
     };
-    callback36ResultContent = callback36Result.content;
+    callback36ResultContent = splitQueuedContentResult.content;
   } else
     message = {
       role: "user",
@@ -98,8 +98,10 @@ export async function submitMessage({
         ...mapped2,
       ],
     };
-  const value6 = callback36ResultContent.match(/@\[([^\]]+)\]/)?.[1];
-  const callback22Result = value6 ? findCharacterByTitle(value6) : character;
+  const mentionedTitle = callback36ResultContent.match(/@\[([^\]]+)\]/)?.[1];
+  const callback22Result = mentionedTitle
+    ? findCharacterByTitle(mentionedTitle)
+    : character;
   if (callback22Result) {
     message.inlineCharacterInfo = {
       id: callback22Result.id,
@@ -110,11 +112,11 @@ export async function submitMessage({
     queuedMessages: items,
     attachments: mapped,
   });
-  if (matches) {
+  if (isDraftEditorOpen) {
     handleClose();
   }
   handleMessageContentUpdate("");
-  setState([]);
+  setDraftAttachments([]);
   setShowFirstMsgTooltip?.(false);
   trackVercelEvent("send-message");
   if (callback22Result) {

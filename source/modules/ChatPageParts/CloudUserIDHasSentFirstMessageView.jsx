@@ -17,25 +17,25 @@ export function CloudUserIDHasSentFirstMessageView({
   const [referral, setReferral] = useState(null);
   const [show, setShow] = useState(false);
   const [referralModalState, setReferralModalState] = useReferralModalState({});
-  const [flag, setFlag] = useState(false);
+  const [isReferralDismissed, setIsReferralDismissed] = useState(false);
   const ref = useRef(null);
   const timerRef = useRef(null);
   useEffect(() => {
     if (!cloudUserID) {
       setReferral(null);
-      setFlag(false);
+      setIsReferralDismissed(false);
       ref.current = null;
       return;
     }
     if (ref.current === cloudUserID || isAnonymousCloudUser()) return;
     ref.current = cloudUserID;
-    let flag2 = false;
+    let isCancelled = false;
     (async () => {
       try {
         const response = await fetch("/api/cloud/me");
         if (!response.ok) return;
         const data = await response.json();
-        if (!flag2) {
+        if (!isCancelled) {
           setReferral(data.referral || null);
         }
       } catch (error) {
@@ -43,13 +43,13 @@ export function CloudUserIDHasSentFirstMessageView({
       }
     })();
     return () => {
-      flag2 = true;
+      isCancelled = true;
     };
   }, [cloudUserID]);
   useEffect(() => {
     if (
       !show &&
-      !flag &&
+      !isReferralDismissed &&
       (function ({
         referral,
         modalState,
@@ -109,7 +109,7 @@ export function CloudUserIDHasSentFirstMessageView({
     isStreaming,
     isInCheckout,
     show,
-    flag,
+    isReferralDismissed,
     requestShowTip,
     setReferralModalState,
   ]);
@@ -126,7 +126,7 @@ export function CloudUserIDHasSentFirstMessageView({
             ...(previousReferralModalState || {}),
             snoozeUntil: Date.now() + 12096e5,
           }));
-          setFlag(true);
+          setIsReferralDismissed(true);
           setShow(false);
         }}
         onDismissForever={() => {
@@ -137,7 +137,7 @@ export function CloudUserIDHasSentFirstMessageView({
             ...(previousReferralModalState || {}),
             dismissedForever: true,
           }));
-          setFlag(true);
+          setIsReferralDismissed(true);
           setShow(false);
         }}
       />

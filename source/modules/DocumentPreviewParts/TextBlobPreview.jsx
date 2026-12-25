@@ -20,26 +20,26 @@ export function TextBlobPreview({
   const [state, setState] = useState(null);
   const matches = blob.size > 1e6;
   useEffect(() => {
-    let flag = false;
+    let isCancelled = false;
     blob
       .slice(0, 1e6)
       .text()
       .then(
         (result) => {
-          if (!flag) {
+          if (!isCancelled) {
             setState(result);
             onLoad();
           }
         },
         (error) => {
-          if (!flag) {
+          if (!isCancelled) {
             console.error("Failed to read text attachment:", error);
             onError();
           }
         },
       );
     return () => {
-      flag = true;
+      isCancelled = true;
     };
   }, [blob, onLoad, onError]);
   if (state === null) return null;

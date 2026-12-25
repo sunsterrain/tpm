@@ -25,20 +25,20 @@ import { Row } from "../../components/ui/Row.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { OrDivider } from "../../components/blocks/OrDivider.jsx";
 export function OrgLoginPanel({
-  value,
+  value: isSsoSelected,
   hostConfig,
   isMissing,
-  el,
-  value2,
-  r: value3,
+  showEmailLogin,
+  value2: isCodeSent,
+  r: email,
   styledTextInputRef,
-  m: value4,
-  value5,
+  m: isBusy,
+  value5: loginCode,
   setText,
   handleThemedButtonClick,
-  p: value6,
+  p: useAltLogin,
   setFlag,
-  d: callback3,
+  d: setIsCodeSent,
   organizationLoginFailedMessage,
   styledTextInputRef2,
   passkeySignIn,
@@ -52,15 +52,15 @@ export function OrgLoginPanel({
   handleCloudLoginCaptchaOff,
   handleCloudLoginCaptchaError,
   refreshKey,
-  y: value8,
+  y: unverifiedOrg,
   handleThemedButtonClick3,
-  N10,
+  isSubmitting,
   organizationLoginFailedMessage2,
   isQueued,
-  W10,
+  hasCaptchaError,
   message,
-  value9,
-  w: callback5,
+  value9: emailLoginRequested,
+  setEmailLoginRequested,
   setState2,
   setFlag2,
   isMissing3,
@@ -72,7 +72,7 @@ export function OrgLoginPanel({
       fullWidth
       className="max-w-md"
     >
-      {value ? (
+      {isSsoSelected ? (
         <OrgLoginSsoConnectionButton hostConfig={hostConfig} />
       ) : (
         <div>
@@ -86,9 +86,9 @@ export function OrgLoginPanel({
               ) : null}
             </Stack>
           ) : null}
-          {el ? (
+          {showEmailLogin ? (
             <>
-              {value2 ? (
+              {isCodeSent ? (
                 <div data-element-id="org-login-code-panel">
                   <Stack my="4">
                     <MutedText>
@@ -108,7 +108,7 @@ export function OrgLoginPanel({
                     >
                       <Account_WidthHeightView8 className="h-4 w-4 shrink-0 text-slate-500 dark:text-slate-400" />
                       <Text minZero className="break-all">
-                        {value3}
+                        {email}
                       </Text>
                     </CenteredRow>
                     <Stack mb="2" className={joinClassNames(FIELD_LABEL_CLASS)}>
@@ -118,9 +118,9 @@ export function OrgLoginPanel({
                       data-element-id="org-login-code-input"
                       ref={styledTextInputRef}
                       type="text"
-                      disabled={value4}
+                      disabled={isBusy}
                       placeholder="XXXXXXXX"
-                      value={value5}
+                      value={loginCode}
                       onChange={(event) => setText(event.target.value)}
                       onKeyDown={(event) => {
                         if (event.key === "Enter") {
@@ -130,7 +130,8 @@ export function OrgLoginPanel({
                       }}
                     />
                   </Stack>
-                  {!hostConfig.alternativeLoginSupported || value6 ? null : (
+                  {!hostConfig.alternativeLoginSupported ||
+                  useAltLogin ? null : (
                     <MutedText>
                       <Trans
                         id="4-9ATe"
@@ -141,7 +142,7 @@ export function OrgLoginPanel({
                               className={INLINE_LINK_CLASS}
                               onClick={() => {
                                 setFlag(true);
-                                callback3(false);
+                                setIsCodeSent(false);
                               }}
                             />
                           ),
@@ -166,17 +167,17 @@ export function OrgLoginPanel({
                       className="!h-11 grow !text-sm"
                       theme="slate"
                       onClick={handleThemedButtonClick}
-                      disabled={value4 || !value5}
+                      disabled={isBusy || !loginCode}
                     >
-                      {value4 ? <LoadingSpinner /> : null}
+                      {isBusy ? <LoadingSpinner /> : null}
                       <Trans id="hQRttt" /* Submit */ />
                     </ThemedButton>
                     <ThemedButton
                       data-element-id="org-login-cancel-code-button"
                       className="!h-11 !text-sm"
                       theme="transparent"
-                      onClick={() => callback3(false)}
-                      disabled={value4}
+                      onClick={() => setIsCodeSent(false)}
+                      disabled={isBusy}
                     >
                       <Trans id="dEgA5A" /* Cancel */ />
                     </ThemedButton>
@@ -184,7 +185,7 @@ export function OrgLoginPanel({
                 </div>
               ) : (
                 <div>
-                  {value6 ? (
+                  {useAltLogin ? (
                     <Row
                       align="start"
                       gap="2"
@@ -212,7 +213,7 @@ export function OrgLoginPanel({
                       }
                       disabled={signingIn || !allowChangeEmail}
                       placeholder="example@gmail.com"
-                      value={value3}
+                      value={email}
                       onChange={(event) => {
                         setState(event.target.value);
                         cancelQueuedSend();
@@ -235,7 +236,7 @@ export function OrgLoginPanel({
                       />
                     </Stack>
                   ) : null}
-                  {value8 ? (
+                  {unverifiedOrg ? (
                     <Row
                       role="alert"
                       align="start"
@@ -245,11 +246,11 @@ export function OrgLoginPanel({
                     >
                       <Account_WidthHeightView8 className="mt-0.5 h-4 w-4 shrink-0" />
                       <Stack minZero grow>
-                        {value8.verificationEmailSent ? (
+                        {unverifiedOrg.verificationEmailSent ? (
                           <Trans
                             id="A1e7aR"
                             /* A new verification email has been sent to <0>{0}</0>. Please check your inbox (and spam fo... */ values={{
-                              0: value8.maskedAdminEmail,
+                              0: unverifiedOrg.maskedAdminEmail,
                             }}
                             components={{
                               0: <strong className="break-words" />,
@@ -260,7 +261,7 @@ export function OrgLoginPanel({
                             <Trans
                               id="5hlKro"
                               /* The admin email for this workspace (<0>{0}</0>) has not been verified yet. Check your inbo... */ values={{
-                                0: value8.maskedAdminEmail,
+                                0: unverifiedOrg.maskedAdminEmail,
                               }}
                               components={{
                                 0: <strong className="break-words" />,
@@ -271,9 +272,9 @@ export function OrgLoginPanel({
                                 data-element-id="org-login-resend-verification-button"
                                 className="!h-10 !text-sm"
                                 onClick={handleThemedButtonClick3}
-                                disabled={N10}
+                                disabled={isSubmitting}
                               >
-                                {N10 ? <LoadingSpinner /> : null}
+                                {isSubmitting ? <LoadingSpinner /> : null}
                                 <Trans
                                   id="IN-NvY" /* Send verification email */
                                 />
@@ -301,9 +302,15 @@ export function OrgLoginPanel({
                       className="!h-11 w-full !text-sm"
                       theme="slate"
                       onClick={handleThemedButtonClick2}
-                      disabled={signingIn || isQueued || W10 || !value3 || N10}
+                      disabled={
+                        signingIn ||
+                        isQueued ||
+                        hasCaptchaError ||
+                        !email ||
+                        isSubmitting
+                      }
                     >
-                      {value4 || isQueued ? <LoadingSpinner /> : null}
+                      {isBusy || isQueued ? <LoadingSpinner /> : null}
                       <span>{message}</span>
                     </ThemedButton>
                   </Stack>
@@ -317,7 +324,7 @@ export function OrgLoginPanel({
                           cancelQueuedSend();
                           passkeySignIn.signInWithPasskey();
                         }}
-                        disabled={signingIn || N10}
+                        disabled={signingIn || isSubmitting}
                       >
                         {passkeySignIn.signingIn ? (
                           <LoadingSpinner />
@@ -330,14 +337,14 @@ export function OrgLoginPanel({
                       </ThemedButton>
                     </Stack>
                   ) : null}
-                  {value9 ? (
+                  {emailLoginRequested ? (
                     <Stack mt="3">
                       <ThemedButton
                         data-element-id="org-login-owner-email-back-button"
                         className="!h-11 w-full !text-sm"
                         theme="transparent"
                         onClick={() => {
-                          callback5(false);
+                          setEmailLoginRequested(false);
                           setFlag(false);
                           setState2("");
                         }}
@@ -372,7 +379,7 @@ export function OrgLoginPanel({
         </div>
       )}
       {hostConfig.allowSSOLogin && isMissing ? (
-        value ? (
+        isSsoSelected ? (
           <div className={hostConfig.allowLoginWithEmail ? "" : "mt-8"}>
             {hostConfig.allowLoginWithEmail ? (
               <OrDivider>
@@ -428,7 +435,7 @@ export function OrgLoginPanel({
             data-element-id="org-login-owner-email-link"
             className="underline underline-offset-2 hover:text-slate-900 dark:hover:text-white"
             onClick={() => {
-              callback5(true);
+              setEmailLoginRequested(true);
               setState2("");
             }}
           >
@@ -437,7 +444,7 @@ export function OrgLoginPanel({
         </Stack>
       ) : null}
       {hostConfig.allowSSOLogin ||
-      value9 ||
+      emailLoginRequested ||
       hostConfig.allowLoginWithEmail ||
       hostConfig.allowGoogleLogin ||
       hostConfig.oauthConnections?.length ? null : (

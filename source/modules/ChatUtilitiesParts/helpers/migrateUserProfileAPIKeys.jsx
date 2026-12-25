@@ -5,7 +5,7 @@ export const migrateUserProfileAPIKeys = (userProfiles) => {
       changed: false,
     };
   let changed = false;
-  const record = {
+  const keyFieldsByProvider = {
     openai: "openAIAPIKey",
     anthropic: "anthropicAPIKey",
     google: "geminiAPIKey",
@@ -13,10 +13,10 @@ export const migrateUserProfileAPIKeys = (userProfiles) => {
   return {
     userProfiles: userProfiles.map((userProfile) => {
       if (!userProfile?.assignedAPIKey) return userProfile;
-      const record2 = Object.fromEntries(
-        Object.entries(record)
-          .map(([key, value4]) => {
-            const apiKey = userProfile.assignedAPIKey[value4];
+      const apiKeysByProvider = Object.fromEntries(
+        Object.entries(keyFieldsByProvider)
+          .map(([key, keyFieldName]) => {
+            const apiKey = userProfile.assignedAPIKey[keyFieldName];
             return apiKey
               ? [
                   key,
@@ -36,10 +36,10 @@ export const migrateUserProfileAPIKeys = (userProfiles) => {
       const providerSettings = {
         ...(options.providerSettings || {}),
       };
-      Object.entries(record2).forEach(([key, value4]) => {
+      Object.entries(apiKeysByProvider).forEach(([key, providerKeys]) => {
         providerSettings[key] = {
           ...(providerSettings[key] || {}),
-          ...value4,
+          ...providerKeys,
         };
       });
       return {

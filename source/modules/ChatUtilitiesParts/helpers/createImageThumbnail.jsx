@@ -1,8 +1,8 @@
 export function createImageThumbnail(
   blob,
-  value2 = 350,
-  value3 = 350,
-  value4 = 0.8,
+  maxWidth = 350,
+  maxHeight = 350,
+  quality = 0.8,
 ) {
   return new Promise((resolve) => {
     const element = document.createElement("canvas");
@@ -11,18 +11,18 @@ export function createImageThumbnail(
     image.onload = () => {
       let { width, height } = image;
       if (width > height) {
-        if (width > value2) {
-          height = (height * value2) / width;
-          width = value2;
+        if (width > maxWidth) {
+          height = (height * maxWidth) / width;
+          width = maxWidth;
         }
-      } else if (height > value3) {
-        width = (width * value3) / height;
-        height = value3;
+      } else if (height > maxHeight) {
+        width = (width * maxHeight) / height;
+        height = maxHeight;
       }
       element.width = width;
       element.height = height;
       context.drawImage(image, 0, 0, width, height);
-      element.toBlob(resolve, blob.type, value4);
+      element.toBlob(resolve, blob.type, quality);
     };
     image.src = URL.createObjectURL(blob);
   });

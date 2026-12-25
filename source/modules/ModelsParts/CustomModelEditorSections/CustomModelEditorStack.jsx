@@ -6,12 +6,12 @@ import { ModelHeaders } from "../CustomModelEditorViews/ModelHeaders.jsx";
 export function CustomModelEditorStack({
   Component,
   _,
-  callback,
+  callback: getExamplePlaceholder,
   renderDiv,
   getParameterGroup,
   enabled,
   enabled2,
-  items2,
+  items2: parameterDefinitions,
   locked,
   response,
   setEnabled,
@@ -43,13 +43,13 @@ export function CustomModelEditorStack({
   thinkingSupported: enabled8,
   promptCachingSupported: enabled9,
   providerTools,
-  state18,
+  state18: proxyExpiryHours,
   endpoint,
   to,
   apiType,
   filteredHeaderRows,
   bodyRows,
-  state7,
+  state7: authType,
   filtered,
   pluginSupported: enabled10,
   id,
@@ -66,11 +66,11 @@ export function CustomModelEditorStack({
           getParameterGroup={getParameterGroup}
           locked={locked}
           showClaudeBedrockOption={showClaudeBedrockOption}
-          G10={callback}
+          getExamplePlaceholder={getExamplePlaceholder}
           endpoint={endpoint}
           setState5={setState2}
-          eC={state7}
-          Z10={_}
+          authType={authType}
+          _={_}
           filtered={filtered}
         />
       ) : id === "capabilities" ? (
@@ -78,7 +78,7 @@ export function CustomModelEditorStack({
           enabled2={enabled2}
           setEnabled2={setEnabled2}
           locked={locked}
-          Z10={_}
+          _={_}
           tD={Component}
           enabled={enabled6}
           setState={setState13}
@@ -99,7 +99,7 @@ export function CustomModelEditorStack({
           setState8={setState16}
           providerTools={providerTools}
           setState9={setState17}
-          Q10={items2}
+          Q10={parameterDefinitions}
           getParameterGroup={getParameterGroup}
           apiType={apiType}
           to={to}
@@ -142,7 +142,7 @@ export function CustomModelEditorStack({
       ) : id === "advanced" ? (
         <ModelHeaders
           filteredHeaderRows={filteredHeaderRows}
-          Z10={_}
+          _={_}
           locked={locked}
           setState={setState5}
           bodyRows={bodyRows}
@@ -150,7 +150,7 @@ export function CustomModelEditorStack({
           showProxyOptions={showProxyOptions}
           enabled={enabled}
           setEnabled={setEnabled}
-          eQ={state18}
+          eQ={proxyExpiryHours}
           setState3={setState18}
         />
       ) : undefined}

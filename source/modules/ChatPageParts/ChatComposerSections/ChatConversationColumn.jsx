@@ -23,21 +23,21 @@ export function ChatConversationColumn({
   selectModel,
   focusTextInput,
   getWelcomeMessages,
-  callback32,
-  callback33,
-  callback34,
-  callback35,
-  callback36,
-  callback37,
+  getMainResponse,
+  ensureReadyToSend,
+  clearErrors,
+  ensureLicensedFeatures,
+  splitQueuedContent,
+  saveEditedMessage,
   handleThemedButtonClick,
-  callback40,
-  callback42,
-  callback43,
+  createChatTitle: generateChatTitle,
+  selectPrompt,
+  selectNextPlaceholder,
   handleEditMessage,
   handlePinMessage,
-  callback47,
+  checkIsExampleChat,
   cancelWaitingSend,
-  callback7,
+  openDraftEditor,
   canUseTemporaryChats,
   character,
   chatFeatures,
@@ -52,11 +52,11 @@ export function ChatConversationColumn({
   db,
   deltaMessage,
   divRef,
-  divRef2,
-  chatMessagesScrollerRef: divRef3,
-  divRef4,
-  divRef5,
-  composerContainerRef: divRef6,
+  characterListRef,
+  chatMessagesScrollerRef,
+  promptLibraryRef,
+  composerAreaRef,
+  composerContainerRef,
   dx,
   dy,
   edittingIndex,
@@ -69,15 +69,15 @@ export function ChatConversationColumn({
   fallbackModel,
   findCharacterByID,
   isAppDialogOpen,
-  flag11,
+  isMessageSplitEnabled,
   isVoiceInputButtonOpen,
-  flag2,
-  flag3,
-  flag4,
-  flag5,
-  flag6,
-  flag7,
-  flag8,
+  isHeaderBusy,
+  isOutputSettingsOpen,
+  isCharacterListOpen,
+  hasSeenPromotion,
+  isPromptLibraryOpen,
+  isLicenseRequired,
+  isTextInputFocused,
   fontSize2: fontSize,
   footerMessage,
   getModelInfo,
@@ -96,7 +96,7 @@ export function ChatConversationColumn({
   handleSelectAll,
   handleWebSearchSourcesClick,
   hasUsageLimits,
-  helper4,
+  cancelEditing,
   handleThemedButtonClick2,
   handleAttachmentsParsed,
   handleSelected,
@@ -110,21 +110,21 @@ export function ChatConversationColumn({
   isChatFeatureEnabledResult3,
   isChatFeatureEnabledResult4,
   isDragActive,
-  isMissing10: isMissing,
-  hasOutputSettings: isMissing2,
-  isMissing3,
+  hasDraftContent,
+  hasOutputSettings,
+  shouldShowDraftEditorButton,
   usesManagedKeysOnly: isMissing5,
-  canUseOwnKeys: isMissing6,
-  canToggleThinking: isMissing8,
+  canUseOwnKeys,
+  canToggleThinking,
   isNewChat,
   isTemporaryChat,
   supportedReasoningEfforts,
   loading,
   lookupPluginByCallParam,
-  isAnonymousUser: matches,
-  matches4,
-  matches5,
-  canSelectMessages: matches6,
+  isAnonymousUser,
+  isDraftEditorOpen,
+  isChatInfoOpen,
+  canSelectMessages,
   maxLength,
   memories,
   lastMessage: message,
@@ -174,15 +174,15 @@ export function ChatConversationColumn({
   setEnableBackgroundMode,
   setEnterToSend,
   setFlag,
-  setFlag11,
-  setFlag12,
-  setFlag2,
-  setFlag3,
-  setFlag4,
-  setFlag5,
-  setFlag6,
-  setFlag8,
-  setFlag9,
+  setIsMessageSplitEnabled,
+  setIsVoiceInputOpen,
+  setIsHeaderBusy,
+  setIsOutputSettingsOpen,
+  setIsCharacterListOpen,
+  setHasSeenPromotion,
+  setIsPromptLibraryOpen,
+  setIsTextInputFocused,
+  setIsInputMultiline,
   setHiddenInputActions,
   setIsOpen,
   setIsOpen2,
@@ -195,9 +195,9 @@ export function ChatConversationColumn({
   setPinArtifacts,
   setPlugin,
   setSelectedMessageUUIDs,
-  setState10: setState,
-  setDraftAttachments: setState3,
-  setPendingUploads: setState4,
+  setSelectedPrompt,
+  setDraftAttachments,
+  setPendingUploads,
   showBuyButton,
   showEstimatedCost2: showEstimatedCost,
   showFirstMsgTooltip,
@@ -212,12 +212,12 @@ export function ChatConversationColumn({
   draftAttachments,
   pendingUploads,
   uploadProgressByFile,
-  state6,
+  failedUploads,
   activeThinkingOptions,
   systemCharacters,
   systemModels,
-  text,
-  text2,
+  text: errorText,
+  agentErrorType: agentErrorType,
   align,
   router,
   useClientSideModel,
@@ -226,8 +226,8 @@ export function ChatConversationColumn({
   handleToggleChatInfo,
   messageCharacterLimit,
   updateThinkingOptions,
-  value32,
-  value33,
+  clientSideModel,
+  isProviderConfigured,
   handleClearContext,
   handleDeleteMessage,
   handleRegenerateMessage,
@@ -237,7 +237,7 @@ export function ChatConversationColumn({
   handleToolCallClick,
   handleShowResponseInfo,
   handleCompleted,
-  value44,
+  canContinueResponse,
   setPrimaryResponse,
   handleAddFinalizeResponseClicked,
   handleAddNewResponseClicked,
@@ -247,9 +247,9 @@ export function ChatConversationColumn({
   getGeneratorByResponseID,
   handleForkChat,
   pinnedMessages,
-  value54,
+  openPinnedMessages,
   handleShareChat,
-  value56,
+  shareArtifact: shareArtifact,
   setIsTemporaryChat,
   voiceAutoSend,
   welcomeMessage,
@@ -277,25 +277,25 @@ export function ChatConversationColumn({
         setChatTitle={setChatTitle}
         preloadChatData={preloadChatData}
         onEditChatTitle={onEditChatTitle}
-        value4={flag2}
-        setFlag2={setFlag2}
-        oe2={callback40}
+        isHeaderBusy={isHeaderBusy}
+        setIsHeaderBusy={setIsHeaderBusy}
+        generateChatTitle={generateChatTitle}
         messages={messages}
         showBuyButton={showBuyButton}
         campaign={ActivePromotionHookResult}
         setOpenBuy={setOpenBuy}
-        setFlag3={setFlag5}
-        af2={flag5}
+        setHasSeenPromotion={setHasSeenPromotion}
+        hasSeenPromotion={hasSeenPromotion}
         percentOff={percentOff}
         endDateShort={endDateShort}
         showNavBar={showNavBar}
-        matches={matches5}
+        isChatInfoOpen={isChatInfoOpen}
         handleToggleChatInfo={handleToggleChatInfo}
         handleRegenerateTitleClicked={handleRegenerateTitleClicked}
         modelInfo={modelInfo}
         allowToShowCostEstimation={allowToShowCostEstimation}
         pinnedMessages={pinnedMessages}
-        d$2={value54}
+        openPinnedMessages={openPinnedMessages}
         estimatedCost={estimatedCost}
         handleMessageSelected={handleMessageSelected}
         currentUserProfile={currentUserProfile}
@@ -307,11 +307,11 @@ export function ChatConversationColumn({
         setIsTemporaryChat={setIsTemporaryChat}
         canUseTemporaryChats={canUseTemporaryChats}
         selectMode={selectMode}
-        matches2={matches6}
+        canSelectMessages={canSelectMessages}
         handleExit={handleExit}
       />
       <ConversationBody
-        chatMessagesScrollerRef={divRef3}
+        chatMessagesScrollerRef={chatMessagesScrollerRef}
         isTemporaryChat={isTemporaryChat}
         fallbackCharacter={fallbackCharacter}
         isNewChat={isNewChat}
@@ -330,7 +330,7 @@ export function ChatConversationColumn({
         messages={messages}
         allowResetCharacter={allowResetCharacter}
         router={router}
-        callback={callback34}
+        clearErrors={clearErrors}
         allPlugins={allPlugins}
         responseModels={responseModels}
         memories={memories}
@@ -361,7 +361,7 @@ export function ChatConversationColumn({
         selectMode={selectMode}
         selectedMessageUUIDs={selectedMessageUUIDs}
         setSelectedMessageUUIDs={setSelectedMessageUUIDs}
-        matches={matches6}
+        canSelectMessages={canSelectMessages}
         handleExit={handleExit}
         getGeneratorByResponseID={getGeneratorByResponseID}
         getModelInfo={getModelInfo}
@@ -387,29 +387,29 @@ export function ChatConversationColumn({
         setPrimaryResponse={setPrimaryResponse}
         selectArtifact={selectArtifact}
         setPinArtifacts={setPinArtifacts}
-        matches2={matches}
-        dJ={value56}
-        composerContainerRef={divRef6}
+        isAnonymousUser={isAnonymousUser}
+        shareArtifact={shareArtifact}
+        composerContainerRef={composerContainerRef}
         plugin={plugin}
         setPlugin={setPlugin}
-        lX={callback32}
+        getMainResponse={getMainResponse}
         skippedMessagesCount={skippedMessagesCount}
         searchEngine={searchEngine}
-        dv2={callback47}
+        checkIsExampleChat={checkIsExampleChat}
         useClientSideModel={useClientSideModel}
         handleCompleted={handleCompleted}
         content={content3}
-        d_2={value44}
-        callback2={callback33}
-        callback3={callback35}
+        canContinueResponse={canContinueResponse}
+        ensureReadyToSend={ensureReadyToSend}
+        ensureLicensedFeatures={ensureLicensedFeatures}
         message={message}
         appendReplyAndSubmit={appendReplyAndSubmit}
-        eP={text}
-        value3={value33}
-        aS={flag7}
+        errorText={errorText}
+        isProviderConfigured={isProviderConfigured}
+        isLicenseRequired={isLicenseRequired}
         isMissing={isMissing5}
         modelInfo2={modelInfo2}
-        eT={text2}
+        agentErrorType={agentErrorType}
         os={os}
         handleRegenerate={handleRegenerate}
         setOpenBuy={setOpenBuy}
@@ -438,16 +438,16 @@ export function ChatConversationColumn({
         />
       ) : null}
       <div
-        ref={divRef5}
+        ref={composerAreaRef}
         className={joinClassNames(
           "z-30 transition-all duration-300 px-4",
-          callback47() ||
+          checkIsExampleChat() ||
             (requireSelectCharacterBeforeChat &&
               !fallbackCharacter &&
               isNewChat)
             ? "hidden"
             : "",
-          selectMode || matches4 ? "hidden" : "",
+          selectMode || isDraftEditorOpen ? "hidden" : "",
         )}
       >
         <ChatComposerSection
@@ -459,34 +459,34 @@ export function ChatConversationColumn({
           buttonRef2={buttonRef2}
           selectModel={selectModel}
           focusTextInput={focusTextInput}
-          callback33={callback33}
-          callback36={callback36}
-          callback37={callback37}
+          ensureReadyToSend={ensureReadyToSend}
+          splitQueuedContent={splitQueuedContent}
+          saveEditedMessage={saveEditedMessage}
           handleThemedButtonClick={handleThemedButtonClick}
-          callback42={callback42}
-          callback43={callback43}
+          selectPrompt={selectPrompt}
+          selectNextPlaceholder={selectNextPlaceholder}
           handleEditMessage={handleEditMessage}
           cancelWaitingSend={cancelWaitingSend}
-          callback7={callback7}
+          openDraftEditor={openDraftEditor}
           character={character}
           chatFeatures={chatFeatures}
           content={content}
           contentWidth3={contentWidth}
           divRef={divRef}
-          divRef2={divRef2}
-          divRef4={divRef4}
+          characterListRef={characterListRef}
+          promptLibraryRef={promptLibraryRef}
           edittingIndex={edittingIndex}
           enableBackgroundMode={enableBackgroundMode}
           enableKB={enableKB}
           enterToSend={enterToSend}
           fallbackCharacter={fallbackCharacter}
           fallbackModel={fallbackModel}
-          flag11={flag11}
+          isMessageSplitEnabled={isMessageSplitEnabled}
           isVoiceInputButtonOpen={isVoiceInputButtonOpen}
-          flag3={flag3}
-          flag4={flag4}
-          flag6={flag6}
-          flag8={flag8}
+          isOutputSettingsOpen={isOutputSettingsOpen}
+          isCharacterListOpen={isCharacterListOpen}
+          isPromptLibraryOpen={isPromptLibraryOpen}
+          isTextInputFocused={isTextInputFocused}
           fontSize2={fontSize}
           footerMessage={footerMessage}
           getModelInfo={getModelInfo}
@@ -496,7 +496,7 @@ export function ChatConversationColumn({
           handleModelsSelected={handleModelsSelected}
           handleRegenerate={handleRegenerate}
           hasUsageLimits={hasUsageLimits}
-          helper4={helper4}
+          cancelEditing={cancelEditing}
           handleThemedButtonClick2={handleThemedButtonClick2}
           handleAttachmentsParsed={handleAttachmentsParsed}
           handleSelected={handleSelected}
@@ -506,11 +506,11 @@ export function ChatConversationColumn({
           isChatFeatureEnabledResult3={isChatFeatureEnabledResult3}
           isChatFeatureEnabledResult4={isChatFeatureEnabledResult4}
           isDragActive={isDragActive}
-          isMissing10={isMissing}
-          hasOutputSettings={isMissing2}
-          isMissing3={isMissing3}
-          canUseOwnKeys={isMissing6}
-          canToggleThinking={isMissing8}
+          hasDraftContent={hasDraftContent}
+          hasOutputSettings={hasOutputSettings}
+          shouldShowDraftEditorButton={shouldShowDraftEditorButton}
+          canUseOwnKeys={canUseOwnKeys}
+          canToggleThinking={canToggleThinking}
           isNewChat={isNewChat}
           supportedReasoningEfforts={supportedReasoningEfforts}
           loading={loading}
@@ -536,21 +536,21 @@ export function ChatConversationColumn({
           setCharacter={setCharacter}
           setEnableBackgroundMode={setEnableBackgroundMode}
           setEnterToSend={setEnterToSend}
-          setFlag11={setFlag11}
-          setFlag12={setFlag12}
-          setFlag3={setFlag3}
-          setFlag4={setFlag4}
-          setFlag6={setFlag6}
-          setFlag8={setFlag8}
-          setFlag9={setFlag9}
+          setIsMessageSplitEnabled={setIsMessageSplitEnabled}
+          setIsVoiceInputOpen={setIsVoiceInputOpen}
+          setIsOutputSettingsOpen={setIsOutputSettingsOpen}
+          setIsCharacterListOpen={setIsCharacterListOpen}
+          setIsPromptLibraryOpen={setIsPromptLibraryOpen}
+          setIsTextInputFocused={setIsTextInputFocused}
+          setIsInputMultiline={setIsInputMultiline}
           setHiddenInputActions={setHiddenInputActions}
           setIsOpen={setIsOpen}
           setIsOpen4={setIsOpen4}
           setIsOpen6={setIsOpen6}
           setOpenEditorClicked={setOpenEditorClicked}
-          setState10={setState}
-          setDraftAttachments={setState3}
-          setPendingUploads={setState4}
+          setSelectedPrompt={setSelectedPrompt}
+          setDraftAttachments={setDraftAttachments}
+          setPendingUploads={setPendingUploads}
           showBuyButton={showBuyButton}
           showEstimatedCost2={showEstimatedCost}
           showFirstMsgTooltip={showFirstMsgTooltip}
@@ -558,14 +558,14 @@ export function ChatConversationColumn({
           draftAttachments={draftAttachments}
           pendingUploads={pendingUploads}
           uploadProgressByFile={uploadProgressByFile}
-          state6={state6}
+          failedUploads={failedUploads}
           activeThinkingOptions={activeThinkingOptions}
           systemCharacters={systemCharacters}
           systemModels={systemModels}
           attachmentTotals={attachmentTotals}
           messageCharacterLimit={messageCharacterLimit}
           updateThinkingOptions={updateThinkingOptions}
-          value32={value32}
+          clientSideModel={clientSideModel}
           voiceAutoSend={voiceAutoSend}
         />
       </div>

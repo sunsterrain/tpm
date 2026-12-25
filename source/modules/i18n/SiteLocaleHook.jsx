@@ -10,11 +10,11 @@ function useSiteLocale() {
   const pageLocale = SiteLocaleAndPathUtilities.getSiteLocaleFromPath(
     router.asPath,
   );
-  const [value3] = SiteLocaleAndPathUtilities.removeSiteLocaleFromPath(
+  const [pathname] = SiteLocaleAndPathUtilities.removeSiteLocaleFromPath(
     router.asPath,
   ).split(/[?#]/);
   const isMarketingPage =
-    SiteLocaleAndPathUtilities.isLocalizedMarketingPath(value3);
+    SiteLocaleAndPathUtilities.isLocalizedMarketingPath(pathname);
   const { i18n } = useLingui();
   const locale = i18n.locale;
   const localizeHref = useCallback(
@@ -50,9 +50,9 @@ function SpriteImage({ src, alt = "", className }) {
         decoding="async"
       />
     );
-  const [value2, value3, value4] = image;
+  const [sheetIndex, spriteX, spriteY] = image;
   const { url, width, height, imageWidth, imageHeight } =
-    SpriteSheetManifest.sheets[value2];
+    SpriteSheetManifest.sheets[sheetIndex];
   return (
     <span
       role={alt ? "img" : undefined}
@@ -63,7 +63,7 @@ function SpriteImage({ src, alt = "", className }) {
         backgroundImage: `url(${url})`,
         aspectRatio: `${imageWidth} / ${imageHeight}`,
         backgroundSize: `${(width / imageWidth) * 100}% ${(height / imageHeight) * 100}%`,
-        backgroundPosition: `${(value3 / (width - imageWidth)) * 100}% ${(value4 / (height - imageHeight)) * 100}%`,
+        backgroundPosition: `${(spriteX / (width - imageWidth)) * 100}% ${(spriteY / (height - imageHeight)) * 100}%`,
         backgroundRepeat: "no-repeat",
       }}
     />

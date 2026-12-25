@@ -10,7 +10,7 @@ export function generateMultiResponse(
     enableKB,
     enhancedRendering,
     fallbackCharacter,
-    canUseOwnKeys: isMissing,
+    canUseOwnKeys,
     composerSettingsItems,
     queueDelaySeconds,
     activeThinkingOptions,
@@ -19,30 +19,30 @@ export function generateMultiResponse(
   },
   { response, messageUUID, historyMessages, queuedMessages } = {},
 ) {
-  const callback24Result = getActiveModelParameters({
+  const activeModelParameters = getActiveModelParameters({
     modelID: response.model,
   });
-  const callback23Result = getResponseGenerator({
+  const responseGenerator = getResponseGenerator({
     metadata: {
       type: "GEN_MULTI_RESPONSE",
       responseID: response.id,
       messageUUID,
     },
-    customSystemPrompt: callback24Result.systemMessage,
+    customSystemPrompt: activeModelParameters.systemMessage,
   });
   chatController.setMultiResponseGenerator({
-    generator: callback23Result,
+    generator: responseGenerator,
     responseID: response.id,
     messageUUID,
     getErrorMessage,
   });
-  callback23Result.run({
+  responseGenerator.run({
     model: response.model,
     agentID: fallbackCharacter?.id,
     pluginUUIDs: composerSettingsItems.map(
       (composerSettingsItem) => composerSettingsItem.uuid,
     ),
-    generationParams: callback24Result,
+    generationParams: activeModelParameters,
     historyMessages,
     contextVariables: {
       chatID,
@@ -53,7 +53,7 @@ export function generateMultiResponse(
     runInBackground: enableBackgroundMode,
     queuedMessages: queuedMessages || [],
     queueDelaySeconds,
-    enableKnowledgeBase: isMissing && enableKB,
+    enableKnowledgeBase: canUseOwnKeys && enableKB,
     memorySettings: activeMemorySettings,
     enableEnhancedRendering: enhancedRendering,
   });

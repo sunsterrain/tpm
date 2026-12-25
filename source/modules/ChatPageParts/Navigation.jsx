@@ -23,9 +23,9 @@ export function Navigation({
   const [savedSidebarOpen, setSavedSidebarOpen] = useSavedSidebarOpen(false);
   const [savedSidebarWidth, setSavedSidebarWidth] = useSavedSidebarWidth(384);
   const [sidebarOpen, setFlag] = useState(false);
-  const [flag2, setFlag2] = useState(false);
+  const [isSidebarReady, setIsSidebarReady] = useState(false);
   const [state, setState] = useState(null);
-  const [flag3, setFlag3] = useState(false);
+  const [isResizing, setIsResizing] = useState(false);
   const ref = useRef(384);
   const [keyboardShortcuts8] = useKeyboardShortcuts8(keyboardShortcuts);
   useMountEffect(() => {
@@ -39,7 +39,7 @@ export function Navigation({
         ? savedSidebarWidth
         : 384;
     setTimeout(() => {
-      setFlag2(true);
+      setIsSidebarReady(true);
     }, 500);
   });
   useEffect(() => {
@@ -59,21 +59,24 @@ export function Navigation({
   const handleMouseDown = useCallback(
     (event) => {
       event.preventDefault();
-      setFlag3(true);
+      setIsResizing(true);
       const element = document.getElementById("nav-handler");
-      const handleMousemove = (value2) => {
-        const value3 = Math.min(
+      const handleMousemove = (pointerEvent) => {
+        const sidebarWidth = Math.min(
           700,
-          Math.max(280, getDirectionalClientX(value2)),
+          Math.max(280, getDirectionalClientX(pointerEvent)),
         );
-        ref.current = value3;
+        ref.current = sidebarWidth;
         if (element) {
-          element.style.setProperty("--sidebar-width", `${value3}px`);
-          element.style.setProperty("--current-sidebar-width", `${value3}px`);
+          element.style.setProperty("--sidebar-width", `${sidebarWidth}px`);
+          element.style.setProperty(
+            "--current-sidebar-width",
+            `${sidebarWidth}px`,
+          );
         }
       };
       const handleMouseup = () => {
-        setFlag3(false);
+        setIsResizing(false);
         setSavedSidebarWidth(ref.current);
         document.removeEventListener("mousemove", handleMousemove);
         document.removeEventListener("mouseup", handleMouseup);
@@ -98,7 +101,7 @@ export function Navigation({
     <div
       id="nav-handler"
       style={{
-        "--sidebar-width": `${flag2 ? savedSidebarWidth : 384}px`,
+        "--sidebar-width": `${isSidebarReady ? savedSidebarWidth : 384}px`,
         "--current-sidebar-width": `${number}px`,
       }}
       className={joinClassNames(
@@ -109,13 +112,13 @@ export function Navigation({
           : "[--workspace-height:0px] [--workspace-width:0px]",
       )}
     >
-      {flag3 ? (
+      {isResizing ? (
         <div className="fixed inset-0 z-[100] cursor-col-resize" />
       ) : null}
       <div
         data-element-id="nav-container"
         style={{
-          ...(!sidebarOpen && !flag3
+          ...(!sidebarOpen && !isResizing
             ? {
                 transition: "width 0.3s, opacity 0.3s, transform 0.3s",
                 transitionTimingFunction: "cubic-bezier(0.4, 0, 0.2, 1)",
@@ -123,14 +126,14 @@ export function Navigation({
             : {}),
         }}
         className={joinClassNames(
-          flag3 ? "" : "transition sm:delay-150 duration-300",
+          isResizing ? "" : "transition sm:delay-150 duration-300",
           "z-[60] fixed w-full pb-[--workspace-height] md:pb-0 bottom-0 start-0",
           renderNav
             ? sidebarOpen
               ? "md:w-[--sidebar-width] bottom-0 top-0 translate-x-0"
               : "md:w-[--workspace-width] bottom-0 top-0 translate-x-[-100%] rtl:translate-x-full md:translate-x-0 rtl:md:translate-x-0"
             : "md:w-[--workspace-width] h-[--workspace-height] md:h-svh",
-          flag2 ? "" : "opacity-0",
+          isSidebarReady ? "" : "opacity-0",
         )}
       >
         {renderWorkspace
@@ -142,7 +145,7 @@ export function Navigation({
         <div
           data-element-id="nav-sidebar-container"
           className={joinClassNames(
-            flag3 ? "" : "transition duration-300",
+            isResizing ? "" : "transition duration-300",
             "overflow-hidden",
             sidebarOpen
               ? "translate-x-0 opacity-100"
@@ -173,22 +176,22 @@ export function Navigation({
         data-element-id="main-content-area"
         className={joinClassNames(
           "flex-1 flex-col md:pb-0",
-          flag3 ? "" : "transition-[padding] duration-300",
+          isResizing ? "" : "transition-[padding] duration-300",
           currentTab === "chat" ? "" : " pb-[--workspace-height]",
           "ps-0 md:ps-[--current-sidebar-width]",
           sidebarOpen && currentTab === "chat" ? "hidden md:flex" : "flex",
         )}
         onTouchMove={(event) => {
           if (!state) return;
-          const number2 = isRtlDocument()
+          const swipeDistance = isRtlDocument()
             ? state.clientX - event.touches[0].clientX
             : event.touches[0].clientX - state.clientX;
           if (
             !(
               2 * Math.abs(event.touches[0].clientY - state.clientY) >
-              Math.abs(number2)
+              Math.abs(swipeDistance)
             ) &&
-            number2 > 40
+            swipeDistance > 40
           ) {
             if (window.getSelection()?.toString?.() === "") {
               setFlag(true);

@@ -11,7 +11,7 @@ export function JsonEditorTextarea({
   onChange,
   jsonObjectOnly = false,
 }) {
-  const [defaultValue2, setValue] = useState(defaultValue);
+  const [defaultValue2, setDefaultValue2] = useState(defaultValue);
   const matches = defaultValue2 !== defaultValue;
   const isMissing =
     !jsonObjectOnly ||
@@ -48,7 +48,7 @@ export function JsonEditorTextarea({
         )}
         value={defaultValue2}
         autoComplete="off"
-        onChange={(event) => setValue(event.target.value)}
+        onChange={(event) => setDefaultValue2(event.target.value)}
       />
       {matches ? (
         <Row justify="start" gap="2" my="2">
@@ -69,7 +69,7 @@ export function JsonEditorTextarea({
           <ActionButton
             data-element-id="json-editor-discard-button"
             onClick={() => {
-              setValue(defaultValue);
+              setDefaultValue2(defaultValue);
             }}
             type="submit"
             variant="danger"

@@ -17,15 +17,15 @@ export function ProviderSettingsActionsMenu({
   onTestConnection,
   onClearSettings,
 }) {
-  const [flag, setFlag] = useState(false);
+  const [isConfirming, setIsConfirming] = useState(false);
   useEffect(() => {
-    if (flag) {
+    if (isConfirming) {
       const setTimeoutResult = setTimeout(() => {
-        setFlag(false);
+        setIsConfirming(false);
       }, 3e3);
       return () => clearTimeout(setTimeoutResult);
     }
-  }, [flag]);
+  }, [isConfirming]);
   if (!canTestConnection && !canClearSettings) return null;
   const text =
     "flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-start text-base transition-colors disabled:opacity-50";
@@ -60,7 +60,7 @@ export function ProviderSettingsActionsMenu({
                 disabled={disabled}
                 onClick={() => {
                   onTestConnection?.();
-                  setFlag(false);
+                  setIsConfirming(false);
                   close();
                 }}
                 className={joinClassNames(
@@ -87,13 +87,13 @@ export function ProviderSettingsActionsMenu({
                 onClick={(event) => {
                   event.preventDefault();
                   event.stopPropagation();
-                  if (flag) {
+                  if (isConfirming) {
                     onClearSettings?.();
-                    setFlag(false);
+                    setIsConfirming(false);
                     close();
                     return;
                   }
-                  setFlag(true);
+                  setIsConfirming(true);
                 }}
                 className={joinClassNames(
                   text,
@@ -104,7 +104,7 @@ export function ProviderSettingsActionsMenu({
                 )}
               >
                 <TrashIcon className="w-5 h-5 shrink-0" />
-                {flag ? (
+                {isConfirming ? (
                   <Trans id="Aqw8Kb" /* Sure? */ />
                 ) : (
                   <Trans id="dKyuDO" /* Clear settings */ />

@@ -2,29 +2,29 @@ import { SAMPLE_PDF_DATA_URL } from "../../Models.jsx";
 import { hasProviderTools } from "../../providers/OpenAIChatCompletionsAdapter.jsx";
 import { providerToolDefinitions } from "../../ChatUtilities.jsx";
 export async function probeModelCapabilities(
-  { getParameterGroup, callback6, setRecord2: setRecord },
+  { getParameterGroup, callback6: runModelTest, setRecord2: setRecord },
   modelInfo,
 ) {
-  const callback8 = async ({ modelInfo, messages, options = {} }) => {
+  const checkSupport = async ({ modelInfo, messages, options = {} }) => {
     try {
       let status;
-      const callback6Result = await callback6({
+      const runModelTestResult = await runModelTest({
         modelInfo,
         messages,
         options,
       });
       if (
-        callback6Result?.status &&
-        ((status = callback6Result.status),
+        runModelTestResult?.status &&
+        ((status = runModelTestResult.status),
         [401, 403, 429].includes(status) || status >= 500)
       ) {
-        console.warn("Capability probe failed", callback6Result);
+        console.warn("Capability probe failed", runModelTestResult);
         return;
       }
       return !!(
-        callback6Result &&
-        callback6Result.response &&
-        !callback6Result.error
+        runModelTestResult &&
+        runModelTestResult.response &&
+        !runModelTestResult.error
       );
     } catch (error) {
       console.warn("Capability probe failed", error);
@@ -33,7 +33,7 @@ export async function probeModelCapabilities(
   };
   const parameterGroup = getParameterGroup(modelInfo.apiType);
   const callback8Result = parameterGroup.includes("promptCachingEnabled")
-    ? callback8({
+    ? checkSupport({
         modelInfo: {
           ...modelInfo,
           promptCachingSupported: true,
@@ -50,10 +50,10 @@ export async function probeModelCapabilities(
         },
       })
     : Promise.resolve(false);
-  const items4 = [
+  const capabilityChecks = [
     [
       "systemMessageSupported",
-      callback8({
+      checkSupport({
         modelInfo: {
           ...modelInfo,
           systemMessageSupported: true,
@@ -72,7 +72,7 @@ export async function probeModelCapabilities(
     ],
     [
       "streamOutputSupported",
-      callback8({
+      checkSupport({
         modelInfo: {
           ...modelInfo,
           streamOutputSupported: true,
@@ -90,7 +90,7 @@ export async function probeModelCapabilities(
     ],
     [
       "pluginSupported",
-      callback8({
+      checkSupport({
         modelInfo: {
           ...modelInfo,
           pluginSupported: true,
@@ -122,7 +122,7 @@ export async function probeModelCapabilities(
     ],
     [
       "visionSupported",
-      callback8({
+      checkSupport({
         modelInfo: {
           ...modelInfo,
           visionSupported: true,
@@ -148,7 +148,7 @@ export async function probeModelCapabilities(
     ],
     [
       "pdfSupported",
-      callback8({
+      checkSupport({
         modelInfo: {
           ...modelInfo,
           pdfSupported: true,
@@ -178,7 +178,7 @@ export async function probeModelCapabilities(
     ],
     [
       "externalImageURLSupported",
-      callback8({
+      checkSupport({
         modelInfo: {
           ...modelInfo,
           visionSupported: true,
@@ -205,7 +205,7 @@ export async function probeModelCapabilities(
     ],
     [
       "thinkingSupported",
-      callback8({
+      checkSupport({
         modelInfo: {
           ...modelInfo,
           thinkingSupported: true,
@@ -227,7 +227,10 @@ export async function probeModelCapabilities(
   ];
   const modelInfo2 = Object.fromEntries(
     await Promise.all(
-      items4.map(async ([value8, promise]) => [value8, await promise]),
+      capabilityChecks.map(async ([capability, promise]) => [
+        capability,
+        await promise,
+      ]),
     ),
   );
   const hasProviderToolsResult = hasProviderTools(modelInfo.apiType);
@@ -240,10 +243,10 @@ export async function probeModelCapabilities(
     ]),
   );
   if (modelInfo2.pluginSupported && hasProviderToolsResult) {
-    for (const [value8, value9] of await Promise.all(
+    for (const [providerToolID, isToolSupported] of await Promise.all(
       providerToolDefinitions.map(async (providerToolDefinition) => [
         providerToolDefinition.id,
-        await callback8({
+        await checkSupport({
           modelInfo: {
             ...modelInfo,
             pluginSupported: true,
@@ -260,11 +263,11 @@ export async function probeModelCapabilities(
         }),
       ]),
     ))
-      providerToolResults[value8] = value9;
+      providerToolResults[providerToolID] = isToolSupported;
   }
   const mapped = Object.entries(providerToolResults)
     .filter(([, providerToolResult]) => providerToolResult)
-    .map(([value8]) => value8);
+    .map(([toolName]) => toolName);
   const supportedParameters = [];
   const modelParameters = Object.fromEntries(
     parameterGroup.map((item) => [item, false]),
@@ -291,7 +294,7 @@ export async function probeModelCapabilities(
   if (parameterGroup.includes("reasoningEffort")) {
     modelParameters.reasoningEffort = modelInfo2.thinkingSupported;
   }
-  const options3 = {
+  const testParameters = {
     temperature: 0.5,
     presencePenalty: 0.5,
     frequencyPenalty: 0.5,
@@ -302,17 +305,17 @@ export async function probeModelCapabilities(
       HARM_CATEGORY_HARASSMENT: "BLOCK_MEDIUM_AND_ABOVE",
     },
   };
-  for (const [supportedParameter, value9] of await Promise.all(
+  for (const [supportedParameter, isParameterSupported] of await Promise.all(
     parameterGroup
       .filter(
         (item) =>
           !["contextLimit", "promptCachingEnabled", "reasoningEffort"].includes(
             item,
-          ) && options3[item],
+          ) && testParameters[item],
       )
       .map(async (item) => [
         item,
-        await callback8({
+        await checkSupport({
           modelInfo: {
             ...modelInfo,
             supportedParameters: [item],
@@ -324,13 +327,13 @@ export async function probeModelCapabilities(
             },
           ],
           options: {
-            [item]: options3[item],
+            [item]: testParameters[item],
           },
         }),
       ]),
   )) {
-    modelParameters[supportedParameter] = value9;
-    if (value9) {
+    modelParameters[supportedParameter] = isParameterSupported;
+    if (isParameterSupported) {
       supportedParameters.push(supportedParameter);
     }
   }

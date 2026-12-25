@@ -3,29 +3,29 @@ export const normalizeFolderOrder = (items) => {
   const sorted = [...items].sort(
     (left, right) => (left.order || 0) - (right.order || 0),
   );
-  const items4 = [];
+  const orderedFolders = [];
   const set = new Set();
-  const callback2 = (value) => {
-    if (!set.has(value.id)) {
-      items4.push(value);
-      set.add(value.id);
+  const visitFolder = (folder) => {
+    if (!set.has(folder.id)) {
+      orderedFolders.push(folder);
+      set.add(folder.id);
       sorted
-        .filter((item) => item.parentID === value.id && !set.has(item.id))
-        .forEach((item) => callback2(item));
+        .filter((item) => item.parentID === folder.id && !set.has(item.id))
+        .forEach((item) => visitFolder(item));
     }
   };
   sorted.forEach((item) => {
     if (!(item.parentID || set.has(item.id))) {
-      callback2(item);
+      visitFolder(item);
     }
   });
   sorted.forEach((item) => {
     if (!set.has(item.id)) {
-      items4.push(item);
+      orderedFolders.push(item);
       set.add(item.id);
     }
   });
-  return items4.map((item, index) => ({
+  return orderedFolders.map((item, index) => ({
     ...item,
     order: index,
   }));

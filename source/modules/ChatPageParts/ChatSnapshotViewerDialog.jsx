@@ -27,16 +27,16 @@ export function ChatSnapshotViewerDialog({
   snapshotID,
   onRestore,
 }) {
-  const [flag, setFlag] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [state, setState] = useState(null);
-  const [snapshot, setState2] = useState(null);
+  const [snapshot, setSnapshot] = useState(null);
   useEffect(() => {
     if (open && chatID && snapshotID) {
       (async () => {
         try {
-          setFlag(true);
+          setIsLoading(true);
           setState("");
-          setState2(null);
+          setSnapshot(null);
           const cloudToken = Cookies.get("typingmindcloud_token");
           const text = isAnonymousCloudUser() ? "" : resolveApiOrigin();
           const response = await fetch(
@@ -65,12 +65,12 @@ export function ChatSnapshotViewerDialog({
             return;
           }
           const responseData = await response.json();
-          setState2(responseData.snapshot);
+          setSnapshot(responseData.snapshot);
         } catch (error) {
           setState(i18n._(messageFWsBTs2));
           console.error(error);
         } finally {
-          setFlag(false);
+          setIsLoading(false);
         }
       })();
     }
@@ -139,7 +139,7 @@ export function ChatSnapshotViewerDialog({
           </Row>
         </Column>
         <Stack grow overflow="yAuto" mt="4">
-          {flag ? (
+          {isLoading ? (
             <Stack layout="row" align="center" justify="center" py="16">
               <LoadingSpinner className="w-6 h-6 text-slate-500" />
             </Stack>

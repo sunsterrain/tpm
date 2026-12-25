@@ -39,55 +39,56 @@ export function ApiKeysEncryptCheckbox({
   const filtered = items
     .map(({ providerID, name }) => providerSettings?.[providerID]?.[name] || "")
     .filter(Boolean);
-  const callback = (providerSettings) =>
+  const collectSecrets = (providerSettings) =>
     items
       .map(
         ({ providerID, name }) => providerSettings?.[providerID]?.[name] || "",
       )
       .filter(Boolean);
-  const items2 = selectedProfile
-    ? callback(selectedProfile.providerSettings)
+  const profileSecrets = selectedProfile
+    ? collectSecrets(selectedProfile.providerSettings)
     : [];
   const [text, setText] = useState("");
   const htmlFor = useId();
   const [isChecked, setIsChecked] = useState(() => {
-    const value2 = filtered.some(
+    const hasEncryptedSecret = filtered.some(
       (item) => typeof item == "string" && item.startsWith("encrypted-"),
     );
-    const value3 = items2.some(
+    const hasEncryptedProfileSecret = profileSecrets.some(
       (item) => typeof item == "string" && item.startsWith("encrypted-"),
     );
-    return value2 || value3;
+    return hasEncryptedSecret || hasEncryptedProfileSecret;
   });
-  const [value4, setValue] = useState("");
+  const [encryptionPassword, setEncryptionPassword] = useState("");
   const matches = selectedProfile
-    ? items2.filter(Boolean).length > 0
+    ? profileSecrets.filter(Boolean).length > 0
     : filtered.length > 0;
-  const handleEncryptSecret = (value2) => encryptSecret(value2, value4);
+  const handleEncryptSecret = (secret) =>
+    encryptSecret(secret, encryptionPassword);
   const handleClick = async () => {
     setText("");
-    const items3 = [...filtered];
+    const allSecrets = [...filtered];
     userProfiles.forEach((userProfile) => {
       if (userProfile?.providerSettings) {
-        items3.push(...callback(userProfile.providerSettings));
+        allSecrets.push(...collectSecrets(userProfile.providerSettings));
       }
     });
     if (
-      items3
+      allSecrets
         .filter(
           (item) =>
             item && typeof item == "string" && item.startsWith("encrypted-"),
         )
         .some(
           (item) =>
-            !((value2, value3) => {
+            !((encryptedText, password) => {
               try {
-                return decryptPayload(value2, value3);
+                return decryptPayload(encryptedText, password);
               } catch (error) {
                 console.error(error);
                 return false;
               }
-            })(item, value4),
+            })(item, encryptionPassword),
         )
     ) {
       setText(
@@ -99,22 +100,22 @@ export function ApiKeysEncryptCheckbox({
     }
     if (selectedProfile) {
       const id = selectedProfile.id;
-      const selectedProfile2 = (value2) => {
-        if (!value2 || value2.id !== id) return value2;
+      const selectedProfile2 = (profile) => {
+        if (!profile || profile.id !== id) return profile;
         const options = {
-          ...(value2.providerSettings || {}),
+          ...(profile.providerSettings || {}),
         };
         items.forEach(({ providerID, name }) => {
-          const value22 = value2.providerSettings?.[providerID]?.[name];
-          if (value22 && !value22.startsWith("encrypted-")) {
+          const secret = profile.providerSettings?.[providerID]?.[name];
+          if (secret && !secret.startsWith("encrypted-")) {
             options[providerID] = {
               ...(options[providerID] || {}),
-              [name]: handleEncryptSecret(value22),
+              [name]: handleEncryptSecret(secret),
             };
           }
         });
         return {
-          ...value2,
+          ...profile,
           providerSettings: options,
         };
       };
@@ -131,23 +132,23 @@ export function ApiKeysEncryptCheckbox({
         };
         items.forEach(({ providerID, name }) => {
           const resultEntry = result[providerID] || {};
-          const value2 = resultEntry[name];
-          if (value2 && !value2.startsWith("encrypted-")) {
+          const secret = resultEntry[name];
+          if (secret && !secret.startsWith("encrypted-")) {
             result[providerID] = {
               ...resultEntry,
-              [name]: handleEncryptSecret(value2),
+              [name]: handleEncryptSecret(secret),
             };
           }
         });
         return result;
       });
-    setValue("");
+    setEncryptionPassword("");
   };
   const mapped = filtered.map((item) => ({
     hasKey: !!item,
     isEncrypted: item && item.startsWith("encrypted-"),
   }));
-  const mapped2 = items2.map((item) => ({
+  const mapped2 = profileSecrets.map((item) => ({
     hasKey: !!item,
     isEncrypted: item && item.startsWith("encrypted-"),
   }));
@@ -225,9 +226,9 @@ export function ApiKeysEncryptCheckbox({
             placeholder={i18n._({
               id: "f7sXvi" /* Enter password */,
             })}
-            value={value4}
+            value={encryptionPassword}
             autoComplete="off"
-            onChange={(event) => setValue(event.target.value)}
+            onChange={(event) => setEncryptionPassword(event.target.value)}
             onKeyDown={(event) => {
               if (event.key === "Enter") {
                 event.preventDefault();
@@ -240,7 +241,7 @@ export function ApiKeysEncryptCheckbox({
             <ThemedButton
               data-element-id="api-keys-encrypt-lock-button"
               onClick={handleClick}
-              disabled={!value4}
+              disabled={!encryptionPassword}
               type="submit"
             >
               <LockIcon className="w-4 h-4" />

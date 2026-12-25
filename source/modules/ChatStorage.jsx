@@ -225,7 +225,7 @@ const getBlobAsDataURL = async (localBlobID) => {
     ? new Promise((resolve, reject) => {
         const fileReader = new FileReader();
         fileReader.onloadend = () => resolve(fileReader.result);
-        fileReader.onerror = (value2) => reject(value2);
+        fileReader.onerror = (error) => reject(error);
         fileReader.readAsDataURL(blob);
       })
     : null;
@@ -283,26 +283,26 @@ const ChatStorageView = (props, searchRegex) =>
       item
     ),
   );
-const getChatSearchMatch = (value, searchRegex) => {
-  let value3;
-  let value4;
-  let value5;
+const getChatSearchMatch = (chat, searchRegex) => {
+  let matchIndex;
+  let excerptStart;
+  let excerptEnd;
   let text;
-  let text2;
-  const chatTitle = value.chatTitle || "";
-  const callbackResult = matchesPattern(chatTitle, searchRegex);
-  const messages = value.messages || [];
+  let suffix;
+  const chatTitle = chat.chatTitle || "";
+  const matchesPatternResult = matchesPattern(chatTitle, searchRegex);
+  const messages = chat.messages || [];
   const callback5Result = handleFindIndex(messages, searchRegex);
   const messageText =
     callback5Result === -1
-      ? ((value6) => {
+      ? ((matchedChat) => {
           const filtered = Object.values(
-            value6.attachmentRegistry || {},
+            matchedChat.attachmentRegistry || {},
           ).filter(
             (attachmentRegistry) =>
               attachmentRegistry?.source?.kind !== BLOCK_SOURCE.INTERNAL,
           );
-          for (const message of value6.messages || []) {
+          for (const message of matchedChat.messages || []) {
             for (const message2 of withResponseMessages(message)) {
               if (Array.isArray(message2?.content)) {
                 filtered.push(...message2.content);
@@ -310,32 +310,34 @@ const getChatSearchMatch = (value, searchRegex) => {
             }
           }
           return filtered.map((item) => item?.metadata?.name).filter(Boolean);
-        })(value).find((item) => matchesPattern(item, searchRegex))
+        })(chat).find((item) => matchesPattern(item, searchRegex))
       : getMessageText2(messages[callback5Result]);
-  return callbackResult || messageText !== undefined
+  return matchesPatternResult || messageText !== undefined
     ? {
-        title: callbackResult
+        title: matchesPatternResult
           ? ChatStorageView(chatTitle, searchRegex)
           : undefined,
         preview:
           messageText === undefined
             ? undefined
             : ChatStorageView(
-                ((value4 = Math.max(
+                ((excerptStart = Math.max(
                   0,
-                  (value3 = messageText.search(searchRegex)) - 10,
+                  (matchIndex = messageText.search(searchRegex)) - 10,
                 )),
-                (value5 = Math.min(messageText.length, value3 + 100)),
-                (text = value4 > 0 ? "..." : ""),
-                (text2 = value5 < messageText.length ? "..." : ""),
-                text + messageText.substring(value4, value5) + text2),
+                (excerptEnd = Math.min(messageText.length, matchIndex + 100)),
+                (text = excerptStart > 0 ? "..." : ""),
+                (suffix = excerptEnd < messageText.length ? "..." : ""),
+                text +
+                  messageText.substring(excerptStart, excerptEnd) +
+                  suffix),
                 searchRegex,
               ),
       }
     : null;
 };
-const findSearchMatchInChat = (value, searchRegex) => {
-  const messages = value.messages || [];
+const findSearchMatchInChat = (chat, searchRegex) => {
+  const messages = chat.messages || [];
   const callback5Result = handleFindIndex(messages, searchRegex);
   return callback5Result === -1
     ? null
@@ -360,47 +362,47 @@ const findSearchMatchInChat = (value, searchRegex) => {
       };
 };
 const chatLocks = {};
-const runWithChatLock = async (value, asyncFn) => {
-  if (!chatLocks[value]) {
-    chatLocks[value] = {
+const runWithChatLock = async (chatID, asyncFn) => {
+  if (!chatLocks[chatID]) {
+    chatLocks[chatID] = {
       queue: [],
       isLocked: false,
     };
   }
-  const options2Entry = chatLocks[value];
+  const chatLock = chatLocks[chatID];
   return new Promise((resolve, reject) => {
-    options2Entry.queue.push({
+    chatLock.queue.push({
       asyncFn,
       resolve,
       reject,
     });
-    runNextLockedTask(value);
+    runNextLockedTask(chatID);
   });
 };
-const runNextLockedTask = async (value) => {
-  const options2Entry = chatLocks[value];
-  if (!options2Entry.isLocked && options2Entry.queue.length > 0) {
-    const { asyncFn, resolve, reject } = options2Entry.queue.shift();
-    options2Entry.isLocked = true;
+const runNextLockedTask = async (chatID) => {
+  const chatLock = chatLocks[chatID];
+  if (!chatLock.isLocked && chatLock.queue.length > 0) {
+    const { asyncFn, resolve, reject } = chatLock.queue.shift();
+    chatLock.isLocked = true;
     try {
       const asyncFnResult = await asyncFn();
       resolve(asyncFnResult);
     } catch (error) {
       reject(error);
     } finally {
-      options2Entry.isLocked = false;
-      runNextLockedTask(value);
+      chatLock.isLocked = false;
+      runNextLockedTask(chatID);
     }
   }
 };
-const listMessageEntries = (value, { includeHistory = false } = {}) => {
-  if (!value?.messages?.length) return [];
+const listMessageEntries = (chat, { includeHistory = false } = {}) => {
+  if (!chat?.messages?.length) return [];
   const items = [];
-  const listMessageEntries = (messages, items2, messages2, history) => {
+  const listMessageEntries = (messages, parentPath, messages2, history) => {
     for (let index = 0; index < messages.length; index++) {
       const message = messages[index];
       if (!message) continue;
-      const path = [...items2, index];
+      const path = [...parentPath, index];
       const history2 = includeHistory
         ? [...history, ...messages.slice(0, index + 1)]
         : undefined;
@@ -441,7 +443,7 @@ const listMessageEntries = (value, { includeHistory = false } = {}) => {
       }
     }
   };
-  listMessageEntries(value.messages, ["messages"], value.messages, []);
+  listMessageEntries(chat.messages, ["messages"], chat.messages, []);
   return items;
 };
 const listRegistryAttachments = (chat) =>
@@ -479,8 +481,9 @@ const collectLocalBlobAttachments = (chat) => {
           ) {
             const pluginResponseDataContentIndex =
               message.pluginResponse.data.content.findIndex(
-                (item2) =>
-                  item2.metadata?.localBlobID === item.metadata.localBlobID,
+                (contentPart) =>
+                  contentPart.metadata?.localBlobID ===
+                  item.metadata.localBlobID,
               );
             if (pluginResponseDataContentIndex !== -1) {
               options.duplicateBlobPath = [
@@ -521,12 +524,18 @@ const collectLocalBlobAttachments = (chat) => {
     if (Array.isArray(message.threads)) {
       message.threads.forEach((thread, index) => {
         if (Array.isArray(thread.userMessageContent)) {
-          thread.userMessageContent.forEach((item, index2) => {
+          thread.userMessageContent.forEach((item, partIndex) => {
             if (item.metadata?.localBlobID) {
               localBlobAttachments.push({
                 localBlobID: item.metadata.localBlobID,
                 metadata: item.metadata,
-                path: [...path, "threads", index, "userMessageContent", index2],
+                path: [
+                  ...path,
+                  "threads",
+                  index,
+                  "userMessageContent",
+                  partIndex,
+                ],
               });
             }
           });
@@ -540,13 +549,13 @@ class InvalidBlobPathError extends Error {}
 const getTargetAtPath = (chat, duplicateBlobPath) => {
   let chat2 = chat;
   for (let index = 0; index < duplicateBlobPath.length; index++) {
-    const valueEntry = duplicateBlobPath[index];
-    if (!chat2?.[valueEntry])
+    const duplicateBlobPathEntry = duplicateBlobPath[index];
+    if (!chat2?.[duplicateBlobPathEntry])
       throw new InvalidBlobPathError(
         "Invalid blobPath, cannot find target at path:" +
           duplicateBlobPath.slice(0, index + 1),
       );
-    chat2 = chat2[valueEntry];
+    chat2 = chat2[duplicateBlobPathEntry];
   }
   return chat2;
 };
@@ -596,11 +605,11 @@ const recordBlobUploadOnChat = ({
   callback11Result.metadata.localBlobID = undefined;
   callback11Result.sync = sync;
   if (Array.isArray(duplicateBlobPath) && duplicateBlobPath.length) {
-    const callback11Result = getTargetAtPath(chat, duplicateBlobPath);
-    if (callback11Result?.metadata?.localBlobID === localBlobID) {
-      callback11Result.metadata.localBlobID = undefined;
-      callback11Result.sync = sync;
-    } else if (callback11Result) {
+    const targetAtPath = getTargetAtPath(chat, duplicateBlobPath);
+    if (targetAtPath?.metadata?.localBlobID === localBlobID) {
+      targetAtPath.metadata.localBlobID = undefined;
+      targetAtPath.sync = sync;
+    } else if (targetAtPath) {
       console.error(
         "Duplicate path localBlobID mismatch:",
         "path:",
@@ -608,7 +617,7 @@ const recordBlobUploadOnChat = ({
         "expected localBlobID:",
         localBlobID,
         "found:",
-        callback11Result?.metadata?.localBlobID,
+        targetAtPath?.metadata?.localBlobID,
       );
     }
   }
@@ -673,14 +682,20 @@ const collectSyncedBlobs = (chat) => {
     if (Array.isArray(message.threads)) {
       message.threads.forEach((thread, index) => {
         if (Array.isArray(thread.userMessageContent)) {
-          thread.userMessageContent.forEach((item, index2) => {
+          thread.userMessageContent.forEach((item, partIndex) => {
             if (item.sync?.blobID) {
               syncedBlobs.push({
                 blobID: item.sync.blobID,
                 url: item.sync.url,
                 syncedAt: item.sync.at,
                 metadata: item.metadata,
-                path: [...path, "threads", index, "userMessageContent", index2],
+                path: [
+                  ...path,
+                  "threads",
+                  index,
+                  "userMessageContent",
+                  partIndex,
+                ],
               });
             }
           });
@@ -692,30 +707,31 @@ const collectSyncedBlobs = (chat) => {
 };
 const SYNC_BASE_PREFIX = "SYNC_BASE_";
 const SYNC_EPOCH_REGEX = /^[A-Za-z0-9_-]{1,24}$/;
-const getSyncBaseKey = (value) => SYNC_BASE_PREFIX + value;
+const getSyncBaseKey = (chatID) => SYNC_BASE_PREFIX + chatID;
 const isValidSyncEpoch = (text) =>
   typeof text == "string" && SYNC_EPOCH_REGEX.test(text);
 const hashString = (text) => {
   let number = 0xdeadbeef;
-  let number2 = 0x41c6ce57;
+  let secondHash = 0x41c6ce57;
   for (let index = 0; index < text.length; index++) {
-    const value = text.charCodeAt(index);
-    number = Math.imul(number ^ value, 0x9e3779b1);
-    number2 = Math.imul(number2 ^ value, 0x5f356495);
+    const charCode = text.charCodeAt(index);
+    number = Math.imul(number ^ charCode, 0x9e3779b1);
+    secondHash = Math.imul(secondHash ^ charCode, 0x5f356495);
   }
   number =
     Math.imul(number ^ (number >>> 16), 0x85ebca6b) ^
-    Math.imul(number2 ^ (number2 >>> 13), 0xc2b2ae35);
-  number2 =
-    Math.imul(number2 ^ (number2 >>> 16), 0x85ebca6b) ^
+    Math.imul(secondHash ^ (secondHash >>> 13), 0xc2b2ae35);
+  secondHash =
+    Math.imul(secondHash ^ (secondHash >>> 16), 0x85ebca6b) ^
     Math.imul(number ^ (number >>> 13), 0xc2b2ae35);
-  return 0x100000000 * (2097151 & number2) + (number >>> 0);
+  return 0x100000000 * (2097151 & secondHash) + (number >>> 0);
 };
 const getJson = (value) => JSON.stringify(value) ?? "null";
 const hashValue = (value) => hashString(getJson(value));
 const sumLengths = (items) =>
   items.reduce((accumulator, item) => accumulator + item.length + 1, 1);
-const getUuid = (value) => (typeof value?.uuid == "string" ? value.uuid : null);
+const getUuid = (entity) =>
+  typeof entity?.uuid == "string" ? entity.uuid : null;
 const MAX_CHATS_PER_DELTA_UPLOAD = 50;
 const MAX_PATCHES_PER_EPOCH = 50;
 const MAX_DELTA_UPLOADS_BEFORE_FULL = 50;
@@ -728,11 +744,14 @@ const buildChatPatch = ({
   const mapped = chat.messages.map(getJson);
   const mapped2 = mapped.map(hashString);
   const keepMessages = (({ messageHashes, baseMessageHashes }) => {
-    const value2 = Math.min(messageHashes.length, baseMessageHashes.length);
+    const sharedLength = Math.min(
+      messageHashes.length,
+      baseMessageHashes.length,
+    );
     let count = 0;
     for (
       ;
-      count < value2 && messageHashes[count] === baseMessageHashes[count];
+      count < sharedLength && messageHashes[count] === baseMessageHashes[count];
 
     )
       count++;
@@ -775,10 +794,10 @@ const appendRandomHexSuffix = (epoch) => {
   ).join("");
   return `${epoch}.${joined}`;
 };
-const withNavigatorLock = async (value, asyncFn) =>
+const withNavigatorLock = async (lockName, asyncFn) =>
   window.navigator.locks
-    ? await window.navigator.locks.request(value, asyncFn)
-    : await runWithChatLock(value, asyncFn);
+    ? await window.navigator.locks.request(lockName, asyncFn)
+    : await runWithChatLock(lockName, asyncFn);
 const withChatLock = (chatID, asyncFn) =>
   withNavigatorLock("CHAT_" + chatID, asyncFn);
 const chatStorage = new (class {
@@ -798,7 +817,7 @@ const chatStorage = new (class {
     const filtered = normalizeChats(allChatData).filter(
       (chat) => !!withArchived || !chat.archivedAt,
     );
-    return Lodash.default.sortBy(filtered, (value2) => -value2.createdAt);
+    return Lodash.default.sortBy(filtered, (chat) => -chat.createdAt);
   };
   addChats = async (items) =>
     await Promise.all(
@@ -809,21 +828,21 @@ const chatStorage = new (class {
         }),
       ),
     );
-  getChatData = async (value) => await getAppStorage().get("CHAT_" + value);
-  getChatDataWithLock = async (chatID, callback7) =>
+  getChatData = async (chatID) => await getAppStorage().get("CHAT_" + chatID);
+  getChatDataWithLock = async (chatID, readChat) =>
     await withChatLock(chatID, async () =>
-      callback7(await this.getChatData(chatID)),
+      readChat(await this.getChatData(chatID)),
     );
-  bulkUpdateChatFields = async (record) => {
+  bulkUpdateChatFields = async (updatesByChatID) => {
     const result = {};
-    for (const [key, callback7] of Object.entries(record))
+    for (const [key, update] of Object.entries(updatesByChatID))
       await withChatLock(key, async () => {
-        const value2 = await getAppStorage().get("CHAT_" + key);
-        if (!value2) return;
+        const storedChat = await getAppStorage().get("CHAT_" + key);
+        if (!storedChat) return;
         const callback7Result =
-          typeof callback7 == "function" ? await callback7(value2) : callback7;
+          typeof update == "function" ? await update(storedChat) : update;
         const options = {
-          ...value2,
+          ...storedChat,
           ...callback7Result,
         };
         await getAppStorage().set("CHAT_" + key, options);
@@ -833,26 +852,28 @@ const chatStorage = new (class {
   };
   getChatTags = async () => {};
   deleteChatsByIDs = async (items) => {
-    const value = await Promise.all(
+    const results = await Promise.all(
       items.map((item) => getAppStorage().del("CHAT_" + item)),
     );
     await this.deleteSyncBases(items).catch((error) =>
       console.error("Failed to delete the sync bases of chats", error),
     );
-    return value;
+    return results;
   };
   getSyncBases = async (items) => {
     if (!items.length) return {};
-    const value = await getAppStorage().getMany(items.map(getSyncBaseKey));
+    const storedBases = await getAppStorage().getMany(
+      items.map(getSyncBaseKey),
+    );
     return Object.fromEntries(
-      items.map((item, index) => [item, value[index] || null]),
+      items.map((item, index) => [item, storedBases[index] || null]),
     );
   };
   setSyncBases = async (syncBases) => {
     const entries = Object.entries(syncBases);
     if (entries.length) {
       await getAppStorage().setMany(
-        entries.map(([value, value2]) => [getSyncBaseKey(value), value2]),
+        entries.map(([chatID, syncBase]) => [getSyncBaseKey(chatID), syncBase]),
       );
     }
   };
@@ -873,51 +894,51 @@ const chatStorage = new (class {
     (await getAppStorage().getMany(items.map((item) => "CHAT_" + item))).filter(
       Boolean,
     );
-  scanAllChats = async (callback7) => {
+  scanAllChats = async (visit) => {
     for (const chatID of await this.getAllChatIDs()) {
       const chatData = await this.getChatData(chatID);
       if (chatData) {
-        await callback7(chatData);
+        await visit(chatData);
       }
     }
   };
   getAllAgents = async () =>
     (await getAppStorage().get("TM_useUserCharacters")) || [];
-  bulkUpdateAgents = async (value) => {
+  bulkUpdateAgents = async (updatesByID) => {
     const mapped = (await this.getAllAgents()).map((agent) => {
-      const valueEntry = value[agent.id];
-      return valueEntry
+      const update = updatesByID[agent.id];
+      return update
         ? {
             ...agent,
-            ...valueEntry,
+            ...update,
           }
         : agent;
     });
     await getAppStorage().set("TM_useUserCharacters", mapped);
   };
-  scanAllAgents = async (callback7) => {
-    for (const useUserCharacter of (await getAppStorage().get(
+  scanAllAgents = async (visit) => {
+    for (const userCharacter of (await getAppStorage().get(
       "TM_useUserCharacters",
     )) || [])
-      await callback7(useUserCharacter);
+      await visit(userCharacter);
   };
-  scanAllProjects = async (callback7) => {
+  scanAllProjects = async (visit) => {
     for (const item of tryParseJson(
       getLocalStorage().getItem("TM_useFolderList"),
     ) || [])
-      await callback7(item);
+      await visit(item);
   };
-  scanDraftLocalBlobs = async (callback7) => {
-    const object = tryParseJson(
+  scanDraftLocalBlobs = async (visit) => {
+    const drafts = tryParseJson(
       getLocalStorage().getItem("TM_useDraftContent"),
     );
-    if (object && typeof object == "object") {
-      for (const [chatID, value2] of Object.entries(object)) {
-        for (const attachmentFile of Array.isArray(value2?.attachmentFiles)
-          ? value2.attachmentFiles
+    if (drafts && typeof drafts == "object") {
+      for (const [chatID, draft] of Object.entries(drafts)) {
+        for (const attachmentFile of Array.isArray(draft?.attachmentFiles)
+          ? draft.attachmentFiles
           : []) {
           if (attachmentFile.metadata?.localBlobID) {
-            await callback7({
+            await visit({
               source: "blob_source_draft",
               chat: {
                 id: chatID,
@@ -934,25 +955,25 @@ const chatStorage = new (class {
   };
   getAllInstalledPlugins = async () =>
     (await getAppStorage().get("TM_useInstalledPlugins")) || [];
-  bulkUpdateInstalledPlugins = async (value) => {
+  bulkUpdateInstalledPlugins = async (updatesByUUID) => {
     const mapped = (await this.getAllInstalledPlugins()).map(
       (installedPlugin) => {
-        const valueEntry = value[installedPlugin.uuid];
-        return valueEntry
+        const update = updatesByUUID[installedPlugin.uuid];
+        return update
           ? {
               ...installedPlugin,
-              ...valueEntry,
+              ...update,
             }
           : installedPlugin;
       },
     );
     await getAppStorage().set("TM_useInstalledPlugins", mapped);
   };
-  scanAllInstalledPlugins = async (callback7) => {
+  scanAllInstalledPlugins = async (visit) => {
     for (const installedPlugin of await this.getAllInstalledPlugins())
-      await callback7(installedPlugin);
+      await visit(installedPlugin);
   };
-  scanAllLocalBlobs = (callback7) => scanAllLocalBlobs.call(this, callback7);
+  scanAllLocalBlobs = (visitBlob) => scanAllLocalBlobs.call(this, visitBlob);
   cleanupZombieBlobs = async () => {
     const allBlobIDs = await getAllBlobIDs();
     const set = new Set();
@@ -998,11 +1019,11 @@ const handleFetchFnUrl = async ({ fetchFn, url, options, timeout }) => {
       throw error;
     });
 };
-async function fetchWithTimeout(url, value2, timeout = 7e3) {
+async function fetchWithTimeout(url, requestOptions, timeout = 7e3) {
   return await handleFetchFnUrl({
     fetchFn: fetch,
     url,
-    options: value2,
+    options: requestOptions,
     timeout,
   });
 }

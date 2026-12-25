@@ -71,14 +71,14 @@ export function CanvasFormattingToolbar({
     return () => resizeObserver.disconnect();
   }, []);
   const [blockType, setBlockType] = useState("paragraph");
-  const [record, setRecord] = useState({});
-  const [value, setValue] = useState("");
-  const [flag, setFlag] = useState(false);
-  const [_, callback2] = useState("");
+  const [toolbarState, setToolbarState] = useState({});
+  const [linkURL, setLinkURL] = useState("");
+  const [isLinkEditorOpen, setIsLinkEditorOpen] = useState(false);
+  const [_, setLinkError] = useState("");
   const ref = useRef(null);
   useEffect(() => {
     if (disabled) {
-      setFlag(false);
+      setIsLinkEditorOpen(false);
     }
   }, [disabled]);
   const updateRecord = useCallback(() => {
@@ -86,7 +86,7 @@ export function CanvasFormattingToolbar({
     if (!$isRangeSelection($getSelectionResult)) return;
     const node2 = $getSelectionResult.anchor.getNode();
     const node =
-      $findMatchingParent(node2, (value3) => $isListNode(value3)) ||
+      $findMatchingParent(node2, (ancestor) => $isListNode(ancestor)) ||
       node2.getTopLevelElement();
     if (node) {
       let blockType = node.getType();
@@ -98,7 +98,7 @@ export function CanvasFormattingToolbar({
       setBlockType(blockType);
     }
     const $findMatchingParentResult = $findMatchingParent(node2, $isLinkNode);
-    setRecord({
+    setToolbarState({
       bold: $getSelectionResult.hasFormat("bold"),
       italic: $getSelectionResult.hasFormat("italic"),
       underline: $getSelectionResult.hasFormat("underline"),
@@ -136,7 +136,7 @@ export function CanvasFormattingToolbar({
     });
     setBlockType(blockType);
   };
-  const callback4 = (list) => {
+  const applyLink = (list) => {
     lexicalComposerContext.update(() => {
       $setSelection(ref.current);
       const $getSelectionResult = $getSelection();
@@ -144,7 +144,7 @@ export function CanvasFormattingToolbar({
         list &&
         $isRangeSelection($getSelectionResult) &&
         $getSelectionResult.isCollapsed() &&
-        !record.link
+        !toolbarState.link
       ) {
         $getSelectionResult.insertText(list);
         $getSelectionResult.anchor.set(
@@ -155,7 +155,7 @@ export function CanvasFormattingToolbar({
       }
       lexicalComposerContext.dispatchCommand(TOGGLE_LINK_COMMAND, list);
     });
-    setFlag(false);
+    setIsLinkEditorOpen(false);
     lexicalComposerContext.focus();
   };
   const mapped = [
@@ -194,7 +194,7 @@ export function CanvasFormattingToolbar({
         label: i18n._({
           id: "p0Iq25" /* Insert link */,
         }),
-        active: record.link,
+        active: toolbarState.link,
         onClick: () => {
           lexicalComposerContext.getEditorState().read(() => {
             const $getSelectionResult = $getSelection();
@@ -204,9 +204,9 @@ export function CanvasFormattingToolbar({
               $getSelectionResult.anchor.getNode(),
               $isLinkNode,
             );
-            setValue($findMatchingParentResult?.getURL() || "");
-            callback2("");
-            setFlag(true);
+            setLinkURL($findMatchingParentResult?.getURL() || "");
+            setLinkError("");
+            setIsLinkEditorOpen(true);
           });
         },
         icon: LinkIcon,
@@ -252,34 +252,34 @@ export function CanvasFormattingToolbar({
       },
     ],
   ].map((item) =>
-    item.map((item2) => {
-      let active = item2.active;
-      if (item2.format) {
-        active = !!record[item2.format];
-      } else if (item2.block) {
-        active = blockType === item2.block;
+    item.map((action) => {
+      let active = action.active;
+      if (action.format) {
+        active = !!toolbarState[action.format];
+      } else if (action.block) {
+        active = blockType === action.block;
       }
       return {
-        ...item2,
+        ...action,
         active,
         onClick:
-          item2.onClick ||
+          action.onClick ||
           (() =>
-            item2.format
+            action.format
               ? lexicalComposerContext.dispatchCommand(
                   FORMAT_TEXT_COMMAND,
-                  item2.format,
+                  action.format,
                 )
               : ((blockType2) => {
                   if (blockType2 === "bullet" || blockType2 === "number") {
-                    let value3 = REMOVE_LIST_COMMAND;
+                    let command = REMOVE_LIST_COMMAND;
                     if (blockType !== blockType2) {
-                      value3 =
+                      command =
                         blockType2 === "bullet"
                           ? INSERT_UNORDERED_LIST_COMMAND
                           : INSERT_ORDERED_LIST_COMMAND;
                     }
-                    lexicalComposerContext.dispatchCommand(value3, undefined);
+                    lexicalComposerContext.dispatchCommand(command, undefined);
                     return;
                   }
                   lexicalComposerContext.update(() => {
@@ -301,7 +301,7 @@ export function CanvasFormattingToolbar({
                       }
                     }
                   });
-                })(item2.block)),
+                })(action.block)),
       };
     }),
   );
@@ -410,7 +410,7 @@ export function CanvasFormattingToolbar({
           {children}
         </Row>
       </Row>
-      {flag && !disabled ? (
+      {isLinkEditorOpen && !disabled ? (
         <WrappingRow
           as="form"
           align="center"
@@ -422,7 +422,7 @@ export function CanvasFormattingToolbar({
           extraClassName="dark:border-zinc-700"
           onSubmit={(event) => {
             event.preventDefault();
-            const trimmed = value.trim();
+            const trimmed = linkURL.trim();
             try {
               if (
                 !["https:", "http:", "mailto:"].includes(
@@ -430,9 +430,9 @@ export function CanvasFormattingToolbar({
                 )
               )
                 throw Error();
-              callback4(trimmed);
+              applyLink(trimmed);
             } catch {
-              callback2(
+              setLinkError(
                 i18n._({
                   id: "LDjBhz" /* Enter a valid http, https, or mailto link. */,
                 }),
@@ -445,8 +445,8 @@ export function CanvasFormattingToolbar({
               id: "roAe2K" /* Link URL */,
             })}
             autoFocus={true}
-            value={value}
-            onChange={(event) => setValue(event.target.value)}
+            value={linkURL}
+            onChange={(event) => setLinkURL(event.target.value)}
             placeholder="https://"
             className="min-w-0 flex-1 rounded-md border-gray-300 bg-transparent text-sm dark:border-zinc-600"
           />
@@ -460,10 +460,10 @@ export function CanvasFormattingToolbar({
           >
             <Trans id="DB8zMK" /* Apply */ />
           </Button>
-          {record.link ? (
+          {toolbarState.link ? (
             <button
               type="button"
-              onClick={() => callback4(null)}
+              onClick={() => applyLink(null)}
               className="px-2 text-xs text-red-600 dark:text-red-400"
             >
               <Trans id="484LKL" /* Remove link */ />
@@ -472,7 +472,7 @@ export function CanvasFormattingToolbar({
           <button
             type="button"
             onClick={() => {
-              setFlag(false);
+              setIsLinkEditorOpen(false);
               lexicalComposerContext.focus();
             }}
             className="px-2 text-xs"

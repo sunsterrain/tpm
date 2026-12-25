@@ -18,28 +18,28 @@ const headerCellStyle = {
   backgroundColor: "#f3f4f6",
   fontWeight: "600",
 };
-function getCellText(value) {
-  const element = value.cloneNode(true);
+function getCellText(cellElement) {
+  const element = cellElement.cloneNode(true);
   element.querySelectorAll("br").forEach((item) => item.replaceWith(" "));
   return element.textContent.replace(/\s+/g, " ").trim();
 }
 function useCopyTable() {
   const { _ } = useLingui();
-  const [copied, setFlag] = useState(false);
+  const [copied, setCopied] = useState(false);
   useEffect(() => {
     if (!copied) return;
-    const setTimeoutResult = setTimeout(() => setFlag(false), 2e3);
+    const setTimeoutResult = setTimeout(() => setCopied(false), 2e3);
     return () => clearTimeout(setTimeoutResult);
   }, [copied]);
   return {
     copied,
-    copyTable: async (value) => {
+    copyTable: async (tableElement) => {
       try {
-        await (function (value2) {
+        await (function (sourceTable) {
           let direction;
-          const element = value2.cloneNode(true);
+          const element = sourceTable.cloneNode(true);
           const text =
-            (direction = getComputedStyle(value2).direction) === "rtl"
+            (direction = getComputedStyle(sourceTable).direction) === "rtl"
               ? "right"
               : "left";
           element
@@ -59,15 +59,15 @@ function useCopyTable() {
               }
             });
           });
-          const value3 = element;
-          const joined = Array.from(value3.rows, (item) =>
+          const tableCopy = element;
+          const joined = Array.from(tableCopy.rows, (item) =>
             Array.from(item.cells, getCellText).join("	"),
           ).join("\n");
           return typeof ClipboardItem === "undefined"
             ? navigator.clipboard.writeText(joined)
             : navigator.clipboard.write([
                 new ClipboardItem({
-                  "text/html": new Blob([value3.outerHTML], {
+                  "text/html": new Blob([tableCopy.outerHTML], {
                     type: "text/html",
                   }),
                   "text/plain": new Blob([joined], {
@@ -75,8 +75,8 @@ function useCopyTable() {
                   }),
                 }),
               ]);
-        })(value);
-        setFlag(true);
+        })(tableElement);
+        setCopied(true);
       } catch (error) {
         console.error("Failed to copy table:", error);
         toast.error(
@@ -96,9 +96,9 @@ const className2 = "h-3.5 w-3.5";
 function TableViewerDialog({ className, children, ...rest }) {
   const { _ } = useLingui();
   const tableRef = useRef(null);
-  const [showTableViewerDialog, setFlag] = useState(false);
+  const [showTableViewerDialog, setShowTableViewerDialog] = useState(false);
   const { copied, copyTable } = useCopyTable();
-  const value = _(
+  const copyLabel = _(
     copied
       ? {
           id: "PiH3UR" /* Copied! */,
@@ -121,9 +121,9 @@ function TableViewerDialog({ className, children, ...rest }) {
             data-element-id="table-block-copy-button"
             type="button"
             onClick={() => copyTable(tableRef.current)}
-            aria-label={value}
+            aria-label={copyLabel}
             data-tooltip-id="global"
-            data-tooltip-content={value}
+            data-tooltip-content={copyLabel}
             className={buttonClassName}
           >
             {copied ? (
@@ -135,7 +135,7 @@ function TableViewerDialog({ className, children, ...rest }) {
           <button
             data-element-id="table-block-expand-button"
             type="button"
-            onClick={() => setFlag(true)}
+            onClick={() => setShowTableViewerDialog(true)}
             aria-label={_({
               id: "JGwI_a" /* Expand table */,
             })}
@@ -160,7 +160,7 @@ function TableViewerDialog({ className, children, ...rest }) {
         </table>
       </div>
       {showTableViewerDialog ? (
-        <TableViewerDialogView onClose={() => setFlag(false)}>
+        <TableViewerDialogView onClose={() => setShowTableViewerDialog(false)}>
           {children}
         </TableViewerDialogView>
       ) : null}

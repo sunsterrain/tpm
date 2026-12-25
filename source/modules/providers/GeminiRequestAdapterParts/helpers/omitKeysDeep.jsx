@@ -5,9 +5,9 @@ export const omitKeysDeep = (value, signatureFieldNames) =>
       ? Object.fromEntries(
           Object.entries(value)
             .filter(([key]) => !signatureFieldNames.includes(key))
-            .map(([value4, value5]) => [
-              value4,
-              omitKeysDeep(value5, signatureFieldNames),
+            .map(([entryKey, entryValue]) => [
+              entryKey,
+              omitKeysDeep(entryValue, signatureFieldNames),
             ]),
         )
       : value;

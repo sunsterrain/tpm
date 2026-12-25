@@ -14,15 +14,15 @@ import { Column } from "../../components/ui/Column.jsx";
 import { SlateNote } from "../../components/common/SlateNote.jsx";
 import { RedFieldError } from "../../components/common/RedFieldError.jsx";
 export function UnlinkDeviceButton() {
-  const [flag, setFlag] = useState(false);
+  const [isConfirming, setIsConfirming] = useState(false);
   const [isDisabled, setIsDisabled] = useState(false);
-  const [showRedFieldError, setFlag2] = useState(false);
+  const [showRedFieldError, setShowRedFieldError] = useState(false);
   const [licenseKey, setLicenseKey] = useLicenseKey("");
   const { i18n } = useLingui();
   const handleClick = async () => {
     try {
       setIsDisabled(true);
-      setFlag2("");
+      setShowRedFieldError("");
       const individualAppBaseUrl = getIndividualAppBaseUrl();
       const instanceID = await getAppStorage().get("INSTANCE_ID");
       (
@@ -42,7 +42,7 @@ export function UnlinkDeviceButton() {
       window.location.reload();
     } catch (error) {
       console.error(error);
-      setFlag2(i18n._(messageFWsBTs));
+      setShowRedFieldError(i18n._(messageFWsBTs));
     }
     setIsDisabled(false);
   };
@@ -52,13 +52,13 @@ export function UnlinkDeviceButton() {
         <div>
           <button
             data-element-id="unlink-device-button"
-            onClick={() => setFlag(true)}
+            onClick={() => setIsConfirming(true)}
             className={DANGER_LINK_CLASS}
           >
             <Trans id="W2RH-r" /* Unlink this device */ />
           </button>
         </div>
-        {flag ? (
+        {isConfirming ? (
           <Stack mt="2">
             <SlateNote>
               <Trans
@@ -72,7 +72,7 @@ export function UnlinkDeviceButton() {
               <NeutralButton
                 data-element-id="unlink-device-cancel-button"
                 type="button"
-                onClick={() => setFlag(false)}
+                onClick={() => setIsConfirming(false)}
                 disabled={isDisabled}
               >
                 <Trans id="dEgA5A" /* Cancel */ />

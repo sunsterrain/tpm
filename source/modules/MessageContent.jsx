@@ -104,27 +104,27 @@ const MessageItem = memo(function ({
   const { _ } = useLingui();
   const { inlineStartPlace } = useTextDirection();
   const { chatFeatures } = useChatRuntimeContext().serverHostConfig || {};
-  const [flag, setFlag] = useState(false);
-  const [flag2, setFlag2] = useState(false);
+  const [isCopied, setIsCopied] = useState(false);
+  const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
   useEffect(() => {
     let setTimeoutResult;
-    if (flag2) {
+    if (isConfirmingDelete) {
       setTimeoutResult = setTimeout(() => {
-        setFlag2(false);
+        setIsConfirmingDelete(false);
       }, 2e3);
       return () => {
         clearTimeout(setTimeoutResult);
       };
     }
-  }, [flag2]);
+  }, [isConfirmingDelete]);
   useEffect(() => {
-    if (flag) {
+    if (isCopied) {
       const setTimeoutResult = setTimeout(() => {
-        setFlag(false);
+        setIsCopied(false);
       }, 2e3);
       return () => clearTimeout(setTimeoutResult);
     }
-  }, [flag]);
+  }, [isCopied]);
   if (!isChatFeatureEnabled("messageActions", chatFeatures)) return null;
   const filtered = [
     isChatFeatureEnabled("messageActions.pin", chatFeatures) &&
@@ -150,7 +150,7 @@ const MessageItem = memo(function ({
           Icon: TrashIcon,
           id: "delete-message-button",
           onClick: (event) => {
-            if (flag2) {
+            if (isConfirmingDelete) {
               if (message.uuid) {
                 onDelete(message.uuid);
               } else {
@@ -161,17 +161,17 @@ const MessageItem = memo(function ({
               }
             } else {
               event.stopPropagation();
-              setFlag2(true);
+              setIsConfirmingDelete(true);
             }
           },
-          label: flag2
+          label: isConfirmingDelete
             ? _({
                 id: "Aqw8Kb" /* Sure? */,
               })
             : _({
                 id: "cnGeoo" /* Delete */,
               }),
-          className: flag2 && "!bg-red-500 text-white",
+          className: isConfirmingDelete && "!bg-red-500 text-white",
         }
       : null,
     isChatFeatureEnabled("messageActions.show-raw", chatFeatures) &&
@@ -308,11 +308,11 @@ const MessageItem = memo(function ({
       : null;
   return (
     <ResponseTimestampButton
-      J10={_}
+      _={_}
       showTimestamp={showTimestamp}
       message={message}
       formatLocalizedDateResult={formatLocalizedDateResult}
-      el={el}
+      editedAt={el}
       pinMessageToUrl={pinMessageToUrl}
       chatFeatures={chatFeatures}
       showRegenerate={showRegenerate}
@@ -323,9 +323,9 @@ const MessageItem = memo(function ({
       onEditMessage={onEditMessage}
       index={index}
       showCopy={showCopy}
-      ee2={flag}
+      ee2={isCopied}
       textContent={textContent}
-      setFlag={setFlag}
+      setFlag={setIsCopied}
       filtered={filtered}
       inlineStartPlace={inlineStartPlace}
     />
@@ -452,21 +452,21 @@ const getActivityDuration = ({ activityGroup, startedAt, finishedAt }) => {
     );
   }
 };
-const ensureActivityGroup = (value, part) => {
-  if (!value.currentActivityGroup) {
+const ensureActivityGroup = (planState, part) => {
+  if (!planState.currentActivityGroup) {
     const options = {
       kind: "activity-group",
       active: false,
-      id: `activity-${value.activityGroupAnchor}`,
+      id: `activity-${planState.activityGroupAnchor}`,
       index: part.index,
       startedAt: undefined,
       finishedAt: undefined,
       parts: [],
     };
-    value.currentActivityGroup = options;
-    value.displayPlan.push(options);
+    planState.currentActivityGroup = options;
+    planState.displayPlan.push(options);
   }
-  const currentActivityGroup = value.currentActivityGroup;
+  const currentActivityGroup = planState.currentActivityGroup;
   const { message } = part;
   if (message.role === "tool" || message.role === "function") {
     getActivityDuration({
@@ -502,34 +502,34 @@ const ensureActivityGroup = (value, part) => {
   }
   currentActivityGroup.parts.push(part);
 };
-const pushContentMessage = (value, part) => {
-  value.currentActivityGroup = null;
-  value.displayPlan.push({
+const pushContentMessage = (planState, part) => {
+  planState.currentActivityGroup = null;
+  planState.displayPlan.push({
     ...part,
     kind: "message",
     renderOnly: "content",
   });
-  value.activityGroupAnchor += ":content";
+  planState.activityGroupAnchor += ":content";
 };
-const getActivityKind = (value, part) => {
+const getActivityKind = (planState, part) => {
   const { message } = part;
   const text = part.streaming ? "assistant" : message.role;
-  const value3 = [
+  const isStandaloneMessage = [
     "clear-context",
     "tm_context_summary",
     "tm_multi_responses",
   ].includes(message.type);
-  const value4 = ["assistant", "tool", "function"].includes(text);
-  if (value3 || !value4) {
-    value.currentActivityGroup = null;
-    value.displayPlan.push({
+  const isAssistantSide = ["assistant", "tool", "function"].includes(text);
+  if (isStandaloneMessage || !isAssistantSide) {
+    planState.currentActivityGroup = null;
+    planState.displayPlan.push({
       ...part,
       kind: "message",
     });
     return;
   }
   if (text === "tool" || text === "function") {
-    ensureActivityGroup(value, part);
+    ensureActivityGroup(planState, part);
     return;
   }
   const hasReasoningContentResult = hasReasoningContent(message);
@@ -539,28 +539,28 @@ const getActivityKind = (value, part) => {
     hasVisibleContent(message) ||
     (!hasReasoningContentResult && !matches && !hasProviderToolCallsResult);
   if (hasReasoningContentResult) {
-    ensureActivityGroup(value, {
+    ensureActivityGroup(planState, {
       ...part,
       renderOnly: "thinking",
     });
   }
   if (hasProviderToolCallsResult) {
-    ensureActivityGroup(value, {
+    ensureActivityGroup(planState, {
       ...part,
       renderOnly: "provider-tools",
     });
   }
   if (hasVisibleContentResult) {
-    pushContentMessage(value, part);
+    pushContentMessage(planState, part);
   }
   if (matches) {
-    ensureActivityGroup(value, {
+    ensureActivityGroup(planState, {
       ...part,
       renderOnly: "tools",
     });
   }
   if (!hasVisibleContentResult && isMessageIncomplete(message)) {
-    pushContentMessage(value, part);
+    pushContentMessage(planState, part);
   }
 };
 const appendDeltaToDisplayPlan = ({ displayPlan, loading, deltaMessage }) => {
@@ -572,7 +572,7 @@ const appendDeltaToDisplayPlan = ({ displayPlan, loading, deltaMessage }) => {
   const amount = (error?.index ?? -1) + 1;
   const text = error ? `message-${error.index}` : "new";
   const uuid = error?.message.uuid || text;
-  const value2 = {
+  const planState = {
     displayPlan: [...displayPlan],
     currentActivityGroup: null,
     activityGroupAnchor: uuid,
@@ -582,8 +582,8 @@ const appendDeltaToDisplayPlan = ({ displayPlan, loading, deltaMessage }) => {
       ...entry,
       parts: [...entry.parts],
     };
-    value2.displayPlan[value2.displayPlan.length - 1] = options;
-    value2.currentActivityGroup = options;
+    planState.displayPlan[planState.displayPlan.length - 1] = options;
+    planState.currentActivityGroup = options;
   }
   if (
     deltaMessage &&
@@ -593,20 +593,20 @@ const appendDeltaToDisplayPlan = ({ displayPlan, loading, deltaMessage }) => {
       hasProviderToolCalls(deltaMessage) ||
       getToolCalls(deltaMessage).length > 0)
   ) {
-    getActivityKind(value2, {
+    getActivityKind(planState, {
       message: deltaMessage,
       index: amount,
       streaming: true,
     });
   }
-  const currentActivityGroup = value2.currentActivityGroup;
-  const matches2 = value2.displayPlan.length > displayPlan.length;
+  const currentActivityGroup = planState.currentActivityGroup;
+  const matches2 = planState.displayPlan.length > displayPlan.length;
   const matches3 = entry?.kind === "message" && entry.renderOnly === "content";
   if (currentActivityGroup) {
     currentActivityGroup.active = true;
     currentActivityGroup.finishedAt = undefined;
   } else if (!(matches2 || matches3)) {
-    value2.displayPlan.push({
+    planState.displayPlan.push({
       kind: "activity-group",
       id: `activity-${uuid}`,
       index: amount,
@@ -614,10 +614,10 @@ const appendDeltaToDisplayPlan = ({ displayPlan, loading, deltaMessage }) => {
       active: true,
     });
   }
-  return value2.displayPlan;
+  return planState.displayPlan;
 };
 const MessageContent__ = ({ messages }) => {
-  const value = {
+  const planState = {
     displayPlan: [],
     currentActivityGroup: null,
   };
@@ -625,13 +625,13 @@ const MessageContent__ = ({ messages }) => {
     const amount = index - 1;
     const message2 = messages[amount];
     const text = index > 0 ? `message-${amount}` : "new";
-    value.activityGroupAnchor = message2?.uuid || text;
-    getActivityKind(value, {
+    planState.activityGroupAnchor = message2?.uuid || text;
+    getActivityKind(planState, {
       message,
       index,
     });
   });
-  return value.displayPlan;
+  return planState.displayPlan;
 };
 const CODE_FENCE_OPEN_PATTERN = /^[ \t]*(`{3,}|~{3,})(.*)$/;
 const CODE_FENCE_CLOSE_PATTERN = /^[ \t]*(`{3,}|~{3,})[ \t]*$/;
@@ -640,8 +640,8 @@ const BLOCK_MATH_PATTERN = /\\\[(\s*[\s\S]*?)\\\]/g;
 const INLINE_MATH_PATTERN = /\\\((\s*[\s\S]*?)\\\)/g;
 function toDollarMath(text) {
   return text
-    .replace(BLOCK_MATH_PATTERN, (match, value2) => "$$" + value2 + "$$")
-    .replace(INLINE_MATH_PATTERN, (match, value2) => "$$" + value2 + "$$");
+    .replace(BLOCK_MATH_PATTERN, (match, formula) => "$$" + formula + "$$")
+    .replace(INLINE_MATH_PATTERN, (match, formula) => "$$" + formula + "$$");
 }
 import "./MessageContentParts/ResponseCitationsToggleButton.jsx";
 function MessageContentView() {
@@ -675,22 +675,22 @@ ${json}
     }
   } catch (error) {}
   return (function (text) {
-    const items2 = [];
+    const segments = [];
     const parts = text.split(/(?<=\n)/);
-    let text2 = "";
+    let segmentText = "";
     let openFence = null;
-    const callback6 = (isCode) => {
-      if (text2) {
-        items2.push({
-          text: text2,
+    const flushSegment = (isCode) => {
+      if (segmentText) {
+        segments.push({
+          text: segmentText,
           isCode,
         });
       }
-      text2 = "";
+      segmentText = "";
     };
     for (const part of parts) {
       if (openFence) {
-        text2 += part;
+        segmentText += part;
         if (
           (function ({ line, openFence }) {
             const match = line
@@ -706,44 +706,42 @@ ${json}
             openFence,
           })
         ) {
-          callback6(true);
+          flushSegment(true);
           openFence = null;
         }
         continue;
       }
-      const value3 = (function (text3) {
-        const match = text3
-          .replace(/\r?\n$/, "")
-          .match(CODE_FENCE_OPEN_PATTERN);
+      const openingFence = (function (line) {
+        const match = line.replace(/\r?\n$/, "").match(CODE_FENCE_OPEN_PATTERN);
         if (!match) return null;
-        const [, list, value4] = match;
-        return list[0] === "`" && value4.includes("`")
+        const [, list, fenceInfo] = match;
+        return list[0] === "`" && fenceInfo.includes("`")
           ? null
           : {
               char: list[0],
               length: list.length,
             };
       })(part);
-      if (value3) {
-        callback6(false);
-        openFence = value3;
+      if (openingFence) {
+        flushSegment(false);
+        openFence = openingFence;
       }
-      text2 += part;
+      segmentText += part;
     }
-    callback6(openFence !== null);
-    return items2;
+    flushSegment(openFence !== null);
+    return segments;
   })(json || "")
     .map((item) => {
       if (item.isCode) return item.text;
       const text = item.text;
-      let text2 = "";
+      let converted = "";
       let number = 0;
       for (const match of text.matchAll(INLINE_CODE_PATTERN)) {
-        text2 += toDollarMath(text.slice(number, match.index));
-        text2 += match[0];
+        converted += toDollarMath(text.slice(number, match.index));
+        converted += match[0];
         number = match.index + match[0].length;
       }
-      return text2 + toDollarMath(text.slice(number));
+      return converted + toDollarMath(text.slice(number));
     })
     .join("");
 }

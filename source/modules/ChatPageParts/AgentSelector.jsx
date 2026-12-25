@@ -75,7 +75,7 @@ export function AgentSelector({
         <ComboboxInput
           data-element-id="agent-search-input"
           disabled={disabled || allAgents.length === 0}
-          displayValue={(value) => value?.title || ""}
+          displayValue={(agent) => agent?.title || ""}
           onChange={(event) => setText(event.target.value)}
           placeholder={
             allAgents.length === 0

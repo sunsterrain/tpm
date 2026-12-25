@@ -71,9 +71,9 @@ function MemoryDetailDialog({ memory, open, setOpen }) {
   const chatRuntimeContext = useChatRuntimeContext();
   const systemCharacters =
     chatRuntimeContext?.serverHostConfig?.systemCharacters || [];
-  const updatedLabel = ((value4) => {
-    if (!value4) return "";
-    const date = new Date(value4);
+  const updatedLabel = ((updatedAt) => {
+    if (!updatedAt) return "";
+    const date = new Date(updatedAt);
     return Number.isNaN(date.getTime())
       ? ""
       : formatDistanceToNow(date, {

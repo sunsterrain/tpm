@@ -75,8 +75,8 @@ const AttachmentTextExtractionView = (
     }),
   })
     .map(
-      ([key, value3]) =>
-        `${key}="${String(value3).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;")}"`,
+      ([key, attributeValue]) =>
+        `${key}="${String(attributeValue).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;")}"`,
     )
     .join(" ");
   const joined2 = textRange.lines
@@ -195,8 +195,8 @@ async function extractDocumentText(
         let props = "";
         readResult.SheetNames.forEach((SheetName) => {
           const sheet = readResult.Sheets[SheetName];
-          const value3 = utils.sheet_to_txt(sheet);
-          props += value3;
+          const sheetText = utils.sheet_to_txt(sheet);
+          props += sheetText;
         });
         return {
           text: AttachmentTextExtractionView(props, attachment),
@@ -318,7 +318,7 @@ const parseAttachmentTextWithCache = (
   attachment,
   { cacheController, blobStorageController } = {},
 ) => {
-  const callback3 = async () => {
+  const extractText = async () => {
     const { rawText } = await x(attachment, {
       cacheController,
       blobStorageController,
@@ -332,10 +332,10 @@ const parseAttachmentTextWithCache = (
         cacheKey:
           "attachment-text-" + attachment.id + isParsableDocument(attachment),
         cacheGroup,
-        fn: callback3,
+        fn: extractText,
         expireInSeconds: 864e4,
       })
-    : callback3();
+    : extractText();
 };
 const AttachmentTextExtractionApi = {
   parseAttachmentTextWithCache,

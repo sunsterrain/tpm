@@ -7,7 +7,7 @@ export function useChatComposerHandleMessageContentUpdate({
   chatFeatures,
   edittingIndex,
   fallbackCharacter,
-  flag10,
+  viewedCharacter,
   getMemoriesByEntity,
   isTemporaryChat,
   memorySettings,
@@ -33,13 +33,13 @@ export function useChatComposerHandleMessageContentUpdate({
   );
   const memories2 = useMemo(
     () =>
-      isChatFeatureEnabledResult && flag10?.id
+      isChatFeatureEnabledResult && viewedCharacter?.id
         ? getMemoriesByEntity({
             entity: "agent",
-            entityID: flag10.id,
+            entityID: viewedCharacter.id,
           })
         : [],
-    [isChatFeatureEnabledResult, flag10?.id, getMemoriesByEntity],
+    [isChatFeatureEnabledResult, viewedCharacter?.id, getMemoriesByEntity],
   );
   const activeMemorySettings = isChatFeatureEnabledResult
     ? memorySettings
@@ -48,7 +48,7 @@ export function useChatComposerHandleMessageContentUpdate({
     setDraftContent((previousDraftContent) => {
       if (!previousDraftContent || !(draftKey in previousDraftContent))
         return previousDraftContent || {};
-      const { [draftKey]: value6, ...rest } = previousDraftContent;
+      const { [draftKey]: removedDraft, ...rest } = previousDraftContent;
       return rest;
     });
   }, [draftKey, setDraftContent]);

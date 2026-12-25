@@ -27,18 +27,18 @@ export const handleUnitMessagesUnitTokens = ({
   const mapped2 = mapped.flat().map((item) => item.text.length);
   const total = mapped2.reduce((accumulator, item) => accumulator + item, 0);
   if (total === 0) return unitMessages;
-  const callback = (totalBudget) => {
-    const value2 = (({ lengths, totalBudget }) => {
+  const truncateToBudget = (totalBudget) => {
+    const characterLimits = (({ lengths, totalBudget }) => {
       const ArrayResult = Array(lengths.length);
       let totalBudget2 = totalBudget;
       const sorted = lengths
         .map((length, index) => index)
         .sort((left, right) => lengths[left] - lengths[right]);
       sorted.forEach((item, index) => {
-        const value4 = Math.floor(totalBudget2 / (sorted.length - index));
-        const value5 = Math.min(lengths[item], value4);
-        ArrayResult[item] = value5;
-        totalBudget2 -= value5;
+        const fairShare = Math.floor(totalBudget2 / (sorted.length - index));
+        const allottedLength = Math.min(lengths[item], fairShare);
+        ArrayResult[item] = allottedLength;
+        totalBudget2 -= allottedLength;
       });
       return ArrayResult;
     })({
@@ -50,19 +50,19 @@ export const handleUnitMessagesUnitTokens = ({
       const slots = mapped[index];
       if (!slots.length) return unitMessage;
       const mapped3 = slots.map((slot) => {
-        const value3 = (({ text, maxCharacters }) => {
+        const safeLength = (({ text, maxCharacters }) => {
           if (text.length <= maxCharacters) return text.length;
-          const value4 = Math.max(0, maxCharacters);
-          const value5 = text.charCodeAt(value4 - 1);
-          return value4 > 0 && value5 >= 55296 && value5 <= 56319
-            ? value4 - 1
-            : value4;
+          const cutIndex = Math.max(0, maxCharacters);
+          const lastCharCode = text.charCodeAt(cutIndex - 1);
+          return cutIndex > 0 && lastCharCode >= 55296 && lastCharCode <= 56319
+            ? cutIndex - 1
+            : cutIndex;
         })({
           text: slot.text,
-          maxCharacters: value2[count],
+          maxCharacters: characterLimits[count],
         });
         count++;
-        return value3;
+        return safeLength;
       });
       const handleMessageSlotsResult = handleMessageSlots({
         message: unitMessage,
@@ -75,8 +75,8 @@ export const handleUnitMessagesUnitTokens = ({
         : unitMessage;
     });
   };
-  if (tokenBudget <= 0) return callback(0);
-  const _ = callback(0);
+  if (tokenBudget <= 0) return truncateToBudget(0);
+  const _ = truncateToBudget(0);
   const countUnitTokensResult = countUnitTokens(_);
   const amount = tokenBudget - countUnitTokensResult;
   if (amount <= 0) return _;
@@ -86,7 +86,7 @@ export const handleUnitMessagesUnitTokens = ({
   for (let index = 0; index < 8; index++) {
     if (unitTokens2 <= tokenBudget || total2 === 0) return unitMessages2;
     unitTokens2 = countUnitTokens(
-      (unitMessages2 = callback(
+      (unitMessages2 = truncateToBudget(
         (total2 = Math.max(
           0,
           Math.min(

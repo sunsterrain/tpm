@@ -89,59 +89,64 @@ const formLabelClasses =
   "block antialiased text-sm font-semibold text-slate-900 leading-5 dark:text-white mb-2";
 const modelSectionHeadingClasses =
   "text-sm font-semibold text-slate-900 dark:text-white antialiased";
-const mapOpenRouterModel = (value) => {
+const mapOpenRouterModel = (openRouterModel) => {
   let options;
   const startsWithPrefix =
-    value.id.startsWith("anthropic/") || value.id.startsWith("~anthropic/");
+    openRouterModel.id.startsWith("anthropic/") ||
+    openRouterModel.id.startsWith("~anthropic/");
   const visionSupported =
-    value.architecture?.input_modalities?.includes("image");
-  const output_modalities = value.architecture?.output_modalities;
+    openRouterModel.architecture?.input_modalities?.includes("image");
+  const output_modalities = openRouterModel.architecture?.output_modalities;
   const matches =
-    value.id !== "openrouter/auto" && output_modalities?.includes("image");
+    openRouterModel.id !== "openrouter/auto" &&
+    output_modalities?.includes("image");
   const pluginSupported =
-    value.supported_parameters?.includes("tools") ||
-    value.supported_parameters?.includes("tool_choice");
-  const pdfSupported = value.architecture?.input_modalities?.includes("file");
+    openRouterModel.supported_parameters?.includes("tools") ||
+    openRouterModel.supported_parameters?.includes("tool_choice");
+  const pdfSupported =
+    openRouterModel.architecture?.input_modalities?.includes("file");
   const reasoningSupported =
-    value.supported_parameters?.includes("reasoning") ||
-    value.supported_parameters?.includes("include_reasoning");
-  if (value.pricing) {
+    openRouterModel.supported_parameters?.includes("reasoning") ||
+    openRouterModel.supported_parameters?.includes("include_reasoning");
+  if (openRouterModel.pricing) {
     const getFixed = (completion) => {
       const NumberResult = Number(completion || 0);
       return NumberResult === -1 ? -1 : Number((1e6 * NumberResult).toFixed(4));
     };
     options = {
-      prompt: getFixed(value.pricing?.prompt),
-      completion: getFixed(value.pricing?.completion),
-      cache_creation: getFixed(value.pricing?.input_cache_write),
-      cache_read: getFixed(value.pricing?.input_cache_read),
+      prompt: getFixed(openRouterModel.pricing?.prompt),
+      completion: getFixed(openRouterModel.pricing?.completion),
+      cache_creation: getFixed(openRouterModel.pricing?.input_cache_write),
+      cache_read: getFixed(openRouterModel.pricing?.input_cache_read),
     };
     if (options.prompt === -1 || options.completion === -1) {
       options = undefined;
     }
   }
   const result = {
-    modelID: value.id,
-    title: value.name,
-    contextLength: value.context_length || 128e3,
+    modelID: openRouterModel.id,
+    title: openRouterModel.name,
+    contextLength: openRouterModel.context_length || 128e3,
     iconUrl: "/assets/providers/openrouter-logo.png",
     endpoint: startsWithPrefix
       ? "https://openrouter.ai/api/v1/messages"
       : "https://openrouter.ai/api/v1/chat/completions",
-    description: value.description || value.name,
+    description: openRouterModel.description || openRouterModel.name,
     apiType: startsWithPrefix ? "claude" : "openai",
     pluginSupported,
     visionSupported,
     pdfSupported,
     systemMessageSupported: true,
     hasStreamUsageReport: true,
-    promptCachingSupported: value.pricing?.input_cache_read !== undefined,
+    promptCachingSupported:
+      openRouterModel.pricing?.input_cache_read !== undefined,
     reasoningSupported,
     thinkingSupported: reasoningSupported,
     streamOutputSupported: true,
     deprecated:
-      !!value.expiration_date && new Date(value.expiration_date) < new Date(),
-    knowledgeCutoffDate: value.knowledge_cutoff,
+      !!openRouterModel.expiration_date &&
+      new Date(openRouterModel.expiration_date) < new Date(),
+    knowledgeCutoffDate: openRouterModel.knowledge_cutoff,
     supportedParameters: [],
     bodyRows: matches
       ? [
@@ -154,13 +159,13 @@ const mapOpenRouterModel = (value) => {
       : [],
     pricePerMillionTokens: options,
   };
-  if (value.supported_parameters?.includes("temperature")) {
+  if (openRouterModel.supported_parameters?.includes("temperature")) {
     result.supportedParameters.push("temperature");
   }
-  if (value.supported_parameters?.includes("top_p")) {
+  if (openRouterModel.supported_parameters?.includes("top_p")) {
     result.supportedParameters.push("topP");
   }
-  if (value.supported_parameters?.includes("max_tokens")) {
+  if (openRouterModel.supported_parameters?.includes("max_tokens")) {
     result.supportedParameters.push("maxTokens", "contextLimit");
   }
   if (reasoningSupported) {
@@ -174,20 +179,20 @@ const mapOpenRouterModel = (value) => {
         : "reasoningEffort",
     );
   }
-  if (value.supported_parameters?.includes("frequency_penalty")) {
+  if (openRouterModel.supported_parameters?.includes("frequency_penalty")) {
     result.supportedParameters.push("frequencyPenalty");
   }
-  if (value.supported_parameters?.includes("presence_penalty")) {
+  if (openRouterModel.supported_parameters?.includes("presence_penalty")) {
     result.supportedParameters.push("presencePenalty");
   }
   if (startsWithPrefix) {
     result.supportedParameters.push("promptCachingEnabled");
   }
-  if (value.top_provider?.max_completion_tokens) {
-    result.maxOutputTokens = value.top_provider.max_completion_tokens;
+  if (openRouterModel.top_provider?.max_completion_tokens) {
+    result.maxOutputTokens = openRouterModel.top_provider.max_completion_tokens;
   }
-  if (value.created) {
-    result.releaseDate = new Date(1e3 * value.created)
+  if (openRouterModel.created) {
+    result.releaseDate = new Date(1e3 * openRouterModel.created)
       .toISOString()
       .split("T")[0];
   }
@@ -453,7 +458,7 @@ function Models({}) {
     getAvailableDefaultModel2,
   );
   const [customModels, setCustomModels] = useCustomModels([]);
-  const [isAppDialogOpen, setFlag] = useState(false);
+  const [isAppDialogOpen, setIsAppDialogOpen] = useState(false);
   const [customModel, setCustomModel] = useState(null);
   const [selectedTab, setSelectedTab] = useState(tabList[0]);
   const isChatFeatureEnabledResult = isChatFeatureEnabled(
@@ -464,10 +469,10 @@ function Models({}) {
     "modelParametersSettings",
     serverHostConfig.chatFeatures,
   );
-  const isMissing = !!serverHostConfig?.useDefaultModelSettings;
+  const enforceDefaultModel = !!serverHostConfig?.useDefaultModelSettings;
   const mapped = Object.entries(modelsSettings)
     .filter(([key, modelsSetting]) => modelsSetting?.overrideGlobalParams)
-    .map(([value3]) => value3);
+    .map(([modelID]) => modelID);
   const getTotal = useMemo(() => {
     const filtered = allModels.filter(
       (allModel) => !allModel.deprecated || allModel.installed,
@@ -526,10 +531,10 @@ function Models({}) {
       }),
     });
     const generator = createGenerator({
-      getProviderWithSettingsByID: (value3) =>
-        value3 === providerID
+      getProviderWithSettingsByID: (connectionProviderID) =>
+        connectionProviderID === providerID
           ? providerEndpoints
-          : getProviderWithSettingsByID(value3),
+          : getProviderWithSettingsByID(connectionProviderID),
     });
     try {
       await handleProviderInfoWithSettingsTestModel({
@@ -572,7 +577,7 @@ function Models({}) {
   return (
     <ModelsTabContent
       isChatFeatureEnabledResult={isChatFeatureEnabledResult}
-      setFlag={setFlag}
+      setFlag={setIsAppDialogOpen}
       tabList={tabList}
       selectedTab={selectedTab}
       setSelectedTab={setSelectedTab}
@@ -599,7 +604,7 @@ function Models({}) {
       modelsSettings2={modelsSettings}
       setModelsSettings2={setModelsSettings}
       allModels={allModels}
-      enforceDefaultModel={isMissing}
+      enforceDefaultModel={enforceDefaultModel}
       isChatFeatureEnabledResult2={isChatFeatureEnabledResult2}
       ModelInfoView={ModelInfoView}
       getModelInfo={getModelInfo}

@@ -68,7 +68,7 @@ export const TrainingExamples = ({
             })
           : []
         )
-          .map((item2) => item2.name)
+          .map((tag) => tag.name)
           .join(", ") ||
         _({
           id: "EdQY6l" /* None */,
@@ -80,7 +80,7 @@ export const TrainingExamples = ({
         userGroups: joined,
       };
     });
-  const callback = ({ title, content }) => (
+  const renderSection = ({ title, content }) => (
     <>
       <div className="h-px bg-gray-200 dark:bg-gray-700 my-4 first:hidden" />
       <SpacedDisclosure open={true}>
@@ -98,7 +98,7 @@ export const TrainingExamples = ({
   );
   return (
     <div>
-      {callback({
+      {renderSection({
         title: _({
           id: "Mc4C-Q" /* General Information */,
         }),
@@ -146,7 +146,7 @@ export const TrainingExamples = ({
           </Column>
         ),
       })}
-      {callback({
+      {renderSection({
         title: _({
           id: "WUMeSt" /* System instruction */,
         }),
@@ -171,7 +171,7 @@ export const TrainingExamples = ({
           </Column>
         ),
       })}
-      {callback({
+      {renderSection({
         title: _({
           id: "2_J7Pw" /* Model & parameters */,
         }),
@@ -214,7 +214,7 @@ export const TrainingExamples = ({
           </Column>
         ),
       })}
-      {callback({
+      {renderSection({
         title: _({
           id: "ohUJJM" /* Plugins */,
         }),
@@ -245,7 +245,7 @@ export const TrainingExamples = ({
           </Column>
         ),
       })}
-      {callback({
+      {renderSection({
         title: _({
           id: "TTBVi5" /* Text-to-speech */,
         }),
@@ -283,7 +283,7 @@ export const TrainingExamples = ({
           </Column>
         ),
       })}
-      {callback({
+      {renderSection({
         title: _({
           id: "cy9hKy" /* Training files */,
         }),
@@ -305,7 +305,7 @@ export const TrainingExamples = ({
         ),
       })}
       {showKnowledgeBaseSection
-        ? callback({
+        ? renderSection({
             title: _({
               id: "P0InwF" /* Knowledge base access */,
             }),
@@ -344,7 +344,7 @@ export const TrainingExamples = ({
             ),
           })
         : null}
-      {callback({
+      {renderSection({
         title: _({
           id: "tonI3H" /* Dynamic context */,
         }),
@@ -367,7 +367,7 @@ export const TrainingExamples = ({
           </Column>
         ),
       })}
-      {callback({
+      {renderSection({
         title: _({
           id: "ZFQJCK" /* Few-shot prompting */,
         }),
@@ -404,7 +404,7 @@ export const TrainingExamples = ({
           </Column>
         ),
       })}
-      {callback({
+      {renderSection({
         title: _({
           id: "_IAPcI" /* Welcome message */,
         }),
@@ -424,7 +424,7 @@ export const TrainingExamples = ({
           </Column>
         ),
       })}
-      {callback({
+      {renderSection({
         title: _({
           id: "sogJwa" /* Conversation starters */,
         }),
@@ -451,7 +451,7 @@ export const TrainingExamples = ({
         ),
       })}
       {showUsageLimitsSection
-        ? callback({
+        ? renderSection({
             title: _({
               id: "uFPO5Q" /* Usage limits */,
             }),

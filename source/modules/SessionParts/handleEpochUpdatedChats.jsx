@@ -13,21 +13,21 @@ const saveSyncBases = async ({ epoch, updatedChats }) => {
   const items = [];
   for (const updatedChat of updatedChats) {
     const data = updatedChat.data;
-    const value = data && getChatId(data);
-    if (value) {
+    const chatID = data && getChatId(data);
+    if (chatID) {
       if (
         matches &&
         !updatedChat.deletedAt &&
         isRevisionDerivedFrom(updatedChat.revision, epoch) &&
         Array.isArray(data.messages)
       ) {
-        options[value] = {
+        options[chatID] = {
           revision: updatedChat.revision,
           messageHashes: hashMessages(data.messages),
           uploadsSinceFull: 0,
         };
       } else {
-        items.push(value);
+        items.push(chatID);
       }
     }
   }

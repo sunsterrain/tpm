@@ -1,9 +1,9 @@
 import { pointerWithin } from "@dnd-kit/core";
-export const folderCollisionDetection = (value) => {
-  const matches = value.active.data.current?.type === "FOLDER";
-  const value2 = pointerWithin({
-    ...value,
-    droppableContainers: value.droppableContainers.filter(
+export const folderCollisionDetection = (collisionArgs) => {
+  const matches = collisionArgs.active.data.current?.type === "FOLDER";
+  const pointerCollision = pointerWithin({
+    ...collisionArgs,
+    droppableContainers: collisionArgs.droppableContainers.filter(
       (droppableContainer) => {
         const current = droppableContainer.data.current;
         return current?.folderID && (matches || current.position === "inside");
@@ -18,19 +18,19 @@ export const folderCollisionDetection = (value) => {
         Number(current2.position === "inside")
     );
   })[0];
-  if (!value2) return [];
-  const droppableContainer = value2.data.droppableContainer;
+  if (!pointerCollision) return [];
+  const droppableContainer = pointerCollision.data.droppableContainer;
   if (matches) {
-    const items = [value.active.data.current.folder];
+    const items = [collisionArgs.active.data.current.folder];
     for (; items.length; ) {
       const last = items.pop();
       if (last.id === droppableContainer.data.current.folderID) return [];
       items.push(...(last.children || []));
     }
   } else if (
-    value.active.data.current?.container ===
+    collisionArgs.active.data.current?.container ===
     droppableContainer.data.current.folderID
   )
     return [];
-  return [value2];
+  return [pointerCollision];
 };

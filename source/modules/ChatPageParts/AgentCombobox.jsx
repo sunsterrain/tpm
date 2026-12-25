@@ -33,7 +33,7 @@ export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
           ),
     [chatFeatures, userCharacters],
   );
-  const items2 = useMemo(
+  const allCharacters = useMemo(
     () => [
       ...items,
       ...(systemCharacters || []).map((systemCharacter) => ({
@@ -43,22 +43,22 @@ export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
     ],
     [items, systemCharacters],
   );
-  const items3 = useMemo(
+  const matchingCharacters = useMemo(
     () =>
       debouncedValue
-        ? items2.filter(
+        ? allCharacters.filter(
             (item) =>
               item.title.toLowerCase().includes(debouncedValue.toLowerCase()) ||
               (item.description || "")
                 .toLowerCase()
                 .includes(debouncedValue.toLowerCase()),
           )
-        : items2,
-    [debouncedValue, items2],
+        : allCharacters,
+    [debouncedValue, allCharacters],
   );
-  const value2 = useMemo(
+  const visibleCharacters = useMemo(
     () => ({
-      characters: [...items3]
+      characters: [...matchingCharacters]
         .sort((left, right) =>
           left.lastUsedAt && right.lastUsedAt
             ? new Date(right.lastUsedAt) - new Date(left.lastUsedAt)
@@ -69,11 +69,11 @@ export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
                 : 0,
         )
         .slice(0, 100),
-      hiddenCount: items3.length - 100,
+      hiddenCount: matchingCharacters.length - 100,
     }),
-    [items3],
+    [matchingCharacters],
   );
-  function callback2({ reset } = {}) {
+  function resetSearch({ reset } = {}) {
     setText("");
     if (onEscape) {
       onEscape({
@@ -88,7 +88,7 @@ export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
     <Combobox
       onChange={(event) => {
         if (event) {
-          callback2();
+          resetSearch();
           onSelected(event, text);
           setTimeout(() => {
             setUserCharacters((previousUserCharacters) =>
@@ -127,10 +127,10 @@ export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
               })}
               onKeyDownCapture={(event) => {
                 if (event.key === "Escape") {
-                  callback2();
+                  resetSearch();
                 }
                 if (event.key === "Backspace" && text.length === 0) {
-                  callback2({
+                  resetSearch({
                     reset: true,
                   });
                 }
@@ -150,7 +150,7 @@ export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
               className="w-full py-1 text-base focus:outline-none sm:text-sm"
             >
               <div>
-                {value2.characters.map((character) => (
+                {visibleCharacters.characters.map((character) => (
                   <ComboboxOption
                     data-element-id="agents-combobox-item"
                     data-element-key={character.id}
@@ -195,17 +195,17 @@ export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
                     </Row>
                   </ComboboxOption>
                 ))}
-                {items3.length === 0 ? (
+                {matchingCharacters.length === 0 ? (
                   <CenteredMutedText>
                     <Trans id="2Pl7Xj" /* No AI agents found */ />
                   </CenteredMutedText>
                 ) : null}
-                {value2.hiddenCount > 0 ? (
+                {visibleCharacters.hiddenCount > 0 ? (
                   <CenteredMutedText>
                     {i18n._({
                       id: "yN4Oln" /* {0} more AI agents hidden... */,
                       values: {
-                        0: value2.hiddenCount,
+                        0: visibleCharacters.hiddenCount,
                       },
                     })}
                   </CenteredMutedText>

@@ -10,16 +10,16 @@ import {
 const useLayoutEffect = React.useLayoutEffect;
 function useActivePromotion() {
   const { i18n } = useLingui();
-  const [startsAt, setState] = useState(null);
+  const [startsAt, setStartsAt] = useState(null);
   useLayoutEffect(() => {
-    setState(Date.now());
+    setStartsAt(Date.now());
   }, []);
   useEffect(() => {
     if (startsAt === null) return;
     const nextPromotionChangeTime = getNextPromotionChangeTime(startsAt);
     if (!nextPromotionChangeTime) return;
     const setTimeoutResult = setTimeout(
-      () => setState(Date.now()),
+      () => setStartsAt(Date.now()),
       Math.min(nextPromotionChangeTime - startsAt, 864e5),
     );
     return () => clearTimeout(setTimeoutResult);

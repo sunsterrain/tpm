@@ -14,8 +14,8 @@ const TYPINGMIND_HOSTS = [
 ];
 const CHANGELOG_PATHS = ["/changelog", "/changelog/"];
 const LocalizedRouteUtilities = {
-  localizeCrossSiteURL: (value, value2) => {
-    const sharedLocale = toSharedLocale(value2);
+  localizeCrossSiteURL: (crossSiteURL, targetLocale) => {
+    const sharedLocale = toSharedLocale(targetLocale);
     const uRL = ((text) => {
       if (typeof text != "string" || !/^https?:\/\//i.test(text)) return null;
       try {
@@ -23,15 +23,16 @@ const LocalizedRouteUtilities = {
       } catch {
         return null;
       }
-    })(value);
+    })(crossSiteURL);
     return (
       (sharedLocale &&
         sharedLocale !== DEFAULT_SITE_LOCALE &&
         uRL &&
         (uRL.hostname === "custom.typingmind.com"
           ? (({ url, locale }) => {
-              const [, value4] = url.pathname.split("/");
-              if (items.includes(value4) || toSharedLocale(value4)) return null;
+              const [, firstSegment] = url.pathname.split("/");
+              if (items.includes(firstSegment) || toSharedLocale(firstSegment))
+                return null;
               const text =
                 url.pathname === "/"
                   ? `/${locale}`
@@ -55,7 +56,7 @@ const LocalizedRouteUtilities = {
               url: uRL,
               locale: sharedLocale,
             }))) ||
-      value
+      crossSiteURL
     );
   },
 };

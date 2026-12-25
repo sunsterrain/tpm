@@ -17,11 +17,11 @@ export function createCustomBlockNode() {
     static importDOM() {
       return null;
     }
-    static importJSON(value) {
-      return $createCustomBlockNode().updateFromJSON(value);
+    static importJSON(serializedNode) {
+      return $createCustomBlockNode().updateFromJSON(serializedNode);
     }
-    updateFromJSON(value) {
-      return super.updateFromJSON(value).setIDs(value.ids);
+    updateFromJSON(serializedNode) {
+      return super.updateFromJSON(serializedNode).setIDs(serializedNode.ids);
     }
     exportJSON() {
       return {
@@ -29,31 +29,31 @@ export function createCustomBlockNode() {
         ids: this.getIDs(),
       };
     }
-    constructor(value = emptyCustomBlockData, value2) {
-      super(value2);
-      this.__ids = value;
+    constructor(ids = emptyCustomBlockData, key) {
+      super(key);
+      this.__ids = ids;
     }
-    createDOM(value) {
+    createDOM(config) {
       const element = document.createElement("mark");
-      addClassNamesToElement(element, value.theme.mark);
+      addClassNamesToElement(element, config.theme.mark);
       if (this.__ids.length > 1) {
-        addClassNamesToElement(element, value.theme.markOverlap);
+        addClassNamesToElement(element, config.theme.markOverlap);
       }
       return element;
     }
-    updateDOM(writable, value2, value3) {
+    updateDOM(writable, element, config) {
       const __ids = writable.__ids;
       const __ids2 = this.__ids;
       const length = __ids.length;
       const length2 = __ids2.length;
-      const markOverlap = value3.theme.markOverlap;
+      const markOverlap = config.theme.markOverlap;
       if (length !== length2) {
         if (length === 1) {
           if (length2 === 2) {
-            addClassNamesToElement(value2, markOverlap);
+            addClassNamesToElement(element, markOverlap);
           }
         } else if (length2 === 1) {
-          removeClassNamesFromElement(value2, markOverlap);
+          removeClassNamesFromElement(element, markOverlap);
         }
       }
       return false;
@@ -75,17 +75,17 @@ export function createCustomBlockNode() {
         ? writable
         : writable.setIDs([...writable.__ids, id]);
     }
-    deleteID(value) {
+    deleteID(id) {
       const writable = this.getWritable();
-      const index = writable.__ids.indexOf(value);
+      const index = writable.__ids.indexOf(id);
       if (index === -1) return writable;
       const array = Array.from(writable.__ids);
       array.splice(index, 1);
       return writable.setIDs(array);
     }
-    insertNewAfter(value, value2 = true) {
+    insertNewAfter(selection, restoreSelection = true) {
       const $createCustomBlockNodeResult = $createCustomBlockNode(this.__ids);
-      this.insertAfter($createCustomBlockNodeResult, value2);
+      this.insertAfter($createCustomBlockNodeResult, restoreSelection);
       return $createCustomBlockNodeResult;
     }
     canInsertTextBefore() {
@@ -100,8 +100,8 @@ export function createCustomBlockNode() {
     isInline() {
       return true;
     }
-    extractWithChild(value, element, value2) {
-      if (!$isRangeSelection(element) || value2 === "html") return false;
+    extractWithChild(child, element, destination) {
+      if (!$isRangeSelection(element) || destination === "html") return false;
       const anchor = element.anchor;
       const focus = element.focus;
       const node = anchor.getNode();
@@ -115,8 +115,8 @@ export function createCustomBlockNode() {
         this.getTextContent().length === amount
       );
     }
-    excludeFromCopy(value) {
-      return value !== "clone";
+    excludeFromCopy(destination) {
+      return destination !== "clone";
     }
   };
 }

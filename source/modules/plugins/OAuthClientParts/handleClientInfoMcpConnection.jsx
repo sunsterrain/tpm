@@ -21,8 +21,8 @@ export const handleClientInfoMcpConnection = async ({
     connection: mcpConnection,
     fetchFn,
     clientInfo,
-    onSessionUpdated: async (value) => {
-      await saveSessionData(value);
+    onSessionUpdated: async (nextSessionData) => {
+      await saveSessionData(nextSessionData);
     },
     onDisconnect: async () => {},
     useNumericCommandID,

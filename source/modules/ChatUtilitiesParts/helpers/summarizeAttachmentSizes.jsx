@@ -12,9 +12,9 @@ export const summarizeAttachmentSizes = (items) => {
   let totalSizeInMB = 0;
   let totalSizeInPages = 0;
   for (const item of items) {
-    for (const item2 of flattenToolResultContent(item.content)) {
-      totalSizeInMB += (item2.metadata?.size || 0) / 1048576;
-      totalSizeInPages += item2.metadata?.numPages || 0;
+    for (const contentPart of flattenToolResultContent(item.content)) {
+      totalSizeInMB += (contentPart.metadata?.size || 0) / 1048576;
+      totalSizeInPages += contentPart.metadata?.numPages || 0;
     }
   }
   return {

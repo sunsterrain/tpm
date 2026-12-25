@@ -20,7 +20,7 @@ import { Text } from "../../components/ui/Text.jsx";
 import { Heading } from "../../components/ui/Heading.jsx";
 import { InlineRow } from "../../components/ui/InlineRow.jsx";
 export function LandingTrustpilotReviewLink({
-  m: callback,
+  _,
   p: handleThemedButtonClick,
   ctaText,
 }) {
@@ -104,10 +104,10 @@ export function LandingTrustpilotReviewLink({
         </ResponsiveGrid>
         <FeatureGrid className="grid-cols-1 @[600px]:grid-cols-2 @[1000px]:grid-cols-6 auto-rows-[23rem]">
           <FeatureCard
-            title={callback({
+            title={_({
               id: "G18e0q" /* Multi-model parallel chats */,
             })}
-            description={callback({
+            description={_({
               id: "njg-BX" /* Chat with multiple AI models simultaneously, comparing responses and leveraging different... */,
             })}
             className="@[1000px]:col-span-3"
@@ -116,10 +116,10 @@ export function LandingTrustpilotReviewLink({
             <ModelComparisonDemo />
           </FeatureCard>
           <FeatureCard
-            title={callback({
+            title={_({
               id: "ErPvAm" /* MCP (Model Context Protocol) */,
             })}
-            description={callback({
+            description={_({
               id: "bToK0Y" /* Connect AI models with external tools and services through Anthropic's standard protocol,... */,
             })}
             className="@[1000px]:col-span-3"
@@ -128,10 +128,10 @@ export function LandingTrustpilotReviewLink({
             <ConnectorSetupDemo />
           </FeatureCard>
           <FeatureCard
-            title={callback({
+            title={_({
               id: "g0_9nA" /* Prompt caching */,
             })}
-            description={callback({
+            description={_({
               id: "Asmfs-" /* Reduce token costs up to 90% and speed up responses by reusing recent prompt context. */,
             })}
             className="@[1000px]:col-span-2"
@@ -140,10 +140,10 @@ export function LandingTrustpilotReviewLink({
             <PromptCachingPreview />
           </FeatureCard>
           <FeatureCard
-            title={callback({
+            title={_({
               id: "FhGCGH" /* Temporary chat sessions */,
             })}
-            description={callback({
+            description={_({
               id: "17Rfx6" /* Quick conversations that aren't saved to history, perfect for testing ideas and one-off qu... */,
             })}
             className="@[1000px]:col-span-2"
@@ -152,10 +152,10 @@ export function LandingTrustpilotReviewLink({
             <TemporaryChatPreview />
           </FeatureCard>
           <FeatureCard
-            title={callback({
+            title={_({
               id: "pksnXc" /* Threads & Forked chats */,
             })}
-            description={callback({
+            description={_({
               id: "UUKw3Y" /* Switch versions when editing messages, or fork to another chat for relevant discussion. */,
             })}
             className="@[1000px]:col-span-2"
@@ -164,10 +164,10 @@ export function LandingTrustpilotReviewLink({
             <AlternatingArrows />
           </FeatureCard>
           <FeatureCard
-            title={callback({
+            title={_({
               id: "vRhbf9" /* RAG (Retrieval-augmented generation) */,
             })}
-            description={callback({
+            description={_({
               id: "FlJbjT" /* Upload documents and connect external sources like GitHub, Notion, Google Drive for AI mod... */,
             })}
             className="@[1000px]:col-span-3"
@@ -176,10 +176,10 @@ export function LandingTrustpilotReviewLink({
             <SalesDataChatPreview />
           </FeatureCard>
           <FeatureCard
-            title={callback({
+            title={_({
               id: "56hzfZ" /* Deep research */,
             })}
-            description={callback({
+            description={_({
               id: "nYtA-9" /* Comprehensive research with multi-step analysis, source verification, and detailed report... */,
             })}
             className="@[600px]:col-span-2 @[1000px]:col-span-3"
@@ -197,7 +197,7 @@ export function LandingTrustpilotReviewLink({
           className="group w-fit"
         >
           {ctaText ||
-            callback({
+            _({
               id: "6arQoE" /* Get a lifetime license now */,
             })}
           <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />

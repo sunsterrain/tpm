@@ -235,7 +235,7 @@ export function LandingPage({
     );
   }
   function _Viewb() {
-    const { i18n, _: _10 } = useLingui();
+    const { i18n, _: translate } = useLingui();
     return (
       <Stack
         as="section"
@@ -307,7 +307,7 @@ export function LandingPage({
       </Stack>
     );
   }
-  const callback = () => (
+  const renderBanner = () => (
     <>
       {withBanner ? (
         <LandingSaleBannerButton onClick={handleThemedButtonClick} />
@@ -481,7 +481,7 @@ export function LandingPage({
       <LandingBuyLicenseButton
         p={handleThemedButtonClick}
         ctaText={ctaText}
-        m={_}
+        _={_}
       />
       <LandingSectionSpacer />
       <Stack
@@ -824,7 +824,7 @@ export function LandingPage({
       </Stack>
       <LandingSectionSpacer />
       <LandingTrustpilotReviewLink
-        m={_}
+        _={_}
         p={handleThemedButtonClick}
         ctaText={ctaText}
       />
@@ -1228,7 +1228,7 @@ export function LandingPage({
                       data-element-id="landing-dialog-panel"
                       className="@container relative transform rounded-t-2xl sm:rounded-t-[45px] h-full bg-white transition-all max-w-6xl 0 mt-16 sm:mt-8 sm:mx-6 lg:mx-16 xl:mx-auto"
                     >
-                      {callback()}
+                      {renderBanner()}
                     </DialogPanel>
                     <button
                       data-element-id="landing-close-button"
@@ -1252,6 +1252,6 @@ export function LandingPage({
       </Transition>
     </>
   ) : (
-    callback()
+    renderBanner()
   );
 }

@@ -25,13 +25,13 @@ import { ActionButton } from "../components/ui/ActionButton.jsx";
 export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
   const { i18n } = useLingui();
   const [isOpen, setIsOpen] = useState(false);
-  const [flag, setFlag] = useState(false);
+  const [showConfetti, setShowConfetti] = useState(false);
   const [text, setText] = useState("");
-  const [flag2, setFlag2] = useState(false);
+  const [isLicenseNotFound, setIsLicenseNotFound] = useState(false);
   const [state, setState] = useState(null);
-  const [flag3, setFlag3] = useState(false);
-  const [flag4, setFlag4] = useState(false);
-  const [flag5, setFlag5] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isLicenseActivated, setIsLicenseActivated] = useState(false);
+  const [isLicenseKeyShown, setIsLicenseKeyShown] = useState(false);
   const ref = useRef(false);
   useEffect(() => {
     ref.current = false;
@@ -44,14 +44,14 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
       "paddle_transaction_id",
     );
     if (paddleTransactionId) {
-      callback(paddleTransactionId);
+      loadPurchase(paddleTransactionId);
       setIsOpen(true);
     }
   }, []);
-  const callback = async (paddleTransactionID) => {
-    setFlag3(true);
+  const loadPurchase = async (paddleTransactionID) => {
+    setIsLoading(true);
     setText("");
-    setFlag2(false);
+    setIsLicenseNotFound(false);
     try {
       let response = null;
       for (let index = 1; index <= 20; index++) {
@@ -72,8 +72,8 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
         if (ref.current) return;
       }
       if (response.status === 404) {
-        setFlag2(true);
-        setFlag3(false);
+        setIsLicenseNotFound(true);
+        setIsLoading(false);
         return;
       }
       if (response.status >= 400) {
@@ -84,29 +84,29 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
             message: responseData.userMessage,
           }) || i18n._(messageUuSE9q),
         );
-        setFlag3(false);
+        setIsLoading(false);
         return;
       }
       if (!response.ok) {
         setText(i18n._(messageUuSE9q));
-        setFlag3(false);
+        setIsLoading(false);
         return;
       }
       const responseData = await response.json();
       if (responseData.licenseKey) {
-        await callback2(responseData.licenseKey);
+        await activateLicense(responseData.licenseKey);
       }
       setState(responseData);
     } catch (error) {
       setText(i18n._(messageUuSE9q));
       console.error(error);
     }
-    setFlag3(false);
+    setIsLoading(false);
   };
-  const callback2 = async (licenseKey) => {
+  const activateLicense = async (licenseKey) => {
     if (await verifyLicenseKey(licenseKey)) {
-      setFlag4(true);
-      setFlag(true);
+      setIsLicenseActivated(true);
+      setShowConfetti(true);
     } else
       setText(
         CoreI18n._({
@@ -134,7 +134,7 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
         <Trans id="V5NyVB" /* Thank you for your purchase! 🎉 */ />
       </DialogHeading>
       <Stack my="2">
-        {flag2 ? null : (
+        {isLicenseNotFound ? null : (
           <Stack my="2" textAlign="center">
             <Trans
               id="-PVlCU"
@@ -146,7 +146,7 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
           </Stack>
         )}
         <CenteredActions gap="2">
-          {flag3 ? (
+          {isLoading ? (
             <Stack
               role="status"
               aria-label={CoreI18n._({
@@ -177,9 +177,9 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
           ) : null}
         </CenteredActions>
       </Stack>
-      {flag4 ? (
+      {isLicenseActivated ? (
         <div>
-          {isOpen && flag && (
+          {isOpen && showConfetti && (
             <CenteredRow className="z-[9999]" position="relative">
               <ConfettiExplosion zIndex={9999} />
             </CenteredRow>
@@ -190,7 +190,7 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
               <Trans id="PnL_Iu" /* Your license is activated */ />
             </Stack>
           </CenteredRow>
-          {flag5 && state?.licenseKey ? (
+          {isLicenseKeyShown && state?.licenseKey ? (
             <Stack my="4">
               <Stack my="2">
                 <Trans
@@ -210,7 +210,7 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
             <Stack textAlign="center">
               <UnderlineButton
                 data-element-id="paddle-thank-you-view-license-key-button"
-                onClick={() => setFlag5(true)}
+                onClick={() => setIsLicenseKeyShown(true)}
               >
                 <Trans id="P9hq9D" /* View license key */ />
               </UnderlineButton>
@@ -233,13 +233,13 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
             </ActionButton>
           </Stack>
         </div>
-      ) : flag2 ? (
+      ) : isLicenseNotFound ? (
         <ThankYouLicenseNotFound onClose={() => setIsOpen(false)} />
       ) : text ? (
         <div role="alert" className="text-center text-red-500">
           {text}
         </div>
-      ) : flag3 || !state ? null : (
+      ) : isLoading || !state ? null : (
         <div>
           <Stack my="4">
             <Stack my="2">

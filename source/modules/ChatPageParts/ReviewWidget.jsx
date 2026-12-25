@@ -25,9 +25,9 @@ export const ReviewWidget = ({ requestShowTip }) => {
   const chatRuntimeContext = useChatRuntimeContext();
   const [reviewMetrics, setReviewMetrics] = useReviewMetrics({});
   const [src, setSrc] = useState(null);
-  const [flag, setFlag] = useState(false);
-  const [showHeading, setFlag2] = useState(false);
-  const [showColumn, setFlag3] = useState(false);
+  const [isFrameLoaded, setIsFrameLoaded] = useState(false);
+  const [showHeading, setShowHeading] = useState(false);
+  const [showColumn, setShowColumn] = useState(false);
   const serverHostConfig = useServerHostConfig();
   const managed = serverHostConfig.managed && !serverHostConfig.allowUserAPIKey;
   useMountEffect(() => {
@@ -36,13 +36,13 @@ export const ReviewWidget = ({ requestShowTip }) => {
       if (
         chatRuntimeContext?.lastVerifiedToken &&
         !managed &&
-        ((value) => {
-          if (value.reviewLinkCreatedCount >= 10) return false;
+        ((reviewState) => {
+          if (reviewState.reviewLinkCreatedCount >= 10) return false;
           const snoozedAt =
-            value.snoozedAt && new Date(value.snoozedAt).getTime();
+            reviewState.snoozedAt && new Date(reviewState.snoozedAt).getTime();
           const lastReviewLinkCreatedAt =
-            value.lastReviewLinkCreatedAt &&
-            new Date(value.lastReviewLinkCreatedAt).getTime();
+            reviewState.lastReviewLinkCreatedAt &&
+            new Date(reviewState.lastReviewLinkCreatedAt).getTime();
           if (snoozedAt && snoozedAt > lastReviewLinkCreatedAt) {
             if (Date.now() < snoozedAt + 6048e5) return false;
           } else if (
@@ -110,7 +110,7 @@ export const ReviewWidget = ({ requestShowTip }) => {
       <div
         data-element-id="review-widget-panel"
         className={joinClassNames(
-          !flag && src && "!duration-0 opacity-0 pointer-events-none",
+          !isFrameLoaded && src && "!duration-0 opacity-0 pointer-events-none",
           "transition duration-300 fixed bottom-0 end-0 z-[100] max-w-full p-4 sm:p-0 sm:pb-6 sm:pe-6",
           showHeading ? "w-[550px]" : "w-[400px]",
           "data-[closed]:opacity-0",
@@ -174,7 +174,7 @@ export const ReviewWidget = ({ requestShowTip }) => {
               height={400}
               className="h-[950px] max-h-[calc(100vh-200px)]"
               onLoad={() => {
-                setFlag(true);
+                setIsFrameLoaded(true);
               }}
             />
             {showHeading && (
@@ -217,7 +217,7 @@ export const ReviewWidget = ({ requestShowTip }) => {
                   <button
                     data-element-id="review-widget-good-experience-button"
                     onClick={() => {
-                      setFlag2(true);
+                      setShowHeading(true);
                       trackVercelEvent("good-experience-feedback");
                     }}
                     className="bg-white/25 hover:bg-white hover:text-black rounded-md flex items-center justify-center w-12 h-12 duration-300"
@@ -232,7 +232,7 @@ export const ReviewWidget = ({ requestShowTip }) => {
                   <button
                     data-element-id="review-widget-bad-experience-button"
                     onClick={() => {
-                      setFlag3(true);
+                      setShowColumn(true);
                       trackVercelEvent("bad-experience-feedback");
                     }}
                     className="bg-white/25 hover:bg-white hover:text-black rounded-md flex items-center justify-center w-12 h-12 duration-300"

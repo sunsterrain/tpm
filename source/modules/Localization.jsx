@@ -11,7 +11,7 @@ async function loadLocale(locale) {
   try {
     console.log("Load locale", locale);
     if (SupportedLocaleCatalog.find((item) => item.locale === locale)) {
-      const value2 = await ((entries) => ({
+      const catalog = await ((entries) => ({
         import: (key) => entries[key].module(),
       }))({
         "locale/ar/messages.js": {
@@ -125,7 +125,7 @@ async function loadLocale(locale) {
             ),
         },
       }).import(`locale/${locale}/messages.js`);
-      i18n.load(locale, value2.messages);
+      i18n.load(locale, catalog.messages);
       i18n.activate(locale, resolveLocaleAlias(locale));
       return true;
     }
@@ -136,8 +136,8 @@ async function loadLocale(locale) {
 }
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign"];
 const FIRST_TOUCH_PREFIX = "first_";
-const withFirstTouchPrefix = (items2) =>
-  items2.map((item) => FIRST_TOUCH_PREFIX + item);
+const withFirstTouchPrefix = (keys) =>
+  keys.map((item) => FIRST_TOUCH_PREFIX + item);
 const FIRST_TOUCH_UTM_KEYS = withFirstTouchPrefix(UTM_KEYS);
 const FIRST_TOUCH_REF_KEYS = withFirstTouchPrefix(["ref"]);
 const FIRST_TOUCH_STORAGE_KEY = "tm_first_touch";
@@ -182,27 +182,28 @@ const ATTRIBUTION_PATTERNS = {
   landing_referrer: /^[A-Za-z0-9.-]{1,100}$/,
   landing_at: /^\d{4}-\d{2}-\d{2}$/,
 };
-const sanitizeAttribution = (object) => {
-  if (!(object !== null && typeof object == "object" && !Array.isArray(object)))
+const sanitizeAttribution = (input) => {
+  if (!(input !== null && typeof input == "object" && !Array.isArray(input)))
     return null;
-  const record2 = {};
-  for (const [key, value2] of Object.entries(ATTRIBUTION_PATTERNS)) {
-    const text3 = object[key];
-    if (typeof text3 != "string") continue;
-    const trimmed = text3.trim();
-    if (value2.test(trimmed)) {
-      record2[key] = trimmed;
+  const cleanAttribution = {};
+  for (const [key, pattern] of Object.entries(ATTRIBUTION_PATTERNS)) {
+    const rawValue = input[key];
+    if (typeof rawValue != "string") continue;
+    const trimmed = rawValue.trim();
+    if (pattern.test(trimmed)) {
+      cleanAttribution[key] = trimmed;
     }
   }
-  return Object.keys(record2).length > 0 ? record2 : null;
+  return Object.keys(cleanAttribution).length > 0 ? cleanAttribution : null;
 };
 const toTrackedPath = (landingPath) => {
   if (typeof landingPath != "string" || !landingPath.startsWith("/")) return;
   const replaced = landingPath.split(/[?#]/)[0].replace(/(.)\/+$/, "$1");
-  const value = SiteLocaleAndPathUtilities.removeSiteLocaleFromPath(replaced);
+  const pathWithoutLocale =
+    SiteLocaleAndPathUtilities.removeSiteLocaleFromPath(replaced);
   if (
     TRACKED_PATHS.includes(replaced) ||
-    SiteLocaleAndPathUtilities.isLocalizedMarketingPath(value)
+    SiteLocaleAndPathUtilities.isLocalizedMarketingPath(pathWithoutLocale)
   )
     return replaced;
   const found = PATH_TEMPLATES.find(({ pattern }) => pattern.test(replaced));
@@ -224,9 +225,9 @@ const attributionFromSearchParams = ({ searchParams, keys }) =>
     input: Object.fromEntries(keys.map((key) => [key, searchParams.get(key)])),
     keys,
   });
-const readStorage = (value) => {
+const readStorage = (storageKey) => {
   try {
-    return window.localStorage.getItem(value);
+    return window.localStorage.getItem(storageKey);
   } catch {
     return null;
   }
@@ -238,10 +239,10 @@ const writeStorage = ({ key, json }) => {
     return;
   }
 };
-const readStoredUtm = (value) => {
+const readStoredUtm = (storageKey) => {
   try {
     return pickAttribution({
-      input: JSON.parse(readStorage(value)),
+      input: JSON.parse(readStorage(storageKey)),
       keys: UTM_KEYS,
     });
   } catch {
@@ -255,13 +256,13 @@ const clearLegacyUtmKeys = () => {
     return;
   }
 };
-const readStoredParam = (value) =>
+const readStoredParam = (paramName) =>
   pickAttribution({
     input: {
-      [value]: readStorage(value),
+      [paramName]: readStorage(paramName),
     },
-    keys: [value],
-  })?.[value];
+    keys: [paramName],
+  })?.[paramName];
 const map = new Map();
 const getAttributionParams = () => {
   if (!isTrackedOrigin()) return {};
@@ -287,7 +288,7 @@ const getAttributionParams = () => {
       searchParams: uRLSearchParams,
       keys: ["ref"],
     })?.ref;
-  const callback10Result2 = readStoredParam(FIRST_TOUCH_REF_KEY);
+  const storedParam = readStoredParam(FIRST_TOUCH_REF_KEY);
   return (
     sanitizeAttribution({
       ...attribution2,
@@ -301,9 +302,9 @@ const getAttributionParams = () => {
           ([key, storedUtmEntry]) => [FIRST_TOUCH_PREFIX + key, storedUtmEntry],
         ),
       ),
-      ...(callback10Result2
+      ...(storedParam
         ? {
-            [FIRST_TOUCH_REF_KEY]: callback10Result2,
+            [FIRST_TOUCH_REF_KEY]: storedParam,
           }
         : {}),
       ...(() => {
@@ -337,7 +338,7 @@ const captureAttributionFromUrl = () => {
   const { search } = window.location;
   if (map.has(search)) return map.get(search);
   const uRLSearchParams = new URLSearchParams(search);
-  const callback5Result = attributionFromSearchParams({
+  const attributionFromSearchParamsResult = attributionFromSearchParams({
     searchParams: uRLSearchParams,
     keys: UTM_KEYS,
   });
@@ -345,16 +346,16 @@ const captureAttributionFromUrl = () => {
     searchParams: uRLSearchParams,
     keys: ["ref"],
   });
-  if (callback5Result) {
-    ((value) => {
+  if (attributionFromSearchParamsResult) {
+    ((attribution) => {
       writeStorage({
         key: LAST_UTM_STORAGE_KEY,
-        json: JSON.stringify(value),
+        json: JSON.stringify(attribution),
       });
       clearLegacyUtmKeys();
       try {
-        Object.entries(value).forEach(([key, value4]) =>
-          window.localStorage.setItem(key, value4),
+        Object.entries(attribution).forEach(([key, attributionValue]) =>
+          window.localStorage.setItem(key, attributionValue),
         );
       } catch {
         clearLegacyUtmKeys();
@@ -362,10 +363,10 @@ const captureAttributionFromUrl = () => {
       if (!readStorage(FIRST_UTM_STORAGE_KEY)) {
         writeStorage({
           key: FIRST_UTM_STORAGE_KEY,
-          json: JSON.stringify(value),
+          json: JSON.stringify(attribution),
         });
       }
-    })(callback5Result);
+    })(attributionFromSearchParamsResult);
   }
   if (callback5Result2) {
     json = callback5Result2.ref;
@@ -423,12 +424,12 @@ const captureAttributionFromUrl = () => {
       return;
     }
   })();
-  const callback2Result = sanitizeAttribution({
-    ...callback5Result,
+  const sanitizedAttribution = sanitizeAttribution({
+    ...attributionFromSearchParamsResult,
     ...callback5Result2,
   });
-  map.set(search, callback2Result);
-  return callback2Result;
+  map.set(search, sanitizedAttribution);
+  return sanitizedAttribution;
 };
 export { resolveLocaleAlias };
 export { captureAttributionFromUrl, getAttributionParams };

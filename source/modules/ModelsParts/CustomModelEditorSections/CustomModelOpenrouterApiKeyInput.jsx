@@ -17,7 +17,7 @@ export function CustomModelOpenrouterApiKeyInput({
   selectedOrModels,
   setSelectedOrModels,
   setValue6: setValue,
-  value6,
+  value6: openRouterAPIKey,
 }) {
   return (
     <Stack space="5">
@@ -31,14 +31,14 @@ export function CustomModelOpenrouterApiKeyInput({
             data-element-id="custom-model-openrouter-api-key-input"
             type="password"
             disabled={isDisabled}
-            value={value6}
+            value={openRouterAPIKey}
             onChange={(event) => setValue(event.target.value)}
             placeholder={_({
               id: "hITuUq" /* Enter Open Router API Key */,
             })}
             className={modelInputClasses}
             onKeyDown={(event) => {
-              if (event.key === "Enter" && value6) {
+              if (event.key === "Enter" && openRouterAPIKey) {
                 event.preventDefault();
                 handleClick();
               }
@@ -47,7 +47,7 @@ export function CustomModelOpenrouterApiKeyInput({
           <ThemedButton
             data-element-id="custom-model-openrouter-load-button"
             onClick={handleClick}
-            disabled={isDisabled || !value6}
+            disabled={isDisabled || !openRouterAPIKey}
             className="!h-11 flex-shrink-0"
           >
             {isDisabled ? <LoadingSpinner /> : null}

@@ -58,10 +58,10 @@ const _ = {
 };
 function PluginDetailsAndSettings({ plugin }) {
   const { i18n } = useLingui();
-  const [items, setUserMcpConnections] = useUserMcpConnections();
+  const [userMcpConnections, setUserMcpConnections] = useUserMcpConnections();
   const [userPluginSettings, setUserPluginSettings] = useUserPluginSettings({});
   const [enabledPluginsMap] = useEnabledPluginsMap({});
-  const [id, setText] = useState("Overview");
+  const [id, setId] = useState("Overview");
   const entries = useMemo(
     () => userPluginSettings?.[plugin.id] || {},
     [userPluginSettings, plugin.id],
@@ -80,8 +80,8 @@ function PluginDetailsAndSettings({ plugin }) {
     () => getPluginFunctions(plugin),
     [plugin],
   );
-  const value = plugin.mcpHttpPlugin
-    ? items.find((item) => item.id === plugin.id)
+  const userMcpConnection = plugin.mcpHttpPlugin
+    ? userMcpConnections.find((item) => item.id === plugin.id)
     : null;
   const tabList = useMemo(
     () =>
@@ -104,7 +104,9 @@ function PluginDetailsAndSettings({ plugin }) {
               )
                 ? "MCP Connector"
                 : null,
-              plugin.mcpHttpPlugin && value?.tools?.length ? "Tools" : null,
+              plugin.mcpHttpPlugin && userMcpConnection?.tools?.length
+                ? "Tools"
+                : null,
               !plugin.mcpHttpPlugin ? "Functions" : null,
             ]),
       ]
@@ -130,7 +132,7 @@ function PluginDetailsAndSettings({ plugin }) {
                 })),
           };
         }),
-    [plugin, value, enabledPluginsMap, userPluginSettings, i18n],
+    [plugin, userMcpConnection, enabledPluginsMap, userPluginSettings, i18n],
   );
   const found = tabList.find((tab) => tab.id === id) || tabList[0];
   return (
@@ -143,7 +145,7 @@ function PluginDetailsAndSettings({ plugin }) {
           data-element-id="plugins-settings-tab"
           tabList={tabList}
           selectedTab={found}
-          setSelectedTab={(selectedTab) => setText(selectedTab.id)}
+          setSelectedTab={(selectedTab) => setId(selectedTab.id)}
           indicatorClassname="absolute top-[20px] end-0.5 bg-red-600 dark:bg-red-400 w-2 h-2 rounded-full"
         />
       </Stack>
@@ -189,17 +191,17 @@ function PluginDetailsAndSettings({ plugin }) {
             )}
           />
         ) : null}
-        {id === "Tools" && value ? (
+        {id === "Tools" && userMcpConnection ? (
           <>
-            {value.tools?.length ? (
+            {userMcpConnection.tools?.length ? (
               <McpToolsList
-                tools={value.tools || []}
-                disabledToolNames={value.disabledToolNames || []}
+                tools={userMcpConnection.tools || []}
+                disabledToolNames={userMcpConnection.disabledToolNames || []}
                 onChange={(event) => {
                   setUserMcpConnections((previousUserMcpConnections) =>
                     previousUserMcpConnections.map(
                       (previousUserMcpConnection) =>
-                        previousUserMcpConnection.id === value.id
+                        previousUserMcpConnection.id === userMcpConnection.id
                           ? {
                               ...previousUserMcpConnection,
                               disabledToolNames: event,

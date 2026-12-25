@@ -23,7 +23,7 @@ import { Heading } from "../components/ui/Heading.jsx";
 export function PromptStoreSelectAllCheckbox({ onSelected }) {
   const { i18n } = useLingui();
   const items = useMemo(() => getLocalePromptStore(i18n.locale), [i18n.locale]);
-  const [elevenAPIKey, setValue] = useState("");
+  const [elevenAPIKey, setElevenAPIKey] = useState("");
   const debouncedValue = useDebouncedValue(elevenAPIKey, 300);
   const [tagsForFilter, setTagsForFilter] = useState([]);
   const allTags = useMemo(() => {
@@ -41,17 +41,17 @@ export function PromptStoreSelectAllCheckbox({ onSelected }) {
       left.name.localeCompare(right.name),
     );
   }, [items]);
-  const items2 = useMemo(() => {
-    let items3 = filterAgentsBySearch(items, debouncedValue);
+  const visiblePrompts = useMemo(() => {
+    let matchingPrompts = filterAgentsBySearch(items, debouncedValue);
     if (tagsForFilter.length > 0) {
-      items3 = items3.filter((item) =>
-        tagsForFilter.some((item2) => item2.id === item.tag),
+      matchingPrompts = matchingPrompts.filter((item) =>
+        tagsForFilter.some((tag) => tag.id === item.tag),
       );
     }
-    return items3;
+    return matchingPrompts;
   }, [debouncedValue, items, tagsForFilter]);
-  const [ids, setItems] = useState([]);
-  const [showLabeledCheckbox, setFlag] = useState(false);
+  const [ids, setIds] = useState([]);
+  const [showLabeledCheckbox, setShowLabeledCheckbox] = useState(false);
   return (
     <div className="space-y-6 min-h-[450px]">
       {showLabeledCheckbox ? (
@@ -59,12 +59,12 @@ export function PromptStoreSelectAllCheckbox({ onSelected }) {
           <CenteredRow gap="4" shrinkNone>
             <LabeledCheckbox
               data-element-id="prompt-store-select-all-checkbox"
-              checked={ids?.length === items2?.length}
+              checked={ids?.length === visiblePrompts?.length}
               onChange={() =>
-                setItems(
-                  ids?.length === items2?.length
+                setIds(
+                  ids?.length === visiblePrompts?.length
                     ? []
-                    : items2.map((item) => item.id),
+                    : visiblePrompts.map((item) => item.id),
                 )
               }
               label={CoreI18n._({
@@ -75,7 +75,7 @@ export function PromptStoreSelectAllCheckbox({ onSelected }) {
               <LinkButton
                 data-element-id="prompt-store-clear-selection-button"
                 onClick={() => {
-                  setItems([]);
+                  setIds([]);
                 }}
                 variant="linkAuto"
                 weight="semibold"
@@ -94,8 +94,8 @@ export function PromptStoreSelectAllCheckbox({ onSelected }) {
               data-element-id="prompt-store-add-selected-button"
               onClick={() => {
                 onSelected(ids);
-                setItems([]);
-                setFlag(false);
+                setIds([]);
+                setShowLabeledCheckbox(false);
               }}
               type="button"
               variant="success"
@@ -113,8 +113,8 @@ export function PromptStoreSelectAllCheckbox({ onSelected }) {
             <ActionButton
               data-element-id="prompt-store-cancel-selection-button"
               onClick={() => {
-                setItems([]);
-                setFlag(false);
+                setIds([]);
+                setShowLabeledCheckbox(false);
               }}
               type="button"
               variant="danger"
@@ -137,7 +137,7 @@ export function PromptStoreSelectAllCheckbox({ onSelected }) {
         >
           <LinkButton
             data-element-id="prompt-store-select-multiple-button"
-            onClick={() => setFlag(true)}
+            onClick={() => setShowLabeledCheckbox(true)}
             variant="linkAuto"
             weight="semibold"
             layout="rowCenter"
@@ -163,7 +163,7 @@ export function PromptStoreSelectAllCheckbox({ onSelected }) {
                   id: "z-mgCt" /* Search prompts... */,
                 })}
                 value={elevenAPIKey}
-                onChange={(event) => setValue(event.target.value)}
+                onChange={(event) => setElevenAPIKey(event.target.value)}
               />
               <SearchIcon className="h-5 w-5 absolute start-2.5 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-400" />
             </Row>
@@ -177,7 +177,7 @@ export function PromptStoreSelectAllCheckbox({ onSelected }) {
         </Stack>
       )}
       <ContainerBox overflow="auto" my="2">
-        {elevenAPIKey && items2.length === 0 ? (
+        {elevenAPIKey && visiblePrompts.length === 0 ? (
           <div className="text-center text-slate-600 dark:text-slate-400 text-base">
             <Trans id="KaEIDi" /* No prompts found */ />
           </div>
@@ -188,7 +188,7 @@ export function PromptStoreSelectAllCheckbox({ onSelected }) {
           }}
           gap={4}
         >
-          {items2.map((item) => {
+          {visiblePrompts.map((item) => {
             const { tag } = item;
             return (
               <Row
@@ -240,16 +240,13 @@ export function PromptStoreSelectAllCheckbox({ onSelected }) {
                     checked={ids.includes(item.id)}
                     onChange={() => {
                       if (ids.includes(item.id)) {
-                        setItems((previousItems) =>
+                        setIds((previousItems) =>
                           previousItems.filter(
                             (previousItem) => previousItem !== item.id,
                           ),
                         );
                       } else {
-                        setItems((previousItems) => [
-                          ...previousItems,
-                          item.id,
-                        ]);
+                        setIds((previousItems) => [...previousItems, item.id]);
                       }
                     }}
                   />
@@ -259,7 +256,7 @@ export function PromptStoreSelectAllCheckbox({ onSelected }) {
                     data-element-key={item.id}
                     onClick={() => {
                       onSelected([item.id]);
-                      setItems([]);
+                      setIds([]);
                     }}
                     data-tooltip-id="global"
                     data-tooltip-content={CoreI18n._({

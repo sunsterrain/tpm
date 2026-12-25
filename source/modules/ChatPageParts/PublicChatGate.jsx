@@ -6,8 +6,8 @@ import { Trans } from "@lingui/react";
 import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
 export function PublicChatGate({ verifyURL, allowMemberLogin, children }) {
-  const [flag, setFlag] = useState(false);
-  const [flag2, setFlag2] = useState(false);
+  const [isUnlocked, setIsUnlocked] = useState(false);
+  const [isMemberLogin, setIsMemberLogin] = useState(false);
   const [text, setText] = useState("");
   const [count, setCount] = useState(0);
   const updateText = useCallback(async (pass) => {
@@ -26,7 +26,7 @@ export function PublicChatGate({ verifyURL, allowMemberLogin, children }) {
         ),
       });
       if (response.ok) {
-        setFlag(true);
+        setIsUnlocked(true);
         return;
       }
       setText(
@@ -81,7 +81,7 @@ export function PublicChatGate({ verifyURL, allowMemberLogin, children }) {
       clearTimeout(setTimeoutResult);
     };
   }, [verifyURL, updateText, count]);
-  return flag || flag2 ? (
+  return isUnlocked || isMemberLogin ? (
     children
   ) : (
     <Column
@@ -120,7 +120,7 @@ export function PublicChatGate({ verifyURL, allowMemberLogin, children }) {
         <button
           type="button"
           data-element-id="public-chat-session-member-login-button"
-          onClick={() => setFlag2(true)}
+          onClick={() => setIsMemberLogin(true)}
           className="text-sm text-slate-600 underline hover:text-slate-900"
         >
           <Trans id="oiVyaD" /* Member login */ />

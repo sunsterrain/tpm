@@ -10,7 +10,7 @@ export const ensureSkillPluginBlobHydrated = async (skillPlugin) => {
   if (!skillPlugin?.uuid) return hydrateSkillPluginBlob(skillPlugin);
   const inflightHydration = inflightHydrations.get(skillPlugin.uuid);
   if (inflightHydration) return inflightHydration;
-  const value3 = (async () => {
+  const hydration = (async () => {
     try {
       const hydrateSkillPluginBlobResult =
         await hydrateSkillPluginBlob(skillPlugin);
@@ -36,6 +36,6 @@ export const ensureSkillPluginBlobHydrated = async (skillPlugin) => {
   })().finally(() => {
     inflightHydrations.delete(skillPlugin.uuid);
   });
-  inflightHydrations.set(skillPlugin.uuid, value3);
-  return value3;
+  inflightHydrations.set(skillPlugin.uuid, hydration);
+  return hydration;
 };

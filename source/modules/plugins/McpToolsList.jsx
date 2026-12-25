@@ -29,7 +29,7 @@ function McpToolsList({
       <Stack space="2">
         {tools.map((tool, index) => {
           const text = `${tool.name || index}`;
-          const value = state.has(text);
+          const isExpanded = state.has(text);
           const enabled = !disabledToolNames.includes(tool.name);
           return (
             <Row
@@ -54,10 +54,10 @@ function McpToolsList({
                       let name;
                       name = tool.name;
                       const items = disabledToolNames || [];
-                      const items2 = enabled
+                      const updatedDisabledToolNames = enabled
                         ? items.filter((item) => item !== name)
                         : [...items, name];
-                      onChange?.(items2);
+                      onChange?.(updatedDisabledToolNames);
                     }}
                     locked={disabled}
                     label={
@@ -93,7 +93,7 @@ function McpToolsList({
                 </Row>
                 {tool.description && (
                   <Stack mt="1">
-                    {tool.description.length > 100 && !value ? (
+                    {tool.description.length > 100 && !isExpanded ? (
                       <Stack position="relative">
                         <Paragraph
                           tone="body"
@@ -125,12 +125,12 @@ function McpToolsList({
                           scale="xs"
                           className={joinClassNames(
                             "break-words whitespace-pre-wrap",
-                            !value && "line-clamp-2",
+                            !isExpanded && "line-clamp-2",
                           )}
                         >
                           {tool.description}
                         </Paragraph>
-                        {tool.description.length > 100 && value && (
+                        {tool.description.length > 100 && isExpanded && (
                           <button
                             data-element-id="mcp-tools-item-show-less-button"
                             onClick={() => {

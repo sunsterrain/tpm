@@ -31,44 +31,44 @@ export function TrustConnection({
   onVerified,
   onStartOver,
 }) {
-  const { _: _10 } = useLingui();
-  const [code, setValue] = useState("");
+  const { _: translate } = useLingui();
+  const [code, setCode] = useState("");
   const [readOnly, setReadOnly] = useState(false);
-  const [flag, setFlag] = useState(false);
+  const [isResending, setIsResending] = useState(false);
   const [text, setText] = useState("");
-  const [text2, setText2] = useState("");
-  const [flag2, setFlag2] = useState(false);
+  const [resendNotice, setResendNotice] = useState("");
+  const [isExpired, setIsExpired] = useState(false);
   const styledTextInputRef = useRef(null);
   const id = useId();
-  const id2 = useId();
-  const id3 = useId();
-  const text3 = _10({
+  const descriptionID = useId();
+  const errorID = useId();
+  const genericErrorText = translate({
     id: "fWsBTs" /* Something went wrong. Please try again. */,
   });
   const _10Result =
     connectionType === "sso"
-      ? _10({
+      ? translate({
           id: "YEOVrT" /* SAML SSO */,
         })
-      : _10({
+      : translate({
           id: "b_j06W" /* OAuth */,
         });
-  const _ = code.length === 8 && !readOnly && !flag;
+  const _ = code.length === 8 && !readOnly && !isResending;
   useEffect(() => {
     styledTextInputRef.current?.focus();
   }, []);
   const updateText = ({ json }) => {
     if (TRUST_CONNECTION_EXPIRED_ERRORS.includes(json?.error)) {
-      setFlag2(true);
+      setIsExpired(true);
     }
-    setText(json?.userMessage || text3);
+    setText(json?.userMessage || genericErrorText);
   };
   const handleSubmit = async (event) => {
     event.preventDefault();
     if (_) {
       setReadOnly(true);
       setText("");
-      setText2("");
+      setResendNotice("");
       try {
         const handlePathBodyResult = await handlePathBody({
           path: "/verify",
@@ -88,15 +88,15 @@ export function TrustConnection({
         });
       } catch (error) {
         console.error(error);
-        setText(text3);
+        setText(genericErrorText);
         setReadOnly(false);
       }
     }
   };
   const handleClick = async () => {
-    setFlag(true);
+    setIsResending(true);
     setText("");
-    setText2("");
+    setResendNotice("");
     try {
       const handlePathBodyResult = await handlePathBody({
         path: "/send",
@@ -106,18 +106,18 @@ export function TrustConnection({
         updateText(handlePathBodyResult);
         return;
       }
-      setValue("");
-      setText2(
-        _10({
+      setCode("");
+      setResendNotice(
+        translate({
           id: "ATIgpm" /* We sent a new code. The previous code no longer works. */,
         }),
       );
       styledTextInputRef.current?.focus();
     } catch (error) {
       console.error(error);
-      setText(text3);
+      setText(genericErrorText);
     } finally {
-      setFlag(false);
+      setIsResending(false);
     }
   };
   return (
@@ -131,7 +131,7 @@ export function TrustConnection({
           <Trans id="6uNoaV" /* Confirm it's you */ />
         </FormTitle>
       </Row>
-      {flag2 ? (
+      {isExpired ? (
         <div>
           <WarningAlert className={joinClassNames(WARNING_NOTICE_CLASS)}>
             <span>{text}</span>
@@ -154,7 +154,7 @@ export function TrustConnection({
           gap="2"
         >
           <Paragraph
-            id={id2}
+            id={descriptionID}
             mb="2"
             className={joinClassNames(MUTED_TEXT_CLASS)}
           >
@@ -188,13 +188,15 @@ export function TrustConnection({
             autoCapitalize="off"
             spellCheck={false}
             placeholder="12345678"
-            aria-describedby={text ? `${id2} ${id3}` : id2}
+            aria-describedby={
+              text ? `${descriptionID} ${errorID}` : descriptionID
+            }
             aria-invalid={!!text || undefined}
             className="font-mono tracking-widest"
             value={code}
             readOnly={readOnly}
             onChange={(event) =>
-              setValue(event.target.value.replace(/\D/g, "").slice(0, 8))
+              setCode(event.target.value.replace(/\D/g, "").slice(0, 8))
             }
           />
           <Column align="start">
@@ -203,7 +205,7 @@ export function TrustConnection({
               data-element-id="login-connection-trust-resend-button"
               className="-my-2.5 py-2.5"
               onClick={handleClick}
-              disabled={flag || readOnly}
+              disabled={isResending || readOnly}
             >
               <Trans id="YQG-gM" /* Send a new code */ />
             </TextLinkButton>
@@ -211,7 +213,7 @@ export function TrustConnection({
           <div aria-live="polite">
             {text ? (
               <Row
-                id={id3}
+                id={errorID}
                 role="alert"
                 align="start"
                 gap="2"
@@ -224,9 +226,9 @@ export function TrustConnection({
                 </Stack>
               </Row>
             ) : null}
-            {text2 && !text ? (
+            {resendNotice && !text ? (
               <Stack mt="2" className={joinClassNames(MUTED_TEXT_CLASS)}>
-                {text2}
+                {resendNotice}
               </Stack>
             ) : null}
           </div>

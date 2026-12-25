@@ -25,7 +25,7 @@ export const migrateProviderSettings = async () => {
   );
   if (!tryParseJsonResult && !tryParseJsonResult5 && !tryParseJsonResult7)
     return;
-  const value = {
+  const providerSettings = {
     ...(tryParseJsonResult
       ? {
           openai: {
@@ -57,5 +57,8 @@ export const migrateProviderSettings = async () => {
         }
       : {}),
   };
-  getLocalStorage().setItem("TM_useProviderSettings", JSON.stringify(value));
+  getLocalStorage().setItem(
+    "TM_useProviderSettings",
+    JSON.stringify(providerSettings),
+  );
 };

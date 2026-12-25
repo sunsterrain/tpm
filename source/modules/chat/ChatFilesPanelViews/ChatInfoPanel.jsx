@@ -27,7 +27,7 @@ import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 import { DividedColumn } from "../../components/common/DividedColumn.jsx";
 import { StatPanel } from "../../components/blocks/StatPanel.jsx";
 export function ChatInfoPanel({
-  el,
+  tabs,
   selectedTab,
   setSelectedTab,
   onClose,
@@ -52,7 +52,7 @@ export function ChatInfoPanel({
   contextLengthImage,
   currentContextLength,
   currentContextLengthPercent,
-  ex2,
+  allMessages,
   getLocaleString,
   totalTokens,
   estimatedCost,
@@ -61,7 +61,7 @@ export function ChatInfoPanel({
   isTemporaryChat,
   count,
   showCostEstimation,
-  em2,
+  usedModels,
   setShowContextLengthIndicator,
   showNextMessageContentTokens,
   setShowNextMessageContentTokens,
@@ -82,7 +82,7 @@ export function ChatInfoPanel({
       <Row noShrink gap="2" px="4" pt="2">
         <TabBar
           data-element-id="chat-info-tab-list"
-          tabList={el}
+          tabList={tabs}
           selectedTab={selectedTab}
           setSelectedTab={setSelectedTab}
           className="min-w-0 flex-1"
@@ -145,9 +145,9 @@ export function ChatInfoPanel({
                     (item) =>
                       Array.isArray(item) &&
                       item.some(
-                        (item2) =>
-                          item2?.type === ATTACHMENT_REF_TYPE &&
-                          item2.id === attachmentID,
+                        (contentPart) =>
+                          contentPart?.type === ATTACHMENT_REF_TYPE &&
+                          contentPart.id === attachmentID,
                       ),
                   ),
                 )?.message.uuid);
@@ -263,7 +263,10 @@ export function ChatInfoPanel({
               </Heading>
               <ResponsiveGrid columns={2} gap={2}>
                 <StatPanel title={<Trans id="X4STYl" /* Total messages */ />}>
-                  {(ex2 || []).filter((item) => item.role !== "system").length}
+                  {
+                    (allMessages || []).filter((item) => item.role !== "system")
+                      .length
+                  }
                 </StatPanel>
                 <StatPanel
                   title={<Trans id="vXYLWC" /* Total tokens spent */ />}
@@ -379,11 +382,11 @@ export function ChatInfoPanel({
                 <Heading className="tracking-tight" weight="medium">
                   <Trans id="__nm2_" /* Models */ />
                   <Text className="ms-1" scale="sm" tone="soft">
-                    ({em2?.length})
+                    ({usedModels?.length})
                   </Text>
                 </Heading>
                 <DividedColumn>
-                  {em2.map((item) => (
+                  {usedModels.map((item) => (
                     <Row padding="2" gap="2" key={item.id}>
                       <ModelAndProviderIcons
                         model={item.id}

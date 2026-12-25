@@ -26,15 +26,15 @@ import { decodeJwtOrNull } from "../../Toolbox.jsx";
 export function chatWorkspaceMountEffect({
   autoArchiveOldChats,
   autoDeleteArchivedChats,
-  callback10,
+  callback10: archiveChats,
   hasSendFirstMessage,
-  callback17,
-  callback18,
+  callback17: applyLicenseToken,
+  callback18: refreshLicenseStatus,
   interval,
-  callback20,
-  callback21,
-  recordResultCallback: callback5,
-  callback9,
+  callback20: reloadIfSignedOut,
+  callback21: openChat,
+  recordResultCallback: refreshChats,
+  callback9: deleteStaleArchivedChats,
   chatStoreRef,
   extensionURLs,
   hostConfig,
@@ -63,16 +63,16 @@ export function chatWorkspaceMountEffect({
   setShowFirstMsgTooltip,
   setShowNotification,
   setThemeMode,
-  value9,
+  value9: hasSyncedBefore,
 }) {
   const { exec, returnValues } = createSyncExecutor();
   const options =
-    isMissing && !value9
+    isMissing && !hasSyncedBefore
       ? {
           debounceMs: 200,
         }
       : undefined;
-  const callback2 = async () => {
+  const loadHostConfig = async () => {
     if (!hostConfig.hosted && !hostConfig.firstParty) {
       try {
         const response = await fetch("/config.json");
@@ -88,13 +88,13 @@ export function chatWorkspaceMountEffect({
       }
     }
   };
-  async function callback13() {
+  async function cleanUpOldChats() {
     if (!autoArchiveOldChats && !autoDeleteArchivedChats) return;
     const items = await chatStoreRef.current.getAllChats({
       withArchived: true,
     });
     if (autoArchiveOldChats) {
-      callback10(
+      archiveChats(
         items
           .filter(
             (item) =>
@@ -110,7 +110,7 @@ export function chatWorkspaceMountEffect({
       );
     }
     if (autoDeleteArchivedChats) {
-      callback9(
+      deleteStaleArchivedChats(
         items
           .filter(
             (item) =>
@@ -139,7 +139,7 @@ export function chatWorkspaceMountEffect({
     const initialGithubUrl = (() => {
       const uRL = new URL(window.location.href);
       if (!uRL.searchParams.has(INSTALL_SKILL_PARAM)) {
-        const value = (() => {
+        const pendingSkillURL = (() => {
           try {
             return parseGithubSkillUrl(
               window.sessionStorage.getItem(PENDING_INSTALL_SKILL_URL_KEY),
@@ -149,7 +149,7 @@ export function chatWorkspaceMountEffect({
           }
         })();
         setPendingInstallSkillUrl(null);
-        return value;
+        return pendingSkillURL;
       }
       const githubSkillUrl = parseGithubSkillUrl(
         uRL.searchParams.get(INSTALL_SKILL_PARAM),
@@ -217,10 +217,10 @@ export function chatWorkspaceMountEffect({
         else {
           try {
             document.cookie = "testcookie=1";
-            const value = document.cookie.includes("testcookie=1");
+            const areCookiesEnabled = document.cookie.includes("testcookie=1");
             document.cookie =
               "testcookie=1; expires=Thu, 01 Jan 1970 00:00:00 GMT";
-            setFlag19(!value);
+            setFlag19(!areCookiesEnabled);
           } catch (error) {
             setFlag19(true);
           }
@@ -251,14 +251,14 @@ export function chatWorkspaceMountEffect({
         serverHostConfig?.managed &&
         serverHostConfig?.licenseToken &&
         setTimeout(() => {
-          callback17(serverHostConfig?.licenseToken);
+          applyLicenseToken(serverHostConfig?.licenseToken);
         }, 100)
       ),
   );
   exec(() => {
     const handleEvent = (event) => {
       if (event.key === "TM_crossTabLastSynced") {
-        callback5();
+        refreshChats();
       }
     };
     window.addEventListener("storage", handleEvent);
@@ -275,8 +275,8 @@ export function chatWorkspaceMountEffect({
   );
   exec(
     () =>
-      void (callback5()
-        .then(() => callback13())
+      void (refreshChats()
+        .then(() => cleanUpOldChats())
         .then(() => {
           setFlag(true);
         })
@@ -289,7 +289,7 @@ export function chatWorkspaceMountEffect({
           console.error("load main app error", error);
           setFlag(true);
         }),
-      callback2(),
+      loadHostConfig(),
       setTimeout(() => {
         setFlag(true);
       }, 2e3)),
@@ -319,7 +319,7 @@ export function chatWorkspaceMountEffect({
       void (serverHostConfig?.managed !== true ||
       serverHostConfig?.requireLicenseKey
         ? interval(licenseKey)
-        : callback18()),
+        : refreshLicenseStatus()),
   );
   exec(() => scheduleSync(options));
   exec(() =>
@@ -343,7 +343,7 @@ export function chatWorkspaceMountEffect({
       if (document.visibilityState === "visible") {
         setShowNotification(false);
         scheduleSync();
-        callback20();
+        reloadIfSignedOut();
       }
     };
     window.document.addEventListener("visibilitychange", handleEvent);
@@ -382,7 +382,7 @@ export function chatWorkspaceMountEffect({
           chatHash.chatId,
         );
         if (chatData) {
-          callback21(chatData, undefined, {
+          openChat(chatData, undefined, {
             replaceURL: false,
           });
         }

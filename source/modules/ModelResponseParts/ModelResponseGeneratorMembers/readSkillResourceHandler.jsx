@@ -7,7 +7,7 @@ import {
 export async function readSkillResourceHandler({ callID, params }) {
   let skill;
   let path;
-  const callback = (message) =>
+  const returnToolError = (message) =>
     this._toolErrorMessage({
       name: READ_SKILL_RESOURCE_FUNCTION,
       callID,
@@ -18,21 +18,23 @@ export async function readSkillResourceHandler({ callID, params }) {
     skill = parsed.skill;
     path = parsed.path;
   } catch (error) {
-    return callback("Invalid JSON arguments for read_skill_resource.");
+    return returnToolError("Invalid JSON arguments for read_skill_resource.");
   }
   if (typeof skill != "string" || skill.length === 0)
-    return callback("read_skill_resource requires a `skill` argument.");
+    return returnToolError("read_skill_resource requires a `skill` argument.");
   if (typeof path != "string" || path.length === 0)
-    return callback("read_skill_resource requires a `path` argument.");
+    return returnToolError("read_skill_resource requires a `path` argument.");
   const skillPlugin = this._advertisedSkillsByName?.get(skill) || null;
   if (!skillPlugin)
-    return callback(`Skill "${skill}" is not available in this conversation.`);
+    return returnToolError(
+      `Skill "${skill}" is not available in this conversation.`,
+    );
   if (!this.activatedSkillNames.has(skill))
-    return callback(
+    return returnToolError(
       `Skill "${skill}" has not been activated yet. Call load_skill first, then read its resources.`,
     );
   if (!this.loadSkillResource)
-    return callback(
+    return returnToolError(
       "Skill resource loading is not configured for this context.",
     );
   try {
@@ -42,7 +44,7 @@ export async function readSkillResourceHandler({ callID, params }) {
     });
   } catch (error) {
     console.error(`Failed to read skill resource ${skill}/${path}`, error);
-    return callback(
+    return returnToolError(
       `Failed to read "${path}" from skill "${skill}": ` +
         (error?.message || String(error)),
     );

@@ -1,11 +1,11 @@
 import { READ_KB_DOCUMENT_PLUGIN } from "../../state/ApplicationConstants.jsx";
 export async function knowledgeBaseChunksContentHandler({ callID, params }) {
-  const callback = (value) =>
+  const returnToolError = (message) =>
     this._toolErrorMessage({
       name: READ_KB_DOCUMENT_PLUGIN.id,
       callID,
       message:
-        value ||
+        message ||
         "Unable to get chunks content from the knowledge base. Please try again or contact support.",
     });
   try {
@@ -30,6 +30,6 @@ export async function knowledgeBaseChunksContentHandler({ callID, params }) {
     });
   } catch (error) {
     console.error("knowledge base chunk content error", error);
-    return callback();
+    return returnToolError();
   }
 }

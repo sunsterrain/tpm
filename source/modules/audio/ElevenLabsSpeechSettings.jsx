@@ -48,7 +48,7 @@ function ElevenLabsSpeechSettings({
   const { i18n, _ } = useLingui();
   const [isDisabled, setIsDisabled] = useState(false);
   const [state, setState] = useState(null);
-  const [state2, setState2] = useState(null);
+  const [isTestSuccessful, setIsTestSuccessful] = useState(null);
   const [elevenStability, setElevenStability] = useElevenStability(0.75);
   const [elevenClarity, setElevenClarity] = useElevenClarity(0.75);
   const [elevenVoice, setElevenVoice] = useElevenVoice("EXAVITQu4vr4xnSDxMaL");
@@ -60,17 +60,17 @@ function ElevenLabsSpeechSettings({
   );
   const [elevenAPIKey, setElevenAPIKey] = useElevenAPIKey("");
   const [elevenCustomVoices, setElevenCustomVoices] = useElevenCustomVoices([]);
-  const [voices, setState3] = useState(ElevenLabsVoiceCatalog.voices);
+  const [voices, setVoices] = useState(ElevenLabsVoiceCatalog.voices);
   const debouncedValue = useDebouncedValue(elevenAPIKey, 1e3);
   const chatRuntimeContext = useChatRuntimeContext();
-  const callback = async () => {
+  const loadVoices = async () => {
     try {
       if (
         !elevenAPIKey &&
         !chatRuntimeContext.serverHostConfig?.hasElevenLabsAPIKey &&
         !useOrgEndpoint
       ) {
-        setState3(ElevenLabsVoiceCatalog.voices);
+        setVoices(ElevenLabsVoiceCatalog.voices);
         return;
       }
       const response = await fetch(
@@ -88,7 +88,7 @@ function ElevenLabsSpeechSettings({
       );
       const data = await response.json();
       if (data?.voices) {
-        setState3(data.voices);
+        setVoices(data.voices);
         var voices = data.voices;
         if (
           !speechSettings &&
@@ -105,18 +105,18 @@ function ElevenLabsSpeechSettings({
             },
           ]);
         }
-      } else setState3(ElevenLabsVoiceCatalog.voices);
+      } else setVoices(ElevenLabsVoiceCatalog.voices);
     } catch (error) {
-      setState3(ElevenLabsVoiceCatalog.voices);
+      setVoices(ElevenLabsVoiceCatalog.voices);
       console.error(error);
     }
   };
   useEffect(() => {
-    callback();
+    loadVoices();
   }, [debouncedValue]);
-  const callback2 = async () => {
+  const testVoice = async () => {
     setIsDisabled(true);
-    setState2(false);
+    setIsTestSuccessful(false);
     setState("");
     try {
       const response = await fetch("https://api.elevenlabs.io/v1/voices", {
@@ -137,7 +137,7 @@ function ElevenLabsSpeechSettings({
         setIsDisabled(false);
         return;
       }
-      setState2(true);
+      setIsTestSuccessful(true);
     } catch (error) {
       setState(i18n._(messageFWsBTs));
       console.error(error);
@@ -190,7 +190,7 @@ function ElevenLabsSpeechSettings({
               />
               <ActionButton
                 data-element-id="settings-elevenlabs-check-key-button"
-                onClick={() => callback2()}
+                onClick={() => testVoice()}
                 type="submit"
                 disabled={isDisabled}
                 gap="2"
@@ -202,7 +202,7 @@ function ElevenLabsSpeechSettings({
               </ActionButton>
             </CenteredRow>
             {state ? <RedSmallNote>{state}</RedSmallNote> : null}
-            {state2 ? (
+            {isTestSuccessful ? (
               <GreenSmallBlock>
                 <Trans id="eDPfNj" /* 🎉 Awesome. API Key is working! */ />
               </GreenSmallBlock>

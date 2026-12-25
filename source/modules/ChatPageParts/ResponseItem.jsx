@@ -60,7 +60,7 @@ export function ResponseItem({
     const updateDeltaMessage = (deltaMessage) => {
       setDeltaMessage(deltaMessage);
     };
-    const helper2 = () => {
+    const stopLoading = () => {
       setLoading(false);
       setDeltaMessage(null);
     };
@@ -69,11 +69,11 @@ export function ResponseItem({
     };
     setLoading(true);
     generator.on("streamTextChunk", updateDeltaMessage);
-    generator.on("closed", helper2);
+    generator.on("closed", stopLoading);
     generator.on("queuedMessagesChanged", updateInputQueue);
     return () => {
       generator.off("streamTextChunk", updateDeltaMessage);
-      generator.off("closed", helper2);
+      generator.off("closed", stopLoading);
       generator.off("queuedMessagesChanged", updateInputQueue);
     };
   }, [generator, response]);

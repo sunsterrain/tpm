@@ -29,8 +29,8 @@ export function ChatMinimap({
   const { getModelInfo } = useInstalledModels();
   const divRef = useRef(null);
   const onCloseRef = useRef(onClose);
-  const [value, setValue] = useState("");
-  const text = useDebouncedState(value, 300, "");
+  const [searchValue, setSearchValue] = useState("");
+  const text = useDebouncedState(searchValue, 300, "");
   useEffect(() => {
     onCloseRef.current = onClose;
   }, [onClose]);
@@ -62,15 +62,18 @@ export function ChatMinimap({
         let amount;
         const messageText = getMessageText2(message);
         if (text) {
-          const value2 = Math.max(
+          const excerptStart = Math.max(
             0,
             messageText.toLowerCase().indexOf(text.toLowerCase()) - 20,
           );
-          const value3 = Math.max(value2 + 50, value2 + text.length + 20);
+          const excerptEnd = Math.max(
+            excerptStart + 50,
+            excerptStart + text.length + 20,
+          );
           amount =
-            (value2 > 0 ? "... " : "") +
-            messageText.slice(value2, value3) +
-            (value3 < messageText.length ? " ..." : "");
+            (excerptStart > 0 ? "... " : "") +
+            messageText.slice(excerptStart, excerptEnd) +
+            (excerptEnd < messageText.length ? " ..." : "");
         } else
           amount =
             messageText.length > 50
@@ -79,16 +82,16 @@ export function ChatMinimap({
         return {
           ...message,
           content: amount,
-          highlightedContent: ((text3, text4) => {
-            if (!text4) return text3 || "";
-            const replaced = text4.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-            return text3
+          highlightedContent: ((excerpt, query) => {
+            if (!query) return excerpt || "";
+            const replaced = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            return excerpt
               .split(RegExp(`(${replaced})`, "gi"))
-              .map((item2, index) =>
-                item2.toLowerCase() === text4.toLowerCase() ? (
-                  <mark key={index}>{item2}</mark>
+              .map((segment, index) =>
+                segment.toLowerCase() === query.toLowerCase() ? (
+                  <mark key={index}>{segment}</mark>
                 ) : (
-                  <span key={index}>{item2}</span>
+                  <span key={index}>{segment}</span>
                 ),
               );
           })(amount, text),
@@ -144,12 +147,12 @@ export function ChatMinimap({
             placeholder={i18n._({
               id: "BWF1kC" /* Search messages... */,
             })}
-            value={value}
-            onChange={(event) => setValue(event.target.value)}
+            value={searchValue}
+            onChange={(event) => setSearchValue(event.target.value)}
             onKeyDownCapture={(event) => {
               if (event.key === "Escape") {
-                if (value) {
-                  setValue("");
+                if (searchValue) {
+                  setSearchValue("");
                   event.stopPropagation();
                 } else onClose();
               }

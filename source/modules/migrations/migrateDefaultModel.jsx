@@ -2,14 +2,16 @@ import { tryParseJson } from "../ChatUtilities.jsx";
 import { getLocalStorage } from "../Storage.jsx";
 export const migrateDefaultModel = async () => {
   let text;
-  const text2 = tryParseJson(getLocalStorage().getItem("TM_useDefaultModel"));
-  if (text2 === "gpt-3.5-turbo-0613") {
+  const storedDefaultModel = tryParseJson(
+    getLocalStorage().getItem("TM_useDefaultModel"),
+  );
+  if (storedDefaultModel === "gpt-3.5-turbo-0613") {
     text = "gpt-3.5-turbo";
   }
-  if (text2 === "setapp-gpt-3.5-turbo-0613") {
+  if (storedDefaultModel === "setapp-gpt-3.5-turbo-0613") {
     text = "setapp-gpt-3.5-turbo";
   }
-  if (text2 === "gpt-4-0613") {
+  if (storedDefaultModel === "gpt-4-0613") {
     text = "gpt-4";
   }
   if (
@@ -18,9 +20,9 @@ export const migrateDefaultModel = async () => {
       "claude-v1-100k",
       "claude-instant-v1",
       "claude-instant-v1-100k",
-    ].includes(text2)
+    ].includes(storedDefaultModel)
   ) {
-    text = text2.replace("v1", "1");
+    text = storedDefaultModel.replace("v1", "1");
   }
   if (text) {
     console.log("Migrated new model", text);

@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from "react";
-function useDebouncedValue(elevenAPIKey, value2) {
-  const [state, setState] = useState(elevenAPIKey);
+function useDebouncedValue(currentValue, delay) {
+  const [state, setState] = useState(currentValue);
   useEffect(() => {
     const setTimeoutResult = setTimeout(() => {
-      setState(elevenAPIKey);
-    }, value2);
+      setState(currentValue);
+    }, delay);
     return () => {
       clearTimeout(setTimeoutResult);
     };
-  }, [elevenAPIKey, value2]);
+  }, [currentValue, delay]);
   return state;
 }
 const useIsFirstRender = () => {
@@ -18,11 +18,11 @@ const useIsFirstRender = () => {
   }, []);
   return ref.current;
 };
-function useClickOutside(ref, callback) {
+function useClickOutside(ref, onClickOutside) {
   useEffect(() => {
     const handleEvent = (event) => {
       if (!(!ref.current || ref.current.contains(event.target))) {
-        callback(event);
+        onClickOutside(event);
       }
     };
     document.addEventListener("mousedown", handleEvent);
@@ -31,6 +31,6 @@ function useClickOutside(ref, callback) {
       document.removeEventListener("mousedown", handleEvent);
       document.removeEventListener("touchstart", handleEvent);
     };
-  }, [ref, callback]);
+  }, [ref, onClickOutside]);
 }
 export { useDebouncedValue, useClickOutside, useIsFirstRender };

@@ -12,7 +12,7 @@ export async function saveEditedMessage(
     handleMessageContentUpdate,
     messages,
     setEdittingIndex,
-    setDraftAttachments: setState,
+    setDraftAttachments,
   },
   {
     edittingIndex: edittingIndex2,
@@ -27,12 +27,12 @@ export async function saveEditedMessage(
   if (item.role === "assistant" && Array.isArray(item.content))
     replaceFirstTextPartResult = replaceFirstTextPart(item.content, content);
   else {
-    const items2 = [];
+    const newAttachments = [];
     const mapped = attachmentFiles.map((attachmentFile) => {
       const found = item.content?.find?.(
-        (item2) =>
-          item2 === attachmentFile ||
-          (attachmentFile.id && item2.id === attachmentFile.id),
+        (part) =>
+          part === attachmentFile ||
+          (attachmentFile.id && part.id === attachmentFile.id),
       );
       if (found)
         return found.type === ATTACHMENT_REF_TYPE ? found : attachmentFile;
@@ -42,10 +42,10 @@ export async function saveEditedMessage(
           kind: BLOCK_SOURCE.USER_UPLOAD,
         },
       });
-      items2.push(messageBlock);
+      newAttachments.push(messageBlock);
       return toAttachmentReference(messageBlock);
     });
-    await chatController.saveAttachments(items2);
+    await chatController.saveAttachments(newAttachments);
     replaceFirstTextPartResult = mapped.length
       ? [
           {
@@ -68,5 +68,5 @@ export async function saveEditedMessage(
   }
   setEdittingIndex(-1);
   handleMessageContentUpdate("");
-  setState([]);
+  setDraftAttachments([]);
 }

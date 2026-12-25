@@ -47,7 +47,7 @@ export function useChatComposerFallbackCharacter({
   const [customModels] = useCustomModels2([]);
   const [characterSettings] = useCharacterSettings2({});
   const userCharacters = preloadUserData?.userCharacters;
-  const text4 =
+  const pinnedAgents =
     useMemo(
       () =>
         [...(userCharacters || []), ...(systemCharacters || [])]
@@ -93,7 +93,7 @@ export function useChatComposerFallbackCharacter({
     }
     return defaultSelectedCharacter || null;
   });
-  const callback2 = () =>
+  const getEnforcedModel = () =>
     fallbackCharacter?.isEnforceDefaultModel && fallbackCharacter?.defaultModel
       ? {
           model: fallbackCharacter.defaultModel,
@@ -115,7 +115,9 @@ export function useChatComposerFallbackCharacter({
         : {
             model: orgDefaultModel,
           };
-  const [fallbackModel, setFallbackModel] = useState(() => callback2().model);
+  const [fallbackModel, setFallbackModel] = useState(
+    () => getEnforcedModel().model,
+  );
   const activeCustomModel = useMemo(
     () => customModels.find((customModel) => customModel.id === fallbackModel),
     [customModels, fallbackModel],
@@ -130,7 +132,7 @@ export function useChatComposerFallbackCharacter({
     [fallbackModel, getModelInfo, activeCustomModel, getAvailableDefaultModel],
   );
   const [selectedMultimodelIDs, setSelectedMultimodelIDs] = useState(() => {
-    const { multiModels } = callback2();
+    const { multiModels } = getEnforcedModel();
     const filtered = (Array.isArray(multiModels) ? multiModels : []).filter(
       (multiModel) => getModelInfo(multiModel),
     );
@@ -141,7 +143,7 @@ export function useChatComposerFallbackCharacter({
   const [streaming] = useStreaming(true);
   const [modelsSettings] = useModelsSettings2({});
   const [thinkingOptions, setThinkingOptions] = useThinkingOptions(null);
-  const value8 = useMemo(
+  const baseModelParameters = useMemo(
     () => ({
       ...defaultModelParameters,
       streaming,
@@ -193,16 +195,16 @@ export function useChatComposerFallbackCharacter({
       const modelParameters = modelsSettings[model]?.overrideGlobalParams
         ? modelsSettings[model].modelParameters
         : null;
-      const callback3Result = getModelDefaults(model);
+      const modelDefaults = getModelDefaults(model);
       return {
-        ...value8,
+        ...baseModelParameters,
         ...(chatParams ||
           OpenAIChatCompletionsAdapterResult ||
           modelParameters),
-        ...callback3Result,
+        ...modelDefaults,
       };
     },
-    [value8, getModelDefaults, modelsSettings, preloadChatData],
+    [baseModelParameters, getModelDefaults, modelsSettings, preloadChatData],
   );
   return {
     getModelDefaults,
@@ -229,7 +231,7 @@ export function useChatComposerFallbackCharacter({
     setSelectedMultimodelIDs,
     setThinkingOptions,
     setUserInstalledModelIDs,
-    text4,
+    pinnedAgents,
     userCharacters,
     activeCustomModel,
   };

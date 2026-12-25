@@ -54,7 +54,7 @@ export const DataSettings = ({
   const { i18n } = useLingui();
   const [list, setStoredUserPrompts] = useStoredUserPrompts([]);
   const [state, setState] = useState(null);
-  const [isP, setFlag] = useState(false);
+  const [isP, setIsP] = useState(false);
   const [storedData, setStoredData] = useState({
     chats: [],
     folders: [],
@@ -91,8 +91,8 @@ export const DataSettings = ({
   const [characterSettings, setCharacterSettings] = useCharacterSettings({});
   const [promptSettings, setPromptSettings] = usePromptSettings({});
   const [userInstalledModelIDs] = useUserInstalledModelIDs(suggestedModelIds);
-  const [flag2, setFlag2] = useState(false);
-  const [text, setText] = useState("");
+  const [showDeleteConfirmation, setShowDeleteConfirmation] = useState(false);
+  const [confirmationText, setConfirmationText] = useState("");
   const [exportSelections, setExportSelections] = useExportSelections({
     chats: true,
     folders: true,
@@ -100,14 +100,14 @@ export const DataSettings = ({
     prompts: true,
     attachments: true,
   });
-  const [flag3, setFlag3] = useState(false);
-  const [flag4, setFlag4] = useState(false);
-  const [state2, setState2] = useState(null);
-  const [flag5, setFlag5] = useState(false);
-  const [flag6, setFlag6] = useState(false);
-  const [items, setItems] = useState([]);
-  const [text2, setText2] = useState("");
-  const [text3, setText3] = useState("");
+  const [showExportSelections, setShowExportSelections] = useState(false);
+  const [showOpenAIExportHelp, setShowOpenAIExportHelp] = useState(false);
+  const [exportedData, setExportedData] = useState(null);
+  const [isCopied, setIsCopied] = useState(false);
+  const [isProcessing, setIsProcessing] = useState(false);
+  const [downloadLinks, setDownloadLinks] = useState([]);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [progressText, setProgressText] = useState("");
   const { clearAllLocalData } = useHostedUser();
   const countStoredData = async () => {
     const allChats = await userDataStoreRef.current.getAllChats({
@@ -144,15 +144,15 @@ export const DataSettings = ({
   const refreshStoredData = async () => {
     setStoredData(await countStoredData());
     setState(true);
-    setFlag(false);
+    setIsP(false);
   };
   const total = storedData.chats.reduce(
     (accumulator, chat) => accumulator + (chat?.messages?.length || 0),
     0,
   );
-  const items3 = [];
+  const storedDataSummary = [];
   if (list.length > 0) {
-    items3.push(
+    storedDataSummary.push(
       `<b>${CoreI18n._({
         id: "YVY9Iw" /* {0} saved prompts */,
         values: {
@@ -162,7 +162,7 @@ export const DataSettings = ({
     );
   }
   if (installedPlugins?.length > 0) {
-    items3.push(
+    storedDataSummary.push(
       `<b>${CoreI18n._({
         id: "yxF19Y" /* {0} plugins */,
         values: {
@@ -172,7 +172,7 @@ export const DataSettings = ({
     );
   }
   if (customModels.length > 0) {
-    items3.push(
+    storedDataSummary.push(
       `<b>${CoreI18n._({
         id: "ao4ihU" /* {0} custom models */,
         values: {
@@ -182,7 +182,7 @@ export const DataSettings = ({
     );
   }
   if (userCharacters?.length > 0) {
-    items3.push(
+    storedDataSummary.push(
       `<b>${CoreI18n._({
         id: "WOnzNW" /* {0} agents */,
         values: {
@@ -192,7 +192,7 @@ export const DataSettings = ({
     );
   }
   if (folderList.length > 0) {
-    items3.push(
+    storedDataSummary.push(
       `<b>${CoreI18n._({
         id: "Ftz_t9" /* {0} folders */,
         values: {
@@ -201,7 +201,7 @@ export const DataSettings = ({
       })}</b>`,
     );
   }
-  items3.push(
+  storedDataSummary.push(
     CoreI18n._({
       id: "FFdlNU" /* <b>{0} chats</b> ({1} archived) with <b>{messagesCount} messages</b> on this device. */,
       values: {
@@ -215,38 +215,38 @@ export const DataSettings = ({
     <SettingsDataCalculateButton
       title={title}
       x={state}
-      eP={items3}
-      setFlag={setFlag}
+      storedDataSummary={storedDataSummary}
+      setFlag={setIsP}
       refreshStoredData={refreshStoredData}
       p={isP}
-      setFlag2={setFlag3}
-      eC={flag6}
-      setFlag3={setFlag6}
-      setText={setText2}
+      setFlag2={setShowExportSelections}
+      eC={isProcessing}
+      setFlag3={setIsProcessing}
+      setText={setErrorMessage}
       onImportData={onImportData}
       i18n={i18n}
-      setFlag4={setFlag2}
+      setFlag4={setShowDeleteConfirmation}
       allowImportFromOpenAI={allowImportFromOpenAI}
-      setFlag5={setFlag4}
-      eb2={flag4}
-      eL={text3}
-      ef2={flag3}
+      setFlag5={setShowOpenAIExportHelp}
+      eb2={showOpenAIExportHelp}
+      progressText={progressText}
+      ef2={showExportSelections}
       exportSelections={exportSelections}
       setExportSelections={setExportSelections}
-      setItems={setItems}
-      setText2={setText3}
+      setItems={setDownloadLinks}
+      setText2={setProgressText}
       countStoredData={countStoredData}
-      setState={setState2}
+      setState={setExportedData}
       d={chatRuntimeContext}
-      ev2={state2}
-      setFlag6={setFlag5}
-      ek2={flag5}
-      e_2={items}
-      ec2={flag2}
-      ex2={text}
-      setText3={setText}
+      exportedData={exportedData}
+      setFlag6={setIsCopied}
+      ek2={isCopied}
+      downloadLinks={downloadLinks}
+      ec2={showDeleteConfirmation}
+      confirmationText={confirmationText}
+      setText3={setConfirmationText}
       clearAllLocalData={clearAllLocalData}
-      eE={text2}
+      errorMessage={errorMessage}
       onViewArchivedChats={onViewArchivedChats}
     />
   );

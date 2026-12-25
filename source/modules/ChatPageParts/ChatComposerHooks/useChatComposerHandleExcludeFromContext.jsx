@@ -10,7 +10,7 @@ export function useChatComposerHandleExcludeFromContext({
   setSelectMode,
   setSelectedMessageUUIDs,
 }) {
-  const value42 = useMemo(
+  const toolResponsesByID = useMemo(
     () =>
       new Map(
         messages
@@ -25,38 +25,38 @@ export function useChatComposerHandleExcludeFromContext({
     [messages],
   );
   const getToolResultMessage = useCallback(
-    (value6) => value42.get(value6?.id),
-    [value42],
+    (toolCall) => toolResponsesByID.get(toolCall?.id),
+    [toolResponsesByID],
   );
   const handlePersistMessages = useCallback(
-    (value6) => {
+    (messageIndex) => {
       persistMessages((items) => {
-        const items2 = [...items];
-        if (items[value6].isPinned) {
+        const nextItems = [...items];
+        if (items[messageIndex].isPinned) {
           const message = {
-            ...items2[value6],
+            ...nextItems[messageIndex],
           };
           delete message.isPinned;
-          items2[value6] = message;
+          nextItems[messageIndex] = message;
         } else
-          items2[value6] = {
-            ...items[value6],
+          nextItems[messageIndex] = {
+            ...items[messageIndex],
             isPinned: true,
           };
-        if (!items2.filter((item) => item.isPinned).length) {
+        if (!nextItems.filter((item) => item.isPinned).length) {
           setIsOpen(false);
         }
-        return items2;
+        return nextItems;
       });
     },
     [persistMessages],
   );
-  const handleExit = useCallback((value6) => {
+  const handleExit = useCallback((messageUUID) => {
     setSelectMode((previousSelectMode) => {
       if (previousSelectMode) {
         setSelectedMessageUUIDs(new Set());
-      } else if (value6) {
-        setSelectedMessageUUIDs(new Set([value6]));
+      } else if (messageUUID) {
+        setSelectedMessageUUIDs(new Set([messageUUID]));
       }
       return !previousSelectMode;
     });
@@ -74,13 +74,13 @@ export function useChatComposerHandleExcludeFromContext({
       messages.map((message) => message.uuid).filter(Boolean),
     );
     setSelectedMessageUUIDs((previousSelectedMessageUUIDs) => {
-      const set2 = new Set();
+      const stillSelected = new Set();
       set.forEach((item) => {
         if (!previousSelectedMessageUUIDs.has(item)) {
-          set2.add(item);
+          stillSelected.add(item);
         }
       });
-      return set2;
+      return stillSelected;
     });
   }, [messages]);
   const handleIncludeInContext = useCallback(() => {
@@ -114,7 +114,7 @@ export function useChatComposerHandleExcludeFromContext({
     }
   }, [selectedMessageUUIDs, chatController, handleExit]);
   return {
-    callback46: handlePersistMessages,
+    togglePinnedMessage: handlePersistMessages,
     db,
     dx,
     getToolResultMessage,

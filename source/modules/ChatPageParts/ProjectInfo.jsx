@@ -41,7 +41,7 @@ export function ProjectInfo({
   );
   const { getMemoriesByEntity } = useUserMemories();
   const [memory, setMemory] = useState(null);
-  const value = useMemo(
+  const projectMemories = useMemo(
     () =>
       showMemories
         ? getMemoriesByEntity({
@@ -68,7 +68,7 @@ export function ProjectInfo({
     assignedAgentID ||
     files.length > 0 ||
     dynamicContextEndpoints.length > 0;
-  const items = showMemories ? value : [];
+  const items = showMemories ? projectMemories : [];
   const _ = systemMessage2 || items.length > 0;
   return (
     <>

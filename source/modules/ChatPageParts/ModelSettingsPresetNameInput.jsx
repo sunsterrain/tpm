@@ -12,22 +12,22 @@ export function ModelSettingsPresetNameInput({
   onSave,
   onRename,
 }) {
-  const [flag, setFlag] = useState(false);
-  const [existingPresetName, setValue] = useState("");
+  const [isRenaming, setIsRenaming] = useState(false);
+  const [existingPresetName, setExistingPresetName] = useState("");
   const handleBlur = () => {
-    setFlag(false);
-    setValue("");
+    setIsRenaming(false);
+    setExistingPresetName("");
   };
   return existingPreset ? (
     <Row gap="2" textSize="sm" className="text-slate-600 dark:text-slate-400">
-      {flag ? (
+      {isRenaming ? (
         <input
           data-element-id="model-settings-preset-name-input"
           autoFocus={true}
           className="bg-transparent border-0 rounded-md px-2 py-1 text-sm text-slate-900 dark:text-white w-full max-w-[220px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-offset-[--main-dark-popup-color]"
           value={existingPresetName}
           onChange={(event) => {
-            setValue(event.target.value);
+            setExistingPresetName(event.target.value);
           }}
           onBlur={handleBlur}
           onKeyDown={(event) => {
@@ -61,8 +61,8 @@ export function ModelSettingsPresetNameInput({
             })}
             onClick={() => {
               if (existingPreset) {
-                setFlag(true);
-                setValue(existingPreset.name || "");
+                setIsRenaming(true);
+                setExistingPresetName(existingPreset.name || "");
               }
             }}
             aria-label={i18n._({

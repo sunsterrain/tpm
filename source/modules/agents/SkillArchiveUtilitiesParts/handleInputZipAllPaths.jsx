@@ -17,15 +17,15 @@ export const handleInputZipAllPaths = async ({
   skillPrefix,
   folderName,
 }) => {
-  const value = inputZip.file(`${skillPrefix}SKILL.md`);
-  if (!value)
+  const skillFile = inputZip.file(`${skillPrefix}SKILL.md`);
+  if (!skillFile)
     throw Error(
       skillPrefix
         ? `Missing SKILL.md at "${skillPrefix}".`
         : "No SKILL.md found at the root of the zip. Make sure the archive contains a SKILL.md file.",
     );
-  const value2 = await value.async("string");
-  const { frontmatter, body } = parseSkillFrontmatter(value2);
+  const skillMarkdown = await skillFile.async("string");
+  const { frontmatter, body } = parseSkillFrontmatter(skillMarkdown);
   const validateSkillFrontmatterResult = validateSkillFrontmatter(frontmatter, {
     dirName: folderName,
   });
@@ -34,7 +34,7 @@ export const handleInputZipAllPaths = async ({
       `SKILL.md is invalid: ${validateSkillFrontmatterResult.errors.join(" ")}`,
     );
   const text = folderName ? `Skill "${folderName}"` : "The .zip";
-  const value3 = new (await loadJSZip())();
+  const resourcesZip = new (await loadJSZip())();
   const resourcesIndex = [];
   let number = 0;
   for (const allPath of allPaths) {
@@ -53,25 +53,25 @@ export const handleInputZipAllPaths = async ({
       throw Error(
         `${text} has more than ${MAX_SKILL_RESOURCE_FILES} resource files. Trim the bundle and try again.`,
       );
-    const value4 = await inputZip.file(allPath).async("uint8array");
-    if (value4.byteLength > MAX_SKILL_RESOURCE_BYTES)
+    const resourceBytes = await inputZip.file(allPath).async("uint8array");
+    if (resourceBytes.byteLength > MAX_SKILL_RESOURCE_BYTES)
       throw Error(
-        `Resource "${sliced}" is ${value4.byteLength} bytes — the per-file limit is ${MAX_SKILL_RESOURCE_BYTES}.`,
+        `Resource "${sliced}" is ${resourceBytes.byteLength} bytes — the per-file limit is ${MAX_SKILL_RESOURCE_BYTES}.`,
       );
-    if ((number += value4.byteLength) > ChatUtilities)
+    if ((number += resourceBytes.byteLength) > ChatUtilities)
       throw Error(
         `${text} exceeds the ${ChatUtilities}-byte total resource limit. Trim the bundle and try again.`,
       );
-    value3.file(sliced, value4);
+    resourcesZip.file(sliced, resourceBytes);
     resourcesIndex.push({
       path: sliced,
       mimeType: getMimeTypeForPath(sliced),
-      size: value4.byteLength,
+      size: resourceBytes.byteLength,
     });
   }
   const repackagedBlob =
     resourcesIndex.length > 0
-      ? await value3.generateAsync({
+      ? await resourcesZip.generateAsync({
           type: "blob",
           mimeType: "application/zip",
           compression: "DEFLATE",

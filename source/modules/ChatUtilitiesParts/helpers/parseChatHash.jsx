@@ -6,9 +6,9 @@ export const parseChatHash = (url) => {
         chatId: null,
         messageId: null,
       };
-    const [text, value2] = hash.substring(1).split("&");
+    const [text, queryPart] = hash.substring(1).split("&");
     const chatId = text.split("=")[1];
-    const messageId = new URLSearchParams(value2).get("messageId");
+    const messageId = new URLSearchParams(queryPart).get("messageId");
     return {
       chatId,
       messageId,

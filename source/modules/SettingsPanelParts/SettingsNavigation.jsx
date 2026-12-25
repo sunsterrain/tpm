@@ -13,14 +13,14 @@ export function SettingsNavigation({ sections = [] }) {
   const [state, setState] = useState(
     sections.filter((section) => !section.type)[0],
   );
-  const [flag, setFlag] = useState(false);
-  const [record, setRecord] = useState({});
+  const [isMobile, setIsMobile] = useState(false);
+  const [openSections, setOpenSections] = useState({});
   const found = sections.find((section) => section.id === state?.id) || state;
   useEffect(() => {
     function handleResize() {
-      setFlag(window.innerWidth < 768);
+      setIsMobile(window.innerWidth < 768);
     }
-    setFlag(window.innerWidth < 768);
+    setIsMobile(window.innerWidth < 768);
     window.addEventListener("resize", handleResize);
     return () => window.removeEventListener("resize", handleResize);
   }, []);
@@ -31,7 +31,9 @@ export function SettingsNavigation({ sections = [] }) {
         data-element-id="settings-nav-list"
         shrinkNone
         className={joinClassNames(
-          flag ? "w-full" : "w-[220px] bg-white dark:bg-[--main-dark-color]",
+          isMobile
+            ? "w-full"
+            : "w-[220px] bg-white dark:bg-[--main-dark-color]",
         )}
         aria-label={i18n._({
           id: "KNbXtB" /* Settings navigation */,
@@ -62,17 +64,17 @@ export function SettingsNavigation({ sections = [] }) {
                 cursor="default"
                 className={joinClassNames(
                   "text-slate-900 dark:text-white my-1",
-                  flag && record[section.label]
+                  isMobile && openSections[section.label]
                     ? "bg-slate-900/15 dark:bg-white/20"
-                    : flag
+                    : isMobile
                       ? "bg-slate-900/5 dark:bg-white/5"
                       : section.label === state.label
                         ? "dark:bg-white/20 bg-slate-900/15"
                         : "dark:hover:bg-white/10 dark:active:bg-white/20 hover:bg-slate-900/10 active:bg-slate-900/15",
                 )}
                 onClick={() => {
-                  if (flag) {
-                    setRecord((previousRecord) => ({
+                  if (isMobile) {
+                    setOpenSections((previousRecord) => ({
                       ...previousRecord,
                       [section.label]: !previousRecord[section.label],
                     }));
@@ -80,17 +82,19 @@ export function SettingsNavigation({ sections = [] }) {
                     setState(section);
                   }
                 }}
-                aria-expanded={flag ? record[section.label] : undefined}
+                aria-expanded={
+                  isMobile ? openSections[section.label] : undefined
+                }
                 aria-current={
-                  flag || section.label !== state.label ? undefined : "page"
+                  isMobile || section.label !== state.label ? undefined : "page"
                 }
               >
                 {section.icon ? (
                   <section.icon className="w-4 h-4" aria-hidden="true" />
                 ) : null}
                 <span>{section.label}</span>
-                {flag ? (
-                  record[section.label] ? (
+                {isMobile ? (
+                  openSections[section.label] ? (
                     <ChevronDownIcon
                       className="w-3.5 h-3.5 -ms-1 text-slate-600 dark:text-slate-400"
                       aria-hidden="true"
@@ -103,7 +107,7 @@ export function SettingsNavigation({ sections = [] }) {
                   )
                 ) : null}
               </IconButton>
-              {flag && record[section.label] ? (
+              {isMobile && openSections[section.label] ? (
                 <Stack
                   data-element-id="settings-section-panel"
                   data-element-key={section.id}
@@ -118,7 +122,7 @@ export function SettingsNavigation({ sections = [] }) {
           ),
         )}
       </Stack>
-      {flag ? null : (
+      {isMobile ? null : (
         <Stack fullWidth minZero>
           {found?.hideLabel ? null : (
             <h1 className="text-xl font-bold mb-2">{found?.label}</h1>

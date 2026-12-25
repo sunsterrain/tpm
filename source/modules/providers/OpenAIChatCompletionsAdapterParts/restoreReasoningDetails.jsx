@@ -7,7 +7,7 @@ export const handleMessagesCacheController2 = async ({
   cacheController,
   blobStorageController,
 }) => {
-  const callback = async (message) => {
+  const restoreMessageReasoning = async (message) => {
     const found = message.metaBlobs?.find(
       (metaBlob) => metaBlob.id === message.reasoning_details.metaBlobID,
     );
@@ -35,11 +35,12 @@ export const handleMessagesCacheController2 = async ({
         !message.reasoning_details.metaBlobID
       )
         return message;
-      const callbackResult = await callback(message);
-      return callbackResult
+      const restoreMessageReasoningResult =
+        await restoreMessageReasoning(message);
+      return restoreMessageReasoningResult
         ? {
             ...message,
-            reasoning_details: callbackResult,
+            reasoning_details: restoreMessageReasoningResult,
           }
         : Lodash.default.omit(message, "reasoning_details");
     }),

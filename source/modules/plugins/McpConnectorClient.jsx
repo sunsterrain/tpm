@@ -1,14 +1,14 @@
 import { fetchUrl } from "../state/PublicNetworkAddressValidation.jsx";
 import { fetchPublicUrl } from "../ChatStorage.jsx";
 class McpConnectorFetchError extends Error {
-  constructor(value) {
-    super(value);
+  constructor(errorMessage) {
+    super(errorMessage);
     this.name = "MCPConnectorFetchError";
   }
 }
 class McpConnectorUpgradeRequiredError extends Error {
-  constructor(value) {
-    super(value);
+  constructor(errorMessage) {
+    super(errorMessage);
     this.name = "MCPConnectorUpgradeRequiredError";
   }
 }
@@ -43,14 +43,14 @@ const McpConnectorClient = class {
         },
       });
   };
-  startServers = async (value) => {
+  startServers = async (serverConfigs) => {
     const url = await fetchUrl(this.url + "/start", {
       headers: {
         Authorization: `Bearer ${this.authToken}`,
         "Content-Type": "application/json",
       },
       method: "POST",
-      body: JSON.stringify(value),
+      body: JSON.stringify(serverConfigs),
     });
     if (!url.ok) {
       console.error("Failed to start servers", url.statusText);
@@ -89,8 +89,8 @@ const McpConnectorClient = class {
     if (!url.ok) throw Error("Failed to call tool: " + (await url.text()));
     return await url.json();
   };
-  stopServer = async (value) => {
-    const url = await fetchUrl(this.url + `/clients/${value}`, {
+  stopServer = async (clientID) => {
+    const url = await fetchUrl(this.url + `/clients/${clientID}`, {
       method: "DELETE",
       headers: {
         Authorization: `Bearer ${this.authToken}`,
@@ -123,7 +123,7 @@ const McpConnectorClient = class {
       return false;
     }
   };
-  fetch = async (url, value2) => {
+  fetch = async (url, fetchOptions) => {
     try {
       const publicUrl = await fetchPublicUrl({
         url: this.url + "/mcp-connect",
@@ -135,7 +135,7 @@ const McpConnectorClient = class {
           method: "POST",
           body: JSON.stringify({
             url,
-            options: value2,
+            options: fetchOptions,
           }),
         },
         timeout: 3e4,

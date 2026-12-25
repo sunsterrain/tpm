@@ -1,2 +1,5 @@
-export const pipeAsync = (items) => (value2) =>
-  items.reduce(async (accumulator, item) => item(await accumulator), value2);
+export const pipeAsync = (items) => (initialValue) =>
+  items.reduce(
+    async (accumulator, item) => item(await accumulator),
+    initialValue,
+  );

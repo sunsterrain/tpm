@@ -1,11 +1,11 @@
 import stableStringify from "fast-json-stable-stringify";
-function trimLongDecimals(value, number) {
+function trimLongDecimals(inputValue, number) {
   if (typeof number == "number") {
-    const text3 = number.toString();
-    if (text3.includes(".")) {
-      const [value2, text4] = text3.split(".");
-      if (text4.length > 10)
-        return Number(`${value2}.${text4.substring(0, 10)}`);
+    const numberText = number.toString();
+    if (numberText.includes(".")) {
+      const [integerPart, decimalPart] = numberText.split(".");
+      if (decimalPart.length > 10)
+        return Number(`${integerPart}.${decimalPart.substring(0, 10)}`);
     }
   }
   return number;

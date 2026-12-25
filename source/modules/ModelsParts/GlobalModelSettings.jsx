@@ -35,7 +35,8 @@ export function GlobalModelSettings() {
   const [streaming, setStreaming] = useStreaming(true);
   const { defaultModelParameters, setDefaultModelParameters } =
     useDefaultModelParameterSettings();
-  const [defaultSystemMessage2, setValue] = useState(defaultSystemMessage);
+  const [defaultSystemMessage2, setDefaultSystemMessage2] =
+    useState(defaultSystemMessage);
   const serverHostConfig = useChatRuntimeContext().serverHostConfig;
   const isChatFeatureEnabledResult = isChatFeatureEnabled(
     "systemMessage",
@@ -46,8 +47,8 @@ export function GlobalModelSettings() {
     serverHostConfig?.chatFeatures,
   );
   const { installedModels } = useInstalledModels();
-  const value2 = Array.isArray(defaultModel);
-  const model = value2 ? defaultModel[0] : defaultModel;
+  const isMultiModel = Array.isArray(defaultModel);
+  const model = isMultiModel ? defaultModel[0] : defaultModel;
   return (
     <Column gap="4">
       <Column gap="2">
@@ -60,7 +61,7 @@ export function GlobalModelSettings() {
           antialiased
           className="leading-5"
         >
-          {value2 ? (
+          {isMultiModel ? (
             <Trans id="r_OXi2" /* Default primary model */ />
           ) : (
             <Trans id="OtTlfU" /* Default model */ />
@@ -71,7 +72,7 @@ export function GlobalModelSettings() {
             model={model}
             setModel={(model) => {
               setDefaultModel(
-                value2
+                isMultiModel
                   ? [model, ...defaultModel.filter((item) => item !== model)]
                   : model,
               );
@@ -93,7 +94,7 @@ export function GlobalModelSettings() {
               <Trans id="WUMeSt" /* System instruction */ />{" "}
               <LinkButton
                 data-element-id="model-settings-system-instruction-reset-button"
-                onClick={() => setValue(defaultSystemPrompt)}
+                onClick={() => setDefaultSystemMessage2(defaultSystemPrompt)}
                 variant="linkAuto"
                 scale="xs"
               >
@@ -112,13 +113,15 @@ export function GlobalModelSettings() {
             })}
             value={defaultSystemMessage2}
             rows={3}
-            onChange={(event) => setValue(event.target.value)}
+            onChange={(event) => setDefaultSystemMessage2(event.target.value)}
           />
           {defaultSystemMessage2 !== defaultSystemMessage ? (
             <Row justify="end" gap="2">
               <ConfirmationButton
                 data-element-id="model-settings-system-instruction-revert-button"
-                onConfirmed={() => setValue(defaultSystemMessage)}
+                onConfirmed={() =>
+                  setDefaultSystemMessage2(defaultSystemMessage)
+                }
                 className="text-sm sm:text-base whitespace-nowrap antialiased h-10 px-4 rounded-xl bg-red-600 text-white hover:bg-red-600/80 active:bg-red-600/75 font-semibold"
                 confirmText={() => (
                   <span

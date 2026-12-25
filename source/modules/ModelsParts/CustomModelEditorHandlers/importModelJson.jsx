@@ -2,15 +2,15 @@ import { v4 as uuidv4 } from "uuid";
 import { checkEndpointReachability } from "../../providers/EndpointReachabilityCheck.jsx";
 export async function importModelJson({
   _,
-  callback5,
-  callback6,
+  callback5: hasAWSCredentials,
+  callback6: runModelTest,
   customModelTestingOptions,
   runTestFromServer,
   setText2: setText,
   showPricingInput,
   id,
   apiType,
-  value5,
+  value5: jsonText,
 }) {
   let modelInfo = customModelTestingOptions;
   if (id === "import-json") {
@@ -40,8 +40,8 @@ export async function importModelJson({
         "pluginSupported",
         "visionSupported",
       ].filter(Boolean);
-      const items3 = ["key", "value"];
-      const items4 = ["key", "value", "type"];
+      const headerKeys = ["key", "value"];
+      const bodyKeys = ["key", "value", "type"];
       if (
         !filtered.every((item) =>
           Object.prototype.hasOwnProperty.call(parsedJson, item),
@@ -60,7 +60,7 @@ export async function importModelJson({
         parsedJson.headerRows &&
         parsedJson.headerRows.length > 0 &&
         !parsedJson.headerRows.every((headerRow) =>
-          items3.every((item) => item in headerRow),
+          headerKeys.every((item) => item in headerRow),
         )
       )
         throw Error(
@@ -72,7 +72,7 @@ export async function importModelJson({
         parsedJson.bodyRows &&
         parsedJson.bodyRows.length > 0 &&
         !parsedJson.bodyRows.every((bodyRow) =>
-          items4.every((item) => item in bodyRow),
+          bodyKeys.every((item) => item in bodyRow),
         )
       )
         throw Error(
@@ -80,14 +80,17 @@ export async function importModelJson({
             id: "OvyFOO" /* Each item of "bodyRows" must include all required keys! */,
           }),
         );
-      if (parsedJson.apiType === "bedrock-claude" && !callback5(parsedJson))
+      if (
+        parsedJson.apiType === "bedrock-claude" &&
+        !hasAWSCredentials(parsedJson)
+      )
         throw Error(
           _({
             id: "EsZXjW" /* For Bedrock Claude models, you must include "awsAccessKey", "awsSecretKey", "awsRegion" pr... */,
           }),
         );
       return parsedJson;
-    })(value5)).id = uuidv4();
+    })(jsonText)).id = uuidv4();
     modelInfo.skipAPIKey = true;
     if (!showPricingInput) {
       delete modelInfo.pricePerMillionTokens;
@@ -106,14 +109,14 @@ export async function importModelJson({
   if (
     id === "input-manually" &&
     apiType === "bedrock-claude" &&
-    !callback5(customModelTestingOptions)
+    !hasAWSCredentials(customModelTestingOptions)
   )
     throw Error(
       _({
         id: "KtsNzw" /* "awsAccessKey", "awsSecretKey", "awsRegion" properties are required for Bedrock Claude mod... */,
       }),
     );
-  const callback6Result = await callback6({
+  const runModelTestResult = await runModelTest({
     modelInfo,
     messages: [
       {
@@ -122,9 +125,13 @@ export async function importModelJson({
       },
     ],
   });
-  if (callback6Result && callback6Result.response?.content) return modelInfo;
+  if (runModelTestResult && runModelTestResult.response?.content)
+    return modelInfo;
   const endpoint = modelInfo.endpoint;
-  if (callback6Result?.serverError?.code === "endpoint_not_allowed" && endpoint)
+  if (
+    runModelTestResult?.serverError?.code === "endpoint_not_allowed" &&
+    endpoint
+  )
     throw Error(
       _({
         id: "68WwLM" /* Sorry, TypingMind AI Gateway does not support the endpoint "{endpointToCheck}" yet. Please... */,
@@ -155,7 +162,7 @@ export async function importModelJson({
     );
   }
   throw Error(
-    callback6Result?.error ||
+    runModelTestResult?.error ||
       _({
         id: "Yyo7E4" /* Unable to use the API. Check console logs and network requests for more information. */,
       }),

@@ -37,13 +37,13 @@ import { TextLink } from "../../components/ui/TextLink.jsx";
 import { Field } from "../../components/ui/Field.jsx";
 export function SettingsDataCalculateButton({
   title,
-  x: value,
-  eP: eP2,
+  x: isDataCalculated,
+  storedDataSummary,
   setFlag,
   refreshStoredData,
-  p: value2,
+  p: isCalculating,
   setFlag2,
-  eC: eC2,
+  eC: isProcessing,
   setFlag3,
   setText,
   onImportData,
@@ -51,9 +51,9 @@ export function SettingsDataCalculateButton({
   setFlag4,
   allowImportFromOpenAI,
   setFlag5,
-  eb2,
-  eL: eL2,
-  ef2,
+  eb2: showOpenAIExportHelp,
+  progressText,
+  ef2: showExportSelections,
   exportSelections,
   setExportSelections,
   setItems,
@@ -61,15 +61,15 @@ export function SettingsDataCalculateButton({
   countStoredData,
   setState,
   d: chatRuntimeContext,
-  ev2,
+  exportedData,
   setFlag6,
-  ek2,
-  e_2,
-  ec2,
-  ex2,
+  ek2: isCopied,
+  downloadLinks,
+  ec2: showDeleteConfirmation,
+  confirmationText,
   setText3,
   clearAllLocalData,
-  eE: eE2,
+  errorMessage,
   onViewArchivedChats,
 }) {
   return (
@@ -79,7 +79,7 @@ export function SettingsDataCalculateButton({
           {title}
         </Heading>
       ) : null}
-      {value ? (
+      {isDataCalculated ? (
         <Stack
           mb="4"
           dangerouslySetInnerHTML={{
@@ -88,7 +88,7 @@ export function SettingsDataCalculateButton({
                 id: "tdX-tp" /* You have */,
               }) +
               " " +
-              eP2.join(", "),
+              storedDataSummary.join(", "),
           }}
         />
       ) : (
@@ -104,9 +104,9 @@ export function SettingsDataCalculateButton({
           layout="inlineRow"
           gap="2"
           className="justify-start disabled:text-gray-500 disabled:hover:no-underline"
-          disabled={value2}
+          disabled={isCalculating}
         >
-          {value2 ? <LoadingSpinner /> : <span>→</span>}
+          {isCalculating ? <LoadingSpinner /> : <span>→</span>}
           <span>
             <Trans id="k4hw1m" /* Click to calculate your data usage */ />
           </span>
@@ -115,12 +115,12 @@ export function SettingsDataCalculateButton({
       <Row my="4" wrapItems gap="2">
         <ActionButton
           data-element-id="settings-data-export-button"
-          onClick={() => setFlag2((value4) => !value4)}
+          onClick={() => setFlag2((wasOpen) => !wasOpen)}
           type="button"
           transition="colors"
           padding="mini"
           disabledCursor
-          disabled={eC2}
+          disabled={isProcessing}
         >
           <OpenInNewIcon className="w-4 h-4 me-2" />
           <span>
@@ -217,7 +217,7 @@ export function SettingsDataCalculateButton({
           transition="colors"
           padding="mini"
           disabledCursor
-          disabled={eC2}
+          disabled={isProcessing}
         >
           <ImportIcon className="w-4 h-4 me-2" />
           <span>
@@ -238,7 +238,7 @@ export function SettingsDataCalculateButton({
           border
           disabledCursor
           className="border-transparent shadow-sm text-white bg-orange-600 hover:bg-orange-700 focus:ring-orange-500 disabled:bg-gray-400"
-          disabled={eC2}
+          disabled={isProcessing}
         >
           <ServerIcon className="w-4 h-4 me-2" />
           <span>
@@ -348,7 +348,7 @@ export function SettingsDataCalculateButton({
               padding="mini"
               wrap="nowrap"
               disabledCursor
-              disabled={eC2}
+              disabled={isProcessing}
             >
               <ImportIcon className="w-4 h-4 me-2" />
               <span>
@@ -357,7 +357,7 @@ export function SettingsDataCalculateButton({
             </ActionButton>
             <button
               data-element-id="settings-data-openai-guide-button"
-              onClick={() => setFlag5((value4) => !value4)}
+              onClick={() => setFlag5((wasOpen) => !wasOpen)}
               className="text-blue-500 hover:text-blue-700 text-center"
             >
               <Trans id="IHD_ra" /* How to export data from OpenAI? */ />
@@ -365,7 +365,7 @@ export function SettingsDataCalculateButton({
           </Row>
         ) : null}
       </Row>
-      {eb2 && (
+      {showOpenAIExportHelp && (
         <Stack my="4">
           <Heading level={3} weight="bold">
             <Trans id="7ONgDR" /* Export Data From OpenAI */ />
@@ -377,12 +377,12 @@ export function SettingsDataCalculateButton({
           </WrappingRow>
         </Stack>
       )}
-      {eC2 && eL2 ? (
+      {isProcessing && progressText ? (
         <Stack my="2" textSize="sm" className="text-blue-500">
-          {eL2}
+          {progressText}
         </Stack>
       ) : null}
-      {ef2 && (
+      {showExportSelections && (
         <Stack my="4">
           <Heading level={3} weight="bold">
             <Trans id="iTDzyV" /* Export Selections */ />
@@ -416,7 +416,7 @@ export function SettingsDataCalculateButton({
                       [id]: !(exportSelections[id] ?? true),
                     });
                   }}
-                  disabled={eC2}
+                  disabled={isProcessing}
                 />
                 <span>{exportSectionOption.label}</span>
               </label>
@@ -436,19 +436,19 @@ export function SettingsDataCalculateButton({
               setTimeout(async () => {
                 try {
                   const eT2Result = await countStoredData();
-                  const record = {};
+                  const selectedData = {};
                   exportSectionDataGroups.forEach((exportSectionDataGroup) => {
                     if (exportSelections[exportSectionDataGroup.section]) {
                       exportSectionDataGroup.data.forEach((item) => {
-                        record[item] = eT2Result[item];
+                        selectedData[item] = eT2Result[item];
                       });
                     }
                   });
                   if (
-                    !Object.keys(record).some((item) =>
-                      Array.isArray(record[item])
-                        ? record[item].length > 0
-                        : !!record[item],
+                    !Object.keys(selectedData).some((item) =>
+                      Array.isArray(selectedData[item])
+                        ? selectedData[item].length > 0
+                        : !!selectedData[item],
                     )
                   ) {
                     setText(
@@ -458,10 +458,10 @@ export function SettingsDataCalculateButton({
                     );
                     return;
                   }
-                  const value4 = {
-                    data: record,
+                  const exportPayload = {
+                    data: selectedData,
                   };
-                  if (IS_TYPINGMIND_MAC_APP) setState(value4);
+                  if (IS_TYPINGMIND_MAC_APP) setState(exportPayload);
                   else {
                     const date = new Date();
                     const text =
@@ -486,7 +486,9 @@ export function SettingsDataCalculateButton({
                           `attachments/${item}.blob`,
                           async () => await getBlob(item),
                         );
-                      const blobEntries = await collectBlobEntries(value4.data);
+                      const blobEntries = await collectBlobEntries(
+                        exportPayload.data,
+                      );
                       for (
                         let index = 0;
                         index < blobEntries.length;
@@ -519,7 +521,7 @@ export function SettingsDataCalculateButton({
                               const { localBlobID, metadata, blobPaths } = item;
                               for (const blobPath of blobPaths)
                                 ObjectPathPatcher({
-                                  object: value4.data,
+                                  object: exportPayload.data,
                                   path: blobPath,
                                   patch: () => ({
                                     metadata: {
@@ -549,29 +551,32 @@ export function SettingsDataCalculateButton({
                         );
                       }
                     }
-                    if (Array.isArray(value4.data.chats)) {
+                    if (Array.isArray(exportPayload.data.chats)) {
                       const items = ((
-                        value5,
+                        itemsToChunk,
                         { chunkSize = 500, maxJSONSize = 0x6400000 } = {},
                       ) => {
-                        if (!Array.isArray(value5) || value5.length === 0)
-                          return value5;
-                        const items2 = [];
+                        if (
+                          !Array.isArray(itemsToChunk) ||
+                          itemsToChunk.length === 0
+                        )
+                          return itemsToChunk;
+                        const chunks = [];
                         let number = 0;
-                        for (; number < value5.length; ) {
-                          let value6 = Math.min(
+                        for (; number < itemsToChunk.length; ) {
+                          let endIndex = Math.min(
                             number + chunkSize,
-                            value5.length,
+                            itemsToChunk.length,
                           );
-                          let sliced = value5.slice(number, value6);
+                          let sliced = itemsToChunk.slice(number, endIndex);
                           let maxJSONSize2 = sizeof(sliced);
                           for (
                             ;
                             maxJSONSize2 > maxJSONSize && sliced.length > 1;
 
                           ) {
-                            value6 = number + Math.floor(sliced.length / 2);
-                            sliced = value5.slice(number, value6);
+                            endIndex = number + Math.floor(sliced.length / 2);
+                            sliced = itemsToChunk.slice(number, endIndex);
                             maxJSONSize2 = sizeof(sliced);
                           }
                           if (
@@ -582,13 +587,13 @@ export function SettingsDataCalculateButton({
                               `Single item at index ${number} exceeds size limit (${maxJSONSize2} bytes)`,
                             );
                           }
-                          items2.push(sliced);
-                          number = value6;
+                          chunks.push(sliced);
+                          number = endIndex;
                         }
-                        return items2;
-                      })(value4.data.chats);
+                        return chunks;
+                      })(exportPayload.data.chats);
                       if (items.length > 1) {
-                        value4.data.chats = {
+                        exportPayload.data.chats = {
                           chunks: [],
                         };
                         items.forEach((item, index) => {
@@ -596,18 +601,18 @@ export function SettingsDataCalculateButton({
                           zipBatchWriter.queueFile(chunk, async () =>
                             JSON.stringify(item, null, 2),
                           );
-                          value4.data.chats.chunks.push(chunk);
+                          exportPayload.data.chats.chunks.push(chunk);
                         });
                       }
                     }
                     zipBatchWriter.queueFile("data.json", async () =>
-                      JSON.stringify(value4, null, 2),
+                      JSON.stringify(exportPayload, null, 2),
                     );
                     await zipBatchWriter.download({
                       filename,
-                      onProgress: (value5) => {
-                        const { processed, total, percentage } = value5;
-                        if (value5.phase === "processing") {
+                      onProgress: (progressEvent) => {
+                        const { processed, total, percentage } = progressEvent;
+                        if (progressEvent.phase === "processing") {
                           setText2(
                             CoreI18n._({
                               id: "C8nTYz" /* Preparing export files {processed}/{total}... */,
@@ -644,14 +649,14 @@ export function SettingsDataCalculateButton({
             padding="mini"
             disabledCursor
             className="mt-3"
-            disabled={eC2}
+            disabled={isProcessing}
           >
             <SaveDownloadIcon className="w-4 h-4 me-2" />
             <span>
               <Trans id="IFNYKF" /* Download File */ />
             </span>
           </ActionButton>
-          {ev2 ? (
+          {exportedData ? (
             <Stack mt="4">
               <RedBlock>
                 <Trans
@@ -666,14 +671,14 @@ export function SettingsDataCalculateButton({
                   disabledCursor
                   onClick={() => {
                     navigator.clipboard.writeText(
-                      stableStringify(ev2, {
+                      stableStringify(exportedData, {
                         space: 2,
                       }),
                     );
                     setFlag6(true);
                   }}
                 >
-                  {ek2 ? (
+                  {isCopied ? (
                     <span>
                       <Trans id="PiH3UR" /* Copied! */ />
                     </span>
@@ -690,7 +695,7 @@ export function SettingsDataCalculateButton({
           ) : null}
         </Stack>
       )}
-      {e_2.length ? (
+      {downloadLinks.length ? (
         <div>
           <Heading level={3} weight="bold" className="text-orange-500">
             <Trans
@@ -698,7 +703,7 @@ export function SettingsDataCalculateButton({
             />
           </Heading>
           <Stack as="ul" mt="2" space="2">
-            {e_2.map(({ url, fileName }, index) => (
+            {downloadLinks.map(({ url, fileName }, index) => (
               <li key={url}>
                 <TextLink
                   data-element-id="settings-data-export-part-link"
@@ -720,7 +725,7 @@ export function SettingsDataCalculateButton({
           </Stack>
         </div>
       ) : null}
-      {ec2 ? (
+      {showDeleteConfirmation ? (
         <Stack my="4">
           <Stack textSize="sm" className="text-red-500" my="4">
             <Trans
@@ -744,7 +749,7 @@ export function SettingsDataCalculateButton({
                   DELETE_ALL_CONFIRM_TEXT: e3,
                 },
               })}
-              value={ex2}
+              value={confirmationText}
               onChange={(event) => setText3(event.target.value)}
             />
           </Stack>
@@ -759,7 +764,7 @@ export function SettingsDataCalculateButton({
             transition="colors"
             padding="mini"
             disabledCursor
-            disabled={ex2 !== e3}
+            disabled={confirmationText !== e3}
           >
             <ServerIcon className="w-4 h-4 me-2" />
             <span>
@@ -768,7 +773,7 @@ export function SettingsDataCalculateButton({
           </ActionButton>
         </Stack>
       ) : null}
-      {eE2 && <div className="text-red-500 my-4">{eE2}</div>}
+      {errorMessage && <div className="text-red-500 my-4">{errorMessage}</div>}
       {onViewArchivedChats ? (
         <SettingsArchivedChatsViewButtonView
           onViewArchivedChats={onViewArchivedChats}

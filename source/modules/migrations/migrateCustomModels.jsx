@@ -1,10 +1,12 @@
 import { tryParseJson } from "../ChatUtilities.jsx";
 import { getLocalStorage } from "../Storage.jsx";
 export const migrateCustomModels = async () => {
-  const value = tryParseJson(getLocalStorage().getItem("TM_useCustomModels"));
-  if (!value || !Array.isArray(value)) return;
+  const storedCustomModels = tryParseJson(
+    getLocalStorage().getItem("TM_useCustomModels"),
+  );
+  if (!storedCustomModels || !Array.isArray(storedCustomModels)) return;
   let count = 0;
-  const mapped = value.map((item) =>
+  const mapped = storedCustomModels.map((item) =>
     item.id
       ? item
       : (count++,

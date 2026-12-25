@@ -21,9 +21,9 @@ export function subscribeToGenerator(
     setPluginOAuthTokens,
     setResults,
     setSkippedMessagesCount,
-    setState11: setState,
+    setAgentError,
     setText,
-    setText2,
+    setAgentErrorType,
     showNextLatestArtifact,
     soundMode,
   },
@@ -31,23 +31,23 @@ export function subscribeToGenerator(
   { currentMessageCount } = {},
 ) {
   let currentMessageCount2 = currentMessageCount;
-  let flag13 = false;
+  let hasPlayedAudio = false;
   const items = [];
-  const callback6 = (value15, value16) => {
-    args.on(value15, value16);
+  const listen = (eventName, handler) => {
+    args.on(eventName, handler);
     items.push(() => {
-      args.off(value15, value16);
+      args.off(eventName, handler);
     });
   };
   const handleForEach = () => {
     items.forEach((item) => item());
   };
   id.current.add(handleForEach);
-  callback6("closed", () => {
+  listen("closed", () => {
     handleForEach();
     id.current.delete(handleForEach);
   });
-  callback6("finished", () => {
+  listen("finished", () => {
     if (window.document.hidden) {
       if (soundMode) {
         import("../../NotificationSound.jsx")
@@ -56,27 +56,27 @@ export function subscribeToGenerator(
       }
       onNotification?.(true);
     }
-    if (!flag13 && autoSpeech) {
+    if (!hasPlayedAudio && autoSpeech) {
       playLatestSpeech();
     }
   });
-  callback6("messagesAdded", (items2) => {
-    currentMessageCount2 += items2.length;
+  listen("messagesAdded", (newMessages) => {
+    currentMessageCount2 += newMessages.length;
     if (onMessagesCountChanged) {
       onMessagesCountChanged(currentMessageCount2);
     }
-    if (items2.some((item) => isHtmlOrMarkdownToolMessage(item))) {
+    if (newMessages.some((item) => isHtmlOrMarkdownToolMessage(item))) {
       showNextLatestArtifact();
     }
   });
-  callback6("playAudioRequested", () => {
-    flag13 = true;
+  listen("playAudioRequested", () => {
+    hasPlayedAudio = true;
     playLatestSpeech();
   });
-  callback6("pluginAuthRequired", (plugin) => {
+  listen("pluginAuthRequired", (plugin) => {
     setPlugin(plugin);
   });
-  callback6(
+  listen(
     "pluginOAuthTokenRefreshed",
     ({ pluginUUID, refreshedTokenPayload }) => {
       setPluginOAuthTokens((previousPluginOAuthTokens) => ({
@@ -91,27 +91,27 @@ export function subscribeToGenerator(
       }));
     },
   );
-  callback6("streamTextChunk", (value15) => {
-    if (isSafariBrowser() && !value15) {
+  listen("streamTextChunk", (delta) => {
+    if (isSafariBrowser() && !delta) {
       setTimeout(() => {
         setDeltaMessage({});
       }, 100);
     } else {
       setDeltaMessage({
-        ...value15,
+        ...delta,
       });
     }
   });
-  callback6("contextSkipped", (skippedMessagesCount) => {
+  listen("contextSkipped", (skippedMessagesCount) => {
     setSkippedMessagesCount(skippedMessagesCount);
   });
-  callback6("toolAborted", () => {
+  listen("toolAborted", () => {
     handlePersistMessages();
   });
-  callback6("aborted", () => {
+  listen("aborted", () => {
     handlePersistMessages();
   });
-  callback6("error", (error) => {
+  listen("error", (error) => {
     if (
       error.message?.match(
         "type 'reasoning' was provided without its required following item",
@@ -128,33 +128,33 @@ export function subscribeToGenerator(
       setText(getErrorMessage(error));
     }
     if (error.code) {
-      setText2(error.code);
+      setAgentErrorType(error.code);
     }
     if (error.code === "free_messages_exhausted") {
       ref.current?.();
     }
     scrollChatThrottled();
   });
-  callback6("clientFetchFailed", (state112) => {
-    setState(state112);
+  listen("clientFetchFailed", (agentError) => {
+    setAgentError(agentError);
     scrollChatThrottled();
   });
-  callback6("streamError", (error) => {
+  listen("streamError", (error) => {
     if (error.message) {
       setText(error.message);
     }
     if (error.code) {
-      setText2(error.code);
+      setAgentErrorType(error.code);
     }
     scrollChatThrottled();
   });
-  callback6("maxTokensReached", () => {
+  listen("maxTokensReached", () => {
     scrollChatThrottled();
   });
-  callback6("queuedMessagesChanged", (inputQueue) => {
+  listen("queuedMessagesChanged", (inputQueue) => {
     setInputQueue(inputQueue);
   });
-  callback6("dynamicContextEndpointsUpdated", (results) => {
+  listen("dynamicContextEndpointsUpdated", (results) => {
     setResults(results);
   });
 }

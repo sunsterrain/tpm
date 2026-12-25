@@ -43,15 +43,15 @@ export function CloudLoginCaptcha({
   }, [onVerify, refreshKey]);
   useEffect(() => {
     if (!state) return;
-    const handleMessage = (value) => {
+    const handleMessage = (messageEvent) => {
       if (
-        value.origin !== state.origin ||
-        value.data?.type !== "tm-cloud-login-captcha" ||
-        (value.source !== iframeRef.current?.contentWindow &&
-          value.source !== ref.current)
+        messageEvent.origin !== state.origin ||
+        messageEvent.data?.type !== "tm-cloud-login-captcha" ||
+        (messageEvent.source !== iframeRef.current?.contentWindow &&
+          messageEvent.source !== ref.current)
       )
         return;
-      const { status, token, height } = value.data;
+      const { status, token, height } = messageEvent.data;
       if (status === "off") {
         setText("off");
         onOff();
@@ -69,7 +69,7 @@ export function CloudLoginCaptcha({
       }
       if (
         typeof height == "number" &&
-        value.source === iframeRef.current?.contentWindow
+        messageEvent.source === iframeRef.current?.contentWindow
       ) {
         setCount(height);
       }

@@ -8,7 +8,7 @@ import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { TextAreaField } from "../components/ui/TextAreaField.jsx";
 export function SettingsContextSummaryResetButton({ initialValues, onUpdate }) {
   const { _ } = useLingui();
-  const [prompt, setValue] = useState(
+  const [prompt, setPrompt] = useState(
     initialValues?.prompt || CONTEXT_LIMIT_SUMMARY_PROMPT,
   );
   return (
@@ -25,7 +25,7 @@ export function SettingsContextSummaryResetButton({ initialValues, onUpdate }) {
             <LinkButton
               data-element-id="settings-context-summary-reset-button"
               onClick={() => {
-                setValue(CONTEXT_LIMIT_SUMMARY_PROMPT);
+                setPrompt(CONTEXT_LIMIT_SUMMARY_PROMPT);
                 onUpdate("prompt", CONTEXT_LIMIT_SUMMARY_PROMPT);
               }}
               scale="xs"
@@ -45,7 +45,7 @@ export function SettingsContextSummaryResetButton({ initialValues, onUpdate }) {
           className="p-3 h-full"
           value={prompt}
           onChange={(event) => {
-            setValue(event.target.value);
+            setPrompt(event.target.value);
             onUpdate("prompt", event.target.value);
           }}
           placeholder={_({

@@ -36,10 +36,10 @@ export function AdminLimitsRuleItem({
     filtered.find(
       (item) => !rules.some((rule) => rule.limitBy === item.limitBy),
     ) || filtered[0];
-  const updateRules = (value) => {
+  const updateRules = (updatedRule) => {
     setRules((previousRules) =>
       previousRules.map((previousRule) =>
-        previousRule.id === value.id ? value : previousRule,
+        previousRule.id === updatedRule.id ? updatedRule : previousRule,
       ),
     );
   };
@@ -97,9 +97,9 @@ export function AdminLimitsRuleItem({
                 })
               }
               disabled={disabled}
-              options={filtered.map((item2) => ({
-                value: item2.limitBy,
-                label: i18n._(item2.label),
+              options={filtered.map((option) => ({
+                value: option.limitBy,
+                label: i18n._(option.label),
               }))}
             />
           </label>

@@ -21,7 +21,7 @@ export function useAgentEditorActions({
   _,
   allowSelectModelAutoFill,
   availableModels,
-  callback,
+  callback: getAgentData,
   character,
   dynamicContextEndpoints,
   enabled2: enabled,
@@ -54,12 +54,12 @@ export function useAgentEditorActions({
   userCategories,
   welcomeMessage,
   getModelToAutoFillCharacter,
-  value7,
+  value7: canFillWithAI,
 }) {
   const getTrainingFiles = () =>
     prepareTrainingFiles({
       _,
-      callback,
+      callback: getAgentData,
     });
   const handleForEach = (items) => {
     items.forEach((item) => {
@@ -158,7 +158,7 @@ export function useAgentEditorActions({
   const handleKeyDown = (event) => {
     if (event.key === "Escape") {
       event.preventDefault();
-      callback8();
+      closeIfConfirmed();
       return;
     }
     if (
@@ -177,7 +177,7 @@ export function useAgentEditorActions({
       }
     }
   };
-  const getAgentFields = (value) =>
+  const getAgentFields = (fieldName) =>
     generateAgentFields(
       {
         _,
@@ -193,35 +193,36 @@ export function useAgentEditorActions({
         instruction,
         welcomeMessage,
         getModelToAutoFillCharacter,
-        value7,
+        value7: canFillWithAI,
       },
-      value,
+      fieldName,
     );
   const availableModels2 = availableModels;
   const model = enabled
     ? availableModels2.find((model) => model.id === defaultModel)
     : null;
   const amount = (model?.contextLength || 0) / 2;
-  const callback7 = () => {
-    const record = callback();
+  const hasUnsavedChanges = () => {
+    const agentData = getAgentData();
     const character2 = character || emptyAgentDefaults;
-    return Object.keys(record).some(
+    return Object.keys(agentData).some(
       (item) =>
-        JSON.stringify(record[item]) !== JSON.stringify(character2[item]) &&
+        JSON.stringify(agentData[item]) !== JSON.stringify(character2[item]) &&
         !(
           !character2[item] &&
           [false, "", [], {}].some(
-            (item2) => JSON.stringify(item2) === JSON.stringify(record[item]),
+            (emptyValue) =>
+              JSON.stringify(emptyValue) === JSON.stringify(agentData[item]),
           )
         ) &&
         (typeof character2[item] != "object" ||
-          typeof record[item] != "object" ||
-          !isDeepEqual(character2[item], record[item])),
+          typeof agentData[item] != "object" ||
+          !isDeepEqual(character2[item], agentData[item])),
     );
   };
-  const callback8 = () => {
+  const closeIfConfirmed = () => {
     if (
-      !callback7() ||
+      !hasUnsavedChanges() ||
       confirm(
         _({
           id: "yxWgYu" /* You will lose all changes, are you sure? */,
@@ -234,7 +235,7 @@ export function useAgentEditorActions({
   };
   useEffect(() => {
     const handleBeforeunload = (event) => {
-      if (callback7()) {
+      if (hasUnsavedChanges()) {
         event.preventDefault();
         event.returnValue = true;
       }
@@ -243,7 +244,7 @@ export function useAgentEditorActions({
     return () => {
       window.removeEventListener("beforeunload", handleBeforeunload);
     };
-  }, [callback7]);
+  }, [hasUnsavedChanges]);
   const mapped = [
     ...userCategories.filter(
       (userCategory) => !DEFAULT_PROMPT_CATEGORIES.includes(userCategory),
@@ -253,16 +254,16 @@ export function useAgentEditorActions({
     id: item,
     name: item,
   }));
-  const renderFieldset = (value) => (
+  const renderFieldset = (fieldName) => (
     <fieldset
       data-element-id="agents-editor-auto-fill-panel"
-      data-element-key={value}
+      data-element-key={fieldName}
       className="inline-flex items-center rounded-lg disabled:opacity-50"
       disabled={!state.trim() || agentEditorStateFlag}
     >
       <Button
         data-element-id="agents-editor-auto-fill-button"
-        onClick={() => getAgentFields(value)}
+        onClick={() => getAgentFields(fieldName)}
         variant="primaryFlat"
         weight="medium"
         layout="row"
@@ -283,7 +284,7 @@ export function useAgentEditorActions({
         )}
         <span>
           <Trans id="xBo-m8" /* Auto fill */ />
-          {value7 ? null : <span className="ms-1">🔒</span>}
+          {canFillWithAI ? null : <span className="ms-1">🔒</span>}
         </span>
       </Button>
       {allowSelectModelAutoFill ? (
@@ -304,7 +305,7 @@ export function useAgentEditorActions({
     handleForEach,
     handleSaveAgent,
     handleUpdate,
-    callback8,
+    callback8: closeIfConfirmed,
     renderFieldset,
     handleKeyDown,
     agentEditorActionsItems: availableModels2,

@@ -6,19 +6,19 @@ import {
 import { ImageAltTextToggle } from "../chat/ImageAltTextToggle.jsx";
 export function createImageNode() {
   return class ImageNode extends DecoratorNode {
-    constructor(value, value2, value3) {
-      super(value3);
-      this.__src = value;
-      this.__altText = value2;
+    constructor(src, altText, key) {
+      super(key);
+      this.__src = src;
+      this.__altText = altText;
     }
     static getType() {
       return "image";
     }
-    static clone(value) {
-      return new ImageNode(value.__src, value.__altText, value.__key);
+    static clone(node) {
+      return new ImageNode(node.__src, node.__altText, node.__key);
     }
-    static importJSON(value) {
-      const { altText, src } = value;
+    static importJSON(serializedNode) {
+      const { altText, src } = serializedNode;
       return createImageNode2({
         altText,
         src,
@@ -34,7 +34,7 @@ export function createImageNode() {
     }
     static importDOM() {
       return {
-        img: (value) => ({
+        img: (element) => ({
           conversion: convertMarkdownImage,
           priority: 0,
         }),
@@ -48,9 +48,9 @@ export function createImageNode() {
         version: 1,
       };
     }
-    createDOM(value) {
+    createDOM(config) {
       const element = document.createElement("span");
-      const image = value.theme.image;
+      const image = config.theme.image;
       if (image !== undefined) {
         element.className = image;
       }

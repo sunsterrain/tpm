@@ -65,7 +65,7 @@ export function createModelPicker() {
         ),
       [allModels, dismissedNewModelIDs],
     );
-    const [searchKeyword, setValue] = useState("");
+    const [searchKeyword, setSearchKeyword] = useState("");
     const getModelPresets = useMemo(
       () => (Array.isArray(modelPresets) ? modelPresets : []),
       [modelPresets],
@@ -429,7 +429,7 @@ export function createModelPicker() {
                         <div className="flex-none">
                           <ModelPickerSearchInput
                             searchKeyword={searchKeyword}
-                            onChange={setValue}
+                            onChange={setSearchKeyword}
                           />
                         </div>
                       ) : null}

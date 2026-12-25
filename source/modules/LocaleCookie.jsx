@@ -3,13 +3,15 @@ import SiteLocaleAndPathUtilities from "./i18n/SiteLocaleAndPathUtilities.jsx";
 import SharedLocaleCookieUtilities from "./i18n/SharedLocaleCookieUtilities.jsx";
 import { isOwnAppUrl } from "./state/RuntimeEnvironment.jsx";
 const isOwnOrigin = () => isOwnAppUrl(window.location.origin);
-const syncSiteLocaleCookie = (value) => {
-  const value2 = Cookies.get(SiteLocaleAndPathUtilities.SITE_LOCALE_COOKIE);
+const syncSiteLocaleCookie = (siteLocale) => {
+  const savedLocale = Cookies.get(
+    SiteLocaleAndPathUtilities.SITE_LOCALE_COOKIE,
+  );
   if (
-    value2 === value ||
-    SharedLocaleCookieUtilities.toSharedLocale(value2) !== value
+    savedLocale === siteLocale ||
+    SharedLocaleCookieUtilities.toSharedLocale(savedLocale) !== siteLocale
   ) {
-    Cookies.set(SiteLocaleAndPathUtilities.SITE_LOCALE_COOKIE, value, {
+    Cookies.set(SiteLocaleAndPathUtilities.SITE_LOCALE_COOKIE, siteLocale, {
       expires: SiteLocaleAndPathUtilities.SITE_LOCALE_COOKIE_DAYS,
     });
   }
@@ -41,17 +43,17 @@ const normalizeSiteLocale = (text) => {
     (item) => item.toLowerCase() === lowerCased,
   );
   if (found) return found;
-  const [value] = lowerCased.split("-");
+  const [languageCode] = lowerCased.split("-");
   return SiteLocaleAndPathUtilities.SITE_LOCALES.find(
-    (item) => item.toLowerCase().split("-")[0] === value,
+    (item) => item.toLowerCase().split("-")[0] === languageCode,
   );
 };
 const detectBrowserLocale = () => {
   for (const language of navigator.languages?.length > 0
     ? navigator.languages
     : [navigator.language].filter(Boolean)) {
-    const callback2Result = normalizeSiteLocale(language);
-    if (callback2Result) return callback2Result;
+    const normalizedSiteLocale = normalizeSiteLocale(language);
+    if (normalizedSiteLocale) return normalizedSiteLocale;
   }
   return SiteLocaleAndPathUtilities.DEFAULT_SITE_LOCALE;
 };

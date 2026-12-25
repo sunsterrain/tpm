@@ -48,10 +48,10 @@ export function ModelSettingsDialog({
   const model2 = modelInfo?.id;
   const [modelParameters2, setModelParameters] = useState(modelParameters);
   const [model, setModel2] = useState(model2);
-  const [systemMessage2, setValue] = useState(systemMessage);
+  const [systemMessage2, setSystemMessage2] = useState(systemMessage);
   const [enabled, setEnabled] = useState(streaming);
-  const [_, callback] = useState(null);
-  const [flag, setFlag] = useState(false);
+  const [_, set_] = useState(null);
+  const [isAdvancedOpen, setIsAdvancedOpen] = useState(false);
   const chatRuntimeContext = useChatRuntimeContext();
   const { links } = chatRuntimeContext.serverHostConfig || {};
   const { installedModels } = useInstalledModels();
@@ -62,13 +62,13 @@ export function ModelSettingsDialog({
   useEffect(() => {
     if (model2 !== undefined) {
       setModel2(model2);
-      setValue(systemMessage);
+      setSystemMessage2(systemMessage);
       setModelParameters(modelParameters);
       setEnabled(streaming);
     }
   }, [systemMessage, model2, modelParameters, streaming]);
   const handleUpdateModelParameters = () => {
-    callback("");
+    set_("");
     setModel?.(model);
     onUpdateModelParameters?.(modelParameters2);
     setStreaming?.(enabled);
@@ -159,7 +159,7 @@ export function ModelSettingsDialog({
                     <Trans id="MfdckZ" /* Initial System Instruction */ />{" "}
                     <LinkButton
                       data-element-id="model-settings-system-instruction-reset-button"
-                      onClick={() => setValue(defaultSystemPrompt)}
+                      onClick={() => setSystemMessage2(defaultSystemPrompt)}
                       scale="xs"
                     >
                       (<Trans id="L-rMC9" /* Reset to default */ />)
@@ -188,7 +188,7 @@ export function ModelSettingsDialog({
                   className="mt-2 block w-full rounded-md border-0 py-1.5 ps-3 pe-10 text-gray-900 ring-1 ring-inset ring-gray-300 dark:ring-gray-500 dark:focus:ring-blue-500 focus:ring-2 focus:ring-blue-600 sm:text-sm sm:leading-6 dark:bg-zinc-800 dark:text-white disabled:text-gray-500"
                   value={systemMessage2}
                   rows={3}
-                  onChange={(event) => setValue(event.target.value)}
+                  onChange={(event) => setSystemMessage2(event.target.value)}
                   onKeyDown={(event) => {
                     if (
                       event.key === "Enter" &&
@@ -216,14 +216,16 @@ export function ModelSettingsDialog({
               <div>
                 <LinkButton
                   data-element-id="model-settings-advanced-toggle-button"
-                  onClick={() => setFlag((previousFlag) => !previousFlag)}
+                  onClick={() =>
+                    setIsAdvancedOpen((previousFlag) => !previousFlag)
+                  }
                   weight="semibold"
                   cursor="pointer"
                 >
-                  {flag ? "⏷" : "⏵"}{" "}
+                  {isAdvancedOpen ? "⏷" : "⏵"}{" "}
                   <Trans id="mGLgVd" /* Advanced Model Parameters */ />
                 </LinkButton>
-                {flag ? (
+                {isAdvancedOpen ? (
                   <Stack mt="2">
                     <ModelParametersEditor
                       modelParameters={modelParameters2}
@@ -268,7 +270,7 @@ export function ModelSettingsDialog({
               data-element-id="model-settings-cancel-button"
               onClick={() => {
                 setModel2(model2);
-                setValue(systemMessage);
+                setSystemMessage2(systemMessage);
                 setModelParameters(modelParameters);
                 setEnabled(streaming);
                 setOpen(false);

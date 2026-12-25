@@ -1,12 +1,12 @@
 import { dataUrlToFile } from "../../attachments/AttachmentContentBuilders.jsx";
 import { saveBlob as ChatStorage_y } from "../../ChatStorage.jsx";
 export async function saveChatAttachments({ chatController }, items) {
-  const items2 = [];
+  const filesToUpload = [];
   const mapped = items.map((item) => {
     if (!item.metadata?.base64) return item;
     const { base64, ...rest } = item.metadata;
     const dataUrlToFileResult = dataUrlToFile(base64, rest.name);
-    items2.push({
+    filesToUpload.push({
       id: item.id,
       blob: dataUrlToFileResult,
     });
@@ -21,9 +21,9 @@ export async function saveChatAttachments({ chatController }, items) {
   });
   await chatController.saveAttachments(mapped);
   try {
-    await Promise.all(items2.map((item) => ChatStorage_y(item)));
+    await Promise.all(filesToUpload.map((item) => ChatStorage_y(item)));
   } catch (error) {
-    for (const { id: attachmentID } of items2)
+    for (const { id: attachmentID } of filesToUpload)
       await chatController.deleteAttachment({
         attachmentID,
         localBlobID: attachmentID,

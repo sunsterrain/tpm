@@ -22,21 +22,21 @@ import { Text } from "../components/ui/Text.jsx";
 import { Heading } from "../components/ui/Heading.jsx";
 import { SemiboldSlateSpan } from "../components/common/SemiboldSlateSpan.jsx";
 export function SettingsReferralLinkInput() {
-  const [flag, setFlag] = useState(true);
+  const [isLoading, setIsLoading] = useState(true);
   const [state, setState] = useState(null);
-  const [referral, setState2] = useState(null);
-  const [flag2, setFlag2] = useState(false);
+  const [referral, setReferral] = useState(null);
+  const [isCopied, setIsCopied] = useState(false);
   const inputRef = useRef(null);
   useEffect(() => {
-    let flag3 = false;
+    let isCancelled = false;
     (async () => {
       try {
-        setFlag(true);
+        setIsLoading(true);
         setState(null);
         const response = await fetch("/api/cloud/me");
         if (response.status >= 400) {
           const responseData = await response.json().catch(() => ({}));
-          if (!flag3) {
+          if (!isCancelled) {
             setState(
               handleI18nMessage({
                 i18n,
@@ -50,12 +50,12 @@ export function SettingsReferralLinkInput() {
           return;
         }
         const data = await response.json();
-        if (!flag3) {
-          setState2(data.referral);
+        if (!isCancelled) {
+          setReferral(data.referral);
         }
       } catch (error) {
         console.error(error);
-        if (!flag3) {
+        if (!isCancelled) {
           setState(
             i18n._({
               id: "fWsBTs" /* Something went wrong. Please try again. */,
@@ -63,16 +63,16 @@ export function SettingsReferralLinkInput() {
           );
         }
       } finally {
-        if (!flag3) {
-          setFlag(false);
+        if (!isCancelled) {
+          setIsLoading(false);
         }
       }
     })();
     return () => {
-      flag3 = true;
+      isCancelled = true;
     };
   }, []);
-  if (flag)
+  if (isLoading)
     return (
       <div className="text-sm text-slate-500 dark:text-slate-400 py-4">
         <Trans id="Pwqkdw" /* Loading… */ />
@@ -102,7 +102,7 @@ export function SettingsReferralLinkInput() {
       id: "CXegmm" /* Try TypingMind */,
     }),
   );
-  const value2 = {
+  const shareLinks = {
     email: `mailto:?subject=${encodeURIComponentResult3}&body=${encodeURIComponentResult}%20${encodeURIComponentResult2}`,
     x: `https://twitter.com/intent/tweet?text=${encodeURIComponentResult}&url=${encodeURIComponentResult2}`,
     linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponentResult2}`,
@@ -110,11 +110,11 @@ export function SettingsReferralLinkInput() {
   const handleClick = async () => {
     try {
       await navigator.clipboard.writeText(link);
-      setFlag2(true);
+      setIsCopied(true);
       ts("referral-link-copied", {
         source: "settings",
       });
-      setTimeout(() => setFlag2(false), 2e3);
+      setTimeout(() => setIsCopied(false), 2e3);
     } catch (error) {
       console.error("clipboard write failed", error);
       if (inputRef.current) {
@@ -158,7 +158,7 @@ export function SettingsReferralLinkInput() {
           onClick={handleClick}
           data-tooltip-id="global"
           data-tooltip-content={
-            flag2
+            isCopied
               ? i18n._({
                   id: "PiH3UR" /* Copied! */,
                 })
@@ -170,7 +170,7 @@ export function SettingsReferralLinkInput() {
         >
           <CopyIcon className="w-4 h-4" />
           <Text className="ms-2" scale="sm" weight="semibold">
-            {flag2
+            {isCopied
               ? i18n._({
                   id: "PiH3UR" /* Copied! */,
                 })
@@ -191,7 +191,7 @@ export function SettingsReferralLinkInput() {
               channel: "email",
               source: "settings",
             });
-            window.open(value2.email, "_blank", "noopener,noreferrer");
+            window.open(shareLinks.email, "_blank", "noopener,noreferrer");
           }}
         >
           <MailIcon className="w-4 h-4" />
@@ -209,7 +209,7 @@ export function SettingsReferralLinkInput() {
               channel: "x",
               source: "settings",
             });
-            window.open(value2.x, "_blank", "noopener,noreferrer");
+            window.open(shareLinks.x, "_blank", "noopener,noreferrer");
           }}
         >
           <AccountView3 className="w-4 h-4" />
@@ -227,7 +227,7 @@ export function SettingsReferralLinkInput() {
               channel: "linkedin",
               source: "settings",
             });
-            window.open(value2.linkedin, "_blank", "noopener,noreferrer");
+            window.open(shareLinks.linkedin, "_blank", "noopener,noreferrer");
           }}
         >
           <AccountView2 className="w-4 h-4" />

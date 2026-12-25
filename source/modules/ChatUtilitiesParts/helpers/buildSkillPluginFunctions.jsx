@@ -11,12 +11,12 @@ const getNames = (filtered) =>
     .filter(
       (skillName) => typeof skillName == "string" && skillName.length > 0,
     );
-const hasSkillResources = (value2) =>
-  Array.isArray(value2?.skill?.resourcesIndex) &&
-  value2.skill.resourcesIndex.length > 0;
+const hasSkillResources = (plugin) =>
+  Array.isArray(plugin?.skill?.resourcesIndex) &&
+  plugin.skill.resourcesIndex.length > 0;
 export const buildSkillPluginFunctions = (filtered) => {
   if (!Array.isArray(filtered) || filtered.length === 0) return null;
-  const callback3Result = getNames(filtered);
+  const names = getNames(filtered);
   const list = getNames(filtered.filter(hasSkillResources));
   const items = [
     {
@@ -34,7 +34,7 @@ export const buildSkillPluginFunctions = (filtered) => {
             name: {
               type: "string",
               description: "Name of the skill to load.",
-              enum: callback3Result,
+              enum: names,
             },
           },
           required: ["name"],

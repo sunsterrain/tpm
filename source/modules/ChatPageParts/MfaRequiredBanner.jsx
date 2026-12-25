@@ -29,24 +29,24 @@ export function MfaRequiredBanner({
     userID: requirement?.userID,
     requiredFrom: requirement?.requiredFrom,
   });
-  const [flag, setFlag] = useState(true);
+  const [isDismissed, setIsDismissed] = useState(true);
   useEffect(() => {
-    setFlag(
-      (function (value) {
+    setIsDismissed(
+      (function (storageKey) {
         try {
-          return window.localStorage.getItem(value) === "1";
+          return window.localStorage.getItem(storageKey) === "1";
         } catch (error) {
           return false;
         }
       })(mfaBannerDismissedKey),
     );
   }, [mfaBannerDismissedKey]);
-  const [flag2, setFlag2] = useState(false);
-  const [flag3, setFlag3] = useState(false);
+  const [isMfaEnabled, setIsMfaEnabled] = useState(false);
+  const [isAccountDialogOpen, setIsAccountDialogOpen] = useState(false);
   useEffect(() => {
-    const handleEvent = (value) => {
-      if (value.detail?.enabled) {
-        setFlag2(true);
+    const handleEvent = (event) => {
+      if (event.detail?.enabled) {
+        setIsMfaEnabled(true);
       }
     };
     window.addEventListener(MFA_STATUS_CHANGED_EVENT, handleEvent);
@@ -55,11 +55,11 @@ export function MfaRequiredBanner({
   }, []);
   const accountDialogNode = onOpenSecurity ? null : (
     <AccountDialog
-      target={flag3 ? "security" : null}
-      setTarget={(target) => setFlag3(!!target)}
+      target={isAccountDialogOpen ? "security" : null}
+      setTarget={(target) => setIsAccountDialogOpen(!!target)}
     />
   );
-  if (!(matches && !flag && !flag2)) return accountDialogNode;
+  if (!(matches && !isDismissed && !isMfaEnabled)) return accountDialogNode;
   const formatMfaRequirementDateResult = formatMfaRequirementDate({
     i18n,
     requiredFrom: requirement.requiredFrom,
@@ -118,7 +118,7 @@ export function MfaRequiredBanner({
                 if (onOpenSecurity) {
                   onOpenSecurity();
                 } else {
-                  setFlag3(true);
+                  setIsAccountDialogOpen(true);
                 }
               }}
             >
@@ -142,7 +142,7 @@ export function MfaRequiredBanner({
               } catch (error) {
                 console.error(error);
               }
-              setFlag(true);
+              setIsDismissed(true);
             }}
           >
             <CloseIcon aria-hidden="true" className="h-4 w-4" />

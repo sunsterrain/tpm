@@ -31,51 +31,51 @@ export function InitialContextErrorDialog({
     }
     if (ref.current === initialContextURL || !userCharactersLoaded) return;
     ref.current = initialContextURL;
-    const value = ((text2) => {
+    const initialMessage = ((dataURL) => {
       const match =
-        typeof text2 == "string"
-          ? text2.trimStart().match(DATA_URL_PATTERN)
+        typeof dataURL == "string"
+          ? dataURL.trimStart().match(DATA_URL_PATTERN)
           : null;
       if (!match) return null;
-      const [, text3, value3] = match;
-      const [value4, ...items] = text3.split(";").map((item) => item.trim());
-      if (!(value4 === "" || TEXT_MIME_PATTERN.test(value4))) return null;
+      const [, header, payload] = match;
+      const [mimeType, ...items] = header.split(";").map((item) => item.trim());
+      if (!(mimeType === "" || TEXT_MIME_PATTERN.test(mimeType))) return null;
       const matches = items.at(-1)?.toLowerCase() === "base64";
       try {
-        var text4;
+        var base64Text;
         let atobResult;
-        const value6 = ((text5) => {
+        const payloadBytes = ((encodedText) => {
           const textEncoder = new TextEncoder();
-          const items2 = [];
-          for (const item of text5.split(PERCENT_ENCODED_SPLIT_PATTERN)) {
+          const bytes = [];
+          for (const item of encodedText.split(PERCENT_ENCODED_SPLIT_PATTERN)) {
             if (PERCENT_ENCODED_BYTE_PATTERN.test(item))
-              items2.push(parseInt(item.slice(1), 16));
+              bytes.push(parseInt(item.slice(1), 16));
             else {
-              for (const item2 of textEncoder.encode(item)) items2.push(item2);
+              for (const byte of textEncoder.encode(item)) bytes.push(byte);
             }
           }
-          return Uint8Array.from(items2);
-        })(value3);
-        const value7 = matches
-          ? ((text4 = new TextDecoder().decode(value6)),
-            (atobResult = atob(text4.replaceAll(" ", "+"))),
+          return Uint8Array.from(bytes);
+        })(payload);
+        const decodedBytes = matches
+          ? ((base64Text = new TextDecoder().decode(payloadBytes)),
+            (atobResult = atob(base64Text.replaceAll(" ", "+"))),
             Uint8Array.from(atobResult, (match) => match.charCodeAt(0)))
-          : value6;
-        const value5 = items.find((item) => /^charset=/i.test(item));
+          : payloadBytes;
+        const charsetParameter = items.find((item) => /^charset=/i.test(item));
         return new TextDecoder(
-          value5?.slice(8).replace(/^"(.*)"$/, "$1") || "utf-8",
-        ).decode(value7);
+          charsetParameter?.slice(8).replace(/^"(.*)"$/, "$1") || "utf-8",
+        ).decode(decodedBytes);
       } catch {
         return null;
       }
     })(initialContextURL);
-    if (value === null) {
+    if (initialMessage === null) {
       console.error(
         "Unsupported initialContextURL, only text data URLs are supported",
       );
       setIsOpen(true);
     } else {
-      onInitialSystemMessageLoaded(value);
+      onInitialSystemMessageLoaded(initialMessage);
       const character = agent && findCharacterByID(agent);
       onNewChatRequested({
         clonedChat: {

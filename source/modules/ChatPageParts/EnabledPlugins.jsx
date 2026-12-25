@@ -42,33 +42,34 @@ export function EnabledPlugins({
     enabledPluginsMap,
     setEnabledPluginsMap,
   } = useAvailablePlugins();
-  const [text, setText] = useState("");
-  const [state, setState] = useState(enabledPluginsMap);
+  const [searchKeyword, setSearchKeyword] = useState("");
+  const [enabledPluginsOnOpen, setEnabledPluginsOnOpen] =
+    useState(enabledPluginsMap);
   const ref = useRef(null);
   const [keyboardShortcuts5] = useKeyboardShortcuts5(keyboardShortcuts);
   const [preset, setPreset] = useState(null);
   const _ = useMemo(
     () =>
-      [...filterByTitleOrDescription(allPlugins, text)].sort(
+      [...filterByTitleOrDescription(allPlugins, searchKeyword)].sort(
         (left, right) =>
           Number(!!right.internalPlugin) - Number(!!left.internalPlugin),
       ),
-    [allPlugins, text],
+    [allPlugins, searchKeyword],
   );
-  const value = useMemo(
-    () => _.filter((item) => state[item.id]?.enabled),
-    [_, state],
+  const enabledPlugins = useMemo(
+    () => _.filter((item) => enabledPluginsOnOpen[item.id]?.enabled),
+    [_, enabledPluginsOnOpen],
   );
   const items = useMemo(
-    () => _.filter((item) => !state[item.id]?.enabled),
-    [_, state],
+    () => _.filter((item) => !enabledPluginsOnOpen[item.id]?.enabled),
+    [_, enabledPluginsOnOpen],
   );
-  const value2 = useMemo(
+  const providerPlugins = useMemo(
     () =>
       items.filter((item) => item.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL"),
     [items],
   );
-  const value3 = useMemo(
+  const availableToolIDs = useMemo(
     () =>
       new Set(
         Array.isArray(availableProviderToolIDs)
@@ -118,23 +119,24 @@ export function EnabledPlugins({
         allPlugins,
         enabledPluginsMap,
       }).map((plugin) => plugin.uuid),
-      nextPresetTitle: ((items2) => {
-        const set = new Set(items2.map((item) => item.title));
-        let amount = items2.length + 1;
+      nextPresetTitle: ((presets) => {
+        const set = new Set(presets.map((item) => item.title));
+        let amount = presets.length + 1;
         for (; set.has(`Preset ${amount}`); ) amount += 1;
         return `Preset ${amount}`;
       })(pluginPresets),
-      savePreset: (value6) => {
+      savePreset: (chosenPreset) => {
         setPluginPresets((previousPluginPresets) =>
           previousPluginPresets.some(
-            (previousPluginPreset) => previousPluginPreset.id === value6.id,
+            (previousPluginPreset) =>
+              previousPluginPreset.id === chosenPreset.id,
           )
             ? previousPluginPresets.map((previousPluginPreset) =>
-                previousPluginPreset.id === value6.id
-                  ? value6
+                previousPluginPreset.id === chosenPreset.id
+                  ? chosenPreset
                   : previousPluginPreset,
               )
-            : [...previousPluginPresets, value6],
+            : [...previousPluginPresets, chosenPreset],
         );
       },
       deletePreset: (previousPluginPresetID) => {
@@ -219,12 +221,12 @@ export function EnabledPlugins({
       pluginUUIDs: enabledPluginUUIDs,
     });
   const getPluginPresets = useMemo(() => {
-    const lowerCased = text.trim().toLowerCase();
+    const lowerCased = searchKeyword.trim().toLowerCase();
     return pluginPresets.filter((pluginPreset) =>
       pluginPreset.title.toLowerCase().includes(lowerCased),
     );
-  }, [pluginPresets, text]);
-  const value9 = useMemo(
+  }, [pluginPresets, searchKeyword]);
+  const mcpPlugins = useMemo(
     () =>
       items.filter(
         (item) =>
@@ -233,11 +235,11 @@ export function EnabledPlugins({
       ),
     [items],
   );
-  const value10 = useMemo(
+  const skillPlugins = useMemo(
     () => items.filter((item) => item.pluginType === PLUGIN_TYPE_SKILL),
     [items],
   );
-  const value11 = useMemo(
+  const otherPlugins = useMemo(
     () =>
       items.filter(
         (item) =>
@@ -265,7 +267,7 @@ export function EnabledPlugins({
             const matches =
               plugin.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL" &&
               plugin.providerToolID &&
-              !value3.has(plugin.providerToolID);
+              !availableToolIDs.has(plugin.providerToolID);
             return (
               <div
                 data-element-id="enabled-plugin-icon"
@@ -337,14 +339,14 @@ export function EnabledPlugins({
       deletePreset={deletePreset}
       activatePlugins={activatePlugins}
       filtered={filtered}
-      Y10={Component}
+      renderPluginGroup={Component}
       readyToUsePlugins={readyToUsePlugins}
-      w={setState}
+      setEnabledPluginsOnOpen={setEnabledPluginsOnOpen}
       enabledPluginsMap={enabledPluginsMap}
       y={ref}
       allowModifyPlugins={allowModifyPlugins}
-      searchKeyword={text}
-      setText={setText}
+      searchKeyword={searchKeyword}
+      setText={setSearchKeyword}
       enabledPluginUUIDs={enabledPluginUUIDs}
       disableAllPlugins={disableAllPlugins}
       handleGlobal={handleGlobal}
@@ -352,16 +354,16 @@ export function EnabledPlugins({
       getPluginPresets={getPluginPresets}
       getPresetState={getPresetState}
       applyPreset={applyPreset}
-      O10={value}
+      enabledPlugins={enabledPlugins}
       renderPluginsNavPluginMenuItem={renderPluginsNavPluginMenuItem}
-      K10={value11}
-      H10={value9}
-      G10={value10}
-      L10={value2}
-      _={_}
+      otherPlugins={otherPlugins}
+      mcpPlugins={mcpPlugins}
+      skillPlugins={skillPlugins}
+      providerPlugins={providerPlugins}
+      plugins={_}
       inactive={inactive}
       onOpenPluginSettings={onOpenPluginSettings}
-      V10={options}
+      shortcuts={options}
       setActivatePlugins={setActivatePlugins}
     />
   );

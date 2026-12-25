@@ -25,7 +25,7 @@ import { Heading } from "../components/ui/Heading.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
 export function AttachmentViewerPanel({
-  el,
+  title,
   fileTypeLabel,
   isImageAttachmentResult,
   metadata,
@@ -36,15 +36,15 @@ export function AttachmentViewerPanel({
   pageNumber,
   _ViewxRef,
   isMissing,
-  I10,
+  loadStatus,
   setFlag,
-  Y10,
+  Y10: isSourceShown,
   href,
   isMissing2,
   handleGlobal,
-  value,
+  value: disabled,
   onClose,
-  B10,
+  downloadFailed,
   loading,
   matches3,
   src,
@@ -60,7 +60,7 @@ export function AttachmentViewerPanel({
   matches4,
   BlobNameView,
   classifyPreviewFormatResult3: classifyPreviewFormatResult2,
-  h: src2,
+  preview,
   DocumentPreviewView,
   handleDocumentPreviewLoad,
   handlePageChange,
@@ -84,8 +84,8 @@ export function AttachmentViewerPanel({
         extraClassName="pt-safe-offset-1"
       >
         <Row minZero grow className="items-baseline" gap="2.5" align="none">
-          <Heading minZero truncate scale="sm" weight="semibold" title={el}>
-            {el}
+          <Heading minZero truncate scale="sm" weight="semibold" title={title}>
+            {title}
           </Heading>
           <Paragraph
             className="max-w-[45%]"
@@ -232,14 +232,14 @@ export function AttachmentViewerPanel({
             </button>
           </Row>
         ) : null}
-        {isMissing && I10 !== "error" ? (
+        {isMissing && loadStatus !== "error" ? (
           <button
             data-element-id="attachment-viewer-source-toggle-button"
             type="button"
-            onClick={() => setFlag((value4) => !value4)}
-            aria-pressed={Y10}
+            onClick={() => setFlag((wasShown) => !wasShown)}
+            aria-pressed={isSourceShown}
             aria-label={
-              Y10
+              isSourceShown
                 ? i18n._({
                     id: "fsyAH8" /* Show preview */,
                   })
@@ -249,7 +249,7 @@ export function AttachmentViewerPanel({
             }
             data-tooltip-id="global"
             data-tooltip-content={
-              Y10
+              isSourceShown
                 ? i18n._({
                     id: "fsyAH8" /* Show preview */,
                   })
@@ -263,7 +263,7 @@ export function AttachmentViewerPanel({
               "w-9 shrink-0",
             )}
           >
-            {Y10 ? (
+            {isSourceShown ? (
               <EyeIcon className="h-4 w-4" />
             ) : (
               <CodeFileIcon className="h-4 w-4" />
@@ -299,7 +299,7 @@ export function AttachmentViewerPanel({
             data-element-id="attachment-viewer-download-button"
             type="button"
             onClick={handleGlobal}
-            disabled={value}
+            disabled={disabled}
             aria-label={i18n._({
               id: "ueLv9s" /* Download attachment */,
             })}
@@ -313,7 +313,7 @@ export function AttachmentViewerPanel({
               "w-9 shrink-0 disabled:opacity-50",
             )}
           >
-            {value ? (
+            {disabled ? (
               <LoadingSpinner className="h-4 w-4" />
             ) : (
               <DownloadIcon className="h-4 w-4" />
@@ -336,7 +336,7 @@ export function AttachmentViewerPanel({
           <CloseIcon className="h-5 w-5" />
         </button>
       </Row>
-      {B10 ? (
+      {downloadFailed ? (
         <Stack
           role="alert"
           px="4"
@@ -366,7 +366,7 @@ export function AttachmentViewerPanel({
           <Trans id="nSgEqx" /* Loading preview… */ />
         </Stack>
       ) : isMissing2 &&
-        I10 !== "error" &&
+        loadStatus !== "error" &&
         (isImageAttachmentResult || matches3
           ? src
           : classifyPreviewFormatResult) ? (
@@ -384,7 +384,7 @@ export function AttachmentViewerPanel({
           >
             <img
               src={src}
-              alt={metadata.alt || el}
+              alt={metadata.alt || title}
               onError={() => setFlag2(true)}
               className="max-h-full max-w-full rounded-lg object-contain"
             />
@@ -439,26 +439,26 @@ export function AttachmentViewerPanel({
               />
             ) : null}
             {matches4 && blob ? (
-              <BlobNameView blob={blob} name={el} onLoad={onLoad} />
+              <BlobNameView blob={blob} name={title} onLoad={onLoad} />
             ) : null}
-            {classifyPreviewFormatResult2 && src2 ? (
+            {classifyPreviewFormatResult2 && preview ? (
               <DocumentPreviewView
                 ref={_ViewxRef}
-                src={src2}
+                src={preview}
                 title={i18n._({
                   id: "KmmyNb" /* {name} preview */,
                   values: {
-                    name: el,
+                    name: title,
                   },
                 })}
                 blob={blob}
                 onLoad={handleDocumentPreviewLoad}
                 onPageChange={handlePageChange}
                 onError={onError}
-                key={src2}
+                key={preview}
               />
             ) : null}
-            {I10 === "loading" ? (
+            {loadStatus === "loading" ? (
               <CenteredRow
                 role="status"
                 gap="2"
@@ -494,7 +494,7 @@ export function AttachmentViewerPanel({
               scale="base"
               weight="semibold"
             >
-              {el}
+              {title}
             </Heading>
             <Paragraph mt="1" scale="sm" tone="soft">
               {fileTypeLabel ||
@@ -510,7 +510,7 @@ export function AttachmentViewerPanel({
             </Paragraph>
             <Paragraph mt="5" scale="sm" className="leading-6" tone="soft">
               {isMissing2 ? (
-                I10 === "error" ? (
+                loadStatus === "error" ? (
                   <Trans
                     id="PCZK5_" /* Unable to preview this file. Download it to open in another app. */
                   />
@@ -531,9 +531,9 @@ export function AttachmentViewerPanel({
                 className="mt-5 w-full"
                 theme="light-slate"
                 onClick={handleGlobal}
-                disabled={value}
+                disabled={disabled}
               >
-                {value ? (
+                {disabled ? (
                   <LoadingSpinner className="h-4 w-4" />
                 ) : (
                   <DownloadIcon className="h-4 w-4" />

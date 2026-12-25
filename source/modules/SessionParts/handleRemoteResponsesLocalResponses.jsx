@@ -6,7 +6,7 @@ const mergeResponses = ({
   deletedResponseIDs,
 }) => {
   const resolvedResponses = [...remoteResponses];
-  const value = Object.fromEntries(
+  const remoteResponsesByID = Object.fromEntries(
     remoteResponses.map((remoteResponse) => [
       remoteResponse.id,
       remoteResponse,
@@ -16,19 +16,19 @@ const mergeResponses = ({
   let hasChanges2 = false;
   for (const localResponse of localResponses) {
     if (set.has(localResponse.id)) continue;
-    const valueEntry = value[localResponse.id];
-    if (valueEntry) {
+    const remoteResponse = remoteResponsesByID[localResponse.id];
+    if (remoteResponse) {
       const { hasChanges, resolvedMessages } = mergeMessages({
-        remoteMessages: valueEntry.messages || [],
+        remoteMessages: remoteResponse.messages || [],
         localMessages: localResponse.messages || [],
         deletedMessageUUIDs,
         deletedResponseIDs,
       });
       const tokenUsage =
         localResponse.tokenUsage &&
-        (!valueEntry.tokenUsage ||
+        (!remoteResponse.tokenUsage ||
           new Date(localResponse.tokenUsage.recordedAt || 0) >
-            new Date(valueEntry.tokenUsage.recordedAt || 0));
+            new Date(remoteResponse.tokenUsage.recordedAt || 0));
       if (hasChanges || tokenUsage) {
         const index = resolvedResponses.findIndex(
           (resolvedResponse) => resolvedResponse.id === localResponse.id,

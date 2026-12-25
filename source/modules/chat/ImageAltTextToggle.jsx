@@ -5,21 +5,21 @@ import { IsHttpUrl } from "../state/IsHttpUrl.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Button } from "../components/ui/Button.jsx";
 function ImageAltTextToggle({ ...rest }) {
-  const [flag, setFlag] = useState(false);
+  const [isAltTextShown, setIsAltTextShown] = useState(false);
   const imgRef = useRef(null);
-  const [flag2, setFlag2] = useState(false);
+  const [hasLoadFailed, setHasLoadFailed] = useState(false);
   return (
     <Text block position="relative">
       {rest.alt ? (
         <>
-          {flag ? (
+          {isAltTextShown ? (
             <span className="absolute block inset-0 text-white p-4 bg-black/90 overflow-auto p-4 text-sm z-10">
               {rest.alt}
             </span>
           ) : null}
           <Button
             data-element-id="image-alt-text-toggle-button"
-            onClick={() => setFlag(!flag)}
+            onClick={() => setIsAltTextShown(!isAltTextShown)}
             rounded="md"
             weight="semibold"
             transition="colors"
@@ -32,7 +32,7 @@ function ImageAltTextToggle({ ...rest }) {
           </Button>
         </>
       ) : null}
-      {flag2 ? (
+      {hasLoadFailed ? (
         <a
           data-element-id="image-open-link"
           href={IsHttpUrl(rest.src) ? rest.src : undefined}
@@ -49,7 +49,7 @@ function ImageAltTextToggle({ ...rest }) {
         <img
           ref={imgRef}
           onError={() => {
-            setFlag2(true);
+            setHasLoadFailed(true);
           }}
           className={(rest.className || "") + " error-fallback-gray"}
           {...rest}

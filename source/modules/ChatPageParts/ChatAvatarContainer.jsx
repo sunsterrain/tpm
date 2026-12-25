@@ -39,8 +39,8 @@ export function ChatAvatarContainer({
       }),
     [displayPlan, loading, deltaMessage],
   );
-  const [record, setRecord] = useState({});
-  const callback = ({ index }) =>
+  const [expandedGroups, setExpandedGroups] = useState({});
+  const isInVisibleRange = ({ index }) =>
     index >= visibleRange.start && index <= visibleRange.end;
   const isActivityGroup = (group) =>
     group?.kind === "activity-group" ||
@@ -72,7 +72,7 @@ export function ChatAvatarContainer({
           isActivityGroup(group2) && isActivityGroup(group);
         group = group2;
         if (group2.kind === "message")
-          return callback(group2)
+          return isInVisibleRange(group2)
             ? renderFragment(group2, callback2Result)
             : null;
         const index = group2.index;
@@ -81,7 +81,7 @@ export function ChatAvatarContainer({
           index > visibleRange.end
         )
           return null;
-        const expanded = expandAllActivityGroups || !!record[group2.id];
+        const expanded = expandAllActivityGroups || !!expandedGroups[group2.id];
         const error = group2.parts[0];
         const isMissing = !error || !!error.streaming;
         return (
@@ -114,7 +114,7 @@ export function ChatAvatarContainer({
                   showThinkingBlock={showThinkingBlock}
                   expanded={expanded}
                   onToggle={() =>
-                    setRecord((previousRecord) => ({
+                    setExpandedGroups((previousRecord) => ({
                       ...previousRecord,
                       [group2.id]: !(
                         expandAllActivityGroups || previousRecord[group2.id]
@@ -128,7 +128,7 @@ export function ChatAvatarContainer({
             {group2.parts.map((part) => {
               if (
                 (!showThinkingBlock && part.renderOnly === "thinking") ||
-                !callback(part)
+                !isInVisibleRange(part)
               )
                 return null;
               const { message } = part;

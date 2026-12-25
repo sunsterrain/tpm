@@ -1,27 +1,27 @@
 import { applyOperation } from "./applyOperation.jsx";
 import { completesStream } from "../ModelResponse.jsx";
 export function createModelResponseStreamDecoder() {
-  let value = null;
-  return (value2) => {
-    if (Array.isArray(value2)) {
+  let lastValue = null;
+  return (streamEvent) => {
+    if (Array.isArray(streamEvent)) {
       if (
-        value2.length !== 2 ||
-        (value2[0] !== "d" && value2[0] !== "f") ||
-        !Array.isArray(value2[1])
+        streamEvent.length !== 2 ||
+        (streamEvent[0] !== "d" && streamEvent[0] !== "f") ||
+        !Array.isArray(streamEvent[1])
       )
         throw Error("Invalid model response stream delta");
-      value2 = {
-        event: value2[0],
-        data: value2[1],
+      streamEvent = {
+        event: streamEvent[0],
+        data: streamEvent[1],
       };
     }
-    if (value2.event === "f") {
-      if (value === null)
+    if (streamEvent.event === "f") {
+      if (lastValue === null)
         throw Error("Missing model response stream delta base");
-      const total = value2.data.reduce(applyOperation, value);
+      const total = streamEvent.data.reduce(applyOperation, lastValue);
       if (total?.role !== "assistant")
         throw Error("Invalid model response stream delta");
-      value = null;
+      lastValue = null;
       return {
         event: "messagesAdded",
         data: [
@@ -31,18 +31,18 @@ export function createModelResponseStreamDecoder() {
         ],
       };
     }
-    if (completesStream(value2)) {
-      value = null;
+    if (completesStream(streamEvent)) {
+      lastValue = null;
     }
-    if (value2.event === "streamTextChunk") {
-      value = value2.data;
+    if (streamEvent.event === "streamTextChunk") {
+      lastValue = streamEvent.data;
     }
-    return value2.event !== "d"
-      ? value2
+    return streamEvent.event !== "d"
+      ? streamEvent
       : {
           event: "streamTextChunk",
           data: {
-            ...(value = value2.data.reduce(applyOperation, value)),
+            ...(lastValue = streamEvent.data.reduce(applyOperation, lastValue)),
           },
         };
   };

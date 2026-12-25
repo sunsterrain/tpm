@@ -204,16 +204,16 @@ export function ChatWorkspace({ fatalError = false }) {
     setFlag13,
     setFlag14,
     setFlag18,
-    setFlag2,
+    setFlag2: setOpenBuy,
     setFlag21,
     setFlag22,
     setFlag23,
     setFlag25,
-    setFlag3,
+    setFlag3: setOpenLicenseKey,
     setFlag4,
     setFlag5,
     setFlag6,
-    setFlag7,
+    setFlag7: setOpenBackupSync,
     setFlag8,
     setFlag9,
     setGlobalLoading,
@@ -236,7 +236,7 @@ export function ChatWorkspace({ fatalError = false }) {
     setState4,
     setSyncInitiatedOnDevice,
     setText,
-    setText3,
+    setText3: setDecryptPassword,
     setViewArchivedChats,
     shouldScrollToMessage,
     showFirstMsgTooltip,
@@ -244,7 +244,7 @@ export function ChatWorkspace({ fatalError = false }) {
     chatWorkspaceViewState,
     chatWorkspaceViewState2,
     chatWorkspaceViewState3,
-    text,
+    text: pageTitle,
     chatWorkspaceViewText,
     user,
     chatWorkspaceViewValue,
@@ -487,7 +487,7 @@ export function ChatWorkspace({ fatalError = false }) {
       <WorkspaceLayout
         hostConfig={hostConfig}
         showNotification={showNotification}
-        m={text}
+        pageTitle={pageTitle}
         currentTab={currentTab}
         isChatFeatureEnabledResult={
           handleExportChatsResult.isChatFeatureEnabledResult
@@ -502,10 +502,10 @@ export function ChatWorkspace({ fatalError = false }) {
             .callback8
         }
         chatID={chatID}
-        setOpenBackupSync={setFlag7}
+        setOpenBackupSync={setOpenBackupSync}
         setOpenCloudLoginPopup={setIsOpen7}
         setOpenAccountPopup={setState}
-        setOpenBuy={setFlag2}
+        setOpenBuy={setOpenBuy}
         licensePayload={licensePayload}
         setOpenSupportPopup={setIsOpen4}
         setOpenAPIKeysPopup={setIsOpen5}
@@ -625,7 +625,7 @@ export function ChatWorkspace({ fatalError = false }) {
         setFlag5={setFlag22}
         setFlag6={setFlag14}
         setIsOpen={setIsOpen6}
-        setOpenLicenseKey={setFlag3}
+        setOpenLicenseKey={setOpenLicenseKey}
         chatWorkspaceViewFlag5={chatWorkspaceViewFlag9}
         chatWorkspaceViewFlag6={chatWorkspaceViewFlag15}
         chatWorkspaceViewFlag7={chatWorkspaceViewFlag18}
@@ -640,7 +640,7 @@ export function ChatWorkspace({ fatalError = false }) {
         isSpeechSettingsDialogOpen={chatWorkspaceViewFlag2}
         setFlag9={setFlag}
         isDecryptKeysDialogOpen={chatWorkspaceViewFlag21}
-        setDecryptPassword={setText3}
+        setDecryptPassword={setDecryptPassword}
         chatWorkspaceViewFlag8={chatWorkspaceViewFlag20}
         setFlag10={setFlag8}
         initialGithubUrl={initialGithubUrl}
@@ -668,7 +668,7 @@ export function ChatWorkspace({ fatalError = false }) {
         id="nav-buy-button"
         className="hidden"
         onClick={() => {
-          setFlag2(true);
+          setOpenBuy(true);
         }}
       >
         <Trans id="nUFPp3" /* Buy A License */ />
@@ -684,7 +684,7 @@ export function ChatWorkspace({ fatalError = false }) {
       <BackupReminder
         open={isOpen2}
         setOpen={setIsOpen2}
-        setOpenBackupSync={setFlag7}
+        setOpenBackupSync={setOpenBackupSync}
       />
       <AppDialog
         data-element-id="fork-chat-dialog"
@@ -877,7 +877,7 @@ export function ChatWorkspace({ fatalError = false }) {
       <ExitIntentDialog
         open={isOpen9}
         setOpen={setIsOpen9}
-        setOpenBuy={setFlag2}
+        setOpenBuy={setOpenBuy}
       />
       <ShareChatDialog
         chatID={chatID2}
@@ -909,7 +909,7 @@ export function ChatWorkspace({ fatalError = false }) {
       />
       <SyncErrorDialog
         onOpenSync={() => {
-          setFlag7(true);
+          setOpenBackupSync(true);
         }}
       />
       {requiresManagedProvider ? (

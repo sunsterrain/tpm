@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { giveNames, renameGroupKeys, sameButNames } from "../scripts/give-names.mjs";
+import { giveNames, renameGroupKeys, renameProps, sameButNames } from "../scripts/give-names.mjs";
 
 const files = (o) => new Map(Object.entries(o));
 
@@ -33,4 +33,21 @@ test("a key that is already in use, or used by a neighbour, stops the run", () =
   const keys = { "P/Box": { value26: "limit" } };
   assert.throws(() => renameGroupKeys(files({ "P/Box.jsx": "g(x.value26, x.limit);" }), keys), /give-names: keys of P\/Box/);
   assert.throws(() => renameGroupKeys(files({ "P/Box.jsx": "g(x.value26);", "P/Other.jsx": 'import { x } from "./Box.jsx"; g(x.value26);' }), keys), /give-names: keys of P\/Box/);
+});
+
+const propFiles = (tag) => files({
+  "Page.jsx": `import { useState } from "react"; import { Box } from "./Box.jsx"; export const Page = () => { const [flag2, setFlag2] = useState(false); f({ flag2 }); return ${tag}; };`,
+  "Box.jsx": "export function Box({ W10, h: value2 = 1 }) { return W10 ? <b title={value2}>{f({ W10 })}</b> : null; }",
+});
+
+test("a minified prop is renamed in the component and where it is rendered", () => {
+  const out = renameProps(propFiles("<Box W10={flag2} h={3} onClick={() => setFlag2(true)} />"), { "Box.jsx": { W10: "isBusy", h: "limit" } });
+  assert.match(out.get("Box.jsx"), /Box\(\{ isBusy, limit = 1 \}\) \{ return isBusy \? <b title=\{limit\}>\{f\(\{ W10: isBusy \}\)\}/);
+  assert.match(out.get("Page.jsx"), /\[isBusy, setIsBusy\] = useState\(false\); f\(\{ flag2: isBusy \}\); return <Box isBusy=\{isBusy\} limit=\{3\} onClick=\{\(\) => setIsBusy\(true\)\} \/>/);
+});
+
+test("a prop that cannot be followed, or a name already taken, stops the run", () => {
+  assert.throws(() => renameProps(propFiles("<Box {...flag2} />"), { "Box.jsx": { W10: "isBusy" } }), /cannot follow/);
+  assert.throws(() => renameProps(propFiles("<Box W10={flag2} />"), { "Box.jsx": { W10: "h" } }), /h is taken/);
+  assert.throws(() => renameProps(propFiles("<Box W10={flag2} />"), { "Box.jsx": { gone: "isBusy" } }), /0 functions take it/);
 });

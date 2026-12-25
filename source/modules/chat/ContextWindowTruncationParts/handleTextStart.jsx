@@ -11,11 +11,11 @@ export const handleTextStart = ({ text, start, end }) => {
   let number = 0;
   let classifyCharCodeResult2 = null;
   let count = 0;
-  let flag = true;
+  let isSameSymbolRun = true;
   const textStart = () => {
     if (classifyCharCodeResult2) {
       number +=
-        classifyCharCodeResult2 === CHAR_SYMBOL && flag
+        classifyCharCodeResult2 === CHAR_SYMBOL && isSameSymbolRun
           ? Math.ceil(count / 8)
           : (({ segmentClass, length }) => {
               switch (segmentClass) {
@@ -41,17 +41,18 @@ export const handleTextStart = ({ text, start, end }) => {
     }
   };
   for (let index = start; index < end; index++) {
-    const value2 = text.charCodeAt(index);
-    const classifyCharCodeResult = classifyCharCode(value2);
+    const charCode = text.charCodeAt(index);
+    const classifyCharCodeResult = classifyCharCode(charCode);
     if (classifyCharCodeResult === classifyCharCodeResult2) {
       count++;
-      flag = flag && value2 === text.charCodeAt(index - 1);
+      isSameSymbolRun =
+        isSameSymbolRun && charCode === text.charCodeAt(index - 1);
       continue;
     }
     textStart();
     classifyCharCodeResult2 = classifyCharCodeResult;
     count = 1;
-    flag = true;
+    isSameSymbolRun = true;
   }
   textStart();
   return number;

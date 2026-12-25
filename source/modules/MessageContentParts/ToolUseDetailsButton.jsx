@@ -31,7 +31,7 @@ export function ToolUseDetailsButton({
   const { attachmentRegistry } = useAttachmentViewer();
   const items = plugin ? getPluginFunctions(plugin) : [];
   const found = items.find((item) => item.id === toolCall.pluginFunctionID);
-  const value = (() => {
+  const commandDescription = (() => {
     const arguments2 = toolCall.function.arguments;
     if (matches)
       return describeAttachmentCommand({
@@ -58,7 +58,7 @@ export function ToolUseDetailsButton({
       item.implementationType === "mcp" ||
       item.implementationType === "mcp_http",
   );
-  const value2 = (() => {
+  const taskDetails = (() => {
     const tryParseJsonResult =
       tryParseJson(toolCall?.function?.arguments) || {};
     switch (
@@ -131,11 +131,11 @@ export function ToolUseDetailsButton({
   })();
   const tryParseJsonResult = tryParseJson(toolCall.function.arguments);
   const task_description = tryParseJsonResult?.task_description;
-  let detail = value2
-    ? value2.detail
-    : tryParseJsonResult?.[EXPLANATION_ARG_KEY] || value;
+  let detail = taskDetails
+    ? taskDetails.detail
+    : tryParseJsonResult?.[EXPLANATION_ARG_KEY] || commandDescription;
   if (
-    !value2 &&
+    !taskDetails &&
     typeof task_description == "string" &&
     task_description.trim()
   ) {
@@ -154,9 +154,9 @@ export function ToolUseDetailsButton({
         justify="start"
         gap="2"
       >
-        {value2 ? (
+        {taskDetails ? (
           <Text weight="semibold" className="flex-none">
-            {value2.label}
+            {taskDetails.label}
           </Text>
         ) : matches ? (
           <Text weight="semibold">{plugin.title}</Text>

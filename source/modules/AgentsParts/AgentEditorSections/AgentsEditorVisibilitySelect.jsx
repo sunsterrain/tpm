@@ -9,7 +9,7 @@ export function AgentsEditorVisibilitySelect({
   orgUserGroups,
   setState10: setState,
   setState8,
-  setState9,
+  setState9: setTags,
   agentEditorState,
   agentEditorState2,
   tags,
@@ -38,7 +38,7 @@ export function AgentsEditorVisibilitySelect({
           }
           if (inputValue == "all") {
             setState8(false);
-            setState9([]);
+            setTags([]);
           } else setState8(true);
         }}
       >
@@ -66,7 +66,7 @@ export function AgentsEditorVisibilitySelect({
                 tags,
                 orgUserGroups,
               })}
-              setTags={setState9}
+              setTags={setTags}
               allowNew={false}
               suggestions={orgUserGroups?.map((orgUserGroup) => ({
                 id: orgUserGroup.id,

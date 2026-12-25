@@ -8,8 +8,8 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
 export function createStorageErrorNotice() {
   return class StorageErrorNotice extends ea.default.Component {
-    constructor(value) {
-      super(value);
+    constructor(props) {
+      super(props);
       this.state = {
         hasError: false,
         error: null,
@@ -33,8 +33,8 @@ export function createStorageErrorNotice() {
     componentWillUnmount() {
       this.unsubscribeLocaleChange?.();
     }
-    componentDidCatch(error, value2) {
-      console.error("App render error", error, value2);
+    componentDidCatch(error, errorInfo) {
+      console.error("App render error", error, errorInfo);
       if (isStorageQuotaError(error)) {
         const top5LocalStorageKeys = (() => {
           try {

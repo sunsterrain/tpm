@@ -56,9 +56,9 @@ const TrainingDataFileUploader = memo(function ({
           }),
         );
       }
-      let items2 = items;
+      let filesToUpload = items;
       if (isMissing) {
-        items2 = items.map((item) => {
+        filesToUpload = items.map((item) => {
           if (item instanceof Error) return item;
           const memoryBlobURL = map.get(item.metadata?.localBlobID);
           return memoryBlobURL
@@ -74,7 +74,7 @@ const TrainingDataFileUploader = memo(function ({
         });
       }
       if (forceUploadFile) {
-        items2 = await Promise.all(
+        filesToUpload = await Promise.all(
           items.map(async (item, index) => {
             if (item instanceof Error) return item;
             const file = event.target.files[index];
@@ -99,7 +99,7 @@ const TrainingDataFileUploader = memo(function ({
           }),
         );
       }
-      const mapped2 = items2
+      const mapped2 = filesToUpload
         .filter((item) => !!item && !(item instanceof Error))
         .map((item) => ({
           ...item,

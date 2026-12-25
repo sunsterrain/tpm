@@ -28,25 +28,25 @@ export function PluginPresetDialog({
 }) {
   const isOpen = preset !== null;
   const isMissing = !preset?.id;
-  const [presetTitle, setValue] = useState("");
-  const [pluginUUIDs, setItems] = useState([]);
-  const [value2, setValue2] = useState("");
-  const [pluginUUIDs2, setItems2] = useState([]);
+  const [presetTitle, setPresetTitle] = useState("");
+  const [pluginUUIDs, setPluginUUIDs] = useState([]);
+  const [searchValue, setSearchValue] = useState("");
+  const [pluginUUIDs2, setPluginUUIDs2] = useState([]);
   useEffect(() => {
     if (preset) {
-      setValue(preset.title);
-      setItems(preset.pluginUUIDs);
-      setItems2(preset.pluginUUIDs);
-      setValue2("");
+      setPresetTitle(preset.title);
+      setPluginUUIDs(preset.pluginUUIDs);
+      setPluginUUIDs2(preset.pluginUUIDs);
+      setSearchValue("");
     }
   }, [preset]);
-  const items3 = useMemo(() => {
-    const items4 = filterByTitleOrDescription(allPlugins, value2);
+  const sortedPlugins = useMemo(() => {
+    const matchingPlugins = filterByTitleOrDescription(allPlugins, searchValue);
     return [
-      ...items4.filter((item) => pluginUUIDs2.includes(item.uuid)),
-      ...items4.filter((item) => !pluginUUIDs2.includes(item.uuid)),
+      ...matchingPlugins.filter((item) => pluginUUIDs2.includes(item.uuid)),
+      ...matchingPlugins.filter((item) => !pluginUUIDs2.includes(item.uuid)),
     ];
-  }, [allPlugins, value2, pluginUUIDs2]);
+  }, [allPlugins, searchValue, pluginUUIDs2]);
   const matches = presetTitle.trim().length > 0 && pluginUUIDs.length > 0;
   return (
     <AppDialog
@@ -99,7 +99,7 @@ export function PluginPresetDialog({
           data-element-id="plugin-preset-name-input"
           autoFocus={true}
           value={presetTitle}
-          onChange={(event) => setValue(event.target.value)}
+          onChange={(event) => setPresetTitle(event.target.value)}
           placeholder={i18n._({
             id: "ppWQhV" /* Preset name, e.g. Research */,
           })}
@@ -108,8 +108,8 @@ export function PluginPresetDialog({
           data-element-id="plugin-preset-search-input"
           type="search"
           autoComplete="off"
-          value={value2}
-          onChange={(event) => setValue2(event.target.value)}
+          value={searchValue}
+          onChange={(event) => setSearchValue(event.target.value)}
           placeholder={i18n._({
             id: "2nEemi" /* Search plugins, skills, MCP... */,
           })}
@@ -118,7 +118,7 @@ export function PluginPresetDialog({
           data-element-id="plugin-preset-plugin-list"
           className="max-h-[45vh] overflow-y-auto custom-scrollbar rounded-xl border border-slate-200 dark:border-white/10 divide-y divide-slate-100 dark:divide-white/5"
         >
-          {items3.length === 0 ? (
+          {sortedPlugins.length === 0 ? (
             <Stack
               textSize="sm"
               textAlign="center"
@@ -128,7 +128,7 @@ export function PluginPresetDialog({
               <Trans id="uLNH6C" /* No plugins found */ />
             </Stack>
           ) : null}
-          {items3.map((plugin) => {
+          {sortedPlugins.map((plugin) => {
             const isChecked = pluginUUIDs.includes(plugin.uuid);
             return (
               <label
@@ -148,7 +148,7 @@ export function PluginPresetDialog({
                   onChange={() => {
                     let uuid;
                     uuid = plugin.uuid;
-                    setItems((previousItems) =>
+                    setPluginUUIDs((previousItems) =>
                       previousItems.includes(uuid)
                         ? previousItems.filter(
                             (previousItem) => previousItem !== uuid,

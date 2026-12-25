@@ -6,13 +6,13 @@ const OUTPUT_SETTING_KEYS = [
   "outputCustomInstructions",
 ];
 export function pickOutputSettings(activeModelParameters) {
-  const record = Object.fromEntries(
+  const filledSettings = Object.fromEntries(
     OUTPUT_SETTING_KEYS.map((item) => [
       item,
       activeModelParameters?.[item],
     ]).filter(([, text]) => typeof text == "string" && text.trim()),
   );
-  return Object.keys(record).length ? record : null;
+  return Object.keys(filledSettings).length ? filledSettings : null;
 }
 export function countOutputSettingsChars(activeModelParameters) {
   return Object.values(pickOutputSettings(activeModelParameters) || {}).reduce(

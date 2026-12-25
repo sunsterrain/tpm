@@ -698,7 +698,7 @@ const ChatController = createChatController();
 const map = new Map();
 let promise = Promise.resolve();
 const chatControllers = {
-  has: (value) => map.has(value),
+  has: (chatID) => map.has(chatID),
   addChats: async (items) => {
     for (const item of items)
       map.set(item.id, {
@@ -706,26 +706,26 @@ const chatControllers = {
         chatID: item.id,
       });
   },
-  getChatData: async (value) => map.get(value),
-  getChatDataWithLock: (value, callback2) => {
-    const list = promise.then(() => callback2(map.get(value)));
+  getChatData: async (chatID) => map.get(chatID),
+  getChatDataWithLock: (chatID, task) => {
+    const list = promise.then(() => task(map.get(chatID)));
     promise = list.catch(() => {});
     return list;
   },
-  bulkUpdateChatFields: (record) => {
+  bulkUpdateChatFields: (updates) => {
     const list = promise.then(async () => {
       const result = {};
-      for (const [key, callback2] of Object.entries(record)) {
-        const value2 = map.get(key);
-        if (!value2) continue;
+      for (const [key, update] of Object.entries(updates)) {
+        const chat = map.get(key);
+        if (!chat) continue;
         const callback2Result =
-          typeof callback2 == "function" ? await callback2(value2) : callback2;
-        const options2 = {
-          ...value2,
+          typeof update == "function" ? await update(chat) : update;
+        const updatedChat = {
+          ...chat,
           ...callback2Result,
         };
-        map.set(key, options2);
-        result[key] = options2;
+        map.set(key, updatedChat);
+        result[key] = updatedChat;
       }
       return result;
     });
@@ -796,55 +796,73 @@ import "./ChatPageParts/PurchaseConfirmation.jsx";
 const LazyAgents = dynamic(
   () => import("./Agents.jsx").then((result) => result.AgentsApi),
   {
-    loading: (value) => <WorkspaceTabSkeleton {...value} tab="agents" />,
+    loading: (loadingProps) => (
+      <WorkspaceTabSkeleton {...loadingProps} tab="agents" />
+    ),
   },
 );
 const LazyModels = dynamic(
   () => import("./Models.jsx").then((result) => result.ModelsApi),
   {
-    loading: (value) => <WorkspaceTabSkeleton {...value} tab="models" />,
+    loading: (loadingProps) => (
+      <WorkspaceTabSkeleton {...loadingProps} tab="models" />
+    ),
   },
 );
 const LazyPlugins = dynamic(
   () => import("./Plugins.jsx").then((result) => result.PluginsApi),
   {
-    loading: (value) => <WorkspaceTabSkeleton {...value} tab="plugins" />,
+    loading: (loadingProps) => (
+      <WorkspaceTabSkeleton {...loadingProps} tab="plugins" />
+    ),
   },
 );
 const LazyFiles = dynamic(
   () => import("./Files.jsx").then((result) => result.FilesApi),
   {
-    loading: (value) => <WorkspaceTabSkeleton {...value} tab="files" />,
+    loading: (loadingProps) => (
+      <WorkspaceTabSkeleton {...loadingProps} tab="files" />
+    ),
   },
 );
 const LazyMemories = dynamic(
   () => import("./Memories.jsx").then((result) => result.MemoriesApi),
   {
-    loading: (value) => <WorkspaceTabSkeleton {...value} tab="memories" />,
+    loading: (loadingProps) => (
+      <WorkspaceTabSkeleton {...loadingProps} tab="memories" />
+    ),
   },
 );
 const LazyTeams = dynamic(
   () => import("./Teams.jsx").then((result) => result.TeamsApi),
   {
-    loading: (value) => <WorkspaceTabSkeleton {...value} tab="teams" />,
+    loading: (loadingProps) => (
+      <WorkspaceTabSkeleton {...loadingProps} tab="teams" />
+    ),
   },
 );
 const LazyTestPanel = dynamic(
   () => import("./TestPanel.jsx").then((result) => result.TestPanelApi),
   {
-    loading: (value) => <WorkspaceTabSkeleton {...value} tab="test" />,
+    loading: (loadingProps) => (
+      <WorkspaceTabSkeleton {...loadingProps} tab="test" />
+    ),
   },
 );
 const LazySettingsPanel = dynamic(
   () => import("./SettingsPanel.jsx").then((result) => result.SettingsPanelApi),
   {
-    loading: (value) => <WorkspaceTabSkeleton {...value} tab="settings" />,
+    loading: (loadingProps) => (
+      <WorkspaceTabSkeleton {...loadingProps} tab="settings" />
+    ),
   },
 );
 const LazySettings = dynamic(
   () => import("./Settings.jsx").then((result) => result.SettingsApi),
   {
-    loading: (value) => <WorkspaceTabSkeleton {...value} tab="prompts" />,
+    loading: (loadingProps) => (
+      <WorkspaceTabSkeleton {...loadingProps} tab="prompts" />
+    ),
   },
 );
 const useLicenseKey4 = createPersistedState("useLicenseKey");
@@ -953,9 +971,9 @@ if (typeof window !== "undefined") {
     try {
       if (localStorage.getItem(COOKIE_SAMESITE_MIGRATED_KEY)) return;
       for (const { name, expires } of AUTH_COOKIES) {
-        const value = Cookies.get(name);
-        if (value) {
-          Cookies.set(name, value, {
+        const cookieValue = Cookies.get(name);
+        if (cookieValue) {
+          Cookies.set(name, cookieValue, {
             expires,
             sameSite: "lax",
             secure: true,

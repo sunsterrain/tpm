@@ -221,8 +221,8 @@ const authTypeOptions = [
   },
 ];
 class PluginValidationError extends Error {
-  constructor(value) {
-    super(value);
+  constructor(message) {
+    super(message);
     this.name = "PluginValidationError";
   }
 }
@@ -232,11 +232,11 @@ function PluginsView({
   children,
   onClick,
   disabled = false,
-  "data-element-id": value = "store-add-card-button",
+  "data-element-id": elementID = "store-add-card-button",
 }) {
   return (
     <button
-      data-element-id={value}
+      data-element-id={elementID}
       type="button"
       onClick={onClick}
       disabled={disabled}
@@ -286,25 +286,30 @@ function LeadingHiddenView({ title, leading, children, hidden = false }) {
   }
   return null;
 }
-function SearchExpandButtonView({ value, placeholder, onBlur, ...rest }) {
+function SearchExpandButtonView({
+  value: searchText,
+  placeholder,
+  onBlur,
+  ...rest
+}) {
   const { _ } = useLingui();
-  const [flag, setFlag] = useState(false);
+  const [isExpanded, setIsExpanded] = useState(false);
   const restEntry =
     rest["aria-label"] ||
     placeholder ||
     _({
       id: "A1taO8" /* Search */,
     });
-  return flag || value ? (
+  return isExpanded || searchText ? (
     <SearchInput
       {...rest}
-      value={value}
+      value={searchText}
       placeholder={placeholder}
       autoFocus={true}
       onBlur={(event) => {
         onBlur?.(event);
         if (!event.currentTarget.value) {
-          setFlag(false);
+          setIsExpanded(false);
         }
       }}
     />
@@ -312,7 +317,7 @@ function SearchExpandButtonView({ value, placeholder, onBlur, ...rest }) {
     <button
       type="button"
       data-element-id="search-expand-button"
-      onClick={() => setFlag(true)}
+      onClick={() => setIsExpanded(true)}
       aria-label={restEntry}
       aria-expanded={false}
       data-tooltip-id="global"
@@ -323,11 +328,11 @@ function SearchExpandButtonView({ value, placeholder, onBlur, ...rest }) {
     </button>
   );
 }
-const getPluginIconUrl = (value) => {
-  if (value.iconUrl) return value.iconUrl;
-  if (value.author?.url) {
+const getPluginIconUrl = (plugin) => {
+  if (plugin.iconUrl) return plugin.iconUrl;
+  if (plugin.author?.url) {
     try {
-      const uRL = new URL(value.author.url);
+      const uRL = new URL(plugin.author.url);
       return `https://www.google.com/s2/favicons?domain=${uRL.hostname}&sz=64`;
     } catch (error) {}
   }
@@ -361,7 +366,7 @@ import { Heading } from "./components/ui/Heading.jsx";
 import { InlineRow } from "./components/ui/InlineRow.jsx";
 import { ActionButton } from "./components/ui/ActionButton.jsx";
 function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
-  const [id, setText] = useState("");
+  const [id, setId] = useState("");
   const [plugin, setPlugin] = useState(null);
   const [isOpen, setIsOpen] = useState(false);
   const [plugin2, setPlugin2] = useState(null);
@@ -378,7 +383,7 @@ function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
       <PluginImportDialog
         open={!!id}
         setOpen={() => {
-          setText("");
+          setId("");
         }}
         id={id}
         chatPlugins={chatPlugins}
@@ -432,7 +437,9 @@ function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
                 [...previousInstalledPlugins, event].filter(
                   (item, index, list) =>
                     index ===
-                    list.findIndex((item2) => item2.uuid === item.uuid),
+                    list.findIndex(
+                      (otherPlugin) => otherPlugin.uuid === item.uuid,
+                    ),
                 ),
               );
               setIsOpen(false);
@@ -465,11 +472,11 @@ function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
             onSubmit={(event) => {
               event.preventDefault();
               const targetUrlValue = event.target.url.value;
-              const [value3, value4, value5] =
+              const [match, sharedID, legacyID] =
                 PluginImportAndValidation.SHARED_PLUGIN_LINK_REGEX.exec(
                   targetUrlValue,
                 );
-              setText(value4 || value5);
+              setId(sharedID || legacyID);
               setIsOpen2(false);
             }}
             my="4"

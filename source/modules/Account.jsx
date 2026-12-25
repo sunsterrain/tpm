@@ -304,8 +304,8 @@ function handleI18nInterval({ i18n, interval, count = 1 }) {
   return ` / ${count} ${interval}s`;
 }
 function translateSubscriptionStatus({ i18n, status }) {
-  const value = _[status];
-  return value ? i18n._(value) : status;
+  const statusLabel = _[status];
+  return statusLabel ? i18n._(statusLabel) : status;
 }
 function resolveI18nLocale(i18n) {
   return resolveLocaleAlias(i18n.locale);
@@ -801,30 +801,30 @@ const TRACKING_FIELD_CODES = {
   referrer: "f",
 };
 Object.fromEntries(
-  Object.entries(TRACKING_EVENT_CODES).map(([key, value2]) => [value2, key]),
+  Object.entries(TRACKING_EVENT_CODES).map(([key, code]) => [code, key]),
 );
 Object.fromEntries(
-  Object.entries(TRACKING_FIELD_CODES).map(([key, value2]) => [value2, key]),
+  Object.entries(TRACKING_FIELD_CODES).map(([key, code]) => [code, key]),
 );
-const renameKeysDeep = (object, value) => {
-  if (object == null || typeof object != "object") return object;
-  if (Array.isArray(object))
-    return object.map((item) => renameKeysDeep(item, value));
+const renameKeysDeep = (source, keyMap) => {
+  if (source == null || typeof source != "object") return source;
+  if (Array.isArray(source))
+    return source.map((item) => renameKeysDeep(item, keyMap));
   const result = {};
-  for (const [key, object2] of Object.entries(object))
-    result[value[key] || key] = renameKeysDeep(object2, value);
+  for (const [key, entryValue] of Object.entries(source))
+    result[keyMap[key] || key] = renameKeysDeep(entryValue, keyMap);
   return result;
 };
-const encodeTrackingEvent = (object) => {
-  if (!object || typeof object != "object") return null;
-  const recordEntry = TRACKING_EVENT_CODES[object.eventName];
-  if (!recordEntry) {
-    object.eventName;
+const encodeTrackingEvent = (trackingEvent) => {
+  if (!trackingEvent || typeof trackingEvent != "object") return null;
+  const trackingEventCode = TRACKING_EVENT_CODES[trackingEvent.eventName];
+  if (!trackingEventCode) {
+    trackingEvent.eventName;
     return null;
   }
   return {
-    n: recordEntry,
-    p: renameKeysDeep(object.props, TRACKING_FIELD_CODES),
+    n: trackingEventCode,
+    p: renameKeysDeep(trackingEvent.props, TRACKING_FIELD_CODES),
   };
 };
 const text = "tm_tracking_client_id";
@@ -857,14 +857,14 @@ const handlePagehide = () => {
     }
   })();
   if (!clientID) return;
-  const value4 = (({ clientID, events }) => ({
+  const payload = (({ clientID, events }) => ({
     c: clientID,
     e: (events || []).map(encodeTrackingEvent).filter(Boolean),
   }))({
     clientID,
     events,
   });
-  if (value4.e.length !== 0) {
+  if (payload.e.length !== 0) {
     ((body) => {
       try {
         if (navigator.sendBeacon(getUrl(), body)) return;
@@ -874,7 +874,7 @@ const handlePagehide = () => {
         body,
         keepalive: true,
       }).catch(() => {});
-    })(JSON.stringify(value4));
+    })(JSON.stringify(payload));
   }
 };
 if (typeof window !== "undefined") {
@@ -887,15 +887,15 @@ if (typeof window !== "undefined") {
 }
 const trackVercelEvent = (eventName, captureAttributionFromUrlResult) => {
   if (!IS_SELF_HOSTED_BUILD) {
-    !(function (name, value5) {
+    !(function (name, trackedEvent) {
       if (!isBrowser()) {
-        const text2 =
+        const serverTrackMessage =
           "[Vercel Web Analytics] Please import `track` from `@vercel/analytics/server` when using this function in a server environment";
-        if (isProductionMode()) console.warn(text2);
-        else throw Error(text2);
+        if (isProductionMode()) console.warn(serverTrackMessage);
+        else throw Error(serverTrackMessage);
         return;
       }
-      if (!value5) {
+      if (!trackedEvent) {
         window.va?.("event", {
           name,
           options: undefined,
@@ -903,32 +903,35 @@ const trackVercelEvent = (eventName, captureAttributionFromUrlResult) => {
         return;
       }
       try {
-        const value6 = (function (record3, value7) {
-          if (!record3) return;
-          let value8 = record3;
-          const items2 = [];
-          for (const [key, object] of Object.entries(record3)) {
-            if (typeof object == "object" && object !== null) {
-              if (value7.strip) {
-                value8 = (function (value10, { [value10]: value11, ...rest }) {
+        const trackData = (function (properties, sendOptions) {
+          if (!properties) return;
+          let cleaned = properties;
+          const invalidKeys = [];
+          for (const [key, propertyValue] of Object.entries(properties)) {
+            if (typeof propertyValue == "object" && propertyValue !== null) {
+              if (sendOptions.strip) {
+                cleaned = (function (
+                  omittedKey,
+                  { [omittedKey]: omittedValue, ...rest },
+                ) {
                   return rest;
-                })(key, value8);
+                })(key, cleaned);
               } else {
-                items2.push(key);
+                invalidKeys.push(key);
               }
             }
           }
-          if (items2.length > 0 && !value7.strip)
+          if (invalidKeys.length > 0 && !sendOptions.strip)
             throw Error(
-              `The following properties are not valid: ${items2.join(", ")}. Only strings, numbers, booleans, and null are allowed.`,
+              `The following properties are not valid: ${invalidKeys.join(", ")}. Only strings, numbers, booleans, and null are allowed.`,
             );
-          return value8;
-        })(value5, {
+          return cleaned;
+        })(trackedEvent, {
           strip: isProductionMode(),
         });
         window.va?.("event", {
           name,
-          data: value6,
+          data: trackData,
           options: undefined,
         });
       } catch (error) {

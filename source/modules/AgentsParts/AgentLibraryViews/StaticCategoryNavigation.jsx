@@ -31,10 +31,10 @@ import { ContainerBox } from "../../components/ui/ContainerBox.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
 export function StaticCategoryNavigation({
-  em2,
-  F10,
+  mustSignIn,
+  showAgents,
   filteredAgents,
-  handleClick: eu2,
+  handleClick: handleSelectAgent,
   selectedCategory,
   setCharacterListLayout,
   characterListLayout,
@@ -42,9 +42,9 @@ export function StaticCategoryNavigation({
   setCharacterListSortBy,
   setEditingCharacter,
   canUsePremiumAgents,
-  ey2,
+  renderAgentAction,
   setUserCharacters,
-  O10,
+  userCharacters,
   scheduleSync,
   onShare,
   setDeletedCharacterIDs,
@@ -62,7 +62,7 @@ export function StaticCategoryNavigation({
 }) {
   return (
     <Row position="relative" fullWidth pt="2" pb="8" align="none">
-      {em2 || !F10 || filteredAgents.length === 0 ? null : (
+      {mustSignIn || !showAgents || filteredAgents.length === 0 ? null : (
         <nav className="h-5/6 fixed ms-6 w-48 lg:block hidden">
           <Root className="h-full w-full -ms-3 ps-1" type="hover">
             <Viewport className="h-full w-full">
@@ -76,7 +76,7 @@ export function StaticCategoryNavigation({
                   <button
                     data-element-id="agents-category-nav-item"
                     data-element-key={agent.id}
-                    onClick={() => eu2(agent.id)}
+                    onClick={() => handleSelectAgent(agent.id)}
                     className={joinClassNames(
                       selectedCategory === agent.id
                         ? "bg-blue-100 dark:bg-gray-600/70"
@@ -106,7 +106,7 @@ export function StaticCategoryNavigation({
         </nav>
       )}
       <div className={joinClassNames("flex-grow lg:ps-48 lg:ms-5")}>
-        {F10 ? (
+        {showAgents ? (
           <ContainerBox px="6">
             {filteredAgents?.length > 0 ? (
               <>
@@ -171,12 +171,12 @@ export function StaticCategoryNavigation({
                         </div>
                       </Row>
                       {((
-                        value2,
+                        agents,
                         {
                           showButtons = ["clone", "edit", "remove", "share"],
                         } = {},
                       ) => {
-                        const items = sortAgents(value2, characterListSortBy);
+                        const items = sortAgents(agents, characterListSortBy);
                         return (
                           <div
                             className={joinClassNames(
@@ -273,16 +273,19 @@ export function StaticCategoryNavigation({
                                       >
                                         {showButtons.includes("clone") &&
                                         character.type !== "org-system"
-                                          ? ey2({
+                                          ? renderAgentAction({
                                               icon: CopyIcon,
                                               tooltipContent: i18n._({
                                                 id: "9UQ730" /* Clone */,
                                               }),
                                               onClick: () =>
-                                                ((value3) => {
-                                                  const { title } = value3;
+                                                ((categoryAgent) => {
+                                                  const { title } =
+                                                    categoryAgent;
                                                   const options = {
-                                                    ...cloneValue(value3),
+                                                    ...cloneValue(
+                                                      categoryAgent,
+                                                    ),
                                                     syncedAt: undefined,
                                                     title: i18n._({
                                                       id: "d3xB1J" /* {originalTitle} (New Copy) */,
@@ -300,7 +303,7 @@ export function StaticCategoryNavigation({
                                                     }),
                                                   );
                                                   setUserCharacters([
-                                                    ...(O10 || []),
+                                                    ...(userCharacters || []),
                                                     options,
                                                   ]);
                                                   scheduleSync();
@@ -309,7 +312,7 @@ export function StaticCategoryNavigation({
                                           : null}
                                         {showButtons.includes("edit") &&
                                         character.type !== "org-system"
-                                          ? ey2({
+                                          ? renderAgentAction({
                                               disabled:
                                                 character.type === "system",
                                               disabledContent: i18n._({
@@ -325,7 +328,7 @@ export function StaticCategoryNavigation({
                                           : null}
                                         {showButtons.includes("share") &&
                                         character.type !== "org-system"
-                                          ? ey2({
+                                          ? renderAgentAction({
                                               disabled:
                                                 character.type === "system",
                                               disabledContent: i18n._({
@@ -553,7 +556,7 @@ export function StaticCategoryNavigation({
           </ContainerBox>
         ) : null}
       </div>
-      {F10 && filteredAgents?.length === 0 ? (
+      {showAgents && filteredAgents?.length === 0 ? (
         <Column
           className="-ms-[50%]"
           pt="10"

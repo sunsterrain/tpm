@@ -14,8 +14,8 @@ export function ChatRightPanel({ open, children, maxWidth }) {
     useChatRightPanelWidth(null);
   const [state, setState] = useState(null);
   const [count, setCount] = useState(0);
-  const [width, setState2] = useState(null);
-  const [state3, setState3] = useState(null);
+  const [width, setWidth] = useState(null);
+  const [panelElement, setPanelElement] = useState(null);
   const ref = useRef(null);
   if (
     open &&
@@ -32,11 +32,11 @@ export function ChatRightPanel({ open, children, maxWidth }) {
   useEffect(() => {
     if (!open) {
       ref.current = null;
-      setState2(null);
+      setWidth(null);
     }
   }, [open]);
   useEffect(() => {
-    const parentElement = state3?.parentElement;
+    const parentElement = panelElement?.parentElement;
     if (!parentElement) return;
     const resizeObserver = new ResizeObserver(() => {
       setCount(parentElement.getBoundingClientRect().width);
@@ -44,21 +44,21 @@ export function ChatRightPanel({ open, children, maxWidth }) {
     setCount(parentElement.getBoundingClientRect().width);
     resizeObserver.observe(parentElement);
     return () => resizeObserver.disconnect();
-  }, [state3]);
+  }, [panelElement]);
   const number = Math.max(0, Math.min(state?.maxWidth ?? 1 / 0, count - 360));
-  const number2 = Math.min(320, number);
-  const callback = (width) =>
-    Math.round(Math.max(number2, Math.min(number, width)));
+  const minWidth = Math.min(320, number);
+  const clampWidth = (width) =>
+    Math.round(Math.max(minWidth, Math.min(number, width)));
   const width2 = state?.width;
   const amount = Number.isFinite(width2) && width2 > 0 ? width2 : count / 2;
-  const callbackResult = callback(width ?? amount);
+  const clampWidthResult = clampWidth(width ?? amount);
   const handleLostPointerCapture = (event) => {
     const current = ref.current;
     if (current && current.pointerId === event.pointerId) {
       ref.current = null;
-      setState2(null);
+      setWidth(null);
       if (event.type === "pointerup" && current.width !== current.startWidth) {
-        setChatRightPanelWidth(callback(current.width));
+        setChatRightPanelWidth(clampWidth(current.width));
       }
     }
   };
@@ -66,13 +66,13 @@ export function ChatRightPanel({ open, children, maxWidth }) {
     <Transition show={open} afterLeave={() => setState(null)}>
       <div
         data-element-id="chat-right-panel"
-        ref={setState3}
+        ref={setPanelElement}
         inert={!open}
         style={{
           "--panel-max-width":
             state?.maxWidth == null ? "100cqw" : `${state.maxWidth}px`,
           "--panel-width": count
-            ? `${callbackResult}px`
+            ? `${clampWidthResult}px`
             : "min(50cqw,var(--panel-max-width))",
         }}
         className={joinClassNames(
@@ -87,9 +87,9 @@ export function ChatRightPanel({ open, children, maxWidth }) {
             id: "EOU1hb" /* Resize right panel */,
           })}
           aria-orientation="vertical"
-          aria-valuemin={number2}
+          aria-valuemin={minWidth}
           aria-valuemax={Math.round(number)}
-          aria-valuenow={callbackResult}
+          aria-valuenow={clampWidthResult}
           tabIndex={open ? 0 : -1}
           className="absolute inset-y-0 start-0 z-20 hidden w-1.5 touch-none cursor-col-resize lg:block hover:bg-blue-500/50 focus-visible:bg-blue-500/50 focus-visible:outline-none"
           onPointerDown={(event) => {
@@ -99,14 +99,14 @@ export function ChatRightPanel({ open, children, maxWidth }) {
               preventScroll: true,
             });
             event.currentTarget.setPointerCapture(event.pointerId);
-            const width = state3.getBoundingClientRect().width;
+            const width = panelElement.getBoundingClientRect().width;
             ref.current = {
               pointerId: event.pointerId,
               startX: event.clientX,
               startWidth: width,
               width,
             };
-            setState2(width);
+            setWidth(width);
           }}
           onPointerMove={(event) => {
             const current = ref.current;
@@ -114,10 +114,10 @@ export function ChatRightPanel({ open, children, maxWidth }) {
             const RightToLeftLayoutUtilitiesResult = RightToLeftLayoutUtilities(
               event.clientX - current.startX,
             );
-            current.width = callback(
+            current.width = clampWidth(
               current.startWidth - RightToLeftLayoutUtilitiesResult,
             );
-            setState2(current.width);
+            setWidth(current.width);
           }}
           onPointerUp={handleLostPointerCapture}
           onPointerCancel={handleLostPointerCapture}
@@ -127,24 +127,24 @@ export function ChatRightPanel({ open, children, maxWidth }) {
             let width;
             if (event.key === "Escape" && ref.current) {
               ref.current = null;
-              setState2(null);
+              setWidth(null);
               event.preventDefault();
               return;
             }
             if (ref.current) return;
             const callbackResult2 = event.shiftKey ? 50 : 10;
             const text = isRtlDocument() ? "ArrowRight" : "ArrowLeft";
-            const text2 = isRtlDocument() ? "ArrowLeft" : "ArrowRight";
-            if (event.key === text) width = callbackResult + callbackResult2;
-            else if (event.key === text2)
-              width = callbackResult - callbackResult2;
-            else if (event.key === "Home") width = number2;
+            const shrinkKey = isRtlDocument() ? "ArrowLeft" : "ArrowRight";
+            if (event.key === text) width = clampWidthResult + callbackResult2;
+            else if (event.key === shrinkKey)
+              width = clampWidthResult - callbackResult2;
+            else if (event.key === "Home") width = minWidth;
             else {
               if (event.key !== "End") return;
               width = number;
             }
             event.preventDefault();
-            setChatRightPanelWidth(callback(width));
+            setChatRightPanelWidth(clampWidth(width));
           }}
         />
         {width !== null ? (

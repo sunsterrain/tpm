@@ -35,16 +35,16 @@ import { Button } from "../components/ui/Button.jsx";
 export function AddPromptButton({
   promptItem,
   show,
-  em2,
-  ef2,
+  showPrompts,
+  allPrompts,
   renderStack,
   setShow,
   canUseCommunityPrompts,
-  setFlag,
-  value,
+  setFlag: setOpen,
+  value: searchText,
   tagSuggestions,
   setItems,
-  ep2,
+  selectedTags,
   promptLibrarySortBy,
   setPromptLibrarySortBy,
   setPromptListLayout,
@@ -52,20 +52,20 @@ export function AddPromptButton({
   hasSystemPromptsForOnlyMembers,
   user,
   filterPrompts,
-  ev2,
+  taggedPrompts,
   setPromptItem,
   i18n,
   WidthHeightView2: WidthHeightView,
   WidthHeightView3,
   renderButton,
-  ew2,
+  ew2: toggleFavorite,
   getButton,
   getButton2,
   renderConfirmationButton,
-  eI: eI2,
-  m: callback,
+  eI: renderPromptActions,
+  setUserPrompts,
   scheduleSync,
-  h: items,
+  userPrompts,
   PromptStoreDialogView,
   isPromptStoreDialogOpen,
   localePromptStore,
@@ -92,7 +92,7 @@ export function AddPromptButton({
                   />
                 </Paragraph>
               </Stack>
-              {em2 && ef2.length !== 0 ? (
+              {showPrompts && allPrompts.length !== 0 ? (
                 <div className="block sm:hidden w-full sm:w-0">
                   {renderStack()}
                 </div>
@@ -116,7 +116,7 @@ export function AddPromptButton({
                 {canUseCommunityPrompts ? (
                   <ThemedButton
                     data-element-id="prompt-library-browse-button"
-                    onClick={() => setFlag(true)}
+                    onClick={() => setOpen(true)}
                     className="whitespace-nowrap sm:w-fit w-full"
                     theme="slate"
                   >
@@ -125,7 +125,7 @@ export function AddPromptButton({
                 ) : null}
               </Row>
             </Column>
-            {em2 && ef2.length !== 0 ? (
+            {showPrompts && allPrompts.length !== 0 ? (
               <Stack space="4" spaceSm="6">
                 <Row
                   className="sm:justify-normal"
@@ -144,7 +144,7 @@ export function AddPromptButton({
                     gapSm="4"
                     className={joinClassNames(
                       "sm:justify-normal",
-                      value ? "hidden sm:flex" : "flex",
+                      searchText ? "hidden sm:flex" : "flex",
                     )}
                   >
                     <Menu
@@ -184,15 +184,14 @@ export function AddPromptButton({
                                 rounded="md"
                                 extraClassName="transition-all"
                                 onClick={() => {
-                                  setItems((items2) =>
-                                    items2.some(
-                                      (item2) => item2.id === tagSuggestion.id,
+                                  setItems((previousTags) =>
+                                    previousTags.some(
+                                      (tag) => tag.id === tagSuggestion.id,
                                     )
-                                      ? items2.filter(
-                                          (item2) =>
-                                            item2.id !== tagSuggestion.id,
+                                      ? previousTags.filter(
+                                          (tag) => tag.id !== tagSuggestion.id,
                                         )
-                                      : [...items2, tagSuggestion],
+                                      : [...previousTags, tagSuggestion],
                                   );
                                 }}
                                 key={tagSuggestion.id}
@@ -201,8 +200,8 @@ export function AddPromptButton({
                                   data-element-id="prompt-library-tag-filter-checkbox"
                                   data-element-key={tagSuggestion.id}
                                   type="checkbox"
-                                  checked={ep2.some(
-                                    (item2) => item2.id === tagSuggestion.id,
+                                  checked={selectedTags.some(
+                                    (tag) => tag.id === tagSuggestion.id,
                                   )}
                                 />
                                 <span>{tagSuggestion.name}</span>
@@ -272,9 +271,9 @@ export function AddPromptButton({
                     </div>
                   </Stack>
                 </Row>
-                {ep2?.length > 0 ? (
+                {selectedTags?.length > 0 ? (
                   <Row gap="2">
-                    {ep2.map((item) => (
+                    {selectedTags.map((item) => (
                       <div
                         className="cursor-default inline-flex items-center gap-x-1.5 rounded-md px-2 py-1 text-xs font-medium text-gray-700 ring-1 ring-inset ring-gray-200 transition-all focus-visible:outline-gray-600 dark:text-gray-300 dark:ring-gray-600"
                         key={item.id}
@@ -284,8 +283,8 @@ export function AddPromptButton({
                           data-element-id="prompt-library-tag-filter-remove-button"
                           data-element-key={item.id}
                           onClick={() => {
-                            setItems((items2) =>
-                              items2.filter((item2) => item2.id !== item.id),
+                            setItems((previousTags) =>
+                              previousTags.filter((tag) => tag.id !== item.id),
                             );
                           }}
                           className="z-10 relative transition-colors hover:text-black dark:hover:text-white"
@@ -314,22 +313,24 @@ export function AddPromptButton({
               />
             </CenteredRow>
           )}
-          {em2 ? (
-            ef2.length === 0 ? (
+          {showPrompts ? (
+            allPrompts.length === 0 ? (
               <CenteredRow className="h-[70vh]">
                 <PromptLibraryEmptyCreateButton
                   canAddNew={true}
                   onAddClick={() => setShow(true)}
                   canBrowse={canUseCommunityPrompts}
-                  onBrowseClick={() => setFlag(true)}
+                  onBrowseClick={() => setOpen(true)}
                 />
               </CenteredRow>
-            ) : filterPrompts(ev2, value).length === 0 ? (
+            ) : filterPrompts(taggedPrompts, searchText).length === 0 ? (
               <div className="text-center text-gray-700 dark:text-gray-200 p-4 border border-dashed border-gray-300 dark:border-zinc-600 rounded-lg">
                 <Trans
                   id="dk-V_P"
                   /* Nothing found for "{0}" */ values={{
-                    0: value || ep2.map((item) => item.name).join(", "),
+                    0:
+                      searchText ||
+                      selectedTags.map((item) => item.name).join(", "),
                   }}
                 />
               </div>
@@ -344,7 +345,7 @@ export function AddPromptButton({
               }
             >
               {filterPrompts(
-                [...(ev2 || [])].sort((left, right) =>
+                [...(taggedPrompts || [])].sort((left, right) =>
                   left.favoritedAt && !right.favoritedAt
                     ? -1
                     : !left.favoritedAt && right.favoritedAt
@@ -358,7 +359,7 @@ export function AddPromptButton({
                               new Date(left.lastUsedAt)
                             : 0,
                 ),
-                value,
+                searchText,
               )
                 .filter((item) => item?.prompt)
                 .map((prompt) => {
@@ -483,7 +484,7 @@ export function AddPromptButton({
                                 icon: prompt.favoritedAt
                                   ? StarFilledIcon
                                   : StarOutlineIcon,
-                                onClick: () => ew2(prompt),
+                                onClick: () => toggleFavorite(prompt),
                               })}
                               {prompt.isOrgPrompt ? null : (
                                 <>
@@ -499,7 +500,7 @@ export function AddPromptButton({
                                 </>
                               )}
                               <div className="ms-2">
-                                {eI2({
+                                {renderPromptActions({
                                   prompt,
                                 })}
                               </div>
@@ -588,7 +589,7 @@ export function AddPromptButton({
                             icon: prompt.favoritedAt
                               ? StarFilledIcon
                               : StarOutlineIcon,
-                            onClick: () => ew2(prompt),
+                            onClick: () => toggleFavorite(prompt),
                           })}
                           {prompt.isOrgPrompt ? null : (
                             <Row>
@@ -604,7 +605,7 @@ export function AddPromptButton({
                             </Row>
                           )}
                         </Row>
-                        {eI2({
+                        {renderPromptActions({
                           prompt,
                         })}
                       </Stack>
@@ -619,12 +620,14 @@ export function AddPromptButton({
         <PromptEditor
           promptItem={promptItem}
           onUpdate={(event) => {
-            callback((items2) => {
-              const index = items2.findIndex((item) => item.id === event.id);
-              if (index === -1) return items2;
-              const items3 = [...items2];
-              items3[index] = event;
-              return items3;
+            setUserPrompts((previousPrompts) => {
+              const index = previousPrompts.findIndex(
+                (item) => item.id === event.id,
+              );
+              if (index === -1) return previousPrompts;
+              const updatedPrompts = [...previousPrompts];
+              updatedPrompts[index] = event;
+              return updatedPrompts;
             });
             setPromptItem(null);
             scheduleSync();
@@ -632,7 +635,7 @@ export function AddPromptButton({
           show={show}
           setShow={setShow}
           onAdd={({ title, description, prompt, tags, favoritedAt }) => {
-            callback([
+            setUserPrompts([
               {
                 id: "pr-" + uuidv4(),
                 title,
@@ -644,7 +647,7 @@ export function AddPromptButton({
                 syncedAt: null,
                 favoritedAt,
               },
-              ...items,
+              ...userPrompts,
             ]);
             setShow(false);
             scheduleSync();
@@ -659,13 +662,15 @@ export function AddPromptButton({
       {canUseCommunityPrompts ? (
         <PromptStoreDialogView
           open={isPromptStoreDialogOpen}
-          setOpen={setFlag}
+          setOpen={setOpen}
           onSelected={(event) => {
-            callback([
-              ...(items || []),
+            setUserPrompts([
+              ...(userPrompts || []),
               ...event
                 .map((item) =>
-                  localePromptStore.find((item2) => item2.id === item),
+                  localePromptStore.find(
+                    (storePrompt) => storePrompt.id === item,
+                  ),
                 )
                 .filter(Boolean)
                 .map((item) => ({

@@ -1,13 +1,13 @@
 import { useCallback, useEffect, useState } from "react";
 import "../LocalState.jsx";
 import { getAppStorage } from "../Storage.jsx";
-const useUserMcpConnections = (value = []) => {
-  const [state, setState] = useState(value);
-  const [flag, setFlag] = useState(false);
+const useUserMcpConnections = (initialConnections = []) => {
+  const [state, setState] = useState(initialConnections);
+  const [isLoaded, setIsLoaded] = useState(false);
   useEffect(() => {
     const handleEvent = async () => {
       setState((await getAppStorage().get("TM_useUserMCPConnections")) || []);
-      setFlag(true);
+      setIsLoaded(true);
     };
     handleEvent();
     window.addEventListener("update-user-mcp-connections", handleEvent);
@@ -17,15 +17,15 @@ const useUserMcpConnections = (value = []) => {
   }, []);
   return [
     state,
-    useCallback(async (callback) => {
-      const useUserMCPConnections =
+    useCallback(async (connectionsOrUpdater) => {
+      const storedUserMCPConnections =
         (await getAppStorage().get("TM_useUserMCPConnections")) || [];
-      const state2 =
-        typeof callback == "function"
-          ? callback(useUserMCPConnections)
-          : callback;
-      setState(state2);
-      await getAppStorage().set("TM_useUserMCPConnections", state2);
+      const nextConnections =
+        typeof connectionsOrUpdater == "function"
+          ? connectionsOrUpdater(storedUserMCPConnections)
+          : connectionsOrUpdater;
+      setState(nextConnections);
+      await getAppStorage().set("TM_useUserMCPConnections", nextConnections);
       window.dispatchEvent(new Event("update-user-mcp-connections"));
       window.dispatchEvent(
         new CustomEvent("async-storage-updated", {
@@ -35,7 +35,7 @@ const useUserMcpConnections = (value = []) => {
         }),
       );
     }, []),
-    flag,
+    isLoaded,
     useCallback(
       async () => (await getAppStorage().get("TM_useUserMCPConnections")) || [],
       [],

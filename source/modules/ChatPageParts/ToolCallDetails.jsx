@@ -29,7 +29,7 @@ export function ToolCallDetails({
   getToolResultMessage,
 }) {
   let message;
-  const { i18n, _: _10 } = useLingui();
+  const { i18n, _: translate } = useLingui();
   if (!toolCall) return null;
   const plugin = lookupPluginByCallParam?.(toolCall);
   const pluginFunction = plugin
@@ -45,16 +45,16 @@ export function ToolCallDetails({
     Number.isFinite(startedAt) &&
     Number.isFinite(finishedAt) &&
     finishedAt >= startedAt;
-  const value3 = matches2
+  const durationSeconds = matches2
     ? i18n.number((finishedAt - startedAt) / 1e3, {
         maximumFractionDigits: 3,
       })
     : null;
   const messageText = getMessageText(toolResultMessage?.content);
-  const value4 = [TM_PLUGIN_OUTPUT_TYPE, PLUGIN_OUTPUT_TYPE].some((item) =>
-    (messageText || "").startsWith(`<${item}`),
+  const isPluginOutput = [TM_PLUGIN_OUTPUT_TYPE, PLUGIN_OUTPUT_TYPE].some(
+    (item) => (messageText || "").startsWith(`<${item}`),
   );
-  const items = value4
+  const items = isPluginOutput
     ? (toolResultMessage?.pluginResponse?.files || []).filter(
         (file) => file?.type === ATTACHMENT_REF_TYPE && file.id,
       )
@@ -70,18 +70,20 @@ export function ToolCallDetails({
         }[toolCall.function?.name]
       : null;
   const getJson = (messageText) => {
-    const value6 = tryParseJson(messageText);
-    return value6 != null ? JSON.stringify(value6, null, 2) : messageText;
+    const parsedJson = tryParseJson(messageText);
+    return parsedJson != null
+      ? JSON.stringify(parsedJson, null, 2)
+      : messageText;
   };
   const content = getJson(arguments2);
   const content2 = matches
     ? messageText ||
       JSON.stringify(toolResultMessage.content, null, 2) ||
-      _10({
+      translate({
         id: "OvFVjH" /* Tool execution failed */,
       })
     : "";
-  const _ = !matches && !value4 && !!messageText;
+  const _ = !matches && !isPluginOutput && !!messageText;
   const title =
     toolCall.annotations?.title ||
     pluginFunction?.name ||
@@ -103,7 +105,7 @@ export function ToolCallDetails({
             <h3 className="break-words text-base leading-5 font-medium text-gray-900 dark:text-white">
               {plugin?.title ||
                 title ||
-                _10({
+                translate({
                   id: "rao7kk" /* Unknown tool */,
                 })}
             </h3>
@@ -142,7 +144,7 @@ export function ToolCallDetails({
                 className="tabular-nums"
                 tone="soft"
                 data-tooltip-id="global"
-                data-tooltip-content={_10({
+                data-tooltip-content={translate({
                   id: "ZBRgS8" /* Execution time */,
                 })}
               >
@@ -150,7 +152,7 @@ export function ToolCallDetails({
                   <Trans id="ZBRgS8" /* Execution time */ />
                   {":"}{" "}
                 </ScreenReaderText>
-                {value3}s
+                {durationSeconds}s
               </Text>
             </>
           ) : null}
@@ -158,7 +160,7 @@ export function ToolCallDetails({
       </WrappingRow>
       <section
         className={sectionClassName}
-        aria-label={_10({
+        aria-label={translate({
           id: "XU5AOg" /* Input */,
         })}
       >
@@ -177,10 +179,10 @@ export function ToolCallDetails({
           <pre className={codeClassName}>{content}</pre>
         )}
       </section>
-      {!value4 || matches3 ? (
+      {!isPluginOutput || matches3 ? (
         <section
           className={sectionClassName}
-          aria-label={_10({
+          aria-label={translate({
             id: "gh06VD" /* Output */,
           })}
         >
@@ -226,14 +228,14 @@ export function ToolCallDetails({
           )}
         </section>
       ) : null}
-      {matches && !value4 ? (
+      {matches && !isPluginOutput ? (
         <Stack
           as="section"
           overflow="hidden"
           rounded="xl"
           bordered
           className="border-red-200 dark:border-red-900"
-          aria-label={_10({
+          aria-label={translate({
             id: "SlfejT" /* Error */,
           })}
         >
