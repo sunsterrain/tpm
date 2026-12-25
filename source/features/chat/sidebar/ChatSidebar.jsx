@@ -1,3 +1,4 @@
+import { highlightChatMatches } from "../search/highlightChatMatches.jsx";
 import { LazyRenderContainer } from "../../../shared/ui/LazyRenderContainer.jsx";
 import { SidebarBeginningPart } from "./SidebarBeginningPart.jsx";
 import { SidebarMiddlePart } from "./SidebarMiddlePart.jsx";
@@ -250,9 +251,11 @@ export const ChatSidebar = memo(function ChatSidebar({
     if (!isFirstRender) {
       (async () => {
         if (debouncedValue.trim().length >= 2) {
-          const searchChatsResult = await searchChats(debouncedValue, {
-            onFilter: (chat) => (viewArchivedChats ? chat.archivedAt : !chat.archivedAt),
-          });
+          const searchChatsResult = highlightChatMatches(
+            await searchChats(debouncedValue, {
+              onFilter: (chat) => (viewArchivedChats ? chat.archivedAt : !chat.archivedAt),
+            }),
+          );
           const sortChatsBySelectedOptionResult = sortChatsBySelectedOption(
             searchChatsResult.filteredChats,
             selectedChatSortOption,

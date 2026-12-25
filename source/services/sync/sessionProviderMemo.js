@@ -1,5 +1,6 @@
 import { migrateUserProfileAPIKeys } from "../storage/legacyStorage.js";
 
+/** @returns {import("../../shared/types").SyncedSettings} */
 export function sessionProviderMemo({
   updater,
   setUserMcpConnections,
@@ -68,8 +69,7 @@ export function sessionProviderMemo({
     },
     userProfiles: {
       updater: (userProfiles) => {
-        const { userProfiles: userProfiles2 } =
-          migrateUserProfileAPIKeys(userProfiles);
+        const { userProfiles: userProfiles2 } = migrateUserProfileAPIKeys(userProfiles);
         setUserProfiles(userProfiles2);
       },
       section: "profile",

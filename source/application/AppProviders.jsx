@@ -21,7 +21,7 @@ import * as Font from "../shared/ui/Font.js";
 import { useRouter } from "next/router";
 import { Toaster } from "react-hot-toast";
 import { IS_SELF_HOSTED_BUILD } from "../services/storage/ChatStorage.js";
-import { ServerHostConfigProvider } from "./ServerHostConfigContext.jsx";
+import { ServerHostConfigProvider } from "./ServerHostConfigProvider.jsx";
 import { SiteLocationProvider } from "./SiteLocationContext.jsx";
 import { localeLoaders } from "./localeLoaders.js";
 import { StorageErrorNotice } from "./StorageErrorNotice.jsx";

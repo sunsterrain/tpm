@@ -11,8 +11,10 @@
     "recover": "node scripts/regenerate.mjs",
     "audit-source": "node scripts/check-tree.mjs source",
     "architecture": "node --stack-size=8000 scripts/architecture.mjs",
-    "check-architecture": "node --stack-size=8000 scripts/architecture.mjs --max-loop 7 --max-props 73 --import-rules",
+    "check-architecture": "node --stack-size=8000 scripts/architecture.mjs --max-loop 1 --max-props 62 --import-rules",
+    "typecheck": "tsc -p . && tsc -p tsconfig.types.json",
     "orphans": "node scripts/orphans.mjs source",
+    "test-editors": "node scripts/editor-screens.mjs",
     "test-models": "node scripts/model-picker.mjs ../src",
     "test-messages": "node scripts/message-actions.mjs ../src",
     "test-send": "node scripts/send-message.mjs",
@@ -105,12 +107,14 @@
     "@babel/parser": "^7.29.20",
     "@babel/traverse": "^7.29.20",
     "@babel/types": "^7.29.20",
+    "@types/react": "^19.3.4",
     "@xmldom/xmldom": "^0.8.15",
     "acorn": "8.15.0",
     "esbuild": "0.25.12",
     "http-server": "14.1.1",
     "playwright": "1.58.2",
-    "prettier": "3.6.2"
+    "prettier": "3.6.2",
+    "typescript": "^5.9.3"
   },
   "overrides": {
     "p-queue": {

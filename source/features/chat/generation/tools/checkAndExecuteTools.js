@@ -4,8 +4,8 @@ import { PluginTimeoutError, UnsupportedPluginModelError } from "../ModelRespons
 import {
   SEARCH_KB_PLUGIN,
   READ_KB_DOCUMENT_PLUGIN,
-  ATTACHMENTS_PLUGIN,
 } from "../../../../shared/constants/ApplicationConstants.js";
+import { ATTACHMENTS_PLUGIN } from "../../../attachments/attachmentsPlugin.js";
 import {
   MEMORY_PLUGIN_UUID,
   MEMORY_COMMAND_FUNCTION_ID,

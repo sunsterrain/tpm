@@ -2,7 +2,7 @@ import { LoadingSpinner } from "../shared/icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../shared/ui/ThemedButton.jsx";
 import { Trans } from "@lingui/react";
 import { AppDialog } from "../shared/ui/Dialog.jsx";
-import { useServerHostConfig } from "./ServerHostConfigContext.jsx";
+import { useServerHostConfig } from "../services/api/serverHostConfig.js";
 import { useCallback, useEffect, useRef, useState } from "react";
 import SharedEnvironment from "../services/api/SharedEnvironment.js";
 import {
@@ -13,31 +13,19 @@ import {
 import { Column } from "../shared/ui/Column.jsx";
 import { Text } from "../shared/ui/Text.jsx";
 import { DialogTitleText } from "../shared/ui/DialogTitleText.jsx";
-import {
-  StaleVersionText,
-  UpdateRequiredSection,
-} from "./StaleVersionReloadDialogElements.jsx";
+import { StaleVersionText, UpdateRequiredSection } from "./StaleVersionReloadDialogElements.jsx";
 
-const isReleasedVersion = (text) =>
-  typeof text == "string" && text !== "" && text !== "DEV";
+const isReleasedVersion = (text) => typeof text == "string" && text !== "" && text !== "DEV";
 
 const parseVersionNumber = (number) => {
   if (typeof number != "number" && typeof number != "string") return null;
   const NumberResult = Number(number);
-  return Number.isFinite(NumberResult) && NumberResult > 0
-    ? NumberResult
-    : null;
+  return Number.isFinite(NumberResult) && NumberResult > 0 ? NumberResult : null;
 };
 
 const getForcedReloadKey = (version) => `TM_FORCED_RELOAD_${version}`;
 const setOpen = () => {};
-function checkIsStale({
-  isFirstParty,
-  loadedSHA,
-  loadedBuildTime,
-  serverSHA,
-  serverBuildTime,
-}) {
+function checkIsStale({ isFirstParty, loadedSHA, loadedBuildTime, serverSHA, serverBuildTime }) {
   const parseVersionNumberResult = parseVersionNumber(loadedBuildTime);
   const versionNumber = parseVersionNumber(serverBuildTime);
   return (
@@ -194,10 +182,7 @@ function StaleVersionReloadDialog() {
     const handleForEach = () => {
       items.forEach((item) => {
         [...item.parentElement.children]
-          .filter(
-            (siblingElement) =>
-              siblingElement !== item && !siblingElement.inert,
-          )
+          .filter((siblingElement) => siblingElement !== item && !siblingElement.inert)
           .forEach((siblingElement) => {
             siblingElement.inert = true;
             set.add(siblingElement);
@@ -279,9 +264,7 @@ function StaleVersionReloadDialog() {
           </Text>
           <Text block aria-live="polite">
             {isReloading ? (
-              <Trans
-                id="zdoxn9" /* You can reload when the response finishes. */
-              />
+              <Trans id="zdoxn9" /* You can reload when the response finishes. */ />
             ) : (
               <Trans id="vBdqsN" /* You won't lose your chats or settings. */ />
             )}

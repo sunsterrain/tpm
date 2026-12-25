@@ -11,7 +11,7 @@ import {
   RESOURCE_TYPE_LABEL_MESSAGES,
 } from "../backup/dataTypes.js";
 import { getApiOrigin } from "../../services/api/appUrls.js";
-import { useServerHostConfig } from "../../application/ServerHostConfigContext.jsx";
+import { useServerHostConfig } from "../../services/api/serverHostConfig.js";
 import { useSession } from "../../services/sync/Session.js";
 import { useLingui, Trans } from "@lingui/react";
 import Cookies from "js-cookie";

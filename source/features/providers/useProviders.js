@@ -1,5 +1,5 @@
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
-import { useServerHostConfig } from "../../application/ServerHostConfigContext.jsx";
+import { useServerHostConfig } from "../../services/api/serverHostConfig.js";
 import { useCallback, useMemo } from "react";
 import { providers } from "../models/providers.js";
 import {
@@ -13,8 +13,7 @@ import { useProviderSettings } from "./providerPreferences.js";
 import { useUserProfiles } from "../account/accountPreferences.js";
 
 function decryptStoredValue(storedValue, encryptionKey) {
-  if (!storedValue.startsWith("encrypted-") || !encryptionKey)
-    return storedValue;
+  if (!storedValue.startsWith("encrypted-") || !encryptionKey) return storedValue;
   try {
     return decryptPayload(storedValue, encryptionKey);
   } catch (error) {
@@ -29,10 +28,8 @@ export const useProviders = () => {
   const serverHostConfig = useServerHostConfig();
   const decryptPassword = chatRuntimeContext.decryptPassword;
   const providers2 = useMemo(() => {
-    const managed =
-      serverHostConfig.managed && !serverHostConfig.allowUserAPIKey;
-    const managed2 =
-      serverHostConfig.managed && serverHostConfig.allowUserAPIKey;
+    const managed = serverHostConfig.managed && !serverHostConfig.allowUserAPIKey;
+    const managed2 = serverHostConfig.managed && serverHostConfig.allowUserAPIKey;
     return [
       ...providers.map((provider) => ({
         ...provider,
@@ -47,14 +44,12 @@ export const useProviders = () => {
     ];
   }, [serverHostConfig]);
   const providersByID = useMemo(
-    () =>
-      Object.fromEntries(providers2.map((provider) => [provider.id, provider])),
+    () => Object.fromEntries(providers2.map((provider) => [provider.id, provider])),
     [providers2],
   );
   const getProviderSettings2Entry = useCallback(
     (providerID) => {
-      const settingDefinitions =
-        providersByID[providerID]?.settingDefinitions || [];
+      const settingDefinitions = providersByID[providerID]?.settingDefinitions || [];
       const providerSettings = userProfiles?.find?.(
         (userProfile) => userProfile.isCurrent,
       )?.providerSettings;
@@ -62,8 +57,7 @@ export const useProviders = () => {
       return providerSettings &&
         settingDefinitions.every(
           (settingDefinition) =>
-            !settingDefinition.required ||
-            !!providerSettings2Entry[settingDefinition.name],
+            !settingDefinition.required || !!providerSettings2Entry[settingDefinition.name],
         )
         ? providerSettings2Entry
         : {};
@@ -71,8 +65,7 @@ export const useProviders = () => {
     [providersByID, userProfiles],
   );
   const isProviderOverriddenByProfile = useCallback(
-    (providerID) =>
-      Object.keys(getProviderSettings2Entry(providerID)).length > 0,
+    (providerID) => Object.keys(getProviderSettings2Entry(providerID)).length > 0,
     [getProviderSettings2Entry],
   );
   const getProviderSettingsByID = useCallback(
@@ -97,8 +90,7 @@ export const useProviders = () => {
           typeof text == "string" &&
           settingDefinitions.some(
             (settingDefinition) =>
-              settingDefinition.name === key &&
-              settingDefinition.type === "password",
+              settingDefinition.name === key && settingDefinition.type === "password",
           )
             ? [key, decryptStoredValue(text, decryptPassword)]
             : [key, text],
@@ -109,17 +101,9 @@ export const useProviders = () => {
         settingsValues,
       });
     },
-    [
-      providerSettings,
-      providersByID,
-      decryptPassword,
-      getProviderSettings2Entry,
-    ],
+    [providerSettings, providersByID, decryptPassword, getProviderSettings2Entry],
   );
-  const _ = useCallback(
-    (providerID) => providersByID[providerID],
-    [providersByID],
-  );
+  const _ = useCallback((providerID) => providersByID[providerID], [providersByID]);
   const getProviderWithSettingsByID = useCallback(
     (providerID, settingOverrides = {}) => {
       const providerInfo = _(providerID);
@@ -143,8 +127,7 @@ export const useProviders = () => {
       const providerSettingsByID = getProviderSettingsByID(providerID);
       return settingDefinitions.every(
         (settingDefinition) =>
-          !settingDefinition.required ||
-          !!providerSettingsByID[settingDefinition.name],
+          !settingDefinition.required || !!providerSettingsByID[settingDefinition.name],
       );
     },
     [getProviderSettingsByID, providersByID],
@@ -152,9 +135,7 @@ export const useProviders = () => {
   const hasValidActiveProvider = useMemo(
     () =>
       providers2.some(
-        (provider) =>
-          provider.id !== CUSTOM_PROVIDER.id &&
-          checkProviderConfigured(provider.id),
+        (provider) => provider.id !== CUSTOM_PROVIDER.id && checkProviderConfigured(provider.id),
       ),
     [checkProviderConfigured, providers2],
   );

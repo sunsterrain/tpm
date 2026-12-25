@@ -7,15 +7,24 @@ import { auditContracts, auditSelfCalls } from "./api-contract.mjs";
 const dir = process.argv[2] || "source";
 const requireFrom = createRequire(path.resolve("package.json"));
 const pkgJson = JSON.parse(fs.readFileSync("package.json", "utf8"));
-const declared = new Set([
-  ...Object.keys(pkgJson.dependencies || {}),
-  ...Object.keys(pkgJson.devDependencies || {}),
-]);
+const declared = new Set([...Object.keys(pkgJson.dependencies || {}), ...Object.keys(pkgJson.devDependencies || {})]);
 const files = fs
   .readdirSync(dir, { recursive: true })
   .filter((x) => /\.jsx?$/.test(x) && !/^(out|\.next|node_modules|public)\//.test(x))
   .sort();
 const fileSet = new Set(files);
+// Every name a file uses must be declared, imported, or listed here.
+const KNOWN_GLOBALS = new Set([
+  ...Object.getOwnPropertyNames(globalThis),
+  ..."window document navigator localStorage sessionStorage location history self indexedDB".split(" "),
+  ..."alert confirm prompt getSelection matchMedia getComputedStyle requestAnimationFrame".split(" "),
+  ..."cancelAnimationFrame speechSynthesis screen CSS Image Audio AudioContext MediaRecorder".split(" "),
+  ..."MediaSource FileReader DOMParser HTMLElement Node Element Notification ClipboardItem".split(" "),
+  ..."XMLHttpRequest MutationObserver ResizeObserver IntersectionObserver FileSystemObserver".split(" "),
+  ..."gtag require process arguments undefined".split(" "),
+]);
+// Names the original app also uses without declaring them. Kept as they are.
+const ORIGINAL_UNDEFINED_NAMES = { "features/providers/openai/retrieveOpenAIResponse.js": ["model"] };
 const errors = [];
 const info = { defaultImports: 0, namespaceImports: 0, reExports: 0, dynamicImports: 0, packageImports: 0, cycles: 0 };
 
@@ -101,7 +110,12 @@ for (const f of files) {
       const spec = node.source.value;
       if (spec.startsWith(".")) {
         const wants = node.specifiers.map((s) =>
-          s.type === "ImportDefaultSpecifier" ? "default" : s.type === "ImportNamespaceSpecifier" ? "*" : s.imported.name ?? s.imported.value);
+          s.type === "ImportDefaultSpecifier"
+            ? "default"
+            : s.type === "ImportNamespaceSpecifier"
+              ? "*"
+              : (s.imported.name ?? s.imported.value),
+        );
         info.defaultImports += wants.filter((w) => w === "default").length;
         info.namespaceImports += wants.filter((w) => w === "*").length;
         pending.push({ from: f, spec, wants, kind: "import" });
@@ -110,7 +124,8 @@ for (const f of files) {
       if (node.source) {
         info.reExports++;
         const spec = node.source.value;
-        if (spec.startsWith(".")) pending.push({ from: f, spec, wants: node.specifiers.map((s) => s.local.name), kind: "re-export" });
+        if (spec.startsWith("."))
+          pending.push({ from: f, spec, wants: node.specifiers.map((s) => s.local.name), kind: "re-export" });
         else checkPackage(f, spec);
       }
       node.specifiers.forEach((s) => add(s.exported.name ?? s.exported.value));
@@ -132,13 +147,14 @@ for (const f of files) {
   traverse.default(ast, {
     Program(p) {
       const missing = Object.keys(p.scope.globals).filter(
-        (n) =>
-          n.length < 3 ||
-          n.startsWith("_View") ||
-          n.startsWith("dep") ||
-          (/Api\d*$|Import\d*$|View\d*$/.test(n) && !["DataView", "ArrayBufferView"].includes(n)),
+        (name) => !KNOWN_GLOBALS.has(name) && !ORIGINAL_UNDEFINED_NAMES[f]?.includes(name),
       );
       if (missing.length) errors.push([f, missing]);
+    },
+    JSXOpeningElement(p) {
+      const { name } = p.node;
+      if (name.type === "JSXIdentifier" && p.scope.getBinding(name.name)?.path.isImportNamespaceSpecifier())
+        errors.push([f, `<${name.name}> is a whole module, not a component`]);
     },
     CallExpression(p) {
       if (p.node.callee.type !== "Import") return;
@@ -188,8 +204,12 @@ errors.push(...selfCalls.errors);
 Object.assign(info, selfCalls.info);
 // Tarjan SCCs on static edges. Retain the historical DFS back-edge count
 // (cycles) for comparison; it does not count distinct cycles or components.
-const index = new Map(), low = new Map(), stack = [], active = new Set();
-const cyclic = [], visiting = new Set();
+const index = new Map(),
+  low = new Map(),
+  stack = [],
+  active = new Set();
+const cyclic = [],
+  visiting = new Set();
 function dfs(n) {
   index.set(n, index.size);
   low.set(n, index.get(n));

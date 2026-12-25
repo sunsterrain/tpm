@@ -1,6 +1,7 @@
 import { useCallback, useMemo } from "react";
 import Cookies from "js-cookie";
 import { useModelSelection } from "../../../models/useModelSelection.js";
+import { useModelSettings } from "../../../models/useModelSettings.js";
 
 export function useChatActions({
   messageHistoryRef,
@@ -18,9 +19,7 @@ export function useChatActions({
   selectedMultimodelIDs,
   setDefaultModel,
   setEnableKB,
-  setIsModelSettingsDialogOpen,
-  setIsPinnedMessagesOpen,
-  setIsChatSnapshotViewerDialogOpen,
+  dialogs,
   setIsTemporaryChat,
   setKBWelcomePopup,
   setWebSearchSources,
@@ -63,7 +62,7 @@ export function useChatActions({
     [createChatTitle, messages],
   );
   const updateIsOpen = useCallback(() => {
-    setIsPinnedMessagesOpen(true);
+    dialogs.pinnedMessages.setOpen(true);
   }, []);
   const handleOpenShareChatPopup = useCallback(() => {
     onOpenShareChatPopup?.(chatID);
@@ -88,11 +87,14 @@ export function useChatActions({
   );
   const handleViewSnapshot = useCallback((snapshotID) => {
     setSnapshotID(snapshotID);
-    setIsChatSnapshotViewerDialogOpen(true);
+    dialogs.chatSnapshot.setOpen(true);
   }, []);
-  const handleModelSettingsClick = useCallback(() => {
-    setIsModelSettingsDialogOpen(true);
-  }, []);
+  const modelSettings = useModelSettings({
+    dialog: dialogs.modelSettings,
+    selectModel,
+    setSelectedModelIDs: setSelectedMultimodelIDs,
+    focusTextInput,
+  });
   function setKnowledgeBaseEnabled(enableKB2) {
     if (Cookies.get("typingmindcloud_token")) {
       setEnableKB(enableKB2);
@@ -105,8 +107,8 @@ export function useChatActions({
   return {
     availableProviderToolIDs,
     handleMessageSelected,
-    handleModelSettingsClick,
     handleModelsSelected,
+    modelSettings,
     handleRegenerateTitleClicked,
     handleViewSnapshot,
     handleWebSearchSourcesClick,

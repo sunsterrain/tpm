@@ -1,25 +1,15 @@
 import { AttachmentTextExtractionView } from "./AttachmentTextExtraction.js";
-import {
-  MAX_TEXT_RANGE_LINES,
-  MAX_TEXT_RANGE_CHARACTERS,
-} from "./TextRangeExtractor.js";
-import {
-  DOCUMENT_FILE_FORMAT,
-  getFileFormat,
-} from "./FileFormatAndMimeUtilities.js";
+import { MAX_TEXT_RANGE_LINES, MAX_TEXT_RANGE_CHARACTERS } from "./TextRangeExtractor.js";
+import { DOCUMENT_FILE_FORMAT, getFileFormat } from "./FileFormatAndMimeUtilities.js";
 import { formatAttachmentDescription } from "./AttachmentPromptFormatter.js";
-import { ATTACHMENT_COMMANDS } from "../../shared/constants/ApplicationConstants.js";
+import { ATTACHMENT_COMMANDS } from "./attachmentsPlugin.js";
 import { toAttachmentReference } from "./AttachmentReferenceResolver.js";
 import { isImageMimeTypeSupported } from "../models/ModelImageMimeSupport.js";
 
 export class AttachmentCommandError extends Error {}
 
 const paramsGetAttachmentsByIDs = ({ parsedParams, allowed, name }) => {
-  if (
-    !parsedParams ||
-    typeof parsedParams != "object" ||
-    Array.isArray(parsedParams)
-  )
+  if (!parsedParams || typeof parsedParams != "object" || Array.isArray(parsedParams))
     throw new AttachmentCommandError(`${name} must be an object.`);
   const filtered = Object.keys(parsedParams).filter(
     (parsedParamKey) => !allowed.includes(parsedParamKey),
@@ -121,9 +111,7 @@ const handleAttachmentParams = async ({
     !Number.isSafeInteger(startColumn) ||
     startColumn < 1
   )
-    throw new AttachmentCommandError(
-      "startLine and startColumn must be positive integers.",
-    );
+    throw new AttachmentCommandError("startLine and startColumn must be positive integers.");
   if (
     (!matches || endLine !== undefined) &&
     (!Number.isSafeInteger(endLine) || endLine < startLine)
@@ -143,16 +131,15 @@ const handleAttachmentParams = async ({
     );
   if (typeof includeLineNumbers != "boolean")
     throw new AttachmentCommandError("includeLineNumbers must be a boolean.");
-  const { parseAttachmentTextWithCache } = await import(
-    "./AttachmentTextExtraction.js"
-  ).then((module) => module.AttachmentTextExtractionApi);
+  const { parseAttachmentTextWithCache } = await import("./AttachmentTextExtraction.js").then(
+    (module) => module.AttachmentTextExtractionApi,
+  );
   try {
     const { rawText } = await parseAttachmentTextWithCache(attachment, {
       cacheController,
       blobStorageController,
     });
-    if (typeof rawText != "string")
-      throw Error("This file has no extractable text.");
+    if (typeof rawText != "string") throw Error("This file has no extractable text.");
     return AttachmentTextExtractionView(rawText, {
       ...attachment,
       includeFullText: false,
@@ -195,21 +182,13 @@ export const handleParamsGetAttachmentsByIDs = async ({
   } catch (error) {
     throw new AttachmentCommandError("Invalid attachment command JSON.");
   }
-  if (
-    !parsedParams ||
-    typeof parsedParams != "object" ||
-    Array.isArray(parsedParams)
-  )
-    throw new AttachmentCommandError(
-      "Attachment command parameters must be an object.",
-    );
+  if (!parsedParams || typeof parsedParams != "object" || Array.isArray(parsedParams))
+    throw new AttachmentCommandError("Attachment command parameters must be an object.");
   const { command, attachmentID } = parsedParams;
-  if (typeof command != "string")
-    throw new AttachmentCommandError("command must be a string.");
+  if (typeof command != "string") throw new AttachmentCommandError("command must be a string.");
   if (command === ATTACHMENT_COMMANDS.HELP) return text;
   const _ =
-    Object.hasOwn(ATTACHMENT_COMMAND_HANDLERS, command) &&
-    ATTACHMENT_COMMAND_HANDLERS[command];
+    Object.hasOwn(ATTACHMENT_COMMAND_HANDLERS, command) && ATTACHMENT_COMMAND_HANDLERS[command];
   if (!_)
     throw new AttachmentCommandError(
       `Unknown command "${command}". Supported commands: ${Object.values(ATTACHMENT_COMMANDS).join(", ")}.`,
@@ -222,12 +201,7 @@ export const handleParamsGetAttachmentsByIDs = async ({
         : null;
   paramsGetAttachmentsByIDs({
     parsedParams,
-    allowed: [
-      "task_description",
-      "command",
-      "attachmentID",
-      ...(name ? [name] : []),
-    ],
+    allowed: ["task_description", "command", "attachmentID", ...(name ? [name] : [])],
     name: `parameters for ${command}`,
   });
   if (name) {
@@ -241,9 +215,7 @@ export const handleParamsGetAttachmentsByIDs = async ({
     });
   }
   if (typeof attachmentID != "string" || !attachmentID.trim())
-    throw new AttachmentCommandError(
-      "attachmentID must be a non-empty string.",
-    );
+    throw new AttachmentCommandError("attachmentID must be a non-empty string.");
   const [attachment] = (await getAttachmentsByIDs?.([attachmentID])) || [];
   if (!attachment)
     throw new AttachmentCommandError(

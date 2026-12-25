@@ -1,0 +1,56 @@
+import { Column } from "../../../shared/ui/Column.jsx";
+import { PlansText, PaddleTotalRow } from "../CloudSyncPaddleSubscriptionItemElements.jsx";
+import { Trans } from "@lingui/react";
+import { SplitRow } from "../../../shared/ui/SplitRow.jsx";
+import { Text } from "../../../shared/ui/Text.jsx";
+import { formatPaddleAmount } from "../accountHelpers.js";
+
+/** The plans in the subscription and their total. */
+export function SubscriptionPlanSummary({
+  subscriptionItems,
+  currencyCode,
+  total,
+  billingIntervalLabel,
+}) {
+  return (
+    <Column gap="2">
+      <PlansText>
+        <Trans id="lWy5a1" /* Plans */ />
+      </PlansText>
+      <Column gap="1.5" textSize="sm" tone="heading">
+        {subscriptionItems.map((subscriptionItem, index) => (
+          <SplitRow align="start" gap="3" key={subscriptionItem.product?.id || index}>
+            <Text minZero breakWords>
+              {subscriptionItem.product?.name || <Trans id="HX5SVx" /* Item */ />}
+              {subscriptionItem.quantity > 1 ? (
+                <Text tone="soft">
+                  {" "}
+                  {"× "}
+                  {subscriptionItem.quantity}
+                </Text>
+              ) : null}
+            </Text>
+            <Text noShrink tabular>
+              {formatPaddleAmount(
+                Number(subscriptionItem.price?.unitPrice?.amount || 0) *
+                  (subscriptionItem.quantity || 1),
+                subscriptionItem.price?.unitPrice?.currencyCode || currencyCode,
+              )}
+            </Text>
+          </SplitRow>
+        ))}
+        <PaddleTotalRow>
+          <span>
+            <Trans id="72c5Qo" /* Total */ />
+          </span>
+          <span className="tabular-nums">
+            {formatPaddleAmount(total, currencyCode)}
+            <Text tone="soft" weight="normal">
+              {billingIntervalLabel}
+            </Text>
+          </span>
+        </PaddleTotalRow>
+      </Column>
+    </Column>
+  );
+}

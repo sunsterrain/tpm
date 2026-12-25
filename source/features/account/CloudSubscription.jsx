@@ -1,3 +1,7 @@
+import { PlanSelectionStep } from "./cloud-subscription/PlanSelectionStep.jsx";
+import { PlanChangePreviewStep } from "./cloud-subscription/PlanChangePreviewStep.jsx";
+import { SubscriptionPlanSummary } from "./cloud-subscription/SubscriptionPlanSummary.jsx";
+import { BillingPortalDialog } from "./cloud-subscription/BillingPortalDialog.jsx";
 import { CloudSyncPaddleSubscriptionItem } from "./CloudSyncPaddleSubscriptionItem.jsx";
 import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
 import {
@@ -8,7 +12,7 @@ import {
 } from "./accountHelpers.js";
 import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.js";
 import { resolveApiOrigin } from "../../services/api/appUrls.js";
-import { CLOUD_STORAGE_ADDON_OPTIONS } from "../../shared/constants/ApplicationConstants.js";
+import { CLOUD_STORAGE_ADDON_OPTIONS } from "./cloudStorageAddOns.js";
 import { useLingui, Trans } from "@lingui/react";
 import Cookies from "js-cookie";
 import { useRef, useState } from "react";
@@ -29,32 +33,30 @@ function formatBillingInterval({ i18n, interval, count = 1 }) {
 export function CloudSubscription({ subscription }) {
   const { i18n } = useLingui();
   const i18nLocale = resolveI18nLocale(i18n);
-  const [isR, setIsR] = useState(false);
-  const [text, setText] = useState("");
+  const [isOpeningBillingPortal, setIsOpeningBillingPortal] = useState(false);
+  const [billingPortalError, setBillingPortalError] = useState("");
   const [isPlanEditorOpen, setIsPlanEditorOpen] = useState(false);
   const [step, setStep] = useState("select");
   const [selectedPriceID, setSelectedPriceID] = useState(null);
-  const [isP, setIsP] = useState(false);
-  const [errorText, setErrorText] = useState("");
-  const [responseData, setResponseData] = useState(null);
+  const [isPreviewLoading, setIsPreviewLoading] = useState(false);
+  const [previewError, setPreviewError] = useState("");
+  const [planChange, setPlanChange] = useState(null);
   const [isUpdating, setIsUpdating] = useState(false);
-  const [errorMessage, setErrorMessage] = useState("");
-  const [_, setQuantity] = useState(1);
-  const divRef = useRef(null);
-  const [selectedPlanIndex, setSelectedPlanIndex] = useState(0);
-  const [responseDataUrl, setResponseDataUrl] = useState(null);
+  const [planChangeError, setPlanChangeError] = useState("");
+  const [selectedQuantity, setSelectedQuantity] = useState(1);
+  const planSelectionRef = useRef(null);
+  const [previewMinHeight, setPreviewMinHeight] = useState(0);
+  const [billingPortalURL, setBillingPortalURL] = useState(null);
   const subscriptionItems = subscription?.items || [];
   const item = subscriptionItems[0] || null;
-  const id = item?.price?.id;
+  const currentPriceID = item?.price?.id;
   const quantity = item?.quantity || 1;
   const status = subscription?.status;
-  const matches = subscription?.scheduledChange?.action === "cancel";
-  const isActive = status === "active" && !matches;
-  const isCanceled = status === "canceled" || matches;
-  const filtered = CLOUD_STORAGE_ADDON_OPTIONS.filter(
-    (addonOption) => addonOption.priceId,
-  );
-  const isCurrentPlanSelected = selectedPriceID === id && _ === quantity;
+  const isScheduledToCancel = subscription?.scheduledChange?.action === "cancel";
+  const isActive = status === "active" && !isScheduledToCancel;
+  const isCanceled = status === "canceled" || isScheduledToCancel;
+  const availablePlans = CLOUD_STORAGE_ADDON_OPTIONS.filter((plan) => plan.priceId);
+  const isCurrentPlanSelected = selectedPriceID === currentPriceID && selectedQuantity === quantity;
   const billingCycle = subscription?.billingCycle;
   const billingIntervalLabel = billingCycle
     ? handleI18nInterval({
@@ -64,108 +66,132 @@ export function CloudSubscription({ subscription }) {
       })
     : "";
   const total = subscriptionItems.reduce(
-    (accumulator, dataEntry) =>
-      accumulator +
-      Number(dataEntry?.price?.unitPrice?.amount || 0) *
-        (dataEntry?.quantity || 1),
+    (sum, subscriptionItem) =>
+      sum +
+      Number(subscriptionItem?.price?.unitPrice?.amount || 0) * (subscriptionItem?.quantity || 1),
     0,
   );
-  const currencyCode =
-    subscription?.currencyCode || item?.price?.unitPrice?.currencyCode || "USD";
-  const handleThemedButtonClick = async () => {
-    setIsR(true);
-    setText("");
+  const currencyCode = subscription?.currencyCode || item?.price?.unitPrice?.currencyCode || "USD";
+  const openBillingPortal = async () => {
+    setIsOpeningBillingPortal(true);
+    setBillingPortalError("");
     try {
-      const response = await fetch(
-        resolveApiOrigin() + "/api/cloud/subscriptions/paddle-manage",
-        {
-          body: JSON.stringify({
-            subscriptionId: subscription.id,
-          }),
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
-          },
-          method: "POST",
+      const response = await fetch(resolveApiOrigin() + "/api/cloud/subscriptions/paddle-manage", {
+        body: JSON.stringify({
+          subscriptionId: subscription.id,
+        }),
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
         },
-      );
+        method: "POST",
+      });
       if (response.status >= 400) {
         const responseData = await response.json();
-        setText(
+        setBillingPortalError(
           handleI18nMessage({
             i18n,
             message: responseData.userMessage,
           }) || i18n._(somethingWentWrongMessage),
         );
-        setIsR(false);
+        setIsOpeningBillingPortal(false);
         return;
       }
       if (!response.ok) {
-        setText(i18n._(somethingWentWrongMessage));
-        setIsR(false);
+        setBillingPortalError(i18n._(somethingWentWrongMessage));
+        setIsOpeningBillingPortal(false);
         return;
       }
       const responseData = await response.json();
       if (!responseData?.url) {
-        setText(i18n._(somethingWentWrongMessage));
-        setIsR(false);
+        setBillingPortalError(i18n._(somethingWentWrongMessage));
+        setIsOpeningBillingPortal(false);
         return;
       }
-      setResponseDataUrl(responseData.url);
+      setBillingPortalURL(responseData.url);
     } catch (error) {
-      setText(i18n._(somethingWentWrongMessage));
+      setBillingPortalError(i18n._(somethingWentWrongMessage));
       console.error(error);
     }
-    setIsR(false);
+    setIsOpeningBillingPortal(false);
   };
-  const startCheckout = async ({ priceId, quantity }) => {
-    setIsP(true);
-    setErrorText("");
-    setResponseData(null);
+  const loadPlanPreview = async ({ priceId, quantity }) => {
+    setIsPreviewLoading(true);
+    setPreviewError("");
+    setPlanChange(null);
     try {
-      const response = await fetch(
-        resolveApiOrigin() + "/api/cloud/subscriptions/paddle-preview",
-        {
-          body: JSON.stringify({
-            subscriptionId: subscription.id,
-            priceId,
-            quantity,
-          }),
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
-          },
-          method: "POST",
+      const response = await fetch(resolveApiOrigin() + "/api/cloud/subscriptions/paddle-preview", {
+        body: JSON.stringify({
+          subscriptionId: subscription.id,
+          priceId,
+          quantity,
+        }),
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer " + Cookies.get("typingmindcloud_token"),
         },
-      );
+        method: "POST",
+      });
       if (response.status >= 400) {
         const responseData = await response.json();
-        setErrorText(
+        setPreviewError(
           handleI18nMessage({
             i18n,
             message: responseData.userMessage,
           }) || i18n._(somethingWentWrongMessage),
         );
-        setIsP(false);
+        setIsPreviewLoading(false);
         return;
       }
       if (!response.ok) {
-        setErrorText(i18n._(somethingWentWrongMessage));
-        setIsP(false);
+        setPreviewError(i18n._(somethingWentWrongMessage));
+        setIsPreviewLoading(false);
         return;
       }
-      const responseData = await response.json();
-      setResponseData(responseData);
+      setPlanChange(await response.json());
     } catch (error) {
-      setErrorText(i18n._(somethingWentWrongMessage));
+      setPreviewError(i18n._(somethingWentWrongMessage));
       console.error(error);
     }
-    setIsP(false);
+    setIsPreviewLoading(false);
+  };
+  const togglePlanEditor = () => {
+    setIsPlanEditorOpen((wasOpen) => !wasOpen);
+    setStep("select");
+    setSelectedPriceID(null);
+    setSelectedQuantity(1);
+    setPlanChange(null);
+    setPreviewError("");
+  };
+  const selectPlan = (priceId) => {
+    setSelectedPriceID(priceId);
+    setSelectedQuantity(priceId === currentPriceID ? quantity : 1);
+    setPlanChangeError("");
+    setPlanChange(null);
+    setPreviewError("");
   };
   const changeQuantity = (nextQuantity) => {
-    setQuantity(nextQuantity);
-    setResponseData(null);
-    setErrorText("");
+    setSelectedQuantity(nextQuantity);
+    setPlanChange(null);
+    setPreviewError("");
+  };
+  const previewSelectedPlan = () => {
+    if (selectedPriceID && !isCurrentPlanSelected) {
+      if (planSelectionRef.current) {
+        setPreviewMinHeight(planSelectionRef.current.offsetHeight);
+      }
+      setStep("preview");
+      loadPlanPreview({
+        priceId: selectedPriceID,
+        quantity: selectedQuantity,
+      });
+    }
+  };
+  const returnToPlanSelection = () => {
+    setStep("select");
+    setPlanChange(null);
+    setPreviewError("");
+    setPlanChangeError("");
   };
   const confirmPlanChange = async () => {
     if (
@@ -177,7 +203,7 @@ export function CloudSubscription({ subscription }) {
       )
     ) {
       setIsUpdating(true);
-      setErrorMessage("");
+      setPlanChangeError("");
       try {
         const response = await fetch(
           resolveApiOrigin() + "/api/cloud/subscriptions/paddle-change-plan",
@@ -185,7 +211,7 @@ export function CloudSubscription({ subscription }) {
             body: JSON.stringify({
               subscriptionId: subscription.id,
               priceId: selectedPriceID,
-              quantity: _,
+              quantity: selectedQuantity,
             }),
             headers: {
               "Content-Type": "application/json",
@@ -196,7 +222,7 @@ export function CloudSubscription({ subscription }) {
         );
         if (response.status >= 400) {
           const responseData = await response.json();
-          setErrorMessage(
+          setPlanChangeError(
             handleI18nMessage({
               i18n,
               message: responseData.userMessage,
@@ -206,61 +232,59 @@ export function CloudSubscription({ subscription }) {
           return;
         }
         if (!response.ok) {
-          setErrorMessage(i18n._(somethingWentWrongMessage));
+          setPlanChangeError(i18n._(somethingWentWrongMessage));
           setIsUpdating(false);
           return;
         }
         setIsPlanEditorOpen(false);
         setSelectedPriceID(null);
-        setResponseData(null);
+        setPlanChange(null);
         window.location.reload();
       } catch (error) {
-        setErrorMessage(i18n._(somethingWentWrongMessage));
+        setPlanChangeError(i18n._(somethingWentWrongMessage));
         console.error(error);
       }
       setIsUpdating(false);
     }
   };
-  const formatPaddleAmountResult = responseData?.updateSummary?.result
+  const resultCharge = planChange?.updateSummary?.result
     ? formatPaddleAmount(
-        responseData.updateSummary.result.amount,
-        responseData.updateSummary.result.currencyCode,
+        planChange.updateSummary.result.amount,
+        planChange.updateSummary.result.currencyCode,
       )
     : "";
-  const totals = responseData?.recurringTransactionDetails?.totals;
-  const recurringCharge = totals
-    ? formatPaddleAmount(totals.total, totals.currencyCode)
-    : "";
-  const recurringInterval = responseData?.billingCycle
+  const totals = planChange?.recurringTransactionDetails?.totals;
+  const recurringCharge = totals ? formatPaddleAmount(totals.total, totals.currencyCode) : "";
+  const recurringInterval = planChange?.billingCycle
     ? formatBillingInterval({
         i18n,
-        interval: responseData.billingCycle.interval,
-        count: responseData.billingCycle.frequency,
+        interval: planChange.billingCycle.interval,
+        count: planChange.billingCycle.frequency,
       })
     : "";
-  const localeDateString = responseData?.nextBilledAt
-    ? new Date(responseData.nextBilledAt).toLocaleDateString(i18nLocale)
+  const nextBilledDate = planChange?.nextBilledAt
+    ? new Date(planChange.nextBilledAt).toLocaleDateString(i18nLocale)
     : "";
-  let message = (
+  let resultSummary = (
     <Trans
       id="UdJnCk"
       /* Result: Your payment method will be charged <0>{resultCharge}</0> now. */ values={{
-        resultCharge: formatPaddleAmountResult,
+        resultCharge,
       }}
       components={{
         0: <strong />,
       }}
     />
   );
-  if (totals && responseData?.billingCycle && localeDateString) {
-    message = (
+  if (totals && planChange?.billingCycle && nextBilledDate) {
+    resultSummary = (
       <Trans
         id="ObsaEi"
         /* Result: Your payment method will be charged <0>{resultCharge}</0> now, and then <1>{recurr... */ values={{
-          resultCharge: formatPaddleAmountResult,
+          resultCharge,
           recurringCharge,
           recurringInterval,
-          nextBilledDate: localeDateString,
+          nextBilledDate,
         }}
         components={{
           0: <strong />,
@@ -269,12 +293,12 @@ export function CloudSubscription({ subscription }) {
         }}
       />
     );
-  } else if (totals && responseData?.billingCycle) {
-    message = (
+  } else if (totals && planChange?.billingCycle) {
+    resultSummary = (
       <Trans
         id="--pJcP"
         /* Result: Your payment method will be charged <0>{resultCharge}</0> now, and then <1>{recurr... */ values={{
-          resultCharge: formatPaddleAmountResult,
+          resultCharge,
           recurringCharge,
           recurringInterval,
         }}
@@ -288,47 +312,61 @@ export function CloudSubscription({ subscription }) {
   return (
     <CloudSyncPaddleSubscriptionItem
       subscription={subscription}
-      matches={isCanceled}
+      isCancelled={isCanceled}
       isActive={isActive}
       i18n={i18n}
-      status={status}
-      setIsPlanEditorOpen={setIsPlanEditorOpen}
-      setStep={setStep}
-      setState={setSelectedPriceID}
-      setQuantity={setQuantity}
-      y={setResponseData}
-      setText={setErrorText}
-      handleThemedButtonClick={handleThemedButtonClick}
-      r={isR}
-      subscriptionItems={subscriptionItems}
-      currencyCode={currencyCode}
-      total={total}
-      billingIntervalLabel={billingIntervalLabel}
       i18nLocale={i18nLocale}
-      isPlanEditorOpen={isPlanEditorOpen}
-      x={step}
-      divRef={divRef}
-      filtered={filtered}
-      selectedPriceID={selectedPriceID}
-      setErrorMessage={setErrorMessage}
-      priceId={id}
-      quantity={quantity}
-      selectedQuantity={_}
-      changeQuantity={changeQuantity}
-      isCurrentPlanSelected={isCurrentPlanSelected}
-      setCount={setSelectedPlanIndex}
-      el={startCheckout}
-      p={isP}
-      count={selectedPlanIndex}
-      errorText={errorText}
-      responseData={responseData}
-      message={message}
-      confirmPlanChange={confirmPlanChange}
-      isUpdating={isUpdating}
-      errorMessage={errorMessage}
-      d={text}
-      responseDataUrl={responseDataUrl}
-      setResponseDataUrl={setResponseDataUrl}
+      status={status}
+      onTogglePlanEditor={togglePlanEditor}
+      onManageBilling={openBillingPortal}
+      isOpeningBillingPortal={isOpeningBillingPortal}
+      billingPortalError={billingPortalError}
+      planSummary={
+        subscriptionItems.length > 0 ? (
+          <SubscriptionPlanSummary
+            subscriptionItems={subscriptionItems}
+            currencyCode={currencyCode}
+            total={total}
+            billingIntervalLabel={billingIntervalLabel}
+          />
+        ) : null
+      }
+      planEditor={
+        !isPlanEditorOpen ? null : step === "select" ? (
+          <PlanSelectionStep
+            containerRef={planSelectionRef}
+            availablePlans={availablePlans}
+            selectedPriceID={selectedPriceID}
+            subscription={subscription}
+            onSelectPlan={selectPlan}
+            currentPriceID={currentPriceID}
+            i18n={i18n}
+            selectedQuantity={selectedQuantity}
+            changeQuantity={changeQuantity}
+            isCurrentPlanSelected={isCurrentPlanSelected}
+            onNext={previewSelectedPlan}
+          />
+        ) : (
+          <PlanChangePreviewStep
+            isPreviewLoading={isPreviewLoading}
+            minHeight={previewMinHeight}
+            previewError={previewError}
+            planChange={planChange}
+            i18nLocale={i18nLocale}
+            resultSummary={resultSummary}
+            onBack={returnToPlanSelection}
+            confirmPlanChange={confirmPlanChange}
+            isUpdating={isUpdating}
+            planChangeError={planChangeError}
+          />
+        )
+      }
+      billingPortalDialog={
+        <BillingPortalDialog
+          billingPortalURL={billingPortalURL}
+          setBillingPortalURL={setBillingPortalURL}
+        />
+      }
     />
   );
 }

@@ -2,8 +2,8 @@ import { useCallback, useMemo } from "react";
 import {
   SEARCH_KB_PLUGIN,
   READ_KB_DOCUMENT_PLUGIN,
-  ATTACHMENTS_PLUGIN,
 } from "../../../../shared/constants/ApplicationConstants.js";
+import { ATTACHMENTS_PLUGIN } from "../../../attachments/attachmentsPlugin.js";
 import { SKILLS_PLUGIN } from "../../../agents/skills.js";
 import { MEMORY_PLUGIN } from "../../../agents/MemoryCommandRuntime.js";
 import BuiltInPluginCatalog from "../../../plugins/catalog/BuiltInPluginCatalog.js";

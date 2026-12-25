@@ -22,7 +22,7 @@ export function useActiveChatSettings({
   numberOfMessagesToLoad: int,
   usesManagedKeysOnly,
   isNewChat,
-  isOutputSettingsDialogOpen: showOutputSettings,
+  showOutputSettings,
   isTemporaryChat,
   messages,
   modelInfo,

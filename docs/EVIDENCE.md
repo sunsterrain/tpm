@@ -288,3 +288,7 @@ Digest `deb07efefbbc4346100550638c7f5706fa7a2c2c7c26fc1d1df6c8c5b058b06d`. Unit 
 ## Composer, feature UI folders, import rules, grouped props (2026-12-25)
 
 Digest `0729874aba3f06dd26ad75c803d468983c8df4fcd007d5df189b45c82581010e`. Unit tests 341 of 341, `audit-source` 2190 files and 0 issues, orphans 0, `check-architecture` (0 import rule violations, 1 loop of 7 files, widest call 73 props), build, `npm test` (2701, 417, 2636 on both sides), `test-send`, `test-models` and `test-start` passed in the Linux sandbox (Node 24). `test-messages` passed five times in a row after one earlier run that did not finish with a match; its cause is unknown. Not run: `test-account`, `recover`.
+
+## Types, smaller screens, no import loops or exceptions (2026-12-25)
+
+Digest `fbef5a47c2c10300cc95ad900bfe0c857134b057a08e8adfb0b46df6e20e7635`. Run on this tree: `typecheck`, `audit-source` 2225 files and 0 issues, orphans 0, `check-architecture` (0 import rule violations and no exceptions, 0 loops, widest call 62 props). Not run on this tree: build, unit tests, every browser comparison, `recover`. They go to the owner with `tpm-rebuild-12.zip`. Results from earlier states of this round, and what they do not cover, are in HANDOFF section 24.

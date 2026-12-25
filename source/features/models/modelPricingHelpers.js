@@ -1,6 +1,11 @@
+// @ts-check
+/** @typedef {import("../../shared/types").TokenUsage} TokenUsage */
+/** @typedef {import("../../shared/types").UsageRecord} UsageRecord */
+
 import { modelPricing } from "../providers/ProviderCatalog.js";
 import { roundTokenUsage } from "../chat/generation/tokenUsageHelpers.js";
 
+/** Works out what one request cost. @param {UsageRecord} usage @returns {TokenUsage & { totalCachedTokens: number, totalReasoningTokens: number }} */
 export const getModelPrice = (usage) => {
   const prompt = usage.modelInfo?.pricePerMillionTokens?.prompt;
   const completion = usage.modelInfo?.pricePerMillionTokens?.completion;
@@ -9,8 +14,7 @@ export const getModelPrice = (usage) => {
   const options = {
     prompt: typeof prompt != "number" ? 0 : prompt / 1e3,
     completion: typeof completion != "number" ? 0 : completion / 1e3,
-    cache_creation:
-      typeof cache_creation != "number" ? 0 : cache_creation / 1e3,
+    cache_creation: typeof cache_creation != "number" ? 0 : cache_creation / 1e3,
     cache_read: typeof cache_read != "number" ? 0 : cache_read / 1e3,
   };
   let messageTokens = 0;
@@ -75,8 +79,7 @@ export const getModelPrice = (usage) => {
     cache_read_input_tokens,
     thinking_tokens,
   });
-  const reasoning_tokens =
-    usage.usage?.completion_tokens_details?.reasoning_tokens || 0;
+  const reasoning_tokens = usage.usage?.completion_tokens_details?.reasoning_tokens || 0;
   if (usage.type === "message") {
     messageTokens += totalTokens;
     messageCostUSD += totalCostUSD;

@@ -51,7 +51,7 @@ import { defaultSystemPrompt } from "../chat/generation/prompts.js";
 import { cloneValue } from "../../shared/utils/data.js";
 import { createShortId } from "../../shared/utils/text.js";
 import { migrateUserProfileAPIKeys } from "../../services/storage/legacyStorage.js";
-import { defaultUnpinnedActions } from "../chat/chatActions.jsx";
+import { defaultUnpinnedActions } from "../../shared/constants/defaultUnpinnedActions.js";
 import { SKILL_RESOURCE_TYPE } from "../../shared/constants/ApplicationConstants.js";
 import BuiltInPluginCatalog from "../plugins/catalog/BuiltInPluginCatalog.js";
 import { v4 as uuidv4 } from "uuid";

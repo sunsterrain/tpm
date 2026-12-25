@@ -29,6 +29,7 @@ import { useChatModel } from "./useChatModel.js";
 import { useDraftAttachments } from "./useDraftAttachments.js";
 import { useOutputSettings } from "./useOutputSettings.js";
 import { useComposerPreferences } from "./useComposerPreferences.js";
+import { useComposerDialogs } from "./useComposerDialogs.js";
 import { useSidePanel } from "./useSidePanel.js";
 import { useArtifactSelection } from "../actions/useArtifactSelection.js";
 import { useAvailablePlugins } from "../../../agents/SkillArchiveUtilities.js";
@@ -71,7 +72,6 @@ export function useChatComposerState({
     preloadChatData?.attachmentRegistry || {},
   );
   const [chatTitle, setChatTitle] = useState(preloadChatData?.chatTitle || "");
-  const [isAppDialogOpen, setIsAppDialogOpen] = useState(false);
   const [pluginInputRequest, setPluginInputRequest] = useState(null);
   const [isHeaderBusy, setIsHeaderBusy] = useState(false);
   const persistMessages = useCallback(
@@ -108,6 +108,9 @@ export function useChatComposerState({
   const [estimatedCost, setEstimatedCost] = useState(preloadChatData?.tokenUsage);
   const [persisted, setPersisted] = useState(!!preloadChatData);
   const [deltaMessage, setDeltaMessage] = useState({});
+  const dialogs = useComposerDialogs({
+    initiallyOpen: { outputSettings: preloadChatData?.chatParams?.showOutputSettings || "" },
+  });
   const composerState = {
     ...useComposerPreferences({ defaultEditingIndex }),
     ...useOutputSettings(preloadChatData?.chatParams),
@@ -129,7 +132,6 @@ export function useChatComposerState({
   const [inputQueue, setInputQueue] = useState([]);
   const [showEstimatedCost] = useShowEstimatedCost(false);
   const [isMessageSplitEnabled, setIsMessageSplitEnabled] = useState(true);
-  const [isChatLimitsDialogOpen, setIsChatLimitsDialogOpen] = useState(false);
   const [pinArtifacts, setPinArtifacts] = usePinArtifacts(true);
   const [contextResults, setContextResults] = useState([]);
   const canUseTemporaryChats = isChatFeatureEnabled("allowTemporaryChats", chatFeatures);
@@ -200,7 +202,6 @@ export function useChatComposerState({
   const [hiddenInputActions, setHiddenInputActions] = useHiddenInputActions(
     DEFAULT_HIDDEN_COMPOSER_ACTIONS,
   );
-  const [isVoiceInputOpen, setIsVoiceInputOpen] = useState(false);
   const { renderShortcut } = useShortcutRenderer();
   const [selectMode, setSelectMode] = useState(false);
   const [selectedMessageUUIDs, setSelectedMessageUUIDs] = useState(new Set());
@@ -213,11 +214,9 @@ export function useChatComposerState({
     chatFeatures?.actionButtons !== false &&
     isChatFeatureEnabled("actionButtons.select-mode", chatFeatures);
   const numberOfMessagesToLoad = parseInt(customNumberMessagesToLoad);
-  const [isPromptPreviewOpen, setIsPromptPreviewOpen] = useState(false);
   const [selectedPrompt, setSelectedPrompt] = useState(null);
   const [enableFloatingToolbar] = useEnableFloatingToolbar(true);
   const [agentError, setAgentError] = useState(null);
-  const [isChatSnapshotViewerDialogOpen, setIsChatSnapshotViewerDialogOpen] = useState(false);
   const [snapshotID, setSnapshotID] = useState(null);
   const draftActions = useDraftActions({
     chatController,
@@ -245,12 +244,12 @@ export function useChatComposerState({
   useClickOutside(outputSettingsMenuRef, () => composerState.setIsOutputSettingsOpen(false));
   useClickOutside(characterListRef, (event) => {
     if (!characterListButtonRef.current?.contains(event.target)) {
-      composerState.setIsCharacterListOpen(false);
+      dialogs.agentList.setOpen(false);
     }
   });
   useClickOutside(promptLibraryRef, (event) => {
     if (!promptLibraryButtonRef.current?.contains(event.target)) {
-      composerState.setIsPromptLibraryOpen(false);
+      dialogs.promptLibrary.setOpen(false);
     }
   });
   const {
@@ -297,6 +296,7 @@ export function useChatComposerState({
     canUseTemporaryChats,
     character,
     composerState,
+    dialogs,
     chatTitle,
     sidePanel,
     content,
@@ -311,10 +311,8 @@ export function useChatComposerState({
     enableKB,
     estimatedCost,
     chatModel,
-    isAppDialogOpen,
     viewedCharacter,
     isMessageSplitEnabled,
-    isVoiceInputOpen,
     isHeaderBusy,
     isTextInputFocused,
     getClientSideMCPClient,
@@ -328,10 +326,7 @@ export function useChatComposerState({
     composerInput,
     shouldShowDraftEditorButton,
     isNewChat,
-    isChatLimitsDialogOpen,
     openedToolCall,
-    isPromptPreviewOpen,
-    isChatSnapshotViewerDialogOpen,
     isTemporaryChat,
     sideChats,
     canSelectMessages,
@@ -363,19 +358,14 @@ export function useChatComposerState({
     setEnableBackgroundMode,
     setEnableKB,
     setEstimatedCost,
-    setIsAppDialogOpen,
     setViewedCharacter,
     setIsMessageSplitEnabled,
-    setIsVoiceInputOpen,
     setIsHeaderBusy,
     setIsTextInputFocused,
     setIsInputMultiline,
     setHiddenInputActions,
     setInputQueue,
-    setIsChatLimitsDialogOpen,
     setOpenedToolCall,
-    setIsPromptPreviewOpen,
-    setIsChatSnapshotViewerDialogOpen,
     setIsTemporaryChat,
     setSideChats,
     setMessages,

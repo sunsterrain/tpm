@@ -16,25 +16,14 @@ export const IMPORT_RULES = [
   { from: /^shared\//, to: /^(features|application|services)\//, reason: "shared code knows nothing about the app" },
   { from: /^services\//, to: /\.[jt]sx$/, reason: "services do not import components" },
 ];
-// Known exceptions, each worth removing when the code around it is next changed. Do not add to this list casually.
-export const ALLOWED_IMPORTS = new Set([
-  // Returns search results with the match marked up, so it builds elements while searching.
-  "services/storage/chatStorageHelpers.js -> shared/ui/highlightMatches.jsx",
-  // Signing in and resetting settings both reload the chat list through the chat actions context.
-  "services/sync/SessionProvider.jsx -> application/ServerHostConfigContext.jsx",
-  "services/sync/SessionProvider.jsx -> features/chat/chatActions.jsx",
-  "services/sync/resetUserSettings.js -> features/chat/chatActions.jsx",
-  // The constants depend on the build's environment settings and one file format.
-  "shared/constants/ApplicationConstants.js -> features/attachments/FileFormatAndMimeUtilities.js",
-  "shared/constants/ApplicationConstants.js -> services/browser/RuntimeEnvironment.js",
-  "shared/constants/ApplicationConstants.js -> services/api/SharedEnvironment.js",
-]);
+// Imports that may break a rule for now, as "from -> to". Empty since the last seven were removed; keep it that way.
+export const ALLOWED_IMPORTS = new Set([]);
 
 export function analyse(sourceDir = "source") {
   const root = path.resolve(sourceDir);
   const files = fs
     .readdirSync(root, { recursive: true })
-    .filter((name) => /\.(jsx?|tsx?)$/.test(name) && !/^(out|\.next|node_modules|public)\//.test(name))
+    .filter((name) => /\.(jsx?|tsx?)$/.test(name) && !name.endsWith(".d.ts") && !/^(out|\.next|node_modules|public)\//.test(name))
     .sort();
   const known = new Set(files);
   const resolve = (from, spec) => {

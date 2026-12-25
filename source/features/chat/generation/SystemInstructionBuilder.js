@@ -9,7 +9,7 @@ import { filterSkillPlugins, buildSkillsPrompt } from "../../agents/skills.js";
 import { resolveVariableDefaults } from "../../plugins/Toolbox.js";
 import { buildMemoryScopesPrompt } from "../../agents/MemoryCommandRuntime.js";
 import { buildAttachmentsPrompt } from "../../attachments/AttachmentPromptFormatter.js";
-import { ATTACHMENTS_PLUGIN } from "../../../shared/constants/ApplicationConstants.js";
+import { ATTACHMENTS_PLUGIN } from "../../attachments/attachmentsPlugin.js";
 import { parseAttachmentWithCache } from "../../attachments/AttachmentTextExtraction.js";
 
 export const SystemInstructionBuilderView = async (
@@ -79,8 +79,7 @@ export const SystemInstructionBuilderView = async (
         ? [
             "<FILES>",
             ...items.map(
-              (item) =>
-                `<FILE_CONTENT name="${item.metadata?.name}">${item.text}</FILE_CONTENT>`,
+              (item) => `<FILE_CONTENT name="${item.metadata?.name}">${item.text}</FILE_CONTENT>`,
             ),
             "</FILES>",
           ]
@@ -114,30 +113,22 @@ export const SystemInstructionBuilderView = async (
     });
   }
   if (character?.trainingFiles?.length) {
-    const trainingAttachments = await Promise.all(
-      character.trainingFiles.map(getAttachment),
-    );
+    const trainingAttachments = await Promise.all(character.trainingFiles.map(getAttachment));
     text += buildTrainingFilesPrompt(trainingAttachments || []);
   }
   if (currentProfile?.information || currentProfile?.customInstruction) {
     text += ["\n", buildUserProfilePrompt(currentProfile), ""].join("\n");
   }
   if (plugins?.length) {
-    const filtered = plugins.filter(
-      (plugin) => plugin.dynamicContextEndpoints?.length,
-    );
+    const filtered = plugins.filter((plugin) => plugin.dynamicContextEndpoints?.length);
     text += (
       await Promise.all(
         filtered.map(async (item) => {
           let options = {};
           if (getPluginSettingValuesByUUID) {
             try {
-              const pluginSettingValuesByUUID =
-                await getPluginSettingValuesByUUID(item.uuid);
-              options = resolveVariableDefaults(
-                pluginSettingValuesByUUID,
-                item.userSettings || [],
-              );
+              const pluginSettingValuesByUUID = await getPluginSettingValuesByUUID(item.uuid);
+              options = resolveVariableDefaults(pluginSettingValuesByUUID, item.userSettings || []);
             } catch (error) {
               console.error("Failed to get plugin setting values", error);
             }
@@ -161,12 +152,9 @@ export const SystemInstructionBuilderView = async (
       )
     )
       .map((item) =>
-        [
+        ["\n", `<PLUGIN_CONTEXT name="${item.name}">`, item.context, "</PLUGIN_CONTEXT>\n"].join(
           "\n",
-          `<PLUGIN_CONTEXT name="${item.name}">`,
-          item.context,
-          "</PLUGIN_CONTEXT>\n",
-        ].join("\n"),
+        ),
       )
       .join("\n");
   }
@@ -187,8 +175,7 @@ export const SystemInstructionBuilderView = async (
       "</KNOWLEDGE_BASE_CONTEXT>\n",
     ].join("\n");
     if (!modelInfo.pluginSupported) {
-      const lastUserMessage =
-        contextVariables.lastUserMessage?.substring(0, 1e3) || "";
+      const lastUserMessage = contextVariables.lastUserMessage?.substring(0, 1e3) || "";
       text += [
         "",
         `<KNOWLEDGE_BASE_QUERY_RESULT query="${lastUserMessage}">`,
@@ -222,8 +209,7 @@ export const SystemInstructionBuilderView = async (
   }
   if (
     (modelInfo?.reasoningSupported || modelInfo?.thinkingSupported) &&
-    (modelInfo.apiType === "openai" ||
-      modelInfo.apiType === "openai-response-api") &&
+    (modelInfo.apiType === "openai" || modelInfo.apiType === "openai-response-api") &&
     modelInfo.modelID?.startsWith("o")
   ) {
     text += "\n\n`Formating re-enabled`\n\n";

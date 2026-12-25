@@ -1,12 +1,9 @@
 import { useLexicalComposerContext } from "@lexical/react/LexicalComposerContext";
-import {
-  $convertToMarkdownString,
-  $convertFromMarkdownString,
-} from "@lexical/markdown";
+import { $convertToMarkdownString, $convertFromMarkdownString } from "@lexical/markdown";
 import { $setSelection } from "lexical";
 import { $restoreEditorState } from "@lexical/utils";
 import { externalMarkdownValue } from "./canvasHelpers.js";
-import { canvasMarkdownTransformers } from "./Canvas.jsx";
+import { canvasMarkdownTransformers } from "./canvasMarkdownTransformers.js";
 import { useEffect, useRef } from "react";
 
 export function DraftSync({
@@ -24,8 +21,7 @@ export function DraftSync({
       if (
         lexicalComposerContext
           .getEditorState()
-          .read(() => $convertToMarkdownString(canvasMarkdownTransformers)) !==
-        rawContent
+          .read(() => $convertToMarkdownString(canvasMarkdownTransformers)) !== rawContent
       ) {
         lexicalComposerContext.update(
           () => {
@@ -43,13 +39,7 @@ export function DraftSync({
     () =>
       enabled
         ? lexicalComposerContext.registerUpdateListener(
-            ({
-              editorState,
-              prevEditorState,
-              dirtyElements,
-              dirtyLeaves,
-              tags,
-            }) => {
+            ({ editorState, prevEditorState, dirtyElements, dirtyLeaves, tags }) => {
               if (
                 tags.has(externalMarkdownValue) ||
                 prevEditorState.isEmpty() ||
@@ -69,11 +59,7 @@ export function DraftSync({
                 list.length > previousMarkdown.length
               ) {
                 lexicalComposerContext.update(
-                  () =>
-                    $restoreEditorState(
-                      lexicalComposerContext,
-                      prevEditorState,
-                    ),
+                  () => $restoreEditorState(lexicalComposerContext, prevEditorState),
                   {
                     tag: externalMarkdownValue,
                     discrete: true,
@@ -84,11 +70,7 @@ export function DraftSync({
               const current = rawContentRef.current;
               if (onNormalizationWarning && previousMarkdown !== current) {
                 lexicalComposerContext.update(
-                  () =>
-                    $restoreEditorState(
-                      lexicalComposerContext,
-                      prevEditorState,
-                    ),
+                  () => $restoreEditorState(lexicalComposerContext, prevEditorState),
                   {
                     tag: externalMarkdownValue,
                     discrete: true,
@@ -97,11 +79,7 @@ export function DraftSync({
                 onNormalizationWarning(() => {
                   if (rawContentRef.current === current) {
                     lexicalComposerContext.update(
-                      () =>
-                        $restoreEditorState(
-                          lexicalComposerContext,
-                          editorState,
-                        ),
+                      () => $restoreEditorState(lexicalComposerContext, editorState),
                       {
                         tag: externalMarkdownValue,
                         discrete: true,
@@ -118,13 +96,7 @@ export function DraftSync({
             },
           )
         : undefined,
-    [
-      lexicalComposerContext,
-      maxLength,
-      onChange,
-      enabled,
-      onNormalizationWarning,
-    ],
+    [lexicalComposerContext, maxLength, onChange, enabled, onNormalizationWarning],
   );
   return null;
 }

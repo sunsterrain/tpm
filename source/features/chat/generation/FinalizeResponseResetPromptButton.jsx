@@ -1,7 +1,7 @@
 import { Text } from "../../../shared/ui/Text.jsx";
 import { EditPencilIcon } from "../../../shared/icons/EditPencilIcon.jsx";
 import { useFinalizeResponseSettings } from "../chatPreferences.js";
-import { useServerHostConfig } from "../../../application/ServerHostConfigContext.jsx";
+import { useServerHostConfig } from "../../../services/api/serverHostConfig.js";
 import { FINALIZE_RESPONSES_PROMPT } from "../../../shared/constants/ApplicationConstants.js";
 import { useLingui, Trans } from "@lingui/react";
 import { useState } from "react";

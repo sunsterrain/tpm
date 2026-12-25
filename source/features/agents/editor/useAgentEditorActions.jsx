@@ -2,10 +2,7 @@ import { prepareTrainingFiles } from "./prepareTrainingFiles.js";
 import { saveAgent } from "./saveAgent.js";
 import { toast } from "react-hot-toast";
 import { networkTroubleMessage } from "../../../shared/constants/errorMessages.js";
-import {
-  isRuleMissingUserTags,
-  emptyAgentDefaults,
-} from "../agentsPageHelpers.js";
+import { isRuleMissingUserTags, emptyAgentDefaults } from "../agentsPageHelpers.js";
 import { generateAgentFields } from "./generateAgentFields.js";
 import { useEffect } from "react";
 import { DEFAULT_PROMPT_CATEGORIES } from "../../../shared/constants/ApplicationConstants.js";
@@ -13,7 +10,7 @@ import { isDeepEqual } from "../../../shared/utils/data.js";
 import { SpinnerIcon } from "../../../shared/icons/ReactIconsStrokePack.js";
 import { MagicWandIcon } from "../MagicWandIcon.js";
 import { Trans } from "@lingui/react";
-import * as HeadlessuiReact2 from "@headlessui/react";
+import { Listbox } from "@headlessui/react";
 import { AgentsEditorAutoFillModelButton } from "./AgentsEditorAutoFillModelButton.jsx";
 import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
 import { AgentsEditorAutoFillButton } from "./AgentsEditorAutoFillButton.jsx";
@@ -64,8 +61,7 @@ export function useAgentEditorActions({
     });
   const handleForEach = (items) => {
     items.forEach((item) => {
-      const text =
-        typeof item == "string" ? item : item.metadata?.memoryBlobURL;
+      const text = typeof item == "string" ? item : item.metadata?.memoryBlobURL;
       if (text?.startsWith("blob:")) {
         URL.revokeObjectURL(text);
       }
@@ -126,8 +122,7 @@ export function useAgentEditorActions({
       (dynamicContextEndpoints || []).some(
         (dynamicContextEndpoint) =>
           !dynamicContextEndpoint.name ||
-          (dynamicContextEndpoint?.source !== "static" &&
-            !dynamicContextEndpoint.url),
+          (dynamicContextEndpoint?.source !== "static" && !dynamicContextEndpoint.url),
       )
     ) {
       toast.error(
@@ -212,8 +207,7 @@ export function useAgentEditorActions({
         !(
           !character2[item] &&
           [false, "", [], {}].some(
-            (emptyValue) =>
-              JSON.stringify(emptyValue) === JSON.stringify(agentData[item]),
+            (emptyValue) => JSON.stringify(emptyValue) === JSON.stringify(agentData[item]),
           )
         ) &&
         (typeof character2[item] != "object" ||
@@ -247,9 +241,7 @@ export function useAgentEditorActions({
     };
   }, [hasUnsavedChanges]);
   const mapped = [
-    ...userCategories.filter(
-      (userCategory) => !DEFAULT_PROMPT_CATEGORIES.includes(userCategory),
-    ),
+    ...userCategories.filter((userCategory) => !DEFAULT_PROMPT_CATEGORIES.includes(userCategory)),
     ...DEFAULT_PROMPT_CATEGORIES,
   ].map((item) => ({
     id: item,
@@ -281,15 +273,12 @@ export function useAgentEditorActions({
         </span>
       </AgentsEditorAutoFillButton>
       {allowSelectModelAutoFill ? (
-        <HeadlessuiReact2
-          value={getModelToAutoFillCharacter}
-          onChange={setModelToAutoFillCharacter}
-        >
+        <Listbox value={getModelToAutoFillCharacter} onChange={setModelToAutoFillCharacter}>
           <AgentsEditorAutoFillModelButton
             availableModels={availableModels2}
             modelID={getModelToAutoFillCharacter}
           />
-        </HeadlessuiReact2>
+        </Listbox>
       ) : null}
     </fieldset>
   );

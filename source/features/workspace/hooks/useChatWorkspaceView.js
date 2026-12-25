@@ -1,4 +1,4 @@
-import { useServerHostConfig } from "../../../application/ServerHostConfigContext.jsx";
+import { useServerHostConfig } from "../../../services/api/serverHostConfig.js";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { createShortId } from "../../../shared/utils/text.js";
 import { chatStorage } from "../../../services/storage/ChatStorage.js";

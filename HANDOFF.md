@@ -8,12 +8,12 @@ Sections 4 to 8 and 10 to 23 are the record of the recovery that led up to tree 
 
 The objective is an independent, editable Next.js app, not a wrapper or a decompiled copy of third-party packages. The original browser distribution did not include source maps, server code, original folder names, author comments or a complete development manifest. Names are inferred. Passing selected tests does not establish exact original source or full behavioral equivalence.
 
-There were two jobs. The first, recovering readable source from the shipped export, ended with tree `bh` (git tag `recovery-baseline`). The second, now under way, turns that source into an application people can work on: feature folders, no import loops, smaller components. Its plan and status are in section 24.
+There were two jobs. The first, recovering readable source from the shipped export, ended with tree `bh` (git tag `recovery-baseline`). The second turns that source into an application people can work on: feature folders, no import loops, smaller components, types for the core data. The planned code changes are made; the browser checks of the last round still have to be run. Plan and status are in section 24.
 
 | State | Location | Evidence |
 |---|---|---|
 | Reference distribution | `../src/` | Static build `FyICPhe88Xy1iSb6TIEv7`. Needed for recovery and for the comparison tests, not for normal builds. |
-| Active application | `source/` | 2190 files, 0 audit issues, 0 orphans, digest `0729874aba3f06dd26ad75c803d468983c8df4fcd007d5df189b45c82581010e`. Section 24 lists what was checked. |
+| Active application | `source/` | 2225 files, 0 audit issues, 0 orphans, digest `fbef5a47c2c10300cc95ad900bfe0c857134b057a08e8adfb0b46df6e20e7635`. Section 24 lists what was checked and what still has to be run. |
 | Recovery baseline | git tag `recovery-baseline` | Tree `bh`, digest `2ddd547c37bcd26a1c3e7888386ec37841c894956009744ed7ef9be567db6779`. See [the baseline record](docs/BASELINE.md). |
 | Recovery tools | `scripts/` | Rebuild the baseline only. **Never write their output over `source/`.** |
 | Refactoring tools | `scripts/refactor.mjs`, `scripts/refactors/` | The scripted steps from the baseline to the current tree, in order. They have been applied; do not run them again. |
@@ -34,14 +34,16 @@ Open **http://localhost:3000**. In another terminal run `npm run test-start` wit
 
 | Check | What it does | Needs |
 |---|---|---|
-| `npm run test-unit` | Unit tests | some are skipped without `../src` |
+| `npm run test-unit` | Unit tests | a build (three tests read `source/out`); some are skipped without `../src` |
 | `npm run audit-source` | Every import resolves, no missing names | |
 | `npm run orphans -- --strict` | No file is unreachable from a page | |
+| `npm run typecheck` | Checks the type files in `shared/types` and the code that uses them | |
 | `npm run check-architecture` | Fails when import loops or prop lists get larger than today's limits, or a file imports across a forbidden boundary | |
 | `npm test` | Compares landing, trial, editor, mobile and 404 views with the original | a build, `../src` |
 | `npm run test-send` | Sends a message to a mocked provider and compares request and reply | a build, `../src` |
 | `npm run test-models` | Opens the model picker and compares it with the original click by click | a build, `../src` |
 | `npm run test-messages` | Edits, regenerates, deletes, queues, stops, forks and resets a chat and compares each step with the original | a build, `../src` |
+| `npm run test-editors` | Steps through the plugin and agent editors and compares each screen with the original. `-- --sweep` presses many more buttons and is known to report differences, see section 24 | a build, `../src` |
 | `npm run test-account` | Compares the signed-in screens, about 14 minutes | a build, `../src` |
 
 The comparison tests start their own servers and read `source/out`, so build first.
@@ -65,24 +67,26 @@ The comparison tests start their own servers and read `source/out`, so build fir
 | `source/application` | Providers, theme, host configuration, crash and stale-version screens. |
 | `source/features/<name>` | One folder per part of the app: its components, state, constants and data. Styled pieces that only this feature uses are in its `ui/` folder. |
 | `source/services` | `storage` (IndexedDB, localStorage, saved settings, migrations), `sync`, `api`, `browser`. |
-| `source/shared` | `ui`, `icons`, `hooks`, `utils`, `constants`: used by several features. |
+| `source/shared` | `ui`, `icons`, `hooks`, `utils`, `constants`: used by several features. `types` describes the core data (chat, message, model, provider, agent, plugin, attachment, user settings). |
 | `source/i18n`, `source/styles`, `source/public` | Translations, prebuilt CSS, media, workers and opaque toolbox payloads. |
 
 | Start here | For |
 |---|---|
 | [Home route](source/pages/index.jsx), [app](source/pages/_app.jsx), [providers](source/application/AppProviders.jsx) | Startup, suspended organization, public-chat gate, global providers. |
 | [ChatWorkspace](source/features/workspace/ChatWorkspace.jsx), [WorkspaceLayout](source/features/workspace/WorkspaceLayout.jsx) | The app shell: sidebar, active chat, dialogs. |
-| [ChatComposer](source/features/chat/composer/ChatComposer.jsx), [its hooks](source/features/chat/composer/hooks/), [its actions](source/features/chat/composer/actions/) | Writing and sending a message. State is shared through scoped contexts; each job has its own hook. |
+| [ChatComposer](source/features/chat/composer/ChatComposer.jsx), [its hooks](source/features/chat/composer/hooks/), [its actions](source/features/chat/composer/actions/) | Writing and sending a message. State is shared through scoped contexts; each job has its own hook. `useComposerDialogs` holds which dialog is open. |
 | [ModelResponseGenerator](source/features/chat/generation/ModelResponseGenerator.js), [MCPClient](source/features/chat/generation/MCPClient.js), [providers](source/features/providers/) | Streaming, tools, requests per provider (`openai`, `claude`, `gemini`). |
-| [ModelPicker](source/features/models/picker/ModelPicker.jsx), [useModelSelection](source/features/models/useModelSelection.js), [modelSelection](source/features/models/modelSelection.js) | Choosing a model. The pattern to copy: logic in a tested module, state in a hook, small components. |
+| [ModelPicker](source/features/models/picker/ModelPicker.jsx), [useModelSelection](source/features/models/useModelSelection.js), [useModelSettings](source/features/models/useModelSettings.js), [modelSelection](source/features/models/modelSelection.js) | Choosing a model. The pattern to copy: logic in a tested module, state in a hook, small components. |
 | [CustomModelEditor](source/features/models/CustomModelEditor.jsx), [AgentEditor](source/features/agents/AgentEditor.jsx), [PluginEditor](source/features/plugins/PluginEditor.jsx) | The large editors. |
-| [Canvas](source/features/canvas/Canvas.jsx), [MarkdownEditor](source/features/canvas/MarkdownEditor.jsx), [EditorToolbar](source/features/canvas/EditorToolbar.jsx), [DraftSync](source/features/canvas/DraftSync.js) | Rich editor and Markdown switching. Preserve focus, refs, undo history and update tags. |
+| [Canvas](source/features/canvas/Canvas.jsx), [MarkdownEditor](source/features/canvas/MarkdownEditor.jsx), [EditorToolbar](source/features/canvas/EditorToolbar.jsx), [DraftSync](source/features/canvas/DraftSync.js), [ImageNode](source/features/canvas/ImageNode.jsx), [CustomBlockNode](source/features/canvas/CustomBlockNode.js) | Rich editor and Markdown switching. Preserve focus, refs, undo history and update tags. |
 | [Storage](source/services/storage/Storage.js), [ChatStorage](source/services/storage/ChatStorage.js), [persistedState](source/services/storage/persistedState.js), [migrations](source/services/storage/migrations/), [sync](source/services/sync/sync.js) | Saved data. Never change stored keys, shapes or migration markers. |
 | [recovery.json](source/recovery.json) | Maps compiled modules to the files of the **baseline**. Its paths do not follow later moves. |
 
 File names: a file with one export is named after it. `*Elements.jsx` holds small styled pieces used by the component beside it, `*Helpers.js` plain functions, `*Constants.js` plain values.
 
-Rules for new code: features do not import pages; `shared` does not import features, services or the application; services do not import components (these three are enforced by `npm run check-architecture`, with seven listed exceptions in `scripts/architecture.mjs`); a styled piece used by one feature goes in that feature's `ui/`, not `shared/ui`; a name is imported from the file that declares it; no new `*Parts`, `*Sections`, `*Members` or `*Functions` folders.
+Rules for new code: features do not import pages; `shared` does not import features, services or the application; services do not import components (these three are enforced by `npm run check-architecture`, without exceptions); a styled piece used by one feature goes in that feature's `ui/`, not `shared/ui`; a name is imported from the file that declares it; no new `*Parts`, `*Sections`, `*Members` or `*Functions` folders.
+
+Headless UI's `Listbox`, `Menu` and `Transition` render no element of their own by default and hand their attributes to their child. A component placed directly inside one must pass the rest of its props on. `TransitionChild > Root` in `features/marketing/LandingPage.jsx` has not been checked for this.
 
 ## 4. Local evidence and backups
 
@@ -147,12 +151,13 @@ Keep the old source on the same filesystem so it can be restored by rename. Afte
 
 Section 24 has the detail.
 
-1. **Types (phase 7).** A small set of types for the core data: chat, message, model, provider, agent, plugin, attachment, user settings. TypeScript file by file after that, not all at once.
-2. **Widest prop lists.** `ResponseBlock` (73), `ChatComposer` (62), `AccountSecuritySectionContent` (57), `MemoizedMessageHistory` (52). Then lower the limit in `check-architecture`.
-3. **Import rule exceptions.** Seven, listed with their reasons in `scripts/architecture.mjs`.
-4. **Model feature leftovers (phase 3, optional).** `useModelSettings`, one state for the open dialog.
-5. **Canvas editor.** The last import loop, seven files.
-6. **Not covered by any test:** live AI providers, real cloud sync, licence activation, payments, offline use. Test them only with authorized test accounts.
+1. **Run the checks.** The last round changed the message view, account security, cloud subscription, plugin and agent editors, composer dialogs, canvas editor and chat search. Section 24 lists what has not been run since.
+2. **Try by hand what no test covers:** the canvas editor (images, custom blocks, switching to Markdown and back), highlighted matches in chat search, importing and resetting settings.
+3. **Button sweep differences.** `npm run test-editors -- --sweep` reported 12 differences, most of them unexplained. See section 24.
+4. **Feature components still in `shared/ui`.** Move one when the code around it changes.
+5. **Optional: TypeScript file by file.** The types are there; the application is still JavaScript.
+6. **Optional: names.** `isAppDialogOpen` and `setOpenLicenseKey` in `useChatWorkspaceView.js`, `ApplicationConstants` (a single number), the `MemoryCommandRuntime_*` constants.
+7. **Not covered by any test:** live AI providers, real cloud sync, licence activation, payments, offline use. Test them only with authorized test accounts.
 
 ## 10. Promotion record, 2026-12-21
 
@@ -428,24 +433,42 @@ The owner supplied a conversion plan (`convert.md`: "Architecture & Simplificati
 | 0. Baseline | Done | Tag `recovery-baseline`, [docs/BASELINE.md](docs/BASELINE.md). |
 | 1. Architecture measurements | Done | `npm run architecture`; `npm run check-architecture` fails when things get worse. |
 | 2. Utilities | Done | The 117 `ChatUtilitiesParts` files became modules by responsibility, with tests. Every saved setting is declared once, beside its feature. |
-| 3. Models as the pilot feature | Done, extras open | The picker is split into small pieces, its selection rules are plain tested functions, and it is compared with the original click by click. The custom model form passes its state as one `form` object. Open: `useModelSettings`, one state for the open dialog. |
+| 3. Models as the pilot feature | Done | The picker is split into small pieces, its selection rules are plain tested functions, and it is compared with the original click by click. The custom model form passes its state as one `form` object. `useModelSettings` holds the model settings; the composer has one state for the open dialog (`useComposerDialogs`). |
 | 4. Chat composer | Done | State is shared through scoped contexts instead of the layout. Generation, submission, editing and selection have their own hooks. Compared with the original by `npm run test-messages` (22 steps). |
 | 5. Feature folders | Done | `source/modules` is gone. Everything lives in the folders of section 3. |
-| Import loops (from phases 5 and 7) | Done but one | See below. |
+| Import loops (from phases 5 and 7) | Done | None left. The last one, in the canvas editor, went when its nodes and Markdown rules got their own files. |
 | 6. UI system | Done, one part open | About 310 files used by one feature moved from `shared/ui` to `features/<feature>/ui`; 31 one-line text styles became `Text`; icons live in `shared/icons`. Open: feature components still in `shared/ui` need a look when the code around them changes. |
-| 7. TypeScript and enforcement | Half done | Import rules, loop size and prop count are enforced. **Not started:** types for the core data (chat, message, model, provider, settings). |
+| 7. TypeScript and enforcement | Done as planned | Import rules (no exceptions), loops and prop count are enforced. The core data is described in `shared/types` and checked by `npm run typecheck`. Converting files to TypeScript is a later option. |
 
 | Measure | Baseline | Now |
 |---|---|---|
-| Files | 2224 | 2190 |
-| Groups of files that import each other in a circle | 45 (largest 245 files) | 1 (7 files, canvas editor) |
-| Re-export statements | 305 | 43 |
-| `.jsx` files without JSX | 617 | 2 |
-| Short files with one user | 740 | 641 |
+| Files | 2224 | 2225 |
+| Groups of files that import each other in a circle | 45 (largest 245 files) | 0 |
+| Re-export statements | 305 | 40 |
+| `.jsx` files without JSX | 617 | 3 |
+| Short files with one user | 740 | 652 |
 | Files in `shared/ui` | not measured | 245 (586 before phase 6) |
-| Component calls with more than 30 props | 35, widest 246 | 20, widest 73 (`ResponseBlock`) |
+| Component calls with more than 30 props | 35, widest 246 | 16, widest 62 (`ChatComposer`) |
 
-The prop limit in `check-architecture` is 73, today's widest call. An earlier limit of 50 was set too early and the check failed on it. Lower it when `ResponseBlock` and `ChatComposer` (62) get smaller; do not raise it.
+The prop limit in `check-architecture` is 62, today's widest call. Lower it when that call gets smaller; do not raise it. Two wide calls stay as they are on purpose:
+
+- `ChatComposer` (62): these are the workspace page's own values, needed by different parts of the composer. Grouping them would move the list, not shorten it.
+- `MemoizedMessageHistory` (52): it is wrapped in `memo`, which compares each prop. Reading contexts inside it would make it render again on every change of those contexts.
+
+### Last round: splits, types, no exceptions
+
+| Area | Change |
+|---|---|
+| Message block | `ResponseBlock` and its parts are in `features/chat/conversation/blocks/` |
+| Account security | `features/account/security/` |
+| Cloud subscription | `features/account/cloud-subscription/`, widest call from 42 to 13 props |
+| Plugin editor | `features/plugins/editor/sections/`, from 43 to 13 |
+| Import rules | The seven exceptions are gone. Chat search returns plain text matches and `highlightChatMatches.jsx` draws them; the server host configuration is split into a service and a provider |
+| Audit | `audit-source` now also reports names that are used but declared nowhere |
+
+**Fixed: creating an agent crashed the app.** In `tpm-rebuild-11.zip` the auto-fill model button in the agent editor used a whole module as a component. By reading the code, earlier packages have the same fault. Do not use them for agents. No check opened that editor; `test-editors` now does.
+
+**Kept on purpose:** `features/providers/openai/retrieveOpenAIResponse.js` uses a name, `model`, that is declared nowhere. The original has the same bug. It is listed in `scripts/check-tree.mjs`, so the audit does not report it.
 
 ### The scripted steps
 
@@ -468,8 +491,27 @@ Two pairs of icons had the same name and different drawings. They are kept apart
 
 ### Checked on this tree
 
-Digest `0729874aba3f06dd26ad75c803d468983c8df4fcd007d5df189b45c82581010e`, Linux sandbox, Node 24: unit tests 341 of 341, `audit-source` 2190 files and 0 issues, orphans 0, `check-architecture`, build, `npm test` (2701, 417 and 2636 appearance entries, same on both sides), `test-send`, `test-models` (15 steps), `test-start`.
+Digest `fbef5a47c2c10300cc95ad900bfe0c857134b057a08e8adfb0b46df6e20e7635`. Only the quick checks were run: `typecheck`, `audit-source` (2225 files, 0 issues), `orphans` (0), `check-architecture`.
 
-`npm run test-messages` (22 steps) passed five times in a row on this tree. The first run, straight after the other browser checks, did not end with its match line. Its output was not kept, so the cause is unknown. If it fails, run it again on its own and keep the output.
+### Not run on this tree
 
-**Not run on this tree:** `npm run test-account` and `npm run recover`. Both are long and go to the owner (section 22). The owner ran `test-account` on 2026-12-25 on the previous package (`tpm-rebuild-10.zip`) and reported "Signed-in screens match". The composer, the `ui` folders and the grouped props changed after that, so it should be run again.
+`build`, `test-unit`, `npm test`, `test-send`, `test-models`, `test-messages`, `test-editors`, `test-start`, `test-account`, `recover`, and a clean unpack. The owner runs builds and tests from now on: finish the code changes, hand over the package with the commands, and wait for the results.
+
+### Run on earlier states of this round
+
+These results are from before the last edits (composer dialogs, `useModelSettings`, the import exceptions, the canvas files, the settings type). They do not vouch for the current tree.
+
+| Check | Result |
+|---|---|
+| Unit tests, `test-send`, `test-start` | 341 of 341, passed, passed |
+| `test-models` | Passed, 15 steps |
+| `test-editors` | Plugin editor 29 steps and agent editor 10 steps match the original |
+| `npm test` | Failed once (7 zero-size elements on the landing page, limit 4), then passed twice. Cause not proven |
+| `test-messages` | Two failures. One while another browser test ran beside it, cause not proven. One because the hour changed during the test and the system prompt contains the time; the test now ignores date and hour. That edit has not been run in a browser |
+| Signed-in screens, second account only | 12 screens, 6728 elements, 8 requests, 0 differences |
+| Account security, `tpm-rebuild-11.zip` against the new code (not against the original) | 253 screens, 526 clicks, 0 differences |
+| `test-editors -- --sweep`, stopped before the end | 27 match, 12 differ. Ten are on the start screen, at least three of them in the chat input. Its placeholder depends on focus, so timing is possible, not proven. One is the sale countdown plus a repeated class. One is probably an empty class |
+
+The sweep now ignores the countdown and repeated or empty classes, and prints which attribute differs. It has not been run since.
+
+Owner's reports, 2026-12-25: on `tpm-rebuild-10.zip` "Signed-in screens match"; on `tpm-rebuild-11.zip` "everything builds and tests fine". Those checks did not open the agent editor, so they did not show the crash above.

@@ -1,0 +1,43 @@
+import { RawContentPreview } from "../../../../shared/icons/ReactIconsSingleGlyph.jsx";
+import { Trans } from "@lingui/react";
+import { Stack } from "../../../../shared/ui/Stack.jsx";
+
+/** The reply as the provider sent it, before formatting. */
+export function RawResponse({ message, rawContent, rendersTools }) {
+  return (
+    <div>
+      {message.content !== null ? (
+        <>
+          <Stack tone="captionGray" textSize="xs" mb="1">
+            <Trans id="Fi2lyo" /* Raw response: */ />
+          </Stack>
+          <RawContentPreview rawContent={rawContent} />
+        </>
+      ) : null}
+      {rendersTools && message.function_call ? (
+        <>
+          <Stack tone="captionGray" textSize="xs" mb="1">
+            <Trans
+              id="to1iY8"
+              /* Function Call: <0>{functionCallName}</0> */ values={{
+                functionCallName: message.function_call.name,
+              }}
+              components={{
+                0: <code className="font-semibold" />,
+              }}
+            />
+          </Stack>
+          <RawContentPreview rawContent={message.function_call?.arguments} />
+        </>
+      ) : null}
+      {rendersTools && message.tool_calls ? (
+        <>
+          <Stack tone="captionGray" textSize="xs" mb="1">
+            <Trans id="d8cGhk" /* Tool Call: */ />
+          </Stack>
+          <RawContentPreview rawContent={JSON.stringify(message.tool_calls, null, 2)} />
+        </>
+      ) : null}
+    </div>
+  );
+}

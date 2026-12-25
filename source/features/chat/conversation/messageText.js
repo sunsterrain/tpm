@@ -1,3 +1,8 @@
+// @ts-check
+/** @typedef {import("../../../shared/types").Message} Message */
+/** @typedef {import("../../../shared/types").MessageContent} MessageContent */
+
+/** Joins the text blocks of a message. @param {MessageContent} [text] @returns {string} */
 export const getMessageText = (text) =>
   text
     ? typeof text == "string"
@@ -10,22 +15,22 @@ export const getMessageText = (text) =>
         ""
     : "";
 
-export const capitalize = (text) =>
-  text ? text.charAt(0).toUpperCase() + text.slice(1) : "";
+/** @param {string} [text] */
+export const capitalize = (text) => (text ? text.charAt(0).toUpperCase() + text.slice(1) : "");
 
+/** @param {Message[]} [messages] */
 export const formatMessagesAsTranscript = (messages) =>
   messages && Array.isArray(messages)
     ? messages
         .filter((message) => message.type !== "clear-context")
         .map(
-          (
-            message,
-          ) => `${capitalize(message.role)}: ${getMessageText(message.content) || ""}
+          (message) => `${capitalize(message.role)}: ${getMessageText(message.content) || ""}
 `,
         )
         .join("\n")
     : "";
 
+/** Turns a message with one branch per model into a single reply. @param {Message} message */
 export function combineParallelResponses(message) {
   return {
     uuid: message.uuid,
@@ -34,7 +39,7 @@ export function combineParallelResponses(message) {
     content: (message.responses || [])
       .map((response) =>
         [
-          `[System: the conversation continued in parallel with ${message.responses.length} models]`,
+          `[System: the conversation continued in parallel with ${message.responses?.length} models]`,
           "",
           `<response from="${response.model}">`,
           response.messages
@@ -54,6 +59,7 @@ export function combineParallelResponses(message) {
   };
 }
 
+/** @param {Message} message @param {string} [text] @returns {Message} */
 export function appendTextToMessage(message, text) {
   if (!text?.trim()) return message;
   const content = message.content;
@@ -88,9 +94,11 @@ export function appendTextToMessage(message, text) {
       };
 }
 
+/** @param {string} [text] */
 export const stripFileAttachmentTags = (text) =>
   text?.replace(/<(FILE_ATTACHMENT|FILE_CONTENT)\b[^>]*>.*?<\/\1>/gs, "");
 
+/** Keeps only what was said, with attachments listed by name. @param {Message[]} items */
 export function toPlainChatMessages(items) {
   return items
     .filter((item) => ["user", "assistant"].includes(item.role))

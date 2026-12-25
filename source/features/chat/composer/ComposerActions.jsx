@@ -77,21 +77,17 @@ export function ComposerActions() {
     supportedReasoningEfforts,
     activeThinkingOptions,
     updateThinkingOptions,
-    isVoiceInputOpen,
-    setIsVoiceInputOpen,
     openEditorClicked,
     setOpenEditorClicked,
     shouldShowDraftEditorButton,
     openDraftEditor,
     uploadDocumentButtonRef,
     promptLibraryButtonRef,
-    setIsPromptLibraryOpen,
     characterListButtonRef,
-    setIsCharacterListOpen,
     setIsOutputSettingsOpen,
     hasOutputSettings,
   } = useComposerTools();
-  const { setIsOutputSettingsDialogOpen } = useChatPanels();
+  const { dialogs } = useChatPanels();
 
   return (
     <GrowingLabelRow
@@ -137,7 +133,7 @@ export function ComposerActions() {
               trackVercelEvent("pinned-input-actions", {
                 type: "ai-characters",
               });
-              setIsCharacterListOpen((wasOpen) => !wasOpen);
+              dialogs.agentList.setOpen((wasOpen) => !wasOpen);
             }}
             className={composerActionButtonClasses.default}
           >
@@ -161,7 +157,7 @@ export function ComposerActions() {
             })}
             data-tooltip-id="global"
             onClick={() => {
-              setIsPromptLibraryOpen((wasOpen) => !wasOpen);
+              dialogs.promptLibrary.setOpen((wasOpen) => !wasOpen);
               trackVercelEvent("pinned-input-actions", {
                 type: "prompt-library",
               });
@@ -187,7 +183,7 @@ export function ComposerActions() {
             })}
             data-tooltip-id="global"
             onClick={() => {
-              setIsOutputSettingsDialogOpen(true);
+              dialogs.outputSettings.setOpen(true);
               trackVercelEvent("pinned-input-actions", {
                 type: "output-settings",
               });
@@ -248,8 +244,8 @@ export function ComposerActions() {
                   : null,
               composerActionButtonClasses.default,
             )}
-            setOpen={setIsVoiceInputOpen}
-            open={isVoiceInputOpen}
+            setOpen={dialogs.voiceInput.setOpen}
+            open={dialogs.voiceInput.isOpen}
             shortcut={renderShortcut("openVoiceInput")}
             onTrack={() => {
               trackVercelEvent("pinned-input-actions", {

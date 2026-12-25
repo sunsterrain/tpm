@@ -5,7 +5,7 @@ import { CloseThinIcon, SmileIcon, FrownIcon } from "../../shared/icons/ReactIco
 import { trackVercelEvent } from "../account/accountHelpers.js";
 import { countUserChats } from "../chat/history/chatList.js";
 import { resolveApiOrigin } from "../../services/api/appUrls.js";
-import { useServerHostConfig } from "../../application/ServerHostConfigContext.jsx";
+import { useServerHostConfig } from "../../services/api/serverHostConfig.js";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { Transition } from "@headlessui/react";
 import { Trans } from "@lingui/react";

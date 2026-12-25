@@ -7,7 +7,7 @@ import { useInstalledPlugins } from "../../plugins/useInstalledPlugins.js";
 import { useProviders } from "../../providers/useProviders.js";
 import { useInstalledModels } from "../../models/useInstalledModels.js";
 import { useChatRuntimeContext } from "../ChatRuntimeContext.jsx";
-import { useServerHostConfig } from "../../../application/ServerHostConfigContext.jsx";
+import { useServerHostConfig } from "../../../services/api/serverHostConfig.js";
 import { useFileUploader } from "./useFileUploader.js";
 import { useMemo, useCallback } from "react";
 import { runPlugin } from "./runPlugin.js";

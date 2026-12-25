@@ -6,6 +6,7 @@ import {
   useComposerDraft,
   useMessageActions,
   useMessageSelection,
+  useChatPanels,
 } from "./context/composerContexts.js";
 import { Row } from "../../../shared/ui/Row.jsx";
 import { ModelPicker } from "../../models/picker/ModelPicker.jsx";
@@ -26,12 +27,12 @@ export function ChatComposerStack() {
     getModelInfo,
     selectedMultimodelIDs,
     handleModelsSelected,
-    handleModelSettingsClick,
     availableProviderToolIDs,
   } = useComposerModel();
   const { hasDraftContent, editingIndex, appendReplyAndSubmit, inert } = useComposerDraft();
   const { regenerateLastMessage } = useMessageActions();
   const { selectMode } = useMessageSelection();
+  const { modelSettings } = useChatPanels();
 
   return (
     <ComposerToolbar inert={inert} opacity={inert ? "half" : undefined} grayscale={inert}>
@@ -40,7 +41,7 @@ export function ChatComposerStack() {
         <Row gap="1">
           {isChatFeatureEnabled("modelSettings", chatFeatures) ? (
             <ModelPicker
-              onModelSettingsClick={handleModelSettingsClick}
+              onModelSettingsClick={modelSettings.openModelSettings}
               onGlobalModelSettingsClick={onGlobalModelSettingsClick}
               fallbackModelIcon={modelInfo?.iconUrl}
               allowChangeModel={allowChangeModel && !fallbackCharacter?.isEnforceDefaultModel}

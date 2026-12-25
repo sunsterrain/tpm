@@ -19,7 +19,7 @@ import { ContextUsageCalculator } from "../generation/ContextUsageCalculator.js"
 import { useChatRuntimeContext } from "../ChatRuntimeContext.jsx";
 import { keyboardShortcuts } from "../../settings/settingsDefaults.js";
 import { isChatFeatureEnabled } from "../chatFeatures.js";
-import { defaultUnpinnedActions } from "../chatActions.jsx";
+import { defaultUnpinnedActions } from "../../../shared/constants/defaultUnpinnedActions.js";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import { Menu, MenuItem } from "@headlessui/react";

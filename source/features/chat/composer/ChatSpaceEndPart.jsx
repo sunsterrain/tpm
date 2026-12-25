@@ -42,7 +42,7 @@ export function ChatSpaceEndPart() {
     messageCharacterLimit,
     inert,
   } = useComposerDraft();
-  const { setIsChatLimitsDialogOpen } = useChatPanels();
+  const { dialogs } = useChatPanels();
 
   return (
     <div data-element-id="chat-space-end-part" className="pb-safe">
@@ -103,7 +103,7 @@ export function ChatSpaceEndPart() {
                     <button
                       data-element-id="chat-input-usage-limits-details-button"
                       onClick={() => {
-                        setIsChatLimitsDialogOpen(true);
+                        dialogs.chatLimits.setOpen(true);
                       }}
                       className="underline font-bold"
                     />

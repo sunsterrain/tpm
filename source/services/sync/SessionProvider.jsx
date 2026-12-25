@@ -1,4 +1,4 @@
-import { useServerHostConfig } from "../../application/ServerHostConfigContext.jsx";
+import { useServerHostConfig } from "../api/serverHostConfig.js";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useStoredUserPrompts } from "./SyncResponseParser.js";
 import { useUserCharacters } from "../../features/agents/useUserCharacters.js";
@@ -10,18 +10,12 @@ import {
 } from "../../features/agents/MemoryCommandRuntime.js";
 import { useLingui } from "@lingui/react";
 import { keyboardShortcuts as ChatUtilities_keyboardShortcuts } from "../../features/settings/settingsDefaults.js";
-import {
-  defaultModelId,
-  suggestedModelIds,
-} from "../../features/models/modelDefaults.js";
-import {
-  defaultSystemPrompt,
-  chatTitlePrompt,
-} from "../../features/chat/generation/prompts.js";
+import { defaultModelId, suggestedModelIds } from "../../features/models/modelDefaults.js";
+import { defaultSystemPrompt, chatTitlePrompt } from "../../features/chat/generation/prompts.js";
 import { DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD } from "../../features/chat/history/chatList.js";
 import { DEFAULT_QUEUE_DELAY_SECONDS } from "../../features/chat/generation/requestPreparation.js";
 import { DEFAULT_SIDEBAR_COLOR_HUE } from "../../shared/utils/colors.js";
-import { defaultUnpinnedActions } from "../../features/chat/chatActions.jsx";
+import { defaultUnpinnedActions } from "../../shared/constants/defaultUnpinnedActions.js";
 import { useDefaultModelParameterSettings } from "../../features/models/useDefaultModelParameterSettings.js";
 import {
   CONTEXT_LIMIT_SUMMARY_PROMPT,
@@ -119,8 +113,7 @@ import { useEventListener } from "../storage/persistedState.js";
 
 export function SessionProvider({ children }) {
   const serverHostConfig = useServerHostConfig();
-  const [syncInitiatedOnDevice, setSyncInitiatedOnDevice] =
-    useSyncInitiatedOnDevice(false);
+  const [syncInitiatedOnDevice, setSyncInitiatedOnDevice] = useSyncInitiatedOnDevice(false);
   const [syncStats, setSyncStats] = useSyncStats(null);
   const [syncLoading, setSyncLoading] = useState(false);
   const [syncError, setSyncError] = useState(null);
@@ -132,9 +125,7 @@ export function SessionProvider({ children }) {
   const [userPrompts, setUserPrompts] = useStoredUserPrompts([]);
   const [deletedPromptIDs, setDeletedPromptIDs] = useDeletedPromptIDs([]);
   const [userCharacters, setUserCharacters] = useUserCharacters(null);
-  const [deletedCharacterIDs, setDeletedCharacterIDs] = useDeletedCharacterIDs(
-    [],
-  );
+  const [deletedCharacterIDs, setDeletedCharacterIDs] = useDeletedCharacterIDs([]);
   const [lastVerifiedToken, setLastVerifiedToken] = useLastVerifiedToken(null);
   const [syncSettingsEnabledMap] = useSyncSettingsEnabledMap({});
   const [deletedPluginIDs, setDeletedPluginIDs] = useDeletedPluginIDs([]);
@@ -142,9 +133,7 @@ export function SessionProvider({ children }) {
   const [installedPlugins, setInstalledPlugins] = useInstalledPlugins(null);
   const [userMcpConnections, setUserMcpConnections] = useUserMcpConnections();
   const { setUserMemories } = useUserMemories(EMPTY_MEMORIES);
-  const [memorySettings, setMemorySettings] = useMemorySettings(
-    DEFAULT_MEMORY_SETTINGS,
-  );
+  const [memorySettings, setMemorySettings] = useMemorySettings(DEFAULT_MEMORY_SETTINGS);
   const ref = useRef(null);
   const syncQueueRef = useRef(null);
   const rerunRequestedRef = useRef(false);
@@ -161,37 +150,29 @@ export function SessionProvider({ children }) {
   const [streaming, setStreaming] = useStreaming(true);
   const [automaticTitle, setAutomaticTitle] = useAutomaticTitle(true);
   const [suggestKeywords, setSuggestKeywords] = useSuggestKeywords(true);
-  const [contextSummarySettings, setContextSummarySettings] =
-    useContextSummarySettings({
-      enabled: true,
-      prompt: CONTEXT_LIMIT_SUMMARY_PROMPT,
-    });
-  const [finalizeResponseSettings, setFinalizeResponseSettings] =
-    useFinalizeResponseSettings({
-      prompt: FINALIZE_RESPONSES_PROMPT,
-    });
+  const [contextSummarySettings, setContextSummarySettings] = useContextSummarySettings({
+    enabled: true,
+    prompt: CONTEXT_LIMIT_SUMMARY_PROMPT,
+  });
+  const [finalizeResponseSettings, setFinalizeResponseSettings] = useFinalizeResponseSettings({
+    prompt: FINALIZE_RESPONSES_PROMPT,
+  });
   const [enhancedRendering, setEnhancedRendering] = useEnhancedRendering(true);
   const [searchEngine, setSearchEngine] = useSearchEngine("google");
   const [userProfiles, setUserProfiles] = useUserProfiles([]);
   const [stateUpdateHistory, setStateUpdateHistory] = useStateUpdateHistory({});
   const [customModels, setCustomModels] = useCustomModels([]);
   const [latestSeenUpdate, setLatestSeenUpdate] = useLatestSeenUpdate();
-  const [hiddenButtons, setHiddenButtons] = useHiddenButtons(
-    defaultUnpinnedActions,
-  );
-  const [actionButtonsLabel, setActionButtonsLabel] =
-    useActionButtonsLabel(true);
+  const [hiddenButtons, setHiddenButtons] = useHiddenButtons(defaultUnpinnedActions);
+  const [actionButtonsLabel, setActionButtonsLabel] = useActionButtonsLabel(true);
   const [fontSize, setFontSize] = useFontSize("small");
-  const [customSearchEngineID, setCustomSearchEngineID] =
-    useCustomSearchEngineID("");
+  const [customSearchEngineID, setCustomSearchEngineID] = useCustomSearchEngineID("");
   const [customSearchAPIKey, setCustomSearchAPIKey] = useCustomSearchAPIKey("");
   const [userPluginSettings, setUserPluginSettings] = useUserPluginSettings({});
   const [pluginPresets, setPluginPresets] = usePluginPresets([]);
   const [characterSettings, setCharacterSettings] = useCharacterSettings({});
-  const [pinnedCharacterOrder, setPinnedCharacterOrder] =
-    usePinnedCharacterOrder(null);
-  const [pinnedCharacterLayout, setPinnedCharacterLayout] =
-    usePinnedCharacterLayout("list");
+  const [pinnedCharacterOrder, setPinnedCharacterOrder] = usePinnedCharacterOrder(null);
+  const [pinnedCharacterLayout, setPinnedCharacterLayout] = usePinnedCharacterLayout("list");
   const [promptSettings, setPromptSettings] = usePromptSettings({});
   const [userInstalledModelIDs, setUserInstalledModelIDs] =
     useUserInstalledModelIDs(suggestedModelIds);
@@ -199,40 +180,28 @@ export function SessionProvider({ children }) {
   const [providerSettings, setProviderSettings] = useProviderSettings({});
   const [licenseKey, setLicenseKey] = useLicenseKey("");
   const [sentFirstMessage, setSentFirstMessage] = useSentFirstMessage(false);
-  const [dismissedOnboarding, setDismissedOnboarding] =
-    useDismissedOnboarding(false);
-  const [titleGenerationSettings, setTitleGenerationSettings] =
-    useTitleGenerationSettings({
-      prompt: chatTitlePrompt,
-      model: "",
-    });
+  const [dismissedOnboarding, setDismissedOnboarding] = useDismissedOnboarding(false);
+  const [titleGenerationSettings, setTitleGenerationSettings] = useTitleGenerationSettings({
+    prompt: chatTitlePrompt,
+    model: "",
+  });
   const [sideChatSettings, setSideChatSettings] = useSideChatSettings({
     model: "",
   });
   const [soundMode, setSoundMode] = useSoundMode(true);
-  const [reopenPreviousChat, setReopenPreviousChat] =
-    useReopenPreviousChat(false);
-  const [autoArchiveOldChats, setAutoArchiveOldChats] =
-    useAutoArchiveOldChats("");
-  const [autoDeleteArchivedChats, setAutoDeleteArchivedChats] =
-    useAutoDeleteArchivedChats("");
-  const [customNumberMessagesToLoad, setCustomNumberMessagesToLoad] =
-    useCustomNumberMessagesToLoad(DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD);
-  const [syncDelaySeconds, updater] = useQueueDelaySeconds(
-    DEFAULT_QUEUE_DELAY_SECONDS,
+  const [reopenPreviousChat, setReopenPreviousChat] = useReopenPreviousChat(false);
+  const [autoArchiveOldChats, setAutoArchiveOldChats] = useAutoArchiveOldChats("");
+  const [autoDeleteArchivedChats, setAutoDeleteArchivedChats] = useAutoDeleteArchivedChats("");
+  const [customNumberMessagesToLoad, setCustomNumberMessagesToLoad] = useCustomNumberMessagesToLoad(
+    DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD,
   );
-  const [sidebarColorHue, setSidebarColorHue] = useSidebarColorHue(
-    DEFAULT_SIDEBAR_COLOR_HUE,
-  );
-  const [compactSidebarLine, setCompactSidebarLine] =
-    useCompactSidebarLine(false);
+  const [syncDelaySeconds, updater] = useQueueDelaySeconds(DEFAULT_QUEUE_DELAY_SECONDS);
+  const [sidebarColorHue, setSidebarColorHue] = useSidebarColorHue(DEFAULT_SIDEBAR_COLOR_HUE);
+  const [compactSidebarLine, setCompactSidebarLine] = useCompactSidebarLine(false);
   const [sidebarWidth, setSidebarWidth] = useSidebarWidth("");
-  const [contentWidth, setContentWidth] = useContentWidth(
-    DEFAULT_CONTENT_WIDTH,
-  );
+  const [contentWidth, setContentWidth] = useContentWidth(DEFAULT_CONTENT_WIDTH);
   const [modelsSettings, setModelsSettings] = useModelsSettings({});
-  const [dismissedNewModelIDs, setDismissedNewModelIDs] =
-    useDismissedNewModelIDs([]);
+  const [dismissedNewModelIDs, setDismissedNewModelIDs] = useDismissedNewModelIDs([]);
   const [modelPresets, setModelPresets] = useModelPresets([]);
   const { exampleChats } = serverHostConfig || {};
   const eventEmitterRef = useRef(new EventEmitter());
@@ -394,9 +363,7 @@ export function SessionProvider({ children }) {
               onSettled: ({ rerunRequested }) => {
                 if (queuedSyncOptionsRef.current) {
                   setStateUpdateHistory((previousStateUpdateHistory) => {
-                    const total = Object.keys(
-                      queuedSyncOptionsRef.current,
-                    ).reduce(
+                    const total = Object.keys(queuedSyncOptionsRef.current).reduce(
                       (accumulator, item) => ({
                         ...accumulator,
                         [item]: new Date().toISOString(),
@@ -671,9 +638,5 @@ export function SessionProvider({ children }) {
       resetUserSettings2,
     ],
   );
-  return (
-    <SessionContext.Provider value={sessionContextValue}>
-      {children}
-    </SessionContext.Provider>
-  );
+  return <SessionContext.Provider value={sessionContextValue}>{children}</SessionContext.Provider>;
 }

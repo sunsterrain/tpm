@@ -22,7 +22,7 @@ export function useComposerShortcuts({
   persisted,
   selectedMultimodelIDs,
   setActivatePlugins,
-  setIsVoiceInputOpen,
+  dialogs,
   setIsTemporaryChat,
   activeThinkingOptions,
   usedToolNames,
@@ -85,7 +85,7 @@ export function useComposerShortcuts({
   useKeyboardShortcut(
     `mod+alt+${options.openVoiceInput}`,
     () => {
-      setIsVoiceInputOpen(true);
+      dialogs.voiceInput.setOpen(true);
     },
     {
       enabled: !inert && !!options.openVoiceInput,

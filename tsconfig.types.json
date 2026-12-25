@@ -1,0 +1,5 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "allowJs": false, "skipLibCheck": false },
+  "include": ["source/shared/types"]
+}

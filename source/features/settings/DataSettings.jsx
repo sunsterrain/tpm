@@ -30,7 +30,7 @@ import { useDefaultModelParameterSettings } from "../models/useDefaultModelParam
 import { keyboardShortcuts as ChatUtilities_keyboardShortcuts } from "./settingsDefaults.js";
 import { defaultModelId, suggestedModelIds } from "../models/modelDefaults.js";
 import { defaultSystemPrompt } from "../chat/generation/prompts.js";
-import { defaultUnpinnedActions } from "../chat/chatActions.jsx";
+import { defaultUnpinnedActions } from "../../shared/constants/defaultUnpinnedActions.js";
 import { useInstalledPlugins } from "../plugins/useInstalledPlugins.js";
 import { useUserCharacters } from "../agents/useUserCharacters.js";
 import { useStoredUserPrompts } from "../../services/sync/SyncResponseParser.js";

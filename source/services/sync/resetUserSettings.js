@@ -3,15 +3,12 @@ import {
   suggestedModelIds,
   defaultModelParameters,
 } from "../../features/models/modelDefaults.js";
-import {
-  chatTitlePrompt,
-  defaultSystemPrompt,
-} from "../../features/chat/generation/prompts.js";
+import { chatTitlePrompt, defaultSystemPrompt } from "../../features/chat/generation/prompts.js";
 import { keyboardShortcuts } from "../../features/settings/settingsDefaults.js";
 import { DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD } from "../../features/chat/history/chatList.js";
 import { DEFAULT_QUEUE_DELAY_SECONDS } from "../../features/chat/generation/requestPreparation.js";
 import { DEFAULT_SIDEBAR_COLOR_HUE } from "../../shared/utils/colors.js";
-import { defaultUnpinnedActions } from "../../features/chat/chatActions.jsx";
+import { defaultUnpinnedActions } from "../../shared/constants/defaultUnpinnedActions.js";
 import {
   CONTEXT_LIMIT_SUMMARY_PROMPT,
   FINALIZE_RESPONSES_PROMPT,

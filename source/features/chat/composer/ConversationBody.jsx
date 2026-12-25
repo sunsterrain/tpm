@@ -169,10 +169,10 @@ export function ConversationBody() {
     selectArtifact,
     pinArtifacts,
     setPinArtifacts,
-    setIsModelSettingsDialogOpen,
     setModelInfoDialogModel,
     pluginNeedingSignIn,
     setPluginNeedingSignIn,
+    modelSettings,
   } = useChatPanels();
 
   return (
@@ -279,7 +279,7 @@ export function ConversationBody() {
           <Row px="6" justify="center" align="none">
             <ChatInitialContextButton
               data-element-id="chat-initial-context-button"
-              onClick={() => setIsModelSettingsDialogOpen(true)}
+              onClick={() => modelSettings.openModelSettings()}
             >
               <CheckIcon className="text-green-500" />
               <span>

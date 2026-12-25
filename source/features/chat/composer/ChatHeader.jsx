@@ -97,11 +97,9 @@ export function ChatHeader() {
     toggleChatInfo,
     isHeaderBusy,
     setIsHeaderBusy,
-    isAppDialogOpen,
-    setIsAppDialogOpen,
   } = useChatHeaderActions();
   const { selectMode, canSelectMessages, toggleSelectMode } = useMessageSelection();
-  const { isChatInfoOpen, handleMessageSelected } = useChatPanels();
+  const { dialogs, isChatInfoOpen, handleMessageSelected } = useChatPanels();
 
   return (
     <OpenSidebarCard>
@@ -148,7 +146,7 @@ export function ChatHeader() {
             <ChatTitleMenuContainer
               chatTitle={chatTitle}
               onEditChatTitle={() => {
-                setIsAppDialogOpen(true);
+                dialogs.editTitle.setOpen(true);
               }}
               onDeleteChat={() => {
                 onDeleteChat?.([chatID]);
@@ -163,9 +161,9 @@ export function ChatHeader() {
             <AppDialog
               data-element-id="chat-edit-title-dialog"
               wide={true}
-              open={isAppDialogOpen}
+              open={dialogs.editTitle.isOpen}
               setOpen={(open) => {
-                setIsAppDialogOpen(open);
+                dialogs.editTitle.setOpen(open);
                 if (!open) {
                   setChatTitle(
                     (previousChatTitle) => preloadChatData?.chatTitle || previousChatTitle,
@@ -182,7 +180,7 @@ export function ChatHeader() {
                 data-element-id="chat-edit-title-form"
                 onSubmit={(event) => {
                   event.preventDefault();
-                  setIsAppDialogOpen(false);
+                  dialogs.editTitle.setOpen(false);
                   onEditChatTitle?.(chatID, chatTitle);
                 }}
                 mt="4"
@@ -245,7 +243,7 @@ export function ChatHeader() {
                     data-element-id="chat-edit-title-cancel-button"
                     theme="white"
                     onClick={() => {
-                      setIsAppDialogOpen(false);
+                      dialogs.editTitle.setOpen(false);
                       setChatTitle(
                         (previousChatTitle) => preloadChatData?.chatTitle || previousChatTitle,
                       );

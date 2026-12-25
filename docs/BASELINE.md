@@ -22,3 +22,5 @@ found in this repository's records.
 
 `npm run architecture` prints the same measurements for the current tree (`-- --json` for complete lists,
 `-- --max-loop 245 --max-props 246` to fail when they get worse).
+
+The values 245 and 246 are those of the baseline. The limits for the current tree are 1 and 62, set in `package.json` (`npm run check-architecture`).

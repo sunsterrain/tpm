@@ -1,3 +1,10 @@
+import { PluginDetailsSection } from "./editor/sections/PluginDetailsSection.jsx";
+import { PluginUserSettingsSection } from "./editor/sections/PluginUserSettingsSection.jsx";
+import { PluginAuthenticationSection } from "./editor/sections/PluginAuthenticationSection.jsx";
+import { PluginPermissionsSection } from "./editor/sections/PluginPermissionsSection.jsx";
+import { PluginContextSection } from "./editor/sections/PluginContextSection.jsx";
+import { PluginFunctionsSection } from "./editor/sections/PluginFunctionsSection.jsx";
+import { PluginJsonSection } from "./editor/sections/PluginJsonSection.jsx";
 import { CheckIcon } from "../../shared/icons/CheckIcon.jsx";
 import { OverlappingSquaresIcon } from "../../shared/icons/OverlappingSquaresIcon.jsx";
 import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.jsx";
@@ -57,7 +64,7 @@ export function PluginEditor({
     ...rest,
     label: labelMsg ? i18n._(labelMsg) : rest.label,
   }));
-  const [plugin2, setPlugin] = useState(null);
+  const [previewPlugin, setPreviewPlugin] = useState(null);
   const [previewKey, setPreviewKey] = useState(null);
   const tabList = [
     {
@@ -77,9 +84,9 @@ export function PluginEditor({
   const [pluginFunctions2, setPluginFunctions] = useState(plugin.pluginFunctions || []);
   const [permissions, setPermissions] = useState(plugin.permissions || []);
   const [pluginTitle, setPluginTitle] = useState(plugin.title);
-  const [src, setSrc] = useState(plugin.iconURL);
+  const [editedIconURL, setEditedIconURL] = useState(plugin.iconURL);
   const [overviewMarkdown2, setOverviewMarkdown] = useState(plugin.overviewMarkdown);
-  const [json, setJson] = useState(
+  const [userSettingsJSON, setUserSettingsJSON] = useState(
     plugin.userSettings ? JSON.stringify(plugin.userSettings, null, 2) : null,
   );
   const [dynamicContextEndpoints, setDynamicContextEndpoints] = useState(
@@ -99,7 +106,7 @@ export function PluginEditor({
   const runTestHttpAction = async (httpActionToTest, testVariables = {}) => {
     let parsedVariables;
     try {
-      parsedVariables = json && JSON.parse(json);
+      parsedVariables = userSettingsJSON && JSON.parse(userSettingsJSON);
     } catch (error) {
       throw Error(
         _({
@@ -179,7 +186,7 @@ export function PluginEditor({
       }
     } else {
       title = pluginTitle;
-      iconURL = src;
+      iconURL = editedIconURL;
       overviewMarkdown = overviewMarkdown2;
       dynamicContextEndpoints2 = dynamicContextEndpoints;
       permissions2 = permissions;
@@ -198,8 +205,8 @@ export function PluginEditor({
         id = pluginFunctions2[0].openaiSpec?.name || plugin.uuid;
       }
       try {
-        if (json?.trim()) {
-          userSettings = JSON.parse(json);
+        if (userSettingsJSON?.trim()) {
+          userSettings = JSON.parse(userSettingsJSON);
           validateUserSettings(userSettings);
         }
       } catch (error) {
@@ -261,9 +268,9 @@ export function PluginEditor({
   }, [
     tabID,
     pluginTitle,
-    src,
+    editedIconURL,
     overviewMarkdown2,
-    json,
+    userSettingsJSON,
     dynamicContextEndpoints,
     permissions,
     authenticationType2,
@@ -294,7 +301,7 @@ export function PluginEditor({
     }
   };
   const additionalVariables = [
-    ...PluginImportAndValidation.parsedVariablesFromSpec(null, json),
+    ...PluginImportAndValidation.parsedVariablesFromSpec(null, userSettingsJSON),
     ...extraHTTPActionVariables,
     ...(authenticationType2 === "AUTH_TYPE_OAUTH" ? ["OAUTH_PLUGIN_ACCESS_TOKEN"] : []),
   ];
@@ -306,8 +313,8 @@ export function PluginEditor({
     }
   }, [buildPlugin]);
   const hasUnsavedChanges = useMemo(
-    () => plugin2 && stableStringify(draftPlugin) !== stableStringify(plugin2),
-    [draftPlugin, plugin2],
+    () => previewPlugin && stableStringify(draftPlugin) !== stableStringify(previewPlugin),
+    [draftPlugin, previewPlugin],
   );
   const handleClick2 = () => {
     let plugin;
@@ -330,7 +337,7 @@ export function PluginEditor({
       }
       throw error;
     }
-    setPlugin(plugin);
+    setPreviewPlugin(plugin);
     setPreviewKey(uuidv4());
   };
   return (
@@ -469,52 +476,99 @@ export function PluginEditor({
           plugin={plugin}
           tabList={tabList}
           tabID={tabID}
-          setText={setTabID}
+          setTabID={setTabID}
           loading={loading}
-          readOnly={readOnly}
-          _={_}
-          pluginTitle={pluginTitle}
-          setState={setPluginTitle}
-          src={src}
-          handleUploaded={setSrc}
-          overviewMarkdown={overviewMarkdown2}
-          setOverviewMarkdown={setOverviewMarkdown}
-          json={json}
-          links={links}
-          setJson={setJson}
-          mapped={mapped}
-          authenticationType={authenticationType2}
-          setAuthenticationType={setAuthenticationType}
-          oauthConfig={oauthConfig}
-          setOauthConfig={setOauthConfig}
-          setSharedOAuthConnectionID={setSharedOAuthConnectionID}
-          sharedOAuthConnectionID={sharedOAuthConnectionID}
-          sharedOAuthConnections={sharedOAuthConnections}
-          isAdmin={isAdmin}
-          showTypingMindCustomAds={showTypingMindCustomAds}
-          permissions={permissions}
-          setPermissions={setPermissions}
-          dynamicContextEndpoints={dynamicContextEndpoints}
-          setDynamicContextEndpoints={setDynamicContextEndpoints}
-          additionalVariables={additionalVariables}
-          getPluginFunctions={getPluginFunctions2}
-          runTestHttpAction={runTestHttpAction}
-          pluginFunctionID={pluginFunctionID}
-          pluginFunctions={pluginFunctions2}
-          setPluginFunctions={setPluginFunctions}
-          setPluginFunctionID={setPluginFunctionID}
-          pluginJSON={pluginJSON}
-          setPluginJSON={setPluginJSON}
-          error={error}
-          setError={setError}
-          extraHTTPActionVariables={extraHTTPActionVariables}
+          details={
+            <PluginDetailsSection
+              loading={loading}
+              readOnly={readOnly}
+              _={_}
+              pluginTitle={pluginTitle}
+              setPluginTitle={setPluginTitle}
+              iconURL={editedIconURL}
+              setIconURL={setEditedIconURL}
+              overviewMarkdown={overviewMarkdown2}
+              setOverviewMarkdown={setOverviewMarkdown}
+            />
+          }
+          userSettings={
+            <PluginUserSettingsSection
+              userSettingsJSON={userSettingsJSON}
+              _={_}
+              links={links}
+              setUserSettingsJSON={setUserSettingsJSON}
+              loading={loading}
+              readOnly={readOnly}
+            />
+          }
+          authentication={
+            <PluginAuthenticationSection
+              mapped={mapped}
+              authenticationType={authenticationType2}
+              _={_}
+              setAuthenticationType={setAuthenticationType}
+              loading={loading}
+              readOnly={readOnly}
+              links={links}
+              oauthConfig={oauthConfig}
+              setOauthConfig={setOauthConfig}
+              setSharedOAuthConnectionID={setSharedOAuthConnectionID}
+              sharedOAuthConnectionID={sharedOAuthConnectionID}
+              sharedOAuthConnections={sharedOAuthConnections}
+              isAdmin={isAdmin}
+              showTypingMindCustomAds={showTypingMindCustomAds}
+            />
+          }
+          permissionList={
+            <PluginPermissionsSection
+              permissions={permissions}
+              _={_}
+              setPermissions={setPermissions}
+              loading={loading}
+              readOnly={readOnly}
+            />
+          }
+          context={
+            <PluginContextSection
+              dynamicContextEndpoints={dynamicContextEndpoints}
+              _={_}
+              setDynamicContextEndpoints={setDynamicContextEndpoints}
+              loading={loading}
+              readOnly={readOnly}
+              additionalVariables={additionalVariables}
+            />
+          }
+          functions={
+            <PluginFunctionsSection
+              getPluginFunctions={getPluginFunctions2}
+              loading={loading}
+              readOnly={readOnly}
+              additionalVariables={additionalVariables}
+              links={links}
+              runTestHttpAction={runTestHttpAction}
+              pluginFunctionID={pluginFunctionID}
+              pluginFunctions={pluginFunctions2}
+              setPluginFunctions={setPluginFunctions}
+              setPluginFunctionID={setPluginFunctionID}
+            />
+          }
+          jsonEditor={
+            <PluginJsonSection
+              pluginJSON={pluginJSON}
+              setPluginJSON={setPluginJSON}
+              error={error}
+              setError={setError}
+              extraHTTPActionVariables={extraHTTPActionVariables}
+              runTestHttpAction={runTestHttpAction}
+            />
+          }
         />
         <Stack fullWidth className="min-h-[calc(100vh-50px)]" pb="2">
           <Column fullHeight gap="4">
             <Box tone="strong" textSize="base" weight="semibold">
               <Trans id="A7RLct" /* Test & preview */ />
             </Box>
-            {plugin2 ? (
+            {previewPlugin ? (
               <Stack position="relative" grow className="min-h-[calc(100vh-50px)]">
                 {hasUnsavedChanges ? (
                   <PreviewOutdatedRow>
@@ -533,7 +587,7 @@ export function PluginEditor({
                     </ThemedButton>
                   </PreviewOutdatedRow>
                 ) : null}
-                <PluginsPreviewSettingsButton plugin={plugin2} key={previewKey} />
+                <PluginsPreviewSettingsButton plugin={previewPlugin} key={previewKey} />
               </Stack>
             ) : (
               <ShowPluginPreviewSection>

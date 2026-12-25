@@ -4,16 +4,11 @@ import { useCustomNumberMessagesToLoad } from "../chatPreferences.js";
 import { ConversationMessages } from "./blocks/ConversationMessages.jsx";
 import { hasTextContent } from "./MessageContent.jsx";
 import { ArtifactErrorBoundary } from "../../artifacts/ArtifactCardsAndSearchSources.jsx";
-import {
-  DoubleChevronUpIcon,
-  DoubleChevronDownIcon,
-} from "../../../shared/icons/ReactIconsSevenGlyphPack.js";
 import { DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD } from "../history/chatList.js";
 import { isHtmlOrMarkdownToolMessage } from "./messages.js";
 import { formatLocalizedDate } from "../../../shared/utils/formatLocalizedDate.js";
 import { isChatFeatureEnabled } from "../chatFeatures.js";
 import { DEFAULT_CONTENT_WIDTH } from "../../../shared/constants/ApplicationConstants.js";
-import { Trans } from "@lingui/react";
 import classNames from "classnames";
 import { ChatAvatarContainer } from "./ChatAvatarContainer.jsx";
 import { MultiResponseGroup } from "./MultiResponseGroup.jsx";
@@ -21,7 +16,7 @@ import { AssistantTypingIndicator } from "./AssistantTypingIndicator.jsx";
 import { LazyRenderInView } from "../ui/LazyRenderInView.jsx";
 import { RuleLine } from "../ui/RuleLine.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
-import { CenteredRow } from "../../../shared/ui/CenteredRow.jsx";
+import { LoadMoreMessagesButton } from "./LoadMoreMessagesButton.jsx";
 import { HistoryDateText } from "./HistoryDateText.jsx";
 
 export function createMessageHistory() {
@@ -86,12 +81,12 @@ export function createMessageHistory() {
     const [customNumberMessagesToLoad] = useCustomNumberMessagesToLoad(
       DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD,
     );
-    const int = parseInt(customNumberMessagesToLoad);
+    const messagesPerLoad = parseInt(customNumberMessagesToLoad);
     const showThinkingBlock = isChatFeatureEnabled("showThinkingProcess", chatFeatures);
     const [visibleRange, setVisibleRange] = useState(
-      int
+      messagesPerLoad
         ? {
-            start: Math.max(messages.length - int, 0),
+            start: Math.max(messages.length - messagesPerLoad, 0),
             end: 1 / 0,
           }
         : {
@@ -99,16 +94,16 @@ export function createMessageHistory() {
             end: 1 / 0,
           },
     );
-    const [messageUUID, setMessageUUID] = useState(-1);
-    const message3 = loading ? deltaMessage : null;
-    const message4 = messages.at(-1);
-    const options = {
+    const [focusedMessageUUID, setFocusedMessageUUID] = useState(-1);
+    const streamingDelta = loading ? deltaMessage : null;
+    const lastMessage = messages.at(-1);
+    const streamingMessage = {
       role: "assistant",
       model,
-      ...message3,
+      ...streamingDelta,
       inlineCharacterInfo:
-        message3?.inlineCharacterInfo ??
-        (message4?.role === "user" ? message4.inlineCharacterInfo : undefined),
+        streamingDelta?.inlineCharacterInfo ??
+        (lastMessage?.role === "user" ? lastMessage.inlineCharacterInfo : undefined),
     };
     const visibleActions = useMemo(
       () => ["copy", "show-raw", "fork", "play", "delete", "exclude-context", "regenerate"],
@@ -123,29 +118,29 @@ export function createMessageHistory() {
         }
         if (direction === "previous") {
           setVisibleRange((previousVisibleRange) => ({
-            start: Math.max(previousVisibleRange.start - int, 0),
+            start: Math.max(previousVisibleRange.start - messagesPerLoad, 0),
             end: previousVisibleRange.end,
           }));
         }
         if (direction === "next") {
           setVisibleRange((previousVisibleRange) => ({
             start: previousVisibleRange.start,
-            end: Math.min(previousVisibleRange.end + int, messages.length - 1),
+            end: Math.min(previousVisibleRange.end + messagesPerLoad, messages.length - 1),
           }));
         }
       },
-      [chatScrollerRef, int, messages.length],
+      [chatScrollerRef, messagesPerLoad, messages.length],
     );
     const scrollToMessageUUID = useCallback(
       (messageUUID) => {
         if (!messageUUID) return;
-        setMessageUUID(messageUUID);
+        setFocusedMessageUUID(messageUUID);
         const index = messages.findIndex((message) => message.uuid === messageUUID);
-        const matches = index < visibleRange.start || index > visibleRange.end;
-        if (matches && int) {
+        const isOutsideVisibleRange = index < visibleRange.start || index > visibleRange.end;
+        if (isOutsideVisibleRange && messagesPerLoad) {
           setVisibleRange({
-            start: Math.max(index - parseInt(int / 2), 0),
-            end: Math.min(index + parseInt(int / 2)),
+            start: Math.max(index - parseInt(messagesPerLoad / 2), 0),
+            end: Math.min(index + parseInt(messagesPerLoad / 2)),
           });
         }
         setTimeout(() => {
@@ -155,7 +150,7 @@ export function createMessageHistory() {
             document.querySelector(`[data-activity-message-uuids~="${CSS.escape(messageUUID)}"]`);
           if (!element) return;
           element.scrollIntoView(
-            matches
+            isOutsideVisibleRange
               ? {}
               : {
                   behavior: "smooth",
@@ -169,7 +164,7 @@ export function createMessageHistory() {
           }, 2e3);
         }, 150);
       },
-      [visibleRange, messages, int],
+      [visibleRange, messages, messagesPerLoad],
     );
     const handleResponseSelected = useCallback(
       ({ messageUUID, selected }) => {
@@ -201,8 +196,8 @@ export function createMessageHistory() {
       }),
       [scrollToMessageUUID, showMoreMessages],
     );
-    const start = visibleRange.start;
-    const amount = messages.length - 1 - visibleRange.end;
+    const hiddenBefore = visibleRange.start;
+    const hiddenAfter = messages.length - 1 - visibleRange.end;
     return (
       <>
         {messages.length ? (
@@ -225,32 +220,13 @@ export function createMessageHistory() {
           </div>
         ) : null}
         {visibleRange.start > 0 ? (
-          <CenteredRow
-            mx="auto"
-            style={{
-              maxWidth: contentWidth,
-            }}
+          <LoadMoreMessagesButton
+            direction="previous"
+            count={hiddenBefore}
+            contentWidth={contentWidth}
+            onClick={() => showMoreMessages("previous")}
             key={visibleRange.start}
-          >
-            <button
-              data-element-id="chat-show-previous-messages-button"
-              className={classNames(
-                "antialiased text-center text-sm font-semibold leading-5",
-                "flex items-center gap-2 px-4 py-2 rounded-lg dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 hover:bg-slate-900/20 active:bg-slate-900/25 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 text-slate-900 dark:text-white",
-              )}
-              onClick={() => showMoreMessages("previous")}
-            >
-              <DoubleChevronUpIcon size={18} />
-              <span>
-                <Trans
-                  id="71j7aG"
-                  /* Load more ({count}) */ values={{
-                    count: start,
-                  }}
-                />
-              </span>
-            </button>
-          </CenteredRow>
+          />
         ) : null}
         <ChatAvatarContainer
           showThinkingBlock={showThinkingBlock}
@@ -260,22 +236,24 @@ export function createMessageHistory() {
           expandAllActivityGroups={selectMode}
           visibleRange={visibleRange}
           renderAvatar={
-            selectMode ? null : (avatarCharacter) => renderAvatar(avatarCharacter || options)
+            selectMode
+              ? null
+              : (avatarCharacter) => renderAvatar(avatarCharacter || streamingMessage)
           }
           contentWidth={contentWidth}
           activityGroupClassName="-mx-2"
           lookupPluginByCallParam={lookupPluginByCallParam}
           renderMessage={({ message, index, renderOnly, suppressAvatar, streaming = false }) => {
-            const message2 = streaming ? options : message;
-            const matches =
+            const shownMessage = streaming ? streamingMessage : message;
+            const isAlreadySaved =
               streaming &&
               renderOnly === "content" &&
-              hasTextContent(message2) &&
-              message2.content === message4?.content;
+              hasTextContent(shownMessage) &&
+              shownMessage.content === lastMessage?.content;
             if (index > visibleRange.end || index < visibleRange.start) return null;
             const isLastMessageInThread = index === messages.length - 1;
-            const isTmMultiResponses = message2.type === "tm_multi_responses";
-            const uuid = message2.uuid;
+            const isTmMultiResponses = shownMessage.type === "tm_multi_responses";
+            const groupUUID = shownMessage.uuid;
             const renderMessage = ({
               message,
               indexInGroup,
@@ -285,7 +263,7 @@ export function createMessageHistory() {
               isStreaming,
               responseID,
             }) => {
-              const character2 =
+              const messageCharacter =
                 (message.inlineCharacterInfo
                   ? findCharacterByID(message.inlineCharacterInfo?.id)
                   : null) || character;
@@ -330,13 +308,13 @@ export function createMessageHistory() {
                       !isStreaming &&
                       !isActivityPart &&
                       (showPlayButton ||
-                        (character2?.isEnforceSpeechSettings &&
-                          character2?.speechSettings?.autoSpeech))
+                        (messageCharacter?.isEnforceSpeechSettings &&
+                          messageCharacter?.speechSettings?.autoSpeech))
                     }
                     onSpeechSettingClick={
-                      character2?.isEnforceSpeechSettings ? null : onSpeechSettingClick
+                      messageCharacter?.isEnforceSpeechSettings ? null : onSpeechSettingClick
                     }
-                    speechSettings={character2?.speechSettings}
+                    speechSettings={messageCharacter?.speechSettings}
                     audioEnabled={audioEnabled}
                     fontSize={fontSize}
                     onPinMessage={onPinMessage}
@@ -355,7 +333,7 @@ export function createMessageHistory() {
                         ? responseID
                           ? (response) =>
                               onRegenerateResponseMessage({
-                                messageUUID: uuid,
+                                messageUUID: groupUUID,
                                 responseID,
                                 responseMessageUUID: response.uuid,
                               })
@@ -377,19 +355,18 @@ export function createMessageHistory() {
                 </ArtifactErrorBoundary>
               );
             };
-            const renderDiv = () => {
+            const renderRow = () => {
               return (
                 <div
                   data-element-id={streaming ? "streaming-block" : undefined}
                   className={classNames(
                     "-mx-2 rounded-lg",
-                    matches ? "opacity-0" : "",
+                    isAlreadySaved ? "opacity-0" : "",
                     editingIndex > -1 && index > editingIndex ? "opacity-50" : "",
                     `message-index-${index}`,
-                    `message-id-${message2.uuid}`,
+                    `message-id-${shownMessage.uuid}`,
                   )}
                   id={index === highlightedMessageIndex ? "highlighted-message" : undefined}
-                  key={undefined}
                 >
                   {isTmMultiResponses ? (
                     <MultiResponseGroup
@@ -401,7 +378,7 @@ export function createMessageHistory() {
                       getGenerator={getGeneratorByResponseID}
                       getModelInfo={getModelInfo}
                       availableModels={installedModels}
-                      message={message2}
+                      message={shownMessage}
                       onSetPrimaryResponse={setPrimaryResponse}
                       onDeleteResponseItem={onDeleteResponseItem}
                       onAddFinalizeResponseClicked={onAddFinalizeResponseClicked}
@@ -416,7 +393,7 @@ export function createMessageHistory() {
                     />
                   ) : (
                     renderMessage({
-                      message: message2,
+                      message: shownMessage,
                       renderOnly,
                       suppressAvatar,
                       isStreaming: streaming,
@@ -424,8 +401,8 @@ export function createMessageHistory() {
                   )}
                   {streaming && renderOnly === "content" ? (
                     loading &&
-                    hasTextContent(message3) &&
-                    !(message3?.tool_calls?.length || message3?.function_call) ? (
+                    hasTextContent(streamingDelta) &&
+                    !(streamingDelta?.tool_calls?.length || streamingDelta?.function_call) ? (
                       <Stack
                         mx="auto"
                         mt="4"
@@ -447,49 +424,30 @@ export function createMessageHistory() {
             return index >= messages.length - 1 ||
               messages.length < 100 ||
               Math.min(visibleRange.end, messages.length) - visibleRange.start < 100 ||
-              int === 0 ? (
-              renderDiv()
+              messagesPerLoad === 0 ? (
+              renderRow()
             ) : (
               <LazyRenderInView
                 forceRender={
                   index === highlightedMessageIndex ||
-                  message2.isPinned ||
-                  message2.uuid === messageUUID
+                  shownMessage.isPinned ||
+                  shownMessage.uuid === focusedMessageUUID
                 }
                 key={index}
               >
-                {renderDiv()}
+                {renderRow()}
               </LazyRenderInView>
             );
           }}
         />
         {visibleRange.end < messages.length - 1 ? (
-          <CenteredRow
-            mx="auto"
-            style={{
-              maxWidth: contentWidth,
-            }}
+          <LoadMoreMessagesButton
+            direction="next"
+            count={hiddenAfter}
+            contentWidth={contentWidth}
+            onClick={() => showMoreMessages("next")}
             key={visibleRange.end}
-          >
-            <button
-              data-element-id="chat-show-next-messages-button"
-              className={classNames(
-                "antialiased text-center text-sm font-semibold leading-5",
-                "flex items-center gap-2 px-4 py-2 rounded-lg dark:hover:bg-white/20 dark:active:bg-white/25 dark:disabled:text-neutral-500 hover:bg-slate-900/20 active:bg-slate-900/25 disabled:text-neutral-400 focus-visible:outline-offset-2 focus-visible:outline-slate-500 text-slate-900 dark:text-white",
-              )}
-              onClick={() => showMoreMessages("next")}
-            >
-              <DoubleChevronDownIcon size={18} />
-              <span>
-                <Trans
-                  id="71j7aG"
-                  /* Load more ({count}) */ values={{
-                    count: amount,
-                  }}
-                />
-              </span>
-            </button>
-          </CenteredRow>
+          />
         ) : null}
       </>
     );

@@ -7,8 +7,8 @@ import { getPluginFunctions } from "../../services/storage/ChatStorage.js";
 import {
   SEARCH_KB_PLUGIN,
   READ_KB_DOCUMENT_PLUGIN,
-  ATTACHMENTS_PLUGIN,
 } from "../../shared/constants/ApplicationConstants.js";
+import { ATTACHMENTS_PLUGIN } from "../attachments/attachmentsPlugin.js";
 import BuiltInPluginCatalog from "../plugins/catalog/BuiltInPluginCatalog.js";
 import { useInstalledModels } from "../models/useInstalledModels.js";
 import { Trans } from "@lingui/react";

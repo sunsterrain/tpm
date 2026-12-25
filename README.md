@@ -1,6 +1,6 @@
 # TypingMind: recovered Next.js client
 
-**Status, December 25, 2026.** Recovery from the shipped build is finished and frozen as the git tag `recovery-baseline`. `source/` is now maintained by hand and is being simplified: feature folders are in place, all import loops but one are gone, the chat composer is split into hooks, and import rules are enforced. Types for the core data are next. See [section 24 of the handoff](HANDOFF.md#24-from-recovered-source-to-maintainable-application-2026-12-25).
+**Status, December 25, 2026.** Recovery from the shipped build is finished and frozen as the git tag `recovery-baseline`. `source/` is now maintained by hand and is being simplified: feature folders are in place, import loops are gone, the large screens are split, import rules are enforced without exceptions, and the core data has types. The build and browser checks still have to be run on this version. See [section 24 of the handoff](HANDOFF.md#24-from-recovered-source-to-maintainable-application-2026-12-25).
 
 | Folder | Holds |
 |---|---|
@@ -8,7 +8,7 @@
 | `source/application` | Providers, theme, startup screens |
 | `source/features` | One folder per part of the app: chat, models, agents, plugins, prompts, settings and others |
 | `source/services` | Storage, sync, API and browser access |
-| `source/shared` | UI elements, icons, hooks, utilities and constants used by several features |
+| `source/shared` | UI elements, icons, hooks, utilities, constants and the types of the core data |
 | `scripts`, `tests`, `docs` | Tools, checks and records |
 
 ## Project goal
@@ -72,14 +72,16 @@ Open **http://localhost:3000**. The app checks for localhost or HTTPS. Use `npm 
 In this order. The comparison checks need the original export at `../src` and Chromium (`npx playwright install chromium`).
 
 ```sh
-npm run test-unit
+npm run typecheck
 npm run audit-source
 npm run check-architecture
-npm run build
+npm run build           # before the rest: they test the built app
+npm run test-unit
 npm test                # landing, trial, editor and mobile views against the original
 npm run test-send       # one message to a mocked provider, no network
 npm run test-models     # the model picker, click by click
 npm run test-messages   # edit, regenerate, delete, queue, stop, fork, reset
+npm run test-editors    # plugin and agent editors, screen by screen
 npm run test-account    # signed-in screens, made-up account, about 14 minutes
 ```
 

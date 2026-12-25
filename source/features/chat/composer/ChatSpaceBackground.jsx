@@ -74,10 +74,8 @@ export function ChatSpaceBackground() {
     modelParameters,
     setModelParameters,
     selectedMultimodelIDs,
-    setSelectedMultimodelIDs,
     responseModels,
     showModelPicker,
-    selectModel,
     pluginsInUse,
     lookupPluginByCallParam,
     sideChatModel,
@@ -92,7 +90,6 @@ export function ChatSpaceBackground() {
     focusTextInput,
   } = useComposerDraft();
   const {
-    setIsPromptLibraryOpen,
     outputCustomInstructions,
     setOutputCustomInstructions,
     outputFormat,
@@ -115,18 +112,8 @@ export function ChatSpaceBackground() {
     setSideChats,
     setSideChatSettings,
     snapshotID,
-    isChatSnapshotViewerDialogOpen,
-    setIsChatSnapshotViewerDialogOpen,
-    isPromptPreviewOpen,
-    setIsPromptPreviewOpen,
-    isChatLimitsDialogOpen,
-    setIsChatLimitsDialogOpen,
-    isPinnedMessagesOpen,
-    setIsPinnedMessagesOpen,
-    isModelSettingsDialogOpen,
-    setIsModelSettingsDialogOpen,
-    isOutputSettingsDialogOpen,
-    setIsOutputSettingsDialogOpen,
+    dialogs,
+    modelSettings,
     openedToolCall,
     setOpenedToolCall,
     responseInfo,
@@ -150,16 +137,10 @@ export function ChatSpaceBackground() {
           showSystemMessage={isChatFeatureEnabled("systemMessage", chatFeatures)}
           systemMessage={activeSystemMessage}
           setSystemMessage={setActiveSystemMessage}
-          open={isModelSettingsDialogOpen}
-          setOpen={setIsModelSettingsDialogOpen}
+          open={modelSettings.isOpen}
+          setOpen={modelSettings.setOpen}
           modelInfo={modelInfo}
-          setModel={(model) => {
-            selectModel(model);
-            setSelectedMultimodelIDs([model]);
-            setTimeout(() => {
-              focusTextInput();
-            }, 400);
-          }}
+          setModel={modelSettings.changeModel}
           modelParameters={modelParameters}
           onUpdateModelParameters={setModelParameters}
           streaming={isStreaming}
@@ -173,8 +154,8 @@ export function ChatSpaceBackground() {
       )}
       <AppDialog
         data-element-id="chat-pinned-messages-dialog"
-        open={isPinnedMessagesOpen}
-        setOpen={setIsPinnedMessagesOpen}
+        open={dialogs.pinnedMessages.isOpen}
+        setOpen={dialogs.pinnedMessages.setOpen}
         wide={true}
       >
         <PinnedMessagesHeading>
@@ -215,8 +196,8 @@ export function ChatSpaceBackground() {
       <ChatModelInfoDialog />
       {isChatFeatureEnabled("showUsageLimitsMessage", chatFeatures) && (
         <ChatLimitsDialog
-          open={isChatLimitsDialogOpen}
-          setOpen={setIsChatLimitsDialogOpen}
+          open={dialogs.chatLimits.isOpen}
+          setOpen={dialogs.chatLimits.setOpen}
           modelID={fallbackModel}
           characterID={fallbackCharacter?.id}
           pluginUUIDs={pluginsInUse?.map((item) => item.uuid)}
@@ -228,8 +209,8 @@ export function ChatSpaceBackground() {
         </InputQueueDock>
       ) : null}
       <OutputSettingsDialog
-        open={isOutputSettingsDialogOpen}
-        setOpen={setIsOutputSettingsDialogOpen}
+        open={dialogs.outputSettings.isOpen}
+        setOpen={dialogs.outputSettings.setOpen}
         outputFormat={outputFormat}
         setOutputFormat={setOutputFormat}
         outputTone={outputTone}
@@ -316,8 +297,8 @@ export function ChatSpaceBackground() {
       ))}
       <AppDialog
         data-element-id="chat-prompt-preview-dialog"
-        open={isPromptPreviewOpen}
-        setOpen={setIsPromptPreviewOpen}
+        open={dialogs.promptPreview.isOpen}
+        setOpen={dialogs.promptPreview.setOpen}
         title={
           selectedPrompt?.title ||
           i18n._({
@@ -336,9 +317,9 @@ export function ChatSpaceBackground() {
             <ChatPromptPreviewUseButton
               data-element-id="chat-prompt-preview-use-button"
               onClick={() => {
-                setIsPromptLibraryOpen(false);
+                dialogs.promptLibrary.setOpen(false);
                 selectPrompt(selectedPrompt);
-                setIsPromptPreviewOpen(false);
+                dialogs.promptPreview.setOpen(false);
               }}
             >
               <Trans id="v5uSXR" /* Use now */ />
@@ -346,7 +327,7 @@ export function ChatSpaceBackground() {
             <ChatPromptPreviewCloseButton
               data-element-id="chat-prompt-preview-close-button"
               onClick={() => {
-                setIsPromptPreviewOpen(false);
+                dialogs.promptPreview.setOpen(false);
               }}
             >
               <Trans id="yz7wBu" /* Close */ />
@@ -355,8 +336,8 @@ export function ChatSpaceBackground() {
         </Stack>
       </AppDialog>
       <ChatSnapshotViewerDialog
-        open={isChatSnapshotViewerDialogOpen}
-        setOpen={setIsChatSnapshotViewerDialogOpen}
+        open={dialogs.chatSnapshot.isOpen}
+        setOpen={dialogs.chatSnapshot.setOpen}
         chatID={chatID}
         snapshotID={snapshotID}
         onRestore={(event) => {

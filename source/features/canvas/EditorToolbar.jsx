@@ -14,7 +14,7 @@ import {
 import { $convertToMarkdownString, $convertFromMarkdownString } from "@lexical/markdown";
 import { $generateHtmlFromNodes } from "@lexical/html";
 import { ToolbarFormatButton } from "./ToolbarFormatButton.jsx";
-import { canvasMarkdownTransformers } from "./Canvas.jsx";
+import { canvasMarkdownTransformers } from "./canvasMarkdownTransformers.js";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { toast } from "react-hot-toast";
 import { i18n } from "@lingui/core";

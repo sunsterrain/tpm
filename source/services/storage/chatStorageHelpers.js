@@ -1,6 +1,11 @@
+// @ts-check
+/** @typedef {import("../../shared/types").Attachment} Attachment */
+/** @typedef {import("../../shared/types").Chat} Chat */
+/** @typedef {import("../../shared/types").ContentPart} ContentPart */
+/** @typedef {import("../../shared/types").Message} Message */
+
 import * as Lodash from "lodash";
 import { getMessageText } from "../../features/chat/conversation/messageText.js";
-import { highlightMatches as ChatStorageView } from "../../shared/ui/highlightMatches.jsx";
 
 export const BLOCK_SOURCE = {
   USER_UPLOAD: "user_upload",
@@ -9,30 +14,37 @@ export const BLOCK_SOURCE = {
   INTERNAL: "internal",
 };
 
+/** @param {string} text */
 export const createSearchRegex = (text) =>
   RegExp(`(${Lodash.default.escapeRegExp(text.trim())})`, "iu");
 
+/** @param {string} chatTitle @param {RegExp} searchRegex */
 export const matchesPattern = (chatTitle, searchRegex) => chatTitle.search(searchRegex) !== -1;
 
+/** The message plus every model branch in it. @param {Message} [message] @returns {Array<Message | undefined>} */
 const withResponseMessages = (message) => [
   message,
   ...(message?.responses || []).flatMap((response) => response?.messages || []),
 ];
 
+/** @param {Array<Message | undefined>} items */
 export const joinMessageTexts = (items) =>
   items
     .map((item) => getMessageText(item?.content))
     .filter(Boolean)
     .join("\n");
 
-const getMessageText2 = (message) =>
+/** @param {Message} [message] */
+const getFullMessageText = (message) =>
   message?.responses
     ? joinMessageTexts(withResponseMessages(message))
     : getMessageText(message?.content);
 
-export const handleFindIndex = (items, searchRegex) =>
-  items.findIndex((item) => matchesPattern(getMessageText2(item), searchRegex));
+/** @param {Message[]} items @param {RegExp} searchRegex */
+export const findMatchingMessageIndex = (items, searchRegex) =>
+  items.findIndex((item) => matchesPattern(getFullMessageText(item), searchRegex));
 
+/** @param {string} messageText @param {RegExp} searchRegex */
 const getExcerptAroundMatch = (messageText, searchRegex) => {
   const matchIndex = messageText.search(searchRegex);
   const excerptStart = Math.max(0, matchIndex - 10);
@@ -42,94 +54,110 @@ const getExcerptAroundMatch = (messageText, searchRegex) => {
   return prefix + messageText.substring(excerptStart, excerptEnd) + suffix;
 };
 
+/** @param {Chat} matchedChat @returns {string[]} */
 function getAttachmentNames(matchedChat) {
+  /** @type {Array<Attachment | ContentPart>} */
   const filtered = Object.values(matchedChat.attachmentRegistry || {}).filter(
     (attachmentRegistry) => attachmentRegistry?.source?.kind !== BLOCK_SOURCE.INTERNAL,
   );
   for (const message of matchedChat.messages || []) {
-    for (const message2 of withResponseMessages(message)) {
-      if (Array.isArray(message2?.content)) {
-        filtered.push(...message2.content);
+    for (const branchMessage of withResponseMessages(message)) {
+      if (Array.isArray(branchMessage?.content)) {
+        filtered.push(...branchMessage.content);
       }
     }
   }
-  return filtered.map((item) => item?.metadata?.name).filter(Boolean);
+  return filtered.map((item) => item?.metadata?.name).flatMap((name) => name || []);
 }
 
+/**
+ * Where a chat matches a search: its title, and an excerpt of the first matching message or attachment name.
+ * @param {Chat} chat
+ * @param {RegExp} searchRegex
+ */
 export const getChatSearchMatch = (chat, searchRegex) => {
   const chatTitle = chat.chatTitle || "";
-  const matchesPatternResult = matchesPattern(chatTitle, searchRegex);
+  const titleMatches = matchesPattern(chatTitle, searchRegex);
   const messages = chat.messages || [];
-  const callback5Result = handleFindIndex(messages, searchRegex);
+  const matchingMessageIndex = findMatchingMessageIndex(messages, searchRegex);
   const messageText =
-    callback5Result === -1
+    matchingMessageIndex === -1
       ? getAttachmentNames(chat).find((item) => matchesPattern(item, searchRegex))
-      : getMessageText2(messages[callback5Result]);
-  return matchesPatternResult || messageText !== undefined
+      : getFullMessageText(messages[matchingMessageIndex]);
+  return titleMatches || messageText !== undefined
     ? {
-        title: matchesPatternResult ? ChatStorageView(chatTitle, searchRegex) : undefined,
+        title: titleMatches ? chatTitle : undefined,
         preview:
-          messageText === undefined
-            ? undefined
-            : ChatStorageView(getExcerptAroundMatch(messageText, searchRegex), searchRegex),
+          messageText === undefined ? undefined : getExcerptAroundMatch(messageText, searchRegex),
       }
     : null;
 };
 
+/**
+ * Every message in the chat, including those inside threads and model branches, with its path from the chat.
+ * @param {Chat | null} [chat]
+ * @param {{ includeHistory?: boolean }} [options]
+ */
 export const listMessageEntries = (chat, { includeHistory = false } = {}) => {
   if (!chat?.messages?.length) return [];
   const items = [];
-  const listMessageEntries = (messages, parentPath, parentArray, history) => {
+  const visit = (messages, parentPath, parentArray, history) => {
     for (let index = 0; index < messages.length; index++) {
       const message = messages[index];
       if (!message) continue;
       const path = [...parentPath, index];
-      const history2 = includeHistory ? [...history, ...messages.slice(0, index + 1)] : undefined;
+      const historyUpToHere = includeHistory
+        ? [...history, ...messages.slice(0, index + 1)]
+        : undefined;
       items.push({
         message,
         parentArray,
         path,
         ...(includeHistory && {
-          history: history2,
+          history: historyUpToHere,
         }),
       });
       if (Array.isArray(message.threads)) {
         message.threads.forEach((thread, index) => {
           if (Array.isArray(thread.messages)) {
-            listMessageEntries(
+            visit(
               thread.messages,
               [...path, "threads", index, "messages"],
               thread.messages,
-              history2,
+              historyUpToHere,
             );
           }
         });
       }
       if (Array.isArray(message.responses)) {
-        const history2 = includeHistory ? [...history, ...messages.slice(0, index)] : undefined;
+        const historyBefore = includeHistory
+          ? [...history, ...messages.slice(0, index)]
+          : undefined;
         message.responses.forEach((response, index) => {
           if (Array.isArray(response.messages)) {
-            listMessageEntries(
+            visit(
               response.messages,
               [...path, "responses", index, "messages"],
               response.messages,
-              history2,
+              historyBefore,
             );
           }
         });
       }
     }
   };
-  listMessageEntries(chat.messages, ["messages"], chat.messages, []);
+  visit(chat.messages, ["messages"], chat.messages, []);
   return items;
 };
 
+/** @param {Chat | null} [chat] */
 export const listRegistryAttachments = (chat) =>
   Object.entries(chat?.attachmentRegistry || {}).map(([key, attachmentRegistryEntry]) => ({
     attachment: attachmentRegistryEntry,
     path: ["attachmentRegistry", key],
   }));
 
+/** Every file of the chat that is kept in browser storage. @param {Chat} chat */
 export const collectLocalBlobAttachments = (chat) => {
   const items = listMessageEntries(chat);
   const localBlobAttachments = [];

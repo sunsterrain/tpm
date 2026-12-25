@@ -35,9 +35,7 @@ export function LastSyncText(props) {
 }
 
 export function SyncNowSection(props) {
-  return (
-    <Stack ms="auto" layout="inline" rounded="md" align="stretch" {...props} />
-  );
+  return <Stack ms="auto" layout="inline" rounded="md" align="stretch" {...props} />;
 }
 
 export function SettingsCloudSyncButton(props) {
@@ -137,9 +135,7 @@ export function SettingsCloudSyncPendingButton(props) {
 }
 
 export function SyncUnavailableColumn(props) {
-  return (
-    <Column tone="warning" textSize="xs" textAlign="start" gap="2" {...props} />
-  );
+  return <Column tone="warning" textSize="xs" textAlign="start" gap="2" {...props} />;
 }
 
 export function StoredDataColumn(props) {
@@ -147,15 +143,7 @@ export function StoredDataColumn(props) {
 }
 
 export function StoredDataText(props) {
-  return (
-    <Paragraph
-      leading="none"
-      className="pt-2"
-      scale="base"
-      weight="medium"
-      {...props}
-    />
-  );
+  return <Paragraph leading="none" className="pt-2" scale="base" weight="medium" {...props} />;
 }
 
 export function StorageLimitTag(props) {

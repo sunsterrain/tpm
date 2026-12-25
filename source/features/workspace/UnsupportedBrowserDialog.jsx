@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
 import { isIndexedDbAvailable } from "../../services/storage/Storage.js";
-import { useServerHostConfig } from "../../application/ServerHostConfigContext.jsx";
+import { useServerHostConfig } from "../../services/api/serverHostConfig.js";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { TextLink } from "../../shared/ui/TextLink.jsx";
@@ -50,15 +50,11 @@ export function UnsupportedBrowserDialog() {
           />
         </li>
         <li>
-          <Trans
-            id="ru9KKl" /* Switch to a supported browser (Chrome, Edge, Safari, etc.). */
-          />
+          <Trans id="ru9KKl" /* Switch to a supported browser (Chrome, Edge, Safari, etc.). */ />
         </li>
         <li>
           {managed ? (
-            <Trans
-              id="TXFHfk" /* Import your backup file or log in to sync your cloud data. */
-            />
+            <Trans id="TXFHfk" /* Import your backup file or log in to sync your cloud data. */ />
           ) : (
             <Trans
               id="b2RF6I" /* Import your backup file, or log in to sync your cloud data if you use TypingMind Cloud. */

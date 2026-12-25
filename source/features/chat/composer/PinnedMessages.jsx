@@ -16,7 +16,7 @@ export function PinnedMessages() {
   const { messages, scrollToMessageIndex } = useChatSession();
   const { lookupPluginByCallParam } = useComposerModel();
   const { togglePinnedMessage, handleWebSearchSourcesClick, renderAvatar } = useMessageActions();
-  const { setIsPinnedMessagesOpen } = useChatPanels();
+  const { dialogs } = useChatPanels();
 
   return (
     <Stack mt="6" mb="8">
@@ -31,7 +31,7 @@ export function PinnedMessages() {
             data-element-id="chat-pinned-message-item"
             data-element-key={message.uuid}
             onClick={() => {
-              setIsPinnedMessagesOpen(false);
+              dialogs.pinnedMessages.setOpen(false);
               scrollToMessageIndex(message.index);
             }}
             key={message.index}

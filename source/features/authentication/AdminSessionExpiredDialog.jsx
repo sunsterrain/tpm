@@ -1,7 +1,7 @@
 import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
 import { useHostedUser } from "../account/HostedUserProvider.jsx";
-import { useServerHostConfig } from "../../application/ServerHostConfigContext.jsx";
+import { useServerHostConfig } from "../../services/api/serverHostConfig.js";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { OrganizationLogin } from "../organization/OrganizationLogin.jsx";

@@ -1,3 +1,4 @@
+import { highlightChatMatches } from "./highlightChatMatches.jsx";
 import { ChatSearchDialogContent } from "./ChatSearchDialogContent.jsx";
 import { useCustomModels } from "../../models/modelPreferences.js";
 import { isChatFeatureEnabled } from "../chatFeatures.js";
@@ -63,9 +64,7 @@ export function ChatSearch({
     () =>
       searchText.length < 2
         ? []
-        : items.filter((item) =>
-            item.formattedTitle.includes(searchText.toLowerCase()),
-          ),
+        : items.filter((item) => item.formattedTitle.includes(searchText.toLowerCase())),
     [items, searchText],
   );
   const [chatResults, setChatResults] = useState({
@@ -97,9 +96,7 @@ export function ChatSearch({
         [
           ...(isChatFeatureEnabled("defaultCharacters", chatFeatures)
             ? userCharacters || []
-            : (userCharacters || []).filter(
-                (userCharacter) => userCharacter.type !== "system",
-              )),
+            : (userCharacters || []).filter((userCharacter) => userCharacter.type !== "system")),
           ...(systemCharacters || []).map((systemCharacter) => ({
             ...systemCharacter,
             isFromOrg: true,
@@ -140,13 +137,7 @@ export function ChatSearch({
           (item.id !== "voice-input" || !!showVoiceInput) &&
           true,
       ),
-    [
-      showPromptsLibrary,
-      showCharacters,
-      showOutputSettings,
-      showFileUpload,
-      showVoiceInput,
-    ],
+    [showPromptsLibrary, showCharacters, showOutputSettings, showFileUpload, showVoiceInput],
   );
   const matchingToggleItems = useMemo(
     () =>
@@ -170,7 +161,9 @@ export function ChatSearch({
   useEffect(() => {
     (async () => {
       if (searchText.length >= 2) {
-        setChatResults(await userDataStoreRef.current.searchChats(searchText));
+        setChatResults(
+          highlightChatMatches(await userDataStoreRef.current.searchChats(searchText)),
+        );
       } else {
         setChatResults({
           filteredChats: [],

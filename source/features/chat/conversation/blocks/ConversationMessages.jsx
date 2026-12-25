@@ -1,5 +1,12 @@
 import { useMountEffect } from "../../../../shared/hooks/useMountEffect.js";
 import { ResponseBlock } from "./ResponseBlock.jsx";
+import { AssistantMessageContent } from "./AssistantMessageContent.jsx";
+import { MessageToolUse } from "./MessageToolUse.jsx";
+import { RawResponse } from "./RawResponse.jsx";
+import { ThreadPager } from "./ThreadPager.jsx";
+import { ToolResponseContent } from "./ToolResponseContent.jsx";
+import { UserMessageContent } from "./UserMessageContent.jsx";
+import { SpeechPlayer } from "../../../speech/SpeechPlayer.jsx";
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   isMessageIncomplete,
@@ -54,26 +61,16 @@ import {
   UnsupportedContentTypeCard,
 } from "./ConversationMessagesElements.jsx";
 
-function annotateTextWithCitations({
-  block,
-  webSearchSources,
-  fileAttachments,
-}) {
+function annotateTextWithCitations({ block, webSearchSources, fileAttachments }) {
   const text = block.text;
   const textAnnotations = block.textAnnotations || [];
   if (!textAnnotations.length) return text;
-  const sorted = [...textAnnotations].sort(
-    (left, right) => right.endIndex - left.endIndex,
-  );
+  const sorted = [...textAnnotations].sort((left, right) => right.endIndex - left.endIndex);
   let annotatedText = text;
   for (const item of sorted) {
     const startIndex = item.startIndex;
     const endIndex = item.endIndex;
-    if (
-      typeof endIndex == "number" &&
-      !(endIndex < 0) &&
-      !(endIndex > annotatedText.length)
-    ) {
+    if (typeof endIndex == "number" && !(endIndex < 0) && !(endIndex > annotatedText.length)) {
       if (item.type === "tm_file_attachment") {
         const fileName = item.fileName || "file";
         const fileID = item.fileID || "";
@@ -81,22 +78,17 @@ function annotateTextWithCitations({
           Array.isArray(fileAttachments) && fileAttachments.length > 0
             ? fileAttachments.findIndex(
                 (fileAttachment) =>
-                  fileAttachment.fileID === fileID ||
-                  fileAttachment.fileName === fileName,
+                  fileAttachment.fileID === fileID || fileAttachment.fileName === fileName,
               )
             : -1;
-        const isInsideMarkdownLink = annotatedText
-          .slice(0, startIndex)
-          .endsWith("](");
+        const isInsideMarkdownLink = annotatedText.slice(0, startIndex).endsWith("](");
         let endIndex2 = endIndex;
         if (isInsideMarkdownLink && annotatedText[endIndex] === ")") {
           endIndex2 = endIndex + 1;
         }
         const fileLink = `[file](#tm-file:${fileAttachmentIndex}%7C${encodeURIComponent(fileName)})`;
         annotatedText =
-          annotatedText.slice(0, endIndex2) +
-          fileLink +
-          annotatedText.slice(endIndex2);
+          annotatedText.slice(0, endIndex2) + fileLink + annotatedText.slice(endIndex2);
         continue;
       }
       if (item.type === "tm_web_search_source") {
@@ -105,8 +97,7 @@ function annotateTextWithCitations({
             const snippet = source.snippet || "";
             const webSearchSourceIndex = (webSearchSources || []).findIndex(
               (webSearchSource) =>
-                webSearchSource.url === source.url &&
-                (webSearchSource.snippet || "") === snippet,
+                webSearchSource.url === source.url && (webSearchSource.snippet || "") === snippet,
             );
             return webSearchSourceIndex >= 0 ? webSearchSourceIndex : null;
           })
@@ -117,8 +108,7 @@ function annotateTextWithCitations({
             filtered
               .map((sourceIndex) => {
                 const webSearchSource = webSearchSources[sourceIndex];
-                if (webSearchSource?.faviconDomain)
-                  return webSearchSource.faviconDomain;
+                if (webSearchSource?.faviconDomain) return webSearchSource.faviconDomain;
                 try {
                   return new URL(webSearchSource.url).hostname;
                 } catch {
@@ -132,14 +122,9 @@ function annotateTextWithCitations({
         const joined2 = items.join(",");
         const citeLink = `[cite](#tm-cite:${joined}%7C${joined2})`;
         const separator =
-          annotatedText.slice(Math.max(0, endIndex - 3), endIndex) === "```"
-            ? "\n"
-            : "";
+          annotatedText.slice(Math.max(0, endIndex - 3), endIndex) === "```" ? "\n" : "";
         annotatedText =
-          annotatedText.slice(0, endIndex) +
-          separator +
-          citeLink +
-          annotatedText.slice(endIndex);
+          annotatedText.slice(0, endIndex) + separator + citeLink + annotatedText.slice(endIndex);
       }
     }
   }
@@ -156,18 +141,9 @@ function collectFileAttachments({ contentBlocks }) {
         ? item.textAnnotations
         : []) {
         if (textAnnotation?.type !== "tm_file_attachment") continue;
-        const fileID =
-          typeof textAnnotation?.fileID == "string"
-            ? textAnnotation.fileID
-            : "";
-        const fileName =
-          typeof textAnnotation?.fileName == "string"
-            ? textAnnotation.fileName
-            : "";
-        const apiType =
-          typeof textAnnotation?.apiType == "string"
-            ? textAnnotation.apiType
-            : "";
+        const fileID = typeof textAnnotation?.fileID == "string" ? textAnnotation.fileID : "";
+        const fileName = typeof textAnnotation?.fileName == "string" ? textAnnotation.fileName : "";
+        const apiType = typeof textAnnotation?.apiType == "string" ? textAnnotation.apiType : "";
         const text = `${apiType}:${fileID || fileName}`;
         if (text.trim()) {
           if (map.has(text)) {
@@ -214,14 +190,10 @@ function collectWebSearchSources({ contentBlocks }) {
             : []) {
             const url = typeof source?.url == "string" ? source.url : "";
             if (!url) continue;
-            const title =
-              typeof source?.title == "string" ? source.title : undefined;
-            const snippet =
-              typeof source?.snippet == "string" ? source.snippet : undefined;
+            const title = typeof source?.title == "string" ? source.title : undefined;
+            const snippet = typeof source?.snippet == "string" ? source.snippet : undefined;
             const faviconDomain =
-              typeof source?.faviconDomain == "string"
-                ? source.faviconDomain
-                : undefined;
+              typeof source?.faviconDomain == "string" ? source.faviconDomain : undefined;
             const text = `${url}::${snippet || ""}`;
             if (map.has(text)) continue;
             const prefixedUrlKey = createPrefixedUrlKey({
@@ -315,8 +287,7 @@ export const ConversationMessages = memo(function ConversationMessages({
   const truncationReason = isTruncated ? getTruncationReason(message) : null;
   const rendersThinking = !renderOnlyPart || renderOnlyPart === "thinking";
   const rendersTools = !renderOnlyPart || renderOnlyPart === "tools";
-  const rendersProviderTools =
-    !renderOnlyPart || renderOnlyPart === "provider-tools";
+  const rendersProviderTools = !renderOnlyPart || renderOnlyPart === "provider-tools";
   const { attachmentRegistry } = useAttachmentViewer();
   const { getImageProps } = useViewableImageProps();
   const [showRaw, setShowRaw] = useState(false);
@@ -348,7 +319,7 @@ export const ConversationMessages = memo(function ConversationMessages({
   );
   const { ref: inViewRef, inView } = useInView();
   const speechPlayerRef = useRef(null);
-  const getContent = useMemo(
+  const visibleContent = useMemo(
     () =>
       Array.isArray(message.content)
         ? message.content.filter((item) =>
@@ -380,10 +351,7 @@ export const ConversationMessages = memo(function ConversationMessages({
     if (!animateCharacters) return;
     const intervalID = setInterval(() => {
       setTypedText((previousState) => {
-        if (
-          previousState === null ||
-          !(previousState.length < messageText.length)
-        ) {
+        if (previousState === null || !(previousState.length < messageText.length)) {
           clearInterval(intervalID);
           return null;
         }
@@ -423,23 +391,16 @@ export const ConversationMessages = memo(function ConversationMessages({
     const { chatId } = parseChatHash(window.location.href);
     window.location.href = `${window.location.origin}/#chat=${chatId}&messageId=${message.uuid}`;
   }, [message]);
-  if (
-    (message.role === "system" && !showSystemMessage) ||
-    message.type === "training-message"
-  )
+  if ((message.role === "system" && !showSystemMessage) || message.type === "training-message")
     return null;
-  const to = (plugin, { alwaysShowRichContent } = {}) => {
+  const isToolVisible = (plugin, { alwaysShowRichContent } = {}) => {
     if (!plugin) return false;
-    const lookupPluginByCallParamResult = plugin?.uuid
-      ? plugin
-      : lookupPluginByCallParam?.(plugin);
+    const toolPlugin = plugin?.uuid ? plugin : lookupPluginByCallParam?.(plugin);
     return (
-      ((lookupPluginByCallParamResult?.id !== SEARCH_KB_PLUGIN.id &&
-        lookupPluginByCallParamResult?.id !== READ_KB_DOCUMENT_PLUGIN.id) ||
+      ((toolPlugin?.id !== SEARCH_KB_PLUGIN.id && toolPlugin?.id !== READ_KB_DOCUMENT_PLUGIN.id) ||
         !!showKnowledgeBaseResults) &&
-      ((!!alwaysShowRichContent &&
-        lookupPluginByCallParamResult?.outputType !== "respond_to_ai") ||
-        !lookupPluginByCallParamResult?.hideUsageInUserConversation)
+      ((!!alwaysShowRichContent && toolPlugin?.outputType !== "respond_to_ai") ||
+        !toolPlugin?.hideUsageInUserConversation)
     );
   };
   const plugin =
@@ -450,11 +411,10 @@ export const ConversationMessages = memo(function ConversationMessages({
         name: message.name,
       },
     });
-  const matches =
-    plugin?.authenticationType === "AUTH_TYPE_OAUTH" && to(plugin) === false;
-  if (message.type === "tool-response" && message.format === "error")
-    return null;
-  if (matches)
+  const usesConnectedAccount =
+    plugin?.authenticationType === "AUTH_TYPE_OAUTH" && isToolVisible(plugin) === false;
+  if (message.type === "tool-response" && message.format === "error") return null;
+  if (usesConnectedAccount)
     return (
       <div className="overflow-x-clip">
         <AnsweredUsingYourConnectedAccoCard>
@@ -475,18 +435,17 @@ export const ConversationMessages = memo(function ConversationMessages({
       (!message.content ||
         message.content.startsWith?.(`<${TM_PLUGIN_OUTPUT_TYPE}`) ||
         (plugin &&
-          to(plugin, {
+          isToolVisible(plugin, {
             alwaysShowRichContent: true,
           }) === false) ||
         message?.pluginResponse?.type === "hidden")) ||
-    (message.type === "tool-response" &&
-      message?.pluginResponse?.type === "respond_to_ai") ||
+    (message.type === "tool-response" && message?.pluginResponse?.type === "respond_to_ai") ||
     (rendersTools &&
       !isTruncated &&
       !(rendersContent && getMessageText(message.content)) &&
       !(rendersProviderTools && hasProviderToolCalls(message)) &&
       message.tool_calls &&
-      message.tool_calls.filter(Boolean).every((item) => to(item) === false))
+      message.tool_calls.filter(Boolean).every((item) => isToolVisible(item) === false))
   )
     return null;
   if (message.type === "clear-context")
@@ -552,8 +511,7 @@ export const ConversationMessages = memo(function ConversationMessages({
                 data-tooltip-content={_({
                   id: "QodY4d" /* {0} messages from the begining of the conversation has been condensed into a summary. You... */,
                   values: {
-                    0:
-                      message.contextSummary?.summarizedMessagesCount || "Some",
+                    0: message.contextSummary?.summarizedMessagesCount || "Some",
                   },
                 })}
               >
@@ -578,9 +536,7 @@ export const ConversationMessages = memo(function ConversationMessages({
                 id="cJPJA9" /* This is a summary of the early part of the conversation (note: some recent messages above... */
               />
             </ContextSummaryHeading>
-            <ContextSummaryText>
-              {message.contextSummary?.content}
-            </ContextSummaryText>
+            <ContextSummaryText>{message.contextSummary?.content}</ContextSummaryText>
           </div>
         ) : null}
         {isMissing ? null : (
@@ -616,7 +572,7 @@ export const ConversationMessages = memo(function ConversationMessages({
       {typedText !== null ? typedText : wrapJsonInCodeFence(blockText)}
     </MathRenderer>
   );
-  const Component = (block, fallbackKey) =>
+  const renderBlock = (block, fallbackKey) =>
     block.type === "text" ? (
       renderTextContent(
         block.textAnnotations
@@ -631,20 +587,14 @@ export const ConversationMessages = memo(function ConversationMessages({
     ) : block.type === "thinking" ? (
       showThinkingBlock && block.thinking ? (
         <ThinkingBlockView
-          durationSeconds={Math.round(
-            (block._reasoning_finish - block._reasoning_start) / 1e3,
-          )}
+          durationSeconds={Math.round((block._reasoning_finish - block._reasoning_start) / 1e3)}
           renderTextContent={renderTextContent}
           content={block.thinking}
           key={fallbackKey}
         />
       ) : null
-    ) : block.type === "tool_use" ? null : block.type ===
-      ATTACHMENT_REF_TYPE ? (
-      <ImageContentBlock
-        attachmentID={block.id}
-        key={block.id || fallbackKey}
-      />
+    ) : block.type === "tool_use" ? null : block.type === ATTACHMENT_REF_TYPE ? (
+      <ImageContentBlock attachmentID={block.id} key={block.id || fallbackKey} />
     ) : block.type === "image_url" ? (
       <Stack fullWidth>
         <img
@@ -672,13 +622,8 @@ export const ConversationMessages = memo(function ConversationMessages({
         </AttachmentBlobUrlHook>
       </Stack>
     ) : block.type === PROVIDER_TOOL_CALL_TYPE ? (
-      <ToolCodeBlock
-        block={block}
-        content={message.content}
-        key={block.id || fallbackKey}
-      />
-    ) : block.type ===
-      PROVIDER_TOOL_CALL_RESULT_TYPE ? null : ATTACHMENT_BLOCK_TYPES.includes(
+      <ToolCodeBlock block={block} content={message.content} key={block.id || fallbackKey} />
+    ) : block.type === PROVIDER_TOOL_CALL_RESULT_TYPE ? null : ATTACHMENT_BLOCK_TYPES.includes(
         block.type,
       ) ? (
       <MessageBlocksColumn>
@@ -694,11 +639,10 @@ export const ConversationMessages = memo(function ConversationMessages({
     message.type !== "attachment" &&
     message.type !== "tool-response" &&
     message.content;
-  const matches2 =
+  const editDisabled =
     message.role === "assistant" &&
     Array.isArray(message.content) &&
     message.content.filter((item) => item.type === "text").length !== 1;
-  const name = message.function_call?.name;
   const threadPosition = message.threads?.length
     ? message.threads.findLastIndex(
         (thread) => new Date(thread.createdAt) <= new Date(message.createdAt),
@@ -707,78 +651,138 @@ export const ConversationMessages = memo(function ConversationMessages({
   return (
     <ResponseBlock
       message={message}
-      showAvatar={showAvatar}
-      selectMode={selectMode}
-      isPinned={isPinned}
-      renderOnlyPart={renderOnlyPart}
-      responseSelected={responseSelected}
       contentWidth={contentWidth}
-      onResponseSelected={onResponseSelected}
+      isPinned={isPinned}
+      isThinkingOnly={renderOnlyPart === "thinking"}
+      showAvatar={showAvatar}
       invisibleAvatar={invisibleAvatar}
-      renderAvatar={renderAvatar}
-      isEditting={isEditting}
-      showActions={showActions}
-      inView={inView}
-      index={index}
-      rawContent={messageText}
-      showEdit={showEdit}
-      onRegenerateMessage={onRegenerateMessage}
-      matches={matches2}
-      audioEnabled={audioEnabled}
-      hasMessageText={hasMessageText}
-      showRaw={showRaw}
-      setShowRaw={setShowRaw}
-      onDeleteMessage={onDeleteMessage}
-      onEditMessage={onEditMessage}
-      setState={setShowAudio}
-      setPlayOnMount={setPlayOnMount}
-      speechPlayerRef={speechPlayerRef}
-      onPinMessage={onPinMessage}
-      onForkChat={onForkChat}
-      showTimestamp={showTimestamp}
-      pinMessageToUrl={pinMessageToUrl}
-      disabled={disabled}
-      onlyShowActions={onlyShowActions}
-      changeExcludeContextStatus={changeExcludeContextStatus}
-      onToggleSelectMode={onToggleSelectMode}
-      ref={inViewRef}
-      fontSize={fontSize}
-      generalInstructions={generalInstructions}
-      rendersTools={rendersTools}
-      name={name}
-      divRef={divRef}
-      rendersThinking={rendersThinking}
-      showThinkingBlock={showThinkingBlock}
-      renderTextContent={renderTextContent}
-      showPinArtifact={showPinArtifact}
-      artifactsPinned={artifactsPinned}
-      plugin={plugin}
-      artifactVersion={artifactVersion}
-      onArtifactSelect={onArtifactSelect}
-      components={components}
-      handlePinArtifact={handlePinArtifact}
-      onShareArtifact={onShareArtifact}
-      rendersProviderTools={rendersProviderTools}
-      rendersContent={rendersContent}
-      getContent={getContent}
-      renderBlock={Component}
-      functionInfo={functionInfo}
-      toolArgumentsText={toolArgumentsText}
-      to={to}
-      getToolResultMessage={getToolResultMessage}
-      lookupPluginByCallParam={lookupPluginByCallParam}
-      onToolCallClick={onToolCallClick}
-      showAudio={showAudio}
-      onSpeechSettingClick={onSpeechSettingClick}
-      playOnMount={playOnMount}
-      speechSettings={speechSettings}
-      sources={webSearchSources}
-      onWebSearchSourcesClick={onWebSearchSourcesClick}
-      onSetMessageThreadIndex={onSetMessageThreadIndex}
-      amount={threadPosition}
-      reason={truncationReason}
-      isTruncated={isTruncated}
+      avatar={renderAvatar?.(message)}
+      selectMode={selectMode}
+      selected={responseSelected}
+      onResponseSelected={onResponseSelected}
+      contentRef={inViewRef}
+      containerRef={divRef}
+      webSearchSources={webSearchSources}
       fileAttachments={fileAttachments}
-    />
+      truncationReason={truncationReason}
+      isTruncated={isTruncated}
+      actions={
+        !isEditting && showActions && !selectMode && inView ? (
+          <MessageItem
+            key={index}
+            index={index}
+            textContent={messageText}
+            showRegenerate={showEdit && !!onRegenerateMessage}
+            showEdit={showEdit}
+            editDisabled={editDisabled}
+            showCopy={
+              message.type !== "attachment" &&
+              message.type !== "tool-response" &&
+              messageText.length
+            }
+            showRawButton={message.role === "assistant"}
+            showPlayButton={message.role === "assistant" && audioEnabled && hasMessageText}
+            showRaw={showRaw}
+            setShowRaw={setShowRaw}
+            showDeleteButton={message.role !== "system"}
+            onDelete={onDeleteMessage}
+            onEditMessage={onEditMessage}
+            onPlay={() => {
+              setShowAudio(true);
+              setPlayOnMount(true);
+              speechPlayerRef.current?.play();
+            }}
+            showPin={message.role !== "system"}
+            pinned={isPinned}
+            onPin={onPinMessage}
+            onForkChat={onForkChat}
+            message={message}
+            showTimestamp={showTimestamp}
+            pinMessageToUrl={pinMessageToUrl}
+            onlyShowActions={disabled ? ["copy"] : onlyShowActions}
+            onRegenerateMessage={onRegenerateMessage}
+            changeExcludeContextStatus={changeExcludeContextStatus}
+            selectMode={selectMode}
+            onToggleSelectMode={onToggleSelectMode}
+          />
+        ) : null
+      }
+    >
+      {message.role === "user" ? (
+        <UserMessageContent
+          message={message}
+          index={index}
+          fontSize={fontSize}
+          isEditting={isEditting}
+          generalInstructions={generalInstructions}
+          onForkChat={onForkChat}
+        />
+      ) : showRaw ? (
+        <RawResponse message={message} rawContent={messageText} rendersTools={rendersTools} />
+      ) : (
+        <AssistantMessageContent
+          message={message}
+          containerRef={divRef}
+          fontSize={fontSize}
+          rawContent={messageText}
+          visibleContent={visibleContent}
+          rendersContent={rendersContent}
+          rendersThinking={rendersThinking}
+          rendersProviderTools={rendersProviderTools}
+          showThinkingBlock={showThinkingBlock}
+          showActions={showActions}
+          renderTextContent={renderTextContent}
+          renderBlock={renderBlock}
+          toolResponse={
+            <ToolResponseContent
+              message={message}
+              plugin={plugin}
+              rawContent={messageText}
+              components={components}
+              artifactsPinned={artifactsPinned}
+              artifactVersion={artifactVersion}
+              showPinArtifact={showPinArtifact}
+              onArtifactSelect={onArtifactSelect}
+              onPinArtifact={handlePinArtifact}
+              onShareArtifact={onShareArtifact}
+            />
+          }
+          toolUse={
+            rendersTools ? (
+              <MessageToolUse
+                message={message}
+                functionInfo={functionInfo}
+                toolArgumentsText={toolArgumentsText}
+                isToolVisible={isToolVisible}
+                getToolResultMessage={getToolResultMessage}
+                lookupPluginByCallParam={lookupPluginByCallParam}
+                onToolCallClick={onToolCallClick}
+              />
+            ) : null
+          }
+          speechPlayer={
+            audioEnabled && showAudio && hasMessageText ? (
+              <SpeechPlayer
+                onSettingClick={onSpeechSettingClick}
+                content={messageText}
+                playOnMount={playOnMount}
+                ref={speechPlayerRef}
+                speechSettings={speechSettings}
+              />
+            ) : null
+          }
+          webSearchSources={webSearchSources}
+          onWebSearchSourcesClick={onWebSearchSourcesClick}
+        />
+      )}
+      {message.threads?.length ? (
+        <ThreadPager
+          message={message}
+          threadIndex={threadPosition}
+          disabled={disabled}
+          onSetMessageThreadIndex={onSetMessageThreadIndex}
+        />
+      ) : null}
+    </ResponseBlock>
   );
 });

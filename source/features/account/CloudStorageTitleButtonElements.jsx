@@ -70,18 +70,11 @@ export function RecommendedText(props) {
 }
 
 export function PlanFeatureCheck(props) {
-  return (
-    <CheckIcon className="w-4 h-4 text-white inline align-middle" {...props} />
-  );
+  return <CheckIcon className="w-4 h-4 text-white inline align-middle" {...props} />;
 }
 
 export function CloudStoragePlanCheckbox(props) {
-  return (
-    <input
-      className="absolute top-0 start-0 w-full h-full opacity-0"
-      {...props}
-    />
-  );
+  return <input className="absolute top-0 start-0 w-full h-full opacity-0" {...props} />;
 }
 
 export function CurrentPlanCheck(props) {
@@ -94,15 +87,7 @@ export function CurrentPlanCheck(props) {
 }
 
 export function CloudStorageShowMoreButton(props) {
-  return (
-    <LinkButton
-      variant="linkSoft"
-      layout="rowCenter"
-      gap="1"
-      className="w-fit"
-      {...props}
-    />
-  );
+  return <LinkButton variant="linkSoft" layout="rowCenter" gap="1" className="w-fit" {...props} />;
 }
 
 export function CloudStorageBuyButton(props) {
@@ -129,15 +114,7 @@ export function CloudStorageBuyButton(props) {
 }
 
 export function StorageBalanceText(props) {
-  return (
-    <Box
-      tone="danger"
-      textSize="sm"
-      textAlign="center"
-      className="text-balance"
-      {...props}
-    />
-  );
+  return <Box tone="danger" textSize="sm" textAlign="center" className="text-balance" {...props} />;
 }
 
 export function FairUseBandwidthIncludedUpgraCard(props) {

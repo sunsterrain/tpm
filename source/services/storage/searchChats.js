@@ -1,6 +1,7 @@
 import { normalizeChats } from "../../features/chat/history/chatListHelpers.js";
 import { createSearchRegex, getChatSearchMatch } from "./chatStorageHelpers.js";
 
+/** Finds chats by title, message text or attachment name. `highlighted` holds the matching text of each, unmarked. */
 export async function searchChats(text, { limit = 50, onFilter } = {}) {
   if (!text.trim())
     return {
@@ -8,9 +9,7 @@ export async function searchChats(text, { limit = 50, onFilter } = {}) {
       highlighted: {},
     };
   const searchRegex = createSearchRegex(text);
-  const filtered = (await this.getAllChatData()).filter(
-    onFilter || (() => true),
-  );
+  const filtered = (await this.getAllChatData()).filter(onFilter || (() => true));
   filtered.sort((left, right) => right.updatedAt - left.updatedAt);
   const highlighted = {};
   const items = [];
@@ -25,5 +24,6 @@ export async function searchChats(text, { limit = 50, onFilter } = {}) {
   return {
     filteredChats: normalizeChats(items),
     highlighted,
+    searchRegex,
   };
 }

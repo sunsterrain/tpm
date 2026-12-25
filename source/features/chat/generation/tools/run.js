@@ -23,8 +23,8 @@ import { BLOCK_SOURCE } from "../../../../services/storage/chatStorageHelpers.js
 import {
   SEARCH_KB_PLUGIN,
   READ_KB_DOCUMENT_PLUGIN,
-  ATTACHMENTS_PLUGIN,
 } from "../../../../shared/constants/ApplicationConstants.js";
+import { ATTACHMENTS_PLUGIN } from "../../../attachments/attachmentsPlugin.js";
 import {
   annotateAttachmentParameters,
   getAttachmentParameterNames,
@@ -72,9 +72,7 @@ export async function run({
     this._memoryRuntimePlugin = null;
     this._memoryAgentID = null;
     this._memoryStore = null;
-    const modelInfo = await this.getModelByID(
-      model || (await this.getDefaultSystemModel?.()),
-    );
+    const modelInfo = await this.getModelByID(model || (await this.getDefaultSystemModel?.()));
     if (!modelInfo) {
       console.error("Model not found", model);
       this._sendEvent("error", {
@@ -100,13 +98,9 @@ export async function run({
       this._sendEvent("queuedMessagesChanged", this.remainingQueuedMessages);
     }
     const requestedPlugins = await Promise.all(
-      pluginUUIDs.map(
-        async (pluginUUID) => await this.getPluginByUUID(pluginUUID),
-      ),
+      pluginUUIDs.map(async (pluginUUID) => await this.getPluginByUUID(pluginUUID)),
     );
-    const filtered = requestedPlugins.filter(
-      (requestedPlugin) => requestedPlugin?.disabled,
-    );
+    const filtered = requestedPlugins.filter((requestedPlugin) => requestedPlugin?.disabled);
     if (filtered.length) {
       this._sendEvent("error", {
         code: "plugin_disabled",
@@ -146,21 +140,17 @@ export async function run({
         return;
       }
       const allMessages = [...historyMessages, ...newMessages];
-      const { message, text: lastUserMessage } =
-        getLastHumanMessage(allMessages);
+      const { message, text: lastUserMessage } = getLastHumanMessage(allMessages);
       const inlineCharacterInfo = message?.inlineCharacterInfo;
-      const { effectiveAgent, effectiveModelInfo } =
-        await resolveEffectiveAgentAndModel({
-          agent,
-          modelInfo,
-          lastUserMessage: message,
-          getAgentByID: this.getAgentByID,
-          getModelByID: this.getModelByID,
-        });
+      const { effectiveAgent, effectiveModelInfo } = await resolveEffectiveAgentAndModel({
+        agent,
+        modelInfo,
+        lastUserMessage: message,
+        getAgentByID: this.getAgentByID,
+        getModelByID: this.getModelByID,
+      });
       const id = effectiveAgent?.id || null;
-      const providerInfo = this.getProviderWithSettingsByID(
-        effectiveModelInfo.providerID,
-      );
+      const providerInfo = this.getProviderWithSettingsByID(effectiveModelInfo.providerID);
       if (!!effectiveModelInfo.isOrgRemoteModel !== isOrgRemoteModel)
         throw Error(
           "Model source mismatch. Client-side models and server-side models cannot be mixed in the same conversation.",
@@ -168,15 +158,12 @@ export async function run({
       const shouldQueryTrainingData = effectiveAgent
         ? getTrainingDataQuery(effectiveAgent).shouldQueryTrainingData
         : !knowledgeBaseOnlyForAgents;
-      const enableKnowledgeBase2 =
-        enableKnowledgeBase && shouldQueryTrainingData;
+      const enableKnowledgeBase2 = enableKnowledgeBase && shouldQueryTrainingData;
       if (
         enableKnowledgeBase2 &&
         (!this.getKnowledgeBaseIndex || !this.getKnowledgeBaseQueryResult)
       )
-        throw Error(
-          "Knowledge base is enabled but not provided with the required functions.",
-        );
+        throw Error("Knowledge base is enabled but not provided with the required functions.");
       const availablePlugins = effectiveModelInfo.pluginSupported
         ? effectiveAgent?.isEnforceAssignedPlugins
           ? await Promise.all(
@@ -198,13 +185,9 @@ export async function run({
         });
         return;
       }
-      this._advertisedSkillsByName = new Map(
-        filtered.map((item) => [item.skill?.name, item]),
-      );
+      this._advertisedSkillsByName = new Map(filtered.map((item) => [item.skill?.name, item]));
       const memoryScopes =
-        effectiveModelInfo.pluginSupported &&
-        memorySettings &&
-        this.getMemoriesByEntity
+        effectiveModelInfo.pluginSupported && memorySettings && this.getMemoriesByEntity
           ? getMemoryScopes({
               memorySettings,
               character: effectiveAgent,
@@ -212,9 +195,7 @@ export async function run({
             })
           : [];
       const found = this._memoryScopes.find(({ scope }) => scope === "agent");
-      const matchingMemoryScope = memoryScopes.find(
-        ({ scope }) => scope === "agent",
-      );
+      const matchingMemoryScope = memoryScopes.find(({ scope }) => scope === "agent");
       if (found?.entityID !== matchingMemoryScope?.entityID) {
         this._memoryStore = null;
       }
@@ -234,25 +215,15 @@ export async function run({
       const hasToolboxPlugin = availablePlugins.some(
         (availablePlugin) => availablePlugin?.uuid === TOOLBOX_PLUGIN.uuid,
       );
-      const knowledgeBasePluginUUIDs = [
-        SEARCH_KB_PLUGIN.uuid,
-        READ_KB_DOCUMENT_PLUGIN.uuid,
-      ];
+      const knowledgeBasePluginUUIDs = [SEARCH_KB_PLUGIN.uuid, READ_KB_DOCUMENT_PLUGIN.uuid];
       const plugins = effectiveModelInfo.pluginSupported
         ? [
             ...availablePlugins.filter(
-              (availablePlugin) =>
-                !knowledgeBasePluginUUIDs.includes(availablePlugin?.uuid),
+              (availablePlugin) => !knowledgeBasePluginUUIDs.includes(availablePlugin?.uuid),
             ),
-            ...(enableKnowledgeBase2
-              ? [SEARCH_KB_PLUGIN, READ_KB_DOCUMENT_PLUGIN]
-              : []),
-            ...(hasToolboxPlugin && filtered3.length > 0
-              ? [ATTACHMENTS_PLUGIN]
-              : []),
-            ...(filtered.length > 0
-              ? [buildSkillPluginFunctions(filtered)]
-              : []),
+            ...(enableKnowledgeBase2 ? [SEARCH_KB_PLUGIN, READ_KB_DOCUMENT_PLUGIN] : []),
+            ...(hasToolboxPlugin && filtered3.length > 0 ? [ATTACHMENTS_PLUGIN] : []),
+            ...(filtered.length > 0 ? [buildSkillPluginFunctions(filtered)] : []),
             ...(memoryPlugin ? [memoryPlugin] : []),
           ].filter(Boolean)
         : [];
@@ -262,13 +233,10 @@ export async function run({
             .filter(
               (plugin) =>
                 plugin.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL" &&
-                effectiveModelInfo?.providerTools?.includes(
-                  plugin.providerToolID,
-                ),
+                effectiveModelInfo?.providerTools?.includes(plugin.providerToolID),
             )
             .map(async (plugin) =>
-              !this.checkPluginUsageLimit ||
-              (await this.checkPluginUsageLimit(plugin.uuid))
+              !this.checkPluginUsageLimit || (await this.checkPluginUsageLimit(plugin.uuid))
                 ? plugin
                 : null,
             ),
@@ -288,47 +256,36 @@ export async function run({
         )
       ).map((item) => ({
         ...item,
-        extractedPluginFunctions: item.extractedPluginFunctions.map(
-          (extractedPluginFunction) => ({
-            ...extractedPluginFunction,
-            extractedOpenaiSpecs:
-              extractedPluginFunction.extractedOpenaiSpecs.map(
-                (extractedOpenaiSpec) => {
-                  const sliced = extractedOpenaiSpec.name
-                    .replace(/[^a-zA-Z0-9_-]/g, "_")
-                    .slice(0, 128);
-                  if (sliced !== extractedOpenaiSpec.name) {
-                    if (!fullNameByShortName[sliced]) {
-                      fullNameByShortName[sliced] = extractedOpenaiSpec.name;
-                    }
-                    return {
-                      ...extractedOpenaiSpec,
-                      name: sliced,
-                    };
-                  }
-                  return extractedOpenaiSpec;
-                },
-              ),
-          }),
-        ),
+        extractedPluginFunctions: item.extractedPluginFunctions.map((extractedPluginFunction) => ({
+          ...extractedPluginFunction,
+          extractedOpenaiSpecs: extractedPluginFunction.extractedOpenaiSpecs.map(
+            (extractedOpenaiSpec) => {
+              const sliced = extractedOpenaiSpec.name.replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 128);
+              if (sliced !== extractedOpenaiSpec.name) {
+                if (!fullNameByShortName[sliced]) {
+                  fullNameByShortName[sliced] = extractedOpenaiSpec.name;
+                }
+                return {
+                  ...extractedOpenaiSpec,
+                  name: sliced,
+                };
+              }
+              return extractedOpenaiSpec;
+            },
+          ),
+        })),
       }));
       const functions = mapped2
         .map((item) =>
           item.extractedPluginFunctions
-            .map(
-              (extractedPluginFunction) =>
-                extractedPluginFunction.extractedOpenaiSpecs,
-            )
+            .map((extractedPluginFunction) => extractedPluginFunction.extractedOpenaiSpecs)
             .flat(),
         )
         .flat()
         .filter(Boolean)
         .map((item) => {
           if (
-            !(
-              item.parameters &&
-              (item.parameters.type !== "object" || item.parameters.properties)
-            )
+            !(item.parameters && (item.parameters.type !== "object" || item.parameters.properties))
           ) {
             item.parameters = {
               ...item.parameters,
@@ -342,14 +299,8 @@ export async function run({
           };
         })
         .filter((item, index, list) => {
-          if (
-            list.findIndex((candidate) => candidate.name === item.name) ===
-            index
-          )
-            return true;
-          console.warn(
-            `Duplicate function name detected: ${item.name}. Ignoring duplicate.`,
-          );
+          if (list.findIndex((candidate) => candidate.name === item.name) === index) return true;
+          console.warn(`Duplicate function name detected: ${item.name}. Ignoring duplicate.`);
           return false;
         });
       const functionNamePluginMap = {};
@@ -363,8 +314,7 @@ export async function run({
                 annotations: extractedOpenaiSpec.annotations,
                 ...(fullNameByShortName[extractedOpenaiSpec.name]
                   ? {
-                      originalFuncName:
-                        fullNameByShortName[extractedOpenaiSpec.name],
+                      originalFuncName: fullNameByShortName[extractedOpenaiSpec.name],
                     }
                   : {}),
               };
@@ -381,8 +331,7 @@ export async function run({
         item.extractedPluginFunctions.some((extractedPluginFunction) =>
           extractedPluginFunction.extractedOpenaiSpecs.some(
             (extractedOpenaiSpec) =>
-              getAttachmentParameterNames(extractedOpenaiSpec.parameters)
-                .length > 0,
+              getAttachmentParameterNames(extractedOpenaiSpec.parameters).length > 0,
           ),
         ),
       );
@@ -411,33 +360,27 @@ export async function run({
             agent: effectiveAgent,
             modelInfo: effectiveModelInfo,
           }))) ||
-        (effectiveAgent?.isEnforceDefaultModel &&
-        effectiveAgent?.isEnforceModelParameters
+        (effectiveAgent?.isEnforceDefaultModel && effectiveAgent?.isEnforceModelParameters
           ? effectiveAgent?.modelParameters
           : null) ||
         generationParams;
-      const SystemInstructionBuilderViewResult =
-        await SystemInstructionBuilderView(await this.getSystemPrompt?.(), {
+      const SystemInstructionBuilderViewResult = await SystemInstructionBuilderView(
+        await this.getSystemPrompt?.(),
+        {
           contextVariables: {
             ...(contextVariables || {}),
             lastUserMessage,
           },
           modelInfo: effectiveModelInfo,
-          character:
-            await this._createPresignedURLsForAgentTrainingFiles(
-              effectiveAgent,
-            ),
-          currentProject:
-            await this._createPresignedURLsForProjectTrainingFiles(project),
+          character: await this._createPresignedURLsForAgentTrainingFiles(effectiveAgent),
+          currentProject: await this._createPresignedURLsForProjectTrainingFiles(project),
           currentProfile: userProfile,
           plugins,
           enableKnowledgeBase: enableKnowledgeBase2,
           dynamicContextManager: this.dynamicContextManager,
           getKnowledgeBaseIndex: this.getKnowledgeBaseIndex,
           getKnowledgeBaseQueryResult: this.getKnowledgeBaseQueryResult,
-          memoryStore: this._memoryScopes.length
-            ? await this._getMemoryStore()
-            : null,
+          memoryStore: this._memoryScopes.length ? await this._getMemoryStore() : null,
           memoryScopes: this._memoryScopes,
           chatAttachments: isToolboxAvailable ? filtered3 : [],
           cacheController: this.cacheController,
@@ -445,16 +388,13 @@ export async function run({
           getPluginSettingValuesByUUID: this.getPluginSettingValuesByUUID,
           timezoneOffset,
           enableEnhancedRendering,
-        });
-      const promptCachingSupported =
-        effectiveModelInfo.promptCachingSupported &&
-        priorityModelParams.promptCachingEnabled;
-      const activeMessages = await this._convertMultiResponseMessages(
-        allMessages,
-        {
-          modelID: modelInfo.id,
         },
       );
+      const promptCachingSupported =
+        effectiveModelInfo.promptCachingSupported && priorityModelParams.promptCachingEnabled;
+      const activeMessages = await this._convertMultiResponseMessages(allMessages, {
+        modelID: modelInfo.id,
+      });
       const el = pipeAsync([
         this._subtituteTextFromMessages,
         this._resolveAttachmentRefs,
@@ -464,8 +404,7 @@ export async function run({
         (requestMessages) =>
           requestMessages.filter(
             (requestMessage) =>
-              !requestMessage.contextClearedAt ||
-              requestMessage.type === "training-message",
+              !requestMessage.contextClearedAt || requestMessage.type === "training-message",
           ),
         this._cutOffContextSummaries,
       ]);
@@ -481,10 +420,7 @@ export async function run({
       ]);
       const list2Entry = messages[messages.length - 1];
       if (getToolCallsFromMessage(list2Entry).length) {
-        if (
-          pluginDeadlineAt &&
-          Date.now() >= new Date(pluginDeadlineAt).getTime()
-        ) {
+        if (pluginDeadlineAt && Date.now() >= new Date(pluginDeadlineAt).getTime()) {
           this._sendEvent("continuationRequired", {
             lastMessage: allMessages.at(-1),
           });
@@ -507,11 +443,7 @@ export async function run({
           newMessages = [...newMessages, ...toolExecution.messages];
           continue;
         }
-        if (
-          toolExecution.state === "wait_user_input" ||
-          toolExecution.state === "cancelled"
-        )
-          break;
+        if (toolExecution.state === "wait_user_input" || toolExecution.state === "cancelled") break;
         throw Error("Unknown tool execution state");
       }
       const contextSummarySettings = await this.getContextSummarySettings?.();
@@ -585,8 +517,7 @@ export async function run({
             stream: generationParams.streaming,
             contextLengthOverride: effectiveModelInfo.contextLength,
             onStreamTextChunk: (chunk) => {
-              const providerToolTiming =
-                GeminiRequestAdapterResult.trackStream(chunk);
+              const providerToolTiming = GeminiRequestAdapterResult.trackStream(chunk);
               const streamChunk = {
                 ...chunk,
                 ...(providerToolTiming
@@ -682,10 +613,7 @@ export async function run({
         this._sendEvent("streamTextChunk", null);
       }
       newMessages = [...newMessages, message2];
-      if (
-        effectiveAgent?.isEnforceSpeechSettings &&
-        effectiveAgent.speechSettings?.autoSpeech
-      ) {
+      if (effectiveAgent?.isEnforceSpeechSettings && effectiveAgent.speechSettings?.autoSpeech) {
         this._sendEvent("playAudioRequested", {
           messageUUID: message2.uuid,
         });
@@ -700,18 +628,14 @@ export async function run({
           const messageText = getMessageText(message.content);
           const mentionedAgentName = messageText.match(/@\[([^\]]+)\]/)?.[1];
           const mentionedAgent =
-            mentionedAgentName &&
-            (await this.getAgentByName(mentionedAgentName));
+            mentionedAgentName && (await this.getAgentByName(mentionedAgentName));
           if (mentionedAgent) {
             message.inlineCharacterInfo = {
               id: mentionedAgent.id,
               title: mentionedAgent.title,
             };
           }
-          this._sendEvent(
-            "queuedMessagesChanged",
-            this.remainingQueuedMessages,
-          );
+          this._sendEvent("queuedMessagesChanged", this.remainingQueuedMessages);
           this._sendEvent("messagesAdded", [message]);
           newMessages = [...newMessages, message];
           if (queueDelaySeconds > 0) {
@@ -738,10 +662,7 @@ export async function run({
       return;
     }
     if (error instanceof PluginAuthRequiredError) {
-      this._sendEvent(
-        "pluginAuthRequired",
-        toPluginAuthRequiredDescriptor(error.plugin),
-      );
+      this._sendEvent("pluginAuthRequired", toPluginAuthRequiredDescriptor(error.plugin));
       this._sendEvent("finished", {
         reason: "wait_user_input",
       });

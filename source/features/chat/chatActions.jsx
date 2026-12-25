@@ -60,7 +60,6 @@ export function createMessageActions() {
       },
       icon: ReturnArrowIcon,
       dataElementID: "reset-chat-button",
-      defaultUnpinned: true,
     },
     {
       id: "clear-context",
@@ -70,7 +69,6 @@ export function createMessageActions() {
       },
       icon: EraserIcon,
       dataElementID: "clear-context-button",
-      defaultUnpinned: true,
     },
     {
       id: "new-chat",
@@ -83,15 +81,11 @@ export function createMessageActions() {
       label: "Select Mode",
       icon: ChecklistIcon,
       dataElementID: "select-mode-button",
-      defaultUnpinned: true,
     },
   ];
 }
 
 export const messageActions = createMessageActions();
-export const defaultUnpinnedActions = messageActions
-  .filter((messageAction) => messageAction.defaultUnpinned)
-  .map((messageAction) => messageAction.id);
 
 export const COMPOSER_ACTIONS = [
   {

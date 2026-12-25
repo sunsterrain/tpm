@@ -3,6 +3,7 @@
 // Nothing leaves the machine.
 // Usage: node scripts/message-actions.mjs <original root> [rebuilt root]   (default rebuilt root: source/out)
 import assert from "node:assert/strict";
+import { isDeepStrictEqual } from "node:util";
 import { chromium } from "playwright";
 import { createServer } from "http-server";
 
@@ -128,7 +129,9 @@ async function walk(root, browser) {
           JSON.stringify(value)
             .replace(UUID, "UUID")
             .replace(/\b\d{1,2}:\d{2}(:\d{2})?( ?[AP]M)?/g, "TIME")
-            .replace(/\d+(\.\d+)?( ?)(ms|s|tokens\/s)\b/g, "N$3"),
+            .replace(/\d+(\.\d+)?( ?)(ms|s|tokens\/s)\b/g, "N$3")
+            // The system prompt names the day and hour, which can change between the two walks.
+            .replace(/Today is \w{3} \w{3} \d{1,2} \d{4}, local time is \d{1,2} [AP]M/g, "Today is DATE, local time is HOUR"),
         );
       steps.push([name, plain({ ...screen, sent: requests })]);
       requests = [];
@@ -273,6 +276,35 @@ async function actions({ page, box, part, message, record, type, send, settled, 
   await record("chat reset");
 }
 
+// What differs in one step, as the entries only one of the two has. Same entries in another order are reported too.
+function describe(name, expected, actual) {
+  return Object.keys({ ...expected, ...actual }).flatMap((key) => {
+    if (isDeepStrictEqual(expected[key], actual[key])) return [];
+    const [original, rebuilt] = [expected[key], actual[key]].map((value) => [value].flat().map((entry) => JSON.stringify(entry)));
+    const only = (from, other) => from.filter((entry) => !other.includes(entry)).map((entry) => shorten(entry, other));
+    const lines = [
+      ...only(original, rebuilt).map((entry) => `    only in the original: ${entry}`),
+      ...only(rebuilt, original).map((entry) => `    only in the rebuild:  ${entry}`),
+    ];
+    return [
+      `  after "${name}", ${key} (${original.length} and ${rebuilt.length} entries)`,
+      ...(lines.length ? lines.slice(0, 8) : ["    the same entries, in another order or number"]),
+    ];
+  });
+}
+
+// A long entry is cut to the part where it stops being like the closest entry on the other side.
+function shorten(entry = "undefined", other) {
+  const shared = (text = "") => {
+    let length = 0;
+    while (length < entry.length && entry[length] === text[length]) length++;
+    return length;
+  };
+  const start = Math.max(0, ...other.map(shared)) - 60;
+  return `${start > 0 ? "…" : ""}${entry.slice(Math.max(0, start), Math.max(0, start) + 300)}`;
+}
+
+const differences = [];
 const browser = await chromium.launch({ args: ["--proxy-server=http://127.0.0.1:1", "--proxy-bypass-list=localhost;127.0.0.1"] });
 try {
   const before = await walk(original, browser);
@@ -280,8 +312,9 @@ try {
   assert.deepEqual(after.errors, before.errors, "page errors");
   for (const [position, [name, expected]] of before.steps.entries()) {
     assert.ok(expected.conversation.length > 0, `${name}: a conversation is on screen`);
-    assert.deepEqual(after.steps[position][1], expected, `after "${name}"`);
+    differences.push(...describe(name, expected, after.steps[position][1]));
   }
+  if (differences.length) throw Error(`the rebuild differs from the original:\n${differences.join("\n")}`);
   // The comparison would mean little if the original had not done what each step is named after.
   const questions = (step) =>
     before.steps
@@ -295,7 +328,7 @@ try {
   assert.equal(questions("queued question sent").at(-1), "Question seven");
   console.log(`message actions: ${before.steps.length} steps match (${before.steps.map(([name]) => name).join(", ")})`);
 } catch (error) {
-  console.error(String(error.message).slice(0, 1500));
+  console.error(String(error.message).slice(0, 12_000));
   process.exitCode = 1;
 } finally {
   await browser.close();

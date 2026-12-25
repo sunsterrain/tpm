@@ -1,3 +1,7 @@
+// @ts-check
+/** @typedef {import("../../../shared/types").TokenUsage} TokenUsage */
+
+/** @type {TokenUsage} */
 export const emptyEstimatedCost = {
   totalCostUSD: 0,
   totalTokens: 0,

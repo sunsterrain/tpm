@@ -1,15 +1,9 @@
 import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
 import Cookies from "js-cookie";
-import {
-  createContext,
-  useCallback,
-  useContext,
-  useMemo,
-  useState,
-} from "react";
+import { createContext, useCallback, useContext, useMemo, useState } from "react";
 import { decodeJwtOrNull } from "../plugins/toolboxHelpers.js";
 import { clearAllStorageEntries } from "../../services/storage/legacyStorage.js";
-import { useServerHostConfig } from "../../application/ServerHostConfigContext.jsx";
+import { useServerHostConfig } from "../../services/api/serverHostConfig.js";
 import { tryAgainLaterMessage } from "../../shared/constants/errorMessages.js";
 
 const HostedUserContext = createContext();
@@ -84,10 +78,7 @@ export function HostedUserProvider({ children }) {
   }, []);
   useMountEffect(() => {
     handleTypingmindcloud_token_changed();
-    window.addEventListener(
-      "typingmindcloud_token_changed",
-      handleTypingmindcloud_token_changed,
-    );
+    window.addEventListener("typingmindcloud_token_changed", handleTypingmindcloud_token_changed);
     return () => {
       window.removeEventListener(
         "typingmindcloud_token_changed",
@@ -119,11 +110,7 @@ export function HostedUserProvider({ children }) {
       clearAllLocalData,
     ],
   );
-  return (
-    <HostedUserContext.Provider value={contextValue}>
-      {children}
-    </HostedUserContext.Provider>
-  );
+  return <HostedUserContext.Provider value={contextValue}>{children}</HostedUserContext.Provider>;
 }
 
 export const useHostedUser = () => useContext(HostedUserContext);

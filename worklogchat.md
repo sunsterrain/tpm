@@ -2786,3 +2786,17 @@ Split the chat composer into hooks and scoped contexts, added `test-messages`, m
 User: post the current codebase and any commands that need to be run.
 
 Packaged as `tpm-rebuild-11.zip`. Next: types for the core data, then the remaining wide calls (`ResponseBlock`, `ChatComposer`).
+
+## Session 2026-12-25: types, smaller screens, no exceptions
+
+User: everything builds and tests fine, continue
+
+Described the core data as types and added `typecheck`. Found and fixed a crash when creating an agent (present in `tpm-rebuild-11.zip`), and made the audit report undeclared names. Split the message block, account security, cloud subscription and plugin editor. Added `test-editors`.
+
+User: keep going
+
+Gave the composer one state for its open dialog, added `useModelSettings`, removed the last import loop (canvas editor) and the seven import exceptions. Repeated browser tests to explain a failing `test-messages` run: one failure came from the hour changing during the test.
+
+User: okay from now on you should make all the change first, then you run the tests and stuff. but also, it looks like the test commands take a long time so after making changes, post the code here and I will run the test commands or whatevcer commands you need and send you the results, instead of you running these long test and build commands.
+
+Wrote the last type (user settings), fixed the two test scripts, and updated the documentation. Ran only the quick checks. Packaged as `tpm-rebuild-12.zip`. Next: the owner's results, then HANDOFF section 9.

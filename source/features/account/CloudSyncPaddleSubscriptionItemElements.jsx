@@ -9,9 +9,7 @@ import { Stack } from "../../shared/ui/Stack.jsx";
 import { Text } from "../../shared/ui/Text.jsx";
 
 export function CancelledRow(props) {
-  return (
-    <SplitRow className="flex-row" align="start" gap="3" wrapItems {...props} />
-  );
+  return <SplitRow className="flex-row" align="start" gap="3" wrapItems {...props} />;
 }
 
 export function CancelledSection(props) {
@@ -29,16 +27,7 @@ export function CancelledSection(props) {
 }
 
 export function UpdatePlanSection(props) {
-  return (
-    <Stack
-      noShrink
-      layout="inline"
-      align="center"
-      gap="2"
-      wrapItems
-      {...props}
-    />
-  );
+  return <Stack noShrink layout="inline" align="center" gap="2" wrapItems {...props} />;
 }
 
 export function PlansText(props) {
@@ -70,9 +59,7 @@ export function PaddleTotalRow(props) {
 }
 
 export function SelectAPlanColumn(props) {
-  return (
-    <Column mt="1" gap="3" pt="3" borderTop line="slateGlass" {...props} />
-  );
+  return <Column mt="1" gap="3" pt="3" borderTop line="slateGlass" {...props} />;
 }
 
 export function CloudSyncSubscriptionPlanItem(props) {
@@ -136,16 +123,7 @@ export function LoadingPreviewRow(props) {
 }
 
 export function PlanChangeDetailsColumn(props) {
-  return (
-    <Column
-      gap="2"
-      padding="3"
-      rounded="lg"
-      fill="mist"
-      textSize="sm"
-      {...props}
-    />
-  );
+  return <Column gap="2" padding="3" rounded="lg" fill="mist" textSize="sm" {...props} />;
 }
 
 export function UpdatedPlanColumn(props) {
@@ -164,16 +142,7 @@ export function UpdatedPlanColumn(props) {
 }
 
 export function TaxRow(props) {
-  return (
-    <SplitRow
-      borderTop
-      line="slateGlass"
-      pt="1"
-      mt="1"
-      align="none"
-      {...props}
-    />
-  );
+  return <SplitRow borderTop line="slateGlass" pt="1" mt="1" align="none" {...props} />;
 }
 
 export function CreCard(props) {

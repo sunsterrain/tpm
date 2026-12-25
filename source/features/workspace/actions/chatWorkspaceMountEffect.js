@@ -15,7 +15,7 @@ import SharedEnvironment from "../../../services/api/SharedEnvironment.js";
 import { captureException } from "@sentry/browser";
 import Cookies from "js-cookie";
 import { purgeExpiredClientCache } from "../../../services/api/ClientCache.js";
-import { OPENAI_COMPLETION_ENDPOINTS } from "../../../shared/constants/ApplicationConstants.js";
+import { OPENAI_COMPLETION_ENDPOINTS } from "../../providers/openai/completionEndpoints.js";
 import {
   isOwnAppUrl,
   getBillingEnvironment,
@@ -122,10 +122,7 @@ export function chatWorkspaceMountEffect({
     }
   }
   exec(() => {
-    if (
-      serverHostConfig?.defaultDarkTheme &&
-      !getLocalStorage().getItem("TM_useThemeMode")
-    ) {
+    if (serverHostConfig?.defaultDarkTheme && !getLocalStorage().getItem("TM_useThemeMode")) {
       setThemeMode("dark");
     }
   });
@@ -155,9 +152,7 @@ export function chatWorkspaceMountEffect({
         setPendingInstallSkillUrl(null);
         return pendingSkillURL;
       }
-      const githubSkillUrl = parseGithubSkillUrl(
-        uRL.searchParams.get(INSTALL_SKILL_PARAM),
-      );
+      const githubSkillUrl = parseGithubSkillUrl(uRL.searchParams.get(INSTALL_SKILL_PARAM));
       uRL.searchParams.delete(INSTALL_SKILL_PARAM);
       window.history.replaceState(window.history.state, document.title, uRL);
       setPendingInstallSkillUrl(null);
@@ -192,8 +187,7 @@ export function chatWorkspaceMountEffect({
         ...Object.fromEntries(
           serverHostConfig.plugins
             .filter((plugin) => {
-              const matches =
-                previousEnabledPluginsMap[plugin.id] === undefined;
+              const matches = previousEnabledPluginsMap[plugin.id] === undefined;
               return plugin.turnedOnByDefault && matches;
             })
             .map((plugin) => [
@@ -221,8 +215,7 @@ export function chatWorkspaceMountEffect({
         try {
           document.cookie = "testcookie=1";
           const areCookiesEnabled = document.cookie.includes("testcookie=1");
-          document.cookie =
-            "testcookie=1; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+          document.cookie = "testcookie=1; expires=Thu, 01 Jan 1970 00:00:00 GMT";
           setAreThirdPartyCookiesBlocked(!areCookiesEnabled);
         } catch (error) {
           setAreThirdPartyCookiesBlocked(true);
@@ -240,8 +233,7 @@ export function chatWorkspaceMountEffect({
     if (
       window.location.protocol === "http:" &&
       window.location.hostname !== "localhost" &&
-      window.location.hostname !==
-        SharedEnvironment.sharedEnv.NEXT_PUBLIC_LOCAL_HOSTNAME
+      window.location.hostname !== SharedEnvironment.sharedEnv.NEXT_PUBLIC_LOCAL_HOSTNAME
     ) {
       setIsInsecureOrigin(true);
     }
@@ -305,10 +297,7 @@ export function chatWorkspaceMountEffect({
         })
         .then(
           function (result) {
-            console.log(
-              "Service Worker registration successful with scope: ",
-              result.scope,
-            );
+            console.log("Service Worker registration successful with scope: ", result.scope);
           },
           function (error) {
             console.log("Service Worker registration failed: ", error);
@@ -317,10 +306,7 @@ export function chatWorkspaceMountEffect({
     }
   });
   exec(() => {
-    if (
-      serverHostConfig?.managed !== true ||
-      serverHostConfig?.requireLicenseKey
-    ) {
+    if (serverHostConfig?.managed !== true || serverHostConfig?.requireLicenseKey) {
       interval(licenseKey);
     } else {
       refreshLicenseStatus();
@@ -355,11 +341,7 @@ export function chatWorkspaceMountEffect({
     };
   });
   exec(() => {
-    if (
-      !window.location.hash.startsWith("#chat=") &&
-      reopenPreviousChat &&
-      lastOpenedChatID
-    ) {
+    if (!window.location.hash.startsWith("#chat=") && reopenPreviousChat && lastOpenedChatID) {
       setChatID(lastOpenedChatID);
       window.location.hash = "#chat=" + lastOpenedChatID;
     }
@@ -383,9 +365,7 @@ export function chatWorkspaceMountEffect({
     const handleEvent = async () => {
       const chatHash = parseChatHash(window.location.href);
       if (chatHash?.chatId) {
-        const chatData = await chatStoreRef.current.getChatData(
-          chatHash.chatId,
-        );
+        const chatData = await chatStoreRef.current.getChatData(chatHash.chatId);
         if (chatData) {
           openChat(chatData, undefined, {
             replaceURL: false,

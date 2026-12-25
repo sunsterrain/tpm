@@ -5,7 +5,7 @@ export function useSelectedMessageActions({
   chatController,
   messages,
   selectedMessageUUIDs,
-  setIsPinnedMessagesOpen,
+  dialogs,
   setSelectMode,
   setSelectedMessageUUIDs,
 }) {
@@ -43,7 +43,7 @@ export function useSelectedMessageActions({
             isPinned: true,
           };
         if (!nextItems.filter((nextItem) => nextItem.isPinned).length) {
-          setIsPinnedMessagesOpen(false);
+          dialogs.pinnedMessages.setOpen(false);
         }
         return nextItems;
       });

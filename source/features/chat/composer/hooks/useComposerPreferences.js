@@ -36,7 +36,6 @@ export function useComposerPreferences({ defaultEditingIndex }) {
   const [enterToSend, setEnterToSend] = useEnterToSend(true);
   const [soundMode] = useSoundMode(true);
   const [voiceAutoSend] = useVoiceAutoSend(false);
-  const [isModelSettingsDialogOpen, setIsModelSettingsDialogOpen] = useState(false);
   const [automaticTitle] = useAutomaticTitle(true);
   const [contextSummarySettings] = useContextSummarySettings({
     enabled: true,
@@ -53,7 +52,6 @@ export function useComposerPreferences({ defaultEditingIndex }) {
   const [skippedMessagesCount, setSkippedMessagesCount] = useState(0);
   const [showPlayButton] = useShowPlayButton(false);
   const [autoSpeech] = useAutoSpeech(false);
-  const [isCharacterListOpen, setIsCharacterListOpen] = useState(false);
   const [enabledPluginsMap] = useEnabledPluginsMap({});
   const [activatePlugins, setActivatePlugins] = useActivatePlugins(true);
   const [userPluginSettings] = useUserPluginSettings({});
@@ -78,9 +76,7 @@ export function useComposerPreferences({ defaultEditingIndex }) {
     finalizeResponseSettings?.prompt?.trim() ||
     FINALIZE_RESPONSES_PROMPT;
   const [hasSeenPromotion, setHasSeenPromotion] = useState(false);
-  const [isPromptLibraryOpen, setIsPromptLibraryOpen] = useState(false);
   const [fontSize] = useFontSize("small");
-  const [isPinnedMessagesOpen, setIsPinnedMessagesOpen] = useState(false);
   const [webSearchSources, setWebSearchSources] = useState({
     open: false,
     sources: [],
@@ -111,15 +107,11 @@ export function useComposerPreferences({ defaultEditingIndex }) {
     exampleChats,
     fileUploadMaxTokens,
     firstAssistantMessage,
-    isCharacterListOpen,
     hasSeenPromotion,
-    isPromptLibraryOpen,
     isLicenseRequired,
     fontSize,
     hasUsageLimits,
     inert,
-    isModelSettingsDialogOpen,
-    isPinnedMessagesOpen,
     customShortcuts,
     managed,
     isAnonymousUser,
@@ -131,13 +123,9 @@ export function useComposerPreferences({ defaultEditingIndex }) {
     setLastMessageMinHeight,
     setEditingIndex,
     setEnterToSend,
-    setIsCharacterListOpen,
     setHasSeenPromotion,
-    setIsPromptLibraryOpen,
     setIsLicenseRequired,
     setInert,
-    setIsModelSettingsDialogOpen,
-    setIsPinnedMessagesOpen,
     setWebSearchSources,
     setSkippedMessagesCount,
     showKnowledgeBaseResults,

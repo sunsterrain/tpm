@@ -3,11 +3,10 @@ import {
   handleParamsGetAttachmentsByIDs,
   AttachmentCommandError,
 } from "../../../attachments/AttachmentCommandRuntime.js";
-import { ATTACHMENTS_PLUGIN } from "../../../../shared/constants/ApplicationConstants.js";
+import { ATTACHMENTS_PLUGIN } from "../../../attachments/attachmentsPlugin.js";
 
 export async function attachmentCmdHandler({ callID, params, modelInfo }) {
-  const tryParseJsonResult =
-    typeof params == "string" ? tryParseJson(params) : params;
+  const tryParseJsonResult = typeof params == "string" ? tryParseJson(params) : params;
   try {
     const paramsGetAttachmentsByIDs = await handleParamsGetAttachmentsByIDs({
       params: tryParseJsonResult,

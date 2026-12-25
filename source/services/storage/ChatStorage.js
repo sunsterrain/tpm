@@ -12,7 +12,7 @@ import {
   listRegistryAttachments,
   listMessageEntries,
   joinMessageTexts,
-  handleFindIndex,
+  findMatchingMessageIndex,
   matchesPattern,
 } from "./chatStorageHelpers.js";
 
@@ -81,13 +81,13 @@ function findMatchingResponse({ message, searchRegex }) {
 
 export const findSearchMatchInChat = (chat, searchRegex) => {
   const messages = chat.messages || [];
-  const callback5Result = handleFindIndex(messages, searchRegex);
-  return callback5Result === -1
+  const matchingMessageIndex = findMatchingMessageIndex(messages, searchRegex);
+  return matchingMessageIndex === -1
     ? null
     : {
-        messageIndex: callback5Result,
+        messageIndex: matchingMessageIndex,
         matchedResponseID: findMatchingResponse({
-          message: messages[callback5Result],
+          message: messages[matchingMessageIndex],
           searchRegex,
         })?.id,
       };

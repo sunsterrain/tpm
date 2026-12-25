@@ -19,9 +19,9 @@ import {
   CONTEXT_LIMIT_SUMMARY_PROMPT,
   SEARCH_KB_PLUGIN,
   READ_KB_DOCUMENT_PLUGIN,
-  ATTACHMENTS_PLUGIN,
   SKILL_RESOURCE_TYPE,
 } from "../../../shared/constants/ApplicationConstants.js";
+import { ATTACHMENTS_PLUGIN } from "../../attachments/attachmentsPlugin.js";
 import EventEmitter from "eventemitter3";
 import { createModelResponseStreamEmitter } from "./createModelResponseStreamEmitter.js";
 import { buildSkillResourceContent } from "./buildSkillResourceContent.js";

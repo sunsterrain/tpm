@@ -10,7 +10,7 @@ import {
   SYNC_PHASE,
 } from "../../services/sync/SyncResponseParser.js";
 import { useSession } from "../../services/sync/Session.js";
-import { useServerHostConfig } from "../../application/ServerHostConfigContext.jsx";
+import { useServerHostConfig } from "../../services/api/serverHostConfig.js";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 import { useEffect, useState } from "react";

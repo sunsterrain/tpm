@@ -1,15 +1,20 @@
+// @ts-check
+/** @typedef {import("../../../shared/types").Message} Message */
+/** @typedef {import("../../../shared/types").ToolCall} ToolCall */
+/** @typedef {import("../../../shared/types").DateValue} DateValue */
+
 import * as Lodash from "lodash";
 
+/** Reads tool calls in any of the formats the providers use. @param {Message | null} [message] @returns {ToolCall[]} */
 export const getToolCallsFromMessage = (message) => {
   if (!message) return [];
   const function_call = message.function_call || message.tool_calls;
-  const toolUseBlock =
-    Array.isArray(message.content) &&
-    message.content.find((item) => item.type === "tool_use");
+  const toolUseBlock = Array.isArray(message.content)
+    ? message.content.find((item) => item.type === "tool_use")
+    : undefined;
   if (!function_call && !toolUseBlock) return [];
-  let items = [];
   if (function_call)
-    items = message.function_call
+    return message.function_call
       ? [
           {
             id: "",
@@ -17,23 +22,23 @@ export const getToolCallsFromMessage = (message) => {
             function: message.function_call,
           },
         ]
-      : message.tool_calls;
-  else if (toolUseBlock) {
-    const found = message.content.find((item) => item.type === "tool_use");
-    if (typeof found.input_json_string == "string") return [];
-    items = [found].map((item) => ({
-      id: item.id,
+      : message.tool_calls || [];
+  // The provider is still sending the arguments.
+  if (!toolUseBlock || typeof toolUseBlock.input_json_string == "string") return [];
+  return [
+    {
+      id: toolUseBlock.id || "",
       index: 0,
       type: "function",
       function: {
-        name: item.name,
-        arguments: JSON.stringify(item.input),
+        name: toolUseBlock.name || "",
+        arguments: JSON.stringify(toolUseBlock.input),
       },
-    }));
-  }
-  return items;
+    },
+  ];
 };
 
+/** @param {Message} message */
 export const isHtmlOrMarkdownToolMessage = (message) =>
   typeof message == "object" &&
   message.role === "tool" &&
@@ -44,11 +49,11 @@ export const isHtmlOrMarkdownToolMessage = (message) =>
     message.pluginResponse?.type === "render_markdown" ||
     message.pluginResponse?.type === "render_html");
 
+/** @param {Array<DateValue | null | undefined>} items */
 export const latestDate = (items) =>
-  Lodash.default.maxBy(items.filter(Boolean), (date) =>
-    new Date(date).getTime(),
-  );
+  Lodash.default.maxBy(items.filter(Boolean), (date) => new Date(date).getTime());
 
+/** @param {Message} [message] @returns {DateValue | undefined} */
 export const getLastMessageDate = (message) => {
   if (message?.type !== "tm_multi_responses") return message?.createdAt;
   const mapped = (message.responses || []).map(
@@ -59,8 +64,7 @@ export const getLastMessageDate = (message) => {
 
 export function setPrimaryResponse({ historyMessages, responseID }) {
   return historyMessages.map((historyMessage) =>
-    historyMessage.type !== "tm_multi_responses" ||
-    historyMessage.primaryResponseID
+    historyMessage.type !== "tm_multi_responses" || historyMessage.primaryResponseID
       ? historyMessage
       : {
           ...historyMessage,

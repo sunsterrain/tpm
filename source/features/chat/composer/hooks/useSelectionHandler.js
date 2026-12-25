@@ -2,14 +2,14 @@
 export function useSelectionHandler({ composer, page, selectPrompt }) {
   const { onChatSelected, onNewChatRequested } = page;
   const { focusTextInput, selectModel } = composer.composerInput;
-  const { composerState } = composer;
+  const { dialogs } = composer;
 
   const openByAction = {
-    "open-prompt-library": () => composerState.setIsPromptLibraryOpen(true),
-    "open-ai-characters": () => composerState.setIsCharacterListOpen(true),
-    "open-output-settings": () => composerState.setIsOutputSettingsDialogOpen(true),
+    "open-prompt-library": () => dialogs.promptLibrary.setOpen(true),
+    "open-ai-characters": () => dialogs.agentList.setOpen(true),
+    "open-output-settings": () => dialogs.outputSettings.setOpen(true),
     "upload-files": () => composer.uploadDocumentButtonRef.current?.click(),
-    "voice-input": () => composer.setIsVoiceInputOpen(true),
+    "voice-input": () => dialogs.voiceInput.setOpen(true),
     "open-editor": () => composer.sidePanel.openDraftEditor(),
   };
 

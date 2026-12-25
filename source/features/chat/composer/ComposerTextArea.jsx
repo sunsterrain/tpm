@@ -87,18 +87,14 @@ export function ComposerTextArea() {
     activeThinkingOptions,
     updateThinkingOptions,
     promptLibraryRef,
-    isPromptLibraryOpen,
-    setIsPromptLibraryOpen,
     characterListRef,
-    isCharacterListOpen,
-    setIsCharacterListOpen,
     outputSettingsMenuRef,
     isOutputSettingsOpen,
     setIsOutputSettingsOpen,
     hasOutputSettings,
   } = useComposerTools();
   const { startEditingMessage } = useMessageActions();
-  const { setIsPromptPreviewOpen } = useChatPanels();
+  const { dialogs } = useChatPanels();
 
   return (
     <Stack fullWidth opacity={inert ? "half" : undefined} grayscale={inert} inert={inert}>
@@ -203,12 +199,12 @@ export function ComposerTextArea() {
               />
             </ChatSearchPopup>
           ) : null}
-          {editingIndex === -1 && isCharacterListOpen && (
+          {editingIndex === -1 && dialogs.agentList.isOpen && (
             <ComboboxPopup ref={characterListRef}>
               <AgentCombobox
                 systemCharacters={systemCharacters}
                 onEscape={({ reset } = {}) => {
-                  setIsCharacterListOpen(false);
+                  dialogs.agentList.setOpen(false);
                   focusTextInput();
                 }}
                 onSelected={(event) => {
@@ -234,21 +230,21 @@ export function ComposerTextArea() {
               />
             </ComboboxPopup>
           )}
-          {editingIndex === -1 && isPromptLibraryOpen ? (
+          {editingIndex === -1 && dialogs.promptLibrary.isOpen ? (
             <ComboboxPopup ref={promptLibraryRef}>
               <PromptCombobox
                 onApply={(event) => {
                   selectPrompt(event);
-                  setIsPromptLibraryOpen(false);
+                  dialogs.promptLibrary.setOpen(false);
                 }}
                 orgPrompts={orgPrompts}
                 onEscape={({ reset } = {}) => {
-                  setIsPromptLibraryOpen(false);
+                  dialogs.promptLibrary.setOpen(false);
                   focusTextInput();
                 }}
                 onPreview={(event) => {
                   setSelectedPrompt(event);
-                  setIsPromptPreviewOpen(true);
+                  dialogs.promptPreview.setOpen(true);
                 }}
               />
             </ComboboxPopup>
@@ -379,9 +375,9 @@ export function ComposerTextArea() {
                   onNewChatRequested();
                   return;
                 }
-                if (event.key === "Escape" && isCharacterListOpen) {
+                if (event.key === "Escape" && dialogs.agentList.isOpen) {
                   event.preventDefault();
-                  setIsCharacterListOpen(false);
+                  dialogs.agentList.setOpen(false);
                   return;
                 }
                 if (event.key === "Escape" && isOutputSettingsOpen) {
@@ -413,7 +409,7 @@ export function ComposerTextArea() {
                 (inputValue.endsWith(" @") || inputValue === "@") &&
                 editingIndex === -1
               ) {
-                setIsCharacterListOpen(true);
+                dialogs.agentList.setOpen(true);
               }
               handleMessageContentUpdate(inputValue);
             }}

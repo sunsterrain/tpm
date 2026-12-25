@@ -11,10 +11,8 @@ import { tryParseJson } from "../../../../shared/utils/data.js";
 import { describeAttachmentCommand } from "../../../attachments/AttachmentCommandRuntime.js";
 import { getPluginFunctions } from "../../../../services/storage/ChatStorage.js";
 import { useAttachmentViewer } from "../../../attachments/AttachmentAndImageViewer.jsx";
-import {
-  ATTACHMENT_CMD_TYPE,
-  EXPLANATION_ARG_KEY,
-} from "../../../../shared/constants/ApplicationConstants.js";
+import { EXPLANATION_ARG_KEY } from "../../../../shared/constants/ApplicationConstants.js";
+import { ATTACHMENT_CMD_TYPE } from "../../../attachments/attachmentsPlugin.js";
 import { useLingui } from "@lingui/react";
 import { Row } from "../../../../shared/ui/Row.jsx";
 import { IconTile } from "../../../../shared/ui/common/IconTile.jsx";

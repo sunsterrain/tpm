@@ -16,16 +16,10 @@ import { AutoFocusPlugin } from "@lexical/react/LexicalAutoFocusPlugin";
 import { TablePlugin } from "@lexical/react/LexicalTablePlugin";
 import { ListPlugin } from "@lexical/react/LexicalListPlugin";
 import { LinkPlugin } from "@lexical/react/LexicalLinkPlugin";
-import {
-  editorTheme,
-  logEditorError,
-  CodeHighlightPlugin,
-} from "./canvasHelpers.js";
-import {
-  canvasMarkdownTransformers,
-  ImageNode,
-  CustomBlockNode,
-} from "./Canvas.jsx";
+import { editorTheme, logEditorError, CodeHighlightPlugin } from "./canvasHelpers.js";
+import { canvasMarkdownTransformers } from "./canvasMarkdownTransformers.js";
+import { ImageNode } from "./ImageNode.jsx";
+import { CustomBlockNode } from "./CustomBlockNode.js";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import { Trans } from "@lingui/react";
@@ -112,10 +106,7 @@ export const MarkdownEditor = ({
           theme: editorTheme,
           onError: logEditorError,
           editorState: () =>
-            $convertFromMarkdownString(
-              value ?? defaultValue,
-              canvasMarkdownTransformers,
-            ),
+            $convertFromMarkdownString(value ?? defaultValue, canvasMarkdownTransformers),
           nodes: [
             ListNode,
             ListItemNode,
@@ -203,11 +194,9 @@ export const MarkdownEditor = ({
               const now = Date.now();
               if (
                 !(
-                  [
-                    "insertText",
-                    "deleteContentBackward",
-                    "deleteContentForward",
-                  ].includes(inputType) &&
+                  ["insertText", "deleteContentBackward", "deleteContentForward"].includes(
+                    inputType,
+                  ) &&
                   current.lastEdit?.inputType === inputType &&
                   now - current.lastEdit.time < 1e3
                 )

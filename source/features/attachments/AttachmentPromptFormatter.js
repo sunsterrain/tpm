@@ -1,8 +1,5 @@
-import {
-  ATTACHMENT_CMD_TYPE,
-  ATTACHMENT_COMMANDS,
-  TM_ATTACHMENT_HASH_PREFIX,
-} from "../../shared/constants/ApplicationConstants.js";
+import { TM_ATTACHMENT_HASH_PREFIX } from "../../shared/constants/ApplicationConstants.js";
+import { ATTACHMENT_CMD_TYPE, ATTACHMENT_COMMANDS } from "./attachmentsPlugin.js";
 import { formatBytes } from "../../shared/utils/text.js";
 
 export const formatAttachmentDescription = (attachment) => {
@@ -26,10 +23,7 @@ export const formatAttachmentDescription = (attachment) => {
   return `<FILE ${joined} />`;
 };
 
-export const buildAttachmentsPrompt = ({
-  attachments,
-  isAttachmentCmdAvailable,
-}) =>
+export const buildAttachmentsPrompt = ({ attachments, isAttachmentCmdAvailable }) =>
   attachments?.length
     ? [
         "<CHAT_ATTACHMENTS>",
