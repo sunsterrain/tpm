@@ -4,10 +4,12 @@
 // Nothing leaves the machine: every /api/ call is answered here with fixed data, whatever host it
 // is addressed to, and every other non-local request is aborted.
 // Usage: node scripts/account-screens.mjs [original] [rebuilt]   (default: ../src source/out)
+// Prints a line per screen. A screen that takes longer than STEP_LIMIT stops the run with its name.
+// ACCOUNT_NAME=second runs only the short second account.
 // ACCOUNT_SHOTS=<dir> saves a screenshot of every step. ACCOUNT_ONLY=<root> runs one side.
 import assert from "node:assert/strict";
-import { mkdirSync } from "node:fs";
-import { basename } from "node:path";
+import { existsSync, mkdirSync } from "node:fs";
+import { basename, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { chromium } from "playwright";
 import { createServer } from "http-server";
@@ -195,6 +197,16 @@ const look = async (page) => {
   return last;
 };
 
+const STEP_LIMIT = 180000;
+const started = Date.now();
+const clockTime = () => { const s = Math.round((Date.now() - started) / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
+const progress = (text) => console.log(`[${clockTime()}] ${text}`);
+const withinLimit = async (work, what) => {
+  let timer;
+  const limit = new Promise((_, fail) => { timer = setTimeout(() => fail(new Error(`${what} took longer than ${STEP_LIMIT / 1000} seconds`)), STEP_LIMIT); });
+  try { return await Promise.race([work, limit]); } finally { clearTimeout(timer); }
+};
+
 export async function accountScreens(root, browser, [account, steps, own]) {
   const server = createServer({ root, cache: -1 });
   await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
@@ -236,6 +248,7 @@ export async function accountScreens(root, browser, [account, steps, own]) {
       requests.push({ method: req.method(), url: plain(url.href), auth: auth?.replace(TOKEN, "<token>").replace(TOKEN_2, "<token 2>"), body: steady(JSON.stringify(body) ?? ""), answered: !!hit });
       return route.fulfill({ status: hit ? hit[3] || 200 : 404, headers, contentType: "application/json", body: JSON.stringify(hit ? hit[2](body) : { userMessage: "Not mocked" }) });
     });
+    progress(`${root}, ${account}: opening the app`);
     const page = await context.newPage();
     page.on("pageerror", (e) => errors.push(plain(e.message)));
     page.on("console", (m) => { if (m.type() === "error" && /is not a function|TypeError|ReferenceError|App render error/.test(m.text())) errors.push(plain(m.text().slice(0, 300))); });
@@ -251,6 +264,8 @@ export async function accountScreens(root, browser, [account, steps, own]) {
     const results = [];
     for (const [n, [name, act]] of steps.entries()) {
       requests = []; errors = [];
+      progress(`${root}, ${account}: ${n + 1} of ${steps.length}, ${name}`);
+      await withinLimit((async () => {
       try { await act(page); } catch (e) {
         if (process.env.ACCOUNT_SHOTS) await page.screenshot({ path: `${process.env.ACCOUNT_SHOTS}/failed.png` });
         throw new Error(`${root}: ${account}: could not reach "${name}": ${e.message.split("\n").slice(0, 3).join(" ")}`);
@@ -258,6 +273,7 @@ export async function accountScreens(root, browser, [account, steps, own]) {
       await settle(page);
       if (process.env.ACCOUNT_SHOTS) { mkdirSync(process.env.ACCOUNT_SHOTS, { recursive: true }); await page.screenshot({ path: `${process.env.ACCOUNT_SHOTS}/${basename(root)}-${account.split(" ")[0]}-${String(n + 1).padStart(2, "0")}.png` }); }
       results.push({ name, text: plain(await page.locator("body").innerText()), look: await look(page), requests, errors });
+      })(), `${root}: ${account}: "${name}"`);
     }
     return results;
   } finally {
@@ -289,6 +305,11 @@ export function compareScreens(original, rebuilt) {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const only = process.env.ACCOUNT_ONLY;
   const [original, rebuilt] = only ? [only] : [process.argv[2] || "../src", process.argv[3] || "source/out"];
+  for (const root of [original, rebuilt]) if (root && !existsSync(join(root, "index.html"))) {
+    console.error(`No index.html in ${root}. ${root === rebuilt ? "Run npm run build first." : "Put the original export there."}`);
+    process.exit(1);
+  }
+  progress(process.env.ACCOUNT_NAME || only ? "starting the browser" : "starting the browser, about 14 minutes in total");
   const browser = await chromium.launch({ args: ["--proxy-server=http://127.0.0.1:1", "--proxy-bypass-list=localhost;127.0.0.1"] });
   const problems = [];
   try {
