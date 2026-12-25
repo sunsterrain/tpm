@@ -5,7 +5,7 @@ import {
   useClampedSpeechVolume,
   speechRequestQueue,
 } from "./speechPlayerHelpers.js";
-import { DownloadTrayIcon } from "../../shared/icons/DownloadTrayIcon.jsx";
+import { DownloadTrayIcon } from "../../shared/icons/libraryIcons.js";
 import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useRef, useState } from "react";
 import { Stack } from "../../shared/ui/Stack.jsx";

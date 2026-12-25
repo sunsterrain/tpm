@@ -2,8 +2,7 @@ import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.jsx";
 import { trackVercelEvent } from "./accountHelpers.js";
 import { MailIcon } from "../../shared/icons/MailIcon.jsx";
 import { Trans } from "@lingui/react";
-import { XLogoIcon } from "../../shared/icons/XLogoIcon.jsx";
-import { LinkedInShareIcon } from "../../shared/icons/LinkedInShareIcon.jsx";
+import { XLogoIcon, LinkedInShareIcon } from "../../shared/icons/libraryIcons.js";
 
 export function ReferralShareButtons({ buttonClassName, shareLinks }) {
   return (

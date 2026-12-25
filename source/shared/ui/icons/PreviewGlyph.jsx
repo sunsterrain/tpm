@@ -1,4 +1,4 @@
-import { SidebarRightIcon } from "../../icons/SidebarRightIcon.jsx";
+import { SidebarRightIcon } from "../../icons/libraryIcons.js";
 
 export function PreviewGlyph(props) {
   return <SidebarRightIcon className="w-4 h-4 scale-125" {...props} />;

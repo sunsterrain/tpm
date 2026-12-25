@@ -4,7 +4,7 @@ import { AgentTrainingExamples } from "./AgentTrainingExamples.jsx";
 import { Text } from "../../../shared/ui/Text.jsx";
 
 import { LabeledToggleSwitch } from "../../../shared/ui/LabeledToggleSwitch.jsx";
-import { PlusSolidIcon } from "../../../shared/icons/PlusSolidIcon.jsx";
+import { PlusSolidIcon } from "../../../shared/icons/libraryIcons.js";
 import { DynamicContextEndpointEditor } from "../DynamicContextEndpointEditor.jsx";
 
 import { v4 as uuidv4 } from "uuid";

@@ -87,7 +87,7 @@ Every test prints its progress with [progress.mjs](scripts/progress.mjs): a time
 | [Storage](source/services/storage/Storage.js), [ChatStorage](source/services/storage/ChatStorage.js), [persistedState](source/services/storage/persistedState.js), [migrations](source/services/storage/migrations/), [sync](source/services/sync/sync.js) | Saved data. Never change stored keys, shapes or migration markers. |
 | [recovery.json](source/recovery.json) | Maps compiled modules to the files of the **baseline**. Its paths do not follow later moves. |
 
-File names: a file with one export is named after it. Every icon has its own file, `shared/icons/<Name>.jsx`; when two drawings would share a name, the name says what differs (`KeyIcon`, `KeyFilledIcon`). Old and new names since `tpm-rebuild-15.zip` are in [docs/RENAMES.md](docs/RENAMES.md). `*Elements.jsx` holds small styled pieces used by the component beside it, `*Helpers.js` plain functions, `*Constants.js` plain values.
+File names: a file with one export is named after it. Icons from `react-icons` are listed in [libraryIcons.js](source/shared/icons/libraryIcons.js) under the names the app uses. Every other icon has its own file, `shared/icons/<Name>.jsx`; when two drawings would share a name, the name says what differs (`KeyIcon`, `KeyFilledIcon`). Old and new names since `tpm-rebuild-15.zip` are in [docs/RENAMES.md](docs/RENAMES.md). `*Elements.jsx` holds small styled pieces used by the component beside it, `*Helpers.js` plain functions, `*Constants.js` plain values.
 
 Rules for new code: features do not import pages; `shared` does not import features, services or the application; services do not import components (these three are enforced by `npm run check-architecture`, without exceptions); a styled piece used by one feature goes in that feature's `ui/`, not `shared/ui`; a name is imported from the file that declares it; no new `*Parts`, `*Sections`, `*Members` or `*Functions` folders.
 
@@ -156,12 +156,11 @@ Keep the old source on the same filesystem so it can be restored by rename. Afte
 
 Section 24 has the detail.
 
-1. **Build and run every test on `tpm-rebuild-16.zip`.** All tests, the button sweep included, passed for the owner on `tpm-rebuild-15.zip`. Since then 1310 files changed and nothing has been built. See "Checked" and "Not run" in section 24.
-2. **Try by hand what no test covers:** the canvas editor (images, custom blocks, switching to Markdown and back), highlighted matches in chat search, importing and resetting settings.
-3. **Optional: the largest functions.** `buildPageMetadataCss` (1387 lines), `sync` (941), `ChatSidebar` (about 916), `requestClaudeCompletion` (819), `AccountSecuritySection`, `ConversationMessages`, `WorkspaceLayout`, `ImportDataDialog`, `MessageContent` (700 to 810 each).
-4. **Optional: library icons.** 83 files in `shared/icons` still hold their drawing as a `GenIcon` call, the form in which `react-icons` ships its icons. They can become imports from `react-icons` once each drawing is matched, or plain SVG.
-5. **Optional: TypeScript file by file.** The types are there; the application is still JavaScript.
-6. **Not covered by any test:** live AI providers, real cloud sync, licence activation, payments, offline use. Test them only with authorized test accounts.
+1. **Build and run every test on `tpm-rebuild-18.zip`.** Every test passed for the owner on `tpm-rebuild-16.zip` with `tpm-test-update-17.zip`. Since then about 300 files changed and nothing has been built. See "Checked" and "Not run" in section 24.
+2. **Try by hand what no test covers:** the canvas editor (images, custom blocks, switching to Markdown and back), highlighted matches in chat search, importing and resetting settings, sync between two devices, sign-in for an organization, voice recording.
+3. **Optional: the largest functions.** About 30 have 345 to 530 lines. The largest: `SessionProvider` (527), `ConversationMessages` (478), `AccountSecurity` (419), `ConversationBody` (418), `useCloudFiles` (416), `ChatSidebar` and `useChatWorkspaceView` (401 each). `SessionProvider` is mostly state and effects that depend on each other and on their order; split it only with sync tests at hand.
+4. **Optional: TypeScript file by file.** The types are there; the application is still JavaScript.
+5. **Not covered by any test:** live AI providers, real cloud sync, licence activation, payments, offline use. Test them only with authorized test accounts.
 
 ## 10. Promotion record, 2026-12-21
 
@@ -446,12 +445,12 @@ The owner supplied a conversion plan (`convert.md`: "Architecture & Simplificati
 
 | Measure | Baseline | Now |
 |---|---|---|
-| Files | 2224 | 2618 |
+| Files | 2224 | 2652 |
 | Groups of files that import each other in a circle | 45 (largest 245 files) | 0 |
-| Re-export statements | 305 | 1 |
-| `.jsx` files without JSX | 617 | 91 (83 are icons drawn with `GenIcon`) |
-| Short files with one user | 740 | 753 (more small components) |
-| Files in `shared/ui` | not measured | 250 (586 before phase 6) |
+| Re-export statements | 305 | 15 (14 are the lines of `libraryIcons.js`) |
+| `.jsx` files without JSX | 617 | 19 |
+| Short files with one user | 740 | 707 |
+| Files in `shared/ui` | not measured | 249 (586 before phase 6) |
 | Component calls with more than 30 props | 35, widest 246 | 16, widest 62 (`ChatComposer`) |
 
 The prop limit in `check-architecture` is 62, today's widest call. Lower it when that call gets smaller; do not raise it. Two wide calls stay as they are on purpose:
@@ -459,7 +458,26 @@ The prop limit in `check-architecture` is 62, today's widest call. Lower it when
 - `ChatComposer` (62): these are the workspace page's own values, needed by different parts of the composer. Grouping them would move the list, not shorten it.
 - `MemoizedMessageHistory` (52): it is wrapped in `memo`, which compares each prop. Reading contexts inside it would make it render again on every change of those contexts.
 
-### Last round: components and names (`tpm-rebuild-16.zip`)
+### Last round: large functions and icons (`tpm-rebuild-18.zip`)
+
+| Area | Where the pieces are |
+|---|---|
+| Sync | `services/sync/`: `sync.js` calls one function per step (`buildSyncRequest`, `applyRemoteItems`, `mergeRemoteChats`, `applyRemoteUserSettings`, `checkChatUploads`, `resendItemsMissingOnServer`, `handleSyncErrorResponse`) |
+| AI providers | `features/providers/{claude,openai,gemini}/`: preparing the history, building the request, reading the stream, reading errors and finishing the message are separate files |
+| Writing a reply | `features/chat/generation/tools/`: choosing plugins, building messages, asking the model, summarizing, queue, errors |
+| Data import | `features/backup/`: new IDs, attachments, merging, settings |
+| Theme colours | `shared/themes/`: `getThemeStyles`, `accentThemeColors`, `accentThemeRules`, `citrusSunsetTheme` replace `buildPageMetadataCss` |
+| Workspace | `features/workspace/Workspace*.jsx`; `useWorkspaceSession` was `useChatWorkspaceHandleNewChatRequestedResult` |
+| Chat screens | `features/chat/sidebar/use*.js`, `features/chat/composer/*Popup.jsx`, `*Notice.jsx`, `handleComposerKeyDown.js`, `handleComposerPaste.js`, `features/chat/conversation/` |
+| Agents, plugins, account | `features/agents/Agent*Details.jsx`, `TrainingExampleList`, `features/plugins/usePluginDraft.js`, `features/account/use*.js` |
+| Sign-in, voice | `useCloudLogin`, `useOrganizationSignIn`, `features/speech/useWhisperRecording.js` |
+| Icons | 77 copied drawings are imports from `react-icons` in `shared/icons/libraryIcons.js`. 11 files keep a `GenIcon` drawing: the installed version has no icon with exactly the same output, so replacing them could change what is drawn |
+
+Rules kept while splitting: effects and hooks run in their old order, `key` stays at the call, elements keep their order and structure.
+
+**Compared old against new code, all equal:** sync (22 scenarios), Claude (37), OpenAI chat (38), OpenAI Responses (54), Gemini (48), data import (16), and the drawn output of 74 icons (the other 3 were chosen by the same comparison). The theme style sheet is equal except for two trailing spaces. The split screens, the reply generator and the sign-in screens were only read and checked statically.
+
+### Earlier round: components and names (`tpm-rebuild-16.zip`)
 
 | Area | Change |
 |---|---|
@@ -482,7 +500,7 @@ The prop limit in `check-architecture` is 62, today's widest call. Lower it when
 
 `check-missing-props` cannot see a prop that only some uses leave out. The props in `optional-props.json` were compared with the first recovered source: none of them was passed there either. When the check reports a prop, first look for a dropped or renamed one. Run it with `-- --update` only when the prop really is optional.
 
-### Earlier round: splits, types, no exceptions
+### Before that: splits, types, no exceptions
 
 | Area | Change |
 |---|---|
@@ -518,19 +536,19 @@ Two pairs of icons had the same name and different drawings. They are kept apart
 
 ### Checked on this tree
 
-Digest `a4ef5c5153fbffd117be21288140e856cffec0f9f5df34f6f0374f225e56f85c` (`tpm-rebuild-16.zip`). Only the quick checks were run: `typecheck`, `audit-source` (2618 files, 0 issues), `orphans` (0), `check-architecture`, `check-calls` (45272 names, 0 lost), `check-props` (38190 props, 0 lost), `check-missing-props` 3296 components and 0 missing (154 known optional). The code of the home page was also bundled and loaded once without a browser; it loads without an error, but nothing was drawn or clicked.
+Digest `04c0e53e3b09867769373d42f7d434fa32b1e9d055d2ba9151cfa52c0bf13fd2` (`tpm-rebuild-18.zip`). Only the quick checks were run: `typecheck`, `audit-source` (2652 files, 0 issues), `orphans` (0), `check-architecture`, `check-calls` (46046 names, 0 lost), `check-props` (38374 props, 0 lost), `check-missing-props` (3251 components, 0 missing, 154 known optional), six unit test files (adapters, API contract, utilities, model selection, composer, spreadsheets), and the comparisons above. The code of the home page was bundled and loaded once without a browser; it loads without an error, but nothing was drawn or clicked.
 
 ### Not run on this tree
 
-`build`, `test-unit`, `npm test`, `test-send`, `test-models`, `test-messages`, `test-editors` with and without `--sweep`, `test-start`, `test-account`, `recover`, and a clean unpack.
+`build`, the full `test-unit`, `npm test`, `test-send`, `test-models`, `test-messages`, `test-editors` with and without `--sweep`, `test-start`, `test-account`, `recover`, and a clean install.
 
-The owner reported that every test passed on `tpm-rebuild-15.zip` (digest `a78ee6d2134feb6dd18449361f78367de11e786fc2e658eed443075cc8bb5bdf`), the sweep included. That result does not cover this tree. The owner runs builds and tests: finish the code changes, hand over the package with the commands, and wait for the results.
+The owner reported that every test passed on `tpm-rebuild-16.zip` (digest `a4ef5c5153fbffd117be21288140e856cffec0f9f5df34f6f0374f225e56f85c`) with `tpm-test-update-17.zip`, and that the sweep and the account test are much faster. That result does not cover this tree. The owner runs builds and tests: finish the code changes, hand over the package with the commands, and wait for the results.
 
 ### Faster sweep and account test
 
 `scripts/jobs.mjs` shares a list of work between workers. The sweep lists all 61 buttons first and then compares them in several browsers at once. A page that does not open closes only its own browser context. When up to 12 cases differ in the shared run, they are checked once more, one at a time, and count only when they differ again; every first difference is still printed. The account test runs its four runs at the same time. It still waits 3.6 seconds after each step for the background sync, because moving the clock forward instead could change which step a request belongs to.
 
-Checked only with short starts, with the original on both sides: the list of 61 buttons, six sweep cases with two browsers and one forced failure to open, one forced repeat, and the first one or two screens of all four account runs. The speed on the owner's computer has not been measured. `source/` did not change.
+Checked only with short starts, with the original on both sides: the list of 61 buttons, six sweep cases with two browsers and one forced failure to open, one forced repeat, and the first one or two screens of all four account runs. The owner later reported that both run a lot faster and pass. `source/` did not change.
 
 ### Button sweep, 2026-12-25
 

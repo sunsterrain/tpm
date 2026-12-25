@@ -27,7 +27,7 @@ export function parseAndReplaceJSON(text, variables) {
   const pattern = RegExp(PLUGIN_VARIABLES_REGEX, "g");
   return JSON.parse(
     text.replace(pattern, (match, variableName) => {
-      const value2Entry =
+      const escapedValue =
         typeof variables[variableName] == "string"
           ? variables[variableName].replace(
               /[\\"\u0000-\u001F\u2028\u2029]/g,
@@ -63,7 +63,7 @@ export function parseAndReplaceJSON(text, variables) {
               typeof variables[variableName] == "array"
             ? JSON.stringify(variables[variableName])
             : variables[variableName];
-      return value2Entry !== undefined ? value2Entry : match;
+      return escapedValue !== undefined ? escapedValue : match;
     }),
   );
 }

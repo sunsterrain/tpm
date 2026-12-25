@@ -12,7 +12,7 @@ import { useTheme } from "../../application/useTheme.js";
 import { useLingui } from "@lingui/react";
 import { useRouter } from "next/router";
 import * as NextHead from "next/head";
-import { buildPageMetadataCss } from "./buildPageMetadataCss.js";
+import { getThemeStyles } from "../../shared/themes/getThemeStyles.js";
 
 function matchesRoutePattern({ route, path }) {
   const routeSegments = splitRouteSegments(route);
@@ -437,7 +437,7 @@ export function PageMetadata({
       {hostConfig?.themeSettings ? (
         <style>
           {hostConfig.themeSettings.selected !== "custom"
-            ? buildPageMetadataCss(hostConfig.themeSettings.selected)
+            ? getThemeStyles(hostConfig.themeSettings.selected)
             : hostConfig.themeSettings.css}
         </style>
       ) : null}

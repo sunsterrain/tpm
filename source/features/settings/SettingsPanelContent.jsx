@@ -11,7 +11,7 @@ import { SunIcon } from "../../shared/icons/SunIcon.jsx";
 import { CloudOutlineIcon } from "../../shared/icons/CloudOutlineIcon.jsx";
 import { UserOutlineIcon } from "../../shared/icons/UserOutlineIcon.jsx";
 import { DatabaseIcon } from "../../shared/icons/DatabaseIcon.jsx";
-import { SettingsPanelIcon } from "./SettingsPanelElements.jsx";
+import { ExtensionsIcon } from "../../shared/icons/ExtensionsIcon.jsx";
 import { DocumentSpeakerIcon } from "../../shared/icons/DocumentSpeakerIcon.jsx";
 import { Recording } from "../speech/Recording.jsx";
 import { SpeechVolumeSettings } from "../speech/SpeechVolumeSettings.jsx";
@@ -306,7 +306,7 @@ export function SettingsPanelContent({
                     label: i18n._({
                       id: "COlIpI" /* Extensions */,
                     }),
-                    icon: SettingsPanelIcon,
+                    icon: ExtensionsIcon,
                     renderSection: () => <ExtensionSettings />,
                   },
                 ]

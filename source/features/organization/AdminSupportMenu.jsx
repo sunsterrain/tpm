@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { GlassMenuButton } from "../../shared/ui/GlassMenuButton.jsx";
-import { HelpCircleIcon } from "../../shared/icons/HelpCircleIcon.jsx";
+import { HelpCircleIcon } from "../../shared/icons/libraryIcons.js";
 import { Trans } from "@lingui/react";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
 import { DialogHeading } from "../../shared/ui/DialogHeading.jsx";

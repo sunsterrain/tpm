@@ -1,3 +1,15 @@
+import {
+  applyRecoveryCodesFromRequest,
+  clearCachedRecoveryCodes,
+  getCachedRecoveryCodes,
+  isRequestPendingFor,
+  nextRequestID,
+  pendingUserListeners,
+  recoveryCodesListeners,
+  releasePending,
+  setPendingUserID,
+  setSignedInUserID,
+} from "./recoveryCodesRequestState.js";
 import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
 import { AccountSecurityCard } from "./security/AccountSecurityCard.jsx";
 import { AuthenticatorRow } from "./security/AuthenticatorRow.jsx";
@@ -12,21 +24,18 @@ import { MfaRecoveryCodesSetupPanel, MfaRecoveryCodesPanel } from "./MfaRecovery
 import { MfaProofForm } from "../authentication/MfaProofForm.jsx";
 import { AccountProfileSection } from "./AccountProfileSection.jsx";
 import { Trans, useLingui } from "@lingui/react";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { toast } from "react-hot-toast";
+import { useEffect, useRef, useState } from "react";
 import { useHostedUser } from "./HostedUserProvider.jsx";
-import { requestMfaEndpoint } from "../authentication/requestMfaEndpoint.js";
 import {
-  MfaVerificationForm,
-  setMfaVerificationState,
-  MFA_STATUS_CHANGED_EVENT,
-  getMfaErrorMessage,
   isPasskeySupported,
   getPasskeyDomains,
   LOW_RECOVERY_CODES_THRESHOLD,
   getUsablePasskeys,
 } from "../authentication/MfaVerificationForm.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
+import { useMfaStatus } from "./useMfaStatus.js";
+import { useSecurityViewScroll } from "./useSecurityViewScroll.js";
+import { useSecurityRequests } from "./useSecurityRequests.js";
 
 const items = ["setup_required", "verify_required"];
 const MFA_OK_STATUSES = ["met", "verify_required"];
@@ -54,66 +63,6 @@ export function isMfaRequirementBannerState(mfaRequirement) {
   return items.includes(mfaRequirement?.state);
 }
 
-let cachedMfaState = null;
-const getCachedForUser = (userID) => {
-  if (cachedMfaState) {
-    if (userID && cachedMfaState.userID === userID) {
-      return cachedMfaState;
-    }
-    if (userID) {
-      cachedMfaState = null;
-    }
-    return null;
-  }
-  return null;
-};
-
-const mfaStateListeners = new Set();
-const userMfaListeners = new Set();
-let userID = null;
-const setPendingUserID = (nextUserID) => {
-  userID = nextUserID;
-  userMfaListeners.forEach((item) => item(userID));
-};
-
-const releasePending = (releasedUserID) => {
-  if (userID === releasedUserID) {
-    userID = null;
-    userMfaListeners.forEach((item) => item(userID));
-  }
-};
-
-let cachedUserID = null;
-let number = 0;
-let latestRequestID = 0;
-const nextRequestID = () => (number += 1);
-const findScrollParent = (current) => {
-  let parentElement = current?.parentElement;
-  while (parentElement) {
-    const { overflowY } = window.getComputedStyle(parentElement);
-    if (
-      (overflowY === "auto" || overflowY === "scroll") &&
-      parentElement.scrollHeight > parentElement.clientHeight
-    )
-      return parentElement;
-    parentElement = parentElement.parentElement;
-  }
-  return document.scrollingElement;
-};
-
-function applyRecoveryCodesFromRequest({ userID, requestID, codes, entryName }) {
-  const isBusy = requestID <= latestRequestID;
-  if (!(!!userID && userID === cachedUserID && !isBusy)) return false;
-  latestRequestID = requestID;
-  cachedMfaState = {
-    userID,
-    codes,
-    entryName,
-  };
-  mfaStateListeners.forEach((item) => item(cachedMfaState));
-  return true;
-}
-
 function AccountSecurity({
   initialView = "overview",
   showLoadingPlaceholder = false,
@@ -123,7 +72,7 @@ function AccountSecurity({
   const { user } = useHostedUser();
   const currentUserID = user?.id || null;
   const [proofKey, setProofKey] = useState(() =>
-    getCachedForUser(currentUserID)
+    getCachedRecoveryCodes(currentUserID)
       ? "codes"
       : initialView === "newCodes"
         ? "newCodes"
@@ -139,7 +88,7 @@ function AccountSecurity({
   }, []);
   useEffect(() => {
     if (currentUserID) {
-      cachedUserID = currentUserID;
+      setSignedInUserID(currentUserID);
     }
   }, [currentUserID]);
   const requestIDRef = useRef(0);
@@ -150,20 +99,41 @@ function AccountSecurity({
       codes,
       entryName,
     });
-  const [isRequestPending, setIsRequestPending] = useState(
-    () => !!currentUserID && userID === currentUserID,
+  const [isRequestPending, setIsRequestPending] = useState(() =>
+    isRequestPendingFor(currentUserID),
   );
   const isCurrentUserReady =
     !!sessionUserID && sessionUserID === currentUserID && !isRequestPending;
   useEffect(() => {
-    const updatePendingState = (userID) =>
-      setIsRequestPending(!!currentUserID && userID === currentUserID);
-    userMfaListeners.add(updatePendingState);
-    updatePendingState(userID);
+    const updatePendingState = () => setIsRequestPending(isRequestPendingFor(currentUserID));
+    pendingUserListeners.add(updatePendingState);
+    updatePendingState();
     return () => {
-      userMfaListeners.delete(updatePendingState);
+      pendingUserListeners.delete(updatePendingState);
     };
   }, [currentUserID]);
+  const { json, mfaErrorMessage, isStatusLoaded, refreshStatus, hasJson } =
+    useMfaStatus(isMountedRef);
+  const { divRef, sectionRef, sectionEndRef, showSecurityView } = useSecurityViewScroll({
+    setProofKey,
+    proofKey,
+    hasJson,
+  });
+  const [codes, setCodes] = useState(() => getCachedRecoveryCodes(currentUserID)?.codes || null);
+  const [entryName, setEntryName] = useState(
+    () => getCachedRecoveryCodes(currentUserID)?.entryName || null,
+  );
+  const [loading, setLoading] = useState(false);
+  const [isConfirmingSetup, setIsConfirmingSetup] = useState(false);
+  const [error, setError] = useState(null);
+  const [finishing, setFinishing] = useState(false);
+  const [passkey, setPasskey] = useState(null);
+  const [isPanelBusy, setIsPanelBusy] = useState(false);
+  const [needsProof, setNeedsProof] = useState(false);
+  const [canUsePasskeysHere, setCanUsePasskeysHere] = useState(false);
+  const isSameUser = sessionUserID === currentUserID;
+  const isShowingCodes = proofKey === "codes" && isSameUser;
+  const isBusy = isShowingCodes || loading || isConfirmingSetup || isPanelBusy || finishing;
   useEffect(() => {
     const handleRecoveryCodes = (recoveryCodesEvent) => {
       if (
@@ -176,299 +146,45 @@ function AccountSecurity({
         showSecurityView("codes");
       }
     };
-    mfaStateListeners.add(handleRecoveryCodes);
+    recoveryCodesListeners.add(handleRecoveryCodes);
     return () => {
-      mfaStateListeners.delete(handleRecoveryCodes);
+      recoveryCodesListeners.delete(handleRecoveryCodes);
     };
   }, [sessionUserID, currentUserID]);
-  const [codes, setCodes] = useState(() => getCachedForUser(currentUserID)?.codes || null);
-  const [entryName, setEntryName] = useState(
-    () => getCachedForUser(currentUserID)?.entryName || null,
-  );
-  const [loading, setLoading] = useState(false);
-  const [isConfirmingSetup, setIsConfirmingSetup] = useState(false);
-  const [error, setError] = useState(null);
-  const [finishing, setFinishing] = useState(false);
-  const divRef = useRef(null);
-  const hasMountedRef = useRef(false);
-  const sectionRef = useRef(null);
-  const sectionEndRef = useRef(null);
-  const topRef = useRef(null);
-  const showSecurityView = (nextView) => {
-    topRef.current = sectionRef.current?.getBoundingClientRect().top ?? null;
-    setProofKey(nextView);
-  };
-  const [json, setJson] = useState(MfaVerificationForm);
-  const [mfaErrorMessage, setMfaErrorMessage] = useState(null);
-  const [isStatusLoaded, setIsStatusLoaded] = useState(false);
-  const [passkey, setPasskey] = useState(null);
-  const [isPanelBusy, setIsPanelBusy] = useState(false);
-  const [needsProof, setNeedsProof] = useState(false);
-  const [canUsePasskeysHere, setCanUsePasskeysHere] = useState(false);
-  const refreshStatus = async () => {
-    setMfaErrorMessage(null);
-    const { ok, json } = await requestMfaEndpoint({
-      path: "",
-      method: "GET",
-    });
-    setIsStatusLoaded(true);
-    if (ok) {
-      if (isMountedRef.current) {
-        setJson(json);
-        setMfaVerificationState(json);
-        window.dispatchEvent(
-          new CustomEvent(MFA_STATUS_CHANGED_EVENT, {
-            detail: json,
-          }),
-        );
-      }
-    } else
-      setMfaErrorMessage(
-        getMfaErrorMessage({
-          json,
-        }),
-      );
-  };
   useMountEffect(() => {
     setCanUsePasskeysHere(isPasskeySupported());
     refreshStatus();
   });
-  const isSameUser = sessionUserID === currentUserID;
-  const isShowingCodes = proofKey === "codes" && isSameUser;
-  const isBusy = isShowingCodes || loading || isConfirmingSetup || isPanelBusy || finishing;
   useEffect(() => {
     onBusyChange?.(isBusy);
   }, [isBusy, onBusyChange]);
   useEffect(() => () => onBusyChange?.(false), [onBusyChange]);
-  const hasJson = !!json;
-  useLayoutEffect(() => {
-    const current = topRef.current;
-    topRef.current = null;
-    if (current === null || !sectionRef.current) return;
-    const sectionEnd = sectionEndRef.current;
-    const scrollParent = findScrollParent(sectionRef.current);
-    if (sectionEnd) {
-      sectionEnd.style.height = "0px";
-    }
-    const scrollTop = sectionRef.current.getBoundingClientRect().top - current;
-    if (Math.abs(scrollTop) < 1) return;
-    const amount = scrollParent.scrollTop + scrollTop;
-    const maxScroll = scrollParent.scrollHeight - scrollParent.clientHeight;
-    if (sectionEnd && amount > maxScroll) {
-      sectionEnd.style.height = `${Math.ceil(amount - maxScroll)}px`;
-    }
-    scrollParent.scrollTop = amount;
-  }, [proofKey]);
-  useEffect(() => {
-    if (!hasJson) return;
-    if (!hasMountedRef.current) {
-      hasMountedRef.current = true;
-      return;
-    }
-    const stepHeadingElement = divRef.current?.querySelector("[data-step-heading]");
-    stepHeadingElement?.focus({
-      preventScroll: true,
-    });
-    const rect = divRef.current?.getBoundingClientRect();
-    if (!rect) return;
-    const scrollParent = findScrollParent(divRef.current);
-    const isDocumentScroll = scrollParent === document.scrollingElement;
-    const top = isDocumentScroll ? 0 : scrollParent.getBoundingClientRect().top;
-    const innerHeight = isDocumentScroll
-      ? window.innerHeight
-      : scrollParent.getBoundingClientRect().bottom;
-    const scrollDistance = Math.min(rect.bottom + 16 - innerHeight, rect.top - top - 16);
-    if (scrollDistance > 0) {
-      scrollParent.scrollBy({
-        top: scrollDistance,
-        behavior: "smooth",
-      });
-    }
-  }, [proofKey, hasJson]);
-  const showOverview = () => handleUpdateState("overview");
-  const handleUpdateState = (nextView) => {
-    setError(null);
-    showSecurityView(nextView);
-  };
-  const requestNewCodes = async ({ confirmRotation, ...rest }) => {
-    if (!isCurrentUserReady) return;
-    setLoading(true);
-    setError(null);
-    const currentRequestID = nextRequestID();
-    setPendingUserID(sessionUserID);
-    const { ok, json } = await requestMfaEndpoint({
-      path: "/recovery-codes",
-      body: {
-        ...rest,
-        confirmRotation,
-      },
-    });
-    releasePending(sessionUserID);
-    setLoading(false);
-    if (!ok) {
-      setError(
-        getMfaErrorMessage({
-          json,
-          method: rest.method,
-        }),
-      );
-      if (!rest.method) {
-        await refreshStatus();
-      }
-      return;
-    }
-    if (
-      deliverRecoveryCodes({
-        requestID: currentRequestID,
-        codes: json.recoveryCodes,
-        entryName,
-      })
-    ) {
-      setCodes(json.recoveryCodes);
-      showSecurityView("codes");
-    }
-  };
-  const submitSecurityForm = async (body) => {
-    setLoading(true);
-    setError(null);
-    const { ok, json } = await requestMfaEndpoint({
-      path: "/disable",
-      body,
-    });
-    setLoading(false);
-    if (ok) {
-      toast.success(
-        translate({
-          id: "2uXa5J" /* Two-factor authentication turned off. */,
-        }),
-      );
-      await refreshStatus();
-      handleUpdateState("overview");
-    } else
-      setError(
-        getMfaErrorMessage({
-          json,
-          method: body.method,
-        }),
-      );
-  };
-  const openPasskeyView = ({ nextView, passkey }) => {
-    setPasskey(passkey || null);
-    setNeedsProof(!json?.canChangePasskeysWithoutCode);
-    handleUpdateState(nextView);
-  };
-  const handleRefreshStatus = async ({ message }) => {
-    toast.success(message);
-    setLoading(true);
-    await refreshStatus();
-    setLoading(false);
-    handleUpdateState("overview");
-    setPasskey(null);
-  };
-  const handleMissingPasskey = async ({ json }) => {
-    if (json?.error !== "passkey_not_found") return false;
-    toast.error(
-      getMfaErrorMessage({
-        json,
-      }),
-    );
-    setLoading(true);
-    await refreshStatus();
-    setLoading(false);
-    handleUpdateState("overview");
-    setPasskey(null);
-    return true;
-  };
-  const renamePasskey = async ({ name }) => {
-    setLoading(true);
-    setError(null);
-    const { ok, json } = await requestMfaEndpoint({
-      path: "/passkeys/rename",
-      body: {
-        passkeyID: passkey.id,
-        name,
-      },
-    });
-    setLoading(false);
-    if (!ok) {
-      if (
-        await handleMissingPasskey({
-          json,
-        })
-      )
-        return;
-      setError(
-        getMfaErrorMessage({
-          json,
-        }),
-      );
-      return;
-    }
-    await handleRefreshStatus({
-      message: translate({
-        id: "E14hKK" /* Passkey renamed. */,
-      }),
-    });
-  };
-  const handleMfaProofCancelButtonSubmit = async (mfaProof) => {
-    setLoading(true);
-    setError(null);
-    const { ok, json } = await requestMfaEndpoint({
-      path: "/passkeys/remove",
-      body: {
-        passkeyID: passkey.id,
-        ...mfaProof,
-      },
-    });
-    setLoading(false);
-    if (ok) {
-      await handleRefreshStatus({
-        message: translate({
-          id: "fdadZs" /* Passkey removed. */,
-        }),
-      });
-    } else if (
-      !(await handleMissingPasskey({
-        json,
-      }))
-    ) {
-      if (json?.error === "code_required") {
-        setNeedsProof(true);
-      } else {
-        setError(
-          getMfaErrorMessage({
-            json,
-            method: mfaProof?.method,
-          }),
-        );
-      }
-    }
-  };
-  const createRecoveryCodes = async (mfaProof) => {
-    setLoading(true);
-    setError(null);
-    const { ok, json } = await requestMfaEndpoint({
-      path: "/totp/remove",
-      body: mfaProof || {},
-    });
-    setLoading(false);
-    if (ok) {
-      await handleRefreshStatus({
-        message: translate({
-          id: "OBswWE" /* Authenticator app removed. */,
-        }),
-      });
-    } else if (json?.error === "code_required") {
-      setNeedsProof(true);
-    } else {
-      setError(
-        getMfaErrorMessage({
-          json,
-          method: mfaProof?.method,
-        }),
-      );
-    }
-  };
+  const {
+    showOverview,
+    handleUpdateState,
+    requestNewCodes,
+    submitSecurityForm,
+    openPasskeyView,
+    handleRefreshStatus,
+    renamePasskey,
+    handleMfaProofCancelButtonSubmit,
+    createRecoveryCodes,
+  } = useSecurityRequests({
+    setError,
+    showSecurityView,
+    isCurrentUserReady,
+    setLoading,
+    sessionUserID,
+    refreshStatus,
+    deliverRecoveryCodes,
+    entryName,
+    setCodes,
+    translate,
+    setPasskey,
+    setNeedsProof,
+    json,
+    passkey,
+  });
   const handleReleasePending = ({ codes, name }) => {
     releasePending(sessionUserID);
     setIsConfirmingSetup(false);
@@ -495,9 +211,7 @@ function AccountSecurity({
     setFinishing(true);
     await refreshStatus();
     setFinishing(false);
-    if (cachedMfaState?.userID === sessionUserID) {
-      cachedMfaState = null;
-    }
+    clearCachedRecoveryCodes(sessionUserID);
     setCodes(null);
     handleUpdateState("overview");
   };

@@ -1,5 +1,5 @@
 import { useSession } from "../../services/sync/Session.js";
-import { SyncIcon } from "../../shared/icons/SyncIcon.jsx";
+import { SyncIcon } from "../../shared/icons/libraryIcons.js";
 import { PingingDot } from "../../shared/ui/layout/PingingDot.jsx";
 import { SyncedDot } from "./SyncedDot.jsx";
 

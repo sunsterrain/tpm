@@ -1,9 +1,11 @@
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { RecordingControlPill } from "./ui/RecordingControlPill.jsx";
-import { MicrophoneSolidIcon } from "../../shared/icons/MicrophoneSolidIcon.jsx";
-import { StopSquareIcon } from "../../shared/icons/StopSquareIcon.jsx";
-import { TrashSolidIcon } from "../../shared/icons/TrashSolidIcon.jsx";
-import { CircleSolidIcon } from "../../shared/icons/CircleSolidIcon.jsx";
+import {
+  MicrophoneSolidIcon,
+  StopSquareIcon,
+  TrashSolidIcon,
+  CircleSolidIcon,
+} from "../../shared/icons/libraryIcons.js";
 import {
   VoiceRecordingTextIndicatorCard,
   VoiceInputUnsupportedNote,

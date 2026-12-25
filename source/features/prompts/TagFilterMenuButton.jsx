@@ -20,7 +20,7 @@ import {
 } from "./TagFilterMenuButtonElements.jsx";
 
 export function TagFilterMenuButton({ allTags, tagsForFilter, setTagsForFilter, panelClassName }) {
-  const handleForEach = useMemo(() => {
+  const selectedTagIDs = useMemo(() => {
     const map = new Map();
     tagsForFilter.forEach((item) => map.set(item.id, true));
     return map;
@@ -67,7 +67,7 @@ export function TagFilterMenuButton({ allTags, tagsForFilter, setTagsForFilter, 
                 data-element-key={item.id}
                 onClick={() => {
                   setTagsForFilter((previousTagsForFilter) =>
-                    handleForEach.has(item.id)
+                    selectedTagIDs.has(item.id)
                       ? previousTagsForFilter.filter((tag) => tag.id !== item.id)
                       : [...previousTagsForFilter, item],
                   );
@@ -77,7 +77,7 @@ export function TagFilterMenuButton({ allTags, tagsForFilter, setTagsForFilter, 
                 <BlueCheckbox
                   data-element-id="tag-filter-tag-checkbox"
                   type="checkbox"
-                  checked={handleForEach.has(item.id)}
+                  checked={selectedTagIDs.has(item.id)}
                   readOnly={true}
                 />
                 <Text scale="sm" truncate>

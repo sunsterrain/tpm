@@ -1,5 +1,3 @@
-import { ConversationErrorActions } from "./ConversationErrorActions.jsx";
-import { Text } from "../../../shared/ui/Text.jsx";
 import {
   useWorkspaceOptions,
   useChatPageActions,
@@ -13,16 +11,8 @@ import {
 
 import { CheckIcon } from "../../../shared/icons/CheckIcon.jsx";
 import { TypingMindLogoHeading } from "../ui/TypingMindLogoHeading.jsx";
-import { GoogleSearchIcon } from "../../plugins/GoogleSearchIcon.jsx";
-import { DuckDuckGoSearchIcon } from "../../plugins/DuckDuckGoSearchIcon.jsx";
-import { BraveSearchIcon } from "../../plugins/BraveSearchIcon.jsx";
 import { MessageHistory } from "../conversation/MessageHistory.jsx";
-import { GiftFlatIcon } from "../../../shared/icons/GiftFlatIcon.jsx";
 
-import { PluginOAuthAuthentication } from "../../plugins/PluginOAuthAuthentication.jsx";
-import { PluginIcon } from "../../plugins/PluginIcon.jsx";
-import { CloseSolidIcon } from "../../../shared/icons/CloseSolidIcon.jsx";
-import { ConversationMessages } from "../conversation/blocks/ConversationMessages.jsx";
 import { getToolCallsFromMessage } from "../conversation/messages.js";
 import { isChatFeatureEnabled } from "../chatFeatures.js";
 import {
@@ -32,49 +22,28 @@ import {
 } from "../conversation/MessageRendering.js";
 import { MathRenderer } from "../../../shared/ui/MathRenderer.jsx";
 import { Trans } from "@lingui/react";
-import { i18n } from "@lingui/core";
 import { PinnedCharacters } from "../../agents/PinnedCharacters.jsx";
 import { CurrentCharacter } from "../../agents/CurrentCharacter.jsx";
 import { DynamicContextResults } from "../../agents/DynamicContextResults.jsx";
 import { ContextLengthLimitButton } from "../../models/ContextLengthLimitButton.jsx";
-import { BingSearchIcon } from "../../plugins/BingSearchIcon.jsx";
-import { FallbackSearchIcon } from "../../plugins/FallbackSearchIcon.jsx";
 import { ApiKeyProviders } from "../../providers/ApiKeyProviders.jsx";
-import * as Lodash from "lodash";
 
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Row } from "../../../shared/ui/Row.jsx";
-import { joinClassNames } from "../../../shared/utils/joinClassNames.js";
-import { BoldCenteredError } from "../../../shared/ui/layout/BoldCenteredError.jsx";
 import { ContinueChatButton } from "../ui/ContinueChatButton.jsx";
-import { PrimaryPillButton } from "../ui/PrimaryPillButton.jsx";
 import {
-  ChatErrorBuyLicenseButton,
   ChatInitialContextButton,
-  ChatSearchKeywordButton,
   ChatSpaceMiddlePartSection,
-  ConversationActionsRow,
   CustomModelMissingNotice,
-  DismissPluginAuthenticationSection,
   TemporaryChatSection,
   WelcomeMessageColumn,
 } from "./ConversationBodyElements.jsx";
-
-function SearchEngineIcon({ searchEngine }) {
-  if (searchEngine === "google") return <GoogleSearchIcon className="w-4 h-4" />;
-  if (searchEngine === "ddg") return <DuckDuckGoSearchIcon className="w-4 h-4" />;
-  if (searchEngine === "bing") return <BingSearchIcon className="w-4 h-4" />;
-  if (searchEngine === "brave") return <BraveSearchIcon className="w-4 h-4" />;
-  return <FallbackSearchIcon className="w-4 h-4" />;
-}
-
-function getSearchEngineURL(searchEngine) {
-  if (searchEngine === "ddg") return "https://duckduckgo.com";
-  if (searchEngine === "bing") return "https://www.bing.com/search";
-  if (searchEngine === "brave") return "https://search.brave.com/search";
-  if (searchEngine === "google") return "https://www.google.com/search";
-  return searchEngine;
-}
+import { AgentWelcomeMessage } from "./AgentWelcomeMessage.jsx";
+import { PluginSignInPrompt } from "./PluginSignInPrompt.jsx";
+import { SearchKeywordList } from "./SearchKeywordList.jsx";
+import { ExampleChatNotice } from "./ExampleChatNotice.jsx";
+import { ContinueResponseButton } from "./ContinueResponseButton.jsx";
+import { ResponseErrorNotice } from "./ResponseErrorNotice.jsx";
 
 export function ConversationBody() {
   const {
@@ -317,32 +286,19 @@ export function ConversationBody() {
         ) : null}
         {messages.length === 0 && getWelcomeMessages().length
           ? getWelcomeMessages().map((welcomeMessage, index) => (
-              <Stack
-                rounded="lg"
-                px="4"
-                className={joinClassNames()}
+              <AgentWelcomeMessage
                 key={"prefillMessage-" + welcomeMessage.type + "-" + index}
-              >
-                <ConversationMessages
-                  defaultShowAudio={false}
-                  renderAvatar={renderAvatar}
-                  modelLabel={`${modelInfo.title} (${modelInfo.modelID})`}
-                  showActions={false}
-                  message={{
-                    role: "assistant",
-                    model: fallbackModel,
-                    content: welcomeMessage.content,
-                    type: welcomeMessage.type,
-                    uuid: welcomeMessage.uuid,
-                  }}
-                  onWebSearchSourcesClick={handleWebSearchSourcesClick}
-                  animateCharacters={true}
-                  audioEnabled={isTextToSpeechEnabled}
-                  fontSize={fontSize}
-                  contentWidth={contentWidth}
-                  showOpenInCodePen={showOpenInCodePen}
-                />
-              </Stack>
+                welcomeMessage={welcomeMessage}
+                index={index}
+                renderAvatar={renderAvatar}
+                modelInfo={modelInfo}
+                fallbackModel={fallbackModel}
+                handleWebSearchSourcesClick={handleWebSearchSourcesClick}
+                isTextToSpeechEnabled={isTextToSpeechEnabled}
+                fontSize={fontSize}
+                contentWidth={contentWidth}
+                showOpenInCodePen={showOpenInCodePen}
+              />
             ))
           : null}
         <MessageHistory
@@ -410,38 +366,12 @@ export function ConversationBody() {
         }}
       >
         {pluginNeedingSignIn ? (
-          <Stack px="4">
-            <DismissPluginAuthenticationSection>
-              <button
-                data-element-id="chat-plugin-auth-dismiss-button"
-                className="absolute end-2 top-2"
-                aria-label={i18n._({
-                  id: "UM7E_l" /* Dismiss plugin authentication */,
-                })}
-                onClick={() => setPluginNeedingSignIn(null)}
-              >
-                <CloseSolidIcon className="w-6 h-6 text-gray-500 hover:opacity-50" />
-              </button>
-              <Row justify="start" gap="4" mb="2">
-                <PluginIcon size="regular" plugin={pluginNeedingSignIn} />
-                <Stack weight="bold">
-                  <Trans
-                    id="J_hVSQ"
-                    /* {0} */ values={{
-                      0: pluginNeedingSignIn.title,
-                    }}
-                  />
-                </Stack>
-              </Row>
-              <PluginOAuthAuthentication
-                onAuthenticated={() => {
-                  setPluginNeedingSignIn(null);
-                  getMainResponse(messages);
-                }}
-                plugin={pluginNeedingSignIn}
-              />
-            </DismissPluginAuthenticationSection>
-          </Stack>
+          <PluginSignInPrompt
+            setPluginNeedingSignIn={setPluginNeedingSignIn}
+            pluginNeedingSignIn={pluginNeedingSignIn}
+            getMainResponse={getMainResponse}
+            messages={messages}
+          />
         ) : null}
         {skippedMessagesCount > 0 ? (
           <ContextLengthLimitButton
@@ -465,55 +395,10 @@ export function ConversationBody() {
           </CustomModelMissingNotice>
         ) : null}
         {!loading && messages[messages.length - 1]?.keywords?.length ? (
-          <Stack textAlign="center" my="4">
-            <Stack textSize="xs" weight="semibold" my="2">
-              <Trans id="50DcYA" /* Search on the internet: */ />
-            </Stack>
-            <ConversationActionsRow>
-              {messages[messages.length - 1]?.keywords?.map((keyword, index) => (
-                <ChatSearchKeywordButton
-                  data-element-id="chat-search-keyword-button"
-                  data-element-key={keyword}
-                  onClick={(event) => {
-                    const uRL = new URL(getSearchEngineURL(searchEngine));
-                    uRL.searchParams.append("q", keyword);
-                    const screenX = event.screenX;
-                    const screenY = event.screenY;
-                    window.open(
-                      uRL,
-                      "_blank",
-                      `width=800,height=600,left=${screenX},top=${screenY}`,
-                    );
-                  }}
-                  key={index}
-                >
-                  <SearchEngineIcon searchEngine={searchEngine} />
-                  <span>{keyword}</span>
-                </ChatSearchKeywordButton>
-              ))}
-            </ConversationActionsRow>
-          </Stack>
+          <SearchKeywordList messages={messages} searchEngine={searchEngine} />
         ) : null}
         {checkIsExampleChat() ? (
-          <Stack textAlign="center" my="8">
-            <hr className="my-10" />
-            <Text as="div" scale="sm" tone="captionGray">
-              <Trans id="vBSaD3" /* This is an example chat for demonstration purposes */ />
-            </Text>
-            <Stack textAlign="center" my="4">
-              <PrimaryPillButton
-                data-element-id="chat-start-new-chat-button"
-                onClick={() => onNewChatRequested()}
-                type="submit"
-                weight="medium"
-              >
-                <span>→</span>
-                <span>
-                  <Trans id="vPF04k" /* Start a new chat */ />
-                </span>
-              </PrimaryPillButton>
-            </Stack>
-          </Stack>
+          <ExampleChatNotice onNewChatRequested={onNewChatRequested} />
         ) : null}
         {useClientSideModel && !checkIsExampleChat() ? (
           <ApiKeyProviders providerID={modelInfo.providerID} onCompleted={markCompleted} />
@@ -541,77 +426,32 @@ export function ConversationBody() {
           </div>
         ) : null}
         {canContinueResponse ? (
-          <div className="ps-14 pe-4">
-            <ContinueChatButton
-              data-element-id="chat-continue-cutoff-button"
-              theme="slate"
-              size="size10"
-              onClick={() => {
-                if (!ensureReadyToSend() || !ensureLicensedFeatures()) return;
-                const inlineCharacterInfo = lastMessage.inlineCharacterInfo;
-                appendReplyAndSubmit({
-                  role: "user",
-                  content: [
-                    {
-                      type: "text",
-                      text: "Continue",
-                    },
-                  ],
-                  ...(inlineCharacterInfo
-                    ? {
-                        inlineCharacterInfo: Lodash.default.pick(inlineCharacterInfo, [
-                          "id",
-                          "title",
-                        ]),
-                      }
-                    : {}),
-                });
-              }}
-              type="submit"
-              disabled={loading}
-            >
-              {"→ "}
-              <span>
-                <Trans id="xGVfLh" /* Continue */ />
-              </span>
-            </ContinueChatButton>
-          </div>
+          <ContinueResponseButton
+            ensureReadyToSend={ensureReadyToSend}
+            ensureLicensedFeatures={ensureLicensedFeatures}
+            lastMessage={lastMessage}
+            appendReplyAndSubmit={appendReplyAndSubmit}
+            loading={loading}
+          />
         ) : null}
         {agentErrorText ? (
-          <Stack mt="4">
-            <BoldCenteredError px="4" weight="medium">
-              {agentErrorText}
-            </BoldCenteredError>
-            {messages.length && isProviderConfigured && !isLicenseRequired ? (
-              <ConversationErrorActions
-                usesManagedKeysOnly={usesManagedKeysOnly}
-                agentError={agentError}
-                modelInfo={modelInfo}
-                agentErrorType={agentErrorType}
-                getMainResponse={getMainResponse}
-                messages={messages}
-                loading={loading}
-                clearErrors={clearErrors}
-                clearCharacter={clearCharacter}
-                fallbackCharacter={fallbackCharacter}
-                regenerateLastMessage={regenerateLastMessage}
-              />
-            ) : null}
-            {isLicenseRequired ? (
-              <Stack textAlign="center" my="4">
-                <ChatErrorBuyLicenseButton
-                  data-element-id="chat-error-buy-license-button"
-                  onClick={() => setOpenBuy(true)}
-                  type="submit"
-                >
-                  <GiftFlatIcon className="w-4 h-4" />
-                  <span>
-                    <Trans id="ldcOo7" /* Buy / Upgrade License */ />
-                  </span>
-                </ChatErrorBuyLicenseButton>
-              </Stack>
-            ) : null}
-          </Stack>
+          <ResponseErrorNotice
+            agentErrorText={agentErrorText}
+            messages={messages}
+            isProviderConfigured={isProviderConfigured}
+            isLicenseRequired={isLicenseRequired}
+            usesManagedKeysOnly={usesManagedKeysOnly}
+            agentError={agentError}
+            modelInfo={modelInfo}
+            agentErrorType={agentErrorType}
+            getMainResponse={getMainResponse}
+            loading={loading}
+            clearErrors={clearErrors}
+            clearCharacter={clearCharacter}
+            fallbackCharacter={fallbackCharacter}
+            regenerateLastMessage={regenerateLastMessage}
+            setOpenBuy={setOpenBuy}
+          />
         ) : null}
       </Stack>
       <div

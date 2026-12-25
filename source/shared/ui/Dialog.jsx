@@ -10,7 +10,7 @@ import {
 } from "@headlessui/react";
 import * as ReactDraggable from "react-draggable";
 import { usePopupStack } from "./PopupStackContext.jsx";
-import { DialogView } from "./DialogView.js";
+import { DragHandleIcon } from "../icons/DragHandleIcon.jsx";
 import { Stack } from "./Stack.jsx";
 import { joinClassNames } from "../utils/joinClassNames.js";
 import {
@@ -103,7 +103,7 @@ export function AppDialog({
       >
         {draggable ? (
           <DialogCenteringFrame>
-            <DialogView className="w-5 h-5 text-gray-500" />
+            <DragHandleIcon className="w-5 h-5 text-gray-500" />
           </DialogCenteringFrame>
         ) : null}
         <div>

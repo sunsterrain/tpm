@@ -26,17 +26,17 @@ export const replaceAttachmentReferences = ({ html, urls }) =>
 export const ATTACHMENT_REF_TYPE = "tm_attachment_ref";
 function resolveAttachmentPart({ part, attachments }) {
   if (part?.type !== ATTACHMENT_REF_TYPE) return part;
-  const attachments2Entry = attachments?.[part.id];
-  if (!attachments2Entry) {
+  const attachment = attachments?.[part.id];
+  if (!attachment) {
     return part;
   }
   if (typeof part.includeFullText == "boolean") {
     return {
-      ...attachments2Entry,
+      ...attachment,
       includeFullText: part.includeFullText,
     };
   }
-  return attachments2Entry;
+  return attachment;
 }
 
 export const handleContentAttachments = ({ content, attachments }) =>

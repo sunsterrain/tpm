@@ -2,7 +2,7 @@ import { InitialSystemInstructionField } from "./InitialSystemInstructionField.j
 import { LabeledToggleSwitch } from "../../shared/ui/LabeledToggleSwitch.jsx";
 import { InfoCircleIcon } from "../../shared/icons/InfoCircleIcon.jsx";
 import { useEffect, useState } from "react";
-import { CheckFlatIcon } from "../../shared/icons/CheckFlatIcon.jsx";
+import { CheckFlatIcon } from "../../shared/icons/libraryIcons.js";
 import { ModelParametersEditor } from "./ModelParametersEditor.jsx";
 import { ModelSelector } from "./ModelSelector.jsx";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";

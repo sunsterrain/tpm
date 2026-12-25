@@ -1,8 +1,6 @@
 import { useTheme } from "../../application/useTheme.js";
-import { MoonIcon } from "../../shared/icons/MoonIcon.jsx";
-import { SunFlatIcon } from "../../shared/icons/SunFlatIcon.jsx";
+import { MoonIcon, SunFlatIcon, SystemThemeIcon } from "../../shared/icons/libraryIcons.js";
 import { i18n } from "@lingui/core";
-import { SystemThemeIcon } from "./SystemThemeIcon.js";
 import { DarkModeButtonFrame } from "./DarkModeButtonFrame.jsx";
 
 function ThemeModeIcon({ themeMode }) {
@@ -44,13 +42,7 @@ export function DarkModeButton() {
   return (
     <DarkModeButtonFrame
       onClick={() =>
-        setThemeMode(
-          themeMode === "light"
-            ? "dark"
-            : themeMode === "dark"
-              ? "system"
-              : "light",
-        )
+        setThemeMode(themeMode === "light" ? "dark" : themeMode === "dark" ? "system" : "light")
       }
       type="button"
       data-element-id="dark-mode-button"

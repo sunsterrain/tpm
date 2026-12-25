@@ -5,7 +5,7 @@ import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
 
 import { ChevronLeftIcon } from "../../shared/icons/ChevronLeftIcon.jsx";
 
-import { CloudIcon } from "../../shared/icons/CloudIcon.jsx";
+import { CloudIcon } from "../../shared/icons/libraryIcons.js";
 
 import { CloudLoginForm } from "../authentication/CloudLoginForm.jsx";
 import { McpSetupPanel } from "./McpSetupPanel.jsx";

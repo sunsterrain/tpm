@@ -5,7 +5,7 @@ import { SidebarSearchBar } from "./SidebarSearchBar.jsx";
 import { ListLayoutIcon } from "../../../shared/icons/ListLayoutIcon.jsx";
 import { CloseIcon } from "../../../shared/icons/CloseIcon.jsx";
 
-import { CloseThinIcon } from "../../../shared/icons/CloseThinIcon.jsx";
+import { CloseThinIcon } from "../../../shared/icons/libraryIcons.js";
 import { trackVercelEvent } from "../../account/accountHelpers.js";
 
 import { SidebarThemedIconButton } from "../../settings/ui/SidebarIconButton.jsx";
@@ -29,7 +29,7 @@ import {
 
 export function SidebarBeginningPart({
   resolvedSidebarTheme,
-  handleIconTextButtonClick,
+  startNewChat,
   hue,
   hostConfig,
   onProfileClick,
@@ -75,7 +75,7 @@ export function SidebarBeginningPart({
         }
       >
         <SidebarNewChatRow
-          handleIconTextButtonClick={handleIconTextButtonClick}
+          startNewChat={startNewChat}
           hue={hue}
           hostConfig={hostConfig}
           onProfileClick={onProfileClick}

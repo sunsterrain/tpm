@@ -102,7 +102,7 @@ With `npm start` running in another terminal, `npm run test-start` checks startu
 - [HANDOFF.md](HANDOFF.md): current state, code map, checks, remaining work, and the history of the recovery.
 - [docs/BASELINE.md](docs/BASELINE.md): the frozen recovery result. `npm run recover` rebuilds that baseline into a new folder; never write it over `source/`.
 - [docs/EVIDENCE.md](docs/EVIDENCE.md): digests and test results per tree.
-- [docs/RENAMES.md](docs/RENAMES.md): old and new names of components, icons and files since `tpm-rebuild-15.zip`.
+- [docs/RENAMES.md](docs/RENAMES.md): old and new names of components, icons and files since `tpm-rebuild-15.zip`, by round.
 - [worklogchat.md](worklogchat.md): session log.
 - The module ledger, export names, component survey and native analysis in `docs/`, and [the reconstruction plan](RECONSTRUCTION-PLAN.md), describe the recovery and use the old `source/modules` paths.
 

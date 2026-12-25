@@ -42,12 +42,12 @@ export function createResponseGenerator(
         getModelByID: (modelID) => {
           const modelInfo = getModelInfo(modelID);
           if (!modelInfo) return null;
-          const modelsSettings2Entry = modelsSettings[modelID];
-          return modelsSettings2Entry?.useTypingMindProxy
+          const savedModelSettings = modelsSettings[modelID];
+          return savedModelSettings?.useTypingMindProxy
             ? {
                 ...modelInfo,
                 useTypingMindProxy: true,
-                expireTypingMindProxyAt: modelsSettings2Entry.expireTypingMindProxyAt,
+                expireTypingMindProxyAt: savedModelSettings.expireTypingMindProxyAt,
               }
             : modelInfo;
         },

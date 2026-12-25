@@ -50,16 +50,13 @@ import { useLingui, Trans } from "@lingui/react";
 import { PluginOauthDisconnectButton } from "./PluginOauthDisconnectButton.jsx";
 import { ThinkingBlockView } from "./ThinkingBlockView.jsx";
 import { Stack } from "../../../../shared/ui/Stack.jsx";
-import { joinClassNames } from "../../../../shared/utils/joinClassNames.js";
 import {
   ConnectedAccountNote,
-  ContextSummaryHeading,
-  ContextSummaryIcon,
-  ContextSummaryText,
   MessageBlocksColumn,
-  SummarizingSpinner,
   UnsupportedContentTypeCard,
 } from "./ConversationMessagesElements.jsx";
+import { ClearContextDivider } from "./ClearContextDivider.jsx";
+import { ContextSummaryCard } from "./ContextSummaryCard.jsx";
 
 function annotateTextWithCitations({ block, webSearchSources, fileAttachments }) {
   const text = block.text;
@@ -450,116 +447,31 @@ export const ConversationMessages = memo(function ConversationMessages({
     return null;
   if (message.type === "clear-context")
     return (
-      <div
-        data-element-id="clear-context-divider"
-        data-element-key={message.uuid}
-        className={joinClassNames(
-          "relative group response-block text-xs text-gray-400 text-center my-10 border-b border-gray-300 p-2 dark:border-zinc-700 dark:text-zinc-500 hover:bg-gray-50 dark:hover:bg-gray-900 mx-auto",
-        )}
-        style={{
-          maxWidth: contentWidth,
-        }}
-      >
-        <Stack weight="semibold">
-          <Trans id="CBvQ0G" /* Context cleared */ />
-        </Stack>
-        <MessageItem
-          showCopy={false}
-          index={index}
-          textContent={""}
-          showEdit={false}
-          showRawButton={false}
-          showPlayButton={false}
-          showRaw={false}
-          showFork={false}
-          setShowRaw={setShowRaw}
-          showDeleteButton={showActions}
-          onDelete={onDeleteMessage}
-          onEditMessage={() => {}}
-          onPlay={() => {}}
-          showPinArtifact={false}
-          message={message}
-          onlyShowActions={["delete"]}
-        />
-      </div>
+      <ClearContextDivider
+        message={message}
+        contentWidth={contentWidth}
+        index={index}
+        setShowRaw={setShowRaw}
+        showActions={showActions}
+        onDeleteMessage={onDeleteMessage}
+      />
     );
   if (message.type === "tm_context_summary") {
     if (!showContextSummary) return null;
     const isMissing = !message.contextSummary?.content;
     return (
-      <div
-        data-element-id="context-summary-divider"
-        data-element-key={message.uuid}
-        className={joinClassNames(
-          "relative group response-block text-xs text-gray-400 text-start p-2 dark:border-zinc-700 dark:text-zinc-500 hover:bg-gray-50 dark:hover:bg-gray-900 mx-auto my-2",
-        )}
-        style={{
-          maxWidth: contentWidth,
-        }}
-      >
-        <Stack weight="semibold">
-          {isMissing ? (
-            <>
-              <SummarizingSpinner />
-              <Trans id="y9yTo2" /* Summarizing context... */ />
-            </>
-          ) : (
-            <span>
-              <ContextSummaryIcon />
-              <span
-                data-tooltip-id="global"
-                data-tooltip-content={_({
-                  id: "QodY4d" /* {0} messages from the begining of the conversation has been condensed into a summary. You... */,
-                  values: {
-                    0: message.contextSummary?.summarizedMessagesCount || "Some",
-                  },
-                })}
-              >
-                <Trans id="Gn62Xj" /* Context summarized */ />{" "}
-              </span>
-              {showRaw ? (
-                <button
-                  data-element-id="response-collapse-raw-button"
-                  onClick={() => setShowRaw(false)}
-                  className="underline font-normal"
-                >
-                  <Trans id="-53zPu" /* (Collapse) */ />
-                </button>
-              ) : null}
-            </span>
-          )}
-        </Stack>
-        {showRaw && !isMissing ? (
-          <div>
-            <ContextSummaryHeading>
-              <Trans
-                id="cJPJA9" /* This is a summary of the early part of the conversation (note: some recent messages above... */
-              />
-            </ContextSummaryHeading>
-            <ContextSummaryText>{message.contextSummary?.content}</ContextSummaryText>
-          </div>
-        ) : null}
-        {isMissing ? null : (
-          <MessageItem
-            showCopy={false}
-            index={index}
-            textContent={""}
-            showEdit={false}
-            showRawButton={true}
-            showPlayButton={false}
-            showFork={false}
-            showRaw={showRaw}
-            setShowRaw={setShowRaw}
-            showDeleteButton={showActions}
-            onDelete={onDeleteMessage}
-            onEditMessage={onEditMessage}
-            onPlay={() => {}}
-            showPinArtifact={false}
-            message={message}
-            onlyShowActions={["edit", "show-raw", "delete"]}
-          />
-        )}
-      </div>
+      <ContextSummaryCard
+        message={message}
+        contentWidth={contentWidth}
+        isMissing={isMissing}
+        _={_}
+        showRaw={showRaw}
+        setShowRaw={setShowRaw}
+        index={index}
+        showActions={showActions}
+        onDeleteMessage={onDeleteMessage}
+        onEditMessage={onEditMessage}
+      />
     );
   }
   const renderTextContent = (blockText, blockKey) => (

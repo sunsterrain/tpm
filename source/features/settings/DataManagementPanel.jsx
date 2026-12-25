@@ -3,7 +3,7 @@ import { ExportSelectionFields } from "./ExportSelectionFields.jsx";
 
 import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 
-import { SettingsArchivedChatsViewButtonView } from "./SettingsPanelElements.jsx";
+import { ArchivedChatsButton } from "./ArchivedChatsButton.jsx";
 import { DELETE_ALL_CONFIRM_TEXT } from "./settingsPanelHelpers.js";
 
 import { i18n as CoreI18n } from "@lingui/core";
@@ -216,7 +216,7 @@ export function DataManagementPanel({
         </Box>
       )}
       {onViewArchivedChats ? (
-        <SettingsArchivedChatsViewButtonView onViewArchivedChats={onViewArchivedChats} />
+        <ArchivedChatsButton onViewArchivedChats={onViewArchivedChats} />
       ) : null}
     </div>
   );

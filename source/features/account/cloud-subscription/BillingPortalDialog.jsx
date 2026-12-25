@@ -4,7 +4,7 @@ import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Paragraph } from "../../../shared/ui/Paragraph.jsx";
 import { Trans } from "@lingui/react";
 import { CloudSyncBillingPortalLink } from "../PaddleSubscriptionCardElements.jsx";
-import { ExternalLinkLineIcon } from "../../../shared/icons/ExternalLinkLineIcon.jsx";
+import { ExternalLinkLineIcon } from "../../../shared/icons/libraryIcons.js";
 
 /** Links to the billing portal once its address has loaded. */
 export function BillingPortalDialog({ billingPortalURL, setBillingPortalURL }) {

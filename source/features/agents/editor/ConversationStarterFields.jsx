@@ -4,7 +4,7 @@ import { ConfirmationButton } from "../../../shared/ui/ConfirmationButton.jsx";
 import { Trans } from "@lingui/react";
 import { LinkButton } from "../../../shared/ui/LinkButton.jsx";
 import { v4 as uuidv4 } from "uuid";
-import { PlusSolidIcon } from "../../../shared/icons/PlusSolidIcon.jsx";
+import { PlusSolidIcon } from "../../../shared/icons/libraryIcons.js";
 import { RoomyTextField } from "../ui/RoomyTextField.jsx";
 
 export function ConversationStarterFields({

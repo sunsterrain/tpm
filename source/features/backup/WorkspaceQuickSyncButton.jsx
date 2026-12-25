@@ -1,6 +1,6 @@
 import { useSession } from "../../services/sync/Session.js";
 import { i18n } from "@lingui/core";
-import { SyncIcon } from "../../shared/icons/SyncIcon.jsx";
+import { SyncIcon } from "../../shared/icons/libraryIcons.js";
 import { WorkspaceQuickSyncButtonFrame } from "./WorkspaceQuickSyncButtonFrame.jsx";
 
 export function WorkspaceQuickSyncButton() {

@@ -1,0 +1,51 @@
+import { Stack } from "../../../shared/ui/Stack.jsx";
+import { DismissPluginAuthenticationSection } from "./ConversationBodyElements.jsx";
+import { i18n } from "@lingui/core";
+import { CloseSolidIcon } from "../../../shared/icons/libraryIcons.js";
+import { Row } from "../../../shared/ui/Row.jsx";
+import { PluginIcon } from "../../plugins/PluginIcon.jsx";
+import { Trans } from "@lingui/react";
+import { PluginOAuthAuthentication } from "../../plugins/PluginOAuthAuthentication.jsx";
+
+/** Asks the user to sign in to the plugin the reply needs. */
+export function PluginSignInPrompt({
+  setPluginNeedingSignIn,
+  pluginNeedingSignIn,
+  getMainResponse,
+  messages,
+}) {
+  return (
+    <Stack px="4">
+      <DismissPluginAuthenticationSection>
+        <button
+          data-element-id="chat-plugin-auth-dismiss-button"
+          className="absolute end-2 top-2"
+          aria-label={i18n._({
+            id: "UM7E_l" /* Dismiss plugin authentication */,
+          })}
+          onClick={() => setPluginNeedingSignIn(null)}
+        >
+          <CloseSolidIcon className="w-6 h-6 text-gray-500 hover:opacity-50" />
+        </button>
+        <Row justify="start" gap="4" mb="2">
+          <PluginIcon size="regular" plugin={pluginNeedingSignIn} />
+          <Stack weight="bold">
+            <Trans
+              id="J_hVSQ"
+              /* {0} */ values={{
+                0: pluginNeedingSignIn.title,
+              }}
+            />
+          </Stack>
+        </Row>
+        <PluginOAuthAuthentication
+          onAuthenticated={() => {
+            setPluginNeedingSignIn(null);
+            getMainResponse(messages);
+          }}
+          plugin={pluginNeedingSignIn}
+        />
+      </DismissPluginAuthenticationSection>
+    </Stack>
+  );
+}

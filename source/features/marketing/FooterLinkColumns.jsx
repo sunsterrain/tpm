@@ -18,7 +18,7 @@ import { socialLinks } from "./socialLinks.js";
 import { ScreenReaderText } from "../../shared/ui/ScreenReaderText.jsx";
 import { COMPLIANCE_BADGES } from "../../shared/constants/ApplicationConstants.js";
 import { Text } from "../../shared/ui/Text.jsx";
-import { StarIcon } from "../../shared/icons/StarIcon.jsx";
+import { StarIcon } from "../../shared/icons/libraryIcons.js";
 import { REVIEW_SITE_BADGES } from "./reviewSiteBadges.js";
 import { FullSizeSprite } from "./ui/FullSizeSprite.jsx";
 import { PageFooterLink } from "./PageFooterLink.jsx";

@@ -12,7 +12,7 @@ import { fetchPresignedBlob } from "../attachments/PresignedResourceFetch.js";
 import { ObjectPathPatcher } from "../../shared/utils/ObjectPathPatcher.js";
 import { splitIntoExportParts } from "./splitIntoExportParts.js";
 import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
-import { SaveDownloadIcon } from "../../shared/icons/SaveDownloadIcon.jsx";
+import { SaveDownloadIcon } from "../../shared/icons/libraryIcons.js";
 import { Trans } from "@lingui/react";
 
 export function ExportSelectionPanel({

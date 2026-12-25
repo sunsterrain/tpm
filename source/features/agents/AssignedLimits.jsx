@@ -4,7 +4,7 @@ import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
 import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
 import { resetEmptyExcludeRule } from "./agentsPageHelpers.js";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
-import { PlusSolidIcon } from "../../shared/icons/PlusSolidIcon.jsx";
+import { PlusSolidIcon } from "../../shared/icons/libraryIcons.js";
 
 import { isNamedLimitGroup, getNextRulesetName } from "../account/UsageLimitUtilities.js";
 import { v4 as uuidv4 } from "uuid";

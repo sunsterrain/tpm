@@ -2,7 +2,7 @@ import { Stack } from "../../shared/ui/Stack.jsx";
 import { Heading } from "../../shared/ui/Heading.jsx";
 import { Trans } from "@lingui/react";
 import { ExportOptionGrid, SettingsDataExportOption } from "./DataManagementPanelElements.jsx";
-import { exportSectionOptions } from "./SettingsPanelElements.jsx";
+import { exportSectionOptions } from "./exportSectionOptions.jsx";
 import { Label } from "../../shared/ui/Label.jsx";
 import { ExportSelectionPanel } from "./ExportSelectionPanel.jsx";
 import { Text } from "../../shared/ui/Text.jsx";

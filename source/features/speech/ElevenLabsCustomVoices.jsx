@@ -7,7 +7,7 @@ import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { LinkButton } from "../../shared/ui/LinkButton.jsx";
 import { v4 as uuidv4 } from "uuid";
-import { PlusSolidIcon } from "../../shared/icons/PlusSolidIcon.jsx";
+import { PlusSolidIcon } from "../../shared/icons/libraryIcons.js";
 
 export function ElevenLabsCustomVoices({
   elevenCustomVoices,

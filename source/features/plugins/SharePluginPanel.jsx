@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
-import { JsonFileIcon } from "../../shared/icons/JsonFileIcon.jsx";
-import { CloudIcon } from "../../shared/icons/CloudIcon.jsx";
+import { JsonFileIcon, CloudIcon } from "../../shared/icons/libraryIcons.js";
 import { FeatureUpgradeNotice } from "../account/FeatureUpgradeNotice.jsx";
 import { PublicShareLinkPanel } from "../chat/sharing/PublicShareLinkPanel.jsx";
 import { getApiOrigin } from "../../services/api/appUrls.js";

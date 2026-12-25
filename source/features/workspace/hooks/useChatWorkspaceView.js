@@ -31,7 +31,7 @@ import { useExitIntent } from "use-exit-intent";
 import { useTheme } from "../../../application/useTheme.js";
 import { useHostedUser } from "../../account/HostedUserProvider.jsx";
 import { useUserCharacters } from "../../agents/useUserCharacters.js";
-import { useChatWorkspaceHandleNewChatRequestedResult } from "./useChatWorkspaceHandleNewChatRequestedResult.js";
+import { useWorkspaceSession } from "./useWorkspaceSession.js";
 import { useChatWorkspacePart } from "./useChatWorkspacePart.js";
 import { useChatWorkspaceHandleExportChats } from "./useChatWorkspaceHandleExportChats.js";
 
@@ -175,7 +175,7 @@ export function useChatWorkspaceView() {
   const [isKbWelcomeDialogOpen, setIsKbWelcomeDialogOpen] = useState(false);
   const [isForkingChat, setIsForkingChat] = useState(false);
   const [forkError, setForkError] = useState(null);
-  const workspaceSession = useChatWorkspaceHandleNewChatRequestedResult({
+  const workspaceSession = useWorkspaceSession({
     autoArchiveOldChats,
     autoDeleteArchivedChats,
     setDeletedMemoryIDs,

@@ -389,3 +389,16 @@ Their contents were split into new files or merged into a shared component. To f
 - `shared/icons/ReactIconsStrokePack.js`
 - `shared/icons/ReactIconsThreeGlyphPack.js`
 - `shared/icons/VideoAndSpreadsheetIcons.jsx`
+
+# Renames after `tpm-rebuild-16.zip`
+
+| Old | New |
+|---|---|
+| `features/marketing/buildPageMetadataCss.js` | `shared/themes/getThemeStyles.js`, `accentThemeColors.js`, `accentThemeRules.js`, `citrusSunsetTheme.js` |
+| `useChatWorkspaceHandleNewChatRequestedResult` | `useWorkspaceSession` |
+| 74 files in `shared/icons` (`AccountIcon.jsx`, `SpinnerIcon.jsx` and others) | the same names, exported by `shared/icons/libraryIcons.js` |
+| `features/agents/MagicWandIcon.js` | `MagicWandDuotoneIcon` in `libraryIcons.js` |
+| `features/chat/sidebar/FolderOptionIcon.js` | `FolderTransferIcon` in `libraryIcons.js` |
+| `features/settings/SystemThemeIcon.js` | `SystemThemeIcon` in `libraryIcons.js` |
+| `shared/ui/DialogView.js` | `shared/icons/DragHandleIcon.jsx` |
+| `features/settings/SettingsPanelElements.jsx` | `ArchivedChatsButton.jsx`, `exportSectionOptions.jsx`, `shared/icons/ExtensionsIcon.jsx` |

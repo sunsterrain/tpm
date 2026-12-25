@@ -1,25 +1,19 @@
 import { Text } from "../../shared/ui/Text.jsx";
-import { LabeledToggleSwitch } from "../../shared/ui/LabeledToggleSwitch.jsx";
 import { AgentHeader } from "./editor/AgentHeader.jsx";
 import { AgentIdentity } from "./editor/AgentIdentity.jsx";
 import { AgentToolsAndSkills } from "./editor/AgentToolsAndSkills.jsx";
 import { AgentMemory } from "./editor/AgentMemory.jsx";
-import { UserIcon } from "../../shared/icons/UserIcon.jsx";
+import { UserIcon } from "../../shared/icons/libraryIcons.js";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
-import { Trans } from "@lingui/react";
 import { Stack } from "../../shared/ui/Stack.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
-import { SplitRow } from "../../shared/ui/SplitRow.jsx";
 import { ContainerBox } from "../../shared/ui/ContainerBox.jsx";
 import { AgentEditorStack } from "./editor/AgentEditorStack.jsx";
-import { ConversationStarterFields } from "./editor/ConversationStarterFields.jsx";
 import { AgentEditorVisibilitySection } from "./editor/AgentEditorVisibilitySection.jsx";
 import { createAgentEditorRenderers } from "./editor/createAgentEditorRenderers.jsx";
 import { useAgentEditorState } from "./editor/useAgentEditorState.js";
 import { Box } from "../../shared/ui/Box.jsx";
-import { AgentTextArea } from "./ui/AgentTextArea.jsx";
-import { FormGroupCaption } from "./ui/FormGroupCaption.jsx";
 import {
   AgentEditorTitleRow,
   AgentsEditorPreviewButton,
@@ -27,6 +21,7 @@ import {
   EditorBadgeLabel,
   EditorSectionDivider,
 } from "./AgentEditorElements.jsx";
+import { AgentChatExperienceSettings } from "./AgentChatExperienceSettings.jsx";
 
 export function AgentEditor({
   editorClassName = "",
@@ -319,110 +314,23 @@ export function AgentEditor({
                   handleTextAreaFieldKeyDown={handleKeyDown}
                 />
                 {renderDivider()}
-                <Column gap="1">
-                  <FormGroupCaption>
-                    <Trans id="TFf1iY" /* Chat experience */ />
-                  </FormGroupCaption>
-                  {showTemporaryChatSection
-                    ? agentEditorRenderers({
-                        sectionCode: "temporary-chat",
-                        title: _({
-                          id: "Sng7u2" /* Temporary chat */,
-                        }),
-                        indicator: () => {
-                          if (temporaryChatByDefault)
-                            return renderBadgeLabel(
-                              _({
-                                id: "RxzN1M" /* Enabled */,
-                              }),
-                            );
-                        },
-                        children: (
-                          <LabeledToggleSwitch
-                            data-element-id="agents-editor-temporary-chat-checkbox"
-                            className="text-gray-200"
-                            label={_({
-                              id: "nvFwrl" /* Enable temporary chat by default */,
-                            })}
-                            description={_({
-                              id: "7BpEuY" /* New chats with this AI agent will start as temporary chats. Temporary chats are not saved... */,
-                            })}
-                            enabled={temporaryChatByDefault}
-                            setEnabled={setTemporaryChatByDefault}
-                          />
-                        ),
-                      })
-                    : null}
-                  {agentEditorRenderers({
-                    sectionCode: "welcome-message",
-                    title: _({
-                      id: "_IAPcI" /* Welcome message */,
-                    }),
-                    autoFocusedRef: welcomeMessageRef,
-                    indicator: () => {
-                      if (welcomeMessage?.length > 0)
-                        return renderBadgeLabel(
-                          _({
-                            id: "0s2GxV" /* {welcomeMessageLength} characters */,
-                            values: {
-                              welcomeMessageLength: welcomeMessage.length,
-                            },
-                          }),
-                        );
-                    },
-                    children: (
-                      <Stack space="2">
-                        <SplitRow gap="3">
-                          <Text as="div" scale="xs" tone="captionGray">
-                            <Trans
-                              id="jherDw" /* The first message to send to the user when start a new chat. */
-                            />
-                          </Text>
-                          {renderFieldset("welcome-message")}
-                        </SplitRow>
-                        <AgentTextArea
-                          ref={welcomeMessageRef}
-                          data-element-id="ai-characters-welcome-message-input"
-                          disabled={isGeneratingFields || isUpdating}
-                          rows={3}
-                          placeholder={_({
-                            id: "C9r-t2" /* Hello, I'm a life coach. How can I help you today? */,
-                          })}
-                          value={welcomeMessage}
-                          onChange={(event) => setWelcomeMessage(event.target.value)}
-                          onKeyDown={handleKeyDown}
-                        />
-                      </Stack>
-                    ),
-                  })}
-                  {agentEditorRenderers({
-                    sectionCode: "conversation-starters",
-                    title: _({
-                      id: "sogJwa" /* Conversation starters */,
-                    }),
-                    indicator: () => {
-                      if (conversationStarters?.length > 0)
-                        return renderBadgeLabel(conversationStarters.length);
-                    },
-                    dataElementId: "ai-characters-conversation-starters",
-                    children: (
-                      <>
-                        <Text as="div" scale="xs" tone="captionGray">
-                          <Trans
-                            id="yAyOUJ" /* Suggest some first messages for the user to select from in the beginning of the conversati... */
-                          />
-                        </Text>
-                        <ConversationStarterFields
-                          _={_}
-                          isGeneratingFields={isGeneratingFields}
-                          isUpdating={isUpdating}
-                          setConversationStarters={setConversationStarters}
-                          conversationStarters={conversationStarters}
-                        />
-                      </>
-                    ),
-                  })}
-                </Column>
+                <AgentChatExperienceSettings
+                  showTemporaryChatSection={showTemporaryChatSection}
+                  agentEditorRenderers={agentEditorRenderers}
+                  _={_}
+                  temporaryChatByDefault={temporaryChatByDefault}
+                  renderBadgeLabel={renderBadgeLabel}
+                  setTemporaryChatByDefault={setTemporaryChatByDefault}
+                  welcomeMessageRef={welcomeMessageRef}
+                  welcomeMessage={welcomeMessage}
+                  renderFieldset={renderFieldset}
+                  isGeneratingFields={isGeneratingFields}
+                  isUpdating={isUpdating}
+                  setWelcomeMessage={setWelcomeMessage}
+                  handleKeyDown={handleKeyDown}
+                  conversationStarters={conversationStarters}
+                  setConversationStarters={setConversationStarters}
+                />
                 {showUserTags ||
                 showUsageLimits ||
                 (character?.id && instanceBaseURL) ||

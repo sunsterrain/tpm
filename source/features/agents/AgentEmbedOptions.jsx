@@ -1,5 +1,4 @@
-import { LinkChainIcon } from "../../shared/icons/LinkChainIcon.jsx";
-import { CodeBracketsIcon } from "../../shared/icons/CodeBracketsIcon.jsx";
+import { LinkChainIcon, CodeBracketsIcon } from "../../shared/icons/libraryIcons.js";
 import { useLingui, Trans } from "@lingui/react";
 import { useState } from "react";
 import { Column } from "../../shared/ui/Column.jsx";

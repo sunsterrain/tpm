@@ -1,10 +1,12 @@
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
 import { ActionButton } from "../../shared/ui/ActionButton.jsx";
-import { StopSquareIcon } from "../../shared/icons/StopSquareIcon.jsx";
+import {
+  StopSquareIcon,
+  TrashSolidIcon,
+  CircleSolidIcon,
+} from "../../shared/icons/libraryIcons.js";
 import { Trans } from "@lingui/react";
 import { RecordingActionButton } from "./ui/RecordingActionButton.jsx";
-import { TrashSolidIcon } from "../../shared/icons/TrashSolidIcon.jsx";
-import { CircleSolidIcon } from "../../shared/icons/CircleSolidIcon.jsx";
 import { i18n as CoreI18n } from "@lingui/core";
 
 export function WhisperRecorderActions({

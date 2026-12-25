@@ -1,7 +1,5 @@
 import { MoreVerticalFilledIcon } from "../../shared/icons/MoreVerticalFilledIcon.jsx";
-import { AccountIcon } from "../../shared/icons/AccountIcon.jsx";
-import { UserEditIcon } from "../../shared/icons/UserEditIcon.jsx";
-import { PowerIcon } from "../../shared/icons/PowerIcon.jsx";
+import { AccountIcon, UserEditIcon, PowerIcon } from "../../shared/icons/libraryIcons.js";
 import { useHostedUser } from "../account/HostedUserProvider.jsx";
 import { Trans } from "@lingui/react";
 import { MenuItem } from "@headlessui/react";

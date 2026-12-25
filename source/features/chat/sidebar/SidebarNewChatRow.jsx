@@ -12,7 +12,7 @@ import { SidebarThemedIconButton } from "../../settings/ui/SidebarIconButton.jsx
 import { IndentListIcon } from "../../../shared/icons/IndentListIcon.jsx";
 
 export function SidebarNewChatRow({
-  handleIconTextButtonClick,
+  startNewChat,
   hue,
   hostConfig,
   onProfileClick,
@@ -23,7 +23,7 @@ export function SidebarNewChatRow({
   return (
     <NewChatCard>
       <IconTextButton
-        onClick={handleIconTextButtonClick}
+        onClick={startNewChat}
         data-element-id="new-chat-button-in-side-bar"
         text={i18n._({
           id: "hIQkLb" /* New chat */,

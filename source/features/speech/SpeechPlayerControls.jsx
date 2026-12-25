@@ -1,9 +1,7 @@
 import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
 import { useBrowserVoice, useBrowserVoiceRate, useBrowserVoicePitch } from "./speechPreferences.js";
 import { useClampedSpeechVolume } from "./speechPlayerHelpers.js";
-import { PauseIcon } from "../../shared/icons/PauseIcon.jsx";
-import { PlaySolidIcon } from "../../shared/icons/PlaySolidIcon.jsx";
-import { SquareSolidIcon } from "../../shared/icons/SquareSolidIcon.jsx";
+import { PauseIcon, PlaySolidIcon, SquareSolidIcon } from "../../shared/icons/libraryIcons.js";
 import { Trans } from "@lingui/react";
 import { useRef, useState } from "react";
 import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";

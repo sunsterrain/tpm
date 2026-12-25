@@ -7,8 +7,7 @@ import { generateAgentFields } from "./generateAgentFields.js";
 import { useEffect } from "react";
 import { DEFAULT_PROMPT_CATEGORIES } from "../../../shared/constants/ApplicationConstants.js";
 import { isDeepEqual } from "../../../shared/utils/data.js";
-import { SpinnerIcon } from "../../../shared/icons/SpinnerIcon.jsx";
-import { MagicWandIcon } from "../MagicWandIcon.js";
+import { SpinnerIcon, MagicWandDuotoneIcon } from "../../../shared/icons/libraryIcons.js";
 import { Trans } from "@lingui/react";
 import { Listbox } from "@headlessui/react";
 import { AgentsEditorAutoFillModelButton } from "./AgentsEditorAutoFillModelButton.jsx";
@@ -264,7 +263,7 @@ export function useAgentEditorActions({
         {isGeneratingFields ? (
           <SpinnerIcon className="h-4 w-4 animate-spin" />
         ) : (
-          <MagicWandIcon className="h-4 w-4" />
+          <MagicWandDuotoneIcon className="h-4 w-4" />
         )}
         <span>
           <Trans id="xBo-m8" /* Auto fill */ />

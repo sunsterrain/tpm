@@ -306,3 +306,9 @@ The owner then ran all tests on `tpm-rebuild-15.zip`, the button sweep included,
 ## Components and names (2026-12-25)
 
 Digest `a4ef5c5153fbffd117be21288140e856cffec0f9f5df34f6f0374f225e56f85c`. Run on this tree: `typecheck`, `audit-source` 2618 files and 0 issues, orphans 0, `check-architecture` (0 violations, 0 loops, widest call 62 props), `check-calls` 45272 names and 0 lost, `check-props` 38190 props and 0 lost, `check-missing-props` 3296 components and 0 missing (154 known optional), and the home page code bundled and loaded once without a browser. Not run on this tree: build, unit tests, every browser comparison, `recover`. They go to the owner with `tpm-rebuild-16.zip`. The passed results above belong to the previous digest.
+
+The owner then ran all tests on `tpm-rebuild-16.zip` with `tpm-test-update-17.zip` and reported that they passed.
+
+## Large functions and icons (2026-12-25)
+
+Digest `04c0e53e3b09867769373d42f7d434fa32b1e9d055d2ba9151cfa52c0bf13fd2`. Run on this tree: `typecheck`, `audit-source` 2652 files and 0 issues, orphans 0, `check-architecture`, `check-calls` 46046 names and 0 lost, `check-props` 38374 props and 0 lost, `check-missing-props` 0 missing, six unit test files. Old against new code: sync 22 scenarios, Claude 37, OpenAI chat 38, OpenAI Responses 54, Gemini 48, data import 16, 74 icons drawn; 0 differences. Not run: build, the full unit tests, every browser test.

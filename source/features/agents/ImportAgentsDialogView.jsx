@@ -10,7 +10,7 @@ import { TextLink } from "../../shared/ui/TextLink.jsx";
 import { getApiOrigin } from "../../services/api/appUrls.js";
 import { CenteredActions } from "../../shared/ui/CenteredActions.jsx";
 import { ActionButton } from "../../shared/ui/ActionButton.jsx";
-import { SaveIcon } from "../../shared/icons/SaveIcon.jsx";
+import { SaveIcon } from "../../shared/icons/libraryIcons.js";
 
 export function ImportAgentsDialogView({
   open,

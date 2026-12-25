@@ -1,7 +1,6 @@
 import { SplitRow } from "../../../shared/ui/SplitRow.jsx";
 import { TimelineEventIcon } from "../../../shared/icons/TimelineEventIcon.jsx";
-import { MessageCheckIcon } from "../../../shared/icons/MessageCheckIcon.jsx";
-import { MessagePauseIcon } from "../../../shared/icons/MessagePauseIcon.jsx";
+import { MessageCheckIcon, MessagePauseIcon } from "../../../shared/icons/libraryIcons.js";
 import { Trans } from "@lingui/react";
 import { getMessageText } from "../conversation/messageText.js";
 import { QueueCard, QueueRow, QueuedMessage } from "./InputQueueElements.jsx";

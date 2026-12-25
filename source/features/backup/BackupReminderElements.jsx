@@ -1,7 +1,7 @@
 import { Button } from "../../shared/ui/Button.jsx";
 import { Column } from "../../shared/ui/Column.jsx";
 import { Heading } from "../../shared/ui/Heading.jsx";
-import { WarningTriangleSolidIcon } from "../../shared/icons/WarningTriangleSolidIcon.jsx";
+import { WarningTriangleSolidIcon } from "../../shared/icons/libraryIcons.js";
 
 export function KeepYourDataSafeHeading(props) {
   return (

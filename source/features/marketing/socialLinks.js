@@ -1,7 +1,9 @@
-import { XSocialIcon } from "../../shared/icons/XSocialIcon.jsx";
-import { LinkedInIcon } from "../../shared/icons/LinkedInIcon.jsx";
-import { FacebookIcon } from "../../shared/icons/FacebookIcon.jsx";
-import { YouTubeIcon } from "../../shared/icons/YouTubeIcon.jsx";
+import {
+  XSocialIcon,
+  LinkedInIcon,
+  FacebookIcon,
+  YouTubeIcon,
+} from "../../shared/icons/libraryIcons.js";
 
 export const socialLinks = [
   {

@@ -1,7 +1,6 @@
 import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
 import { useRemindBackupDone, useLastReminded } from "./syncPreferences.js";
-import { ShieldHalfIcon } from "../../shared/icons/ShieldHalfIcon.jsx";
-import { DatabaseSolidIcon } from "../../shared/icons/DatabaseSolidIcon.jsx";
+import { ShieldHalfIcon, DatabaseSolidIcon } from "../../shared/icons/libraryIcons.js";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
@@ -73,9 +72,7 @@ export function BackupReminder({ open, setOpen, setIsBackupSyncDialogOpen }) {
         <Stack my="4" space="2">
           <Heading level={3} scale="lg" weight="semibold">
             <BackupWarningIcon />
-            <Trans
-              id="24snR-" /* All of your chat data is stored locally by default */
-            />
+            <Trans id="24snR-" /* All of your chat data is stored locally by default */ />
           </Heading>
           <p>
             <Trans

@@ -10,7 +10,7 @@ import {
 } from "./LandingPageElements.jsx";
 import { ContainerBox } from "../../shared/ui/ContainerBox.jsx";
 import { Root, Viewport } from "@radix-ui/react-scroll-area";
-import { SmallCloseIcon } from "../../shared/icons/SmallCloseIcon.jsx";
+import { SmallCloseIcon } from "../../shared/icons/libraryIcons.js";
 
 export function LandingPromotionDialog({ open, onClosed, setOpen, renderBanner }) {
   return (

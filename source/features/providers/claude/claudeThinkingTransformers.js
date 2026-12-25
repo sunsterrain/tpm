@@ -1,0 +1,73 @@
+import {
+  REASONING_EFFORT_RATIOS,
+  CLAUDE_MIN_THINKING_BUDGET,
+} from "../../../shared/constants/ApplicationConstants.js";
+
+/** How the chosen reasoning effort becomes Claude's thinking settings: a token budget, or adaptive thinking. */
+export function createClaudeThinkingTransformers({
+  thinkingSupported,
+  reasoningEffort,
+  maxOutputTokens,
+  thinkingOptions,
+}) {
+  return {
+    claudeThinkingBudget: () => {
+      if (!thinkingSupported) return null;
+      const number = thinkingSupported
+        ? Math.max(
+            parseInt((REASONING_EFFORT_RATIOS[reasoningEffort] ?? 0.5) * maxOutputTokens),
+            CLAUDE_MIN_THINKING_BUDGET,
+          )
+        : 0;
+      if (number >= maxOutputTokens) {
+        const streamError = Error(
+          "Enabling thinking requires increasing max tokens to at least " + (number + 1e3),
+        );
+        streamError.code = "invalid_parameter";
+        throw streamError;
+      }
+      return [
+        {
+          keyName: "thinking.type",
+          value: "enabled",
+        },
+        {
+          keyName: "thinking.display",
+          value: thinkingOptions ? "summarized" : "omitted",
+        },
+        {
+          keyName: "thinking.budget_tokens",
+          value: number,
+        },
+      ];
+    },
+    claudeThinkingAdaptive: ({ parameterDefinition }) => {
+      if (!thinkingSupported) return null;
+      const parameterDefinitionOptions = parameterDefinition?.options;
+      let supportedEffort = reasoningEffort;
+      if (
+        Array.isArray(parameterDefinitionOptions) &&
+        !parameterDefinitionOptions.includes(reasoningEffort)
+      ) {
+        supportedEffort = null;
+      }
+      const parameterOverrides = [
+        {
+          keyName: "thinking.type",
+          value: "adaptive",
+        },
+        {
+          keyName: "thinking.display",
+          value: thinkingOptions ? "summarized" : "omitted",
+        },
+      ];
+      if (supportedEffort) {
+        parameterOverrides.push({
+          keyName: "output_config.effort",
+          value: supportedEffort,
+        });
+      }
+      return parameterOverrides;
+    },
+  };
+}

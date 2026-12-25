@@ -1,6 +1,6 @@
 import { Row } from "../../shared/ui/Row.jsx";
 import { ActionButton } from "../../shared/ui/ActionButton.jsx";
-import { OpenInNewIcon } from "../../shared/icons/OpenInNewIcon.jsx";
+import { OpenInNewIcon } from "../../shared/icons/libraryIcons.js";
 import { Trans } from "@lingui/react";
 import { ImportDataSection } from "./ImportDataSection.jsx";
 import {

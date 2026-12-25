@@ -7,7 +7,7 @@ import { readStoredAbVariant } from "../marketing/readStoredAbVariant.js";
 import { ThankYouLicenseNotFound } from "./ThankYouLicenseNotFound.jsx";
 import ConfettiExplosion from "react-confetti-explosion";
 import { trackVercelEvent } from "./accountHelpers.js";
-import { CheckCircleIcon } from "../../shared/icons/CheckCircleIcon.jsx";
+import { CheckCircleIcon } from "../../shared/icons/libraryIcons.js";
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
 import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.js";
 import { useLingui, Trans } from "@lingui/react";

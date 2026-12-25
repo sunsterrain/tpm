@@ -6,15 +6,14 @@ import { fetchFeedOnce } from "./fetchFeedOnce.js";
 
 export const fetchChangelogFeed = async ({ locale } = {}) => {
   const feedLocaleAlias = FEED_LOCALE_ALIASES[locale] || locale;
-  const options3Entry =
-    SiteLocaleAndPathUtilities.PREFIXED_SITE_LOCALES.includes(feedLocaleAlias)
-      ? feedLocaleAlias
-      : null;
-  if (!options3Entry) return loadChangelogFeed();
+  const feedLocale = SiteLocaleAndPathUtilities.PREFIXED_SITE_LOCALES.includes(feedLocaleAlias)
+    ? feedLocaleAlias
+    : null;
+  if (!feedLocale) return loadChangelogFeed();
   try {
     return {
       ...(await fetchFeedOnce({
-        feedURL: `${CHANGELOG_URL}feed.${options3Entry}.json`,
+        feedURL: `${CHANGELOG_URL}feed.${feedLocale}.json`,
         fetchFeed: loadChangelogUpdates,
       })),
       isFallback: false,

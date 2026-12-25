@@ -3,10 +3,12 @@ import { useUserProfiles } from "../../account/accountPreferences.js";
 import dynamic from "next/dynamic";
 import { DynamicImportReloadButton } from "../../workspace/DynamicImportReloadButton.jsx";
 import { IS_TYPINGMIND_MAC_APP } from "../../../shared/utils/browser.js";
-import { JsonFileIcon } from "../../../shared/icons/JsonFileIcon.jsx";
-import { CloudIcon } from "../../../shared/icons/CloudIcon.jsx";
-import { DocumentTextIcon } from "../../../shared/icons/DocumentTextIcon.jsx";
-import { PdfFileIcon } from "../../../shared/icons/PdfFileIcon.jsx";
+import {
+  JsonFileIcon,
+  CloudIcon,
+  DocumentTextIcon,
+  PdfFileIcon,
+} from "../../../shared/icons/libraryIcons.js";
 import { FeatureUpgradeNotice } from "../../account/FeatureUpgradeNotice.jsx";
 import { getAppStorage } from "../../../services/storage/Storage.js";
 import { useChatRuntimeContext } from "../ChatRuntimeContext.jsx";

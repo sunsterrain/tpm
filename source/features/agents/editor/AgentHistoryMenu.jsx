@@ -12,7 +12,7 @@ import {
 } from "./AgentHeaderElements.jsx";
 import { ScreenReaderText } from "../../../shared/ui/ScreenReaderText.jsx";
 import { Trans } from "@lingui/react";
-import { HistoryIcon } from "../../../shared/icons/HistoryIcon.jsx";
+import { HistoryIcon } from "../../../shared/icons/libraryIcons.js";
 import { PopTransition } from "../../../shared/ui/PopTransition.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Paragraph } from "../../../shared/ui/Paragraph.jsx";

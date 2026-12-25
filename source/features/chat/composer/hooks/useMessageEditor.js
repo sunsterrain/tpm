@@ -58,23 +58,24 @@ export function useMessageEditor({
     (editingIndex) => {
       if (!isSendWaitingRef.current) {
         persistMessages((items) => {
-          const value6Entry = items[editingIndex];
-          if (value6Entry) {
+          const messageToEdit = items[editingIndex];
+          if (messageToEdit) {
             setTimeout(() => {
               if (!isSendWaitingRef.current) {
                 setEditingIndex(editingIndex);
                 setDraftAttachments([]);
-                if (value6Entry.role === "system" && value6Entry.originalContent)
-                  setContent(value6Entry.originalContent);
-                else if (typeof value6Entry.content == "string") setContent(value6Entry.content);
+                if (messageToEdit.role === "system" && messageToEdit.originalContent)
+                  setContent(messageToEdit.originalContent);
+                else if (typeof messageToEdit.content == "string")
+                  setContent(messageToEdit.content);
                 else {
                   setContent(
-                    value6Entry.content?.find?.((item) => item.type === "text")?.text || "",
+                    messageToEdit.content?.find?.((item) => item.type === "text")?.text || "",
                   );
-                  if (value6Entry.role !== "assistant") {
+                  if (messageToEdit.role !== "assistant") {
                     setDraftAttachments(
                       handleContentAttachments({
-                        content: value6Entry.content,
+                        content: messageToEdit.content,
                         attachments: attachmentRegistry,
                       })?.filter?.((item) => item.type !== "text") || [],
                     );

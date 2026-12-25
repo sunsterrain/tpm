@@ -10,20 +10,17 @@ import { TrainingDataFileUploader } from "../../attachments/TrainingDataFileUplo
 import { ModelSelector } from "../../models/ModelSelector.jsx";
 import { FeatureUpgradeNotice } from "../../account/FeatureUpgradeNotice.jsx";
 import { localizeExamplesFolderTitle } from "../history/ExamplesFolderLocalization.js";
-import { saveBlob } from "../../../services/storage/ChatStorage.js";
 import { v4 as uuidv4 } from "uuid";
 import { useUserCharacters } from "../../agents/useUserCharacters.js";
 import { useInstalledModels } from "../../models/useInstalledModels.js";
-import { defaultExportSelections } from "../../backup/dataTypes.js";
 import { isChatFeatureEnabled } from "../chatFeatures.js";
 import { DEFAULT_MEMORY_SETTINGS } from "../../agents/MemoryCommandRuntime.js";
 import { useHostedUser } from "../../account/HostedUserProvider.jsx";
 import { useSession } from "../../../services/sync/Session.js";
 import { useChatRuntimeContext } from "../ChatRuntimeContext.jsx";
 import { i18n } from "@lingui/core";
-import { toast } from "react-hot-toast";
 import { Trans } from "@lingui/react";
-import { useEffect, useEffectEvent, useMemo, useState } from "react";
+import { useMemo } from "react";
 import { AgentSelector } from "../../agents/AgentSelector.jsx";
 import { Stack } from "../../../shared/ui/Stack.jsx";
 import { Column } from "../../../shared/ui/Column.jsx";
@@ -44,6 +41,7 @@ import {
   ProjectSettingsTitle,
   ProjectSettingsTitleEditButton,
 } from "./ProjectSettingsElements.jsx";
+import { useProjectSettingsForm } from "./useProjectSettingsForm.js";
 
 export function ProjectSettings({
   folder,
@@ -55,39 +53,10 @@ export function ProjectSettings({
   const { scheduleSync, syncStats } = useSession();
   const [syncSettingsEnabledMap] = useSyncSettingsEnabledMap({});
   const { cloudTokenPayload } = useHostedUser();
-  const systemMessage = folder?.settings?.systemMessage || "";
-  const savedModel = folder?.settings?.model || null;
-  const savedFiles = folder?.settings?.files || [];
-  const assignedAgentID = folder?.settings?.assignedAgentID || null;
-  const savedDynamicContextEndpoints = folder?.settings?.dynamicContextEndpoints || [];
-  const hasMemoryEnabled = !!folder?.settings?.memoryEnabled;
-  const [draftSystemMessage, setDraftSystemMessage] = useState(systemMessage);
-  const [model, setModel] = useState(savedModel);
-  const [files, setFiles] = useState(savedFiles);
-  const [selectedAgentID, setSelectedAgentID] = useState(assignedAgentID);
-  const [dynamicContextEndpoints, setDynamicContextEndpoints] = useState(
-    savedDynamicContextEndpoints,
-  );
-  const [memoryEnabled, setMemoryEnabled] = useState(hasMemoryEnabled);
-  const [folderTitle, setFolderTitle] = useState(folder?.title || "");
-  const [isEditingTitle, setIsEditingTitle] = useState(false);
   const [memorySettings] = useMemorySettings({
     ...DEFAULT_MEMORY_SETTINGS,
   });
   const enableProject = memorySettings?.enableProject ?? DEFAULT_MEMORY_SETTINGS.enableProject;
-  const handleRevokeBlobUrls = useEffectEvent(() => {
-    revokeBlobUrls(files);
-  });
-  useEffect(
-    () => () => {
-      handleRevokeBlobUrls();
-    },
-    [],
-  );
-  const forceUploadFile =
-    syncStats?.apis?.blobv2 &&
-    cloudTokenPayload &&
-    (syncSettingsEnabledMap.attachments ?? defaultExportSelections.attachments);
   const isModelSettingsEnabled = isChatFeatureEnabled(
     "modelSettings",
     chatRuntimeContext.serverHostConfig?.chatFeatures,
@@ -102,112 +71,41 @@ export function ProjectSettings({
     () => (items ? [...items, ...getSystemCharacters] : getSystemCharacters),
     [items, getSystemCharacters],
   );
-  const uploadFiles = async () => {
-    const memoryBlobURLs = [];
-    return {
-      files: await Promise.all(
-        files.map(async (file) => {
-          let blob;
-          const memoryBlobURL = file.metadata?.memoryBlobURL;
-          if (!memoryBlobURL) return file;
-          const localBlobID = file.metadata?.localBlobID || file.id || uuidv4();
-          const name =
-            file.metadata?.name ||
-            i18n._({
-              id: "-K1Lj4" /* Unknown file */,
-            });
-          if (!memoryBlobURL.startsWith("blob:"))
-            throw {
-              userMessage: i18n._({
-                id: "e0KUgA" /* The project document "{fileName}" is no longer available or invalid. Please remove it and... */,
-                values: {
-                  fileName: name,
-                },
-              }),
-            };
-          try {
-            const response = await fetch(memoryBlobURL);
-            blob = await response.blob();
-          } catch (error) {
-            console.error("Failed to load memory blob:", error);
-          }
-          if (!blob || (file.metadata?.size > 0 && blob.size === 0))
-            throw {
-              userMessage: i18n._({
-                id: "e0KUgA" /* The project document "{fileName}" is no longer available or invalid. Please remove it and... */,
-                values: {
-                  fileName: name,
-                },
-              }),
-            };
-          await saveBlob({
-            id: localBlobID,
-            blob,
-          });
-          memoryBlobURLs.push(memoryBlobURL);
-          return {
-            ...file,
-            metadata: {
-              ...file.metadata,
-              localBlobID,
-              memoryBlobURL: undefined,
-            },
-          };
-        }),
-      ),
-      memoryBlobURLs,
-    };
-  };
-  const saveProjectSettings = async () => {
-    if (
-      (dynamicContextEndpoints || []).some(
-        (dynamicContextEndpoint) =>
-          !dynamicContextEndpoint.name ||
-          (dynamicContextEndpoint?.source !== "static" && !dynamicContextEndpoint.url),
-      )
-    ) {
-      toast.error(
-        i18n._({
-          id: "NdMF3Q" /* All Dynamic Context Endpoints must have a name and a URL */,
-        }),
-      );
-      return;
-    }
-    try {
-      const { files, memoryBlobURLs } = await uploadFiles();
-      onSaved({
-        title: folderTitle,
-        settings: {
-          systemMessage: draftSystemMessage,
-          model: isModelSettingsEnabled ? model : savedModel,
-          files,
-          assignedAgentID: selectedAgentID,
-          dynamicContextEndpoints,
-          memoryEnabled,
-        },
-      });
-      revokeBlobUrls(memoryBlobURLs);
-      scheduleSync();
-    } catch (error) {
-      console.error("Error saving project settings:", error);
-      toast.error(
-        error.userMessage ||
-          error.message ||
-          i18n._({
-            id: "TXBwm_" /* Error saving project */,
-          }),
-      );
-    }
-  };
-  const getIds = (files) => files.map((file) => file.id).join("");
-  const hasUnsavedChanges =
-    folderTitle !== (folder?.title || "") ||
-    draftSystemMessage !== systemMessage ||
-    (isModelSettingsEnabled && model !== savedModel) ||
-    selectedAgentID !== assignedAgentID ||
-    getIds(files) !== getIds(savedFiles) ||
-    JSON.stringify(dynamicContextEndpoints) !== JSON.stringify(savedDynamicContextEndpoints) ||
-    memoryEnabled !== hasMemoryEnabled;
+  const {
+    systemMessage,
+    savedModel,
+    savedFiles,
+    assignedAgentID,
+    savedDynamicContextEndpoints,
+    hasMemoryEnabled,
+    draftSystemMessage,
+    setDraftSystemMessage,
+    model,
+    setModel,
+    files,
+    setFiles,
+    selectedAgentID,
+    setSelectedAgentID,
+    dynamicContextEndpoints,
+    setDynamicContextEndpoints,
+    memoryEnabled,
+    setMemoryEnabled,
+    folderTitle,
+    setFolderTitle,
+    isEditingTitle,
+    setIsEditingTitle,
+    forceUploadFile,
+    saveProjectSettings,
+    hasUnsavedChanges,
+  } = useProjectSettingsForm({
+    folder,
+    syncStats,
+    cloudTokenPayload,
+    syncSettingsEnabledMap,
+    onSaved,
+    isModelSettingsEnabled,
+    scheduleSync,
+  });
   if (!folder) return null;
   const locked = !chatRuntimeContext.userCanUse("project");
   const renderFieldHeading = ({ title, description }) => (

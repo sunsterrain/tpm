@@ -47,34 +47,34 @@ export const useProviders = () => {
     () => Object.fromEntries(allProviders.map((provider) => [provider.id, provider])),
     [allProviders],
   );
-  const getProviderSettings2Entry = useCallback(
+  const getProfileProviderSettings = useCallback(
     (providerID) => {
       const settingDefinitions = providersByID[providerID]?.settingDefinitions || [];
       const providerSettings = userProfiles?.find?.(
         (userProfile) => userProfile.isCurrent,
       )?.providerSettings;
-      const providerSettings2Entry = providerSettings?.[providerID] || {};
+      const profileSettings = providerSettings?.[providerID] || {};
       return providerSettings &&
         settingDefinitions.every(
           (settingDefinition) =>
-            !settingDefinition.required || !!providerSettings2Entry[settingDefinition.name],
+            !settingDefinition.required || !!profileSettings[settingDefinition.name],
         )
-        ? providerSettings2Entry
+        ? profileSettings
         : {};
     },
     [providersByID, userProfiles],
   );
   const isProviderOverriddenByProfile = useCallback(
-    (providerID) => Object.keys(getProviderSettings2Entry(providerID)).length > 0,
-    [getProviderSettings2Entry],
+    (providerID) => Object.keys(getProfileProviderSettings(providerID)).length > 0,
+    [getProfileProviderSettings],
   );
   const getProviderSettingsByID = useCallback(
     (providerID) => {
       const provider = providersByID[providerID];
       const settingDefinitions = provider?.settingDefinitions || [];
       const providerSetting = providerSettings[providerID] || {};
-      const providerSettings2Entry = getProviderSettings2Entry(providerID);
-      const hasProviderSettings = Object.keys(providerSettings2Entry).length > 0;
+      const profileSettings = getProfileProviderSettings(providerID);
+      const hasProviderSettings = Object.keys(profileSettings).length > 0;
       const hasMatchingSettingDefinition = settingDefinitions.some(
         (settingDefinition) =>
           settingDefinition.name === "useTypingMindProxy" &&
@@ -84,7 +84,7 @@ export const useProviders = () => {
       const settingsValues = Object.fromEntries(
         Object.entries({
           ...(hasProviderSettings && hasMatchingSettingDefinition ? rest : providerSetting),
-          ...providerSettings2Entry,
+          ...profileSettings,
         }).map(([key, text]) =>
           text &&
           typeof text == "string" &&
@@ -101,7 +101,7 @@ export const useProviders = () => {
         settingsValues,
       });
     },
-    [providerSettings, providersByID, decryptPassword, getProviderSettings2Entry],
+    [providerSettings, providersByID, decryptPassword, getProfileProviderSettings],
   );
   const getProviderByID = useCallback((providerID) => providersByID[providerID], [providersByID]);
   const getProviderWithSettingsByID = useCallback(

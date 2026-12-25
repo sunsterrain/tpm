@@ -1,0 +1,73 @@
+import { useRef, useLayoutEffect, useEffect } from "react";
+
+const findScrollParent = (current) => {
+  let parentElement = current?.parentElement;
+  while (parentElement) {
+    const { overflowY } = window.getComputedStyle(parentElement);
+    if (
+      (overflowY === "auto" || overflowY === "scroll") &&
+      parentElement.scrollHeight > parentElement.clientHeight
+    )
+      return parentElement;
+    parentElement = parentElement.parentElement;
+  }
+  return document.scrollingElement;
+};
+
+/** Keeps the section in place on screen when the view changes, and moves the focus to the new step. */
+export function useSecurityViewScroll({ setProofKey, proofKey, hasJson }) {
+  const divRef = useRef(null);
+  const hasMountedRef = useRef(false);
+  const sectionRef = useRef(null);
+  const sectionEndRef = useRef(null);
+  const topRef = useRef(null);
+  const showSecurityView = (nextView) => {
+    topRef.current = sectionRef.current?.getBoundingClientRect().top ?? null;
+    setProofKey(nextView);
+  };
+  useLayoutEffect(() => {
+    const current = topRef.current;
+    topRef.current = null;
+    if (current === null || !sectionRef.current) return;
+    const sectionEnd = sectionEndRef.current;
+    const scrollParent = findScrollParent(sectionRef.current);
+    if (sectionEnd) {
+      sectionEnd.style.height = "0px";
+    }
+    const scrollTop = sectionRef.current.getBoundingClientRect().top - current;
+    if (Math.abs(scrollTop) < 1) return;
+    const amount = scrollParent.scrollTop + scrollTop;
+    const maxScroll = scrollParent.scrollHeight - scrollParent.clientHeight;
+    if (sectionEnd && amount > maxScroll) {
+      sectionEnd.style.height = `${Math.ceil(amount - maxScroll)}px`;
+    }
+    scrollParent.scrollTop = amount;
+  }, [proofKey]);
+  useEffect(() => {
+    if (!hasJson) return;
+    if (!hasMountedRef.current) {
+      hasMountedRef.current = true;
+      return;
+    }
+    const stepHeadingElement = divRef.current?.querySelector("[data-step-heading]");
+    stepHeadingElement?.focus({
+      preventScroll: true,
+    });
+    const rect = divRef.current?.getBoundingClientRect();
+    if (!rect) return;
+    const scrollParent = findScrollParent(divRef.current);
+    const isDocumentScroll = scrollParent === document.scrollingElement;
+    const top = isDocumentScroll ? 0 : scrollParent.getBoundingClientRect().top;
+    const innerHeight = isDocumentScroll
+      ? window.innerHeight
+      : scrollParent.getBoundingClientRect().bottom;
+    const scrollDistance = Math.min(rect.bottom + 16 - innerHeight, rect.top - top - 16);
+    if (scrollDistance > 0) {
+      scrollParent.scrollBy({
+        top: scrollDistance,
+        behavior: "smooth",
+      });
+    }
+  }, [proofKey, hasJson]);
+  return { divRef, sectionRef, sectionEndRef, showSecurityView };
+}

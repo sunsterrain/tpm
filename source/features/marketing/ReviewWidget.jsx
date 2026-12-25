@@ -1,9 +1,7 @@
 import { useMountEffect } from "../../shared/hooks/useMountEffect.js";
 import { ClockIcon } from "../../shared/icons/ClockIcon.jsx";
 import { useReviewMetrics } from "../account/accountPreferences.js";
-import { CloseThinIcon } from "../../shared/icons/CloseThinIcon.jsx";
-import { SmileIcon } from "../../shared/icons/SmileIcon.jsx";
-import { FrownIcon } from "../../shared/icons/FrownIcon.jsx";
+import { CloseThinIcon, SmileIcon, FrownIcon } from "../../shared/icons/libraryIcons.js";
 import { trackVercelEvent } from "../account/accountHelpers.js";
 import { countUserChats } from "../chat/history/chatList.js";
 import { resolveApiOrigin } from "../../services/api/appUrls.js";

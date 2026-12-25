@@ -2,9 +2,7 @@ import { handleTagsOrgUserGroups } from "./agentsPageHelpers.js";
 import { DynamicContextEndpointEditor } from "./DynamicContextEndpointEditor.jsx";
 import { AttachmentAndImageViewer } from "../attachments/AttachmentAndImageViewer.jsx";
 import { PluginIcon } from "../plugins/PluginIcon.jsx";
-import { parameterGroups } from "../models/modelDefaults.js";
 import { TRAINING_DATA_ACCESSIBILITY } from "../knowledge/knowledgeSources.js";
-import { ModelParametersEditor } from "../models/ModelParametersEditor.jsx";
 import { MODEL_CATALOG } from "../providers/providerCatalogConstants.js";
 import { useLingui, Trans } from "@lingui/react";
 import { SpacedDisclosure } from "../../shared/ui/common/SpacedDisclosure.jsx";
@@ -23,6 +21,9 @@ import { TitledParagraph } from "./ui/TitledParagraph.jsx";
 import { Box } from "../../shared/ui/Box.jsx";
 import { CollapsibleSectionSummary } from "./ui/CollapsibleSectionSummary.jsx";
 import { ExampleDivider, ExamplesChevron } from "./TrainingExamplesElements.jsx";
+import { AgentProfileDetails } from "./AgentProfileDetails.jsx";
+import { AgentModelDetails } from "./AgentModelDetails.jsx";
+import { TrainingExampleList } from "./TrainingExampleList.jsx";
 
 function SpeechSourceName({ character }) {
   if (character.speechSettings?.speechSource === "openai-text-to-speech")
@@ -122,41 +123,7 @@ export const TrainingExamples = ({
         title: _({
           id: "Mc4C-Q" /* General Information */,
         }),
-        content: (
-          <Column pb="5" gap="5">
-            <LabeledText label={<Trans id="M8er_5" /* Name: */ />}>
-              {character?.title || (
-                <Text tone="captionGray" italic>
-                  <Trans id="EdQY6l" /* None */ />
-                </Text>
-              )}
-            </LabeledText>
-            <LabeledText label={<Trans id="Dvc8Qg" /* Description: */ />}>
-              {character?.description || (
-                <Text tone="captionGray" italic>
-                  <Trans id="EdQY6l" /* None */ />
-                </Text>
-              )}
-            </LabeledText>
-            <LabeledText label={<Trans id="U3s1Np" /* Categories: */ />}>
-              {character?.categories?.join(", ") || (
-                <Text tone="captionGray" italic>
-                  <Trans id="EdQY6l" /* None */ />
-                </Text>
-              )}
-            </LabeledText>
-            <LabeledText label={<Trans id="xvRniw" /* Profile Picture URL: */ />}>
-              {character?.avatarURL || (
-                <Text tone="captionGray" italic>
-                  <Trans id="EdQY6l" /* None */ />
-                </Text>
-              )}
-            </LabeledText>
-            <LabeledText label={<Trans id="VKWKHR" /* Pin on the main page: */ />}>
-              {character?.pinned ? <Trans id="l75CjT" /* Yes */ /> : <Trans id="1UzENP" /* No */ />}
-            </LabeledText>
-          </Column>
-        ),
+        content: <AgentProfileDetails character={character} />,
       })}
       {renderExampleSection({
         title: _({
@@ -185,41 +152,7 @@ export const TrainingExamples = ({
         title: _({
           id: "2_J7Pw" /* Model & parameters */,
         }),
-        content: (
-          <Column pb="5" gap="5">
-            <LabeledText label={<Trans id="hDkkvu" /* Model: */ />}>
-              {character.isEnforceDefaultModel && character?.defaultModel ? (
-                allModels.find((model) => model.id === character.defaultModel)?.title ||
-                _({
-                  id: "hedKHR" /* A custom model */,
-                })
-              ) : (
-                <Text tone="captionGray" italic>
-                  <Trans id="EdQY6l" /* None */ />
-                </Text>
-              )}
-            </LabeledText>
-            <div>
-              <FieldLabel scale="base" weight="semibold">
-                <Trans id="n90Qyc" /* Model parameters: */ />
-              </FieldLabel>
-              {character.isEnforceDefaultModel && character.isEnforceModelParameters ? (
-                <Box padding="4" sideLine="startThick" className="dark:border-zinc-600">
-                  <ModelParametersEditor
-                    modelParameters={character?.modelParameters}
-                    supportedParameters={parameterGroups.global}
-                    allowCustomParams={true}
-                    readOnly={true}
-                  />
-                </Box>
-              ) : (
-                <Box tone="captionGray" preLine italic>
-                  <Trans id="EdQY6l" /* None */ />
-                </Box>
-              )}
-            </div>
-          </Column>
-        ),
+        content: <AgentModelDetails character={character} allModels={allModels} _={_} />,
       })}
       {renderExampleSection({
         title: _({
@@ -421,44 +354,7 @@ export const TrainingExamples = ({
             title: _({
               id: "uFPO5Q" /* Usage limits */,
             }),
-            content: (
-              <Column pb="5" gap="5">
-                {limitRows?.length ? (
-                  <Stack space="4">
-                    {limitRows.map((item, index) => (
-                      <OneTrainingExampleBlock data-element-key={item.id} key={item.id}>
-                        <div>
-                          <SplitRow gap="2">
-                            <Stack weight="semibold" mb="1">
-                              <Trans
-                                id="p1R7Bt"
-                                /* Limit #{0} */ values={{
-                                  0: index + 1,
-                                }}
-                              />
-                              :
-                            </Stack>
-                          </SplitRow>
-                          <Paragraph mt="1">{item.limitGroup}</Paragraph>
-                        </div>
-                        <TitledParagraph title={<Trans id="LAoKgo" /* Limit target: */ />}>
-                          {item.applyForUsers}
-                        </TitledParagraph>
-                        {item.appliedRule != "all" ? (
-                          <TitledParagraph title={<Trans id="or5TTa" /* User Groups: */ />}>
-                            {item.userGroups}
-                          </TitledParagraph>
-                        ) : null}
-                      </OneTrainingExampleBlock>
-                    ))}
-                  </Stack>
-                ) : (
-                  <Text as="div" tone="captionGray" italic>
-                    <Trans id="EdQY6l" /* None */ />
-                  </Text>
-                )}
-              </Column>
-            ),
+            content: <TrainingExampleList limitRows={limitRows} />,
           })
         : null}
     </div>

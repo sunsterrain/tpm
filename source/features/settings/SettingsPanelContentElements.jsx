@@ -1,5 +1,5 @@
 import { ActionButton } from "../../shared/ui/ActionButton.jsx";
-import { ShareOutlineIcon } from "../../shared/icons/ShareOutlineIcon.jsx";
+import { ShareOutlineIcon } from "../../shared/icons/libraryIcons.js";
 
 export function SettingsDataManageSharedLinksButton(props) {
   return (

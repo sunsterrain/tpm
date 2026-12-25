@@ -1,4 +1,4 @@
-import { ArchiveIcon } from "../../shared/icons/ArchiveIcon.jsx";
+import { ArchiveIcon } from "../../shared/icons/libraryIcons.js";
 
 export function ArchivedChatsIcon(props) {
   return (

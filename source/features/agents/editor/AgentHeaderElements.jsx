@@ -1,5 +1,5 @@
 import { Button } from "../../../shared/ui/Button.jsx";
-import { CloseSolidIcon } from "../../../shared/icons/CloseSolidIcon.jsx";
+import { CloseSolidIcon } from "../../../shared/icons/libraryIcons.js";
 import { MenuItem } from "@headlessui/react";
 import { MenuPanel } from "../../../shared/ui/MenuPanel.jsx";
 import { MenuTrigger } from "../../../shared/ui/MenuTrigger.jsx";

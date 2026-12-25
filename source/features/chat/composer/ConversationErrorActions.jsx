@@ -3,7 +3,7 @@ import { CorsErrorNotice } from "../../providers/CorsErrorNotice.jsx";
 import { PrimaryPillButton } from "../ui/PrimaryPillButton.jsx";
 import { Trans } from "@lingui/react";
 import { CloseIcon } from "../../../shared/icons/CloseIcon.jsx";
-import { RefreshFlatIcon } from "../../../shared/icons/RefreshFlatIcon.jsx";
+import { RefreshFlatIcon } from "../../../shared/icons/libraryIcons.js";
 
 export function ConversationErrorActions({
   usesManagedKeysOnly,

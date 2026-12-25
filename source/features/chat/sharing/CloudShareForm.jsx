@@ -8,7 +8,7 @@ import { BoldErrorMessage } from "../../../shared/ui/layout/BoldErrorMessage.jsx
 import { CenteredRow } from "../../../shared/ui/CenteredRow.jsx";
 import { FieldLabel } from "../../../shared/ui/FieldLabel.jsx";
 import { ActionButton } from "../../../shared/ui/ActionButton.jsx";
-import { ShareOutlineIcon } from "../../../shared/icons/ShareOutlineIcon.jsx";
+import { ShareOutlineIcon } from "../../../shared/icons/libraryIcons.js";
 
 export function CloudShareForm({
   chatRuntimeContext,

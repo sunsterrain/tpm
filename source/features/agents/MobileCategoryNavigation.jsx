@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowRightBoldIcon } from "../../shared/icons/ArrowRightBoldIcon.jsx";
+import { ArrowRightBoldIcon } from "../../shared/icons/libraryIcons.js";
 import { joinClassNames } from "../../shared/utils/joinClassNames.js";
 import {
   getAbsoluteScrollLeft,

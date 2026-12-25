@@ -3,7 +3,7 @@ import { Row } from "../../../shared/ui/Row.jsx";
 import { ModelSectionHeading } from "../ui/ModelSectionHeading.jsx";
 import { Trans } from "@lingui/react";
 import { ResponsiveGrid } from "../../../shared/ui/ResponsiveGrid.jsx";
-import { HelpCircleIcon } from "../../../shared/icons/HelpCircleIcon.jsx";
+import { HelpCircleIcon } from "../../../shared/icons/libraryIcons.js";
 
 export function SupportedParametersSection({
   parameterDefinitions,

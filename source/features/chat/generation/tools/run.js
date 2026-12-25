@@ -1,47 +1,18 @@
+import { loadRequestedPlugins } from "./loadRequestedPlugins.js";
+import { choosePluginsForReply } from "./choosePluginsForReply.js";
+import { buildToolDefinitions } from "./buildToolDefinitions.js";
+import { buildRequestMessages } from "./buildRequestMessages.js";
+import { summarizeContextIfNeeded } from "./summarizeContextIfNeeded.js";
+import { requestModelReply } from "./requestModelReply.js";
+import { sendNextQueuedMessage } from "./sendNextQueuedMessage.js";
+import { reportGenerationError } from "./reportGenerationError.js";
 import {
   MAX_EXECUTION_COUNT,
   getLastHumanMessage,
   resolveEffectiveAgentAndModel,
-  PluginTimeoutError,
-  PluginAuthRequiredError,
-  toPluginAuthRequiredDescriptor,
-  PluginMCPConnectionError,
-  NoMCPConnectorError,
-  MCPConnectionTokenRefreshError,
-  UnsupportedPluginModelError,
 } from "../ModelResponse.js";
 import { getTrainingDataQuery } from "../../../knowledge/knowledgeSources.js";
-import { pipeAsync } from "../../../../shared/utils/asyncTasks.js";
 import { getToolCallsFromMessage } from "../../conversation/messages.js";
-import { getMessageText } from "../../conversation/messageText.js";
-import {
-  getMemoryScopes,
-  createMemoryPlugin,
-  getAllowedMemoryScopes,
-} from "../../../agents/MemoryCommandRuntime.js";
-import { BLOCK_SOURCE } from "../../../../services/storage/chatStorageHelpers.js";
-import {
-  SEARCH_KB_PLUGIN,
-  READ_KB_DOCUMENT_PLUGIN,
-} from "../../../../shared/constants/ApplicationConstants.js";
-import { ATTACHMENTS_PLUGIN } from "../../../attachments/attachmentsPlugin.js";
-import {
-  annotateAttachmentParameters,
-  getAttachmentParameterNames,
-} from "../../../plugins/AttachmentParameterUtilities.js";
-import { SystemInstructionBuilderView } from "../SystemInstructionBuilder.js";
-import { createProviderToolTimer } from "../../../providers/createProviderToolTimer.js";
-import { requestModelCompletion } from "../../../providers/requestModelCompletion.js";
-import { McpConnectorFetchError } from "../../../plugins/McpConnectorClient.js";
-import { UsageLimitReachedError } from "../../../account/UsageLimitUtilities.js";
-import { captureException } from "@sentry/browser";
-import {
-  isSkillPlugin,
-  MAX_ENABLED_SKILLS,
-  buildSkillPluginFunctions,
-} from "../../../agents/skills.js";
-import { TOOLBOX_PLUGIN } from "../../../plugins/Toolbox.js";
-import { v4 as uuidv4 } from "uuid";
 
 export async function run({
   model,
@@ -97,39 +68,13 @@ export async function run({
     if (this.remainingQueuedMessages.length) {
       this._sendEvent("queuedMessagesChanged", this.remainingQueuedMessages);
     }
-    const requestedPlugins = await Promise.all(
-      pluginUUIDs.map(async (pluginUUID) => await this.getPluginByUUID(pluginUUID)),
-    );
-    const existingRequestedPlugins = requestedPlugins.filter(
-      (requestedPlugin) => requestedPlugin?.disabled,
-    );
-    if (existingRequestedPlugins.length) {
-      this._sendEvent("error", {
-        code: "plugin_disabled",
-        message:
-          "Some plugins are disabled by your admin and cannot be used. Please reload the page and try again. Affected plugins: " +
-          existingRequestedPlugins.map((item) => item.title).join(","),
-      });
-      return;
-    }
-    if (requestedPlugins.some((requestedPlugin) => !requestedPlugin)) {
-      const matchingPluginUUIDs = pluginUUIDs.filter(
-        (pluginUUID) =>
-          !requestedPlugins
-            .filter(Boolean)
-            .find((requestedPlugin) => requestedPlugin.uuid === pluginUUID),
-      );
-      this._sendEvent("error", {
-        code: "plugin_not_found",
-        message: `Some plugins are enabled but could not be found (${matchingPluginUUIDs.join(",")}). This could be because of your data hasn't been synced to the server yet. Please try to manually sync all of your data and try again.`,
-      });
-      return;
-    }
+    const requestedPlugins = await loadRequestedPlugins(this, pluginUUIDs);
+    if (!requestedPlugins) return;
     const fullNameByShortName = {};
     let newMessages = [];
     let count = 0;
     for (;;) {
-      let options;
+      let reply;
       let responseMessage;
       if (count++ >= MAX_EXECUTION_COUNT) {
         console.error("Max execution count reached");
@@ -151,7 +96,7 @@ export async function run({
         getAgentByID: this.getAgentByID,
         getModelByID: this.getModelByID,
       });
-      const id = effectiveAgent?.id || null;
+      const characterID = effectiveAgent?.id || null;
       const providerInfo = this.getProviderWithSettingsByID(effectiveModelInfo.providerID);
       if (!!effectiveModelInfo.isOrgRemoteModel !== isOrgRemoteModel)
         throw Error(
@@ -160,267 +105,52 @@ export async function run({
       const shouldQueryTrainingData = effectiveAgent
         ? getTrainingDataQuery(effectiveAgent).shouldQueryTrainingData
         : !knowledgeBaseOnlyForAgents;
-      const enableKnowledgeBase2 = enableKnowledgeBase && shouldQueryTrainingData;
+      const isKnowledgeBaseActive = enableKnowledgeBase && shouldQueryTrainingData;
       if (
-        enableKnowledgeBase2 &&
+        isKnowledgeBaseActive &&
         (!this.getKnowledgeBaseIndex || !this.getKnowledgeBaseQueryResult)
       )
         throw Error("Knowledge base is enabled but not provided with the required functions.");
-      const availablePlugins = effectiveModelInfo.pluginSupported
-        ? effectiveAgent?.isEnforceAssignedPlugins
-          ? await Promise.all(
-              Object.values(effectiveAgent.assignedPlugins)
-                .filter(Boolean)
-                .map(async (item) =>
-                  item.uuid
-                    ? await this.getPluginByUUID(item.uuid)
-                    : await this.getPluginByFunctionName(item.id),
-                ),
-            )
-          : requestedPlugins
-        : [];
-      const matchingPlugins = availablePlugins.filter(Boolean).filter(isSkillPlugin);
-      if (matchingPlugins.length > MAX_ENABLED_SKILLS) {
-        this._sendEvent("error", {
-          code: "skills_limit_exceeded",
-          message: `Too many skills enabled in this chat (${matchingPlugins.length}/${MAX_ENABLED_SKILLS}). Please disable some skills in the Plugins panel before sending another message.`,
-        });
-        return;
-      }
-      this._advertisedSkillsByName = new Map(
-        matchingPlugins.map((item) => [item.skill?.name, item]),
-      );
-      const memoryScopes =
-        effectiveModelInfo.pluginSupported && memorySettings && this.getMemoriesByEntity
-          ? getMemoryScopes({
-              memorySettings,
-              character: effectiveAgent,
-              project,
-            })
-          : [];
-      const found = this._memoryScopes.find(({ scope }) => scope === "agent");
-      const matchingMemoryScope = memoryScopes.find(({ scope }) => scope === "agent");
-      if (found?.entityID !== matchingMemoryScope?.entityID) {
-        this._memoryStore = null;
-      }
-      this._memoryScopes = memoryScopes;
-      this._memoryAllowedScopes = getAllowedMemoryScopes(this._memoryScopes);
-      this._memoryAgentID = effectiveAgent?.id || null;
-      const memoryPlugin = this._memoryScopes.length
-        ? createMemoryPlugin({
-            allowedScopes: this._memoryAllowedScopes,
-          })
-        : null;
-      this._memoryRuntimePlugin = memoryPlugin;
-      const availableAttachments = Object.values({
-        ...(await this.getChatAttachmentRegistry?.()),
-        ...this._savedAttachments,
-      }).filter((item) => item.source?.kind !== BLOCK_SOURCE.INTERNAL);
-      const hasToolboxPlugin = availablePlugins.some(
-        (availablePlugin) => availablePlugin?.uuid === TOOLBOX_PLUGIN.uuid,
-      );
-      const knowledgeBasePluginUUIDs = [SEARCH_KB_PLUGIN.uuid, READ_KB_DOCUMENT_PLUGIN.uuid];
-      const plugins = effectiveModelInfo.pluginSupported
-        ? [
-            ...availablePlugins.filter(
-              (availablePlugin) => !knowledgeBasePluginUUIDs.includes(availablePlugin?.uuid),
-            ),
-            ...(enableKnowledgeBase2 ? [SEARCH_KB_PLUGIN, READ_KB_DOCUMENT_PLUGIN] : []),
-            ...(hasToolboxPlugin && availableAttachments.length > 0 ? [ATTACHMENTS_PLUGIN] : []),
-            ...(matchingPlugins.length > 0 ? [buildSkillPluginFunctions(matchingPlugins)] : []),
-            ...(memoryPlugin ? [memoryPlugin] : []),
-          ].filter(Boolean)
-        : [];
-      const providerTools = (
-        await Promise.all(
-          plugins
-            .filter(
-              (plugin) =>
-                plugin.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL" &&
-                effectiveModelInfo?.providerTools?.includes(plugin.providerToolID),
-            )
-            .map(async (plugin) =>
-              !this.checkPluginUsageLimit || (await this.checkPluginUsageLimit(plugin.uuid))
-                ? plugin
-                : null,
-            ),
-        )
-      )
-        .filter(Boolean)
-        .map((item) => item.providerToolID);
-      const pluginToolSets = (
-        await Promise.all(
-          plugins.map(async (plugin) => ({
-            uuid: plugin.uuid,
-            extractedPluginFunctions: await this._extractFunctionsFromPlugin({
-              plugin,
-              contextVariables,
-            }),
-          })),
-        )
-      ).map((item) => ({
-        ...item,
-        extractedPluginFunctions: item.extractedPluginFunctions.map((extractedPluginFunction) => ({
-          ...extractedPluginFunction,
-          extractedOpenaiSpecs: extractedPluginFunction.extractedOpenaiSpecs.map(
-            (extractedOpenaiSpec) => {
-              const sliced = extractedOpenaiSpec.name.replace(/[^a-zA-Z0-9_-]/g, "_").slice(0, 128);
-              if (sliced !== extractedOpenaiSpec.name) {
-                if (!fullNameByShortName[sliced]) {
-                  fullNameByShortName[sliced] = extractedOpenaiSpec.name;
-                }
-                return {
-                  ...extractedOpenaiSpec,
-                  name: sliced,
-                };
-              }
-              return extractedOpenaiSpec;
-            },
-          ),
-        })),
-      }));
-      const functions = pluginToolSets
-        .map((item) =>
-          item.extractedPluginFunctions
-            .map((extractedPluginFunction) => extractedPluginFunction.extractedOpenaiSpecs)
-            .flat(),
-        )
-        .flat()
-        .filter(Boolean)
-        .map((item) => {
-          if (
-            !(item.parameters && (item.parameters.type !== "object" || item.parameters.properties))
-          ) {
-            item.parameters = {
-              ...item.parameters,
-              type: "object",
-              properties: {},
-            };
-          }
-          return {
-            ...item,
-            parameters: annotateAttachmentParameters(item.parameters),
-          };
-        })
-        .filter((item, index, list) => {
-          if (list.findIndex((candidate) => candidate.name === item.name) === index) return true;
-          console.warn(`Duplicate function name detected: ${item.name}. Ignoring duplicate.`);
-          return false;
-        });
-      const functionNamePluginMap = {};
-      for (const item of pluginToolSets) {
-        for (const extractedPluginFunction of item.extractedPluginFunctions) {
-          for (const extractedOpenaiSpec of extractedPluginFunction.extractedOpenaiSpecs) {
-            if (!functionNamePluginMap[extractedOpenaiSpec.name]) {
-              functionNamePluginMap[extractedOpenaiSpec.name] = {
-                pluginUUID: item.uuid,
-                pluginFunctionID: extractedPluginFunction.id,
-                annotations: extractedOpenaiSpec.annotations,
-                ...(fullNameByShortName[extractedOpenaiSpec.name]
-                  ? {
-                      originalFuncName: fullNameByShortName[extractedOpenaiSpec.name],
-                    }
-                  : {}),
-              };
-            }
-          }
-        }
-      }
-      for (const [key, setKey] of Object.entries(fullNameByShortName)) {
-        if (!functionNamePluginMap[setKey]) {
-          functionNamePluginMap[setKey] = functionNamePluginMap[key];
-        }
-      }
-      const hasToolboxFunction = pluginToolSets.some((item) =>
-        item.extractedPluginFunctions.some((extractedPluginFunction) =>
-          extractedPluginFunction.extractedOpenaiSpecs.some(
-            (extractedOpenaiSpec) =>
-              getAttachmentParameterNames(extractedOpenaiSpec.parameters).length > 0,
-          ),
-        ),
-      );
-      const isToolboxAvailable = hasToolboxPlugin || hasToolboxFunction;
-      const promptMessages = [
-        ...(effectiveAgent?.trainingExamples?.length
-          ? effectiveAgent.trainingExamples
-              .map((trainingExample) => [
-                {
-                  role: "user",
-                  content: trainingExample.userText,
-                  type: "training-message",
-                },
-                {
-                  role: "assistant",
-                  type: "training-message",
-                  content: trainingExample.assistantText,
-                },
-              ])
-              .flat()
-          : []),
-      ];
-      const priorityModelParams =
-        (this.getPriorityModelParams &&
-          (await this.getPriorityModelParams({
-            agent: effectiveAgent,
-            modelInfo: effectiveModelInfo,
-          }))) ||
-        (effectiveAgent?.isEnforceDefaultModel && effectiveAgent?.isEnforceModelParameters
-          ? effectiveAgent?.modelParameters
-          : null) ||
-        generationParams;
-      const systemInstruction = await SystemInstructionBuilderView(await this.getSystemPrompt?.(), {
-        contextVariables: {
-          ...(contextVariables || {}),
-          lastUserMessage,
-        },
-        modelInfo: effectiveModelInfo,
-        character: await this._createPresignedURLsForAgentTrainingFiles(effectiveAgent),
-        currentProject: await this._createPresignedURLsForProjectTrainingFiles(project),
-        currentProfile: userProfile,
-        plugins,
-        enableKnowledgeBase: enableKnowledgeBase2,
-        dynamicContextManager: this.dynamicContextManager,
-        getKnowledgeBaseIndex: this.getKnowledgeBaseIndex,
-        getKnowledgeBaseQueryResult: this.getKnowledgeBaseQueryResult,
-        memoryStore: this._memoryScopes.length ? await this._getMemoryStore() : null,
-        memoryScopes: this._memoryScopes,
-        chatAttachments: isToolboxAvailable ? availableAttachments : [],
-        cacheController: this.cacheController,
-        blobStorageController: this.blobStorageController,
-        getPluginSettingValuesByUUID: this.getPluginSettingValuesByUUID,
-        timezoneOffset,
-        enableEnhancedRendering,
+      const pluginChoice = await choosePluginsForReply(this, {
+        requestedPlugins,
+        effectiveAgent,
+        effectiveModelInfo,
+        isKnowledgeBaseActive,
+        memorySettings,
+        project,
       });
-      const promptCachingSupported =
-        effectiveModelInfo.promptCachingSupported && priorityModelParams.promptCachingEnabled;
-      const activeMessages = await this._convertMultiResponseMessages(allMessages, {
-        modelID: modelInfo.id,
-      });
-      const prepareMessages = pipeAsync([
-        this._subtituteTextFromMessages,
-        this._resolveAttachmentRefs,
-        this._resolveSkillResources,
-        this._filterOutEmptySystemMessage,
-        this._createPresignedURLsForMessageAttachments,
-        (requestMessages) =>
-          requestMessages.filter(
-            (requestMessage) =>
-              !requestMessage.contextClearedAt || requestMessage.type === "training-message",
-          ),
-        this._cutOffContextSummaries,
-      ]);
-      const messages = await prepareMessages([
-        systemInstruction,
-        ...prefillMessages,
-        ...promptMessages,
-        ...this._appendOutputInstructions({
-          messages: activeMessages,
+      if (!pluginChoice) return;
+      const { plugins, availableAttachments, hasToolboxPlugin } = pluginChoice;
+      const { providerTools, pluginToolSets, functions, functionNamePluginMap } =
+        await buildToolDefinitions(this, {
+          plugins,
+          effectiveModelInfo,
+          contextVariables,
+          fullNameByShortName,
+        });
+      const { messages, activeMessages, priorityModelParams, promptCachingSupported } =
+        await buildRequestMessages(this, {
+          allMessages,
+          availableAttachments,
+          contextVariables,
+          effectiveAgent,
+          effectiveModelInfo,
+          enableEnhancedRendering,
           generationParams,
+          hasToolboxPlugin,
+          isKnowledgeBaseActive,
+          lastUserMessage,
+          modelInfo,
+          pluginToolSets,
+          plugins,
           postMessageReminder,
-        }),
-      ]);
-      const list2Entry = messages[messages.length - 1];
-      if (getToolCallsFromMessage(list2Entry).length) {
+          prefillMessages,
+          project,
+          timezoneOffset,
+          userProfile,
+        });
+      const lastRequestMessage = messages[messages.length - 1];
+      if (getToolCallsFromMessage(lastRequestMessage).length) {
         if (pluginDeadlineAt && Date.now() >= new Date(pluginDeadlineAt).getTime()) {
           this._sendEvent("continuationRequired", {
             lastMessage: allMessages.at(-1),
@@ -428,7 +158,7 @@ export async function run({
           return;
         }
         const toolExecution = await this._checkAndExecuteTools({
-          message: list2Entry,
+          message: lastRequestMessage,
           plugins,
           agent: effectiveAgent,
           contextVariables,
@@ -447,154 +177,62 @@ export async function run({
         if (toolExecution.state === "wait_user_input" || toolExecution.state === "cancelled") break;
         throw Error("Unknown tool execution state");
       }
-      const contextSummarySettings = await this.getContextSummarySettings?.();
-      if (contextSummarySettings?.enabled ?? true) {
-        const summarizeResult = await this._checkAndSummarizeContextIfNeeded({
-          messages,
-          modelInfo: effectiveModelInfo,
-          providerInfo,
-          characterID: id,
-          contextSummarySettings,
-        });
-        if (summarizeResult?.result === "context_summary_added") {
-          this._sendEvent("messagesAdded", [summarizeResult.summaryMessage]);
-          this._sendEvent("tokenUsed", {
-            model: effectiveModelInfo.id,
-            characterID: id,
-            usage: summarizeResult.summaryMessage?.usage,
-            type: "context_summary",
-            recordedAt: new Date(),
-          });
-          newMessages = [...newMessages, summarizeResult.summaryMessage];
-          continue;
-        }
-        if (summarizeResult?.result === "aborted") {
-          this._sendEvent("aborted");
-          break;
-        }
-        if (summarizeResult?.result === "error") {
-          const providerError = summarizeResult.error;
-          const code = summarizeResult.code || providerError?.code;
-          const error =
-            typeof providerError == "string"
-              ? providerError
-              : providerError?.error || providerError?.message;
-          if (code === "client_fetch_error") {
-            this._sendEvent("clientFetchFailed", {
-              modelID: effectiveModelInfo.id,
-            });
-          }
-          console.error(
-            "summarization error",
-            JSON.stringify({
-              code,
-              providerStatus: summarizeResult.providerStatus,
-            }),
-          );
-          this._sendEvent("error", {
-            code: code || "model_provider_error",
-            message:
-              error ||
-              "Could not summarize the conversation to fit the context window. Please try again.",
-            providerStatus: summarizeResult.providerStatus,
-          });
-          break;
-        }
+      const { summaryMessage, shouldStop } = await summarizeContextIfNeeded(this, {
+        messages,
+        effectiveModelInfo,
+        providerInfo,
+        characterID,
+      });
+      if (summaryMessage) {
+        newMessages = [...newMessages, summaryMessage];
+        continue;
       }
-      const GeminiRequestAdapterResult = createProviderToolTimer();
+      if (shouldStop) break;
       try {
-        await this._checkTokenUsageLimit({
-          modelID: effectiveModelInfo.id,
-          characterID: id,
-        });
-        options = await requestModelCompletion({
-          model: effectiveModelInfo.modelID,
-          modelInfo: effectiveModelInfo,
-          providerInfo,
+        reply = await requestModelReply(this, {
+          characterID,
+          effectiveModelInfo,
+          functions,
+          generationParams,
+          inlineCharacterInfo,
           messages,
-          customLLMDependencies: this.customLLMDependencies,
-          options: {
-            ...priorityModelParams,
-            stream: generationParams.streaming,
-            contextLengthOverride: effectiveModelInfo.contextLength,
-            onStreamTextChunk: (chunk) => {
-              const providerToolTiming = GeminiRequestAdapterResult.trackStream(chunk);
-              const streamChunk = {
-                ...chunk,
-                ...(providerToolTiming
-                  ? {
-                      providerToolTiming,
-                    }
-                  : {}),
-                model: effectiveModelInfo.id,
-                inlineCharacterInfo,
-              };
-              this._sendEvent("streamTextChunk", streamChunk);
-            },
-            signal: this.abortController.signal,
-            functions,
-            providerTools,
-            promptCachingEnabled: promptCachingSupported,
-            onContextSkipped: (payload) => {
-              this._sendEvent("contextSkipped", payload);
-            },
-            onAborted: () => {
-              this._sendEvent("aborted");
-            },
-            onStreamError: (payload) => {
-              this._sendEvent("streamError", payload);
-            },
-            thinkingOptions,
-            onRequestPrepared: this.onRequestPrepared,
-            cacheController: this.cacheController,
-            runInBackground,
-            blobStorageController: this.blobStorageController,
-          },
+          priorityModelParams,
+          promptCachingSupported,
+          providerInfo,
+          providerTools,
+          runInBackground,
+          thinkingOptions,
         });
-        if (options?.response) {
-          const providerToolTiming = GeminiRequestAdapterResult.finish();
-          options = {
-            ...options,
-            response: {
-              ...options.response,
-              ...(providerToolTiming
-                ? {
-                    providerToolTiming,
-                  }
-                : {}),
-            },
-          };
-        }
       } catch (error) {
         if (error.name === "AbortError") break;
         throw error;
       }
-      if (!options) {
+      if (!reply) {
         this._sendEvent("streamTextChunk", null);
         this._sendEvent("aborted");
         return;
       }
-      if (options.error) {
+      if (reply.error) {
         this._sendEvent("streamTextChunk", null);
-        if (options.code === "client_fetch_error") {
+        if (reply.code === "client_fetch_error") {
           this._sendEvent("clientFetchFailed", {
             modelID: effectiveModelInfo.id,
           });
         }
         this._sendEvent("error", {
-          code: options.code || "model_provider_error",
-          message: options.error,
-          providerStatus: options.status,
+          code: reply.code || "model_provider_error",
+          message: reply.error,
+          providerStatus: reply.status,
         });
         return;
       }
-      if (options.backgroundRequestID) {
+      if (reply.backgroundRequestID) {
         this._sendEvent("streamTextChunk", null);
         this.stateful = true;
         this.backgroundRequest = {
-          id: options.backgroundRequestID,
+          id: reply.backgroundRequestID,
           modelID: effectiveModelInfo.id,
-          characterID: id,
+          characterID,
           status: "started",
           inlineCharacterInfo,
           functionNamePluginMap,
@@ -604,9 +242,9 @@ export async function run({
         return;
       }
       try {
-        responseMessage = await this._processMessageResult(options, {
+        responseMessage = await this._processMessageResult(reply, {
           modelInfo: effectiveModelInfo,
-          characterID: id,
+          characterID,
           inlineCharacterInfo,
           functionNamePluginMap,
         });
@@ -621,29 +259,8 @@ export async function run({
       }
       if (!getToolCallsFromMessage(responseMessage).length) {
         if (this.remainingQueuedMessages.length) {
-          const message = {
-            ...this.remainingQueuedMessages.shift(),
-            uuid: uuidv4(),
-            createdAt: new Date(),
-          };
-          const messageText = getMessageText(message.content);
-          const mentionedAgentName = messageText.match(/@\[([^\]]+)\]/)?.[1];
-          const mentionedAgent =
-            mentionedAgentName && (await this.getAgentByName(mentionedAgentName));
-          if (mentionedAgent) {
-            message.inlineCharacterInfo = {
-              id: mentionedAgent.id,
-              title: mentionedAgent.title,
-            };
-          }
-          this._sendEvent("queuedMessagesChanged", this.remainingQueuedMessages);
-          this._sendEvent("messagesAdded", [message]);
-          newMessages = [...newMessages, message];
-          if (queueDelaySeconds > 0) {
-            await new Promise((resolve) =>
-              setTimeout(resolve, 1e3 * Math.min(queueDelaySeconds, 120)),
-            );
-          }
+          const queuedMessage = await sendNextQueuedMessage(this, queueDelaySeconds);
+          newMessages = [...newMessages, queuedMessage];
           continue;
         }
         break;
@@ -654,84 +271,7 @@ export async function run({
       reason: "success",
     });
   } catch (error) {
-    if (error.name === "AbortError") return;
-    if (error instanceof PluginTimeoutError) {
-      this._sendEvent("error", {
-        code: "plugin_timeout",
-        message: error.message,
-      });
-      return;
-    }
-    if (error instanceof PluginAuthRequiredError) {
-      this._sendEvent("pluginAuthRequired", toPluginAuthRequiredDescriptor(error.plugin));
-      this._sendEvent("finished", {
-        reason: "wait_user_input",
-      });
-      return;
-    }
-    if (error instanceof PluginMCPConnectionError) {
-      this._sendEvent("error", {
-        code: "plugin_mcp_connection_error",
-        message: error.message,
-      });
-      return;
-    }
-    if (error instanceof NoMCPConnectorError) {
-      this._sendEvent("error", {
-        code: "mcp_connector_error",
-        message: error.message,
-      });
-      return;
-    }
-    if (error instanceof McpConnectorFetchError) {
-      this._sendEvent("error", {
-        code: "mcp_connector_fetch_error",
-        message: error.message,
-      });
-      return;
-    }
-    if (error instanceof MCPConnectionTokenRefreshError) {
-      this._sendEvent("error", {
-        code: "mcp_token_refresh_error",
-        message: `MCP connection "${error.connectionName}" failed to refresh its authentication token. Please disable this MCP connection and try again, or reconnect it in the MCP settings.`,
-      });
-      return;
-    }
-    if (error instanceof UnsupportedPluginModelError) {
-      this._sendEvent("error", {
-        code: "unsupported_plugin_model",
-        message: error.message,
-      });
-      return;
-    }
-    if (error instanceof UsageLimitReachedError) {
-      this._sendEvent("error", {
-        code: "reached_limit",
-        message: error.message,
-      });
-      return;
-    }
-    console.error("ModelResponseGenerator error:", error);
-    console.error(
-      "ModelResponseGenerator stringified error:",
-      JSON.stringify({
-        message: error?.message,
-        stack: error?.stack,
-        name: error?.name,
-        cause: error?.cause,
-      }),
-    );
-    this._sendEvent("error", {
-      code: "internal",
-      message:
-        "Internal error. Please try again or contact support if the error persists. Technical details: " +
-        error.message,
-    });
-    captureException(
-      Error("ModelResponseGeneratorError: " + error.message, {
-        cause: error,
-      }),
-    );
+    reportGenerationError(this, error);
   } finally {
     this._close();
   }

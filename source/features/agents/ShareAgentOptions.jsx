@@ -2,11 +2,10 @@ import { Stack } from "../../shared/ui/Stack.jsx";
 import { ResponsiveGrid } from "../../shared/ui/ResponsiveGrid.jsx";
 import { Row } from "../../shared/ui/Row.jsx";
 import { ActionButton } from "../../shared/ui/ActionButton.jsx";
-import { CloudIcon } from "../../shared/icons/CloudIcon.jsx";
+import { CloudIcon, JsonFileIcon } from "../../shared/icons/libraryIcons.js";
 import { Trans } from "@lingui/react";
 import { md5Hash } from "../../shared/utils/encryption.js";
 import snakeCase from "lodash/snakeCase";
-import { JsonFileIcon } from "../../shared/icons/JsonFileIcon.jsx";
 
 export function ShareAgentOptions({
   isSharing,

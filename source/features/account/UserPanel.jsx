@@ -11,10 +11,12 @@ import { FeedbackMenu } from "../workspace/FeedbackMenu.jsx";
 
 import { AppDialog } from "../../shared/ui/Dialog.jsx";
 import { InstallDesktopIcon } from "../../shared/icons/InstallDesktopIcon.jsx";
-import { InfoCircleSolidIcon } from "../../shared/icons/InfoCircleSolidIcon.jsx";
-import { KeyFilledIcon } from "../../shared/icons/KeyFilledIcon.jsx";
-import { UnlockSolidIcon } from "../../shared/icons/UnlockSolidIcon.jsx";
-import { SignInIcon } from "../../shared/icons/SignInIcon.jsx";
+import {
+  InfoCircleSolidIcon,
+  KeyFilledIcon,
+  UnlockSolidIcon,
+  SignInIcon,
+} from "../../shared/icons/libraryIcons.js";
 import { useHostedUser } from "./HostedUserProvider.jsx";
 import { getApiKeyButtonVisibility } from "../providers/providerTools.js";
 
