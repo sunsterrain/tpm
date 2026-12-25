@@ -15,7 +15,7 @@ export function findOrphans(sourceDir) {
     fs.existsSync(d)
       ? fs.readdirSync(d, { recursive: true }).filter((x) => /\.jsx?$/.test(x)).map((x) => path.join(d, x))
       : [];
-  const modules = walk(path.join(root, "modules"));
+  const modules = ["modules", "application", "features", "services", "shared", "i18n"].flatMap((folder) => walk(path.join(root, folder)));
   const pages = walk(path.join(root, "pages"));
   const all = new Set([...modules, ...pages]);
   const resolve = (from, spec) => {

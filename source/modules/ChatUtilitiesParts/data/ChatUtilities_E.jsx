@@ -1,2 +1,0 @@
-const MAX_ENABLED_SKILLS = 50;
-export { MAX_ENABLED_SKILLS };

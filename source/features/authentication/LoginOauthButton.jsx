@@ -1,0 +1,39 @@
+import { Stack } from "../../shared/ui/Stack.jsx";
+import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
+import { Trans } from "@lingui/react";
+
+export function LoginOauthButton({ connection }) {
+  return (
+    <Stack mt="4" textAlign="center" mx="auto">
+      <ThemedButton
+        data-element-id="login-oauth-button"
+        data-element-key={connection.id}
+        fullWidth
+        text="sm"
+        height="11"
+        theme="outline"
+        onClick={() => {
+          window.localStorage.setItem("returnURL", window.location.href);
+          const text = `/api/hosted/oauth/redirect-login?connection=${connection.id}`;
+          window.location.href = text;
+        }}
+      >
+        {connection.iconURL ? (
+          <img
+            className="w-5 h-5 rounded-full overflow-hidden"
+            src={connection.iconURL}
+            alt={connection.name}
+          />
+        ) : null}
+        <span>
+          <Trans
+            id="e_ToF5"
+            /* Sign in with {0} */ values={{
+              0: connection.name,
+            }}
+          />
+        </span>
+      </ThemedButton>
+    </Stack>
+  );
+}

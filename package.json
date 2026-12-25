@@ -9,8 +9,11 @@
     "test-unit": "node --test tests/*.test.mjs",
     "dev": "next dev source",
     "recover": "node scripts/regenerate.mjs",
-    "audit-source": "node scripts/check-tree.mjs",
+    "audit-source": "node scripts/check-tree.mjs source",
+    "architecture": "node --stack-size=8000 scripts/architecture.mjs",
+    "check-architecture": "node --stack-size=8000 scripts/architecture.mjs --max-loop 7 --max-props 246",
     "orphans": "node scripts/orphans.mjs source",
+    "test-models": "node scripts/model-picker.mjs ../src",
     "test-send": "node scripts/send-message.mjs",
     "test-start": "node scripts/startup.mjs --verify",
     "test-account": "node scripts/account-screens.mjs"

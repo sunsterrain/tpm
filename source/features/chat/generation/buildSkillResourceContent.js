@@ -1,0 +1,56 @@
+import {
+  getAttachmentFormatFromMime,
+  ATTACHMENT_FORMAT,
+} from "../../attachments/attachmentFormats.js";
+import { sha256Hex } from "../../../shared/utils/encryption.js";
+import { buildImageAttachment } from "../../attachments/buildImageAttachment.js";
+import { buildFileAttachment } from "../../attachments/buildFileAttachment.js";
+
+export const buildSkillResourceContent = ({
+  skillUUID,
+  skillName,
+  resourcePath,
+  extracted,
+}) => {
+  const mimeType = extracted?.mimeType || "application/octet-stream";
+  const attachmentFormatFromMime = getAttachmentFormatFromMime(mimeType);
+  const last = resourcePath.split("/").pop() || resourcePath;
+  if (attachmentFormatFromMime === ATTACHMENT_FORMAT.TEXT)
+    return [
+      `<skill_resource skill="${skillName}" path="${resourcePath}">`,
+      extracted?.textContent ?? "",
+      "</skill_resource>",
+    ].join("\n");
+  const base64Content = extracted?.base64Content ?? "";
+  const base64 = `data:${mimeType};base64,${base64Content}`;
+  const size = Math.floor((3 * base64Content.length) / 4);
+  const contentHash = sha256Hex(
+    [resourcePath, mimeType, base64Content].join("\n"),
+  );
+  const options = {
+    id: `skill-${skillUUID}-${contentHash}`,
+    name: last,
+    type: mimeType,
+    size,
+    base64,
+  };
+  return [
+    {
+      type: "text",
+      text: `<skill_resource skill="${skillName}" path="${resourcePath}" mime="${mimeType}" size="${size}">`,
+    },
+    attachmentFormatFromMime === ATTACHMENT_FORMAT.IMAGE
+      ? buildImageAttachment(options)
+      : buildFileAttachment({
+          ...options,
+          fileFormat:
+            attachmentFormatFromMime === ATTACHMENT_FORMAT.BINARY
+              ? "unknown"
+              : attachmentFormatFromMime,
+        }),
+    {
+      type: "text",
+      text: "</skill_resource>",
+    },
+  ];
+};

@@ -4,7 +4,7 @@ import { createRequire } from "node:module";
 import { parse } from "@babel/parser";
 import traverse from "@babel/traverse";
 import { auditContracts, auditSelfCalls } from "./api-contract.mjs";
-const dir = process.argv[2] || "source/modules";
+const dir = process.argv[2] || "source";
 const requireFrom = createRequire(path.resolve("package.json"));
 const pkgJson = JSON.parse(fs.readFileSync("package.json", "utf8"));
 const declared = new Set([

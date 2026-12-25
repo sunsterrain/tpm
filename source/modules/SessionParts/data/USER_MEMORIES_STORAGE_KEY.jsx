@@ -1,2 +1,0 @@
-const USER_MEMORIES_STORAGE_KEY = "TM_useUserMemories";
-export { USER_MEMORIES_STORAGE_KEY };

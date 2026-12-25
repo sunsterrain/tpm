@@ -1,0 +1,164 @@
+import { Button } from "../../../shared/ui/Button.jsx";
+import { MenuPanel } from "../../../shared/ui/MenuPanel.jsx";
+import { MenuTrigger } from "../../../shared/ui/MenuTrigger.jsx";
+import { Row } from "../../../shared/ui/Row.jsx";
+import { Stack } from "../../../shared/ui/Stack.jsx";
+import { Text } from "../../../shared/ui/Text.jsx";
+
+export function ChatFileActionsTrigger(props) {
+  return (
+    <MenuTrigger
+      layout="rowCenter"
+      rounded="lg"
+      transition="colors"
+      padding="iconMd"
+      box="square"
+      {...props}
+    />
+  );
+}
+
+export function ChatFileActionsPanel(props) {
+  return (
+    <MenuPanel
+      surface="popup"
+      rounded="panel"
+      padding="2"
+      anchorGap="4"
+      offset="1"
+      layer="80"
+      {...props}
+    />
+  );
+}
+
+export function FileFilterRow(props) {
+  return (
+    <Row
+      gap="1.5"
+      overflow="xAuto"
+      growToFill
+      className="no-scrollbar"
+      {...props}
+    />
+  );
+}
+
+export function ChatFilesFilterButton(props) {
+  return (
+    <Button
+      rounded="full"
+      weight="medium"
+      transition="all"
+      scale="sm"
+      padding="compact"
+      wrap="nowrap"
+      outlineOffset
+      outlineColor="blueBright"
+      {...props}
+    />
+  );
+}
+
+export function NoChatFilesNote(props) {
+  return (
+    <Stack py="10" textAlign="center" textSize="sm" tone="soft" {...props} />
+  );
+}
+
+export function ChatFileCard(props) {
+  return (
+    <Stack
+      position="relative"
+      rounded="xl"
+      overflow="hidden"
+      bordered
+      squareAspect
+      group
+      fill="slate"
+      line="slateLight"
+      className="dark:border-white/15"
+      {...props}
+    />
+  );
+}
+
+export function AttachmentSection(props) {
+  return (
+    <Stack
+      position="absolute"
+      insetTo="bottom"
+      className="inset-x-0"
+      px="2"
+      pb="2"
+      textAlign="center"
+      {...props}
+    />
+  );
+}
+
+export function ChatFileTypeMark(props) {
+  return (
+    <Stack
+      box="6"
+      layout="row"
+      align="center"
+      justify="center"
+      position="absolute"
+      rounded="md"
+      className="top-1.5 end-1.5 bg-white/90 dark:bg-black/60"
+      {...props}
+    />
+  );
+}
+
+export function ChatFileOverlay(props) {
+  return (
+    <Stack
+      layout="row"
+      align="end"
+      justify="between"
+      gap="1"
+      position="absolute"
+      padding="1.5"
+      transition="opacity"
+      opacity="none"
+      insetTo="bottom"
+      className="inset-x-0 bg-gradient-to-t from-black/60 to-transparent group-hover:opacity-100"
+      {...props}
+    />
+  );
+}
+
+export function ChatFileListRow(props) {
+  return (
+    <Stack
+      layout="row"
+      align="center"
+      justify="between"
+      gapSm="2"
+      transition="all"
+      className="hover:bg-slate-900/10 active:bg-slate-900/20 dark:hover:bg-white/15 dark:active:bg-white/20 hover:rounded-xl"
+      {...props}
+    />
+  );
+}
+
+export function ChatFileIconTile(props) {
+  return (
+    <Text
+      layout="row"
+      fill="slateGlassFaint"
+      box="9"
+      noShrink
+      rounded="lg"
+      overflowHidden
+      justify="center"
+      {...props}
+    />
+  );
+}
+
+export function ChatFileSize(props) {
+  return <Text scale="sm" tone="soft" truncate nowrap {...props} />;
+}

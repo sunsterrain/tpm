@@ -1,1 +1,0 @@
-export const LAST_VERSION_DATE_KEY = "TM_LAST_VERSION_DATE";

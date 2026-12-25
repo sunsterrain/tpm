@@ -1,1 +1,0 @@
-export const MAX_SKILL_RESOURCE_BYTES = 0x1900000;

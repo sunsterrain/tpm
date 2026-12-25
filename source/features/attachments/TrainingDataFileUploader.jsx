@@ -1,0 +1,181 @@
+import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
+import { useLingui, Trans } from "@lingui/react";
+import { v4 as uuidv4 } from "uuid";
+import {
+  PaperclipIcon,
+  saveBlob,
+} from "../../services/storage/ChatStorage.jsx";
+import { memo, useRef, useState } from "react";
+import { toast } from "react-hot-toast";
+import { filesToAttachments } from "./AttachmentContentBuilders.js";
+import { useFileUploader } from "../chat/generation/useFileUploader.js";
+import { handleI18nMessage } from "../../i18n/ApiErrorTranslations.js";
+import { HiddenInput } from "../../shared/ui/common/HiddenInput.jsx";
+import { SvgIcon } from "../../shared/ui/SvgIcon.jsx";
+import { AdminTrainingDataAddFilesButton } from "./AdminTrainingDataAddFilesButton.jsx";
+
+export const TrainingDataFileUploader = memo(function ({
+  onAttachmentsParsed,
+  disabled,
+  forceUploadFile,
+  storeAsMemoryBlob,
+}) {
+  const { i18n, _ } = useLingui();
+  const [isDisabled, setIsDisabled] = useState(false);
+  const { uploadFileToCurrentUserStorage } = useFileUploader();
+  const inputRef = useRef(null);
+  const handleChange = async (event) => {
+    setIsDisabled(true);
+    try {
+      const map = new Map();
+      const isMissing = storeAsMemoryBlob && !forceUploadFile;
+      const items = await filesToAttachments(event.target.files, {
+        saveBlob: isMissing
+          ? async ({ id, blob }) => {
+              map.set(id, URL.createObjectURL(blob));
+            }
+          : saveBlob,
+      });
+      const mapped = items
+        .filter((item) => item instanceof Error)
+        .map((item) => item.message);
+      if (mapped.length) {
+        const joined = mapped
+          .map((item) =>
+            handleI18nMessage({
+              i18n,
+              message: item,
+            }),
+          )
+          .join(", ");
+        toast.error(
+          _({
+            id: "XqGZLt" /* Unsupported files: {unsupportedFileList} */,
+            values: {
+              unsupportedFileList: joined,
+            },
+          }),
+        );
+      }
+      let filesToUpload = items;
+      if (isMissing) {
+        filesToUpload = items.map((item) => {
+          if (item instanceof Error) return item;
+          const memoryBlobURL = map.get(item.metadata?.localBlobID);
+          return memoryBlobURL
+            ? {
+                ...item,
+                metadata: {
+                  ...item.metadata,
+                  localBlobID: undefined,
+                  memoryBlobURL,
+                },
+              }
+            : item;
+        });
+      }
+      if (forceUploadFile) {
+        filesToUpload = await Promise.all(
+          items.map(async (item, index) => {
+            if (item instanceof Error) return item;
+            const file = event.target.files[index];
+            const { blobURL, errorMessage, blobID } =
+              await uploadFileToCurrentUserStorage({
+                file,
+              });
+            if (errorMessage) throw Error(errorMessage);
+            return {
+              ...item,
+              metadata: {
+                ...item.metadata,
+                localBlobID: undefined,
+              },
+              blobID,
+              sync: {
+                blobID,
+                at: new Date(),
+                url: blobURL,
+              },
+            };
+          }),
+        );
+      }
+      const mapped2 = filesToUpload
+        .filter((item) => !!item && !(item instanceof Error))
+        .map((item) => ({
+          ...item,
+          id: uuidv4(),
+        }));
+      onAttachmentsParsed(mapped2);
+    } catch (error) {
+      console.error("Error while reading file: ", error);
+      const errorMessage = handleI18nMessage({
+        i18n,
+        message: error.message,
+      });
+      toast.error(
+        _({
+          id: "Uhcg5w" /* Error: {errorMessage} */,
+          values: {
+            errorMessage,
+          },
+        }),
+      );
+    }
+    setIsDisabled(false);
+    event.target.value = "";
+  };
+  return (
+    <>
+      <AdminTrainingDataAddFilesButton
+        data-element-id="admin-training-data-add-files-button"
+        disabled={disabled || isDisabled}
+        cursor={isDisabled ? "default" : "pointer"}
+        onClick={() => inputRef.current?.click()}
+      >
+        {isDisabled ? (
+          <LoadingSpinner />
+        ) : (
+          <PaperclipIcon className="w-5 h-5" />
+        )}
+        <span>
+          <Trans id="Vhdpu5" /* Select files */ />
+        </span>
+      </AdminTrainingDataAddFilesButton>
+      <HiddenInput
+        data-element-id="admin-training-data-file-input"
+        ref={inputRef}
+        id="file-upload"
+        name="file-upload"
+        type="file"
+        disabled={isDisabled}
+        onChange={handleChange}
+        multiple={true}
+      />
+    </>
+  );
+});
+
+export function GearIcon({
+  className = "",
+  width = "18px",
+  height = "18px",
+  ...rest
+}) {
+  return (
+    <SvgIcon
+      className={className}
+      width={width}
+      height={height}
+      viewBox="0 0 18 18"
+      {...rest}
+    >
+      <g fill="currentColor">
+        <path
+          d="M15.94,7.441h0l-1.062-.163c-.124-.424-.292-.831-.505-1.218l.636-.867c.368-.501,.316-1.185-.124-1.623l-.456-.456c-.438-.439-1.121-.491-1.624-.124l-.867,.637c-.387-.213-.794-.381-1.217-.505l-.164-1.063c-.095-.614-.614-1.06-1.235-1.06h-.645c-.621,0-1.141,.446-1.235,1.061l-.163,1.062c-.424,.124-.831,.292-1.218,.505l-.867-.636c-.502-.367-1.185-.315-1.623,.125l-.456,.456c-.439,.439-.491,1.122-.124,1.624l.637,.867c-.212,.387-.381,.794-.505,1.217l-1.063,.164c-.614,.095-1.06,.614-1.06,1.235v.645c0,.621,.446,1.141,1.061,1.235l1.062,.163c.124,.424,.292,.831,.505,1.218l-.636,.867c-.367,.501-.315,1.184,.125,1.623l.456,.456c.439,.44,1.123,.492,1.624,.124l.867-.637c.387,.212,.794,.381,1.217,.505l.164,1.063c.095,.614,.614,1.06,1.235,1.06h.645c.621,0,1.141-.446,1.235-1.061l.163-1.062c.424-.124,.831-.292,1.218-.505l.867,.636c.501,.368,1.184,.315,1.623-.124l.456-.456c.439-.439,.491-1.122,.124-1.624l-.637-.867c.213-.387,.381-.794,.505-1.217l1.063-.164c.614-.095,1.06-.614,1.06-1.235v-.645c0-.621-.446-1.141-1.06-1.235Zm-6.94,3.809c-1.243,0-2.25-1.007-2.25-2.25s1.007-2.25,2.25-2.25,2.25,1.007,2.25,2.25-1.007,2.25-2.25,2.25Z"
+          fill="currentColor"
+        />
+      </g>
+    </SvgIcon>
+  );
+}

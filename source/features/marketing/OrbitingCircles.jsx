@@ -1,0 +1,56 @@
+import { joinClassNames } from "../../shared/utils/joinClassNames.js";
+import { Children } from "react";
+import { Box } from "../../shared/ui/Box.jsx";
+
+export function OrbitingCircles({
+  className,
+  children,
+  reverse = false,
+  duration = 20,
+  radius = 160,
+  path = true,
+  iconSize = 30,
+  speed = 1,
+  orbitClassName = "border-slate-300",
+  ...rest
+}) {
+  const amount = duration / speed;
+  const text = `w-[${2 * radius}px]`;
+  return (
+    <>
+      <Box
+        position="absolute"
+        rounded="full"
+        mx="auto"
+        bordered
+        squareAspect
+        layer="10"
+        insetTo="sides"
+        dashed
+        className={joinClassNames("self-center", text, orbitClassName)}
+      />
+      {Children.map(children, (child, index) => {
+        const angle = (360 / Children.count(children)) * index;
+        return (
+          <div
+            style={{
+              "--duration": `${amount}s`,
+              "--radius": `${radius}px`,
+              "--angle": `${angle}deg`,
+              "--icon-size": `${iconSize}px`,
+              animation: `orbit var(--duration) linear infinite ${reverse ? "reverse" : ""}`,
+            }}
+            className={joinClassNames(
+              "z-20 absolute flex items-center justify-center rounded-full",
+              "w-[var(--icon-size)] h-[var(--icon-size)]",
+              className,
+            )}
+            {...rest}
+          >
+            {child}
+          </div>
+        );
+      })}
+    </>
+  );
+}

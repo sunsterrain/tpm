@@ -1,0 +1,147 @@
+import { AttachmentAndImageViewer } from "../../../attachments/AttachmentAndImageViewer.jsx";
+import { fetchPresignedText } from "../../../attachments/PresignedResourceFetch.js";
+import { toast } from "react-hot-toast";
+import { i18n } from "@lingui/core";
+import { isChatFeatureEnabled } from "../../chatFeatures.js";
+
+export function renderAttachmentFile(
+  {
+    allowToShowCostEstimation,
+    focusTextInput,
+    chatFeatures,
+    content,
+    edittingIndex,
+    fallbackModel,
+    handleMessageContentUpdate,
+    modelInfo,
+    chatUploadsRef,
+    textInputRef,
+    setDraftAttachments,
+    setPendingUploads,
+    showEstimatedCost,
+    draftAttachments,
+    pendingUploads,
+    uploadProgressByFile,
+    failedUploads,
+  },
+  attachmentFile,
+  index,
+) {
+  return (
+    <AttachmentAndImageViewer
+      attachmentFile={attachmentFile}
+      allowPreview={false}
+      loading={attachmentFile.id && pendingUploads.has(attachmentFile.id)}
+      showError={failedUploads.has(attachmentFile.id)}
+      uploadProgress={uploadProgressByFile.get(attachmentFile.id)?.progress}
+      onRemove={() => {
+        chatUploadsRef.current.cancelUpload(attachmentFile);
+        setDraftAttachments(
+          draftAttachments.filter(
+            (draftAttachment, draftIndex) => draftIndex !== index,
+          ),
+        );
+      }}
+      onPasteAsText={async () => {
+        let attachmentFileText = attachmentFile.text || "";
+        if (!attachmentFileText && attachmentFile.sync?.url) {
+          try {
+            setPendingUploads((previousState) => {
+              const previousStateSet = new Set(previousState);
+              previousStateSet.add(attachmentFile.id);
+              return previousStateSet;
+            });
+            attachmentFileText = await fetchPresignedText(
+              attachmentFile.sync.url,
+            );
+          } catch (error) {
+            console.error("error fetching attachment", error);
+            toast.error(
+              i18n._({
+                id: "RR2vNF" /* Error pasting attachment as text */,
+              }),
+            );
+            return;
+          } finally {
+            setPendingUploads((previousState) => {
+              const previousStateSet = new Set(previousState);
+              previousStateSet.delete(attachmentFile.id);
+              return previousStateSet;
+            });
+          }
+        }
+        if (
+          textInputRef.current?.selectionStart !== undefined &&
+          textInputRef.current?.selectionEnd !== undefined
+        ) {
+          const selectionStart = textInputRef.current?.selectionStart;
+          const selectionEnd = textInputRef.current?.selectionEnd;
+          handleMessageContentUpdate(
+            content.slice(0, selectionStart) +
+              attachmentFileText +
+              content.slice(selectionEnd),
+          );
+          setDraftAttachments(
+            draftAttachments.filter(
+              (draftAttachment, draftIndex) => draftIndex !== index,
+            ),
+          );
+          setTimeout(() => {
+            focusTextInput(true);
+            textInputRef.current?.setSelectionRange(
+              selectionStart,
+              selectionStart + attachmentFileText.length,
+            );
+          }, 300);
+          return;
+        }
+        handleMessageContentUpdate(attachmentFileText);
+        setDraftAttachments(
+          draftAttachments.filter(
+            (draftAttachment, draftIndex) => draftIndex !== index,
+          ),
+        );
+        if (textInputRef.current) {
+          setTimeout(() => {
+            focusTextInput(true);
+            textInputRef.current?.setSelectionRange(
+              textInputRef.current.value.length,
+              textInputRef.current.value.length,
+            );
+            textInputRef.current?.scrollTo?.(
+              0,
+              textInputRef.current.scrollHeight,
+            );
+          }, 300);
+        }
+      }}
+      onRename={
+        edittingIndex === -1
+          ? (name) => {
+              setDraftAttachments(
+                draftAttachments.map((draftAttachment, draftIndex) =>
+                  draftIndex === index
+                    ? {
+                        ...draftAttachment,
+                        metadata: {
+                          ...draftAttachment.metadata,
+                          name,
+                        },
+                      }
+                    : draftAttachment,
+                ),
+              );
+            }
+          : undefined
+      }
+      model={fallbackModel}
+      showEstimatedCost={
+        isChatFeatureEnabled("showChatInfo", chatFeatures) &&
+        allowToShowCostEstimation &&
+        showEstimatedCost
+      }
+      modelInfo={modelInfo}
+      key={attachmentFile.id || attachmentFile.metadata?.localBlobID || index}
+    />
+  );
+}

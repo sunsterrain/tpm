@@ -2758,3 +2758,17 @@ Added `scripts/pieces.mjs`, `scripts/unbundle.mjs`, `scripts/message-names.mjs` 
 User: post the current codebase and any commands to build it and test it
 
 Packaged as `tpm-rebuild-8.zip`. Results and open items are in HANDOFF section 23.
+
+## Session 2026-12-25: conversion plan, phases 0 to 3 and 5
+
+User: okay now implement everything in the attached document. don't make any changes yet, just let me know what you are going to do first. (`convert.md`)
+
+Gave the order of work. Nothing changed.
+
+User: go
+
+Froze the baseline (`recovery-baseline`), added the architecture report and the refactoring tool, grouped the chat utilities, declared saved settings once, moved every file into its feature folder, renamed exports, split the model picker and compared it with the original, separated Gemini from Claude code, then broke the import loops (33 groups at the start of that step, 1 left).
+
+User: post the codebase you have so far here, also has the documentation been updated as well on what you are doing?
+
+It had not been for this round. Rewrote HANDOFF sections 1, 3 and 9, added section 24, rewrote the README's status, checks and documentation list, added the evidence entry. Packaged as `tpm-rebuild-9.zip`. Next: phase 4, the chat composer.

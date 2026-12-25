@@ -1,26 +1,28 @@
 # TypingMind reconstruction — engineering handoff
 
-**Checkpoint: 2026-12-25, Linux sandbox (Node 24); earlier macOS (Node 22.23.5). Current tree: `bh` (sections 22 and 23).** The reviewed candidate `c` was promoted on 2026-12-21 (see section 10). Earlier checkpoint: 2026-12-20, macOS, paused for documentation. This guide supersedes the operational instructions in the [December 17 record](HANDOFF-2026-12-17.md). That record preserves the original investigation, extraction decisions, debugging history and initial test results. Use **this document** for current commands. See the [technology inventory](../TECHNOLOGY-REPORT.md) for the underlying evidence.
+**Checkpoint: 2026-12-25, Linux sandbox (Node 24). `source/` is maintained by hand from here on. Start with sections 1, 3, 9 and 24.**
+
+Sections 4 to 8 and 10 to 23 are the record of the recovery that led up to tree `bh`. Paths in them such as `source/modules/ChatPageParts/...` were right at the time and no longer exist: `source/modules` was replaced by the feature folders in section 3. The [December 17 record](HANDOFF-2026-12-17.md) is older still.
 
 ## 1. Resume here
 
-**Status 2026-12-21: promoted.** Two fresh candidates (`a`, `b`) from the then-current generator had identical modules and pages. After two generator fixes (below), candidate `c` was built, passed parity, and replaced `source/modules` and `source/recovery.json`. `pass1` is obsolete and must not be used. Details and the rollback copy are in section 10.
-
 The objective is an independent, editable Next.js app, not a wrapper or a decompiled copy of third-party packages. The original browser distribution did not include source maps, server code, original folder names, author comments or a complete development manifest. Names are inferred. Passing selected tests does not establish exact original source or full behavioral equivalence.
+
+There were two jobs. The first, recovering readable source from the shipped export, ended with tree `bh` (git tag `recovery-baseline`). The second, now under way, turns that source into an application people can work on: feature folders, no import loops, smaller components. Its plan and status are in section 24.
 
 | State | Location | Evidence |
 |---|---|---|
-| Reference distribution | `../src/` | Static build `FyICPhe88Xy1iSb6TIEv7`. Required for recovery and differential tests, not normal builds. |
-| Active application | `source/` | Tree `bh`: 2220 audit files, 0 audit issues, 0 orphans, digest `2ddd547c37bcd26a1c3e7888386ec37841c894956009744ed7ef9be567db6779`. See section 23 for what was checked. |
-| Verified candidate | none pending | Candidate `c` is now the active source. Earlier `pass1` is superseded. |
-| Latest tools | `scripts/` | New role names, auth-header mapping and the extended tidy step are all used by the active source. |
+| Reference distribution | `../src/` | Static build `FyICPhe88Xy1iSb6TIEv7`. Needed for recovery and for the comparison tests, not for normal builds. |
+| Active application | `source/` | 2196 files, 0 audit issues, 0 orphans, digest `deb07efefbbc4346100550638c7f5706fa7a2c2c7c26fc1d1df6c8c5b058b06d`. Section 24 lists what was checked. |
+| Recovery baseline | git tag `recovery-baseline` | Tree `bh`, digest `2ddd547c37bcd26a1c3e7888386ec37841c894956009744ed7ef9be567db6779`. See [the baseline record](docs/BASELINE.md). |
+| Recovery tools | `scripts/` | Rebuild the baseline only. **Never write their output over `source/`.** |
+| Refactoring tools | `scripts/refactor.mjs`, `scripts/refactors/` | The scripted steps from the baseline to the current tree, in order. They have been applied; do not run them again. |
 
 ### Run the active project
 
-From the workspace root, use Node 22 (tested with 22.23.5) and npm. Install on a clean machine; do not reinstall while another build is running.
+From this folder, use Node 22 (tested with 22.23.5) and npm. Install on a clean machine; do not reinstall while another build is running.
 
 ```sh
-cd next-app
 npm ci --legacy-peer-deps
 npx playwright install chromium  # once for browser tests
 npm run audit-source
@@ -28,7 +30,20 @@ npm run build
 npm start
 ```
 
-Open **http://localhost:3000**. In another terminal in `next-app` run `npm run test-start` with the server on port 3000. `npm test` runs its own local servers against `../src` and `source/out`; rebuild first. For source development use `npm run dev` instead of the static server. The root `npm start` delegates to this package. `npm run start:original` at the root is the old reference-server command; it needs its own http-server installation and a free port.
+Open **http://localhost:3000**. In another terminal run `npm run test-start` with the server on port 3000. For development use `npm run dev`.
+
+| Check | What it does | Needs |
+|---|---|---|
+| `npm run test-unit` | Unit tests | some are skipped without `../src` |
+| `npm run audit-source` | Every import resolves, no missing names | |
+| `npm run orphans -- --strict` | No file is unreachable from a page | |
+| `npm run check-architecture` | Fails when import loops or prop lists get larger than today's limits | |
+| `npm test` | Compares landing, trial, editor, mobile and 404 views with the original | a build, `../src` |
+| `npm run test-send` | Sends a message to a mocked provider and compares request and reply | a build, `../src` |
+| `npm run test-models` | Opens the model picker and compares it with the original click by click | a build, `../src` |
+| `npm run test-account` | Compares the signed-in screens, about 14 minutes | a build, `../src` |
+
+The comparison tests start their own servers and read `source/out`, so build first.
 
 **Startup incident:** the original root command could fail with missing `http-server`. The static server advertised `127.0.0.1`, but the app rejected HTTP on that hostname. [start.mjs](scripts/start.mjs) now binds to loopback, prints localhost and redirects 127.0.0.1 to localhost with a 307. It builds only if `source/out/index.html` is absent. If the UI appears stale, rebuild; do not edit `out` or `.next`. Stop another server on 3000 or set `PORT` for manual use. The production HTTPS rule was not disabled. Fresh Chromium loads of both local addresses reached the welcome screen in the earlier check.
 
@@ -43,17 +58,30 @@ Open **http://localhost:3000**. In another terminal in `next-app` run `npm run t
 
 ## 3. Code map
 
-| Entry | Responsibility |
+| Folder | Holds |
 |---|---|
-| [Home route](source/pages/index.jsx), [app](source/pages/_app.jsx), [providers](source/modules/AppProviders.jsx) | Suspended organization, public-chat gate, workspace selection, global providers and CSS. |
-| [ChatPage](source/modules/ChatPage.jsx), [workspace](source/modules/ChatPageParts/ChatWorkspace.jsx), [composer](source/modules/ChatPageParts/ChatComposer.jsx) | Shared declarations and initialization, active chat and controller state, input and message lifecycle. View helpers are under `ChatWorkspaceViews/` and `ChatComposerViews/` beside the owners. |
-| [Chat utilities](source/modules/ChatUtilities.jsx), [storage](source/modules/Storage.jsx), [chat storage](source/modules/ChatStorage.jsx) | Utility exports, persisted state, IndexedDB and localStorage. The active version still has misleading `read…` names. The candidate moves 18 mutation helpers to `modules/migrations/`. Do not change persisted keys or migration markers when renaming. |
-| [Canvas](source/modules/Canvas.jsx), [editor](source/modules/CanvasParts/MarkdownEditor.jsx), [toolbar](source/modules/CanvasParts/EditorToolbar.jsx), [sync](source/modules/CanvasParts/DraftSync.jsx) | Rich editor and Markdown switching. Preserve focus, refs, undo history, rewrite behavior and update tags. |
-| [Response generator](source/modules/ModelResponseParts/ModelResponseGenerator.jsx), [MCP](source/modules/ModelResponseParts/MCPClient.jsx), [providers](source/modules/providers/) | Streaming, tools, provider requests and settings. The presence of a client is not evidence of a working remote account. |
-| [Agents](source/modules/AgentsParts/AgentEditor.jsx), [models](source/modules/ModelsParts/CustomModelEditor.jsx), [plugins](source/modules/PluginsParts/PluginEditor.jsx) | Lazy feature entry points. Inspect each parent module for initialization and shared exports. |
-| [Recovery manifest](source/recovery.json), [catalogs](source/modules/catalogs/), [styles](source/styles/site.css) | Mapping, static data and recovered CSS. `source/public` also contains media, worker resources and 28 opaque toolbox/preview payloads. These are not reconstructed library sources. |
+| `source/pages` | Routes. They choose which feature to show. |
+| `source/application` | Providers, theme, host configuration, crash and stale-version screens. |
+| `source/features/<name>` | One folder per part of the app: its components, state, constants and data. |
+| `source/services` | `storage` (IndexedDB, localStorage, saved settings, migrations), `sync`, `api`, `browser`. |
+| `source/shared` | `ui`, `icons`, `hooks`, `utils`, `constants`: used by several features. |
+| `source/i18n`, `source/styles`, `source/public` | Translations, prebuilt CSS, media, workers and opaque toolbox payloads. |
 
-The split is incomplete. Some parent modules still own many shared variables; extracted functions may import from their parents. Avoid moving eager reads across cycles. React hooks belong to the original owner unless their lifecycle is intentionally redesigned. Do not assume a `SectionN` suffix identifies a distinct original source file.
+| Start here | For |
+|---|---|
+| [Home route](source/pages/index.jsx), [app](source/pages/_app.jsx), [providers](source/application/AppProviders.jsx) | Startup, suspended organization, public-chat gate, global providers. |
+| [ChatWorkspace](source/features/workspace/ChatWorkspace.jsx), [WorkspaceLayout](source/features/workspace/WorkspaceLayout.jsx) | The app shell: sidebar, active chat, dialogs. |
+| [ChatComposer](source/features/chat/composer/ChatComposer.jsx), [its hooks](source/features/chat/composer/hooks/), [its actions](source/features/chat/composer/actions/) | Writing and sending a message. The least finished part, see section 24. |
+| [ModelResponseGenerator](source/features/chat/generation/ModelResponseGenerator.js), [MCPClient](source/features/chat/generation/MCPClient.js), [providers](source/features/providers/) | Streaming, tools, requests per provider (`openai`, `claude`, `gemini`). |
+| [ModelPicker](source/features/models/picker/ModelPicker.jsx), [useModelSelection](source/features/models/useModelSelection.js), [modelSelection](source/features/models/modelSelection.js) | Choosing a model. The pattern to copy: logic in a tested module, state in a hook, small components. |
+| [CustomModelEditor](source/features/models/CustomModelEditor.jsx), [AgentEditor](source/features/agents/AgentEditor.jsx), [PluginEditor](source/features/plugins/PluginEditor.jsx) | The large editors. |
+| [Canvas](source/features/canvas/Canvas.jsx), [MarkdownEditor](source/features/canvas/MarkdownEditor.jsx), [EditorToolbar](source/features/canvas/EditorToolbar.jsx), [DraftSync](source/features/canvas/DraftSync.js) | Rich editor and Markdown switching. Preserve focus, refs, undo history and update tags. |
+| [Storage](source/services/storage/Storage.js), [ChatStorage](source/services/storage/ChatStorage.jsx), [persistedState](source/services/storage/persistedState.js), [migrations](source/services/storage/migrations/), [sync](source/services/sync/sync.js) | Saved data. Never change stored keys, shapes or migration markers. |
+| [recovery.json](source/recovery.json) | Maps compiled modules to the files of the **baseline**. Its paths do not follow later moves. |
+
+File names: a file with one export is named after it. `*Elements.jsx` holds small styled pieces used by the component beside it, `*Helpers.js` plain functions, `*Constants.js` plain values.
+
+Rules for new code: features do not import pages; `shared/ui` knows nothing about the business; services do not import feature components; a name is imported from the file that declares it; no new `*Parts`, `*Sections`, `*Members` or `*Functions` folders.
 
 ## 4. Local evidence and backups
 
@@ -70,6 +98,8 @@ WORK="$HOME/Downloads/typingmind-recovery.xoVv4v"
 
 ## 5. Recovery pipeline and December 20 changes
 
+*Rebuilds the baseline, not the current `source/`.*
+
 The previous command wrote flat files into the live nested tree. Its cleanup could remove good outputs after a partial conversion. The temporary flat baseline from December 17 was no longer available, so the seven hand-maintained adapter inputs were reconstructed from the active project and preserved under [scripts/adapters](scripts/adapters/). `Highlight.jsx` there imports the *flat* theme export, not the later semantic alias. Edit these inputs if a replacement must survive regeneration.
 
 The [new driver](scripts/regenerate.mjs) takes explicit input and output paths. It refuses an output inside the project or original input and requires a **new** destination with an existing parent. Its build-ID check is specific to the supplied export. The [stage guard](scripts/stage-only.mjs) protects first-pass writers against accidental direct invocation. It is an accident-prevention measure, not a sandbox. Do not manually set `RECOVERY_STAGE`.
@@ -81,6 +111,8 @@ The [new driver](scripts/regenerate.mjs) takes explicit input and output paths. 
 5. [check-tags](scripts/check-tags.mjs) compares intrinsic JSX counts. [check-tree](scripts/check-tree.mjs) inspects local imports and selected missing bindings. The driver then installs the candidate manifest, builds the candidate and runs [parity](scripts/parity.mjs). Only after success does it write verified.sha256. No live files are promoted.
 
 ## 6. Reproduce safely on any machine
+
+*Use a separate clone with `git checkout recovery-baseline`. Comparing the result with the current `source/` is not meaningful, the folders differ; compare digests with the baseline.*
 
 Run from next-app after installing dependencies and Chromium. Keep the sibling distribution available. The output parent must exist; each destination must not exist. Do not use the project, the reference tree, or another candidate as output. Keep logs of each invocation.
 
@@ -112,12 +144,14 @@ Keep the old source on the same filesystem so it can be restored by rename. Afte
 
 ## 9. Remaining work in priority order
 
-1. **(Done 2026-12-21, see section 10.)** Validate the latest generator twice. The user paused immediately after adding the remaining chat UI roles and expanding the browser checks. Verify the new role guesses against call sites and translations, regenerate, compare digests and review diffs before promotion. Keep a reproducible failure case for rejected destinations and interrupted runs.
-2. **Finish semantic recovery.** Inspect generic icon sets, `WidthHeightView*`, `_View*`, `SectionN`, one-letter API properties and long prop lists. Use JSX consumers, English catalog strings, storage keys, request types and original binding maps. Record ambiguous names and avoid inventing original provenance. Audit the inferred search-provider icons, migration names, and loader map before treating them as confirmed.
-3. **Improve maintainability without changing behavior.** Split initialization, composer state, shared formatting, controller and model generation methods only when ownership is clear. Replace alias chains with named imports after checking lazy routes and cycles. Avoid moving React hooks across component boundaries, losing focus, changing key order or duplicating stores. Format in small batches with a build; blanket formatting previously exposed a compiler issue in an embedded date helper.
-4. **Expand tests.** Compare chat switching, raw Markdown, undo/redo, locale switching, search, model/agent/plugin settings, attachments, mocked streaming replies, cancellation and failures. Check screenshots with deterministic animation and first-run state. Test redirects with queries and deep paths. Assert actual production missing-route status separately from direct `/404.html` loading.
-5. **Review dependencies and deployment.** Validate package substitutions, licenses, executable toolbox resources, offline fallback and missing desktop assets. Test remote integrations only with authorization and isolated test credentials. Never put secrets in fixtures, traces or this guide.
-6. **(Done for candidate c; repeated for the final commit, see section 11.)** **After reviewed promotion**, run a clean locked install and an independent build without `../src` or `legacy-wrapper/`. Update this file and the README with candidate hashes, test results, known deviations and the promotion date.
+Section 24 has the detail.
+
+1. **Composer (phase 4).** Split its state into hooks by responsibility and cut the long prop lists. Riskiest step: test drafts, chat switching, attachments, streaming and stop after each move.
+2. **UI (phase 6).** Reduce overlapping styled elements in `shared/ui` where appearance stays the same. Keep the local UI system.
+3. **Types and rules (phase 7).** Introduce TypeScript file by file, and enforce the import rules of section 3 automatically.
+4. **Model feature leftovers (phase 3, optional).** `useModelSettings`, one state for the open dialog, fewer forwarded props.
+5. **Canvas editor.** The last import loop, seven files.
+6. **Not covered by any test:** live AI providers, real cloud sync, licence activation, payments, offline use. Test them only with authorized test accounts.
 
 ## 10. Promotion record, 2026-12-21
 
@@ -383,3 +417,53 @@ Open:
 - About 30 files are named after a variable, for example `handleUrls.jsx` and `readOVERRIDESYNCENDPOINT.jsx`.
 - 22 assignments inside expressions, and seven lazy wrappers (six kept because of load-order cycles, plus `DynamicContextManager`).
 - `plain-names.mjs` and `message-names.mjs` have no unit tests yet.
+
+## 24. From recovered source to maintainable application (2026-12-25)
+
+The owner supplied a conversion plan (`convert.md`: "Architecture & Simplification Report") with eight phases and approved it. The rule throughout: what users see, what is stored and what is sent do not change.
+
+| Phase | Status | Result |
+|---|---|---|
+| 0. Baseline | Done | Tag `recovery-baseline`, [docs/BASELINE.md](docs/BASELINE.md). |
+| 1. Architecture measurements | Done | `npm run architecture`; `npm run check-architecture` fails when things get worse. |
+| 2. Utilities | Done | The 117 `ChatUtilitiesParts` files became modules by responsibility, with tests. Every saved setting is declared once, beside its feature. |
+| 3. Models as the pilot feature | Done, extras open | The picker is split into small pieces, its selection rules are plain tested functions, and it is compared with the original click by click. Open: `useModelSettings`, one state for the open dialog, prop forwarding. |
+| 4. Chat composer | **Not started** | |
+| 5. Feature folders | Done | `source/modules` is gone. Everything lives in the folders of section 3. |
+| Import loops (from phases 5 and 7) | Done but one | See below. |
+| 6. UI system | Not started | |
+| 7. TypeScript and enforcement | Started | Only the limits on loops and prop lists are enforced. |
+
+| Measure | Baseline | Now |
+|---|---|---|
+| Files | 2224 | 2196 |
+| Groups of files that import each other in a circle | 45 (largest 245 files) | 1 (7 files, canvas editor) |
+| Re-export statements | 305 | 43 |
+| `.jsx` files without JSX | 617 | 2 |
+| Short files with one user | 740 | 628 |
+| Component calls with more than 30 props | 35, widest 246 | 35, widest 246 (this is phase 4) |
+
+### The scripted steps
+
+They are kept in `scripts/refactors/` as a record of what moved and why, on top of `scripts/refactor.mjs`. Work between them was done by hand, so running them from the baseline does not give the current tree.
+
+| Script | Does |
+|---|---|
+| `01-chat-utilities` | Groups the chat utilities by responsibility |
+| `02-saved-settings` | Declares each saved setting once, imports names from their owner |
+| `03-feature-folders` | Moves every file out of `source/modules` |
+| `04-honest-names` | Renames exports after what they do |
+| `05-model-picker-folder` | Gives the model picker its own folder |
+| `06-file-names-and-constants` | Takes Gemini code out of the Claude adapter, one constants file per feature, files named after their export |
+| `07-frequently-asked-questions` | Swaps two names that were the wrong way round |
+| `08-break-import-loops` | Moves 266 small helpers out of the files that caused the loops, imports 56 package names from their package, keeps one copy of each repeated error message (`shared/constants/errorMessages.js`) |
+| `09-name-shared-files` | Names the files step 08 made |
+| `10-icon-props` | Real names for icons, elements and refs still called `_View...` or `WidthHeightView...` |
+
+Two pairs of icons had the same name and different drawings. They are kept apart as `SmallWarningTriangleIcon` and `SmallStackedDocumentsIcon`; do not merge them with the shared icons of similar name.
+
+### Checked on this tree
+
+Digest `deb07efefbbc4346100550638c7f5706fa7a2c2c7c26fc1d1df6c8c5b058b06d`, Linux sandbox, Node 24: unit tests 337 of 337, `audit-source` 2196 files and 0 issues, orphans 0, `check-architecture`, build, `npm test` (2701, 417 and 2636 appearance entries, same on both sides), `test-send`, `test-models`, `test-start`.
+
+**Not run on this tree:** `npm run test-account` (signed-in screens). It was last clean on an early version of `bg`, before most of this work, so run it before a release. `npm run recover` has not been run for `bh` either. Both are long commands and go to the owner (section 22).

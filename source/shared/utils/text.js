@@ -1,0 +1,111 @@
+import { NanoIdAndIcon } from "../icons/NanoIdAndIcon.jsx";
+
+const normalizeForSearch = (text) =>
+  text.toLowerCase().replace(/[\s-()]+/g, "");
+
+export const filterByTitleSearch = (items, text) => {
+  if (!items?.length || !text?.trim()) return items;
+  const mapped = text
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((item) => normalizeForSearch(item));
+  const normalizedForSearch = normalizeForSearch(text);
+  return items
+    .filter((item) => {
+      const callback4Result = normalizeForSearch(item.title || "");
+      return mapped.every((searchTerm) => callback4Result.includes(searchTerm));
+    })
+    .map((item) => {
+      const score = +!!normalizeForSearch(item.title || "").includes(
+        normalizedForSearch,
+      );
+      return {
+        model: item,
+        score,
+      };
+    })
+    .sort((left, right) => right.score - left.score)
+    .map((item) => item.model);
+};
+
+export const filterByTitleOrDescription = (items, text) => {
+  if (!items?.length || !text?.trim()) return items;
+  const mapped = text
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((item) => normalizeForSearch(item));
+  const normalizedForSearch = normalizeForSearch(text);
+  return items
+    .filter((item) => {
+      const callback4Result = normalizeForSearch(item.title || "");
+      const forSearch = normalizeForSearch(item.description || "");
+      const callback4Result4 = normalizeForSearch(item.id || "");
+      return mapped.every(
+        (searchWord) =>
+          callback4Result.includes(searchWord) ||
+          forSearch.includes(searchWord) ||
+          callback4Result4.includes(searchWord),
+      );
+    })
+    .map((plugin) => {
+      const forSearch = normalizeForSearch(plugin.title || "");
+      const callback4Result3 = normalizeForSearch(plugin.description || "");
+      return {
+        plugin,
+        score:
+          forSearch.includes(normalizedForSearch) ||
+          callback4Result3.includes(normalizedForSearch)
+            ? 1
+            : 0,
+      };
+    })
+    .sort((left, right) => right.score - left.score)
+    .map((item) => item.plugin);
+};
+
+export const escapeJsonString = (text) =>
+  typeof text != "string"
+    ? text
+    : text.replace(/[\\"\u0000-\u001F\u2028\u2029]/g, function (match) {
+        switch (match) {
+          case '"':
+            return '\\"';
+          case "\\":
+            return "\\\\";
+          case "\b":
+            return "\\b";
+          case "\f":
+            return "\\f";
+          case "\n":
+            return "\\n";
+          case "\r":
+            return "\\r";
+          case "	":
+            return "\\t";
+          case "\u2028":
+            return "\\u2028";
+          case "\u2029":
+            return "\\u2029";
+          default:
+            return (
+              "\\u" + ("0000" + match.charCodeAt(0).toString(16)).slice(-4)
+            );
+        }
+      });
+
+export const formatBytes = (byteCount, decimals = 2) => {
+  if (byteCount === 0) return "0 Bytes";
+  const unitIndex = Math.floor(Math.log(byteCount) / Math.log(1e3));
+  return `${parseFloat((byteCount / Math.pow(1e3, unitIndex)).toFixed(decimals < 0 ? 0 : decimals))} ${["Bytes", "KB", "MB", "GB", "TB"][unitIndex]}`;
+};
+
+export const formatTokenCount = (contextLength) =>
+  contextLength >= 1e6
+    ? `${(contextLength / 1e6).toFixed(0)}M`
+    : contextLength >= 1e3
+      ? `${(contextLength / 1e3).toFixed(0)}K`
+      : contextLength;
+
+export const createShortId = () => NanoIdAndIcon(10);

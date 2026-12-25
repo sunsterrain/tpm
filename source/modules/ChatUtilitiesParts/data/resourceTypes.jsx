@@ -1,9 +1,0 @@
-export const resourceTypes = {
-  CHAT: "CHAT",
-  PROMPT: "PROMPT",
-  CHARACTER: "CHARACTER",
-  PLUGIN: "PLUGIN",
-  BLOB: "BLOB",
-  KB: "KB",
-  RECENTLY_DELETED: "RECENTLY_DELETED",
-};

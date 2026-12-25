@@ -1,0 +1,16 @@
+import { Stack } from "../Stack.jsx";
+
+export function ConnectorLinkLine(props) {
+  return (
+    <Stack
+      layout="row"
+      align="center"
+      grow
+      minZero
+      px="2"
+      tone="grayFaint"
+      className="dark:text-gray-500 self-start pt-[28px] sm:pt-[32px]"
+      {...props}
+    />
+  );
+}

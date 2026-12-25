@@ -1,0 +1,76 @@
+import {
+  useOpenAISpeechVoice,
+  useOpenAISpeechModel,
+  useOpenAISpeechSpeed,
+} from "./speechPreferences.js";
+import { useProviders } from "../providers/useProviders.js";
+import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
+import { OPENAI_SPEECH_VOICES } from "../settings/settingsDefaults.js";
+import { isChatFeatureEnabled } from "../chat/chatFeatures.js";
+import { useLingui } from "@lingui/react";
+import { FetchedAudioPlayer } from "./FetchedAudioPlayer.jsx";
+
+export function OpenAISpeechPlayer({
+  content,
+  onCancelled,
+  onRefused,
+  speechSettings,
+  useOrgEndpoint,
+}) {
+  const { _ } = useLingui();
+  const [openAISpeechVoice, setOpenAISpeechVoice] = useOpenAISpeechVoice(
+    OPENAI_SPEECH_VOICES[0],
+  );
+  const [openAISpeechModel, setOpenAISpeechModel] =
+    useOpenAISpeechModel("tts-1");
+  const [openAISpeechSpeed, setOpenAISpeechSpeed] = useOpenAISpeechSpeed(1);
+  const chatRuntimeContext = useChatRuntimeContext();
+  const { chatFeatures } = chatRuntimeContext.serverHostConfig;
+  const { getProviderSettingsByID } = useProviders();
+  const apiKey = getProviderSettingsByID("openai")?.apiKey;
+  return (
+    <FetchedAudioPlayer
+      onCancelled={onCancelled}
+      onRefused={onRefused}
+      fetchAudio={() => {
+        const speechRequest = {
+          model: speechSettings?.openAISpeechModel ?? openAISpeechModel,
+          input: content,
+          voice: speechSettings?.openAISpeechVoice ?? openAISpeechVoice,
+          speed: Number(speechSettings?.openAISpeechSpeed ?? openAISpeechSpeed),
+        };
+        if (
+          useOrgEndpoint ||
+          (chatRuntimeContext.serverHostConfig?.managed &&
+            chatRuntimeContext.serverHostConfig?.hasOpenAIAPIKey &&
+            isChatFeatureEnabled(
+              "useOpenAITextToSpeech",
+              chatRuntimeContext.serverHostConfig?.chatFeatures,
+            ) &&
+            !chatRuntimeContext.serverHostConfig?.requireLicenseKey)
+        ) {
+          return fetch("/api/hosted/voice/openai", {
+            method: "POST",
+            body: JSON.stringify(speechRequest),
+          });
+        }
+        if (apiKey) {
+          return fetch("https://api.openai.com/v1/audio/speech", {
+            method: "POST",
+            headers: {
+              Authorization: `Bearer ${apiKey}`,
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(speechRequest),
+          });
+        }
+        return {
+          errorMessage: _({
+            id: "BLqwK7" /* OpenAI Text-to-speech requires an OpenAI API Key. Please enter an OpenAI API Key to the ap... */,
+          }),
+        };
+      }}
+      allowDownload={isChatFeatureEnabled("downloadTextToSpeech", chatFeatures)}
+    />
+  );
+}

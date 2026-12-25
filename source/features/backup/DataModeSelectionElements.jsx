@@ -1,0 +1,66 @@
+import { CheckCircleIcon } from "@heroicons/react/20/solid";
+import { Radio, RadioGroup } from "@headlessui/react";
+import { Text } from "../../shared/ui/Text.jsx";
+
+export function DataModeListRadioGroup(props) {
+  return (
+    <RadioGroup
+      className="mt-6 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:gap-x-4"
+      {...props}
+    />
+  );
+}
+
+export function DataModeItemRadio(props) {
+  return (
+    <Radio
+      className="group relative flex cursor-pointer rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 shadow-sm focus:outline-none data-[focus]:border-blue-600 data-[focus]:ring-2 data-[focus]:ring-blue-600"
+      {...props}
+    />
+  );
+}
+
+export function DataModeTitle(props) {
+  return (
+    <Text
+      layout="rowStart"
+      gap="2"
+      scale="sm"
+      weight="medium"
+      tone="grayStrong"
+      {...props}
+    />
+  );
+}
+
+export function RecommendedText(props) {
+  return (
+    <Text scale="xs" weight="semibold" mt="1" tone="accentLight" {...props} />
+  );
+}
+
+export function AvailableOnThisDeviceText(props) {
+  return <Text scale="xs" weight="semibold" mt="1" tone="warning" {...props} />;
+}
+
+export function DataModeCheckIcon(props) {
+  return (
+    <CheckCircleIcon
+      className="h-5 w-5 text-blue-500 [.group:not([data-checked])_&]:invisible"
+      {...props}
+    />
+  );
+}
+
+export function DataModeOutline(props) {
+  return (
+    <Text
+      rounded="lg"
+      position="absolute"
+      line="transparent"
+      clickThrough
+      className="-inset-px border-2 group-data-[focus]:border group-data-[checked]:border-blue-600"
+      {...props}
+    />
+  );
+}

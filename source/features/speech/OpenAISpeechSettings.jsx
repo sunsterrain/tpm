@@ -1,0 +1,142 @@
+import { Trans } from "@lingui/react";
+import capitalize from "lodash/capitalize";
+import { OPENAI_SPEECH_VOICES } from "../settings/settingsDefaults.js";
+import { Stack } from "../../shared/ui/Stack.jsx";
+import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
+import { FieldLabel } from "../../shared/ui/FieldLabel.jsx";
+import { RangeSlider } from "../../shared/ui/RangeSlider.jsx";
+import { LinkIconButton } from "../../shared/ui/common/LinkIconButton.jsx";
+import { UnderlineButton } from "../../shared/ui/common/UnderlineButton.jsx";
+import { RangeEndLabels } from "../../shared/ui/blocks/RangeEndLabels.jsx";
+import { CompactSelectField } from "../../shared/ui/fields/CompactSelectField.jsx";
+import { SliderFieldLabel } from "../../shared/ui/fields/SliderFieldLabel.jsx";
+import {
+  useOpenAISpeechVoice,
+  useOpenAISpeechModel,
+  useOpenAISpeechSpeed,
+} from "./speechPreferences.js";
+
+export function OpenAISpeechSettings({
+  showAdvanced,
+  setShowAdvanced,
+  speechSettings,
+  handleChangeSpeechSetting,
+}) {
+  const [openAISpeechVoice, setOpenAISpeechVoice] = useOpenAISpeechVoice();
+  const [openAISpeechModel, setOpenAISpeechModel] = useOpenAISpeechModel();
+  const [openAISpeechSpeed, setOpenAISpeechSpeed] = useOpenAISpeechSpeed(1);
+  return (
+    <Stack space="4">
+      <CenteredRow gap="2">
+        <FieldLabel weight="semibold" fixed>
+          <Trans id="cKuv8v" /* Voice: */ />
+        </FieldLabel>
+        <CompactSelectField
+          data-element-id="settings-openai-speech-voice-select"
+          id="model"
+          variant="ringGrayPlain"
+          value={speechSettings?.openAISpeechVoice ?? openAISpeechVoice}
+          onChange={(event) =>
+            handleChangeSpeechSetting
+              ? handleChangeSpeechSetting({
+                  openAISpeechVoice: event.target.value,
+                })
+              : setOpenAISpeechVoice(event.target.value)
+          }
+        >
+          {OPENAI_SPEECH_VOICES.map((item) => (
+            <option value={item} className="capitalize" key={item}>
+              {capitalize(item)}
+            </option>
+          ))}
+        </CompactSelectField>
+        {showAdvanced ? (
+          <LinkIconButton
+            data-element-id="settings-openai-speech-hide-advanced-button"
+            onClick={() => setShowAdvanced(false)}
+          >
+            <Trans id="A-GCyx" /* Hide Advanced */ />
+          </LinkIconButton>
+        ) : (
+          <LinkIconButton
+            data-element-id="settings-openai-speech-show-advanced-button"
+            onClick={() => setShowAdvanced(true)}
+          >
+            <Trans id="NFIOKv" /* Advanced Options */ />
+          </LinkIconButton>
+        )}
+      </CenteredRow>
+      {showAdvanced ? (
+        <>
+          <Stack space="2">
+            <FieldLabel weight="semibold" fixed>
+              <Trans id="hDkkvu" /* Model: */ />
+            </FieldLabel>
+            <CompactSelectField
+              data-element-id="settings-openai-speech-model-select"
+              id="model"
+              variant="ringGrayPlain"
+              value={speechSettings?.openAISpeechModel ?? openAISpeechModel}
+              onChange={(event) =>
+                handleChangeSpeechSetting
+                  ? handleChangeSpeechSetting({
+                      openAISpeechModel: event.target.value,
+                    })
+                  : setOpenAISpeechModel(event.target.value)
+              }
+            >
+              <option value="tts-1">TTS</option>
+              <option value="tts-1-hd">{"TTS HD "}</option>
+            </CompactSelectField>
+          </Stack>
+          <Stack space="2">
+            <SliderFieldLabel>
+              <div>
+                <Trans
+                  id="UHgcpG"
+                  /* Speed: {0} */ values={{
+                    0: speechSettings?.openAISpeechSpeed ?? openAISpeechSpeed,
+                  }}
+                />
+              </div>
+              <UnderlineButton
+                data-element-id="settings-openai-speech-speed-reset-button"
+                onClick={() =>
+                  handleChangeSpeechSetting
+                    ? handleChangeSpeechSetting({
+                        openAISpeechSpeed: 1,
+                      })
+                    : setOpenAISpeechSpeed(1)
+                }
+              >
+                <Trans id="qRsPIT" /* Set default */ />
+              </UnderlineButton>
+            </SliderFieldLabel>
+            <Stack fullWidth>
+              <RangeSlider
+                data-element-id="settings-openai-speech-speed-input"
+                type="range"
+                className="transparent cursor-pointer appearance-none"
+                min={0.25}
+                max={4}
+                step={0.05}
+                value={speechSettings?.openAISpeechSpeed ?? openAISpeechSpeed}
+                onChange={(event) =>
+                  handleChangeSpeechSetting
+                    ? handleChangeSpeechSetting({
+                        openAISpeechSpeed: event.target.value,
+                      })
+                    : setOpenAISpeechSpeed(event.target.value)
+                }
+              />
+              <RangeEndLabels
+                start={<Trans id="w625t8" /* Slower */ />}
+                end={<Trans id="qmIOJX" /* Faster */ />}
+              />
+            </Stack>
+          </Stack>
+        </>
+      ) : null}
+    </Stack>
+  );
+}

@@ -1,1 +1,0 @@
-export const DEFAULT_SIDEBAR_COLOR_HUE = 221;

@@ -5,8 +5,10 @@ import fs from "node:fs";
 import path from "node:path";
 const root = path.resolve(process.argv[2] ?? "source");
 const hash = createHash("sha256");
-for (const rel of ["modules", "pages", "public", "styles", "next.config.mjs", "recovery.json"]) {
+// The folders after recovery.json hold the hand-maintained structure and do not exist in the recovery baseline, whose digest is unchanged.
+for (const rel of ["modules", "pages", "public", "styles", "next.config.mjs", "recovery.json", "application", "features", "services", "shared", "i18n"]) {
   const folder = path.join(root, rel);
+  if (!fs.existsSync(folder)) continue;
   const names = fs.statSync(folder).isDirectory()
     ? fs.readdirSync(folder, { recursive: true }).sort()
     : [""];

@@ -1,2 +1,2 @@
 import "../styles/site.css";
-export { default } from "../modules/AppProviders";
+export { default } from "../application/AppProviders.jsx";

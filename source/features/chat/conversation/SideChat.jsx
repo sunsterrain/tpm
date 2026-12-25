@@ -1,0 +1,174 @@
+import { CloseIcon } from "../../../shared/icons/CloseIcon.jsx";
+import { ArrowTurnRightIcon } from "../../../shared/icons/ArrowTurnRightIcon.jsx";
+import { EmbeddedChat } from "../sharing/EmbeddedChat.jsx";
+import { useAttachmentViewer } from "../../attachments/AttachmentAndImageViewer.jsx";
+import { i18n } from "@lingui/core";
+import { useEffect, useRef, useState } from "react";
+import { Stack } from "../../../shared/ui/Stack.jsx";
+import { Row } from "../../../shared/ui/Row.jsx";
+import { GrayDot } from "../../../shared/ui/common/GrayDot.jsx";
+import {
+  CloseSection,
+  SideChatArrowTile,
+  SideChatCloseButton,
+  SideChatWindowSection,
+} from "./SideChatElements.jsx";
+
+export function SideChat({
+  question,
+  position,
+  historyMessages,
+  modelID,
+  showModelPicker,
+  onModelChange,
+  onClose,
+}) {
+  const { attachmentRegistry } = useAttachmentViewer();
+  const [panelPosition, setPanelPosition] = useState(position);
+  const [rect, setRect] = useState({
+    width: 400,
+    height: 500,
+  });
+  const [isDragging, setIsDragging] = useState(false);
+  const [isResizing, setIsResizing] = useState(false);
+  const ref = useRef({
+    x: 0,
+    y: 0,
+  });
+  const resizeStartRef = useRef({
+    width: 0,
+    height: 0,
+    x: 0,
+    y: 0,
+  });
+  useEffect(() => {
+    setPanelPosition({
+      x: Math.min(position.x, window.innerWidth - 400 - 20),
+      y: Math.min(position.y, window.innerHeight - 500 - 20),
+    });
+  }, [position]);
+  useEffect(() => {
+    if (!isDragging) return;
+    const handleMousemove = (event) => {
+      setPanelPosition({
+        x: event.clientX - ref.current.x,
+        y: event.clientY - ref.current.y,
+      });
+    };
+    const handleMouseup = () => {
+      setIsDragging(false);
+    };
+    document.addEventListener("mousemove", handleMousemove);
+    document.addEventListener("mouseup", handleMouseup);
+    return () => {
+      document.removeEventListener("mousemove", handleMousemove);
+      document.removeEventListener("mouseup", handleMouseup);
+    };
+  }, [isDragging]);
+  useEffect(() => {
+    if (!isResizing) return;
+    const handleMousemove = (event) => {
+      const amount = event.clientX - resizeStartRef.current.x;
+      const height = event.clientY - resizeStartRef.current.y;
+      setRect({
+        width: Math.max(
+          300,
+          Math.min(800, resizeStartRef.current.width + amount),
+        ),
+        height: Math.max(
+          300,
+          Math.min(800, resizeStartRef.current.height + height),
+        ),
+      });
+    };
+    const handleMouseup = () => {
+      setIsResizing(false);
+    };
+    document.addEventListener("mousemove", handleMousemove);
+    document.addEventListener("mouseup", handleMouseup);
+    return () => {
+      document.removeEventListener("mousemove", handleMousemove);
+      document.removeEventListener("mouseup", handleMouseup);
+    };
+  }, [isResizing]);
+  const defaultInputText = `> ${question.replace(/\n/g, "\n> ")}
+
+`;
+  return (
+    <SideChatWindowSection
+      data-element-id="side-chat-window"
+      style={{
+        left: `${panelPosition.x}px`,
+        top: `${panelPosition.y}px`,
+        width: `${rect.width}px`,
+        height: `${rect.height}px`,
+      }}
+    >
+      <CloseSection
+        onMouseDown={(event) => {
+          setIsDragging(true);
+          ref.current = {
+            x: event.clientX - panelPosition.x,
+            y: event.clientY - panelPosition.y,
+          };
+        }}
+      >
+        <Row gap="1" align="none">
+          <GrayDot />
+          <GrayDot />
+          <GrayDot />
+        </Row>
+        {onClose && (
+          <SideChatCloseButton
+            data-element-id="side-chat-close-button"
+            onClick={(event) => {
+              event.stopPropagation();
+              onClose();
+            }}
+            aria-label={i18n._({
+              id: "yz7wBu" /* Close */,
+            })}
+          >
+            <CloseIcon />
+          </SideChatCloseButton>
+        )}
+      </CloseSection>
+      <Stack textSize="sm" growToFill fullWidth>
+        <EmbeddedChat
+          maxHeight={`${rect.height - 40}px`}
+          defaultModel={modelID}
+          showModelPicker={showModelPicker}
+          onModelChange={onModelChange}
+          withBorders={false}
+          showRegenerate={false}
+          emptyPlaceholder={i18n._({
+            id: "D45kN9" /* A side chat is not saved. It has the context of all the previous messages in the conversat... */,
+          })}
+          defaultInputText={defaultInputText}
+          implicitHistoryMessages={historyMessages}
+          initialAttachmentRegistry={attachmentRegistry}
+          onEscapeWithoutContent={() => {
+            onClose();
+          }}
+        />
+      </Stack>
+      <SideChatArrowTile
+        onMouseDown={(event) => {
+          event.stopPropagation();
+          setIsResizing(true);
+          resizeStartRef.current = {
+            width: rect.width,
+            height: rect.height,
+            x: event.clientX,
+            y: event.clientY,
+          };
+        }}
+        style={{
+          touchAction: "none",
+        }}
+      >
+        <ArrowTurnRightIcon className="scale-x-[-1] scale-y-[-1]" />
+      </SideChatArrowTile>
+    </SideChatWindowSection>
+  );
+}

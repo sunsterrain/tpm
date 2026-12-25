@@ -1,0 +1,84 @@
+import { load, JSON_SCHEMA } from "js-yaml";
+
+export const DEFAULT_MEMORY_QUERY_LIMIT = 20;
+export const parseMemoryPage = (text) => {
+  let frontmatter;
+  if (typeof text != "string" || text.length > 1e5)
+    throw Error("Memory page must be a string of at most 100000 characters.");
+  const match = text.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n|$)/);
+  if (!match)
+    throw Error(
+      "Memory page must start with YAML frontmatter containing title and description, enclosed in --- lines.",
+    );
+  try {
+    frontmatter = load(match[1], {
+      schema: JSON_SCHEMA,
+    });
+  } catch (error) {
+    throw Error(`Invalid memory frontmatter: ${error.message}`);
+  }
+  if (
+    !frontmatter ||
+    typeof frontmatter != "object" ||
+    Array.isArray(frontmatter)
+  )
+    throw Error(
+      "Memory frontmatter must be a mapping with title and description.",
+    );
+  for (const [fieldName, maxLength] of [
+    ["title", 100],
+    ["description", 300],
+  ]) {
+    const fieldText = frontmatter[fieldName];
+    if (
+      typeof fieldText != "string" ||
+      !fieldText.trim() ||
+      fieldText.length > maxLength ||
+      /[\r\n]/.test(fieldText)
+    )
+      throw Error(
+        `Memory ${fieldName} must be a single-line string of 1–${maxLength} characters.`,
+      );
+  }
+  const sliced = text.slice(match[0].length);
+  if (!sliced.trim())
+    throw Error(
+      "Memory page must contain a Markdown body after the frontmatter.",
+    );
+  return {
+    title: frontmatter.title.trim(),
+    description: frontmatter.description.trim(),
+    body: sliced,
+  };
+};
+
+export const getMemoryTitleAndDescription = (memory) => {
+  if (!memory)
+    return {
+      title: "",
+      description: "",
+    };
+  const { title, description } = parseMemoryPage(memory.detail);
+  return {
+    title,
+    description,
+  };
+};
+
+export const cloneMemoryList = (store) =>
+  (store || []).map((item) => ({
+    ...item,
+  }));
+
+export const matchesMemoryScope = (memoryScope, { scope, entityID }) =>
+  memoryScope.scope === scope &&
+  (scope === "global" || memoryScope.entityID === entityID);
+
+export const filterMemoriesByScopes = ({ store, scopes }) => {
+  const items = store || [];
+  return scopes
+    ? items.filter((item) =>
+        scopes.some((scope) => matchesMemoryScope(item, scope)),
+      )
+    : items;
+};

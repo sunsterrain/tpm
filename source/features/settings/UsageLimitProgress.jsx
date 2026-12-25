@@ -1,0 +1,84 @@
+import { LoadingSpinner } from "../../shared/icons/LoadingSpinner.jsx";
+import { InlineErrorMessage } from "../../shared/ui/InlineErrorMessage.jsx";
+import { useCallback, useEffect, useState } from "react";
+import { somethingWentWrongMessage } from "../../shared/constants/errorMessages.js";
+import { i18n } from "@lingui/core";
+import { Trans } from "@lingui/react";
+import { AdminLimitsProgressList } from "./AdminLimitsProgressList.jsx";
+import { Stack } from "../../shared/ui/Stack.jsx";
+import { CenteredRow } from "../../shared/ui/CenteredRow.jsx";
+import { NoUsageLimitsNote } from "./NoUsageLimitsNote.jsx";
+
+function useUsageLimitProgress({ userID } = {}) {
+  const url = userID
+    ? `/api/hosted/usage-limit-progress?userID=${encodeURIComponent(userID)}`
+    : "/api/hosted-users/usage-limit-progress";
+  const [responseData, setResponseData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [errorMessage, setErrorMessage] = useState("");
+  const refresh = useCallback(async () => {
+    setLoading(true);
+    setErrorMessage("");
+    try {
+      const response = await fetch(url);
+      if (!response.ok) {
+        const responseData = await response.json().catch(() => ({}));
+        setErrorMessage(
+          responseData.userMessage || i18n._(somethingWentWrongMessage),
+        );
+        return;
+      }
+      const responseData = await response.json();
+      if (!Array.isArray(responseData?.entities))
+        throw Error(i18n._(somethingWentWrongMessage));
+      setResponseData(responseData);
+    } catch (error) {
+      setErrorMessage(i18n._(somethingWentWrongMessage));
+      console.error(error);
+    } finally {
+      setLoading(false);
+    }
+  }, [url]);
+  useEffect(() => {
+    refresh();
+  }, [refresh]);
+  return {
+    data: responseData,
+    loading,
+    error: errorMessage,
+    refresh,
+  };
+}
+
+export function UsageLimitProgress({ userID }) {
+  const { data, loading, error, refresh } = useUsageLimitProgress({
+    userID,
+  });
+  const matches = data?.entities.length > 0;
+  return (
+    <Stack space="2">
+      {error ? <InlineErrorMessage message={error} /> : null}
+      {loading && !data ? (
+        <CenteredRow my="10">
+          <LoadingSpinner />
+        </CenteredRow>
+      ) : null}
+      {data && matches ? (
+        <AdminLimitsProgressList
+          entities={data.entities}
+          loading={loading}
+          onRefresh={refresh}
+        />
+      ) : null}
+      {data && !matches ? (
+        <NoUsageLimitsNote>
+          {userID ? (
+            <Trans id="2DlS4f" /* No usage limits apply to this user. */ />
+          ) : (
+            <Trans id="4ciclj" /* No usage limits apply to your account. */ />
+          )}
+        </NoUsageLimitsNote>
+      ) : null}
+    </Stack>
+  );
+}

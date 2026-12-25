@@ -1,0 +1,215 @@
+import { ThemedButton } from "../../shared/ui/ThemedButton.jsx";
+import { ConfirmationButton } from "../../shared/ui/ConfirmationButton.jsx";
+import { LabeledCheckbox } from "../../shared/ui/LabeledCheckbox.jsx";
+import { SearchInput } from "../../shared/ui/SearchInput.jsx";
+import { StyledTextInput } from "../../shared/ui/StyledTextInput.jsx";
+import { useEffect, useMemo, useState } from "react";
+import { PluginIcon } from "./PluginIcon.jsx";
+import { v4 as uuidv4 } from "uuid";
+import { AppDialog } from "../../shared/ui/Dialog.jsx";
+import { filterByTitleOrDescription } from "../../shared/utils/text.js";
+import { i18n } from "@lingui/core";
+import { Trans } from "@lingui/react";
+import { toast } from "react-hot-toast";
+import { Text } from "../../shared/ui/Text.jsx";
+import { Column } from "../../shared/ui/Column.jsx";
+import { Row } from "../../shared/ui/Row.jsx";
+import { SplitRow } from "../../shared/ui/SplitRow.jsx";
+import { Box } from "../../shared/ui/Box.jsx";
+import {
+  NoPluginsFoundSection,
+  PluginPresetPluginItem,
+  PluginPresetPluginList,
+  PresetDialogDescription,
+} from "./PluginPresetDialogElements.jsx";
+
+export function PluginPresetDialog({
+  preset,
+  onClose,
+  allPlugins,
+  onSave,
+  onDelete,
+}) {
+  const isOpen = preset !== null;
+  const isMissing = !preset?.id;
+  const [presetTitle, setPresetTitle] = useState("");
+  const [pluginUUIDs, setPluginUUIDs] = useState([]);
+  const [searchValue, setSearchValue] = useState("");
+  const [pluginUUIDs2, setPluginUUIDs2] = useState([]);
+  useEffect(() => {
+    if (preset) {
+      setPresetTitle(preset.title);
+      setPluginUUIDs(preset.pluginUUIDs);
+      setPluginUUIDs2(preset.pluginUUIDs);
+      setSearchValue("");
+    }
+  }, [preset]);
+  const sortedPlugins = useMemo(() => {
+    const matchingPlugins = filterByTitleOrDescription(allPlugins, searchValue);
+    return [
+      ...matchingPlugins.filter((plugin) => pluginUUIDs2.includes(plugin.uuid)),
+      ...matchingPlugins.filter(
+        (plugin) => !pluginUUIDs2.includes(plugin.uuid),
+      ),
+    ];
+  }, [allPlugins, searchValue, pluginUUIDs2]);
+  const matches = presetTitle.trim().length > 0 && pluginUUIDs.length > 0;
+  return (
+    <AppDialog
+      data-element-id="plugin-preset-dialog"
+      open={isOpen}
+      setOpen={onClose}
+      wide={true}
+      showCloseButton={false}
+      title={
+        isMissing
+          ? i18n._({
+              id: "08JbI8" /* New plugin preset */,
+            })
+          : i18n._({
+              id: "M5JYR6" /* Edit plugin preset */,
+            })
+      }
+    >
+      <PresetDialogDescription>
+        <Trans
+          id="S6mBhI" /* Select plugins, skills, or MCPs for this preset. */
+        />
+      </PresetDialogDescription>
+      <Column
+        as="form"
+        data-element-id="plugin-preset-form"
+        mt="4"
+        gap="3"
+        onSubmit={(event) => {
+          event.preventDefault();
+          if (matches) {
+            onSave({
+              id: preset.id || "pp-" + uuidv4(),
+              title: presetTitle.trim(),
+              pluginUUIDs,
+            });
+            toast.success(
+              i18n._({
+                id: "kr-qXe" /* Preset "{0}" saved */,
+                values: {
+                  0: presetTitle.trim(),
+                },
+              }),
+            );
+            onClose();
+          }
+        }}
+      >
+        <StyledTextInput
+          data-element-id="plugin-preset-name-input"
+          autoFocus={true}
+          value={presetTitle}
+          onChange={(event) => setPresetTitle(event.target.value)}
+          placeholder={i18n._({
+            id: "ppWQhV" /* Preset name, e.g. Research */,
+          })}
+        />
+        <SearchInput
+          data-element-id="plugin-preset-search-input"
+          type="search"
+          autoComplete="off"
+          value={searchValue}
+          onChange={(event) => setSearchValue(event.target.value)}
+          placeholder={i18n._({
+            id: "2nEemi" /* Search plugins, skills, MCP... */,
+          })}
+        />
+        <PluginPresetPluginList data-element-id="plugin-preset-plugin-list">
+          {sortedPlugins.length === 0 ? (
+            <NoPluginsFoundSection>
+              <Trans id="uLNH6C" /* No plugins found */ />
+            </NoPluginsFoundSection>
+          ) : null}
+          {sortedPlugins.map((plugin) => {
+            const isChecked = pluginUUIDs.includes(plugin.uuid);
+            return (
+              <PluginPresetPluginItem
+                data-element-id="plugin-preset-plugin-item"
+                data-element-key={plugin.uuid}
+                fill={isChecked ? "blue" : undefined}
+                hoverFill={isChecked ? undefined : "mist"}
+                key={plugin.uuid}
+              >
+                <LabeledCheckbox
+                  data-element-id="plugin-preset-plugin-checkbox"
+                  checked={isChecked}
+                  onChange={() => {
+                    const uuid = plugin.uuid;
+                    setPluginUUIDs((previousItems) =>
+                      previousItems.includes(uuid)
+                        ? previousItems.filter(
+                            (previousItem) => previousItem !== uuid,
+                          )
+                        : [...previousItems, uuid],
+                    );
+                  }}
+                />
+                <PluginIcon plugin={plugin} size="size6" />
+                <Text truncate scale="sm" tone="strong">
+                  {plugin.title}
+                </Text>
+              </PluginPresetPluginItem>
+            );
+          })}
+        </PluginPresetPluginList>
+        <SplitRow gap="2" pt="2">
+          <Box tone="soft" textSize="sm">
+            <Trans
+              id="R_3nkY"
+              /* {0} plugins selected */ values={{
+                0: pluginUUIDs.length,
+              }}
+            />
+          </Box>
+          <Row gap="2">
+            {isMissing ? null : (
+              <ConfirmationButton
+                data-element-id="plugin-preset-delete-button"
+                tone="danger"
+                rounded="xl"
+                weight="semibold"
+                scale="sm"
+                padding="narrow"
+                h="10"
+                className="hover:bg-red-50 dark:hover:bg-red-500/10"
+                defaultText={() => <Trans id="cnGeoo" /* Delete */ />}
+                onConfirmed={() => {
+                  onDelete(preset.id);
+                  toast.success(
+                    i18n._({
+                      id: "ZYqZpv" /* Preset "{0}" deleted */,
+                      values: {
+                        0: preset.title,
+                      },
+                    }),
+                  );
+                  onClose();
+                }}
+              />
+            )}
+            <ThemedButton
+              data-element-id="plugin-preset-cancel-button"
+              theme="light-slate"
+              onClick={onClose}
+            >
+              <Trans id="dEgA5A" /* Cancel */ />
+            </ThemedButton>
+            <ThemedButton
+              data-element-id="plugin-preset-save-button"
+              type="submit"
+              disabled={!matches}
+            >
+              <Trans id="tfDRzk" /* Save */ />
+            </ThemedButton>
+          </Row>
+        </SplitRow>
+      </Column>
+    </AppDialog>
+  );
+}

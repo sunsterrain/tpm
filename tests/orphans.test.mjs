@@ -38,7 +38,7 @@ test("reports unresolved literal imports and computed dynamic imports", () => {
   assert.deepEqual(r.computed, ["modules/A.jsx"]);
 });
 
-test("the active tree has no orphans", { skip: !fs.existsSync("source/modules") }, () => {
+test("the active tree has no orphans", { skip: !fs.existsSync("source/pages") }, () => {
   const r = findOrphans("source");
   assert.deepEqual(r.orphans, []);
   assert.deepEqual(r.unresolved, []);

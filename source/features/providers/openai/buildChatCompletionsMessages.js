@@ -1,0 +1,134 @@
+import { omitAnimatedGifImage } from "./OpenAIChatCompletionsAdapter.js";
+import { joinTextParts } from "../../chat/generation/ContextWindowTruncation.js";
+import { formatAttachmentDescription } from "../../attachments/AttachmentPromptFormatter.js";
+import { parseAttachmentWithCache } from "../../attachments/AttachmentTextExtraction.js";
+import { summarizeAttachmentSizes } from "../../attachments/attachmentUploads.js";
+
+export const buildChatCompletionsMessages = async ({
+  messages,
+  cacheController,
+  blobStorageController,
+  pdfSupported,
+  externalPDFURLSupported,
+  externalImageURLSupported = true,
+}) => {
+  const { totalSizeInMB } = summarizeAttachmentSizes(messages);
+  const _ = pdfSupported && totalSizeInMB <= 50;
+  const convertLocalAttachment = async (attachment) => {
+    let url;
+    if (attachment.metadata?.localBlobID) {
+      if (!blobStorageController)
+        throw Error(
+          "Blob file found but blobStorageController is not provided",
+        );
+      url = await blobStorageController.getBlobBase64(
+        attachment.metadata.localBlobID,
+        {
+          metadata: attachment.metadata,
+        },
+      );
+      if (!url)
+        throw Error(
+          `Unable to access the attachment "${attachment.metadata.name || ""}". Please try again or check your attachments.`,
+        );
+    } else if (!externalImageURLSupported && attachment.sync?.url) {
+      const { base64 } = await parseAttachmentWithCache(attachment, {
+        cacheController,
+        blobStorageController,
+      });
+      url = base64;
+    } else url = attachment.sync?.url || attachment.metadata.base64;
+    return {
+      type: "image_url",
+      image_url: {
+        url,
+        detail: "high",
+      },
+    };
+  };
+  return await Promise.all(
+    messages.map(async (message) => {
+      if (!Array.isArray(message.content)) return message;
+      if (["user", "tool"].includes(message.role)) {
+        const filtered = (
+          await Promise.all(
+            message.content.map(async (attachment) => {
+              const convertedPart = omitAnimatedGifImage(attachment);
+              if (convertedPart) return convertedPart;
+              if (attachment.type === "tm_image_file")
+                return await convertLocalAttachment(attachment);
+              if (["tm_text_file", "tm_blob_file"].includes(attachment.type)) {
+                if (
+                  _ &&
+                  message.role === "user" &&
+                  attachment.metadata?.fileFormat === "pdf" &&
+                  attachment.metadata?.size < 0x3200000
+                ) {
+                  let url;
+                  if (externalPDFURLSupported && attachment.sync?.url)
+                    url = attachment.sync.url;
+                  else {
+                    const { base64 } = await parseAttachmentWithCache(
+                      attachment,
+                      {
+                        rawPDF: true,
+                        cacheController,
+                        blobStorageController,
+                      },
+                    );
+                    url = base64;
+                  }
+                  return {
+                    type: "file",
+                    file: {
+                      filename: attachment.metadata?.name || "file.pdf",
+                      file_data: url,
+                    },
+                  };
+                }
+                const { text } = await parseAttachmentWithCache(attachment, {
+                  cacheController,
+                  blobStorageController,
+                });
+                return text
+                  ? {
+                      type: "text",
+                      text,
+                    }
+                  : {
+                      type: "text",
+                      text: formatAttachmentDescription(attachment),
+                    };
+              }
+              return attachment;
+            }),
+          )
+        ).filter(
+          (item) => typeof item.text != "string" || item.text.trim() !== "",
+        );
+        return {
+          ...message,
+          content: joinTextParts(filtered),
+        };
+      }
+      if (message.role === "assistant") {
+        const content = await Promise.all(
+          message.content.map(async (attachment) => {
+            const convertedPart = omitAnimatedGifImage(attachment);
+            return (
+              convertedPart ||
+              (attachment.type === "tm_image_file"
+                ? await convertLocalAttachment(attachment)
+                : attachment)
+            );
+          }),
+        );
+        return {
+          ...message,
+          content,
+        };
+      }
+      return message;
+    }),
+  );
+};

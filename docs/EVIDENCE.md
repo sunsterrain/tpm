@@ -280,3 +280,7 @@ Not verified: live AI providers, real cloud sync, licence activation and payment
 ## Tree `bh` (2026-12-25)
 
 Digest `2ddd547c37bcd26a1c3e7888386ec37841c894956009744ed7ef9be567db6779`. Unit tests 317 of 317, `check-tree` 2220 files and 0 issues, orphans 0, build, `npm test` (2701, 417, 2636 on both sides), `test-send` and `test-start` passed in the Linux sandbox (Node 24). A clean unpack with `npm ci` also built and had this digest. The full rebuild and `npm run test-account` have not been run on it.
+
+## After the baseline: feature folders and import loops (2026-12-25)
+
+Digest `deb07efefbbc4346100550638c7f5706fa7a2c2c7c26fc1d1df6c8c5b058b06d`. Unit tests 337 of 337, `audit-source` 2196 files and 0 issues, orphans 0, `check-architecture` (1 import loop of 7 files, widest call 246 props), build, `npm test` (2701, 417, 2636 on both sides), `test-send`, `test-models` and `test-start` passed in the Linux sandbox (Node 24). `source/` is maintained by hand from the tag `recovery-baseline` on, so this digest cannot be reproduced with `npm run recover`. Not run: `test-account`, `recover`.
