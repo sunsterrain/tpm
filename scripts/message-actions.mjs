@@ -7,6 +7,7 @@ import { isDeepStrictEqual } from "node:util";
 import { chromium } from "playwright";
 import { createServer } from "http-server";
 import { countCalls, progress, stepCounter } from "./progress.mjs";
+import { welcomeReady } from "./welcome.mjs";
 
 const [original, rebuilt = "source/out"] = process.argv.slice(2);
 if (!original) throw Error("Usage: node scripts/message-actions.mjs <original root> [rebuilt root]");
@@ -198,7 +199,7 @@ async function walk(root, browser, label) {
     progress(`${label}: opening the app`);
     await page.goto(origin, { waitUntil: "domcontentloaded" });
     const welcome = page.locator(`#headlessui-portal-root ${part("landing-try-free-button")}`).first();
-    await welcome.waitFor();
+    await welcomeReady(page, 30000);
     await page.waitForLoadState("networkidle");
     await welcome.click();
     await box.waitFor();

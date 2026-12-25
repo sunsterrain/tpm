@@ -3,6 +3,7 @@ import { chromium } from "playwright";
 import { createServer } from "http-server";
 import { countCalls, progress, stepCounter } from "./progress.mjs";
 import { read } from "./appearance.mjs";
+import { welcomeReady } from "./welcome.mjs";
 const browser = await chromium.launch({
   // Service worker requests can bypass Playwright routes. Only loopback goes direct.
   args: ["--proxy-server=http://127.0.0.1:1", "--proxy-bypass-list=localhost;127.0.0.1"],
@@ -106,7 +107,7 @@ async function inspect(root, label) {
         '#headlessui-portal-root [data-element-id="landing-try-free-button"]',
       )
       .first();
-    await button.waitFor({ timeout: 20000 });
+    await welcomeReady(page, 20000);
     await page.waitForLoadState("networkidle");
     const landing = await stableControls(page);
     done("landing page opened, buttons listed");

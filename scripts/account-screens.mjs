@@ -15,6 +15,7 @@ import { chromium } from "playwright";
 import { createServer } from "http-server";
 import { progress } from "./progress.mjs";
 import { read } from "./appearance.mjs";
+import { welcomeReady } from "./welcome.mjs";
 
 // The page runs on this fixed clock. It has to be ahead of the real date: the app gives the sign-in
 // cookie 180 days counted from the page's clock, and the browser drops it if that is already past.
@@ -253,7 +254,7 @@ export async function accountScreens(root, browser, [account, steps, own]) {
     page.on("dialog", (d) => d.accept());
     await page.goto(origin);
     const button = page.locator('#headlessui-portal-root [data-element-id="landing-try-free-button"]').first();
-    await button.waitFor({ timeout: 20000 });
+    await welcomeReady(page, 20000);
     await page.waitForLoadState("networkidle");
     await button.click();
     await page.locator(id("chat-input-textbox")).first().waitFor({ timeout: 20000 });

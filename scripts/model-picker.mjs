@@ -5,6 +5,7 @@ import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { createServer } from "http-server";
 import { countCalls, progress, stepCounter } from "./progress.mjs";
+import { welcomeReady } from "./welcome.mjs";
 
 const [original, rebuilt = "source/out"] = process.argv.slice(2);
 if (!original) throw Error("Usage: node scripts/model-picker.mjs <original root> [rebuilt root]");
@@ -65,7 +66,7 @@ async function walk(root, browser, label) {
     progress(`${label}: opening the app`);
     await page.goto(origin, { waitUntil: "domcontentloaded" });
     const welcome = page.locator('#headlessui-portal-root [data-element-id="landing-try-free-button"]').first();
-    await welcome.waitFor(); await page.waitForLoadState("networkidle"); await welcome.click();
+    await welcomeReady(page, 30000); await page.waitForLoadState("networkidle"); await welcome.click();
     await page.locator('[data-element-id="chat-input-textbox"]:visible').first().waitFor();
     await page.waitForLoadState("networkidle");
     await open(); await record("opened");

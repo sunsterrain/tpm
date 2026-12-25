@@ -9,6 +9,7 @@ import { pathToFileURL } from "node:url";
 import { chromium } from "playwright";
 import { createServer } from "http-server";
 import { progress } from "./progress.mjs";
+import { welcomeReady } from "./welcome.mjs";
 
 const ENDPOINT = "https://mock-openai.invalid/v1/chat/completions";
 const KEY = "sk-mock-not-a-real-key";
@@ -86,7 +87,7 @@ export async function sendMessage(root, browser) {
     progress(`${root}: 1 of 3, opening the app`);
     await page.goto(origin);
     const button = page.locator('#headlessui-portal-root [data-element-id="landing-try-free-button"]').first();
-    await button.waitFor({ timeout: 20000 });
+    await welcomeReady(page, 20000);
     await page.waitForLoadState("networkidle");
     progress(`${root}: 2 of 3, opening the chat`);
     await button.click();

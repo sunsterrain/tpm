@@ -296,3 +296,7 @@ Digest `fbef5a47c2c10300cc95ad900bfe0c857134b057a08e8adfb0b46df6e20e7635`. Run o
 ## Provider list dot, button sweep (2026-12-25)
 
 Digest `a78ee6d2134feb6dd18449361f78367de11e786fc2e658eed443075cc8bb5bdf`. Run on this tree: `typecheck`, `audit-source` 2225 files and 0 issues, orphans 0, `check-architecture` (0 violations, 0 loops), `check-props` 0 lost props (on the tree before it finds the two faults that were fixed). Short sweep cases ran against an older build only. Not run on this tree: build, unit tests, the full browser comparisons, `recover`. They go to the owner with `tpm-rebuild-14.zip`. Causes of the owner's 21 differences are in HANDOFF section 24.
+
+## Welcome dialog in the tests (2026-12-25)
+
+Same digest as above: only `scripts/` and documents changed. The owner's run of `tpm-rebuild-14.zip` had 9 differences, all from the welcome dialog staying open in one app; `plugins-switch-disabled` matched. After the fix, 14 short sweep cases match and `test-send` passed, on a build from before the dot fix. The full runs go to the owner with `tpm-rebuild-15.zip`. Cause and details are in HANDOFF section 24.

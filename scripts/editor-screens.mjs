@@ -6,6 +6,7 @@
 import { chromium } from "playwright";
 import { createServer } from "http-server";
 import { progress } from "./progress.mjs";
+import { tryForFree, welcomeReady } from "./welcome.mjs";
 
 const sweep = process.argv.includes("--sweep");
 const only = process.argv.find((arg) => arg.startsWith("--only="))?.slice("--only=".length) || "";
@@ -80,7 +81,7 @@ async function openApp(root) {
   const server = createServer({ root, cache: -1 });
   await new Promise((ready) => server.listen(0, "127.0.0.1", ready));
   const origin = `http://localhost:${server.server.address().port}`;
-  const newPage = async () => {
+  const openOnce = async () => {
     const context = await browser.newContext({ viewport: { width: 1400, height: 1000 } });
     await context.addInitScript(
       ([customModels, chatTags]) => {
@@ -102,24 +103,36 @@ async function openApp(root) {
     page.errors = [];
     page.on("pageerror", (error) => page.errors.push(error.message.slice(0, 150)));
     await page.goto(origin, { waitUntil: "domcontentloaded" });
-    await page.locator(`#headlessui-portal-root ${byID("landing-try-free-button")}`).click({ timeout: 60000 });
+    await welcomeReady(page);
+    await page.locator(tryForFree).first().click({ timeout: 10000 });
+    await page.waitForFunction(() => !document.querySelector("#headlessui-portal-root"), null, { timeout: 10000 });
     // Once the dialog has faded out the chat input sometimes gets the focus back and sometimes not, in both
-    // apps, and its placeholder depends on it. So it is focused here. A page that never gets this far is
-    // still compared, so it shows up as a difference.
-    const input = page.locator(byID("chat-input-textbox"));
-    await page
-      .waitForFunction(() => !document.querySelector("#headlessui-portal-root"), null, { timeout: 10000 })
-      .then(() => page.waitForTimeout(300)) // the app moves the focus itself in this time
-      .then(() => input.focus({ timeout: 5000 }))
-      .catch(() => {});
+    // apps, and its placeholder depends on it. So it is focused here.
+    await page.waitForTimeout(300); // the app moves the focus itself in this time
+    await page.locator(byID("chat-input-textbox")).focus({ timeout: 5000 });
     return page;
+  };
+  // A page that doesn't get to the chat is opened again. Every repeat is printed, and an app that never
+  // gets there fails the test.
+  const newPage = async () => {
+    for (let attempt = 1; ; attempt++) {
+      const contexts = browser.contexts();
+      try {
+        return await openOnce();
+      } catch (error) {
+        const reason = error.message.split("\n")[0];
+        for (const context of browser.contexts()) if (!contexts.includes(context)) await context.close();
+        if (attempt === 3) throw new Error(`${root} did not open: ${reason}`);
+        console.log(`  opening ${root} again, attempt ${attempt} failed: ${reason}`);
+      }
+    }
   };
   return { newPage, close: () => server.server.close() };
 }
 
-// The page as one line per element, once it has stopped changing. Class order, repeated and
-// empty classes, generated ids, the sale countdown and the two attributes that differ between library
-// versions are left out.
+// The page as one line per element, once it has stopped changing. Class order, repeated and empty
+// classes, generated ids, the random keys of new chats, the sale countdown and the two attributes that
+// differ between library versions are left out.
 async function pageText(page) {
   let last,
     text,
@@ -144,6 +157,7 @@ async function pageText(page) {
       .replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f-]{22}/g, "UUID")
       .replace(/\trole=presentation(?=\tstyle=min-width)/g, "")
       .replace(/\t(id=_rht_toaster|data-rht-toaster=)/g, "")
+      .replace(/(\tdata-element-id=[a-z-]*chat-item\tdata-element-key=)[^\t]+/g, "$1CHAT")
       .replace(/_r_[0-9a-z]+_|«r[0-9a-z]+»|:r[0-9a-z]+:/g, "ID")
       .replace(/\b\d+d \d+h \d+m \d+s\b/g, "COUNTDOWN");
     same = text === last ? same + 1 : 0;
@@ -230,11 +244,26 @@ function compare(name, left, right) {
 
 const apps = [await openApp(original), await openApp(rebuilt)];
 const both = async (name, steps) => [await runFlow(apps[0], steps, `${name}, original`), await runFlow(apps[1], steps, `${name}, rebuilt`)];
-if (!sweep) for (const [name, steps] of Object.entries(flows)) compare(name, ...(await both(name, steps)));
+const check = async (name, label, steps) => {
+  const shots = await both(label, steps).catch((error) => error);
+  if (Array.isArray(shots)) return compare(name, ...shots);
+  failures++;
+  console.log(`${name}: NOT COMPARED, ${shots.message.split("\n")[0]}`);
+};
+if (!sweep) for (const [name, steps] of Object.entries(flows)) await check(name, name, steps);
 else {
   const visibleIDs = (page, within) =>
     page.locator(`${within}:visible:enabled`).evaluateAll((all) => [...new Set(all.map((one) => one.dataset.elementId).filter(Boolean))]);
   const buttons = "button[data-element-id], [role=button][data-element-id]";
+  // The chat sidebar starts closed, but its buttons are on the page. They need one more click to be reached.
+  const outOfReach = (page, id) =>
+    page
+      .locator(byID(id))
+      .first()
+      .evaluate((button) => {
+        const { x, y, width, height } = button.getBoundingClientRect();
+        return !button.contains(document.elementFromPoint(x + width / 2, y + height / 2));
+      });
   const page = await apps[0].newPage();
   await pageText(page);
   const tabs = (await visibleIDs(page, "[data-element-id^=workspace-tab-]")).filter((id) => id !== "workspace-tab-chat");
@@ -251,13 +280,16 @@ else {
     const ids = [];
     for (const selector of buttons.split(", ")) ids.push(...(await visibleIDs(page, selector)));
     const fresh = ids.filter((one) => !seen.has(one) && !one.startsWith("workspace-tab-"));
+    const hidden = new Set();
+    if (!tab) for (const id of fresh) if (await outOfReach(page, id)) hidden.add(id);
     for (const [index, id] of fresh.entries()) {
       seen.add(id);
       if (!id.includes(only)) continue;
       const label = `${place}, button ${index + 1} of ${fresh.length}`;
-      compare(`${tab || "start"} > ${id}`, ...(await both(label, [...(tab ? [["click", tab]] : []), ["click", id]])));
+      const first = tab || (hidden.has(id) && "workspace-bar");
+      await check(`${tab || "start"} > ${id}`, label, [...(first ? [["click", first]] : []), ["click", id]]);
     }
-    if (tab && !ids.length && !only) compare(tab, ...(await both(place, [["click", tab]])));
+    if (tab && !ids.length && !only) await check(tab, place, [["click", tab]]);
   }
   const pressed = [...seen].filter((id) => id.includes(only)).length;
   console.log(`${pressed} buttons on ${tabs.length + 1} tabs`);

@@ -156,7 +156,7 @@ Section 24 has the detail.
 
 1. **Run the checks.** The last round changed the message view, account security, cloud subscription, plugin and agent editors, composer dialogs, canvas editor and chat search. Section 24 lists what has not been run since.
 2. **Try by hand what no test covers:** the canvas editor (images, custom blocks, switching to Markdown and back), highlighted matches in chat search, importing and resetting settings.
-3. **Run the button sweep again.** The owner's run had 20 differences in 61 cases. All first differences are explained and fixed, but each case stops at its first one, so later ones could still appear. See section 24.
+3. **Run the button sweep again.** The owner's run on `tpm-rebuild-14.zip` had 8 differences in 61 cases, all with one cause in the test, now fixed. Eleven start screen buttons are really pressed for the first time, so new differences are possible there. See section 24.
 4. **Feature components still in `shared/ui`.** Move one when the code around it changes.
 5. **Optional: TypeScript file by file.** The types are there; the application is still JavaScript.
 6. **Optional: names.** `isAppDialogOpen` and `setOpenLicenseKey` in `useChatWorkspaceView.js`, `ApplicationConstants` (a single number), the `MemoryCommandRuntime_*` constants.
@@ -494,11 +494,11 @@ Two pairs of icons had the same name and different drawings. They are kept apart
 
 ### Checked on this tree
 
-Digest `a78ee6d2134feb6dd18449361f78367de11e786fc2e658eed443075cc8bb5bdf`. Only the quick checks were run: `typecheck`, `audit-source` (2225 files, 0 issues), `orphans` (0), `check-architecture`, `check-props`.
+Digest `a78ee6d2134feb6dd18449361f78367de11e786fc2e658eed443075cc8bb5bdf` (the same in `tpm-rebuild-14.zip` and `tpm-rebuild-15.zip`; only tests and documents changed). Only the quick checks were run: `typecheck`, `audit-source` (2225 files, 0 issues), `orphans` (0), `check-architecture`, `check-props`.
 
 ### Not run on this tree
 
-`build`, `test-unit`, `npm test`, `test-send`, `test-models`, `test-messages`, `test-editors`, `test-start`, `test-account`, `recover`, and a clean unpack. The owner runs builds and tests from now on: finish the code changes, hand over the package with the commands, and wait for the results.
+In full by the assistant: `build`, `test-unit`, `npm test`, `test-models`, `test-messages`, `test-editors`, `test-start`, `test-account`, `recover`, and a clean unpack. The owner has built it and run `test-editors` (below). The owner runs builds and tests from now on: finish the code changes, hand over the package with the commands, and wait for the results.
 
 ### Button sweep, 2026-12-25
 
@@ -513,7 +513,19 @@ The owner ran `test-editors` before the last source change. The plugin editor ma
 
 The last one is a quirk of the original that the rebuild keeps. `refreshChats` in `useChatWorkspaceRecord.js` sets a flag inside a state updater and reads it straight after, so the tags of the sample chats are saved only when React runs the updater at once. With a slowed processor the original saved them in 3 of 4 starts and the rebuild in 2 of 4. When it goes wrong, tags can be missing from the sidebar filter. Fixing it would be a change in behaviour, so it is the owner's choice.
 
-After the test changes, three short sweep cases that had differed match (`chat-header-temporary-chat-button`, `chat-folder-new-chat-button`, `settings-data-calculate-button`). They ran against a build from before the dot fix, and `plugins-switch-disabled` still differed there, as it should. The dot fix has not been seen in a browser.
+After the test changes, three short sweep cases that had differed match (`chat-header-temporary-chat-button`, `chat-folder-new-chat-button`, `settings-data-calculate-button`). They ran against a build from before the dot fix, and `plugins-switch-disabled` still differed there, as it should.
+
+### Second button sweep, 2026-12-25
+
+The owner ran both commands on `tpm-rebuild-14.zip`: the agent editor matched (10 steps), the plugin editor differed at the start, and the sweep had 8 differences in 61 cases. `plugins-switch-disabled` matched, so the dot fix is confirmed.
+
+**Cause of all nine:** the welcome dialog had stayed open in one of the two apps. A click on "Try for free" while the dialog is still sliding in can close it for the app and leave it on the screen for good; a second click does nothing. In the owner's results this happened in both apps. In the sandbox it was reproduced once, in the rebuild; about 20 tries on the original did not hit it. The rebuild keeps this behaviour.
+
+**Fix, in the tests only:** `welcomeReady` in [welcome.mjs](scripts/welcome.mjs) waits until the dialog has stopped moving. Every browser test that clicks the button uses it; new ones should too. `test-editors` also checks that the dialog has gone, opens the app again if not (up to 3 times), and reports `NOT COMPARED` instead of comparing a wrong screen.
+
+**Eleven start screen cases tested nothing.** They ended with "1 not possible in either" because the chat sidebar starts closed. The sweep now opens it first, and ignores the random ids of new chats.
+
+Tried in short runs, on a build from before the dot fix: 14 sweep cases match (among them `plugins-list-item`, the sidebar and chat folder buttons, `models-detail-delete`); `test-send` passed; the other changed tests were only started, to see that they get past the welcome dialog. The full runs are the owner's.
 
 ### Run on earlier states of this round
 
