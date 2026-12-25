@@ -1,6 +1,7 @@
 import { GenIcon } from "react-icons";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Preformatted } from "../components/ui/Preformatted.jsx";
+
+import { RawContentText } from "./ReactIconsSingleGlyphElements.jsx";
 export function ReactIconsSingleGlyph(props) {
   return GenIcon({
     tag: "svg",
@@ -29,19 +30,7 @@ export function ReactIconsSingleGlyph(props) {
 function RawContentPreview({ rawContent, style }) {
   return (
     <Stack pb="6">
-      <Preformatted
-        style={style}
-        fill="grayZinc"
-        line="zinc"
-        scale="sm"
-        rounded="base"
-        mb="2"
-        padding="4"
-        border
-        scroll="auto"
-      >
-        {rawContent}
-      </Preformatted>
+      <RawContentText style={style}>{rawContent}</RawContentText>
     </Stack>
   );
 }

@@ -7,11 +7,11 @@ import {
   setMfaVerificationState,
 } from "../account/MfaVerificationForm.jsx";
 function useMfaVerificationStatus({ enabled }) {
-  const [state, setState] = useState(MfaVerificationForm);
+  const [storedValue, setStoredValue] = useState(MfaVerificationForm);
   useEffect(() => {
     if (!enabled) return;
     let isCancelled = false;
-    const updateState = (event) => setState(event.detail);
+    const updateState = (event) => setStoredValue(event.detail);
     window.addEventListener(MFA_STATUS_CHANGED_EVENT, updateState);
     handlePathBody({
       path: "",
@@ -19,7 +19,7 @@ function useMfaVerificationStatus({ enabled }) {
     }).then(({ ok, json }) => {
       if (!isCancelled && ok) {
         setMfaVerificationState(json);
-        setState(json);
+        setStoredValue(json);
       }
     });
     return () => {
@@ -27,6 +27,6 @@ function useMfaVerificationStatus({ enabled }) {
       window.removeEventListener(MFA_STATUS_CHANGED_EVENT, updateState);
     };
   }, [enabled]);
-  return state;
+  return storedValue;
 }
 export { useMfaVerificationStatus };

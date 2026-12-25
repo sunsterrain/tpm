@@ -1,12 +1,13 @@
 import { useTheme } from "../../Theme.jsx";
-import { Button } from "../../components/ui/Button.jsx";
+
 import { MoonIcon, SunIcon } from "../../icons/ReactIconsSevenGlyphPack.jsx";
 import { i18n } from "@lingui/core";
 import { SystemThemeIcon } from "../SystemThemeIcon.jsx";
+import { DarkModeButtonFrame } from "./DarkModeButtonElements.jsx";
 export function DarkModeButton() {
   const { themeMode, setThemeMode } = useTheme();
   return (
-    <Button
+    <DarkModeButtonFrame
       onClick={() =>
         setThemeMode(
           themeMode === "light"
@@ -18,17 +19,6 @@ export function DarkModeButton() {
       }
       type="button"
       data-element-id="dark-mode-button"
-      rounded="md"
-      layout="rowCenter"
-      transition="all"
-      scale="xs"
-      padding="mini"
-      cursor="default"
-      tone="white"
-      fill="whiteGlassStrong"
-      group
-      spaceX="2"
-      className="hover:bg-white/40"
     >
       {themeMode === "dark" ? (
         <MoonIcon
@@ -55,6 +45,6 @@ export function DarkModeButton() {
           className="w-4 h-4"
         />
       ) : null}
-    </Button>
+    </DarkModeButtonFrame>
   );
 }

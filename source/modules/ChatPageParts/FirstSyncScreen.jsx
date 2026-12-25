@@ -13,6 +13,10 @@ import { InitialSync } from "./InitialSync.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { Box } from "../components/ui/Box.jsx";
+import {
+  FirstSyncBackdrop,
+  SignedInAsCard,
+} from "./FirstSyncScreenElements.jsx";
 export function FirstSyncScreen({ open }) {
   const { user, logout } = useHostedUser();
   const { syncStatus } = useSession();
@@ -54,12 +58,7 @@ export function FirstSyncScreen({ open }) {
             leaveFrom="opacity-100"
             leaveTo="opacity-0"
           >
-            <Box
-              position="fixed"
-              fill="white"
-              edges="all"
-              className="dark:bg-gray-950 sm:bg-gray-50 sm:dark:bg-gray-900"
-            />
+            <FirstSyncBackdrop className="dark:bg-gray-950 sm:bg-gray-50 sm:dark:bg-gray-900" />
           </TransitionChild>
           <Box position="fixed" overflow="yAuto" edges="all">
             <CenteredRow className="min-h-full" padding="4" paddingSm="6">
@@ -85,16 +84,7 @@ export function FirstSyncScreen({ open }) {
                     }
                     footer={
                       email || matches ? (
-                        <Box
-                          tone="grayMuted"
-                          textSize="xs"
-                          textAlign="center"
-                          mt="8"
-                          pt="4"
-                          borderTop
-                          line="grayFaint"
-                          className="dark:border-gray-800"
-                        >
+                        <SignedInAsCard>
                           {email ? (
                             <Trans
                               id="fLuooo"
@@ -115,7 +105,7 @@ export function FirstSyncScreen({ open }) {
                               <Trans id="FgAxTj" /* Log out */ />
                             </LinkButton>
                           ) : null}
-                        </Box>
+                        </SignedInAsCard>
                       ) : null
                     }
                   />

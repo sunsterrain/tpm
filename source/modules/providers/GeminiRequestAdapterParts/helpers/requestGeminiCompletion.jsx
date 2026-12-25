@@ -490,9 +490,8 @@ export async function requestGeminiCompletion({
             message._reasoning_finish = Date.now();
           }
           onStreamTextChunk(message);
-          match = (pendingText = pendingText.substring(match[0].length)).match(
-            SSE_DATA_REGEX,
-          );
+          pendingText = pendingText.substring(match[0].length);
+          match = pendingText.match(SSE_DATA_REGEX);
         }
       }
     } catch (error) {
@@ -526,10 +525,10 @@ export async function requestGeminiCompletion({
       }
     }
   } else {
-    const data = await response.json();
+    const json = await response.json();
     message = {
       role: "assistant",
-      ...parseGeminiCandidates(data),
+      ...parseGeminiCandidates(json),
     };
   }
   const textAnnotations = handleGroundingMetadataTextContent({
@@ -555,14 +554,13 @@ export async function requestGeminiCompletion({
     const estimateTokenCountMemoizedResult = estimateTokenCountMemoized(
       message?.content,
     );
-    const estimateTokenCountMemoizedResult2 = estimateTokenCountMemoized(
+    const promptTokens = estimateTokenCountMemoized(
       messages.map((message) => message.content).join("\n"),
     );
     usage = {
       completion_tokens: estimateTokenCountMemoizedResult,
-      prompt_tokens: estimateTokenCountMemoizedResult2,
-      total_tokens:
-        estimateTokenCountMemoizedResult + estimateTokenCountMemoizedResult2,
+      prompt_tokens: promptTokens,
+      total_tokens: estimateTokenCountMemoizedResult + promptTokens,
     };
   }
   return {

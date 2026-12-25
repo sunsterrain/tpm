@@ -17,15 +17,21 @@ import { ProviderFormField } from "./ProviderFormField.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredActions } from "../components/ui/CenteredActions.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
-import { Heading } from "../components/ui/Heading.jsx";
+
 import { TextLink } from "../components/ui/TextLink.jsx";
-import { Button } from "../components/ui/Button.jsx";
+
 import { ActionButton } from "../components/ui/ActionButton.jsx";
-import { Box } from "../components/ui/Box.jsx";
+
+import { BoldErrorMessage } from "../components/layout/BoldErrorMessage.jsx";
+import {
+  ApiKeyErrorText,
+  ApiKeysProviderCancelButton,
+  EnterYourApiKeyHeading,
+} from "./ApiKeyProvidersElements.jsx";
 export const ApiKeyProviders = ({ providerID, onCompleted }) => {
   const { getProviderInfoByID, getProviderSettingsByID } = useProviders();
   const [autoFocus, setAutoFocus] = useState(false);
-  const [text, setText] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
   const [isDisabled, setIsDisabled] = useState(false);
   const [showCenteredRow, setShowCenteredRow] = useState(false);
   const [draftSettings, setDraftSettings] = useState({});
@@ -33,12 +39,12 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
   const providerInfoByID = getProviderInfoByID(providerID);
   const handleClick = async () => {
     setDraftSettings({});
-    setText("");
+    setErrorMessage("");
     setAutoFocus(true);
   };
   const [providerSettings, setProviderSettings] = useProviderSettings({});
   const saveApiKeys = async () => {
-    setText("");
+    setErrorMessage("");
     setIsDisabled(true);
     try {
       const providerEndpoints = resolveProviderEndpoints({
@@ -83,7 +89,7 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
       setIsDisabled(false);
       return true;
     } catch (error) {
-      setText(
+      setErrorMessage(
         error.message ||
           i18n._({
             id: "MLMCnb" /* Could not connect to the API from your browser. This could be a network issue or adblock.... */,
@@ -117,16 +123,16 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
   const setOpen = () => {
     setDraftSettings({});
     setAutoFocus(false);
-    setText("");
+    setErrorMessage("");
   };
   if (providerInfoByID) {
     return (
       <>
         {showCenteredRow ? (
           <CenteredRow>
-            <Stack tone="successLight" textSize="sm" weight="semibold" my="2">
+            <BoldErrorMessage tone="successLight">
               <Trans id="f0rbKh" /* Awesome! You can start chatting now! */ />
-            </Stack>
+            </BoldErrorMessage>
             <ConfettiExplosion />
           </CenteredRow>
         ) : null}
@@ -146,14 +152,7 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
             data-element-id="api-keys-provider-form"
             onSubmit={handleSubmit}
           >
-            <Heading
-              align="center"
-              scale="xl"
-              weight="bold"
-              layout="row"
-              extraClassName="justify-center"
-              gap="2"
-            >
+            <EnterYourApiKeyHeading>
               <ModelAndProviderIcons defaultURL={providerInfoByID.iconURL} />{" "}
               <span>
                 <Trans
@@ -164,7 +163,7 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
                 />
                 :
               </span>
-            </Heading>
+            </EnterYourApiKeyHeading>
             <Stack mt="8">
               <Trans
                 id="7Ejg2r"
@@ -219,10 +218,8 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
                 autoFocus={autoFocus}
               />
             </Stack>
-            {text ? (
-              <Box textSize="sm" mt="4" tone="error" breakAll>
-                {text}
-              </Box>
+            {errorMessage ? (
+              <ApiKeyErrorText>{errorMessage}</ApiKeyErrorText>
             ) : null}
             <CenteredActions mt="4" spaceX="2">
               <ActionButton
@@ -239,25 +236,16 @@ export const ApiKeyProviders = ({ providerID, onCompleted }) => {
                   <Trans id="S7g7Xb" /* Test & Save */ />
                 </span>
               </ActionButton>
-              <Button
+              <ApiKeysProviderCancelButton
                 data-element-id="api-keys-provider-cancel-button"
                 type="button"
                 disabled={isDisabled}
                 onClick={setOpen}
-                layout="inlineRow"
-                padding="md"
-                scale="sm"
-                weight="medium"
-                rounded="md"
-                tone="captionGray"
-                focusRing
-                extraClassName="focus:ring-blue-500"
-                gap="space1"
               >
                 <span>
                   <Trans id="dEgA5A" /* Cancel */ />
                 </span>
-              </Button>
+              </ApiKeysProviderCancelButton>
             </CenteredActions>
             <Stack mt="4" textSize="xs" textAlign="center">
               <Trans

@@ -5,7 +5,7 @@ import { DevicesIcon } from "../Dialog.jsx";
 import { CloudIcon } from "../icons/ReactIconsLargeSolidPack.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import { RadioGroup, Radio } from "@headlessui/react";
+
 import { useEffect, useState } from "react";
 import { Text } from "../components/ui/Text.jsx";
 import { InlineRow } from "../components/ui/InlineRow.jsx";
@@ -14,7 +14,27 @@ import { BulletList } from "../components/common/BulletList.jsx";
 import { RedStrong } from "../components/common/RedStrong.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { ActionButton } from "../components/ui/ActionButton.jsx";
-import { CheckCircleIcon } from "@heroicons/react/20/solid";
+
+import { LicenseKeyDisplay } from "../components/layout/LicenseKeyDisplay.jsx";
+import {
+  AvailableOnThisDeviceText,
+  DataModeCheckIcon,
+  DataModeItemRadio,
+  DataModeListRadioGroup,
+  DataModeOutline,
+  DataModeTitle,
+  RecommendedText,
+} from "./DataModeSelectionElements.jsx";
+function formatBytes(byteCount) {
+  if (byteCount === 0) return "0 B";
+  const unitIndex = Math.floor(Math.log(byteCount) / Math.log(1024));
+  return (
+    parseFloat((byteCount / Math.pow(1024, unitIndex)).toFixed(1)) +
+    " " +
+    ["B", "KB", "MB", "GB", "TB"][unitIndex]
+  );
+}
+
 export function DataModeSelection({
   licensePayload,
   savedLicenseKey,
@@ -47,12 +67,12 @@ export function DataModeSelection({
   const [dataMode, setDataMode] = useState(items[0]);
   const [showLoadingSpinner, setShowLoadingSpinner] = useState(false);
   const [isChecked, setIsChecked] = useState(false);
-  const [state, setState] = useState(null);
+  const [availableBytes, setAvailableBytes] = useState(null);
   useEffect(() => {
     try {
       if (navigator.storage && navigator.storage.estimate) {
         navigator.storage.estimate().then((result) => {
-          setState(result.quota - result.usage);
+          setAvailableBytes(result.quota - result.usage);
         });
       }
     } catch (error) {
@@ -70,86 +90,49 @@ export function DataModeSelection({
         <legend className="text-lg font-bold text-center">
           <Trans id="KrokRF" /* Choose how your data is stored */ />
         </legend>
-        <RadioGroup
+        <DataModeListRadioGroup
           data-element-id="data-mode-list"
           value={dataMode}
           onChange={setDataMode}
-          className="mt-6 grid grid-cols-1 gap-y-6 sm:grid-cols-2 sm:gap-x-4"
         >
           {items.map((item) => (
-            <Radio
+            <DataModeItemRadio
               data-element-id="data-mode-item"
               data-element-key={item.id}
               value={item}
               aria-label={item.title}
               aria-description={`${item.description}`}
-              className="group relative flex cursor-pointer rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 p-4 shadow-sm focus:outline-none data-[focus]:border-blue-600 data-[focus]:ring-2 data-[focus]:ring-blue-600"
               key={item.id}
             >
               <Text flex grow>
                 <Text flex column>
-                  <Text
-                    layout="rowStart"
-                    gap="2"
-                    scale="sm"
-                    weight="medium"
-                    tone="grayStrong"
-                  >
+                  <DataModeTitle>
                     {item.icon()}
                     <span>{item.title}</span>
-                  </Text>
+                  </DataModeTitle>
                   <InlineRow mt="1" scale="sm" tone="captionGray">
                     {item.description}
                   </InlineRow>
                   {item.recommended ? (
-                    <Text
-                      scale="xs"
-                      weight="semibold"
-                      mt="1"
-                      tone="accentLight"
-                    >
+                    <RecommendedText>
                       <Trans id="WEYdDv" /* Recommended */ />
                       {" ⋅ "}
                       <Trans id="E4xoys" /* 50 MB Free */ />
-                    </Text>
+                    </RecommendedText>
                   ) : null}
-                  {item.id === "local" && state !== null ? (
-                    <Text scale="xs" weight="semibold" mt="1" tone="warning">
-                      {(function (byteCount) {
-                        if (byteCount === 0) return "0 B";
-                        const unitIndex = Math.floor(
-                          Math.log(byteCount) / Math.log(1024),
-                        );
-                        return (
-                          parseFloat(
-                            (byteCount / Math.pow(1024, unitIndex)).toFixed(1),
-                          ) +
-                          " " +
-                          ["B", "KB", "MB", "GB", "TB"][unitIndex]
-                        );
-                      })(state)}{" "}
+                  {item.id === "local" && availableBytes !== null ? (
+                    <AvailableOnThisDeviceText>
+                      {formatBytes(availableBytes)}{" "}
                       <Trans id="4jM5os" /* available on this device */ />
-                    </Text>
+                    </AvailableOnThisDeviceText>
                   ) : null}
                 </Text>
               </Text>
-              <CheckCircleIcon
-                aria-hidden="true"
-                className={
-                  "h-5 w-5 text-blue-500 [.group:not([data-checked])_&]:invisible"
-                }
-              />
-              <Text
-                aria-hidden="true"
-                rounded="lg"
-                position="absolute"
-                line="transparent"
-                clickThrough
-                className="-inset-px border-2 group-data-[focus]:border group-data-[checked]:border-blue-600"
-              />
-            </Radio>
+              <DataModeCheckIcon aria-hidden="true" />
+              <DataModeOutline aria-hidden="true" />
+            </DataModeItemRadio>
           ))}
-        </RadioGroup>
+        </DataModeListRadioGroup>
       </fieldset>
       {dataMode?.id === "cloud" ? (
         <Stack py="4">
@@ -241,19 +224,13 @@ export function DataModeSelection({
                 }}
               />
             </Stack>
-            <Stack
+            <LicenseKeyDisplay
               data-element-id="data-mode-copy-license-key-button"
-              textAlign="center"
-              textSize="lg"
-              weight="bold"
               fill="grayMist"
-              padding="2"
-              rounded="md"
-              extraClassName="dark:bg-gray-700"
               onClick={() => navigator.clipboard.writeText(savedLicenseKey)}
             >
               {savedLicenseKey}
-            </Stack>
+            </LicenseKeyDisplay>
             <Stack my="2">
               <Trans
                 id="d_uOLs"

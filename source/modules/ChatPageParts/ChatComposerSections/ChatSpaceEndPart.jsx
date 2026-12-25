@@ -1,6 +1,5 @@
 import { Stack } from "../../components/ui/Stack.jsx";
-import { CenteredActions } from "../../components/ui/CenteredActions.jsx";
-import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
+
 import { Trans } from "@lingui/react";
 import { PencilFilledIcon } from "../../ChatPage.jsx";
 import { CaretDownIcon } from "../../icons/ReactIconsMediumPack.jsx";
@@ -8,12 +7,29 @@ import { isChatFeatureEnabled } from "../../ChatUtilities.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { InputRow } from "./InputRow.jsx";
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
+import {
+  ComposerHintRow,
+  DropFilesHereCenteredActions,
+  EditMessageLabel,
+} from "./ChatSpaceEndPartElements.jsx";
+function hasPromptVariables(contentText) {
+  const draftText =
+    typeof contentText == "string"
+      ? contentText
+      : Array.isArray(contentText)
+        ? contentText.find((item) => item.type === "text")?.text
+        : "";
+  if (!draftText) return false;
+  const match = draftText.match(/{{(.*?)}}/g);
+  return !!match && !!(match.length > 1);
+}
+
 export function ChatSpaceEndPart({
   allowChangeModel,
   allowToShowCostEstimation,
   appendReplyAndSubmit,
   buttonRef,
-  buttonRef2,
+  characterListButtonRef,
   selectModel,
   focusTextInput,
   ensureReadyToSend,
@@ -47,14 +63,14 @@ export function ChatSpaceEndPart({
   handleMessageContentUpdate,
   hasUsageLimits,
   cancelEditing,
-  handleThemedButtonClick2,
+  stopGenerators,
   handleAttachmentsParsed,
   handleSelected,
   setEnabled,
   hiddenInputActions,
   inert,
   isChatFeatureEnabledResult3: isChatFeatureEnabledResult,
-  isChatFeatureEnabledResult4,
+  isChatFeatureEnabledResult: isChatFeatureEnabledResult4,
   isDragActive,
   hasDraftContent,
   hasOutputSettings,
@@ -89,12 +105,12 @@ export function ChatSpaceEndPart({
   setIsInputMultiline,
   setHiddenInputActions,
   setIsOpen,
-  setIsOpen4,
-  setIsOpen6,
+  setIsChatLimitsDialogOpen,
+  setIsPromptPreviewOpen,
   setOpenEditorClicked,
   setSelectedPrompt,
   setDraftAttachments,
-  showEstimatedCost2: showEstimatedCost,
+  showEstimatedCost,
   showFirstMsgTooltip,
   sidebarOpen,
   draftAttachments,
@@ -110,27 +126,12 @@ export function ChatSpaceEndPart({
   return (
     <div data-element-id="chat-space-end-part" className="pb-safe">
       {edittingIndex > -1 ? (
-        <Stack
-          data-element-id="edit-message-label"
-          layout="inline"
-          align="center"
-          justify="center"
-          gap="1"
-          textSize="xs"
-          weight="normal"
-          px="3"
-          py="1"
-          truncate
-          fitWidth
-          tone="white"
-          fill="accent"
-          className="rounded-ss-lg rounded-se-lg leading-4"
-        >
+        <EditMessageLabel data-element-id="edit-message-label">
           <span>
             <Trans id="QjH-ZX" /* Edit message */ />
           </span>
           <PencilFilledIcon className="w-3 h-3 shrink-0" />
-        </Stack>
+        </EditMessageLabel>
       ) : null}
       <div
         {...getRootProps()}
@@ -144,19 +145,12 @@ export function ChatSpaceEndPart({
         )}
       >
         {isDragActive ? (
-          <CenteredActions
-            className="border-dashed border-2 border-gray-500"
-            rounded="lg"
-            padding="4"
-            extraClassName="text-gray-500"
-            weight="medium"
-            gap="2"
-          >
+          <DropFilesHereCenteredActions>
             <CaretDownIcon className="w-6 h-6 animate-bounce" />
             <span>
               <Trans id="jZbL7w" /* Drop files here... */ />
             </span>
-          </CenteredActions>
+          </DropFilesHereCenteredActions>
         ) : null}
         <Stack data-element-id="message-input" fullWidth>
           <InputRow
@@ -164,7 +158,7 @@ export function ChatSpaceEndPart({
             allowToShowCostEstimation={allowToShowCostEstimation}
             appendReplyAndSubmit={appendReplyAndSubmit}
             buttonRef={buttonRef}
-            buttonRef2={buttonRef2}
+            characterListButtonRef={characterListButtonRef}
             selectModel={selectModel}
             focusTextInput={focusTextInput}
             ensureReadyToSend={ensureReadyToSend}
@@ -195,14 +189,14 @@ export function ChatSpaceEndPart({
             fontSize2={fontSize}
             handleMessageContentUpdate={handleMessageContentUpdate}
             cancelEditing={cancelEditing}
-            handleThemedButtonClick2={handleThemedButtonClick2}
+            stopGenerators={stopGenerators}
             handleAttachmentsParsed={handleAttachmentsParsed}
             handleSelected={handleSelected}
             setEnabled={setEnabled}
             hiddenInputActions={hiddenInputActions}
             inert={inert}
             isChatFeatureEnabledResult3={isChatFeatureEnabledResult}
-            isChatFeatureEnabledResult4={isChatFeatureEnabledResult4}
+            isChatFeatureEnabledResult={isChatFeatureEnabledResult4}
             hasDraftContent={hasDraftContent}
             hasOutputSettings={hasOutputSettings}
             shouldShowDraftEditorButton={shouldShowDraftEditorButton}
@@ -236,11 +230,11 @@ export function ChatSpaceEndPart({
             setIsInputMultiline={setIsInputMultiline}
             setHiddenInputActions={setHiddenInputActions}
             setIsOpen={setIsOpen}
-            setIsOpen6={setIsOpen6}
+            setIsPromptPreviewOpen={setIsPromptPreviewOpen}
             setOpenEditorClicked={setOpenEditorClicked}
             setSelectedPrompt={setSelectedPrompt}
             setDraftAttachments={setDraftAttachments}
-            showEstimatedCost2={showEstimatedCost}
+            showEstimatedCost={showEstimatedCost}
             showFirstMsgTooltip={showFirstMsgTooltip}
             sidebarOpen={sidebarOpen}
             draftAttachments={draftAttachments}
@@ -253,18 +247,7 @@ export function ChatSpaceEndPart({
             voiceAutoSend={voiceAutoSend}
           />
         </Stack>
-        {hasDraftContent &&
-        ((contentText) => {
-          const draftText =
-            typeof contentText == "string"
-              ? contentText
-              : Array.isArray(contentText)
-                ? contentText.find((item) => item.type === "text")?.text
-                : "";
-          if (!draftText) return false;
-          const match = draftText.match(/{{(.*?)}}/g);
-          return !!match && !!(match.length > 1);
-        })(content) ? (
+        {hasDraftContent && hasPromptVariables(content) ? (
           <Stack textSize="xs" padding="2">
             {"💡"}{" "}
             <Trans
@@ -276,7 +259,7 @@ export function ChatSpaceEndPart({
       {messageCharacterLimit ||
       footerMessage ||
       isChatFeatureEnabled("showUsageLimitsMessage", chatFeatures) ? (
-        <CenteredRow wrapItems tone="captionGray" gap="2" px="4" pb="2">
+        <ComposerHintRow>
           {hasDraftContent && messageCharacterLimit ? (
             <Stack textSize="xs" textAlign="center">
               ({content?.length || 0}/{maxLength})
@@ -296,7 +279,7 @@ export function ChatSpaceEndPart({
                     <button
                       data-element-id="chat-input-usage-limits-details-button"
                       onClick={() => {
-                        setIsOpen4(true);
+                        setIsChatLimitsDialogOpen(true);
                       }}
                       className="underline font-bold"
                     />
@@ -305,7 +288,7 @@ export function ChatSpaceEndPart({
               />
             </Text>
           ) : null}
-        </CenteredRow>
+        </ComposerHintRow>
       ) : null}
     </div>
   );

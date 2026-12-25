@@ -2,7 +2,7 @@ import { CloudSyncPaddleSubscriptionItem } from "./CloudSubscriptionViews/CloudS
 import {
   resolveI18nLocale,
   handleI18nInterval,
-  messageFWsBTs3,
+  somethingWentWrongMessage,
   formatPaddleAmount,
   billingIntervalLabels,
 } from "../Account.jsx";
@@ -12,6 +12,19 @@ import { CLOUD_STORAGE_ADDON_OPTIONS } from "../state/ApplicationConstants.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import Cookies from "js-cookie";
 import { useRef, useState } from "react";
+function formatBillingInterval({ i18n, interval, count = 1 }) {
+  const billingIntervalLabel = billingIntervalLabels[interval];
+  if (billingIntervalLabel) {
+    return i18n._(billingIntervalLabel, {
+      count,
+    });
+  }
+  if (count === 1) {
+    return `every ${interval}`;
+  }
+  return `every ${count} ${interval}s`;
+}
+
 export function CloudSubscription({ subscription }) {
   const { i18n } = useLingui();
   const i18nLocale = resolveI18nLocale(i18n);
@@ -27,7 +40,7 @@ export function CloudSubscription({ subscription }) {
   const [errorMessage, setErrorMessage] = useState("");
   const [_, setQuantity] = useState(1);
   const divRef = useRef(null);
-  const [count, setCount] = useState(0);
+  const [selectedPlanIndex, setSelectedPlanIndex] = useState(0);
   const [responseDataUrl, setResponseDataUrl] = useState(null);
   const subscriptionItems = subscription?.items || [];
   const item = subscriptionItems[0] || null;
@@ -35,14 +48,14 @@ export function CloudSubscription({ subscription }) {
   const quantity = item?.quantity || 1;
   const status = subscription?.status;
   const matches = subscription?.scheduledChange?.action === "cancel";
-  const matches2 = status === "active" && !matches;
-  const matches3 = status === "canceled" || matches;
+  const isActive = status === "active" && !matches;
+  const isCanceled = status === "canceled" || matches;
   const filtered = CLOUD_STORAGE_ADDON_OPTIONS.filter(
     (addonOption) => addonOption.priceId,
   );
-  const matches4 = selectedPriceID === id && _ === quantity;
+  const isCurrentPlanSelected = selectedPriceID === id && _ === quantity;
   const billingCycle = subscription?.billingCycle;
-  const handleI18nIntervalResult = billingCycle
+  const billingIntervalLabel = billingCycle
     ? handleI18nInterval({
         i18n,
         interval: billingCycle.interval,
@@ -81,30 +94,30 @@ export function CloudSubscription({ subscription }) {
           handleI18nMessage({
             i18n,
             message: responseData.userMessage,
-          }) || i18n._(messageFWsBTs3),
+          }) || i18n._(somethingWentWrongMessage),
         );
         setIsR(false);
         return;
       }
       if (!response.ok) {
-        setText(i18n._(messageFWsBTs3));
+        setText(i18n._(somethingWentWrongMessage));
         setIsR(false);
         return;
       }
       const responseData = await response.json();
       if (!responseData?.url) {
-        setText(i18n._(messageFWsBTs3));
+        setText(i18n._(somethingWentWrongMessage));
         setIsR(false);
         return;
       }
       setResponseDataUrl(responseData.url);
     } catch (error) {
-      setText(i18n._(messageFWsBTs3));
+      setText(i18n._(somethingWentWrongMessage));
       console.error(error);
     }
     setIsR(false);
   };
-  const el = async ({ priceId, quantity }) => {
+  const startCheckout = async ({ priceId, quantity }) => {
     setIsP(true);
     setErrorText("");
     setResponseData(null);
@@ -130,20 +143,20 @@ export function CloudSubscription({ subscription }) {
           handleI18nMessage({
             i18n,
             message: responseData.userMessage,
-          }) || i18n._(messageFWsBTs3),
+          }) || i18n._(somethingWentWrongMessage),
         );
         setIsP(false);
         return;
       }
       if (!response.ok) {
-        setErrorText(i18n._(messageFWsBTs3));
+        setErrorText(i18n._(somethingWentWrongMessage));
         setIsP(false);
         return;
       }
       const responseData = await response.json();
       setResponseData(responseData);
     } catch (error) {
-      setErrorText(i18n._(messageFWsBTs3));
+      setErrorText(i18n._(somethingWentWrongMessage));
       console.error(error);
     }
     setIsP(false);
@@ -153,7 +166,7 @@ export function CloudSubscription({ subscription }) {
     setResponseData(null);
     setErrorText("");
   };
-  const handleThemedButtonClick2 = async () => {
+  const confirmPlanChange = async () => {
     if (
       selectedPriceID &&
       window.confirm(
@@ -186,13 +199,13 @@ export function CloudSubscription({ subscription }) {
             handleI18nMessage({
               i18n,
               message: responseData.userMessage,
-            }) || i18n._(messageFWsBTs3),
+            }) || i18n._(somethingWentWrongMessage),
           );
           setIsUpdating(false);
           return;
         }
         if (!response.ok) {
-          setErrorMessage(i18n._(messageFWsBTs3));
+          setErrorMessage(i18n._(somethingWentWrongMessage));
           setIsUpdating(false);
           return;
         }
@@ -201,7 +214,7 @@ export function CloudSubscription({ subscription }) {
         setResponseData(null);
         window.location.reload();
       } catch (error) {
-        setErrorMessage(i18n._(messageFWsBTs3));
+        setErrorMessage(i18n._(somethingWentWrongMessage));
         console.error(error);
       }
       setIsUpdating(false);
@@ -214,22 +227,11 @@ export function CloudSubscription({ subscription }) {
       )
     : "";
   const totals = responseData?.recurringTransactionDetails?.totals;
-  const formatPaddleAmountResult2 = totals
+  const recurringCharge = totals
     ? formatPaddleAmount(totals.total, totals.currencyCode)
     : "";
   const recurringInterval = responseData?.billingCycle
-    ? (function ({ i18n, interval, count = 1 }) {
-        const billingIntervalLabel = billingIntervalLabels[interval];
-        if (billingIntervalLabel) {
-          return i18n._(billingIntervalLabel, {
-            count,
-          });
-        }
-        if (count === 1) {
-          return `every ${interval}`;
-        }
-        return `every ${count} ${interval}s`;
-      })({
+    ? formatBillingInterval({
         i18n,
         interval: responseData.billingCycle.interval,
         count: responseData.billingCycle.frequency,
@@ -255,7 +257,7 @@ export function CloudSubscription({ subscription }) {
         id="ObsaEi"
         /* Result: Your payment method will be charged <0>{resultCharge}</0> now, and then <1>{recurr... */ values={{
           resultCharge: formatPaddleAmountResult,
-          recurringCharge: formatPaddleAmountResult2,
+          recurringCharge,
           recurringInterval,
           nextBilledDate: localeDateString,
         }}
@@ -272,7 +274,7 @@ export function CloudSubscription({ subscription }) {
         id="--pJcP"
         /* Result: Your payment method will be charged <0>{resultCharge}</0> now, and then <1>{recurr... */ values={{
           resultCharge: formatPaddleAmountResult,
-          recurringCharge: formatPaddleAmountResult2,
+          recurringCharge,
           recurringInterval,
         }}
         components={{
@@ -285,11 +287,11 @@ export function CloudSubscription({ subscription }) {
   return (
     <CloudSyncPaddleSubscriptionItem
       subscription={subscription}
-      matches={matches3}
-      matches2={matches2}
+      matches={isCanceled}
+      isActive={isActive}
       i18n={i18n}
       status={status}
-      setFlag={setIsPlanEditorOpen}
+      setIsPlanEditorOpen={setIsPlanEditorOpen}
       setStep={setStep}
       setState={setSelectedPriceID}
       setQuantity={setQuantity}
@@ -300,32 +302,32 @@ export function CloudSubscription({ subscription }) {
       subscriptionItems={subscriptionItems}
       currencyCode={currencyCode}
       total={total}
-      handleI18nIntervalResult={handleI18nIntervalResult}
+      billingIntervalLabel={billingIntervalLabel}
       i18nLocale={i18nLocale}
-      value3={isPlanEditorOpen}
+      isPlanEditorOpen={isPlanEditorOpen}
       x={step}
       divRef={divRef}
       filtered={filtered}
       selectedPriceID={selectedPriceID}
-      setText2={setErrorMessage}
+      setErrorMessage={setErrorMessage}
       priceId={id}
       quantity={quantity}
       selectedQuantity={_}
       changeQuantity={changeQuantity}
-      matches3={matches4}
-      setCount={setCount}
-      el={el}
+      isCurrentPlanSelected={isCurrentPlanSelected}
+      setCount={setSelectedPlanIndex}
+      el={startCheckout}
       p={isP}
-      count={count}
-      value8={errorText}
+      count={selectedPlanIndex}
+      errorText={errorText}
       responseData={responseData}
       message={message}
-      handleThemedButtonClick2={handleThemedButtonClick2}
+      confirmPlanChange={confirmPlanChange}
       isUpdating={isUpdating}
       errorMessage={errorMessage}
       d={text}
       responseDataUrl={responseDataUrl}
-      setState2={setResponseDataUrl}
+      setResponseDataUrl={setResponseDataUrl}
     />
   );
 }

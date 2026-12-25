@@ -77,7 +77,7 @@ const mapped = [
     ],
   },
 ].map(handleStartsAtEndsAt);
-const handleStartsAtEndsAtResult = handleStartsAtEndsAt({
+const startsAtEndsAt = handleStartsAtEndsAt({
   id: "weekly",
   startsAt: null,
   endsAt: null,
@@ -86,14 +86,15 @@ const handleStartsAtEndsAtResult = handleStartsAtEndsAt({
     paddleDiscountCode: "PREMIUM50",
   },
 });
+function isPromotionRunning({ startsAt, endsAt }, timestamp) {
+  return startsAt <= timestamp && timestamp <= endsAt;
+}
+
 const getActivePromotion = (startsAt = Date.now()) => {
-  const found = mapped.find((item) =>
-    (({ startsAt, endsAt }, timestamp) =>
-      startsAt <= timestamp && timestamp <= endsAt)(item, startsAt),
-  );
+  const found = mapped.find((item) => isPromotionRunning(item, startsAt));
   if (!found)
     return {
-      ...handleStartsAtEndsAtResult,
+      ...startsAtEndsAt,
       phase: null,
     };
   const filtered = found.phases.filter((phase) => phase.startsAt <= startsAt);
@@ -113,13 +114,15 @@ const getTimestamp2 = (date) =>
     59,
     999,
   ).getTime();
+function getPromotionStart(text) {
+  const [year, month, dayOfMonth] = text.split("-").map(Number);
+  return getTimestamp2(new Date(year, month - 1, dayOfMonth));
+}
+
 const getPromotionEnd = (activePromotion, startsAt = Date.now()) => {
   if (!activePromotion.endsAt) return null;
   if (!activePromotion.advertisedEndDate) return activePromotion.endsAt;
-  const promotionStart = ((text) => {
-    const [year, month, dayOfMonth] = text.split("-").map(Number);
-    return getTimestamp2(new Date(year, month - 1, dayOfMonth));
-  })(activePromotion.advertisedEndDate);
+  const promotionStart = getPromotionStart(activePromotion.advertisedEndDate);
   return Math.min(
     startsAt > promotionStart
       ? getTimestamp2(new Date(startsAt))

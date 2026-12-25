@@ -1,5 +1,5 @@
 import { CloseIcon } from "../../icons/CloseIcon.jsx";
-import { ChevronRightIcon } from "../../icons/ChevronRightIcon.jsx";
+
 import { DownloadIcon } from "../../icons/DownloadIcon.jsx";
 import { EditPencilIcon } from "../../icons/EditPencilIcon.jsx";
 import { WarningTriangleIcon } from "../../icons/WarningTriangleIcon.jsx";
@@ -7,20 +7,31 @@ import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import { formatBytes } from "../../ChatUtilities.jsx";
 import { AttachmentTypeIcon } from "../../attachments/AttachmentTypeIcon.jsx";
 import { Trans } from "@lingui/react";
-import { Button } from "../../components/ui/Button.jsx";
-import { LinkButton } from "../../components/ui/LinkButton.jsx";
+
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Row } from "../../components/ui/Row.jsx";
-import { Text } from "../../components/ui/Text.jsx";
+
 import { AttachmentRemoveButton } from "../../components/Attachments/AttachmentRemoveButton.jsx";
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
-import { Box } from "../../components/ui/Box.jsx";
-import { Field } from "../../components/ui/Field.jsx";
+
+import { AttachmentChevron } from "../../components/icons/AttachmentChevron.jsx";
+import { CardTitle } from "../../components/text/CardTitle.jsx";
+import {
+  AttachmentDownloadButton,
+  AttachmentFileTile,
+  AttachmentItemFrame,
+  AttachmentNameInput,
+  AttachmentPasteAsText,
+  AttachmentRenameButton,
+  AttachmentViewButton,
+  AttachmentWarningMark,
+  CharactersCard,
+} from "./AttachmentItemElements.jsx";
 export function AttachmentItem({
   attachmentFile,
-  metadata: $10,
+  metadata,
   fullWidth,
-  isMissing,
+  isViewable,
   loading,
   hasProgress,
   ProgressNameView,
@@ -29,7 +40,7 @@ export function AttachmentItem({
   _,
   onViewAttachment,
   error,
-  isMissing2,
+  thumbnailSrc,
   isImageAttachmentResult,
   isRenaming,
   inputRef,
@@ -44,7 +55,7 @@ export function AttachmentItem({
   blobURL,
   showPasteAsText,
   onPasteAsText,
-  value2: errorContent,
+  errorContent,
   fileTypeLabel,
   showEstimatedCost,
   Y10: estimatedCost,
@@ -52,26 +63,13 @@ export function AttachmentItem({
   onRemove,
 }) {
   return (
-    <Stack
+    <AttachmentItemFrame
       data-element-id="attachment-item"
-      data-element-key={attachmentFile.id || $10.localBlobID}
-      tone="strong"
-      fill="glass"
-      layout="row"
-      align="center"
-      gap="3"
-      position="relative"
-      padding="2"
-      rounded="xl"
-      bordered
-      line="slateLight"
-      transition="colors"
-      maxWidth="full"
-      isolate
+      data-element-key={attachmentFile.id || metadata.localBlobID}
       className={joinClassNames(
         "group/attachment dark:border-white/15",
         fullWidth ? "w-full" : "w-72",
-        isMissing &&
+        isViewable &&
           "hover:border-slate-300 hover:bg-slate-50 dark:hover:border-white/25 dark:hover:bg-white/10",
       )}
     >
@@ -82,8 +80,8 @@ export function AttachmentItem({
           borderRadius={12}
         />
       ) : null}
-      {isMissing ? (
-        <Button
+      {isViewable ? (
+        <AttachmentViewButton
           data-element-id="attachment-view-button"
           type="button"
           aria-label={_({
@@ -97,35 +95,16 @@ export function AttachmentItem({
               attachment: attachmentFile,
             })
           }
-          rounded="xl"
-          position="absolute"
-          outlineOffset
-          ring
-          layer="10"
-          edges="all"
-          outlineColor="blueBright"
-          outlineWidth="2"
         />
       ) : null}
-      <Stack
-        tone="soft"
-        fill="slate"
-        layout="row"
-        align="center"
-        justify="center"
-        noShrink
-        rounded="lg"
-        overflow="hidden"
-        h="11"
-        w="11"
-      >
+      <AttachmentFileTile>
         {loading ? (
           <LoadingSpinner className="h-5 w-5" />
         ) : error ? (
           <WarningTriangleIcon className="h-5 w-5 text-amber-500" />
-        ) : isMissing2 ? (
+        ) : thumbnailSrc ? (
           <img
-            src={isMissing2}
+            src={thumbnailSrc}
             alt={""}
             className={joinClassNames(
               "h-full w-full",
@@ -135,11 +114,11 @@ export function AttachmentItem({
         ) : (
           <AttachmentTypeIcon attachment={attachmentFile} className="h-6 w-6" />
         )}
-      </Stack>
+      </AttachmentFileTile>
       <Stack minZero grow>
         <Row minZero gap="1">
           {isRenaming ? (
-            <Field
+            <AttachmentNameInput
               data-element-id="attachment-name-input"
               ref={inputRef}
               value={metadataName}
@@ -150,22 +129,12 @@ export function AttachmentItem({
               onChange={(event) => setText(event.target.value)}
               onBlur={handleBlur}
               onKeyDown={handleKeyDown}
-              rounded="sm"
-              fullWidth
-              text="sm"
-              fill="clear"
-              minZero
-              lineColor="slate"
-              bordered
-              className="px-1 py-0.5 outline-none focus:border-blue-500 dark:border-slate-600"
             />
           ) : (
-            <Text truncate scale="sm" weight="medium" leading="5" title={name}>
-              {name}
-            </Text>
+            <CardTitle title={name}>{name}</CardTitle>
           )}
-          {$10.source === "clipboard" && onRename && !isRenaming ? (
-            <Button
+          {metadata.source === "clipboard" && onRename && !isRenaming ? (
+            <AttachmentRenameButton
               data-element-id="attachment-rename-button"
               type="button"
               onClick={handleGlobal}
@@ -176,19 +145,12 @@ export function AttachmentItem({
               data-tooltip-content={_({
                 id: "2wxgft" /* Rename */,
               })}
-              hoverFill="glassSoft"
-              rounded="sm"
-              padding="icon"
-              noShrink
-              position="relative"
-              layer="20"
-              className="text-slate-400 hover:text-slate-700 dark:hover:text-white"
             >
               <EditPencilIcon className="h-3.5 w-3.5" />
-            </Button>
+            </AttachmentRenameButton>
           ) : null}
           {showDownload ? (
-            <Button
+            <AttachmentDownloadButton
               data-element-id="attachment-download-button"
               type="button"
               onClick={() =>
@@ -203,36 +165,24 @@ export function AttachmentItem({
               data-tooltip-content={_({
                 id: "mzI_c-" /* Download */,
               })}
-              tone="soft"
-              hoverTone="body"
-              transition="colors"
-              noShrink
-              ms="1"
             >
               <DownloadIcon className="h-4 w-4" />
-            </Button>
+            </AttachmentDownloadButton>
           ) : null}
           {showPasteAsText &&
           onPasteAsText &&
-          $10.source === "clipboard" &&
+          metadata.source === "clipboard" &&
           !isRenaming ? (
-            <LinkButton
+            <AttachmentPasteAsText
               data-element-id="attachment-paste-as-text-button"
               type="button"
               onClick={onPasteAsText}
-              variant="linkSoft"
-              weight="medium"
-              scale="xs"
-              wrap="nowrap"
-              noShrink
-              position="relative"
-              className="z-20"
             >
               <Trans id="U42vrt" /* Paste as text */ />
-            </LinkButton>
+            </AttachmentPasteAsText>
           ) : null}
         </Row>
-        <Box tone="soft" textSize="xs" mt="0.5" truncate leading="5">
+        <CharactersCard>
           {error ? (
             errorContent
           ) : (
@@ -247,45 +197,45 @@ export function AttachmentItem({
                         id: "J2eKUI" /* File */,
                       }))}
               </span>
-              {$10.size != null ? (
+              {metadata.size != null ? (
                 <>
                   {" · "}
-                  {formatBytes($10.size)}
+                  {formatBytes(metadata.size)}
                 </>
-              ) : $10.characters != null ? (
+              ) : metadata.characters != null ? (
                 <>
                   {" "}
                   {"·"}{" "}
                   <Trans
                     id="IPXOXm"
                     /* {0} characters */ values={{
-                      0: $10.characters,
+                      0: metadata.characters,
                     }}
                   />
                 </>
               ) : null}
-              {$10.numPages ? (
+              {metadata.numPages ? (
                 <>
                   {" "}
                   {"·"}{" "}
                   <Trans
                     id="_9PDMB"
                     /* {0} pages */ values={{
-                      0: $10.numPages,
+                      0: metadata.numPages,
                     }}
                   />
                 </>
               ) : null}
             </>
           )}
-          {showEstimatedCost && $10.estimatedTokens ? (
+          {showEstimatedCost && metadata.estimatedTokens ? (
             <>
               {" "}
               {"·"}{" "}
               <Trans
                 id="G1lxoh"
                 /* ~{0} tokens */ values={{
-                  0: $10.estimatedTokens,
+                  0: metadata.estimatedTokens,
                 }}
               />
               {estimatedCost ? (
@@ -296,23 +246,19 @@ export function AttachmentItem({
               ) : null}
             </>
           ) : null}
-        </Box>
+        </CharactersCard>
       </Stack>
       {showError ? (
-        <Text
-          position="relative"
-          layer="20"
-          noShrink
-          extraClassName="text-amber-500"
+        <AttachmentWarningMark
           data-tooltip-id="global"
           data-tooltip-content={_({
             id: "YAbrGo" /* This attachment is not synced to the cloud */,
           })}
         >
           <WarningTriangleIcon className="h-4 w-4" />
-        </Text>
-      ) : isMissing ? (
-        <ChevronRightIcon className="h-4 w-4 shrink-0 text-slate-400 dark:text-slate-500" />
+        </AttachmentWarningMark>
+      ) : isViewable ? (
+        <AttachmentChevron />
       ) : null}
       {onRemove ? (
         <AttachmentRemoveButton
@@ -328,6 +274,6 @@ export function AttachmentItem({
           <CloseIcon className="h-3.5 w-3.5" />
         </AttachmentRemoveButton>
       ) : null}
-    </Stack>
+    </AttachmentItemFrame>
   );
 }

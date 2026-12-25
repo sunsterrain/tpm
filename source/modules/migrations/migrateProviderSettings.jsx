@@ -11,10 +11,10 @@ export const migrateProviderSettings = async () => {
   const tryParseJsonResult3 = tryParseJson(
     getLocalStorage().getItem("TM_useCurrentWhisperEndpoint"),
   );
-  const tryParseJsonResult4 = tryParseJson(
+  const openAIOrgID = tryParseJson(
     getLocalStorage().getItem("TM_useOpenAIOrgID"),
   );
-  const tryParseJsonResult5 = tryParseJson(
+  const apiKey = tryParseJson(
     getLocalStorage().getItem("TM_useAnthropicAPIKey"),
   );
   const tryParseJsonResult6 = tryParseJson(
@@ -23,8 +23,7 @@ export const migrateProviderSettings = async () => {
   const tryParseJsonResult7 = tryParseJson(
     getLocalStorage().getItem("TM_useGeminiAPIKey"),
   );
-  if (!tryParseJsonResult && !tryParseJsonResult5 && !tryParseJsonResult7)
-    return;
+  if (!tryParseJsonResult && !apiKey && !tryParseJsonResult7) return;
   const providerSettings = {
     ...(tryParseJsonResult
       ? {
@@ -33,17 +32,17 @@ export const migrateProviderSettings = async () => {
             endpoint:
               tryParseJsonResult2 ||
               "https://api.openai.com/v1/chat/completions",
-            openAIOrgID: tryParseJsonResult4,
+            openAIOrgID,
             whisperEndpoint:
               tryParseJsonResult3 ||
               "https://api.openai.com/v1/audio/transcriptions",
           },
         }
       : {}),
-    ...(tryParseJsonResult5
+    ...(apiKey
       ? {
           anthropic: {
-            apiKey: tryParseJsonResult5,
+            apiKey,
             endpoint:
               tryParseJsonResult6 || "https://api.anthropic.com/v1/messages",
           },

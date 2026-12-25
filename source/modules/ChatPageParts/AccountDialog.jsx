@@ -24,14 +24,14 @@ export function AccountDialog({
   useMfaVerificationStatus({
     enabled: showSecurity && isMissing,
   });
-  const isOpen = !!target;
+  const hasTarget = !!target;
   const [target2, setTarget2] = useState(target);
-  const [count, setCount] = useState(0);
-  const [isOpen2, setIsOpen2] = useState(isOpen);
-  if (isOpen !== isOpen2) {
-    setIsOpen2(isOpen);
-    if (isOpen) {
-      setCount((previousCount) => previousCount + 1);
+  const [dialogKey, setDialogKey] = useState(0);
+  const [hadTarget, setHadTarget] = useState(hasTarget);
+  if (hasTarget !== hadTarget) {
+    setHadTarget(hasTarget);
+    if (hasTarget) {
+      setDialogKey((previousCount) => previousCount + 1);
     }
   }
   if (target && target !== target2) {
@@ -58,7 +58,7 @@ export function AccountDialog({
       data-element-id="account-dialog"
       wide={true}
       position="top"
-      open={isOpen}
+      open={hasTarget}
       setOpen={setOpen}
       showCloseButton={false}
     >
@@ -87,7 +87,7 @@ export function AccountDialog({
           focusSection={target2 === "profile" ? "profile" : "security"}
           initialSecurityView={target2 === "newCodes" ? "newCodes" : "overview"}
           onBusyChange={handleBusyChange}
-          key={`${count}-${user?.id || ""}`}
+          key={`${dialogKey}-${user?.id || ""}`}
         />
       ) : null}
     </AppDialog>

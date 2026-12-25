@@ -3,15 +3,19 @@ import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { useCallback, useEffect, useState } from "react";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
-import { Column } from "../components/ui/Column.jsx";
+
 import { Row } from "../components/ui/Row.jsx";
-import { Button } from "../components/ui/Button.jsx";
+
 import { Paragraph } from "../components/ui/Paragraph.jsx";
+import {
+  PublicChatSessionGateColumn,
+  PublicChatSessionMemberLoginButton,
+} from "./PublicChatGateElements.jsx";
 export function PublicChatGate({ verifyURL, allowMemberLogin, children }) {
   const [isUnlocked, setIsUnlocked] = useState(false);
   const [isMemberLogin, setIsMemberLogin] = useState(false);
-  const [text, setText] = useState("");
-  const [count, setCount] = useState(0);
+  const [errorMessage, setErrorMessage] = useState("");
+  const [attempt, setAttempt] = useState(0);
   const updateText = useCallback(async (pass) => {
     try {
       const response = await fetch("/api/hosted-users/public-session", {
@@ -31,7 +35,7 @@ export function PublicChatGate({ verifyURL, allowMemberLogin, children }) {
         setIsUnlocked(true);
         return;
       }
-      setText(
+      setErrorMessage(
         response.status === 403
           ? i18n._({
               id: "3i1D2L" /* We couldn't verify your browser. Please try again. */,
@@ -41,7 +45,7 @@ export function PublicChatGate({ verifyURL, allowMemberLogin, children }) {
             }),
       );
     } catch {
-      setText(
+      setErrorMessage(
         i18n._({
           id: "Na5tbm" /* We couldn't open the chat. Please try again. */,
         }),
@@ -57,10 +61,10 @@ export function PublicChatGate({ verifyURL, allowMemberLogin, children }) {
     const handleMessage = (uRL) => {
       if (uRL.origin === origin) {
         if (uRL.data?.type === "typingmind-public-chat-pass") {
-          clearTimeout(setTimeoutResult);
+          clearTimeout(timeoutID);
           updateText(uRL.data.pass);
         } else if (uRL.data?.type === "typingmind-public-chat-pass-error") {
-          setText(
+          setErrorMessage(
             i18n._({
               id: "3i1D2L" /* We couldn't verify your browser. Please try again. */,
             }),
@@ -69,9 +73,9 @@ export function PublicChatGate({ verifyURL, allowMemberLogin, children }) {
       }
     };
     window.addEventListener("message", handleMessage);
-    const setTimeoutResult = setTimeout(
+    const timeoutID = setTimeout(
       () =>
-        setText(
+        setErrorMessage(
           i18n._({
             id: "X9iU0j" /* Verification couldn't load. Check your connection and try again. */,
           }),
@@ -80,33 +84,26 @@ export function PublicChatGate({ verifyURL, allowMemberLogin, children }) {
     );
     return () => {
       window.removeEventListener("message", handleMessage);
-      clearTimeout(setTimeoutResult);
+      clearTimeout(timeoutID);
     };
-  }, [verifyURL, updateText, count]);
+  }, [verifyURL, updateText, attempt]);
   return isUnlocked || isMemberLogin ? (
     children
   ) : (
-    <Column
+    <PublicChatSessionGateColumn
       as="main"
       data-element-id="public-chat-session-gate"
-      align="center"
-      justify="center"
-      gap="4"
-      textAlign="center"
-      px="6"
-      fill="white"
-      className="min-h-dvh"
     >
-      {text ? (
+      {errorMessage ? (
         <>
           <Paragraph role="alert" tone="red" scale="sm" maxWidth="sm">
-            {text}
+            {errorMessage}
           </Paragraph>
           <ThemedButton
             data-element-id="public-chat-session-retry-button"
             onClick={() => {
-              setText("");
-              setCount((previousCount) => previousCount + 1);
+              setErrorMessage("");
+              setAttempt((previousCount) => previousCount + 1);
             }}
             text="sm"
           >
@@ -120,19 +117,15 @@ export function PublicChatGate({ verifyURL, allowMemberLogin, children }) {
         </Row>
       )}
       {allowMemberLogin ? (
-        <Button
+        <PublicChatSessionMemberLoginButton
           type="button"
           data-element-id="public-chat-session-member-login-button"
           onClick={() => setIsMemberLogin(true)}
-          scale="sm"
-          tone="captionSlate"
-          underline
-          className="hover:text-slate-900"
         >
           <Trans id="oiVyaD" /* Member login */ />
-        </Button>
+        </PublicChatSessionMemberLoginButton>
       ) : null}
-      {verifyURL && !text ? (
+      {verifyURL && !errorMessage ? (
         <iframe
           data-element-id="public-chat-verify-frame"
           title={i18n._({
@@ -140,9 +133,9 @@ export function PublicChatGate({ verifyURL, allowMemberLogin, children }) {
           })}
           src={verifyURL}
           className="h-20 w-[320px] border-0"
-          key={count}
+          key={attempt}
         />
       ) : null}
-    </Column>
+    </PublicChatSessionGateColumn>
   );
 }

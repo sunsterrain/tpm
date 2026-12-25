@@ -21,6 +21,17 @@ import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { Box } from "../components/ui/Box.jsx";
 import { Label } from "../components/ui/Label.jsx";
+import { AdminLimitsRuleRemoveButton } from "./AdminLimitsRuleItemElements.jsx";
+function getFirstUnusedTimeUnit({ rules, limitBy }) {
+  const mapped = rules
+    .filter((rule) => rule.limitBy === limitBy)
+    .map((rule) => rule.timeUnit);
+  return (
+    limitTimeUnits.find((limitTimeUnit) => !mapped.includes(limitTimeUnit)) ||
+    limitTimeUnits[0]
+  );
+}
+
 export function AdminLimitsRuleItem({
   rules,
   setRules,
@@ -31,7 +42,7 @@ export function AdminLimitsRuleItem({
   const filtered = limitRuleTypeOptions.filter((limitRuleTypeOption) =>
     supportedLimitTypes.includes(limitRuleTypeOption.limitBy),
   );
-  const filtered2 = rules.filter((rule) =>
+  const filteredRules = rules.filter((rule) =>
     supportedLimitTypes.includes(rule.limitBy),
   );
   const found =
@@ -47,7 +58,7 @@ export function AdminLimitsRuleItem({
   };
   return (
     <Stack space="2">
-      {filtered2.map((rule) => (
+      {filteredRules.map((rule) => (
         <WrappingRow
           data-element-id="admin-limits-rule-item"
           data-element-key={rule.id}
@@ -81,8 +92,8 @@ export function AdminLimitsRuleItem({
             <PrefixedSelect
               data-element-id="admin-limits-rule-type-select"
               value={rule.limitBy}
-              onChange={(event) =>
-                (({ rule, limitBy }) => {
+              onChange={(event) => {
+                const createRuleForLimitType = ({ rule, limitBy }) => {
                   const found = limitRuleTypeOptions.find(
                     (limitRuleTypeOption) =>
                       limitRuleTypeOption.limitBy === limitBy,
@@ -93,11 +104,12 @@ export function AdminLimitsRuleItem({
                     limitCheckIn: found.limitCheckIn,
                     timeUnit: rule.timeUnit || limitTimeUnits[0],
                   });
-                })({
+                };
+                return createRuleForLimitType({
                   rule,
                   limitBy: event.target.value,
-                })
-              }
+                });
+              }}
               disabled={disabled}
               options={filtered.map((option) => ({
                 value: option.limitBy,
@@ -144,9 +156,8 @@ export function AdminLimitsRuleItem({
                     })
                   }
                   disabled={disabled}
-                  options={limitTimeUnits.map((limitTimeUnit) => ({
-                    value: limitTimeUnit,
-                    label: (({ unit, timeValue }) => {
+                  options={limitTimeUnits.map((limitTimeUnit) => {
+                    const formatTimeUnitLabel = ({ unit, timeValue }) => {
                       const NumberResult = Number(timeValue);
                       if (unit === LIMIT_TIME_UNIT.HOUR) {
                         return _({
@@ -173,16 +184,20 @@ export function AdminLimitsRuleItem({
                         });
                       }
                       return unit;
-                    })({
-                      unit: limitTimeUnit,
-                      timeValue: rule.timeValue,
-                    }),
-                  }))}
+                    };
+                    return {
+                      value: limitTimeUnit,
+                      label: formatTimeUnitLabel({
+                        unit: limitTimeUnit,
+                        timeValue: rule.timeValue,
+                      }),
+                    };
+                  })}
                 />
               </FieldLabel>
             </>
           ) : null}
-          <Button
+          <AdminLimitsRuleRemoveButton
             data-element-id="admin-limits-rule-remove-button"
             type="button"
             disabled={disabled}
@@ -193,15 +208,6 @@ export function AdminLimitsRuleItem({
                 ),
               )
             }
-            rounded="xl"
-            layout="rowCenter"
-            transition="colors"
-            padding="chip"
-            noShrink
-            tone="slateMuted"
-            h="11"
-            hoverTone="danger"
-            className="min-w-11 hover:bg-red-50"
             data-tooltip-id="global"
             data-tooltip-content={_({
               id: "cnGeoo" /* Delete */,
@@ -211,7 +217,7 @@ export function AdminLimitsRuleItem({
             <ScreenReaderText>
               <Trans id="cnGeoo" /* Delete */ />
             </ScreenReaderText>
-          </Button>
+          </AdminLimitsRuleRemoveButton>
         </WrappingRow>
       ))}
       <Button
@@ -224,16 +230,7 @@ export function AdminLimitsRuleItem({
             createLimitRule({
               limitBy: found.limitBy,
               limitCheckIn: found.limitCheckIn,
-              timeUnit: (({ rules, limitBy }) => {
-                const mapped = rules
-                  .filter((rule) => rule.limitBy === limitBy)
-                  .map((rule) => rule.timeUnit);
-                return (
-                  limitTimeUnits.find(
-                    (limitTimeUnit) => !mapped.includes(limitTimeUnit),
-                  ) || limitTimeUnits[0]
-                );
-              })({
+              timeUnit: getFirstUnusedTimeUnit({
                 rules: previousRules,
                 limitBy: found.limitBy,
               }),

@@ -1,6 +1,6 @@
 import {
   getToolCallsFromMessage,
-  o_ as ChatUtilities_o_,
+  getPluginResponseData,
 } from "../../ChatUtilities.jsx";
 import {
   PluginTimeoutError,
@@ -144,7 +144,7 @@ export async function checkAndExecuteTools({
               modelInfo,
               resources: {
                 lastUserMessage,
-                previousRunOutput: ChatUtilities_o_(activeMessage),
+                previousRunOutput: getPluginResponseData(activeMessage),
               },
             });
           };

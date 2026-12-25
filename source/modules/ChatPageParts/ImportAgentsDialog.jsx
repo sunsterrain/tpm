@@ -1,5 +1,5 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import { messageM9_tAq } from "../ChatPage.jsx";
+import { unableToImportAiAgentMessage } from "../ChatPage.jsx";
 import { SaveIcon } from "../icons/ReactIconsLargeSolidPack.jsx";
 import { AppDialog } from "../Dialog.jsx";
 import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
@@ -19,20 +19,22 @@ import { useRouter } from "next/router";
 import { CurrentCharacter } from "./CurrentCharacter.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredActions } from "../components/ui/CenteredActions.jsx";
-import { Heading } from "../components/ui/Heading.jsx";
+
 import { TextLink } from "../components/ui/TextLink.jsx";
 import { ActionButton } from "../components/ui/ActionButton.jsx";
+import { ImportErrorHeading } from "../components/text/ImportErrorHeading.jsx";
+import { ImportLoadingHeading } from "../components/text/ImportLoadingHeading.jsx";
 export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
   const [userCharacters, setUserCharacters] = useUserCharacters(null);
   const [showHeading, setShowHeading] = useState(false);
   const [isImporting, setIsImporting] = useState(false);
-  const [state, setState] = useState(null);
+  const [responseData, setResponseData] = useState(null);
   const [errorText, setErrorText] = useState(null);
-  const text = useRouter();
+  const router = useRouter();
   const chatRuntimeContext = useChatRuntimeContext();
   const { i18n } = useLingui();
   const clearImportQuery = () => {
-    text.replace(
+    router.replace(
       {
         pathname: "/",
       },
@@ -44,10 +46,10 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
   };
   useEffect(() => {
     if (open) {
-      if (text?.query?.import_character) {
-        loadSharedCharacter(text?.query?.import_character);
-      } else if (text?.query?.character) {
-        loadSharedCharacter(text?.query?.character);
+      if (router?.query?.import_character) {
+        loadSharedCharacter(router?.query?.import_character);
+      } else if (router?.query?.character) {
+        loadSharedCharacter(router?.query?.character);
       }
     }
   }, [open]);
@@ -69,7 +71,7 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
     return uploadedFiles;
   };
   const importAgents = async ({ saveForLater }) => {
-    if (isImporting || !state?.data) return;
+    if (isImporting || !responseData?.data) return;
     setIsImporting(true);
     const toastID = toast.loading(
       CoreI18n._({
@@ -77,7 +79,7 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
       }),
     );
     try {
-      const data = state.data;
+      const data = responseData.data;
       const uploadTrainingFilesResult = await uploadTrainingFiles(
         data.trainingFiles || [],
       );
@@ -98,7 +100,7 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
       clearImportQuery();
     } catch (error) {
       console.error("Failed to import AI agent from popup", error);
-      toast.error(error?.userMessage || i18n._(messageM9_tAq));
+      toast.error(error?.userMessage || i18n._(unableToImportAiAgentMessage));
     } finally {
       setIsImporting(false);
       toast.dismiss(toastID);
@@ -127,20 +129,20 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
             handleI18nMessage({
               i18n,
               message: responseData.userMessage,
-            }) || i18n._(messageM9_tAq),
+            }) || i18n._(unableToImportAiAgentMessage),
           );
           setShowHeading(false);
           return;
         }
         if (!response.ok) {
-          setErrorText(i18n._(messageM9_tAq));
+          setErrorText(i18n._(unableToImportAiAgentMessage));
           setShowHeading(false);
           return;
         }
         const responseData = await response.json();
-        setState(responseData);
+        setResponseData(responseData);
       } catch (error) {
-        setErrorText(i18n._(messageM9_tAq));
+        setErrorText(i18n._(unableToImportAiAgentMessage));
         console.error(error);
       }
       setShowHeading(false);
@@ -161,29 +163,20 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
     >
       <Stack padding="4">
         {showHeading ? (
-          <Heading
-            scale="lg"
-            align="center"
-            my="10"
-            layout="row"
-            extraClassName="justify-center"
-            gap="2"
-          >
+          <ImportLoadingHeading>
             <LoadingSpinner />
             <span>
               <Trans id="JcNZht" /* Loading AI agent... */ />
             </span>
-          </Heading>
+          </ImportLoadingHeading>
         ) : null}
         {errorText ? (
-          <Heading scale="lg" tone="error" layout="center" my="10">
-            {errorText}
-          </Heading>
+          <ImportErrorHeading>{errorText}</ImportErrorHeading>
         ) : null}
-        {state ? (
+        {responseData ? (
           <Stack textSize="lg" textAlign="center">
             <CurrentCharacter
-              character={state?.data}
+              character={responseData?.data}
               showResetButtons={false}
               allowChange={false}
               checkPluginsAvailable={false}
@@ -198,7 +191,7 @@ export function ImportAgentsDialog({ open, setOpen, selectCharacter }) {
                 variant="link"
                 href={
                   getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
-                  `/characters/${state?.id}`
+                  `/characters/${responseData?.id}`
                 }
                 target="_blank"
               >

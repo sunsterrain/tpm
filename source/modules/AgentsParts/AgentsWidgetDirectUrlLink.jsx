@@ -5,14 +5,19 @@ import {
 } from "../agents/DynamicContextEndpointEditor.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { useState } from "react";
-import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+
 import { Column } from "../components/ui/Column.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
-import { Button } from "../components/ui/Button.jsx";
-import { Anchor } from "../components/ui/Anchor.jsx";
-import { Box } from "../components/ui/Box.jsx";
+
 import { CodeText } from "../components/ui/CodeText.jsx";
+import {
+  AgentsWidgetApiCopyButton,
+  AgentsWidgetDirectUrlLinkFrame,
+  ApiKeyPlaceholderNote,
+  WidgetCodeBox,
+  WidgetUrlRow,
+} from "./AgentsWidgetDirectUrlLinkElements.jsx";
 export function AgentsWidgetDirectUrlLink({
   character,
   instanceBaseURL,
@@ -60,17 +65,13 @@ export function AgentsWidgetDirectUrlLink({
           <LinkIcon className="h-5 w-5" />
           <Trans id="jgVkKn" /* Chat via a direct URL */ />
         </Paragraph>
-        <Anchor
+        <AgentsWidgetDirectUrlLinkFrame
           data-element-id="agents-widget-direct-url-link"
           href={instanceBaseURL + `?agent=${character.id}`}
           target="_blank"
-          tone="accentLight"
-          ms="7"
-          cursor="pointer"
-          underline
         >
           {instanceBaseURL + `?agent=${character.id}`}
-        </Anchor>
+        </AgentsWidgetDirectUrlLinkFrame>
       </Column>
       {isOrgAdmin ? (
         <Column gap="1">
@@ -78,7 +79,7 @@ export function AgentsWidgetDirectUrlLink({
             <CodeBracketsIcon className="h-5 w-5" />
             <Trans id="fr9vN2" /* Chat via public API */ />
           </Paragraph>
-          <Box textSize="sm" mb="2" ms="7" className="text-gray-600">
+          <ApiKeyPlaceholderNote>
             <Trans
               id="f8mmPH" /* Note: Replace X-API-KEY with your actual API key. */
             />{" "}
@@ -91,45 +92,23 @@ export function AgentsWidgetDirectUrlLink({
             >
               <Trans id="cfRkDx" /* View API documentation */ />
             </TextLink>
-          </Box>
-          <Box
-            padding="2"
-            overflow="auto"
-            ms="7"
-            nowrap
-            className="bg-gray-200"
-          >
+          </ApiKeyPlaceholderNote>
+          <WidgetCodeBox>
             <pre>
               <CodeText scale="sm" w="fit">
                 {text}
               </CodeText>
             </pre>
-          </Box>
-          <CenteredRow
-            mt="2"
-            rounded="xl"
-            px="2"
-            py="1"
-            bordered
-            line="medium"
-            shadow="sm"
-            fitWidth
-            extraClassName="ms-7"
-          >
-            <Button
+          </WidgetCodeBox>
+          <WidgetUrlRow>
+            <AgentsWidgetApiCopyButton
               data-element-id="agents-widget-api-copy-button"
-              weight="semibold"
-              layout="row"
-              gap="1"
-              scale="sm"
-              align="center"
-              w="24"
               onClick={() => handleWriteText(text)}
             >
               <CodeBracketsIcon className="size-4" />
               {options[copyStatus]}
-            </Button>
-          </CenteredRow>
+            </AgentsWidgetApiCopyButton>
+          </WidgetUrlRow>
         </Column>
       ) : null}
     </Column>

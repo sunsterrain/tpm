@@ -1,16 +1,16 @@
 import { v4 as uuidv4 } from "uuid";
-import { messageFWsBTs } from "../../Models.jsx";
+import { somethingWentWrongMessage } from "../../Models.jsx";
 export async function addSelectedModels({
   i18n,
   onAdd,
   onClose,
   selectedOrModels,
-  setFlag2: setFlag,
+  setIsAddingModels,
   setText,
   showPricingInput,
-  value6: openRouterAPIKey,
+  openRouterAPIKey,
 }) {
-  setFlag(true);
+  setIsAddingModels(true);
   setText("");
   try {
     await onAdd(
@@ -49,8 +49,8 @@ export async function addSelectedModels({
     onClose?.();
   } catch (error) {
     console.error(error);
-    setText(error.message || i18n._(messageFWsBTs));
+    setText(error.message || i18n._(somethingWentWrongMessage));
   } finally {
-    setFlag(false);
+    setIsAddingModels(false);
   }
 }

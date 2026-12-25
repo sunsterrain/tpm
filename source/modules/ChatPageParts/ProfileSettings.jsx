@@ -10,12 +10,12 @@ import { StyledTextInput } from "../ui/StyledTextInput.jsx";
 import { ChevronLeftIcon } from "../icons/ChevronLeftIcon.jsx";
 import {
   useUserProfiles5,
-  messageMLMCnb,
+  couldNotConnectToApiFromMessage,
   ProfileLeafIcon,
 } from "../ChatPage.jsx";
 import { PlusIcon } from "../ChatStorage.jsx";
 import { v4 as uuidv4 } from "uuid";
-import { KeyVerticalIcon } from "../i18n/AccountLocaleAndAuthIcons.jsx";
+
 import {
   ApiKeysEncryptCheckboxView,
   ProvidersProviderSettingsView,
@@ -54,6 +54,17 @@ import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { FieldHeading } from "../components/common/FieldHeading.jsx";
+import { CoverAvatarImage } from "../components/common/CoverAvatarImage.jsx";
+import { LargeAvatarTile } from "../components/layout/LargeAvatarTile.jsx";
+import {
+  ProfileKeyIcon,
+  ProfileKeyNotice,
+  ProfileSettingAddProfileButton,
+  ProfileSettingDeselectProfileButton,
+  ProfileSettingEditProfileButton,
+  ProfileSettingSelectProfileButton,
+  SureText,
+} from "./ProfileSettingsElements.jsx";
 export function ProfileSettings({ hostConfig, onDone }) {
   const { i18n } = useLingui();
   const [userProfiles, setUserProfiles] = useUserProfiles5([]);
@@ -166,7 +177,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
         handleI18nMessage({
           i18n,
           message: error?.message,
-        }) || i18n._(messageMLMCnb),
+        }) || i18n._(couldNotConnectToApiFromMessage),
       );
     }
   };
@@ -270,26 +281,13 @@ export function ProfileSettings({ hostConfig, onDone }) {
               />
             </Stack>
             <Row align="start" gap="4">
-              <Stack
-                fill="slate"
-                layout="row"
-                align="center"
-                justify="center"
-                noShrink
-                rounded="xl"
-                overflow="hidden"
-                className="w-[72px] h-[72px] text-slate-400"
-              >
+              <LargeAvatarTile>
                 {selectedProfile.picURL ? (
-                  <img
-                    src={selectedProfile.picURL}
-                    alt={""}
-                    className="w-full h-full object-cover error-fallback-gray"
-                  />
+                  <CoverAvatarImage src={selectedProfile.picURL} alt={""} />
                 ) : (
                   <UserOutlineIcon className="h-8 w-8" />
                 )}
-              </Stack>
+              </LargeAvatarTile>
               <Stack minZero grow space="2">
                 <FormLabel data-element-id="profile-setting-image">
                   <Trans id="evVq27" /* Profile image */ />
@@ -482,7 +480,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
                 >
                   <Stack position="relative">
                     {found?.id === userProfile.id ? (
-                      <Button
+                      <ProfileSettingDeselectProfileButton
                         data-element-id="profile-setting-deselect-profile-button"
                         type="button"
                         aria-label={CoreI18n._({
@@ -492,21 +490,12 @@ export function ProfileSettings({ hostConfig, onDone }) {
                         data-tooltip-content={CoreI18n._({
                           id: "8J70rq" /* Click to deselect the profile */,
                         })}
-                        tone="positive"
-                        rounded="full"
-                        padding="iconMd"
-                        position="absolute"
-                        layer="10"
-                        outlineColor="blue"
-                        edge="top2"
-                        pull="2"
-                        className="end-2 hover:text-green-700 dark:hover:text-green-300"
                         onClick={handleClick}
                       >
                         <CheckCircleFilledIcon className="h-5 w-5" />
-                      </Button>
+                      </ProfileSettingDeselectProfileButton>
                     ) : null}
-                    <Button
+                    <ProfileSettingSelectProfileButton
                       data-element-id="profile-setting-select-profile-button"
                       type="button"
                       aria-pressed={found?.id === userProfile.id}
@@ -516,23 +505,6 @@ export function ProfileSettings({ hostConfig, onDone }) {
                           profileName: name,
                         },
                       })}
-                      rounded="xl"
-                      layout="rowCenter"
-                      gap="2"
-                      fullWidth
-                      transition="all"
-                      box="square"
-                      cursor="pointer"
-                      border
-                      overflowHidden
-                      outlineOffset
-                      ring
-                      line="slate"
-                      group
-                      outlineColor="blue"
-                      outlineWidth="2"
-                      fullHeight
-                      className="hover:bg-slate-900/5 dark:hover:bg-white/5"
                       onClick={() => {
                         setUserProfiles(
                           userProfiles.map((userProfile2) => ({
@@ -562,11 +534,10 @@ export function ProfileSettings({ hostConfig, onDone }) {
                       }}
                     >
                       {userProfile.picURL ? (
-                        <img
+                        <CoverAvatarImage
                           src={userProfile.picURL}
                           alt={""}
                           data-element-id="user-profile-image"
-                          className="w-full h-full object-cover error-fallback-gray"
                         />
                       ) : (
                         <ProfileLeafIcon
@@ -574,18 +545,10 @@ export function ProfileSettings({ hostConfig, onDone }) {
                           className="h-6 w-6"
                         />
                       )}
-                    </Button>
+                    </ProfileSettingSelectProfileButton>
                   </Stack>
                   <Column align="center" gap="1">
-                    <Paragraph
-                      tone="strong"
-                      scale="sm"
-                      weight="semibold"
-                      layout="row"
-                      gap="1"
-                      fullWidth
-                      justify="center"
-                    >
+                    <ProfileKeyNotice>
                       {hasMatchingProviderSetting(userProfile) ? (
                         <span
                           role="img"
@@ -597,13 +560,13 @@ export function ProfileSettings({ hostConfig, onDone }) {
                             id: "9uPju4" /* This profile has custom API keys linked */,
                           })}
                         >
-                          <KeyVerticalIcon className="rotate-45 h-4 w-4 text-orange-600 dark:text-orange-400" />
+                          <ProfileKeyIcon />
                         </span>
                       ) : null}
                       <Text truncate>{name}</Text>
-                    </Paragraph>
+                    </ProfileKeyNotice>
                     <CenteredRow gap="1">
-                      <Button
+                      <ProfileSettingEditProfileButton
                         data-element-id="profile-setting-edit-profile-button"
                         type="button"
                         data-profile-edit-id={userProfile.id}
@@ -613,22 +576,12 @@ export function ProfileSettings({ hostConfig, onDone }) {
                             profileName: name,
                           },
                         })}
-                        rounded="lg"
-                        layout="rowCenter"
-                        transition="colors"
-                        box="square"
-                        outlineOffset
-                        ring
-                        hoverFill="glassSoft"
-                        h="9"
-                        outlineColor="blue"
-                        outlineWidth="2"
                         onClick={() => {
                           setSelectedProfile(userProfile);
                         }}
                       >
                         <EditPencilIcon className="w-[18px] h-[18px]" />
-                      </Button>
+                      </ProfileSettingEditProfileButton>
                       <ConfirmationButton
                         data-element-id="profile-setting-delete-profile-button"
                         aria-label={CoreI18n._({
@@ -656,18 +609,14 @@ export function ProfileSettings({ hostConfig, onDone }) {
                         outlineWidth="2"
                         px="2.5"
                         confirmText={() => (
-                          <Text
+                          <SureText
                             data-tooltip-id="global"
                             data-tooltip-content={CoreI18n._({
                               id: "GdhD7H" /* Click again to confirm */,
                             })}
-                            tone="error"
-                            className="dark:text-red-400"
-                            weight="semibold"
-                            extraClassName="hover:underline"
                           >
                             <Trans id="Aqw8Kb" /* Sure? */ />
-                          </Text>
+                          </SureText>
                         )}
                       >
                         <TrashIcon className="w-[18px] h-[18px]" />
@@ -678,22 +627,11 @@ export function ProfileSettings({ hostConfig, onDone }) {
               );
             })}
             <Column align="center" gap="2">
-              <Button
+              <ProfileSettingAddProfileButton
                 data-element-id="profile-setting-add-profile-button"
                 aria-label={CoreI18n._({
                   id: "aoFVdB" /* Add profile */,
                 })}
-                rounded="xl"
-                layout="rowCenter"
-                gap="2"
-                fullWidth
-                transition="all"
-                box="square"
-                cursor="pointer"
-                border
-                line="blueStrong"
-                group
-                className="border-dashed dark:border-blue-400 hover:bg-slate-900/5 dark:hover:bg-white/5"
                 onClick={() => {
                   const selectedProfile = {
                     id: uuidv4(),
@@ -704,7 +642,7 @@ export function ProfileSettings({ hostConfig, onDone }) {
                 }}
               >
                 <PlusIcon className="h-6 w-6 text-blue-600 dark:text-blue-400" />
-              </Button>
+              </ProfileSettingAddProfileButton>
               <Paragraph scale="sm" weight="semibold" tone="strong">
                 <Trans id="aoFVdB" /* Add profile */ />
               </Paragraph>

@@ -7,6 +7,7 @@ import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
 import { CenteredTitle } from "../components/blocks/CenteredTitle.jsx";
+import { BrowserInstructionList } from "./UnsupportedBrowserDialogElements.jsx";
 export function UnsupportedBrowserDialog() {
   const [isOpen, setIsOpen] = useState(false);
   const serverHostConfig = useServerHostConfig();
@@ -39,7 +40,7 @@ export function UnsupportedBrowserDialog() {
           id="XsE9yb" /* Your browser does not support the storage features required to save your chats reliably. P... */
         />
       </Stack>
-      <ol className="mt-4 space-y-2 text-sm text-gray-700 dark:text-gray-200 list-decimal list-inside">
+      <BrowserInstructionList>
         <li>
           <Trans
             id="qcA9Pi"
@@ -82,7 +83,7 @@ export function UnsupportedBrowserDialog() {
             />
           )}
         </li>
-      </ol>
+      </BrowserInstructionList>
     </AppDialog>
   );
 }

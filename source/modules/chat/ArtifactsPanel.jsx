@@ -1,8 +1,7 @@
 import { CloseIcon } from "../icons/CloseIcon.jsx";
 import { ChevronRightIcon } from "../icons/ChevronRightIcon.jsx";
 import { ChevronLeftIcon } from "../icons/ChevronLeftIcon.jsx";
-import { CheckIcon } from "../icons/CheckIcon.jsx";
-import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
+
 import { MenuItem } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
@@ -23,16 +22,27 @@ import { isChatFeatureEnabled } from "../ChatUtilities.jsx";
 import { FeatureUpgradeNotice } from "../account/FeatureUpgradeNotice.jsx";
 import { MathRenderer } from "../MathRenderer.jsx";
 import { ArtifactPreviewAndToolbar } from "./ArtifactPreviewAndToolbar.jsx";
-import { Text } from "../components/ui/Text.jsx";
+
 import { ScreenReaderText } from "../components/ui/ScreenReaderText.jsx";
-import { Column } from "../components/ui/Column.jsx";
+
 import { Row } from "../components/ui/Row.jsx";
-import { Button } from "../components/ui/Button.jsx";
+
 import { joinClassNames } from "../ui/joinClassNames.jsx";
-import { Dropdown } from "../components/ui/Dropdown.jsx";
-import { MenuPanel } from "../components/ui/MenuPanel.jsx";
+
 import { MenuTrigger } from "../components/ui/MenuTrigger.jsx";
 import { PopTransition } from "../components/ui/PopTransition.jsx";
+import { MutedChevronDown } from "../components/icons/MutedChevronDown.jsx";
+import { SmallCheckIcon } from "../components/icons/SmallCheckIcon.jsx";
+import {
+  ArtifactAmountText,
+  ArtifactMenuLabel,
+  ArtifactTitleDropdown,
+  ArtifactTitleText,
+  ArtifactsPanelColumn,
+  ArtifactsPanelGroup,
+  ArtifactsPanelViewInChatButton,
+  PluginViewHint,
+} from "./ArtifactsPanelElements.jsx";
 const items = ["image_generation_via_dalle_3"];
 const joinClassNamesResult = joinClassNames(
   BUTTON_BASE_CLASS,
@@ -44,6 +54,42 @@ const getTitle = (pluginFunction, selectedArtifact) =>
   i18n._({
     id: "xdkqLV" /* Artifact */,
   });
+function getHTMLArtifactFromToolMessage({ message, title } = {}) {
+  if (
+    !(
+      typeof message == "object" &&
+      message &&
+      message.role === "tool" &&
+      (message.format === "html" ||
+        message.pluginResponse?.type === "html" ||
+        message.pluginResponse?.type === "render_html")
+    )
+  )
+    return null;
+  const pluginResponse = message.pluginResponse || {};
+  const pluginResponseData = pluginResponse.data;
+  const source =
+    typeof pluginResponseData == "string" && pluginResponseData
+      ? pluginResponseData
+      : pluginResponseData &&
+          typeof pluginResponseData == "object" &&
+          typeof pluginResponseData.source == "string"
+        ? pluginResponseData.source
+        : null;
+  return source
+    ? {
+        source,
+        inputParams:
+          pluginResponse.inputParams ||
+          (typeof pluginResponse.data == "object"
+            ? pluginResponse.data?.inputParams
+            : null) ||
+          null,
+        title: title || "Artifact",
+      }
+    : null;
+}
+
 function ArtifactsPanel({
   toolInfoLookup,
   selectedArtifact,
@@ -68,11 +114,11 @@ function ArtifactsPanel({
     [chatRuntimeContext],
   );
   const PluginIdentityResult = PluginIdentity(selectedArtifact);
-  const getArtifactsGroup = useMemo(
+  const artifactsGroup = useMemo(
     () => artifactsGroupsMap.get(PluginIdentityResult) || [],
     [artifactsGroupsMap, PluginIdentityResult],
   );
-  const index = getArtifactsGroup.findIndex(
+  const index = artifactsGroup.findIndex(
     (item) => item.uuid === selectedArtifact.uuid,
   );
   const findPluginFunction = useCallback(
@@ -101,47 +147,12 @@ function ArtifactsPanel({
     [artifactsGroupsMap, findPluginFunction],
   );
   const selectedPluginFunction = useMemo(
-    () => findPluginFunction(getArtifactsGroup),
-    [getArtifactsGroup, findPluginFunction],
+    () => findPluginFunction(artifactsGroup),
+    [artifactsGroup, findPluginFunction],
   );
   const artifactResult = useMemo(
     () =>
-      (({ message, title } = {}) => {
-        let pluginResponseData;
-        if (
-          !(
-            typeof message == "object" &&
-            message &&
-            message.role === "tool" &&
-            (message.format === "html" ||
-              message.pluginResponse?.type === "html" ||
-              message.pluginResponse?.type === "render_html")
-          )
-        )
-          return null;
-        const pluginResponse = message.pluginResponse || {};
-        const source =
-          typeof (pluginResponseData = pluginResponse.data) == "string" &&
-          pluginResponseData
-            ? pluginResponseData
-            : pluginResponseData &&
-                typeof pluginResponseData == "object" &&
-                typeof pluginResponseData.source == "string"
-              ? pluginResponseData.source
-              : null;
-        return source
-          ? {
-              source,
-              inputParams:
-                pluginResponse.inputParams ||
-                (typeof pluginResponse.data == "object"
-                  ? pluginResponse.data?.inputParams
-                  : null) ||
-                null,
-              title: title || "Artifact",
-            }
-          : null;
-      })({
+      getHTMLArtifactFromToolMessage({
         message: selectedArtifact,
         title: selectedPluginFunction?.title,
       }),
@@ -150,7 +161,7 @@ function ArtifactsPanel({
   if (index === -1) return null;
   const menuNode =
     selectedPluginFunction?.hideUsageInUserConversation ? null : (
-      <Dropdown position="fromSmall" layer="30" className="antialiased min-w-0">
+      <ArtifactTitleDropdown>
         <MenuTrigger
           data-element-id="artifacts-panel-group-menu-button"
           fullWidth
@@ -161,32 +172,24 @@ function ArtifactsPanel({
             TAB_BUTTON_HOVER_CLASS,
           )}
         >
-          <Text block weight="semibold" scale="sm" truncate minZero>
+          <ArtifactTitleText>
             {getTitle(selectedPluginFunction, selectedArtifact)}
-          </Text>
-          <ChevronDownIcon className="dark:text-slate-400 text-slate-500 h-4 w-4 flex-shrink-0" />
+          </ArtifactTitleText>
+          <MutedChevronDown />
         </MenuTrigger>
         <PopTransition>
-          <MenuPanel
+          <ArtifactsPanelGroup
             data-element-id="artifacts-panel-group-menu"
             modal={false}
-            surface="popupPlain"
-            rounded="xl"
-            padding="2"
-            placement="floating"
-            offset="2"
-            layer="10"
-            grow="topEnd"
-            scroll="auto"
             className="max-h-[calc(100svh-100px)] start-4 end-4 sm:end-auto sm:start-0"
           >
-            {artifactOptions.map((item) => {
-              const matches = item.groupKey === PluginIdentityResult;
+            {artifactOptions.map((artifactOption) => {
+              const matches = artifactOption.groupKey === PluginIdentityResult;
               return (
-                <MenuItem key={item.groupKey}>
+                <MenuItem key={artifactOption.groupKey}>
                   <button
                     data-element-id="artifacts-panel-group-menu-item"
-                    data-element-key={item.groupKey}
+                    data-element-key={artifactOption.groupKey}
                     type="button"
                     aria-current={matches ? "true" : undefined}
                     className={joinClassNames(
@@ -195,28 +198,26 @@ function ArtifactsPanel({
                     )}
                     onClick={() => {
                       if (!matches) {
-                        selectArtifact(item.latestArtifactUUID);
+                        selectArtifact(artifactOption.latestArtifactUUID);
                       }
                     }}
                   >
-                    <Text block grow nowrap layout="start">
-                      {item.label}
-                    </Text>
-                    {matches ? (
-                      <CheckIcon className="w-4 h-4 shrink-0" />
-                    ) : null}
+                    <ArtifactMenuLabel>
+                      {artifactOption.label}
+                    </ArtifactMenuLabel>
+                    {matches ? <SmallCheckIcon /> : null}
                   </button>
                 </MenuItem>
               );
             })}
-          </MenuPanel>
+          </ArtifactsPanelGroup>
         </PopTransition>
-      </Dropdown>
+      </ArtifactTitleDropdown>
     );
-  const amount = index + 1;
-  const length = getArtifactsGroup.length;
-  const matches = amount === 1;
-  const matches3 = amount === length;
+  const versionNumber = index + 1;
+  const length = artifactsGroup.length;
+  const matches = versionNumber === 1;
+  const matches3 = versionNumber === length;
   const rowNode =
     length > 1 ? (
       <Row
@@ -236,22 +237,22 @@ function ArtifactsPanel({
           className={joinClassNamesResult}
           onClick={() => {
             if (!matches) {
-              selectArtifact(getArtifactsGroup[index - 1].uuid);
+              selectArtifact(artifactsGroup[index - 1].uuid);
             }
           }}
         >
           <ChevronLeftIcon className="w-4 h-4 shrink-0" />
         </button>
-        <Text aria-hidden="true" nowrap scale="sm" tabular tone="soft">
-          {amount}
+        <ArtifactAmountText aria-hidden="true">
+          {versionNumber}
           {" / "}
           {length}
-        </Text>
+        </ArtifactAmountText>
         <ScreenReaderText aria-live="polite">
           {i18n._({
             id: "CnkKw1" /* Version {versionNumber} of {versionCount} */,
             values: {
-              versionNumber: amount,
+              versionNumber,
               versionCount: length,
             },
           })}
@@ -266,7 +267,7 @@ function ArtifactsPanel({
           className={joinClassNamesResult}
           onClick={() => {
             if (!matches3) {
-              selectArtifact(getArtifactsGroup[index + 1].uuid);
+              selectArtifact(artifactsGroup[index + 1].uuid);
             }
           }}
         >
@@ -300,14 +301,7 @@ function ArtifactsPanel({
     </button>
   );
   return (
-    <Column
-      fullHeight
-      className="max-h-screen"
-      px="4"
-      extraClassName="max-lg:pt-4 max-lg:[--artifact-panel-top-padding:1rem]"
-      overflow="auto"
-      position="relative"
-    >
+    <ArtifactsPanelColumn>
       <div className="isolate">
         {selectedArtifact.format === "html" ||
         selectedArtifact.pluginResponse?.type === "render_html" ||
@@ -350,45 +344,19 @@ function ArtifactsPanel({
         ) : null}
       </div>
       {isMissing2 ? (
-        <Column
-          align="center"
-          justify="center"
-          gap="2"
-          fullWidth
-          position="absolute"
-          padding="4"
-          textAlign="center"
-          fullHeight
-          edges="topStart"
-          fill="whiteGlassStrong"
-          layer="10"
-          className="dark:bg-black/20 backdrop-blur-sm"
-        >
+        <PluginViewHint>
           <div className="max-w-lg">
             <FeatureUpgradeNotice />
           </div>
-          <Button
+          <ArtifactsPanelViewInChatButton
             data-element-id="artifacts-panel-view-in-chat-button"
-            variant="primaryFlat"
-            rounded="md"
-            weight="medium"
-            focusRing
-            scale="sm"
-            padding="mini"
-            border
-            layout="inline"
-            line="transparent"
-            shadow="sm"
-            justify="center"
-            scaleSm="sm"
-            focusRingColor="blue"
             onClick={onUnpinArtifacts}
           >
             <Trans id="xZykeZ" /* View plugin in chat */ />
-          </Button>
-        </Column>
+          </ArtifactsPanelViewInChatButton>
+        </PluginViewHint>
       ) : null}
-    </Column>
+    </ArtifactsPanelColumn>
   );
 }
 const ArtifactsPanelApi = {

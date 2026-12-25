@@ -5,16 +5,19 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { RangeSlider } from "../components/ui/RangeSlider.jsx";
-import { SelectField } from "../components/ui/SelectField.jsx";
+
 import { UnderlineButton } from "../components/common/UnderlineButton.jsx";
 import { RangeEndLabels } from "../components/blocks/RangeEndLabels.jsx";
-import { Box } from "../components/ui/Box.jsx";
+
+import { CompactSelectField } from "../components/fields/CompactSelectField.jsx";
+import { SliderFieldLabel } from "../components/fields/SliderFieldLabel.jsx";
+import { SpeechUnsupportedNotice } from "./BrowserSpeechSettingsElements.jsx";
 const useBrowserVoice = createPersistedState("useBrowserVoice");
 const useBrowserVoiceRate = createPersistedState("useBrowserVoiceRate");
 const useBrowserVoicePitch = createPersistedState("useBrowserVoicePitch");
 function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSetting }) {
   const [isSpeechSupported, setIsSpeechSupported] = useState(false);
-  const [items, setItems] = useState([]);
+  const [voices, setVoices] = useState([]);
   const [browserVoice, setBrowserVoice] = useBrowserVoice();
   const [browserVoiceRate, setBrowserVoiceRate] = useBrowserVoiceRate(1);
   const [browserVoicePitch, setBrowserVoicePitch] = useBrowserVoicePitch(1);
@@ -42,7 +45,7 @@ function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSetting }) {
     }
   }, []);
   const handleVoiceschanged = () => {
-    setItems(
+    setVoices(
       speechSynthesis.getVoices().map((voice) => ({
         voiceURI: voice.voiceURI,
         name: voice.name,
@@ -57,13 +60,10 @@ function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSetting }) {
           <FieldLabel weight="semibold" fixed>
             <Trans id="cKuv8v" /* Voice: */ />
           </FieldLabel>
-          <SelectField
+          <CompactSelectField
             data-element-id="settings-browser-speech-voice-select"
             id="model"
             variant="ringGrayDim"
-            scale="selectCompact"
-            rounded="md"
-            layout="borderless"
             value={speechSettings?.browserVoice ?? browserVoice}
             onChange={(event) =>
               handleChangeSpeechSetting
@@ -73,14 +73,14 @@ function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSetting }) {
                 : setBrowserVoice(event.target.value)
             }
           >
-            {items.map((item) => (
-              <option value={item.voiceURI} key={item.voiceURI}>
-                {item.name}
+            {voices.map((voice) => (
+              <option value={voice.voiceURI} key={voice.voiceURI}>
+                {voice.name}
                 {" ("}
-                {item.lang})
+                {voice.lang})
               </option>
             ))}
-          </SelectField>
+          </CompactSelectField>
         </CenteredRow>
         <Stack textSize="xs">
           <Trans
@@ -89,7 +89,7 @@ function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSetting }) {
         </Stack>
       </Stack>
       <Stack space="2">
-        <FieldLabel weight="semibold" fixed layout="rowBetween" gap="2">
+        <SliderFieldLabel>
           <div>
             <Trans
               id="TAocpQ"
@@ -110,7 +110,7 @@ function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSetting }) {
           >
             <Trans id="qRsPIT" /* Set default */ />
           </UnderlineButton>
-        </FieldLabel>
+        </SliderFieldLabel>
         <Stack fullWidth>
           <RangeSlider
             data-element-id="settings-browser-speech-rate-input"
@@ -135,7 +135,7 @@ function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSetting }) {
         </Stack>
       </Stack>
       <Stack space="2">
-        <FieldLabel weight="semibold" fixed layout="rowBetween" gap="2">
+        <SliderFieldLabel>
           <Trans
             id="PBh8Vb"
             /* Pitch: {0} */ values={{
@@ -154,7 +154,7 @@ function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSetting }) {
           >
             <Trans id="qRsPIT" /* Set default */ />
           </UnderlineButton>
-        </FieldLabel>
+        </SliderFieldLabel>
         <Stack fullWidth>
           <RangeSlider
             data-element-id="settings-browser-speech-pitch-input"
@@ -180,16 +180,11 @@ function BrowserSpeechSettings({ speechSettings, handleChangeSpeechSetting }) {
       </Stack>
     </Stack>
   ) : (
-    <Box
-      padding="4"
-      textAlign="center"
-      tone="captionGray"
-      className="text-red-500"
-    >
+    <SpeechUnsupportedNotice>
       <Trans
         id="Wzyks2" /* Your browser does not support speech synthesis. */
       />
-    </Box>
+    </SpeechUnsupportedNotice>
   );
 }
 export { BrowserSpeechSettings };

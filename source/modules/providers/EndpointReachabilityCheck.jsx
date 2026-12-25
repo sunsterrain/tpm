@@ -38,18 +38,18 @@ async function checkEndpointReachability(url) {
       }),
     });
     if (response.ok) {
-      const data = await response.json();
-      serverCanReach = data.reachable === true;
+      const json = await response.json();
+      serverCanReach = json.reachable === true;
     }
   } catch (error) {
     console.error("Server CORS check failed:", error);
     serverCanReach = false;
   }
-  const isMissing = serverCanReach && !clientCanReach;
+  const isCORSBlocked = serverCanReach && !clientCanReach;
   return {
     clientCanReach,
     serverCanReach,
-    isCORSBlocked: isMissing,
+    isCORSBlocked,
   };
 }
 export { checkEndpointReachability };

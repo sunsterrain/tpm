@@ -30,11 +30,17 @@ import { Column } from "../../components/ui/Column.jsx";
 import { Row } from "../../components/ui/Row.jsx";
 import { SplitRow } from "../../components/ui/SplitRow.jsx";
 import { Text } from "../../components/ui/Text.jsx";
-import { Heading } from "../../components/ui/Heading.jsx";
+
 import { InlineRow } from "../../components/ui/InlineRow.jsx";
 import { Paragraph } from "../../components/ui/Paragraph.jsx";
-import { Button } from "../../components/ui/Button.jsx";
+
 import { Box } from "../../components/ui/Box.jsx";
+import { GrayCountBadge } from "../../components/text/GrayCountBadge.jsx";
+import { PluginTitleHeading } from "../../components/text/PluginTitleHeading.jsx";
+import { PluginToolbarButton } from "../../components/buttons/PluginToolbarButton.jsx";
+import { ScrollingPane } from "../../components/layout/ScrollingPane.jsx";
+import { WideScreenPlaceholder } from "../../components/layout/WideScreenPlaceholder.jsx";
+import { BackBox } from "./PluginsManagerBackButtonElements.jsx";
 export function PluginsManagerBackButton({
   selectedUUID,
   isEditMode,
@@ -55,7 +61,7 @@ export function PluginsManagerBackButton({
   scheduleSync,
   enabledPluginsMap,
   chatRuntimeContext,
-  setFlag,
+  setShowUpgradeNotice,
   setEnabledPluginsMap,
   chatFeatures,
   onShare,
@@ -64,7 +70,7 @@ export function PluginsManagerBackButton({
   value: showUpgradeNotice,
 }) {
   return (
-    <div className="w-full sm:h-full sm:flex sm:flex-col sm:min-h-0">
+    <BackBox>
       {!selectedUUID || isEditMode || preSelectedPlugin ? null : (
         <Box mb="2" from="onlyPhone">
           <ThemedButton
@@ -80,23 +86,14 @@ export function PluginsManagerBackButton({
         </Box>
       )}
       {selectedUUID || showPluginsStore ? null : (
-        <Stack
-          mt="20"
-          hidden
-          className="sm:flex flex-col"
-          align="center"
-          justify="center"
-          gap="2"
-          fullWidth
-          mx="auto"
-        >
+        <WideScreenPlaceholder mt="20" className="sm:flex flex-col">
           <Box squareAspect w="20" className="dark:opacity-80">
             <img src="/assets/modellist-icon.webp" />
           </Box>
           <Paragraph tone="soft" scale="xs" antialiased>
             <Trans id="DDexfM" /* Select a plugin to view its settings */ />
           </Paragraph>
-        </Stack>
+        </WideScreenPlaceholder>
       )}
       {selectedUUID === "STORE" && showPluginsStore ? (
         <PluginsStoreSelectMultipleButton
@@ -131,7 +128,10 @@ export function PluginsManagerBackButton({
               createdAt: new Date(),
               ...item,
             }));
-            setUserMcpConnections((items) => [...mapped, ...items]);
+            setUserMcpConnections((previousUserMcpConnections) => [
+              ...mapped,
+              ...previousUserMcpConnections,
+            ]);
             if (openSettings && mapped.length === 1) {
               setSelectedUUID(mapped[0].id);
             }
@@ -141,7 +141,7 @@ export function PluginsManagerBackButton({
       {plugin ? (
         <Column fullHeight minHeightZero>
           {isEditMode ? (
-            <Stack grow minHeightZero overflow="yAuto" scrollbar>
+            <ScrollingPane>
               <PluginEditor
                 plugin={plugin}
                 readOnly={plugin.system}
@@ -183,7 +183,7 @@ export function PluginsManagerBackButton({
                 showTypingMindCustomAds={true}
                 key={selectedUUID}
               />
-            </Stack>
+            </ScrollingPane>
           ) : (
             <>
               <SplitRow gap="4" wrapItems noShrink>
@@ -199,9 +199,9 @@ export function PluginsManagerBackButton({
                       ) &&
                       enabled
                     )
-                      setFlag(true);
+                      setShowUpgradeNotice(true);
                     else {
-                      setFlag(false);
+                      setShowUpgradeNotice(false);
                       setEnabledPluginsMap((previousEnabledPluginsMap) => ({
                         ...previousEnabledPluginsMap,
                         [plugin.id]: {
@@ -211,13 +211,7 @@ export function PluginsManagerBackButton({
                     }
                   }}
                   label={
-                    <Heading
-                      scale="xl2"
-                      weight="semibold"
-                      layout="rowStart"
-                      gap="2"
-                      minZero
-                    >
+                    <PluginTitleHeading>
                       <InlineRow
                         box="8"
                         extraClassName="justify-center"
@@ -230,20 +224,9 @@ export function PluginsManagerBackButton({
                         (pluginFunction) =>
                           pluginFunction.implementationType === "mcp",
                       ) ? (
-                        <Text
-                          noShrink
-                          tone="grayInk"
-                          fill="gray"
-                          scale="xs"
-                          weight="medium"
-                          px="1.5"
-                          py="0.5"
-                          rounded="full"
-                        >
-                          MCP
-                        </Text>
+                        <GrayCountBadge noShrink>MCP</GrayCountBadge>
                       ) : null}
-                    </Heading>
+                    </PluginTitleHeading>
                   }
                   labelOrder="last"
                   key={plugin.id}
@@ -256,7 +239,7 @@ export function PluginsManagerBackButton({
                     {plugin.system ||
                     plugin.mcpHttpPlugin ||
                     isSkillPlugin(plugin) ? null : (
-                      <Button
+                      <PluginToolbarButton
                         data-element-id="plugins-manager-share-button"
                         aria-label={i18n._({
                           id: "xy569a" /* Share {0} */,
@@ -271,45 +254,21 @@ export function PluginsManagerBackButton({
                         data-tooltip-content={i18n._({
                           id: "CB-kHM" /* Share plugin */,
                         })}
-                        rounded="xl"
-                        layout="rowCenter"
-                        gap="2"
-                        transition="colors"
-                        box="square"
-                        disabledCursor
-                        tone="strong"
-                        mutedText="light"
-                        h="10"
-                        outlineColor="slate"
-                        disabledFill="clear"
-                        className="hover:bg-slate-900/20 active:bg-slate-900/25"
                       >
                         <ShareIcon className="w-5 h-5" />
-                      </Button>
+                      </PluginToolbarButton>
                     )}
                     {plugin.mcpHttpPlugin || isSkillPlugin(plugin) ? null : (
-                      <Button
+                      <PluginToolbarButton
                         data-element-id="plugins-manager-edit-button"
                         onClick={() => setIsEditMode(true)}
                         data-tooltip-id="global"
                         data-tooltip-content={i18n._({
                           id: "CL5Gfb" /* Edit plugin */,
                         })}
-                        rounded="xl"
-                        layout="rowCenter"
-                        gap="2"
-                        transition="colors"
-                        box="square"
-                        disabledCursor
-                        tone="strong"
-                        mutedText="light"
-                        h="10"
-                        outlineColor="slate"
-                        disabledFill="clear"
-                        className="hover:bg-slate-900/20 active:bg-slate-900/25"
                       >
                         <EditPencilIcon className="w-5 h-5" />
-                      </Button>
+                      </PluginToolbarButton>
                     )}
                     {plugin.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL" ||
                     isBulkUpdating ? null : (
@@ -366,6 +325,6 @@ export function PluginsManagerBackButton({
           )}
         </Column>
       ) : null}
-    </div>
+    </BackBox>
   );
 }

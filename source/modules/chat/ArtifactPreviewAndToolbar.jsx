@@ -1,12 +1,11 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import { MoreVerticalIcon } from "../icons/MoreVerticalIcon.jsx";
-import { WarningTriangleIcon } from "../icons/WarningTriangleIcon.jsx";
+
 import { LinkIcon } from "../icons/LinkIcon.jsx";
 import { ExternalLinkIcon } from "../icons/ExternalLinkIcon.jsx";
 import { OverlappingSquaresIcon } from "../icons/OverlappingSquaresIcon.jsx";
-import { CheckIcon } from "../icons/CheckIcon.jsx";
+
 import { CodeFileIcon } from "../icons/CodeFileIcon.jsx";
-import { EyeIcon } from "../icons/EyeIcon.jsx";
+
 import { MenuItem } from "@headlessui/react";
 import { useLingui } from "@lingui/react";
 import { Highlight as DependencyHighlight } from "../Highlight.jsx";
@@ -31,10 +30,21 @@ import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
-import { Box } from "../components/ui/Box.jsx";
+
 import { Dropdown } from "../components/ui/Dropdown.jsx";
-import { MenuPanel } from "../components/ui/MenuPanel.jsx";
+
 import { MenuTrigger } from "../components/ui/MenuTrigger.jsx";
+import { MenuDotsIcon } from "../components/icons/MenuDotsIcon.jsx";
+import { SmallCheckIcon } from "../components/icons/SmallCheckIcon.jsx";
+import { SmallEyeIcon } from "../components/icons/SmallEyeIcon.jsx";
+import {
+  ArtifactCopiedIcon,
+  ArtifactLoading,
+  ArtifactMenuDivider,
+  ArtifactToolbar,
+  ArtifactViewSwitch,
+  ArtifactWarningIcon,
+} from "./ArtifactPreviewAndToolbarElements.jsx";
 const presignSyncedAttachments = async (items) => {
   const filtered = items.filter(
     (item) => item.sync?.url && !item.sync.url.includes("presign_token="),
@@ -172,6 +182,100 @@ const LOCAL_SANDBOX_HOSTS = [
 ];
 const LOCAL_SANDBOX_DOMAIN = "typingcloud.local";
 const DISABLED_CLASSES = "disabled:opacity-50 disabled:cursor-not-allowed";
+function openArtifactInNewWindow({ source }) {
+  const url = (({ host } = {}) => {
+    const hostWithPort = String(
+      (host ?? window.location.host) || "",
+    ).toLowerCase();
+    const hostname = String(hostWithPort || "")
+      .split(":")[0]
+      .toLowerCase();
+    if (
+      LOCAL_SANDBOX_HOSTS.includes(hostWithPort) ||
+      hostname === LOCAL_SANDBOX_DOMAIN ||
+      hostname.endsWith("." + LOCAL_SANDBOX_DOMAIN)
+    )
+      return "http://localhost:8151/sandbox";
+    const lowerCased = crypto
+      .randomUUID()
+      .replace(/-/g, "")
+      .slice(0, 16)
+      .toLowerCase();
+    return `https://${lowerCased}.typing.link/sandbox`;
+  })();
+  const port = window.open(
+    url,
+    "_blank",
+    `toolbar=no,location=no,status=no,menubar=no,scrollbars=yes,resizable=yes,width=${screen.availWidth},height=${screen.availHeight},left=0,top=0`,
+  );
+  if (!port) return;
+  port.moveTo(0, 0);
+  port.resizeTo(screen.availWidth, screen.availHeight);
+  const origin = new URL(url).origin;
+  const handleMessage = (messageEvent) => {
+    if (
+      !(messageEvent.source !== port || messageEvent.origin !== origin) &&
+      messageEvent.data?.type === "tm-artifact-sandbox-ready"
+    ) {
+      port.postMessage(
+        {
+          type: "tm-artifact-html",
+          source,
+        },
+        origin,
+      );
+      window.removeEventListener("message", handleMessage);
+    }
+  };
+  return window.addEventListener("message", handleMessage);
+}
+
+function useHTMLWithAttachments(html) {
+  const { attachmentRegistry } = useAttachmentViewer();
+  const attachmentRefIds = useMemo(() => extractAttachmentRefIds(html), [html]);
+  const joined = attachmentRefIds
+    .filter((item) => attachmentRegistry?.[item])
+    .join(",");
+  const [previewReport, setPreviewReport] = useState(null);
+  useEffect(() => {
+    if (!attachmentRefIds.length) return;
+    let isCancelled = false;
+    presignSyncedAttachments(
+      attachmentRefIds
+        .map((item) => attachmentRegistry?.[item])
+        .filter(Boolean),
+    ).then((urls) => {
+      if (!isCancelled) {
+        setPreviewReport({
+          source: html,
+          knownIDsKey: joined,
+          html: replaceAttachmentReferences({
+            html,
+            urls,
+          }),
+          hasMissingAttachments: attachmentRefIds.some((item) => !urls[item]),
+        });
+      }
+    });
+    return () => {
+      isCancelled = true;
+    };
+  }, [html, joined]);
+  if (!attachmentRefIds.length) {
+    return {
+      html,
+      hasMissingAttachments: false,
+    };
+  }
+  if (previewReport?.source === html && previewReport.knownIDsKey === joined) {
+    return previewReport;
+  }
+  return {
+    html: null,
+    hasMissingAttachments: false,
+  };
+}
+
 function ArtifactPreviewAndToolbar({
   data,
   contentHeight,
@@ -189,47 +293,7 @@ function ArtifactPreviewAndToolbar({
   const [selected, setSelected] = useState(false);
   const isMissing = !IS_SELF_HOSTED_BUILD;
   const iframeRef = useRef(null);
-  const { html, hasMissingAttachments } = (function (html) {
-    const { attachmentRegistry } = useAttachmentViewer();
-    const items = useMemo(() => extractAttachmentRefIds(html), [html]);
-    const joined = items.filter((item) => attachmentRegistry?.[item]).join(",");
-    const [state, setState] = useState(null);
-    useEffect(() => {
-      if (!items.length) return;
-      let isCancelled = false;
-      presignSyncedAttachments(
-        items.map((item) => attachmentRegistry?.[item]).filter(Boolean),
-      ).then((urls) => {
-        if (!isCancelled) {
-          setState({
-            source: html,
-            knownIDsKey: joined,
-            html: replaceAttachmentReferences({
-              html,
-              urls,
-            }),
-            hasMissingAttachments: items.some((item) => !urls[item]),
-          });
-        }
-      });
-      return () => {
-        isCancelled = true;
-      };
-    }, [html, joined]);
-    if (!items.length) {
-      return {
-        html,
-        hasMissingAttachments: false,
-      };
-    }
-    if (state?.source === html && state.knownIDsKey === joined) {
-      return state;
-    }
-    return {
-      html: null,
-      hasMissingAttachments: false,
-    };
-  })(data.source);
+  const { html, hasMissingAttachments } = useHTMLWithAttachments(data.source);
   useEffect(() => {
     if (iframeRef.current && !(selected || html === null)) {
       iframeRef.current.srcdoc = html;
@@ -241,7 +305,7 @@ function ArtifactPreviewAndToolbar({
       label: _({
         id: "rdUucN" /* Preview */,
       }),
-      icon: <EyeIcon className="w-4 h-4 shrink-0" />,
+      icon: <SmallEyeIcon />,
       selected: !selected,
       onClick: () => setSelected(false),
     },
@@ -266,7 +330,7 @@ function ArtifactPreviewAndToolbar({
             id: "NmPNJJ" /* Copy code */,
           }),
       icon: isCopied ? (
-        <CheckIcon className="w-4 h-4 shrink-0 text-green-600 dark:text-green-400" />
+        <ArtifactCopiedIcon />
       ) : (
         <OverlappingSquaresIcon className="w-4 h-4 shrink-0" />
       ),
@@ -299,58 +363,7 @@ function ArtifactPreviewAndToolbar({
                 }),
               );
             } else {
-              (({ source }) => {
-                const url = (({ host } = {}) => {
-                  let hostWithPort;
-                  const hostname = String(
-                    (hostWithPort = String(
-                      (host ?? window.location.host) || "",
-                    ).toLowerCase()) || "",
-                  )
-                    .split(":")[0]
-                    .toLowerCase();
-                  if (
-                    LOCAL_SANDBOX_HOSTS.includes(hostWithPort) ||
-                    hostname === LOCAL_SANDBOX_DOMAIN ||
-                    hostname.endsWith("." + LOCAL_SANDBOX_DOMAIN)
-                  )
-                    return "http://localhost:8151/sandbox";
-                  const lowerCased = crypto
-                    .randomUUID()
-                    .replace(/-/g, "")
-                    .slice(0, 16)
-                    .toLowerCase();
-                  return `https://${lowerCased}.typing.link/sandbox`;
-                })();
-                const port = window.open(
-                  url,
-                  "_blank",
-                  `toolbar=no,location=no,status=no,menubar=no,scrollbars=yes,resizable=yes,width=${screen.availWidth},height=${screen.availHeight},left=0,top=0`,
-                );
-                if (!port) return;
-                port.moveTo(0, 0);
-                port.resizeTo(screen.availWidth, screen.availHeight);
-                const origin = new URL(url).origin;
-                const handleMessage = (messageEvent) => {
-                  if (
-                    !(
-                      messageEvent.source !== port ||
-                      messageEvent.origin !== origin
-                    ) &&
-                    messageEvent.data?.type === "tm-artifact-sandbox-ready"
-                  ) {
-                    port.postMessage(
-                      {
-                        type: "tm-artifact-html",
-                        source,
-                      },
-                      origin,
-                    );
-                    window.removeEventListener("message", handleMessage);
-                  }
-                };
-                return window.addEventListener("message", handleMessage);
-              })({
+              openArtifactInNewWindow({
                 source: html ?? data.source,
               });
             }
@@ -413,7 +426,7 @@ function ArtifactPreviewAndToolbar({
           </Row>
         ) : null}
         {hasMissingAttachments ? (
-          <WarningTriangleIcon
+          <ArtifactWarningIcon
             role="img"
             tabIndex={0}
             aria-label={_({
@@ -423,35 +436,27 @@ function ArtifactPreviewAndToolbar({
             data-tooltip-content={_({
               id: "KyRC1f" /* Some attachments are not available. This artifact may be incomplete. */,
             })}
-            className="w-4 h-4 shrink-0 self-center cursor-help text-amber-700 dark:text-amber-400"
           />
         ) : null}
-        <Box
-          gap="0.5"
-          padding="0.5"
-          hidden
-          fill="slateMist"
-          ms="auto"
-          className="rounded-[9.5px] dark:bg-white/15 sm:inline-flex"
-        >
-          {viewOptions.map((item) => (
+        <ArtifactViewSwitch>
+          {viewOptions.map((viewOption) => (
             <button
               data-element-id="artifact-toolbar-view-button"
-              data-element-key={item.key}
+              data-element-key={viewOption.key}
               type="button"
-              aria-pressed={item.selected}
+              aria-pressed={viewOption.selected}
               className={joinClassNames(
                 BUTTON_BASE_CLASS,
                 "px-2.5",
-                item.selected
+                viewOption.selected
                   ? TAB_BUTTON_ACTIVE_CLASS
                   : TAB_BUTTON_HOVER_CLASS,
               )}
-              onClick={item.onClick}
-              key={item.key}
+              onClick={viewOption.onClick}
+              key={viewOption.key}
             >
-              {item.icon}
-              <span>{item.label}</span>
+              {viewOption.icon}
+              <span>{viewOption.label}</span>
             </button>
           ))}
           {filtered.map((item) => (
@@ -477,7 +482,7 @@ function ArtifactPreviewAndToolbar({
             </button>
           ))}
           {navbarTrailingActions}
-        </Box>
+        </ArtifactViewSwitch>
         <Dropdown pushEnd noShrink className="sm:hidden">
           <MenuTrigger
             data-element-id="artifact-toolbar-menu-button"
@@ -491,53 +496,33 @@ function ArtifactPreviewAndToolbar({
               TAB_BUTTON_HOVER_CLASS,
             )}
           >
-            <MoreVerticalIcon
-              className="w-5 h-5 shrink-0"
-              width="20px"
-              height="20px"
-            />
+            <MenuDotsIcon width="20px" height="20px" />
           </MenuTrigger>
-          <MenuPanel
+          <ArtifactToolbar
             data-element-id="artifact-toolbar-menu"
             modal={false}
             anchor="bottom end"
-            transition={true}
-            surface="popupPlain"
-            fade
-            rounded="xl"
-            padding="2"
-            anchorGap="4"
-            layer="80"
             width="60"
-            grow="topEnd"
-            className="data-[closed]:scale-95 data-[enter]:duration-100 data-[leave]:duration-75"
           >
-            {viewOptions.map((item) => (
-              <MenuItem key={item.key}>
+            {viewOptions.map((viewOption) => (
+              <MenuItem key={viewOption.key}>
                 <button
                   data-element-id="artifact-toolbar-view-menu-item"
-                  data-element-key={item.key}
+                  data-element-key={viewOption.key}
                   type="button"
-                  aria-current={item.selected ? "true" : undefined}
+                  aria-current={viewOption.selected ? "true" : undefined}
                   className={MENU_ITEM_CLASS}
-                  onClick={item.onClick}
+                  onClick={viewOption.onClick}
                 >
-                  {item.icon}
+                  {viewOption.icon}
                   <Text grow layout="start">
-                    {item.label}
+                    {viewOption.label}
                   </Text>
-                  {item.selected ? (
-                    <CheckIcon className="w-4 h-4 shrink-0" />
-                  ) : null}
+                  {viewOption.selected ? <SmallCheckIcon /> : null}
                 </button>
               </MenuItem>
             ))}
-            <Box
-              my="1"
-              borderTop
-              line="slateLight"
-              className="dark:border-white/[15%]"
-            />
+            <ArtifactMenuDivider />
             {filtered.map((item) => (
               <MenuItem disabled={item.disabled} key={item.key}>
                 <button
@@ -555,7 +540,7 @@ function ArtifactPreviewAndToolbar({
                 </button>
               </MenuItem>
             ))}
-          </MenuPanel>
+          </ArtifactToolbar>
         </Dropdown>
         {navbarTrailingActions ? (
           <Row noShrink from="onlyPhone" align="none">
@@ -570,16 +555,9 @@ function ArtifactPreviewAndToolbar({
         )}
       >
         {html === null ? (
-          <Stack
-            tone="grayMuted"
-            layout="row"
-            align="center"
-            justify="center"
-            position="absolute"
-            edges="all"
-          >
+          <ArtifactLoading>
             <LoadingSpinner />
-          </Stack>
+          </ArtifactLoading>
         ) : null}
         {selected ? (
           <DependencyHighlight

@@ -1,7 +1,7 @@
 import { SYNCABLE_BLOCK_TYPES } from "../../state/ApplicationConstants.jsx";
 export const extractPluginInput = (message) => {
   let text = "";
-  const items = [];
+  const attachments = [];
   if (message) {
     if (typeof message.content == "string") {
       text = message.content;
@@ -10,7 +10,7 @@ export const extractPluginInput = (message) => {
         if (item.type === "text") {
           text += item.text + "\n";
         } else if (item.id && SYNCABLE_BLOCK_TYPES.includes(item.type)) {
-          items.push({
+          attachments.push({
             id: item.id || "",
             type: item.metadata?.type || "",
             url: item.sync?.url,
@@ -26,6 +26,6 @@ export const extractPluginInput = (message) => {
   }
   return {
     text,
-    attachments: items,
+    attachments,
   };
 };

@@ -8,6 +8,7 @@ import { i18n } from "@lingui/core";
 import { OrganizationLogin } from "./OrganizationLogin.jsx";
 import { DialogHeading } from "../components/ui/DialogHeading.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { CenteredDialogText } from "../components/layout/CenteredDialogText.jsx";
 export function AdminSessionExpiredDialog({ open, setOpen, email }) {
   const serverHostConfig = useServerHostConfig();
   const { logout } = useHostedUser();
@@ -22,7 +23,7 @@ export function AdminSessionExpiredDialog({ open, setOpen, email }) {
       <DialogHeading mb="4">
         <Trans id="pFx4po" /* Your session has expired */ />
       </DialogHeading>
-      <Stack maxWidth="xl" mx="auto" textAlign="center" textSize="sm">
+      <CenteredDialogText>
         <Stack my="4" tone="captionGray" space="2">
           <div>
             <Trans
@@ -64,7 +65,7 @@ export function AdminSessionExpiredDialog({ open, setOpen, email }) {
             <Trans id="hOoqkh" /* Use another account */ />
           </span>
         </ThemedButton>
-      </Stack>
+      </CenteredDialogText>
     </AppDialog>
   );
 }

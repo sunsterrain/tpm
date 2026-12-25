@@ -474,7 +474,7 @@ function CodeBlockIcon(props) {
 }
 function LabelActiveView({ label, active, disabled, onClick, children }) {
   return (
-    <Button
+    <ToolbarToggleButton
       type="button"
       aria-label={label}
       aria-pressed={active}
@@ -483,17 +483,10 @@ function LabelActiveView({ label, active, disabled, onClick, children }) {
       data-tooltip-content={label}
       onMouseDown={(event) => event.preventDefault()}
       onClick={onClick}
-      layout="rowCenter"
-      focusOutline="blueStrong"
-      box="7"
-      rounded="lg"
-      noShrink
-      fadedWhenDisabled
       fill={active ? "grayZincStrong" : undefined}
-      className="enabled:hover:bg-gray-200 enabled:hover:dark:bg-zinc-700"
     >
       {children}
-    </Button>
+    </ToolbarToggleButton>
   );
 }
 function getBlockTypeOptions() {
@@ -599,10 +592,14 @@ const editorTheme = {
 function logEditorError(error) {
   console.error(error);
 }
-import { MarkdownEditor } from "./CanvasParts/MarkdownEditor.jsx";
+
 import { Stack } from "./components/ui/Stack.jsx";
 import { SvgIcon } from "./components/ui/SvgIcon.jsx";
-import { Button } from "./components/ui/Button.jsx";
+
+import {
+  CanvasMarkdownEditor,
+  ToolbarToggleButton,
+} from "./CanvasElements.jsx";
 const useCanvasPrompts = createPersistedState("useCanvasPrompts");
 const Canvas = ({
   onMessageContentUpdate,
@@ -635,7 +632,7 @@ const Canvas = ({
   };
   return (
     <Stack position="relative" fullHeight>
-      <MarkdownEditor
+      <CanvasMarkdownEditor
         value={value}
         maxLength={maxLength}
         onChange={onMessageContentUpdate}
@@ -643,7 +640,6 @@ const Canvas = ({
           onRewrite: onGetAIResponse ? handleRewrite : undefined,
           onClose,
         }}
-        className="h-full max-h-screen p-4 py-0 overflow-auto"
       />
     </Stack>
   );

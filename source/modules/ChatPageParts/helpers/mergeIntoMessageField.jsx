@@ -27,8 +27,8 @@ export const mergeIntoMessageField = (
   const textOrContent = getTextOrContent(text);
   const attachmentFiles = getAttachmentFiles(text);
   const matches = textOrContent.length > 0 && textOrContent.length <= 16e3;
-  const matches2 = attachmentFiles.length > 0;
-  if (!matches && !matches2) {
+  const hasAttachmentFiles = attachmentFiles.length > 0;
+  if (!matches && !hasAttachmentFiles) {
     const { [draftKey]: removedDraft, ...rest } = previousDraftContent || {};
     return rest;
   }
@@ -36,7 +36,7 @@ export const mergeIntoMessageField = (
     ...previousDraftContent,
     [draftKey]: {
       content: matches ? textOrContent : "",
-      ...(matches2
+      ...(hasAttachmentFiles
         ? {
             attachmentFiles,
           }

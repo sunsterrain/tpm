@@ -1,4 +1,16 @@
 import { mergeResponses } from "./handleRemoteResponsesLocalResponses.jsx";
+function getRemoteMessagesByID(messages) {
+  const result = {};
+  const indexMessage = (message) => {
+    result[message.uuid] = message;
+    for (const item of message.threads || []) {
+      for (const message of item.messages) indexMessage(message);
+    }
+  };
+  for (const item of messages) indexMessage(item);
+  return result;
+}
+
 const mergeMessages = ({
   remoteMessages,
   localMessages,
@@ -6,22 +18,12 @@ const mergeMessages = ({
   deletedResponseIDs = [],
 }) => {
   const resolvedMessages = [...remoteMessages];
-  const remoteMessagesByID = ((messages) => {
-    const result = {};
-    const indexMessage = (message) => {
-      for (const item of ((result[message.uuid] = message),
-      message.threads || [])) {
-        for (const message of item.messages) indexMessage(message);
-      }
-    };
-    for (const item of messages) indexMessage(item);
-    return result;
-  })(remoteMessages);
+  const remoteMessagesByID = getRemoteMessagesByID(remoteMessages);
   let hasChanges2 = false;
-  const set = new Set(deletedMessageUUIDs);
+  const deletedMessageUUIDsSet = new Set(deletedMessageUUIDs);
   for (const localMessage of localMessages) {
     const remoteMessage = remoteMessagesByID[localMessage.uuid];
-    if (!set.has(localMessage.uuid)) {
+    if (!deletedMessageUUIDsSet.has(localMessage.uuid)) {
       if (!remoteMessage) {
         resolvedMessages.push(localMessage);
         hasChanges2 = true;

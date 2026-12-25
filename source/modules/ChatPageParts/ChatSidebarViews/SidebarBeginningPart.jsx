@@ -25,27 +25,34 @@ import { IconTextButton } from "../IconTextButton.jsx";
 import { ChatBubbleIcon } from "../ChatBubbleIcon.jsx";
 import { UserProfileImage } from "../UserProfileImage.jsx";
 import { ChatFilterSort } from "../ChatFilterSort.jsx";
-import { ContainerBox } from "../../components/ui/ContainerBox.jsx";
+
 import { Text } from "../../components/ui/Text.jsx";
 import { InlineRow } from "../../components/ui/InlineRow.jsx";
 import { ScreenReaderText } from "../../components/ui/ScreenReaderText.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Row } from "../../components/ui/Row.jsx";
 import { WrappingRow } from "../../components/ui/WrappingRow.jsx";
-import { Button } from "../../components/ui/Button.jsx";
-import { Field } from "../../components/ui/Field.jsx";
+
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
 import { Dropdown } from "../../components/ui/Dropdown.jsx";
-import { MenuPanel } from "../../components/ui/MenuPanel.jsx";
-import { MenuTrigger } from "../../components/ui/MenuTrigger.jsx";
+
 import { PopTransition } from "../../components/ui/PopTransition.jsx";
+import { AccountMenuPanel } from "../../components/menus/AccountMenuPanel.jsx";
+import { CheckboxField } from "../../components/fields/CheckboxField.jsx";
+import {
+  NewChatCard,
+  SearchChatsSection,
+  SidebarBulkActionMenu,
+  SidebarModelFilterButton,
+  SidebarTagFilterButton,
+} from "./SidebarBeginningPartElements.jsx";
 export function SidebarBeginningPart({
   resolvedSidebarTheme,
   handleIconTextButtonClick,
   sidebarColorHue: hue,
   hostConfig,
   onProfileClick,
-  isMissing,
+  isWorkspaceBarHidden,
   setSidebarOpen,
   searchText,
   setText,
@@ -70,7 +77,7 @@ export function SidebarBeginningPart({
   onExportChats,
   e$2,
   onDeleteChats,
-  setFlag,
+  setIsConfirmingBulkDelete,
 }) {
   return (
     <div className="jsx-7078ffb922cb3c38 flex-shrink-0">
@@ -86,13 +93,7 @@ export function SidebarBeginningPart({
           ) || "")
         }
       >
-        <ContainerBox
-          className="jsx-7078ffb922cb3c38"
-          layout="row"
-          align="center"
-          justify="center"
-          gapX="2"
-        >
+        <NewChatCard>
           <IconTextButton
             onClick={handleIconTextButtonClick}
             data-element-id="new-chat-button-in-side-bar"
@@ -130,7 +131,7 @@ export function SidebarBeginningPart({
               </ScreenReaderText>
             </button>
           ) : null}
-          {isMissing ? null : (
+          {isWorkspaceBarHidden ? null : (
             <SidebarThemedIconButton
               data-element-id="sidebar-close-button"
               onClick={() => setSidebarOpen(false)}
@@ -141,16 +142,8 @@ export function SidebarBeginningPart({
               size="extra-medium"
             />
           )}
-        </ContainerBox>
-        <Stack
-          h="11"
-          className="jsx-7078ffb922cb3c38"
-          justify="start"
-          align="center"
-          gap="2"
-          layout="inline"
-          fullWidth
-        >
+        </NewChatCard>
+        <SearchChatsSection>
           <div
             className={
               "jsx-7078ffb922cb3c38 " +
@@ -265,11 +258,11 @@ export function SidebarBeginningPart({
               setSelectedOption={setSelectedChatSortOption}
             />
           </div>
-        </Stack>
+        </SearchChatsSection>
         {tags.length > 0 || selectedModelIDs.length > 0 ? (
           <WrappingRow className="jsx-7078ffb922cb3c38" gap="2" align="center">
             {tags.map((tag, index) => (
-              <Button
+              <SidebarTagFilterButton
                 data-element-id="sidebar-tag-filter-button"
                 data-element-key={tag.id}
                 onClick={(event) => {
@@ -282,26 +275,18 @@ export function SidebarBeginningPart({
                 style={{
                   backgroundColor: nameToHexColor(tag.name),
                 }}
-                layout="row"
-                gap="space1"
-                scale="xs"
-                cursor="default"
-                wrap="nowrap"
-                tone="white"
-                px="1"
-                className="jsx-7078ffb922cb3c38 py-[2px] rounded-sm hover:opacity-70"
                 key={tag.id}
               >
                 <span className="jsx-7078ffb922cb3c38">{tag.name}</span>
                 <CloseThinIcon />
-              </Button>
+              </SidebarTagFilterButton>
             ))}
             {selectedModelIDs.map((selectedModelID) => {
               const found = models.find(
                 (model) => model.id === selectedModelID,
               );
               return (
-                <Button
+                <SidebarModelFilterButton
                   data-element-id="sidebar-model-filter-button"
                   data-element-key={selectedModelID}
                   onClick={() => {
@@ -312,29 +297,20 @@ export function SidebarBeginningPart({
                       ),
                     );
                   }}
-                  layout="row"
-                  gap="space1"
-                  scale="xs"
-                  cursor="default"
-                  wrap="nowrap"
-                  tone="white"
-                  maxWidth="full"
-                  px="1"
-                  className="jsx-7078ffb922cb3c38 bg-slate-500 py-[2px] rounded-sm hover:opacity-70"
                   key={selectedModelID}
                 >
                   <Text className="jsx-7078ffb922cb3c38" truncate>
                     {found?.title || selectedModelID}
                   </Text>
                   <CloseIcon className="w-3 h-3 shrink-0" />
-                </Button>
+                </SidebarModelFilterButton>
               );
             })}
           </WrappingRow>
         ) : null}
         {isSelecting && (
           <Row className="jsx-7078ffb922cb3c38" fullWidth gapX="2">
-            <Field
+            <CheckboxField
               data-element-id="sidebar-select-all-checkbox"
               type="checkbox"
               checked={
@@ -343,39 +319,17 @@ export function SidebarBeginningPart({
               }
               onChange={() => {
                 if (selectedChatIDs.length !== filteredChats.length) {
-                  setItems(
-                    filteredChats.map((filteredChat) => filteredChat.id),
-                  );
+                  setItems(filteredChats.map((chat) => chat.id));
                 } else {
                   setItems([]);
                 }
               }}
-              variant="soft"
-              scale="box"
-              rounded="lg"
-              layout="none"
-              focusLine="none"
-              plainLook
               className="jsx-7078ffb922cb3c38"
             />
             <Dropdown position="relative" grow="fill" fullWidth>
-              <MenuTrigger
+              <SidebarBulkActionMenu
                 data-element-id="sidebar-bulk-action-menu-button"
                 disabled={!selectedChatIDs.length}
-                layout="rowCenter"
-                rounded="lg"
-                weight="semibold"
-                fullWidth
-                transition="all"
-                scale="sm"
-                align="center"
-                cursor="default"
-                border
-                gapX="1.5"
-                group
-                pe="2.5"
-                h="9"
-                disabledFill="clear"
                 className={joinClassNames(
                   "ps-3.5 leading-tight",
                   resolvedSidebarTheme === "always-dark"
@@ -403,18 +357,12 @@ export function SidebarBeginningPart({
                   className="w-[18px] h-[18px] flex-shrink-0"
                   aria-hidden="true"
                 />
-              </MenuTrigger>
+              </SidebarBulkActionMenu>
               <PopTransition>
-                <MenuPanel
+                <AccountMenuPanel
                   data-element-id="sidebar-bulk-action-menu"
                   modal={false}
-                  surface="light"
                   placement="belowStart"
-                  rowLines
-                  rounded="md"
-                  offset="2"
-                  layer="40"
-                  grow="topEnd"
                   className="end-0"
                 >
                   <Stack className="jsx-7078ffb922cb3c38" px="1" py="1">
@@ -534,7 +482,7 @@ export function SidebarBeginningPart({
                             stopSelecting();
                           } else {
                             event.stopPropagation();
-                            setFlag(true);
+                            setIsConfirmingBulkDelete(true);
                           }
                         }}
                         className={
@@ -557,7 +505,7 @@ export function SidebarBeginningPart({
                       </button>
                     </MenuItem>
                   </Stack>
-                </MenuPanel>
+                </AccountMenuPanel>
               </PopTransition>
             </Dropdown>
           </Row>

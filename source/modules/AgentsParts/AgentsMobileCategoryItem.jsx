@@ -10,7 +10,12 @@ import {
 import { i18n } from "@lingui/core";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
-import { Button } from "../components/ui/Button.jsx";
+
+import { CarouselArrowButton } from "../components/buttons/CarouselArrowButton.jsx";
+import {
+  AgentsMobileCategoryItemFrame,
+  CategoryBackArrow,
+} from "./AgentsMobileCategoryItemElements.jsx";
 export function AgentsMobileCategoryItem({ items, onClick, selectedCategory }) {
   const [canScrollStart, setCanScrollStart] = useState(false);
   const [canScrollEnd, setCanScrollEnd] = useState(true);
@@ -64,64 +69,41 @@ export function AgentsMobileCategoryItem({ items, onClick, selectedCategory }) {
         align="none"
       >
         {items.map((item, index) => (
-          <Button
+          <AgentsMobileCategoryItemFrame
             data-element-id="agents-mobile-category-item"
             data-element-key={item.id}
-            hoverTone="black"
-            scale="sm"
-            padding="y2"
-            wrap="nowrap"
             tone={selectedCategory === item.id ? "black" : "grayMuted"}
             weight={selectedCategory === item.id ? "medium" : undefined}
-            className="focus:text-black"
             onClick={() => onClick(item.id)}
             key={index}
           >
             {item.title}
-          </Button>
+          </AgentsMobileCategoryItemFrame>
         ))}
       </Row>
       {canScrollStart && (
-        <Button
+        <CarouselArrowButton
           data-element-id="agents-mobile-category-scroll-left-button"
           aria-label={i18n._({
             id: "K3F3RN" /* Click to scroll left */,
           })}
           onClick={() => scrollByDirection("left")}
-          fill="grayDim"
-          insetTo="middle"
-          hoverFill="grayStrong"
-          rounded="full"
-          transition="all"
-          padding="iconLg"
-          box="square"
-          position="absolute"
-          layer="10"
           className="-start-0.5 transform"
         >
-          <ArrowRightIcon className="h-4 w-4 shrink-0 rotate-180 rtl:-scale-x-100" />
-        </Button>
+          <CategoryBackArrow />
+        </CarouselArrowButton>
       )}
       {canScrollEnd && (
-        <Button
+        <CarouselArrowButton
           data-element-id="agents-mobile-category-scroll-right-button"
           aria-label={i18n._({
             id: "QoDvq2" /* Click to scroll right */,
           })}
           onClick={() => scrollByDirection("right")}
-          fill="grayDim"
-          insetTo="middle"
-          hoverFill="grayStrong"
-          rounded="full"
-          transition="all"
-          padding="iconLg"
-          box="square"
-          position="absolute"
-          layer="10"
           className="-end-0.5 transform"
         >
           <ArrowRightIcon className="h-4 w-4 shrink-0 rtl:-scale-x-100" />
-        </Button>
+        </CarouselArrowButton>
       )}
     </Stack>
   );

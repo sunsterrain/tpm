@@ -7,7 +7,7 @@ import {
   TRAINING_DATA_ACCESSIBILITY,
 } from "../ChatUtilities.jsx";
 import { ModelParametersEditor } from "../providers/ModelParametersEditor.jsx";
-import { ChevronRightIcon } from "../icons/ReactIconsSevenGlyphPack.jsx";
+
 import { MODEL_CATALOG } from "../ProviderCatalog.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { SpacedDisclosure } from "../components/common/SpacedDisclosure.jsx";
@@ -25,7 +25,12 @@ import { BorderedCard } from "../components/common/BorderedCard.jsx";
 import { LabeledText } from "../components/blocks/LabeledText.jsx";
 import { TitledParagraph } from "../components/blocks/TitledParagraph.jsx";
 import { Box } from "../components/ui/Box.jsx";
-import { SummaryLine } from "../components/ui/SummaryLine.jsx";
+
+import { CollapsibleSectionSummary } from "../components/text/CollapsibleSectionSummary.jsx";
+import {
+  ExampleDivider,
+  ExamplesChevron,
+} from "./TrainingExamplesElements.jsx";
 export const TrainingExamples = ({
   character,
   showKnowledgeBaseSection,
@@ -84,25 +89,12 @@ export const TrainingExamples = ({
     });
   const renderSection = ({ title, content }) => (
     <>
-      <Box fill="gray" my="4" className="h-px first:hidden" />
+      <ExampleDivider />
       <SpacedDisclosure open={true}>
-        <SummaryLine
-          layout="row"
-          hoverFill="grayStrongDim"
-          scale="lg"
-          weight="bold"
-          gap="1"
-          rounded="md"
-          px="2"
-          py="2"
-          fullWidth
-          transition="all"
-          cursor="default"
-          turnsIcon
-        >
-          <ChevronRightIcon className="h-4 w-4 text-gray-700 dark:text-gray-200 transition-all group-open:rotate-90 rtl:-scale-x-100 rtl:group-open:-rotate-90" />
+        <CollapsibleSectionSummary scale="lg">
+          <ExamplesChevron />
           <span>{title}</span>
-        </SummaryLine>
+        </CollapsibleSectionSummary>
         <Box ps="7" pe="2">
           {content}
         </Box>
@@ -192,9 +184,8 @@ export const TrainingExamples = ({
           <Column pb="5" gap="5">
             <LabeledText label={<Trans id="hDkkvu" /* Model: */ />}>
               {character.isEnforceDefaultModel && character?.defaultModel ? (
-                allModels.find(
-                  (allModel) => allModel.id === character.defaultModel,
-                )?.title ||
+                allModels.find((model) => model.id === character.defaultModel)
+                  ?.title ||
                 _({
                   id: "hedKHR" /* A custom model */,
                 })

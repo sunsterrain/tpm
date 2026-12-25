@@ -10,7 +10,7 @@ export function ShareChatDialog({
   open,
   setOpen,
 }) {
-  const items = useRouter();
+  const router = useRouter();
   return (
     <AppDialog
       data-element-id="share-chat-dialog"
@@ -22,7 +22,7 @@ export function ShareChatDialog({
       <ShareChatLink
         onPrint={() => {
           setOpen(false);
-          items.push("/share-pdf?id=" + chatID);
+          router.push("/share-pdf?id=" + chatID);
         }}
         chatID={chatID}
         onOpenManageSharedLinks={() => {

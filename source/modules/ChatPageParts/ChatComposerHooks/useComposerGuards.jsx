@@ -83,16 +83,16 @@ export function useComposerGuards({
       }
       const activeResponseGenerators = getActiveResponseGenerators();
       const queuedMessages2 = [...(inputQueue || []), ...queuedMessages];
-      for (const item of (setInputQueue([]),
-      chatController.setLoading(true),
-      listEntry2.responses)) {
-        if (!activeResponseGenerators[item.id]) {
+      setInputQueue([]);
+      chatController.setLoading(true);
+      for (const response of listEntry2.responses) {
+        if (!activeResponseGenerators[response.id]) {
           generateMultiResponse({
-            response: item,
+            response,
             messageUUID: listEntry2.uuid,
             historyMessages: handleHistoryMessagesResponseID({
               historyMessages,
-              responseID: item.id,
+              responseID: response.id,
             }),
             queuedMessages: queuedMessages2,
           });
@@ -167,65 +167,82 @@ export function useComposerGuards({
     [modelInfo?.providerID, checkProviderConfigured],
   );
   const ensureReadyToSend = ({ allowPendingAttachments = false } = {}) => {
-    if (!pendingUploads.size || allowPendingAttachments)
-      return !authenticated && onUnauthorized
-        ? void onUnauthorized()
-        : !!isProviderConfigured ||
-            void (!authenticated && onUnauthorized
-              ? onUnauthorized()
-              : (window.document.getElementById("enter-api-key-btn")?.click(),
-                setText(
-                  CoreI18n._({
-                    id: "rvyFY9" /* Please enter your API key to get started. */,
-                  }),
-                ),
-                scrollChatTo(undefined, true, "after_enter_apikey")));
+    if (!pendingUploads.size || allowPendingAttachments) {
+      if (!authenticated && onUnauthorized) {
+        onUnauthorized();
+        return;
+      }
+      if (!!isProviderConfigured) return true;
+      if (!authenticated && onUnauthorized) {
+        onUnauthorized();
+      } else {
+        window.document.getElementById("enter-api-key-btn")?.click();
+        setText(
+          CoreI18n._({
+            id: "rvyFY9" /* Please enter your API key to get started. */,
+          }),
+        );
+        scrollChatTo(undefined, true, "after_enter_apikey");
+      }
+      return;
+    }
   };
   const clearErrors = () => {
     setText("");
     setAgentErrorType("");
   };
-  const ensureLicensedFeatures = () =>
-    (clearErrors(),
-    setIsLicenseRequired(false),
-    fallbackCharacter &&
+  const ensureLicensedFeatures = () => {
+    clearErrors();
+    setIsLicenseRequired(false);
+    if (
+      fallbackCharacter &&
       fallbackCharacter.premium &&
-      !chatRuntimeContext.userCanUse("premiumCharacters"))
-      ? (setText(
-          CoreI18n._({
-            id: "QJz_m1" /* Please buy a license to start chatting with this character. */,
-          }),
-        ),
-        setIsLicenseRequired(true),
-        setTimeout(() => {
-          scrollChatTo(undefined, true, "after_premium_character_error");
-        }, 300),
-        false)
-      : draftAttachments.some(
-            (draftAttachment) => draftAttachment.type === "image_url",
-          ) && !chatRuntimeContext.userCanUse("vision")
-        ? (setText(
-            CoreI18n._({
-              id: "tb6hYw" /* Uploading images requires a license with the Premium plan. Please buy or upgrade your lice... */,
-            }),
-          ),
-          setIsLicenseRequired(true),
-          setTimeout(() => {
-            scrollChatTo(undefined, true, "after_vision_error");
-          }, 300),
-          false)
-        : !(draftAttachments.length > 0) ||
-          !!chatRuntimeContext.userCanUse("uploadDocuments") ||
-          (setText(
-            CoreI18n._({
-              id: "k39Ghd" /* Uploading documents requires a license. Please buy a license to continue using this featur... */,
-            }),
-          ),
-          setIsLicenseRequired(true),
-          setTimeout(() => {
-            scrollChatTo(undefined, true, "after_upload_documents_error");
-          }, 300),
-          false);
+      !chatRuntimeContext.userCanUse("premiumCharacters")
+    ) {
+      setText(
+        CoreI18n._({
+          id: "QJz_m1" /* Please buy a license to start chatting with this character. */,
+        }),
+      );
+      setIsLicenseRequired(true);
+      setTimeout(() => {
+        scrollChatTo(undefined, true, "after_premium_character_error");
+      }, 300);
+      return false;
+    }
+    if (
+      draftAttachments.some(
+        (draftAttachment) => draftAttachment.type === "image_url",
+      ) &&
+      !chatRuntimeContext.userCanUse("vision")
+    ) {
+      setText(
+        CoreI18n._({
+          id: "tb6hYw" /* Uploading images requires a license with the Premium plan. Please buy or upgrade your lice... */,
+        }),
+      );
+      setIsLicenseRequired(true);
+      setTimeout(() => {
+        scrollChatTo(undefined, true, "after_vision_error");
+      }, 300);
+      return false;
+    }
+    if (
+      !(draftAttachments.length > 0) ||
+      !!chatRuntimeContext.userCanUse("uploadDocuments")
+    )
+      return true;
+    setText(
+      CoreI18n._({
+        id: "k39Ghd" /* Uploading documents requires a license. Please buy a license to continue using this featur... */,
+      }),
+    );
+    setIsLicenseRequired(true);
+    setTimeout(() => {
+      scrollChatTo(undefined, true, "after_upload_documents_error");
+    }, 300);
+    return false;
+  };
   const splitQueuedContent = (content) => {
     if (!content || content.indexOf("\n----\n") === -1)
       return {
@@ -236,8 +253,8 @@ export function useComposerGuards({
     const mapped = parts
       .slice(1)
       .filter((part) => part.trim())
-      .map((item) => ({
-        content: item.trim(),
+      .map((part) => ({
+        content: part.trim(),
       }));
     return {
       content: parts[0].trim(),

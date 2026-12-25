@@ -48,13 +48,13 @@ export async function saveSharedChatCopy(
     }),
   );
   for (const { blobInfo, id: localBlobID } of items) {
-    for (const item of [blobInfo.path, blobInfo.duplicateBlobPath].filter(
+    for (const path of [blobInfo.path, blobInfo.duplicateBlobPath].filter(
       Boolean,
     )) {
       if (
         !ObjectPathPatcher({
           object: cloneValueResult,
-          path: item,
+          path,
           patch: (entry) => ({
             metadata: {
               ...entry.metadata,
@@ -64,7 +64,7 @@ export async function saveSharedChatCopy(
         })
       )
         throw Error(
-          `Content not found for the local blob source in chat data, blob path: ${item}, chatID: ${id}`,
+          `Content not found for the local blob source in chat data, blob path: ${path}, chatID: ${id}`,
         );
     }
   }
@@ -148,29 +148,29 @@ export async function saveSharedChatCopy(
         file,
       });
       if (errorMessage) throw Error(errorMessage);
-      const options = {
+      const sync = {
         at: new Date(),
         blobID,
         url: blobURL,
       };
-      for (const item of [blobInfo.path, blobInfo.duplicateBlobPath].filter(
+      for (const path of [blobInfo.path, blobInfo.duplicateBlobPath].filter(
         Boolean,
       )) {
         if (
           !ObjectPathPatcher({
             object: cloneValueResult,
-            path: item,
+            path,
             patch: (entry) => ({
               metadata: {
                 ...entry.metadata,
                 localBlobID: undefined,
               },
-              sync: options,
+              sync,
             }),
           })
         )
           throw Error(
-            `Content not found for the blob source in chat data, blob path: ${item}, chatID: ${id} `,
+            `Content not found for the blob source in chat data, blob path: ${path}, chatID: ${id} `,
           );
       }
     });

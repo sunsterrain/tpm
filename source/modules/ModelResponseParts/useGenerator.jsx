@@ -122,7 +122,7 @@ export const useGenerator = () => {
               ...MODEL_CATALOG,
               ...(chatRuntimeContext.serverOrg?.systemModels || []),
             ]
-          : allModels.filter((allModel) => allModel.installed),
+          : allModels.filter((model) => model.installed),
       [allModels, chatRuntimeContext],
     ),
     getSimpleCompletion,

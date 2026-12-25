@@ -17,7 +17,7 @@ import { ChatSparkleIcon } from "../icons/QuotationAndChatIcons.jsx";
 import { LinkedDeviceManagement } from "../account/LinkedDeviceManagement.jsx";
 import { Account } from "../Account.jsx";
 import { AccountSecuritySection } from "../account/AccountSecuritySection.jsx";
-import { ShareOutlineIcon } from "../icons/ReactIconsMediumPack.jsx";
+
 import { useHostedUser } from "../account/HostedUserProvider.jsx";
 import {
   getApiKeyButtonVisibility,
@@ -39,8 +39,12 @@ import { SettingsPanelView } from "./SettingsPanelView.jsx";
 import { SettingsExtensionsLearnMoreLink } from "./SettingsExtensionsLearnMoreLink.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Heading } from "../components/ui/Heading.jsx";
-import { ActionButton } from "../components/ui/ActionButton.jsx";
+
 import { Box } from "../components/ui/Box.jsx";
+import {
+  SettingsDataManageSharedLinksButton,
+  SettingsShareIcon,
+} from "./SettingsPanelContentElements.jsx";
 export function SettingsPanelContent({
   userDataStoreRef,
   onStartChangeApparanceSettings,
@@ -99,23 +103,16 @@ export function SettingsPanelContent({
                     <Heading level={3} scale="xl" weight="bold">
                       <Trans id="xMp08Q" /* Shared Data */ />
                     </Heading>
-                    <ActionButton
+                    <SettingsDataManageSharedLinksButton
                       data-element-id="settings-data-manage-shared-links-button"
                       type="button"
-                      transition="colors"
-                      padding="mini"
-                      disabledCursor
-                      className="mt-2"
                       onClick={onOpenManageSharedLinks}
                     >
-                      <ShareOutlineIcon
-                        className="me-2 h-5 w-5 text-white/90 group-hover:text-white"
-                        aria-hidden="true"
-                      />
+                      <SettingsShareIcon aria-hidden="true" />
                       <span>
                         <Trans id="2Q43sq" /* Manage Shared Links */ />
                       </span>
-                    </ActionButton>
+                    </SettingsDataManageSharedLinksButton>
                   </Stack>
                 ) : null}
                 <StorageStatsReportToggleButton />

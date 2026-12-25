@@ -7,35 +7,37 @@ import {
   TOKEN_PER_CHARACTER,
   classifyCharCode,
 } from "../ContextWindowTruncation.jsx";
+function estimateSegmentTokens({ segmentClass, length }) {
+  switch (segmentClass) {
+    case CHAR_DIGIT:
+      return Math.ceil(length / 3);
+    case _:
+      return Math.max(1, length / 4);
+    case CHAR_SYMBOL:
+      return Math.ceil(length / 2);
+    case CHAR_SPACE:
+      return +(length !== 1);
+    case CHAR_NEWLINE:
+      return 1;
+    case TOKEN_PER_CHARACTER:
+      return length;
+    default:
+      return length / 2;
+  }
+}
+
 export const handleTextStart = ({ text, start, end }) => {
   let number = 0;
-  let classifyCharCodeResult2 = null;
+  let segmentClass = null;
   let count = 0;
   let isSameSymbolRun = true;
   const textStart = () => {
-    if (classifyCharCodeResult2) {
+    if (segmentClass) {
       number +=
-        classifyCharCodeResult2 === CHAR_SYMBOL && isSameSymbolRun
+        segmentClass === CHAR_SYMBOL && isSameSymbolRun
           ? Math.ceil(count / 8)
-          : (({ segmentClass, length }) => {
-              switch (segmentClass) {
-                case CHAR_DIGIT:
-                  return Math.ceil(length / 3);
-                case _:
-                  return Math.max(1, length / 4);
-                case CHAR_SYMBOL:
-                  return Math.ceil(length / 2);
-                case CHAR_SPACE:
-                  return +(length !== 1);
-                case CHAR_NEWLINE:
-                  return 1;
-                case TOKEN_PER_CHARACTER:
-                  return length;
-                default:
-                  return length / 2;
-              }
-            })({
-              segmentClass: classifyCharCodeResult2,
+          : estimateSegmentTokens({
+              segmentClass,
               length: count,
             });
     }
@@ -43,14 +45,14 @@ export const handleTextStart = ({ text, start, end }) => {
   for (let index = start; index < end; index++) {
     const charCode = text.charCodeAt(index);
     const classifyCharCodeResult = classifyCharCode(charCode);
-    if (classifyCharCodeResult === classifyCharCodeResult2) {
+    if (classifyCharCodeResult === segmentClass) {
       count++;
       isSameSymbolRun =
         isSameSymbolRun && charCode === text.charCodeAt(index - 1);
       continue;
     }
     textStart();
-    classifyCharCodeResult2 = classifyCharCodeResult;
+    segmentClass = classifyCharCodeResult;
     count = 1;
     isSameSymbolRun = true;
   }

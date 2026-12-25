@@ -11,7 +11,9 @@ const text = "TM_useInstalledPlugins";
 const UPDATE_INSTALLED_PLUGINS_EVENT = "update-user-installed-plugins";
 const serialQueue = createSerialQueue();
 const useInstalledPlugins = (preloadedInstalledPlugins = []) => {
-  const [state, setState] = useState(preloadedInstalledPlugins);
+  const [installedPlugins, setInstalledPlugins] = useState(
+    preloadedInstalledPlugins,
+  );
   const [isLoaded, setIsLoaded] = useState(false);
   useEffect(() => {
     const builtInPluginsByUUID = Object.fromEntries(
@@ -34,7 +36,7 @@ const useInstalledPlugins = (preloadedInstalledPlugins = []) => {
                 }
               : item;
           }) || [];
-        setState((previousState) =>
+        setInstalledPlugins((previousState) =>
           isDeepEqual(previousState, mapped) ? previousState : mapped,
         );
         setIsLoaded(true);
@@ -49,7 +51,7 @@ const useInstalledPlugins = (preloadedInstalledPlugins = []) => {
     };
   }, []);
   return [
-    state,
+    installedPlugins,
     useCallback(
       (pluginsOrUpdater) =>
         serialQueue(async () => {
@@ -58,7 +60,7 @@ const useInstalledPlugins = (preloadedInstalledPlugins = []) => {
             typeof pluginsOrUpdater == "function"
               ? pluginsOrUpdater(storedPlugins)
               : pluginsOrUpdater;
-          setState(nextPlugins);
+          setInstalledPlugins(nextPlugins);
           await getAppStorage().set(text, nextPlugins);
           window.dispatchEvent(new Event(UPDATE_INSTALLED_PLUGINS_EVENT));
         }),

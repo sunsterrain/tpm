@@ -1,5 +1,5 @@
 import { ShareIcon } from "../icons/ShareIcon.jsx";
-import { ArrowRightIcon } from "../icons/ArrowRightIcon.jsx";
+
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { LandingBuyLicenseButton } from "./LandingPageViews/LandingBuyLicenseButton.jsx";
 import { LandingTrustpilotReviewLink } from "./LandingPageViews/LandingTrustpilotReviewLink.jsx";
@@ -8,7 +8,6 @@ import {
   GradientBackdrop,
   LandingSectionSpacer,
   FeatureGrid,
-  FeatureCard,
   landingCustomerLogos,
   PanelLayoutIcon,
   SparkleQuillIcon,
@@ -23,18 +22,8 @@ import { joinClassNames } from "../ui/joinClassNames.jsx";
 import "../ChatUtilities.jsx";
 import { trackVercelEvent } from "../Account.jsx";
 import { useLingui, Trans } from "@lingui/react";
-import {
-  Transition,
-  TransitionChild,
-  Dialog,
-  DialogPanel,
-} from "@headlessui/react";
-import {
-  Root,
-  Viewport,
-  ScrollAreaScrollbar,
-  ScrollAreaThumb,
-} from "@radix-ui/react-scroll-area";
+import { Transition, TransitionChild, Dialog } from "@headlessui/react";
+import { Root, Viewport } from "@radix-ui/react-scroll-area";
 import { Fragment, useState } from "react";
 import { LandingSaleBannerButton } from "./LandingSaleBannerButton.jsx";
 import { ReviewSiteBadges } from "./ReviewSiteBadges.jsx";
@@ -52,17 +41,72 @@ import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { Heading } from "../components/ui/Heading.jsx";
+
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
-import { Button } from "../components/ui/Button.jsx";
+
 import { GradientDot } from "../components/common/GradientDot.jsx";
 import { BottomBannerImage } from "../components/common/BottomBannerImage.jsx";
 import { ContainerBox } from "../components/ui/ContainerBox.jsx";
 import { GradientDotBadge } from "../components/blocks/GradientDotBadge.jsx";
-import { Anchor } from "../components/ui/Anchor.jsx";
-import { Box } from "../components/ui/Box.jsx";
-import { SummaryLine } from "../components/ui/SummaryLine.jsx";
+
+import { LandingFadeSlide } from "../components/layout/LandingFadeSlide.jsx";
+import { LandingFrostedBackdrop } from "../components/layout/LandingFrostedBackdrop.jsx";
+import { LandingRingBadge } from "../components/layout/LandingRingBadge.jsx";
+import { LandingScreenshotFrame } from "../components/layout/LandingScreenshotFrame.jsx";
+import { LandingScreenshotInset } from "../components/layout/LandingScreenshotInset.jsx";
+import { LandingSection } from "../components/layout/LandingSection.jsx";
+import { LandingSquareFigure } from "../components/layout/LandingSquareFigure.jsx";
+import { ResponsiveCenteredRow } from "../components/layout/ResponsiveCenteredRow.jsx";
+import { SlidingArrowRight } from "../components/icons/SlidingArrowRight.jsx";
+import {
+  AgentsFeatureCard,
+  FeatureGroupList,
+  FeatureSquareFigure,
+  FeatureTabDescription,
+  FeatureTabPictures,
+  FeatureTabProgressFill,
+  FeatureTabProgressTrack,
+  FeatureTabStage,
+  FeatureTopImage,
+  LandingCheckGrid,
+  LandingCheckRow,
+  LandingCloseButton,
+  LandingDialog,
+  LandingDialogBackdrop,
+  LandingDialogFrame,
+  LandingFeatureColumn,
+  LandingFeatureGrid,
+  LandingFeatureTabSummary,
+  LandingFooterCallRow,
+  LandingLogoImage,
+  LandingLogoMind,
+  LandingLogoRow,
+  LandingLogoSection,
+  LandingLogoTyping,
+  LandingPageHeading,
+  LandingScrollThumb,
+  LandingScrollbar,
+  LandingSectionTitle,
+  LandingSideFigure,
+  LandingTeamSolutionLink,
+  LandingTryFreeButton,
+  ModelsFeatureCard,
+  NeedMoreDetailsGotchaHeading,
+  NeedMoreDetailsGotchaSection,
+  PluginsFeatureCard,
+  PowerfulFeaturesSection,
+  PrivacyFeatureCard,
+  PrivacyFirst0AiWorkspace0Heading,
+  PromptsFeatureCard,
+  TrustedByColumn,
+  TrustedByHeading,
+  TrustedByLogo,
+  TrustedBySection,
+  TryForFreeGrid,
+  VoiceFeatureCard,
+  WideFeatureCard,
+} from "./LandingPageElements.jsx";
 export function LandingPage({
   open,
   setOpen,
@@ -84,20 +128,11 @@ export function LandingPage({
     setOpenBuy(true);
   };
   function _Viewf({ title, items, className, showImageFirst = false }) {
-    const [count, setCount] = useState(0);
+    const [openIndex, setOpenIndex] = useState(0);
     return (
       <Stack space="10" maxWidth="6xl" mx="auto">
-        <h2 className="mx-auto text-center text-5xl sm:text-6xl font-semibold">
-          {title}
-        </h2>
-        <Stack
-          layout="grid"
-          gap="8"
-          fullWidth
-          columnsAt1000="2"
-          columns="1"
-          className={joinClassNames(className)}
-        >
+        <LandingSectionTitle>{title}</LandingSectionTitle>
+        <LandingFeatureGrid className={joinClassNames(className)}>
           <Column
             gapY="2"
             className={joinClassNames(
@@ -107,92 +142,42 @@ export function LandingPage({
             {items.map((item, index) => (
               <Stack position="relative" group key={index}>
                 <details
-                  open={count === index}
+                  open={openIndex === index}
                   className={joinClassNames("group no-marker")}
                 >
-                  <SummaryLine
+                  <LandingFeatureTabSummary
                     data-element-id="landing-feature-tab"
                     data-element-key={item.id}
                     onClick={(event) => {
                       event.preventDefault();
-                      setCount(index);
+                      setOpenIndex(index);
                     }}
-                    scale="xl"
-                    layout="start"
-                    py="2"
-                    fullWidth
-                    transition="colors"
-                    cursor="pointer"
-                    marker="none"
                     className={
-                      count === index
+                      openIndex === index
                         ? "font-semibold text-slate-900"
                         : "font-medium text-slate-600 border-b border-slate-200"
                     }
                   >
                     {item.text}
-                  </SummaryLine>
-                  <Box
-                    textAlign="start"
-                    pb="2"
-                    tone="captionSlate"
-                    transition="all"
-                    duration="300"
+                  </LandingFeatureTabSummary>
+                  <FeatureTabDescription
                     className={joinClassNames(
-                      count === index ? "border-b-2 border-slate-900" : "",
-                      count === index
+                      openIndex === index ? "border-b-2 border-slate-900" : "",
+                      openIndex === index
                         ? "opacity-100 max-h-40"
                         : "opacity-0 max-h-0 overflow-hidden",
                     )}
                   >
                     {item.description}
-                  </Box>
-                  <Stack
-                    layout="block"
-                    fullWidth
-                    position="relative"
-                    mx="auto"
-                    my="4"
-                    fullHeight
-                    maxWidth="xl"
-                    className="@[1000px]:hidden aspect-[1420/1080]"
-                  >
-                    <Box
-                      position="absolute"
-                      rounded="2xl"
-                      mx="auto"
-                      overflow="hidden"
-                      fill="slatePlain"
-                      edges="all"
-                      transition="opacity"
-                      duration="300"
-                      opacity={count === index ? "full" : "none"}
-                      clickThrough={!(count === index)}
-                      className="aspect-[1420/1080]"
+                  </FeatureTabDescription>
+                  <FeatureTabStage>
+                    <LandingFadeSlide
+                      opacity={openIndex === index ? "full" : "none"}
+                      clickThrough={!(openIndex === index)}
                     >
-                      <Stack
-                        position="relative"
-                        fullWidth
-                        fullHeight
-                        padding="2"
-                      >
-                        <Box
-                          fullWidth
-                          position="absolute"
-                          fullHeight
-                          fill="whiteGlassStrong"
-                          edges="all"
-                          className="-z-0 aspect-[1420/1080]"
-                        />
-                        <Stack
-                          overflow="hidden"
-                          noShrink
-                          layer="10"
-                          position="relative"
-                          extraClassName="aspect-[1420/1080]"
-                          fullWidth
-                          padding="2"
-                        >
+                      <LandingScreenshotInset>
+                        <LandingFrostedBackdrop />
+                        <LandingScreenshotFrame overflow="hidden" noShrink>
                           <img
                             loading="lazy"
                             decoding="async"
@@ -200,66 +185,34 @@ export function LandingPage({
                             alt={item.text}
                             className="w-full aspect-[1420/1080]"
                           />
-                        </Stack>
-                      </Stack>
-                    </Box>
-                  </Stack>
+                        </LandingScreenshotFrame>
+                      </LandingScreenshotInset>
+                    </LandingFadeSlide>
+                  </FeatureTabStage>
                 </details>
-                {count !== index && (
-                  <Box
-                    edges="bottomStart"
-                    fullWidth
-                    position="absolute"
-                    overflow="hidden"
-                    className="h-[2px]"
-                  >
-                    <div className="w-full h-full bg-slate-900 -translate-x-full group-hover:translate-x-0 rtl:translate-x-full transition-transform duration-300 ease-out" />
-                  </Box>
+                {openIndex !== index && (
+                  <FeatureTabProgressTrack>
+                    <FeatureTabProgressFill />
+                  </FeatureTabProgressTrack>
                 )}
               </Stack>
             ))}
           </Column>
-          <Box
-            fullWidth
-            position="relative"
-            fullHeight
-            hidden
+          <FeatureTabPictures
             className={joinClassNames(
               "@[1000px]:block min-h-[300px] aspect-[1420/1080]",
               showImageFirst ? "sm:order-1" : "sm:order-2",
             )}
           >
             {items.map((item, index) => (
-              <Box
-                position="absolute"
-                rounded="2xl"
-                mx="auto"
-                overflow="hidden"
-                fill="slatePlain"
-                edges="all"
-                transition="opacity"
-                duration="300"
-                opacity={count === index ? "full" : "none"}
-                clickThrough={!(count === index)}
-                className="aspect-[1420/1080]"
+              <LandingFadeSlide
+                opacity={openIndex === index ? "full" : "none"}
+                clickThrough={!(openIndex === index)}
                 key={index}
               >
-                <Stack position="relative" fullWidth fullHeight padding="2">
-                  <Box
-                    fullWidth
-                    position="absolute"
-                    fullHeight
-                    fill="whiteGlassStrong"
-                    edges="all"
-                    className="-z-0 aspect-[1420/1080]"
-                  />
-                  <Stack
-                    layer="10"
-                    position="relative"
-                    extraClassName="aspect-[1420/1080]"
-                    fullWidth
-                    padding="2"
-                  >
+                <LandingScreenshotInset>
+                  <LandingFrostedBackdrop />
+                  <LandingScreenshotFrame>
                     <img
                       loading="lazy"
                       decoding="async"
@@ -267,12 +220,12 @@ export function LandingPage({
                       alt={item.text}
                       className="w-full aspect-[1420/1080]"
                     />
-                  </Stack>
-                </Stack>
-              </Box>
+                  </LandingScreenshotFrame>
+                </LandingScreenshotInset>
+              </LandingFadeSlide>
             ))}
-          </Box>
-        </Stack>
+          </FeatureTabPictures>
+        </LandingFeatureGrid>
         <CenteredRow mx="auto" fullWidth>
           <ThemedButton
             data-element-id="landing-buy-license-button"
@@ -285,7 +238,7 @@ export function LandingPage({
               _({
                 id: "6arQoE" /* Get a lifetime license now */,
               })}
-            <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
+            <SlidingArrowRight />
           </ThemedButton>
         </CenteredRow>
       </Stack>
@@ -294,27 +247,10 @@ export function LandingPage({
   function _Viewb() {
     const { i18n, _: translate } = useLingui();
     return (
-      <Stack
-        as="section"
-        position="relative"
-        className="bg-neutral-900"
-        px="4"
-        pxSm="6"
-        pxLg="8"
-        py="14"
-        pySm="20"
-        space="10"
-        spaceSm="16"
-        extraClassName="text-white"
-        overflow="hidden"
-      >
-        <Heading
-          layout="center"
-          className="text-4xl sm:text-5xl"
-          weight="semibold"
-        >
+      <NeedMoreDetailsGotchaSection as="section">
+        <NeedMoreDetailsGotchaHeading>
           <Trans id="hN9FU1" /* Need more details? Gotcha */ />
-        </Heading>
+        </NeedMoreDetailsGotchaHeading>
         <Stack
           style={{
             scrollbarWidth: "thin",
@@ -325,7 +261,7 @@ export function LandingPage({
           mx="auto"
           overflow="xAuto"
         >
-          <ul className="mx-auto w-[1600px] @[970px]:max-w-[950px] columns-6 @[970px]:columns-3 cursor-default">
+          <FeatureGroupList>
             {featureGroups.map((featureGroup, index) => (
               <Row
                 as="li"
@@ -347,7 +283,7 @@ export function LandingPage({
                 {i18n._(featureGroup.name)}
               </Row>
             ))}
-          </ul>
+          </FeatureGroupList>
         </Stack>
         <ThemedButton
           data-element-id="landing-buy-license-button"
@@ -360,9 +296,9 @@ export function LandingPage({
             _({
               id: "6arQoE" /* Get a lifetime license now */,
             })}
-          <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
+          <SlidingArrowRight />
         </ThemedButton>
-      </Stack>
+      </NeedMoreDetailsGotchaSection>
     );
   }
   const renderBanner = () => (
@@ -378,40 +314,21 @@ export function LandingPage({
               withPopup ? "rounded-t-2xl sm:rounded-t-[45px] " : "",
             )}
           />
-          <Stack px="4" layer="60" mt="12" mtSm="24">
-            <Stack
-              justify="start"
-              align="center"
-              gapX="2"
-              gapXMd="2"
-              layout="inline"
-            >
-              <img
+          <LandingLogoSection>
+            <LandingLogoRow>
+              <LandingLogoImage
                 decoding="async"
                 src="/logo.png"
                 alt="TypingMind"
-                className="flex-col rounded-lg md:rounded-lg w-8 h-8 md:w-8 md:h-8 justify-start items-start inline-flex object-cover"
               />
               <div className="text-base md:text-xl">
-                <Text
-                  tone="slateStrong"
-                  weight="bold"
-                  className="font-inter leading-10"
-                >
-                  Typing
-                </Text>
-                <Text
-                  tone="accent"
-                  weight="bold"
-                  className="font-inter leading-10"
-                >
-                  Mind
-                </Text>
+                <LandingLogoTyping>Typing</LandingLogoTyping>
+                <LandingLogoMind>Mind</LandingLogoMind>
               </div>
               {showFloatingTeamAd ? (
                 <>
                   <div className="h-6 w-[2px] bg-gray-300" />
-                  <Anchor
+                  <LandingTeamSolutionLink
                     data-element-id="landing-team-solution-link"
                     target="_blank"
                     data-tooltip-id="global"
@@ -421,32 +338,15 @@ export function LandingPage({
                     href={localizeHref(
                       "https://custom.typingmind.com/?ref=typingmind",
                     )}
-                    tone="grayFaint"
-                    scale="sm"
-                    weight="semibold"
-                    block
-                    line="transparent"
-                    transition="some"
-                    group
-                    sideLine="bottom"
-                    className="md:text-lg hover:text-gray-600 hover:border-b-blue-500 border-gray-400 hover:border-solid -mb-[2px]"
                   >
                     <Trans id="2OR4ny" /* For Teams */ />
-                  </Anchor>
+                  </LandingTeamSolutionLink>
                 </>
               ) : null}
-            </Stack>
-          </Stack>
+            </LandingLogoRow>
+          </LandingLogoSection>
           <div className="relative sm:mx-auto rounded-t-2xl sm:rounded-t-[45px]">
-            <Column
-              px="4"
-              pxSm="6"
-              pxLg="8"
-              pt="4"
-              mx="auto"
-              gapY="6"
-              gapYSm="10"
-            >
+            <LandingFeatureColumn>
               <Stack space="3" mx="auto" className="sm:max-w-none">
                 <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold">
                   <Trans
@@ -473,14 +373,7 @@ export function LandingPage({
                   />
                 </p>
               </Stack>
-              <ResponsiveGrid
-                columns={1}
-                gap={2}
-                mx="auto"
-                className="max-w-sm"
-                align="center"
-                justify="center"
-              >
+              <TryForFreeGrid>
                 <ThemedButton
                   data-element-id="landing-buy-license-button"
                   data-element-key="hero"
@@ -493,10 +386,10 @@ export function LandingPage({
                     _({
                       id: "Wc4YZZ" /* Get a lifetime license */,
                     })}
-                  <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
+                  <SlidingArrowRight />
                 </ThemedButton>
                 {showTryFreeButton ? (
-                  <Button
+                  <LandingTryFreeButton
                     data-element-id="landing-try-free-button"
                     style={{
                       color: "#000",
@@ -505,37 +398,12 @@ export function LandingPage({
                       trackVercelEvent("landing-try-for-free-clicked");
                       onTryNow();
                     }}
-                    theme="transparent"
-                    rounded="xl"
-                    weight="semibold"
-                    layout="inlineCenter"
-                    gap="1.5"
-                    transition="colors"
-                    scale="sm"
-                    padding="wide"
-                    align="center"
-                    antialiased
-                    outlineOffset
-                    mutedText="light"
-                    h="10"
-                    outlineColor="slate"
-                    scaleSm="base"
-                    leading="normal"
-                    hoverTone="blackPlain"
-                    disabledFill="grayLight"
-                    className="text-black/80 hover:bg-slate-200"
                   >
                     <Trans id="XjMylT" /* Try for free */ />
-                  </Button>
+                  </LandingTryFreeButton>
                 ) : null}
-              </ResponsiveGrid>
-              <Column
-                align="center"
-                justify="center"
-                gap="2"
-                mx="auto"
-                responsiveRow
-              >
+              </TryForFreeGrid>
+              <ResponsiveCenteredRow mx="auto">
                 <div className="w-[200px] aspect-[628/143]">
                   <img
                     decoding="async"
@@ -554,10 +422,10 @@ export function LandingPage({
                     }}
                   />
                 </Paragraph>
-              </Column>
+              </ResponsiveCenteredRow>
               <ReviewSiteBadges />
               <GradientBackdrop />
-            </Column>
+            </LandingFeatureColumn>
           </div>
           <LandingSectionSpacer />
         </>
@@ -568,34 +436,17 @@ export function LandingPage({
         _={_}
       />
       <LandingSectionSpacer />
-      <Stack
-        as="section"
-        className="bg-neutral-900"
-        px="4"
-        pxSm="6"
-        pxLg="8"
-        py="10"
-        pySm="16"
-        space="10"
-        spaceSm="16"
-        extraClassName="text-white"
-      >
-        <Column space="3" mx="auto" maxWidth="2xl" gap="1">
-          <Heading
-            level={3}
-            scale="xl2"
-            className="sm:text-3xl"
-            weight="semibold"
-            layout="center"
-          >
+      <TrustedBySection as="section">
+        <TrustedByColumn>
+          <TrustedByHeading>
             <Trans id="EWYcuO" /* Trusted by the world's top organizations */ />
-          </Heading>
+          </TrustedByHeading>
           <Paragraph scale="sm" className="text-slate-100">
             <Trans
               id="qjExl5" /* From universities and colleges, startups to Fortune 500 companies, TypingMind is the go-to... */
             />
           </Paragraph>
-        </Column>
+        </TrustedByColumn>
         <ResponsiveGrid
           columns={{
             base: 2,
@@ -607,13 +458,13 @@ export function LandingPage({
         >
           {landingCustomerLogos.map((landingCustomerLogo, index) => (
             <CenteredRow className="-m-2 md:-m-4" key={index}>
-              <Box squareAspect w="24" grayscale className="sm:w-28">
+              <TrustedByLogo>
                 <SpriteImage
                   src={landingCustomerLogo.src}
                   alt={landingCustomerLogo.name}
                   className="block w-24 sm:w-28 aspect-square"
                 />
-              </Box>
+              </TrustedByLogo>
             </CenteredRow>
           ))}
         </ResponsiveGrid>
@@ -627,19 +478,10 @@ export function LandingPage({
             _({
               id: "6arQoE" /* Get a lifetime license now */,
             })}
-          <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
+          <SlidingArrowRight />
         </ThemedButton>
-      </Stack>
-      <Stack
-        py="32"
-        fill="slateFaint"
-        px="4"
-        pxSm="6"
-        pxLg="8"
-        mx="auto"
-        space="10"
-        spaceSm="16"
-      >
+      </TrustedBySection>
+      <PowerfulFeaturesSection>
         <Column gap="4" align="center" justify="center">
           <GradientDotBadge>
             <Trans id="I-dkiT" /* Powerful features */ />
@@ -669,7 +511,7 @@ export function LandingPage({
           </Paragraph>
         </Column>
         <FeatureGrid className="@[1000px]:auto-rows-[7.2rem] !gap-6">
-          <FeatureCard
+          <ModelsFeatureCard
             title={_({
               id: "4_xiC_" /* Artifacts */,
             })}
@@ -677,7 +519,6 @@ export function LandingPage({
             description={_({
               id: "jAc9Ep" /* Generate interactive and editable outputs, from documents and images to more complex codin... */,
             })}
-            className="group relative col-span-1 flex flex-col justify-between overflow-hidden rounded border bg-white transform-gpu @[1000px]:col-start-1 @[1000px]:col-end-2 @[1000px]:row-start-1 @[1000px]:row-end-4"
             contentSectionClassName="flex justify-center mx-auto w-full relative overflow-hidden h-fit"
           >
             <Stack fullHeight squareAspect>
@@ -695,8 +536,8 @@ export function LandingPage({
               decoding="async"
               src="/assets/landing-page/NCMncncHusmc.webp"
             />
-          </FeatureCard>
-          <FeatureCard
+          </ModelsFeatureCard>
+          <PromptsFeatureCard
             title={_({
               id: "xS1NB0" /* Project Folders */,
             })}
@@ -704,16 +545,9 @@ export function LandingPage({
             description={_({
               id: "UBfqYL" /* Build dedicated workspaces with chat history, knowledge bases, API content etc. */,
             })}
-            className="group relative col-span-1 flex flex-col justify-between overflow-hidden rounded border bg-white transform-gpu @[1000px]:col-start-1 @[1000px]:col-end-2 @[1000px]:row-start-4 @[1000px]:row-end-7"
             contentSectionClassName="flex justify-center mx-auto w-full relative overflow-hidden h-fit"
           >
-            <Stack
-              className="max-w-[450px]"
-              fullWidth
-              mx="auto"
-              squareAspect
-              noShrink
-            >
+            <LandingSquareFigure>
               <img
                 loading="lazy"
                 decoding="async"
@@ -722,14 +556,14 @@ export function LandingPage({
                 })}
                 src="/assets/landing-page/project-settings-claude-anthropic.webp"
               />
-            </Stack>
+            </LandingSquareFigure>
             <BottomBannerImage
               loading="lazy"
               decoding="async"
               src="/assets/landing-page/NCMncncHusmc.webp"
             />
-          </FeatureCard>
-          <FeatureCard
+          </PromptsFeatureCard>
+          <AgentsFeatureCard
             title={_({
               id: "AD2cb3" /* Web search */,
             })}
@@ -737,16 +571,9 @@ export function LandingPage({
             description={_({
               id: "XVe84B" /* Access real-time information from the internet to improve accuracy and expand AI knowledge */,
             })}
-            className="group relative col-span-1 flex flex-col justify-between overflow-hidden rounded border bg-white transform-gpu @[1000px]:col-start-2 @[1000px]:col-end-2 @[1000px]:row-start-1 @[1000px]:row-end-3"
             contentSectionClassName="flex justify-center mx-auto w-full relative overflow-hidden h-fit"
           >
-            <Stack
-              className="max-w-[450px]"
-              fullWidth
-              mx="auto"
-              squareAspect
-              noShrink
-            >
+            <LandingSquareFigure>
               <img
                 loading="lazy"
                 decoding="async"
@@ -755,14 +582,14 @@ export function LandingPage({
                   id: "2cucmB" /* Using web search - Access current online information with cited sources */,
                 })}
               />
-            </Stack>
+            </LandingSquareFigure>
             <BottomBannerImage
               loading="lazy"
               decoding="async"
               src="/assets/landing-page/NCMncncHusmc.webp"
             />
-          </FeatureCard>
-          <FeatureCard
+          </AgentsFeatureCard>
+          <PluginsFeatureCard
             title={_({
               id: "S2nhz7" /* Text-to-speech, Voice input */,
             })}
@@ -770,10 +597,9 @@ export function LandingPage({
             description={_({
               id: "Mieyaz" /* Use voice commands and listen to AI responses */,
             })}
-            className="group relative col-span-1 flex flex-col justify-between overflow-hidden rounded border bg-white transform-gpu @[1000px]:col-start-2 @[1000px]:col-end-2 @[1000px]:row-start-3 @[1000px]:row-end-5"
             contentSectionClassName="relative p-4 flex items-center justify-center overflow-hidden h-fit"
           >
-            <Stack fullWidth mx="auto" squareAspect noShrink>
+            <FeatureSquareFigure>
               <img
                 loading="lazy"
                 decoding="async"
@@ -782,14 +608,14 @@ export function LandingPage({
                 })}
                 src="/assets/landing-page/voice-input-and-text-to-speech.webp"
               />
-            </Stack>
+            </FeatureSquareFigure>
             <BottomBannerImage
               loading="lazy"
               decoding="async"
               src="/assets/landing-page/NCMncncHusmc.webp"
             />
-          </FeatureCard>
-          <FeatureCard
+          </PluginsFeatureCard>
+          <WideFeatureCard
             title={_({
               id: "y-PYsn" /* Interactive Canvas editor */,
             })}
@@ -797,36 +623,28 @@ export function LandingPage({
             description={_({
               id: "1B_wJd" /* Collaborate with AI on writing and coding beyond basic chat */,
             })}
-            className="group @[600px]:col-span-2 flex flex-col justify-between overflow-hidden rounded border bg-white transform-gpu @[1000px]:col-start-3 @[1000px]:col-end-3 @[1000px]:row-start-1 @[1000px]:row-end-4"
             contentSectionClassName="flex justify-center mx-auto w-full relative overflow-hidden h-fit"
           >
-            <Stack
-              className="max-w-[450px]"
-              fullWidth
-              mx="auto"
-              squareAspect
-              noShrink
-            >
+            <LandingSquareFigure>
               <img
                 loading="lazy"
                 decoding="async"
                 src="/assets/landing-page/interactive-canvas-editor-chatgpt.webp"
               />
-            </Stack>
+            </LandingSquareFigure>
             <SparklesText
               text={_({
                 id: "Zty_IJ" /* Canvas */,
               })}
               className="text-transparent absolute inset-0 self-center"
             />
-            <img
+            <FeatureTopImage
               loading="lazy"
               decoding="async"
-              className="w-full overflow-hidden h-48 inset-x-0 absolute z-10 bottom-0"
               src="/assets/landing-page/NCMncncHusmc.webp"
             />
-          </FeatureCard>
-          <FeatureCard
+          </WideFeatureCard>
+          <VoiceFeatureCard
             title={_({
               id: "bXZ7F0" /* Chat with documents */,
             })}
@@ -834,16 +652,9 @@ export function LandingPage({
             description={_({
               id: "jJmaRb" /* Securely analyze and discuss uploaded documents */,
             })}
-            className="group relative col-span-1 flex flex-col justify-between overflow-hidden rounded border bg-white transform-gpu @[1000px]:col-start-3 @[1000px]:col-end-3 @[1000px]:row-start-4 @[1000px]:row-end-7"
             contentSectionClassName="flex justify-center mx-auto w-full relative overflow-hidden h-fit"
           >
-            <Stack
-              className="max-w-[450px]"
-              fullWidth
-              mx="auto"
-              squareAspect
-              noShrink
-            >
+            <LandingSquareFigure>
               <img
                 loading="lazy"
                 decoding="async"
@@ -852,14 +663,14 @@ export function LandingPage({
                 })}
                 src="/assets/landing-page/chat-with-documents.webp"
               />
-            </Stack>
+            </LandingSquareFigure>
             <BottomBannerImage
               loading="lazy"
               decoding="async"
               src="/assets/landing-page/NCMncncHusmc.webp"
             />
-          </FeatureCard>
-          <FeatureCard
+          </VoiceFeatureCard>
+          <PrivacyFeatureCard
             title={_({
               id: "vHBIc1" /* Easily manage all chats */,
             })}
@@ -867,16 +678,9 @@ export function LandingPage({
             description={_({
               id: "Plp849" /* Organize conversations with search, tags, filter and more */,
             })}
-            className="group relative col-span-1 flex flex-col justify-between overflow-hidden rounded border bg-white transform-gpu @[1000px]:col-start-2 @[1000px]:col-end-2 @[1000px]:row-start-5 @[1000px]:row-end-7"
             contentSectionClassName="flex justify-center mx-auto w-full relative overflow-hidden h-fit"
           >
-            <Stack
-              className="max-w-[450px]"
-              fullWidth
-              mx="auto"
-              squareAspect
-              noShrink
-            >
+            <LandingSquareFigure>
               <img
                 loading="lazy"
                 decoding="async"
@@ -885,13 +689,13 @@ export function LandingPage({
                 })}
                 src="/assets/landing-page/easily-manage-chats.webp"
               />
-            </Stack>
+            </LandingSquareFigure>
             <BottomBannerImage
               loading="lazy"
               decoding="async"
               src="/assets/landing-page/NCMncncHusmc.webp"
             />
-          </FeatureCard>
+          </PrivacyFeatureCard>
         </FeatureGrid>
         <ThemedButton
           data-element-id="landing-buy-license-button"
@@ -904,9 +708,9 @@ export function LandingPage({
             _({
               id: "6arQoE" /* Get a lifetime license now */,
             })}
-          <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
+          <SlidingArrowRight />
         </ThemedButton>
-      </Stack>
+      </PowerfulFeaturesSection>
       <LandingSectionSpacer />
       <LandingTrustpilotReviewLink
         _={_}
@@ -914,21 +718,11 @@ export function LandingPage({
         ctaText={ctaText}
       />
       <LandingSectionSpacer />
-      <Stack px="4" pxSm="6" pxLg="8" mx="auto" space="8">
-        <CenteredRow
-          mx="auto"
-          fitWidth
-          gap="2"
-          px="3"
-          py="1"
-          rounded="full"
-          className="ring-1 ring-slate-300"
-          textSize="sm"
-          weight="medium"
-        >
+      <LandingSection space="8">
+        <LandingRingBadge mx="auto">
           <GradientDot />
           <Trans id="qbgW-C" /* Highlights */ />
-        </CenteredRow>
+        </LandingRingBadge>
         <_Viewf
           title={
             <>
@@ -1008,34 +802,24 @@ export function LandingPage({
             },
           ]}
         />
-      </Stack>
+      </LandingSection>
       <LandingSectionSpacer />
       <Stack space="10" mx="auto">
-        <h2 className="px-4 sm:px-6 lg:px-8 mx-auto text-center text-5xl sm:text-6xl font-semibold">
+        <LandingPageHeading>
           <Trans
             id="s_zDAe"
             /* Use plugins or <0> build your own</0> */ components={{
               0: <Text inlineBlock />,
             }}
           />
-        </h2>
-        <CenteredRow
-          px="4"
-          pxSm="6"
-          pxLg="8"
-          fullWidth
-          maxWidth="none"
-          className="xl:max-w-5xl"
-          mx="auto"
-        >
-          <ResponsiveGrid
+        </LandingPageHeading>
+        <LandingFooterCallRow>
+          <LandingCheckGrid
             as="ul"
             columns={{
               base: 2,
               md: 4,
             }}
-            gap={4}
-            className="mx-auto w-fit sm:mx-0 sm:w-full"
           >
             {[
               {
@@ -1075,17 +859,7 @@ export function LandingPage({
                 icon: ShareIcon,
               },
             ].map((item, index) => (
-              <Row
-                as="li"
-                textAlign="start"
-                className="md:text-center"
-                extraClassName="md:items-center md:justify-center"
-                gap="2"
-                textSize="sm"
-                weight="medium"
-                key={index}
-                align="none"
-              >
+              <LandingCheckRow as="li" key={index}>
                 <item.icon className="text-blue-600 w-4 h-4 shrink-0 md:w-5 md:h-5" />
                 <Text from="small" hidden>
                   {item.text}
@@ -1093,10 +867,10 @@ export function LandingPage({
                 <Text block from="onlyPhone">
                   {item.shorterText}
                 </Text>
-              </Row>
+              </LandingCheckRow>
             ))}
-          </ResponsiveGrid>
-        </CenteredRow>
+          </LandingCheckGrid>
+        </LandingFooterCallRow>
         <WebSearchDemo />
         <ThemedButton
           data-element-id="landing-buy-license-button"
@@ -1109,11 +883,11 @@ export function LandingPage({
             _({
               id: "6arQoE" /* Get a lifetime license now */,
             })}
-          <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
+          <SlidingArrowRight />
         </ThemedButton>
       </Stack>
       <LandingSectionSpacer />
-      <Stack px="4" pxSm="6" pxLg="8" mx="auto" space="10" maxWidth="6xl">
+      <LandingSection maxWidth="6xl">
         <ResponsiveGrid
           columns={{
             base: 1,
@@ -1128,30 +902,21 @@ export function LandingPage({
             <GradientDotBadge>
               <Trans id="nKiOIS" /* Privacy & Security */ />
             </GradientDotBadge>
-            <Heading
-              layout="start"
-              className="text-5xl sm:text-6xl"
-              weight="semibold"
-            >
+            <PrivacyFirst0AiWorkspace0Heading>
               <Trans
                 id="WydMIq"
                 /* Privacy-first <0>AI workspace</0> */ components={{
                   0: <Text inlineBlock />,
                 }}
               />
-            </Heading>
-            <Box
-              squareAspect
-              hidden
-              ms="8"
-              className="@[860px]:block w-[300px]"
-            >
+            </PrivacyFirst0AiWorkspace0Heading>
+            <LandingSideFigure>
               <img
                 loading="lazy"
                 decoding="async"
                 src="/assets/landing-page/McnjaoL.webp"
               />
-            </Box>
+            </LandingSideFigure>
           </Column>
           <Column gap="8" mtAt860="16">
             {[
@@ -1205,19 +970,11 @@ export function LandingPage({
             _({
               id: "6arQoE" /* Get a lifetime license now */,
             })}
-          <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
+          <SlidingArrowRight />
         </ThemedButton>
-      </Stack>
+      </LandingSection>
       <LandingSectionSpacer />
-      <Stack
-        id="home-customers-reviews"
-        px="4"
-        pxSm="6"
-        pxLg="8"
-        mx="auto"
-        space="10"
-        maxWidth="6xl"
-      >
+      <LandingSection id="home-customers-reviews" maxWidth="6xl">
         <Column textAlign="start" gap="4">
           <GradientDotBadge>
             <Trans id="VUZDlr" /* Testimonials */ />
@@ -1260,9 +1017,9 @@ export function LandingPage({
             _({
               id: "6arQoE" /* Get a lifetime license now */,
             })}
-          <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
+          <SlidingArrowRight />
         </ThemedButton>
-      </Stack>
+      </LandingSection>
       <LandingSectionSpacer />
       <_Viewb />
       {showFooter ? (
@@ -1291,23 +1048,10 @@ export function LandingPage({
             leaveFrom="opacity-100"
             leaveTo="opacity-0"
           >
-            <Box
-              position="fixed"
-              fill="black"
-              edges="all"
-              transition="opacity"
-              className="bg-opacity-60"
-            />
+            <LandingDialogBackdrop className="bg-opacity-60" />
           </TransitionChild>
           <ContainerBox className="antialiased fixed inset-0">
-            <Row
-              tone="slateStrong"
-              align="end"
-              justify="center"
-              textAlign="center"
-              extraClassName="sm:items-center"
-              paddingSm="0"
-            >
+            <LandingDialogFrame>
               <TransitionChild
                 as={Fragment}
                 enter="ease-out duration-700"
@@ -1319,29 +1063,22 @@ export function LandingPage({
               >
                 <Root type="none" className="w-screen h-screen">
                   <Viewport className="w-full h-full relative z-50">
-                    <DialogPanel
-                      data-element-id="landing-dialog-panel"
-                      className="@container relative transform rounded-t-2xl sm:rounded-t-[45px] h-full bg-white transition-all max-w-6xl 0 mt-16 sm:mt-8 sm:mx-6 lg:mx-16 xl:mx-auto"
-                    >
+                    <LandingDialog data-element-id="landing-dialog-panel">
                       {renderBanner()}
-                    </DialogPanel>
-                    <button
+                    </LandingDialog>
+                    <LandingCloseButton
                       data-element-id="landing-close-button"
-                      className="fixed end-0 lg:end-8 xl:end-20 top-6 p-1 sm:p-0.5 sm:top-8 text-slate-50 z-10 text-sm bg-gray-900 rounded-s-lg sm:rounded-lg"
                       onClick={() => setOpen(false)}
                     >
                       <SmallCloseIcon className="w-6 h-6 shrink-0" />
-                    </button>
+                    </LandingCloseButton>
                   </Viewport>
-                  <ScrollAreaScrollbar
-                    className="flex touch-none p-0.5 rounded-full bg-gray-100 transition-colors duration-150 ease-out hover:bg-gray-200 data-[orientation=vertical]:w-2.5 data-[orientation=horizontal]:flex-col data-[orientation=horizontal]:h-2.5 dark:bg-transparent"
-                    orientation="vertical"
-                  >
-                    <ScrollAreaThumb className="flex-1 bg-gray-400 rounded-full relative dark:bg-zinc-700" />
-                  </ScrollAreaScrollbar>
+                  <LandingScrollbar orientation="vertical">
+                    <LandingScrollThumb />
+                  </LandingScrollbar>
                 </Root>
               </TransitionChild>
-            </Row>
+            </LandingDialogFrame>
           </ContainerBox>
         </Dialog>
       </Transition>

@@ -5,9 +5,13 @@ import { AppDialog } from "../Dialog.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredActions } from "../components/ui/CenteredActions.jsx";
-import { Button } from "../components/ui/Button.jsx";
+
 import { CenteredTitle } from "../components/blocks/CenteredTitle.jsx";
-import { Anchor } from "../components/ui/Anchor.jsx";
+
+import {
+  MacAppDismissButton,
+  MacAppDownloadLink,
+} from "./MacAppDialogElements.jsx";
 export function MacAppDialog() {
   const [isDismissed, setIsDismissed] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
@@ -42,52 +46,26 @@ export function MacAppDialog() {
         />
       </Stack>
       <CenteredActions mt="4" gap="2">
-        <Anchor
+        <MacAppDownloadLink
           data-element-id="mac-app-download-link"
           target="_blank"
           href="https://www.typingmind.com/apps"
-          layout="inlineRow"
-          tone="white"
-          scale="sm"
-          weight="medium"
-          rounded="md"
-          px="4"
-          py="2"
-          fill="accent"
-          line="transparent"
-          border
-          shadow="sm"
-          className="hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 space-x-1 disabled:bg-gray-500"
         >
           <span>
             <Trans id="mA9qRK" /* Upgrade to PWA desktop app */ />
           </span>
-        </Anchor>
-        <Button
+        </MacAppDownloadLink>
+        <MacAppDismissButton
           data-element-id="mac-app-dismiss-button"
           onClick={() => {
             setIsDismissed(true);
             setIsOpen(false);
           }}
-          rounded="md"
-          weight="medium"
-          layout="inlineRow"
-          gap="space1"
-          focusRing
-          scale="sm"
-          padding="md"
-          border
-          tone="white"
-          line="transparent"
-          shadow="sm"
-          hoverFill="grayDeep"
-          focusRingColor="gray"
-          className="bg-gray-600 disabled:bg-gray-500"
         >
           <span>
             <Trans id="Dd7YLj" /* Maybe later */ />
           </span>
-        </Button>
+        </MacAppDismissButton>
       </CenteredActions>
     </AppDialog>
   );

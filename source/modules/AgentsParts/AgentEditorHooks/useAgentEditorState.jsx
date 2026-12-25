@@ -38,27 +38,27 @@ export function useAgentEditorState({
 }) {
   const { i18n, _ } = useLingui();
   const { getSimpleCompletion } = useGenerator();
-  const isMissing = !!character;
-  const [state, setState] = useState(
+  const isExistingCharacter = !!character;
+  const [agentTitle, setAgentTitle] = useState(
     character?.title || emptyAgentDefaults.title,
   );
   const [avatarURL, setAvatarURL] = useState(
     character?.avatarURL || pickRandomAvatarUrl(),
   );
-  const [agentEditorState, setAgentEditorState] = useState(
+  const [characterDescription, setCharacterDescription] = useState(
     character?.description || emptyAgentDefaults.description,
   );
   const [instruction, setInstruction] = useState(
     character?.instruction || emptyAgentDefaults.instruction,
   );
-  const [enabled, setEnabled] = useState(
+  const [overrideSystemInstruction, setOverrideSystemInstruction] = useState(
     character?.overrideSystemInstruction ||
       emptyAgentDefaults.overrideSystemInstruction,
   );
-  const [agentEditorState2, setAgentEditorState2] = useState(
+  const [trainingExamples, setTrainingExamples] = useState(
     character?.trainingExamples || emptyAgentDefaults.trainingExamples,
   );
-  const [agentEditorState3, setAgentEditorState3] = useState(
+  const [conversationStarters, setConversationStarters] = useState(
     character?.conversationStarters || emptyAgentDefaults.conversationStarters,
   );
   const [dynamicContextEndpoints, setDynamicContextEndpoints] = useState(
@@ -72,10 +72,10 @@ export function useAgentEditorState({
     character?.welcomeMessage || emptyAgentDefaults.welcomeMessage,
   );
   const [agentEditorStateFlag, setAgentEditorStateFlag] = useState(false);
-  const [agentEditorState4, setAgentEditorState4] = useState(
+  const [isLimitedToTags, setIsLimitedToTags] = useState(
     showUserTags && !!character?.userTags?.length,
   );
-  const [agentEditorStateFlag2, setAgentEditorStateFlag2] = useState(false);
+  const [isAvatarUploading, setIsAvatarUploading] = useState(false);
   const [agentEditorState5, setAgentEditorState5] = useState(
     character?.userTags?.map((userTag) => ({
       id: userTag,
@@ -94,14 +94,14 @@ export function useAgentEditorState({
   const [defaultModel, setDefaultModel] = useState(
     character?.defaultModel || null,
   );
-  const [enabled2, setEnabled2] = useState(
+  const [isEnforceDefaultModel, setIsEnforceDefaultModel] = useState(
     character?.isEnforceDefaultModel ||
       emptyAgentDefaults.isEnforceDefaultModel,
   );
   const [assignedPlugins, setAssignedPlugins] = useState(
     character?.assignedPlugins || emptyAgentDefaults.assignedPlugins,
   );
-  const [enabled3, setEnabled3] = useState(
+  const [isEnforceAssignedPlugins, setIsEnforceAssignedPlugins] = useState(
     character?.isEnforceAssignedPlugins ||
       emptyAgentDefaults.isEnforceAssignedPlugins,
   );
@@ -120,7 +120,7 @@ export function useAgentEditorState({
           : !idSet.has(assignedPlugin.id)),
     );
   }, [assignedPlugins, allPlugins]);
-  const agentEditorStateValue2 = useMemo(() => {
+  const pluginChoices = useMemo(() => {
     const items = allPlugins || [];
     return {
       modelTools: items.filter(
@@ -146,7 +146,7 @@ export function useAgentEditorState({
         ),
     };
   }, [allPlugins]);
-  const [enabled4, setEnabled4] = useState(
+  const [isEnforceSpeechSettings, setIsEnforceSpeechSettings] = useState(
     character?.isEnforceSpeechSettings ||
       emptyAgentDefaults.isEnforceSpeechSettings,
   );
@@ -156,7 +156,7 @@ export function useAgentEditorState({
       speechSource: "elevenlabs",
     },
   );
-  const [enabled5, setEnabled5] = useState(
+  const [isEnforceModelParameters, setIsEnforceModelParameters] = useState(
     character?.isEnforceModelParameters ||
       emptyAgentDefaults.isEnforceModelParameters,
   );
@@ -184,16 +184,18 @@ export function useAgentEditorState({
   const [pinned, setPinned] = useState(
     character?.pinned ?? emptyAgentDefaults.pinned,
   );
-  const [enabled6, setEnabled6] = useState(!!character?.memoryEnabled);
-  const [enabled7, setEnabled7] = useState(
+  const [memoryEnabled, setMemoryEnabled] = useState(
+    !!character?.memoryEnabled,
+  );
+  const [temporaryChatByDefault, setTemporaryChatByDefault] = useState(
     character?.temporaryChatByDefault ??
       emptyAgentDefaults.temporaryChatByDefault,
   );
-  const [agentEditorStateFlag3, setAgentEditorStateFlag3] = useState(false);
+  const [isAvatarShuffling, setIsAvatarShuffling] = useState(false);
   const [limits, setLimits] = useState(
     character?.appliedLimits || emptyAgentDefaults.appliedLimits,
   );
-  const [agentEditorStateFlag4, setAgentEditorStateFlag4] = useState(false);
+  const [isLoadingLimits, setIsLoadingLimits] = useState(false);
   const [modelToAutoFillCharacter, setModelToAutoFillCharacter] =
     useModelToAutoFillCharacter("gpt-5-mini");
   const getModelToAutoFillCharacter = useMemo(
@@ -218,42 +220,48 @@ export function useAgentEditorState({
     window.scrollTo(0, 0);
   }, []);
   const getAgentData = () => ({
-    title: state,
+    title: agentTitle,
     pinned,
-    temporaryChatByDefault: enabled7,
+    temporaryChatByDefault,
     avatarURL,
-    description: agentEditorState,
+    description: characterDescription,
     instruction,
-    overrideSystemInstruction: enabled,
-    trainingExamples: agentEditorState2.filter(
-      (item) => !!(item.assistantText?.trim() && item.userText?.trim()),
+    overrideSystemInstruction,
+    trainingExamples: trainingExamples.filter(
+      (trainingExample) =>
+        !!(
+          trainingExample.assistantText?.trim() &&
+          trainingExample.userText?.trim()
+        ),
     ),
-    conversationStarters: agentEditorState3.filter((item) => item.text),
+    conversationStarters: conversationStarters.filter(
+      (conversationStarter) => conversationStarter.text,
+    ),
     welcomeMessage,
-    userTags: agentEditorState5.map((item) => item.id),
+    userTags: agentEditorState5.map((tag) => tag.id),
     categories: tags.map((tag) => tag.name),
     isExcludedForUserTags,
     defaultModel,
-    isEnforceDefaultModel: enabled2,
+    isEnforceDefaultModel,
     trainingDataAcessibility,
     trainingDataTags: tags2.map((tag) => tag.name),
-    isEnforceAssignedPlugins: enabled3,
+    isEnforceAssignedPlugins,
     assignedPlugins,
-    isEnforceSpeechSettings: enabled4,
-    speechSettings: enabled4 ? speechSettings : undefined,
-    isEnforceModelParameters: enabled5,
-    modelParameters: enabled5 ? modelParameters : undefined,
+    isEnforceSpeechSettings,
+    speechSettings: isEnforceSpeechSettings ? speechSettings : undefined,
+    isEnforceModelParameters,
+    modelParameters: isEnforceModelParameters ? modelParameters : undefined,
     dynamicContextEndpoints,
     trainingFiles,
     appliedLimits: limits,
-    memoryEnabled: enabled6,
+    memoryEnabled,
   });
   const {
     amount,
     handleForEach: addTrainingFiles,
     handleSaveAgent,
     handleUpdate,
-    callback8: closeIfConfirmed,
+    closeIfConfirmed,
     renderFieldset,
     handleKeyDown,
     agentEditorActionsItems,
@@ -262,121 +270,121 @@ export function useAgentEditorState({
     _,
     allowSelectModelAutoFill,
     availableModels,
-    callback: getAgentData,
+    getAgentData,
     character,
     dynamicContextEndpoints,
-    enabled2,
+    isEnforceDefaultModel,
     agentEditorStateFlag,
-    agentEditorStateFlag2,
-    agentEditorStateFlag3: agentEditorStateFlag4,
+    isAvatarUploading,
+    isLoadingLimits,
     getSimpleCompletion,
     i18n,
-    isMissing,
+    isExistingCharacter,
     isUpdating,
     limits,
     onAdd,
     onCancel,
     onUpdate,
-    setFlag: setAgentEditorStateFlag,
+    setAgentEditorStateFlag,
     setModelToAutoFillCharacter,
-    setState,
-    setState10: setIsExcludedForUserTags,
-    setState2: setAvatarURL,
-    setState3: setAgentEditorState,
-    setState4: setInstruction,
-    setState5: setAgentEditorState2,
-    setValue2: setWelcomeMessage,
-    state,
+    setState: setAgentTitle,
+    setIsExcludedForUserTags,
+    setAvatarURL,
+    setCharacterDescription,
+    setInstruction,
+    setTrainingExamples,
+    setWelcomeMessage,
+    state: agentTitle,
     defaultModel,
     avatarURL,
-    agentEditorState,
+    characterDescription,
     instruction,
     trainingFiles,
     userCategories,
     welcomeMessage,
     getModelToAutoFillCharacter,
-    value7: canFillWithAI,
+    canFillWithAI,
   });
   return {
     _,
     amount,
-    callback3: addTrainingFiles,
-    callback4: handleSaveAgent,
-    callback5: handleUpdate,
-    callback8: closeIfConfirmed,
+    addTrainingFiles,
+    handleSaveAgent,
+    handleUpdate,
+    closeIfConfirmed,
     renderFieldset,
     dynamicContextEndpoints,
-    enabled,
-    enabled2,
-    enabled3,
-    enabled4,
-    enabled5,
-    enabled6,
-    enabled7,
+    enabled: overrideSystemInstruction,
+    isEnforceDefaultModel,
+    isEnforceAssignedPlugins,
+    isEnforceSpeechSettings,
+    isEnforceModelParameters,
+    memoryEnabled,
+    temporaryChatByDefault,
     agentEditorStateFlag,
-    agentEditorStateFlag2,
-    agentEditorStateFlag3,
-    agentEditorStateFlag4,
+    isAvatarUploading,
+    isAvatarShuffling,
+    isLoadingLimits,
     handleKeyDown,
     inputRef,
-    isMissing,
+    isExistingCharacter,
     agentEditorActionsItems,
     limits,
     mapped,
     modelParameters,
     ref,
     setDynamicContextEndpoints,
-    setEnabled,
-    setEnabled2,
-    setEnabled3,
-    setEnabled4,
-    setEnabled5,
-    setEnabled6,
-    setEnabled7,
-    setFlag2: setAgentEditorStateFlag2,
-    setFlag3: setAgentEditorStateFlag3,
-    setFlag4: setAgentEditorStateFlag4,
+    setEnabled: setOverrideSystemInstruction,
+    setIsEnforceDefaultModel,
+    setIsEnforceAssignedPlugins,
+    setIsEnforceSpeechSettings,
+    setIsEnforceModelParameters,
+    setMemoryEnabled,
+    setTemporaryChatByDefault,
+    setIsAvatarUploading,
+    setIsAvatarShuffling,
+    setIsLoadingLimits,
     setLimits,
     setModelParameters,
     setSpeechSettings,
-    setState,
-    setState10: setIsExcludedForUserTags,
-    setState11: setDefaultModel,
-    setState12: setAssignedPlugins,
-    setState13: setTrainingDataAcessibility,
-    setState14: setPinned,
-    setState2: setAvatarURL,
-    setState3: setAgentEditorState,
-    setState4: setInstruction,
-    setState5: setAgentEditorState2,
-    setState6: setAgentEditorState3,
-    setState7: setTrainingFiles,
-    setState8: setAgentEditorState4,
+    setState: setAgentTitle,
+    setIsExcludedForUserTags,
+    setDefaultModel,
+    setAssignedPlugins,
+    setTrainingDataAcessibility,
+    setPinned,
+    setAvatarURL,
+    setCharacterDescription,
+    setInstruction,
+    setTrainingExamples,
+    setConversationStarters,
+    setTrainingFiles,
+    setIsLimitedToTags,
     setState9: setAgentEditorState5,
     setTags,
     setTags2,
-    setValue2: setWelcomeMessage,
+    setWelcomeMessage,
     speechSettings,
-    state,
+    state: agentTitle,
     isExcludedForUserTags,
-    agentEditorState: defaultModel,
-    agentEditorState2: assignedPlugins,
+    defaultModel,
+    assignedPlugins,
     trainingDataAcessibility,
-    agentEditorState3: pinned,
-    agentEditorState4: avatarURL,
-    agentEditorState5: agentEditorState,
-    agentEditorState6: instruction,
-    agentEditorState7: agentEditorState2,
-    agentEditorState8: agentEditorState3,
-    agentEditorState9: trainingFiles,
-    agentEditorState10: agentEditorState4,
+    pinned,
+    avatarURL,
+    characterDescription,
+    instruction,
+    trainingExamples,
+    conversationStarters,
+    trainingFiles,
+    isLimitedToTags,
     agentEditorState11: agentEditorState5,
     tags,
     tags2,
     textareaRef,
     agentEditorStateValue: welcomeMessage,
     agentEditorStateValue2: agentEditorStateValue,
-    agentEditorStateValue3: agentEditorStateValue2,
+    pluginChoices,
     agentEditorStateValue4: showModelSection2,
   };
 }

@@ -1,6 +1,6 @@
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
 import "../../ChatPage.jsx";
-import { Stack } from "../../components/ui/Stack.jsx";
+
 import { Trans } from "@lingui/react";
 import { DelayedTransition } from "../DelayedTransition.jsx";
 import { Tooltip } from "react-tooltip";
@@ -8,14 +8,19 @@ import { ChatComposerStack } from "./ChatComposerStack.jsx";
 import { ChatConversationStarterItem } from "./ChatConversationStarterItem.jsx";
 import { ChatInputAttachmentList } from "./ChatInputAttachmentList.jsx";
 import { ChatSpaceEndPart } from "./ChatSpaceEndPart.jsx";
-import { Box } from "../../components/ui/Box.jsx";
+
+import {
+  SuggestionsHeading,
+  SuggestionsPanel,
+  TryAskingSection,
+} from "./ChatComposerSectionElements.jsx";
 export function ChatComposerSection({
   allowChangeModel,
   allowToShowCostEstimation,
   appendReplyAndSubmit,
   availableProviderToolIDs,
   buttonRef,
-  buttonRef2,
+  characterListButtonRef,
   selectModel,
   focusTextInput,
   ensureReadyToSend,
@@ -30,7 +35,7 @@ export function ChatComposerSection({
   character,
   chatFeatures,
   content,
-  contentWidth3: contentWidth,
+  contentWidth,
   divRef,
   characterListRef,
   promptLibraryRef,
@@ -56,14 +61,14 @@ export function ChatComposerSection({
   handleRegenerate,
   hasUsageLimits,
   cancelEditing,
-  handleThemedButtonClick2,
+  stopGenerators,
   handleAttachmentsParsed,
   handleSelected,
   setEnabled,
   hiddenInputActions,
   inert,
   isChatFeatureEnabledResult3: isChatFeatureEnabledResult,
-  isChatFeatureEnabledResult4,
+  isChatFeatureEnabledResult: isChatFeatureEnabledResult4,
   isDragActive,
   hasDraftContent,
   hasOutputSettings,
@@ -104,14 +109,14 @@ export function ChatComposerSection({
   setIsInputMultiline,
   setHiddenInputActions,
   setIsOpen,
-  setIsOpen4,
-  setIsOpen6,
+  setIsChatLimitsDialogOpen,
+  setIsPromptPreviewOpen,
   setOpenEditorClicked,
   setSelectedPrompt,
   setDraftAttachments,
   setPendingUploads,
   showBuyButton,
-  showEstimatedCost2: showEstimatedCost,
+  showEstimatedCost,
   showFirstMsgTooltip,
   sidebarOpen,
   draftAttachments,
@@ -128,13 +133,7 @@ export function ChatComposerSection({
   voiceAutoSend,
 }) {
   return (
-    <Box
-      fullWidth
-      mx="auto"
-      pt="2.5"
-      transition="all"
-      noPrint
-      className="@container/chat-composer"
+    <SuggestionsPanel
       style={{
         maxWidth: contentWidth,
       }}
@@ -143,12 +142,7 @@ export function ChatComposerSection({
       fallbackCharacter &&
       fallbackCharacter.conversationStarters?.length &&
       !hasDraftContent ? (
-        <Stack
-          layout="grid"
-          gap="2"
-          columns="1"
-          mb="1"
-          columnsSm="2"
+        <TryAskingSection
           className={joinClassNames(
             fallbackCharacter.conversationStarters.length > 4 ||
               (fallbackCharacter.conversationStarters.length > 2 &&
@@ -157,14 +151,9 @@ export function ChatComposerSection({
               : "",
           )}
         >
-          <Box
-            tone="soft"
-            textSize="xs"
-            weight="medium"
-            className="col-span-full"
-          >
+          <SuggestionsHeading>
             <Trans id="eP1iDc" /* Try asking */ />
-          </Box>
+          </SuggestionsHeading>
           {fallbackCharacter.conversationStarters.map(
             (conversationStarter, index) => (
               <DelayedTransition
@@ -193,7 +182,7 @@ export function ChatComposerSection({
           <Tooltip id="starter-tooltip" place="top">
             <Trans id="MMcsI2" /* Edit this message */ />
           </Tooltip>
-        </Stack>
+        </TryAskingSection>
       ) : null}
       <ChatInputAttachmentList
         allowToShowCostEstimation={allowToShowCostEstimation}
@@ -212,7 +201,7 @@ export function ChatComposerSection({
         setIsMessageSplitEnabled={setIsMessageSplitEnabled}
         setDraftAttachments={setDraftAttachments}
         setPendingUploads={setPendingUploads}
-        showEstimatedCost2={showEstimatedCost}
+        showEstimatedCost={showEstimatedCost}
         draftAttachments={draftAttachments}
         pendingUploads={pendingUploads}
         uploadProgressByFile={uploadProgressByFile}
@@ -247,7 +236,7 @@ export function ChatComposerSection({
         allowToShowCostEstimation={allowToShowCostEstimation}
         appendReplyAndSubmit={appendReplyAndSubmit}
         buttonRef={buttonRef}
-        buttonRef2={buttonRef2}
+        characterListButtonRef={characterListButtonRef}
         selectModel={selectModel}
         focusTextInput={focusTextInput}
         ensureReadyToSend={ensureReadyToSend}
@@ -281,14 +270,14 @@ export function ChatComposerSection({
         handleMessageContentUpdate={handleMessageContentUpdate}
         hasUsageLimits={hasUsageLimits}
         cancelEditing={cancelEditing}
-        handleThemedButtonClick2={handleThemedButtonClick2}
+        stopGenerators={stopGenerators}
         handleAttachmentsParsed={handleAttachmentsParsed}
         handleSelected={handleSelected}
         setEnabled={setEnabled}
         hiddenInputActions={hiddenInputActions}
         inert={inert}
         isChatFeatureEnabledResult3={isChatFeatureEnabledResult}
-        isChatFeatureEnabledResult4={isChatFeatureEnabledResult4}
+        isChatFeatureEnabledResult={isChatFeatureEnabledResult4}
         isDragActive={isDragActive}
         hasDraftContent={hasDraftContent}
         hasOutputSettings={hasOutputSettings}
@@ -323,12 +312,12 @@ export function ChatComposerSection({
         setIsInputMultiline={setIsInputMultiline}
         setHiddenInputActions={setHiddenInputActions}
         setIsOpen={setIsOpen}
-        setIsOpen4={setIsOpen4}
-        setIsOpen6={setIsOpen6}
+        setIsChatLimitsDialogOpen={setIsChatLimitsDialogOpen}
+        setIsPromptPreviewOpen={setIsPromptPreviewOpen}
         setOpenEditorClicked={setOpenEditorClicked}
         setSelectedPrompt={setSelectedPrompt}
         setDraftAttachments={setDraftAttachments}
-        showEstimatedCost2={showEstimatedCost}
+        showEstimatedCost={showEstimatedCost}
         showFirstMsgTooltip={showFirstMsgTooltip}
         sidebarOpen={sidebarOpen}
         draftAttachments={draftAttachments}
@@ -341,6 +330,6 @@ export function ChatComposerSection({
         clientSideModel={clientSideModel}
         voiceAutoSend={voiceAutoSend}
       />
-    </Box>
+    </SuggestionsPanel>
   );
 }

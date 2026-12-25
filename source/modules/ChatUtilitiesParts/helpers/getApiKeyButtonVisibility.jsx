@@ -1,5 +1,5 @@
 export const getApiKeyButtonVisibility = (serverHostConfig) => {
-  const isMissing =
+  const showLicenseKeyButton =
     !serverHostConfig.managed ||
     (serverHostConfig.managed &&
       serverHostConfig.allowUserAPIKey &&
@@ -8,6 +8,6 @@ export const getApiKeyButtonVisibility = (serverHostConfig) => {
     showAPIKeysButton:
       !serverHostConfig.managed ||
       (serverHostConfig.managed && serverHostConfig.allowUserAPIKey),
-    showLicenseKeyButton: isMissing,
+    showLicenseKeyButton,
   };
 };

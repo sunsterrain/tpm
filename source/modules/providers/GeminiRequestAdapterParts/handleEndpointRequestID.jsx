@@ -139,16 +139,16 @@ export const handleEndpointRequestID = async ({
       status: "failed",
       error: geminiNetworkErrorMessage + " Technical details: Not OK.",
     };
-  const data = await response.json();
-  if (["queued", "in_progress"].includes(data.status))
+  const json = await response.json();
+  if (["queued", "in_progress"].includes(json.status))
     return {
       status: "pending",
     };
-  if (["failed", "cancelled"].includes(data.status)) {
-    if (data.error) {
-      return handleCaptureException(data.error);
+  if (["failed", "cancelled"].includes(json.status)) {
+    if (json.error) {
+      return handleCaptureException(json.error);
     }
-    if (data.status === "cancelled") {
+    if (json.status === "cancelled") {
       return {
         status: "failed",
         error: "The request has been cancelled.",
@@ -156,17 +156,17 @@ export const handleEndpointRequestID = async ({
     }
     console.error(
       "OpenAI API returned failed status without error message:",
-      data.id,
-      data.status,
-      data.incomplete_details,
+      json.id,
+      json.status,
+      json.incomplete_details,
     );
     return {
       status: "failed",
       error: geminiNetworkErrorMessage + " Technical details: Not OK.",
     };
   }
-  if (data.error) return handleCaptureException(data.error);
-  const responsesApiOutput = parseResponsesApiOutput(data);
+  if (json.error) return handleCaptureException(json.error);
+  const responsesApiOutput = parseResponsesApiOutput(json);
   const message = {
     role: "assistant",
     ...responsesApiOutput,

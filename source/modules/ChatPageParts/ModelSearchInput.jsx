@@ -5,10 +5,16 @@ import { useLingui, Trans } from "@lingui/react";
 import { useMemo, useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
-import { Text } from "../components/ui/Text.jsx";
+
 import { InlineRow } from "../components/ui/InlineRow.jsx";
-import { Button } from "../components/ui/Button.jsx";
-import { Field } from "../components/ui/Field.jsx";
+
+import { OptionHoverBar } from "../components/text/OptionHoverBar.jsx";
+import { OptionTitle } from "../components/text/OptionTitle.jsx";
+import { SearchEmptyNote } from "../components/layout/SearchEmptyNote.jsx";
+import {
+  ModelPickerModelItem,
+  ModelSearchInputFrame,
+} from "./ModelSearchInputElements.jsx";
 export function ModelSearchInput({
   onSelected,
   allModels,
@@ -16,97 +22,55 @@ export function ModelSearchInput({
   size = "medium",
 }) {
   const { _ } = useLingui();
-  const [text, setText] = useState("");
+  const [inputText, setInputText] = useState("");
   const items = useMemo(
-    () => filterByTitleSearch(allModels, text),
-    [text, allModels],
+    () => filterByTitleSearch(allModels, inputText),
+    [inputText, allModels],
   );
   return (
     <Stack space="2">
       <Row position="relative" fullWidth align="none">
-        <Field
+        <ModelSearchInputFrame
           data-element-id="model-search-input"
           disabled={disabled || allModels.length === 0}
-          onChange={(event) => setText(event.target.value)}
+          onChange={(event) => setInputText(event.target.value)}
           placeholder={_({
             id: "cxgWdM" /* Search models */,
           })}
-          variant="soft15"
-          layout="filled"
-          dimmedWhenDisabled="dark"
-          greyWhenDisabled
-          rounded="xl"
-          padding="x4"
-          fullWidth
-          text="base"
-          font="normal"
-          leading="normal"
-          growWide
           py={size === "small" ? "3" : "2.5"}
           scaleSm={size === "small" ? "sm" : undefined}
         />
       </Row>
       <Stack overflow="auto" scrollbar className="max-h-[300px]">
         {items.map((item) => (
-          <Button
+          <ModelPickerModelItem
             data-element-id="model-picker-model-item"
             data-element-key={item.id}
-            tone="strong"
-            rounded="xl"
-            layout="block"
-            fullWidth
-            padding="iconMd"
-            cursor="pointer"
-            position="relative"
-            className="select-none hover:bg-gray-100 dark:hover:bg-gray-600"
             onClick={() => {
               onSelected(item);
-              setText("");
+              setInputText("");
             }}
             key={item.id}
           >
-            <Text
-              underneath="hover"
-              layout="row"
-              rounded="xl"
-              position="absolute"
-              fullWidth
-              edges="row"
-              pe="2"
-              insetTo="end"
-              behind
-            />
+            <OptionHoverBar />
             <InlineRow gap="2">
               <ModelAndProviderIcons
                 model={item.id}
                 defaultURL={item.iconUrl}
                 size="rounded-small"
               />
-              <Text
-                tone="strong"
-                truncate
-                block
-                antialiased
-                scale="base"
-                className={size === "small" ? "sm:text-sm" : ""}
-              >
+              <OptionTitle className={size === "small" ? "sm:text-sm" : ""}>
                 {item.title}
-              </Text>
+              </OptionTitle>
             </InlineRow>
-          </Button>
+          </ModelPickerModelItem>
         ))}
-        {items.length === 0 && text !== "" && (
-          <Stack
-            textAlign="center"
-            antialiased
-            cursor="default"
-            padding="2"
-            tone="body"
-          >
+        {items.length === 0 && inputText !== "" && (
+          <SearchEmptyNote>
             <Trans id="ensdru" /* Nothing found for */ />
             {' "'}
-            {text}"
-          </Stack>
+            {inputText}"
+          </SearchEmptyNote>
         )}
       </Stack>
     </Stack>

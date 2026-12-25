@@ -2,7 +2,7 @@ import {
   useGroqAPIKey2,
   useGroqWhisperModel2,
   useGroqWhisperPrompt2,
-  messageFWsBTs3,
+  somethingWentWrongMessage,
 } from "../Recording.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
@@ -13,18 +13,19 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
-import { Field } from "../components/ui/Field.jsx";
-import { SelectField } from "../components/ui/SelectField.jsx";
+
 import { ActionButton } from "../components/ui/ActionButton.jsx";
 import { RedSmallNote } from "../components/common/RedSmallNote.jsx";
 import { GreenSmallBlock } from "../components/common/GreenSmallBlock.jsx";
 import { TrailingLinkButton } from "../components/common/TrailingLinkButton.jsx";
 import { HintedField } from "../components/blocks/HintedField.jsx";
+import { CompactSelectField } from "../components/fields/CompactSelectField.jsx";
+import { RaisedTextField } from "../components/fields/RaisedTextField.jsx";
 export function SettingsGroqWhisperRegisterLink() {
   const { i18n } = useLingui();
   const chatRuntimeContext = useChatRuntimeContext();
   const [isDisabled, setIsDisabled] = useState(false);
-  const [state, setState] = useState(null);
+  const [errorMessage, setErrorMessage] = useState(null);
   const [isTestSuccessful, setIsTestSuccessful] = useState(null);
   const [groqAPIKey, setGroqAPIKey] = useGroqAPIKey2("");
   const [groqWhisperModel, setGroqWhisperModel] =
@@ -34,7 +35,7 @@ export function SettingsGroqWhisperRegisterLink() {
   const handleSave = async () => {
     setIsDisabled(true);
     setIsTestSuccessful(false);
-    setState("");
+    setErrorMessage("");
     try {
       const response = await fetch(
         "https://api.groq.com/openai/v1/models/whisper-large-v3",
@@ -46,19 +47,22 @@ export function SettingsGroqWhisperRegisterLink() {
         },
       );
       if (response.status >= 400) {
-        const data = await response.json();
-        setState((data.error && data.error.message) || i18n._(messageFWsBTs3));
+        const json = await response.json();
+        setErrorMessage(
+          (json.error && json.error.message) ||
+            i18n._(somethingWentWrongMessage),
+        );
         setIsDisabled(false);
         return;
       }
       if (!response.ok) {
-        setState(i18n._(messageFWsBTs3));
+        setErrorMessage(i18n._(somethingWentWrongMessage));
         setIsDisabled(false);
         return;
       }
       setIsTestSuccessful(true);
     } catch (error) {
-      setState(i18n._(messageFWsBTs3));
+      setErrorMessage(i18n._(somethingWentWrongMessage));
       console.error(error);
     }
     setIsDisabled(false);
@@ -92,15 +96,12 @@ export function SettingsGroqWhisperRegisterLink() {
             )
           </FieldLabel>
           <CenteredRow gap="2">
-            <Field
+            <RaisedTextField
               data-element-id="settings-groq-whisper-api-key-input"
               type="password"
               disabled={isDisabled}
               placeholder="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
               variant="raised"
-              scale="field"
-              rounded="md"
-              layout="none"
               autoComplete="off"
               value={groqAPIKey}
               onChange={(event) => setGroqAPIKey(event.target.value)}
@@ -118,7 +119,7 @@ export function SettingsGroqWhisperRegisterLink() {
               </span>
             </ActionButton>
           </CenteredRow>
-          {state ? <RedSmallNote>{state}</RedSmallNote> : null}
+          {errorMessage ? <RedSmallNote>{errorMessage}</RedSmallNote> : null}
           {isTestSuccessful ? (
             <GreenSmallBlock>
               <Trans id="eDPfNj" /* 🎉 Awesome. API Key is working! */ />
@@ -147,13 +148,9 @@ export function SettingsGroqWhisperRegisterLink() {
             <FieldLabel weight="semibold" fixed>
               <Trans id="-bBKUL" /* Whisper Model: */ />
             </FieldLabel>
-            <SelectField
+            <CompactSelectField
               data-element-id="settings-groq-whisper-model-select"
               id="groq-whisper-models"
-              variant="ringGray"
-              scale="selectCompact"
-              rounded="md"
-              layout="borderless"
               lineColor="gray300"
               value={groqWhisperModel}
               onChange={(event) => setGroqWhisperModel(event.target.value)}
@@ -162,7 +159,7 @@ export function SettingsGroqWhisperRegisterLink() {
               <option value="distil-whisper-large-v3-en">
                 Distil-Whisper English
               </option>
-            </SelectField>
+            </CompactSelectField>
           </Stack>
           <HintedField
             label={<Trans id="YlQFre" /* Groq Whisper Prompt: */ />}

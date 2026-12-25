@@ -1,3 +1,15 @@
+function getHostname(domainOrURL) {
+  if (domainOrURL) {
+    try {
+      return new URL(
+        domainOrURL.includes("://") ? domainOrURL : `https://${domainOrURL}`,
+      ).hostname;
+    } catch {
+      return;
+    }
+  }
+}
+
 export const handleGroundingMetadataTextContent = ({
   groundingMetadata,
   textContent = "",
@@ -11,43 +23,33 @@ export const handleGroundingMetadataTextContent = ({
     const groundingChunks = Array.isArray(groundingMetadata.groundingChunks)
       ? groundingMetadata.groundingChunks
       : [];
-    return items.map((item) => {
+    return items.map((originalAnnotation) => {
       const matches =
         textContent.substring(
-          item.segment?.startIndex || 0,
-          item.segment?.endIndex || 0,
-        ) === item.segment?.text;
+          originalAnnotation.segment?.startIndex || 0,
+          originalAnnotation.segment?.endIndex || 0,
+        ) === originalAnnotation.segment?.text;
       const startIndex = matches
-        ? item.segment?.startIndex || 0
-        : textContent.indexOf(item.segment?.text);
+        ? originalAnnotation.segment?.startIndex || 0
+        : textContent.indexOf(originalAnnotation.segment?.text);
       const endIndex = matches
-        ? item.segment?.endIndex || 0
-        : startIndex + item.segment?.text.length;
+        ? originalAnnotation.segment?.endIndex || 0
+        : startIndex + originalAnnotation.segment?.text.length;
       return {
         type: "tm_web_search_source",
         apiType: "gemini",
         startIndex,
         endIndex,
-        sources: item.groundingChunkIndices.map((groundingChunkIndice) => ({
-          url: groundingChunks[groundingChunkIndice]?.web?.uri || "",
-          title: groundingChunks[groundingChunkIndice]?.web?.title || "",
-          faviconDomain:
-            ((domainOrURL) => {
-              if (domainOrURL) {
-                try {
-                  return new URL(
-                    domainOrURL.includes("://")
-                      ? domainOrURL
-                      : `https://${domainOrURL}`,
-                  ).hostname;
-                } catch {
-                  return;
-                }
-              }
-            })(groundingChunks[groundingChunkIndice]?.web?.title) ||
-            groundingChunks[groundingChunkIndice]?.web?.uri,
-        })),
-        originalAnnotation: item,
+        sources: originalAnnotation.groundingChunkIndices.map(
+          (groundingChunkIndice) => ({
+            url: groundingChunks[groundingChunkIndice]?.web?.uri || "",
+            title: groundingChunks[groundingChunkIndice]?.web?.title || "",
+            faviconDomain:
+              getHostname(groundingChunks[groundingChunkIndice]?.web?.title) ||
+              groundingChunks[groundingChunkIndice]?.web?.uri,
+          }),
+        ),
+        originalAnnotation,
       };
     });
   } catch (error) {

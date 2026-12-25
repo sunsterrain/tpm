@@ -22,7 +22,120 @@ import "./PluginPresetMenuItem.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { OverlapRow } from "../components/common/OverlapRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
+
+import { OverlappingIconBadge } from "../components/layout/OverlappingIconBadge.jsx";
+function isPresetActive({ preset, allPlugins, enabledPluginsMap }) {
+  const mapped = getPresetPlugins({
+    preset,
+    allPlugins,
+  }).map((presetPlugin) => presetPlugin.uuid);
+  const mapped3 = getEnabledPlugins({
+    allPlugins,
+    enabledPluginsMap,
+  }).map((plugin) => plugin.uuid);
+  return (
+    mapped.length > 0 &&
+    mapped.length === mapped3.length &&
+    mapped.every((item) => mapped3.includes(item))
+  );
+}
+
+function getNextPresetTitle(presets) {
+  const set = new Set(presets.map((preset) => preset.title));
+  let amount = presets.length + 1;
+  for (; set.has(`Preset ${amount}`); ) amount += 1;
+  return `Preset ${amount}`;
+}
+
+function usePluginPresetSelection({
+  allPlugins = [],
+  unavailablePluginUUIDs = [],
+} = {}) {
+  const [pluginPresets, setPluginPresets] = usePluginPresets([]);
+  const [enabledPluginsMap, setEnabledPluginsMap] = useEnabledPluginsMap({});
+  const filtered = allPlugins.filter(
+    (plugin) => !unavailablePluginUUIDs.includes(plugin.uuid),
+  );
+  return {
+    pluginPresets,
+    enabledPluginUUIDs: getEnabledPlugins({
+      allPlugins,
+      enabledPluginsMap,
+    }).map((plugin) => plugin.uuid),
+    nextPresetTitle: getNextPresetTitle(pluginPresets),
+    savePreset: (chosenPreset) => {
+      setPluginPresets((previousPluginPresets) =>
+        previousPluginPresets.some(
+          (previousPluginPreset) => previousPluginPreset.id === chosenPreset.id,
+        )
+          ? previousPluginPresets.map((previousPluginPreset) =>
+              previousPluginPreset.id === chosenPreset.id
+                ? chosenPreset
+                : previousPluginPreset,
+            )
+          : [...previousPluginPresets, chosenPreset],
+      );
+    },
+    deletePreset: (previousPluginPresetID) => {
+      setPluginPresets((previousPluginPresets) =>
+        previousPluginPresets.filter(
+          (previousPluginPreset) =>
+            previousPluginPreset.id !== previousPluginPresetID,
+        ),
+      );
+    },
+    applyPreset: (preset) => {
+      const mapped = getPresetPlugins({
+        preset,
+        allPlugins: filtered,
+      }).map((presetPlugin) => presetPlugin.id);
+      setEnabledPluginsMap((enabledPluginsMap) =>
+        handleEnabledPluginsMapPluginIDs({
+          enabledPluginsMap,
+          pluginIDs: mapped,
+        }),
+      );
+    },
+    disableAllPlugins: () => {
+      setEnabledPluginsMap((enabledPluginsMap) =>
+        handleEnabledPluginsMapPluginIDs({
+          enabledPluginsMap,
+          pluginIDs: [],
+        }),
+      );
+    },
+    getPresetState: (preset) => {
+      const presetPlugins = getPresetPlugins({
+        preset,
+        allPlugins,
+      });
+      const presetPlugins2 = getPresetPlugins({
+        preset,
+        allPlugins: filtered,
+      });
+      const disabledReason =
+        presetPlugins.length === 0
+          ? i18n._({
+              id: "CBTBO3" /* No installed plugins in this preset */,
+            })
+          : presetPlugins2.length === 0
+            ? i18n._({
+                id: "U0O0Es" /* Not supported by the selected model */,
+              })
+            : null;
+      return {
+        members: presetPlugins,
+        disabledReason,
+        active: isPresetActive({
+          preset,
+          allPlugins: filtered,
+          enabledPluginsMap,
+        }),
+      };
+    },
+  };
+}
+
 export function EnabledPlugins({
   onOpenPluginSettings,
   allowModifyPlugins,
@@ -93,11 +206,11 @@ export function EnabledPlugins({
       : [];
   const mapped = allPlugins
     .filter(
-      (allPlugin) =>
-        allPlugin.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL" &&
-        getTitles(allPlugin.providerToolID).length > 0,
+      (plugin) =>
+        plugin.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL" &&
+        getTitles(plugin.providerToolID).length > 0,
     )
-    .map((allPlugin) => allPlugin.uuid);
+    .map((plugin) => plugin.uuid);
   const {
     pluginPresets,
     enabledPluginUUIDs,
@@ -107,111 +220,7 @@ export function EnabledPlugins({
     applyPreset,
     disableAllPlugins,
     getPresetState,
-  } = (({ allPlugins = [], unavailablePluginUUIDs = [] } = {}) => {
-    const [pluginPresets, setPluginPresets] = usePluginPresets([]);
-    const [enabledPluginsMap, setEnabledPluginsMap] = useEnabledPluginsMap({});
-    const filtered = allPlugins.filter(
-      (plugin) => !unavailablePluginUUIDs.includes(plugin.uuid),
-    );
-    return {
-      pluginPresets,
-      enabledPluginUUIDs: getEnabledPlugins({
-        allPlugins,
-        enabledPluginsMap,
-      }).map((plugin) => plugin.uuid),
-      nextPresetTitle: ((presets) => {
-        const set = new Set(presets.map((item) => item.title));
-        let amount = presets.length + 1;
-        for (; set.has(`Preset ${amount}`); ) amount += 1;
-        return `Preset ${amount}`;
-      })(pluginPresets),
-      savePreset: (chosenPreset) => {
-        setPluginPresets((previousPluginPresets) =>
-          previousPluginPresets.some(
-            (previousPluginPreset) =>
-              previousPluginPreset.id === chosenPreset.id,
-          )
-            ? previousPluginPresets.map((previousPluginPreset) =>
-                previousPluginPreset.id === chosenPreset.id
-                  ? chosenPreset
-                  : previousPluginPreset,
-              )
-            : [...previousPluginPresets, chosenPreset],
-        );
-      },
-      deletePreset: (previousPluginPresetID) => {
-        setPluginPresets((previousPluginPresets) =>
-          previousPluginPresets.filter(
-            (previousPluginPreset) =>
-              previousPluginPreset.id !== previousPluginPresetID,
-          ),
-        );
-      },
-      applyPreset: (preset) => {
-        const mapped = getPresetPlugins({
-          preset,
-          allPlugins: filtered,
-        }).map((presetPlugin) => presetPlugin.id);
-        setEnabledPluginsMap((enabledPluginsMap) =>
-          handleEnabledPluginsMapPluginIDs({
-            enabledPluginsMap,
-            pluginIDs: mapped,
-          }),
-        );
-      },
-      disableAllPlugins: () => {
-        setEnabledPluginsMap((enabledPluginsMap) =>
-          handleEnabledPluginsMapPluginIDs({
-            enabledPluginsMap,
-            pluginIDs: [],
-          }),
-        );
-      },
-      getPresetState: (preset) => {
-        const presetPlugins = getPresetPlugins({
-          preset,
-          allPlugins,
-        });
-        const presetPlugins2 = getPresetPlugins({
-          preset,
-          allPlugins: filtered,
-        });
-        const disabledReason =
-          presetPlugins.length === 0
-            ? i18n._({
-                id: "CBTBO3" /* No installed plugins in this preset */,
-              })
-            : presetPlugins2.length === 0
-              ? i18n._({
-                  id: "U0O0Es" /* Not supported by the selected model */,
-                })
-              : null;
-        return {
-          members: presetPlugins,
-          disabledReason,
-          active: (({ preset, allPlugins, enabledPluginsMap }) => {
-            const mapped = getPresetPlugins({
-              preset,
-              allPlugins,
-            }).map((presetPlugin) => presetPlugin.uuid);
-            const mapped3 = getEnabledPlugins({
-              allPlugins,
-              enabledPluginsMap,
-            }).map((plugin) => plugin.uuid);
-            return (
-              mapped.length > 0 &&
-              mapped.length === mapped3.length &&
-              mapped.every((item) => mapped3.includes(item))
-            );
-          })({
-            preset,
-            allPlugins: filtered,
-            enabledPluginsMap,
-          }),
-        };
-      },
-    };
-  })({
+  } = usePluginPresetSelection({
     allPlugins,
     unavailablePluginUUIDs: mapped,
   });
@@ -250,7 +259,7 @@ export function EnabledPlugins({
       ),
     [items],
   );
-  const options = {
+  const shortcuts = {
     ...keyboardShortcuts,
     ...keyboardShortcuts5,
   };
@@ -269,22 +278,14 @@ export function EnabledPlugins({
               plugin.providerToolID &&
               !availableToolIDs.has(plugin.providerToolID);
             return (
-              <Stack
+              <OverlappingIconBadge
                 data-element-id="enabled-plugin-icon"
                 data-element-key={plugin.uuid}
-                ringLine="white"
-                layout="row"
-                align="center"
-                justify="center"
-                rounded="full"
-                fill="slatePlain"
-                layer="10"
                 opacity={matches ? "half" : undefined}
-                className="p-[3px] dark:bg-slate-800"
                 key={plugin.uuid}
               >
                 <PluginIcon plugin={plugin} size="extra-small" />
-              </Stack>
+              </OverlappingIconBadge>
             );
           })}
         </OverlapRow>
@@ -368,7 +369,7 @@ export function EnabledPlugins({
       plugins={_}
       inactive={inactive}
       onOpenPluginSettings={onOpenPluginSettings}
-      shortcuts={options}
+      shortcuts={shortcuts}
       setActivatePlugins={setActivatePlugins}
     />
   );

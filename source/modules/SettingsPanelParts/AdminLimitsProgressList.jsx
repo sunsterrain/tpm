@@ -7,9 +7,10 @@ import { useLingui, Trans } from "@lingui/react";
 import { UsageLimitEntityRow } from "./UsageLimitEntityRow.jsx";
 import { UsageLimitRuleRow } from "./UsageLimitRuleRow.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Row } from "../components/ui/Row.jsx";
+
 import { DividedTable } from "../components/common/DividedTable.jsx";
 import { TableHeader } from "../components/ui/TableHeader.jsx";
+import { UsageRow } from "./AdminLimitsProgressListElements.jsx";
 export function AdminLimitsProgressList({ entities, loading, onRefresh }) {
   const { _ } = useLingui();
   return (
@@ -30,7 +31,7 @@ export function AdminLimitsProgressList({ entities, loading, onRefresh }) {
               scope="col"
               className={joinClassNames(adminTableHeaderClasses, "text-start")}
             >
-              <Row mx="auto" fullWidth maxWidth="2xl" gap="1">
+              <UsageRow>
                 <Trans id="7FaY4u" /* Usage */ />
                 <SidebarThemedIconButton
                   data-element-id="admin-limits-progress-refresh-button"
@@ -48,7 +49,7 @@ export function AdminLimitsProgressList({ entities, loading, onRefresh }) {
                   size="small"
                   followSidebarTheme={false}
                 />
-              </Row>
+              </UsageRow>
             </th>
             <TableHeader
               scope="col"

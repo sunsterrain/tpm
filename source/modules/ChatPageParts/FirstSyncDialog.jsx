@@ -4,8 +4,12 @@ import { AppDialog } from "../Dialog.jsx";
 import { useSession } from "../Session.jsx";
 import { Trans } from "@lingui/react";
 import { InitialSync } from "./InitialSync.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
+
 import { Paragraph } from "../components/ui/Paragraph.jsx";
+import {
+  FirstSyncPopupSection,
+  PutToBackgroundSection,
+} from "./FirstSyncDialogElements.jsx";
 export function FirstSyncDialog({ open, onClose, onPutToBackground }) {
   const { syncStatus } = useSession();
   return (
@@ -17,13 +21,7 @@ export function FirstSyncDialog({ open, onClose, onPutToBackground }) {
       showCloseButton={false}
       padding={false}
     >
-      <Stack
-        data-element-id="first-sync-popup"
-        px="6"
-        py="8"
-        pxSm="8"
-        pySm="10"
-      >
+      <FirstSyncPopupSection data-element-id="first-sync-popup">
         <InitialSync
           active={open}
           footer={
@@ -38,14 +36,7 @@ export function FirstSyncDialog({ open, onClose, onPutToBackground }) {
                 <Trans id="yz7wBu" /* Close */ />
               </ThemedButton>
             ) : (
-              <Stack
-                mt="8"
-                borderTop
-                line="grayFaint"
-                pt="5"
-                textAlign="center"
-                extraClassName="dark:border-gray-800"
-              >
+              <PutToBackgroundSection>
                 <ThemedButton
                   data-element-id="first-sync-background-button"
                   theme="light-slate"
@@ -62,11 +53,11 @@ export function FirstSyncDialog({ open, onClose, onPutToBackground }) {
                     id="OafbM3" /* Sync will continue but you can start using the app right away. */
                   />
                 </Paragraph>
-              </Stack>
+              </PutToBackgroundSection>
             )
           }
         />
-      </Stack>
+      </FirstSyncPopupSection>
     </AppDialog>
   );
 }

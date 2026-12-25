@@ -6,7 +6,7 @@ import {
   handleI18nInterval,
   getSubscriptionItemAmount,
   getSubscriptionItemCurrency,
-  messageFWsBTs4,
+  somethingWentWrongMessage,
   translateSubscriptionStatus,
   formatStripeAmount,
 } from "../Account.jsx";
@@ -18,15 +18,22 @@ import { useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
-import { LinkButton } from "../components/ui/LinkButton.jsx";
+
 import { SmallSlateCaptionLight } from "../components/common/SmallSlateCaptionLight.jsx";
 import { MediumSlateParagraph } from "../components/common/MediumSlateParagraph.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { PlanStatusTag } from "../components/layout/PlanStatusTag.jsx";
+import { SubscriptionCard } from "../components/layout/SubscriptionCard.jsx";
+import {
+  CloudSyncStripeSubscriptionManageBillingButton,
+  StripeTotalRow,
+  TypingMindCloudSection,
+} from "./CloudSyncStripeSubscriptionItemElements.jsx";
 export function CloudSyncStripeSubscriptionItem({ subscription }) {
   const { i18n } = useLingui();
   const i18nLocale = resolveI18nLocale(i18n);
   const [isDisabled, setIsDisabled] = useState(false);
-  const [text, setText] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
   const data = subscription?.data?.items?.data || [];
   const matches = data.length > 1;
   const dataEntry = data[0] || null;
@@ -69,7 +76,7 @@ export function CloudSyncStripeSubscriptionItem({ subscription }) {
     ) || null;
   const handleClick = async () => {
     setIsDisabled(true);
-    setText("");
+    setErrorMessage("");
     try {
       const response = await fetch(
         resolveApiOrigin() + "/api/cloud/subscriptions/manage",
@@ -86,53 +93,41 @@ export function CloudSyncStripeSubscriptionItem({ subscription }) {
       );
       if (response.status >= 400) {
         const responseData = await response.json();
-        setText(
+        setErrorMessage(
           handleI18nMessage({
             i18n,
             message: responseData.userMessage,
-          }) || i18n._(messageFWsBTs4),
+          }) || i18n._(somethingWentWrongMessage),
         );
         setIsDisabled(false);
         return;
       }
       if (!response.ok) {
-        setText(i18n._(messageFWsBTs4));
+        setErrorMessage(i18n._(somethingWentWrongMessage));
         setIsDisabled(false);
         return;
       }
       const responseData = await response.json();
       if (!responseData || !responseData.url) {
-        setText(i18n._(messageFWsBTs4));
+        setErrorMessage(i18n._(somethingWentWrongMessage));
         setIsDisabled(false);
         return;
       }
       window.location.href = responseData.url;
     } catch (error) {
-      setText(i18n._(messageFWsBTs4));
+      setErrorMessage(i18n._(somethingWentWrongMessage));
       console.error(error);
     }
     setIsDisabled(false);
   };
   return (
-    <Column
+    <SubscriptionCard
       data-element-id="cloud-sync-stripe-subscription-item"
       data-element-key={subscription.id}
-      rounded="lg"
-      bordered
-      line="slateGlass"
-      fill="glass"
-      padding="4"
       gap="1"
     >
       <SplitRow className="flex-row" align="start" gap="3">
-        <Stack
-          textSize="sm"
-          weight="medium"
-          layout="inline"
-          align="center"
-          wrapItems
-          gap="2"
-        >
+        <TypingMindCloudSection>
           <span>
             {matches ? (
               <Trans id="Ie5XDH" /* TypingMind Cloud */ />
@@ -142,65 +137,33 @@ export function CloudSyncStripeSubscriptionItem({ subscription }) {
           </span>
           {!matches && quantity > 1 ? ` x ${quantity}` : null}
           {matches2 ? (
-            <Stack
-              layout="inlineBlock"
-              rounded="md"
-              textSize="xs"
-              px="2"
-              py="1"
-              tone="white"
-              fill="dot"
-            >
+            <PlanStatusTag fill="dot">
               <Trans id="vv7kpg" /* Cancelled */ />
-            </Stack>
+            </PlanStatusTag>
           ) : matches3 ? (
-            <Stack
-              layout="inlineBlock"
-              rounded="md"
-              textSize="xs"
-              px="2"
-              py="1"
-              tone="white"
-              fill="green"
-            >
+            <PlanStatusTag fill="green">
               <Trans id="F6pfE9" /* Active */ />
-            </Stack>
+            </PlanStatusTag>
           ) : (
-            <Stack
-              layout="inlineBlock"
-              rounded="md"
-              textSize="xs"
-              px="2"
-              py="1"
-              tone="white"
-              className="bg-gray-500"
-            >
+            <PlanStatusTag className="bg-gray-500">
               {translateSubscriptionStatus({
                 i18n,
                 status,
               })}
-            </Stack>
+            </PlanStatusTag>
           )}
-        </Stack>
-        <LinkButton
+        </TypingMindCloudSection>
+        <CloudSyncStripeSubscriptionManageBillingButton
           data-element-id="cloud-sync-stripe-subscription-manage-billing-button"
           type="button"
           onClick={handleClick}
           disabled={isDisabled}
-          variant="linkSoft"
-          weight="medium"
-          layout="inlineRow"
-          gap="1.5"
-          transition="colors"
-          scale="xs"
-          noShrink
-          className="focus-visible:underline disabled:text-slate-400 dark:disabled:text-slate-500 disabled:no-underline"
         >
           {isDisabled ? <LoadingSpinner /> : null}
           <span>
             <Trans id="2Eoi_a" /* View details */ />
           </span>
-        </LinkButton>
+        </CloudSyncStripeSubscriptionManageBillingButton>
       </SplitRow>
       {!matches && dataEntry ? (
         <SmallSlateCaptionLight>
@@ -235,14 +198,7 @@ export function CloudSyncStripeSubscriptionItem({ subscription }) {
               </Text>
             </SplitRow>
           ))}
-          <SplitRow
-            gap="2"
-            pt="1"
-            borderTop
-            line="slateGlass"
-            weight="medium"
-            extraClassName="text-slate-800 dark:text-slate-100"
-          >
+          <StripeTotalRow>
             <span>
               <Trans id="72c5Qo" /* Total */ />
             </span>
@@ -250,7 +206,7 @@ export function CloudSyncStripeSubscriptionItem({ subscription }) {
               {formatStripeAmount(total, subscriptionItemCurrency)}
               {handleI18nIntervalResult}
             </span>
-          </SplitRow>
+          </StripeTotalRow>
         </Column>
       ) : null}
       {matches2 && NumberResult ? (
@@ -265,11 +221,11 @@ export function CloudSyncStripeSubscriptionItem({ subscription }) {
           {":"} {new Date(1e3 * NumberResult).toLocaleString(i18nLocale)}
         </SmallSlateCaptionLight>
       ) : null}
-      {text ? (
+      {errorMessage ? (
         <Stack textSize="sm" tone="error" textAlign="center">
-          {text}
+          {errorMessage}
         </Stack>
       ) : null}
-    </Column>
+    </SubscriptionCard>
   );
 }

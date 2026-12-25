@@ -35,8 +35,65 @@ import "../ProviderCatalog.jsx";
 import { getCorsProxyPath } from "../state/RuntimeEnvironment.jsx";
 import "./GeminiRequestAdapterParts/handleGroundingMetadataTextContent.jsx";
 import { handleMessagesCacheController } from "./GeminiRequestAdapterParts/handleMessagesCacheController.jsx";
+function getLatestOutputItems(outputItems) {
+  if (!Array.isArray(outputItems)) return [];
+  let lastUserMessageIndex = -1;
+  outputItems.forEach((outputItem, index) => {
+    if (outputItem?.type === "message" && outputItem?.role === "user") {
+      lastUserMessageIndex = index;
+    }
+  });
+  return lastUserMessageIndex === -1
+    ? outputItems
+    : outputItems.slice(lastUserMessageIndex + 1);
+}
+
+function extractGeminiProviderToolCalls({ processedResponse }) {
+  if (!processedResponse || typeof processedResponse != "object") return null;
+  const mapped = (
+    Array.isArray(processedResponse.otherOutputs)
+      ? processedResponse.otherOutputs
+      : []
+  )
+    .filter((otherOutput) => otherOutput?.type === "web_search_call")
+    .map((otherOutput, index) => {
+      let formatSearchLabelResult;
+      const id =
+        typeof otherOutput?.id == "string" ? otherOutput.id : undefined;
+      const type = otherOutput?.action?.type;
+      const query = otherOutput?.action?.query;
+      const url = otherOutput?.action?.url;
+      const pattern = otherOutput?.action?.pattern;
+      if (type === "search" && query) {
+        formatSearchLabelResult = formatSearchLabel(query);
+      } else if (type === "open_page" && url) {
+        formatSearchLabelResult = formatOpenLabel(url);
+      } else if (type === "find_in_page" && pattern && url) {
+        formatSearchLabelResult = formatFindInPageLabel({
+          pattern,
+          url,
+        });
+      }
+      return {
+        id: `ows_call_${md5Hash(id || `${index}:${query || url || ""}`)}`,
+        provider: "openai",
+        toolName: "web_search",
+        ...(formatSearchLabelResult
+          ? {
+              description: formatSearchLabelResult,
+            }
+          : {}),
+      };
+    });
+  return mapped.length > 0
+    ? {
+        version: 1,
+        calls: mapped,
+      }
+    : null;
+}
+
 const parseResponsesApiOutput = (buffer) => {
-  let reason;
   if (!Array.isArray(buffer?.output)) {
     console.warn("Invalid OpenAI response format:", buffer);
     return {
@@ -44,23 +101,12 @@ const parseResponsesApiOutput = (buffer) => {
       tool_calls: [],
     };
   }
-  const latestOutputItems = ((outputItems) => {
-    if (!Array.isArray(outputItems)) return [];
-    let lastUserMessageIndex = -1;
-    outputItems.forEach((item, index) => {
-      if (item?.type === "message" && item?.role === "user") {
-        lastUserMessageIndex = index;
-      }
-    });
-    return lastUserMessageIndex === -1
-      ? outputItems
-      : outputItems.slice(lastUserMessageIndex + 1);
-  })(buffer.output);
-  const content = latestOutputItems.flatMap((item) => {
-    if (item.type === "message")
-      return (item.content || []).map((contentPart) => ({
-        id: item.id,
-        output_item_id: item.id,
+  const latestOutputItems = getLatestOutputItems(buffer.output);
+  const content = latestOutputItems.flatMap((originalCall) => {
+    if (originalCall.type === "message")
+      return (originalCall.content || []).map((contentPart) => ({
+        id: originalCall.id,
+        output_item_id: originalCall.id,
         type: contentPart.type === "refusal" ? "refusal" : "text",
         text: contentPart.text || contentPart.refusal || "",
         ...(Array.isArray(contentPart.annotations) &&
@@ -100,29 +146,30 @@ const parseResponsesApiOutput = (buffer) => {
             }
           : {}),
       }));
-    if (item.type === "code_interpreter_call") {
-      if (!item || item.type !== "code_interpreter_call") return [];
+    if (originalCall.type === "code_interpreter_call") {
+      if (!originalCall || originalCall.type !== "code_interpreter_call")
+        return [];
       const toolCallBlocks = [];
       toolCallBlocks.push({
         type: PROVIDER_TOOL_CALL_TYPE,
-        id: item.id,
+        id: originalCall.id,
         name: PROVIDER_TOOL_IDS.OPENAI_CODE_EXECUTION,
         input: {
-          code: item.code || "",
+          code: originalCall.code || "",
         },
-        originalCall: item,
+        originalCall,
       });
-      if (item.status && item.status !== "in_progress") {
-        const matches = item.status === "completed";
+      if (originalCall.status && originalCall.status !== "in_progress") {
+        const matches = originalCall.status === "completed";
         toolCallBlocks.push({
           type: PROVIDER_TOOL_CALL_RESULT_TYPE,
-          callID: item.id,
+          callID: originalCall.id,
           name: PROVIDER_TOOL_IDS.OPENAI_CODE_EXECUTION,
           output: {
             stdout: "",
             stderr: matches ? "" : "Code execution failed",
           },
-          originalResult: item,
+          originalResult: originalCall,
         });
       }
       return toolCallBlocks;
@@ -130,7 +177,7 @@ const parseResponsesApiOutput = (buffer) => {
     return [];
   });
   const filtered = latestOutputItems.filter(
-    (item) => item.type === "reasoning",
+    (latestOutputItem) => latestOutputItem.type === "reasoning",
   );
   const joined = filtered
     .flatMap((item) =>
@@ -138,24 +185,24 @@ const parseResponsesApiOutput = (buffer) => {
     )
     .join("\n\n");
   const mapped = latestOutputItems
-    .filter((item) => item.type === "function_call")
-    .map((item) => ({
-      id: item.call_id,
-      output_item_id: item.id,
-      call_id: item.call_id,
+    .filter((latestOutputItem) => latestOutputItem.type === "function_call")
+    .map((latestOutputItem) => ({
+      id: latestOutputItem.call_id,
+      output_item_id: latestOutputItem.id,
+      call_id: latestOutputItem.call_id,
       type: "function",
       function: {
-        name: item.name,
-        arguments: item.arguments,
+        name: latestOutputItem.name,
+        arguments: latestOutputItem.arguments,
       },
     }));
   const cached_tokens = buffer.usage?.input_tokens_details?.cached_tokens;
-  const amount = cached_tokens
+  const promptTokens = cached_tokens
     ? buffer.usage?.input_tokens - cached_tokens
     : buffer.usage?.input_tokens;
-  const options = {
+  const usage = {
     completion_tokens: buffer.usage?.output_tokens,
-    prompt_tokens: amount,
+    prompt_tokens: promptTokens,
     total_tokens: buffer.usage?.total_tokens,
     ...(cached_tokens
       ? {
@@ -163,30 +210,30 @@ const parseResponsesApiOutput = (buffer) => {
         }
       : {}),
   };
-  reason = buffer.incomplete_details?.reason;
+  const reason = buffer.incomplete_details?.reason;
   const finish = reason === "max_output_tokens" ? "length" : reason;
   const processedResponse = {
     content,
     tool_calls: mapped,
     otherOutputs: latestOutputItems.filter(
-      (item) =>
-        item.type !== "message" &&
-        item.type !== "function_call" &&
-        item.type !== "reasoning" &&
-        item.type !== "code_interpreter_call",
+      (latestOutputItem) =>
+        latestOutputItem.type !== "message" &&
+        latestOutputItem.type !== "function_call" &&
+        latestOutputItem.type !== "reasoning" &&
+        latestOutputItem.type !== "code_interpreter_call",
     ),
-    outputOrder: latestOutputItems.map((item, index) =>
+    outputOrder: latestOutputItems.map((latestOutputItem, index) =>
       Lodash.default.pickBy(
         {
           index,
-          type: item?.type,
-          id: item?.id,
-          call_id: item?.call_id,
+          type: latestOutputItem?.type,
+          id: latestOutputItem?.id,
+          call_id: latestOutputItem?.call_id,
         },
         (fieldValue) => fieldValue !== undefined,
       ),
     ),
-    usage: options,
+    usage,
     finish,
     reasoning_summary: filtered,
     reasoning_content: joined,
@@ -195,51 +242,7 @@ const parseResponsesApiOutput = (buffer) => {
   };
   let webSearch = null;
   try {
-    webSearch = (({ processedResponse }) => {
-      if (!processedResponse || typeof processedResponse != "object")
-        return null;
-      const mapped = (
-        Array.isArray(processedResponse.otherOutputs)
-          ? processedResponse.otherOutputs
-          : []
-      )
-        .filter((otherOutput) => otherOutput?.type === "web_search_call")
-        .map((otherOutput, index) => {
-          let formatSearchLabelResult;
-          const id =
-            typeof otherOutput?.id == "string" ? otherOutput.id : undefined;
-          const type = otherOutput?.action?.type;
-          const query = otherOutput?.action?.query;
-          const url = otherOutput?.action?.url;
-          const pattern = otherOutput?.action?.pattern;
-          if (type === "search" && query) {
-            formatSearchLabelResult = formatSearchLabel(query);
-          } else if (type === "open_page" && url) {
-            formatSearchLabelResult = formatOpenLabel(url);
-          } else if (type === "find_in_page" && pattern && url) {
-            formatSearchLabelResult = formatFindInPageLabel({
-              pattern,
-              url,
-            });
-          }
-          return {
-            id: `ows_call_${md5Hash(id || `${index}:${query || url || ""}`)}`,
-            provider: "openai",
-            toolName: "web_search",
-            ...(formatSearchLabelResult
-              ? {
-                  description: formatSearchLabelResult,
-                }
-              : {}),
-          };
-        });
-      return mapped.length > 0
-        ? {
-            version: 1,
-            calls: mapped,
-          }
-        : null;
-    })({
+    webSearch = extractGeminiProviderToolCalls({
       processedResponse,
     });
   } catch (error) {
@@ -730,9 +733,8 @@ async function requestOpenAIResponsesCompletion({
                 : {}),
             });
           }
-          match = (pendingText = pendingText.slice(
-            match.index + match[0].length,
-          )).match(SSE_EVENT_REGEX);
+          pendingText = pendingText.slice(match.index + match[0].length);
+          match = pendingText.match(SSE_EVENT_REGEX);
         }
       }
     } catch (error) {
@@ -759,25 +761,24 @@ async function requestOpenAIResponsesCompletion({
       const estimateTokenCountMemoizedResult = estimateTokenCountMemoized(
         responsesApiOutput.content,
       );
-      const estimateTokenCountMemoizedResult2 = estimateTokenCountMemoized(
+      const promptTokens = estimateTokenCountMemoized(
         contextMessages
           .map((contextMessage) => getMessageText(contextMessage.content))
           .join("\n"),
       );
       usage = {
         completion_tokens: estimateTokenCountMemoizedResult,
-        prompt_tokens: estimateTokenCountMemoizedResult2,
-        total_tokens:
-          estimateTokenCountMemoizedResult + estimateTokenCountMemoizedResult2,
+        prompt_tokens: promptTokens,
+        total_tokens: estimateTokenCountMemoizedResult + promptTokens,
       };
     }
   } else {
-    const data = await response.json();
+    const json = await response.json();
     if (runInBackground)
       return {
-        backgroundRequestID: data.id,
+        backgroundRequestID: json.id,
       };
-    const responsesApiOutput = parseResponsesApiOutput(data);
+    const responsesApiOutput = parseResponsesApiOutput(json);
     message = {
       role: "assistant",
       ...responsesApiOutput,

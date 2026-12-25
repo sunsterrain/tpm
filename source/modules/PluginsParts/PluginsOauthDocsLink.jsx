@@ -20,6 +20,7 @@ import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { FieldCaption } from "../components/blocks/FieldCaption.jsx";
+import { OauthDebugLogsNote } from "./PluginsOauthDocsLinkElements.jsx";
 export function PluginsOauthDocsLink({
   oauthConfig,
   onUpdated,
@@ -29,7 +30,7 @@ export function PluginsOauthDocsLink({
   isAdmin,
 }) {
   const { i18n, _: translate } = useLingui();
-  const [sharedOAuthConnectionID2, setSharedOAuthConnectionID2] = useState(
+  const [sharedOAuthConnectionID2, setSharedOAuthConnectionID] = useState(
     sharedOAuthConnectionID,
   );
   const [scopes, setScopes] = useState(oauthConfig?.scopes || "");
@@ -110,7 +111,7 @@ export function PluginsOauthDocsLink({
             data-element-id="plugins-oauth-source-select"
             value={sharedOAuthConnectionID2 || ""}
             onChange={(event) =>
-              setSharedOAuthConnectionID2(event.target.value || null)
+              setSharedOAuthConnectionID(event.target.value || null)
             }
             options={[
               {
@@ -153,12 +154,7 @@ export function PluginsOauthDocsLink({
               />
             </Text>
             {isAdmin ? (
-              <Text
-                block
-                mt="1"
-                scale="sm"
-                className="text-amber-700 dark:text-amber-400"
-              >
+              <OauthDebugLogsNote>
                 <Trans
                   id="b0Xwjp"
                   /* To view debug logs for failed token requests, go to <0>Debug Logs</0> */ components={{
@@ -171,7 +167,7 @@ export function PluginsOauthDocsLink({
                     ),
                   }}
                 />
-              </Text>
+              </OauthDebugLogsNote>
             ) : null}
           </Text>
           <StyledTextInput
@@ -278,7 +274,7 @@ export function PluginsOauthDocsLink({
             data-element-id="plugins-oauth-discard-button"
             theme="light-slate"
             onClick={() => {
-              setSharedOAuthConnectionID2(sharedOAuthConnectionID);
+              setSharedOAuthConnectionID(sharedOAuthConnectionID);
               setScopes(oauthConfig?.scopes || "");
               setContentType(oauthConfig?.contentType || "json");
               setTokenURL(oauthConfig?.tokenURL || "");

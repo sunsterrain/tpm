@@ -14,10 +14,16 @@ import { ChatSearch } from "../ChatSearch.jsx";
 import { AgentCombobox } from "../AgentCombobox.jsx";
 import { PromptCombobox } from "../PromptCombobox.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
-import { Row } from "../../components/ui/Row.jsx";
-import { Box } from "../../components/ui/Box.jsx";
+
 import { Button } from "../../components/ui/Button.jsx";
-import { GrowingTextArea } from "../../components/ui/GrowingTextArea.jsx";
+
+import { ComboboxPopup } from "../../components/layout/ComboboxPopup.jsx";
+import {
+  ChatInputTextboxText,
+  ChatSearchPopup,
+  InlineCharacterLabel,
+  TalkingTo00Row,
+} from "./ComposerTextAreaElements.jsx";
 export function ComposerTextArea({
   inert,
   character,
@@ -42,7 +48,7 @@ export function ComposerTextArea({
   setHiddenInputActions,
   showKBToggle,
   showThinkingToggle,
-  modelInfo: t_2,
+  modelInfo,
   enableKB,
   setEnabled,
   activeThinkingOptions,
@@ -66,19 +72,19 @@ export function ComposerTextArea({
   setIsTextInputFocused,
   handleAttachmentsParsed,
   setDraftAttachments,
-  draftAttachments: a_2,
+  draftAttachments,
   handleThemedButtonClick,
   saveEditedMessage,
   content,
   enterToSend,
-  isMissing,
+  hasDraftContent,
   loading,
   handleEditMessage,
   messages,
   cancelEditing,
   isNewChat,
   onNewChatRequested,
-  handleThemedButtonClick2,
+  stopGenerators,
   acceptAutocomplete,
   sidebarOpen,
   isChatFeatureEnabledResult,
@@ -94,19 +100,8 @@ export function ComposerTextArea({
       inert={inert}
     >
       {character ? (
-        <Stack
-          data-element-id="inline-character-label"
-          tone="body"
-          layout="row"
-          fullWidth
-          textSize="sm"
-          pb="0.5"
-          spaceX="1"
-          truncate
-          fill="slateMist"
-          className="rounded-t-xl -mb-1 dark:bg-slate-950"
-        >
-          <Row justify="start" gap="2" fullWidth padding="2">
+        <InlineCharacterLabel data-element-id="inline-character-label">
+          <TalkingTo00Row>
             <ResolvedImageAndCharacterAvatar
               character={character}
               size="rounded-small"
@@ -122,7 +117,7 @@ export function ComposerTextArea({
                 }}
               />
             </span>
-          </Row>
+          </TalkingTo00Row>
           <Button
             data-element-id="chat-input-remove-agent-button"
             aria-label={i18n._({
@@ -135,7 +130,7 @@ export function ComposerTextArea({
           >
             <CloseIcon className="h-4 w-4" />
           </Button>
-        </Stack>
+        </InlineCharacterLabel>
       ) : null}
       <div>
         <Stack
@@ -145,21 +140,7 @@ export function ComposerTextArea({
           className={joinClassNames(edittingIndex > -1 ? "editing" : "")}
         >
           {edittingIndex === -1 && isOutputSettingsOpen ? (
-            <Box
-              ref={outputSettingsMenuRef}
-              ringLine="glass"
-              fill="page"
-              position="absolute"
-              padding="2"
-              rounded="xl"
-              mx="0"
-              overflow="hidden"
-              layer="50"
-              edges="start"
-              shadow="lg"
-              fitHeight
-              className="dark:bg-[--main-dark-popup-color] w-[calc(100vw-2rem)] sm:w-[330px] focus:outline-none bottom-full -translate-y-2"
-            >
+            <ChatSearchPopup ref={outputSettingsMenuRef}>
               <ChatSearch
                 onEscape={({ reset } = {}) => {
                   setIsOutputSettingsOpen(false);
@@ -204,7 +185,7 @@ export function ComposerTextArea({
                 showKBToggle={showKBToggle}
                 showThinkingToggle={showThinkingToggle}
                 showBackgroundModeToggle={
-                  t_2?.backgroundSupported &&
+                  modelInfo?.backgroundSupported &&
                   isChatFeatureEnabled("showBackgroundMode", chatFeatures)
                 }
                 toggleActions={{
@@ -236,26 +217,10 @@ export function ComposerTextArea({
                 }}
                 renderShortcut={renderShortcut}
               />
-            </Box>
+            </ChatSearchPopup>
           ) : null}
           {edittingIndex === -1 && isCharacterListOpen && (
-            <Stack
-              ref={characterListRef}
-              layout="column"
-              fill="popup"
-              fullWidth
-              position="absolute"
-              padding="3"
-              gapY="3"
-              overflow="hidden"
-              bordered
-              antialiased
-              line="slateLight"
-              edges="start"
-              shadow="lg"
-              fitHeight
-              className="dark:border-white/[15%] rounded-[18px] bottom-full"
-            >
+            <ComboboxPopup ref={characterListRef}>
               <AgentCombobox
                 systemCharacters={systemCharacters}
                 onEscape={({ reset } = {}) => {
@@ -283,26 +248,10 @@ export function ComposerTextArea({
                   }
                 }}
               />
-            </Stack>
+            </ComboboxPopup>
           )}
           {edittingIndex === -1 && showPromptSuggestions ? (
-            <Stack
-              ref={promptLibraryRef}
-              layout="column"
-              fill="popup"
-              fullWidth
-              position="absolute"
-              padding="3"
-              gapY="3"
-              overflow="hidden"
-              bordered
-              antialiased
-              line="slateLight"
-              edges="start"
-              shadow="lg"
-              fitHeight
-              className="dark:border-white/[15%] rounded-[18px] bottom-full"
-            >
+            <ComboboxPopup ref={promptLibraryRef}>
               <PromptCombobox
                 onApply={(event) => {
                   selectPrompt(event);
@@ -318,9 +267,9 @@ export function ComposerTextArea({
                   setIsOpen(true);
                 }}
               />
-            </Stack>
+            </ComboboxPopup>
           ) : null}
-          <GrowingTextArea
+          <ChatInputTextboxText
             ref={textInputRef}
             disabled={inert}
             onHeightChange={(event, { rowHeight }) => {
@@ -387,7 +336,7 @@ export function ComposerTextArea({
                 try {
                   setDraftAttachments(
                     [
-                      ...a_2,
+                      ...draftAttachments,
                       ...(await Promise.all(
                         Array.from(event.clipboardData.files).map((file) =>
                           fileToAttachment(file, {
@@ -434,7 +383,7 @@ export function ComposerTextArea({
                   saveEditedMessage({
                     edittingIndex,
                     content,
-                    attachmentFiles: a_2,
+                    attachmentFiles: draftAttachments,
                     regenerate: false,
                   });
                   return;
@@ -444,7 +393,7 @@ export function ComposerTextArea({
                   handleThemedButtonClick();
                   return;
                 }
-                if (event.key === "ArrowUp" && !isMissing && !loading) {
+                if (event.key === "ArrowUp" && !hasDraftContent && !loading) {
                   event.preventDefault();
                   handleEditMessage(
                     messages.findLastIndex(
@@ -480,7 +429,7 @@ export function ComposerTextArea({
                 }
                 if (event.key === "Escape" && loading && !content) {
                   event.preventDefault();
-                  handleThemedButtonClick2();
+                  stopGenerators();
                   return;
                 }
                 if (event.key === "Tab" && content && acceptAutocomplete()) {
@@ -528,16 +477,6 @@ export function ComposerTextArea({
                     })
             }
             data-element-id="chat-input-textbox"
-            tone="gray"
-            hint="slate"
-            rounded="md"
-            fullWidth
-            font="normal"
-            fixedSize
-            fill="clear"
-            block
-            noBorder
-            p="3"
             className={joinClassNames(
               "relative min-h-[36px] main-chat-input focus:ring-0 max-h-[500px] unicode-plaintext",
               {

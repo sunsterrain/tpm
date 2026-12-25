@@ -4,23 +4,23 @@ import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { Heading } from "../components/ui/Heading.jsx";
+
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
+import { EmptyStateHeading } from "../components/text/EmptyStateHeading.jsx";
+import { EmptyStateSampleCard } from "../components/layout/EmptyStateSampleCard.jsx";
+import {
+  CreateYourFirstAiAgentSection,
+  NoAgentsYetSection,
+} from "./AgentsEmptyCreateButtonElements.jsx";
 export function AgentsEmptyCreateButton({ canAddNew, onCreateClick }) {
   return (
     <CenteredRow>
-      <Stack fullWidth maxWidth="lg" mx="auto" px="4">
+      <NoAgentsYetSection>
         <Stack textAlign="center" mb="6">
-          <Heading
-            level={3}
-            scale="xl"
-            weight="bold"
-            className="text-gray-800 dark:text-white"
-            mb="2"
-          >
+          <EmptyStateHeading>
             <Trans id="fdrxqc" /* No agents yet */ />
-          </Heading>
+          </EmptyStateHeading>
           <Paragraph tone="grayMuted" scale="sm">
             <Trans
               id="Ke-qqv" /* Create your first AI agent for specialized tasks and customizations */
@@ -28,7 +28,7 @@ export function AgentsEmptyCreateButton({ canAddNew, onCreateClick }) {
           </Paragraph>
         </Stack>
         {canAddNew ? (
-          <Stack hidden className="sm:flex" justify="center" mt="10" mb="20">
+          <CreateYourFirstAiAgentSection>
             <ThemedButton
               data-element-id="agents-empty-create-button"
               onClick={onCreateClick}
@@ -36,7 +36,7 @@ export function AgentsEmptyCreateButton({ canAddNew, onCreateClick }) {
             >
               <Trans id="LBTNP2" /* Create your first AI agent */ />
             </ThemedButton>
-          </Stack>
+          </CreateYourFirstAiAgentSection>
         ) : null}
         <ResponsiveGrid
           columns={{
@@ -47,20 +47,7 @@ export function AgentsEmptyCreateButton({ canAddNew, onCreateClick }) {
           mt="20"
         >
           {emptyCreateButtonOptions.map((emptyCreateButtonOption, index) => (
-            <Stack
-              fill="raised"
-              layout="row"
-              align="center"
-              gap="2"
-              rounded="xl"
-              px="3"
-              py="2.5"
-              bordered
-              line="grayFaint"
-              shadow="sm"
-              className="dark:border-zinc-700"
-              key={index}
-            >
+            <EmptyStateSampleCard key={index}>
               <CenteredRow
                 rounded="lg"
                 shrinkNone
@@ -71,10 +58,10 @@ export function AgentsEmptyCreateButton({ canAddNew, onCreateClick }) {
               <Text weight="medium" tone="grayBody" scale="sm">
                 {emptyCreateButtonOption.label}
               </Text>
-            </Stack>
+            </EmptyStateSampleCard>
           ))}
         </ResponsiveGrid>
-      </Stack>
+      </NoAgentsYetSection>
     </CenteredRow>
   );
 }

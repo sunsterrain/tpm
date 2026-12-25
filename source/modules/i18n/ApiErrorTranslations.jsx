@@ -862,14 +862,14 @@ const items = [
   {
     pattern: /^SKILL\.md is invalid: (.*)$/s,
     translate: ({ i18n, values: [message] }) => {
-      const handleI18nMessageResult = handleI18nMessage({
+      const translatedDetails = handleI18nMessage({
         i18n,
         message,
       });
       return i18n._({
         id: "IFZmeV" /* SKILL.md is invalid: {translatedDetails} */,
         values: {
-          translatedDetails: handleI18nMessageResult,
+          translatedDetails,
         },
       });
     },
@@ -888,14 +888,14 @@ const items = [
   {
     pattern: /^Invalid HTTP Action: (.*)$/s,
     translate: ({ i18n, values: [message] }) => {
-      const handleI18nMessageResult = handleI18nMessage({
+      const translatedReason = handleI18nMessage({
         i18n,
         message,
       });
       return i18n._({
         id: "1hDZI2" /* Invalid HTTP Action: {translatedReason} */,
         values: {
-          translatedReason: handleI18nMessageResult,
+          translatedReason,
         },
       });
     },

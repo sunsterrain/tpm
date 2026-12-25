@@ -5,10 +5,11 @@ import { useRef, useState } from "react";
 import { toast } from "react-hot-toast";
 import { createImageThumbnail } from "../ChatUtilities.jsx";
 import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
-import { Button } from "../components/ui/Button.jsx";
+
 import { HiddenInput } from "../components/common/HiddenInput.jsx";
 import { StrokePath } from "../components/ui/StrokePath.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
+import { ImageUploadButton } from "./ImageUploaderElements.jsx";
 function UploadIcon({
   className = "",
   width = "18px",
@@ -107,7 +108,7 @@ function ImageUploader({
         isPublic,
       });
       if (errorMessage) {
-        const handleI18nMessageResult = handleI18nMessage({
+        const reason = handleI18nMessage({
           i18n,
           message: errorMessage,
         });
@@ -115,7 +116,7 @@ function ImageUploader({
           _({
             id: "6lj3lA" /* Avatar upload failed: {reason} */,
             values: {
-              reason: handleI18nMessageResult,
+              reason,
             },
           }),
         );
@@ -126,7 +127,7 @@ function ImageUploader({
       handleLoadingStateChanged(false);
     } catch (error) {
       console.error("Error preparing image upload:", error);
-      const handleI18nMessageResult = handleI18nMessage({
+      const reason = handleI18nMessage({
         i18n,
         message: error.message,
       });
@@ -134,7 +135,7 @@ function ImageUploader({
         _({
           id: "qLf5LN" /* Upload failed: {reason} */,
           values: {
-            reason: handleI18nMessageResult,
+            reason,
           },
         }),
       );
@@ -145,25 +146,9 @@ function ImageUploader({
   };
   return (
     <>
-      <Button
+      <ImageUploadButton
         data-element-id="image-upload-button"
         type="button"
-        mutedWhenDisabled
-        rounded="tenPx"
-        weight="normal"
-        layout="row"
-        gap="2"
-        transition="colors"
-        scale="base"
-        padding="chip"
-        noShrink
-        hoverFill="glass"
-        focusRow="glass"
-        w="fit"
-        py="2.5"
-        scaleSm="sm"
-        disabledFill="hoverClear"
-        className="active:bg-slate-900/[15%] dark:active:bg-white/25 disabled:events-none"
         onClick={() => {
           inputRef.current?.click();
         }}
@@ -184,7 +169,7 @@ function ImageUploader({
             </span>
           </>
         )}
-      </Button>
+      </ImageUploadButton>
       <HiddenInput
         data-element-id="image-upload-file-input"
         ref={inputRef}

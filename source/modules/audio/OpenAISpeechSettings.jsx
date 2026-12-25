@@ -6,10 +6,12 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { RangeSlider } from "../components/ui/RangeSlider.jsx";
-import { SelectField } from "../components/ui/SelectField.jsx";
+
 import { LinkIconButton } from "../components/common/LinkIconButton.jsx";
 import { UnderlineButton } from "../components/common/UnderlineButton.jsx";
 import { RangeEndLabels } from "../components/blocks/RangeEndLabels.jsx";
+import { CompactSelectField } from "../components/fields/CompactSelectField.jsx";
+import { SliderFieldLabel } from "../components/fields/SliderFieldLabel.jsx";
 const useOpenAISpeechVoice = createPersistedState("useOpenAISpeechVoice");
 const useOpenAISpeechModel = createPersistedState("useOpenAISpeechModel");
 const useOpenAISpeechSpeed = createPersistedState("useOpenAISpeechSpeed");
@@ -28,13 +30,10 @@ function OpenAISpeechSettings({
         <FieldLabel weight="semibold" fixed>
           <Trans id="cKuv8v" /* Voice: */ />
         </FieldLabel>
-        <SelectField
+        <CompactSelectField
           data-element-id="settings-openai-speech-voice-select"
           id="model"
           variant="ringGrayPlain"
-          scale="selectCompact"
-          rounded="md"
-          layout="borderless"
           value={speechSettings?.openAISpeechVoice ?? openAISpeechVoice}
           onChange={(event) =>
             handleChangeSpeechSetting
@@ -49,7 +48,7 @@ function OpenAISpeechSettings({
               {capitalize(item)}
             </option>
           ))}
-        </SelectField>
+        </CompactSelectField>
         {showAdvanced ? (
           <LinkIconButton
             data-element-id="settings-openai-speech-hide-advanced-button"
@@ -72,13 +71,10 @@ function OpenAISpeechSettings({
             <FieldLabel weight="semibold" fixed>
               <Trans id="hDkkvu" /* Model: */ />
             </FieldLabel>
-            <SelectField
+            <CompactSelectField
               data-element-id="settings-openai-speech-model-select"
               id="model"
               variant="ringGrayPlain"
-              scale="selectCompact"
-              rounded="md"
-              layout="borderless"
               value={speechSettings?.openAISpeechModel ?? openAISpeechModel}
               onChange={(event) =>
                 handleChangeSpeechSetting
@@ -90,10 +86,10 @@ function OpenAISpeechSettings({
             >
               <option value="tts-1">TTS</option>
               <option value="tts-1-hd">{"TTS HD "}</option>
-            </SelectField>
+            </CompactSelectField>
           </Stack>
           <Stack space="2">
-            <FieldLabel weight="semibold" fixed layout="rowBetween" gap="2">
+            <SliderFieldLabel>
               <div>
                 <Trans
                   id="UHgcpG"
@@ -114,7 +110,7 @@ function OpenAISpeechSettings({
               >
                 <Trans id="qRsPIT" /* Set default */ />
               </UnderlineButton>
-            </FieldLabel>
+            </SliderFieldLabel>
             <Stack fullWidth>
               <RangeSlider
                 data-element-id="settings-openai-speech-speed-input"

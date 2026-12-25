@@ -14,43 +14,50 @@ import { Row } from "../../components/ui/Row.jsx";
 import { SplitRow } from "../../components/ui/SplitRow.jsx";
 import { WrappingRow } from "../../components/ui/WrappingRow.jsx";
 import { Text } from "../../components/ui/Text.jsx";
-import { Field } from "../../components/ui/Field.jsx";
-import { TextAreaField } from "../../components/ui/TextAreaField.jsx";
+
 import { GrayCaptionBlock } from "../../components/common/GrayCaptionBlock.jsx";
 import { OrangeNote } from "../../components/common/OrangeNote.jsx";
 import { CaptionedHeading } from "../../components/common/CaptionedHeading.jsx";
-import { Box } from "../../components/ui/Box.jsx";
-import { Button } from "../../components/ui/Button.jsx";
-import { GrowingTextArea } from "../../components/ui/GrowingTextArea.jsx";
-import { MenuPanel } from "../../components/ui/MenuPanel.jsx";
-import { MenuTrigger } from "../../components/ui/MenuTrigger.jsx";
+
+import { AgentTextArea } from "../../components/fields/AgentTextArea.jsx";
+import {
+  AgentsEditorAvatarButton,
+  AgentsEditorAvatarMenu,
+  AgentsEditorAvatarRotateMenuItem,
+  AiCharactersPictureurlInput,
+  AiCharactersSystemInstructionTextArea,
+  AiCharactersTitle,
+  CharactersSection,
+  IconUploadOverlay,
+  RotateAvatarCard,
+} from "./AgentIdentityElements.jsx";
 export function AgentIdentity({
   agentEditorRenderers,
   inputRef,
   _,
   handleKeyDown,
-  agentEditorState,
+  characterTitle,
   setState,
   agentEditorStateFlag,
   isUpdating,
   renderFieldset,
-  agentEditorState2,
-  setState2,
+  characterDescription,
+  setCharacterDescription,
   tags,
   setTags,
   suggestions,
-  agentEditorState3,
-  agentEditorStateFlag2,
-  agentEditorStateFlag3,
-  setFlag,
-  setState3,
+  avatarURL,
+  isAvatarUploading,
+  isAvatarShuffling,
+  setIsAvatarShuffling,
+  setAvatarURL,
   handleLoadingStateChanged,
   uploadAvatarAsPublic,
   textareaRef,
-  agentEditorState4,
+  instruction,
   renderSpan,
   showOrgUserVisibilityLabel,
-  setState4,
+  setInstruction,
   isOrgAdmin,
   enabled,
   setEnabled,
@@ -71,7 +78,7 @@ export function AgentIdentity({
                 <Stack data-element-id="ai-characters-title" weight="medium">
                   <Trans id="6YtxFj" /* Name */ /> <Text tone="error">*</Text>
                 </Stack>
-                <Field
+                <AiCharactersTitle
                   data-element-id="ai-characters-title-input"
                   onKeyDown={handleKeyDown}
                   ref={inputRef}
@@ -79,14 +86,7 @@ export function AgentIdentity({
                   placeholder={_({
                     id: "TzYT6y" /* E.g., Life Coach */,
                   })}
-                  scale="roomy"
-                  rounded="md"
-                  layout="animated"
-                  line="gray"
-                  focusLine="blueRing"
-                  fill="zincDark"
-                  focusLineDark="blue"
-                  value={agentEditorState}
+                  value={characterTitle}
                   onChange={(event) => setState(event.target.value)}
                   disabled={agentEditorStateFlag || isUpdating}
                 />
@@ -104,23 +104,17 @@ export function AgentIdentity({
                   />
                   <div>{renderFieldset("description")}</div>
                 </SplitRow>
-                <GrowingTextArea
+                <AgentTextArea
                   data-element-id="ai-characters-description-input"
                   disabled={agentEditorStateFlag || isUpdating}
-                  scale="roomy"
-                  layout="animated"
-                  line="gray"
-                  focusLine="blueRing"
-                  rounded="md"
-                  fill="zincDark"
-                  block
-                  focusLineDark="blue"
                   rows={2}
                   placeholder={_({
                     id: "XBquZG" /* E.g., A life coach who can help you set and achieve personal and professional goals. */,
                   })}
-                  value={agentEditorState2}
-                  onChange={(event) => setState2(event.target.value)}
+                  value={characterDescription}
+                  onChange={(event) =>
+                    setCharacterDescription(event.target.value)
+                  }
                 />
               </Stack>
               <Stack space="2">
@@ -150,98 +144,58 @@ export function AgentIdentity({
                 </div>
               </Stack>
               <Row justify="start" gap="2" fullWidth>
-                <Box
-                  noShrink
-                  position="relative"
-                  w="20"
-                  className="group/avatar h-20"
-                >
+                <RotateAvatarCard>
                   <ResolvedImageAndCharacterAvatar
                     character={{
-                      avatarURL: agentEditorState3,
+                      avatarURL,
                     }}
                   />
-                  {agentEditorStateFlag2 || agentEditorStateFlag3 ? (
-                    <Text
-                      layout="row"
-                      edges="topStart"
-                      position="absolute"
-                      fullWidth
-                      justify="center"
-                      fullHeight
-                      className="bg-white/60"
-                    >
+                  {isAvatarUploading || isAvatarShuffling ? (
+                    <IconUploadOverlay>
                       <RadialSpinnerIcon className="w-5 h-5" />
-                    </Text>
+                    </IconUploadOverlay>
                   ) : null}
                   <Menu>
-                    <MenuTrigger
+                    <AgentsEditorAvatarButton
                       data-element-id="agents-editor-avatar-button"
                       disabled={
-                        agentEditorStateFlag3 ||
-                        agentEditorStateFlag2 ||
+                        isAvatarShuffling ||
+                        isAvatarUploading ||
                         agentEditorStateFlag ||
                         isUpdating
                       }
-                      layout="rowCenter"
-                      mutedWhenDisabled
-                      edges="bottomEnd"
-                      rounded="full"
-                      transition="colors"
-                      padding="iconLg"
-                      position="absolute"
-                      tone="slateStrong"
-                      fill="slatePlain"
-                      className="disabled:hover:bg-gray-200 -me-1 -mb-1.5 hover:bg-slate-300"
                     >
                       <PencilLineIcon className="w-5 h-5" />
-                    </MenuTrigger>
-                    <MenuPanel
+                    </AgentsEditorAvatarButton>
+                    <AgentsEditorAvatarMenu
                       data-element-id="agents-editor-avatar-menu"
                       modal={false}
                       anchor={{
                         to: "left end",
                       }}
-                      surface="popup"
-                      rounded="xl"
-                      padding="2"
-                      anchorGap="4"
-                      layer="50"
                       width="44"
-                      flushSides
                     >
                       <div>
                         <MenuItem>
-                          <Button
+                          <AgentsEditorAvatarRotateMenuItem
                             data-element-id="agents-editor-avatar-rotate-menu-item"
                             onClick={() => {
-                              setFlag(true);
-                              setState3(pickRandomAvatarUrl());
-                              setTimeout(() => setFlag(false), 200);
+                              setIsAvatarShuffling(true);
+                              setAvatarURL(pickRandomAvatarUrl());
+                              setTimeout(
+                                () => setIsAvatarShuffling(false),
+                                200,
+                              );
                             }}
-                            layout="row"
-                            hoverFill="glass"
-                            focusRow="glass"
-                            rounded="tenPx"
-                            weight="normal"
-                            gap="2"
-                            fullWidth
-                            transition="colors"
-                            scale="base"
-                            padding="chip"
-                            cursor="pointer"
-                            py="2.5"
-                            scaleSm="sm"
-                            className="active:bg-slate-900/[15%] dark:active:bg-white/25"
                           >
                             <ShuffleIcon className="w-5 h-5" />
                             <Trans id="inqLC_" /* Rotate avatar */ />
-                          </Button>
+                          </AgentsEditorAvatarRotateMenuItem>
                         </MenuItem>
                       </div>
-                    </MenuPanel>
+                    </AgentsEditorAvatarMenu>
                   </Menu>
-                </Box>
+                </RotateAvatarCard>
                 <Stack fullWidth space="2">
                   <CaptionedHeading
                     data-element-id="ai-characters-pictureurl"
@@ -253,38 +207,29 @@ export function AgentIdentity({
                     }
                   />
                   <CenteredRow fullWidth gap="2">
-                    <Field
+                    <AiCharactersPictureurlInput
                       dir="ltr"
                       data-element-id="ai-characters-pictureurl-input"
                       disabled={
                         agentEditorStateFlag ||
                         isUpdating ||
-                        agentEditorStateFlag2 ||
-                        agentEditorStateFlag3
+                        isAvatarUploading ||
+                        isAvatarShuffling
                       }
-                      scale="roomy"
-                      layout="animated"
-                      focusLine="blue"
-                      line="gray"
-                      dimmedWhenDisabled="dark"
-                      greyWhenDisabled
-                      rounded="md"
-                      fill="zincDark"
-                      className="focus:ring-1"
                       rows={2}
                       placeholder={_({
                         id: "vXtlks" /* https:// */,
                       })}
                       value={
-                        agentEditorState3?.startsWith("/assets/ai-characters")
-                          ? window.location.origin + agentEditorState3
-                          : agentEditorState3
+                        avatarURL?.startsWith("/assets/ai-characters")
+                          ? window.location.origin + avatarURL
+                          : avatarURL
                       }
-                      onChange={(event) => setState3(event.target.value)}
+                      onChange={(event) => setAvatarURL(event.target.value)}
                     />
                     <ImageUploader
                       onLoadingStateChanged={handleLoadingStateChanged}
-                      onUploaded={(event) => setState3(event)}
+                      onUploaded={(event) => setAvatarURL(event)}
                       isPublic={uploadAvatarAsPublic}
                     />
                   </CenteredRow>
@@ -302,12 +247,12 @@ export function AgentIdentity({
           isRequiredSection: true,
           isOpenByDefault: true,
           indicator: () => {
-            if (agentEditorState4?.length > 0)
+            if (instruction?.length > 0)
               return renderSpan(
                 _({
                   id: "G16TnL" /* {instructionLength} characters */,
                   values: {
-                    instructionLength: agentEditorState4.length,
+                    instructionLength: instruction.length,
                   },
                 }),
               );
@@ -332,40 +277,27 @@ export function AgentIdentity({
                   </WrappingRow>
                   {renderFieldset("system-instruction")}
                 </SplitRow>
-                <TextAreaField
+                <AiCharactersSystemInstructionTextArea
                   ref={textareaRef}
                   data-element-id="ai-characters-system-instruction-input"
                   disabled={agentEditorStateFlag || isUpdating}
-                  scale="roomy"
-                  rounded="md"
-                  layout="animated"
-                  line="gray"
-                  focusLine="blueRing"
-                  fill="zincDark"
-                  block
-                  focusLineDark="blue"
                   rows={10}
                   placeholder={_({
                     id: "mLbNlk" /* E.g., You are a life coach, you help the user identify and achieve their goals, motivate t... */,
                   })}
-                  value={agentEditorState4}
-                  onChange={(event) => setState4(event.target.value)}
+                  value={instruction}
+                  onChange={(event) => setInstruction(event.target.value)}
                   onKeyDown={handleKeyDown}
                 />
-                {agentEditorState4 ? (
-                  <Stack
-                    textSize="xs"
-                    tone="captionGray"
-                    mt="1"
-                    textAlign="end"
-                  >
+                {instruction ? (
+                  <CharactersSection>
                     <Trans
                       id="bVQ97w"
                       /* {0} characters */ values={{
-                        0: agentEditorState4.length?.toLocaleString(),
+                        0: instruction.length?.toLocaleString(),
                       }}
                     />
-                  </Stack>
+                  </CharactersSection>
                 ) : null}
               </Stack>
               <LabeledToggleSwitch

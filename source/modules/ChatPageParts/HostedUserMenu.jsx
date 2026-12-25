@@ -3,7 +3,8 @@ import "../ChatPage.jsx";
 import { useHostedUser } from "../account/HostedUserProvider.jsx";
 import { LoginButton } from "./LoginButton.jsx";
 import { AdminAccountMenuButton } from "./AdminAccountMenuButton.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
+
+import { AccountMenuSection } from "../components/layout/AccountMenuSection.jsx";
 export function HostedUserMenu({
   hostConfig,
   small,
@@ -31,11 +32,11 @@ export function HostedUserMenu({
             />
           ) : null
         ) : small ? null : (
-          <Stack textSize="sm" textAlign="start" pt="1" pb="1">
+          <AccountMenuSection>
             <AdminAccountMenuButton
               setOpenOrgUserProfilePopup={setOpenOrgUserProfilePopup}
             />
-          </Stack>
+          </AccountMenuSection>
         )
       ) : (
         <LoginButton

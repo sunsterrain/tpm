@@ -5,6 +5,13 @@ import {
 import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
+import {
+  SkeletonCard,
+  SkeletonListRow,
+  SkeletonSidebar,
+  SkeletonTextGroup,
+  WorkspaceTabSkeletonSection,
+} from "./WorkspaceTabSkeletonElements.jsx";
 export function WorkspaceTabSkeleton({ tab, error, pastDelay }) {
   if (error)
     return <DynamicImportReloadButton error={error} pastDelay={pastDelay} />;
@@ -13,13 +20,9 @@ export function WorkspaceTabSkeleton({ tab, error, pastDelay }) {
   const isFormTab = ["settings", "test"].includes(tab);
   const matches = tab === "teams";
   return (
-    <Stack
+    <WorkspaceTabSkeletonSection
       aria-busy="true"
       data-element-id="workspace-tab-skeleton"
-      fullHeight
-      fullWidth
-      overflow="hidden"
-      padding="6"
     >
       <div
         aria-hidden="true"
@@ -51,20 +54,12 @@ export function WorkspaceTabSkeleton({ tab, error, pastDelay }) {
             className="mx-auto max-w-4xl"
           >
             {[0, 1, 2].map((item) => (
-              <Stack
-                space="5"
-                rounded="xl"
-                bordered
-                line="slateLight"
-                padding="6"
-                extraClassName="dark:border-white/10"
-                key={item}
-              >
+              <SkeletonCard key={item}>
                 <div className={`${skeletonBlockClasses} h-10 w-10`} />
                 <div className={`${skeletonBlockClasses} h-4 w-3/4`} />
                 <div className={`${skeletonBlockClasses} h-3 w-full`} />
                 <div className={`${skeletonBlockClasses} h-3 w-2/3`} />
-              </Stack>
+              </SkeletonCard>
             ))}
           </ResponsiveGrid>
         ) : (
@@ -75,13 +70,7 @@ export function WorkspaceTabSkeleton({ tab, error, pastDelay }) {
             </Row>
             <Row gap="6" align="none">
               {tab === "models" ? (
-                <Stack
-                  hidden
-                  className="w-60"
-                  noShrink
-                  space="5"
-                  extraClassName="lg:block"
-                >
+                <SkeletonSidebar>
                   {[0, 1, 2, 3, 4, 5].map((item) => (
                     <Row gap="3" key={item}>
                       <div
@@ -90,7 +79,7 @@ export function WorkspaceTabSkeleton({ tab, error, pastDelay }) {
                       <div className={`${skeletonBlockClasses} h-3 w-28`} />
                     </Row>
                   ))}
-                </Stack>
+                </SkeletonSidebar>
               ) : null}
               <Stack
                 grow
@@ -98,22 +87,13 @@ export function WorkspaceTabSkeleton({ tab, error, pastDelay }) {
                 className={`${isGridTab ? "grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3" : "space-y-3"}`}
               >
                 {[0, 1, 2, 3, 4, 5].map((item) => (
-                  <Row
-                    align="start"
-                    gap="4"
-                    rounded="xl"
-                    bordered
-                    line="slateLight"
-                    padding="4"
-                    extraClassName="dark:border-white/10"
-                    key={item}
-                  >
+                  <SkeletonListRow key={item}>
                     {isFormTab ? null : (
                       <div
                         className={`${skeletonBlockClasses} h-10 w-10 shrink-0 rounded-lg`}
                       />
                     )}
-                    <Stack minZero grow space="3" py="1">
+                    <SkeletonTextGroup>
                       <div
                         className={`${skeletonBlockClasses} h-3 w-2/3 max-w-48`}
                       />
@@ -125,19 +105,19 @@ export function WorkspaceTabSkeleton({ tab, error, pastDelay }) {
                           className={`${skeletonBlockClasses} h-2.5 w-3/4`}
                         />
                       ) : null}
-                    </Stack>
+                    </SkeletonTextGroup>
                     {isFormTab ? (
                       <div
                         className={`${skeletonBlockClasses} h-6 w-10 shrink-0 rounded-full`}
                       />
                     ) : null}
-                  </Row>
+                  </SkeletonListRow>
                 ))}
               </Stack>
             </Row>
           </>
         )}
       </div>
-    </Stack>
+    </WorkspaceTabSkeletonSection>
   );
 }

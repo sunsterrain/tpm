@@ -23,10 +23,27 @@ import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Column } from "../components/ui/Column.jsx";
+
 import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { RedSemiboldText } from "../components/common/RedSemiboldText.jsx";
 import { GreenSemiboldText } from "../components/common/GreenSemiboldText.jsx";
+import { MethodFieldColumn } from "../components/layout/MethodFieldColumn.jsx";
+import { ResponsiveFormRow } from "../components/layout/ResponsiveFormRow.jsx";
+import {
+  ProcessingEngineColumn,
+  ProcessingEngineSection,
+} from "./PluginsActionVariablesDocsLinkElements.jsx";
+function isJSONObject(json) {
+  try {
+    const parsed = JSON.parse(json);
+    return (
+      typeof parsed == "object" && parsed !== null && !Array.isArray(parsed)
+    );
+  } catch {
+    return false;
+  }
+}
+
 export function PluginsActionVariablesDocsLink({
   onDelete,
   onFieldChange,
@@ -38,29 +55,15 @@ export function PluginsActionVariablesDocsLink({
 }) {
   const { i18n, _ } = useLingui();
   const [isDisabled, setIsDisabled] = useState(false);
-  const [state, setState] = useState(null);
+  const [errorMessage, setErrorMessage] = useState(null);
   const [isChecked, setIsChecked] = useState(false);
   const [json, setJson] = useState("");
   const runTest = async () => {
     setIsDisabled(true);
-    setState(null);
-    if (
-      json &&
-      !(function (json) {
-        try {
-          const parsed = JSON.parse(json);
-          return (
-            typeof parsed == "object" &&
-            parsed !== null &&
-            !Array.isArray(parsed)
-          );
-        } catch {
-          return false;
-        }
-      })(json)
-    ) {
+    setErrorMessage(null);
+    if (json && !isJSONObject(json)) {
       setIsDisabled(false);
-      setState({
+      setErrorMessage({
         error: _({
           id: "ECmZ6p" /* Failed: Test Variables must be a valid JSON object. */,
         }),
@@ -72,13 +75,13 @@ export function PluginsActionVariablesDocsLink({
         httpAction,
         json ? JSON.parse(json) : undefined,
       );
-      setState({
+      setErrorMessage({
         error: "",
         text: testFunctionResult,
       });
     } catch (error) {
       console.log("httpAction error", error);
-      setState({
+      setErrorMessage({
         error: handleI18nMessage({
           i18n,
           message: error?.message,
@@ -120,8 +123,8 @@ export function PluginsActionVariablesDocsLink({
       </MutedText>
       {hideDetails ? null : (
         <>
-          <Column responsiveRow align="stretch" alignSm="end" gap="3">
-            <Stack noShrink fullWidth className="sm:w-40" space="2">
+          <ResponsiveFormRow>
+            <MethodFieldColumn>
               <FormLabel as="div">
                 <Trans id="bHXYoC" /* HTTP Method */ />
               </FormLabel>
@@ -140,7 +143,7 @@ export function PluginsActionVariablesDocsLink({
                 }}
                 options={httpMethodOptions}
               />
-            </Stack>
+            </MethodFieldColumn>
             <Stack fullWidth minZero space="2">
               <FormLabel as="div">
                 <Trans id="T3juzf" /* Endpoint URL */ />
@@ -156,7 +159,7 @@ export function PluginsActionVariablesDocsLink({
                 disabled={isDisabled || readOnly}
               />
             </Stack>
-          </Column>
+          </ResponsiveFormRow>
           <Stack space="4">
             <WrappingRow align="center" gapX="6" gapY="2">
               <LabeledCheckbox
@@ -278,13 +281,8 @@ export function PluginsActionVariablesDocsLink({
                     </InlineLink>
                   </Stack>
                 </div>
-                <Column
-                  responsiveRow
-                  align="stretch"
-                  className="sm:items-start"
-                  gap="3"
-                >
-                  <Stack noShrink fullWidth className="sm:w-64" space="2">
+                <ProcessingEngineColumn>
+                  <ProcessingEngineSection>
                     <FormLabel as="div">
                       <Trans id="k-M-xc" /* Processing Engine: */ />
                     </FormLabel>
@@ -305,7 +303,7 @@ export function PluginsActionVariablesDocsLink({
                         }),
                       )}
                     />
-                  </Stack>
+                  </ProcessingEngineSection>
                   {httpAction.resultTransform?.engine === "jmes" ? (
                     <Stack fullWidth minZero space="2">
                       <FormLabel>
@@ -344,7 +342,7 @@ export function PluginsActionVariablesDocsLink({
                       />
                     </Stack>
                   ) : null}
-                </Column>
+                </ProcessingEngineColumn>
               </Stack>
             ) : null}
           </Stack>
@@ -411,9 +409,9 @@ export function PluginsActionVariablesDocsLink({
           label={<Trans id="QfjSf_" /* Add test variables */ />}
         />
       </WrappingRow>
-      {state ? (
+      {errorMessage ? (
         <Stack space="2">
-          {state.error ? (
+          {errorMessage.error ? (
             <RedSemiboldText>
               <Trans id="sCG3Yu" /* Endpoint Test Failed: */ />
             </RedSemiboldText>
@@ -425,25 +423,25 @@ export function PluginsActionVariablesDocsLink({
                 <Trans
                   id="IPXOXm"
                   /* {0} characters */ values={{
-                    0: state.text?.length || 0,
+                    0: errorMessage.text?.length || 0,
                   }}
                 />
                 )
               </GreenSemiboldText>
             </>
           )}
-          {state.error ? (
+          {errorMessage.error ? (
             <StyledTextarea
               data-element-id="plugins-action-test-result-textarea"
               rows={3}
-              value={state?.error}
+              value={errorMessage?.error}
               readOnly={true}
             />
           ) : (
             <StyledTextarea
               data-element-id="plugins-action-test-result-textarea"
               rows={3}
-              value={state?.text}
+              value={errorMessage?.text}
               readOnly={true}
             />
           )}

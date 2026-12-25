@@ -1,5 +1,5 @@
 import { useEffect } from "react";
-import { messageFWsBTs } from "../../Models.jsx";
+import { somethingWentWrongMessage } from "../../Models.jsx";
 import { readOVERRIDEHOSTEDCOMPLETIONENDPOINT } from "../../providers/GeminiRequestAdapter.jsx";
 import { probeModelCapabilities } from "../CustomModelEditorHandlers/probeModelCapabilities.jsx";
 import { importModelJson } from "../CustomModelEditorHandlers/importModelJson.jsx";
@@ -9,15 +9,15 @@ export function useCustomModelTesting({
   _,
   getParameterGroup,
   el,
-  enabled,
-  enabled2,
+  enabled: useTypingMindProxy,
+  capabilitiesAutoCheck,
   error,
   i18n,
   modelPricingEntry,
   runTestFromServer,
-  setRecord2: setRecord,
+  setResponse,
   setText,
-  setText2,
+  setSelectedTabID,
   showPricingInput,
   showProxyOptions,
   src,
@@ -30,22 +30,22 @@ export function useCustomModelTesting({
   thinkingSupported,
   promptCachingSupported,
   providerTools,
-  state18: proxyExpiryHours,
+  proxyExpiryHours,
   id,
   endpoint,
   supportedParameters,
   apiType,
   filteredHeaderRows,
   bodyRows,
-  state7: authType,
+  authType,
   filtered,
   pluginSupported,
   customModelDescription,
   contextLength,
   modelID,
-  value5: jsonText,
+  jsonText,
 }) {
-  const filtered2 = [
+  const tabList = [
     {
       id: "authentication",
       label: _({
@@ -110,7 +110,7 @@ export function useCustomModelTesting({
     promptCachingSupported,
     providerTools,
     supportedParameters,
-    capabilitiesAutoCheck: enabled2,
+    capabilitiesAutoCheck,
     ...(showPricingInput
       ? {
           pricePerMillionTokens: {
@@ -123,9 +123,9 @@ export function useCustomModelTesting({
       : {}),
     ...(showProxyOptions
       ? {
-          useTypingMindProxy: enabled,
+          useTypingMindProxy,
           expireTypingMindProxyAt:
-            enabled && proxyExpiryHours
+            useTypingMindProxy && proxyExpiryHours
               ? Date.now() + 60 * proxyExpiryHours * 6e4
               : null,
         }
@@ -137,8 +137,8 @@ export function useCustomModelTesting({
     }
   }, [error]);
   useEffect(() => {
-    if (id === "input-manually" && enabled2) {
-      setRecord((previousRecord) => ({
+    if (id === "input-manually" && capabilitiesAutoCheck) {
+      setResponse((previousRecord) => ({
         status:
           previousRecord.status === "completed" ||
           previousRecord.status === "failed"
@@ -147,14 +147,14 @@ export function useCustomModelTesting({
         result: null,
       }));
     } else {
-      setRecord({
+      setResponse({
         status: "idle",
         result: null,
       });
     }
   }, [
     id,
-    enabled2,
+    capabilitiesAutoCheck,
     endpoint,
     modelID,
     apiType,
@@ -163,7 +163,7 @@ export function useCustomModelTesting({
     filtered,
     filteredHeaderRows,
     bodyRows,
-    enabled,
+    useTypingMindProxy,
     proxyExpiryHours,
   ]);
   const hasAWSCredentials = (customModelInfo) =>
@@ -192,7 +192,8 @@ export function useCustomModelTesting({
       });
       if (!response.ok) {
         const ErrorResult = Error(
-          (await response.json()).userMessage || i18n._(messageFWsBTs),
+          (await response.json()).userMessage ||
+            i18n._(somethingWentWrongMessage),
         );
         ErrorResult.status = response.status;
         throw ErrorResult;
@@ -210,29 +211,29 @@ export function useCustomModelTesting({
     probeModelCapabilities(
       {
         getParameterGroup,
-        callback6: runModelTest,
-        setRecord2: setRecord,
+        runModelTest,
+        setResponse,
       },
       modelInfo,
     );
   const handleImportModelJson = () =>
     importModelJson({
       _,
-      callback5: hasAWSCredentials,
-      callback6: runModelTest,
+      hasAWSCredentials,
+      runModelTest,
       customModelTestingOptions,
       runTestFromServer,
-      setText2,
+      setSelectedTabID,
       showPricingInput,
       id,
       apiType,
-      value5: jsonText,
+      jsonText,
     });
   return {
-    callback5: hasAWSCredentials,
+    hasAWSCredentials,
     handleProbeModelCapabilities,
     handleImportModelJson,
-    filtered2,
+    tabList,
     customModelTestingOptions,
   };
 }

@@ -67,13 +67,13 @@ class OAuthFlowClient {
     userOauthClient,
     clientInfo,
   }) => {
-    let options;
+    let oauthClient;
     const { authorization_endpoint, registration_endpoint, token_endpoint } =
       oauthInfo;
     const items = scopesSupported ?? oauthInfo.scopes_supported;
-    if (!options) {
+    if (!oauthClient) {
       if (userOauthClient?.clientID && userOauthClient?.clientSecret)
-        options = {
+        oauthClient = {
           client_id: userOauthClient.clientID,
           client_secret: userOauthClient.clientSecret,
         };
@@ -98,10 +98,10 @@ class OAuthFlowClient {
           console.error(
             `OAuth client registration failed: ${response.status} ${text}`,
           );
-          const data = await response.clone().json();
+          const json = await response.clone().json();
           throw new OAuthClientRegistrationError(
-            data?.error_description ||
-              data?.error?.message ||
+            json?.error_description ||
+              json?.error?.message ||
               "Unable to register OAuth client with the authorization server.",
           );
         }
@@ -119,7 +119,7 @@ class OAuthFlowClient {
             );
           }
         }
-        options = responseData;
+        oauthClient = responseData;
       } else
         throw new OAuthClientRequiredError(
           "OAuth flow failed: missing registration endpoint. OAuth app credentials required.",
@@ -129,11 +129,12 @@ class OAuthFlowClient {
     getCrypto().getRandomValues(source);
     const codeVerifier = toBase64Url(source);
     const callback3Result = await sha256Digest(codeVerifier);
-    const redirectURI = options.redirect_uris?.[0] ?? clientInfo.redirectURI;
+    const redirectURI =
+      oauthClient.redirect_uris?.[0] ?? clientInfo.redirectURI;
     const oauthConfig = {
       tokenEndpoint: token_endpoint,
-      clientID: options.client_id,
-      clientSecret: options.client_secret,
+      clientID: oauthClient.client_id,
+      clientSecret: oauthClient.client_secret,
       codeVerifier,
       ...(resource
         ? {
@@ -148,7 +149,7 @@ class OAuthFlowClient {
       new URL(authorization_endpoint).hostname === "accounts.google.com";
     const authorizationParams = {
       response_type: "code",
-      client_id: options.client_id,
+      client_id: oauthClient.client_id,
       redirect_uri: redirectURI,
       ...(resource
         ? {
@@ -177,7 +178,7 @@ class OAuthFlowClient {
     return {
       authURL: uRL.toString(),
       oauthConfig,
-      oauthClient: options,
+      oauthClient,
     };
   };
   _discoverResourceMetadata = async (url) => {
@@ -313,12 +314,12 @@ class OAuthFlowClient {
       const text = await response.text();
       throw Error(`Token exchange failed: ${response.status} ${text}`);
     }
-    const data = await response.json();
+    const tokenData = await response.json();
     let responseData = null;
     const oauthInfo = oauthConfig?.oauthInfo;
     if (
       oauthInfo &&
-      data.access_token &&
+      tokenData.access_token &&
       (oauthInfo.issuer ||
         oauthInfo.userinfo_endpoint ||
         (oauthInfo.scopes_supported &&
@@ -341,7 +342,7 @@ class OAuthFlowClient {
           const response = await this.fetchFn(userinfo_endpoint, {
             method: "GET",
             headers: {
-              Authorization: `Bearer ${data.access_token}`,
+              Authorization: `Bearer ${tokenData.access_token}`,
               Accept: "application/json",
             },
           });
@@ -360,7 +361,7 @@ class OAuthFlowClient {
       }
     }
     return {
-      tokenData: data,
+      tokenData,
       openID: responseData,
     };
   };
@@ -490,37 +491,36 @@ function useMcpClients() {
         const text = `k=${key}:c=${mcpConnection.id}`;
         const oAuthClientMetadata = getOAuthClientMetadata();
         const fetchFn = getFetchFn(mcpConnection);
-        const handleClientInfoMcpConnectionResult =
-          await handleClientInfoMcpConnection({
-            mcpConnection,
-            getLatestMCPConnection: async () =>
-              (await getLatestConnections()).find(
-                (item) => item.id === mcpConnection.id,
+        const clientInfoMcpConnection = await handleClientInfoMcpConnection({
+          mcpConnection,
+          getLatestMCPConnection: async () =>
+            (await getLatestConnections()).find(
+              (item) => item.id === mcpConnection.id,
+            ),
+          clientInfo: oAuthClientMetadata,
+          fetchFn,
+          onTokenRefreshed: async (tokenData) => {
+            const tokenCreatedAt = new Date().toISOString();
+            await setMCPConnections((previousMCPConnections) =>
+              previousMCPConnections.map((previousMCPConnection) =>
+                previousMCPConnection.id === mcpConnection.id
+                  ? {
+                      ...previousMCPConnection,
+                      tokenData,
+                      tokenCreatedAt,
+                    }
+                  : previousMCPConnection,
               ),
-            clientInfo: oAuthClientMetadata,
-            fetchFn,
-            onTokenRefreshed: async (tokenData) => {
-              const tokenCreatedAt = new Date().toISOString();
-              await setMCPConnections((previousMCPConnections) =>
-                previousMCPConnections.map((previousMCPConnection) =>
-                  previousMCPConnection.id === mcpConnection.id
-                    ? {
-                        ...previousMCPConnection,
-                        tokenData,
-                        tokenCreatedAt,
-                      }
-                    : previousMCPConnection,
-                ),
-              );
-            },
-            saveSessionData: async (sessionData) => {
-              _[text] = sessionData;
-            },
-            getSessionData: async () => _[text],
-          });
-        const result = await fn(handleClientInfoMcpConnectionResult);
+            );
+          },
+          saveSessionData: async (sessionData) => {
+            _[text] = sessionData;
+          },
+          getSessionData: async () => _[text],
+        });
+        const result = await fn(clientInfoMcpConnection);
         if (autoDisconnect) {
-          handleClientInfoMcpConnectionResult.disconnect();
+          clientInfoMcpConnection.disconnect();
         }
         return result;
       },
@@ -535,7 +535,7 @@ function useMcpClients() {
     getMCPOAuthUtils,
   };
 }
-export { OAuthFlowClient, pendingOAuthCalls, OAuthRefreshTokenError as f };
+export { OAuthFlowClient, pendingOAuthCalls };
 export {
   needsOAuthAuthorization,
   OAuthClientRequiredError,

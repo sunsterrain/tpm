@@ -1,5 +1,4 @@
-import { createPluginLabels } from "./PluginSettingTranslationsParts/pluginLabels.jsx";
-const pluginLabels = createPluginLabels();
+import { pluginLabels } from "./PluginSettingTranslationsParts/pluginLabels.jsx";
 const options = {
   "toolbox_run_js/networkAccess": {
     label: {

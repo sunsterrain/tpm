@@ -6,13 +6,18 @@ import { Trans } from "@lingui/react";
 import { Menu, MenuItem } from "@headlessui/react";
 import { ReasoningEffortBadge } from "./ReasoningEffortBadge.jsx";
 import { Fragment } from "react";
-import { Button } from "../components/ui/Button.jsx";
-import { Text } from "../components/ui/Text.jsx";
+
 import { ScreenReaderText } from "../components/ui/ScreenReaderText.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { MenuPanel } from "../components/ui/MenuPanel.jsx";
-import { MenuTrigger } from "../components/ui/MenuTrigger.jsx";
+
 import { PopTransition } from "../components/ui/PopTransition.jsx";
+import { ComposerToggleButton } from "../components/buttons/ComposerToggleButton.jsx";
+import { FolderMenuPanel } from "../components/menus/FolderMenuPanel.jsx";
+import {
+  ModelSettingsThinkingEffortMenuItem,
+  ReasoningEffortText,
+  ToggleThinkingButton,
+} from "./ThinkingEffortButtonElements.jsx";
 export function ThinkingEffortButton({
   thinkingOptions,
   supportedReasoningEfforts,
@@ -28,20 +33,13 @@ export function ThinkingEffortButton({
     : thinkingEffortOptions;
   const isKnownEffort = items.some((item) => item.value === reasoningEffort);
   return enabled ? (
-    <Button
+    <ComposerToggleButton
       onClick={() => {
         onUpdateThinkingOptions(null);
         onTrack?.();
       }}
       data-element-id="toggle-thinking-button"
-      mutedWhenDisabled
-      rounded="lg"
-      layout="inlineCenter"
-      gap="1.5"
-      box="9"
-      position="relative"
       variant="tinted"
-      outlineColor="blue"
       data-tooltip-content={i18n._({
         id: "mQepIa" /* Disable thinking mode */,
       })}
@@ -56,19 +54,11 @@ export function ThinkingEffortButton({
       </ScreenReaderText>
       <RadialIndicatorIcon className="w-5 h-5 flex-shrink-0" />
       <ReasoningEffortBadge effort={isKnownEffort ? reasoningEffort : null} />
-    </Button>
+    </ComposerToggleButton>
   ) : (
     <Menu as={Fragment}>
-      <MenuTrigger
+      <ToggleThinkingButton
         data-element-id="toggle-thinking-button"
-        variant="menu"
-        layout="inlineCenter"
-        mutedWhenDisabled
-        box="9"
-        rounded="lg"
-        gap="1.5"
-        position="relative"
-        outlineColor="blue"
         data-tooltip-content={i18n._({
           id: "9B5tBr" /* Enable thinking mode */,
         })}
@@ -82,24 +72,20 @@ export function ThinkingEffortButton({
           <Trans id="9B5tBr" /* Enable thinking mode */ />
         </ScreenReaderText>
         <LightbulbIcon className="w-5 h-5 flex-shrink-0" />
-      </MenuTrigger>
+      </ToggleThinkingButton>
       <PopTransition>
-        <MenuPanel
+        <FolderMenuPanel
           data-element-id="model-settings-thinking-effort-menu"
           anchor="bottom start"
-          surface="popup"
-          rounded="xl"
-          padding="2"
-          layer="70"
         >
           <Stack px="2" py="1.5" mb="1">
-            <Text weight="semibold" tone="soft" scale="xs" caps>
+            <ReasoningEffortText>
               <Trans id="UTt_Ta" /* Reasoning Effort */ />
-            </Text>
+            </ReasoningEffortText>
           </Stack>
           {items.map((item) => (
             <MenuItem key={item.value}>
-              <Button
+              <ModelSettingsThinkingEffortMenuItem
                 data-element-id="model-settings-thinking-effort-menu-item"
                 data-element-key={item.value}
                 onClick={() => {
@@ -109,23 +95,13 @@ export function ThinkingEffortButton({
                   });
                   onTrack?.();
                 }}
-                menuFocus
-                rounded="md"
-                layout="row"
-                gap="2"
-                fullWidth
-                scale="sm"
-                padding="slim"
-                cursor="default"
-                tone="strong"
-                group
               >
                 <CountIcon count={item.arrowCount} icon={item.icon} />
                 <span>{item.label()}</span>
-              </Button>
+              </ModelSettingsThinkingEffortMenuItem>
             </MenuItem>
           ))}
-        </MenuPanel>
+        </FolderMenuPanel>
       </PopTransition>
     </Menu>
   );

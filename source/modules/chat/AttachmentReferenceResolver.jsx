@@ -20,25 +20,27 @@ const replaceAttachmentReferences = ({ html, urls }) =>
       )
     : html;
 const ATTACHMENT_REF_TYPE = "tm_attachment_ref";
+function resolveAttachmentPart({ part, attachments }) {
+  if (part?.type !== ATTACHMENT_REF_TYPE) return part;
+  const attachments2Entry = attachments?.[part.id];
+  if (!attachments2Entry) {
+    return part;
+  }
+  if (typeof part.includeFullText == "boolean") {
+    return {
+      ...attachments2Entry,
+      includeFullText: part.includeFullText,
+    };
+  }
+  return attachments2Entry;
+}
+
 const handleContentAttachments = ({ content, attachments }) =>
   Array.isArray(content)
     ? content
-        .map((item) =>
-          (({ part, attachments }) => {
-            if (part?.type !== ATTACHMENT_REF_TYPE) return part;
-            const attachments2Entry = attachments?.[part.id];
-            if (!attachments2Entry) {
-              return part;
-            }
-            if (typeof part.includeFullText == "boolean") {
-              return {
-                ...attachments2Entry,
-                includeFullText: part.includeFullText,
-              };
-            }
-            return attachments2Entry;
-          })({
-            part: item,
+        .map((part) =>
+          resolveAttachmentPart({
+            part,
             attachments,
           }),
         )

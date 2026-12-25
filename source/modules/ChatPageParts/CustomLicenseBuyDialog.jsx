@@ -5,9 +5,10 @@ import { AppDialog } from "../Dialog.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
+
 import { Box } from "../components/ui/Box.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { CustomLicenseBuyAnotherButton } from "./CustomLicenseBuyDialogElements.jsx";
 export function CustomLicenseBuyDialog({
   open,
   licensePayload,
@@ -78,30 +79,15 @@ export function CustomLicenseBuyDialog({
             ) : null}
           </Stack>
           <Stack my="2" textAlign="center">
-            <Button
+            <CustomLicenseBuyAnotherButton
               data-element-id="custom-license-buy-another-button"
               onClick={() => setIsBuyingAnother(true)}
-              rounded="md"
-              weight="medium"
-              layout="inlineRow"
-              focusRing
-              transition="all"
-              scale="base"
-              padding="narrow"
-              border
-              tone="white"
-              line="transparent"
-              fill="greenStrong"
-              shadow="sm"
-              group
-              py="3"
-              className="focus:ring-indigo-500 hover:bg-green-500"
             >
               <Text transition="all" me="2" className="group-hover:scale-125">
                 →
               </Text>{" "}
               <Trans id="lAkf2Q" /* Buy Another */ />
-            </Button>
+            </CustomLicenseBuyAnotherButton>
           </Stack>
         </Stack>
       ) : (

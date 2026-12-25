@@ -3,46 +3,51 @@ import { getHostname } from "../ArtifactCardsAndSearchSources.jsx";
 import { IsHttpUrl } from "../../state/IsHttpUrl.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
-import { Anchor } from "../../components/ui/Anchor.jsx";
+
 import { Box } from "../../components/ui/Box.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+import { AvatarFrame } from "../../components/layout/AvatarFrame.jsx";
+import {
+  SourceOpenIconSlot,
+  SourceTitle,
+  WebSearchSourcesItem,
+} from "./WebSearchSourcesListElements.jsx";
+function getItems(sourceItems) {
+  const validSources = Array.isArray(sourceItems)
+    ? sourceItems.filter(Boolean)
+    : [];
+  const sourcesByURL = {};
+  for (const item of validSources) {
+    const url = item?.url || "";
+    if (url) {
+      if (!sourcesByURL[url]) {
+        sourcesByURL[url] = {
+          url,
+          title: item?.title,
+          faviconDomain: item?.faviconDomain,
+          snippets: [],
+        };
+      }
+      if (item?.snippet && !sourcesByURL[url].snippets.includes(item.snippet)) {
+        sourcesByURL[url].snippets.push(item.snippet);
+      }
+      if (!sourcesByURL[url].title && item?.title) {
+        sourcesByURL[url].title = item.title;
+      }
+      if (!sourcesByURL[url].faviconDomain && item?.faviconDomain) {
+        sourcesByURL[url].faviconDomain = item.faviconDomain;
+      }
+    }
+  }
+  return Object.values(sourcesByURL);
+}
+
 export function WebSearchSourcesList({
   sources,
   compact = false,
   emptyState = null,
 }) {
-  const items = (function (sourceItems) {
-    const validSources = Array.isArray(sourceItems)
-      ? sourceItems.filter(Boolean)
-      : [];
-    const sourcesByURL = {};
-    for (const item of validSources) {
-      const url = item?.url || "";
-      if (url) {
-        if (!sourcesByURL[url]) {
-          sourcesByURL[url] = {
-            url,
-            title: item?.title,
-            faviconDomain: item?.faviconDomain,
-            snippets: [],
-          };
-        }
-        if (
-          item?.snippet &&
-          !sourcesByURL[url].snippets.includes(item.snippet)
-        ) {
-          sourcesByURL[url].snippets.push(item.snippet);
-        }
-        if (!sourcesByURL[url].title && item?.title) {
-          sourcesByURL[url].title = item.title;
-        }
-        if (!sourcesByURL[url].faviconDomain && item?.faviconDomain) {
-          sourcesByURL[url].faviconDomain = item.faviconDomain;
-        }
-      }
-    }
-    return Object.values(sourcesByURL);
-  })(sources);
+  const items = getItems(sources);
   return items.length ? (
     <div
       data-element-id="web-search-sources-list"
@@ -52,10 +57,9 @@ export function WebSearchSourcesList({
       )}
     >
       {items.map((item, index) => {
-        let faviconDomain;
         const url = item.url;
         const title = item.title || getHostname(url) || url;
-        faviconDomain = item.faviconDomain || getHostname(url);
+        const faviconDomain = item.faviconDomain || getHostname(url);
         const src = faviconDomain
           ? `https://www.google.com/s2/favicons?domain=${faviconDomain}&sz=64`
           : "";
@@ -73,24 +77,13 @@ export function WebSearchSourcesList({
             )}
             key={url || index}
           >
-            <Anchor
+            <WebSearchSourcesItem
               data-element-id="web-search-sources-item-link"
               href={IsHttpUrl(url) ? url : undefined}
               target="_blank"
               rel="noreferrer"
-              gap="2"
-              flex
-              transition="opacity"
-              alignItems="start"
-              noUnderline
-              group
-              className="hover:opacity-80"
             >
-              <Stack
-                layout="row"
-                align="center"
-                justify="center"
-                rounded="lg"
+              <AvatarFrame
                 overflow="hidden"
                 fixedSize
                 className={
@@ -109,35 +102,21 @@ export function WebSearchSourcesList({
                 ) : (
                   <Text box={compact ? "4" : "5"} />
                 )}
-              </Stack>
+              </AvatarFrame>
               <Stack minZero grow>
-                <Box
-                  tone="grayStrong"
-                  textSize="sm"
-                  weight="medium"
-                  truncate
-                  className={compact ? "" : "font-semibold"}
-                >
+                <SourceTitle className={compact ? "" : "font-semibold"}>
                   {title}
-                </Box>
+                </SourceTitle>
                 <Box tone="grayMuted" textSize="xs" truncate>
                   {hostname || url}
                 </Box>
               </Stack>
               {compact ? null : (
-                <Box
-                  mt="0.5"
-                  tone="grayFaint"
-                  transition="opacity"
-                  ms="auto"
-                  opacity="none"
-                  fixedSize
-                  className="group-hover:opacity-100 dark:text-gray-500"
-                >
+                <SourceOpenIconSlot>
                   <OpenInSquareIcon className="w-4 h-4" />
-                </Box>
+                </SourceOpenIconSlot>
               )}
-            </Anchor>
+            </WebSearchSourcesItem>
             {snippets.length > 0 ? (
               <Box
                 space="1"

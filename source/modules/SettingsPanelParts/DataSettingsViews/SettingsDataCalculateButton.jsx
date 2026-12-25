@@ -1,7 +1,7 @@
 import { ObjectPathPatcher } from "../../ui/ObjectPathPatcher.jsx";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import {
-  message_nDSZq,
+  somethingWentWrongMessage,
   exportSectionOptions,
   exportSectionDataGroups,
   ZipBatchWriter,
@@ -15,8 +15,6 @@ import { IS_TYPINGMIND_MAC_APP } from "../../ChatUtilities.jsx";
 import { readZipEntryAsString } from "../../ChatUtilities.jsx";
 import {
   OpenInNewIcon,
-  ImportIcon,
-  ServerIcon,
   SaveDownloadIcon,
 } from "../../icons/ReactIconsMediumPack.jsx";
 import { i18n as CoreI18n } from "@lingui/core";
@@ -27,16 +25,105 @@ import stableStringify from "fast-json-stable-stringify";
 import { Heading } from "../../components/ui/Heading.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Row } from "../../components/ui/Row.jsx";
-import { WrappingRow } from "../../components/ui/WrappingRow.jsx";
+
 import { Button } from "../../components/ui/Button.jsx";
 import { ActionButton } from "../../components/ui/ActionButton.jsx";
-import { LinkButton } from "../../components/ui/LinkButton.jsx";
-import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
+
 import { RedBlock } from "../../components/common/RedBlock.jsx";
 import { TextLink } from "../../components/ui/TextLink.jsx";
-import { Field } from "../../components/ui/Field.jsx";
+
 import { Box } from "../../components/ui/Box.jsx";
 import { Label } from "../../components/ui/Label.jsx";
+import { ButtonImportIcon } from "../../components/icons/ButtonImportIcon.jsx";
+import { ButtonServerIcon } from "../../components/icons/ButtonServerIcon.jsx";
+import { RaisedTextField } from "../../components/fields/RaisedTextField.jsx";
+import { SettingsSmallButton } from "../../components/buttons/SettingsSmallButton.jsx";
+import {
+  DataSettingsHeading,
+  ExportLogoRow,
+  ExportOptionGrid,
+  SettingsDataCalculateButtonFrame,
+  SettingsDataDeleteAllButton,
+  SettingsDataDeleteConfirmButton,
+  SettingsDataExportOption,
+  SettingsDataImportOpenaiButton,
+} from "./SettingsDataCalculateButtonElements.jsx";
+function getItems(
+  itemsToChunk,
+  { chunkSize = 500, maxJSONSize = 0x6400000 } = {},
+) {
+  if (!Array.isArray(itemsToChunk) || itemsToChunk.length === 0)
+    return itemsToChunk;
+  const chunks = [];
+  let number = 0;
+  for (; number < itemsToChunk.length; ) {
+    let endIndex = Math.min(number + chunkSize, itemsToChunk.length);
+    let sliced = itemsToChunk.slice(number, endIndex);
+    let maxJSONSize2 = sizeof(sliced);
+    for (; maxJSONSize2 > maxJSONSize && sliced.length > 1; ) {
+      endIndex = number + Math.floor(sliced.length / 2);
+      sliced = itemsToChunk.slice(number, endIndex);
+      maxJSONSize2 = sizeof(sliced);
+    }
+    if (maxJSONSize2 > maxJSONSize && sliced.length === 1) {
+      console.warn(
+        `Single item at index ${number} exceeds size limit (${maxJSONSize2} bytes)`,
+      );
+    }
+    chunks.push(sliced);
+    number = endIndex;
+  }
+  return chunks;
+}
+
+function parseImportedChats(items) {
+  if (!items?.length) throw Error("Invalid or empty data");
+  const mapped = items.map((item) => {
+    try {
+      const messages = [];
+      let error = item.mapping[item.current_node];
+      do {
+        const role = error.message.author.role;
+        const content = error.message.content;
+        const joined = content?.parts?.filter(Boolean).join("\n");
+        if (["user", "assistant"].includes(role) && joined) {
+          const createdAt = error.message.create_time
+            ? new Date(1e3 * error.message.create_time)
+            : new Date();
+          const updatedAt = error.update_time
+            ? new Date(1e3 * error.update_time)
+            : createdAt;
+          messages.unshift({
+            id: error.id,
+            role,
+            content: joined,
+            createdAt,
+            updatedAt,
+          });
+        }
+        error = item.mapping[error.parent];
+      } while (error.parent);
+      return {
+        chatID: item.id,
+        chatTitle: item.title,
+        createdAt: new Date(1e3 * item.create_time),
+        updatedAt: new Date(1e3 * (item.update_time || item.create_time)),
+        messages,
+      };
+    } catch (error) {
+      console.error("import from openai failed:", error, item);
+      return {
+        failed: true,
+        item,
+      };
+    }
+  });
+  return {
+    failedChats: mapped.filter((item) => item.failed).map((item) => item.item),
+    validChats: mapped.filter((item) => !item.failed),
+  };
+}
+
 export function SettingsDataCalculateButton({
   title,
   x: isDataCalculated,
@@ -44,43 +131,39 @@ export function SettingsDataCalculateButton({
   setFlag,
   refreshStoredData,
   p: isCalculating,
-  setFlag2,
+  setShowExportSelections,
   eC: isProcessing,
-  setFlag3,
+  setIsProcessing,
   setText,
   onImportData,
   i18n,
-  setFlag4,
+  setShowDeleteConfirmation,
   allowImportFromOpenAI,
-  setFlag5,
-  eb2: showOpenAIExportHelp,
+  setShowOpenAIExportHelp,
+  showOpenAIExportHelp,
   progressText,
-  ef2: showExportSelections,
+  showExportSelections,
   exportSelections,
   setExportSelections,
   setItems,
-  setText2,
+  setProgressText,
   countStoredData,
   setState,
   d: chatRuntimeContext,
   exportedData,
-  setFlag6,
-  ek2: isCopied,
+  setIsCopied,
+  isCopied,
   downloadLinks,
   ec2: showDeleteConfirmation,
   confirmationText,
-  setText3,
+  setConfirmationText,
   clearAllLocalData,
   errorMessage,
   onViewArchivedChats,
 }) {
   return (
     <div>
-      {title ? (
-        <Heading level={3} scale="xl" weight="bold" mb="4">
-          {title}
-        </Heading>
-      ) : null}
+      {title ? <DataSettingsHeading>{title}</DataSettingsHeading> : null}
       {isDataCalculated ? (
         <Stack
           mb="4"
@@ -94,7 +177,7 @@ export function SettingsDataCalculateButton({
           }}
         />
       ) : (
-        <LinkButton
+        <SettingsDataCalculateButtonFrame
           data-element-id="settings-data-calculate-button"
           onClick={() => {
             setFlag(true);
@@ -102,22 +185,18 @@ export function SettingsDataCalculateButton({
               refreshStoredData();
             }, 500);
           }}
-          weight="semibold"
-          layout="inlineRow"
-          gap="2"
-          className="justify-start disabled:text-gray-500 disabled:hover:no-underline"
           disabled={isCalculating}
         >
           {isCalculating ? <LoadingSpinner /> : <span>→</span>}
           <span>
             <Trans id="k4hw1m" /* Click to calculate your data usage */ />
           </span>
-        </LinkButton>
+        </SettingsDataCalculateButtonFrame>
       )}
       <Row my="4" wrapItems gap="2">
         <ActionButton
           data-element-id="settings-data-export-button"
-          onClick={() => setFlag2((wasOpen) => !wasOpen)}
+          onClick={() => setShowExportSelections((wasOpen) => !wasOpen)}
           type="button"
           transition="colors"
           padding="mini"
@@ -133,13 +212,13 @@ export function SettingsDataCalculateButton({
           data-element-id="settings-data-import-button"
           type="button"
           onClick={() => {
-            const element = document.createElement("input");
-            element.type = "file";
-            element.accept = ["application/json", "application/zip"];
-            element.onchange = async (event) => {
+            const inputElement = document.createElement("input");
+            inputElement.type = "file";
+            inputElement.accept = ["application/json", "application/zip"];
+            inputElement.onchange = async (event) => {
               const attachmentsFile = event.target.files[0];
               if (attachmentsFile) {
-                setFlag3(true);
+                setIsProcessing(true);
                 setText("");
                 try {
                   if (
@@ -185,7 +264,7 @@ export function SettingsDataCalculateButton({
                       });
                     } catch (error) {
                       console.error("import error", error);
-                      setText(i18n._(message_nDSZq));
+                      setText(i18n._(somethingWentWrongMessage));
                     }
                   } else {
                     const fileReader = new FileReader();
@@ -198,9 +277,9 @@ export function SettingsDataCalculateButton({
                         });
                       } catch (error) {
                         console.error(error);
-                        setText(i18n._(message_nDSZq));
+                        setText(i18n._(somethingWentWrongMessage));
                       } finally {
-                        setFlag3(false);
+                        setIsProcessing(false);
                       }
                     };
                     fileReader.readAsText(attachmentsFile);
@@ -208,129 +287,56 @@ export function SettingsDataCalculateButton({
                   }
                 } catch (error) {
                   console.error(error);
-                  setText(i18n._(message_nDSZq));
+                  setText(i18n._(somethingWentWrongMessage));
                 } finally {
-                  setFlag3(false);
+                  setIsProcessing(false);
                 }
               }
             };
-            element.click();
+            inputElement.click();
           }}
           transition="colors"
           padding="mini"
           disabledCursor
           disabled={isProcessing}
         >
-          <ImportIcon className="w-4 h-4 me-2" />
+          <ButtonImportIcon />
           <span>
             <Trans id="l3s5ri" /* Import */ />
           </span>
         </ActionButton>
-        <Button
+        <SettingsDataDeleteAllButton
           data-element-id="settings-data-delete-all-button"
           type="button"
-          onClick={() => setFlag4(true)}
-          rounded="md"
-          weight="medium"
-          layout="inlineRow"
-          focusRing
-          transition="colors"
-          scale="sm"
-          padding="mini"
-          border
-          disabledCursor
-          tone="white"
-          line="transparent"
-          shadow="sm"
-          disabledFill="gray"
-          className="bg-orange-600 hover:bg-orange-700 focus:ring-orange-500"
+          onClick={() => setShowDeleteConfirmation(true)}
           disabled={isProcessing}
         >
-          <ServerIcon className="w-4 h-4 me-2" />
+          <ButtonServerIcon />
           <span>
             <Trans id="mP_ptm" /* Delete All Local Data */ />
           </span>
-        </Button>
+        </SettingsDataDeleteAllButton>
         {allowImportFromOpenAI ? (
           <Row fullWidth gap="2" wrapItems>
-            <ActionButton
+            <SettingsDataImportOpenaiButton
               data-element-id="settings-data-import-openai-button"
               type="button"
               onClick={() => {
-                const element = document.createElement("input");
-                element.type = "file";
-                element.accept = "application/json";
-                element.onchange = (event) => {
+                const inputElement = document.createElement("input");
+                inputElement.type = "file";
+                inputElement.accept = "application/json";
+                inputElement.onchange = (event) => {
                   const file = event.target.files[0];
                   if (!file) return;
-                  setFlag3(true);
+                  setIsProcessing(true);
                   setText("");
                   const fileReader = new FileReader();
                   fileReader.onload = (event) => {
                     const targetResult = event.target.result;
                     try {
                       const parsed = JSON.parse(targetResult);
-                      const { failedChats, validChats } = ((items) => {
-                        if (!items?.length)
-                          throw Error("Invalid or empty data");
-                        const mapped = items.map((item) => {
-                          try {
-                            const messages = [];
-                            let error = item.mapping[item.current_node];
-                            do {
-                              const role = error.message.author.role;
-                              const content = error.message.content;
-                              const joined = content?.parts
-                                ?.filter(Boolean)
-                                .join("\n");
-                              if (
-                                ["user", "assistant"].includes(role) &&
-                                joined
-                              ) {
-                                const createdAt = error.message.create_time
-                                  ? new Date(1e3 * error.message.create_time)
-                                  : new Date();
-                                const updatedAt = error.update_time
-                                  ? new Date(1e3 * error.update_time)
-                                  : createdAt;
-                                messages.unshift({
-                                  id: error.id,
-                                  role,
-                                  content: joined,
-                                  createdAt,
-                                  updatedAt,
-                                });
-                              }
-                              error = item.mapping[error.parent];
-                            } while (error.parent);
-                            return {
-                              chatID: item.id,
-                              chatTitle: item.title,
-                              createdAt: new Date(1e3 * item.create_time),
-                              updatedAt: new Date(
-                                1e3 * (item.update_time || item.create_time),
-                              ),
-                              messages,
-                            };
-                          } catch (error) {
-                            console.error(
-                              "import from openai failed:",
-                              error,
-                              item,
-                            );
-                            return {
-                              failed: true,
-                              item,
-                            };
-                          }
-                        });
-                        return {
-                          failedChats: mapped
-                            .filter((item) => item.failed)
-                            .map((item) => item.item),
-                          validChats: mapped.filter((item) => !item.failed),
-                        };
-                      })(parsed);
+                      const { failedChats, validChats } =
+                        parseImportedChats(parsed);
                       onImportData({
                         success: {
                           data: {
@@ -341,29 +347,25 @@ export function SettingsDataCalculateButton({
                       });
                     } catch (error) {
                       console.error(error);
-                      setText(i18n._(message_nDSZq));
+                      setText(i18n._(somethingWentWrongMessage));
                     } finally {
-                      setFlag3(false);
+                      setIsProcessing(false);
                     }
                   };
                   fileReader.readAsText(file);
                 };
-                element.click();
+                inputElement.click();
               }}
-              transition="colors"
-              padding="mini"
-              wrap="nowrap"
-              disabledCursor
               disabled={isProcessing}
             >
-              <ImportIcon className="w-4 h-4 me-2" />
+              <ButtonImportIcon />
               <span>
                 <Trans id="-wwQdk" /* Import From OpenAI */ />
               </span>
-            </ActionButton>
+            </SettingsDataImportOpenaiButton>
             <Button
               data-element-id="settings-data-openai-guide-button"
-              onClick={() => setFlag5((wasOpen) => !wasOpen)}
+              onClick={() => setShowOpenAIExportHelp((wasOpen) => !wasOpen)}
               align="center"
               tone="accentLight"
               hoverTone="accentStrong"
@@ -378,11 +380,11 @@ export function SettingsDataCalculateButton({
           <Heading level={3} weight="bold">
             <Trans id="7ONgDR" /* Export Data From OpenAI */ />
           </Heading>
-          <WrappingRow mt="2" align="center" gapX="6" gapY="2">
+          <ExportLogoRow>
             <img src="/assets/openai-guide/1.png" width={3136} height={1764} />
             <img src="/assets/openai-guide/2.png" width={3136} height={1764} />
             <img src="/assets/openai-guide/3.png" width={3136} height={1764} />
-          </WrappingRow>
+          </ExportLogoRow>
         </Stack>
       )}
       {isProcessing && progressText ? (
@@ -395,15 +397,11 @@ export function SettingsDataCalculateButton({
           <Heading level={3} weight="bold">
             <Trans id="iTDzyV" /* Export Selections */ />
           </Heading>
-          <ResponsiveGrid
+          <ExportOptionGrid
             columns={{
               base: 1,
               xs: 2,
             }}
-            gapX={6}
-            gapY={2}
-            mt="2"
-            fullWidth
           >
             {exportSectionOptions.map((exportSectionOption) => (
               <Label
@@ -412,17 +410,13 @@ export function SettingsDataCalculateButton({
                 spaceX="2"
                 key={exportSectionOption.id}
               >
-                <Field
+                <SettingsDataExportOption
                   data-element-id="settings-data-export-option-checkbox"
                   data-element-key={exportSectionOption.id}
                   type="checkbox"
-                  check="blue"
-                  disabledCursor="default"
-                  className="disabled:bg-gray-400 disabled:hover:bg-gray-400"
                   checked={exportSelections[exportSectionOption.id] ?? false}
                   onChange={() => {
-                    let id;
-                    id = exportSectionOption.id;
+                    const id = exportSectionOption.id;
                     setExportSelections({
                       ...exportSelections,
                       [id]: !(exportSelections[id] ?? true),
@@ -433,14 +427,14 @@ export function SettingsDataCalculateButton({
                 <span>{exportSectionOption.label}</span>
               </Label>
             ))}
-          </ResponsiveGrid>
-          <ActionButton
+          </ExportOptionGrid>
+          <SettingsSmallButton
             data-element-id="settings-data-download-button"
             onClick={() => {
-              setFlag3(true);
+              setIsProcessing(true);
               setItems([]);
               setText("");
-              setText2(
+              setProgressText(
                 CoreI18n._({
                   id: "lWjDDe" /* Preparing export... */,
                 }),
@@ -488,12 +482,12 @@ export function SettingsDataCalculateButton({
                     const filename = `${format(date, "yyyyMMdd_HHmmss")}${text}_export.zip`;
                     const zipBatchWriter = new ZipBatchWriter();
                     if (exportSelections.attachments) {
-                      for (const item of (setText2(
+                      setProgressText(
                         CoreI18n._({
                           id: "HSySZo" /* Preparing attachments... */,
                         }),
-                      ),
-                      await getAllBlobIDs()))
+                      );
+                      for (const item of await getAllBlobIDs())
                         zipBatchWriter.queueFile(
                           `attachments/${item}.blob`,
                           async () => await getBlob(item),
@@ -507,7 +501,7 @@ export function SettingsDataCalculateButton({
                         index += 10
                       ) {
                         const length = blobEntries.length;
-                        setText2(
+                        setProgressText(
                           CoreI18n._({
                             id: "EZadyq" /* Downloading synced files {batchStart}/{syncedAttachmentCount}... */,
                             values: {
@@ -564,46 +558,7 @@ export function SettingsDataCalculateButton({
                       }
                     }
                     if (Array.isArray(exportPayload.data.chats)) {
-                      const items = ((
-                        itemsToChunk,
-                        { chunkSize = 500, maxJSONSize = 0x6400000 } = {},
-                      ) => {
-                        if (
-                          !Array.isArray(itemsToChunk) ||
-                          itemsToChunk.length === 0
-                        )
-                          return itemsToChunk;
-                        const chunks = [];
-                        let number = 0;
-                        for (; number < itemsToChunk.length; ) {
-                          let endIndex = Math.min(
-                            number + chunkSize,
-                            itemsToChunk.length,
-                          );
-                          let sliced = itemsToChunk.slice(number, endIndex);
-                          let maxJSONSize2 = sizeof(sliced);
-                          for (
-                            ;
-                            maxJSONSize2 > maxJSONSize && sliced.length > 1;
-
-                          ) {
-                            endIndex = number + Math.floor(sliced.length / 2);
-                            sliced = itemsToChunk.slice(number, endIndex);
-                            maxJSONSize2 = sizeof(sliced);
-                          }
-                          if (
-                            maxJSONSize2 > maxJSONSize &&
-                            sliced.length === 1
-                          ) {
-                            console.warn(
-                              `Single item at index ${number} exceeds size limit (${maxJSONSize2} bytes)`,
-                            );
-                          }
-                          chunks.push(sliced);
-                          number = endIndex;
-                        }
-                        return chunks;
-                      })(exportPayload.data.chats);
+                      const items = getItems(exportPayload.data.chats);
                       if (items.length > 1) {
                         exportPayload.data.chats = {
                           chunks: [],
@@ -625,7 +580,7 @@ export function SettingsDataCalculateButton({
                       onProgress: (progressEvent) => {
                         const { processed, total, percentage } = progressEvent;
                         if (progressEvent.phase === "processing") {
-                          setText2(
+                          setProgressText(
                             CoreI18n._({
                               id: "C8nTYz" /* Preparing export files {processed}/{total}... */,
                               values: {
@@ -635,7 +590,7 @@ export function SettingsDataCalculateButton({
                             }),
                           );
                         } else {
-                          setText2(
+                          setProgressText(
                             CoreI18n._({
                               id: "9SHEAF" /* Building zip file {percentage}%... */,
                               values: {
@@ -649,25 +604,21 @@ export function SettingsDataCalculateButton({
                   }
                 } catch (error) {
                   console.error(error);
-                  setText(i18n._(message_nDSZq));
+                  setText(i18n._(somethingWentWrongMessage));
                 } finally {
-                  setText2("");
-                  setFlag3(false);
+                  setProgressText("");
+                  setIsProcessing(false);
                 }
               }, 100);
             }}
             type="button"
-            transition="colors"
-            padding="mini"
-            disabledCursor
-            className="mt-3"
             disabled={isProcessing}
           >
             <SaveDownloadIcon className="w-4 h-4 me-2" />
             <span>
               <Trans id="IFNYKF" /* Download File */ />
             </span>
-          </ActionButton>
+          </SettingsSmallButton>
           {exportedData ? (
             <Stack mt="4">
               <RedBlock>
@@ -687,7 +638,7 @@ export function SettingsDataCalculateButton({
                         space: 2,
                       }),
                     );
-                    setFlag6(true);
+                    setIsCopied(true);
                   }}
                 >
                   {isCopied ? (
@@ -748,13 +699,9 @@ export function SettingsDataCalculateButton({
             />
           </Stack>
           <Stack my="2">
-            <Field
+            <RaisedTextField
               data-element-id="settings-data-delete-confirm-input"
               type="text"
-              variant="raisedLight"
-              scale="field"
-              rounded="md"
-              layout="none"
               placeholder={CoreI18n._({
                 id: "lK8-TC" /* Type "{DELETE_ALL_CONFIRM_TEXT}" to confirm */,
                 values: {
@@ -762,27 +709,23 @@ export function SettingsDataCalculateButton({
                 },
               })}
               value={confirmationText}
-              onChange={(event) => setText3(event.target.value)}
+              onChange={(event) => setConfirmationText(event.target.value)}
             />
           </Stack>
-          <ActionButton
+          <SettingsDataDeleteConfirmButton
             data-element-id="settings-data-delete-confirm-button"
             type="button"
             onClick={async () => {
               await clearAllLocalData();
               window.location.reload();
             }}
-            variant="danger"
-            transition="colors"
-            padding="mini"
-            disabledCursor
             disabled={confirmationText !== e3}
           >
-            <ServerIcon className="w-4 h-4 me-2" />
+            <ButtonServerIcon />
             <span>
               <Trans id="lcqFCW" /* Delete everything */ />
             </span>
-          </ActionButton>
+          </SettingsDataDeleteConfirmButton>
         </Stack>
       ) : null}
       {errorMessage && (

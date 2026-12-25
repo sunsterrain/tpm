@@ -1,7 +1,7 @@
 import { cloneValue } from "../ChatUtilities.jsx";
 export function processMessages({ messages, mode }) {
   const list = cloneValue(messages);
-  const options = {
+  const cacheControl = {
     type: "ephemeral",
     ttl: mode,
   };
@@ -12,7 +12,7 @@ export function processMessages({ messages, mode }) {
         {
           type: "text",
           text: listEntry.content,
-          cache_control: options,
+          cache_control: cacheControl,
         },
       ];
       break;
@@ -32,7 +32,7 @@ export function processMessages({ messages, mode }) {
         ) {
           listEntry.content[partIndex] = {
             ...contentPart,
-            cache_control: options,
+            cache_control: cacheControl,
           };
           return list;
         }

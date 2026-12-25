@@ -7,11 +7,15 @@ import { Popover } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { Text } from "../components/ui/Text.jsx";
-import { Paragraph } from "../components/ui/Paragraph.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
-import { PopoverCard } from "../components/ui/PopoverCard.jsx";
+
 import { PopoverTrigger } from "../components/ui/PopoverTrigger.jsx";
+import { ItemsPopoverCard } from "../components/menus/ItemsPopoverCard.jsx";
+import { PopoverEmptyNote } from "../components/text/PopoverEmptyNote.jsx";
+import { PopoverItemButton } from "../components/buttons/PopoverItemButton.jsx";
+import {
+  AgentMemoriesList,
+  MemoriesText,
+} from "./AgentMemoriesPopoverElements.jsx";
 export function AgentMemoriesPopover({ memories = [], showCount = false }) {
   const [memory, setMemory] = useState(null);
   const items = useMemo(
@@ -75,82 +79,45 @@ export function AgentMemoriesPopover({ memories = [], showCount = false }) {
             <BookIcon className="h-4 w-4" />
           </PopoverTrigger>
         )}
-        <PopoverCard
+        <ItemsPopoverCard
           data-element-id="agent-memories-panel"
           anchor="bottom"
-          surface="popup"
-          rounded="xl"
-          padding="2"
           anchorGap="8"
-          layer="60"
-          textSize="sm"
           className="w-[280px]"
         >
-          <Paragraph
-            layout="row"
-            gap="1"
-            px="2"
-            className="pt-1"
-            scale="xs"
-            weight="medium"
-            extraClassName="tracking-tight"
-            tone="soft"
-          >
+          <MemoriesText>
             <span>
               <Trans id="QCEzof" /* Memories */ />
             </span>
             {items.length > 0 ? (
               <Text tone="faint">({items.length})</Text>
             ) : null}
-          </Paragraph>
+          </MemoriesText>
           {items.length === 0 ? (
-            <Paragraph
-              px="2"
-              py="6"
-              layout="center"
-              scale="sm"
-              italic
-              tone="soft"
-            >
+            <PopoverEmptyNote>
               <Trans id="bzsFGp" /* No memories */ />
-            </Paragraph>
+            </PopoverEmptyNote>
           ) : (
-            <Stack
-              as="ul"
-              data-element-id="agent-memories-list"
-              scrollbar
-              mt="2"
-              className="max-h-[7.5rem]"
-              overflow="yAuto"
-            >
+            <AgentMemoriesList as="ul" data-element-id="agent-memories-list">
               {items.map(({ memory, metadata }) => (
                 <li
                   data-element-id="agent-memories-item"
                   data-element-key={memory.id}
                   key={memory.id}
                 >
-                  <Button
+                  <PopoverItemButton
                     data-element-id="agent-memories-item-button"
                     type="button"
                     title={metadata.title}
                     onClick={() => setMemory(memory)}
-                    layout="block"
-                    fullWidth
-                    cursor="pointer"
-                    truncate
-                    rounded="md"
-                    padding="mini"
-                    align="start"
-                    scale="xs"
-                    extraClassName="leading-4 text-slate-700 hover:bg-slate-900/10 dark:text-slate-300 dark:hover:bg-white/10"
                   >
                     {metadata.title}
-                  </Button>
+                  </PopoverItemButton>
                 </li>
               ))}
-            </Stack>
+            </AgentMemoriesList>
           )}
-        </PopoverCard>
+        </ItemsPopoverCard>
       </Popover>
       <MemoryDetailDialog
         memory={memory}

@@ -3,7 +3,7 @@ import {
   useBrowserVoice,
   useBrowserVoiceRate,
   useBrowserVoicePitch,
-  u,
+  useClampedSpeechVolume,
 } from "../SpeechPlayer.jsx";
 import {
   PauseIcon,
@@ -13,7 +13,8 @@ import {
 import { Trans } from "@lingui/react";
 import { useRef, useState } from "react";
 import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
-import { PillButton } from "../../components/ui/PillButton.jsx";
+
+import { SpeechPlayerButton } from "../../components/buttons/SpeechPlayerButton.jsx";
 export function SpeechPlayerPauseButton({
   content,
   onStopped,
@@ -22,7 +23,7 @@ export function SpeechPlayerPauseButton({
   const [browserVoice, setBrowserVoice] = useBrowserVoice();
   const [browserVoiceRate, setBrowserVoiceRate] = useBrowserVoiceRate(1);
   const [browserVoicePitch, setBrowserVoicePitch] = useBrowserVoicePitch(1);
-  const [volume] = u();
+  const [volume] = useClampedSpeechVolume();
   const [playbackState, setPlaybackState] = useState({
     paused: false,
     pending: false,
@@ -89,64 +90,49 @@ export function SpeechPlayerPauseButton({
   return (
     <CenteredRow gap="2" wrapItems>
       {playbackState.speaking && !playbackState.paused && (
-        <PillButton
+        <SpeechPlayerButton
           data-element-id="speech-player-pause-button"
           onClick={() => {
             window.speechSynthesis.pause();
             updateRecord();
           }}
           type="submit"
-          variant="card"
-          layout="rowCenter"
-          gap="2"
-          transition="all"
-          padding="md"
         >
           <PauseIcon className="w-4 h-4" />
           <span>
             <Trans id="IgrLD_" /* Pause */ />
           </span>
-        </PillButton>
+        </SpeechPlayerButton>
       )}
       {playbackState.paused && (
-        <PillButton
+        <SpeechPlayerButton
           data-element-id="speech-player-resume-button"
           onClick={() => {
             window.speechSynthesis.resume();
             updateRecord();
           }}
           type="submit"
-          variant="card"
-          layout="rowCenter"
-          gap="2"
-          transition="all"
-          padding="md"
         >
           <PlayIcon className="w-4 h-4" />
           <span>
             <Trans id="v39wLo" /* Resume */ />
           </span>
-        </PillButton>
+        </SpeechPlayerButton>
       )}
       {playbackState.speaking && (
-        <PillButton
+        <SpeechPlayerButton
           data-element-id="speech-player-stop-button"
           onClick={() => {
             window.speechSynthesis.cancel();
             updateRecord();
           }}
           type="submit"
-          variant="card"
-          layout="rowCenter"
-          gap="2"
-          transition="all"
-          padding="md"
         >
           <SquareSolidIcon className="w-4 h-4" />
           <span>
             <Trans id="ygCKqB" /* Stop */ />
           </span>
-        </PillButton>
+        </SpeechPlayerButton>
       )}
     </CenteredRow>
   );

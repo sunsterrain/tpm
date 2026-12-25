@@ -21,7 +21,7 @@ const TOOLBOX_BUILTIN_LIBRARIES = [
 ];
 const text =
   "Always try to reuse an existing session_id for related work. If the response says sessions are unavailable, each call starts fresh; include all required inputs in every call.";
-const options = {
+const sessionId = {
   type: "string",
   description: `${text} Omit when no suitable session exists. If SESSION_UNAVAILABLE or SESSION_UNSUPPORTED is returned, omit session_id and recreate required state.`,
 };
@@ -78,6 +78,24 @@ const isLowSurrogate = (match, charIndex) => {
   const charCode = match.charCodeAt(charIndex);
   return charCode >= 56320 && charCode <= 57343;
 };
+function truncateToolOutput(match, maxLength = number) {
+  if (typeof match != "string" || match.length <= maxLength) return match;
+  let headLength = Math.floor(maxLength / 2);
+  if (isLowSurrogate(match, headLength)) {
+    headLength--;
+  }
+  let amount = match.length - (maxLength - headLength);
+  if (isLowSurrogate(match, amount)) {
+    amount++;
+  }
+  const cutLength = amount - headLength;
+  return [
+    match.slice(0, headLength),
+    `[Toolbox cut ${cutLength.toLocaleString("en-US")} of ${match.length.toLocaleString("en-US")} characters from the middle of this output: text output is capped at ${OUTPUT_LIMIT_LABEL}. ${OUTPUT_FILE_HINT}]`,
+    match.slice(amount),
+  ].join("\n\n");
+}
+
 const truncateTextsToBudget = (items) => {
   if (
     items.reduce((accumulator, item) => accumulator + item.length, 0) <= number
@@ -94,25 +112,7 @@ const truncateTextsToBudget = (items) => {
     map.set(item, textBudget);
     remainingBudget -= textBudget;
   });
-  return items.map((item, index) =>
-    ((match, maxLength = number) => {
-      if (typeof match != "string" || match.length <= maxLength) return match;
-      let headLength = Math.floor(maxLength / 2);
-      if (isLowSurrogate(match, headLength)) {
-        headLength--;
-      }
-      let amount = match.length - (maxLength - headLength);
-      if (isLowSurrogate(match, amount)) {
-        amount++;
-      }
-      const cutLength = amount - headLength;
-      return [
-        match.slice(0, headLength),
-        `[Toolbox cut ${cutLength.toLocaleString("en-US")} of ${match.length.toLocaleString("en-US")} characters from the middle of this output: text output is capped at ${OUTPUT_LIMIT_LABEL}. ${OUTPUT_FILE_HINT}]`,
-        match.slice(amount),
-      ].join("\n\n");
-    })(item, map.get(index)),
-  );
+  return items.map((item, index) => truncateToolOutput(item, map.get(index)));
 };
 const Toolbox_W = (props) => {
   const filtered = props.filter((prop) => prop?.type === "text");
@@ -194,7 +194,7 @@ Network access is disabled by default and controlled by the Toolbox setting.
           description:
             'Describe what you are doing in 5 words or fewer, in the user\'s language, for the activity status. For example: "Creating the sales chart". Write this field first.',
         },
-        session_id: options,
+        session_id: sessionId,
         code: {
           type: "string",
           description:
@@ -526,7 +526,7 @@ Network access is disabled by default and controlled by the Toolbox setting.
           description:
             'Describe what you are doing in 5 words or fewer, in the user\'s language, for the activity status. For example: "Analyzing the sales data". Write this field first.',
         },
-        session_id: options,
+        session_id: sessionId,
         packages: {
           type: "array",
           items: {
@@ -760,7 +760,7 @@ class RequestFailureError extends Error {
 }
 const pingMcpServer = async (endpoint) => {
   const abortController = new AbortController();
-  const setTimeoutResult = setTimeout(() => abortController.abort(), 5e3);
+  const timeoutID = setTimeout(() => abortController.abort(), 5e3);
   try {
     const response = await fetch(endpoint + "/api/ping", {
       cache: "no-store",
@@ -771,7 +771,7 @@ const pingMcpServer = async (endpoint) => {
   } catch (error) {
     return false;
   } finally {
-    clearTimeout(setTimeoutResult);
+    clearTimeout(timeoutID);
   }
 };
 const fetchSyncFallback = ({ path, init, reason }) => {
@@ -793,59 +793,54 @@ const fetchSyncEndpoint = async ({ path, init = {} }) => {
       reason: "remembered",
     });
   try {
-    const response = await (({ endpoint, path, init }) =>
-      new Promise((resolve, reject) => {
-        const abortController = new AbortController();
-        const signal = init.signal;
-        let isSettled = false;
-        let timer = null;
-        let timer2 = null;
-        const settle = (reject, requestFailureError) => {
+    const response = await new Promise((resolve, reject) => {
+      const abortController = new AbortController();
+      const signal = init.signal;
+      let isSettled = false;
+      let timer = null;
+      let timer2 = null;
+      const settle = (reject, requestFailureError) => {
+        if (!isSettled) {
+          isSettled = true;
+          clearTimeout(timer);
+          clearTimeout(timer2);
+          signal?.removeEventListener("abort", handleEvent);
+          reject(requestFailureError);
+        }
+      };
+      function handleEvent() {
+        abortController.abort(signal.reason);
+      }
+      if (signal?.aborted) {
+        abortController.abort(signal.reason);
+      } else {
+        signal?.addEventListener("abort", handleEvent);
+      }
+      const handleAbortAbortController = (settleReason) => {
+        settle(reject, new RequestFailureError(settleReason));
+        abortController.abort();
+      };
+      const schedulePing = () => {
+        timer = setTimeout(async () => {
+          const pingMcpServerResult = await pingMcpServer(endpoint);
           if (!isSettled) {
-            isSettled = true;
-            clearTimeout(timer);
-            clearTimeout(timer2);
-            signal?.removeEventListener("abort", handleEvent);
-            reject(requestFailureError);
-          }
-        };
-        function handleEvent() {
-          abortController.abort(signal.reason);
-        }
-        if (signal?.aborted) {
-          abortController.abort(signal.reason);
-        } else {
-          signal?.addEventListener("abort", handleEvent);
-        }
-        const handleAbortAbortController = (settleReason) => {
-          settle(reject, new RequestFailureError(settleReason));
-          abortController.abort();
-        };
-        const schedulePing = () => {
-          timer = setTimeout(async () => {
-            const pingMcpServerResult = await pingMcpServer(endpoint);
-            if (!isSettled) {
-              if (pingMcpServerResult) {
-                schedulePing();
-                return;
-              }
-              handleAbortAbortController("timeout");
+            if (pingMcpServerResult) {
+              schedulePing();
+              return;
             }
-          }, 2e4);
-        };
-        schedulePing();
-        timer2 = setTimeout(() => handleAbortAbortController("max_wait"), 6e5);
-        fetch(endpoint + path, {
-          ...init,
-          signal: abortController.signal,
-        }).then(
-          (result) => settle(resolve, result),
-          (error) => settle(reject, error),
-        );
-      }))({
-      endpoint,
-      path,
-      init,
+            handleAbortAbortController("timeout");
+          }
+        }, 2e4);
+      };
+      schedulePing();
+      timer2 = setTimeout(() => handleAbortAbortController("max_wait"), 6e5);
+      fetch(endpoint + path, {
+        ...init,
+        signal: abortController.signal,
+      }).then(
+        (result) => settle(resolve, result),
+        (error) => settle(reject, error),
+      );
     });
     if (!set.has(response.status)) return response;
     reason = `status_${response.status}`;
@@ -883,17 +878,16 @@ const Toolbox = class {
   }
   getChecksumDiff(previousChecksum) {
     const parts = previousChecksum.split("\n");
-    const items = this.getShortIDs();
+    const shortIDs = this.getShortIDs();
     return {
-      extra: items.filter((item) => !parts.includes(item)),
-      missing: parts.filter((part) => !items.includes(part)),
+      extra: shortIDs.filter((item) => !parts.includes(item)),
+      missing: parts.filter((part) => !shortIDs.includes(part)),
     };
   }
 };
 export {
   handleCodeLine,
   truncateTextsToBudget,
-  isAnonymousCloudUser as A,
   readCloudUserFromCookie,
   clampPercent,
 };

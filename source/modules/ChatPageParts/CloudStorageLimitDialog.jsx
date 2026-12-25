@@ -17,11 +17,14 @@ import { Heading } from "../components/ui/Heading.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { Box } from "../components/ui/Box.jsx";
-import { Button } from "../components/ui/Button.jsx";
-import { Field } from "../components/ui/Field.jsx";
-import { Label } from "../components/ui/Label.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
+
 import { Text } from "../components/ui/Text.jsx";
+import {
+  CloudStorageLimitBackButton,
+  CloudStorageLimitDontShowAgainCheckbox,
+  DontShowThisAgainLabel,
+  StorageWarningTile,
+} from "./CloudStorageLimitDialogElements.jsx";
 export function CloudStorageLimitDialog({
   data,
   setData,
@@ -54,35 +57,21 @@ export function CloudStorageLimitDialog({
     >
       {wide ? (
         <Column gap="4">
-          <Button
+          <CloudStorageLimitBackButton
             data-element-id="cloud-storage-limit-back-button"
             onClick={() => setWide(false)}
-            layout="row"
-            tone="body"
-            hoverTone="strong"
-            gap="1"
-            scale="sm"
-            w="fit"
           >
             <ChevronLeftIcon className="w-4 h-4" />
             <Trans id="iH8pgl" /* Back */ />
-          </Button>
+          </CloudStorageLimitBackButton>
           <CloudStorageTitleButtonView showExpandControl={false} />
         </Column>
       ) : (
         <Column gap="4">
           <Row gap="3">
-            <Stack
-              box="10"
-              layout="row"
-              align="center"
-              justify="center"
-              noShrink
-              rounded="full"
-              className="bg-orange-100 dark:bg-orange-900/30"
-            >
+            <StorageWarningTile>
               <WarningTriangleIcon className="w-5 h-5 text-orange-600 dark:text-orange-400" />
-            </Stack>
+            </StorageWarningTile>
             <div>
               <Heading scale="base" weight="semibold" tone="strong">
                 <Trans id="V85c42" /* Cloud Storage Limit Exceeded */ />
@@ -160,29 +149,17 @@ export function CloudStorageLimitDialog({
               <Trans id="6wtQ9G" /* Continue Without Cloud Sync */ />
             </ThemedButton>
           </Column>
-          <Label
-            tone="soft"
-            layout="row"
-            align="center"
-            gap="2"
-            textSize="xs"
-            fitWidth
-            cursor="pointer"
-          >
-            <Field
+          <DontShowThisAgainLabel>
+            <CloudStorageLimitDontShowAgainCheckbox
               data-element-id="cloud-storage-limit-dont-show-again-checkbox"
               type="checkbox"
               checked={dontShowStorageLimitPopup}
               onChange={(event) =>
                 setDontShowStorageLimitPopup(event.target.checked)
               }
-              rounded="sm"
-              lineColor="slate"
-              focusRing="blue"
-              className="dark:border-slate-600 text-blue-600"
             />
             <Trans id="ymq9qt" /* Don't show this again */ />
-          </Label>
+          </DontShowThisAgainLabel>
         </Column>
       )}
     </AppDialog>

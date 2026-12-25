@@ -1,6 +1,6 @@
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { DialogSectionHeading } from "../ui/DialogSectionHeading.jsx";
-import { Description, Label, RadioGroup, Radio } from "@headlessui/react";
+import { Description, RadioGroup, Radio } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { useState } from "react";
 import { MutedText } from "../components/ui/MutedText.jsx";
@@ -8,9 +8,11 @@ import { joinClassNames } from "../ui/joinClassNames.jsx";
 import "../ChatUtilities.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
-import { Row } from "../components/ui/Row.jsx";
+
 import { Text } from "../components/ui/Text.jsx";
-import { InlineRow } from "../components/ui/InlineRow.jsx";
+
+import { DialogButtonRow } from "../components/layout/DialogButtonRow.jsx";
+import { MfaMethodLabel, MfaMethodRadio } from "./MfaMethodChooserElements.jsx";
 function MfaMethodChooser({
   passkeyDomain,
   onChoose,
@@ -80,28 +82,17 @@ function MfaMethodChooser({
           >
             {({ checked }) => (
               <>
-                <InlineRow
+                <MfaMethodRadio
                   aria-hidden="true"
-                  noShrink
-                  rounded="full"
-                  mt="0.5"
-                  box="5"
-                  border
-                  justify="center"
                   fill={checked ? "accent" : "slate"}
                   line={checked ? "blueStrong" : "slateDeep"}
                 >
                   {checked ? (
                     <Text box="2" rounded="full" fill="white" />
                   ) : null}
-                </InlineRow>
+                </MfaMethodRadio>
                 <Text minZero grow>
-                  <Label
-                    as="span"
-                    className="block cursor-pointer font-medium text-slate-900 dark:text-white"
-                  >
-                    {item.title}
-                  </Label>
+                  <MfaMethodLabel as="span">{item.title}</MfaMethodLabel>
                   <Description
                     as="span"
                     className="block break-words text-slate-600 dark:text-slate-400"
@@ -114,14 +105,7 @@ function MfaMethodChooser({
           </Radio>
         ))}
       </RadioGroup>
-      <Row
-        mt="5"
-        className="flex-col-reverse"
-        gap="2"
-        responsiveRow
-        extraClassName="sm:justify-end"
-        align="none"
-      >
+      <DialogButtonRow mt="5">
         <ThemedButton
           data-element-id="mfa-method-cancel-button"
           theme="light-slate"
@@ -135,7 +119,7 @@ function MfaMethodChooser({
         >
           <Trans id="xGVfLh" /* Continue */ />
         </ThemedButton>
-      </Row>
+      </DialogButtonRow>
     </Column>
   );
 }

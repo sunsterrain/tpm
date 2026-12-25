@@ -8,13 +8,17 @@ import { Trans } from "@lingui/react";
 import { useState } from "react";
 import { McpServersSetupConnectorButton } from "./McpServersSetupConnectorButton.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Column } from "../components/ui/Column.jsx";
+
 import { GraySmallNote } from "../components/common/GraySmallNote.jsx";
+import {
+  GraySmallNoteColumn,
+  SetupMcpConnectorSection,
+} from "./SettingsMcpSetupButtonElements.jsx";
 export function SettingsMcpSetupButton({ onPluginShortcutClick }) {
   const { savedMCPConnectorDetails } = useMcpConnector();
   const [isOpen, setIsOpen] = useState(false);
   return (
-    <Column align="start" justify="start" gap="4" fullHeight>
+    <GraySmallNoteColumn>
       <GraySmallNote>
         <Trans
           id="cBimSo" /* MCP enables LLMs to access custom tools and services. */
@@ -28,14 +32,7 @@ export function SettingsMcpSetupButton({ onPluginShortcutClick }) {
           />
         </Stack>
       ) : (
-        <Stack
-          growToFill
-          layout="row"
-          align="center"
-          justify="start"
-          fullWidth
-          py="10"
-        >
+        <SetupMcpConnectorSection>
           <ThemedButton
             data-element-id="settings-mcp-setup-button"
             onClick={() => {
@@ -47,11 +44,11 @@ export function SettingsMcpSetupButton({ onPluginShortcutClick }) {
               <Trans id="8jseD1" /* Setup MCP Connector */ />
             </span>
           </ThemedButton>
-        </Stack>
+        </SetupMcpConnectorSection>
       )}
       <AppDialog
         data-element-id="settings-mcp-setup-dialog"
-        wide2={true}
+        extraWide={true}
         open={isOpen}
         setOpen={setIsOpen}
         showCloseButton={false}
@@ -62,6 +59,6 @@ export function SettingsMcpSetupButton({ onPluginShortcutClick }) {
           }}
         />
       </AppDialog>
-    </Column>
+    </GraySmallNoteColumn>
   );
 }

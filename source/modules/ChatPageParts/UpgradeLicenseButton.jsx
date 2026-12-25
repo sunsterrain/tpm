@@ -3,7 +3,7 @@ import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import {
   useLicenseKey,
-  messageFWsBTs,
+  somethingWentWrongMessage,
   initializePaddle,
 } from "../ChatPage.jsx";
 import {
@@ -24,10 +24,10 @@ export function UpgradeLicenseButton() {
   const { i18n, _ } = useLingui();
   const [licenseKey] = useLicenseKey("");
   const [isDisabled, setIsDisabled] = useState(false);
-  const [state, setState] = useState(null);
+  const [errorMessage, setErrorMessage] = useState(null);
   const handleClick = async () => {
     setIsDisabled(true);
-    setState("");
+    setErrorMessage("");
     try {
       const response = await fetch("/api/upgrade-license", {
         body: JSON.stringify({
@@ -40,17 +40,17 @@ export function UpgradeLicenseButton() {
       });
       if (response.status >= 400) {
         const responseData = await response.json();
-        setState(
+        setErrorMessage(
           handleI18nMessage({
             i18n,
             message: responseData.userMessage,
-          }) || i18n._(messageFWsBTs),
+          }) || i18n._(somethingWentWrongMessage),
         );
         setIsDisabled(false);
         return;
       }
       if (!response.ok) {
-        setState(i18n._(messageFWsBTs));
+        setErrorMessage(i18n._(somethingWentWrongMessage));
         setIsDisabled(false);
         return;
       }
@@ -113,11 +113,11 @@ export function UpgradeLicenseButton() {
         });
       } else if (dataEntry.url) window.location.href = dataEntry.url;
       else {
-        setState(i18n._(messageFWsBTs));
+        setErrorMessage(i18n._(somethingWentWrongMessage));
         console.error("Unexpected response from server", dataEntry);
       }
     } catch (error) {
-      setState(i18n._(messageFWsBTs));
+      setErrorMessage(i18n._(somethingWentWrongMessage));
       console.error(error);
     }
     setIsDisabled(false);
@@ -139,9 +139,9 @@ export function UpgradeLicenseButton() {
           <ArrowRightIcon className="w-4 h-4" />
         )}
       </ThemedButton>
-      {state && (
+      {errorMessage && (
         <Box tone="danger" textSize="sm">
-          {state}
+          {errorMessage}
         </Box>
       )}
     </div>

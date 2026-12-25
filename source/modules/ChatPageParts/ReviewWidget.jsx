@@ -19,11 +19,38 @@ import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Heading } from "../components/ui/Heading.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
-import { IconButton } from "../components/ui/IconButton.jsx";
+
 import { joinClassNames } from "../ui/joinClassNames.jsx";
-import { Anchor } from "../components/ui/Anchor.jsx";
-import { Box } from "../components/ui/Box.jsx";
-import { Button } from "../components/ui/Button.jsx";
+
+import { ExperienceRatingButton } from "../components/buttons/ExperienceRatingButton.jsx";
+import {
+  GoodRow,
+  HowsTypingMindWorkingForYouHeading,
+  ReviewDivider,
+  ReviewWidgetCloseButton,
+  ReviewWidgetIdeasLink,
+  ReviewWidgetPanel,
+  ReviewWidgetSnoozeButton,
+  ShareYourExperienceCard,
+  ShareYourExperienceHeading,
+} from "./ReviewWidgetElements.jsx";
+function canAskForReview(reviewState) {
+  if (reviewState.reviewLinkCreatedCount >= 10) return false;
+  const snoozedAt =
+    reviewState.snoozedAt && new Date(reviewState.snoozedAt).getTime();
+  const lastReviewLinkCreatedAt =
+    reviewState.lastReviewLinkCreatedAt &&
+    new Date(reviewState.lastReviewLinkCreatedAt).getTime();
+  if (snoozedAt && snoozedAt > lastReviewLinkCreatedAt) {
+    if (Date.now() < snoozedAt + 6048e5) return false;
+  } else if (
+    lastReviewLinkCreatedAt &&
+    Date.now() - lastReviewLinkCreatedAt < 2592e6
+  )
+    return false;
+  return true;
+}
+
 export const ReviewWidget = ({ requestShowTip }) => {
   const chatRuntimeContext = useChatRuntimeContext();
   const [reviewMetrics, setReviewMetrics] = useReviewMetrics({});
@@ -39,22 +66,7 @@ export const ReviewWidget = ({ requestShowTip }) => {
       if (
         chatRuntimeContext?.lastVerifiedToken &&
         !managed &&
-        ((reviewState) => {
-          if (reviewState.reviewLinkCreatedCount >= 10) return false;
-          const snoozedAt =
-            reviewState.snoozedAt && new Date(reviewState.snoozedAt).getTime();
-          const lastReviewLinkCreatedAt =
-            reviewState.lastReviewLinkCreatedAt &&
-            new Date(reviewState.lastReviewLinkCreatedAt).getTime();
-          if (snoozedAt && snoozedAt > lastReviewLinkCreatedAt) {
-            if (Date.now() < snoozedAt + 6048e5) return false;
-          } else if (
-            lastReviewLinkCreatedAt &&
-            Date.now() - lastReviewLinkCreatedAt < 2592e6
-          )
-            return false;
-          return true;
-        })(reviewMetrics) &&
+        canAskForReview(reviewMetrics) &&
         !((await countUserChats()) < 10)
       ) {
         try {
@@ -110,35 +122,20 @@ export const ReviewWidget = ({ requestShowTip }) => {
   if (!chatRuntimeContext?.lastVerifiedToken || managed) return null;
   return (
     <Transition show={!!src}>
-      <Box
+      <ReviewWidgetPanel
         data-element-id="review-widget-panel"
-        toast="slideUp"
-        edges="bottomEnd"
-        position="fixed"
-        padding="4"
-        paddingSm="0"
-        layer="100"
-        maxWidth="full"
-        duration="300"
         className={joinClassNames(
           "sm:pb-6 sm:pe-6 data-[leave]:data-[closed]:translate-y-[calc(100%+100px)]",
           !isFrameLoaded && src && "!duration-0 opacity-0 pointer-events-none",
           showHeading ? "w-[550px]" : "w-[400px]",
         )}
       >
-        <Box
-          position="relative"
-          padding="4"
-          rounded="xl"
-          tone="white"
-          shadow="xl"
-          className="bg-[#4380FF]"
-        >
+        <ShareYourExperienceCard>
           <SplitRow>
             {showHeading ? (
-              <Heading level={3} scale="lg" fullWidth layout="center">
+              <ShareYourExperienceHeading>
                 <Trans id="I5kQvS" /* Share your experience 👇 */ />
-              </Heading>
+              </ShareYourExperienceHeading>
             ) : (
               <Row>
                 <img
@@ -157,7 +154,7 @@ export const ReviewWidget = ({ requestShowTip }) => {
                 </div>
               </Row>
             )}
-            <Button
+            <ReviewWidgetCloseButton
               data-element-id="review-widget-close-button"
               onClick={() => {
                 setSrc(null);
@@ -165,27 +162,16 @@ export const ReviewWidget = ({ requestShowTip }) => {
                   trackVercelEvent("close-review-widget");
                 }
               }}
-              rounded="full"
-              padding="icon"
-              tone="white"
-              hoverFill="whitePlain"
-              hoverTone="blackPlain"
               className={joinClassNames(
                 "duration-200",
                 showHeading && "absolute end-4",
               )}
             >
               <CloseThinIcon size={20} />
-            </Button>
+            </ReviewWidgetCloseButton>
           </SplitRow>
           <Row justify="center" align="none">
-            <Box
-              my="4"
-              borderTop
-              line="medium"
-              opacity="half"
-              className="w-1/4"
-            />
+            <ReviewDivider />
           </Row>
           <Stack
             rounded="lg"
@@ -205,7 +191,7 @@ export const ReviewWidget = ({ requestShowTip }) => {
             />
             {showHeading && (
               <Row justify="center" mt="2" align="none">
-                <IconButton
+                <ReviewWidgetSnoozeButton
                   data-element-id="review-widget-snooze-button"
                   onClick={async () => {
                     setReviewMetrics((previousReviewMetrics) => ({
@@ -216,16 +202,12 @@ export const ReviewWidget = ({ requestShowTip }) => {
                     trackVercelEvent("snooze-review-widget");
                   }}
                   type="button"
-                  tone="whiteSoft"
-                  hoverTone="white"
-                  layout="row"
-                  gap="1"
                 >
                   <ClockIcon />
                   <span>
                     <Trans id="y_AqEB" /* Remind me later */ />
                   </span>
-                </IconButton>
+                </ReviewWidgetSnoozeButton>
               </Row>
             )}
           </Stack>
@@ -236,51 +218,39 @@ export const ReviewWidget = ({ requestShowTip }) => {
                   id="kIKiOK" /* Your sastifaction is our top priority! */
                 />
               </Paragraph>
-              <Heading level={3} mt="1" scale="lg" weight="medium">
+              <HowsTypingMindWorkingForYouHeading>
                 <Trans id="N3Bw7K" /* How's TypingMind working for you? */ />
-              </Heading>
-              <Row justify="center" gap="4" mt="4" align="none">
+              </HowsTypingMindWorkingForYouHeading>
+              <GoodRow>
                 <Column align="center" gap="1">
-                  <Button
+                  <ExperienceRatingButton
                     data-element-id="review-widget-good-experience-button"
                     onClick={() => {
                       setShowHeading(true);
                       trackVercelEvent("good-experience-feedback");
                     }}
-                    layout="rowCenter"
-                    box="12"
-                    rounded="md"
-                    hoverFill="whitePlain"
-                    hoverTone="blackPlain"
-                    className="bg-white/25 duration-300"
                   >
                     <SmileIcon size={32} />
-                  </Button>
+                  </ExperienceRatingButton>
                   <Text scale="sm">
                     <Trans id="OEEQKT" /* Good */ />
                   </Text>
                 </Column>
                 <Column align="center" gap="1">
-                  <Button
+                  <ExperienceRatingButton
                     data-element-id="review-widget-bad-experience-button"
                     onClick={() => {
                       setShowColumn(true);
                       trackVercelEvent("bad-experience-feedback");
                     }}
-                    layout="rowCenter"
-                    box="12"
-                    rounded="md"
-                    hoverFill="whitePlain"
-                    hoverTone="blackPlain"
-                    className="bg-white/25 duration-300"
                   >
                     <FrownIcon size={32} />
-                  </Button>
+                  </ExperienceRatingButton>
                   <Text scale="sm">
                     <Trans id="-f5Tkb" /* Bad */ />
                   </Text>
                 </Column>
-              </Row>
+              </GoodRow>
             </Stack>
           )}
           {showColumn ? (
@@ -293,34 +263,20 @@ export const ReviewWidget = ({ requestShowTip }) => {
                   id="J59eBU" /* Let us know how we can make your experience better. */
                 />
               </Paragraph>
-              <Anchor
+              <ReviewWidgetIdeasLink
                 data-element-id="review-widget-ideas-link"
                 onClick={() => {
                   setSrc(null);
                 }}
                 href="https://typingmind.com/ideas"
                 target="_blank"
-                layout="row"
-                tone="white"
-                scale="sm"
-                weight="medium"
-                gap="2"
-                truncate
-                rounded="md"
-                mt="4"
-                px="3"
-                py="2"
-                fullWidth
-                transition="colors"
-                justify="center"
-                className="sm:justify-normal sm:w-fit bg-black/80 hover:bg-black focus-visible:outline-offset-4 focus-visible:outline-blue-600 disabled:bg-gray-400"
               >
                 <Trans id="LDzfVJ" /* Send Feedback */ />
-              </Anchor>
+              </ReviewWidgetIdeasLink>
             </Column>
           ) : null}
-        </Box>
-      </Box>
+        </ShareYourExperienceCard>
+      </ReviewWidgetPanel>
     </Transition>
   );
 };

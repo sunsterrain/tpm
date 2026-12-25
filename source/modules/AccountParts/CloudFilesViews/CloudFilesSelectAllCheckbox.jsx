@@ -3,7 +3,7 @@ import { ChevronLeftIcon } from "../../icons/ChevronLeftIcon.jsx";
 import { ConfirmationButton } from "../../ui/ConfirmationButton.jsx";
 import { WarningTriangleIcon } from "../../icons/WarningTriangleIcon.jsx";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
-import { DownloadIcon } from "../../icons/DownloadIcon.jsx";
+
 import "../../icons/ChevronDownIcon.jsx";
 import {
   DoubleChevronLeftIcon,
@@ -19,7 +19,7 @@ import range from "lodash/range";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
 import { Row } from "../../components/ui/Row.jsx";
-import { WrappingRow } from "../../components/ui/WrappingRow.jsx";
+
 import { DividedTable } from "../../components/common/DividedTable.jsx";
 import { RelativePaddedHeaderCell } from "../../components/common/RelativePaddedHeaderCell.jsx";
 import { SemiboldHeaderCell } from "../../components/common/SemiboldHeaderCell.jsx";
@@ -36,8 +36,17 @@ import { SortIndicator } from "../../components/common/SortIndicator.jsx";
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
 import { Anchor } from "../../components/ui/Anchor.jsx";
 import { Button } from "../../components/ui/Button.jsx";
-import { Field } from "../../components/ui/Field.jsx";
+
 import { TableCell } from "../../components/ui/TableCell.jsx";
+import { CheckboxField } from "../../components/fields/CheckboxField.jsx";
+import { FileTableCell } from "../../components/common/FileTableCell.jsx";
+import { LoadingOverlay } from "../../components/layout/LoadingOverlay.jsx";
+import {
+  CloudFilesOpenButton,
+  FileActionLinks,
+  FileDownloadIcon,
+  Showing00To11ORow,
+} from "./CloudFilesSelectAllCheckboxElements.jsx";
 export function CloudFilesSelectAllCheckbox({
   isBusy,
   length,
@@ -48,15 +57,15 @@ export function CloudFilesSelectAllCheckbox({
   sort,
   matches,
   selectedFiles,
-  updateSelectedFiles2,
+  toggleSelectedFile,
   id,
   setState,
   handleScheduleSync,
   y: pendingFileID,
   setPendingFileID,
-  handleScheduleSync2,
+  deleteCloudFiles,
   p: busyFileID,
-  setState2,
+  setDeletingFileID,
   handleScheduleSync3,
   count,
   totalCount,
@@ -70,17 +79,11 @@ export function CloudFilesSelectAllCheckbox({
           <thead>
             <tr>
               <RelativePaddedHeaderCell scope="col">
-                <Field
+                <CheckboxField
                   data-element-id="cloud-files-select-all-checkbox"
                   disabled={isBusy}
                   type="checkbox"
                   centered
-                  focusLine="none"
-                  variant="soft"
-                  scale="box"
-                  rounded="lg"
-                  layout="none"
-                  plainLook
                   disabledOpacity="50"
                   checked={length === files.length}
                   onChange={(event) => {
@@ -155,26 +158,20 @@ export function CloudFilesSelectAllCheckbox({
                     ? "bg-slate-900/10 dark:bg-white/10"
                     : "hover:bg-slate-900/5 dark:hover:bg-white/5",
                 )}
-                onClick={() => updateSelectedFiles2(item.id)}
+                onClick={() => toggleSelectedFile(item.id)}
                 key={item.id}
               >
                 <RelativePaddedCell>
-                  <Field
+                  <CheckboxField
                     data-element-id="cloud-files-select-checkbox"
                     disabled={isBusy}
                     type="checkbox"
                     centered
-                    focusLine="none"
-                    variant="soft"
-                    scale="box"
-                    rounded="lg"
-                    layout="none"
-                    plainLook
                     disabledOpacity="50"
                     checked={selectedFiles[item.id]}
                     onChange={(event) => {
                       event.stopPropagation();
-                      updateSelectedFiles2(item.id);
+                      toggleSelectedFile(item.id);
                     }}
                   />
                 </RelativePaddedCell>
@@ -200,7 +197,7 @@ export function CloudFilesSelectAllCheckbox({
                         let match;
                         return (
                           <Row gapX="3">
-                            <Button
+                            <CloudFilesOpenButton
                               data-element-id="cloud-files-open-button"
                               onClick={(event) => {
                                 event.stopPropagation();
@@ -209,13 +206,9 @@ export function CloudFilesSelectAllCheckbox({
                                 }
                               }}
                               disabled={!blobURL}
-                              hoverFill="glassSoft"
-                              rounded="full"
-                              padding="icon"
-                              fadedWhenDisabled
                             >
-                              <DownloadIcon className="w-4 h-4 shrink-0 text-slate-600 dark:text-slate-400" />
-                            </Button>
+                              <FileDownloadIcon />
+                            </CloudFilesOpenButton>
                             {item.contentType?.startsWith("image") ? (
                               blobURL ? (
                                 <div>
@@ -290,13 +283,7 @@ export function CloudFilesSelectAllCheckbox({
                     : new Date(item.syncedAt).toLocaleString()}
                 </MutedTableCell>
                 {matches ? (
-                  <TableCell
-                    tone="soft"
-                    scale="sm"
-                    nowrap
-                    padding="3"
-                    className="min-w-[160px]"
-                  >
+                  <FileTableCell className="min-w-[160px]">
                     <Row justify="end" gap="3">
                       <Stack position="relative">
                         {id === item.id ? (
@@ -346,7 +333,7 @@ export function CloudFilesSelectAllCheckbox({
                             onClick={async (event) => {
                               event.stopPropagation();
                               setPendingFileID(item.id);
-                              await handleScheduleSync2([item]);
+                              await deleteCloudFiles([item]);
                               setPendingFileID(null);
                             }}
                           >
@@ -355,26 +342,15 @@ export function CloudFilesSelectAllCheckbox({
                         )}
                       </Stack>
                     </Row>
-                  </TableCell>
+                  </FileTableCell>
                 ) : (
-                  <TableCell
-                    tone="soft"
-                    scale="sm"
-                    nowrap
-                    padding="3"
-                    className="min-w-[80px]"
-                  >
+                  <FileTableCell className="min-w-[80px]">
                     <Row justify="end">
                       <Stack position="relative">
                         {busyFileID === item.id && (
-                          <CenteredRow
-                            fullWidth
-                            position="absolute"
-                            fullHeight
-                            edges="topStart"
-                          >
+                          <LoadingOverlay>
                             <LoadingSpinner />
-                          </CenteredRow>
+                          </LoadingOverlay>
                         )}
                         <ConfirmationButton
                           data-element-id="cloud-files-delete-button"
@@ -383,30 +359,23 @@ export function CloudFilesSelectAllCheckbox({
                           opacity={busyFileID === item.id ? "none" : undefined}
                           disabled={isBusy}
                           onConfirmed={async () => {
-                            setState2(item.id);
+                            setDeletingFileID(item.id);
                             await handleScheduleSync3([item]);
-                            setState2(null);
+                            setDeletingFileID(null);
                           }}
                         >
                           <Trans id="cnGeoo" /* Delete */ />
                         </ConfirmationButton>
                       </Stack>
                     </Row>
-                  </TableCell>
+                  </FileTableCell>
                 )}
               </tr>
             ))}
           </DividedTableBody>
         </DividedTable>
       </Stack>
-      <WrappingRow
-        gap="2"
-        align="center"
-        justify="between"
-        padding="3"
-        borderTop
-        line="glass"
-      >
+      <Showing00To11ORow>
         <SlateBodyParagraph>
           <Trans
             id="pRcxFW"
@@ -422,7 +391,7 @@ export function CloudFilesSelectAllCheckbox({
             }}
           />
         </SlateBodyParagraph>
-        <Stack tone="bodyLight" layout="row" gapX="5" ms="auto">
+        <FileActionLinks>
           <TextButton
             data-element-id="cloud-files-first-page-button"
             onClick={() => changePage(0)}
@@ -468,8 +437,8 @@ export function CloudFilesSelectAllCheckbox({
           >
             <DoubleChevronRightIcon className="h-3.5 w-3.5 shrink-0" />
           </TextButton>
-        </Stack>
-      </WrappingRow>
+        </FileActionLinks>
+      </Showing00To11ORow>
     </div>
   );
 }

@@ -11,18 +11,18 @@ export async function searchChats(text, { limit = 50, onFilter } = {}) {
     onFilter || (() => true),
   );
   filtered.sort((left, right) => right.updatedAt - left.updatedAt);
-  const options = {};
+  const highlighted = {};
   const items = [];
   for (const item of filtered) {
     if (items.length >= limit) break;
     const chatSearchMatch = getChatSearchMatch(item, searchRegex);
     if (chatSearchMatch) {
-      options[item.id || item.chatID] = chatSearchMatch;
+      highlighted[item.id || item.chatID] = chatSearchMatch;
       items.push(item);
     }
   }
   return {
     filteredChats: normalizeChats(items),
-    highlighted: options,
+    highlighted,
   };
 }

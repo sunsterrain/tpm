@@ -178,7 +178,7 @@ import { translateApiSettingText } from "./ProviderSettingsParts/handleI18nText.
 import "./ProviderSettingsParts/ProviderSettingsSecretEditButton.jsx";
 import "./ProviderSettingsParts/ProviderSettingsFieldToggle.jsx";
 import { ProviderSettingsCardEditButton as ProviderSettingsCardEditButtonView } from "./ProviderSettingsParts/ProviderSettingsCardEditButton.jsx";
-const messageM_zVUp = {
+const unableToSaveProviderSettingsMessage = {
   id: "m-zVUp" /* Unable to save provider settings. Please try again. */,
 };
 import { ProviderSettingsList as ProvidersProviderSettingsView } from "./ProviderSettingsParts/ProviderSettingsList.jsx";
@@ -187,16 +187,19 @@ import { CenteredActions } from "./components/ui/CenteredActions.jsx";
 import { TextLink } from "./components/ui/TextLink.jsx";
 import { StrokePath } from "./components/ui/StrokePath.jsx";
 import { SvgIcon } from "./components/ui/SvgIcon.jsx";
-import { Box } from "./components/ui/Box.jsx";
-import { List } from "./components/ui/List.jsx";
+
 import { SummaryLine } from "./components/ui/SummaryLine.jsx";
-const useProviderSettings2 = createPersistedState("useProviderSettings");
-const messageMLMCnb = {
+import {
+  ProviderApiKeyNote,
+  ProviderBillingChecklist,
+} from "./ProviderSettingsElements.jsx";
+const useStoredProviderSettings = createPersistedState("useProviderSettings");
+const couldNotConnectToApiFromMessage = {
   id: "MLMCnb" /* Could not connect to the API from your browser. This could be a network issue or adblock.... */,
 };
 function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
   const { i18n } = useLingui();
-  const [providerSettings, setProviderSettings] = useProviderSettings2({});
+  const [providerSettings, setProviderSettings] = useStoredProviderSettings({});
   const {
     providers,
     getProviderSettingsByID,
@@ -265,7 +268,7 @@ function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
         handleI18nMessage({
           i18n,
           message: error?.message,
-        }) || i18n._(messageMLMCnb),
+        }) || i18n._(couldNotConnectToApiFromMessage),
       );
     }
   };
@@ -288,22 +291,14 @@ function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
     <div>
       <Stack mb="4">
         {isAPIKeyOptional ? (
-          <Box
-            padding="2"
-            rounded="md"
-            textSize="xs"
-            my="4"
-            tone="white"
-            fill="green"
-            className="shadow"
-          >
+          <ProviderApiKeyNote>
             <Trans
               id="Gnota0"
               /* <0>Note:</0> Enter API Key is optional. You have access to some free models by default. On... */ components={{
                 0: <b />,
               }}
             />
-          </Box>
+          </ProviderApiKeyNote>
         ) : null}
         <Stack textSize="sm" my="4">
           <Trans
@@ -329,7 +324,7 @@ function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
               <SummaryLine my="4" cursor="pointer" underlineOnHover>
                 <Trans id="1xrXA1" /* API Key not working? Click Here. */ />
               </SummaryLine>
-              <List space="4" textAlign="start" ps="4" marker="disc">
+              <ProviderBillingChecklist>
                 <li>
                   <Trans
                     id="OpIDIK"
@@ -351,7 +346,7 @@ function ProviderSettings({ isAPIKeyOptional, onCompleted }) {
                     id="tOO5PC" /* A ChatGPT Plus Subscription is NOT needed. */
                   />
                 </li>
-              </List>
+              </ProviderBillingChecklist>
             </details>
           </Stack>
           <Stack textAlign="center">
@@ -384,7 +379,7 @@ export {
   API_KEY_USED_FOR_PATTERN,
   API_ENDPOINT_USED_FOR_PATTERN,
   ROUTE_THROUGH_TYPINGMIND_PATTERN,
-  messageM_zVUp,
+  unableToSaveProviderSettingsMessage,
 };
 export { ApiKeysEncryptCheckboxView };
 export { translateApiSettingText as handleI18nText };

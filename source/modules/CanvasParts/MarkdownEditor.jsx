@@ -20,7 +20,6 @@ import {
   LinkNode,
   CustomBlockNode,
   RichTextPlugin,
-  ContentEditable,
   LexicalErrorBoundary,
   MarkdownShortcutPlugin,
   HistoryPlugin,
@@ -42,8 +41,12 @@ import { Column } from "../components/ui/Column.jsx";
 import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { Heading } from "../components/ui/Heading.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
-import { Box } from "../components/ui/Box.jsx";
-import { TextAreaField } from "../components/ui/TextAreaField.jsx";
+
+import {
+  MarkdownEditorRawText,
+  MarkdownEditorRichInput,
+  MarkdownEditorRichPanel,
+} from "./MarkdownEditorElements.jsx";
 export const MarkdownEditor = ({
   defaultValue,
   value,
@@ -61,16 +64,16 @@ export const MarkdownEditor = ({
     lastEdit: null,
   });
   const [isRaw, setIsRaw] = useState(false);
-  const [state, setState] = useState(null);
+  const [pendingNormalize, setPendingNormalize] = useState(null);
   const setOpen = () => {
-    setState(null);
+    setPendingNormalize(null);
     setIsRaw(true);
   };
   const [localContent, setLocalContent] = useState(value ?? defaultValue);
   const rawContent = value ?? localContent;
   const handleNormalizationWarning = useCallback(
     (onContinue) => {
-      setState({
+      setPendingNormalize({
         onContinue,
         source: rawContent,
       });
@@ -93,7 +96,7 @@ export const MarkdownEditor = ({
       textareaRef.current?.focus();
     }
   };
-  const [count, setCount] = useState(0);
+  const [editorKey, setEditorKey] = useState(0);
   return (
     <Column
       className={joinClassNames(className)}
@@ -152,7 +155,7 @@ export const MarkdownEditor = ({
         />
         <AppDialog
           data-element-id="markdown-editor-normalize-dialog"
-          open={!!state}
+          open={!!pendingNormalize}
           setOpen={setOpen}
           showCloseButton={false}
         >
@@ -176,10 +179,10 @@ export const MarkdownEditor = ({
               <ThemedButton
                 data-element-id="markdown-editor-continue-button"
                 onClick={() => {
-                  if (state?.source === rawContent) {
-                    state.onContinue();
+                  if (pendingNormalize?.source === rawContent) {
+                    pendingNormalize.onContinue();
                   }
-                  setState(null);
+                  setPendingNormalize(null);
                 }}
               >
                 <Trans id="H6igrZ" /* Convert and continue */ />
@@ -188,7 +191,7 @@ export const MarkdownEditor = ({
           </Stack>
         </AppDialog>
         {isRaw ? (
-          <TextAreaField
+          <MarkdownEditorRawText
             data-element-id="markdown-editor-raw-textarea"
             ref={textareaRef}
             aria-label={i18n._({
@@ -222,36 +225,20 @@ export const MarkdownEditor = ({
               };
               handleChange(event.target.value);
             }}
-            fullWidth
-            text="sm"
-            fixedSize
-            fill="clear"
-            mt="4"
-            mono
-            noBorder
-            p="2"
-            className="min-h-[240px] grow text-inherit outline-none focus:ring-0"
           />
         ) : null}
         <RichTextPlugin
           contentEditable={
-            <Box
+            <MarkdownEditorRichPanel
               data-element-id="markdown-editor-rich-panel"
               ref={editorRef}
-              position="relative"
-              mt="4"
-              growToFill
               hidden={isRaw}
-              className="markdown-editor"
               onClick={() => {
-                setCount((previousCount) => previousCount + 1);
+                setEditorKey((previousCount) => previousCount + 1);
               }}
             >
-              <ContentEditable
-                data-element-id="markdown-editor-rich-input"
-                className="markdown-editor-content isolate prose outline-none p-2 dark:prose-invert break-words prose-sm tm-table !max-w-none"
-              />
-            </Box>
+              <MarkdownEditorRichInput data-element-id="markdown-editor-rich-input" />
+            </MarkdownEditorRichPanel>
           }
           ErrorBoundary={LexicalErrorBoundary}
         />
@@ -259,12 +246,12 @@ export const MarkdownEditor = ({
           rawContent={rawContent}
           onChange={handleChange}
           maxLength={maxLength}
-          enabled={!isRaw && !state}
+          enabled={!isRaw && !pendingNormalize}
           onNormalizationWarning={handleNormalizationWarning}
         />
         <MarkdownShortcutPlugin transformers={canvasMarkdownTransformers} />
         <HistoryPlugin />
-        {isRaw ? null : <AutoFocusPlugin key={count} />}
+        {isRaw ? null : <AutoFocusPlugin key={editorKey} />}
         <TablePlugin hasCellMerge={false} hasCellBackgroundColor={false} />
         <ListPlugin />
         <LinkPlugin />

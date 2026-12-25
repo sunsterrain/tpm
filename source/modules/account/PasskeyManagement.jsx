@@ -9,7 +9,7 @@ import { TextLinkButton } from "../components/ui/TextLinkButton.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
 import "../ChatUtilities.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Column } from "../components/ui/Column.jsx";
+
 import { Row } from "../components/ui/Row.jsx";
 import { TermLabel } from "../components/common/TermLabel.jsx";
 import { TermValue } from "../components/common/TermValue.jsx";
@@ -17,6 +17,7 @@ import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { Box } from "../components/ui/Box.jsx";
 import { List } from "../components/ui/List.jsx";
+import { SecuritySettingRow } from "../components/layout/SecuritySettingRow.jsx";
 const options = {
   year: "numeric",
   month: "short",
@@ -72,16 +73,11 @@ function PasskeyManagement({
         {items.length > 0 ? (
           <List data-element-id="user-security-passkey-list" divide="glass">
             {items.map((item) => (
-              <Column
+              <SecuritySettingRow
                 as="li"
                 data-element-id="user-security-passkey-item"
                 data-element-key={item.id}
-                gap="1"
                 py="2.5"
-                responsiveRow
-                alignSm="center"
-                justifySm="between"
-                gapSm="4"
                 key={item.id}
               >
                 <Stack minZero grow>
@@ -165,7 +161,7 @@ function PasskeyManagement({
                     </button>
                   ) : null}
                 </Row>
-              </Column>
+              </SecuritySettingRow>
             ))}
           </List>
         ) : null}

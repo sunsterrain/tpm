@@ -4,9 +4,15 @@ import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { Heading } from "../components/ui/Heading.jsx";
+
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
+import { EmptyStateHeading } from "../components/text/EmptyStateHeading.jsx";
+import { EmptyStateSampleCard } from "../components/layout/EmptyStateSampleCard.jsx";
+import {
+  CreateNewPromptSection,
+  NoPromptsYetSection,
+} from "./PromptLibraryEmptyCreateButtonElements.jsx";
 export function PromptLibraryEmptyCreateButton({
   canAddNew,
   onAddClick,
@@ -14,17 +20,11 @@ export function PromptLibraryEmptyCreateButton({
   onBrowseClick,
 }) {
   return (
-    <Stack fullWidth maxWidth="md" mx="auto" px="4">
+    <NoPromptsYetSection>
       <Stack textAlign="center" mb="6">
-        <Heading
-          level={3}
-          scale="xl"
-          weight="bold"
-          className="text-gray-800 dark:text-white"
-          mb="2"
-        >
+        <EmptyStateHeading>
           <Trans id="Mr4Pln" /* No prompts yet */ />
-        </Heading>
+        </EmptyStateHeading>
         <Paragraph tone="grayMuted" scale="sm">
           <Trans
             id="WiOE_C" /* Save your frequently used prompts for quick access and reuse */
@@ -32,7 +32,7 @@ export function PromptLibraryEmptyCreateButton({
         </Paragraph>
       </Stack>
       {canAddNew || canBrowse ? (
-        <Stack hidden className="sm:flex" justify="center" gap="2" mb="6">
+        <CreateNewPromptSection>
           {canAddNew ? (
             <ThemedButton
               data-element-id="prompt-library-empty-create-button"
@@ -50,7 +50,7 @@ export function PromptLibraryEmptyCreateButton({
               <Trans id="YYt3fR" /* Browse prompts */ />
             </ThemedButton>
           ) : null}
-        </Stack>
+        </CreateNewPromptSection>
       ) : null}
       <ResponsiveGrid
         columns={{
@@ -61,20 +61,7 @@ export function PromptLibraryEmptyCreateButton({
         mt="20"
       >
         {promptLibraryEmptyActions.map((promptLibraryEmptyAction, index) => (
-          <Stack
-            fill="raised"
-            layout="row"
-            align="center"
-            gap="2"
-            rounded="xl"
-            px="3"
-            py="2.5"
-            bordered
-            line="grayFaint"
-            shadow="sm"
-            className="dark:border-zinc-700"
-            key={index}
-          >
+          <EmptyStateSampleCard key={index}>
             <CenteredRow
               rounded="lg"
               shrinkNone
@@ -85,9 +72,9 @@ export function PromptLibraryEmptyCreateButton({
             <Text weight="medium" tone="grayBody" scale="sm">
               {promptLibraryEmptyAction.label}
             </Text>
-          </Stack>
+          </EmptyStateSampleCard>
         ))}
       </ResponsiveGrid>
-    </Stack>
+    </NoPromptsYetSection>
   );
 }

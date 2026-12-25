@@ -4,9 +4,10 @@ import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
-import { FieldLabel } from "../components/ui/FieldLabel.jsx";
+
 import { OrangeDot } from "../components/common/OrangeDot.jsx";
 import { LinkButton } from "../components/ui/LinkButton.jsx";
+import { OutputCustomInstructionsSettingTitle } from "./OutputCustomInstructionsSettingContainerElements.jsx";
 export function OutputCustomInstructionsSettingContainer({
   outputCustomInstructions,
   setOutputCustomInstructions,
@@ -24,16 +25,12 @@ export function OutputCustomInstructionsSettingContainer({
         justify="start"
         gap="2"
       >
-        <FieldLabel
+        <OutputCustomInstructionsSettingTitle
           data-element-id="output-custom-instructions-setting-title"
           htmlFor={id}
-          tone="strong"
-          scale="base"
-          weight="semibold"
-          leading="normal"
         >
           <Trans id="FRVFFv" /* Custom instructions */ />
-        </FieldLabel>
+        </OutputCustomInstructionsSettingTitle>
         {matches ? (
           <>
             <OrangeDot />

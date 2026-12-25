@@ -2,6 +2,7 @@ import { joinClassNames } from "./joinClassNames.jsx";
 import { Field, Label, Switch } from "@headlessui/react";
 import { Text } from "../components/ui/Text.jsx";
 import { Box } from "../components/ui/Box.jsx";
+import { ToggleKnob } from "../components/text/ToggleKnob.jsx";
 export function ConfigurableToggleSwitch({
   locked,
   label,
@@ -69,15 +70,11 @@ export function ConfigurableToggleSwitch({
           "rtl:-scale-x-100 group cursor-default relative inline-flex items-center flex-shrink-0 rounded-full border transition-all duration-200 ease-in-out",
         )}
       >
-        <Text
+        <ToggleKnob
           aria-hidden="true"
           style={{
             transform: enabled ? "translateX(19px)" : "translateX(3px)",
           }}
-          rounded="full"
-          inlineBlock
-          transition="all"
-          clickThrough
           box={size === "small" ? "4" : "6"}
           className={joinClassNames(
             "transform ring-0 duration-200 ease-in-out",

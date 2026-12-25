@@ -1,20 +1,17 @@
 import { WarningTriangleIcon } from "../../icons/WarningTriangleIcon.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { Text } from "../../components/ui/Text.jsx";
+import { ExpiredText } from "./TokenExpirationStatusElements.jsx";
 export function TokenExpirationStatus({ expirationInfo }) {
   const { _ } = useLingui();
   if (!expirationInfo) return null;
   const { remainingTime } = expirationInfo;
   return (
-    <Text
+    <ExpiredText
       data-tooltip-id="global"
       data-tooltip-content={_({
         id: "2YNPhJ" /* This MCP server does not support OAuth token refresh. You will need to manually re-authent... */,
       })}
-      ms="2"
-      layout="inlineFlex"
-      extraClassName="items-center"
-      gap="1"
     >
       {expirationInfo.isExpired ? (
         <>
@@ -33,6 +30,6 @@ export function TokenExpirationStatus({ expirationInfo }) {
           />
         </Text>
       )}
-    </Text>
+    </ExpiredText>
   );
 }

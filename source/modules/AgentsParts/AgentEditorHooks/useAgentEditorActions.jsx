@@ -3,13 +3,13 @@ import { saveAgent } from "../AgentEditorHandlers/saveAgent.jsx";
 import { toast } from "react-hot-toast";
 import {
   isRuleMissingUserTags,
-  messageX2knav,
+  networkTroubleMessage,
   emptyAgentDefaults,
 } from "../../Agents.jsx";
 import { generateAgentFields } from "../AgentEditorHandlers/generateAgentFields.jsx";
 import { useEffect } from "react";
 import { DEFAULT_PROMPT_CATEGORIES } from "../../state/ApplicationConstants.jsx";
-import { Button } from "../../components/ui/Button.jsx";
+
 import { isDeepEqual } from "../../ChatUtilities.jsx";
 import { SpinnerIcon } from "../../icons/ReactIconsStrokePack.jsx";
 import { MagicWandIcon } from "../MagicWandIcon.jsx";
@@ -17,49 +17,50 @@ import { Trans } from "@lingui/react";
 import * as HeadlessuiReact2 from "@headlessui/react";
 import { AgentsEditorAutoFillModelButton } from "../AgentEditorSections/AgentsEditorAutoFillModelButton.jsx";
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
+import { AgentsEditorAutoFillButton } from "./useAgentEditorActionsElements.jsx";
 export function useAgentEditorActions({
   _,
   allowSelectModelAutoFill,
   availableModels,
-  callback: getAgentData,
+  getAgentData,
   character,
   dynamicContextEndpoints,
-  enabled2: enabled,
+  isEnforceDefaultModel,
   agentEditorStateFlag,
-  agentEditorStateFlag2,
-  agentEditorStateFlag3,
+  isAvatarUploading,
+  isLoadingLimits,
   getSimpleCompletion,
   i18n,
-  isMissing,
+  isExistingCharacter,
   isUpdating,
   limits,
   onAdd,
   onCancel,
   onUpdate,
-  setFlag,
+  setAgentEditorStateFlag,
   setModelToAutoFillCharacter,
   setState,
-  setState10,
-  setState2,
-  setState3,
-  setState4,
-  setState5,
-  setValue2: setValue,
+  setIsExcludedForUserTags,
+  setAvatarURL,
+  setCharacterDescription,
+  setInstruction,
+  setTrainingExamples,
+  setWelcomeMessage,
   state,
   defaultModel,
   avatarURL,
-  agentEditorState,
+  characterDescription,
   instruction,
   trainingFiles,
   userCategories,
   welcomeMessage,
   getModelToAutoFillCharacter,
-  value7: canFillWithAI,
+  canFillWithAI,
 }) {
   const getTrainingFiles = () =>
     prepareTrainingFiles({
       _,
-      callback: getAgentData,
+      getAgentData,
     });
   const handleForEach = (items) => {
     items.forEach((item) => {
@@ -81,12 +82,12 @@ export function useAgentEditorActions({
       onAdd,
       onCancel,
       setState,
-      setState10,
-      setState2,
-      setState3,
-      setState4,
-      setState5,
-      setValue2: setValue,
+      setIsExcludedForUserTags,
+      setAvatarURL,
+      setCharacterDescription,
+      setInstruction,
+      setTrainingExamples,
+      setWelcomeMessage,
       state,
       avatarURL,
       instruction,
@@ -151,7 +152,7 @@ export function useAgentEditorActions({
       onCancel();
     } catch (error) {
       console.error("Error updating character:", error);
-      const userMessage = error.userMessage || i18n._(messageX2knav);
+      const userMessage = error.userMessage || i18n._(networkTroubleMessage);
       toast.error(userMessage);
     }
   };
@@ -164,13 +165,13 @@ export function useAgentEditorActions({
     if (
       !agentEditorStateFlag &&
       !isUpdating &&
-      !agentEditorStateFlag2 &&
-      !agentEditorStateFlag3 &&
+      !isAvatarUploading &&
+      !isLoadingLimits &&
       event.key === "Enter" &&
       event.metaKey
     ) {
       event.preventDefault();
-      if (isMissing) {
+      if (isExistingCharacter) {
         handleUpdate();
       } else {
         handleSaveAgent();
@@ -184,21 +185,21 @@ export function useAgentEditorActions({
         getSimpleCompletion,
         i18n,
         availableModels: availableModels2,
-        setFlag,
-        setState3,
-        setState4,
-        setValue2: setValue,
+        setAgentEditorStateFlag,
+        setCharacterDescription,
+        setInstruction,
+        setWelcomeMessage,
         state,
-        agentEditorState,
+        characterDescription,
         instruction,
         welcomeMessage,
         getModelToAutoFillCharacter,
-        value7: canFillWithAI,
+        canFillWithAI,
       },
       fieldName,
     );
   const availableModels2 = availableModels;
-  const model = enabled
+  const model = isEnforceDefaultModel
     ? availableModels2.find((model) => model.id === defaultModel)
     : null;
   const amount = (model?.contextLength || 0) / 2;
@@ -261,17 +262,9 @@ export function useAgentEditorActions({
       className="inline-flex items-center rounded-lg disabled:opacity-50"
       disabled={!state.trim() || agentEditorStateFlag}
     >
-      <Button
+      <AgentsEditorAutoFillButton
         data-element-id="agents-editor-auto-fill-button"
         onClick={() => getAgentFields(fieldName)}
-        variant="primaryFlat"
-        weight="medium"
-        layout="row"
-        gap="1"
-        scale="xs"
-        padding="mini"
-        wrap="nowrap"
-        position="relative"
         className={joinClassNames(
           "h-fit rounded-s-md focus:z-10 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-blue-500 dark:focus-visible:ring-offset-gray-900",
           allowSelectModelAutoFill ? "rounded-e-none" : "rounded-e-md",
@@ -286,7 +279,7 @@ export function useAgentEditorActions({
           <Trans id="xBo-m8" /* Auto fill */ />
           {canFillWithAI ? null : <span className="ms-1">🔒</span>}
         </span>
-      </Button>
+      </AgentsEditorAutoFillButton>
       {allowSelectModelAutoFill ? (
         <HeadlessuiReact2
           value={getModelToAutoFillCharacter}
@@ -305,7 +298,7 @@ export function useAgentEditorActions({
     handleForEach,
     handleSaveAgent,
     handleUpdate,
-    callback8: closeIfConfirmed,
+    closeIfConfirmed,
     renderFieldset,
     handleKeyDown,
     agentEditorActionsItems: availableModels2,

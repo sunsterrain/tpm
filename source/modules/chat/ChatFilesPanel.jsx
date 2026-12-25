@@ -77,7 +77,7 @@ const toTimestamp = (createdAt) => {
   return Number.isNaN(amount) ? 0 : amount;
 };
 import "./ChatFilesPanelParts/ChatFileActions.jsx";
-const messageFWsBTs = {
+const somethingWentWrongMessage = {
   id: "fWsBTs" /* Something went wrong. Please try again. */,
 };
 import "./ChatFilesPanelParts/ChatSnapshotsList.jsx";
@@ -90,9 +90,6 @@ const useShowContextLengthIndicator = createPersistedState(
 const useShowNextMessageContentTokens = createPersistedState(
   "useShowNextMessageContentTokens",
 );
-const messageFWsBTs2 = {
-  id: "fWsBTs" /* Something went wrong. Please try again. */,
-};
 const getLocaleString = (count) =>
   count == null ? "0" : count.toLocaleString("en-US");
 function ChatFilesPanel({
@@ -135,7 +132,7 @@ function ChatFilesPanel({
   const createdAt = messages.find(
     (message) => message.role === "user",
   )?.createdAt;
-  const el = [
+  const panelTabs = [
     {
       label: sharedI18n._({
         id: "URmyfc" /* Details */,
@@ -161,7 +158,7 @@ function ChatFilesPanel({
       id: "history",
     },
   ];
-  const [selectedTab, setSelectedTab] = useState(el[0]);
+  const [selectedTab, setSelectedTab] = useState(panelTabs[0]);
   const [downloading, setDownloading] = useState(false);
   const [count, setCount] = useState(0);
   useEffect(() => {
@@ -314,14 +311,14 @@ function ChatFilesPanel({
       }
     } catch (error) {
       console.error("Failed to download attachment", error);
-      toast.error(i18n._(messageFWsBTs2));
+      toast.error(i18n._(somethingWentWrongMessage));
     } finally {
       setDownloading(false);
     }
   };
   return (
     <ChatInfoPanel
-      tabs={el}
+      tabs={panelTabs}
       selectedTab={selectedTab}
       setSelectedTab={setSelectedTab}
       onClose={onClose}
@@ -376,5 +373,5 @@ export {
   toTimestamp,
   ChatBubbleIcon,
   VIEW_GRID,
-  messageFWsBTs,
+  somethingWentWrongMessage,
 };

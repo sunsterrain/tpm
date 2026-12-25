@@ -1,11 +1,16 @@
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import { useMountEffect } from "../../ui/MountEffectHook.jsx";
-import { u, speechRequestQueue, messageFWsBTs } from "../SpeechPlayer.jsx";
+import {
+  useClampedSpeechVolume,
+  speechRequestQueue,
+  somethingWentWrongMessage,
+} from "../SpeechPlayer.jsx";
 import { DownloadTrayIcon } from "../../icons/ReactIconsLargeSolidPack.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useRef, useState } from "react";
 import { Stack } from "../../components/ui/Stack.jsx";
-import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
+
+import { LoadingSpinnerRow } from "./FetchedAudioPlayerElements.jsx";
 export function FetchedAudioPlayer({
   onCancelled,
   onRefused,
@@ -14,9 +19,9 @@ export function FetchedAudioPlayer({
 }) {
   const { i18n, _: translate } = useLingui();
   const [isPlaying, setIsPlaying] = useState(false);
-  const [state, setState] = useState(null);
+  const [errorMessage, setErrorMessage] = useState(null);
   const [isDownloading, setIsDownloading] = useState(false);
-  const [volume] = u();
+  const [volume] = useClampedSpeechVolume();
   const audioRef = useRef(null);
   const ref = useRef(null);
   const volumeRef = useRef(volume);
@@ -59,7 +64,7 @@ export function FetchedAudioPlayer({
           JSON.stringify(responseData))
       );
     } catch (error) {
-      return i18n._(messageFWsBTs);
+      return i18n._(somethingWentWrongMessage);
     }
   };
   const _ = async (audio) => {
@@ -68,7 +73,7 @@ export function FetchedAudioPlayer({
       if (onRefused) {
         onRefused(errorText);
       } else {
-        setState(errorText);
+        setErrorMessage(errorText);
       }
     }
   };
@@ -78,7 +83,7 @@ export function FetchedAudioPlayer({
         setIsDownloading(true);
         const audio = await fetchAudio();
         if (!audio.ok) {
-          setState(await getErrorMessage(audio));
+          setErrorMessage(await getErrorMessage(audio));
           setIsDownloading(false);
           return;
         }
@@ -130,7 +135,9 @@ export function FetchedAudioPlayer({
                   once: true,
                 });
               } catch (error) {
-                setState(i18n._(messageFWsBTs) + " " + error.message);
+                setErrorMessage(
+                  i18n._(somethingWentWrongMessage) + " " + error.message,
+                );
                 console.error("Error reading from stream:", error);
               }
             })();
@@ -155,7 +162,7 @@ export function FetchedAudioPlayer({
               error instanceof DOMException &&
               error.name === "NotAllowedError"
             ) {
-              setState(
+              setErrorMessage(
                 translate({
                   id: "UrPLkb" /* Automatic audio playback was prevented by the browser. Tap the play button to start playin... */,
                 }),
@@ -163,7 +170,9 @@ export function FetchedAudioPlayer({
               resolve();
               return;
             }
-            setState(i18n._(messageFWsBTs) + " " + error.message);
+            setErrorMessage(
+              i18n._(somethingWentWrongMessage) + " " + error.message,
+            );
             resolve();
           }
         }
@@ -173,13 +182,7 @@ export function FetchedAudioPlayer({
       }
     });
   return isPlaying ? (
-    <CenteredRow
-      textSize="xs"
-      weight="semibold"
-      tone="captionGray"
-      gap="2"
-      padding="2"
-    >
+    <LoadingSpinnerRow>
       <LoadingSpinner />
       <div>
         <Trans id="kWu0yk" /* Waiting for previous audio to finish... */ />
@@ -191,7 +194,7 @@ export function FetchedAudioPlayer({
       >
         <Trans id="dEgA5A" /* Cancel */ />
       </button>
-    </CenteredRow>
+    </LoadingSpinnerRow>
   ) : (
     <>
       <audio
@@ -212,9 +215,9 @@ export function FetchedAudioPlayer({
           </button>
         )
       ) : null}
-      {state ? (
+      {errorMessage ? (
         <Stack textSize="xs" weight="semibold" tone="error">
-          {state}
+          {errorMessage}
         </Stack>
       ) : null}
     </>

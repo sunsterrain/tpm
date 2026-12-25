@@ -5,15 +5,15 @@ import { loadChangelogFeed } from "./loadChangelogFeed.jsx";
 import { fetchFeedOnce } from "./fetchFeedOnce.jsx";
 export const fetchChangelogFeed = async ({ locale } = {}) => {
   const feedLocaleAlias = FEED_LOCALE_ALIASES[locale] || locale;
-  const options3Entry2 =
+  const options3Entry =
     SiteLocaleAndPathUtilities.PREFIXED_SITE_LOCALES.includes(feedLocaleAlias)
       ? feedLocaleAlias
       : null;
-  if (!options3Entry2) return loadChangelogFeed();
+  if (!options3Entry) return loadChangelogFeed();
   try {
     return {
       ...(await fetchFeedOnce({
-        feedURL: `${CHANGELOG_URL}feed.${options3Entry2}.json`,
+        feedURL: `${CHANGELOG_URL}feed.${options3Entry}.json`,
         fetchFeed: loadChangelogUpdates,
       })),
       isFallback: false,

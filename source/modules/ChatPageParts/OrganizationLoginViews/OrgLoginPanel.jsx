@@ -1,11 +1,10 @@
-import { ArrowRightIcon } from "../../icons/ArrowRightIcon.jsx";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
-import { WarningTriangleIcon } from "../../icons/WarningTriangleIcon.jsx";
+
 import { StyledTextInput } from "../../ui/StyledTextInput.jsx";
 import { OrgLoginSsoConnectionButton } from "../OrgLoginSsoConnectionButton.jsx";
 import { OrgLoginGoogleButton } from "../OrgLoginGoogleButton.jsx";
-import { ExclamationIcon, KeyIcon, LoginOauthButton } from "../../ChatPage.jsx";
+import { KeyIcon, LoginOauthButton } from "../../ChatPage.jsx";
 import { CloudLoginCaptchaView } from "../../account/CloudLoginForm.jsx";
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
 import "../../ChatUtilities.jsx";
@@ -20,25 +19,32 @@ import {
 import { MutedText } from "../../components/ui/MutedText.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
-import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
+
 import { Row } from "../../components/ui/Row.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { OrDivider } from "../../components/blocks/OrDivider.jsx";
 import { Button } from "../../components/ui/Button.jsx";
+import { BackArrowIcon } from "../../components/icons/BackArrowIcon.jsx";
+import { InlineExclamationIcon } from "../../components/icons/InlineExclamationIcon.jsx";
+import { SmallWarningIcon } from "../../components/icons/SmallWarningIcon.jsx";
+import {
+  OrgLoginAccountIcon,
+  OrgLoginAccountRow,
+} from "./OrgLoginPanelElements.jsx";
 export function OrgLoginPanel({
   value: isSsoSelected,
   hostConfig,
-  isMissing,
+  canChooseLoginMethod,
   showEmailLogin,
-  value2: isCodeSent,
+  isCodeSent,
   r: email,
   styledTextInputRef,
   m: isBusy,
-  value5: loginCode,
+  loginCode,
   setText,
   handleThemedButtonClick,
   p: useAltLogin,
-  setFlag,
+  setUseAltLogin,
   d: setIsCodeSent,
   organizationLoginFailedMessage,
   styledTextInputRef2,
@@ -47,8 +53,8 @@ export function OrgLoginPanel({
   allowChangeEmail,
   setState,
   cancelQueuedSend,
-  handleThemedButtonClick2,
-  isMissing2,
+  requestLoginEmail,
+  isCaptchaRequired,
   handleCloudLoginCaptchaVerify,
   handleCloudLoginCaptchaOff,
   handleCloudLoginCaptchaError,
@@ -56,15 +62,15 @@ export function OrgLoginPanel({
   y: unverifiedOrg,
   handleThemedButtonClick3,
   isSubmitting,
-  organizationLoginFailedMessage2,
+  loginErrorMessage,
   isQueued,
   hasCaptchaError,
   message,
-  value9: emailLoginRequested,
+  emailLoginRequested,
   setEmailLoginRequested,
-  setState2,
-  setFlag2,
-  isMissing3,
+  setOrganizationLoginFailedMessage,
+  setIsSsoSelected,
+  isOwnerEmailLinkVisible,
 }) {
   return (
     <Stack data-element-id="org-login-panel" mx="auto" fullWidth maxWidth="md">
@@ -72,7 +78,7 @@ export function OrgLoginPanel({
         <OrgLoginSsoConnectionButton hostConfig={hostConfig} />
       ) : (
         <div>
-          {hostConfig.allowGoogleLogin && isMissing ? (
+          {hostConfig.allowGoogleLogin && canChooseLoginMethod ? (
             <Stack mt="4">
               <OrgLoginGoogleButton />
               {hostConfig.allowLoginWithEmail ? (
@@ -92,21 +98,12 @@ export function OrgLoginPanel({
                         id="PmlOY8" /* If you have an account with this email, you will receive an email with a code. */
                       />
                     </MutedText>
-                    <CenteredRow
-                      my="3"
-                      gap="2"
-                      rounded="xl"
-                      fill="slateMist"
-                      px="4"
-                      py="2.5"
-                      weight="semibold"
-                      extraClassName="text-slate-900 dark:bg-white/10 dark:text-white"
-                    >
-                      <Account_WidthHeightView8 className="h-4 w-4 shrink-0 text-slate-500 dark:text-slate-400" />
+                    <OrgLoginAccountRow>
+                      <OrgLoginAccountIcon />
                       <Text minZero breakAll>
                         {email}
                       </Text>
-                    </CenteredRow>
+                    </OrgLoginAccountRow>
                     <Stack mb="2" className={joinClassNames(FIELD_LABEL_CLASS)}>
                       <Trans id="qF0AL2" /* Enter the code here */ />
                     </Stack>
@@ -137,7 +134,7 @@ export function OrgLoginPanel({
                               data-element-id="org-login-alternative-method-button"
                               className={INLINE_LINK_CLASS}
                               onClick={() => {
-                                setFlag(true);
+                                setUseAltLogin(true);
                                 setIsCodeSent(false);
                               }}
                             />
@@ -153,7 +150,7 @@ export function OrgLoginPanel({
                       my="3"
                       className={joinClassNames(ERROR_NOTICE_CLASS)}
                     >
-                      <WarningTriangleIcon className="h-4 w-4 shrink-0" />
+                      <SmallWarningIcon />
                       {organizationLoginFailedMessage}
                     </Row>
                   ) : null}
@@ -191,7 +188,7 @@ export function OrgLoginPanel({
                       my="2"
                       className={joinClassNames(WARNING_NOTICE_CLASS)}
                     >
-                      <ExclamationIcon className="mt-0.5 h-4 w-4 shrink-0" />
+                      <InlineExclamationIcon />
                       <span>
                         <Trans
                           id="UQfGo_" /* Using alternative email server. Please enter your email and click send login code again. */
@@ -220,12 +217,12 @@ export function OrgLoginPanel({
                       onKeyDown={(event) => {
                         if (event.key === "Enter") {
                           event.preventDefault();
-                          handleThemedButtonClick2();
+                          requestLoginEmail();
                         }
                       }}
                     />
                   </Stack>
-                  {isMissing2 ? (
+                  {isCaptchaRequired ? (
                     <Stack my="3">
                       <CloudLoginCaptchaView
                         onVerify={handleCloudLoginCaptchaVerify}
@@ -285,15 +282,15 @@ export function OrgLoginPanel({
                       </Stack>
                     </Row>
                   ) : null}
-                  {organizationLoginFailedMessage2 ? (
+                  {loginErrorMessage ? (
                     <Row
                       role="alert"
                       gap="2"
                       my="3"
                       className={joinClassNames(ERROR_NOTICE_CLASS)}
                     >
-                      <WarningTriangleIcon className="h-4 w-4 shrink-0" />
-                      {organizationLoginFailedMessage2}
+                      <SmallWarningIcon />
+                      {loginErrorMessage}
                     </Row>
                   ) : null}
                   <Stack mt="4">
@@ -303,7 +300,7 @@ export function OrgLoginPanel({
                       text="sm"
                       height="11"
                       theme="slate"
-                      onClick={handleThemedButtonClick2}
+                      onClick={requestLoginEmail}
                       disabled={
                         signingIn ||
                         isQueued ||
@@ -351,12 +348,12 @@ export function OrgLoginPanel({
                         theme="transparent"
                         onClick={() => {
                           setEmailLoginRequested(false);
-                          setFlag(false);
-                          setState2("");
+                          setUseAltLogin(false);
+                          setOrganizationLoginFailedMessage("");
                         }}
                         disabled={signingIn}
                       >
-                        <ArrowRightIcon className="h-4 w-4 shrink-0 rotate-180" />
+                        <BackArrowIcon />
                         <span>
                           <Trans id="tF5RPI" /* Back to options */ />
                         </span>
@@ -367,7 +364,7 @@ export function OrgLoginPanel({
               )}
             </>
           ) : null}
-          {hostConfig.oauthConnections?.length && isMissing ? (
+          {hostConfig.oauthConnections?.length && canChooseLoginMethod ? (
             <div className={hostConfig.allowLoginWithEmail ? "" : "mt-4"}>
               {hostConfig.allowLoginWithEmail ? (
                 <OrDivider>
@@ -384,7 +381,7 @@ export function OrgLoginPanel({
           ) : null}
         </div>
       )}
-      {hostConfig.allowSSOLogin && isMissing ? (
+      {hostConfig.allowSSOLogin && canChooseLoginMethod ? (
         isSsoSelected ? (
           <div className={hostConfig.allowLoginWithEmail ? "" : "mt-8"}>
             {hostConfig.allowLoginWithEmail ? (
@@ -398,7 +395,7 @@ export function OrgLoginPanel({
               text="sm"
               height="11"
               theme="slate"
-              onClick={() => setFlag2(false)}
+              onClick={() => setIsSsoSelected(false)}
             >
               {hostConfig.allowLoginWithEmail ? (
                 <>
@@ -408,7 +405,7 @@ export function OrgLoginPanel({
                 </>
               ) : (
                 <>
-                  <ArrowRightIcon className="h-4 w-4 shrink-0 rotate-180" />
+                  <BackArrowIcon />
                   <span>
                     <Trans id="tF5RPI" /* Back to options */ />
                   </span>
@@ -424,7 +421,7 @@ export function OrgLoginPanel({
               text="sm"
               height="11"
               theme="outline"
-              onClick={() => setFlag2(true)}
+              onClick={() => setIsSsoSelected(true)}
             >
               <span>
                 <Trans id="8E8Xaa" /* Use single sign-on (SSO) */ />
@@ -433,7 +430,7 @@ export function OrgLoginPanel({
           </Stack>
         )
       ) : null}
-      {isMissing3 ? (
+      {isOwnerEmailLinkVisible ? (
         <Stack
           data-element-id="org-login-owner-email-link-container"
           textAlign="center"
@@ -448,7 +445,7 @@ export function OrgLoginPanel({
             className="underline-offset-2"
             onClick={() => {
               setEmailLoginRequested(true);
-              setState2("");
+              setOrganizationLoginFailedMessage("");
             }}
           >
             <Trans id="IqAWxf" /* Workspace owner? Sign in with email */ />

@@ -18,11 +18,11 @@ function useActivePromotion() {
     if (startsAt === null) return;
     const nextPromotionChangeTime = getNextPromotionChangeTime(startsAt);
     if (!nextPromotionChangeTime) return;
-    const setTimeoutResult = setTimeout(
+    const timeoutID = setTimeout(
       () => setStartsAt(Date.now()),
       Math.min(nextPromotionChangeTime - startsAt, 864e5),
     );
-    return () => clearTimeout(setTimeoutResult);
+    return () => clearTimeout(timeoutID);
   }, [startsAt]);
   return useMemo(() => {
     if (startsAt === null) return null;

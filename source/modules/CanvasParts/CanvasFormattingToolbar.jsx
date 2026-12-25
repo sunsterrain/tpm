@@ -38,13 +38,21 @@ import { Trans } from "@lingui/react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { MarkdownEditor$ } from "./MarkdownEditor$.jsx";
 import { BlockTypeOnSelect } from "./BlockTypeOnSelect.jsx";
-import { ContainerBox } from "../components/ui/ContainerBox.jsx";
+
 import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
-import { WrappingRow } from "../components/ui/WrappingRow.jsx";
+
 import { Button } from "../components/ui/Button.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { Field } from "../components/ui/Field.jsx";
+
+import {
+  ApplyButton,
+  FormattingToolbarEnd,
+  LinkUrlField,
+  LinkUrlRow,
+  TextStyleCard,
+  TextStyleRow,
+} from "./CanvasFormattingToolbarElements.jsx";
 export function CanvasFormattingToolbar({
   disabled,
   extraFormatting,
@@ -53,7 +61,7 @@ export function CanvasFormattingToolbar({
 }) {
   const [lexicalComposerContext] = useLexicalComposerContext();
   const divRef = useRef(null);
-  const [items, setItems] = useState([]);
+  const [hiddenActions, setHiddenActions] = useState([]);
   useEffect(() => {
     const current = divRef.current;
     const updateItems = () => {
@@ -62,7 +70,7 @@ export function CanvasFormattingToolbar({
       )
         .filter((item) => getComputedStyle(item).display !== "none")
         .map((item) => item.dataset.formattingGroup);
-      setItems((previousItems) =>
+      setHiddenActions((previousItems) =>
         previousItems.join(",") === mapped.join(",") ? previousItems : mapped,
       );
     };
@@ -265,59 +273,52 @@ export function CanvasFormattingToolbar({
         active,
         onClick:
           action.onClick ||
-          (() =>
-            action.format
+          (() => {
+            const applyBlockType = (blockType2) => {
+              if (blockType2 === "bullet" || blockType2 === "number") {
+                let command = REMOVE_LIST_COMMAND;
+                if (blockType !== blockType2) {
+                  command =
+                    blockType2 === "bullet"
+                      ? INSERT_UNORDERED_LIST_COMMAND
+                      : INSERT_ORDERED_LIST_COMMAND;
+                }
+                lexicalComposerContext.dispatchCommand(command, undefined);
+                return;
+              }
+              lexicalComposerContext.update(() => {
+                const node = $getSelection();
+                if ($isRangeSelection(node)) {
+                  if (blockType === blockType2)
+                    $setBlocksType(node, $createParagraphNode);
+                  else if (blockType2 === "quote")
+                    $setBlocksType(node, $createQuoteNode);
+                  else if (node.isCollapsed())
+                    $setBlocksType(node, () => $createCodeNode());
+                  else {
+                    const textContent = node.getTextContent();
+                    const $createCodeNodeResult = $createCodeNode();
+                    node.insertNodes([$createCodeNodeResult]);
+                    $createCodeNodeResult.select().insertRawText(textContent);
+                  }
+                }
+              });
+            };
+            return action.format
               ? lexicalComposerContext.dispatchCommand(
                   FORMAT_TEXT_COMMAND,
                   action.format,
                 )
-              : ((blockType2) => {
-                  if (blockType2 === "bullet" || blockType2 === "number") {
-                    let command = REMOVE_LIST_COMMAND;
-                    if (blockType !== blockType2) {
-                      command =
-                        blockType2 === "bullet"
-                          ? INSERT_UNORDERED_LIST_COMMAND
-                          : INSERT_ORDERED_LIST_COMMAND;
-                    }
-                    lexicalComposerContext.dispatchCommand(command, undefined);
-                    return;
-                  }
-                  lexicalComposerContext.update(() => {
-                    const node = $getSelection();
-                    if ($isRangeSelection(node)) {
-                      if (blockType === blockType2)
-                        $setBlocksType(node, $createParagraphNode);
-                      else if (blockType2 === "quote")
-                        $setBlocksType(node, $createQuoteNode);
-                      else if (node.isCollapsed())
-                        $setBlocksType(node, () => $createCodeNode());
-                      else {
-                        const textContent = node.getTextContent();
-                        const $createCodeNodeResult = $createCodeNode();
-                        node.insertNodes([$createCodeNodeResult]);
-                        $createCodeNodeResult
-                          .select()
-                          .insertRawText(textContent);
-                      }
-                    }
-                  });
-                })(action.block)),
+              : applyBlockType(action.block);
+          }),
       };
     }),
   );
   const blockTypeOptions = getBlockTypeOptions();
   return (
-    <ContainerBox
-      ref={divRef}
-      name="editor-toolbar"
-      layout="column"
-      gap="2"
-      minZero
-      py="2"
-    >
+    <TextStyleCard ref={divRef} name="editor-toolbar">
       <Row minZero gap="1" className="@[50rem]/editor-toolbar:gap-2">
-        <Row minZero grow gap="1" className="@[50rem]/editor-toolbar:gap-2">
+        <TextStyleRow>
           <MarkdownEditor$
             disabled={disabled}
             symbol={
@@ -342,14 +343,16 @@ export function CanvasFormattingToolbar({
                   id: "maNyuq" /* Text formatting */,
                 }),
                 actions: mapped.flatMap((item, index) =>
-                  items.includes(String(index)) ? [] : item,
+                  hiddenActions.includes(String(index)) ? [] : item,
                 ),
               },
               {
                 label: i18n._({
                   id: "HLaotW" /* Rewrite */,
                 }),
-                actions: items.includes("rewrite") ? [] : rewriteActions,
+                actions: hiddenActions.includes("rewrite")
+                  ? []
+                  : rewriteActions,
               },
             ]}
           />
@@ -401,26 +404,12 @@ export function CanvasFormattingToolbar({
           >
             {extraFormatting}
           </Stack>
-        </Row>
-        <Row
-          ms="auto"
-          noShrink
-          gap="1"
-          extraClassName="@[50rem]/editor-toolbar:gap-2"
-        >
-          {children}
-        </Row>
+        </TextStyleRow>
+        <FormattingToolbarEnd>{children}</FormattingToolbarEnd>
       </Row>
       {isLinkEditorOpen && !disabled ? (
-        <WrappingRow
+        <LinkUrlRow
           as="form"
-          align="center"
-          gap="2"
-          rounded="lg"
-          bordered
-          line="light"
-          padding="2"
-          extraClassName="dark:border-zinc-700"
           onSubmit={(event) => {
             event.preventDefault();
             const trimmed = linkURL.trim();
@@ -441,7 +430,7 @@ export function CanvasFormattingToolbar({
             }
           }}
         >
-          <Field
+          <LinkUrlField
             aria-label={i18n._({
               id: "roAe2K" /* Link URL */,
             })}
@@ -449,24 +438,10 @@ export function CanvasFormattingToolbar({
             value={linkURL}
             onChange={(event) => setLinkURL(event.target.value)}
             placeholder="https://"
-            rounded="md"
-            text="sm"
-            grow
-            fill="clear"
-            minZero
-            lineColor="gray300"
-            className="dark:border-zinc-600"
           />
-          <Button
-            type="submit"
-            variant="primaryFlat"
-            rounded="md"
-            weight="semibold"
-            scale="xs"
-            padding="cozy"
-          >
+          <ApplyButton type="submit">
             <Trans id="DB8zMK" /* Apply */ />
-          </Button>
+          </ApplyButton>
           {toolbarState.link ? (
             <Button
               type="button"
@@ -493,8 +468,8 @@ export function CanvasFormattingToolbar({
               {_}
             </Text>
           ) : null}
-        </WrappingRow>
+        </LinkUrlRow>
       ) : null}
-    </ContainerBox>
+    </TextStyleCard>
   );
 }

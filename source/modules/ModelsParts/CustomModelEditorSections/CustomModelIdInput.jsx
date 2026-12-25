@@ -8,16 +8,16 @@ import { RequiredLabel } from "../../components/common/RequiredLabel.jsx";
 import { ModelFieldLabel } from "../../components/blocks/ModelFieldLabel.jsx";
 export function CustomModelIdInput({
   _,
-  callback: formatExample,
-  callback2: setModelTitle,
+  formatExample,
+  setModelTitle,
   el,
   isFlag,
   locked,
-  setFlag,
+  setIsFlag,
   setSrc,
-  setValue2: setValue,
-  setValue3,
-  setValue4,
+  setCustomModelDescription,
+  setContextLength,
+  setModelID,
   showDescriptionInput,
   showIconInput,
   src,
@@ -29,12 +29,12 @@ export function CustomModelIdInput({
   return (
     <Stack space="3">
       <CustomModelNameInput
-        callback={formatExample}
-        callback2={setModelTitle}
+        formatExample={formatExample}
+        setModelTitle={setModelTitle}
         el={el}
         isFlag={isFlag}
         locked={locked}
-        setFlag={setFlag}
+        setIsFlag={setIsFlag}
         setSrc={setSrc}
         showIconInput={showIconInput}
         src={src}
@@ -59,7 +59,7 @@ export function CustomModelIdInput({
             className={modelInputClasses}
             autoComplete="off"
             value={modelID}
-            onChange={(event) => setValue4(event.target.value)}
+            onChange={(event) => setModelID(event.target.value)}
             disabled={locked}
             required={true}
           />
@@ -75,7 +75,9 @@ export function CustomModelIdInput({
             className={modelInputClasses}
             autoComplete="off"
             value={contextLength}
-            onChange={(event) => setValue3(Number(event.target.value) || 0)}
+            onChange={(event) =>
+              setContextLength(Number(event.target.value) || 0)
+            }
             disabled={locked}
             required={true}
           />
@@ -94,7 +96,7 @@ export function CustomModelIdInput({
             })}
             className={modelInputClasses}
             value={customModelDescription}
-            onChange={(event) => setValue(event.target.value)}
+            onChange={(event) => setCustomModelDescription(event.target.value)}
             disabled={locked}
           />
         </div>

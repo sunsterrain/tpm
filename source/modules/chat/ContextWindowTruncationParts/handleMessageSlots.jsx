@@ -1,4 +1,21 @@
 import { getTextParts, isToolMessage } from "../ContextWindowTruncation.jsx";
+function getTruncationNotice({
+  cutCharacters,
+  totalCharacters,
+  cutSubject,
+  isBlockContent,
+}) {
+  if (cutCharacters >= totalCharacters) {
+    const text = isBlockContent ? `${cutSubject} text` : cutSubject;
+    const amount = text.charAt(0).toUpperCase() + text.slice(1);
+    return `[${amount} removed (${totalCharacters.toLocaleString("en-US")} characters) to fit the context window.]`;
+  }
+  const cutDescription = isBlockContent
+    ? `of text from this ${cutSubject}`
+    : `from the end of this ${cutSubject}`;
+  return `[TypingMind cut ${cutCharacters.toLocaleString("en-US")} of ${totalCharacters.toLocaleString("en-US")} characters ${cutDescription} to fit the model's context window.]`;
+}
+
 export const handleMessageSlots = ({ message, slots, keptLengths }) => {
   const total = slots.reduce(
     (accumulator, slot, index) =>
@@ -6,22 +23,7 @@ export const handleMessageSlots = ({ message, slots, keptLengths }) => {
     0,
   );
   if (total === 0) return message;
-  const truncationNotice = (({
-    cutCharacters,
-    totalCharacters,
-    cutSubject,
-    isBlockContent,
-  }) => {
-    if (cutCharacters >= totalCharacters) {
-      const text = isBlockContent ? `${cutSubject} text` : cutSubject;
-      const amount = text.charAt(0).toUpperCase() + text.slice(1);
-      return `[${amount} removed (${totalCharacters.toLocaleString("en-US")} characters) to fit the context window.]`;
-    }
-    const cutDescription = isBlockContent
-      ? `of text from this ${cutSubject}`
-      : `from the end of this ${cutSubject}`;
-    return `[TypingMind cut ${cutCharacters.toLocaleString("en-US")} of ${totalCharacters.toLocaleString("en-US")} characters ${cutDescription} to fit the model's context window.]`;
-  })({
+  const truncationNotice = getTruncationNotice({
     cutCharacters: total,
     totalCharacters: getTextParts(message).reduce(
       (accumulator, textPart) => accumulator + textPart.text.length,
@@ -41,14 +43,14 @@ ${truncationNotice}`
         : truncationNotice,
     };
   }
-  const map = new Map(
+  const slotByID = new Map(
     slots.map((slot, index) => [slot.blockIndex, keptLengths[index]]),
   );
   const filtered = message.content
     .map((item, index) => {
-      if (!map.has(index)) return item;
+      if (!slotByID.has(index)) return item;
       const StringResult = String(item.text ?? "");
-      const keptLength = map.get(index);
+      const keptLength = slotByID.get(index);
       if (keptLength === StringResult.length) {
         return item;
       }

@@ -1,37 +1,39 @@
-import { CheckCircleFilledIcon } from "../icons/CheckCircleFilledIcon.jsx";
-import {
-  CircleLineIcon,
-  planFeatures,
-  PRICING_TOOLTIP_ID,
-} from "../ChatPage.jsx";
+import { planFeatures, PRICING_TOOLTIP_ID } from "../ChatPage.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
 import "../ChatUtilities.jsx";
 import { useLingui } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { TableCell } from "../components/ui/TableCell.jsx";
 import { TableHeader } from "../components/ui/TableHeader.jsx";
+import {
+  PlanExcludedIcon,
+  PlanFeatureCell,
+  PlanFeatureGroupCell,
+  PlanHeaderCell,
+  PlanIncludedIcon,
+  PlansTable,
+  PlansTableSection,
+} from "./PlansRenderBuyButtonElements.jsx";
 export function PlansRenderBuyButton({ plans, renderBuyButton }) {
   const { i18n, _ } = useLingui();
   const checkCircleFilledIconNode = (
-    <CheckCircleFilledIcon
+    <PlanIncludedIcon
       aria-label={_({
         id: "C4qYgu" /* Included */,
       })}
-      className="w-5 h-5 text-blue-600 dark:text-blue-500 mx-auto"
     />
   );
   const widthHeightNode = (
-    <CircleLineIcon
+    <PlanExcludedIcon
       aria-label={_({
         id: "JQUXsv" /* Not included */,
       })}
-      className="w-5 h-5 text-slate-300 dark:text-slate-500 mx-auto"
     />
   );
   const text = "sticky top-0 z-10 bg-white dark:bg-[#09090b]";
   return (
-    <section className="text-start bg-white dark:bg-[#09090b] overflow-x-auto sm:overflow-x-visible">
-      <table className="w-full min-w-[320px] text-start border-separate border-spacing-0">
+    <PlansTableSection>
+      <PlansTable>
         <thead>
           <tr>
             <TableHeader
@@ -40,11 +42,7 @@ export function PlansRenderBuyButton({ plans, renderBuyButton }) {
               className={joinClassNames("w-2/5 sm:px-3", text)}
             />
             {plans.map((plan) => (
-              <TableHeader
-                layout="center"
-                px="2"
-                py="3"
-                vertical="top"
+              <PlanHeaderCell
                 className={joinClassNames("sm:px-3", text)}
                 key={plan.id}
               >
@@ -58,25 +56,16 @@ export function PlansRenderBuyButton({ plans, renderBuyButton }) {
                   </Stack>
                   {renderBuyButton ? renderBuyButton(plan) : null}
                 </Stack>
-              </TableHeader>
+              </PlanHeaderCell>
             ))}
           </tr>
         </thead>
         <tbody>
           {planFeatures.flatMap((planFeature) => [
             <tr key={"group-" + planFeature.title.id}>
-              <TableCell
-                colSpan={plans.length + 1}
-                scale="sm"
-                weight="semibold"
-                rounded="lg"
-                px="3"
-                py="2"
-                fill="slateMist"
-                className="dark:bg-white/20 sm:px-4 sm:py-2.5"
-              >
+              <PlanFeatureGroupCell colSpan={plans.length + 1}>
                 {i18n._(planFeature.title)}
-              </TableCell>
+              </PlanFeatureGroupCell>
             </tr>,
             ...planFeature.features.map((feature, index) => {
               const className = index
@@ -84,11 +73,7 @@ export function PlansRenderBuyButton({ plans, renderBuyButton }) {
                 : "";
               return (
                 <tr key={feature.name.id}>
-                  <TableCell
-                    tone="ink"
-                    scale="sm"
-                    px="3"
-                    py="2.5"
+                  <PlanFeatureCell
                     className={joinClassNames("sm:px-4 sm:py-3", className)}
                   >
                     <span
@@ -106,7 +91,7 @@ export function PlansRenderBuyButton({ plans, renderBuyButton }) {
                     >
                       {i18n._(feature.name)}
                     </span>
-                  </TableCell>
+                  </PlanFeatureCell>
                   <TableCell
                     layout="center"
                     px="2"
@@ -142,7 +127,7 @@ export function PlansRenderBuyButton({ plans, renderBuyButton }) {
             }),
           ])}
         </tbody>
-      </table>
-    </section>
+      </PlansTable>
+    </PlansTableSection>
   );
 }

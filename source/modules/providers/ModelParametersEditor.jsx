@@ -11,17 +11,26 @@ import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { RangeSlider } from "../components/ui/RangeSlider.jsx";
-import { SelectField } from "../components/ui/SelectField.jsx";
+
 import { HintBlock } from "../components/common/HintBlock.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
-import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
+
 import { SmallSlateCaption } from "../components/common/SmallSlateCaption.jsx";
 import { CapitalizedText } from "../components/common/CapitalizedText.jsx";
 import { ParameterField } from "../components/blocks/ParameterField.jsx";
 import { TotalRow } from "../components/blocks/TotalRow.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
-import { Field } from "../components/ui/Field.jsx";
+
+import { ModelParameterField } from "../components/fields/ModelParameterField.jsx";
+import { ModelParameterSelect } from "../components/fields/ModelParameterSelect.jsx";
+import { SafetySettingLink } from "../components/buttons/SafetySettingLink.jsx";
+import {
+  ContextLimitHint,
+  ModelSettingsContextLimitResetButton,
+  ParameterPresetGrid,
+  SafetyCategoryList,
+} from "./ModelParametersEditorElements.jsx";
 const items = [
   {
     label: "none",
@@ -161,7 +170,7 @@ function ModelParametersEditor({
     extraModelParamsJSON,
     imageSize,
   } = modelParameters;
-  const getToolNameSet = useMemo(
+  const toolNameSet = useMemo(
     () => new Set(getToolNames(supportedParameters)),
     [supportedParameters],
   );
@@ -190,10 +199,13 @@ function ModelParametersEditor({
   );
   const isMissing =
     !reasoningEffort ||
-    reasoningEffortOptions.some((item) => item.value === reasoningEffort);
+    reasoningEffortOptions.some(
+      (reasoningEffortOption) =>
+        reasoningEffortOption.value === reasoningEffort,
+    );
   return (
     <fieldset disabled={readOnly} className="space-y-4">
-      {getToolNameSet.has("contextLimit") && (
+      {toolNameSet.has("contextLimit") && (
         <div>
           <div className={labelClassName}>
             <span>
@@ -205,33 +217,25 @@ function ModelParametersEditor({
                 : contextLimit}
             </span>
             {readOnly ? null : (
-              <LinkButton
+              <ModelSettingsContextLimitResetButton
                 data-element-id="model-settings-context-limit-reset-button"
                 onClick={() =>
                   onPatchModelParameters({
                     contextLimit: defaultModelParameters.contextLimit,
                   })
                 }
-                variant="linkAuto"
-                weight="semibold"
-                scale="xs"
-                antialiased
               >
                 (<Trans id="L-rMC9" /* Reset to default */ />)
-              </LinkButton>
+              </ModelSettingsContextLimitResetButton>
             )}
           </div>
-          <Stack textSize="xs" tone="body" mt="1" mb="2">
+          <ContextLimitHint>
             <Trans
               id="k2UV77" /* The number of messages to include in the context for the AI assistant. When set to 1, the... */
             />
-          </Stack>
-          <SelectField
+          </ContextLimitHint>
+          <ModelParameterSelect
             data-element-id="context-limit-select"
-            variant="ringSlate"
-            scale="selectRoomy"
-            rounded="lg"
-            layout="borderless"
             value={contextLimit}
             onChange={(event) =>
               onPatchModelParameters({
@@ -253,10 +257,10 @@ function ModelParametersEditor({
                 )}
               </option>
             ))}
-          </SelectField>
+          </ModelParameterSelect>
         </div>
       )}
-      {getToolNameSet.has("temperature") && (
+      {toolNameSet.has("temperature") && (
         <ParameterField
           labelClassName={labelClassName}
           label={
@@ -340,7 +344,7 @@ function ModelParametersEditor({
           )}
         </ParameterField>
       )}
-      {getToolNameSet.has("presencePenalty") && (
+      {toolNameSet.has("presencePenalty") && (
         <ParameterField
           labelClassName={labelClassName}
           label={
@@ -417,7 +421,7 @@ function ModelParametersEditor({
           )}
         </ParameterField>
       )}
-      {getToolNameSet.has("frequencyPenalty") && (
+      {toolNameSet.has("frequencyPenalty") && (
         <ParameterField
           labelClassName={labelClassName}
           label={
@@ -494,7 +498,7 @@ function ModelParametersEditor({
           )}
         </ParameterField>
       )}
-      {getToolNameSet.has("topP") && (
+      {toolNameSet.has("topP") && (
         <ParameterField
           labelClassName={labelClassName}
           label={
@@ -571,7 +575,7 @@ function ModelParametersEditor({
           )}
         </ParameterField>
       )}
-      {getToolNameSet.has("topK") && (
+      {toolNameSet.has("topK") && (
         <ParameterField
           labelClassName={labelClassName}
           label={
@@ -625,18 +629,9 @@ function ModelParametersEditor({
           }
         >
           {topK !== null && (
-            <Field
+            <ModelParameterField
               data-element-id="model-settings-top-k-input"
               type="number"
-              scale="field"
-              layout="borderless"
-              tone="gray"
-              rounded="lg"
-              fill="zincDark"
-              mt="2"
-              leading="sm6"
-              focusRing="blueStrong"
-              className="ring-1 ring-inset ring-slate-200 dark:ring-white/20 disabled:text-slate-600 dark:text-slate-400"
               value={topK}
               min={parameterDefinitionsByName.topK?.min ?? 0}
               max={parameterDefinitionsByName.topK?.max}
@@ -651,7 +646,7 @@ function ModelParametersEditor({
           )}
         </ParameterField>
       )}
-      {getToolNameSet.has("maxTokens") && (
+      {toolNameSet.has("maxTokens") && (
         <ParameterField
           labelClassName={labelClassName}
           label={
@@ -705,18 +700,9 @@ function ModelParametersEditor({
           }
         >
           {maxTokens !== null && (
-            <Field
+            <ModelParameterField
               data-element-id="model-settings-max-tokens-input"
               type="number"
-              scale="field"
-              layout="borderless"
-              tone="gray"
-              rounded="lg"
-              fill="zincDark"
-              mt="2"
-              leading="sm6"
-              focusRing="blueStrong"
-              className="ring-1 ring-inset ring-slate-200 dark:ring-white/20 disabled:text-slate-600 dark:text-slate-400"
               value={maxTokens}
               min={parameterDefinitionsByName.maxTokens?.min ?? 0}
               max={parameterDefinitionsByName.maxTokens?.max}
@@ -730,7 +716,7 @@ function ModelParametersEditor({
           )}
         </ParameterField>
       )}
-      {getToolNameSet.has("safetySettings") && (
+      {toolNameSet.has("safetySettings") && (
         <div>
           <div className={labelClassName}>
             <span className=" align-middle">
@@ -746,7 +732,7 @@ function ModelParametersEditor({
               )}
             </span>
             {readOnly ? null : safetySettings === null ? (
-              <LinkButton
+              <SafetySettingLink
                 data-element-id="model-settings-safety-enable-button"
                 onClick={() =>
                   onPatchModelParameters({
@@ -759,28 +745,20 @@ function ModelParametersEditor({
                     ),
                   })
                 }
-                variant="linkAuto"
-                weight="semibold"
-                scale="xs"
-                className="align-middle"
               >
                 (<Trans id="o-XJ9D" /* Change */ />)
-              </LinkButton>
+              </SafetySettingLink>
             ) : (
-              <LinkButton
+              <SafetySettingLink
                 data-element-id="model-settings-safety-reset-button"
                 onClick={() =>
                   onPatchModelParameters({
                     safetySettings: defaultModelParameters.safetySettings,
                   })
                 }
-                variant="linkAuto"
-                weight="semibold"
-                scale="xs"
-                className="align-middle"
               >
                 (<Trans id="L-rMC9" /* Reset to default */ />)
-              </LinkButton>
+              </SafetySettingLink>
             )}
           </div>
           <HintBlock>
@@ -789,14 +767,7 @@ function ModelParametersEditor({
             />
           </HintBlock>
           {safetySettings !== null && (
-            <Stack
-              layout="column"
-              line="slate"
-              gapY="4"
-              mt="4"
-              ps="4"
-              sideLine="start"
-            >
+            <SafetyCategoryList>
               {SAFETY_CATEGORIES.map((item) => (
                 <FieldLabel layout="block" key={item.name}>
                   <Row
@@ -826,13 +797,7 @@ function ModelParametersEditor({
                   </Row>
                   <Row>
                     <p className="min-w-[120px]" />
-                    <ResponsiveGrid
-                      columns={6}
-                      fullWidth
-                      weight="semibold"
-                      className="text-slate-600 dark:text-slate-400"
-                      textSize="xs"
-                    >
+                    <ParameterPresetGrid>
                       {items.map((presetOption, index) => (
                         <Stack
                           minZero
@@ -848,15 +813,15 @@ function ModelParametersEditor({
                           {i18n._(presetOption.labelMsg)}
                         </Stack>
                       ))}
-                    </ResponsiveGrid>
+                    </ParameterPresetGrid>
                   </Row>
                 </FieldLabel>
               ))}
-            </Stack>
+            </SafetyCategoryList>
           )}
         </div>
       )}
-      {getToolNameSet.has("promptCachingEnabled") && (
+      {toolNameSet.has("promptCachingEnabled") && (
         <ParameterField
           labelClassName={labelClassName}
           label={<Trans id="g0_9nA" /* Prompt caching */ />}
@@ -885,12 +850,8 @@ function ModelParametersEditor({
                   id="4D6PdY" /* The extended caching option comes with a higher cost compared to the standard option, but... */
                 />
               </SmallSlateCaption>
-              <SelectField
+              <ModelParameterSelect
                 data-element-id="promt-caching-select"
-                variant="ringSlate"
-                scale="selectRoomy"
-                rounded="lg"
-                layout="borderless"
                 value={
                   promptCachingEnabled === "extended" ? "extended" : "standard"
                 }
@@ -906,13 +867,12 @@ function ModelParametersEditor({
                 <option value="extended">
                   <Trans id="HtEG00" /* Extended */ />
                 </option>
-              </SelectField>
+              </ModelParameterSelect>
             </Column>
           ) : null}
         </ParameterField>
       )}
-      {getToolNameSet.has("reasoningEffort") &&
-      reasoningEffortOptions.length ? (
+      {toolNameSet.has("reasoningEffort") && reasoningEffortOptions.length ? (
         <ParameterField
           labelClassName={labelClassName}
           label={
@@ -968,12 +928,8 @@ function ModelParametersEditor({
           }
         >
           {reasoningEffort !== null && (
-            <SelectField
+            <ModelParameterSelect
               data-element-id="model-settings-reasoning-effort-select"
-              variant="ringSlate"
-              scale="selectRoomy"
-              rounded="lg"
-              layout="borderless"
               value={reasoningEffort}
               onChange={(event) =>
                 onPatchModelParameters({
@@ -986,16 +942,19 @@ function ModelParametersEditor({
                   {reasoningEffort} <Trans id="leFaL_" /* (Unsupported) */ />
                 </option>
               )}
-              {reasoningEffortOptions.map((item) => (
-                <option value={item.value} key={item.value}>
-                  {i18n._(item.label)}
+              {reasoningEffortOptions.map((reasoningEffortOption) => (
+                <option
+                  value={reasoningEffortOption.value}
+                  key={reasoningEffortOption.value}
+                >
+                  {i18n._(reasoningEffortOption.label)}
                 </option>
               ))}
-            </SelectField>
+            </ModelParameterSelect>
           )}
         </ParameterField>
       ) : null}
-      {getToolNameSet.has("imageSize") && (
+      {toolNameSet.has("imageSize") && (
         <ParameterField
           labelClassName={labelClassName}
           label={
@@ -1049,12 +1008,8 @@ function ModelParametersEditor({
           }
         >
           {imageSize !== null && (
-            <SelectField
+            <ModelParameterSelect
               data-element-id="model-settings-image-size-select"
-              variant="ringSlate"
-              scale="selectRoomy"
-              rounded="lg"
-              layout="borderless"
               value={imageSize}
               onChange={(event) =>
                 onPatchModelParameters({
@@ -1073,7 +1028,7 @@ function ModelParametersEditor({
                   {imageSizeOption}
                 </option>
               ))}
-            </SelectField>
+            </ModelParameterSelect>
           )}
         </ParameterField>
       )}

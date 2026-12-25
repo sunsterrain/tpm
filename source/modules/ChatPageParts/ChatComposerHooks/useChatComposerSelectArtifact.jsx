@@ -140,7 +140,7 @@ export function useChatComposerSelectArtifact({
   const [inputQueue, setInputQueue] = useState([]);
   const [showEstimatedCost] = useShowEstimatedCost2(false);
   const [isMessageSplitEnabled, setIsMessageSplitEnabled] = useState(true);
-  const [isOpen, setIsOpen] = useState(false);
+  const [isChatLimitsDialogOpen, setIsChatLimitsDialogOpen] = useState(false);
   const [pinArtifacts, setPinArtifacts] = usePinArtifacts(true);
   const [results, setResults] = useState([]);
   const canUseTemporaryChats = isChatFeatureEnabled(
@@ -215,7 +215,7 @@ export function useChatComposerSelectArtifact({
   const [customNumberMessagesToLoad] = useCustomNumberMessagesToLoad2(
     DEFAULT_NUMBER_OF_MESSAGES_TO_LOAD,
   );
-  const [isOpen5, setIsOpen5] = useState(null);
+  const [openToolCall, setOpenToolCall] = useState(null);
   const [response, setResponse] = useState(null);
   const id = useRef(new Set());
   const [queueDelaySeconds] = useQueueDelaySeconds(DEFAULT_QUEUE_DELAY_SECONDS);
@@ -240,11 +240,12 @@ export function useChatComposerSelectArtifact({
     chatFeatures?.actionButtons !== false &&
     isChatFeatureEnabled("actionButtons.select-mode", chatFeatures);
   const numberOfMessagesToLoad = parseInt(customNumberMessagesToLoad);
-  const [isOpen6, setIsOpen6] = useState(false);
+  const [isPromptPreviewOpen, setIsPromptPreviewOpen] = useState(false);
   const [selectedPrompt, setSelectedPrompt] = useState(null);
   const [enableFloatingToolbar] = useEnableFloatingToolbar2(true);
   const [agentError, setAgentError] = useState(null);
-  const [isOpen7, setIsOpen7] = useState(false);
+  const [isChatSnapshotViewerDialogOpen, setIsChatSnapshotViewerDialogOpen] =
+    useState(false);
   const [snapshotID, setSnapshotID] = useState(null);
   const draftActions = useChatComposerHandleMessageContentUpdate({
     chatController,
@@ -268,12 +269,12 @@ export function useChatComposerSelectArtifact({
   const uploadButtonRef = useRef();
   const promptLibraryRef = useRef();
   const buttonRef = useRef();
-  const buttonRef2 = useRef();
+  const characterListButtonRef = useRef();
   useClickOutside(outputSettingsMenuRef, () =>
     composerState.setIsOutputSettingsOpen(false),
   );
   useClickOutside(characterListRef, (event) => {
-    if (!buttonRef2.current?.contains(event.target)) {
+    if (!characterListButtonRef.current?.contains(event.target)) {
       composerState.setIsCharacterListOpen(false);
     }
   });
@@ -316,7 +317,7 @@ export function useChatComposerSelectArtifact({
     artifactsGroupsMap,
     attachmentRegistry,
     buttonRef,
-    buttonRef2,
+    characterListButtonRef,
     persistMessages,
     scrollChatTo,
     scrollChatInstantly,
@@ -329,18 +330,18 @@ export function useChatComposerSelectArtifact({
     chatTitle,
     sidePanel,
     content,
-    contentWidth3: contentWidth,
+    contentWidth,
     deltaMessage,
     divRef: outputSettingsMenuRef,
     characterListRef,
     chatMessagesScrollerRef,
     promptLibraryRef,
     enableBackgroundMode,
-    enableFloatingToolbar2: enableFloatingToolbar,
+    enableFloatingToolbar,
     enableKB,
     estimatedCost,
     chatModel,
-    flag: isAppDialogOpen,
+    isAppDialogOpen,
     viewedCharacter,
     isMessageSplitEnabled,
     isVoiceInputOpen,
@@ -357,10 +358,10 @@ export function useChatComposerSelectArtifact({
     composerInput,
     shouldShowDraftEditorButton,
     isNewChat,
-    isOpen4: isOpen,
-    isOpen5,
-    isOpen6,
-    isOpen7,
+    isChatLimitsDialogOpen,
+    openToolCall,
+    isPromptPreviewOpen,
+    isChatSnapshotViewerDialogOpen,
     isTemporaryChat,
     sideChats,
     canSelectMessages,
@@ -392,7 +393,7 @@ export function useChatComposerSelectArtifact({
     setEnableBackgroundMode,
     setEnableKB,
     setEstimatedCost,
-    setFlag: setIsAppDialogOpen,
+    setIsAppDialogOpen,
     setViewedCharacter,
     setIsMessageSplitEnabled,
     setIsVoiceInputOpen,
@@ -401,10 +402,10 @@ export function useChatComposerSelectArtifact({
     setIsInputMultiline,
     setHiddenInputActions,
     setInputQueue,
-    setIsOpen4: setIsOpen,
-    setIsOpen5,
-    setIsOpen6,
-    setIsOpen7,
+    setIsChatLimitsDialogOpen,
+    setOpenToolCall,
+    setIsPromptPreviewOpen,
+    setIsChatSnapshotViewerDialogOpen,
     setIsTemporaryChat,
     setSideChats,
     setMessages,
@@ -428,7 +429,7 @@ export function useChatComposerSelectArtifact({
     setActiveThinkingOptions,
     setIsStreaming,
     setActiveSystemMessage,
-    showEstimatedCost2: showEstimatedCost,
+    showEstimatedCost,
     showNextLatestArtifact,
     showOpenInCodePen,
     snapshotID,

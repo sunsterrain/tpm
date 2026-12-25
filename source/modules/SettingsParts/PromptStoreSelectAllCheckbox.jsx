@@ -2,7 +2,7 @@ import { ChecklistIcon } from "../icons/ChecklistIcon.jsx";
 import { LabeledCheckbox } from "../ui/LabeledCheckbox.jsx";
 import { getLocalePromptStore } from "../Settings.jsx";
 import { PlusIcon } from "../ChatStorage.jsx";
-import { SearchIcon } from "../icons/ClockSearchAndUtilityIcons.jsx";
+
 import { filterAgentsBySearch } from "../agents/BuiltInAgentRegistry.jsx";
 import { useDebouncedValue } from "../ui/InteractionHooks.jsx";
 import { useLingui, Trans } from "@lingui/react";
@@ -12,25 +12,36 @@ import { TagFilterMenuButton } from "./TagFilterMenuButton.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Column } from "../components/ui/Column.jsx";
-import { Row } from "../components/ui/Row.jsx";
-import { WrappingRow } from "../components/ui/WrappingRow.jsx";
-import { Button } from "../components/ui/Button.jsx";
+
 import { ActionButton } from "../components/ui/ActionButton.jsx";
 import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { ContainerBox } from "../components/ui/ContainerBox.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
-import { Heading } from "../components/ui/Heading.jsx";
+
 import { Box } from "../components/ui/Box.jsx";
-import { Field } from "../components/ui/Field.jsx";
+
+import { SearchBarFrame } from "../components/layout/SearchBarFrame.jsx";
+import { SearchFieldIcon } from "../components/icons/SearchFieldIcon.jsx";
+import { StoreFilterLink } from "../components/buttons/StoreFilterLink.jsx";
+import {
+  PromptStorePromptAddButton,
+  PromptStoreSearchInput,
+  PromptTagRow,
+  PromptTagText,
+  StorePromptTitle,
+} from "./PromptStoreSelectAllCheckboxElements.jsx";
 export function PromptStoreSelectAllCheckbox({ onSelected }) {
   const { i18n } = useLingui();
-  const items = useMemo(() => getLocalePromptStore(i18n.locale), [i18n.locale]);
+  const localePromptStore = useMemo(
+    () => getLocalePromptStore(i18n.locale),
+    [i18n.locale],
+  );
   const [elevenAPIKey, setElevenAPIKey] = useState("");
   const debouncedValue = useDebouncedValue(elevenAPIKey, 300);
   const [tagsForFilter, setTagsForFilter] = useState([]);
   const allTags = useMemo(() => {
     const map = new Map();
-    items.forEach((item) => {
+    localePromptStore.forEach((item) => {
       const tag = item.tag;
       if (tag) {
         map.set(tag, {
@@ -42,16 +53,19 @@ export function PromptStoreSelectAllCheckbox({ onSelected }) {
     return Array.from(map.values()).sort((left, right) =>
       left.name.localeCompare(right.name),
     );
-  }, [items]);
+  }, [localePromptStore]);
   const visiblePrompts = useMemo(() => {
-    let matchingPrompts = filterAgentsBySearch(items, debouncedValue);
+    let matchingPrompts = filterAgentsBySearch(
+      localePromptStore,
+      debouncedValue,
+    );
     if (tagsForFilter.length > 0) {
       matchingPrompts = matchingPrompts.filter((item) =>
         tagsForFilter.some((tag) => tag.id === item.tag),
       );
     }
     return matchingPrompts;
-  }, [debouncedValue, items, tagsForFilter]);
+  }, [debouncedValue, localePromptStore, tagsForFilter]);
   const [ids, setIds] = useState([]);
   const [showLabeledCheckbox, setShowLabeledCheckbox] = useState(false);
   return (
@@ -138,40 +152,27 @@ export function PromptStoreSelectAllCheckbox({ onSelected }) {
           alignSm="center"
           justifySm="between"
         >
-          <LinkButton
+          <StoreFilterLink
             data-element-id="prompt-store-select-multiple-button"
             onClick={() => setShowLabeledCheckbox(true)}
-            variant="linkAuto"
-            weight="semibold"
-            layout="rowCenter"
-            gap="2"
             className="w-fit"
           >
             <ChecklistIcon className="w-4 h-4" />
             <Trans id="MZXtNc" /* Select multiple prompts */ />
-          </LinkButton>
+          </StoreFilterLink>
           <CenteredRow fullWidth className="sm:w-fit" gap="2">
-            <Row fullWidth antialiased rounded="xl" position="relative" h="11">
-              <Field
+            <SearchBarFrame fullWidth>
+              <PromptStoreSearchInput
                 data-element-id="prompt-store-search-input"
                 type="search"
-                variant="soft10"
-                layout="filled"
-                rounded="xl"
-                fullWidth
-                text="base"
-                ps="10"
-                pe="2"
-                fullHeight
-                className="grow"
                 placeholder={CoreI18n._({
                   id: "z-mgCt" /* Search prompts... */,
                 })}
                 value={elevenAPIKey}
                 onChange={(event) => setElevenAPIKey(event.target.value)}
               />
-              <SearchIcon className="h-5 w-5 absolute start-2.5 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-400" />
-            </Row>
+              <SearchFieldIcon />
+            </SearchBarFrame>
             <TagFilterMenuButton
               allTags={allTags}
               tagsForFilter={tagsForFilter}
@@ -196,26 +197,9 @@ export function PromptStoreSelectAllCheckbox({ onSelected }) {
           {visiblePrompts.map((item) => {
             const { tag } = item;
             return (
-              <Row
-                padding="4"
-                bordered
-                line="grayMid"
-                rounded="xl"
-                gap="4"
-                fullHeight
-                fullWidth
-                key={item.id}
-              >
+              <PromptTagRow key={item.id}>
                 <Column gap="4">
-                  <Heading
-                    level={3}
-                    leading="5"
-                    lineClamp="1"
-                    scale="lg"
-                    weight="semibold"
-                  >
-                    {item.title}
-                  </Heading>
+                  <StorePromptTitle>{item.title}</StorePromptTitle>
                   <p
                     style={{
                       overflowWrap: "anywhere",
@@ -224,20 +208,14 @@ export function PromptStoreSelectAllCheckbox({ onSelected }) {
                   >
                     {item.prompt}
                   </p>
-                  <WrappingRow
-                    align="center"
-                    gap="1"
-                    tone="body"
-                    textSize="xs"
-                    extraClassName="leading-5"
-                  >
+                  <PromptTagText>
                     <Trans
                       id="L6Cyx4"
                       /* Tags: {promptTag} */ values={{
                         promptTag: tag,
                       }}
                     />
-                  </WrappingRow>
+                  </PromptTagText>
                 </Column>
                 {showLabeledCheckbox ? (
                   <LabeledCheckbox
@@ -257,7 +235,7 @@ export function PromptStoreSelectAllCheckbox({ onSelected }) {
                     }}
                   />
                 ) : (
-                  <Button
+                  <PromptStorePromptAddButton
                     data-element-id="prompt-store-prompt-add-button"
                     data-element-key={item.id}
                     onClick={() => {
@@ -268,25 +246,11 @@ export function PromptStoreSelectAllCheckbox({ onSelected }) {
                     data-tooltip-content={CoreI18n._({
                       id: "m16xKo" /* Add */,
                     })}
-                    rounded="md"
-                    weight="medium"
-                    layout="inlineRow"
-                    gap="2"
-                    focusRing
-                    scale="sm"
-                    padding="compact"
-                    border
-                    tone="white"
-                    line="transparent"
-                    fill="greenStrong"
-                    shadow="sm"
-                    disabledFill="gray"
-                    className="h-fit hover:bg-green-600/80 active:bg-green-600/75 focus:ring-green-600"
                   >
                     <PlusIcon />
-                  </Button>
+                  </PromptStorePromptAddButton>
                 )}
-              </Row>
+              </PromptTagRow>
             );
           })}
         </ResponsiveGrid>

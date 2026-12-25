@@ -69,14 +69,7 @@ function StorageBreakdownLimitUsageBytesView({
   const number = limitUsageBytes > 0 ? (total / limitUsageBytes) * 100 : 0;
   return (
     <Stack fullWidth opacity={syncLoading ? "half" : undefined}>
-      <Box
-        ringLine="slateInset"
-        fullWidth
-        rounded="lg"
-        overflow="hidden"
-        fill="white"
-        className="h-2.5 dark:ring-white/10 dark:bg-white/20"
-      >
+      <StorageBreakdownBar>
         <Stack
           rounded="lg"
           fullHeight
@@ -91,7 +84,7 @@ function StorageBreakdownLimitUsageBytesView({
             width: `${Math.min(number, 100)}%`,
           }}
         />
-      </Box>
+      </StorageBreakdownBar>
     </Stack>
   );
 }
@@ -392,7 +385,7 @@ const FillSecondaryfillView = function ({
     </SvgIcon>
   );
 };
-const messageFWsBTs = {
+const somethingWentWrongMessage = {
   id: "fWsBTs" /* Something went wrong. Please try again. */,
 };
 const defaultCloudFilesSection = "chat";
@@ -467,27 +460,18 @@ function RocketIcon({
     </SvgIcon>
   );
 }
-const messageFWsBTs2 = {
-  id: "fWsBTs" /* Something went wrong. Please try again. */,
-};
-const messageWR9573 = {
+const cloudPlanIsBilledThroughStripeMessage = {
   id: "WR9573" /* Your Cloud plan is billed through Stripe. Cancel it in Settings > Cloud Sync & Backup firs... */,
 };
-const messageB5sUkO = {
+const stripeCloudPlanEndsAtEndMessage = {
   id: "b5sUkO" /* Your Stripe Cloud plan ends at the end of its billing period. You can buy storage here aft... */,
 };
 import { CloudStorageTitleButton as CloudStorageTitleButtonView } from "./AccountParts/CloudStorageTitleButton.jsx";
-const messageFWsBTs3 = {
-  id: "fWsBTs" /* Something went wrong. Please try again. */,
-};
 function formatPaddleAmount(total, currencyCode) {
   const fixed = (Number(total) / 100).toFixed(2);
   return `${currencyCode || "USD"} ${fixed}`;
 }
 import "./AccountParts/CloudSubscription.jsx";
-const messageFWsBTs4 = {
-  id: "fWsBTs" /* Something went wrong. Please try again. */,
-};
 function formatStripeAmount(subscriptionItemAmount, subscriptionItemCurrency) {
   const fixed = (Number(subscriptionItemAmount) / 100).toFixed(2);
   return `${(subscriptionItemCurrency || "USD").toUpperCase()} ${fixed}`;
@@ -517,9 +501,6 @@ function getSubscriptionItemCurrency(dataEntry) {
   return dataEntry?.price?.currency || dataEntry?.plan?.currency || null;
 }
 import "./AccountParts/CloudSyncStripeSubscriptionItem.jsx";
-const messageFWsBTs5 = {
-  id: "fWsBTs" /* Something went wrong. Please try again. */,
-};
 import "./AccountParts/DeleteCloudSyncAccountDialog.jsx";
 const useSyncSettingsEnabledMap = createPersistedState(
   "useSyncSettingsEnabledMap",
@@ -835,6 +816,17 @@ const text = "tm_tracking_client_id";
 const getUrl = () => `${getTrackingApiOrigin()}/api/track/event`;
 let items = [];
 let timer = null;
+function sendAnalyticsBeacon(body) {
+  try {
+    if (navigator.sendBeacon(getUrl(), body)) return;
+  } catch {}
+  fetch(getUrl(), {
+    method: "POST",
+    body,
+    keepalive: true,
+  }).catch(() => {});
+}
+
 const handlePagehide = () => {
   if (timer) {
     clearTimeout(timer);
@@ -861,24 +853,12 @@ const handlePagehide = () => {
     }
   })();
   if (!clientID) return;
-  const payload = (({ clientID, events }) => ({
+  const payload = {
     c: clientID,
     e: (events || []).map(encodeTrackingEvent).filter(Boolean),
-  }))({
-    clientID,
-    events,
-  });
+  };
   if (payload.e.length !== 0) {
-    ((body) => {
-      try {
-        if (navigator.sendBeacon(getUrl(), body)) return;
-      } catch {}
-      fetch(getUrl(), {
-        method: "POST",
-        body,
-        keepalive: true,
-      }).catch(() => {});
-    })(JSON.stringify(payload));
+    sendAnalyticsBeacon(JSON.stringify(payload));
   }
 };
 if (typeof window !== "undefined") {
@@ -889,61 +869,64 @@ if (typeof window !== "undefined") {
     }
   });
 }
+function omitKey(omittedKey, { [omittedKey]: omittedValue, ...rest }) {
+  return rest;
+}
+
+function getTrackData(properties, sendOptions) {
+  if (!properties) return;
+  let cleaned = properties;
+  const invalidKeys = [];
+  for (const [key, propertyValue] of Object.entries(properties)) {
+    if (typeof propertyValue == "object" && propertyValue !== null) {
+      if (sendOptions.strip) {
+        cleaned = omitKey(key, cleaned);
+      } else {
+        invalidKeys.push(key);
+      }
+    }
+  }
+  if (invalidKeys.length > 0 && !sendOptions.strip)
+    throw Error(
+      `The following properties are not valid: ${invalidKeys.join(", ")}. Only strings, numbers, booleans, and null are allowed.`,
+    );
+  return cleaned;
+}
+
+function trackVercelAnalyticsEvent(name, trackedEvent) {
+  if (!isBrowser()) {
+    const serverTrackMessage =
+      "[Vercel Web Analytics] Please import `track` from `@vercel/analytics/server` when using this function in a server environment";
+    if (isProductionMode()) console.warn(serverTrackMessage);
+    else throw Error(serverTrackMessage);
+    return;
+  }
+  if (!trackedEvent) {
+    window.va?.("event", {
+      name,
+      options: undefined,
+    });
+    return;
+  }
+  try {
+    const trackData = getTrackData(trackedEvent, {
+      strip: isProductionMode(),
+    });
+    window.va?.("event", {
+      name,
+      data: trackData,
+      options: undefined,
+    });
+  } catch (error) {
+    if (error instanceof Error && getAnalyticsMode() === "development") {
+      console.error(error);
+    }
+  }
+}
+
 const trackVercelEvent = (eventName, captureAttributionFromUrlResult) => {
   if (!IS_SELF_HOSTED_BUILD) {
-    !(function (name, trackedEvent) {
-      if (!isBrowser()) {
-        const serverTrackMessage =
-          "[Vercel Web Analytics] Please import `track` from `@vercel/analytics/server` when using this function in a server environment";
-        if (isProductionMode()) console.warn(serverTrackMessage);
-        else throw Error(serverTrackMessage);
-        return;
-      }
-      if (!trackedEvent) {
-        window.va?.("event", {
-          name,
-          options: undefined,
-        });
-        return;
-      }
-      try {
-        const trackData = (function (properties, sendOptions) {
-          if (!properties) return;
-          let cleaned = properties;
-          const invalidKeys = [];
-          for (const [key, propertyValue] of Object.entries(properties)) {
-            if (typeof propertyValue == "object" && propertyValue !== null) {
-              if (sendOptions.strip) {
-                cleaned = (function (
-                  omittedKey,
-                  { [omittedKey]: omittedValue, ...rest },
-                ) {
-                  return rest;
-                })(key, cleaned);
-              } else {
-                invalidKeys.push(key);
-              }
-            }
-          }
-          if (invalidKeys.length > 0 && !sendOptions.strip)
-            throw Error(
-              `The following properties are not valid: ${invalidKeys.join(", ")}. Only strings, numbers, booleans, and null are allowed.`,
-            );
-          return cleaned;
-        })(trackedEvent, {
-          strip: isProductionMode(),
-        });
-        window.va?.("event", {
-          name,
-          data: trackData,
-          options: undefined,
-        });
-      } catch (error) {
-        if (error instanceof Error && getAnalyticsMode() === "development") {
-          console.error(error);
-        }
-      }
-    })(eventName, captureAttributionFromUrlResult);
+    !trackVercelAnalyticsEvent(eventName, captureAttributionFromUrlResult);
     items.push({
       eventName,
       props: {
@@ -966,28 +949,13 @@ const referralBonusHardCapGB = roundToBillions(UsageLimitUtilities_w);
 function AccountView4() {
   return (
     <Row align="start" gap="4" mb="6">
-      <Stack
-        tone="link"
-        fill="blue"
-        box="12"
-        layout="row"
-        align="center"
-        justify="center"
-        rounded="2xl"
-        shrinkNone
-      >
+      <ReferralGiftTile>
         <GiftIcon width="24px" height="24px" />
-      </Stack>
+      </ReferralGiftTile>
       <Stack grow>
-        <Heading
-          level={3}
-          scale="xl"
-          weight="bold"
-          tracking="tight"
-          tone="strong"
-        >
+        <ReferralOfferHeading>
           <Trans id="LZs-zg" /* Earn 0.5 GB for every friend. */ />
-        </Heading>
+        </ReferralOfferHeading>
         <Paragraph mt="1" scale="sm" tone="bodyLight">
           <Trans
             id="MKp0K0"
@@ -1002,33 +970,31 @@ function AccountView4() {
 }
 function LabelView({ label, friendsPurchased }) {
   return (
-    <Box line="slateGlass" fill="mist" rounded="2xl" px="5" py="4" bordered>
-      <Box tone="soft" caps textSize="xs" weight="semibold">
-        {label}
-      </Box>
-      <Box tone="strong" textSize="2xl" weight="bold" mt="1">
-        {friendsPurchased}
-      </Box>
-    </Box>
+    <ReferralStatCard>
+      <ReferralStatLabel>{label}</ReferralStatLabel>
+      <ReferralStatValue>{friendsPurchased}</ReferralStatValue>
+    </ReferralStatCard>
   );
 }
 import "./AccountParts/SettingsReferralLinkInput.jsx";
-const messageFWsBTs6 = {
-  id: "fWsBTs" /* Something went wrong. Please try again. */,
-};
 import "./AccountParts/SharedLinks.jsx";
-const messageFWsBTs7 = {
-  id: "fWsBTs" /* Something went wrong. Please try again. */,
-};
 import { CloudSyncTabList } from "./AccountParts/CloudSyncTabList.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
 import { Row } from "./components/ui/Row.jsx";
 import { Text } from "./components/ui/Text.jsx";
-import { Heading } from "./components/ui/Heading.jsx";
+
 import { Paragraph } from "./components/ui/Paragraph.jsx";
 import { StrokePath } from "./components/ui/StrokePath.jsx";
 import { SvgIcon } from "./components/ui/SvgIcon.jsx";
-import { Box } from "./components/ui/Box.jsx";
+
+import {
+  ReferralGiftTile,
+  ReferralOfferHeading,
+  ReferralStatCard,
+  ReferralStatLabel,
+  ReferralStatValue,
+  StorageBreakdownBar,
+} from "./AccountElements.jsx";
 function Account({ licensePayload, allowCloudSubscription, onNavigateToKB }) {
   return (
     <CloudSyncTabList
@@ -1047,16 +1013,14 @@ export {
   BookmarkBookIcon,
   RobotChatIcon,
   defaultCloudFilesSection,
-  messageFWsBTs,
+  somethingWentWrongMessage,
   FillSecondaryfillView,
   DoubleChevronLeftIcon,
   DoubleChevronRightIcon,
-  messageWR9573,
-  messageB5sUkO,
-  messageFWsBTs2,
+  cloudPlanIsBilledThroughStripeMessage,
+  stripeCloudPlanEndsAtEndMessage,
   RocketIcon,
   handleI18nInterval,
-  messageFWsBTs3,
   formatPaddleAmount,
   billingIntervalLabels,
   translateSubscriptionStatus,
@@ -1066,23 +1030,18 @@ export {
   getSubscriptionItemProduct,
   getSubscriptionItemAmount,
   getSubscriptionItemCurrency,
-  messageFWsBTs4,
   formatStripeAmount,
-  messageFWsBTs5,
   useSyncSettingsEnabledMap,
   useSyncSettingsEnabledMapOpen,
   syncOptionSections,
   SignOutIcon,
   AccountView4,
-  trackVercelEvent as ts,
   LabelView,
   MailIcon,
   AccountView3,
   AccountView2,
   GiftIcon,
   referralBonusHardCapGB,
-  messageFWsBTs6,
-  messageFWsBTs7,
 };
 export { CloudStorageTitleButtonView };
 export { XSocialIcon, CheckCircleIcon, KeyIcon };

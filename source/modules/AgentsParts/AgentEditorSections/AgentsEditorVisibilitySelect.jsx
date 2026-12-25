@@ -1,31 +1,27 @@
-import { SelectField } from "../../components/ui/SelectField.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { PromptTagsInput } from "../../agents/PromptTagsInput.jsx";
 import { handleTagsOrgUserGroups } from "../../Agents.jsx";
 import { ErrorMessage } from "../../components/ui/ErrorMessage.jsx";
 import { Box } from "../../components/ui/Box.jsx";
+import { AssignmentSelect } from "../../components/fields/AssignmentSelect.jsx";
 export function AgentsEditorVisibilitySelect({
   _,
   orgUserGroups,
-  setState10: setState,
-  setState8,
-  setState9: setTags,
-  agentEditorState,
-  agentEditorState2,
+  setIsExcludedForUserTags,
+  setIsLimitedToTags,
+  setTags,
+  isExcludedForUserTags,
+  isLimitedToTags,
   tags,
 }) {
   return (
     <>
-      <SelectField
+      <AssignmentSelect
         data-element-id="agents-editor-visibility-select"
-        variant="raisedLight"
-        scale="selectLoose"
-        rounded="md"
-        layout="animated"
         value={
-          agentEditorState2
-            ? agentEditorState
+          isLimitedToTags
+            ? isExcludedForUserTags
               ? "exceptTags"
               : "onlyTags"
             : "all"
@@ -33,14 +29,14 @@ export function AgentsEditorVisibilitySelect({
         onChange={(event) => {
           const inputValue = event.target.value;
           if (inputValue === "exceptTags") {
-            setState(true);
+            setIsExcludedForUserTags(true);
           } else {
-            setState(false);
+            setIsExcludedForUserTags(false);
           }
           if (inputValue == "all") {
-            setState8(false);
+            setIsLimitedToTags(false);
             setTags([]);
-          } else setState8(true);
+          } else setIsLimitedToTags(true);
         }}
       >
         <option value="all">
@@ -54,8 +50,8 @@ export function AgentsEditorVisibilitySelect({
             id="wZORIX" /* Visible to all users except users from specific groups */
           />
         </option>
-      </SelectField>
-      {agentEditorState2 ? (
+      </AssignmentSelect>
+      {isLimitedToTags ? (
         <Stack space="3">
           <Stack weight="semibold">
             <Trans id="FLoqsu" /* User Groups */ />

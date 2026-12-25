@@ -29,18 +29,33 @@ import { MenuItem } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { useMemo, useState } from "react";
 import { Text } from "../../components/ui/Text.jsx";
-import { Stack } from "../../components/ui/Stack.jsx";
+
 import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
 import { Column } from "../../components/ui/Column.jsx";
 import { Row } from "../../components/ui/Row.jsx";
 import { CoverImage } from "../../components/common/CoverImage.jsx";
-import { Button } from "../../components/ui/Button.jsx";
+
 import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 import { DividedColumn } from "../../components/common/DividedColumn.jsx";
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
 import { Dropdown } from "../../components/ui/Dropdown.jsx";
-import { MenuPanel } from "../../components/ui/MenuPanel.jsx";
-import { MenuTrigger } from "../../components/ui/MenuTrigger.jsx";
+
+import { GrowingTextColumn } from "../../components/text/GrowingTextColumn.jsx";
+import { TruncatedCaption } from "../../components/text/TruncatedCaption.jsx";
+import {
+  AttachmentSection,
+  ChatFileActionsPanel,
+  ChatFileActionsTrigger,
+  ChatFileCard,
+  ChatFileIconTile,
+  ChatFileListRow,
+  ChatFileOverlay,
+  ChatFileSize,
+  ChatFileTypeMark,
+  ChatFilesFilterButton,
+  FileFilterRow,
+  NoChatFilesNote,
+} from "./ChatFileActionsElements.jsx";
 export function ChatFileActions({
   attachments,
   internalDataSize,
@@ -121,10 +136,12 @@ export function ChatFileActions({
     const lowerCased = searchText.trim().toLowerCase();
     return fileEntries
       .filter(
-        (item) =>
-          matchesFilter(item, id) &&
+        (fileEntry) =>
+          matchesFilter(fileEntry, id) &&
           (!lowerCased ||
-            (item.metadata?.name || "").toLowerCase().includes(lowerCased)),
+            (fileEntry.metadata?.name || "")
+              .toLowerCase()
+              .includes(lowerCased)),
       )
       .sort(
         (left, right) =>
@@ -143,17 +160,17 @@ export function ChatFileActions({
     [fileEntries],
   );
   const renderText = (attachment, textClassName) => {
-    const isMissing = !!attachment.blobID;
-    const isMissing2 = !isMissing && attachments2;
+    const hasBlobID = !!attachment.blobID;
+    const isMissing = !hasBlobID && attachments2;
     return (
       <Text
         data-tooltip-id="global"
         data-tooltip-content={
-          isMissing
+          hasBlobID
             ? i18n._({
                 id: "_6R8Wm" /* Synced to cloud */,
               })
-            : isMissing2
+            : isMissing
               ? i18n._({
                   id: "GX2EO3" /* Syncing to cloud… */,
                 })
@@ -165,9 +182,9 @@ export function ChatFileActions({
         noShrink
         className={joinClassNames(textClassName)}
       >
-        {isMissing ? (
+        {hasBlobID ? (
           <CloudFilledIcon className="w-4 h-4 text-blue-600 dark:text-blue-500" />
-        ) : isMissing2 ? (
+        ) : isMissing ? (
           <LoadingSpinner className="w-4 h-4 text-slate-400 dark:text-slate-500" />
         ) : (
           <CloudOffIcon className="w-4 h-4 text-slate-400 dark:text-slate-500" />
@@ -185,7 +202,7 @@ export function ChatFileActions({
     >
       {({ close }) => (
         <>
-          <MenuTrigger
+          <ChatFileActionsTrigger
             data-element-id="chat-files-actions-menu-button"
             aria-label={i18n._({
               id: "JcD7qf" /* More actions */,
@@ -194,27 +211,16 @@ export function ChatFileActions({
             data-tooltip-content={i18n._({
               id: "7L01XJ" /* Actions */,
             })}
-            layout="rowCenter"
-            rounded="lg"
-            transition="colors"
-            padding="iconMd"
-            box="square"
             className={joinClassNames(
               "data-[open]:bg-slate-900/15 dark:data-[open]:bg-white/15",
               className,
             )}
           >
             <MoreVerticalIcon className="w-4 h-4" />
-          </MenuTrigger>
-          <MenuPanel
+          </ChatFileActionsTrigger>
+          <ChatFileActionsPanel
             data-element-id="chat-files-actions-menu"
             anchor="bottom end"
-            surface="popup"
-            rounded="panel"
-            padding="2"
-            anchorGap="4"
-            offset="1"
-            layer="80"
             width="200"
           >
             <MenuItem>
@@ -254,7 +260,7 @@ export function ChatFileActions({
                 <Trans id="cnGeoo" /* Delete */ />
               </ConfirmationButton>
             ) : null}
-          </MenuPanel>
+          </ChatFileActionsPanel>
         </>
       )}
     </Dropdown>
@@ -321,24 +327,16 @@ export function ChatFileActions({
   return (
     <Column data-element-id="chat-files-filter-list" gap="4">
       <Row gap="2">
-        <Row gap="1.5" overflow="xAuto" growToFill className="no-scrollbar">
+        <FileFilterRow>
           {items.map((item) => {
             const matches = id === item.id;
             return (
-              <Button
+              <ChatFilesFilterButton
                 data-element-id="chat-files-filter-button"
                 data-element-key={item.id}
                 type="button"
                 aria-pressed={matches}
                 onClick={() => setId(item.id)}
-                rounded="full"
-                weight="medium"
-                transition="all"
-                scale="sm"
-                padding="compact"
-                wrap="nowrap"
-                outlineOffset
-                outlineColor="blueBright"
                 className={
                   matches
                     ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900"
@@ -349,10 +347,10 @@ export function ChatFileActions({
                 {item.label}
                 {" ("}
                 {fileCountByFilter[item.id]})
-              </Button>
+              </ChatFilesFilterButton>
             );
           })}
-        </Row>
+        </FileFilterRow>
         <Row gap="0.5" noShrink>
           <button
             data-element-id="chat-files-search-button"
@@ -422,13 +420,13 @@ export function ChatFileActions({
         />
       ) : null}
       {visibleFiles.length === 0 ? (
-        <Stack py="10" textAlign="center" textSize="sm" tone="soft">
+        <NoChatFilesNote>
           {fileEntries.length === 0 ? (
             <Trans id="hxASOt" /* No files in this chat yet. */ />
           ) : (
             <Trans id="sVa9ZP" /* No files match your search. */ />
           )}
-        </Stack>
+        </NoChatFilesNote>
       ) : viewMode === VIEW_GRID ? (
         <ResponsiveGrid
           columns={{
@@ -439,19 +437,10 @@ export function ChatFileActions({
           gap={2}
         >
           {visibleFiles.map((attachment) => (
-            <Stack
+            <ChatFileCard
               data-element-id="chat-files-item"
               data-element-key={attachment.key}
-              position="relative"
-              rounded="xl"
-              overflow="hidden"
-              bordered
-              squareAspect
-              group
-              fill="slate"
-              line="slateLight"
               cursor={attachment.internal ? "default" : "pointer"}
-              className="dark:border-white/15"
               role={attachment.internal ? undefined : "button"}
               tabIndex={attachment.internal ? undefined : 0}
               onClick={() => openFileMessage(attachment)}
@@ -472,58 +461,24 @@ export function ChatFileActions({
                 iconClassName: "w-8 h-8 text-slate-400 dark:text-slate-500",
               })}
               {isMediaMimeType(attachment.metadata?.type) ? null : (
-                <Stack
-                  position="absolute"
-                  insetTo="bottom"
-                  className="inset-x-0"
-                  px="2"
-                  pb="2"
-                  textAlign="center"
-                >
-                  <Text
-                    block
-                    scale="xs"
-                    weight="medium"
-                    tone="heading"
-                    truncate
-                  >
+                <AttachmentSection>
+                  <TruncatedCaption weight="medium" tone="heading">
                     {attachment.metadata?.name ||
                       i18n._({
                         id: "MZLSHw" /* attachment */,
                       })}
-                  </Text>
+                  </TruncatedCaption>
                   {attachment.internal ? (
-                    <Text block scale="xs" tone="soft" truncate>
+                    <TruncatedCaption>
                       {formatBytes(attachment.metadata.size)}
-                    </Text>
+                    </TruncatedCaption>
                   ) : null}
-                </Stack>
+                </AttachmentSection>
               )}
               {attachment.internal ? null : (
                 <>
-                  <Stack
-                    box="6"
-                    layout="row"
-                    align="center"
-                    justify="center"
-                    position="absolute"
-                    rounded="md"
-                    className="top-1.5 end-1.5 bg-white/90 dark:bg-black/60"
-                  >
-                    {renderText(attachment)}
-                  </Stack>
-                  <Stack
-                    layout="row"
-                    align="end"
-                    justify="between"
-                    gap="1"
-                    position="absolute"
-                    padding="1.5"
-                    transition="opacity"
-                    opacity="none"
-                    insetTo="bottom"
-                    className="inset-x-0 bg-gradient-to-t from-black/60 to-transparent group-hover:opacity-100"
-                  >
+                  <ChatFileTypeMark>{renderText(attachment)}</ChatFileTypeMark>
+                  <ChatFileOverlay>
                     <Text tone="white" scale="xs" truncate>
                       {attachment.metadata?.name || ""}
                     </Text>
@@ -531,24 +486,18 @@ export function ChatFileActions({
                       attachment,
                       "text-white hover:bg-white/20 active:bg-white/30 shrink-0",
                     )}
-                  </Stack>
+                  </ChatFileOverlay>
                 </>
               )}
-            </Stack>
+            </ChatFileCard>
           ))}
         </ResponsiveGrid>
       ) : (
         <DividedColumn>
           {visibleFiles.map((attachment) => (
-            <Stack
+            <ChatFileListRow
               data-element-id="chat-files-item"
               data-element-key={attachment.key}
-              layout="row"
-              align="center"
-              justify="between"
-              gapSm="2"
-              transition="all"
-              className="hover:bg-slate-900/10 active:bg-slate-900/20 dark:hover:bg-white/15 dark:active:bg-white/20 hover:rounded-xl"
               key={attachment.key}
             >
               <button
@@ -565,30 +514,22 @@ export function ChatFileActions({
                     }
                   : {})}
               >
-                <Text
-                  layout="row"
-                  fill="slateGlassFaint"
-                  box="9"
-                  noShrink
-                  rounded="lg"
-                  overflowHidden
-                  justify="center"
-                >
+                <ChatFileIconTile>
                   {getCenteredRowNode(attachment, {
                     iconClassName: "w-4 h-4 text-slate-500 dark:text-slate-400",
                   })}
-                </Text>
-                <Text layout="start" grow minZero flex column gap="0.5">
+                </ChatFileIconTile>
+                <GrowingTextColumn layout="start" gap="0.5">
                   <Text weight="medium" scale="sm" truncate>
                     {attachment.metadata?.name ||
                       i18n._({
                         id: "MZLSHw" /* attachment */,
                       })}
                   </Text>
-                  <Text scale="sm" tone="soft" truncate nowrap>
+                  <ChatFileSize>
                     {formatBytes(attachment.metadata?.size || 0)}
-                  </Text>
-                </Text>
+                  </ChatFileSize>
+                </GrowingTextColumn>
               </button>
               {attachment.internal ? null : (
                 <Row gap="1" px="2">
@@ -599,7 +540,7 @@ export function ChatFileActions({
                   )}
                 </Row>
               )}
-            </Stack>
+            </ChatFileListRow>
           ))}
         </DividedColumn>
       )}

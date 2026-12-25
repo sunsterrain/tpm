@@ -7,15 +7,17 @@ import { Text } from "../components/ui/Text.jsx";
 import { DialogHeading } from "../components/ui/DialogHeading.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { CenteredActions } from "../components/ui/CenteredActions.jsx";
-import { Button } from "../components/ui/Button.jsx";
+
 import { ActionButton } from "../components/ui/ActionButton.jsx";
+import { PrimaryDialogButton } from "../components/buttons/PrimaryDialogButton.jsx";
+import { CustomLicenseReminderBuyButton } from "./CustomLicenseReminderDialogElements.jsx";
 export function CustomLicenseReminderDialog({
   open,
   setOpen,
   setOpenLicenseKey,
   setOpenBuy,
 }) {
-  const [count, setCount] = useState(5);
+  const [secondsLeft, setSecondsLeft] = useState(5);
   useEffect(() => {
     if (open) {
       startCountdown();
@@ -23,7 +25,7 @@ export function CustomLicenseReminderDialog({
   }, [open]);
   const startCountdown = async () => {
     for (let index = 10; index >= 0; index--) {
-      setCount(index);
+      setSecondsLeft(index);
       await new Promise((resolve) => setTimeout(resolve, 1e3));
     }
   };
@@ -33,7 +35,7 @@ export function CustomLicenseReminderDialog({
       wide={true}
       open={open}
       setOpen={(open) => {
-        if (count === 0) {
+        if (secondsLeft === 0) {
           setOpen(open);
         }
       }}
@@ -53,60 +55,43 @@ export function CustomLicenseReminderDialog({
         </b>
       </Paragraph>
       <CenteredActions my="4" wrapItems gap="2">
-        <Button
+        <CustomLicenseReminderBuyButton
           data-element-id="custom-license-reminder-buy-button"
           onClick={() => {
-            if (count === 0) {
+            if (secondsLeft === 0) {
               setOpen(false);
             }
             setTimeout(() => {
               setOpenBuy(true);
             }, 1);
           }}
-          rounded="md"
-          weight="medium"
-          layout="inlineRow"
-          gap="space1"
-          focusRing
-          scale="sm"
-          padding="md"
-          border
-          tone="white"
-          line="transparent"
-          fill="greenStrong"
-          shadow="sm"
-          className="hover:bg-green-700 focus:ring-green-500 disabled:bg-gray-500"
         >
           <span>
             {"→ "}
             <Trans id="5B9kHs" /* Buy a License Key */ />
           </span>
-        </Button>
+        </CustomLicenseReminderBuyButton>
       </CenteredActions>
       <Paragraph mt="4" scale="xs" layout="center">
         <Trans id="Wkdy65" /* Already purchased? */ />
       </Paragraph>
       <CenteredActions my="2" wrapItems gap="2">
-        <ActionButton
+        <PrimaryDialogButton
           data-element-id="custom-license-reminder-enter-key-button"
           onClick={() => {
-            if (count === 0) {
+            if (secondsLeft === 0) {
               setOpen(false);
             }
             setTimeout(() => {
               setOpenLicenseKey(true);
             }, 1);
           }}
-          variant="primaryFlat"
-          gap="space1"
-          border
-          className="border-transparent shadow-sm focus:ring-blue-500 disabled:bg-gray-500"
         >
           <KeyAngledIcon className="w-4 h-4" />
           <span>
             <Trans id="IRwH-C" /* Enter License Key */ />
           </span>
-        </ActionButton>
+        </PrimaryDialogButton>
       </CenteredActions>
       <CenteredActions mt="4" spaceX="2">
         <ActionButton
@@ -117,7 +102,7 @@ export function CustomLicenseReminderDialog({
               setOpenBuy(true);
             }, 1);
           }}
-          disabled={count > 0}
+          disabled={secondsLeft > 0}
           variant="field"
           gap="space1"
         >
@@ -125,7 +110,7 @@ export function CustomLicenseReminderDialog({
             <Trans
               id="aMPH6M"
               /* I'll do it later{0} */ values={{
-                0: count > 0 ? ` (${count})` : "",
+                0: secondsLeft > 0 ? ` (${secondsLeft})` : "",
               }}
             />
           </span>

@@ -18,15 +18,28 @@ import {
 import { FILE_FORMAT } from "../attachments/FileFormatAndMimeUtilities.jsx";
 import { AttachmentTypeIcon } from "../attachments/AttachmentTypeIcon.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+
 import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { Heading } from "../components/ui/Heading.jsx";
+
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
 import { Anchor } from "../components/ui/Anchor.jsx";
-import { Box } from "../components/ui/Box.jsx";
+
 import { Button } from "../components/ui/Button.jsx";
+import {
+  AttachmentDetailsText,
+  AttachmentErrorMessage,
+  AttachmentTitle,
+  AttachmentTitleRow,
+  AttachmentToolbar,
+  AttachmentTypeTile,
+  AttachmentViewerPanelsection,
+  FileCard,
+  LoadingPreviewRow,
+  UnsupportedFileNote,
+  UnsupportedFileTitle,
+} from "./AttachmentViewerPanelElements.jsx";
 export function AttachmentViewerPanel({
   title,
   fileTypeLabel,
@@ -34,25 +47,25 @@ export function AttachmentViewerPanel({
   metadata,
   matches,
   totalPages,
-  matches2,
+  isPresentation,
   pageCount,
   pageNumber,
   _ViewxRef,
-  isMissing,
+  hasSourceView,
   loadStatus,
-  setFlag,
+  setIsSourceShown,
   Y10: isSourceShown,
   href,
-  isMissing2,
+  isFileLoaded,
   handleGlobal,
   value: disabled,
   onClose,
   downloadFailed,
   loading,
-  matches3,
+  isAudioOrVideo,
   src,
   classifyPreviewFormatResult,
-  setFlag2,
+  setDownloadFailed,
   classifyPreviewFormatResult2: $10,
   onError,
   isSourceView,
@@ -60,9 +73,9 @@ export function AttachmentViewerPanel({
   isMarkdown,
   language,
   onLoad,
-  matches4,
+  isHtmlPreview,
   BlobNameView,
-  classifyPreviewFormatResult3: classifyPreviewFormatResult2,
+  rendererFormat,
   preview,
   DocumentPreviewView,
   handleDocumentPreviewLoad,
@@ -70,34 +83,16 @@ export function AttachmentViewerPanel({
   attachment,
 }) {
   return (
-    <section
+    <AttachmentViewerPanelsection
       data-element-id="attachment-viewer-panel"
       aria-label={i18n._({
         id: "di2vMr" /* Attachment viewer */,
       })}
-      className="flex h-full min-h-0 flex-col border-s border-slate-200 dark:border-slate-700 text-slate-900 dark:text-white"
     >
-      <Row
-        noShrink
-        gap="1"
-        borderBottom
-        line="slate"
-        px="3"
-        py="1"
-        extraClassName="pt-safe-offset-1"
-      >
-        <Row minZero grow className="items-baseline" gap="2.5" align="none">
-          <Heading minZero truncate scale="sm" weight="semibold" title={title}>
-            {title}
-          </Heading>
-          <Paragraph
-            className="max-w-[45%]"
-            noShrink
-            truncate
-            scale="xs"
-            extraClassName="leading-5"
-            tone="soft"
-          >
+      <AttachmentToolbar>
+        <AttachmentTitleRow>
+          <AttachmentTitle title={title}>{title}</AttachmentTitle>
+          <AttachmentDetailsText>
             {fileTypeLabel ||
               (isImageAttachmentResult
                 ? i18n._({
@@ -124,7 +119,7 @@ export function AttachmentViewerPanel({
                 />
               </>
             ) : null}
-            {matches2 && pageCount ? (
+            {isPresentation && pageCount ? (
               <>
                 {" "}
                 {"· "}
@@ -145,13 +140,13 @@ export function AttachmentViewerPanel({
                 {metadata.height}
               </>
             ) : null}
-          </Paragraph>
-        </Row>
+          </AttachmentDetailsText>
+        </AttachmentTitleRow>
         {pageCount ? (
           <Row
             role="group"
             aria-label={
-              matches2
+              isPresentation
                 ? i18n._({
                     id: "h_BvdS" /* Presentation slides */,
                   })
@@ -166,7 +161,7 @@ export function AttachmentViewerPanel({
               data-element-id="attachment-viewer-previous-page-button"
               type="button"
               aria-label={
-                matches2
+                isPresentation
                   ? i18n._({
                       id: "Bi9a68" /* Previous slide */,
                     })
@@ -187,7 +182,7 @@ export function AttachmentViewerPanel({
             <Text
               aria-live="polite"
               aria-label={
-                matches2
+                isPresentation
                   ? i18n._({
                       id: "SDtLi0" /* Slide {pageNumber} of {pageCount} */,
                       values: {
@@ -215,7 +210,7 @@ export function AttachmentViewerPanel({
               data-element-id="attachment-viewer-next-page-button"
               type="button"
               aria-label={
-                matches2
+                isPresentation
                   ? i18n._({
                       id: "78JEJ2" /* Next slide */,
                     })
@@ -235,11 +230,11 @@ export function AttachmentViewerPanel({
             </button>
           </Row>
         ) : null}
-        {isMissing && loadStatus !== "error" ? (
+        {hasSourceView && loadStatus !== "error" ? (
           <button
             data-element-id="attachment-viewer-source-toggle-button"
             type="button"
-            onClick={() => setFlag((wasShown) => !wasShown)}
+            onClick={() => setIsSourceShown((wasShown) => !wasShown)}
             aria-pressed={isSourceShown}
             aria-label={
               isSourceShown
@@ -298,7 +293,7 @@ export function AttachmentViewerPanel({
             </Anchor>
           </>
         ) : null}
-        {isMissing2 ? (
+        {isFileLoaded ? (
           <Button
             data-element-id="attachment-viewer-download-button"
             type="button"
@@ -341,13 +336,13 @@ export function AttachmentViewerPanel({
         >
           <CloseIcon className="h-5 w-5" />
         </button>
-      </Row>
+      </AttachmentToolbar>
       {downloadFailed ? (
-        <Stack role="alert" px="4" py="3" textSize="sm" tone="danger">
+        <AttachmentErrorMessage role="alert">
           <Trans
             id="08z0rD" /* Unable to load this attachment. Please try again. */
           />
-        </Stack>
+        </AttachmentErrorMessage>
       ) : null}
       {loading ? (
         <Stack
@@ -365,9 +360,9 @@ export function AttachmentViewerPanel({
           <LoadingSpinner />
           <Trans id="nSgEqx" /* Loading preview… */ />
         </Stack>
-      ) : isMissing2 &&
+      ) : isFileLoaded &&
         loadStatus !== "error" &&
-        (isImageAttachmentResult || matches3
+        (isImageAttachmentResult || isAudioOrVideo
           ? src
           : classifyPreviewFormatResult) ? (
         isImageAttachmentResult ? (
@@ -385,11 +380,11 @@ export function AttachmentViewerPanel({
             <img
               src={src}
               alt={metadata.alt || title}
-              onError={() => setFlag2(true)}
+              onError={() => setDownloadFailed(true)}
               className="max-h-full max-w-full rounded-lg object-contain"
             />
           </Stack>
-        ) : matches3 ? (
+        ) : isAudioOrVideo ? (
           <Stack
             layout="row"
             minHeightZero
@@ -439,10 +434,10 @@ export function AttachmentViewerPanel({
                 key={language || (isMarkdown ? "markdown" : "text")}
               />
             ) : null}
-            {matches4 && blob ? (
+            {isHtmlPreview && blob ? (
               <BlobNameView blob={blob} name={title} onLoad={onLoad} />
             ) : null}
-            {classifyPreviewFormatResult2 && preview ? (
+            {rendererFormat && preview ? (
               <DocumentPreviewView
                 ref={_ViewxRef}
                 src={preview}
@@ -460,18 +455,10 @@ export function AttachmentViewerPanel({
               />
             ) : null}
             {loadStatus === "loading" ? (
-              <CenteredRow
-                role="status"
-                gap="2"
-                position="absolute"
-                textSize="sm"
-                fill="slateMist"
-                edges="all"
-                className="dark:bg-zinc-800"
-              >
+              <LoadingPreviewRow role="status">
                 <LoadingSpinner />
                 <Trans id="nSgEqx" /* Loading preview… */ />
-              </CenteredRow>
+              </LoadingPreviewRow>
             ) : null}
           </Stack>
         )
@@ -487,32 +474,11 @@ export function AttachmentViewerPanel({
           padding="6"
           extraClassName="dark:bg-white/[0.02]"
         >
-          <Box
-            line="slateGlass"
-            fill="page"
-            fullWidth
-            padding="6"
-            rounded="2xl"
-            textAlign="center"
-            bordered
-            maxWidth="sm"
-          >
-            <Stack
-              tone="soft"
-              fill="slate"
-              box="16"
-              layout="row"
-              align="center"
-              justify="center"
-              rounded="2xl"
-              mb="4"
-              mx="auto"
-            >
+          <FileCard>
+            <AttachmentTypeTile>
               <AttachmentTypeIcon attachment={attachment} className="h-8 w-8" />
-            </Stack>
-            <Heading level={3} breakWords scale="base" weight="semibold">
-              {title}
-            </Heading>
+            </AttachmentTypeTile>
+            <UnsupportedFileTitle>{title}</UnsupportedFileTitle>
             <Paragraph mt="1" scale="sm" tone="soft">
               {fileTypeLabel ||
                 i18n._({
@@ -525,8 +491,8 @@ export function AttachmentViewerPanel({
                 </>
               ) : null}
             </Paragraph>
-            <Paragraph mt="5" scale="sm" leading="6" tone="soft">
-              {isMissing2 ? (
+            <UnsupportedFileNote>
+              {isFileLoaded ? (
                 loadStatus === "error" ? (
                   <Trans
                     id="PCZK5_" /* Unable to preview this file. Download it to open in another app. */
@@ -541,8 +507,8 @@ export function AttachmentViewerPanel({
                   id="qbtVHf" /* This attachment is unavailable on this device. It may have been deleted or hasn’t synced y... */
                 />
               )}
-            </Paragraph>
-            {isMissing2 ? (
+            </UnsupportedFileNote>
+            {isFileLoaded ? (
               <ThemedButton
                 data-element-id="attachment-viewer-fallback-download-button"
                 fullWidth
@@ -559,9 +525,9 @@ export function AttachmentViewerPanel({
                 <Trans id="WcWS__" /* Download file */ />
               </ThemedButton>
             ) : null}
-          </Box>
+          </FileCard>
         </Stack>
       )}
-    </section>
+    </AttachmentViewerPanelsection>
   );
 }

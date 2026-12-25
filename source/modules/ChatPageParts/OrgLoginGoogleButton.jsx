@@ -1,4 +1,3 @@
-import { WarningTriangleIcon } from "../icons/WarningTriangleIcon.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { GOOGLE_LOGIN_ERROR_PARAM, loginFailedMessage } from "../ChatPage.jsx";
@@ -8,38 +7,37 @@ import "../ChatUtilities.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useState } from "react";
 import { Row } from "../components/ui/Row.jsx";
+import { SmallWarningIcon } from "../components/icons/SmallWarningIcon.jsx";
+function getGoogleSignInErrorMessage(errorCode) {
+  switch (errorCode) {
+    case "not_admin":
+      return {
+        id: "v61gW6" /* There is no admin account for this Google email in this workspace. Log in with your email... */,
+      };
+    case "unverified_email":
+      return {
+        id: "7Iu3Uu" /* Google could not confirm that you own this email address. Log in with your email instead. */,
+      };
+    case "suspended":
+      return {
+        id: "wxY6vL" /* Your account has been suspended. Please contact your admin for more information. */,
+      };
+    default:
+      return {
+        id: "BO3L_l" /* Google sign-in did not complete. Please try again. */,
+      };
+  }
+}
+
 export function OrgLoginGoogleButton() {
   const { i18n, _ } = useLingui();
   const [isDisabled, setIsDisabled] = useState(false);
-  const [text, setText] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
   useEffect(() => {
     const uRL = new URL(window.location.href);
     const searchParam = uRL.searchParams.get(GOOGLE_LOGIN_ERROR_PARAM);
     if (searchParam) {
-      setText(
-        i18n._(
-          ((errorCode) => {
-            switch (errorCode) {
-              case "not_admin":
-                return {
-                  id: "v61gW6" /* There is no admin account for this Google email in this workspace. Log in with your email... */,
-                };
-              case "unverified_email":
-                return {
-                  id: "7Iu3Uu" /* Google could not confirm that you own this email address. Log in with your email instead. */,
-                };
-              case "suspended":
-                return {
-                  id: "wxY6vL" /* Your account has been suspended. Please contact your admin for more information. */,
-                };
-              default:
-                return {
-                  id: "BO3L_l" /* Google sign-in did not complete. Please try again. */,
-                };
-            }
-          })(searchParam),
-        ),
-      );
+      setErrorMessage(i18n._(getGoogleSignInErrorMessage(searchParam)));
       uRL.searchParams.delete(GOOGLE_LOGIN_ERROR_PARAM);
       window.history.replaceState(
         window.history.state,
@@ -60,18 +58,18 @@ export function OrgLoginGoogleButton() {
   const handleClick = async () => {
     try {
       setIsDisabled(true);
-      setText("");
+      setErrorMessage("");
       const response = await fetch("/api/hosted-users/start-google-login", {
         method: "POST",
       });
       if (response.status >= 400) {
         const responseData = await response.json();
-        setText(responseData.userMessage || loginFailedMessage);
+        setErrorMessage(responseData.userMessage || loginFailedMessage);
         setIsDisabled(false);
         return;
       }
       if (!response.ok) {
-        setText(loginFailedMessage);
+        setErrorMessage(loginFailedMessage);
         setIsDisabled(false);
         return;
       }
@@ -79,7 +77,7 @@ export function OrgLoginGoogleButton() {
       window.location.assign(authorizationURL);
     } catch (error) {
       console.error(error);
-      setText(loginFailedMessage);
+      setErrorMessage(loginFailedMessage);
       setIsDisabled(false);
     }
   };
@@ -107,15 +105,15 @@ export function OrgLoginGoogleButton() {
           <Trans id="oZyG4C" /* Continue with Google */ />
         </span>
       </ThemedButton>
-      {text ? (
+      {errorMessage ? (
         <Row
           role="alert"
           gap="2"
           mt="3"
           className={joinClassNames(ERROR_NOTICE_CLASS)}
         >
-          <WarningTriangleIcon className="h-4 w-4 shrink-0" />
-          {text}
+          <SmallWarningIcon />
+          {errorMessage}
         </Row>
       ) : null}
     </div>

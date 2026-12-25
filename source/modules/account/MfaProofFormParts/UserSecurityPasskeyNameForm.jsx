@@ -1,7 +1,6 @@
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
-import { WarningTriangleIcon } from "../../icons/WarningTriangleIcon.jsx";
-import { StyledTextInput } from "../../ui/StyledTextInput.jsx";
+
 import { useEffect, useId, useRef, useState } from "react";
 import "../MfaProofForm.jsx";
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
@@ -14,21 +13,24 @@ import { Trans } from "@lingui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Column } from "../../components/ui/Column.jsx";
 import { Row } from "../../components/ui/Row.jsx";
+import { DialogButtonRow } from "../../components/layout/DialogButtonRow.jsx";
+import { InlineWarningIcon } from "../../components/icons/InlineWarningIcon.jsx";
+import { UserSecurityPasskeyNameInputStyledText } from "./UserSecurityPasskeyNameFormElements.jsx";
 export function UserSecurityPasskeyNameForm({
   initialName,
   submitLabel,
   cancelLabel,
   onSubmit,
   onCancel,
-  loading,
+  loading: readOnly,
   error,
 }) {
-  const [initialName2, setInitialName2] = useState(initialName || "");
+  const [inputText, setInputText] = useState(initialName || "");
   const styledTextInputRef = useRef(null);
   const id = useId();
   const hintID = useId();
   const errorID = useId();
-  const trimmed = initialName2.trim();
+  const trimmed = inputText.trim();
   const matches =
     trimmed.length > 0 && trimmed.length <= PASSKEY_NAME_MAX_LENGTH;
   useEffect(() => {
@@ -41,7 +43,7 @@ export function UserSecurityPasskeyNameForm({
       data-element-id="user-security-passkey-name-form"
       onSubmit={(event) => {
         event.preventDefault();
-        if (matches && !loading) {
+        if (matches && !readOnly) {
           onSubmit({
             name: trimmed,
           });
@@ -58,7 +60,7 @@ export function UserSecurityPasskeyNameForm({
           id="J2UgiK" /* Name it after the device or key, so you can tell it apart. */
         />
       </MutedText>
-      <StyledTextInput
+      <UserSecurityPasskeyNameInputStyledText
         data-element-id="user-security-passkey-name-input"
         ref={styledTextInputRef}
         id={id}
@@ -66,10 +68,9 @@ export function UserSecurityPasskeyNameForm({
         autoComplete="off"
         aria-describedby={error ? `${hintID} ${errorID}` : hintID}
         aria-invalid={!!error || undefined}
-        className="bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-400 px-4 focus:ring-blue-600 focus:ring-2 grow border-none rounded-xl h-11 w-full text-base"
-        value={initialName2}
-        readOnly={loading}
-        onChange={(event) => setInitialName2(event.target.value)}
+        value={inputText}
+        readOnly={readOnly}
+        onChange={(event) => setInputText(event.target.value)}
       />
       {error ? (
         <Row
@@ -80,26 +81,19 @@ export function UserSecurityPasskeyNameForm({
           mt="2"
           className={joinClassNames(ERROR_NOTICE_CLASS)}
         >
-          <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
+          <InlineWarningIcon />
           <Stack minZero grow>
             {error}
           </Stack>
         </Row>
       ) : null}
-      <Row
-        mt="2"
-        className="flex-col-reverse"
-        gap="2"
-        responsiveRow
-        extraClassName="sm:justify-end"
-        align="none"
-      >
+      <DialogButtonRow mt="2">
         {onCancel ? (
           <ThemedButton
             data-element-id="user-security-passkey-name-cancel-button"
             theme="light-slate"
             onClick={onCancel}
-            disabled={loading}
+            disabled={readOnly}
           >
             {cancelLabel}
           </ThemedButton>
@@ -107,12 +101,12 @@ export function UserSecurityPasskeyNameForm({
         <ThemedButton
           data-element-id="user-security-passkey-name-save-button"
           type="submit"
-          disabled={loading || !matches}
+          disabled={readOnly || !matches}
         >
-          {loading ? <LoadingSpinner /> : null}
+          {readOnly ? <LoadingSpinner /> : null}
           {submitLabel}
         </ThemedButton>
-      </Row>
+      </DialogButtonRow>
     </Column>
   );
 }

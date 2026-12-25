@@ -2,8 +2,9 @@ import { useState } from "react";
 import { Row } from "../../components/ui/Row.jsx";
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
 import "../../ChatUtilities.jsx";
-import { IconButton } from "../../components/ui/IconButton.jsx";
+
 import { CHAT_LAYOUT_OPTIONS } from "../data/CHAT_LAYOUT_OPTIONS.jsx";
+import { LayoutSwitcherOption } from "./LayoutSwitcherOptionButtonElements.jsx";
 export function LayoutSwitcherOptionButton({
   onLayoutChange,
   defaultLayout = "list",
@@ -20,19 +21,14 @@ export function LayoutSwitcherOptionButton({
       align="none"
     >
       {CHAT_LAYOUT_OPTIONS.map((item) => (
-        <IconButton
+        <LayoutSwitcherOption
           data-element-id="layout-switcher-option-button"
           data-element-key={item.id}
           onClick={() => {
-            let id;
-            id = item.id;
+            const id = item.id;
             setId(id);
             onLayoutChange?.(id);
           }}
-          rounded="md"
-          transition="colors"
-          padding="icon"
-          box="square"
           className={joinClassNames(
             id === item.id
               ? "bg-slate-900/25 dark:bg-white/25 text-slate-900 dark:text-white"
@@ -41,7 +37,7 @@ export function LayoutSwitcherOptionButton({
           key={item.id}
         >
           <item.icon className="h-4 w-4 shrink-0" />
-        </IconButton>
+        </LayoutSwitcherOption>
       ))}
     </Row>
   );

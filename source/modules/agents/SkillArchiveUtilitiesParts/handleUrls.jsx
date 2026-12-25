@@ -1,4 +1,7 @@
-import { k, readResponseUserMessage } from "../SkillArchiveUtilities.jsx";
+import {
+  SIGN_IN_REQUIRED_CODE,
+  readResponseUserMessage,
+} from "../SkillArchiveUtilities.jsx";
 import { resolveApiOrigin } from "../../ChatUtilities.jsx";
 import Cookies from "js-cookie";
 import { i18n } from "@lingui/core";
@@ -39,7 +42,7 @@ const fetchSkillsFromGithub = async ({ urls }) => {
       i18n._({
         id: "M5GKoe" /* You need to sign in to install skills from GitHub. Alternatively, upload the skill as a .z... */,
       }),
-    )).code = k;
+    )).code = SIGN_IN_REQUIRED_CODE;
     throw ErrorResult;
   }
   if (!fetchResult.ok)

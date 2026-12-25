@@ -18,7 +18,7 @@ import "../../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import { MenuButton, MenuItem } from "@headlessui/react";
 import { Fragment } from "react";
-import { ContainerBox } from "../../components/ui/ContainerBox.jsx";
+
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Column } from "../../components/ui/Column.jsx";
 import { Row } from "../../components/ui/Row.jsx";
@@ -26,24 +26,35 @@ import { WrappingRow } from "../../components/ui/WrappingRow.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { ScreenReaderText } from "../../components/ui/ScreenReaderText.jsx";
-import { Button } from "../../components/ui/Button.jsx";
+
 import { LinkButton } from "../../components/ui/LinkButton.jsx";
 import { SlateNote } from "../../components/common/SlateNote.jsx";
 import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 import { MediumBodyText } from "../../components/common/MediumBodyText.jsx";
-import { Dropdown } from "../../components/ui/Dropdown.jsx";
-import { MenuPanel } from "../../components/ui/MenuPanel.jsx";
-import { Preformatted } from "../../components/ui/Preformatted.jsx";
+
+import {
+  CapabilityIconFrame,
+  DefaultCard,
+  DefaultSection,
+  JsonSourceGrid,
+  ModelFactValue,
+  ModelJsonView,
+  ModelsDetailMultiDefaultMenu,
+  ModelsDetailMultiDefaultMenuItems,
+  ModelsDetailMultiDefaultToggleMenuItem,
+  PricingGrid,
+  PricingSection,
+} from "./ModelsDetailEditButtonElements.jsx";
 export function ModelsDetailEditButton({
   modelInfo,
   isDefault,
   onEdit,
-  callback: translate,
+  translate,
   isDuplicating,
   updateModelSettingLoading,
   handleGlobal,
   onDelete,
-  isMissing,
+  canSetAsDefault,
   onSetDefault,
   showAddMultipleModelsAsDefault,
   multiModelsSelected,
@@ -56,22 +67,14 @@ export function ModelsDetailEditButton({
   renderPrice,
   capabilities,
   filtered,
-  setFlag,
+  setShowMore,
   showMore,
-  setFlag2,
+  setIsCopied,
   N10: isCopied,
   extraTabs,
 }) {
   return (
-    <ContainerBox
-      gap="4"
-      py="4"
-      className="bg-slate-50 dark:bg-white/5"
-      layout="column"
-      extraClassName="sm:h-full"
-      fullWidth
-      rounded="xl"
-    >
+    <DefaultCard>
       <Stack px="4" antialiased>
         <WrappingRow
           align="center"
@@ -90,22 +93,12 @@ export function ModelsDetailEditButton({
                 {modelInfo.title}
               </Text>
               {isDefault ? (
-                <Stack
-                  layout="row"
-                  align="center"
-                  gap="1"
-                  rounded="full"
-                  py="1"
-                  cursor="default"
-                  ps="1.5"
-                  pe="2"
-                  className="bg-green-100 text-green-700 dark:bg-green-500/20 dark:text-green-200"
-                >
+                <DefaultSection>
                   <CheckIcon className="w-4 h-4" />
                   <Text scale="xs" weight="semibold">
                     <Trans id="ovBPCi" /* Default */ />
                   </Text>
-                </Stack>
+                </DefaultSection>
               ) : null}
             </Row>
           </Row>
@@ -154,7 +147,7 @@ export function ModelsDetailEditButton({
               </Row>
             )}
             <Row align="none">
-              {isMissing ? (
+              {canSetAsDefault ? (
                 <ThemedButton
                   data-element-id="models-detail-set-default-button"
                   onClick={onSetDefault}
@@ -181,13 +174,8 @@ export function ModelsDetailEditButton({
                   )}
                 </ThemedButton>
               ) : null}
-              {isMissing && showAddMultipleModelsAsDefault ? (
-                <Dropdown
-                  data-element-id="models-detail-multi-default-menu"
-                  position="relative"
-                  layout="row"
-                  className="border-s border-gray-200"
-                >
+              {canSetAsDefault && showAddMultipleModelsAsDefault ? (
+                <ModelsDetailMultiDefaultMenu data-element-id="models-detail-multi-default-menu">
                   <MenuButton
                     data-element-id="models-detail-multi-default-menu-button"
                     as={Fragment}
@@ -208,31 +196,14 @@ export function ModelsDetailEditButton({
                       <ChevronDownIcon className="w-5 h-5" />
                     </ThemedButton>
                   </MenuButton>
-                  <MenuPanel
+                  <ModelsDetailMultiDefaultMenuItems
                     data-element-id="models-detail-multi-default-menu-items"
                     anchor="bottom end"
-                    surface="popup"
-                    layout="column"
-                    rounded="xl"
-                    padding="1"
-                    offset="1"
-                    layer="50"
-                    gap="1"
                   >
                     <MenuItem as={Fragment}>
-                      <Button
+                      <ModelsDetailMultiDefaultToggleMenuItem
                         data-element-id="models-detail-multi-default-toggle-menu-item"
                         onClick={onToggleMultiDefault}
-                        rounded="lg"
-                        layout="row"
-                        gap="2"
-                        transition="colors"
-                        scale="sm"
-                        padding="cozy"
-                        align="start"
-                        antialiased
-                        tone="strong"
-                        focusRow="glass"
                       >
                         {isDefault ? (
                           <>
@@ -253,10 +224,10 @@ export function ModelsDetailEditButton({
                             </span>
                           </>
                         )}
-                      </Button>
+                      </ModelsDetailMultiDefaultToggleMenuItem>
                     </MenuItem>
-                  </MenuPanel>
-                </Dropdown>
+                  </ModelsDetailMultiDefaultMenuItems>
+                </ModelsDetailMultiDefaultMenu>
               ) : null}
             </Row>
           </Row>
@@ -269,7 +240,7 @@ export function ModelsDetailEditButton({
           disabled={isDuplicating || updateModelSettingLoading}
         />
       </Stack>
-      <Stack px="4" pb="6" grow overflow="yAuto" scrollbar>
+      <PricingSection>
         {selectedTab?.id === "overview" ? (
           <Column gap="4">
             {modelInfo.details ? (
@@ -339,33 +310,17 @@ export function ModelsDetailEditButton({
                       ]
                     : []),
                 ].map((item) => (
-                  <ResponsiveGrid
-                    columns={3}
-                    gap={4}
-                    className="w-full max-w-md"
-                    key={item.label}
-                  >
+                  <PricingGrid key={item.label}>
                     <Paragraph tone="body" className="col-span-1">
                       {item.label}
                     </Paragraph>
                     <div className="col-span-2">
-                      <Paragraph
-                        weight="medium"
-                        tone="strong"
-                        breakWords
-                        className="sm:break-normal"
-                      >
-                        {item.value}
-                      </Paragraph>
+                      <ModelFactValue>{item.value}</ModelFactValue>
                     </div>
-                  </ResponsiveGrid>
+                  </PricingGrid>
                 ))}
                 {showModelPricing ? (
-                  <ResponsiveGrid
-                    columns={3}
-                    gap={4}
-                    className="w-full max-w-md"
-                  >
+                  <PricingGrid>
                     <Paragraph tone="body" className="col-span-1">
                       <Trans id="aHCEmh" /* Pricing */ />
                       <span className="text-[11px]">
@@ -470,7 +425,7 @@ export function ModelsDetailEditButton({
                         </>
                       )}
                     </MediumBodyText>
-                  </ResponsiveGrid>
+                  </PricingGrid>
                 ) : null}
                 <Row gap="4" align="none">
                   <Paragraph tone="body" className="w-[139px]">
@@ -483,20 +438,20 @@ export function ModelsDetailEditButton({
                     }}
                     gap={2}
                   >
-                    {capabilities.map((item) => {
-                      const _Views = item.icon;
+                    {capabilities.map((capability) => {
+                      const _Views = capability.icon;
                       return (
-                        <Row gap="2" cursor="default" key={item.label}>
+                        <Row gap="2" cursor="default" key={capability.label}>
                           <Text
                             rounded="md"
                             padding="1"
                             className={joinClassNames(
-                              item.isSupported
+                              capability.isSupported
                                 ? "bg-blue-100 text-blue-600 dark:bg-blue-800 dark:text-blue-200"
                                 : "bg-neutral-200 text-neutral-400 dark:bg-neutral-600",
                             )}
                             aria-label={
-                              item.isSupported
+                              capability.isSupported
                                 ? translate({
                                     id: "LLMkAZ" /* supported */,
                                   })
@@ -505,7 +460,7 @@ export function ModelsDetailEditButton({
                                   })
                             }
                           >
-                            {item.isSupported ? (
+                            {capability.isSupported ? (
                               <_Views className="w-3.5 h-3.5" />
                             ) : (
                               <CloseIcon className="w-3.5 h-3.5" />
@@ -514,12 +469,12 @@ export function ModelsDetailEditButton({
                           <Text
                             scale="sm"
                             className={joinClassNames(
-                              item.isSupported
+                              capability.isSupported
                                 ? "text-slate-900 dark:text-white"
                                 : "text-neutral-400 dark:text-neutral-500",
                             )}
                           >
-                            {item.label}
+                            {capability.label}
                           </Text>
                         </Row>
                       );
@@ -534,17 +489,13 @@ export function ModelsDetailEditButton({
                     <WrappingRow gap="2">
                       {filtered.map((item) => (
                         <Row gap="2" cursor="default" key={item.id}>
-                          <Text
-                            padding="1"
-                            rounded="md"
-                            className="bg-green-100 dark:bg-green-800"
-                          >
+                          <CapabilityIconFrame>
                             <img
                               src={item.iconURL}
                               alt={item.name}
                               className="w-3.5 h-3.5 dark:invert"
                             />
-                          </Text>
+                          </CapabilityIconFrame>
                           <Text scale="sm" tone="strong">
                             {item.name}
                           </Text>
@@ -554,18 +505,14 @@ export function ModelsDetailEditButton({
                   </Row>
                 ) : null}
                 {modelInfo.source || modelInfo.system ? null : (
-                  <ResponsiveGrid
-                    columns={3}
-                    gap={4}
-                    className="max-w-md w-full"
-                  >
+                  <JsonSourceGrid>
                     <Paragraph tone="body" className="col-span-1">
                       <Trans id="XDMosx" /* JSON source */ />
                     </Paragraph>
                     <div className="col-span-2">
                       <LinkButton
                         data-element-id="models-detail-json-toggle-button"
-                        onClick={() => setFlag(!showMore)}
+                        onClick={() => setShowMore(!showMore)}
                         variant="linkAuto"
                         weight="semibold"
                       >
@@ -576,7 +523,7 @@ export function ModelsDetailEditButton({
                         )}
                       </LinkButton>
                     </div>
-                  </ResponsiveGrid>
+                  </JsonSourceGrid>
                 )}
               </Column>
               {showMore ? (
@@ -586,9 +533,9 @@ export function ModelsDetailEditButton({
                     onClick={() => {
                       const modelInfoJSON = JSON.stringify(modelInfo, null, 2);
                       navigator.clipboard.writeText(modelInfoJSON);
-                      setFlag2(true);
+                      setIsCopied(true);
                       setTimeout(() => {
-                        setFlag2(false);
+                        setIsCopied(false);
                       }, 2e3);
                     }}
                     className="absolute top-2 end-2"
@@ -602,17 +549,9 @@ export function ModelsDetailEditButton({
                       <ClipboardIcon className="w-5 h-5" />
                     )}
                   </button>
-                  <Preformatted
-                    fill="slateGlass"
-                    scale="xs"
-                    rounded="xl"
-                    padding="3"
-                    fullWidth
-                    scroll="auto"
-                    wrapText="keepLoose"
-                  >
+                  <ModelJsonView>
                     {JSON.stringify(modelInfo, null, 2)}
-                  </Preformatted>
+                  </ModelJsonView>
                 </Stack>
               ) : null}
             </Stack>
@@ -623,7 +562,7 @@ export function ModelsDetailEditButton({
             <div key={extraTab.id}>{extraTab.content}</div>
           ) : null,
         )}
-      </Stack>
-    </ContainerBox>
+      </PricingSection>
+    </DefaultCard>
   );
 }

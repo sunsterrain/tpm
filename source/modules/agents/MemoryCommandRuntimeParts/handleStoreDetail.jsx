@@ -2,7 +2,7 @@ import {
   parseMemoryPage,
   cloneMemoryList,
   matchesMemoryScope,
-  c,
+  getMemoryTitleAndDescription,
 } from "../MemoryCommandRuntime.jsx";
 import { v4 as uuidv4 } from "uuid";
 export const handleStoreDetail = ({
@@ -21,7 +21,9 @@ export const handleStoreDetail = ({
       matchesMemoryScope(item, {
         scope,
         entityID: entityID2,
-      }) && c(item).title.toLowerCase() === title.toLowerCase(),
+      }) &&
+      getMemoryTitleAndDescription(item).title.toLowerCase() ===
+        title.toLowerCase(),
   );
   if (found) {
     found.detail = detail;
@@ -34,7 +36,7 @@ export const handleStoreDetail = ({
     };
   }
   const createdAt = new Date().toISOString();
-  const options = {
+  const memory = {
     id: `m-${uuidv4().slice(0, 8)}`,
     detail,
     scope,
@@ -45,10 +47,10 @@ export const handleStoreDetail = ({
     updatedAt: createdAt,
     syncedAt: null,
   };
-  store2.push(options);
+  store2.push(memory);
   return {
     store: store2,
-    memory: options,
+    memory,
     deduped: false,
   };
 };

@@ -15,9 +15,19 @@ import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { useEffect, useId, useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
-import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+
 import { Row } from "../components/ui/Row.jsx";
 import { FieldHeading } from "../components/common/FieldHeading.jsx";
+import { LockIconRow } from "./ApiKeysEncryptCheckboxElements.jsx";
+function tryDecryptPayload(encryptedText, password) {
+  try {
+    return decryptPayload(encryptedText, password);
+  } catch (error) {
+    console.error(error);
+    return false;
+  }
+}
+
 export function ApiKeysEncryptCheckbox({
   selectedProfile,
   setSelectedProfile,
@@ -48,14 +58,16 @@ export function ApiKeysEncryptCheckbox({
   const profileSecrets = selectedProfile
     ? collectSecrets(selectedProfile.providerSettings)
     : [];
-  const [text, setText] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
   const htmlFor = useId();
   const [isChecked, setIsChecked] = useState(() => {
     const hasEncryptedSecret = filtered.some(
       (item) => typeof item == "string" && item.startsWith("encrypted-"),
     );
     const hasEncryptedProfileSecret = profileSecrets.some(
-      (item) => typeof item == "string" && item.startsWith("encrypted-"),
+      (profileSecret) =>
+        typeof profileSecret == "string" &&
+        profileSecret.startsWith("encrypted-"),
     );
     return hasEncryptedSecret || hasEncryptedProfileSecret;
   });
@@ -66,7 +78,7 @@ export function ApiKeysEncryptCheckbox({
   const handleEncryptSecret = (secret) =>
     encryptSecret(secret, encryptionPassword);
   const handleClick = async () => {
-    setText("");
+    setErrorMessage("");
     const allSecrets = [...filtered];
     userProfiles.forEach((userProfile) => {
       if (userProfile?.providerSettings) {
@@ -76,22 +88,14 @@ export function ApiKeysEncryptCheckbox({
     if (
       allSecrets
         .filter(
-          (item) =>
-            item && typeof item == "string" && item.startsWith("encrypted-"),
+          (secret) =>
+            secret &&
+            typeof secret == "string" &&
+            secret.startsWith("encrypted-"),
         )
-        .some(
-          (item) =>
-            !((encryptedText, password) => {
-              try {
-                return decryptPayload(encryptedText, password);
-              } catch (error) {
-                console.error(error);
-                return false;
-              }
-            })(item, encryptionPassword),
-        )
+        .some((secret) => !tryDecryptPayload(secret, encryptionPassword))
     ) {
-      setText(
+      setErrorMessage(
         i18n._({
           id: "VoO3VA" /* Incorrect password. All API keys must be encrypted with the same password. If you forgot y... */,
         }),
@@ -148,9 +152,9 @@ export function ApiKeysEncryptCheckbox({
     hasKey: !!item,
     isEncrypted: item && item.startsWith("encrypted-"),
   }));
-  const mapped2 = profileSecrets.map((item) => ({
-    hasKey: !!item,
-    isEncrypted: item && item.startsWith("encrypted-"),
+  const mapped2 = profileSecrets.map((profileSecret) => ({
+    hasKey: !!profileSecret,
+    isEncrypted: profileSecret && profileSecret.startsWith("encrypted-"),
   }));
   const length = (selectedProfile ? mapped2 : mapped).filter(
     (item) => item.hasKey && !item.isEncrypted,
@@ -170,10 +174,10 @@ export function ApiKeysEncryptCheckbox({
   if (matches3) {
     return (
       <Stack space="1" textAlign="center">
-        <CenteredRow gap="1" textSize="sm" weight="semibold" tone="positive">
+        <LockIconRow>
           <LockIcon className="h-4 w-4 shrink-0" />
           <Trans id="uxcgu1" /* Your API key is encrypted with a password */ />
-        </CenteredRow>
+        </LockIconRow>
         <MutedText>
           <Trans
             id="iK_LRS" /* If you forgot or want to change your password, click "Change Key" and enter the API key ag... */
@@ -231,7 +235,9 @@ export function ApiKeysEncryptCheckbox({
               }
             }}
           />
-          {text ? <ErrorNotice role="alert">{text}</ErrorNotice> : null}
+          {errorMessage ? (
+            <ErrorNotice role="alert">{errorMessage}</ErrorNotice>
+          ) : null}
           <Row justify="center" align="none">
             <ThemedButton
               data-element-id="api-keys-encrypt-lock-button"

@@ -2,8 +2,9 @@ import { Trans } from "@lingui/react";
 import { Column } from "../components/ui/Column.jsx";
 import { OrangeDot } from "../components/common/OrangeDot.jsx";
 import { LinkButton } from "../components/ui/LinkButton.jsx";
-import { SelectField } from "../components/ui/SelectField.jsx";
+
 import { NameFieldLabel } from "../components/blocks/NameFieldLabel.jsx";
+import { DarkSelectField } from "../components/fields/DarkSelectField.jsx";
 export function OutputWritingSettingContainer({ outputStyle, setOutputStyle }) {
   return (
     <Column data-element-id="output-writing-setting-container" gapY="1">
@@ -27,20 +28,12 @@ export function OutputWritingSettingContainer({ outputStyle, setOutputStyle }) {
           </>
         ) : null}
       </NameFieldLabel>
-      <SelectField
+      <DarkSelectField
         data-element-id="output-writing-setting-options"
         value={outputStyle}
         onChange={(event) => {
           setOutputStyle(event.target.value);
         }}
-        variant="dark"
-        rounded="xl"
-        layout="flat"
-        padding="y2"
-        text="base"
-        ps="4"
-        pe="2"
-        leading="normal"
       >
         <option value={""}>
           <Trans id="ovBPCi" /* Default */ />
@@ -102,7 +95,7 @@ export function OutputWritingSettingContainer({ outputStyle, setOutputStyle }) {
         <option value="Technical">
           <Trans id="wanXT9" /* Technical */ />
         </option>
-      </SelectField>
+      </DarkSelectField>
     </Column>
   );
 }

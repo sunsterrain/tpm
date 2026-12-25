@@ -4,16 +4,24 @@ import { useState } from "react";
 import "../ChatUtilities.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
-import { Text } from "../components/ui/Text.jsx";
+
 import { Paragraph } from "../components/ui/Paragraph.jsx";
-import { Button } from "../components/ui/Button.jsx";
+
+import { ClampedItemDescription } from "../components/text/ClampedItemDescription.jsx";
+import {
+  DestructiveText,
+  McpToolsItem,
+  McpToolsItemShowLessButton,
+  McpToolsItemShowMoreButton,
+  ReadOnlyText,
+} from "./McpToolsListElements.jsx";
 function McpToolsList({
   tools,
   disabledToolNames = [],
   disabled = false,
   onChange,
 }) {
-  const [state, setState] = useState(new Set());
+  const [expandedTools, setExpandedTools] = useState(new Set());
   if (!tools || tools.length === 0) return null;
   const length = tools.length;
   return (
@@ -29,20 +37,12 @@ function McpToolsList({
       <Stack space="2">
         {tools.map((tool, index) => {
           const text = `${tool.name || index}`;
-          const isExpanded = state.has(text);
+          const isExpanded = expandedTools.has(text);
           const enabled = !disabledToolNames.includes(tool.name);
           return (
-            <Row
+            <McpToolsItem
               data-element-id="mcp-tools-item"
               data-element-key={tool.name}
-              grow
-              minZero
-              align="start"
-              gap="2"
-              fill="mist"
-              padding="3"
-              rounded="xl"
-              overflow="hidden"
               key={tool.name || index}
             >
               <Stack grow minZero>
@@ -51,8 +51,7 @@ function McpToolsList({
                     data-element-id="mcp-tools-item-toggle"
                     enabled={enabled}
                     setEnabled={(enabled) => {
-                      let name;
-                      name = tool.name;
+                      const name = tool.name;
                       const items = disabledToolNames || [];
                       const updatedDisabledToolNames = enabled
                         ? items.filter((item) => item !== name)
@@ -64,27 +63,14 @@ function McpToolsList({
                       <Row gap="2" wrapItems>
                         <span>{tool.annotations?.title || tool.name}</span>
                         {tool.annotations?.readOnlyHint && (
-                          <Text
-                            scale="xs"
-                            px="2"
-                            py="0.5"
-                            className="bg-blue-100 dark:bg-blue-900 text-blue-700 dark:text-blue-300"
-                            rounded="md"
-                          >
+                          <ReadOnlyText>
                             <Trans id="6pSHJ5" /* Read-only */ />
-                          </Text>
+                          </ReadOnlyText>
                         )}
                         {tool.annotations?.destructiveHint && (
-                          <Text
-                            scale="xs"
-                            px="2"
-                            py="0.5"
-                            tone="dangerSoft"
-                            className="bg-red-100 dark:bg-red-900"
-                            rounded="md"
-                          >
+                          <DestructiveText>
                             <Trans id="MmvxuN" /* Destructive */ />
-                          </Text>
+                          </DestructiveText>
                         )}
                       </Row>
                     }
@@ -96,37 +82,21 @@ function McpToolsList({
                   <Stack mt="1">
                     {tool.description.length > 100 && !isExpanded ? (
                       <Stack position="relative">
-                        <Paragraph
-                          tone="body"
-                          scale="xs"
-                          breakWords
-                          lineClamp="2"
-                          className="whitespace-normal"
-                        >
+                        <ClampedItemDescription className="whitespace-normal">
                           {tool.description}
-                        </Paragraph>
-                        <Button
+                        </ClampedItemDescription>
+                        <McpToolsItemShowMoreButton
                           data-element-id="mcp-tools-item-show-more-button"
                           onClick={() => {
-                            setState((previousState) => {
-                              const set = new Set(previousState);
-                              set.add(text);
-                              return set;
+                            setExpandedTools((previousState) => {
+                              const previousStateSet = new Set(previousState);
+                              previousStateSet.add(text);
+                              return previousStateSet;
                             });
                           }}
-                          variant="linkHover"
-                          edges="bottomEnd"
-                          scale="xs"
-                          position="absolute"
-                          focusOutline="none"
-                          fill="grayFaint"
-                          ps="1"
-                          underlineOnHover
-                          focusRingColor="blue"
-                          className="dark:hover:text-blue-300 dark:bg-gray-800 focus:ring-2 focus:ring-offset-1 [box-shadow:-4px_0_4px_4px_rgba(249,250,251,1)] dark:[box-shadow:-4px_0_4px_4px_rgba(31,41,55,1)]"
                         >
                           <Trans id="fMPkxb" /* Show more */ />
-                        </Button>
+                        </McpToolsItemShowMoreButton>
                       </Stack>
                     ) : (
                       <>
@@ -139,31 +109,25 @@ function McpToolsList({
                           {tool.description}
                         </Paragraph>
                         {tool.description.length > 100 && isExpanded && (
-                          <Button
+                          <McpToolsItemShowLessButton
                             data-element-id="mcp-tools-item-show-less-button"
                             onClick={() => {
-                              setState((previousState) => {
-                                const set = new Set(previousState);
-                                set.delete(text);
-                                return set;
+                              setExpandedTools((previousState) => {
+                                const previousStateSet = new Set(previousState);
+                                previousStateSet.delete(text);
+                                return previousStateSet;
                               });
                             }}
-                            variant="linkHover"
-                            scale="xs"
-                            focusOutline="none"
-                            underlineOnHover
-                            focusRingColor="blue"
-                            className="dark:hover:text-blue-300 mt-1 focus:ring-2 focus:ring-offset-1"
                           >
                             <Trans id="6lGV3K" /* Show less */ />
-                          </Button>
+                          </McpToolsItemShowLessButton>
                         )}
                       </>
                     )}
                   </Stack>
                 )}
               </Stack>
-            </Row>
+            </McpToolsItem>
           );
         })}
       </Stack>

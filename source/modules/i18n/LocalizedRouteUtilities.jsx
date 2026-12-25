@@ -13,46 +13,49 @@ const TYPINGMIND_HOSTS = [
   "www.typingmind.com",
 ];
 const CHANGELOG_PATHS = ["/changelog", "/changelog/"];
+function getURL(text) {
+  if (typeof text != "string" || !/^https?:\/\//i.test(text)) return null;
+  try {
+    return new URL(text);
+  } catch {
+    return null;
+  }
+}
+
+function localizeChangelogURL({ url, locale }) {
+  if (
+    !(
+      TYPINGMIND_HOSTS.includes(url.hostname) &&
+      CHANGELOG_PATHS.includes(url.pathname)
+    )
+  )
+    return null;
+  const text = url.pathname.endsWith("/") ? "/" : "";
+  return `https://feedback.typingmind.com/changelog/${locale}${text}${url.search}${url.hash}`;
+}
+
+function localizeCustomSiteURL({ url, locale }) {
+  const [, firstSegment] = url.pathname.split("/");
+  if (items.includes(firstSegment) || toSharedLocale(firstSegment)) return null;
+  const text =
+    url.pathname === "/" ? `/${locale}` : `/${locale}${url.pathname}`;
+  return `${url.origin}${text}${url.search}${url.hash}`;
+}
+
 const LocalizedRouteUtilities = {
   localizeCrossSiteURL: (crossSiteURL, targetLocale) => {
     const sharedLocale = toSharedLocale(targetLocale);
-    const uRL = ((text) => {
-      if (typeof text != "string" || !/^https?:\/\//i.test(text)) return null;
-      try {
-        return new URL(text);
-      } catch {
-        return null;
-      }
-    })(crossSiteURL);
+    const uRL = getURL(crossSiteURL);
     return (
       (sharedLocale &&
         sharedLocale !== DEFAULT_SITE_LOCALE &&
         uRL &&
         (uRL.hostname === "custom.typingmind.com"
-          ? (({ url, locale }) => {
-              const [, firstSegment] = url.pathname.split("/");
-              if (items.includes(firstSegment) || toSharedLocale(firstSegment))
-                return null;
-              const text =
-                url.pathname === "/"
-                  ? `/${locale}`
-                  : `/${locale}${url.pathname}`;
-              return `${url.origin}${text}${url.search}${url.hash}`;
-            })({
+          ? localizeCustomSiteURL({
               url: uRL,
               locale: sharedLocale,
             })
-          : (({ url, locale }) => {
-              if (
-                !(
-                  TYPINGMIND_HOSTS.includes(url.hostname) &&
-                  CHANGELOG_PATHS.includes(url.pathname)
-                )
-              )
-                return null;
-              const text = url.pathname.endsWith("/") ? "/" : "";
-              return `https://feedback.typingmind.com/changelog/${locale}${text}${url.search}${url.hash}`;
-            })({
+          : localizeChangelogURL({
               url: uRL,
               locale: sharedLocale,
             }))) ||

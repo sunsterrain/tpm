@@ -1,8 +1,5 @@
 import { useKeyboardShortcut } from "../useKeyboardShortcut.jsx";
-import {
-  getMessageText,
-  _3 as ChatUtilities__3,
-} from "../../ChatUtilities.jsx";
+import { getMessageText, assertNoInfiniteLoop } from "../../ChatUtilities.jsx";
 import { useEffect } from "react";
 import * as Lodash from "lodash";
 import "../../ChatPage.jsx";
@@ -97,7 +94,7 @@ export function useComposerShortcuts({
   );
   useEffect(() => {
     if (!(isFirstRender || !chatID || !persisted || isTemporaryChat)) {
-      ChatUtilities__3("saveChat");
+      assertNoInfiniteLoop("saveChat");
       chatController.saveChat((previousChat) => ({
         createdAt: previousChat.createdAt || new Date(),
         model: fallbackModel,

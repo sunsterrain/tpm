@@ -8,7 +8,7 @@ import { CheckIcon } from "../icons/CheckIcon.jsx";
 import { CloseIcon } from "../icons/CloseIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { ConfirmationButton } from "../ui/ConfirmationButton.jsx";
-import { ChevronRightIcon } from "../icons/ChevronRightIcon.jsx";
+
 import { pluginFunctionTypeOptions } from "../Plugins.jsx";
 import { v4 as uuidv4 } from "uuid";
 import {
@@ -31,14 +31,22 @@ import stableStringify from "fast-json-stable-stringify";
 import { PluginsMcpConfigExampleButton } from "./PluginsMcpConfigExampleButton.jsx";
 import { ParserOverridingErrorMessageView } from "./ParserOverridingErrorMessageView.jsx";
 import { PluginsActionVariablesDocsLink } from "./PluginsActionVariablesDocsLink.jsx";
-import { Button } from "../components/ui/Button.jsx";
+
 import { Text } from "../components/ui/Text.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { FieldHeading } from "../components/common/FieldHeading.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
-import { Preformatted } from "../components/ui/Preformatted.jsx";
+
+import { CollapsedChevron } from "../components/icons/CollapsedChevron.jsx";
+import { GrowingTextColumn } from "../components/text/GrowingTextColumn.jsx";
+import { OutlinedFormGroup } from "../components/layout/OutlinedFormGroup.jsx";
+import { TruncatedTitle } from "../components/text/TruncatedTitle.jsx";
+import {
+  FunctionJsonView,
+  PluginsFunctionExpandButton,
+} from "./PluginFunctionsElements.jsx";
 export function PluginFunctions({
   pluginFunction,
   onChange,
@@ -161,28 +169,15 @@ export function PluginFunctions({
   const matches =
     stableStringify(elevenAPIKey) !== stableStringify(savedFunction);
   return isCollapsed ? (
-    <Button
+    <PluginsFunctionExpandButton
       data-element-id="plugins-function-expand-button"
       data-element-key={pluginFunction.id}
       type="button"
       onClick={() => setIsCollapsed(false)}
-      rounded="xl"
-      layout="row"
-      fullWidth
-      transition="colors"
-      padding="wide"
-      align="start"
-      border
-      line="slateGlass"
-      hoverFill="glassFaint"
-      gap="3"
-      py="3"
     >
       <McpConnectorSettings type={pluginFunction.implementationType} />
-      <Text minZero grow flex column>
-        <Text scale="sm" weight="semibold" tone="strong" truncate>
-          {pluginFunction.name}
-        </Text>
+      <GrowingTextColumn>
+        <TruncatedTitle>{pluginFunction.name}</TruncatedTitle>
         <Text scale="xs" tone="soft">
           {
             mapped.find(
@@ -190,25 +185,18 @@ export function PluginFunctions({
             )?.label
           }
         </Text>
-      </Text>
-      <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400" />
-    </Button>
+      </GrowingTextColumn>
+      <CollapsedChevron />
+    </PluginsFunctionExpandButton>
   ) : (
-    <Stack
+    <OutlinedFormGroup
       data-element-id="plugins-function-item"
       data-element-key={pluginFunction.id}
-      rounded="xl"
-      bordered
-      line="slateGlass"
-      padding="4"
-      space="4"
     >
       <WrappingRow align="center" justify="between" gap="3">
         <Row gap="3" minZero>
           <McpConnectorSettings type={type} />
-          <Text scale="sm" weight="semibold" tone="strong" truncate>
-            {name || pluginFunction.name}
-          </Text>
+          <TruncatedTitle>{name || pluginFunction.name}</TruncatedTitle>
         </Row>
         <WrappingRow align="center" gap="2">
           {matches ? (
@@ -260,31 +248,29 @@ export function PluginFunctions({
                 data-element-id="plugins-function-save-button"
                 text="sm"
                 onClick={() => {
-                  (() => {
-                    try {
-                      PluginImportAndValidation.validatePluginFunction(
-                        elevenAPIKey,
+                  try {
+                    PluginImportAndValidation.validatePluginFunction(
+                      elevenAPIKey,
+                    );
+                  } catch (error) {
+                    if (
+                      error instanceof
+                      PluginImportAndValidation.PluginFunctionValidationError
+                    ) {
+                      toast.error(
+                        handleI18nMessage({
+                          i18n,
+                          message: error.message,
+                        }),
                       );
-                    } catch (error) {
-                      if (
-                        error instanceof
-                        PluginImportAndValidation.PluginFunctionValidationError
-                      ) {
-                        toast.error(
-                          handleI18nMessage({
-                            i18n,
-                            message: error.message,
-                          }),
-                        );
-                        return;
-                      }
-                      throw error;
+                      return;
                     }
-                    setSavedFunction({
-                      ...elevenAPIKey,
-                    });
-                    setIsCollapsed(true);
-                  })();
+                    throw error;
+                  }
+                  setSavedFunction({
+                    ...elevenAPIKey,
+                  });
+                  setIsCollapsed(true);
                 }}
               >
                 <CheckIcon className="w-4 h-4" />
@@ -566,16 +552,7 @@ export function PluginFunctions({
                     id="LXUKVZ" /* Return an object with a content array. Text blocks go to the AI, and embedded resources ar... */
                   />
                 </p>
-                <Preformatted
-                  tone="strong"
-                  fill="slate"
-                  scale="xs"
-                  rounded="xl"
-                  padding="3"
-                  mono
-                  scroll="x"
-                  wrapText="keep"
-                >
+                <FunctionJsonView>
                   {JSON.stringify(
                     {
                       content: [
@@ -596,7 +573,7 @@ export function PluginFunctions({
                     null,
                     2,
                   )}
-                </Preformatted>
+                </FunctionJsonView>
                 <p>
                   <Trans
                     id="j7Wtd3" /* For binary files, use resource.blob with base64 data instead of resource.text, and set the... */
@@ -612,6 +589,6 @@ export function PluginFunctions({
           <Trans id="L6Mhe6" /* You have unsaved changes! */ />
         </WarningNotice>
       ) : null}
-    </Stack>
+    </OutlinedFormGroup>
   );
 }

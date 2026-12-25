@@ -2,8 +2,9 @@ import { Trans } from "@lingui/react";
 import { Column } from "../components/ui/Column.jsx";
 import { OrangeDot } from "../components/common/OrangeDot.jsx";
 import { LinkButton } from "../components/ui/LinkButton.jsx";
-import { SelectField } from "../components/ui/SelectField.jsx";
+
 import { NameFieldLabel } from "../components/blocks/NameFieldLabel.jsx";
+import { DarkSelectField } from "../components/fields/DarkSelectField.jsx";
 export function OutputLanguageSettings({ outputLanguage, setOutputLanguage }) {
   return (
     <Column data-element-id="output-language-setting-container" gapY="1">
@@ -27,20 +28,12 @@ export function OutputLanguageSettings({ outputLanguage, setOutputLanguage }) {
           </>
         ) : null}
       </NameFieldLabel>
-      <SelectField
+      <DarkSelectField
         data-element-id="output-language-setting-options"
         value={outputLanguage}
         onChange={(event) => {
           setOutputLanguage(event.target.value);
         }}
-        variant="dark"
-        rounded="xl"
-        layout="flat"
-        padding="y2"
-        text="base"
-        ps="4"
-        pe="2"
-        leading="normal"
       >
         <option value={""}>
           <Trans id="ovBPCi" /* Default */ />
@@ -151,7 +144,7 @@ export function OutputLanguageSettings({ outputLanguage, setOutputLanguage }) {
         <option value="Chinese">中文</option>
         <option value="Traditional Chinese">繁體中文</option>
         <option value="Japanese">日本語</option>
-      </SelectField>
+      </DarkSelectField>
     </Column>
   );
 }

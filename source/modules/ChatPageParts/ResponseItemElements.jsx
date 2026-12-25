@@ -1,0 +1,48 @@
+import { IconButton } from "../components/ui/IconButton.jsx";
+import { Stack } from "../components/ui/Stack.jsx";
+import { Text } from "../components/ui/Text.jsx";
+
+export function DeleteSection(props) {
+  return (
+    <Stack
+      fullWidth
+      position="relative"
+      rounded="3xl"
+      pxSm="6"
+      fullHeight
+      shrinkNone
+      transition="all"
+      {...props}
+    />
+  );
+}
+
+export function MultiResponseTitle(props) {
+  return (
+    <IconButton
+      layout="row"
+      gap="2"
+      className="hover:bg-gray-100"
+      rounded="lg"
+      transition="colors"
+      extraClassName="active:bg-gray-200 dark:hover:bg-white/10"
+      {...props}
+    />
+  );
+}
+
+export function DeleteText(props) {
+  return (
+    <Text
+      tone="error"
+      underlineOnHover
+      weight="semibold"
+      scale="sm"
+      {...props}
+    />
+  );
+}
+
+export function ResponseErrorText(props) {
+  return <Stack tone="error" textSize="sm" weight="medium" mt="2" {...props} />;
+}

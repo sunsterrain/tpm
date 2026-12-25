@@ -17,9 +17,9 @@ const fetchChangelogFeed = async (url) => {
     signal: AbortSignal.timeout(15e3),
   });
   if (!response.ok) throw Error("Could not load changelog");
-  const data = await response.json();
-  if (!Array.isArray(data.items)) throw Error("Invalid changelog feed");
-  const sorted = data.items
+  const json = await response.json();
+  if (!Array.isArray(json.items)) throw Error("Invalid changelog feed");
+  const sorted = json.items
     .filter((item) => typeof item?.title == "string" && item.title.trim())
     .map((item) => {
       const sliced = keepStrings(item.tags).slice(0, 2);
@@ -37,7 +37,7 @@ const fetchChangelogFeed = async (url) => {
     })
     .sort((left, right) => right.publishedAt - left.publishedAt);
   return {
-    homeURL: safeChangelogUrl(data.home_page_url),
+    homeURL: safeChangelogUrl(json.home_page_url),
     updates: sorted,
   };
 };

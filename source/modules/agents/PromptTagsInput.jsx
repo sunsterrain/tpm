@@ -2,11 +2,15 @@ import { useLingui } from "@lingui/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Row } from "../components/ui/Row.jsx";
+
 import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
-import { Field } from "../components/ui/Field.jsx";
-import { List } from "../components/ui/List.jsx";
+
+import { RoomyTextField } from "../components/fields/RoomyTextField.jsx";
+import {
+  TagInputSuggestionList,
+  TagInputTagItem,
+} from "./PromptTagsInputElements.jsx";
 const PromptTagsInput = ({
   suggestions = [],
   tags,
@@ -33,7 +37,7 @@ const PromptTagsInput = ({
     });
   const [tagName, setTagName] = useState("");
   const [showSuggestions, setShowSuggestions] = useState(false);
-  const [state, setState] = useState(-1);
+  const [highlightedIndex, setHighlightedIndex] = useState(-1);
   const inputRef = useRef(null);
   const ulRef = useRef(null);
   const items = useMemo(
@@ -98,7 +102,7 @@ const PromptTagsInput = ({
     ) {
       setTags([...tags, text]);
       setTagName("");
-      setState(-1);
+      setHighlightedIndex(-1);
       setTimeout(() => {
         inputRef.current?.focus();
       }, 0);
@@ -108,33 +112,23 @@ const PromptTagsInput = ({
     setTags(tags.filter((tag, index) => index !== removedIndex));
   };
   useEffect(() => {
-    if (state > -1) {
+    if (highlightedIndex > -1) {
       document
         .querySelector("#tag-suggestions > li[aria-selected=true]")
         ?.scrollIntoView({
           block: "nearest",
         });
     }
-  }, [state]);
+  }, [highlightedIndex]);
   return (
     <div data-element-id="add-new-prompt-tags-input" className={className}>
       <Stack fullWidth>
         {tags.length ? (
           <WrappingRow gap="2" fullWidth mb="2">
             {tags.map((tag, index) => (
-              <Row
+              <TagInputTagItem
                 data-element-id="tag-input-tag-item"
                 data-element-key={tag.id}
-                bordered
-                line="medium"
-                className="dark:border-gray-500"
-                rounded="md"
-                px="2"
-                py="0.5"
-                gap="2"
-                extraClassName="hover:border-blue-500 dark:hover:border-blue-500"
-                group
-                cursor="pointer"
                 onClick={() => {
                   setTagName(tag.name);
                   updateTags(index);
@@ -163,12 +157,12 @@ const PromptTagsInput = ({
                 >
                   ✕
                 </button>
-              </Row>
+              </TagInputTagItem>
             ))}
           </WrappingRow>
         ) : null}
         <Stack position="relative" fullWidth>
-          <Field
+          <RoomyTextField
             data-element-id={inputElementID}
             ref={inputRef}
             type="text"
@@ -178,19 +172,19 @@ const PromptTagsInput = ({
               setTagName(inputValue);
               if (inputValue.trim()) {
                 setShowSuggestions(true);
-                setState(-1);
+                setHighlightedIndex(-1);
               }
             }}
             onKeyDown={(event) => {
               if (event.key === "Escape") {
                 setShowSuggestions(false);
-                setState(-1);
+                setHighlightedIndex(-1);
                 return;
               }
               if (event.key === "Enter") {
                 event.preventDefault();
-                if (state >= 0 && items[state]) {
-                  addTag(items[state]);
+                if (highlightedIndex >= 0 && items[highlightedIndex]) {
+                  addTag(items[highlightedIndex]);
                 } else if (canCreateTag) {
                   addTag(tagName);
                 }
@@ -211,14 +205,14 @@ const PromptTagsInput = ({
               if (event.key === "ArrowDown") {
                 event.preventDefault();
                 const amount = items.length + (canCreateTag ? 0 : -1);
-                setState((previousState) =>
+                setHighlightedIndex((previousState) =>
                   previousState < amount ? previousState + 1 : 0,
                 );
               }
               if (event.key === "ArrowUp") {
                 event.preventDefault();
                 const amount = items.length + (canCreateTag ? 0 : -1);
-                setState((previousState) =>
+                setHighlightedIndex((previousState) =>
                   previousState > 0 ? previousState - 1 : amount,
                 );
               }
@@ -227,36 +221,16 @@ const PromptTagsInput = ({
               setShowSuggestions(true);
             }}
             placeholder={placeholder2}
-            variant="raisedLight"
-            scale="roomy"
-            layout="animated"
-            rounded="md"
-            focusLineDark="blue"
             className={joinClassNames("dark:border-gray-500", inputClassName)}
             aria-label={placeholder2}
             aria-autocomplete="list"
             aria-controls="tag-suggestions"
           />
           {showSuggestions && (items.length > 0 || canCreateTag) && (
-            <List
+            <TagInputSuggestionList
               data-element-id="tag-input-suggestion-list"
               ref={ulRef}
               id="tag-suggestions"
-              tone="black"
-              line="grayMid"
-              fill="page"
-              fullWidth
-              position="absolute"
-              rounded="lg"
-              weight="medium"
-              mt="1"
-              overflow="hidden"
-              bordered
-              layer="10"
-              edges="start"
-              shadow="lg"
-              scroll="y"
-              className="top-full max-h-60"
               role="listbox"
             >
               {items.map((item, index) => (
@@ -265,7 +239,7 @@ const PromptTagsInput = ({
                   data-element-key={item.id}
                   className={joinClassNames(
                     "truncate p-2 cursor-pointer",
-                    state === index
+                    highlightedIndex === index
                       ? "bg-blue-500 text-white"
                       : "hover:bg-blue-100 dark:hover:bg-blue-900",
                   )}
@@ -273,9 +247,9 @@ const PromptTagsInput = ({
                     addTag(item);
                     setShowSuggestions(false);
                   }}
-                  onMouseEnter={() => setState(index)}
+                  onMouseEnter={() => setHighlightedIndex(index)}
                   role="option"
-                  aria-selected={state === index}
+                  aria-selected={highlightedIndex === index}
                   key={item.id}
                 >
                   {item.name}
@@ -286,7 +260,7 @@ const PromptTagsInput = ({
                   data-element-id="tag-input-new-tag-item"
                   className={joinClassNames(
                     "truncate p-2 cursor-pointer",
-                    state === items.length
+                    highlightedIndex === items.length
                       ? "bg-blue-500 text-white"
                       : "hover:bg-blue-100 dark:hover:bg-blue-900",
                   )}
@@ -294,14 +268,14 @@ const PromptTagsInput = ({
                     addTag(tagName);
                     setShowSuggestions(false);
                   }}
-                  onMouseEnter={() => setState(items.length)}
+                  onMouseEnter={() => setHighlightedIndex(items.length)}
                   role="option"
-                  aria-selected={state === items.length}
+                  aria-selected={highlightedIndex === items.length}
                 >
                   <span className="opacity-70">{newTagText2}</span> {tagName}
                 </li>
               )}
-            </List>
+            </TagInputSuggestionList>
           )}
         </Stack>
       </Stack>

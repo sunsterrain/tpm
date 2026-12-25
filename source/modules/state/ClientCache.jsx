@@ -8,9 +8,11 @@ const getCachedValue = async (blobCacheKey) => {
   );
   if (!cachedEntry) return null;
   const { expireAt, value: cachedValue } = cachedEntry;
-  return !expireAt || expireAt < Date.now()
-    ? (await getAppStorage().del(CLIENT_CACHE_PREFIX + blobCacheKey), null)
-    : cachedEntry;
+  if (!expireAt || expireAt < Date.now()) {
+    await getAppStorage().del(CLIENT_CACHE_PREFIX + blobCacheKey);
+    return null;
+  }
+  return cachedEntry;
 };
 async function purgeExpiredClientCache() {
   const appStorage = getAppStorage();
@@ -47,9 +49,9 @@ const setCachedValue = async ({
   expireInSeconds,
   value,
 }) => {
-  const amount = Date.now() + 1e3 * expireInSeconds;
+  const expireAt = Date.now() + 1e3 * expireInSeconds;
   await getAppStorage().set(CLIENT_CACHE_PREFIX + cacheKey, {
-    expireAt: amount,
+    expireAt,
     value,
     cacheGroup,
   });

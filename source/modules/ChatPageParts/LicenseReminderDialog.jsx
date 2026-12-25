@@ -8,15 +8,18 @@ import { Text } from "../components/ui/Text.jsx";
 import { Heading } from "../components/ui/Heading.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
-import { ActionButton } from "../components/ui/ActionButton.jsx";
-import { Box } from "../components/ui/Box.jsx";
+
+import {
+  LicenseReminderLaterButton,
+  ThankYouForUsingTypingMindCard,
+} from "./LicenseReminderDialogElements.jsx";
 export function LicenseReminderDialog({
   open,
   setOpen,
   setOpenLicenseKey,
   setOpenBuy,
 }) {
-  const [count, setCount] = useState(5);
+  const [secondsLeft, setSecondsLeft] = useState(5);
   const chatRuntimeContext = useChatRuntimeContext();
   useEffect(() => {
     if (open) {
@@ -25,7 +28,7 @@ export function LicenseReminderDialog({
   }, [open]);
   const startCountdown = async () => {
     for (let index = 10; index >= 0; index--) {
-      setCount(index);
+      setSecondsLeft(index);
       await new Promise((resolve) => setTimeout(resolve, 1e3));
     }
   };
@@ -36,18 +39,13 @@ export function LicenseReminderDialog({
       max={true}
       open={open}
       setOpen={(open) => {
-        if (count === 0) {
+        if (secondsLeft === 0) {
           setOpen(open);
         }
       }}
       showCloseButton={false}
     >
-      <Box
-        padding="4"
-        rounded="xl"
-        mb="4"
-        className="border-4 border-red-500 shadow"
-      >
+      <ThankYouForUsingTypingMindCard>
         <Heading scale="xl" weight="bold">
           <Trans id="SXr4Up" /* Thank you for using TypingMind */ />
         </Heading>
@@ -71,28 +69,24 @@ export function LicenseReminderDialog({
           </b>
         </Paragraph>
         <CenteredRow mt="4" spaceX="2">
-          <ActionButton
+          <LicenseReminderLaterButton
             data-element-id="license-reminder-later-button"
             onClick={() => {
               setOpen(false);
             }}
-            disabled={count > 0}
-            variant="field"
-            gap="space1"
-            border
-            className="shadow border-gray-200 dark:border-gray-700"
+            disabled={secondsLeft > 0}
           >
             <span>
               <Trans
                 id="aMPH6M"
                 /* I'll do it later{0} */ values={{
-                  0: count > 0 ? ` (${count})` : "",
+                  0: secondsLeft > 0 ? ` (${secondsLeft})` : "",
                 }}
               />
             </span>
-          </ActionButton>
+          </LicenseReminderLaterButton>
         </CenteredRow>
-      </Box>
+      </ThankYouForUsingTypingMindCard>
       <LicensePricing
         onChangeLicenseKey={() => {
           setTimeout(() => {

@@ -24,11 +24,13 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
-import { Paragraph } from "../components/ui/Paragraph.jsx";
+
 import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { OrangeSmallNote } from "../components/common/OrangeSmallNote.jsx";
 import { NewSystemInstruction } from "../components/common/NewSystemInstruction.jsx";
 import { Box } from "../components/ui/Box.jsx";
+import { StrongSettingHeading } from "../components/layout/StrongSettingHeading.jsx";
+import { DefaultPrimaryModelText } from "./GlobalModelSettingsElements.jsx";
 export function GlobalModelSettings() {
   const [defaultModel, setDefaultModel] = useDefaultModel(defaultModelId);
   const [defaultSystemMessage, setDefaultSystemMessage] =
@@ -36,8 +38,7 @@ export function GlobalModelSettings() {
   const [streaming, setStreaming] = useStreaming(true);
   const { defaultModelParameters, setDefaultModelParameters } =
     useDefaultModelParameterSettings();
-  const [defaultSystemMessage2, setDefaultSystemMessage2] =
-    useState(defaultSystemMessage);
+  const [inputText, setInputText] = useState(defaultSystemMessage);
   const serverHostConfig = useChatRuntimeContext().serverHostConfig;
   const isChatFeatureEnabledResult = isChatFeatureEnabled(
     "systemMessage",
@@ -53,21 +54,13 @@ export function GlobalModelSettings() {
   return (
     <Column gap="4">
       <Column gap="2">
-        <Paragraph
-          tone="strong"
-          scale="sm"
-          weight="semibold"
-          layout="row"
-          gap="2"
-          antialiased
-          leading="5"
-        >
+        <DefaultPrimaryModelText>
           {isMultiModel ? (
             <Trans id="r_OXi2" /* Default primary model */ />
           ) : (
             <Trans id="OtTlfU" /* Default model */ />
           )}
-        </Paragraph>
+        </DefaultPrimaryModelText>
         <Box fullWidth maxWidth="md">
           <ModelSelector
             model={model}
@@ -85,25 +78,18 @@ export function GlobalModelSettings() {
       {isChatFeatureEnabledResult ? (
         <Column gap="2">
           <SplitRow wrapItems>
-            <Row
-              antialiased
-              textSize="sm"
-              weight="semibold"
-              gap="2"
-              tone="strong"
-              leading="5"
-            >
+            <StrongSettingHeading>
               <Trans id="WUMeSt" /* System instruction */ />{" "}
               <LinkButton
                 data-element-id="model-settings-system-instruction-reset-button"
-                onClick={() => setDefaultSystemMessage2(defaultSystemPrompt)}
+                onClick={() => setInputText(defaultSystemPrompt)}
                 variant="linkAuto"
                 scale="xs"
               >
                 (<Trans id="L-rMC9" /* Reset to default */ />)
               </LinkButton>
-            </Row>
-            {defaultSystemMessage2 !== defaultSystemMessage ? (
+            </StrongSettingHeading>
+            {inputText !== defaultSystemMessage ? (
               <OrangeSmallNote>
                 <Trans id="TKppIR" /* You have unsaved changes. */ />
               </OrangeSmallNote>
@@ -113,17 +99,15 @@ export function GlobalModelSettings() {
             placeholder={i18n._({
               id: "rHUldn" /* You are a helpful AI assistant. */,
             })}
-            value={defaultSystemMessage2}
+            value={inputText}
             rows={3}
-            onChange={(event) => setDefaultSystemMessage2(event.target.value)}
+            onChange={(event) => setInputText(event.target.value)}
           />
-          {defaultSystemMessage2 !== defaultSystemMessage ? (
+          {inputText !== defaultSystemMessage ? (
             <Row justify="end" gap="2">
               <ConfirmationButton
                 data-element-id="model-settings-system-instruction-revert-button"
-                onConfirmed={() =>
-                  setDefaultSystemMessage2(defaultSystemMessage)
-                }
+                onConfirmed={() => setInputText(defaultSystemMessage)}
                 hoverFill="redPressed"
                 rounded="xl"
                 weight="semibold"
@@ -152,7 +136,7 @@ export function GlobalModelSettings() {
               </ConfirmationButton>
               <ThemedButton
                 data-element-id="model-settings-system-instruction-save-button"
-                onClick={() => setDefaultSystemMessage(defaultSystemMessage2)}
+                onClick={() => setDefaultSystemMessage(inputText)}
                 size="size10"
                 theme="slate"
               >

@@ -12,7 +12,12 @@ import { useEffect, useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { IS_SELF_HOSTED_BUILD } from "../ChatStorage.jsx";
-import { Button } from "../components/ui/Button.jsx";
+
+import { OfferIconBadge } from "../components/text/OfferIconBadge.jsx";
+import {
+  UpgradeOfferBadgeCloseButton,
+  UpgradeOfferBadgeOpenButton,
+} from "./UpgradeOfferBadgeElements.jsx";
 export function UpgradeOfferBadge({
   hostConfig,
   licenseVerified,
@@ -57,39 +62,14 @@ export function UpgradeOfferBadge({
       padding="2"
       data-element-id="upgrade-offer-badge"
     >
-      <Button
+      <UpgradeOfferBadgeOpenButton
         type="button"
         data-element-id="upgrade-offer-badge-open"
         onClick={() => setOpenBuy(true)}
-        layout="row"
-        rounded="lg"
-        gap="2"
-        fullWidth
-        transition="colors"
-        scale="sm"
-        padding="y2"
-        align="start"
-        border
-        outlineOffset
-        ring
-        tone="white"
-        shadow="lg"
-        ps="2"
-        pe="9"
-        outlineColor="white"
-        outlineWidth="2"
-        className="border-pink-300/70 bg-gradient-to-r from-pink-700 to-red-700 shadow-red-500/25 hover:from-pink-800 hover:to-red-800"
       >
-        <Text
-          layout="row"
-          box="8"
-          noShrink
-          rounded="lg"
-          justify="center"
-          className="bg-white/15 ring-1 ring-white/25"
-        >
+        <OfferIconBadge rounded="lg">
           <GemIcon className="h-5 w-5" aria-hidden="true" />
-        </Text>
+        </OfferIconBadge>
         <Text minZero dir="auto">
           <Text block weight="semibold">
             <Trans id="XZFk-E" /* Upgrade to Premium */ />
@@ -112,8 +92,8 @@ export function UpgradeOfferBadge({
             )}
           </Text>
         </Text>
-      </Button>
-      <Button
+      </UpgradeOfferBadgeOpenButton>
+      <UpgradeOfferBadgeCloseButton
         type="button"
         data-element-id="upgrade-offer-badge-close"
         aria-label={_({
@@ -131,21 +111,9 @@ export function UpgradeOfferBadge({
             }),
           )
         }
-        layout="rowCenter"
-        box="7"
-        insetTo="middle"
-        rounded="md"
-        transition="colors"
-        position="absolute"
-        ring
-        tone="whiteSoft"
-        outlineColor="white"
-        outlineWidth="2"
-        hoverTone="white"
-        className="end-3 hover:bg-white/15"
       >
         <CloseIcon className="h-4 w-4" aria-hidden="true" />
-      </Button>
+      </UpgradeOfferBadgeCloseButton>
     </Stack>
   );
 }

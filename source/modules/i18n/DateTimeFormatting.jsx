@@ -38,6 +38,50 @@ function getCachedFormatter({ Formatter, locale, options }) {
   }
   return map.get(text);
 }
+function formatRelativeOrFullDate({ locale, date, elapsed }) {
+  const cachedFormatter = getCachedFormatter({
+    Formatter: Intl.RelativeTimeFormat,
+    locale,
+    options: {
+      numeric: "auto",
+    },
+  });
+  const { seconds, minutes, isToday, isYesterday, isThisYear } = elapsed;
+  if (seconds < 5) return cachedFormatter.format(0, "second");
+  if (seconds < 60) return cachedFormatter.format(-seconds, "second");
+  if (seconds < 90) return cachedFormatter.format(-1, "minute");
+  if (minutes < 60) return cachedFormatter.format(-minutes, "minute");
+  const formattedTime = getCachedFormatter({
+    Formatter: Intl.DateTimeFormat,
+    locale,
+    options: {
+      hour: "numeric",
+      minute: "2-digit",
+    },
+  }).format(date);
+  if (isToday) {
+    return `${cachedFormatter.format(0, "day")} ${formattedTime}`;
+  }
+  if (isYesterday) {
+    return `${cachedFormatter.format(-1, "day")} ${formattedTime}`;
+  }
+  return getCachedFormatter({
+    Formatter: Intl.DateTimeFormat,
+    locale,
+    options: {
+      day: "numeric",
+      month: "short",
+      ...(isThisYear
+        ? {}
+        : {
+            year: "numeric",
+          }),
+      hour: "numeric",
+      minute: "2-digit",
+    },
+  }).format(date);
+}
+
 function DateTimeFormatting(props, i18n) {
   if (!props) return null;
   const format = i18n?.format;
@@ -51,8 +95,8 @@ function DateTimeFormatting(props, i18n) {
   const elapsedWeeks = Math.floor(elapsedDays / 7);
   const elapsedYears = Math.floor(elapsedWeeks / 52);
   const matches = date.toDateString() === date3.toDateString();
-  const matches2 = date2.toDateString() === date3.toDateString();
-  const matches3 = date.getFullYear() === date3.getFullYear();
+  const isYesterday = date2.toDateString() === date3.toDateString();
+  const isThisYear = date.getFullYear() === date3.getFullYear();
   if (format === "short") {
     if (seconds <= 60) return "1m";
     else if (minutes < 60) return `${minutes}m`;
@@ -67,57 +111,15 @@ function DateTimeFormatting(props, i18n) {
   const localeAlias = resolveLocaleAlias(i18n?.locale);
   const isMissing = !Number.isNaN(date3.getTime());
   if (localeAlias !== "en" && isMissing)
-    return (function ({ locale, date, elapsed }) {
-      const cachedFormatter = getCachedFormatter({
-        Formatter: Intl.RelativeTimeFormat,
-        locale,
-        options: {
-          numeric: "auto",
-        },
-      });
-      const { seconds, minutes, isToday, isYesterday, isThisYear } = elapsed;
-      if (seconds < 5) return cachedFormatter.format(0, "second");
-      if (seconds < 60) return cachedFormatter.format(-seconds, "second");
-      if (seconds < 90) return cachedFormatter.format(-1, "minute");
-      if (minutes < 60) return cachedFormatter.format(-minutes, "minute");
-      const formattedTime = getCachedFormatter({
-        Formatter: Intl.DateTimeFormat,
-        locale,
-        options: {
-          hour: "numeric",
-          minute: "2-digit",
-        },
-      }).format(date);
-      if (isToday) {
-        return `${cachedFormatter.format(0, "day")} ${formattedTime}`;
-      }
-      if (isYesterday) {
-        return `${cachedFormatter.format(-1, "day")} ${formattedTime}`;
-      }
-      return getCachedFormatter({
-        Formatter: Intl.DateTimeFormat,
-        locale,
-        options: {
-          day: "numeric",
-          month: "short",
-          ...(isThisYear
-            ? {}
-            : {
-                year: "numeric",
-              }),
-          hour: "numeric",
-          minute: "2-digit",
-        },
-      }).format(date);
-    })({
+    return formatRelativeOrFullDate({
       locale: localeAlias,
       date: date3,
       elapsed: {
         seconds,
         minutes,
         isToday: matches,
-        isYesterday: matches2,
-        isThisYear: matches3,
+        isYesterday,
+        isThisYear,
       },
     });
   if (seconds < 5) return "now";
@@ -125,8 +127,8 @@ function DateTimeFormatting(props, i18n) {
   if (seconds < 90) return "about a minute ago";
   if (minutes < 60) return `${minutes} minutes ago`;
   if (matches) return formatDateParts(date3, "Today");
-  else if (matches2) return formatDateParts(date3, "Yesterday");
-  else if (matches3) return formatDateParts(date3, false, true);
+  else if (isYesterday) return formatDateParts(date3, "Yesterday");
+  else if (isThisYear) return formatDateParts(date3, false, true);
   return formatDateParts(date3);
 }
 export { DateTimeFormatting };

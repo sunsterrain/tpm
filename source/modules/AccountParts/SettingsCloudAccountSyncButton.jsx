@@ -1,8 +1,6 @@
-import { ChevronRightIcon } from "../icons/ChevronRightIcon.jsx";
-import { TrashIcon } from "../icons/TrashIcon.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { MoreVerticalIcon } from "../icons/MoreVerticalIcon.jsx";
-import { UserOutlineIcon } from "../icons/UserOutlineIcon.jsx";
+
 import { SignOutIcon } from "../Account.jsx";
 import { KeyVerticalIcon } from "../i18n/AccountLocaleAndAuthIcons.jsx";
 import { RefreshIcon } from "../ChatStorage.jsx";
@@ -22,20 +20,29 @@ import { SettingsSyncOptionCheckbox } from "./SettingsSyncOptionCheckbox.jsx";
 import { CloudStorageTitleButton } from "./CloudStorageTitleButton.jsx";
 import { DeleteCloudSyncAccountDialog } from "./DeleteCloudSyncAccountDialog.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Column } from "../components/ui/Column.jsx";
+
 import { Row } from "../components/ui/Row.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
-import { Button } from "../components/ui/Button.jsx";
-import { IconButton } from "../components/ui/IconButton.jsx";
-import { MenuItemButton } from "../components/ui/MenuItemButton.jsx";
+
 import { RedSmallBlock } from "../components/common/RedSmallBlock.jsx";
 import { DisclosureGroup } from "../components/common/DisclosureGroup.jsx";
 import { Dropdown } from "../components/ui/Dropdown.jsx";
-import { MenuPanel } from "../components/ui/MenuPanel.jsx";
-import { MenuTrigger } from "../components/ui/MenuTrigger.jsx";
-import { SummaryLine } from "../components/ui/SummaryLine.jsx";
+
+import { AnchoredMenuPanel } from "../components/menus/AnchoredMenuPanel.jsx";
+import { DangerMenuItem } from "../components/buttons/DangerMenuItem.jsx";
+import { MistPanel } from "../components/layout/MistPanel.jsx";
+import { SmallTrashIcon } from "../components/icons/SmallTrashIcon.jsx";
+import { SyncMenuButton } from "../components/buttons/SyncMenuButton.jsx";
+import {
+  AccountDetailsChevron,
+  AccountLoadingRow,
+  AccountUserIcon,
+  SettingsCloudAccountMenu,
+  SettingsCloudAccountSyncButtonFrame,
+  ShowInactiveSubscriptionsSummary,
+} from "./SettingsCloudAccountSyncButtonElements.jsx";
 export function SettingsCloudAccountSyncButton({
   cloudUser,
   showSyncSettings,
@@ -51,7 +58,7 @@ export function SettingsCloudAccountSyncButton({
     error,
     refresh,
   } = (({ enabled = true } = {}) => {
-    const [state, setState] = useState(null);
+    const [subscriptions, setSubscriptions] = useState(null);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
     const refresh = useCallback(async () => {
@@ -88,7 +95,7 @@ export function SettingsCloudAccountSyncButton({
           );
           return;
         }
-        setState(await response.json());
+        setSubscriptions(await response.json());
       } catch (error) {
         console.error("failed to load cloud subscriptions", error);
         setError(
@@ -106,27 +113,30 @@ export function SettingsCloudAccountSyncButton({
       }
     }, [enabled, refresh]);
     return {
-      stripeSubscriptions: state?.stripeSubscriptions || [],
-      paddleSubscriptions: state?.paddleSubscriptions || [],
-      loaded: !!state,
+      stripeSubscriptions: subscriptions?.stripeSubscriptions || [],
+      paddleSubscriptions: subscriptions?.paddleSubscriptions || [],
+      loaded: !!subscriptions,
       loading,
       error,
       refresh,
     };
   })();
   const [isDisabled, setIsDisabled] = useState(false);
-  const [isOpen, setIsOpen] = useState(false);
+  const [
+    isDeleteCloudSyncAccountDialogOpen,
+    setIsDeleteCloudSyncAccountDialogOpen,
+  ] = useState(false);
   const filtered = stripeSubscriptions.filter(
     (stripeSubscription) =>
       stripeSubscription.data?.status === "active" &&
       !stripeSubscription.data?.cancel_at_period_end,
   );
-  const filtered2 = stripeSubscriptions.filter(
+  const filteredStripeSubscriptions = stripeSubscriptions.filter(
     (stripeSubscription) =>
       stripeSubscription.data?.status !== "active" ||
       stripeSubscription.data?.cancel_at_period_end,
   );
-  const filtered3 = paddleSubscriptions.filter(
+  const filteredPaddleSubscriptions = paddleSubscriptions.filter(
     (paddleSubscription) =>
       paddleSubscription.status === "active" &&
       paddleSubscription.scheduledChange?.action !== "cancel",
@@ -137,8 +147,8 @@ export function SettingsCloudAccountSyncButton({
       paddleSubscription.scheduledChange?.action === "cancel",
   );
   const isMissing = cloudUser && !cloudUser.orgID;
-  const matches = filtered3.length > 0;
-  const items = matches ? stripeSubscriptions : filtered2;
+  const matches = filteredPaddleSubscriptions.length > 0;
+  const items = matches ? stripeSubscriptions : filteredStripeSubscriptions;
   const handleClick = async () => {
     try {
       setIsDisabled(true);
@@ -221,12 +231,12 @@ export function SettingsCloudAccountSyncButton({
   };
   return (
     <Stack space="5">
-      <Column gap="4" padding="4" fill="mist" rounded="xl">
+      <MistPanel>
         <SplitRow gap="2">
           <Paragraph leading="none" scale="base" weight="medium">
             <Trans id="AeXO77" /* Account */ />
           </Paragraph>
-          <IconButton
+          <SettingsCloudAccountSyncButtonFrame
             data-element-id="settings-cloud-account-sync-button"
             type="button"
             onClick={() => {
@@ -239,83 +249,36 @@ export function SettingsCloudAccountSyncButton({
               id: "lCF0wC" /* Refresh */,
             })}
             data-tooltip-place="top"
-            variant="ghost"
-            mutedWhenDisabled
-            rounded="lg"
-            layout="inlineCenter"
-            transition="colors"
-            box="square"
-            antialiased
-            outlineOffset
-            tone="strong"
-            outlineColor="slateMid"
           >
             <RefreshIcon
               className={`w-4 h-4 ${syncLoading || loading ? "animate-spin" : ""}`}
             />
-          </IconButton>
+          </SettingsCloudAccountSyncButtonFrame>
         </SplitRow>
         <Row textAlign="start" gap="2" fitWidth>
-          <UserOutlineIcon className="w-4 h-4 shrink-0 text-slate-600 dark:text-slate-300" />
+          <AccountUserIcon />
           <Text flex column grow>
             <Text tone="strong" breakAll>
               {cloudUser?.email || cloudUser?.externalUserID}
             </Text>
           </Text>
           <Dropdown position="relative">
-            <MenuTrigger
+            <SettingsCloudAccountMenu
               data-element-id="settings-cloud-account-menu-button"
               disabled={isDisabled}
-              variant="ghost"
-              layout="inlineCenter"
-              mutedWhenDisabled
-              tone="strong"
-              rounded="lg"
-              weight="semibold"
-              gap="1.5"
-              transition="colors"
-              scale="sm"
-              padding="iconMd"
-              box="square"
-              align="center"
-              antialiased
-              outlineOffset
-              outlineColor="slateMid"
-              leading="5"
-              disabledFill="grayLight"
-              className="-ms-1"
             >
               <MoreVerticalIcon className="w-3.5 h-3.5" />
-            </MenuTrigger>
-            <MenuPanel
+            </SettingsCloudAccountMenu>
+            <AnchoredMenuPanel
               data-element-id="settings-cloud-account-menu"
               anchor="bottom end"
-              surface="popup"
-              placement="below"
-              rounded="panel"
-              padding="2"
-              anchorGap="4"
-              offset="1"
-              layer="50"
               className="max-w-[200px] sm:min-w-[200px]"
             >
               <MenuItem>
-                <Button
+                <SyncMenuButton
                   data-element-id="settings-cloud-account-add-passkey-menu-item"
                   onClick={handleClick}
                   disabled={isDisabled}
-                  scale="sm"
-                  menuFocus
-                  fullWidth
-                  rounded="tenPx"
-                  antialiased
-                  fixedSize
-                  layout="row"
-                  gap="2"
-                  truncate
-                  padding="slim"
-                  cursor="pointer"
-                  extraClassName="hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25"
                 >
                   {isDisabled ? (
                     <LoadingSpinner />
@@ -323,24 +286,13 @@ export function SettingsCloudAccountSyncButton({
                     <KeyVerticalIcon className="w-4 h-4 shrink-0" />
                   )}
                   <Trans id="9iRvvH" /* Add new Passkey */ />
-                </Button>
+                </SyncMenuButton>
               </MenuItem>
               <MenuItem>
-                <MenuItemButton
+                <DangerMenuItem
                   data-element-id="settings-cloud-account-logout-others-menu-item"
                   onClick={handleClick2}
                   disabled={isDisabled}
-                  variant="menuDanger"
-                  menuFocus
-                  rounded="tenPx"
-                  layout="row"
-                  gap="2"
-                  scale="sm"
-                  padding="slim"
-                  cursor="pointer"
-                  truncate
-                  antialiased
-                  fixedSize
                 >
                   {isDisabled ? (
                     <LoadingSpinner />
@@ -348,43 +300,32 @@ export function SettingsCloudAccountSyncButton({
                     <SignOutIcon className="w-4 h-4 shrink-0" />
                   )}
                   <Trans id="8EbbNt" /* Log out of other sessions */ />
-                </MenuItemButton>
+                </DangerMenuItem>
               </MenuItem>
               {isMissing ? (
                 <MenuItem>
-                  <MenuItemButton
+                  <DangerMenuItem
                     data-element-id="settings-cloud-account-delete-menu-item"
-                    onClick={() => setIsOpen(true)}
+                    onClick={() => setIsDeleteCloudSyncAccountDialogOpen(true)}
                     disabled={isDisabled}
-                    variant="menuDanger"
-                    menuFocus
-                    rounded="tenPx"
-                    layout="row"
-                    gap="2"
-                    scale="sm"
-                    padding="slim"
-                    cursor="pointer"
-                    truncate
-                    antialiased
-                    fixedSize
                   >
-                    <TrashIcon className="w-4 h-4 shrink-0" />
+                    <SmallTrashIcon />
                     <Trans id="ZDGm40" /* Delete account */ />
-                  </MenuItemButton>
+                  </DangerMenuItem>
                 </MenuItem>
               ) : null}
-            </MenuPanel>
+            </AnchoredMenuPanel>
           </Dropdown>
         </Row>
         {loading && !loaded ? (
-          <Stack layout="row" align="center" justify="center" py="2">
+          <AccountLoadingRow>
             <LoadingSpinner />
-          </Stack>
+          </AccountLoadingRow>
         ) : error ? (
           <RedSmallBlock>{error}</RedSmallBlock>
         ) : stripeSubscriptions.length || paddleSubscriptions.length ? (
           <Stack space="5">
-            {filtered3.map((subscription, index) => (
+            {filteredPaddleSubscriptions.map((subscription, index) => (
               <CloudSubscription
                 subscription={subscription}
                 key={`paddle-${index}`}
@@ -398,19 +339,10 @@ export function SettingsCloudAccountSyncButton({
             ))}
             {items.length + _.length > 0 ? (
               <DisclosureGroup>
-                <SummaryLine
-                  layout="rowStart"
-                  tone="soft"
-                  hoverTone="body"
-                  scale="sm"
-                  gap="2"
-                  transition="colors"
-                  cursor="pointer"
-                  className="flex-row"
-                >
-                  <ChevronRightIcon className="w-3 h-3 shrink-0 transition-transform duration-200 group-open:rotate-90 rtl:group-open:-rotate-90" />
+                <ShowInactiveSubscriptionsSummary>
+                  <AccountDetailsChevron />
                   <Trans id="WaWtCC" /* Show inactive subscriptions */ />
-                </SummaryLine>
+                </ShowInactiveSubscriptionsSummary>
                 <Stack mt="3" space="5">
                   {_.map((subscription, index) => (
                     <CloudSubscription
@@ -429,13 +361,13 @@ export function SettingsCloudAccountSyncButton({
             ) : null}
           </Stack>
         ) : null}
-      </Column>
+      </MistPanel>
       {showSyncSettings ? <SettingsSyncOptionCheckbox /> : null}
       {allowCloudSubscription ? <CloudStorageTitleButton /> : null}
       {isMissing ? (
         <DeleteCloudSyncAccountDialog
-          open={isOpen}
-          setOpen={setIsOpen}
+          open={isDeleteCloudSyncAccountDialogOpen}
+          setOpen={setIsDeleteCloudSyncAccountDialogOpen}
           cloudUser={cloudUser}
         />
       ) : null}

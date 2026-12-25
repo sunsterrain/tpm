@@ -54,14 +54,15 @@ function RepeatIcon({
     </SvgIcon>
   );
 }
-import { createUploadDocumentButtonView } from "./DocumentUploadAndTextInputParts/UploadDocumentButtonView.jsx";
+import { UploadDocumentButtonView } from "./DocumentUploadAndTextInputParts/UploadDocumentButtonView.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Row } from "../components/ui/Row.jsx";
-import { WrappingRow } from "../components/ui/WrappingRow.jsx";
+
 import { StrokePath } from "../components/ui/StrokePath.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
-import { GrowingTextArea } from "../components/ui/GrowingTextArea.jsx";
-const UploadDocumentButtonView = createUploadDocumentButtonView();
+
+import { WrappingAttachmentRow } from "../components/layout/WrappingAttachmentRow.jsx";
+import { SimpleChatMessage } from "./DocumentUploadAndTextInputElements.jsx";
 const DocumentUploadAndTextInput = forwardRef(function (
   {
     onSend,
@@ -74,10 +75,8 @@ const DocumentUploadAndTextInput = forwardRef(function (
   forwardedRef,
 ) {
   const { i18n, _: translate } = useLingui();
-  const [items, setItems] = useState([]);
-  const [defaultInputText2, setDefaultInputText2] = useState(
-    defaultInputText || "",
-  );
+  const [textFiles, setTextFiles] = useState([]);
+  const [inputText, setInputText] = useState(defaultInputText || "");
   const ref = useRef();
   useImperativeHandle(forwardedRef, () => ({
     focus: () => {
@@ -86,7 +85,7 @@ const DocumentUploadAndTextInput = forwardRef(function (
   }));
   useEffect(() => {
     if (defaultInputText) {
-      setDefaultInputText2(defaultInputText);
+      setInputText(defaultInputText);
       ref.current?.focus();
       const length = defaultInputText.length;
       ref.current?.setSelectionRange(length, length);
@@ -94,19 +93,19 @@ const DocumentUploadAndTextInput = forwardRef(function (
   }, [defaultInputText]);
   const submitDocuments = () => {
     const list = [
-      ...(defaultInputText2.trim()
+      ...(inputText.trim()
         ? [
             {
               type: "text",
-              text: defaultInputText2,
+              text: inputText,
             },
           ]
         : []),
-      ...items,
+      ...textFiles,
     ];
     if (list.length) {
-      setDefaultInputText2("");
-      setItems([]);
+      setInputText("");
+      setTextFiles([]);
       onSend(list);
     }
   };
@@ -120,8 +119,8 @@ const DocumentUploadAndTextInput = forwardRef(function (
       if (list.length <= 16e3) return;
       event.preventDefault();
       event.stopPropagation();
-      setItems([
-        ...items,
+      setTextFiles([
+        ...textFiles,
         {
           type: "tm_text_file",
           includeFullText: true,
@@ -148,12 +147,12 @@ const DocumentUploadAndTextInput = forwardRef(function (
             }),
           ),
         );
-        setItems((previousItems) =>
+        setTextFiles((previousItems) =>
           [...previousItems, ...pastedAttachments].filter(Boolean),
         );
       } catch (error) {
         console.error("error while parsing files from clipboard:", error);
-        const handleI18nMessageResult = handleI18nMessage({
+        const errorMessage = handleI18nMessage({
           i18n,
           message: error.message,
         });
@@ -161,7 +160,7 @@ const DocumentUploadAndTextInput = forwardRef(function (
           translate({
             id: "Uhcg5w" /* Error: {errorMessage} */,
             values: {
-              errorMessage: handleI18nMessageResult,
+              errorMessage,
             },
           }),
         );
@@ -170,37 +169,33 @@ const DocumentUploadAndTextInput = forwardRef(function (
   };
   return (
     <div>
-      {items.length ? (
-        <WrappingRow
-          align="center"
-          justify="start"
-          gap="2"
-          mb="2"
-          className={joinClassNames()}
-        >
-          {items.map((attachmentFile) => (
+      {textFiles.length ? (
+        <WrappingAttachmentRow className={joinClassNames()}>
+          {textFiles.map((attachmentFile) => (
             <AttachmentAndImageViewer
               attachmentFile={attachmentFile}
               onRemove={() =>
-                setItems(items.filter((file) => file.id !== attachmentFile.id))
+                setTextFiles(
+                  textFiles.filter((file) => file.id !== attachmentFile.id),
+                )
               }
-              onPasteAsText={() =>
-                ((pastedContent) => {
+              onPasteAsText={() => {
+                const insertPastedText = (pastedContent) => {
                   const text = pastedContent.text || "";
                   const current = ref.current;
                   const selectionStart = current?.selectionStart;
                   const selectionEnd = current?.selectionEnd;
-                  setItems(
-                    items.filter((file) => file.id !== pastedContent.id),
+                  setTextFiles(
+                    textFiles.filter((file) => file.id !== pastedContent.id),
                   );
                   if (
                     selectionStart !== undefined &&
                     selectionEnd !== undefined
                   ) {
-                    setDefaultInputText2(
-                      defaultInputText2.slice(0, selectionStart) +
+                    setInputText(
+                      inputText.slice(0, selectionStart) +
                         text +
-                        defaultInputText2.slice(selectionEnd),
+                        inputText.slice(selectionEnd),
                     );
                     setTimeout(() => {
                       ref.current?.focus();
@@ -211,47 +206,38 @@ const DocumentUploadAndTextInput = forwardRef(function (
                     }, 300);
                     return;
                   }
-                  setDefaultInputText2(text);
+                  setInputText(text);
                   setTimeout(() => {
                     ref.current?.focus();
                     const length = ref.current?.value.length || 0;
                     ref.current?.setSelectionRange(length, length);
                     ref.current?.scrollTo?.(0, ref.current.scrollHeight);
                   }, 300);
-                })(attachmentFile)
-              }
+                };
+                return insertPastedText(attachmentFile);
+              }}
               key={attachmentFile.id}
             />
           ))}
-        </WrappingRow>
+        </WrappingAttachmentRow>
       ) : null}
       <Row align="end" justify="center" gap="2">
         <CenteredRow className="h-[36px]">
           <UploadDocumentButtonView
             onAttachmentsParsed={(event) => {
-              setItems((previousItems) => [...previousItems, ...event]);
+              setTextFiles((previousItems) => [...previousItems, ...event]);
             }}
           />
         </CenteredRow>
-        <GrowingTextArea
+        <SimpleChatMessage
           data-element-id="simple-chat-message-input"
-          layout="filled"
-          text="fine"
-          fill="slate"
-          tone="strong"
-          rounded="xl"
-          padding="x4"
-          fullWidth
-          fixedSize
-          hint="slateLight"
-          className="dark:placeholder:text-slate-400 grow max-h-[200px]"
           ref={ref}
           autoFocus={true}
           placeholder={translate({
             id: "Dqo8sL" /* Enter message... */,
           })}
-          value={defaultInputText2}
-          onChange={(event) => setDefaultInputText2(event.target.value)}
+          value={inputText}
+          onChange={(event) => setInputText(event.target.value)}
           disabled={disabled}
           onPaste={handlePaste}
           onKeyDown={(event) => {
@@ -259,7 +245,7 @@ const DocumentUploadAndTextInput = forwardRef(function (
               event.preventDefault();
               submitDocuments();
             }
-            if (event.key === "Escape" && defaultInputText2.length === 0) {
+            if (event.key === "Escape" && inputText.length === 0) {
               onEscapeWithoutContent?.();
             }
           }}

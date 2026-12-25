@@ -5,8 +5,8 @@ export async function forkChatAtMessage(
     chatID,
     chatStoreRef,
     handleNewChatRequested,
-    setIsOpen12: setIsOpen,
-    setState4: setState,
+    setIsForkingChat,
+    setForkError,
   },
   args,
   { defaultEditting, responseID, responseMessageIndex } = {},
@@ -17,7 +17,7 @@ export async function forkChatAtMessage(
       const chatData = await chatStoreRef.current.getChatData(chatID);
       if (!chatData) return;
       setTimeoutResult = setTimeout(() => {
-        setIsOpen(true);
+        setIsForkingChat(true);
       }, 150);
       const found = chatData.messages[args]?.responses?.find(
         (response) => response.id === responseID,
@@ -38,7 +38,7 @@ export async function forkChatAtMessage(
         clonedChat: callback12Result,
         defaultEditting,
       });
-      setIsOpen(false);
+      setIsForkingChat(false);
     } catch (error) {
       console.error("Fork chat error:", error);
       captureException(error, {
@@ -47,8 +47,8 @@ export async function forkChatAtMessage(
           chatID,
         },
       });
-      setState(error);
-      setIsOpen(true);
+      setForkError(error);
+      setIsForkingChat(true);
     } finally {
       clearTimeout(setTimeoutResult);
     }

@@ -3,8 +3,9 @@ import { i18n } from "@lingui/core";
 import { Column } from "../components/ui/Column.jsx";
 import { OrangeDot } from "../components/common/OrangeDot.jsx";
 import { LinkButton } from "../components/ui/LinkButton.jsx";
-import { SelectField } from "../components/ui/SelectField.jsx";
+
 import { NameFieldLabel } from "../components/blocks/NameFieldLabel.jsx";
+import { DarkSelectField } from "../components/fields/DarkSelectField.jsx";
 export function OutputFormatSettings({ outputFormat, setOutputFormat }) {
   return (
     <Column data-element-id="output-format-setting-container" gapY="1">
@@ -28,20 +29,12 @@ export function OutputFormatSettings({ outputFormat, setOutputFormat }) {
           </>
         ) : null}
       </NameFieldLabel>
-      <SelectField
+      <DarkSelectField
         data-element-id="output-format-setting-options"
         value={outputFormat}
         onChange={(event) => {
           setOutputFormat(event.target.value);
         }}
-        variant="dark"
-        rounded="xl"
-        layout="flat"
-        padding="y2"
-        text="base"
-        ps="4"
-        pe="2"
-        leading="normal"
       >
         <option value={""}>
           <Trans id="ovBPCi" /* Default */ />
@@ -326,7 +319,7 @@ export function OutputFormatSettings({ outputFormat, setOutputFormat }) {
         >
           <Trans id="z2HsPn" /* Q&A */ />
         </option>
-      </SelectField>
+      </DarkSelectField>
     </Column>
   );
 }

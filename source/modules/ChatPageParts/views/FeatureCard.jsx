@@ -3,7 +3,11 @@ import "../../ChatUtilities.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Column } from "../../components/ui/Column.jsx";
 import { Paragraph } from "../../components/ui/Paragraph.jsx";
-import { Box } from "../../components/ui/Box.jsx";
+
+import {
+  FeatureCardContent,
+  FeatureCardFrame,
+} from "./FeatureCardElements.jsx";
 export function FeatureCard({
   title,
   className,
@@ -14,25 +18,13 @@ export function FeatureCard({
   children,
 }) {
   return (
-    <Box
-      position="relative"
-      overflow="hidden"
-      bordered
-      group
-      fill="white"
-      transition="all"
+    <FeatureCardFrame
       className={joinClassNames(
         "rounded-[23px] border-slate-300 hover:shadow-lg",
         className,
       )}
     >
-      <Column
-        position="relative"
-        layer="10"
-        fullHeight
-        extraClassName="bg-white"
-        rounded="2xl"
-      >
+      <FeatureCardContent>
         <Stack grow className={joinClassNames(contentSectionClassName)}>
           {children}
         </Stack>
@@ -52,7 +44,7 @@ export function FeatureCard({
             {description}
           </Paragraph>
         </Column>
-      </Column>
-    </Box>
+      </FeatureCardContent>
+    </FeatureCardFrame>
   );
 }

@@ -16,7 +16,7 @@ export function useChatWorkspaceRecord({
   chatStoreRef,
   isDarkMode,
   scheduleSync,
-  setChatUniqeTags2: setChatUniqeTags,
+  setChatUniqeTags,
   setChats,
   setChatsLoaded,
   setUserMemories,
@@ -121,11 +121,13 @@ export function useChatWorkspaceRecord({
           withArchived,
         });
         let didChatsChange = false;
-        setChats((previousChats) =>
-          haveChatsChanged(previousChats, allChats)
-            ? ((didChatsChange = true), allChats)
-            : previousChats,
-        );
+        setChats((previousChats) => {
+          if (haveChatsChanged(previousChats, allChats)) {
+            didChatsChange = true;
+            return allChats;
+          }
+          return previousChats;
+        });
         setChatsLoaded(true);
         if (didChatsChange) {
           setChatUniqeTags(uniqueTagsByName(allChats));
@@ -143,11 +145,11 @@ export function useChatWorkspaceRecord({
     [setChatUniqeTags, viewArchivedChats],
   );
   return {
-    callback3: mergeUpdatedChats,
-    callback4: handleScheduleSync,
-    callback5: refreshChats,
+    recordResultCallback: mergeUpdatedChats,
+    setChatsArchived: handleScheduleSync,
+    refreshChats,
     record: sidebarColorVariables,
-    ref3: verifyLicenseKeyRef,
-    value12: handleMemoryAction,
+    verifyLicenseKeyRef,
+    handleMemoryAction,
   };
 }

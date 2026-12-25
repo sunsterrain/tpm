@@ -206,20 +206,21 @@ const upsertMemory = ({ store, memory }) => {
     ...memory,
     syncedAt: null,
   };
-  return index >= 0
-    ? ((store2[index] = {
-        ...store2[index],
-        ...options,
-      }),
-      {
-        store: store2,
-        memory: store2[index],
-      })
-    : (store2.push(options),
-      {
-        store: store2,
-        memory: options,
-      });
+  if (index >= 0) {
+    store2[index] = {
+      ...store2[index],
+      ...options,
+    };
+    return {
+      store: store2,
+      memory: store2[index],
+    };
+  }
+  store2.push(options);
+  return {
+    store: store2,
+    memory: options,
+  };
 };
 const MEMORY_INSTRUCTIONS = `Use memory for continuity across conversations.
 
@@ -273,13 +274,38 @@ const MemoryCommandRuntimeView = (memory) => {
 };
 import "./MemoryCommandRuntimeParts/handleTextQuery.jsx";
 import { handleStoreQuery } from "./MemoryCommandRuntimeParts/handleStoreQuery.jsx";
+function buildMemoryIndex({ store, scopes, budget = number }) {
+  const mapped = filterMemoriesByScopes({
+    store,
+    scopes,
+  })
+    .sort((left, right) => new Date(right.updatedAt) - new Date(left.updatedAt))
+    .map(MemoryCommandRuntimeView);
+  let text = "";
+  let usedLength = 0;
+  let includedCount = 0;
+  for (const item of mapped) {
+    if (usedLength + item.length + 1 > budget) break;
+    text += (text ? "\n" : "") + item;
+    usedLength += item.length + 1;
+    includedCount += 1;
+  }
+  const amount = mapped.length - includedCount;
+  if (amount > 0) {
+    text +=
+      (text ? "\n" : "") +
+      `<MORE count="${amount}" tool="${MEMORY_COMMAND_FUNCTION_ID}" command="${MEMORY_COMMAND.SEARCH}" />`;
+  }
+  return text;
+}
+
 const buildMemoryScopesPrompt = ({ store, scopes }) => {
   if (!scopes || scopes.length === 0) return "";
-  const items = getAllowedMemoryScopes(scopes);
-  const hasAgent = items.includes("agent");
-  const hasProject = items.includes("project");
+  const allowedMemoryScopes = getAllowedMemoryScopes(scopes);
+  const hasAgent = allowedMemoryScopes.includes("agent");
+  const hasProject = allowedMemoryScopes.includes("project");
   const promptLines = [
-    `Available scopes: ${items.join(", ")}. This is the complete list for this chat; a project or agent name cannot enable an unlisted scope.`,
+    `Available scopes: ${allowedMemoryScopes.join(", ")}. This is the complete list for this chat; a project or agent name cannot enable an unlisted scope.`,
   ];
   if (hasAgent) {
     promptLines.push(
@@ -291,7 +317,7 @@ const buildMemoryScopesPrompt = ({ store, scopes }) => {
       "- project = this project across chats and agents; use for project-specific context.",
     );
   }
-  if (items.includes("global")) {
+  if (allowedMemoryScopes.includes("global")) {
     promptLines.push(
       '- global = every chat and agent; use for broadly applicable facts or preferences. "In every chat", "in all chats", and "for all future chats" mean global unless the user restricts them to a particular agent or project.',
     );
@@ -307,32 +333,7 @@ const buildMemoryScopesPrompt = ({ store, scopes }) => {
     "",
     promptLines.join("\n"),
     "</MEMORY_INSTRUCTIONS>\n<MEMORY_INDEX>",
-    (({ store, scopes, budget = number }) => {
-      const mapped = filterMemoriesByScopes({
-        store,
-        scopes,
-      })
-        .sort(
-          (left, right) => new Date(right.updatedAt) - new Date(left.updatedAt),
-        )
-        .map(MemoryCommandRuntimeView);
-      let text = "";
-      let usedLength = 0;
-      let includedCount = 0;
-      for (const item of mapped) {
-        if (usedLength + item.length + 1 > budget) break;
-        text += (text ? "\n" : "") + item;
-        usedLength += item.length + 1;
-        includedCount += 1;
-      }
-      const amount = mapped.length - includedCount;
-      if (amount > 0) {
-        text +=
-          (text ? "\n" : "") +
-          `<MORE count="${amount}" tool="${MEMORY_COMMAND_FUNCTION_ID}" command="${MEMORY_COMMAND.SEARCH}" />`;
-      }
-      return text;
-    })({
+    buildMemoryIndex({
       store,
       scopes,
     }) || "(no memories yet)",
@@ -426,6 +427,72 @@ const createMemoryPlugin = ({ allowedScopes }) => ({
     },
   ],
 });
+function applyMemoryEdits({ detail, edits }) {
+  if (!Array.isArray(edits) || edits.length === 0)
+    throw Error(
+      "`edits` must be a non-empty array of {oldText, newText} objects.",
+    );
+  let detail2 = detail;
+  for (let index = 0; index < edits.length; index++) {
+    const { oldText, newText } = edits[index] || {};
+    const text = `Edit #${index + 1}`;
+    if (typeof oldText != "string" || typeof newText != "string")
+      throw Error(
+        `${text} must have string \`oldText\` and \`newText\` properties.`,
+      );
+    if (!oldText.length)
+      throw Error(
+        `${text} has an empty \`oldText\`. Provide a non-empty substring to match.`,
+      );
+    const detailIndex = detail2.indexOf(oldText);
+    if (detailIndex === -1)
+      throw Error(
+        `${text}: \`oldText\` was not found in the memory page. Call ${MEMORY_COMMAND_FUNCTION_ID} with command="${MEMORY_COMMAND.READ}" and copy exact text without line-number prefixes.`,
+      );
+    if (detailIndex !== detail2.lastIndexOf(oldText))
+      throw Error(
+        `${text}: \`oldText\` matched more than once. Include more surrounding context so it matches exactly once.`,
+      );
+    detail2 =
+      detail2.slice(0, detailIndex) +
+      newText +
+      detail2.slice(detailIndex + oldText.length);
+  }
+  return detail2;
+}
+
+function readMemoryLines({ store, params }) {
+  const handleStoreResult = handleStore({
+    store,
+    id: params.id,
+  });
+  if (!handleStoreResult) throw Error(`Memory not found: ${params.id}`);
+  const from = params.from ?? 1;
+  const to = params.to ?? from + 1e3 - 1;
+  if (!Number.isInteger(from) || !Number.isInteger(to) || from < 1 || to < from)
+    throw Error(
+      "`from` and `to` must be 1-based line numbers with from <= to.",
+    );
+  const parts = handleStoreResult.memory.detail.split("\n");
+  if (from > parts.length)
+    throw Error(
+      `\`from\` ${from} is past the end of the detail (${parts.length} lines).`,
+    );
+  const lastLine = Math.min(to, from + 1e3 - 1, parts.length);
+  return JSON.stringify({
+    id: handleStoreResult.memory.id,
+    title: getMemoryTitleAndDescription(handleStoreResult.memory).title,
+    from,
+    to: lastLine,
+    totalLines: parts.length,
+    truncated: lastLine < Math.min(to, parts.length),
+    content: parts
+      .slice(from - 1, lastLine)
+      .map((part, index) => `${from + index}|${part}`)
+      .join("\n"),
+  });
+}
+
 const runMemoryCommand = ({
   store,
   params,
@@ -477,15 +544,15 @@ Link related entries with [[m-xxxxxxxx]] or [[m-xxxxxxxx|label]], using actual I
       !allowedScopes.includes(parsedParams.scope)
     )
       throw Error("Search scope is unavailable.");
-    const list = handleStoreQuery({
+    const matches = handleStoreQuery({
       store: filterMemoriesByScopesResult,
       query: parsedParams.query,
       scope: parsedParams.scope,
     });
     return {
       content: JSON.stringify({
-        matches: list,
-        count: list.length,
+        matches,
+        count: matches.length,
       }),
     };
   }
@@ -520,42 +587,7 @@ Link related entries with [[m-xxxxxxxx]] or [[m-xxxxxxxx|label]], using actual I
     if (!handleStoreResult) throw Error(`Memory not found: ${parsedParams.id}`);
     if (command === MEMORY_COMMAND.READ)
       return {
-        content: (({ store, params }) => {
-          const handleStoreResult = handleStore({
-            store,
-            id: params.id,
-          });
-          if (!handleStoreResult) throw Error(`Memory not found: ${params.id}`);
-          const from = params.from ?? 1;
-          const to = params.to ?? from + 1e3 - 1;
-          if (
-            !Number.isInteger(from) ||
-            !Number.isInteger(to) ||
-            from < 1 ||
-            to < from
-          )
-            throw Error(
-              "`from` and `to` must be 1-based line numbers with from <= to.",
-            );
-          const parts = handleStoreResult.memory.detail.split("\n");
-          if (from > parts.length)
-            throw Error(
-              `\`from\` ${from} is past the end of the detail (${parts.length} lines).`,
-            );
-          const lastLine = Math.min(to, from + 1e3 - 1, parts.length);
-          return JSON.stringify({
-            id: handleStoreResult.memory.id,
-            title: getMemoryTitleAndDescription(handleStoreResult.memory).title,
-            from,
-            to: lastLine,
-            totalLines: parts.length,
-            truncated: lastLine < Math.min(to, parts.length),
-            content: parts
-              .slice(from - 1, lastLine)
-              .map((part, index) => `${from + index}|${part}`)
-              .join("\n"),
-          });
-        })({
+        content: readMemoryLines({
           store: filterMemoriesByScopesResult,
           params: parsedParams,
         }),
@@ -565,39 +597,7 @@ Link related entries with [[m-xxxxxxxx]] or [[m-xxxxxxxx|label]], using actual I
         ? handleStoreDetail2({
             store,
             id: parsedParams.id,
-            detail: (({ detail, edits }) => {
-              if (!Array.isArray(edits) || edits.length === 0)
-                throw Error(
-                  "`edits` must be a non-empty array of {oldText, newText} objects.",
-                );
-              let detail2 = detail;
-              for (let index = 0; index < edits.length; index++) {
-                const { oldText, newText } = edits[index] || {};
-                const text = `Edit #${index + 1}`;
-                if (typeof oldText != "string" || typeof newText != "string")
-                  throw Error(
-                    `${text} must have string \`oldText\` and \`newText\` properties.`,
-                  );
-                if (!oldText.length)
-                  throw Error(
-                    `${text} has an empty \`oldText\`. Provide a non-empty substring to match.`,
-                  );
-                const detailIndex = detail2.indexOf(oldText);
-                if (detailIndex === -1)
-                  throw Error(
-                    `${text}: \`oldText\` was not found in the memory page. Call ${MEMORY_COMMAND_FUNCTION_ID} with command="${MEMORY_COMMAND.READ}" and copy exact text without line-number prefixes.`,
-                  );
-                if (detailIndex !== detail2.lastIndexOf(oldText))
-                  throw Error(
-                    `${text}: \`oldText\` matched more than once. Include more surrounding context so it matches exactly once.`,
-                  );
-                detail2 =
-                  detail2.slice(0, detailIndex) +
-                  newText +
-                  detail2.slice(detailIndex + oldText.length);
-              }
-              return detail2;
-            })({
+            detail: applyMemoryEdits({
               detail: handleStoreResult.memory.detail,
               edits: parsedParams.edits,
             }),
@@ -628,9 +628,7 @@ export {
   parseMemoryPage,
   cloneMemoryList,
   matchesMemoryScope,
-  getMemoryTitleAndDescription as c,
   DEFAULT_MEMORY_QUERY_LIMIT,
-  filterMemoriesByScopes as f,
 };
 export {
   DEFAULT_MEMORY_SETTINGS,

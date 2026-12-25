@@ -13,38 +13,26 @@ import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { InlineRow } from "../components/ui/InlineRow.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
-import { Box } from "../components/ui/Box.jsx";
+
+import {
+  TestimonialBox,
+  TestimonialCardTestimonialAvatar,
+  TestimonialRating,
+} from "./TestimonialCardElements.jsx";
 export function TestimonialCard({ testimonial, showSource = true }) {
   const isTestimonialBadgeSource = testimonialBadgeSources.includes(
     testimonial.source,
   );
   return (
-    <Box
-      space="4"
-      padding="4"
-      rounded="2xl"
-      mb="4"
-      bordered
-      cursor="default"
-      fill="white"
-      shadow="sm"
-      className="break-inside-avoid border-slate-900/10 dark:bg-black dark:border-white/15"
-    >
+    <TestimonialBox>
       <Row gap="2">
-        <Box
-          box="7"
-          noShrink
-          rounded="full"
-          overflow="hidden"
-          fill="slateMist"
-          className="dark:bg-slate-800"
-        >
+        <TestimonialCardTestimonialAvatar>
           <HandleAltView
             handle={testimonial.author.handle}
             alt={testimonial.author.name}
             className="block h-full w-full"
           />
-        </Box>
+        </TestimonialCardTestimonialAvatar>
         <Stack minZero>
           <Paragraph truncate weight="semibold">
             {testimonial.author.name}
@@ -54,7 +42,7 @@ export function TestimonialCard({ testimonial, showSource = true }) {
           </Paragraph>
         </Stack>
         {showSource ? (
-          <Column ms="auto" className="fade-in" noShrink align="end" gap="1.5">
+          <TestimonialRating>
             <StarRating
               size="h-3 w-3"
               rating={5}
@@ -79,12 +67,12 @@ export function TestimonialCard({ testimonial, showSource = true }) {
                 alt={testimonial.source}
               />
             </InlineRow>
-          </Column>
+          </TestimonialRating>
         ) : null}
       </Row>
       <Column gap="1.5" tone="label">
         {testimonial.body}
       </Column>
-    </Box>
+    </TestimonialBox>
   );
 }

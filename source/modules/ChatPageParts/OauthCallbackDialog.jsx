@@ -6,13 +6,14 @@ import { getOAuthStorageKey } from "../ModelResponse.jsx";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Column } from "../components/ui/Column.jsx";
+
 import { ActionButton } from "../components/ui/ActionButton.jsx";
 import { RedBlock } from "../components/common/RedBlock.jsx";
+import { AuthenticationFailedColumn } from "./OauthCallbackDialogElements.jsx";
 export function OauthCallbackDialog() {
   const router = useRouter();
   const [isOpen, setIsOpen] = useState(false);
-  const [state, setState] = useState(null);
+  const [errorMessage, setErrorMessage] = useState(null);
   const query = router.query;
   useEffect(() => {
     if (query.state) {
@@ -26,7 +27,7 @@ export function OauthCallbackDialog() {
         setIsOpen(true);
       } catch (error) {
         console.error("Failed to save OAuth callback params", error);
-        setState(
+        setErrorMessage(
           i18n._({
             id: "3bFjpl" /* Failed to save authentication data */,
           }),
@@ -42,9 +43,9 @@ export function OauthCallbackDialog() {
       setOpen={() => {}}
       showCloseButton={false}
     >
-      <Column align="center" justify="center" gap="2" padding="4">
+      <AuthenticationFailedColumn>
         <Stack textAlign="center">
-          {state ? (
+          {errorMessage ? (
             <Stack textSize="xl" weight="semibold">
               <Trans id="htuqBH" /* Authentication failed */ />
             </Stack>
@@ -69,8 +70,8 @@ export function OauthCallbackDialog() {
             </span>
           </ActionButton>
         </Stack>
-        {state ? <RedBlock>{state}</RedBlock> : null}
-      </Column>
+        {errorMessage ? <RedBlock>{errorMessage}</RedBlock> : null}
+      </AuthenticationFailedColumn>
     </AppDialog>
   );
 }

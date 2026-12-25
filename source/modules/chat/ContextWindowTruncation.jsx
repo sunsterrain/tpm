@@ -15,8 +15,8 @@ const getTextParts = (message) =>
       ]
     : Array.isArray(message.content)
       ? message.content
-          .map((item, index) => ({
-            block: item,
+          .map((block, index) => ({
+            block,
             blockIndex: index,
           }))
           .filter(({ block }) => block?.type === "text")
@@ -29,15 +29,12 @@ import "./ContextWindowTruncationParts/handleMessageSlots.jsx";
 import { handleUnitMessagesUnitTokens } from "./ContextWindowTruncationParts/handleUnitMessagesUnitTokens.jsx";
 const truncateUnitMessages = (truncationOptions) => {
   const { tokenBudget, countUnitTokens } = truncationOptions;
-  const handleUnitMessagesUnitTokensResult = handleUnitMessagesUnitTokens({
+  const unitMessagesUnitTokens = handleUnitMessagesUnitTokens({
     ...truncationOptions,
     keepsShortTexts: true,
   });
-  const countUnitTokensResult = countUnitTokens(
-    handleUnitMessagesUnitTokensResult,
-  );
-  if (countUnitTokensResult <= tokenBudget)
-    return handleUnitMessagesUnitTokensResult;
+  const countUnitTokensResult = countUnitTokens(unitMessagesUnitTokens);
+  if (countUnitTokensResult <= tokenBudget) return unitMessagesUnitTokens;
   const handleUnitMessagesUnitTokensResult2 = handleUnitMessagesUnitTokens({
     ...truncationOptions,
     keepsShortTexts: false,
@@ -45,7 +42,7 @@ const truncateUnitMessages = (truncationOptions) => {
   return countUnitTokens(handleUnitMessagesUnitTokensResult2) <
     countUnitTokensResult
     ? handleUnitMessagesUnitTokensResult2
-    : handleUnitMessagesUnitTokensResult;
+    : unitMessagesUnitTokens;
 };
 const isDigitCode = (charCode) => charCode >= 48 && charCode <= 57;
 const isLetterCode = (charCode) =>
@@ -91,6 +88,51 @@ const reserveContextHeadroom = (contextLengthOverride) => {
   const reservedTokens = Math.min(0.15 * contextLengthOverride, 2e3);
   return contextLengthOverride - reservedTokens;
 };
+function estimateTextTokens(match) {
+  let number = 0;
+  let start = 0;
+  let end = -1;
+  let hasDigit = false;
+  let hasLetter = false;
+  const closeRun = (index) => {
+    const amount = index - end;
+    if (amount >= 32 && hasDigit && hasLetter) {
+      number += handleTextStart({
+        text: match,
+        start,
+        end,
+      });
+      number += amount / 1.4;
+      start = index;
+    }
+    end = -1;
+    hasDigit = false;
+    hasLetter = false;
+  };
+  for (let index = 0; index < match.length; index++) {
+    const charCode = match.charCodeAt(index);
+    if (isBase64Code(charCode)) {
+      if (end === -1) {
+        end = index;
+      }
+      hasDigit = hasDigit || isDigitCode(charCode);
+      hasLetter = hasLetter || isLetterCode(charCode);
+    } else if (end !== -1) {
+      closeRun(index);
+    }
+  }
+  if (end !== -1) {
+    closeRun(match.length);
+  }
+  return Math.ceil(
+    (number += handleTextStart({
+      text: match,
+      start,
+      end: match.length,
+    })),
+  );
+}
+
 const truncateMessagesToContext = ({
   messages,
   contextLimit = 0,
@@ -106,57 +148,14 @@ const truncateMessagesToContext = ({
       skipped: 0,
       contextMessages: [],
     };
-  const set = new Set(messages);
+  const messagesSet = new Set(messages);
   const countPartTokens = ({ text, isCutCandidate }) =>
     typeof text == "string" && text
       ? Math.max(
           (isCutCandidate ? getUncachedEstimatedTokens : getEstimatedTokens)(
             text,
           ),
-          ((match) => {
-            let number = 0;
-            let start = 0;
-            let end = -1;
-            let hasDigit = false;
-            let hasLetter = false;
-            const closeRun = (index) => {
-              const amount = index - end;
-              if (amount >= 32 && hasDigit && hasLetter) {
-                number += handleTextStart({
-                  text: match,
-                  start,
-                  end,
-                });
-                number += amount / 1.4;
-                start = index;
-              }
-              end = -1;
-              hasDigit = false;
-              hasLetter = false;
-            };
-            for (let index = 0; index < match.length; index++) {
-              const charCode = match.charCodeAt(index);
-              if (isBase64Code(charCode)) {
-                if (end === -1) {
-                  end = index;
-                }
-                hasDigit = hasDigit || isDigitCode(charCode);
-                hasLetter = hasLetter || isLetterCode(charCode);
-              } else if (end !== -1) {
-                closeRun(index);
-              }
-            }
-            if (end !== -1) {
-              closeRun(match.length);
-            }
-            return Math.ceil(
-              (number += handleTextStart({
-                text: match,
-                start,
-                end: match.length,
-              })),
-            );
-          })(text),
+          estimateTextTokens(text),
         )
       : 0;
   const weakMap = new WeakMap();
@@ -166,7 +165,7 @@ const truncateMessagesToContext = ({
         message,
         countPartTokens({
           text: getTextContent(message.content),
-          isCutCandidate: !set.has(message),
+          isCutCandidate: !messagesSet.has(message),
         }) +
           countPartTokens({
             text: [
@@ -209,43 +208,43 @@ const truncateMessagesToContext = ({
     }
     return null;
   };
-  let messages2 = listEntry.messages;
+  let unitMessages = listEntry.messages;
   let lastUserMessage = null;
   let isLastUnitTruncated = false;
   if (shouldCutMessage(listEntry.messages[0])) {
     const countUnitTokensResult = countUnitTokens(messages.filter(isSystem));
     const lastUserMessage2 = findLastUserMessage(lastUnitStart);
     lastUserMessage = lastUserMessage2;
-    const callback10Result2 = countUnitTokens(messages2);
+    const unitTokens = countUnitTokens(unitMessages);
     const callback9Result = lastUserMessage2 ? getWeak(lastUserMessage2) : 0;
     if (
-      countUnitTokensResult + callback9Result + callback10Result2 >
+      countUnitTokensResult + callback9Result + unitTokens >
       allowedContextLength
     ) {
       if (lastUserMessage2) {
         const messages = truncateUnitMessages({
-          unitMessages: messages2,
+          unitMessages,
           tokenBudget: 0,
           shouldCutMessage,
           countUnitTokens,
         });
-        const amount =
+        const tokenBudget =
           allowedContextLength -
           countUnitTokensResult -
           countUnitTokens(messages);
-        if (callback9Result > amount) {
+        if (callback9Result > tokenBudget) {
           lastUserMessage = truncateUnitMessages({
             unitMessages: [lastUserMessage2],
             unitTokens: callback9Result,
-            tokenBudget: amount,
+            tokenBudget,
             shouldCutMessage: () => true,
             countUnitTokens,
           })[0];
         }
       }
-      messages2 = truncateUnitMessages({
-        unitMessages: messages2,
-        unitTokens: callback10Result2,
+      unitMessages = truncateUnitMessages({
+        unitMessages,
+        unitTokens,
         tokenBudget:
           allowedContextLength -
           countUnitTokensResult -
@@ -256,12 +255,12 @@ const truncateMessagesToContext = ({
       isLastUnitTruncated = true;
     }
   }
-  let contextMessages = [...messages2];
-  let callback10Result = countUnitTokens(messages2);
+  let contextMessages = [...unitMessages];
+  let callback10Result = countUnitTokens(unitMessages);
   if (isLastUnitTruncated) {
     contextMessages = [
       ...messages.slice(0, lastUnitStart).filter(isSystem),
-      ...messages2,
+      ...unitMessages,
     ];
   }
   let unitStart = lastUnitStart;
@@ -283,7 +282,7 @@ const truncateMessagesToContext = ({
         contextMessages[0].role === "assistant" ||
         isToolMessage(contextMessages[0])
       ) {
-        const messages2Entry = messages2[0];
+        const messages2Entry = unitMessages[0];
         for (
           ;
           contextMessages.length &&
@@ -311,7 +310,7 @@ const truncateMessagesToContext = ({
   }
   const getContextMessageIndex = () =>
     contextMessages.findIndex((contextMessage) => !isSystem(contextMessage));
-  const messages2Entry = messages2[0];
+  const messages2Entry = unitMessages[0];
   const contextMessage = contextMessages[getContextMessageIndex()];
   if (shouldCutMessage(contextMessage)) {
     const index = messages.indexOf(contextMessage);
@@ -319,10 +318,10 @@ const truncateMessagesToContext = ({
       index === -1 ? lastUnitStart : index,
     );
     if (lastUserMessage2) {
-      const getWeakResult = getWeak(lastUserMessage2);
+      const weak = getWeak(lastUserMessage2);
       let countUnitTokensResult = countUnitTokens(contextMessages);
       const exceedsContextLength = () =>
-        countUnitTokensResult + getWeakResult > allowedContextLength;
+        countUnitTokensResult + weak > allowedContextLength;
       const dropContextMessage = () => {
         const contextMessageIndex = getContextMessageIndex();
         let count = 1;
@@ -358,6 +357,67 @@ const truncateMessagesToContext = ({
   };
 };
 const IGNORED_STREAM_LINES = [": OPENROUTER PROCESSING"];
+function mergeDeltaValue({
+  target,
+  key,
+  value: deltaValue,
+  ignoreKeysIfExist = [],
+}) {
+  if (
+    (!ignoreKeysIfExist.includes(key) || !target[key]) &&
+    deltaValue !== null
+  ) {
+    if (typeof deltaValue == "string") {
+      if (key === "content" && Array.isArray(target.content)) {
+        let lastTextPart = target.content.findLast(
+          (item) => item.type === "text",
+        );
+        if (!lastTextPart) {
+          lastTextPart = {
+            type: "text",
+            text: "",
+          };
+          target.content.push(lastTextPart);
+        }
+        lastTextPart.text = (lastTextPart.text || "") + (deltaValue || "");
+      } else target[key] = (target[key] || "") + (deltaValue || "");
+    } else if (Array.isArray(deltaValue)) {
+      target[key] = target[key] || [];
+      for (const key3 in deltaValue) {
+        const deltaEntry = deltaValue[key3];
+        let index = deltaEntry.index;
+        if (!(typeof deltaEntry == "object" && "index" in deltaEntry)) {
+          console.warn('Property "index" is missing in array item', deltaEntry);
+          index = Number(key3);
+        }
+        for (
+          ;
+          deltaEntry?.type &&
+          target[key][index]?.type &&
+          target[key][index].type !== deltaEntry.type;
+
+        )
+          index += 1;
+        mergeDeltaValue({
+          target: target[key],
+          key: index,
+          value: deltaEntry,
+          ignoreKeysIfExist,
+        });
+      }
+    } else if (typeof deltaValue == "object") {
+      target[key] = target[key] || {};
+      for (const key3 in deltaValue)
+        mergeDeltaValue({
+          target: target[key],
+          key: key3,
+          value: deltaValue[key3],
+          ignoreKeysIfExist,
+        });
+    } else target[key] = deltaValue;
+  }
+}
+
 const ContextWindowTruncation = (props, json, onDelta, onStreamError) => {
   let parsedJson;
   if (json.trim()) {
@@ -420,98 +480,49 @@ const ContextWindowTruncation = (props, json, onDelta, onStreamError) => {
           delete delta.images;
         }
       }
-      for (const key in ("reasoning_content" in delta &&
-        delta.reasoning_content === null &&
-        (delta.content === "<think>"
-          ? ((props.reasoning_tag_convert_start = Date.now()),
-            (delta.content = ""))
-          : delta.content === "</think>"
-            ? ((props.reasoning_tag_convert_finish = Date.now()),
-              (delta.content = ""))
-            : props.reasoning_tag_convert_start &&
-              !props.reasoning_tag_convert_finish &&
-              ((delta.reasoning_content = delta.content),
-              (delta.content = ""))),
-      delta.content &&
-        typeof delta.content == "string" &&
-        (delta.content === "<think>\n" || delta.content === "<think>"
-          ? ((props.thinking_tag_start = Date.now()), (delta.content = ""))
-          : /^\n*<\/think>\n*$/.test(delta.content)
-            ? ((props.thinking_tag_finish = Date.now()), (delta.content = ""))
-            : props.thinking_tag_start &&
-              !props.thinking_tag_finish &&
-              ((delta.reasoning_content = delta.content),
-              (delta.content = ""))),
-      delta.reasoning_content &&
-        !props._reasoning_start &&
-        (props._reasoning_start = Date.now()),
-      (delta.content || delta.tool_calls) &&
-        props.reasoning_content &&
-        !props._reasoning_finish &&
-        (props._reasoning_finish = Date.now()),
-      delta))
-        !(function o({
-          target,
-          key,
-          value: deltaValue,
-          ignoreKeysIfExist = [],
-        }) {
+      if ("reasoning_content" in delta && delta.reasoning_content === null) {
+        if (delta.content === "<think>") {
+          props.reasoning_tag_convert_start = Date.now();
+          delta.content = "";
+        } else if (delta.content === "</think>") {
+          props.reasoning_tag_convert_finish = Date.now();
+          delta.content = "";
+        } else {
           if (
-            (!ignoreKeysIfExist.includes(key) || !target[key]) &&
-            deltaValue !== null
+            props.reasoning_tag_convert_start &&
+            !props.reasoning_tag_convert_finish
           ) {
-            if (typeof deltaValue == "string") {
-              if (key === "content" && Array.isArray(target.content)) {
-                let lastTextPart = target.content.findLast(
-                  (item) => item.type === "text",
-                );
-                if (!lastTextPart) {
-                  lastTextPart = {
-                    type: "text",
-                    text: "",
-                  };
-                  target.content.push(lastTextPart);
-                }
-                lastTextPart.text =
-                  (lastTextPart.text || "") + (deltaValue || "");
-              } else target[key] = (target[key] || "") + (deltaValue || "");
-            } else if (Array.isArray(deltaValue)) {
-              for (const key3 in ((target[key] = target[key] || []),
-              deltaValue)) {
-                const deltaEntry = deltaValue[key3];
-                let index = deltaEntry.index;
-                for (
-                  (typeof deltaEntry == "object" && ("index" in deltaEntry)) ||
-                  (console.warn(
-                    'Property "index" is missing in array item',
-                    deltaEntry,
-                  ),
-                  (index = Number(key3)));
-                  deltaEntry?.type &&
-                  target[key][index]?.type &&
-                  target[key][index].type !== deltaEntry.type;
-
-                )
-                  index += 1;
-                o({
-                  target: target[key],
-                  key: index,
-                  value: deltaEntry,
-                  ignoreKeysIfExist,
-                });
-              }
-            } else if (typeof deltaValue == "object") {
-              for (const key3 in ((target[key] = target[key] || {}),
-              deltaValue))
-                o({
-                  target: target[key],
-                  key: key3,
-                  value: deltaValue[key3],
-                  ignoreKeysIfExist,
-                });
-            } else target[key] = deltaValue;
+            delta.reasoning_content = delta.content;
+            delta.content = "";
           }
-        })({
+        }
+      }
+      if (delta.content && typeof delta.content == "string") {
+        if (delta.content === "<think>\n" || delta.content === "<think>") {
+          props.thinking_tag_start = Date.now();
+          delta.content = "";
+        } else if (/^\n*<\/think>\n*$/.test(delta.content)) {
+          props.thinking_tag_finish = Date.now();
+          delta.content = "";
+        } else {
+          if (props.thinking_tag_start && !props.thinking_tag_finish) {
+            delta.reasoning_content = delta.content;
+            delta.content = "";
+          }
+        }
+      }
+      if (delta.reasoning_content && !props._reasoning_start) {
+        props._reasoning_start = Date.now();
+      }
+      if (
+        (delta.content || delta.tool_calls) &&
+        props.reasoning_content &&
+        !props._reasoning_finish
+      ) {
+        props._reasoning_finish = Date.now();
+      }
+      for (const key in delta)
+        !mergeDeltaValue({
           target: props,
           key,
           value: delta[key],

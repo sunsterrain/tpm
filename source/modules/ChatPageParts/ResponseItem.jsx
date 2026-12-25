@@ -21,9 +21,18 @@ import { ResponseDeltaMessageView } from "./ResponseDeltaMessageView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
-import { IconButton } from "../components/ui/IconButton.jsx";
+
 import { Text } from "../components/ui/Text.jsx";
 import { RedCornerDot } from "../components/common/RedCornerDot.jsx";
+import { CornerModelIcon } from "../components/text/CornerModelIcon.jsx";
+import { ResponseIconBadge } from "../components/text/ResponseIconBadge.jsx";
+import { ResponseToolButton } from "../components/icons/ResponseToolButton.jsx";
+import {
+  DeleteSection,
+  DeleteText,
+  MultiResponseTitle,
+  ResponseErrorText,
+} from "./ResponseItemElements.jsx";
 export function ResponseItem({
   className,
   isPrimary,
@@ -85,14 +94,7 @@ export function ResponseItem({
       className={joinClassNames(className)}
       id={"response-" + response.id}
     >
-      <Stack
-        fullWidth
-        position="relative"
-        rounded="3xl"
-        pxSm="6"
-        fullHeight
-        shrinkNone
-        transition="all"
+      <DeleteSection
         className={joinClassNames(
           "sm:py-4 sm:shadow-lg sm:border",
           isHighlighted ? "sm:outline sm:outline-2 outline-blue-500" : "",
@@ -104,35 +106,22 @@ export function ResponseItem({
         )}
       >
         <SplitRow mb="2">
-          <IconButton
+          <MultiResponseTitle
             data-element-id="multi-response-title-button"
             onClick={onTitleClick}
-            layout="row"
-            gap="2"
-            className="hover:bg-gray-100"
-            rounded="lg"
-            transition="colors"
-            extraClassName="active:bg-gray-200 dark:hover:bg-white/10"
           >
             <Text position="relative">
               {response.combined ? (
-                <Text
-                  layout="row"
-                  fill="gray"
-                  box="7"
-                  rounded="full"
-                  position="relative"
-                  justify="center"
-                >
+                <ResponseIconBadge>
                   <ArrowRightFromFrameIcon />
-                  <span className="absolute -bottom-2 -end-2">
+                  <CornerModelIcon>
                     <ModelAndProviderIcons
                       model={response.model}
                       size="extra-small"
                       defaultURL={modelInfo?.iconUrl}
                     />
-                  </span>
-                </Text>
+                  </CornerModelIcon>
+                </ResponseIconBadge>
               ) : (
                 <ModelAndProviderIcons
                   model={response.model}
@@ -149,17 +138,11 @@ export function ResponseItem({
                   })
                 : modelInfo?.title}
             </Text>
-          </IconButton>
+          </MultiResponseTitle>
           <Row justify="end" gap="1">
-            <IconButton
+            <ResponseToolButton
               data-element-id="multi-response-width-button"
               onClick={() => setWidenResponse(!widenResponse)}
-              rounded="md"
-              layout="rowCenter"
-              transition="colors"
-              padding="iconLg"
-              box="9"
-              hoverFill="blackGlass"
               tone="grayFaint"
               className="dark:hover:text-white/80 hover:text-gray-500"
               data-tooltip-id="global"
@@ -172,17 +155,11 @@ export function ResponseItem({
               ) : (
                 <WidenResponseIcon className="w-5 h-5" />
               )}
-            </IconButton>
+            </ResponseToolButton>
             {readOnly || finalized ? null : (
-              <IconButton
+              <ResponseToolButton
                 data-element-id="multi-response-set-primary-button"
                 onClick={onClickSetPrimary}
-                rounded="md"
-                layout="rowCenter"
-                transition="colors"
-                padding="iconLg"
-                box="9"
-                hoverFill="blackGlass"
                 className={joinClassNames(
                   "dark:hover:text-white/80",
                   isPrimary
@@ -205,21 +182,16 @@ export function ResponseItem({
                 ) : (
                   <CheckIcon className="w-5 h-5" />
                 )}
-              </IconButton>
+              </ResponseToolButton>
             )}
             {readOnly ? null : (
               <ConfirmationButton
                 data-element-id="multi-response-delete-button"
                 onConfirmed={() => onDelete(response.id)}
                 confirmText={() => (
-                  <Text
-                    tone="error"
-                    underlineOnHover
-                    weight="semibold"
-                    scale="sm"
-                  >
+                  <DeleteText>
                     <Trans id="go7MC4" /* Delete? */ />
-                  </Text>
+                  </DeleteText>
                 )}
                 layout="rowCenter"
                 hoverFill="blackGlass"
@@ -238,16 +210,10 @@ export function ResponseItem({
               </ConfirmationButton>
             )}
             {!readOnly && showMultiResponseInfo ? (
-              <IconButton
+              <ResponseToolButton
                 data-element-id="multi-response-info-button"
                 onClick={onShowResponseInfo}
-                hoverFill="blackGlass"
                 className="dark:hover:text-white/80"
-                rounded="md"
-                padding="iconLg"
-                transition="colors"
-                box="9"
-                layout="rowCenter"
                 extraClassName="text-gray-400 hover:text-gray-500"
                 data-tooltip-id="global"
                 data-tooltip-content={_({
@@ -258,7 +224,7 @@ export function ResponseItem({
                 })}
               >
                 <InfoCircleIcon className="w-5 h-5" />
-              </IconButton>
+              </ResponseToolButton>
             ) : null}
           </Row>
         </SplitRow>
@@ -276,9 +242,7 @@ export function ResponseItem({
             lookupPluginByCallParam={lookupPluginByCallParam}
           />
           {response.error ? (
-            <Stack tone="error" textSize="sm" weight="medium" mt="2">
-              {response.error}
-            </Stack>
+            <ResponseErrorText>{response.error}</ResponseErrorText>
           ) : null}
         </div>
         {readOnly ? null : loading ? (
@@ -300,7 +264,7 @@ export function ResponseItem({
             <InputQueue inputQueue={inputQueue} />
           </div>
         ) : null}
-      </Stack>
+      </DeleteSection>
     </Stack>
   );
 }

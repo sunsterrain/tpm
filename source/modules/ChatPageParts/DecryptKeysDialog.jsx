@@ -23,7 +23,7 @@ export function DecryptKeysDialog({ open, setOpen, setDecryptPassword }) {
   const { providers, getProviderSettingsByID, resetPasswordSettings } =
     useProviders();
   const [password, setPassword] = useState("");
-  const [text, setText] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
   const [userProfiles] = useUserProfiles2([]);
   const styledTextInputRef = useRef();
   const id = useId();
@@ -96,7 +96,7 @@ export function DecryptKeysDialog({ open, setOpen, setDecryptPassword }) {
   const handleForEach = async () => {
     try {
       if (!password) return;
-      setText("");
+      setErrorMessage("");
       let isPasswordValid = false;
       [...items, ...providerKeys]
         .filter(
@@ -111,14 +111,14 @@ export function DecryptKeysDialog({ open, setOpen, setDecryptPassword }) {
         setDecryptPassword(password);
         setOpen(false);
       } else
-        setText(
+        setErrorMessage(
           i18n._({
             id: "jZxGf9" /* Incorrect password. */,
           }),
         );
     } catch (error) {
       console.error(error);
-      setText(
+      setErrorMessage(
         i18n._({
           id: "jZxGf9" /* Incorrect password. */,
         }),
@@ -162,7 +162,9 @@ export function DecryptKeysDialog({ open, setOpen, setDecryptPassword }) {
             onChange={(event) => setPassword(event.target.value)}
             ref={styledTextInputRef}
           />
-          {text ? <ErrorNotice role="alert">{text}</ErrorNotice> : null}
+          {errorMessage ? (
+            <ErrorNotice role="alert">{errorMessage}</ErrorNotice>
+          ) : null}
           <ThemedButton
             data-element-id="api-keys-decrypt-unlock-button"
             type="submit"

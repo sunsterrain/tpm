@@ -1,20 +1,21 @@
 import { ChevronUpIcon } from "../icons/ChevronUpIcon.jsx";
 import { FillSecondaryfillView5 } from "../ChatPage.jsx";
 import { FillSecondaryfillView } from "../ProviderSettings.jsx";
-import { InlineRow } from "../components/ui/InlineRow.jsx";
+
+import { EffortBadgeBars } from "./ReasoningEffortBadgeElements.jsx";
 export function ReasoningEffortBadge({ effort }) {
   if (!effort) return null;
   if (effort === "xhigh")
     return (
-      <InlineRow position="absolute" column className="bottom-0.5 end-0.5">
+      <EffortBadgeBars>
         <FillSecondaryfillView width="12px" height="12px" />
-      </InlineRow>
+      </EffortBadgeBars>
     );
   if (effort === "max")
     return (
-      <InlineRow position="absolute" column className="bottom-0.5 end-0.5">
+      <EffortBadgeBars>
         <FillSecondaryfillView5 width="12px" height="12px" />
-      </InlineRow>
+      </EffortBadgeBars>
     );
   const length = {
     low: 1,
@@ -23,7 +24,7 @@ export function ReasoningEffortBadge({ effort }) {
   }[effort];
   if (length) {
     return (
-      <InlineRow position="absolute" column className="bottom-0.5 end-0.5">
+      <EffortBadgeBars>
         {Array.from({
           length,
         }).map((item, index) => (
@@ -34,7 +35,7 @@ export function ReasoningEffortBadge({ effort }) {
             key={index}
           />
         ))}
-      </InlineRow>
+      </EffortBadgeBars>
     );
   }
   return null;

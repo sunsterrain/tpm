@@ -2,9 +2,9 @@ import { LinkIcon } from "../icons/LinkIcon.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { CopyIcon } from "../icons/CopyIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import { WarningTriangleIcon } from "../icons/WarningTriangleIcon.jsx";
+
 import { useState } from "react";
-import { messageFWsBTs3 } from "../ChatPage.jsx";
+import { somethingWentWrongMessage } from "../ChatPage.jsx";
 import { FeatureUpgradeNotice } from "../account/FeatureUpgradeNotice.jsx";
 import { readFileAsDataURL } from "../attachments/AttachmentContentBuilders.jsx";
 import { getBlobAsDataURL } from "../ChatStorage.jsx";
@@ -19,13 +19,20 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { Heading } from "../components/ui/Heading.jsx";
+
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { Box } from "../components/ui/Box.jsx";
-import { Field } from "../components/ui/Field.jsx";
-import { TextAreaField } from "../components/ui/TextAreaField.jsx";
+
+import { ShareFieldLabel } from "../components/fields/ShareFieldLabel.jsx";
+import {
+  ShareArtifactDescriptionText,
+  ShareArtifactHeading,
+  ShareArtifactLink,
+  ShareArtifactNameInput,
+  ShareArtifactWarning,
+} from "./ShareArtifactElements.jsx";
 export function ShareArtifact({
   source,
   inputParams,
@@ -34,7 +41,7 @@ export function ShareArtifact({
   showManageSharedLinks,
 }) {
   const [showLoadingSpinner, setShowLoadingSpinner] = useState(false);
-  const [text, setText] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
   const [warningText, setWarningText] = useState("");
   const [isStorageLimitReached, setIsStorageLimitReached] = useState(false);
   const { i18n } = useLingui();
@@ -58,7 +65,7 @@ export function ShareArtifact({
   };
   const handleClick3 = async () => {
     setShowLoadingSpinner(true);
-    setText("");
+    setErrorMessage("");
     setIsStorageLimitReached(false);
     setWarningText("");
     try {
@@ -138,7 +145,7 @@ export function ShareArtifact({
         },
       );
       if (response.status === 413) {
-        setText(
+        setErrorMessage(
           CoreI18n._({
             id: "lt25TS" /* This artifact and its files are too large to share. */,
           }),
@@ -152,7 +159,7 @@ export function ShareArtifact({
           responseData.error === "artifact_share_daily_limit" &&
           NumberResult > 0
         ) {
-          setText(
+          setErrorMessage(
             CoreI18n._({
               id: "Uf_P20" /* You can share up to {maxShares} artifacts in 24 hours. Try again later. */,
               values: {
@@ -163,7 +170,7 @@ export function ShareArtifact({
           return;
         }
         if (responseData.error === "artifact_share_public_daily_limit") {
-          setText(
+          setErrorMessage(
             CoreI18n._({
               id: "g-1v0t" /* This workspace's public sharing has reached its limit for the last 24 hours. Try again lat... */,
             }),
@@ -171,7 +178,7 @@ export function ShareArtifact({
           return;
         }
         if (responseData.error === "artifact_share_public_storage_full") {
-          setText(
+          setErrorMessage(
             CoreI18n._({
               id: "4zrChG" /* This workspace's public sharing is full. Ask a workspace admin to make room. */,
             }),
@@ -179,7 +186,7 @@ export function ShareArtifact({
           return;
         }
         if (responseData.error === "artifact_share_busy") {
-          setText(
+          setErrorMessage(
             CoreI18n._({
               id: "O8BEhj" /* Another share is still in progress. Try again in a moment. */,
             }),
@@ -195,7 +202,7 @@ export function ShareArtifact({
           NumberResult2 > 0
         ) {
           const formatBytesResult = formatBytes(NumberResult2);
-          setText(
+          setErrorMessage(
             CoreI18n._({
               id: "9Y8dnm" /* This artifact doesn't fit in the {storageLimit} of storage for shared artifacts. Delete so... */,
               values: {
@@ -205,11 +212,13 @@ export function ShareArtifact({
           );
           return;
         }
-        setText(responseData.userMessage || i18n._(messageFWsBTs3));
+        setErrorMessage(
+          responseData.userMessage || i18n._(somethingWentWrongMessage),
+        );
         return;
       }
       if (!response.ok) {
-        setText(i18n._(messageFWsBTs3));
+        setErrorMessage(i18n._(somethingWentWrongMessage));
         return;
       }
       const responseData = await response.json();
@@ -219,7 +228,7 @@ export function ShareArtifact({
         responseData.id;
       setShareURL(artifactURL);
     } catch (error) {
-      setText(i18n._(messageFWsBTs3));
+      setErrorMessage(i18n._(somethingWentWrongMessage));
       console.error(error);
     } finally {
       setShowLoadingSpinner(false);
@@ -228,19 +237,18 @@ export function ShareArtifact({
   return (
     <Stack space="4">
       <div>
-        <Heading layout="row" gap="2" scale="lg" weight="semibold">
+        <ShareArtifactHeading>
           <Trans id="P11XmC" /* Share artifact */ />
           {warningText ? (
-            <WarningTriangleIcon
+            <ShareArtifactWarning
               role="img"
               tabIndex={0}
               aria-label={warningText}
               data-tooltip-id="global"
               data-tooltip-content={warningText}
-              className="w-4 h-4 shrink-0 cursor-help text-amber-700 dark:text-amber-400"
             />
           ) : null}
-        </Heading>
+        </ShareArtifactHeading>
         <Paragraph mt="1" scale="sm" tone="grayMuted">
           {shareURL ? (
             <Trans
@@ -257,42 +265,23 @@ export function ShareArtifact({
       {shareURL ? null : (
         <Stack space="3">
           <div>
-            <FieldLabel
-              className="mb-1.5"
-              layout="block"
-              scale="sm"
-              weight="medium"
-            >
+            <ShareFieldLabel>
               <Trans id="6YtxFj" /* Name */ />
-            </FieldLabel>
-            <Field
+            </ShareFieldLabel>
+            <ShareArtifactNameInput
               data-element-id="share-artifact-name-input"
               type="text"
               value={title}
               onChange={(event) => setTitle(event.target.value)}
               maxLength={120}
               disabled={showLoadingSpinner || isMissing}
-              line="grayZinc"
-              padding="row"
-              focusLine="blueRing"
-              rounded="xl"
-              layout="none"
-              fullWidth
-              text="sm"
-              fill="zincDeepDark"
-              lifted
             />
           </div>
           <div>
-            <FieldLabel
-              className="mb-1.5"
-              layout="block"
-              scale="sm"
-              weight="medium"
-            >
+            <ShareFieldLabel>
               <Trans id="Nu4oKW" /* Description */ />
-            </FieldLabel>
-            <TextAreaField
+            </ShareFieldLabel>
+            <ShareArtifactDescriptionText
               data-element-id="share-artifact-description-textarea"
               value={description}
               onChange={(event) => setDescription(event.target.value)}
@@ -302,16 +291,6 @@ export function ShareArtifact({
               placeholder={CoreI18n._({
                 id: "IsDQOH" /* Optional. Shown on the public page. */,
               })}
-              line="grayZinc"
-              padding="row"
-              focusLine="blueRing"
-              rounded="xl"
-              layout="none"
-              fullWidth
-              text="sm"
-              fill="zincDeepDark"
-              lifted
-              className="resize-y"
             />
           </div>
         </Stack>
@@ -330,20 +309,9 @@ export function ShareArtifact({
               ) : null}
             </SplitRow>
             <Row gap="2" align="none">
-              <Field
+              <ShareArtifactLink
                 data-element-id="share-artifact-link-input"
                 onClick={handleClick2}
-                line="grayZinc"
-                padding="row"
-                focusLine="blueRing"
-                rounded="xl"
-                layout="none"
-                text="sm"
-                grow
-                fill="zincDeepDark"
-                minZero
-                lifted
-                className="cursor-pointer"
                 value={shareURL}
                 readOnly={true}
               />
@@ -401,7 +369,7 @@ export function ShareArtifact({
           </span>
         </ThemedButton>
       )}
-      {text ? (
+      {errorMessage ? (
         <Box
           role="alert"
           data-element-id="share-artifact-error"
@@ -409,7 +377,7 @@ export function ShareArtifact({
           textSize="sm"
           weight="medium"
         >
-          {text}
+          {errorMessage}
           {isStorageLimitReached && showManageSharedLinks ? (
             <>
               {" "}

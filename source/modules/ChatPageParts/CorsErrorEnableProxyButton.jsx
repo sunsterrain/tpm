@@ -8,6 +8,10 @@ import { useProviders } from "../providers/ProviderSettingsHook.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
+import {
+  CorsErrorPanel,
+  TypingMindAiGatewayEnabledCliSection,
+} from "./CorsErrorEnableProxyButtonElements.jsx";
 export function CorsErrorEnableProxyButton({ modelID, modelInfo }) {
   const { i18n } = useLingui();
   const [isProxyEnabled, setIsProxyEnabled] = useState(false);
@@ -42,13 +46,13 @@ export function CorsErrorEnableProxyButton({ modelID, modelInfo }) {
   };
   const handleClick = async (event) => {
     event.target.setAttribute("disabled", true);
-    const amount = Date.now() + 864e5;
+    const expireTypingMindProxyAt = Date.now() + 864e5;
     setModelsSettings((previousModelsSettings) => ({
       ...previousModelsSettings,
       [modelID]: {
         ...previousModelsSettings[modelID],
         useTypingMindProxy: true,
-        expireTypingMindProxyAt: amount,
+        expireTypingMindProxyAt,
       },
     }));
     setIsProxyEnabled(true);
@@ -65,8 +69,8 @@ export function CorsErrorEnableProxyButton({ modelID, modelInfo }) {
     !provider.useTypingMindProxy &&
     !isProviderOverriddenByProfile(modelInfo.providerID);
   const title = modelInfo.title || modelID;
-  const title2 = provider?.title;
-  const handleI18nTextResult = handleI18nText({
+  const providerTitle = provider?.title;
+  const routingSettingLabel = handleI18nText({
     i18n,
     text: found?.label,
   });
@@ -75,27 +79,15 @@ export function CorsErrorEnableProxyButton({ modelID, modelInfo }) {
   }
   if (isProxyEnabled) {
     return (
-      <Stack my="4" weight="semibold" textSize="sm" tone="successLight">
+      <TypingMindAiGatewayEnabledCliSection>
         <Trans
           id="ksODI8" /* TypingMind AI Gateway enabled. Click "Regenerate" to try again. */
         />
-      </Stack>
+      </TypingMindAiGatewayEnabledCliSection>
     );
   }
   return (
-    <Stack
-      my="4"
-      tone="error"
-      weight="medium"
-      textSize="sm"
-      extraClassName="bg-red-50 border-red-200"
-      bordered
-      padding="4"
-      rounded="xl"
-      textAlign="start"
-      space="2"
-      mx="4"
-    >
+    <CorsErrorPanel>
       <Stack weight="bold">
         <Trans
           id="Adz6Uy"
@@ -126,12 +118,12 @@ export function CorsErrorEnableProxyButton({ modelID, modelInfo }) {
           <Trans
             id="ISZEPH"
             /* To keep it on for all {providerTitle} models, turn on "{routingSettingLabel}" in {provider... */ values={{
-              providerTitle: title2,
-              routingSettingLabel: handleI18nTextResult,
+              providerTitle,
+              routingSettingLabel,
             }}
           />
         </Stack>
       ) : null}
-    </Stack>
+    </CorsErrorPanel>
   );
 }

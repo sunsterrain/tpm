@@ -11,8 +11,7 @@ import RemarkMathRemarkMath from "remark-math";
 import { UnderlinePlugin } from "./UnderlinePlugin.jsx";
 import "./icons/DownloadDocumentIcon.jsx";
 import "./state/ApplicationConstants.jsx";
-import { createTopLevelDomains } from "./MessageRenderingParts/topLevelDomains.jsx";
-const topLevelDomains = createTopLevelDomains();
+import { topLevelDomains } from "./MessageRenderingParts/topLevelDomains.jsx";
 import { createMarkdownComponents as MessageRenderingView } from "./MessageRenderingParts/createMarkdownComponents.jsx";
 const REMARK_PLUGINS = [
   RemarkGfmRemarkGfm,

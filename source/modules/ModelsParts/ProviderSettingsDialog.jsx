@@ -172,7 +172,7 @@ export const ProviderSettingsDialog = ({
       position="top"
       open={open}
       setOpen={onClose}
-      wide2={true}
+      extraWide={true}
       showCloseButton={false}
     >
       <Column gap="4">

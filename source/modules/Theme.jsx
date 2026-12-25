@@ -4,7 +4,7 @@ import { captureException } from "@sentry/browser";
 const useThemeMode = createPersistedState("useThemeMode");
 const useTheme = () => {
   const [themeMode, setThemeMode] = useThemeMode("system");
-  const [state, setState] = useState(
+  const [matches, setMatches] = useState(
     typeof window !== "undefined" &&
       window.matchMedia("(prefers-color-scheme: dark)").matches,
   );
@@ -12,7 +12,7 @@ const useTheme = () => {
     if (themeMode === "system") {
       try {
         const handleChange = (event) => {
-          setState(event.matches);
+          setMatches(event.matches);
         };
         const mediaQuery = window.matchMedia("(prefers-color-scheme: dark)");
         if (mediaQuery?.addEventListener) {
@@ -32,7 +32,7 @@ const useTheme = () => {
     }
   }, [themeMode]);
   return {
-    isDarkMode: themeMode === "system" ? state : themeMode === "dark",
+    isDarkMode: themeMode === "system" ? matches : themeMode === "dark",
     setThemeMode,
     themeMode,
   };

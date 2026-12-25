@@ -11,11 +11,12 @@ import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useReducer, useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
-import { Row } from "../components/ui/Row.jsx";
+
 import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { NewSystemInstruction } from "../components/common/NewSystemInstruction.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { StrongSettingHeading } from "../components/layout/StrongSettingHeading.jsx";
 export function ModelSettingsOverrideGlobalToggle({
   modelInfo,
   modelSettings,
@@ -23,7 +24,7 @@ export function ModelSettingsOverrideGlobalToggle({
   overrideGlobalParamsMessage,
 }) {
   const { _ } = useLingui();
-  const [enabled, setEnabled] = useState(
+  const [overrideGlobalParams, setOverrideGlobalParams] = useState(
     modelSettings?.overrideGlobalParams ?? false,
   );
   const [modelParameters, setModelParameters] = useReducer(
@@ -41,16 +42,16 @@ export function ModelSettingsOverrideGlobalToggle({
   const isFirstRender = useIsFirstRender();
   useEffect(() => {
     if (isFirstRender) return;
-    const setTimeoutResult = setTimeout(() => {
+    const timeoutID = setTimeout(() => {
       onUpdate({
         modelParameters,
-        overrideGlobalParams: enabled,
+        overrideGlobalParams,
       });
     }, 100);
     return () => {
-      clearTimeout(setTimeoutResult);
+      clearTimeout(timeoutID);
     };
-  }, [modelParameters, enabled]);
+  }, [modelParameters, overrideGlobalParams]);
   if (modelInfo) {
     return (
       <Stack textSize="sm">
@@ -63,27 +64,20 @@ export function ModelSettingsOverrideGlobalToggle({
               )
             }
             labelOrder="last"
-            enabled={enabled}
-            setEnabled={(enabled) => setEnabled(enabled)}
+            enabled={overrideGlobalParams}
+            setEnabled={(enabled) => setOverrideGlobalParams(enabled)}
           />
         </div>
         <Stack
           space="4"
           mt="6"
           className={joinClassNames(
-            !enabled && "opacity-30 pointer-events-none",
+            !overrideGlobalParams && "opacity-30 pointer-events-none",
           )}
         >
           <Column gap="2">
             <SplitRow wrapItems>
-              <Row
-                antialiased
-                textSize="sm"
-                weight="semibold"
-                gap="2"
-                tone="strong"
-                leading="5"
-              >
+              <StrongSettingHeading>
                 <Trans id="WUMeSt" /* System instruction */ />{" "}
                 <LinkButton
                   data-element-id="model-settings-system-instruction-reset-button"
@@ -97,7 +91,7 @@ export function ModelSettingsOverrideGlobalToggle({
                 >
                   (<Trans id="L-rMC9" /* Reset to default */ />)
                 </LinkButton>
-              </Row>
+              </StrongSettingHeading>
             </SplitRow>
             <NewSystemInstruction
               placeholder={_({

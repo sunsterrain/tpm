@@ -72,7 +72,7 @@ export function ChatSearch({
   });
   const { i18n } = useLingui();
   const libraryResults = useMemo(() => {
-    let filteredList2 = [];
+    let prompts = [];
     let options = {};
     if (showPromptsLibrary) {
       const { filteredList, highlighted } = filterAndHighlightResults(
@@ -85,10 +85,10 @@ export function ChatSearch({
         ],
         searchText,
       );
-      filteredList2 = filteredList;
+      prompts = filteredList;
       options = highlighted;
     }
-    let filteredList3 = [];
+    let characters = [];
     let highlighted2 = {};
     if (showCharacters) {
       const { filteredList, highlighted } = filterAndHighlightResults(
@@ -105,12 +105,12 @@ export function ChatSearch({
         ],
         searchText,
       );
-      filteredList3 = filteredList;
+      characters = filteredList;
       highlighted2 = highlighted;
     }
     return {
-      prompts: filteredList2,
-      characters: filteredList3,
+      prompts,
+      characters,
       highlighted: {
         ...options,
         ...highlighted2,
@@ -186,11 +186,11 @@ export function ChatSearch({
       onSelected={onSelected}
       searchText={searchText}
       setText={setSearchText}
-      callback={OrganizationUsageMetricsHookResult}
+      recordPromptUse={OrganizationUsageMetricsHookResult}
       chatFeatures={chatFeatures}
       comboboxInputRef={comboboxInputRef}
       value={chatResults}
-      value2={libraryResults}
+      libraryResults={libraryResults}
       matchingChats={matchingChats}
       matchingNavItems={matchingNavItems}
       i18n={i18n}

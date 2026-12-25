@@ -28,7 +28,7 @@ const AttachmentTextExtractionView = (
     includeFullText = false,
   } = {},
 ) => {
-  const text = set.has(
+  const note = set.has(
     getFileFormat({
       metadata,
     }),
@@ -54,8 +54,8 @@ const AttachmentTextExtractionView = (
     ...(command && {
       command,
     }),
-    ...(text && {
-      note: text,
+    ...(note && {
+      note,
     }),
     totalLines: textRange.totalLines,
     lineCount: textRange.lines.length,
@@ -123,10 +123,10 @@ async function extractDocumentText(
         base64,
       };
     case "tm_text_file": {
-      let text = attachment.text;
-      if (!text && attachment.sync?.url) {
+      let rawText = attachment.text;
+      if (!rawText && attachment.sync?.url) {
         try {
-          text = await fetchPresignedText(attachment.sync.url);
+          rawText = await fetchPresignedText(attachment.sync.url);
         } catch (error) {
           console.error("error fetching attachment", error);
           throw new AttachmentExtractionError(
@@ -135,8 +135,8 @@ async function extractDocumentText(
         }
       }
       return {
-        text: AttachmentTextExtractionView(text, attachment),
-        rawText: text,
+        text: AttachmentTextExtractionView(rawText, attachment),
+        rawText,
       };
     }
     case "tm_blob_file": {
@@ -193,8 +193,8 @@ async function extractDocumentText(
         );
         const readResult = read(await dataUrlToFileResult.arrayBuffer());
         let props = "";
-        readResult.SheetNames.forEach((SheetName) => {
-          const sheet = readResult.Sheets[SheetName];
+        readResult.SheetNames.forEach((sheetName) => {
+          const sheet = readResult.Sheets[sheetName];
           const sheetText = utils.sheet_to_txt(sheet);
           props += sheetText;
         });
@@ -289,30 +289,37 @@ const x = async (
       text: AttachmentTextExtractionView(rawText, attachment),
     };
   }
-  return cacheController &&
+  if (
+    cacheController &&
     typeof cacheController == "function" &&
     attachment.id
-    ? cacheController({
-        cacheKey: `attachment-${attachment.id}${isParsableDocument(attachment)}${attachment.includeFullText ? "-full-text" : ""}`,
-        cacheGroup,
-        fn: () =>
-          extractDocumentText(attachment, {
-            blobStorageController,
-          }),
-        expireInSeconds: 864e4,
-      })
-    : (cacheController ||
-        console.warn(
-          "parseAttachmentWithCache called without cache controller provided. Skipping cache.",
-        ),
-      typeof cacheController != "function" &&
-        console.warn(
-          "parseAttachmentWithCache called with invalid cache controller. Skipping cache.",
-        ),
-      attachment.id || console.warn("Attachment without id, skipping cache."),
-      extractDocumentText(attachment, {
-        blobStorageController,
-      }));
+  ) {
+    return cacheController({
+      cacheKey: `attachment-${attachment.id}${isParsableDocument(attachment)}${attachment.includeFullText ? "-full-text" : ""}`,
+      cacheGroup,
+      fn: () =>
+        extractDocumentText(attachment, {
+          blobStorageController,
+        }),
+      expireInSeconds: 864e4,
+    });
+  }
+  if (!cacheController) {
+    console.warn(
+      "parseAttachmentWithCache called without cache controller provided. Skipping cache.",
+    );
+  }
+  if (typeof cacheController != "function") {
+    console.warn(
+      "parseAttachmentWithCache called with invalid cache controller. Skipping cache.",
+    );
+  }
+  if (!attachment.id) {
+    console.warn("Attachment without id, skipping cache.");
+  }
+  return extractDocumentText(attachment, {
+    blobStorageController,
+  });
 };
 const parseAttachmentTextWithCache = (
   attachment,

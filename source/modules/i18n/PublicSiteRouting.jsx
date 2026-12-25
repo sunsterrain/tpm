@@ -7,7 +7,7 @@ const firstBaseUrlResult = firstBaseUrl(
   sharedEnv.INDIVIDUAL_APP_URL,
   sharedEnv.NEXT_PUBLIC_INDIVIDUAL_APP_URL,
 );
-const callbackResult2 = firstBaseUrlResult || "https://www.typingmind.com";
+const callbackResult = firstBaseUrlResult || "https://www.typingmind.com";
 const getHostname = (url) => {
   try {
     return new URL(url).hostname.toLowerCase();
@@ -50,15 +50,15 @@ const items = [
   "/thankyou",
   "/tools/:path*",
 ];
-const mapped = items.map((item) => ({
-  source: item,
+const mapped = items.map((source) => ({
+  source,
   missing: [
     {
       type: "host",
       value: text,
     },
   ],
-  destination: callbackResult2 + item,
+  destination: callbackResult + source,
   permanent: false,
 }));
 const LICENSE_PATHS = [
@@ -67,9 +67,9 @@ const LICENSE_PATHS = [
   "/invoice",
   "/license",
 ];
-const licenseRedirects = LICENSE_PATHS.flatMap((item) => [
+const licenseRedirects = LICENSE_PATHS.flatMap((source) => [
   {
-    source: item,
+    source,
     has: [
       {
         type: "host",
@@ -80,20 +80,20 @@ const licenseRedirects = LICENSE_PATHS.flatMap((item) => [
     permanent: false,
   },
   {
-    source: item,
+    source,
     missing: [
       {
         type: "host",
         value: text,
       },
     ],
-    destination: callbackResult2 + "/license-manager",
+    destination: callbackResult + "/license-manager",
     permanent: false,
   },
 ]);
 const PublicSiteRouting = {
   FIRST_PARTY_HOSTNAME_PATTERN: text,
-  FIRST_PARTY_URL: callbackResult2,
+  FIRST_PARTY_URL: callbackResult,
   FIRST_PARTY_ONLY_PAGES: items,
   artifactSandboxDomainRedirects: [
     {
@@ -104,7 +104,7 @@ const PublicSiteRouting = {
           value: "(?:[a-z0-9-]+\\.)*typing\\.link",
         },
       ],
-      destination: callbackResult2 + "/:path",
+      destination: callbackResult + "/:path",
       permanent: false,
     },
   ],

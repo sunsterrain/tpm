@@ -39,6 +39,11 @@ import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
 import { Box } from "../components/ui/Box.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import {
+  NeedHelpCreatingPluginsRow,
+  PreviewOutdatedRow,
+  ShowPluginPreviewSection,
+} from "./PluginEditorElements.jsx";
 export function PluginEditor({
   plugin,
   onCanceled,
@@ -59,7 +64,7 @@ export function PluginEditor({
     label: labelMsg ? i18n._(labelMsg) : rest.label,
   }));
   const [plugin2, setPlugin] = useState(null);
-  const [state, setState] = useState(null);
+  const [previewKey, setPreviewKey] = useState(null);
   const tabList = [
     {
       id: "manually",
@@ -75,13 +80,13 @@ export function PluginEditor({
     },
   ];
   const [tabID, setTabID] = useState("manually");
-  const [pluginFunctions2, setPluginFunctions2] = useState(
+  const [pluginFunctions2, setPluginFunctions] = useState(
     plugin.pluginFunctions || [],
   );
   const [permissions, setPermissions] = useState(plugin.permissions || []);
   const [pluginTitle, setPluginTitle] = useState(plugin.title);
   const [src, setSrc] = useState(plugin.iconURL);
-  const [overviewMarkdown2, setOverviewMarkdown2] = useState(
+  const [overviewMarkdown2, setOverviewMarkdown] = useState(
     plugin.overviewMarkdown,
   );
   const [json, setJson] = useState(
@@ -90,7 +95,7 @@ export function PluginEditor({
   const [dynamicContextEndpoints, setDynamicContextEndpoints] = useState(
     plugin.dynamicContextEndpoints || [],
   );
-  const [authenticationType2, setAuthenticationType2] = useState(
+  const [authenticationType2, setAuthenticationType] = useState(
     plugin.authenticationType || "AUTH_TYPE_NONE",
   );
   const [oauthConfig, setOauthConfig] = useState(plugin.oauthConfig || null);
@@ -343,18 +348,12 @@ export function PluginEditor({
       throw error;
     }
     setPlugin(plugin);
-    setState(uuidv4());
+    setPreviewKey(uuidv4());
   };
   return (
     <Stack space="6" px="0.5">
       <WrappingRow align="center" justify="between" gap="3">
-        <WrappingRow
-          align="center"
-          gapX="1.5"
-          gapY="1"
-          textSize="sm"
-          tone="body"
-        >
+        <NeedHelpCreatingPluginsRow>
           <OpenBookIcon className="w-4 h-4 shrink-0" />
           <span>
             <Trans id="KwhrYp" /* Need help creating plugins? */ />
@@ -367,7 +366,7 @@ export function PluginEditor({
           >
             <Trans id="MWCRtg" /* Read Developer Documentation */ />
           </InlineLink>
-        </WrappingRow>
+        </NeedHelpCreatingPluginsRow>
         {isAdmin ? (
           <WrappingRow align="center" gap="2">
             {error ? <ErrorNotice>{error}</ErrorNotice> : null}
@@ -499,13 +498,13 @@ export function PluginEditor({
           src={src}
           handleUploaded={setSrc}
           overviewMarkdown={overviewMarkdown2}
-          setState2={setOverviewMarkdown2}
+          setOverviewMarkdown={setOverviewMarkdown}
           json={json}
           links={links}
-          setState3={setJson}
+          setJson={setJson}
           mapped={mapped}
           authenticationType={authenticationType2}
-          setState4={setAuthenticationType2}
+          setAuthenticationType={setAuthenticationType}
           oauthConfig={oauthConfig}
           setOauthConfig={setOauthConfig}
           setSharedOAuthConnectionID={setSharedOAuthConnectionID}
@@ -522,10 +521,10 @@ export function PluginEditor({
           runTestHttpAction={runTestHttpAction}
           pluginFunctionID={pluginFunctionID}
           pluginFunctions={pluginFunctions2}
-          setState5={setPluginFunctions2}
-          setState6={setPluginFunctionID}
+          setPluginFunctions={setPluginFunctions}
+          setPluginFunctionID={setPluginFunctionID}
           pluginJSON={pluginJSON}
-          setState7={setPluginJSON}
+          setPluginJSON={setPluginJSON}
           error={error}
           setError={setError}
           extraHTTPActionVariables={extraHTTPActionVariables}
@@ -542,17 +541,7 @@ export function PluginEditor({
                 className="min-h-[calc(100vh-50px)]"
               >
                 {hasUnsavedChanges ? (
-                  <WrappingRow
-                    position="absolute"
-                    layer="10"
-                    edges="all"
-                    align="center"
-                    justify="center"
-                    gap="3"
-                    rounded="xl"
-                    extraClassName="bg-white/60 dark:bg-black/60 backdrop-blur-sm"
-                    textSize="sm"
-                  >
+                  <PreviewOutdatedRow>
                     <Text tone="amber" weight="semibold">
                       <Trans id="ZSVW8C" /* Preview outdated */ />
                     </Text>
@@ -566,22 +555,15 @@ export function PluginEditor({
                         <Trans id="HpK_8d" /* Reload */ />
                       </span>
                     </ThemedButton>
-                  </WrappingRow>
+                  </PreviewOutdatedRow>
                 ) : null}
-                <PluginsPreviewSettingsButton plugin={plugin2} key={state} />
+                <PluginsPreviewSettingsButton
+                  plugin={plugin2}
+                  key={previewKey}
+                />
               </Stack>
             ) : (
-              <Stack
-                grow
-                className="min-h-[calc(100vh-50px)]"
-                layout="column"
-                align="center"
-                justify="center"
-                gap="3"
-                rounded="xl"
-                extraClassName="bg-slate-100 dark:bg-white/10"
-                padding="6"
-              >
+              <ShowPluginPreviewSection>
                 <ThemedButton
                   data-element-id="plugins-editor-show-preview-button"
                   theme="slate"
@@ -589,7 +571,7 @@ export function PluginEditor({
                 >
                   <Trans id="Ytze2W" /* Show plugin preview */ />
                 </ThemedButton>
-              </Stack>
+              </ShowPluginPreviewSection>
             )}
           </Column>
         </Stack>

@@ -1,7 +1,6 @@
-import { ArrowRightIcon } from "../../icons/ArrowRightIcon.jsx";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
 import { FeatureGrid, FeatureCard, AnimatedList } from "../../ChatPage.jsx";
-import { SpriteImage } from "../../i18n/SiteLocaleHook.jsx";
+
 import { Trans } from "@lingui/react";
 import { OrbitingCircles } from "../OrbitingCircles.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
@@ -13,13 +12,22 @@ import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { SquareBox20 } from "../../components/common/SquareBox20.jsx";
 import { SquareBox40 } from "../../components/common/SquareBox40.jsx";
 import { GradientDotBadge } from "../../components/blocks/GradientDotBadge.jsx";
+import { FullSizeSprite } from "../../components/icons/FullSizeSprite.jsx";
+import { LandingSection } from "../../components/layout/LandingSection.jsx";
+import { SlidingArrowRight } from "../../components/icons/SlidingArrowRight.jsx";
+import { SmallSpriteBox } from "../../components/layout/SmallSpriteBox.jsx";
+import {
+  BuyLicenseFigure,
+  BuyLicenseGlowImage,
+  BuyLicenseLogo,
+} from "./LandingBuyLicenseButtonElements.jsx";
 export function LandingBuyLicenseButton({
   p: handleThemedButtonClick,
   ctaText,
   _,
 }) {
   return (
-    <Stack px="4" pxSm="6" pxLg="8" mx="auto" space="10" spaceSm="16">
+    <LandingSection spaceSm="16">
       <Column align="center" mx="auto" gap="4">
         <GradientDotBadge>
           <Trans id="8ZThxJ" /* Why TypingMind */ />
@@ -48,7 +56,7 @@ export function LandingBuyLicenseButton({
             _({
               id: "Wc4YZZ" /* Get a lifetime license */,
             })}
-          <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
+          <SlidingArrowRight />
         </ThemedButton>
       </Column>
       <FeatureGrid>
@@ -63,39 +71,23 @@ export function LandingBuyLicenseButton({
           className="col-span-1 overflow-hidden"
         >
           <CenteredRow position="relative" className="w-[400px]" squareAspect>
-            <img
+            <BuyLicenseGlowImage
               loading="lazy"
               decoding="async"
-              className="absolute self-center mx-auto inset-0 w-[300px] aspect-square -z-0 opacity-30"
               src="/assets/landing-page/MnchKmmaK.webp"
             />
-            <Text
-              box="8"
-              rounded="lg"
-              position="relative"
-              layer="10"
-              overflowHidden
-            >
+            <BuyLicenseLogo>
               <img loading="lazy" decoding="async" src="/logo.png" />
-            </Text>
+            </BuyLicenseLogo>
             <OrbitingCircles radius={50} duration={20}>
               <SquareBox20>
-                <SpriteImage
-                  src="/assets/landing-page/openrouter-logo.webp"
-                  className="block w-full h-full"
-                />
+                <FullSizeSprite src="/assets/landing-page/openrouter-logo.webp" />
               </SquareBox20>
               <SquareBox20>
-                <SpriteImage
-                  src="/assets/landing-page/mistra-logo.webp"
-                  className="block w-full h-full"
-                />
+                <FullSizeSprite src="/assets/landing-page/mistra-logo.webp" />
               </SquareBox20>
               <SquareBox20>
-                <SpriteImage
-                  src="/assets/landing-page/meta-logo.webp"
-                  className="block w-full h-full"
-                />
+                <FullSizeSprite src="/assets/landing-page/meta-logo.webp" />
               </SquareBox20>
             </OrbitingCircles>
             <OrbitingCircles
@@ -104,28 +96,16 @@ export function LandingBuyLicenseButton({
               orbitClassName="border-slate-200"
             >
               <SquareBox40>
-                <SpriteImage
-                  src="/assets/landing-page/openai-gpt-logo.webp"
-                  className="block w-full h-full"
-                />
+                <FullSizeSprite src="/assets/landing-page/openai-gpt-logo.webp" />
               </SquareBox40>
               <SquareBox40>
-                <SpriteImage
-                  src="/assets/landing-page/google-gemini-logo.webp"
-                  className="block w-full h-full"
-                />
+                <FullSizeSprite src="/assets/landing-page/google-gemini-logo.webp" />
               </SquareBox40>
               <SquareBox40>
-                <SpriteImage
-                  src="/assets/landing-page/claude-logo.webp"
-                  className="block w-full h-full"
-                />
+                <FullSizeSprite src="/assets/landing-page/claude-logo.webp" />
               </SquareBox40>
               <SquareBox40>
-                <SpriteImage
-                  src="/assets/landing-page/deepseek-logo.webp"
-                  className="block w-full h-full"
-                />
+                <FullSizeSprite src="/assets/landing-page/deepseek-logo.webp" />
               </SquareBox40>
             </OrbitingCircles>
             <OrbitingCircles
@@ -133,28 +113,12 @@ export function LandingBuyLicenseButton({
               duration={25}
               orbitClassName="border-slate-100"
             >
-              <Stack
-                className="w-[20px]"
-                squareAspect
-                rounded="md"
-                overflow="hidden"
-              >
-                <SpriteImage
-                  src="/assets/landing-page/replit-logo.webp"
-                  className="block w-full h-full"
-                />
-              </Stack>
-              <Stack
-                className="w-[20px]"
-                squareAspect
-                rounded="md"
-                overflow="hidden"
-              >
-                <SpriteImage
-                  src="/assets/landing-page/qwen-logo.webp"
-                  className="block w-full h-full"
-                />
-              </Stack>
+              <SmallSpriteBox>
+                <FullSizeSprite src="/assets/landing-page/replit-logo.webp" />
+              </SmallSpriteBox>
+              <SmallSpriteBox>
+                <FullSizeSprite src="/assets/landing-page/qwen-logo.webp" />
+              </SmallSpriteBox>
             </OrbitingCircles>
           </CenteredRow>
         </FeatureCard>
@@ -168,13 +132,13 @@ export function LandingBuyLicenseButton({
           })}
           contentSectionClassName="overflow-hidden h-fit"
         >
-          <Stack w="2/3" squareAspect overflow="hidden" mx="auto">
+          <BuyLicenseFigure>
             <img
               loading="lazy"
               decoding="async"
               src="/assets/landing-page/no-monthly-fee.webp"
             />
-          </Stack>
+          </BuyLicenseFigure>
         </FeatureCard>
         <FeatureCard
           title={_({
@@ -269,6 +233,6 @@ export function LandingBuyLicenseButton({
           </AnimatedList>
         </FeatureCard>
       </FeatureGrid>
-    </Stack>
+    </LandingSection>
   );
 }

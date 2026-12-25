@@ -6,7 +6,7 @@ export function useChatComposerHandleExcludeFromContext({
   chatController,
   messages,
   selectedMessageUUIDs,
-  setIsOpen3: setIsOpen,
+  setIsPinnedMessagesOpen,
   setSelectMode,
   setSelectedMessageUUIDs,
 }) {
@@ -43,8 +43,8 @@ export function useChatComposerHandleExcludeFromContext({
             ...items[messageIndex],
             isPinned: true,
           };
-        if (!nextItems.filter((item) => item.isPinned).length) {
-          setIsOpen(false);
+        if (!nextItems.filter((nextItem) => nextItem.isPinned).length) {
+          setIsPinnedMessagesOpen(false);
         }
         return nextItems;
       });
@@ -84,10 +84,10 @@ export function useChatComposerHandleExcludeFromContext({
     });
   }, [messages]);
   const handleIncludeInContext = useCallback(() => {
-    const array = Array.from(selectedMessageUUIDs);
-    if (array.length !== 0) {
+    const messageUUIDs = Array.from(selectedMessageUUIDs);
+    if (messageUUIDs.length !== 0) {
       chatController.excludeMessagesFromContext({
-        messageUUIDs: array,
+        messageUUIDs,
         exclude: false,
       });
       setSelectedMessageUUIDs(new Set());
@@ -95,10 +95,10 @@ export function useChatComposerHandleExcludeFromContext({
     }
   }, [selectedMessageUUIDs, chatController, handleExit]);
   const handleExcludeFromContext = useCallback(() => {
-    const array = Array.from(selectedMessageUUIDs);
-    if (array.length !== 0) {
+    const messageUUIDs = Array.from(selectedMessageUUIDs);
+    if (messageUUIDs.length !== 0) {
       chatController.excludeMessagesFromContext({
-        messageUUIDs: array,
+        messageUUIDs,
         exclude: true,
       });
       setSelectedMessageUUIDs(new Set());

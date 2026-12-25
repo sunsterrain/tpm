@@ -1,4 +1,3 @@
-import { ChevronRightIcon } from "../../icons/ChevronRightIcon.jsx";
 import { ArrowRightIcon } from "../../icons/ArrowRightIcon.jsx";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
@@ -24,13 +23,20 @@ import { NeutralButton } from "../../components/ui/NeutralButton.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { useState } from "react";
 import { Stack } from "../../components/ui/Stack.jsx";
-import { Column } from "../../components/ui/Column.jsx";
+
 import { Row } from "../../components/ui/Row.jsx";
 import { WrappingRow } from "../../components/ui/WrappingRow.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { RedSemiboldText } from "../../components/common/RedSemiboldText.jsx";
 import { GreenSemiboldText } from "../../components/common/GreenSemiboldText.jsx";
-import { Button } from "../../components/ui/Button.jsx";
+
+import { CollapsedChevron } from "../../components/icons/CollapsedChevron.jsx";
+import { EndpointMethodBadge } from "../../components/common/EndpointMethodBadge.jsx";
+import { GrowingTextColumn } from "../../components/text/GrowingTextColumn.jsx";
+import { MethodFieldColumn } from "../../components/layout/MethodFieldColumn.jsx";
+import { ResponsiveFormRow } from "../../components/layout/ResponsiveFormRow.jsx";
+import { TruncatedTitle } from "../../components/text/TruncatedTitle.jsx";
+import { DynamicContextEndpointEditButton } from "./EndpointListElements.jsx";
 export function EndpointList({
   onDelete,
   onFieldChange,
@@ -44,7 +50,7 @@ export function EndpointList({
   const { _ } = useLingui();
   const [isEditing, setIsEditing] = useState(false);
   const [showLoadingSpinner, setShowLoadingSpinner] = useState(false);
-  const [state, setState] = useState(null);
+  const [errorMessage, setErrorMessage] = useState(null);
   useMountEffect(() => {
     if (!endpoint.name) {
       setIsEditing(true);
@@ -52,7 +58,7 @@ export function EndpointList({
   });
   const testEndpoint = async () => {
     setShowLoadingSpinner(true);
-    setState(null);
+    setErrorMessage(null);
     try {
       const testFunctionResult = await testFunction({
         endpoint,
@@ -63,13 +69,13 @@ export function EndpointList({
           lastUserMessage: "This is a test message for Dynamic Context",
         },
       });
-      setState({
+      setErrorMessage({
         error: "",
         text: testFunctionResult,
       });
     } catch (error) {
       console.log("endpoint error", error);
-      setState({
+      setErrorMessage({
         error: error?.message,
       });
     }
@@ -113,9 +119,7 @@ export function EndpointList({
                 })
               : endpoint.method}
           </ThemedBadge>
-          <Text scale="sm" weight="semibold" tone="strong" truncate>
-            {endpoint.name}
-          </Text>
+          <TruncatedTitle>{endpoint.name}</TruncatedTitle>
         </Row>
         <WrappingRow align="center" gap="2">
           <NeutralButton
@@ -215,8 +219,8 @@ export function EndpointList({
         </Stack>
       ) : (
         <Stack space="4">
-          <Column responsiveRow align="stretch" alignSm="end" gap="3">
-            <Stack noShrink fullWidth className="sm:w-40" space="2">
+          <ResponsiveFormRow>
+            <MethodFieldColumn>
               <FormLabel as="div">
                 <Trans id="bHXYoC" /* HTTP Method */ />
               </FormLabel>
@@ -229,7 +233,7 @@ export function EndpointList({
                 }}
                 options={endpointMethodOptions}
               />
-            </Stack>
+            </MethodFieldColumn>
             <Stack fullWidth minZero space="2">
               <FormLabel as="div">
                 <Trans id="T3juzf" /* Endpoint URL */ />
@@ -244,7 +248,7 @@ export function EndpointList({
                 disabled={showLoadingSpinner || disabled}
               />
             </Stack>
-          </Column>
+          </ResponsiveFormRow>
           <Stack space="4">
             <WrappingRow align="center" gapX="6" gapY="2">
               <LabeledCheckbox
@@ -322,7 +326,7 @@ export function EndpointList({
             ) : null}
           </Stack>
           {endpoint.enableCache ? (
-            <Column responsiveRow align="stretch" alignSm="end" gap="3">
+            <ResponsiveFormRow>
               <Stack fullWidth minZero space="2">
                 <FormLabel as="div">
                   <Trans id="uL2j1y" /* Cache Refresh Policy */ />
@@ -356,7 +360,7 @@ export function EndpointList({
                   ]}
                 />
               </Stack>
-              <Stack noShrink fullWidth className="sm:w-40" space="2">
+              <MethodFieldColumn>
                 <FormLabel as="div">
                   <Trans id="KiUAH8" /* Cache Expire Time */ />
                 </FormLabel>
@@ -382,8 +386,8 @@ export function EndpointList({
                     }),
                   }))}
                 />
-              </Stack>
-            </Column>
+              </MethodFieldColumn>
+            </ResponsiveFormRow>
           ) : null}
           <div>
             <ThemedButton
@@ -405,9 +409,9 @@ export function EndpointList({
               </span>
             </ThemedButton>
           </div>
-          {state ? (
+          {errorMessage ? (
             <Stack space="2">
-              {state.error ? (
+              {errorMessage.error ? (
                 <RedSemiboldText>
                   <Trans id="sCG3Yu" /* Endpoint Test Failed: */ />
                 </RedSemiboldText>
@@ -419,7 +423,7 @@ export function EndpointList({
                     <Trans
                       id="IPXOXm"
                       /* {0} characters */ values={{
-                        0: state.text?.length || 0,
+                        0: errorMessage.text?.length || 0,
                       }}
                     />
                     )
@@ -431,18 +435,18 @@ export function EndpointList({
                   </MutedText>
                 </>
               )}
-              {state.error ? (
+              {errorMessage.error ? (
                 <StyledTextarea
                   data-element-id="dynamic-context-endpoint-test-error-textarea"
                   rows={3}
-                  value={state?.error}
+                  value={errorMessage?.error}
                   readOnly={true}
                 />
               ) : (
                 <StyledTextarea
                   data-element-id="dynamic-context-endpoint-test-result-textarea"
                   rows={3}
-                  value={state?.text}
+                  value={errorMessage?.text}
                   readOnly={true}
                 />
               )}
@@ -452,56 +456,38 @@ export function EndpointList({
       )}
     </Stack>
   ) : (
-    <Button
+    <DynamicContextEndpointEditButton
       data-element-id="dynamic-context-endpoint-edit-button"
       data-element-key={endpoint.id}
       onClick={() => setIsEditing(true)}
-      layout="row"
-      fullWidth
-      transition="colors"
-      padding="wide"
-      align="start"
-      hoverFill="glassFaint"
-      gap="3"
-      py="3"
       className={joinClassNames(CARD_BORDER_CLASS)}
     >
       {endpoint.source === "static" ? (
         <>
-          <ThemedBadge
-            theme="default-light"
-            className="shrink-0 dark:bg-white/10 dark:text-white"
-          >
+          <EndpointMethodBadge theme="default-light">
             <Trans id="xeiujy" /* Text */ />
-          </ThemedBadge>
-          <Text minZero grow flex column>
-            <Text scale="sm" weight="semibold" tone="strong" truncate>
-              {endpoint.name}
-            </Text>
+          </EndpointMethodBadge>
+          <GrowingTextColumn>
+            <TruncatedTitle>{endpoint.name}</TruncatedTitle>
             <Text scale="xs" tone="soft" truncate>
               {(endpoint.staticContent || "").substring(0, 100)}
             </Text>
-          </Text>
+          </GrowingTextColumn>
         </>
       ) : (
         <>
-          <ThemedBadge
-            theme="default-light"
-            className="shrink-0 dark:bg-white/10 dark:text-white"
-          >
+          <EndpointMethodBadge theme="default-light">
             {endpoint.method}
-          </ThemedBadge>
-          <Text minZero grow flex column>
-            <Text scale="sm" weight="semibold" tone="strong" truncate>
-              {endpoint.name}
-            </Text>
+          </EndpointMethodBadge>
+          <GrowingTextColumn>
+            <TruncatedTitle>{endpoint.name}</TruncatedTitle>
             <Text scale="xs" tone="soft" truncate>
               {endpoint.url}
             </Text>
-          </Text>
+          </GrowingTextColumn>
         </>
       )}
-      <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400" />
-    </Button>
+      <CollapsedChevron />
+    </DynamicContextEndpointEditButton>
   );
 }

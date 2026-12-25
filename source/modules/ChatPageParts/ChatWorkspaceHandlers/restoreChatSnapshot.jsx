@@ -5,15 +5,15 @@ export async function restoreChatSnapshot(
     handleSaveSharedChatCopy,
     chatID,
     handleNewChatRequested,
-    setIsOpen12: setIsOpen,
-    setState4: setState,
+    setIsForkingChat,
+    setForkError,
   },
   snapshot,
 ) {
   let setTimeoutResult;
   try {
     setTimeoutResult = setTimeout(() => {
-      setIsOpen(true);
+      setIsForkingChat(true);
     }, 150);
     const chatTitle =
       snapshot.chatTitle ||
@@ -35,7 +35,7 @@ export async function restoreChatSnapshot(
     handleNewChatRequested({
       clonedChat: callback12Result,
     });
-    setIsOpen(false);
+    setIsForkingChat(false);
   } catch (error) {
     console.error("Restore chat error:", error);
     captureException(error, {
@@ -44,8 +44,8 @@ export async function restoreChatSnapshot(
         chatID,
       },
     });
-    setState(error);
-    setIsOpen(true);
+    setForkError(error);
+    setIsForkingChat(true);
   } finally {
     clearTimeout(setTimeoutResult);
   }

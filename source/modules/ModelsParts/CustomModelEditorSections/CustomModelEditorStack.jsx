@@ -6,52 +6,52 @@ import { ModelHeaders } from "../CustomModelEditorViews/ModelHeaders.jsx";
 export function CustomModelEditorStack({
   Component,
   _,
-  callback: getExamplePlaceholder,
+  formatExample: getExamplePlaceholder,
   renderDiv,
   getParameterGroup,
   enabled,
-  enabled2,
-  items2: parameterDefinitions,
+  capabilitiesAutoCheck,
+  parameterDefinitions,
   locked,
   response,
   setEnabled,
-  setEnabled2,
-  setState10: setState,
-  setState11,
-  setState12,
-  setState13,
-  setState14,
-  setState15,
-  setState16,
-  setState17,
-  setState18,
-  setState2,
-  setState20,
-  setState3,
-  setState5,
-  setState6,
-  setState7,
-  setState8,
-  setState9,
+  setCapabilitiesAutoCheck,
+  setVisionSupported,
+  setPdfSupported,
+  setExternalImageURLSupported,
+  setSystemMessageSupported,
+  setStreamOutputSupported,
+  setThinkingSupported,
+  setPromptCachingSupported,
+  setProviderTools,
+  setProxyExpiryHours,
+  setEndpoint,
+  setSupportedParameters,
+  setApiType,
+  setFilteredHeaderRows,
+  setBodyRows,
+  setAuthType,
+  setFiltered,
+  setPluginSupported,
   showClaudeBedrockOption,
   showProxyOptions,
-  visionSupported: enabled3,
-  pdfSupported: enabled4,
-  externalImageURLSupported: enabled5,
-  systemMessageSupported: enabled6,
-  streamOutputSupported: enabled7,
-  thinkingSupported: enabled8,
-  promptCachingSupported: enabled9,
+  visionSupported,
+  pdfSupported,
+  externalImageURLSupported,
+  systemMessageSupported,
+  streamOutputSupported,
+  thinkingSupported,
+  promptCachingSupported,
   providerTools,
-  state18: proxyExpiryHours,
+  proxyExpiryHours,
   endpoint,
   to,
   apiType,
   filteredHeaderRows,
   bodyRows,
-  state7: authType,
+  authType,
   filtered,
-  pluginSupported: enabled10,
+  pluginSupported,
   id,
 }) {
   return (
@@ -59,51 +59,51 @@ export function CustomModelEditorStack({
       {id === "authentication" ? (
         <ModelApiOptions
           apiType={apiType}
-          setState={setState7}
-          setState2={setState8}
-          setState3={setState3}
-          setState4={setState20}
+          setState={setAuthType}
+          setFiltered={setFiltered}
+          setApiType={setApiType}
+          setSupportedParameters={setSupportedParameters}
           getParameterGroup={getParameterGroup}
           locked={locked}
           showClaudeBedrockOption={showClaudeBedrockOption}
           getExamplePlaceholder={getExamplePlaceholder}
           endpoint={endpoint}
-          setState5={setState2}
+          setEndpoint={setEndpoint}
           authType={authType}
           _={_}
           filtered={filtered}
         />
       ) : id === "capabilities" ? (
         <CustomModelCapabilitiesAutoCheckCheckbox
-          enabled2={enabled2}
-          setEnabled2={setEnabled2}
+          capabilitiesAutoCheck={capabilitiesAutoCheck}
+          setCapabilitiesAutoCheck={setCapabilitiesAutoCheck}
           locked={locked}
           _={_}
           tD={Component}
-          enabled={enabled6}
-          setState={setState13}
+          enabled={systemMessageSupported}
+          setState={setSystemMessageSupported}
           response={response}
-          enabled3={enabled7}
-          setState2={setState14}
-          enabled4={enabled10}
-          setState3={setState9}
-          enabled5={enabled3}
-          setState4={setState}
-          enabled6={enabled4}
-          setState5={setState11}
-          enabled7={enabled5}
-          setState6={setState12}
-          enabled8={enabled8}
-          setState7={setState15}
-          enabled9={enabled9}
-          setState8={setState16}
+          streamOutputSupported={streamOutputSupported}
+          setStreamOutputSupported={setStreamOutputSupported}
+          pluginSupported={pluginSupported}
+          setPluginSupported={setPluginSupported}
+          visionSupported={visionSupported}
+          setVisionSupported={setVisionSupported}
+          pdfSupported={pdfSupported}
+          setPdfSupported={setPdfSupported}
+          externalImageURLSupported={externalImageURLSupported}
+          setExternalImageURLSupported={setExternalImageURLSupported}
+          thinkingSupported={thinkingSupported}
+          setThinkingSupported={setThinkingSupported}
+          promptCachingSupported={promptCachingSupported}
+          setPromptCachingSupported={setPromptCachingSupported}
           providerTools={providerTools}
-          setState9={setState17}
+          setProviderTools={setProviderTools}
           Q10={parameterDefinitions}
           getParameterGroup={getParameterGroup}
           apiType={apiType}
           to={to}
-          setState10={setState20}
+          setSupportedParameters={setSupportedParameters}
         />
       ) : id === "pricing" ? (
         <ResponsiveGrid
@@ -144,14 +144,14 @@ export function CustomModelEditorStack({
           filteredHeaderRows={filteredHeaderRows}
           _={_}
           locked={locked}
-          setState={setState5}
+          setState={setFilteredHeaderRows}
           bodyRows={bodyRows}
-          setState2={setState6}
+          setBodyRows={setBodyRows}
           showProxyOptions={showProxyOptions}
           enabled={enabled}
           setEnabled={setEnabled}
           eQ={proxyExpiryHours}
-          setState3={setState18}
+          setProxyExpiryHours={setProxyExpiryHours}
         />
       ) : undefined}
     </Stack>

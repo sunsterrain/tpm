@@ -18,11 +18,18 @@ import { ChatAvatarContainer } from "./ChatAvatarContainer.jsx";
 import { MultiResponseGroup } from "./MultiResponseGroup.jsx";
 import { ToolCallDetails } from "./ToolCallDetails.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+
 import { Column } from "../components/ui/Column.jsx";
 import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { TOOLBOX_PLUGIN } from "../Toolbox.jsx";
 import { Box } from "../components/ui/Box.jsx";
+import {
+  CharacterSummaryFrame,
+  CurrentCharacterRow,
+  EndOfChatSection,
+  TrainingMRow,
+  WelcomeMessageBox,
+} from "./CharacterSummaryElements.jsx";
 export function CharacterSummary({
   chat,
   overrideUserAvatar,
@@ -35,7 +42,7 @@ export function CharacterSummary({
 }) {
   const [hideTrainingMessages, setHideTrainingMessages] = useState(true);
   const [toolCall, setToolCall] = useState(null);
-  const [state, setState] = useState(() => new Set());
+  const [expandedMessageIDs, setExpandedMessageIDs] = useState(() => new Set());
   const character = chat?.character;
   const { getModelInfo } = useInstalledModels();
   const found = (chat?.messages || []).find(
@@ -78,7 +85,9 @@ export function CharacterSummary({
     setToolCall(toolCall);
   }, []);
   const handleArtifactSelect = useCallback((previousState2) => {
-    setState((previousState) => new Set(previousState).add(previousState2));
+    setExpandedMessageIDs((previousState) =>
+      new Set(previousState).add(previousState2),
+    );
   }, []);
   const _ = useCallback(
     (call) => {
@@ -91,15 +100,17 @@ export function CharacterSummary({
         TOOLBOX_PLUGIN,
       ];
       if (call.pluginUUID) {
-        const found = plugins.find((item) => item.uuid === call.pluginUUID);
+        const found = plugins.find((plugin) => plugin.uuid === call.pluginUUID);
         if (found) return found;
       }
       if (call.function)
-        return plugins.find((item) =>
-          Array.isArray(item.mcpDetails?.tools)
-            ? item.mcpDetails.tools.some((tool) => tool === call.function.name)
-            : item.id === call.function.name ||
-              getPluginFunctions(item).some(
+        return plugins.find((plugin) =>
+          Array.isArray(plugin.mcpDetails?.tools)
+            ? plugin.mcpDetails.tools.some(
+                (tool) => tool === call.function.name,
+              )
+            : plugin.id === call.function.name ||
+              getPluginFunctions(plugin).some(
                 (pluginFunction) =>
                   pluginFunction.openaiSpec?.name === call.function.name,
               ),
@@ -131,13 +142,7 @@ export function CharacterSummary({
     <AttachmentViewerProvider attachmentRegistry={chat.attachmentRegistry}>
       <div>
         {character ? (
-          <CenteredRow
-            data-element-id="current-character"
-            px="4"
-            mb="8"
-            maxWidth="md"
-            mx="auto"
-          >
+          <CurrentCharacterRow data-element-id="current-character">
             <Column align="center" justify="center" gap="4">
               <ResolvedImageAndCharacterAvatar
                 character={character}
@@ -159,18 +164,10 @@ export function CharacterSummary({
                 ) : null}
               </Stack>
             </Column>
-          </CenteredRow>
+          </CurrentCharacterRow>
         ) : null}
         {trainingMessagesCount > 0 && hideTrainingMessages ? (
-          <CenteredRow
-            px="2"
-            mt="8"
-            mb="2"
-            tone="captionGray"
-            weight="semibold"
-            textSize="sm"
-            gap="2"
-          >
+          <TrainingMRow>
             <Trans
               id="fmLRjM"
               /* {trainingMessagesCount} training messages hidden */ values={{
@@ -184,9 +181,9 @@ export function CharacterSummary({
             >
               <Trans id="fNqU0V" /* (Show) */ />
             </LinkButton>
-          </CenteredRow>
+          </TrainingMRow>
         ) : null}
-        <Stack className="chat-messages-container" mx="auto" fullWidth pb="10">
+        <CharacterSummaryFrame>
           <ChatAvatarContainer
             messages={chat.messages}
             showThinkingBlock={showThinkingBlock}
@@ -206,8 +203,8 @@ export function CharacterSummary({
                 );
                 const model = message2.model || found?.model || chat.model;
                 const modelInfo = found?.modelInfo || getModelInfo(model);
-                const isMissing =
-                  collapseArtifacts && !state.has(message2.uuid);
+                const artifactsPinned =
+                  collapseArtifacts && !expandedMessageIDs.has(message2.uuid);
                 return (
                   <Stack mb="2">
                     <ConversationMessages
@@ -242,8 +239,8 @@ export function CharacterSummary({
                       getToolResultMessage={getToolResultMessage}
                       onToolCallClick={handleToolCallClick}
                       shouldShowInteractiveHTML={shouldShowInteractiveHTML}
-                      artifactsPinned={isMissing}
-                      showPinArtifact={isMissing}
+                      artifactsPinned={artifactsPinned}
+                      showPinArtifact={artifactsPinned}
                       onArtifactSelect={handleArtifactSelect}
                       showKnowledgeBaseResults={showKnowledgeBaseResults}
                       showOpenInCodePen={showOpenInCodePen}
@@ -264,31 +261,25 @@ export function CharacterSummary({
                   key={message.uuid || index}
                 />
               ) : (
-                <Stack
-                  px="4"
-                  rounded="lg"
-                  maxWidth="2xl"
-                  mx="auto"
-                  key={message.uuid || index}
-                >
+                <WelcomeMessageBox key={message.uuid || index}>
                   {renderMessage({
                     message,
                     renderOnly,
                     suppressAvatar,
                   })}
-                </Stack>
+                </WelcomeMessageBox>
               );
             }}
           />
-        </Stack>
-        <Stack py="10" textAlign="center" textSize="xs" tone="captionGray">
+        </CharacterSummaryFrame>
+        <EndOfChatSection>
           <Trans id="oGPAOk" /* End of Chat */ />
-        </Stack>
+        </EndOfChatSection>
         <AppDialog
           data-element-id="simple-chat-tool-call-dialog"
           open={toolCall}
           setOpen={setToolCall}
-          wide2={true}
+          extraWide={true}
           position="top"
         >
           {toolCall ? (

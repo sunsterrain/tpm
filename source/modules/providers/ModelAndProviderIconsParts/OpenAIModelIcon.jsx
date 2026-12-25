@@ -1,10 +1,9 @@
+import { joinClassNames } from "../../ui/joinClassNames.jsx";
 import { SvgIcon } from "../../components/ui/SvgIcon.jsx";
 export function OpenAIModelIcon({ size, model = "gpt-3.5-turbo" }) {
   return (
     <div
-      className={(function (...args) {
-        return args.filter(Boolean).join(" ");
-      })(
+      className={joinClassNames(
         model.startsWith("gpt-4") || model.startsWith("chatgpt-4o")
           ? "bg-[#a26bf7]"
           : model.startsWith("o1") ||

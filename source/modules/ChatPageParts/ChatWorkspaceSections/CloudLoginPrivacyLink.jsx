@@ -1,35 +1,21 @@
-import { Column } from "../../components/ui/Column.jsx";
-import { Heading } from "../../components/ui/Heading.jsx";
 import { CloudIcon } from "../../icons/ReactIconsLargeSolidPack.jsx";
 import { Trans } from "@lingui/react";
 import { TextLink } from "../../components/ui/TextLink.jsx";
 import { CheckedItem } from "../../components/blocks/CheckedItem.jsx";
 import { Box } from "../../components/ui/Box.jsx";
+import {
+  TypingMindCloudColumn,
+  TypingMindCloudHeading,
+} from "./CloudLoginPrivacyLinkElements.jsx";
 export function CloudLoginPrivacyLink() {
   return (
-    <Column
-      align="center"
-      justify="between"
-      gap="2"
-      position="relative"
-      padding="8"
-      gapSm="8"
-      fullHeight
-      tone="white"
-      className="bg-gradient-to-br from-blue-700 to-blue-600"
-    >
-      <Heading
-        scale="xl"
-        weight="semibold"
-        tracking="wide"
-        layout="rowStart"
-        gap="2"
-      >
+    <TypingMindCloudColumn>
+      <TypingMindCloudHeading>
         <CloudIcon className="w-8 h-8" />
         <span>
           <Trans id="Ie5XDH" /* TypingMind Cloud */ />
         </span>
-      </Heading>
+      </TypingMindCloudHeading>
       <Box from="small">
         <CheckedItem>
           <Trans id="2UeFj9" /* Backup & sync data across devices */ />
@@ -63,6 +49,6 @@ export function CloudLoginPrivacyLink() {
           <Trans id="xowcRf" /* Terms of Service */ />
         </TextLink>
       </Box>
-    </Column>
+    </TypingMindCloudColumn>
   );
 }

@@ -52,8 +52,8 @@ export const DataSettings = ({
 }) => {
   const chatRuntimeContext = useChatRuntimeContext();
   const { i18n } = useLingui();
-  const [list, setStoredUserPrompts] = useStoredUserPrompts([]);
-  const [state, setState] = useState(null);
+  const [userPrompts, setStoredUserPrompts] = useStoredUserPrompts([]);
+  const [hasCountedData, setHasCountedData] = useState(null);
   const [isP, setIsP] = useState(false);
   const [storedData, setStoredData] = useState({
     chats: [],
@@ -116,7 +116,7 @@ export const DataSettings = ({
     return {
       chats: await chatStorage.getChatsByIDs(allChats.map((chat) => chat.id)),
       folders: folderList,
-      userPrompts: list,
+      userPrompts,
       userCharacters,
       installedPlugins,
       keyboardShortcuts,
@@ -143,7 +143,7 @@ export const DataSettings = ({
   };
   const refreshStoredData = async () => {
     setStoredData(await countStoredData());
-    setState(true);
+    setHasCountedData(true);
     setIsP(false);
   };
   const total = storedData.chats.reduce(
@@ -151,12 +151,12 @@ export const DataSettings = ({
     0,
   );
   const storedDataSummary = [];
-  if (list.length > 0) {
+  if (userPrompts.length > 0) {
     storedDataSummary.push(
       `<b>${CoreI18n._({
         id: "YVY9Iw" /* {0} saved prompts */,
         values: {
-          0: list.length,
+          0: userPrompts.length,
         },
       })}</b>`,
     );
@@ -214,37 +214,37 @@ export const DataSettings = ({
   return (
     <SettingsDataCalculateButton
       title={title}
-      x={state}
+      x={hasCountedData}
       storedDataSummary={storedDataSummary}
       setFlag={setIsP}
       refreshStoredData={refreshStoredData}
       p={isP}
-      setFlag2={setShowExportSelections}
+      setShowExportSelections={setShowExportSelections}
       eC={isProcessing}
-      setFlag3={setIsProcessing}
+      setIsProcessing={setIsProcessing}
       setText={setErrorMessage}
       onImportData={onImportData}
       i18n={i18n}
-      setFlag4={setShowDeleteConfirmation}
+      setShowDeleteConfirmation={setShowDeleteConfirmation}
       allowImportFromOpenAI={allowImportFromOpenAI}
-      setFlag5={setShowOpenAIExportHelp}
-      eb2={showOpenAIExportHelp}
+      setShowOpenAIExportHelp={setShowOpenAIExportHelp}
+      showOpenAIExportHelp={showOpenAIExportHelp}
       progressText={progressText}
-      ef2={showExportSelections}
+      showExportSelections={showExportSelections}
       exportSelections={exportSelections}
       setExportSelections={setExportSelections}
       setItems={setDownloadLinks}
-      setText2={setProgressText}
+      setProgressText={setProgressText}
       countStoredData={countStoredData}
       setState={setExportedData}
       d={chatRuntimeContext}
       exportedData={exportedData}
-      setFlag6={setIsCopied}
-      ek2={isCopied}
+      setIsCopied={setIsCopied}
+      isCopied={isCopied}
       downloadLinks={downloadLinks}
       ec2={showDeleteConfirmation}
       confirmationText={confirmationText}
-      setText3={setConfirmationText}
+      setConfirmationText={setConfirmationText}
       clearAllLocalData={clearAllLocalData}
       errorMessage={errorMessage}
       onViewArchivedChats={onViewArchivedChats}

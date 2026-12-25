@@ -7,6 +7,33 @@ import {
 } from "../providers/UsageLimitUtilities.jsx";
 import { isAnonymousCloudUser } from "../Toolbox.jsx";
 import { ReferralDialog } from "./ReferralDialog.jsx";
+function shouldShowReferralModal({
+  referral,
+  modalState,
+  hasSentFirstMessage,
+  isCloudAuthed,
+  isStreaming,
+  isInCheckout,
+  now = Date.now(),
+}) {
+  if (
+    !referral ||
+    !isCloudAuthed ||
+    !hasSentFirstMessage ||
+    isStreaming ||
+    isInCheckout ||
+    referral.friendsPurchased >= REFERRAL_FRIENDS_PURCHASED_THRESHOLD
+  )
+    return false;
+  const modalState2 = modalState || {};
+  return (
+    !modalState2.dismissedForever &&
+    (!modalState2.snoozeUntil || !(modalState2.snoozeUntil > now)) &&
+    (!modalState2.lastShownAt ||
+      !(now - modalState2.lastShownAt < TWO_WEEKS_MS))
+  );
+}
+
 export function CloudUserIDHasSentFirstMessageView({
   cloudUserID,
   hasSentFirstMessage,
@@ -34,9 +61,9 @@ export function CloudUserIDHasSentFirstMessageView({
       try {
         const response = await fetch("/api/cloud/me");
         if (!response.ok) return;
-        const data = await response.json();
+        const json = await response.json();
         if (!isCancelled) {
-          setReferral(data.referral || null);
+          setReferral(json.referral || null);
         }
       } catch (error) {
         console.error("failed to fetch cloud/me", error);
@@ -50,32 +77,7 @@ export function CloudUserIDHasSentFirstMessageView({
     if (
       !show &&
       !isReferralDismissed &&
-      (function ({
-        referral,
-        modalState,
-        hasSentFirstMessage,
-        isCloudAuthed,
-        isStreaming,
-        isInCheckout,
-        now = Date.now(),
-      }) {
-        if (
-          !referral ||
-          !isCloudAuthed ||
-          !hasSentFirstMessage ||
-          isStreaming ||
-          isInCheckout ||
-          referral.friendsPurchased >= REFERRAL_FRIENDS_PURCHASED_THRESHOLD
-        )
-          return false;
-        const modalState2 = modalState || {};
-        return (
-          !modalState2.dismissedForever &&
-          (!modalState2.snoozeUntil || !(modalState2.snoozeUntil > now)) &&
-          (!modalState2.lastShownAt ||
-            !(now - modalState2.lastShownAt < TWO_WEEKS_MS))
-        );
-      })({
+      shouldShowReferralModal({
         referral,
         modalState: referralModalState,
         hasSentFirstMessage,

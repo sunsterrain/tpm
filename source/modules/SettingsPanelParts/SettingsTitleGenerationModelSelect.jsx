@@ -5,16 +5,18 @@ import { useMemo, useState } from "react";
 import { BlueSummary } from "../components/common/BlueSummary.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { BodyText } from "../components/common/BodyText.jsx";
-import { SelectField } from "../components/ui/SelectField.jsx";
-import { TextAreaField } from "../components/ui/TextAreaField.jsx";
+
 import { LinkButton } from "../components/ui/LinkButton.jsx";
+import { InsetSelectField } from "../components/fields/InsetSelectField.jsx";
+import { InsetTextArea } from "../components/fields/InsetTextArea.jsx";
+import { SelectHint } from "../components/layout/SelectHint.jsx";
 export function SettingsTitleGenerationModelSelect({
   modelOptions,
   initialValues,
   onUpdate,
 }) {
   const { _ } = useLingui();
-  const [state, setState] = useState(initialValues?.model || "");
+  const [inputText, setInputText] = useState(initialValues?.model || "");
   const [chatTitlePrompt2, setChatTitlePrompt2] = useState(
     initialValues?.prompt || chatTitlePrompt,
   );
@@ -35,21 +37,17 @@ export function SettingsTitleGenerationModelSelect({
           <BodyText>
             <Trans id="IYfgnQ" /* Model for title generation */ />
           </BodyText>
-          <Stack mt="1" tone="soft" textSize="xs" fullWidth>
+          <SelectHint>
             <Trans
               id="_WLkpC" /* By default, the app will select an optimized model for title generation. You can override... */
             />
-          </Stack>
-          <SelectField
+          </SelectHint>
+          <InsetSelectField
             data-element-id="settings-title-generation-model-select"
-            variant="insetSelect"
-            scale="selectTall"
-            rounded="lg"
-            layout="plain"
             mt="1"
-            value={modelTitlesByID[state] ? state : ""}
+            value={modelTitlesByID[inputText] ? inputText : ""}
             onChange={(event) => {
-              setState(event.target.value);
+              setInputText(event.target.value);
               onUpdate("model", event.target.value);
             }}
           >
@@ -61,7 +59,7 @@ export function SettingsTitleGenerationModelSelect({
                 {modelOption.title}
               </option>
             ))}
-          </SelectField>
+          </InsetSelectField>
         </Stack>
         <Stack mt="4" fullWidth space="1">
           <Stack textSize="sm" spaceX="1">
@@ -81,16 +79,10 @@ export function SettingsTitleGenerationModelSelect({
               </LinkButton>
             ) : null}
           </Stack>
-          <TextAreaField
+          <InsetTextArea
             data-element-id="settings-title-generation-prompt-textarea"
             type="text"
-            variant="insetSelect"
-            rounded="xl"
-            layout="plain"
-            fullWidth
-            text="base"
             fullHeight
-            p="3"
             value={chatTitlePrompt2}
             onChange={(event) => {
               setChatTitlePrompt2(event.target.value);

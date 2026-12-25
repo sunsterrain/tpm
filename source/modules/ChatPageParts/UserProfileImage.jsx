@@ -6,8 +6,9 @@ import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useHostedUser } from "../account/HostedUserProvider.jsx";
 import { FOLLOW_APP_THEME } from "../state/ApplicationConstants.jsx";
 import { useResolvedSidebarTheme } from "../state/SidebarThemeHook.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
+
 import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { AvatarFrame } from "../components/layout/AvatarFrame.jsx";
 export function UserProfileImage({ className }) {
   const [isMounted, setIsMounted] = useState(false);
   const [userProfiles] = useUserProfiles4([]);
@@ -47,29 +48,22 @@ export function UserProfileImage({ className }) {
   }
   if (text) {
     return (
-      <Stack
+      <AvatarFrame
         style={{
           backgroundColor: nameToHexColorResult,
         }}
-        layout="row"
-        align="center"
-        justify="center"
-        rounded="lg"
         tone="white"
         className={joinClassNames(
           className || "shrink-0 h-9 w-9 md:w-10 md:h-10",
         )}
       >
         <div className="text-xl font-extrabold">{text.toUpperCase()}</div>
-      </Stack>
+      </AvatarFrame>
     );
   }
   return (
-    <Stack
+    <AvatarFrame
       layout="inline"
-      align="center"
-      justify="center"
-      rounded="lg"
       className={joinClassNames(
         "flex-col",
         resolvedSidebarTheme === "always-dark"
@@ -82,6 +76,6 @@ export function UserProfileImage({ className }) {
         data-element-id="user-profile-symbol"
         className="h-5 w-5 flex-shrink-0"
       />
-    </Stack>
+    </AvatarFrame>
   );
 }

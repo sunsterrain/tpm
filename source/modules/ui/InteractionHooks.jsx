@@ -1,15 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 function useDebouncedValue(currentValue, delay) {
-  const [state, setState] = useState(currentValue);
+  const [debouncedValue, setDebouncedValue] = useState(currentValue);
   useEffect(() => {
-    const setTimeoutResult = setTimeout(() => {
-      setState(currentValue);
+    const timeoutID = setTimeout(() => {
+      setDebouncedValue(currentValue);
     }, delay);
     return () => {
-      clearTimeout(setTimeoutResult);
+      clearTimeout(timeoutID);
     };
   }, [currentValue, delay]);
-  return state;
+  return debouncedValue;
 }
 const useIsFirstRender = () => {
   const ref = useRef(true);

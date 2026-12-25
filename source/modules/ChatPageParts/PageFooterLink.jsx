@@ -1,7 +1,15 @@
-import { ArrowUpRightIcon } from "../ChatPage.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Paragraph } from "../components/ui/Paragraph.jsx";
-import { Anchor } from "../components/ui/Anchor.jsx";
+
+import {
+  FooterLinkArrow,
+  FooterLinkCaption,
+  PageFooter,
+} from "./PageFooterLinkElements.jsx";
+function getFooterItemName({ i18n, item }) {
+  const footerNameMsg = item.footerName ? item.footerNameMsg : item.nameMsg;
+  return footerNameMsg ? i18n._(footerNameMsg) : item.footerName || item.name;
+}
+
 export const PageFooterLink = ({
   name,
   data,
@@ -32,26 +40,14 @@ export const PageFooterLink = ({
   });
   return (
     <Stack textAlign="start" space="2">
-      <Paragraph weight="medium" scale="xs" tone="grayFaint" uppercase>
-        {name}
-      </Paragraph>
+      <FooterLinkCaption>{name}</FooterLinkCaption>
       <ul>
         {mapped.map((link, index) => (
           <li key={index}>
-            <Anchor
+            <PageFooter
               data-element-id="page-footer-link"
               data-element-key={link.link}
               target={link.newTab ? "_blank" : ""}
-              tone="white"
-              scale="sm"
-              block
-              py="1"
-              position="relative"
-              fullWidth
-              transition="all"
-              fullHeight
-              hoverTone="accentPlain"
-              group
               href={
                 link.newTab
                   ? localizeHref(link.link) + "/?ref=typingmind"
@@ -59,21 +55,12 @@ export const PageFooterLink = ({
               }
               onClick={link.link === "/" ? rememberPageLocale : undefined}
             >
-              {(({ i18n, item }) => {
-                const footerNameMsg = item.footerName
-                  ? item.footerNameMsg
-                  : item.nameMsg;
-                return footerNameMsg
-                  ? i18n._(footerNameMsg)
-                  : item.footerName || item.name;
-              })({
+              {getFooterItemName({
                 i18n,
                 item: link,
               })}
-              {link.newTab ? (
-                <ArrowUpRightIcon className="absolute inset-y-0 mt-2 end-2.5 opacity-0 group-hover:opacity-100 h-4 w-4" />
-              ) : null}
-            </Anchor>
+              {link.newTab ? <FooterLinkArrow /> : null}
+            </PageFooter>
           </li>
         ))}
       </ul>

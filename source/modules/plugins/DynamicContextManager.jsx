@@ -21,7 +21,7 @@ const EndpointsVariablesView = async ({
               name: endpoint.name,
               text: interpolateVariables(endpoint.staticContent, variables),
             };
-          const handleEndpointVariablesResult = await handleEndpointVariables({
+          const endpointVariables = await handleEndpointVariables({
             endpoint,
             variables,
             withCache,
@@ -30,7 +30,7 @@ const EndpointsVariablesView = async ({
           });
           return {
             name: endpoint.name,
-            text: handleEndpointVariablesResult,
+            text: endpointVariables,
           };
         } catch (error) {
           if (error.name === "AbortError") throw error;
@@ -104,7 +104,7 @@ const handleEndpointVariables = async ({
         }
       : {}),
   };
-  const amount =
+  const cacheKey =
     (endpoint.name || "").substring(0, 100) +
     "-" +
     md5(
@@ -128,10 +128,9 @@ const handleEndpointVariables = async ({
     endpoint.enableCache && endpoint.cacheDurationHours && withCache
       ? withCache
       : ({ fn }) => fn();
-  const expireInSeconds =
-    endpoint.cacheDurationHours * (endpoint.cacheDurationHours, 3600);
+  const expireInSeconds = endpoint.cacheDurationHours * 3600;
   return await withCache2({
-    cacheKey: amount,
+    cacheKey,
     cacheGroup: "DCE-" + endpoint.id,
     expireInSeconds,
     fn: async () => {

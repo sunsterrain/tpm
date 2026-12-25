@@ -72,7 +72,7 @@ import "./icons/ProhibitedAndGridIcons.jsx";
 import "./icons/SettingsGearIcon.jsx";
 import "./ProviderSettings.jsx";
 import "./ModelsParts/ModelsOpenrouterSearchInput.jsx";
-const messageFWsBTs = {
+const somethingWentWrongMessage = {
   id: "fWsBTs" /* Something went wrong. Please try again. */,
 };
 const SAMPLE_PDF_DATA_URL =
@@ -90,7 +90,7 @@ const formLabelClasses =
 const modelSectionHeadingClasses =
   "text-sm font-semibold text-slate-900 dark:text-white antialiased";
 const mapOpenRouterModel = (openRouterModel) => {
-  let options;
+  let pricePerMillionTokens;
   const startsWithPrefix =
     openRouterModel.id.startsWith("anthropic/") ||
     openRouterModel.id.startsWith("~anthropic/");
@@ -113,14 +113,17 @@ const mapOpenRouterModel = (openRouterModel) => {
       const NumberResult = Number(completion || 0);
       return NumberResult === -1 ? -1 : Number((1e6 * NumberResult).toFixed(4));
     };
-    options = {
+    pricePerMillionTokens = {
       prompt: getFixed(openRouterModel.pricing?.prompt),
       completion: getFixed(openRouterModel.pricing?.completion),
       cache_creation: getFixed(openRouterModel.pricing?.input_cache_write),
       cache_read: getFixed(openRouterModel.pricing?.input_cache_read),
     };
-    if (options.prompt === -1 || options.completion === -1) {
-      options = undefined;
+    if (
+      pricePerMillionTokens.prompt === -1 ||
+      pricePerMillionTokens.completion === -1
+    ) {
+      pricePerMillionTokens = undefined;
     }
   }
   const result = {
@@ -157,7 +160,7 @@ const mapOpenRouterModel = (openRouterModel) => {
           },
         ]
       : [],
-    pricePerMillionTokens: options,
+    pricePerMillionTokens,
   };
   if (openRouterModel.supported_parameters?.includes("temperature")) {
     result.supportedParameters.push("temperature");
@@ -364,9 +367,6 @@ function ShowCustomParamsIndicatorShowLimitsIndicatorView({
   }
   return null;
 }
-const messageFWsBTs2 = {
-  id: "fWsBTs" /* Something went wrong. Please try again. */,
-};
 import "./ModelsParts/ModelList.jsx";
 import { ModelSettingsOverrideGlobalToggle } from "./ModelsParts/ModelSettingsOverrideGlobalToggle.jsx";
 const useModelsSettings = createPersistedState("useModelsSettings");
@@ -397,9 +397,9 @@ import { Row } from "./components/ui/Row.jsx";
 import { Text } from "./components/ui/Text.jsx";
 import { SvgIcon } from "./components/ui/SvgIcon.jsx";
 import { joinClassNames } from "./ui/joinClassNames.jsx";
-const useDefaultModel2 = createPersistedState("useDefaultModel");
+const useStoredDefaultModel = createPersistedState("useDefaultModel");
 const useCustomModels = createPersistedState("useCustomModels");
-const useModelsSettings2 = createPersistedState("useModelsSettings");
+const useStoredModelsSettings = createPersistedState("useModelsSettings");
 const useProviderSettings = createPersistedState("useProviderSettings");
 function Models({}) {
   const serverHostConfig = useChatRuntimeContext().serverHostConfig;
@@ -448,15 +448,13 @@ function Models({}) {
   }, [managed]);
   const [providerSettings, setProviderSettings] = useProviderSettings({});
   const [selectedProviderID, setSelectedProviderID] = useState("all");
-  const [defaultModel, setDefaultModel] = useDefaultModel2(defaultModelId);
-  const [modelsSettings, setModelsSettings] = useModelsSettings2({});
-  const getAvailableDefaultModel2 = useMemo(
+  const [defaultModel, setDefaultModel] = useStoredDefaultModel(defaultModelId);
+  const [modelsSettings, setModelsSettings] = useStoredModelsSettings({});
+  const availableDefaultModel = useMemo(
     () => getAvailableDefaultModel(),
     [getAvailableDefaultModel],
   );
-  const [selectedModelID, setSelectedModelID] = useState(
-    getAvailableDefaultModel2,
-  );
+  const [selectedModelID, setSelectedModelID] = useState(availableDefaultModel);
   const [customModels, setCustomModels] = useCustomModels([]);
   const [isAppDialogOpen, setIsAppDialogOpen] = useState(false);
   const [customModel, setCustomModel] = useState(null);
@@ -465,7 +463,7 @@ function Models({}) {
     "customModels",
     serverHostConfig.chatFeatures,
   );
-  const isChatFeatureEnabledResult2 = isChatFeatureEnabled(
+  const canEditModelParameters = isChatFeatureEnabled(
     "modelParametersSettings",
     serverHostConfig.chatFeatures,
   );
@@ -475,7 +473,7 @@ function Models({}) {
     .map(([modelID]) => modelID);
   const getTotal = useMemo(() => {
     const filtered = allModels.filter(
-      (allModel) => !allModel.deprecated || allModel.installed,
+      (model) => !model.deprecated || model.installed,
     );
     const total = filtered.reduce((accumulator, item) => {
       const providerID =
@@ -498,7 +496,7 @@ function Models({}) {
       ),
     [getTotal],
   );
-  const getTotal2 = useMemo(() => {
+  const installedModelsCountByProviderID = useMemo(() => {
     const total = installedModels.reduce((accumulator, installedModel) => {
       const providerID =
         installedModel.providerID &&
@@ -577,7 +575,7 @@ function Models({}) {
   return (
     <ModelsTabContent
       isChatFeatureEnabledResult={isChatFeatureEnabledResult}
-      setFlag={setIsAppDialogOpen}
+      setIsAppDialogOpen={setIsAppDialogOpen}
       tabList={tabList}
       selectedTab={selectedTab}
       setSelectedTab={setSelectedTab}
@@ -588,24 +586,24 @@ function Models({}) {
       selectedProviderID={selectedProviderID}
       setSelectedProviderID={setSelectedProviderID}
       modelsCountByProviderID={modelsCountByProviderID}
-      installedModelsCountByProviderID={getTotal2}
+      installedModelsCountByProviderID={installedModelsCountByProviderID}
       providerSettings={providerSettings}
       checkProviderConfigured={checkProviderConfigured}
       handlePatchSettings={handlePatchSettings}
       handleTestSettings={handleTestSettings}
-      defaultModel2={defaultModel}
+      defaultModel={defaultModel}
       getTotal={getTotal}
       setUserInstalledModelIDs={setUserInstalledModelIDs}
       setCustomModels={setCustomModels}
       modelsWithCustomParams={mapped}
       setCustomModel={setCustomModel}
       customModels={customModels}
-      setDefaultModel2={setDefaultModel}
-      modelsSettings2={modelsSettings}
-      setModelsSettings2={setModelsSettings}
+      setDefaultModel={setDefaultModel}
+      modelsSettings={modelsSettings}
+      setModelsSettings={setModelsSettings}
       allModels={allModels}
       enforceDefaultModel={enforceDefaultModel}
-      isChatFeatureEnabledResult2={isChatFeatureEnabledResult2}
+      canEditModelParameters={canEditModelParameters}
       ModelInfoView={ModelInfoView}
       getModelInfo={getModelInfo}
       serverHostConfig={serverHostConfig}
@@ -619,7 +617,7 @@ const ModelsApi = {
 };
 export { ModelsApi };
 export {
-  messageFWsBTs,
+  somethingWentWrongMessage,
   SAMPLE_PDF_DATA_URL,
   mapOpenRouterModel,
   formLabelClasses,
@@ -633,7 +631,6 @@ export {
   WidthHeightView2,
   AddCircleDashedIcon,
   detailEditButtonClasses,
-  messageFWsBTs2,
   SortDescendingIcon,
   ShowCustomParamsIndicatorShowLimitsIndicatorView,
 };

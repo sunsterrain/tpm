@@ -36,22 +36,22 @@ export const filterByTitleOrDescription = (items, text) => {
   return items
     .filter((item) => {
       const callback4Result = normalizeForSearch(item.title || "");
-      const callback4Result3 = normalizeForSearch(item.description || "");
+      const forSearch = normalizeForSearch(item.description || "");
       const callback4Result4 = normalizeForSearch(item.id || "");
       return mapped.every(
         (searchWord) =>
           callback4Result.includes(searchWord) ||
-          callback4Result3.includes(searchWord) ||
+          forSearch.includes(searchWord) ||
           callback4Result4.includes(searchWord),
       );
     })
-    .map((item) => {
-      const callback4Result2 = normalizeForSearch(item.title || "");
-      const callback4Result3 = normalizeForSearch(item.description || "");
+    .map((plugin) => {
+      const forSearch = normalizeForSearch(plugin.title || "");
+      const callback4Result3 = normalizeForSearch(plugin.description || "");
       return {
-        plugin: item,
+        plugin,
         score:
-          callback4Result2.includes(normalizedForSearch) ||
+          forSearch.includes(normalizedForSearch) ||
           callback4Result3.includes(normalizedForSearch)
             ? 1
             : 0,

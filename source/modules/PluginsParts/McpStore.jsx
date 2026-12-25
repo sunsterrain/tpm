@@ -9,13 +9,13 @@ import {
   SearchExpandButtonView,
   PluginsView,
 } from "../Plugins.jsx";
-import { PlusIcon } from "../ChatStorage.jsx";
+
 import McpIntegrationCatalog from "../data/McpIntegrationCatalog.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import { useEffect, useMemo, useState } from "react";
 import { McpConnectionForm } from "./McpConnectionForm.jsx";
-import { Button } from "../components/ui/Button.jsx";
+
 import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
@@ -23,11 +23,18 @@ import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { Heading } from "../components/ui/Heading.jsx";
+
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { ContainerBox } from "../components/ui/ContainerBox.jsx";
 import { EmptyStateText } from "../components/common/EmptyStateText.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
+import { ScrollingListColumn } from "../components/layout/ScrollingListColumn.jsx";
+import { ScrollingPane } from "../components/layout/ScrollingPane.jsx";
+import { SmallPlusIcon } from "../components/icons/SmallPlusIcon.jsx";
+import { SquareToolbarButton } from "../components/buttons/SquareToolbarButton.jsx";
+import { StoreInstallButton } from "../components/buttons/StoreInstallButton.jsx";
+import { StoreTitleRow } from "../components/layout/StoreTitleRow.jsx";
+import { McpStoreItemTitle, McpsStoreItem } from "./McpStoreElements.jsx";
 export function McpStore({
   onAddConnections,
   oauthCallbackURL,
@@ -41,14 +48,14 @@ export function McpStore({
   locked = false,
 }) {
   const { _: translate } = useLingui();
-  const [text, setText] = useState("");
-  const searchKeyword = searchQuery ?? text;
+  const [inputText, setInputText] = useState("");
+  const searchKeyword = searchQuery ?? inputText;
   const [selectedServer, setSelectedServer] = useState(null);
   const [isDisabled, setIsDisabled] = useState(false);
   const [_, setShowAllTools] = useState(false);
   const [isExpanded, setIsExpanded] = useState(false);
   const [showRow, setShowRow] = useState(false);
-  const [items, setItems] = useState([]);
+  const [selectedTools, setSelectedTools] = useState([]);
   const [isCreatingConnection, setIsCreatingConnection] = useState(false);
   const filteredServers = useMemo(
     () =>
@@ -71,11 +78,11 @@ export function McpStore({
     setIsDisabled(true);
     try {
       await onAddConnections(
-        servers.map((item) => ({
-          url: item.url,
-          name: item.name,
-          description: item.description || undefined,
-          iconURL: getPluginIconUrl(item) || undefined,
+        servers.map((server) => ({
+          url: server.url,
+          name: server.name,
+          description: server.description || undefined,
+          iconURL: getPluginIconUrl(server) || undefined,
           createdAt: new Date(),
         })),
         addOptions,
@@ -95,21 +102,14 @@ export function McpStore({
     handleAddConnections([server], {
       openSettings: true,
     });
-  const mapped = filteredServers.map((item) => item.url);
+  const mapped = filteredServers.map((server) => server.url);
   const isChecked =
-    mapped.length > 0 && mapped.every((item) => items.includes(item));
+    mapped.length > 0 && mapped.every((item) => selectedTools.includes(item));
   const buttonNode = (
-    <Button
+    <SquareToolbarButton
       data-element-id="mcps-store-select-multiple-button"
       type="button"
       onClick={() => setShowRow(true)}
-      variant="menu"
-      rounded="xl"
-      layout="rowCenter"
-      transition="colors"
-      box="square"
-      noShrink
-      h="10"
       data-tooltip-id="global"
       data-tooltip-content={translate({
         id: "xwI_lX" /* Select multiple */,
@@ -119,7 +119,7 @@ export function McpStore({
       })}
     >
       <ChecklistIcon className="w-5 h-5" />
-    </Button>
+    </SquareToolbarButton>
   );
   const themedButtonNode = hideAddButton ? null : (
     <ThemedButton
@@ -129,7 +129,7 @@ export function McpStore({
       nowrap
       className="sm:w-fit max-w-sm"
     >
-      <PlusIcon className="w-4 h-4 shrink-0" />
+      <SmallPlusIcon />
       <span>
         <Trans id="wIoM8K" /* Add MCP */ />
       </span>
@@ -139,7 +139,7 @@ export function McpStore({
     return (
       <Column fullHeight minHeightZero>
         <LeadingHiddenView leading={headerLeading} />
-        <Row gap="2" textSize="base" noShrink pb="4">
+        <StoreTitleRow>
           <LinkButton
             data-element-id="mcps-store-new-breadcrumb-button"
             onClick={() => {
@@ -153,14 +153,8 @@ export function McpStore({
           <Paragraph tone="strong" weight="semibold">
             <Trans id="dn-x7E" /* Add URL */ />
           </Paragraph>
-        </Row>
-        <Stack
-          grow
-          overflow="yAuto"
-          className="overflow-x-hidden"
-          minHeightZero
-          scrollbar
-        >
+        </StoreTitleRow>
+        <ScrollingPane className="overflow-x-hidden">
           <McpConnectionForm
             callbackURL={oauthCallbackURL}
             onClose={() => setIsCreatingConnection(false)}
@@ -171,7 +165,7 @@ export function McpStore({
               setIsCreatingConnection(false);
             }}
           />
-        </Stack>
+        </ScrollingPane>
       </Column>
     );
   if (selectedServer) {
@@ -186,17 +180,17 @@ export function McpStore({
         selectedServer={selectedServer}
         handleAddConnections={handleAddConnections2}
         y={isDisabled}
-        setFlag={setIsExpanded}
+        setIsExpanded={setIsExpanded}
         isExpanded={isExpanded}
         name={name}
         oauthCallbackURL={oauthCallbackURL}
-        callback2={translate}
+        translate={translate}
         length={length}
         showAllTools={_}
       />
     );
   }
-  const length = items.length;
+  const length = selectedTools.length;
   return (
     <Column fullHeight={!embedded} minHeightZero={!embedded}>
       <LeadingHiddenView
@@ -211,7 +205,7 @@ export function McpStore({
             id: "A1taO8" /* Search */,
           })}
           value={searchKeyword}
-          onChange={(event) => setText(event.target.value)}
+          onChange={(event) => setInputText(event.target.value)}
           containerClassName={joinClassNames(
             "flex-1 min-w-0 md:flex-initial",
             hideTitle ? "md:w-1/2" : "md:w-full",
@@ -220,14 +214,14 @@ export function McpStore({
         {buttonNode}
         {themedButtonNode}
       </LeadingHiddenView>
-      <Column grow overflow="yAuto" minHeightZero scrollbar gap="4">
+      <ScrollingListColumn>
         {showRow ? (
           <Row gap="8">
             <LabeledCheckbox
               data-element-id="mcps-store-select-all-checkbox"
               checked={isChecked}
               onChange={() => {
-                setItems((previousItems) => {
+                setSelectedTools((previousItems) => {
                   const filtered = previousItems.filter(
                     (previousItem) => !mapped.includes(previousItem),
                   );
@@ -244,13 +238,13 @@ export function McpStore({
                 onClick={() => {
                   handleAddConnections(
                     McpIntegrationCatalog.filter((item) =>
-                      items.includes(item.url),
+                      selectedTools.includes(item.url),
                     ),
                   );
-                  setItems([]);
+                  setSelectedTools([]);
                   setShowRow(false);
                 }}
-                disabled={items.length === 0}
+                disabled={selectedTools.length === 0}
                 theme="green"
               >
                 <span>
@@ -265,7 +259,7 @@ export function McpStore({
               <ThemedButton
                 data-element-id="mcps-store-cancel-select-button"
                 onClick={() => {
-                  setItems([]);
+                  setSelectedTools([]);
                   setShowRow(false);
                 }}
                 theme="white"
@@ -297,32 +291,23 @@ export function McpStore({
             }}
             gap={4}
           >
-            {filteredServers.map((item) => (
-              <SplitRow
+            {filteredServers.map((server) => (
+              <McpsStoreItem
                 data-element-id="mcps-store-item"
-                data-element-key={item.url}
-                fullWidth
-                padding="4"
-                gap="2"
-                rounded="xl"
-                bordered
-                line="slate"
-                highlight="glass"
-                group
-                cursor="pointer"
+                data-element-key={server.url}
                 onClick={() => {
-                  setSelectedServer(item);
+                  setSelectedServer(server);
                   onDetailChange?.(true);
                 }}
-                key={item.url}
+                key={server.url}
               >
                 <SplitRow overflow="hidden" gap="4">
                   <Row justify="start" gap="4" fullWidth>
                     <Stack shrinkNone>
-                      {getPluginIconUrl(item) ? (
+                      {getPluginIconUrl(server) ? (
                         <img
-                          src={getPluginIconUrl(item)}
-                          alt={item.name}
+                          src={getPluginIconUrl(server)}
+                          alt={server.name}
                           className="w-10 h-10 rounded-lg object-contain"
                           onError={(event) => {
                             event.target.style.display = "none";
@@ -331,16 +316,9 @@ export function McpStore({
                       ) : null}
                     </Stack>
                     <Stack fullWidth space="1">
-                      <Heading
-                        level={3}
-                        weight="semibold"
-                        scale="sm"
-                        lineClamp="2"
-                      >
-                        {item.name}
-                      </Heading>
+                      <McpStoreItemTitle>{server.name}</McpStoreItemTitle>
                       <Paragraph scale="xs" tone="soft" lineClamp="2">
-                        {item.oneLiner}
+                        {server.oneLiner}
                       </Paragraph>
                     </Stack>
                   </Row>
@@ -352,11 +330,10 @@ export function McpStore({
                   >
                     <LabeledCheckbox
                       data-element-id="mcps-store-item-checkbox"
-                      checked={items.includes(item.url)}
+                      checked={selectedTools.includes(server.url)}
                       onChange={() => {
-                        let url;
-                        url = item.url;
-                        setItems((previousItems) =>
+                        const url = server.url;
+                        setSelectedTools((previousItems) =>
                           previousItems.includes(url)
                             ? previousItems.filter(
                                 (previousItem) => previousItem !== url,
@@ -368,32 +345,20 @@ export function McpStore({
                   </div>
                 ) : (
                   <div>
-                    <Button
+                    <StoreInstallButton
                       data-element-id="mcps-store-item-install-button"
                       onClick={(event) => {
                         event.stopPropagation();
-                        handleAddConnections2(item);
+                        handleAddConnections2(server);
                       }}
                       disabled={isDisabled}
-                      mutedWhenDisabled
-                      rounded="lg"
-                      weight="semibold"
-                      layout="rowCenter"
-                      gap="2"
-                      scale="sm"
-                      padding="narrow"
                       wrap="nowrap"
-                      border
-                      variant="toolbar"
-                      line="slateDeep"
-                      h="9"
-                      className="dark:text-white"
                     >
                       <Trans id="TKQ7K-" /* Install */ />
-                    </Button>
+                    </StoreInstallButton>
                   </div>
                 )}
-              </SplitRow>
+              </McpsStoreItem>
             ))}
             {onAddNew && !showRow ? (
               <PluginsView
@@ -406,7 +371,7 @@ export function McpStore({
             ) : null}
           </ResponsiveGrid>
         </ContainerBox>
-      </Column>
+      </ScrollingListColumn>
     </Column>
   );
 }

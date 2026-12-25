@@ -9,7 +9,7 @@ import {
   useAzureWhisperAPIKey,
   useAzureWhisperEndpoint,
   useAzureWhisperPrompt,
-  messageFWsBTs,
+  somethingWentWrongMessage,
   RecordingView,
 } from "../Recording.jsx";
 import { DownloadIcon } from "../Dialog.jsx";
@@ -28,16 +28,27 @@ import { useProviders } from "../providers/ProviderSettingsHook.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
-import { Stack } from "../components/ui/Stack.jsx";
+
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
-import { Column } from "../components/ui/Column.jsx";
+
 import { RedSmallNote } from "../components/common/RedSmallNote.jsx";
-import { Button } from "../components/ui/Button.jsx";
+
 import { ActionButton } from "../components/ui/ActionButton.jsx";
 import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { HiddenInput } from "../components/common/HiddenInput.jsx";
-import { Anchor } from "../components/ui/Anchor.jsx";
-import { Box } from "../components/ui/Box.jsx";
+
+import { RecordingActionButton } from "../components/buttons/RecordingActionButton.jsx";
+import { RecordingControlPill } from "../components/layout/RecordingControlPill.jsx";
+import {
+  ListeningCard,
+  ListeningColumn,
+  RecorderButtonFrame,
+  RecorderHint,
+  RecorderLevelRing,
+  TranscribingRow,
+  TranscriptBox,
+  WhisperRecorderDownloadLinkFrame,
+} from "./WhisperRecorderDownloadLinkElements.jsx";
 export function WhisperRecorderDownloadLink({
   onTextAvailable,
   onCancel,
@@ -48,8 +59,8 @@ export function WhisperRecorderDownloadLink({
   const [isRecording, setIsRecording] = useState(false);
   const [showCenteredRow, setShowCenteredRow] = useState(false);
   const [href, setHref] = useState(null);
-  const [text, setText] = useState("");
-  const [state, setState] = useState(null);
+  const [transcript, setTranscript] = useState("");
+  const [errorMessage, setErrorMessage] = useState(null);
   const { i18n } = useLingui();
   const ref = useRef(null);
   const streamRef = useRef(null);
@@ -92,7 +103,7 @@ export function WhisperRecorderDownloadLink({
     await import("../Recorder.js");
   };
   function startRecording() {
-    setState("");
+    setErrorMessage("");
     if (
       transcribeService !== speechRecognitionProviders.OPENAI_WHISPER ||
       openAIAPIKey ||
@@ -126,7 +137,7 @@ export function WhisperRecorderDownloadLink({
             ref.current.onComplete = function (recorder, blob) {
               console.log("Encoding complete");
               if (isMountedRef.current) {
-                el(blob, ref.current.encoding);
+                handleDownload(blob, ref.current.encoding);
               } else {
                 console.log("not mounted, canceling");
               }
@@ -148,13 +159,13 @@ export function WhisperRecorderDownloadLink({
             console.log(error);
           });
       } else
-        setState(
+        setErrorMessage(
           CoreI18n._({
             id: "-IoUcJ" /* Sorry, audio input is not yet supported on your device/browser. */,
           }),
         );
     } else
-      setState(
+      setErrorMessage(
         CoreI18n._({
           id: "1H-Sc2" /* Audio input with OpenAI Whisper requires an OpenAI API Key. Please enter an OpenAI API Key... */,
         }),
@@ -162,7 +173,7 @@ export function WhisperRecorderDownloadLink({
   }
   function stopRecording() {
     if (!streamRef.current) {
-      setState(
+      setErrorMessage(
         CoreI18n._({
           id: "fWsBTs" /* Something went wrong. Please try again. */,
         }),
@@ -174,7 +185,7 @@ export function WhisperRecorderDownloadLink({
     ref.current.finishRecording();
     setIsRecording(false);
   }
-  async function el(blob, encoding, transcriptOptions) {
+  async function handleDownload(blob, encoding, transcriptOptions) {
     setShowCenteredRow(true);
     const groqWhisperModel2 =
       transcribeService === speechRecognitionProviders.GROQ_WHISPER
@@ -211,7 +222,7 @@ export function WhisperRecorderDownloadLink({
           temporary: true,
         });
         if (!blobKey || errorMessage) {
-          setState(errorMessage || i18n._(messageFWsBTs));
+          setErrorMessage(errorMessage || i18n._(somethingWentWrongMessage));
           setShowCenteredRow(false);
           const objectUrl = URL.createObjectURL(blob);
           setHref(objectUrl);
@@ -274,10 +285,10 @@ export function WhisperRecorderDownloadLink({
       }
       if (fetchResult.status >= 400) {
         const responseData = await fetchResult.json();
-        setState(
+        setErrorMessage(
           responseData.userMessage ||
             responseData.error?.message ||
-            i18n._(messageFWsBTs),
+            i18n._(somethingWentWrongMessage),
         );
         setShowCenteredRow(false);
         const objectUrl = URL.createObjectURL(blob);
@@ -285,7 +296,7 @@ export function WhisperRecorderDownloadLink({
         return;
       }
       if (!fetchResult.ok) {
-        setState(i18n._(messageFWsBTs));
+        setErrorMessage(i18n._(somethingWentWrongMessage));
         setShowCenteredRow(false);
         const objectUrl = URL.createObjectURL(blob);
         setHref(objectUrl);
@@ -295,36 +306,22 @@ export function WhisperRecorderDownloadLink({
       if (onTextAvailable)
         onTextAvailable(responseData.text, transcriptOptions);
       else {
-        setText(responseData.text);
+        setTranscript(responseData.text);
         setShowCenteredRow(false);
       }
     } catch (error) {
       console.error(error);
-      setState(i18n._(messageFWsBTs));
+      setErrorMessage(i18n._(somethingWentWrongMessage));
       setShowCenteredRow(false);
       setHref(URL.createObjectURL(blob));
     }
   }
   return (
-    <Column align="center" justify="center" gap="4" fullWidth padding="2">
-      {showCenteredRow || text ? null : isRecording ? (
-        <Box
-          padding="4"
-          textSize="lg"
-          tone="captionGray"
-          className="font-light"
-        >
-          <Stack
-            textAlign="center"
-            my="2"
-            position="relative"
-            isolate
-            padding="1"
-          >
-            <svg
-              viewBox="0 0 100 100"
-              className="w-full h-full absolute top-0 start-0 z-[-1] text-red-500"
-            >
+    <ListeningColumn>
+      {showCenteredRow || transcript ? null : isRecording ? (
+        <ListeningCard>
+          <RecorderButtonFrame>
+            <RecorderLevelRing viewBox="0 0 100 100">
               <circle
                 cx={50}
                 cy={50}
@@ -342,27 +339,18 @@ export function WhisperRecorderDownloadLink({
                   repeatCount={1}
                 />
               </circle>
-            </svg>
-            <Stack
-              layout="inline"
-              align="center"
-              justify="center"
-              padding="6"
-              rounded="full"
-              spaceX="2"
-              transition="all"
-              className="bg-gray-300 dark:bg-zinc-600 dark:hover:bg-zinc-500 hover:bg-gray-200"
-            >
+            </RecorderLevelRing>
+            <RecordingControlPill>
               <MicrophoneIcon className="w-8 h-8 animate-listening" />
-            </Stack>
-          </Stack>
+            </RecordingControlPill>
+          </RecorderButtonFrame>
           <div className=" animate-listening">
             <Trans id="95r17U" /* Listening... */ />
           </div>
           <RecordingView />
-        </Box>
+        </ListeningCard>
       ) : (
-        <Stack tone="captionGray" textSize="sm" padding="4" textAlign="center">
+        <RecorderHint>
           {transcribeService === speechRecognitionProviders.GROQ_WHISPER ? (
             <Trans
               id="NpzMnQ" /* Click Record to start recording audio. Text transcription will be provided by Groq's Whisp... */
@@ -376,51 +364,29 @@ export function WhisperRecorderDownloadLink({
               id="mWkeNy" /* Click Record to start recording audio. Text transcription will be provided by OpenAI's Whi... */
             />
           )}
-        </Stack>
+        </RecorderHint>
       )}
       {showCenteredRow ? (
-        <CenteredRow
-          tone="captionGray"
-          textSize="lg"
-          extraClassName="font-light"
-          padding="4"
-          gap="2"
-        >
+        <TranscribingRow>
           <LoadingSpinner />
           <span>
             <Trans id="fp5rKh" /* Transcribing... */ />
           </span>
-        </CenteredRow>
+        </TranscribingRow>
       ) : null}
-      {text ? (
-        <Stack
-          textAlign="start"
-          py="2"
-          px="4"
-          fill="grayMist"
-          rounded="md"
-          extraClassName="max-w-lg"
-        >
-          {text}
-        </Stack>
-      ) : null}
-      {state ? <RedSmallNote>{state}</RedSmallNote> : null}
+      {transcript ? <TranscriptBox>{transcript}</TranscriptBox> : null}
+      {errorMessage ? <RedSmallNote>{errorMessage}</RedSmallNote> : null}
       {href && (
-        <Anchor
+        <WhisperRecorderDownloadLinkFrame
           data-element-id="whisper-recorder-download-link"
           href={href}
           download={true}
-          layout="row"
-          tone="accentLight"
-          cursor="pointer"
-          underlineOnHover
-          className="disabled:no-underline disabled:cursor-default space-x-1"
         >
           <DownloadIcon size={16} />
           <span>
             <Trans id="uOcnoU" /* Download your recording */ />
           </span>
-        </Anchor>
+        </WhisperRecorderDownloadLinkFrame>
       )}
       <CenteredRow gap="2" wrapItems>
         {isRecording ? (
@@ -441,30 +407,15 @@ export function WhisperRecorderDownloadLink({
                 <Trans id="JmZ_-d" /* Finish */ />
               </span>
             </ActionButton>
-            <Button
+            <RecordingActionButton
               data-element-id="whisper-recorder-cancel-button"
-              rounded="md"
-              weight="medium"
-              layout="inlineRow"
-              gap="2"
-              focusRing
-              scale="base"
-              padding="md"
-              border
-              tone="white"
-              line="transparent"
-              shadow="sm"
-              hoverFill="grayDeep"
-              focusRingColor="gray"
-              disabledFill="gray"
-              className="bg-gray-600"
               onClick={onCancel}
             >
               <TrashIcon className="w-4 h-4" />
               <span>
                 <Trans id="dEgA5A" /* Cancel */ />
               </span>
-            </Button>
+            </RecordingActionButton>
           </>
         ) : showCenteredRow ? null : (
           <ActionButton
@@ -472,7 +423,7 @@ export function WhisperRecorderDownloadLink({
             gap="2"
             scale="base"
             onClick={() => {
-              setText("");
+              setTranscript("");
               setHref(null);
               startRecording();
             }}
@@ -481,7 +432,7 @@ export function WhisperRecorderDownloadLink({
           >
             <CircleSolidIcon className="w-4 h-4" />
             <span>
-              {text || href
+              {transcript || href
                 ? CoreI18n._({
                     id: "GyaNUA" /* Record Again */,
                   })
@@ -515,20 +466,20 @@ export function WhisperRecorderDownloadLink({
             type="file"
             accept=".flac,.mp3,.mp4,.mpeg,.mpga,.m4a,.ogg,.wav,.webm"
             onChange={(event) => {
-              setState("");
+              setErrorMessage("");
               try {
                 const blob = event.target.files[0];
-                el(blob, null, {
+                handleDownload(blob, null, {
                   preventAutoSend: true,
                 });
               } catch (error) {
                 console.error(error);
-                setState(i18n._(messageFWsBTs));
+                setErrorMessage(i18n._(somethingWentWrongMessage));
               }
             }}
           />
         </div>
       )}
-    </Column>
+    </ListeningColumn>
   );
 }

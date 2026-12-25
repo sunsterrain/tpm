@@ -69,7 +69,8 @@ export function useChatComposerCharactersByMessageLimits({
     outputCustomInstructions
   );
   const [voiceAutoSend] = useVoiceAutoSend(false);
-  const [isOpen2, setIsOpen2] = useState(false);
+  const [isModelSettingsDialogOpen, setIsModelSettingsDialogOpen] =
+    useState(false);
   const [automaticTitle] = useAutomaticTitle(true);
   const [contextSummarySettings] = useContextSummarySettings({
     enabled: true,
@@ -82,7 +83,7 @@ export function useChatComposerCharactersByMessageLimits({
   const [edittingIndex, setEdittingIndex] = useState(defaultEdittingIndex);
   const [searchEngine] = useSearchEngine("google");
   const { syncStats } = useSession();
-  const [keyboardShortcuts6] = useKeyboardShortcuts6(keyboardShortcuts);
+  const [customShortcuts] = useKeyboardShortcuts6(keyboardShortcuts);
   const [skippedMessagesCount, setSkippedMessagesCount] = useState(0);
   const [showPlayButton] = useShowPlayButton(false);
   const [autoSpeech] = useAutoSpeech(false);
@@ -114,7 +115,7 @@ export function useChatComposerCharactersByMessageLimits({
   const [hasSeenPromotion, setHasSeenPromotion] = useState(false);
   const [isPromptLibraryOpen, setIsPromptLibraryOpen] = useState(false);
   const [fontSize] = useFontSize2("small");
-  const [isOpen3, setIsOpen3] = useState(false);
+  const [isPinnedMessagesOpen, setIsPinnedMessagesOpen] = useState(false);
   const [webSearchSources, setWebSearchSources] = useState({
     open: false,
     sources: [],
@@ -163,7 +164,7 @@ export function useChatComposerCharactersByMessageLimits({
     contextSummarySettings,
     count: lastMessageMinHeight,
     edittingIndex,
-    enabledPluginsMap2: enabledPluginsMap,
+    enabledPluginsMap,
     enhancedRendering,
     enterToSend,
     exampleChats,
@@ -179,9 +180,9 @@ export function useChatComposerCharactersByMessageLimits({
     inert,
     hasOutputSettings,
     isOpen,
-    isOpen2,
-    isOpen3,
-    keyboardShortcuts6,
+    isModelSettingsDialogOpen,
+    isPinnedMessagesOpen,
+    customShortcuts,
     managed,
     isAnonymousUser,
     metadata,
@@ -204,8 +205,8 @@ export function useChatComposerCharactersByMessageLimits({
     setIsLicenseRequired,
     setInert,
     setIsOpen,
-    setIsOpen2,
-    setIsOpen3,
+    setIsModelSettingsDialogOpen,
+    setIsPinnedMessagesOpen,
     setOutputCustomInstructions,
     setOutputFormat,
     setOutputLanguage,

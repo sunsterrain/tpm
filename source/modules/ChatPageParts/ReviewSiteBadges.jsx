@@ -2,21 +2,15 @@ import "../ChatPage.jsx";
 import { REVIEW_SITE_BADGES } from "../ChatUtilities.jsx";
 import { useLingui } from "@lingui/react";
 import { ContainerBox } from "../components/ui/ContainerBox.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
+
 import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { ReviewSiteGrid } from "./ReviewSiteBadgesElements.jsx";
 export function ReviewSiteBadges({ size = "medium", includeDarkMode = false }) {
   const { _ } = useLingui();
   return (
     <ContainerBox>
-      <Stack
-        layout="grid"
-        align="center"
-        justify="center"
-        gapX="5"
-        columns="2"
-        mx="auto"
-        fitWidth
+      <ReviewSiteGrid
         className={joinClassNames(
           "-mt-5",
           size === "medium" ? "@[650px]:grid-cols-4" : "@[465px]:grid-cols-4",
@@ -57,7 +51,7 @@ export function ReviewSiteBadges({ size = "medium", includeDarkMode = false }) {
             />
           </SplitRow>
         ))}
-      </Stack>
+      </ReviewSiteGrid>
     </ContainerBox>
   );
 }

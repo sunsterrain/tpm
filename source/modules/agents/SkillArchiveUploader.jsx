@@ -31,19 +31,19 @@ function SkillArchiveUploader({
   const [installedPlugins, setInstalledPlugins] = useInstalledPlugins(null);
   const { scheduleSync } = useSession();
   const handleFetchFromGithub = async (githubURL) => {
-    const handleUrlsResult = await handleUrls({
+    const urls = await handleUrls({
       urls: [githubURL],
     });
     return handleFile2({
-      file: handleUrlsResult,
+      file: urls,
     });
   };
   const handleInstallSkill = async (preview) => {
-    const handleMetadataSourceUUID2Result = await handleMetadataSourceUUID2({
+    const metadataSourceUUID = await handleMetadataSourceUUID2({
       metadata: preview.catalogueEntry,
       prebuiltZip: preview.repackagedBlob,
     });
-    if (!handleMetadataSourceUUID2Result)
+    if (!metadataSourceUUID)
       throw Error(
         i18n._({
           id: "ruPS0I" /* Failed to install. Please try again. */,
@@ -51,10 +51,10 @@ function SkillArchiveUploader({
       );
     setInstalledPlugins((previousInstalledPlugins = []) => [
       ...previousInstalledPlugins,
-      handleMetadataSourceUUID2Result,
+      metadataSourceUUID,
     ]);
     scheduleSync();
-    onInstalled?.(handleMetadataSourceUUID2Result);
+    onInstalled?.(metadataSourceUUID);
   };
   return (
     <SkillsAddDialog

@@ -1,5 +1,5 @@
 import { ConfigurableToggleSwitch } from "../../ui/ConfigurableToggleSwitch.jsx";
-import { AlertCircleIcon } from "../../icons/AlertCircleIcon.jsx";
+
 import { CloseIcon } from "../../icons/CloseIcon.jsx";
 import { TabBar } from "../../ui/TabBar.jsx";
 import { ChatSnapshotsList } from "../ChatFilesPanelParts/ChatSnapshotsList.jsx";
@@ -14,12 +14,12 @@ import { localizeExamplesFolderTitle } from "../ExamplesFolderLocalization.jsx";
 import { formatBytes } from "../../ChatUtilities.jsx";
 import { ModelAndProviderIcons } from "../../providers/ModelAndProviderIcons.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
-import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
+
 import { Column } from "../../components/ui/Column.jsx";
 import { Panel } from "../../components/ui/Panel.jsx";
 import { Row } from "../../components/ui/Row.jsx";
 import { WrappingRow } from "../../components/ui/WrappingRow.jsx";
-import { Button } from "../../components/ui/Button.jsx";
+
 import { Text } from "../../components/ui/Text.jsx";
 import { Heading } from "../../components/ui/Heading.jsx";
 import { Paragraph } from "../../components/ui/Paragraph.jsx";
@@ -27,6 +27,20 @@ import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 import { DividedColumn } from "../../components/common/DividedColumn.jsx";
 import { StatPanel } from "../../components/blocks/StatPanel.jsx";
 import { Box } from "../../components/ui/Box.jsx";
+import { ChatInfoRow } from "../../components/layout/ChatInfoRow.jsx";
+import { HintIcon } from "../../components/icons/HintIcon.jsx";
+import { MutedHintIcon } from "../../components/icons/MutedHintIcon.jsx";
+import { ScrollingPane } from "../../components/layout/ScrollingPane.jsx";
+import { StatHeadingRow } from "../../components/layout/StatHeadingRow.jsx";
+import { StatLabel } from "../../components/text/StatLabel.jsx";
+import {
+  ChatFileCount,
+  ChatInfoCloseButton,
+  ClosePanelRow,
+  DisplaySettingsTitle,
+  InfoCountBullet,
+  InfoHintIcon,
+} from "./ChatInfoPanelElements.jsx";
 export function ChatInfoPanel({
   tabs,
   selectedTab,
@@ -80,7 +94,7 @@ export function ChatInfoPanel({
       minHeightZero
       tone="strong"
     >
-      <Row noShrink gap="2" px="4" pt="2">
+      <ClosePanelRow>
         <TabBar
           data-element-id="chat-info-tab-list"
           tabList={tabs}
@@ -88,23 +102,18 @@ export function ChatInfoPanel({
           setSelectedTab={setSelectedTab}
           className="min-w-0 flex-1"
         />
-        <Button
+        <ChatInfoCloseButton
           data-element-id="chat-info-close-button"
           type="button"
           onClick={onClose}
           aria-label={CoreI18n._({
             id: "mO95sp" /* Close panel */,
           })}
-          rounded="lg"
-          layout="rowCenter"
-          box="9"
-          noShrink
-          hoverFill="glassSoft"
         >
           <CloseIcon className="h-5 w-5" />
-        </Button>
-      </Row>
-      <Stack minHeightZero grow overflow="yAuto" scrollbar padding="4">
+        </ChatInfoCloseButton>
+      </ClosePanelRow>
+      <ScrollingPane padding="4">
         {selectedTab.id === "history" ? (
           <ChatSnapshotsList
             chatID={chatID}
@@ -128,10 +137,8 @@ export function ChatInfoPanel({
             onDownload={handleDownload}
             onDelete={onDeleteAttachment}
             onOpenMessage={(event) => {
-              let attachmentID;
               const messageUUID =
                 event.messageUUID ||
-                ((attachmentID = event.attachmentID),
                 listMessageEntries({
                   messages,
                 }).find(({ message }) =>
@@ -148,10 +155,10 @@ export function ChatInfoPanel({
                       item.some(
                         (contentPart) =>
                           contentPart?.type === ATTACHMENT_REF_TYPE &&
-                          contentPart.id === attachmentID,
+                          contentPart.id === event.attachmentID,
                       ),
                   ),
-                )?.message.uuid);
+                )?.message.uuid;
               if (messageUUID) {
                 if (onMessageSelected) {
                   onMessageSelected(messageUUID);
@@ -176,14 +183,14 @@ export function ChatInfoPanel({
                 containerClassName="leading-6 text-base font-semibold flex items-center gap-2"
               />
               {currentFolder ? (
-                <WrappingRow textSize="sm" align="center" gap="2" tone="soft">
+                <ChatInfoRow>
                   <span>
                     <Trans id="kNqMMd" /* Folder */ />:
                   </span>
                   <Paragraph weight="medium" tone="strong">
                     {localizeExamplesFolderTitle(currentFolder)}
                   </Paragraph>
-                </WrappingRow>
+                </ChatInfoRow>
               ) : null}
               {createdAt ? (
                 <WrappingRow tone="soft" align="center" gap="2">
@@ -206,12 +213,12 @@ export function ChatInfoPanel({
                 </WrappingRow>
               ) : null}
               {selectedMultimodelIDs.length > 1 ? null : (
-                <WrappingRow textSize="sm" align="center" gap="2" tone="soft">
+                <ChatInfoRow>
                   <p>
                     <Trans id="Xi_nPV" /* Current context length */ />:
                   </p>
                   <Row tone="strong" gap="1" weight="medium">
-                    <CenteredRow
+                    <InfoCountBullet
                       style={
                         showContextLengthIndicator
                           ? {
@@ -219,10 +226,6 @@ export function ChatInfoPanel({
                             }
                           : undefined
                       }
-                      rounded="full"
-                      padding="1"
-                      box="4"
-                      className="bg-slate-300"
                     />
                     <Trans
                       id="BnhXW8"
@@ -234,7 +237,7 @@ export function ChatInfoPanel({
                       ({currentContextLengthPercent}%)
                     </Text>
                   </Row>
-                </WrappingRow>
+                </ChatInfoRow>
               )}
             </Column>
             <Stack fullWidth space="2">
@@ -257,9 +260,9 @@ export function ChatInfoPanel({
                   </Text>
                 </StatPanel>
                 <Panel layout="column" gap="2">
-                  <Paragraph scale="sm" tone="soft" layout="row" gap="1">
+                  <StatLabel>
                     <Trans id="22YcmH" /* Total tokens cached */ />
-                  </Paragraph>
+                  </StatLabel>
                   {estimatedCost?.totalCachedTokens ? (
                     <Paragraph tone="strong" weight="semibold" scale="base">
                       {getLocaleString(estimatedCost?.totalCachedTokens)}
@@ -278,7 +281,7 @@ export function ChatInfoPanel({
                         tone="soft"
                       >
                         <Trans id="NoNwIX" /* Inactive */ />
-                        <AlertCircleIcon className="sm:inline-block hidden w-4 h-4 shrink-0" />
+                        <HintIcon />
                       </Row>
                     ) : (
                       <Row
@@ -295,7 +298,7 @@ export function ChatInfoPanel({
                         tone="soft"
                       >
                         0
-                        <AlertCircleIcon className="sm:inline-block hidden w-4 h-4 shrink-0" />
+                        <HintIcon />
                       </Row>
                     )
                   ) : (
@@ -313,7 +316,7 @@ export function ChatInfoPanel({
                       tone="soft"
                     >
                       0
-                      <AlertCircleIcon className="sm:inline-block hidden w-3.5 h-3.5 shrink-0" />
+                      <InfoHintIcon />
                     </Row>
                   )}
                 </Panel>
@@ -326,9 +329,9 @@ export function ChatInfoPanel({
                 ) : null}
                 {isTemporaryChat ? null : (
                   <Panel layout="column" gap="2">
-                    <Paragraph scale="sm" tone="soft" layout="row" gap="1">
+                    <StatLabel>
                       <Trans id="ytTeWV" /* Estimated size */ />
-                    </Paragraph>
+                    </StatLabel>
                     <Box tone="strong" textSize="base" weight="semibold">
                       {count ? formatBytes(count) : 0}
                     </Box>
@@ -336,23 +339,18 @@ export function ChatInfoPanel({
                 )}
                 {showCostEstimation && estimatedCost?.totalCostUSD > 0 ? (
                   <Panel layout="column" gap="2">
-                    <Paragraph scale="sm" tone="soft" layout="row" gap="1">
+                    <StatLabel>
                       <Trans id="OPndva" /* Estimated cost */ />
-                    </Paragraph>
-                    <Row
+                    </StatLabel>
+                    <StatHeadingRow
                       data-tooltip-id="global"
                       data-tooltip-content={CoreI18n._({
                         id: "8MKAc9" /* Cost are estimated and will not be 100% accurate. Please refer to the billing section of y... */,
                       })}
-                      gap="1"
-                      fitWidth
-                      cursor="default"
-                      weight="semibold"
-                      textSize="base"
                     >
                       <Text tone="strong">{`$${(estimatedCost?.totalCostUSD || 0).toFixed(4).toLocaleString()}`}</Text>
-                      <AlertCircleIcon className="sm:inline-block hidden w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400" />
-                    </Row>
+                      <MutedHintIcon />
+                    </StatHeadingRow>
                   </Panel>
                 ) : null}
               </ResponsiveGrid>
@@ -366,27 +364,21 @@ export function ChatInfoPanel({
                   </Text>
                 </Heading>
                 <DividedColumn>
-                  {usedModels.map((item) => (
-                    <Row padding="2" gap="2" key={item.id}>
+                  {usedModels.map((usedModel) => (
+                    <Row padding="2" gap="2" key={usedModel.id}>
                       <ModelAndProviderIcons
-                        model={item.id}
+                        model={usedModel.id}
                         size="size6"
-                        defaultURL={item.iconUrl}
+                        defaultURL={usedModel.iconUrl}
                       />
-                      <Text
-                        grow
-                        minZero
-                        flex
-                        className="flex-wrap items-baseline"
-                        gap="1"
-                      >
+                      <ChatFileCount>
                         <Text breakWords minZero>
-                          {item?.title}
+                          {usedModel?.title}
                         </Text>
                         <Text scale="sm" tone="soft" truncate>
-                          ({item?.modelID || item?.id})
+                          ({usedModel?.modelID || usedModel?.id})
                         </Text>
-                      </Text>
+                      </ChatFileCount>
                     </Row>
                   ))}
                 </DividedColumn>
@@ -396,9 +388,9 @@ export function ChatInfoPanel({
         ) : (
           <Column gap="6">
             <Column gap="1">
-              <h1 className="leading-6 w-full text-base font-semibold flex items-center justify-between gap-2">
+              <DisplaySettingsTitle>
                 <Trans id="lLeEP7" /* Display settings */ />
-              </h1>
+              </DisplaySettingsTitle>
               <Paragraph scale="sm" tone="soft">
                 <Trans id="nPWFGn" /* These settings apply to all chats */ />
               </Paragraph>
@@ -436,7 +428,7 @@ export function ChatInfoPanel({
             </Column>
           </Column>
         )}
-      </Stack>
+      </ScrollingPane>
     </Column>
   );
 }

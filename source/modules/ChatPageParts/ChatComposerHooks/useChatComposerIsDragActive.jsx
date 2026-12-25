@@ -22,7 +22,7 @@ export function useChatComposerIsDragActive({
   fallbackModel,
   fileUploadMaxTokens,
   inert,
-  keyboardShortcuts6,
+  customShortcuts,
   managed,
   messages,
   persisted,
@@ -69,7 +69,7 @@ export function useChatComposerIsDragActive({
   );
   const options = {
     ...keyboardShortcuts,
-    ...keyboardShortcuts6,
+    ...customShortcuts,
   };
   const { getRootProps, isDragActive } = useDropzone({
     onDrop: useCallback(
@@ -111,7 +111,7 @@ export function useChatComposerIsDragActive({
   }, [closePanel, focusTextInput]);
   const usesManagedKeysOnly = managed && !allowUserAPIKey;
   const canUseOwnKeys = !usesManagedKeysOnly;
-  const canUseOwnKeys2 = !usesManagedKeysOnly;
+  const canUseOwnKeysInChat = !usesManagedKeysOnly;
   const lastMessage = messages[messages.length - 1];
   const isMultiModel = selectedMultimodelIDs.length > 1;
   const isMultiModelResponseShown =
@@ -140,7 +140,7 @@ export function useChatComposerIsDragActive({
     isFirstRender,
     usesManagedKeysOnly,
     canUseOwnKeys,
-    canUseOwnKeysInChat: canUseOwnKeys2,
+    canUseOwnKeysInChat,
     isMultiModel,
     isMultiModelResponseShown,
     lastMessage,

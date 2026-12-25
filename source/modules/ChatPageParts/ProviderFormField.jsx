@@ -13,13 +13,22 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
-import { FieldLabel } from "../components/ui/FieldLabel.jsx";
+
 import { Text } from "../components/ui/Text.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
-import { Field } from "../components/ui/Field.jsx";
-import { Button } from "../components/ui/Button.jsx";
-import { Anchor } from "../components/ui/Anchor.jsx";
-import { Box } from "../components/ui/Box.jsx";
+
+import { GuideIconLink } from "../components/text/GuideIconLink.jsx";
+import { ProviderFieldLabel } from "../components/fields/ProviderFieldLabel.jsx";
+import {
+  ChangeSection,
+  OptionalSettingsGroup,
+  ProviderFieldHint,
+  ProviderFormFieldProviderFieldLabel,
+  ProviderSettingsFormChangeButton,
+  ProviderSettingsFormField,
+  ProviderSettingsFormFieldItem,
+  ProviderSettingsFormOptionalFieldsButton,
+} from "./ProviderFormFieldElements.jsx";
 export function ProviderFormField({
   provider,
   settings,
@@ -70,24 +79,13 @@ export function ProviderFormField({
         ? !!draftSetting
         : !!(typeof setting2 == "boolean" ? setting2 : setting.defaultValue);
       return (
-        <Stack
+        <ProviderSettingsFormFieldItem
           data-element-id="provider-settings-form-field-item"
           data-element-key={setting.name}
-          layout="row"
-          align="center"
-          gap="3"
-          py="2"
           key={setting.name}
         >
           <Column grow>
-            <FieldLabel
-              htmlFor={provider.id + setting.name}
-              tone="strong"
-              scale="sm"
-              weight="semibold"
-              leading="5"
-              className="antialiased"
-            >
+            <ProviderFieldLabel htmlFor={provider.id + setting.name}>
               {handleI18nText({
                 i18n,
                 text: setting.label,
@@ -97,19 +95,14 @@ export function ProviderFormField({
                   *
                 </Text>
               ) : null}
-            </FieldLabel>
+            </ProviderFieldLabel>
             {setting.description ? (
-              <Paragraph
-                scale="xs"
-                tone="body"
-                leading="5"
-                className="text-balance"
-              >
+              <ProviderFieldHint>
                 {handleI18nText({
                   i18n,
                   text: setting.description,
                 })}
-              </Paragraph>
+              </ProviderFieldHint>
             ) : null}
           </Column>
           <ConfigurableToggleSwitch
@@ -117,14 +110,14 @@ export function ProviderFormField({
             ariaLabel={setting.label}
             locked={disabled}
             enabled={enabled}
-            setEnabled={(enabled) =>
+            setEnabled={(inputValue) =>
               handleSettingFieldChange({
                 field: setting.name,
-                inputValue: enabled,
+                inputValue,
               })
             }
           />
-        </Stack>
+        </ProviderSettingsFormFieldItem>
       );
     }
     return (
@@ -134,14 +127,8 @@ export function ProviderFormField({
         layout="column"
         key={setting.name}
       >
-        <FieldLabel
+        <ProviderFormFieldProviderFieldLabel
           htmlFor={provider.id + setting.name}
-          tone="strong"
-          scale="sm"
-          weight="semibold"
-          gap="2"
-          leading="5"
-          className="flex items-center antialiased"
         >
           <span>
             {handleI18nText({
@@ -155,15 +142,11 @@ export function ProviderFormField({
             ) : null}
           </span>
           {provider.guideURL && showGuideURL ? (
-            <Anchor
+            <GuideIconLink
               data-element-id="provider-settings-form-guide-link"
               href={provider.guideURL}
               target="_blank"
               rel="noopener noreferrer"
-              tone="faint"
-              hoverTone="accentLight"
-              noShrink
-              transition="colors"
               data-tooltip-id="global"
               data-tooltip-content={CoreI18n._({
                 id: "R70oN4" /* Learn how to get your API key */,
@@ -173,9 +156,9 @@ export function ProviderFormField({
               })}
             >
               <ExternalLinkIcon width={14} height={14} />
-            </Anchor>
+            </GuideIconLink>
           ) : null}
-        </FieldLabel>
+        </ProviderFormFieldProviderFieldLabel>
         {setting.description ? (
           <Paragraph scale="xs" tone="body" leading="5">
             {handleI18nText({
@@ -185,70 +168,40 @@ export function ProviderFormField({
           </Paragraph>
         ) : null}
         {isMissing ? (
-          <Stack
-            textSize="field"
-            tone="strong"
-            layout="row"
-            align="center"
-            gap="2"
-            fullWidth
-            minZero
-            rounded="xl"
-            textAlign="start"
-            mt="2"
-            px="3"
-            py="2"
-            overflow="hidden"
-            bordered
-            line="medium"
-            h="11"
-            growToFill
-            className="cursor-text bg-slate-200/60 dark:bg-white/10 placeholder:text-slate-400 dark:placeholder:text-slate-400 focus:ring-blue-600 focus:ring-2 border-none focus:ring-inset dark:border-gray-500 dark:bg-zinc-700"
-          >
+          <ChangeSection>
             <Text dir="ltr" truncate>
               {maskSecretResult}
             </Text>
             {isMissing2 ? (
-              <Button
+              <ProviderSettingsFormChangeButton
                 data-element-id="provider-settings-form-change-button"
                 type="button"
                 disabled={disabled}
-                onClick={() =>
-                  (({ field, isPassword }) => {
+                onClick={() => {
+                  const startEditingSecretField = ({ field, isPassword }) => {
                     onSettingFieldChange?.(
                       field,
                       isPassword ? "" : settings?.[field] || "",
                     );
-                  })({
+                  };
+                  return startEditingSecretField({
                     field: setting.name,
                     isPassword: matches,
-                  })
-                }
-                wrap="nowrap"
-                tone="accentLight"
-                fadedWhenDisabled
-                ms="auto"
+                  });
+                }}
                 underlineOnHover={!disabled}
               >
                 <Trans id="o-XJ9D" /* Change */ />
-              </Button>
+              </ProviderSettingsFormChangeButton>
             ) : null}
-          </Stack>
+          </ChangeSection>
         ) : (
           <Row mt="2" gap="2" align="none">
-            <Field
+            <ProviderSettingsFormField
               dir="ltr"
               data-element-id="provider-settings-form-field-input"
               id={provider.id + setting.name}
               ref={autoFocus ? ref : null}
-              variant="inset"
-              rounded="xl"
-              layout="plain"
-              padding="x4"
-              fullWidth
-              text="sm"
-              h="11"
-              className="placeholder:opacity-50"
               value={draftSetting2}
               onChange={(event) =>
                 handleSettingFieldChange({
@@ -267,13 +220,14 @@ export function ProviderFormField({
                 data-element-id="provider-settings-form-cancel-edit-button"
                 type="button"
                 disabled={disabled}
-                onClick={() =>
-                  (({ field }) => {
+                onClick={() => {
+                  const cancelEditingSecretField = ({ field }) => {
                     onSettingFieldChange?.(field, null);
-                  })({
+                  };
+                  return cancelEditingSecretField({
                     field: setting.name,
-                  })
-                }
+                  });
+                }}
                 theme="slate"
                 className="h-11"
               >
@@ -299,23 +253,14 @@ export function ProviderFormField({
       </Stack>
       {optionalSettings.length > 0 ? (
         <Stack space="2">
-          <Button
+          <ProviderSettingsFormOptionalFieldsButton
             data-element-id="provider-settings-form-optional-fields-button"
             type="button"
             onClick={() =>
               setShowChevronUpIcon((previousFlag) => !previousFlag)
             }
             disabled={disabled}
-            weight="semibold"
-            layout="row"
-            gap="2"
-            transition="colors"
-            scale="xs"
-            antialiased
-            tone="accent"
-            fadedWhenDisabled
             underlineOnHover={!disabled}
-            className="dark:text-blue-500"
           >
             <span>
               {showChevronUpIcon ? (
@@ -334,24 +279,16 @@ export function ProviderFormField({
             ) : (
               <ChevronDownIcon width={12} height={12} />
             )}
-          </Button>
+          </ProviderSettingsFormOptionalFieldsButton>
           {showChevronUpIcon ? (
-            <Box
-              space="4"
-              pt="2"
-              line="slateLight"
-              ps="4"
-              ms="1.5"
-              sideLine="start"
-              className="dark:border-slate-800"
-            >
+            <OptionalSettingsGroup>
               {optionalSettings.map((optionalSetting) =>
                 renderStack({
                   setting: optionalSetting,
                   required: false,
                 }),
               )}
-            </Box>
+            </OptionalSettingsGroup>
           ) : null}
         </Stack>
       ) : null}

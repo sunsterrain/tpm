@@ -24,13 +24,29 @@ import { Tooltip } from "react-tooltip";
 import { Trans } from "@lingui/react";
 import { AgentMemoriesPopover } from "./AgentMemoriesPopover.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+
 import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Box } from "../components/ui/Box.jsx";
 import { DialogTitleText } from "../components/ui/DialogTitleText.jsx";
+import { TruncatedTitle } from "../components/text/TruncatedTitle.jsx";
+import {
+  ChangeAiAgentColumn,
+  ChangeAiAgentSection,
+  CharacterCardDescription,
+  CharacterDescription,
+  CharacterDetailLabel,
+  CharacterDetailRow,
+  CharacterDetailValue,
+  CharacterWarningMark,
+  CurrentCharacterCard,
+  CurrentCharacterDescriptionText,
+  CurrentCharacterDetailsButton,
+  CurrentCharacterHeader,
+  MappedRow,
+} from "./CurrentCharacterElements.jsx";
 export function CurrentCharacter({
   character,
   installedPlugins = [],
@@ -59,11 +75,11 @@ export function CurrentCharacter({
           .sort((left, right) =>
             (left.id || left.uuid).localeCompare(right.id || right.uuid),
           )
-          .map((item) => {
+          .map((assignedPlugin) => {
             const found = installedPlugins.find((installedPlugin) =>
-              item.uuid
-                ? installedPlugin.uuid === item.uuid
-                : installedPlugin.id === item.id,
+              assignedPlugin.uuid
+                ? installedPlugin.uuid === assignedPlugin.uuid
+                : installedPlugin.id === assignedPlugin.id,
             );
             const matches = found?.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL";
             const unsupportedModelNames = found
@@ -82,20 +98,20 @@ export function CurrentCharacter({
                   )
                   .join(", ")
               : "";
-            const matches2 =
+            const available =
               checkPluginsAvailable === false ||
               !!(found && !unsupportedModelNames);
             return {
-              assignedPlugin: item,
+              assignedPlugin,
               unsupportedModelNames,
-              available: matches2,
+              available,
               label:
                 found?.title ||
-                item.title ||
+                assignedPlugin.title ||
                 i18n._({
                   id: "5mmL3y" /* Unknown plugin */,
                 }),
-              key: item.uuid || item.id,
+              key: assignedPlugin.uuid || assignedPlugin.id,
             };
           })
       : [];
@@ -105,19 +121,13 @@ export function CurrentCharacter({
       id: "wNkqsH" /* Some assigned plugins aren't available. Open the details to see why. */,
     });
     return (
-      <Stack
+      <CurrentCharacterHeader
         data-element-id="current-character"
-        mx="auto"
-        mb="4"
-        layout="row"
-        fullWidth
-        align="center"
-        gap="1"
         style={{
           maxWidth: contentWidth,
         }}
       >
-        <Stack
+        <CurrentCharacterDetailsButton
           role="button"
           tabIndex={0}
           data-element-id="current-character-details-button"
@@ -132,55 +142,32 @@ export function CurrentCharacter({
               onOpenDetails?.();
             }
           }}
-          layout="row"
-          align="center"
-          gap="3"
-          grow
-          minZero
-          padding="2"
-          rounded="xl"
-          textAlign="start"
-          transition="colors"
-          className="sm:hover:bg-slate-900/5 active:bg-slate-900/10 focus-visible:outline-blue-600 sm:dark:hover:bg-white/5 dark:active:bg-white/10"
         >
           <ResolvedImageAndCharacterAvatar
             character={character}
             size="size10"
           />
           <Text minZero>
-            <Text block truncate scale="base" weight="semibold" tone="strong">
+            <TruncatedTitle block scale="base">
               {character.title}
-            </Text>
+            </TruncatedTitle>
             {character.description ? (
-              <Text
-                data-element-id="current-character-description"
-                block
-                truncate
-                scale="sm"
-                tone="body"
-              >
+              <CurrentCharacterDescriptionText data-element-id="current-character-description">
                 {character.description}
-              </Text>
+              </CurrentCharacterDescriptionText>
             ) : null}
           </Text>
           {hasUnavailablePlugins ? (
-            <Text
-              role="img"
-              aria-label={unavailableMessage}
-              ms="auto"
-              noShrink
-              padding="1"
-              tone="danger"
-            >
+            <CharacterWarningMark role="img" aria-label={unavailableMessage}>
               <Account_WidthHeightView5
                 className="h-4 w-4"
                 aria-hidden="true"
               />
-            </Text>
+            </CharacterWarningMark>
           ) : null}
-        </Stack>
+        </CurrentCharacterDetailsButton>
         {length > 0 ? <AgentMemoriesPopover memories={memories} /> : null}
-      </Stack>
+      </CurrentCharacterHeader>
     );
   }
   const mapped = items.map(
@@ -237,8 +224,8 @@ export function CurrentCharacter({
         id: "NKHjNY" /* Browser TTS */,
       }),
     };
-    const length2 = character.trainingFiles?.length || 0;
-    const length3 = character.dynamicContextEndpoints?.length || 0;
+    const trainingFilesCount = character.trainingFiles?.length || 0;
+    const dynamicContextCount = character.dynamicContextEndpoints?.length || 0;
     const filtered = [
       {
         id: "model",
@@ -301,7 +288,7 @@ export function CurrentCharacter({
       },
       {
         id: "knowledge",
-        isVisible: length2 > 0,
+        isVisible: trainingFilesCount > 0,
         icon: DocumentIcon,
         label: i18n._({
           id: "Ev5qq2" /* Knowledge */,
@@ -310,14 +297,14 @@ export function CurrentCharacter({
           <Trans
             id="eOaMCc"
             /* {trainingFilesCount} files */ values={{
-              trainingFilesCount: length2,
+              trainingFilesCount,
             }}
           />
         ),
       },
       {
         id: "dynamic-context",
-        isVisible: length3 > 0,
+        isVisible: dynamicContextCount > 0,
         icon: DisconnectedPlugIcon,
         label: i18n._({
           id: "tonI3H" /* Dynamic context */,
@@ -326,7 +313,7 @@ export function CurrentCharacter({
           <Trans
             id="4GciMC"
             /* {dynamicContextCount} sources */ values={{
-              dynamicContextCount: length3,
+              dynamicContextCount,
             }}
           />
         ),
@@ -390,15 +377,9 @@ export function CurrentCharacter({
               {character.title}
             </DialogTitleText>
             {character.description ? (
-              <Box
-                data-element-id="current-character-description"
-                tone="body"
-                textSize="sm"
-                mt="1"
-                preLine
-              >
+              <CharacterDescription data-element-id="current-character-description">
                 {character.description}
-              </Box>
+              </CharacterDescription>
             ) : null}
           </Stack>
         </Row>
@@ -407,29 +388,13 @@ export function CurrentCharacter({
             {filtered.map((item) => {
               const _Viewt = item.icon;
               return (
-                <Row align="start" gap="3" py="1.5" textSize="sm" key={item.id}>
-                  <Stack
-                    tone="body"
-                    layout="row"
-                    align="center"
-                    gap="2"
-                    noShrink
-                    className="min-h-6 w-36"
-                  >
+                <CharacterDetailRow key={item.id}>
+                  <CharacterDetailLabel>
                     <_Viewt className="h-4 w-4 shrink-0" />
                     <span>{item.label}</span>
-                  </Stack>
-                  <Stack
-                    tone="strong"
-                    layout="row"
-                    align="center"
-                    grow
-                    minZero
-                    className="min-h-6"
-                  >
-                    {item.value}
-                  </Stack>
-                </Row>
+                  </CharacterDetailLabel>
+                  <CharacterDetailValue>{item.value}</CharacterDetailValue>
+                </CharacterDetailRow>
               );
             })}
           </Column>
@@ -438,17 +403,8 @@ export function CurrentCharacter({
     );
   }
   return (
-    <Stack
-      data-element-id="current-character"
-      padding="4"
-      layout="row"
-      align="center"
-      justify="center"
-      mb="8"
-      maxWidth="lg"
-      mx="auto"
-    >
-      <Column align="center" justify="center" gap="4" antialiased>
+    <CurrentCharacterCard data-element-id="current-character">
+      <ChangeAiAgentColumn>
         <ResolvedImageAndCharacterAvatar character={character} size="default" />
         <Stack textAlign="center">
           <div className={showResetButtons ? "md:px-20" : ""}>
@@ -457,14 +413,7 @@ export function CurrentCharacter({
                 {character.title}
               </Stack>
               {showResetButtons ? (
-                <Stack
-                  layout="row"
-                  align="center"
-                  justify="center"
-                  mtMd="0"
-                  mt="1"
-                  className="md:absolute md:start-full md:top-1/2 md:ms-1.5 md:-translate-y-1/2"
-                >
+                <ChangeAiAgentSection>
                   {allowChange ? (
                     <button
                       type="button"
@@ -497,29 +446,16 @@ export function CurrentCharacter({
                   >
                     <HistoryRefreshIcon className="w-5 h-5 md:w-4 md:h-4" />
                   </button>
-                </Stack>
+                </ChangeAiAgentSection>
               ) : null}
             </Stack>
           </div>
           {character.description ? (
-            <Box
-              data-element-id="current-character-description"
-              tone="body"
-              textSize="sm"
-              mt="2"
-              preLine
-            >
+            <CharacterCardDescription data-element-id="current-character-description">
               {character.description}
-            </Box>
+            </CharacterCardDescription>
           ) : null}
-          <CenteredRow
-            mt="3"
-            gapX="4"
-            gapY="1.5"
-            wrapItems
-            className="empty:hidden"
-            cursor="default"
-          >
+          <MappedRow>
             {mapped}
             {isMissing ? (
               <Box
@@ -540,9 +476,9 @@ export function CurrentCharacter({
             {length > 0 ? (
               <AgentMemoriesPopover memories={memories} showCount={true} />
             ) : null}
-          </CenteredRow>
+          </MappedRow>
         </Stack>
-      </Column>
-    </Stack>
+      </ChangeAiAgentColumn>
+    </CurrentCharacterCard>
   );
 }

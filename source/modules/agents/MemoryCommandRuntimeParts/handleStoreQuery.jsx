@@ -1,4 +1,8 @@
-import { DEFAULT_MEMORY_QUERY_LIMIT, f, c } from "../MemoryCommandRuntime.jsx";
+import {
+  DEFAULT_MEMORY_QUERY_LIMIT,
+  filterMemoriesByScopes,
+  getMemoryTitleAndDescription,
+} from "../MemoryCommandRuntime.jsx";
 import { handleTextQuery } from "./handleTextQuery.jsx";
 export const handleStoreQuery = ({
   store,
@@ -9,7 +13,7 @@ export const handleStoreQuery = ({
 }) => {
   const trimmed = String(query || "").trim();
   if (!trimmed) return [];
-  let items = f({
+  let items = filterMemoriesByScopes({
     store,
     scopes,
   });
@@ -19,7 +23,7 @@ export const handleStoreQuery = ({
   const lowerCased = trimmed.toLowerCase();
   const matchingMemories = [];
   for (const memory of items) {
-    const { title, description } = c(memory);
+    const { title, description } = getMemoryTitleAndDescription(memory);
     const detail = memory.detail;
     if (
       !`${title}
@@ -29,7 +33,7 @@ ${detail}`
     )
       continue;
     const isDetailMatch = detail.toLowerCase().includes(lowerCased);
-    const handleTextQueryResult = handleTextQuery({
+    const textQuery = handleTextQuery({
       text: isDetailMatch ? detail : title,
       query: trimmed,
     });
@@ -40,10 +44,10 @@ ${detail}`
       scope: memory.scope,
       ...(isDetailMatch
         ? {
-            line: handleTextQueryResult.line,
+            line: textQuery.line,
           }
         : {}),
-      snippet: isDetailMatch ? handleTextQueryResult.snippet : title,
+      snippet: isDetailMatch ? textQuery.snippet : title,
     });
     if (matchingMemories.length >= limit) break;
   }

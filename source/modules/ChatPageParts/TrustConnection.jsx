@@ -1,8 +1,7 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { StyledTextInput } from "../ui/StyledTextInput.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import { WarningTriangleIcon } from "../icons/WarningTriangleIcon.jsx";
-import { ShieldIcon } from "../icons/ShieldIcon.jsx";
+
 import {
   TRUST_CONNECTION_EXPIRED_ERRORS,
   handlePathBody,
@@ -24,6 +23,8 @@ import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { WarningAlert } from "../components/blocks/WarningAlert.jsx";
+import { InlineWarningIcon } from "../components/icons/InlineWarningIcon.jsx";
+import { TrustShieldIcon } from "../components/icons/TrustShieldIcon.jsx";
 export function TrustConnection({
   maskedEmail,
   connectionType,
@@ -35,7 +36,7 @@ export function TrustConnection({
   const [code, setCode] = useState("");
   const [readOnly, setReadOnly] = useState(false);
   const [isResending, setIsResending] = useState(false);
-  const [text, setText] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
   const [resendNotice, setResendNotice] = useState("");
   const [isExpired, setIsExpired] = useState(false);
   const styledTextInputRef = useRef(null);
@@ -45,7 +46,7 @@ export function TrustConnection({
   const genericErrorText = translate({
     id: "fWsBTs" /* Something went wrong. Please try again. */,
   });
-  const _10Result =
+  const connectionKind =
     connectionType === "sso"
       ? translate({
           id: "YEOVrT" /* SAML SSO */,
@@ -61,49 +62,49 @@ export function TrustConnection({
     if (TRUST_CONNECTION_EXPIRED_ERRORS.includes(json?.error)) {
       setIsExpired(true);
     }
-    setText(json?.userMessage || genericErrorText);
+    setErrorMessage(json?.userMessage || genericErrorText);
   };
   const handleSubmit = async (event) => {
     event.preventDefault();
     if (_) {
       setReadOnly(true);
-      setText("");
+      setErrorMessage("");
       setResendNotice("");
       try {
-        const handlePathBodyResult = await handlePathBody({
+        const pathBody = await handlePathBody({
           path: "/verify",
           body: {
             code,
           },
         });
-        if (!handlePathBodyResult.ok) {
-          updateText(handlePathBodyResult);
+        if (!pathBody.ok) {
+          updateText(pathBody);
           styledTextInputRef.current?.select();
           setReadOnly(false);
           return;
         }
         onVerified({
-          redirectPath: handlePathBodyResult.json.redirectPath || null,
-          mfaRequired: !!handlePathBodyResult.json.mfaRequired,
+          redirectPath: pathBody.json.redirectPath || null,
+          mfaRequired: !!pathBody.json.mfaRequired,
         });
       } catch (error) {
         console.error(error);
-        setText(genericErrorText);
+        setErrorMessage(genericErrorText);
         setReadOnly(false);
       }
     }
   };
   const handleClick = async () => {
     setIsResending(true);
-    setText("");
+    setErrorMessage("");
     setResendNotice("");
     try {
-      const handlePathBodyResult = await handlePathBody({
+      const pathBody = await handlePathBody({
         path: "/send",
         body: {},
       });
-      if (!handlePathBodyResult.ok) {
-        updateText(handlePathBodyResult);
+      if (!pathBody.ok) {
+        updateText(pathBody);
         return;
       }
       setCode("");
@@ -115,7 +116,7 @@ export function TrustConnection({
       styledTextInputRef.current?.focus();
     } catch (error) {
       console.error(error);
-      setText(genericErrorText);
+      setErrorMessage(genericErrorText);
     } finally {
       setIsResending(false);
     }
@@ -123,10 +124,7 @@ export function TrustConnection({
   return (
     <Stack data-element-id="login-connection-trust-panel" my="4">
       <Row mb="4" align="start" gap="3">
-        <ShieldIcon
-          className="mt-0.5 h-5 w-5 shrink-0 text-slate-500 dark:text-slate-400"
-          aria-hidden="true"
-        />
+        <TrustShieldIcon aria-hidden="true" />
         <FormTitle>
           <Trans id="6uNoaV" /* Confirm it's you */ />
         </FormTitle>
@@ -134,7 +132,7 @@ export function TrustConnection({
       {isExpired ? (
         <div>
           <WarningAlert className={joinClassNames(WARNING_NOTICE_CLASS)}>
-            <span>{text}</span>
+            <span>{errorMessage}</span>
           </WarningAlert>
           <ThemedButton
             data-element-id="login-connection-trust-start-over-button"
@@ -165,7 +163,7 @@ export function TrustConnection({
               id="Q_P2Af"
               /* This is your first sign-in with <0>{connectionName}</0> ({connectionKind}). To keep your a... */ values={{
                 connectionName,
-                connectionKind: _10Result,
+                connectionKind,
                 maskedEmail,
               }}
               components={{
@@ -192,9 +190,9 @@ export function TrustConnection({
             spellCheck={false}
             placeholder="12345678"
             aria-describedby={
-              text ? `${descriptionID} ${errorID}` : descriptionID
+              errorMessage ? `${descriptionID} ${errorID}` : descriptionID
             }
-            aria-invalid={!!text || undefined}
+            aria-invalid={!!errorMessage || undefined}
             className="font-mono tracking-widest"
             value={code}
             readOnly={readOnly}
@@ -214,7 +212,7 @@ export function TrustConnection({
             </TextLinkButton>
           </Column>
           <div aria-live="polite">
-            {text ? (
+            {errorMessage ? (
               <Row
                 id={errorID}
                 role="alert"
@@ -223,13 +221,13 @@ export function TrustConnection({
                 mt="2"
                 className={joinClassNames(ERROR_NOTICE_CLASS)}
               >
-                <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
+                <InlineWarningIcon />
                 <Stack minZero grow>
-                  {text}
+                  {errorMessage}
                 </Stack>
               </Row>
             ) : null}
-            {resendNotice && !text ? (
+            {resendNotice && !errorMessage ? (
               <Stack mt="2" className={joinClassNames(MUTED_TEXT_CLASS)}>
                 {resendNotice}
               </Stack>

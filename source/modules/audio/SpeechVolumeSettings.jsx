@@ -16,20 +16,23 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { UnderlineButton } from "../components/common/UnderlineButton.jsx";
-import { Field } from "../components/ui/Field.jsx";
+
 import { RangeSlider } from "../components/ui/RangeSlider.jsx";
-import { SelectField } from "../components/ui/SelectField.jsx";
+
 import { Heading } from "../components/ui/Heading.jsx";
 import { StartBorderedBlock } from "../components/common/StartBorderedBlock.jsx";
 import { RangeEndLabels } from "../components/blocks/RangeEndLabels.jsx";
 import { Box } from "../components/ui/Box.jsx";
+import { CompactSelectField } from "../components/fields/CompactSelectField.jsx";
+import { RaisedTextField } from "../components/fields/RaisedTextField.jsx";
+import { SliderFieldLabel } from "../components/fields/SliderFieldLabel.jsx";
 function SpeechVolumeSettingView() {
   const [clampedSpeechVolume, setClampedSpeechVolume] =
     useClampedSpeechVolume();
   const volumePercent = Math.round(100 * clampedSpeechVolume);
   return (
     <Stack space="2" data-element-id="speech-volume-setting">
-      <FieldLabel weight="semibold" fixed layout="rowBetween" gap="2">
+      <SliderFieldLabel>
         <div>
           <Trans
             id="gX-Tvp"
@@ -45,7 +48,7 @@ function SpeechVolumeSettingView() {
         >
           <Trans id="qRsPIT" /* Set default */ />
         </UnderlineButton>
-      </FieldLabel>
+      </SliderFieldLabel>
       <Stack fullWidth>
         <RangeSlider
           data-element-id="settings-speech-volume-input"
@@ -76,7 +79,7 @@ const useShowPlayButton = createPersistedState("useShowPlayButton");
 function SpeechVolumeSettings({ showOpenAI = true, showElevenLabs = true }) {
   const [speechSource, setSpeechSource] = useSpeechSource("disabled");
   const [showAdvanced, setShowAdvanced] = useState(false);
-  const [content, setContent] = useState(
+  const [inputText, setInputText] = useState(
     i18n._({
       id: "u3pv-W" /* Hello, this is the test audio for the AI assistant. */,
     }),
@@ -97,13 +100,9 @@ function SpeechVolumeSettings({ showOpenAI = true, showElevenLabs = true }) {
         <FieldLabel weight="semibold" fixed>
           <Trans id="GPIMoy" /* Speech API: */ />
         </FieldLabel>
-        <SelectField
+        <CompactSelectField
           data-element-id="settings-speech-source-select"
           id="model"
-          variant="ringGray"
-          scale="selectCompact"
-          rounded="md"
-          layout="borderless"
           value={speechSource}
           onChange={(event) => setSpeechSource(event.target.value)}
         >
@@ -123,7 +122,7 @@ function SpeechVolumeSettings({ showOpenAI = true, showElevenLabs = true }) {
           <option value="disabled">
             <Trans id="E_QGRL" /* Disabled */ />
           </option>
-        </SelectField>
+        </CompactSelectField>
       </CenteredRow>
       <Heading level={3} scale="lg" weight="semibold">
         <Trans id="M7vN5_" /* Voice Settings */ />
@@ -159,21 +158,18 @@ function SpeechVolumeSettings({ showOpenAI = true, showElevenLabs = true }) {
           <FieldLabel weight="semibold" fixed>
             <Trans id="oRX7OJ" /* Test audio: */ />
           </FieldLabel>
-          <Field
+          <RaisedTextField
             data-element-id="settings-speech-test-input"
             type="text"
             placeholder={i18n._({
               id: "y8MW1k" /* Example text... */,
             })}
             variant="raised"
-            scale="field"
-            rounded="md"
-            layout="none"
             autoComplete="off"
-            value={content}
-            onChange={(event) => setContent(event.target.value)}
+            value={inputText}
+            onChange={(event) => setInputText(event.target.value)}
           />
-          <SpeechPlayer content={content} />
+          <SpeechPlayer content={inputText} />
         </Stack>
       )}
       <LabeledToggleSwitch

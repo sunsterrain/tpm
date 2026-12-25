@@ -15,7 +15,6 @@ export const handleMessagesIsHiddenToolCall = ({
   return messages.flatMap((message) => {
     if (!message) return [message];
     if (message.role === "tool") {
-      let type;
       return (message.tool_call_id
         ? set.has(message.tool_call_id)
         : isHiddenToolCall({
@@ -24,20 +23,21 @@ export const handleMessagesIsHiddenToolCall = ({
               name: message.name,
             },
           })) &&
-        ((type = message.pluginResponse?.type),
-        message.format === "error" ||
-          !type ||
-          hiddenToolCallStates.includes(type))
+        (message.format === "error" ||
+          !message.pluginResponse?.type ||
+          hiddenToolCallStates.includes(message.pluginResponse.type))
         ? []
         : [message];
     }
     let message2 = message;
     if (Array.isArray(message.tool_calls)) {
-      const filtered = message.tool_calls.filter(
-        (tool_call) =>
-          !isHiddenToolCall(tool_call) ||
-          (tool_call?.id && set.add(tool_call.id), false),
-      );
+      const filtered = message.tool_calls.filter((tool_call) => {
+        if (!isHiddenToolCall(tool_call)) return true;
+        if (tool_call?.id) {
+          set.add(tool_call.id);
+        }
+        return false;
+      });
       if (filtered.length !== message.tool_calls.length) {
         let message3;
         message2 = filtered.length
@@ -46,17 +46,18 @@ export const handleMessagesIsHiddenToolCall = ({
               tool_calls: filtered,
             }
           : omit(message, "tool_calls");
-        if (
-          !filtered.length &&
-          ((message3 = message2),
-          !(
-            hasVisibleContent(message3) ||
-            hasReasoningContent(message3) ||
-            hasProviderToolCalls(message3) ||
-            isMessageIncomplete(message3)
-          ))
-        )
-          return [];
+        if (!filtered.length) {
+          message3 = message2;
+          if (
+            !(
+              hasVisibleContent(message3) ||
+              hasReasoningContent(message3) ||
+              hasProviderToolCalls(message3) ||
+              isMessageIncomplete(message3)
+            )
+          )
+            return [];
+        }
       }
     }
     if (Array.isArray(message2.threads)) {

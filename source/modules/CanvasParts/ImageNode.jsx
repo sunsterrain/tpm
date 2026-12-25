@@ -25,11 +25,11 @@ export function createImageNode() {
       });
     }
     exportDOM() {
-      const element = document.createElement("img");
-      element.setAttribute("src", this.__src);
-      element.setAttribute("alt", this.__altText);
+      const imgElement = document.createElement("img");
+      imgElement.setAttribute("src", this.__src);
+      imgElement.setAttribute("alt", this.__altText);
       return {
-        element,
+        element: imgElement,
       };
     }
     static importDOM() {
@@ -49,12 +49,12 @@ export function createImageNode() {
       };
     }
     createDOM(config) {
-      const element = document.createElement("span");
+      const spanElement = document.createElement("span");
       const image = config.theme.image;
       if (image !== undefined) {
-        element.className = image;
+        spanElement.className = image;
       }
-      return element;
+      return spanElement;
     }
     updateDOM() {
       return false;

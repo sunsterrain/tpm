@@ -22,7 +22,7 @@ export const buildSkillResourceContent = ({
       "</skill_resource>",
     ].join("\n");
   const base64Content = extracted?.base64Content ?? "";
-  const text = `data:${mimeType};base64,${base64Content}`;
+  const base64 = `data:${mimeType};base64,${base64Content}`;
   const size = Math.floor((3 * base64Content.length) / 4);
   const contentHash = sha256Hex(
     [resourcePath, mimeType, base64Content].join("\n"),
@@ -32,7 +32,7 @@ export const buildSkillResourceContent = ({
     name: last,
     type: mimeType,
     size,
-    base64: text,
+    base64,
   };
   return [
     {

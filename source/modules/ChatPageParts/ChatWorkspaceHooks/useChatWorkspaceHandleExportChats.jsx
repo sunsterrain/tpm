@@ -6,10 +6,10 @@ import {
 } from "../../ChatUtilities.jsx";
 import { exportChats } from "../ChatWorkspaceHandlers/exportChats.jsx";
 export function useChatWorkspaceHandleExportChats({
-  callback15: hasSendFirstMessage,
-  callback16: clearFirstMessageQuery,
+  hasSendFirstMessage,
+  clearFirstMessageQuery,
   recordResultCallback: mergeUpdatedChats,
-  callback8: updateCurrentTab,
+  updateCurrentTab,
   chatStoreRef,
   count,
   hostConfig,
@@ -19,14 +19,14 @@ export function useChatWorkspaceHandleExportChats({
   licenseVerified,
   scheduleSync,
   serverHostConfig,
-  setChatID2: setChatID,
+  setChatID,
   setCount,
-  setCount2,
-  setFlag10: setFlag,
-  setFlag25,
-  setFlag5,
-  setFlag6,
-  setFlag8,
+  setLastLicenseReminderAt,
+  setIsSpeechSettingsDialogOpen,
+  setIsWellDoneCardVisible,
+  setIsManageSharedLinksOpen,
+  setIsLicenseReminderDialogOpen,
+  setIsAdminAuthDialogOpen,
   setInitialType,
   setIsOpen,
   setPlugin,
@@ -35,8 +35,8 @@ export function useChatWorkspaceHandleExportChats({
   const remindUnlicensedUse = useCallback(() => {
     const elapsedSeconds = Math.floor((Date.now() - count) / 1e3);
     if (licenseVerified === false && elapsedSeconds > 120) {
-      setFlag6(true);
-      setCount2(Date.now());
+      setIsLicenseReminderDialogOpen(true);
+      setLastLicenseReminderAt(Date.now());
     }
   }, [count, licenseVerified]);
   const handleElapsedTime = useCallback(
@@ -45,14 +45,14 @@ export function useChatWorkspaceHandleExportChats({
         remindUnlicensedUse();
       }
       if (hasSendFirstMessage() && elapsedSeconds > 0) {
-        setFlag25(true);
+        setIsWellDoneCardVisible(true);
         clearFirstMessageQuery();
       }
     },
     [clearFirstMessageQuery, remindUnlicensedUse],
   );
   const updateFlag = () => {
-    setFlag8(true);
+    setIsAdminAuthDialogOpen(true);
   };
   const handleOpenManageSharedLinks = (shareType) => {
     const isShareType = Object.values(shareTypes).includes(shareType);
@@ -60,7 +60,7 @@ export function useChatWorkspaceHandleExportChats({
     if (isShareType) {
       setCount((previousCount) => previousCount + 1);
     }
-    setFlag5(true);
+    setIsManageSharedLinksOpen(true);
   };
   const updateChatID = useCallback((chatID) => {
     setChatID(chatID);
@@ -81,8 +81,8 @@ export function useChatWorkspaceHandleExportChats({
       await chatStoreRef.current.searchChats(query, options),
     [],
   );
-  const updateFlag2 = useCallback(() => {
-    setFlag(true);
+  const handleSpeechSettingClick = useCallback(() => {
+    setIsSpeechSettingsDialogOpen(true);
   }, []);
   const openPlugins = useCallback((plugin) => {
     if (plugin) {
@@ -113,10 +113,10 @@ export function useChatWorkspaceHandleExportChats({
       !!hostConfig.managed || hasPlanFeature(feature, licensePayload),
     [licensePayload, hostConfig],
   );
-  const getSystemCharacter = hostConfig.defaultCharacterID
+  const orgForcedCharacter = hostConfig.defaultCharacterID
     ? getSystemCharacters.find(
-        (getSystemCharacter) =>
-          getSystemCharacter.id === hostConfig.defaultCharacterID,
+        (systemCharacter) =>
+          systemCharacter.id === hostConfig.defaultCharacterID,
       )
     : undefined;
   const isChatFeatureEnabledResult = isChatFeatureEnabled(
@@ -145,13 +145,13 @@ export function useChatWorkspaceHandleExportChats({
     handleOpenManageSharedLinks,
     helper: updateFlag,
     isChatFeatureEnabledResult,
-    value29: handleElapsedTime,
-    value30: updateChatID,
-    value31: handleSearchChats,
-    value32: updateFlag2,
-    value33: openPlugins,
-    value34: handleScheduleSync,
-    value36: getSystemCharacter,
-    value37: licenseContext,
+    handleElapsedTime,
+    updateChatID,
+    handleSearchChats,
+    handleSpeechSettingClick,
+    openPlugins,
+    handleScheduleSync,
+    orgForcedCharacter,
+    licenseContext,
   };
 }

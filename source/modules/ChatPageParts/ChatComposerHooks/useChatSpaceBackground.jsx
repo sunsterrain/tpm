@@ -15,7 +15,7 @@ export function useChatSpaceBackground({
   artifactsGroupsMap,
   attachmentRegistry,
   buttonRef,
-  buttonRef2,
+  characterListButtonRef,
   persistMessages,
   getResponseGenerator,
   getActiveModelParameters,
@@ -39,8 +39,8 @@ export function useChatSpaceBackground({
   chatTitle,
   sidePanel: closePanelResult,
   content,
-  content3,
-  contentWidth3: contentWidth,
+  streamedContent,
+  contentWidth,
   customBrandSection,
   deltaMessage,
   divRef,
@@ -49,21 +49,21 @@ export function useChatSpaceBackground({
   promptLibraryRef,
   dy,
   enableBackgroundMode,
-  enableFloatingToolbar2: enableFloatingToolbar,
+  enableFloatingToolbar,
   enableKB,
   endDateShort,
   estimatedCost,
   chatModel: fallbackCharacterResult,
   selectArtifactResultFlag: isAppDialogOpen,
-  selectArtifactResultFlag2: viewedCharacter,
-  selectArtifactResultFlag3: isMessageSplitEnabled,
-  selectArtifactResultFlag4: isVoiceInputOpen,
-  selectArtifactResultFlag5: isHeaderBusy,
-  selectArtifactResultFlag6: isTextInputFocused,
+  viewedCharacter,
+  isMessageSplitEnabled,
+  isVoiceInputOpen,
+  isHeaderBusy,
+  isTextInputFocused,
   footerMessage,
-  handleExcludeFromContextResult,
+  messageActions,
   handleGetAIResponse,
-  draftActions: handleMessageContentUpdateResult,
+  draftActions,
   handlePluginClick,
   handleRegenerate,
   cancelEditing,
@@ -77,10 +77,10 @@ export function useChatSpaceBackground({
   composerInput: isDragActiveResult,
   shouldShowDraftEditorButton,
   isNewChat,
-  isOpen4: isOpen,
-  isOpen5,
-  isOpen6,
-  isOpen7,
+  isChatLimitsDialogOpen,
+  openToolCall,
+  isPromptPreviewOpen,
+  isChatSnapshotViewerDialogOpen,
   isTemporaryChat,
   selectArtifactResultItems,
   loading,
@@ -133,7 +133,7 @@ export function useChatSpaceBackground({
   setChatTitle,
   setEnableBackgroundMode,
   setEnableKB,
-  setFlag,
+  setIsAppDialogOpen,
   setViewedCharacter,
   setIsMessageSplitEnabled,
   setIsVoiceInputOpen,
@@ -141,10 +141,10 @@ export function useChatSpaceBackground({
   setIsTextInputFocused,
   setIsInputMultiline,
   setHiddenInputActions,
-  setIsOpen4: setIsOpen,
-  setIsOpen5,
-  setIsOpen6,
-  setIsOpen7,
+  setIsChatLimitsDialogOpen,
+  setOpenToolCall,
+  setIsPromptPreviewOpen,
+  setIsChatSnapshotViewerDialogOpen,
   setIsTemporaryChat,
   setSideChats,
   setKBWelcomePopup,
@@ -163,7 +163,7 @@ export function useChatSpaceBackground({
   setIsStreaming: setStreaming,
   setActiveSystemMessage: setSystemMessage,
   showBuyButton,
-  showEstimatedCost2: showEstimatedCost,
+  showEstimatedCost,
   showFirstMsgTooltip,
   showModelPicker,
   showNavBar,
@@ -172,9 +172,9 @@ export function useChatSpaceBackground({
   sidebarOpen,
   snapshotID,
   selectArtifactResultState: selectedPrompt,
-  selectArtifactResultState2: agentError,
-  selectArtifactResultState3: pluginInputRequest,
-  selectArtifactResultState4: failedUploads,
+  agentError,
+  pluginInputRequest,
+  failedUploads,
   activeThinkingOptions,
   isStreaming: streaming,
   systemCharacters,
@@ -184,7 +184,7 @@ export function useChatSpaceBackground({
   agentErrorType,
   useClientSideModel,
   sideChatModel,
-  useClientSideModel2,
+  clientSideModel,
   handleClearContext,
   handleDeleteMessageByUUID,
   regenerateMessage,
@@ -216,7 +216,7 @@ export function useChatSpaceBackground({
     setModel,
     trimmed: charactersByMessageLimitsResult.trimmed,
     currentUserProfile: charactersByMessageLimitsResult.currentUserProfile,
-    activeMemorySettings: handleMessageContentUpdateResult.activeMemorySettings,
+    activeMemorySettings: draftActions.activeMemorySettings,
     activeBotAvatarURL: maxLengthResult.activeBotAvatarURL,
     activeModelParameters: maxLengthResult.activeModelParameters,
   });
@@ -230,7 +230,7 @@ export function useChatSpaceBackground({
     selectModel: isDragActiveResult.selectModel,
     focusTextInput: isDragActiveResult.focusTextInput,
     createChatTitle: getChatTitle,
-    clearDraft: handleMessageContentUpdateResult.clearDraft,
+    clearDraft: draftActions.clearDraft,
     chatID,
     enableKB,
     ...fallbackCharacterResult,
@@ -238,9 +238,11 @@ export function useChatSpaceBackground({
     onForkChat,
     onOpenShareChatPopup,
     setEnableKB,
-    setIsOpen2: charactersByMessageLimitsResult.setIsOpen2,
-    setIsOpen3: charactersByMessageLimitsResult.setIsOpen3,
-    setIsOpen7,
+    setIsModelSettingsDialogOpen:
+      charactersByMessageLimitsResult.setIsModelSettingsDialogOpen,
+    setIsPinnedMessagesOpen:
+      charactersByMessageLimitsResult.setIsPinnedMessagesOpen,
+    setIsChatSnapshotViewerDialogOpen,
     setIsTemporaryChat,
     setKBWelcomePopup,
     setRecord: charactersByMessageLimitsResult.setRecord,
@@ -265,7 +267,7 @@ export function useChatSpaceBackground({
       attachmentRegistry={attachmentRegistry}
       {...handleModelsSelectedResult}
       buttonRef={buttonRef}
-      buttonRef2={buttonRef2}
+      characterListButtonRef={characterListButtonRef}
       {...isDragActiveResult}
       getWelcomeMessages={part.getWelcomeMessages}
       {...part4}
@@ -275,7 +277,7 @@ export function useChatSpaceBackground({
       selectPrompt={getPromptSearchRange}
       selectNextPlaceholder={selectNextPlaceholder}
       startEditingMessage={startEditingMessage}
-      {...handleExcludeFromContextResult}
+      {...messageActions}
       checkIsExampleChat={isChatID}
       scrollToMessageIndex={scrollToMessageIndex}
       setSideChatSettings={setSideChatSettings}
@@ -286,8 +288,8 @@ export function useChatSpaceBackground({
       chatID={chatID}
       chatTitle={chatTitle}
       content={content}
-      content3={content3}
-      contentWidth3={contentWidth}
+      streamedContent={streamedContent}
+      contentWidth={contentWidth}
       {...fallbackCharacterResult}
       customBrandSection={customBrandSection}
       deltaMessage={deltaMessage}
@@ -297,11 +299,11 @@ export function useChatSpaceBackground({
       promptLibraryRef={promptLibraryRef}
       dy={dy}
       enableBackgroundMode={enableBackgroundMode}
-      enableFloatingToolbar2={enableFloatingToolbar}
+      enableFloatingToolbar={enableFloatingToolbar}
       enableKB={enableKB}
       endDateShort={endDateShort}
       estimatedCost={estimatedCost}
-      flag={isAppDialogOpen}
+      isAppDialogOpen={isAppDialogOpen}
       viewedCharacter={viewedCharacter}
       isMessageSplitEnabled={isMessageSplitEnabled}
       isVoiceInputOpen={isVoiceInputOpen}
@@ -309,7 +311,7 @@ export function useChatSpaceBackground({
       isTextInputFocused={isTextInputFocused}
       footerMessage={footerMessage}
       handleGetAIResponse={handleGetAIResponse}
-      {...handleMessageContentUpdateResult}
+      {...draftActions}
       handleRegenerate={handleRegenerate}
       cancelEditing={cancelEditing}
       stopGenerators={handleStopAllGenerators}
@@ -324,10 +326,10 @@ export function useChatSpaceBackground({
       shouldShowDraftEditorButton={shouldShowDraftEditorButton}
       {...maxLengthResult}
       isNewChat={isNewChat}
-      isOpen4={isOpen}
-      isOpen5={isOpen5}
-      isOpen6={isOpen6}
-      isOpen7={isOpen7}
+      isChatLimitsDialogOpen={isChatLimitsDialogOpen}
+      isOpen5={openToolCall}
+      isPromptPreviewOpen={isPromptPreviewOpen}
+      isChatSnapshotViewerDialogOpen={isChatSnapshotViewerDialogOpen}
       isTemporaryChat={isTemporaryChat}
       sideChats={selectArtifactResultItems}
       loading={loading}
@@ -375,7 +377,7 @@ export function useChatSpaceBackground({
       setCharacter={setCharacter}
       setChatTitle={setChatTitle}
       setEnableBackgroundMode={setEnableBackgroundMode}
-      setFlag={setFlag}
+      setIsAppDialogOpen={setIsAppDialogOpen}
       setViewedCharacter={setViewedCharacter}
       setIsMessageSplitEnabled={setIsMessageSplitEnabled}
       setIsVoiceInputOpen={setIsVoiceInputOpen}
@@ -383,10 +385,10 @@ export function useChatSpaceBackground({
       setIsTextInputFocused={setIsTextInputFocused}
       setIsInputMultiline={setIsInputMultiline}
       setHiddenInputActions={setHiddenInputActions}
-      setIsOpen4={setIsOpen}
-      setIsOpen5={setIsOpen5}
-      setIsOpen6={setIsOpen6}
-      setIsOpen7={setIsOpen7}
+      setIsChatLimitsDialogOpen={setIsChatLimitsDialogOpen}
+      setOpenToolCall={setOpenToolCall}
+      setIsPromptPreviewOpen={setIsPromptPreviewOpen}
+      setIsChatSnapshotViewerDialogOpen={setIsChatSnapshotViewerDialogOpen}
       setSideChats={setSideChats}
       setModel={setModel}
       setModelParameters={setModelParameters}
@@ -402,7 +404,7 @@ export function useChatSpaceBackground({
       setIsStreaming={setStreaming}
       setActiveSystemMessage={setSystemMessage}
       showBuyButton={showBuyButton}
-      showEstimatedCost2={showEstimatedCost}
+      showEstimatedCost={showEstimatedCost}
       showFirstMsgTooltip={showFirstMsgTooltip}
       showModelPicker={showModelPicker}
       showNavBar={showNavBar}
@@ -423,7 +425,7 @@ export function useChatSpaceBackground({
       agentErrorType={agentErrorType}
       useClientSideModel={useClientSideModel}
       sideChatModel={sideChatModel}
-      clientSideModel={useClientSideModel2}
+      clientSideModel={clientSideModel}
       clearChatContext={handleClearContext}
       deleteMessage={handleDeleteMessageByUUID}
       regenerateMessage={regenerateMessage}

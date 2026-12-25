@@ -13,6 +13,12 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useKeyboardShortcut } from "./useKeyboardShortcut.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
 import { Box } from "../components/ui/Box.jsx";
+import {
+  NavContainer,
+  NavSidebarContainer,
+  NavigationResizeHandle,
+  NavigationToggleDock,
+} from "./NavigationElements.jsx";
 export function Navigation({
   showNav = true,
   showWorkspaceBar = true,
@@ -25,7 +31,7 @@ export function Navigation({
   const [savedSidebarWidth, setSavedSidebarWidth] = useSavedSidebarWidth(384);
   const [sidebarOpen, setFlag] = useState(false);
   const [isSidebarReady, setIsSidebarReady] = useState(false);
-  const [state, setState] = useState(null);
+  const [touchStart, setTouchStart] = useState(null);
   const [isResizing, setIsResizing] = useState(false);
   const ref = useRef(384);
   const [keyboardShortcuts8] = useKeyboardShortcuts8(keyboardShortcuts);
@@ -61,16 +67,16 @@ export function Navigation({
     (event) => {
       event.preventDefault();
       setIsResizing(true);
-      const element = document.getElementById("nav-handler");
+      const elementById = document.getElementById("nav-handler");
       const handleMousemove = (pointerEvent) => {
         const sidebarWidth = Math.min(
           700,
           Math.max(280, getDirectionalClientX(pointerEvent)),
         );
         ref.current = sidebarWidth;
-        if (element) {
-          element.style.setProperty("--sidebar-width", `${sidebarWidth}px`);
-          element.style.setProperty(
+        if (elementById) {
+          elementById.style.setProperty("--sidebar-width", `${sidebarWidth}px`);
+          elementById.style.setProperty(
             "--current-sidebar-width",
             `${sidebarWidth}px`,
           );
@@ -113,10 +119,8 @@ export function Navigation({
           : "[--workspace-height:0px] [--workspace-width:0px]",
       )}
     >
-      {isResizing ? (
-        <Box position="fixed" cursor="resize" layer="100" edges="all" />
-      ) : null}
-      <Box
+      {isResizing ? <NavigationResizeHandle /> : null}
+      <NavContainer
         data-element-id="nav-container"
         style={{
           ...(!sidebarOpen && !isResizing
@@ -126,10 +130,6 @@ export function Navigation({
               }
             : {}),
         }}
-        edges="bottomStart"
-        fullWidth
-        position="fixed"
-        layer="60"
         opacity={isSidebarReady ? undefined : "none"}
         className={joinClassNames(
           "pb-[--workspace-height] md:pb-0",
@@ -147,12 +147,8 @@ export function Navigation({
               setSidebarOpen: setFlag,
             })
           : null}
-        <Box
+        <NavSidebarContainer
           data-element-id="nav-sidebar-container"
-          fullWidth
-          position="fixed"
-          overflow="hidden"
-          edges="all"
           transition={isResizing ? undefined : "some"}
           duration={isResizing ? undefined : "300"}
           hidden={!(currentTab === "chat")}
@@ -170,25 +166,16 @@ export function Navigation({
                 closeDesktopSidebar,
               })
             : null}
-        </Box>
+        </NavSidebarContainer>
         {sidebarOpen && renderNav ? (
-          <Box
+          <NavigationToggleDock
             onMouseDown={handleMouseDown}
-            from="medium"
-            align="center"
-            justify="center"
-            position="absolute"
-            cursor="resize"
-            layer="70"
-            transition="colors"
-            insetTo="top"
-            className="bottom-0 w-2 hover:bg-blue-500/50 active:bg-blue-500/70"
             style={{
               insetInlineEnd: "-4px",
             }}
           />
         ) : null}
-      </Box>
+      </NavContainer>
       <Box
         data-element-id="main-content-area"
         grow
@@ -201,13 +188,13 @@ export function Navigation({
           currentTab === "chat" ? "" : " pb-[--workspace-height]",
         )}
         onTouchMove={(event) => {
-          if (!state) return;
+          if (!touchStart) return;
           const swipeDistance = isRtlDocument()
-            ? state.clientX - event.touches[0].clientX
-            : event.touches[0].clientX - state.clientX;
+            ? touchStart.clientX - event.touches[0].clientX
+            : event.touches[0].clientX - touchStart.clientX;
           if (
             !(
-              2 * Math.abs(event.touches[0].clientY - state.clientY) >
+              2 * Math.abs(event.touches[0].clientY - touchStart.clientY) >
               Math.abs(swipeDistance)
             ) &&
             swipeDistance > 40
@@ -215,16 +202,16 @@ export function Navigation({
             if (window.getSelection()?.toString?.() === "") {
               setFlag(true);
             }
-            setState(null);
+            setTouchStart(null);
           }
         }}
         onTouchStart={(event) => {
           if (!(getDirectionalClientX(event.touches[0]) > 50)) {
-            setState(event.touches[0]);
+            setTouchStart(event.touches[0]);
           }
         }}
         onTouchEnd={() => {
-          setState(null);
+          setTouchStart(null);
         }}
       >
         {children({

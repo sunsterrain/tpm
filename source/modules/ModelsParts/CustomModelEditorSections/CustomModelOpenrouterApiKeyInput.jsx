@@ -1,14 +1,16 @@
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Column } from "../../components/ui/Column.jsx";
-import { Row } from "../../components/ui/Row.jsx";
+
 import { formLabelClasses, modelInputClasses } from "../../Models.jsx";
 import { Trans } from "@lingui/react";
 import "../../components/ui/Text.jsx";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
-import { HelpCircleOutlineIcon } from "../../icons/ReactIconsLargeSolidPack.jsx";
+
 import { ModelsOpenrouterSearchInput } from "../ModelsOpenrouterSearchInput.jsx";
 import { RequiredLabel } from "../../components/common/RequiredLabel.jsx";
+import { InlineHelpIcon } from "../../components/icons/InlineHelpIcon.jsx";
+import { MutedHintRow } from "../../components/layout/MutedHintRow.jsx";
 export function CustomModelOpenrouterApiKeyInput({
   _,
   handleClick,
@@ -16,8 +18,8 @@ export function CustomModelOpenrouterApiKeyInput({
   models,
   selectedOrModels,
   setSelectedOrModels,
-  setValue6: setValue,
-  value6: openRouterAPIKey,
+  setOpenRouterAPIKey,
+  openRouterAPIKey,
 }) {
   return (
     <Stack space="5">
@@ -32,7 +34,7 @@ export function CustomModelOpenrouterApiKeyInput({
             type="password"
             disabled={isDisabled}
             value={openRouterAPIKey}
-            onChange={(event) => setValue(event.target.value)}
+            onChange={(event) => setOpenRouterAPIKey(event.target.value)}
             placeholder={_({
               id: "hITuUq" /* Enter Open Router API Key */,
             })}
@@ -57,14 +59,14 @@ export function CustomModelOpenrouterApiKeyInput({
             </span>
           </ThemedButton>
         </Column>
-        <Row mt="2" align="start" gap="1.5" textSize="xs" tone="grayMuted">
-          <HelpCircleOutlineIcon className="h-3.5 w-3.5 mt-[1px] flex-shrink-0" />
+        <MutedHintRow>
+          <InlineHelpIcon />
           <p>
             <Trans
               id="FfhpVw" /* Your API key is used to authenticate model requests and stays in your browser. */
             />
           </p>
-        </Row>
+        </MutedHintRow>
       </div>
       {models.length ? (
         <ModelsOpenrouterSearchInput

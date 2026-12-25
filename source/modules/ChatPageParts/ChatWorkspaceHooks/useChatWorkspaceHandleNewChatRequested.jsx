@@ -15,9 +15,9 @@ import "../../Account.jsx";
 import "../../LocaleCookie.jsx";
 export function useChatWorkspaceHandleNewChatRequested({
   recordResultCallback: mergeUpdatedChats,
-  recordResultCallback2: setChatsArchived,
-  recordResultCallback3: refreshChats,
-  callback6: remindBackup,
+  setChatsArchived,
+  refreshChats,
+  remindBackup,
   chatControllersRef,
   chatID,
   chatStoreRef,
@@ -30,11 +30,11 @@ export function useChatWorkspaceHandleNewChatRequested({
   setCurrentTab,
   setDefaultEdittingIndex,
   setDeletedChatIDs,
-  setIsOpen12: setIsOpen,
+  setIsForkingChat,
   setLastOpenedChatID,
-  setSentFirstMessage2: setSentFirstMessage,
-  setState3: setState,
-  setState4,
+  setSentFirstMessage,
+  setCharacterFromLink,
+  setForkError,
   setText,
   setViewArchivedChats,
 }) {
@@ -48,7 +48,7 @@ export function useChatWorkspaceHandleNewChatRequested({
       },
     ]);
   }, []);
-  const handleAddChats2 = useCallback(
+  const addExistingChat = useCallback(
     async (chat) => {
       initialChatIdRef.current = createShortId();
       setSentFirstMessage(true);
@@ -92,7 +92,7 @@ export function useChatWorkspaceHandleNewChatRequested({
           setDefaultEdittingIndex(-1);
         }
         setText(clonedChat.chatTitle);
-        await handleAddChats2({
+        await addExistingChat({
           ...clonedChat,
           id: current,
           createdAt: new Date(),
@@ -104,16 +104,16 @@ export function useChatWorkspaceHandleNewChatRequested({
       updateCurrentTab("chat");
       setChatID(current);
       setLastOpenedChatID(current);
-      setState(character);
+      setCharacterFromLink(character);
       window.history.replaceState(undefined, undefined, "#chat=" + current);
       setTimeout(() => {
         window.document.getElementById("chat-input-textbox")?.focus();
       }, 100);
       return current;
     },
-    [handleAddChats2, setLastOpenedChatID],
+    [addExistingChat, setLastOpenedChatID],
   );
-  const handleNewChatRequested2 = useCallback(
+  const startChatInFolder = useCallback(
     (folder) => {
       const shortId = createShortId();
       const characterByID = findCharacterByID?.(
@@ -207,8 +207,8 @@ export function useChatWorkspaceHandleNewChatRequested({
           chatID,
           chatStoreRef,
           handleNewChatRequested,
-          setIsOpen12: setIsOpen,
-          setState4,
+          setIsForkingChat,
+          setForkError,
         },
         ...args,
       ),
@@ -221,14 +221,14 @@ export function useChatWorkspaceHandleNewChatRequested({
           handleSaveSharedChatCopy,
           chatID,
           handleNewChatRequested,
-          setIsOpen12: setIsOpen,
-          setState4,
+          setIsForkingChat,
+          setForkError,
         },
         snapshot,
       ),
     [chatID, handleNewChatRequested, handleSaveSharedChatCopy],
   );
-  const handleNewChatRequested3 = useCallback(
+  const duplicateChat = useCallback(
     async (chatID) => {
       try {
         const chatData = await chatStoreRef.current.getChatData(chatID);
@@ -258,23 +258,23 @@ export function useChatWorkspaceHandleNewChatRequested({
             chatID,
           },
         });
-        setState4(error);
-        setIsOpen(true);
+        setForkError(error);
+        setIsForkingChat(true);
       }
     },
     [handleNewChatRequested, handleSaveSharedChatCopy],
   );
   return {
-    callback10: archiveChats,
-    callback11: updateChatFields,
-    callback7: handleAddChats2,
-    callback8: updateCurrentTab,
-    callback9: handleDeleteChatsByIDs,
+    archiveChats,
+    updateChatFields,
+    addExistingChat,
+    updateCurrentTab,
+    handleDeleteChatsByIDs,
     handleNewChatRequested,
-    value13: handleAddChats,
-    value14: handleNewChatRequested2,
-    value15: handleForkChatAtMessage,
-    value16: handleRestoreChatSnapshot,
-    value17: handleNewChatRequested3,
+    handleAddChats,
+    startChatInFolder,
+    handleForkChatAtMessage,
+    handleRestoreChatSnapshot,
+    duplicateChat,
   };
 }

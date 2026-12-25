@@ -41,7 +41,7 @@ export function useChatComposerFallbackCharacter({
   const model = isChatFeatureEnabled("modelSettings", chatFeatures)
     ? currentFolder?.settings?.model
     : null;
-  const isMissing = isNewChat && !model;
+  const needsDefaultModel = isNewChat && !model;
   const [defaultModel, setDefaultModel] = useDefaultModel(defaultModelId);
   const [defaultSystemMessage] = useDefaultSystemMessage(defaultSystemPrompt);
   const [customModels] = useCustomModels2([]);
@@ -211,7 +211,7 @@ export function useChatComposerFallbackCharacter({
     getInitialChatParams,
     checkProviderConfigured,
     currentFolder,
-    customModels2: customModels,
+    customModels,
     defaultModel,
     fallbackCharacter,
     fallbackModel,
@@ -220,9 +220,9 @@ export function useChatComposerFallbackCharacter({
     getProviderInfoByID,
     getProviderWithSettingsByID,
     installedModels,
-    isMissing,
+    needsDefaultModel,
     modelInfo,
-    modelsSettings2: modelsSettings,
+    modelsSettings,
     selectedMultimodelIDs,
     setDefaultModel,
     setDefaultModelParameters,

@@ -13,6 +13,38 @@ import {
 } from "../ProviderToolConstants.jsx";
 import { parseAttachmentWithCache } from "../../attachments/AttachmentTextExtraction.jsx";
 import { Base64DataUrlParser } from "../../attachments/Base64DataUrlParser.jsx";
+function getCachedPart({ block }) {
+  return block
+    ? block.type === PROVIDER_TOOL_CALL_TYPE &&
+      block.name === PROVIDER_TOOL_IDS.GEMINI_CODE_EXECUTION
+      ? block.originalCall
+      : block.type === PROVIDER_TOOL_CALL_RESULT_TYPE &&
+          block.name === PROVIDER_TOOL_IDS.GEMINI_CODE_EXECUTION
+        ? block.originalResult
+        : null
+    : null;
+}
+
+function sortByGeminiOutputOrder({ items, geminiOutputOrder }) {
+  if (!Array.isArray(geminiOutputOrder) || !geminiOutputOrder.length)
+    return items;
+  const map = new Map();
+  geminiOutputOrder.forEach((item, index) => {
+    const text = item?.id && item?.type ? `${item.type}:${item.id}` : null;
+    if (text && !map.has(text)) {
+      map.set(text, index);
+    }
+    if (item?.id && !map.has(item.id)) {
+      map.set(item.id, index);
+    }
+  });
+  return [...items].sort(
+    (left, right) =>
+      (map.get(`${left.type}:${left.id}`) ?? map.get(left.id) ?? 1 / 0) -
+      (map.get(`${right.type}:${right.id}`) ?? map.get(right.id) ?? 1 / 0),
+  );
+}
+
 export const handleMessagesCacheController = async ({
   messages,
   cacheController,
@@ -33,10 +65,10 @@ export const handleMessagesCacheController = async ({
             message.content.some((item) => item.type === "tm_image_file");
           const contentParts = Array.isArray(message.content)
             ? await Promise.all(
-                message.content.map(async (item) => {
-                  if (item.image_url?.url) {
+                message.content.map(async (block) => {
+                  if (block.image_url?.url) {
                     const { mimeType, data } = Base64DataUrlParser(
-                      item.image_url.url,
+                      block.image_url.url,
                     );
                     return {
                       type: "inlineData",
@@ -48,14 +80,14 @@ export const handleMessagesCacheController = async ({
                       },
                     };
                   }
-                  if (["tm_image_file"].includes(item.type)) {
-                    const { base64 } = await parseAttachmentWithCache(item, {
+                  if (["tm_image_file"].includes(block.type)) {
+                    const { base64 } = await parseAttachmentWithCache(block, {
                       cacheController,
                       blobStorageController,
                     });
                     const { data, mimeType } = Base64DataUrlParser(base64);
                     const metaBlobText = await resolveMetaBlobText(
-                      item.metadata?.thoughtSignature,
+                      block.metadata?.thoughtSignature,
                       message.metaBlobs,
                       {
                         cacheController,
@@ -63,7 +95,7 @@ export const handleMessagesCacheController = async ({
                       },
                     );
                     return {
-                      id: item.id,
+                      id: block.id,
                       type: "inlineData",
                       part: {
                         inlineData: {
@@ -79,25 +111,15 @@ export const handleMessagesCacheController = async ({
                     };
                   }
                   if (
-                    item.type === PROVIDER_TOOL_CALL_TYPE ||
-                    item.type === PROVIDER_TOOL_CALL_RESULT_TYPE
+                    block.type === PROVIDER_TOOL_CALL_TYPE ||
+                    block.type === PROVIDER_TOOL_CALL_RESULT_TYPE
                   ) {
-                    const cachedPart = (({ block }) =>
-                      block
-                        ? block.type === PROVIDER_TOOL_CALL_TYPE &&
-                          block.name === PROVIDER_TOOL_IDS.GEMINI_CODE_EXECUTION
-                          ? block.originalCall
-                          : block.type === PROVIDER_TOOL_CALL_RESULT_TYPE &&
-                              block.name ===
-                                PROVIDER_TOOL_IDS.GEMINI_CODE_EXECUTION
-                            ? block.originalResult
-                            : null
-                        : null)({
-                      block: item,
+                    const cachedPart = getCachedPart({
+                      block,
                     });
                     if (!cachedPart) return null;
                     const metaBlobText = await resolveMetaBlobText(
-                      item.thoughtSignature,
+                      block.thoughtSignature,
                       message.metaBlobs,
                       {
                         cacheController,
@@ -105,9 +127,9 @@ export const handleMessagesCacheController = async ({
                       },
                     );
                     return {
-                      id: item.id || item.callID,
+                      id: block.id || block.callID,
                       type:
-                        item.type === PROVIDER_TOOL_CALL_TYPE
+                        block.type === PROVIDER_TOOL_CALL_TYPE
                           ? "executableCode"
                           : "codeExecutionResult",
                       part: {
@@ -120,10 +142,10 @@ export const handleMessagesCacheController = async ({
                       },
                     };
                   }
-                  if (!item.text || (isMissing && !item.thoughtSignature))
+                  if (!block.text || (isMissing && !block.thoughtSignature))
                     return null;
                   const metaBlobText = await resolveMetaBlobText(
-                    item.thoughtSignature,
+                    block.thoughtSignature,
                     message.metaBlobs,
                     {
                       cacheController,
@@ -131,10 +153,10 @@ export const handleMessagesCacheController = async ({
                     },
                   );
                   return {
-                    id: item.id,
+                    id: block.id,
                     type: "text",
                     part: {
-                      text: item.text,
+                      text: block.text,
                       ...(metaBlobText
                         ? {
                             thoughtSignature: metaBlobText,
@@ -216,30 +238,7 @@ export const handleMessagesCacheController = async ({
                 }),
               )
             : [];
-          const mapped = (({ items, geminiOutputOrder }) => {
-            if (!Array.isArray(geminiOutputOrder) || !geminiOutputOrder.length)
-              return items;
-            const map = new Map();
-            geminiOutputOrder.forEach((item, index) => {
-              const text =
-                item?.id && item?.type ? `${item.type}:${item.id}` : null;
-              if (text && !map.has(text)) {
-                map.set(text, index);
-              }
-              if (item?.id && !map.has(item.id)) {
-                map.set(item.id, index);
-              }
-            });
-            return [...items].sort(
-              (left, right) =>
-                (map.get(`${left.type}:${left.id}`) ??
-                  map.get(left.id) ??
-                  1 / 0) -
-                (map.get(`${right.type}:${right.id}`) ??
-                  map.get(right.id) ??
-                  1 / 0),
-            );
-          })({
+          const mapped = sortByGeminiOutputOrder({
             items: [
               ...contentParts.filter(Boolean),
               ...otherOutputParts.filter(Boolean),
@@ -395,10 +394,14 @@ export const handleMessagesCacheController = async ({
     )
   )
     .flat()
-    .map((item, index, list) =>
-      item.parts[0]?.functionResponse &&
-      list[index + 1]?.parts[0]?.functionResponse
-        ? (list[index + 1].parts.push(...item.parts), null)
-        : item,
-    )
+    .map((item, index, list) => {
+      if (
+        item.parts[0]?.functionResponse &&
+        list[index + 1]?.parts[0]?.functionResponse
+      ) {
+        list[index + 1].parts.push(...item.parts);
+        return null;
+      }
+      return item;
+    })
     .filter(Boolean);

@@ -33,7 +33,7 @@ import {
 } from "./ChatUtilities.jsx";
 import { useTextDirection } from "./i18n/TextDirectionHook.jsx";
 import "./icons/ChevronDownIcon.jsx";
-import { PaperclipIcon } from "./ChatStorage.jsx";
+
 import {
   SKILL_RESOURCE_TYPE,
   ATTACHMENT_BLOCK_TYPES,
@@ -57,7 +57,7 @@ import {
 } from "./providers/ProviderToolConstants.jsx";
 import "./attachments/AttachmentBlobUrlHook.jsx";
 import "./state/IsHttpUrl.jsx";
-import { WarningIcon } from "./icons/ReactIconsMediumPack.jsx";
+
 import "react-hot-toast";
 import { createPersistedState } from "./LocalState.jsx";
 import "./ui/ConfirmationButton.jsx";
@@ -119,10 +119,10 @@ const MessageItem = memo(function ({
   }, [isConfirmingDelete]);
   useEffect(() => {
     if (isCopied) {
-      const setTimeoutResult = setTimeout(() => {
+      const timeoutID = setTimeout(() => {
         setIsCopied(false);
       }, 2e3);
-      return () => clearTimeout(setTimeoutResult);
+      return () => clearTimeout(timeoutID);
     }
   }, [isCopied]);
   if (!isChatFeatureEnabled("messageActions", chatFeatures)) return null;
@@ -299,7 +299,7 @@ const MessageItem = memo(function ({
           "dd MMM yyyy, HH:mm:ss",
         )
       : null;
-  const el =
+  const timestampText =
     showTimestamp && message.updatedAt
       ? formatLocalizedDate(
           new Date(message.updatedAt),
@@ -312,7 +312,7 @@ const MessageItem = memo(function ({
       showTimestamp={showTimestamp}
       message={message}
       formatLocalizedDateResult={formatLocalizedDateResult}
-      editedAt={el}
+      editedAt={timestampText}
       pinMessageToUrl={pinMessageToUrl}
       chatFeatures={chatFeatures}
       showRegenerate={showRegenerate}
@@ -323,9 +323,9 @@ const MessageItem = memo(function ({
       onEditMessage={onEditMessage}
       index={index}
       showCopy={showCopy}
-      ee2={isCopied}
+      isCopied={isCopied}
       textContent={textContent}
-      setFlag={setIsCopied}
+      setIsCopied={setIsCopied}
       filtered={filtered}
       inlineStartPlace={inlineStartPlace}
     />
@@ -341,18 +341,12 @@ function BlockView({ block }) {
   }
   if (block.type === SKILL_RESOURCE_TYPE) {
     return (
-      <Text
-        layout="inlineFlex"
-        alignItems="center"
-        gap="1"
-        tone="grayMuted"
-        scale="xs"
-      >
-        <PaperclipIcon className="w-3 h-3 flex-shrink-0" />
+      <AttachmentNameLabel scale="xs">
+        <AttachmentClipIcon />
         <span className="break-all">
           {block.skill}/{block.path}
         </span>
-      </Text>
+      </AttachmentNameLabel>
     );
   }
   if (ATTACHMENT_BLOCK_TYPES.includes(block.type)) {
@@ -480,23 +474,23 @@ const ensureActivityGroup = (planState, part) => {
       ...message.providerToolTiming,
     });
   }
-  if (
-    part.renderOnly === "thinking" &&
-    (message.reasoning_content &&
+  if (part.renderOnly === "thinking") {
+    if (message.reasoning_content) {
       getActivityDuration({
         activityGroup: currentActivityGroup,
         startedAt: message._reasoning_start,
         finishedAt: message._reasoning_finish,
-      }),
-    Array.isArray(message.content))
-  ) {
-    for (const item of message.content) {
-      if (item.type === "thinking" && item.thinking) {
-        getActivityDuration({
-          activityGroup: currentActivityGroup,
-          startedAt: item._reasoning_start,
-          finishedAt: item._reasoning_finish,
-        });
+      });
+    }
+    if (Array.isArray(message.content)) {
+      for (const item of message.content) {
+        if (item.type === "thinking" && item.thinking) {
+          getActivityDuration({
+            activityGroup: currentActivityGroup,
+            startedAt: item._reasoning_start,
+            finishedAt: item._reasoning_finish,
+          });
+        }
       }
     }
   }
@@ -648,7 +642,7 @@ function MessageContentView() {
   return (
     <Stack className="text-yellow-600" textSize="xs" textAlign="start">
       <Row weight="semibold" mb="1">
-        <WarningIcon className="inline-block me-1 w-4 h-4" />
+        <InlineAlertIcon />
         <Trans id="0OOM9Q" /* Incomplete Response */ />
       </Row>
       <div>
@@ -660,10 +654,68 @@ function MessageContentView() {
   );
 }
 const usePluginOAuthTokens = createPersistedState("usePluginOAuthTokens");
-const messageLkE00_ = {
+const tryAgainLaterMessage = {
   id: "lkE00_" /* Something went wrong. Please try again later. */,
 };
 import "./MessageContentParts/PluginOauthDisconnectButton.jsx";
+function getOpeningFence(line) {
+  const match = line.replace(/\r?\n$/, "").match(CODE_FENCE_OPEN_PATTERN);
+  if (!match) return null;
+  const [, list, fenceInfo] = match;
+  return list[0] === "`" && fenceInfo.includes("`")
+    ? null
+    : {
+        char: list[0],
+        length: list.length,
+      };
+}
+
+function isClosingFence({ line, openFence }) {
+  const match = line.replace(/\r?\n$/, "").match(CODE_FENCE_CLOSE_PATTERN);
+  if (!match) return false;
+  const [, list] = match;
+  return list[0] === openFence.char && list.length >= openFence.length;
+}
+
+function splitTextAndCodeFences(text) {
+  const segments = [];
+  const parts = text.split(/(?<=\n)/);
+  let segmentText = "";
+  let openFence = null;
+  const flushSegment = (isCode) => {
+    if (segmentText) {
+      segments.push({
+        text: segmentText,
+        isCode,
+      });
+    }
+    segmentText = "";
+  };
+  for (const part of parts) {
+    if (openFence) {
+      segmentText += part;
+      if (
+        isClosingFence({
+          line: part,
+          openFence,
+        })
+      ) {
+        flushSegment(true);
+        openFence = null;
+      }
+      continue;
+    }
+    const openingFence = getOpeningFence(part);
+    if (openingFence) {
+      flushSegment(false);
+      openFence = openingFence;
+    }
+    segmentText += part;
+  }
+  flushSegment(openFence !== null);
+  return segments;
+}
+
 function wrapJsonInCodeFence(messageText) {
   let json = messageText || "";
   try {
@@ -674,63 +726,7 @@ ${json}
 \`\`\``;
     }
   } catch (error) {}
-  return (function (text) {
-    const segments = [];
-    const parts = text.split(/(?<=\n)/);
-    let segmentText = "";
-    let openFence = null;
-    const flushSegment = (isCode) => {
-      if (segmentText) {
-        segments.push({
-          text: segmentText,
-          isCode,
-        });
-      }
-      segmentText = "";
-    };
-    for (const part of parts) {
-      if (openFence) {
-        segmentText += part;
-        if (
-          (function ({ line, openFence }) {
-            const match = line
-              .replace(/\r?\n$/, "")
-              .match(CODE_FENCE_CLOSE_PATTERN);
-            if (!match) return false;
-            const [, list] = match;
-            return (
-              list[0] === openFence.char && list.length >= openFence.length
-            );
-          })({
-            line: part,
-            openFence,
-          })
-        ) {
-          flushSegment(true);
-          openFence = null;
-        }
-        continue;
-      }
-      const openingFence = (function (line) {
-        const match = line.replace(/\r?\n$/, "").match(CODE_FENCE_OPEN_PATTERN);
-        if (!match) return null;
-        const [, list, fenceInfo] = match;
-        return list[0] === "`" && fenceInfo.includes("`")
-          ? null
-          : {
-              char: list[0],
-              length: list.length,
-            };
-      })(part);
-      if (openingFence) {
-        flushSegment(false);
-        openFence = openingFence;
-      }
-      segmentText += part;
-    }
-    flushSegment(openFence !== null);
-    return segments;
-  })(json || "")
+  return splitTextAndCodeFences(json || "")
     .map((item) => {
       if (item.isCode) return item.text;
       const text = item.text;
@@ -745,16 +741,17 @@ ${json}
     })
     .join("");
 }
-import { createConversationMessages } from "./MessageContentParts/ConversationMessages.jsx";
-import { Text } from "./components/ui/Text.jsx";
+import { ConversationMessages } from "./MessageContentParts/ConversationMessages.jsx";
+
 import { GrayItalicNote } from "./components/common/GrayItalicNote.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
 import { Row } from "./components/ui/Row.jsx";
-const ConversationMessages = createConversationMessages();
+import { AttachmentClipIcon } from "./components/icons/AttachmentClipIcon.jsx";
+import { AttachmentNameLabel } from "./components/text/AttachmentNameLabel.jsx";
+import { InlineAlertIcon } from "./components/icons/InlineAlertIcon.jsx";
 export {
   usePluginOAuthTokens,
-  messageLkE00_,
-  isMessageIncomplete as eb,
+  tryAgainLaterMessage,
   getTruncationReason,
   createPrefixedUrlKey,
   wrapJsonInCodeFence,

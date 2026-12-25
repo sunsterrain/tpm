@@ -5,8 +5,8 @@ export function createImageThumbnail(
   quality = 0.8,
 ) {
   return new Promise((resolve) => {
-    const element = document.createElement("canvas");
-    const context = element.getContext("2d");
+    const canvasElement = document.createElement("canvas");
+    const context = canvasElement.getContext("2d");
     const image = new Image();
     image.onload = () => {
       let { width, height } = image;
@@ -19,10 +19,10 @@ export function createImageThumbnail(
         width = (width * maxHeight) / height;
         height = maxHeight;
       }
-      element.width = width;
-      element.height = height;
+      canvasElement.width = width;
+      canvasElement.height = height;
       context.drawImage(image, 0, 0, width, height);
-      element.toBlob(resolve, blob.type, quality);
+      canvasElement.toBlob(resolve, blob.type, quality);
     };
     image.src = URL.createObjectURL(blob);
   });

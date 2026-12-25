@@ -2,7 +2,7 @@ import { SAMPLE_PDF_DATA_URL } from "../../Models.jsx";
 import { hasProviderTools } from "../../providers/OpenAIChatCompletionsAdapter.jsx";
 import { providerToolDefinitions } from "../../ChatUtilities.jsx";
 export async function probeModelCapabilities(
-  { getParameterGroup, callback6: runModelTest, setRecord2: setRecord },
+  { getParameterGroup, runModelTest, setResponse },
   modelInfo,
 ) {
   const checkSupport = async ({ modelInfo, messages, options = {} }) => {
@@ -13,13 +13,12 @@ export async function probeModelCapabilities(
         messages,
         options,
       });
-      if (
-        runModelTestResult?.status &&
-        ((status = runModelTestResult.status),
-        [401, 403, 429].includes(status) || status >= 500)
-      ) {
-        console.warn("Capability probe failed", runModelTestResult);
-        return;
+      if (runModelTestResult?.status) {
+        status = runModelTestResult.status;
+        if ([401, 403, 429].includes(status) || status >= 500) {
+          console.warn("Capability probe failed", runModelTestResult);
+          return;
+        }
       }
       return !!(
         runModelTestResult &&
@@ -337,7 +336,7 @@ export async function probeModelCapabilities(
       supportedParameters.push(supportedParameter);
     }
   }
-  setRecord({
+  setResponse({
     status: "completed",
     result: {
       features: {

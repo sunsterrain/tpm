@@ -4,8 +4,14 @@ import "../ChatUtilities.jsx";
 import { useLingui } from "@lingui/react";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { Paragraph } from "../components/ui/Paragraph.jsx";
-import { Anchor } from "../components/ui/Anchor.jsx";
+
+import {
+  ChangelogUpdateDate,
+  ChangelogUpdateSummary,
+  ChangelogUpdateTag,
+  ChangelogUpdateTitle,
+  WorkspaceChangelogUpdateLinkFrame,
+} from "./WorkspaceChangelogUpdateLinkElements.jsx";
 export function WorkspaceChangelogUpdateLink({ update }) {
   const { i18n } = useLingui();
   const [tag] = update.tags;
@@ -21,49 +27,24 @@ export function WorkspaceChangelogUpdateLink({ update }) {
     year: matches ? undefined : "numeric",
   });
   return (
-    <Anchor
+    <WorkspaceChangelogUpdateLinkFrame
       data-element-id="workspace-changelog-update-link"
       href={update.url}
       target="_blank"
       rel="noopener noreferrer"
-      outline="blue"
-      block
-      rounded="xl"
-      px="2.5"
-      py="2"
-      transition="colors"
-      group
-      className="hover:bg-slate-900/5 dark:hover:bg-white/10"
     >
       <SplitRow align="start" gap="3">
-        <h3 className="line-clamp-2 text-sm font-semibold leading-5 text-slate-900 transition-colors group-hover:text-blue-600 dark:text-white dark:group-hover:text-blue-400">
-          {update.title}
-        </h3>
+        <ChangelogUpdateTitle>{update.title}</ChangelogUpdateTitle>
         {update.publishedAt ? (
-          <time
-            dateTime={date.toISOString()}
-            className="shrink-0 text-[11px] font-medium leading-5 text-slate-500 dark:text-slate-400"
-          >
+          <ChangelogUpdateDate dateTime={date.toISOString()}>
             {dateLabel}
-          </time>
+          </ChangelogUpdateDate>
         ) : null}
       </SplitRow>
       {tag || update.summary ? (
-        <Paragraph
-          mt="0.5"
-          layout="row"
-          gap="1.5"
-          scale="xs"
-          className="leading-[18px]"
-          tone="soft"
-        >
+        <ChangelogUpdateSummary>
           {tag ? (
-            <Text
-              weight="medium"
-              noShrink
-              rounded="full"
-              px="1.5"
-              scale="tiny"
+            <ChangelogUpdateTag
               className={joinClassNames(
                 "leading-4",
                 changelogLabelClasses[tag] ||
@@ -71,11 +52,11 @@ export function WorkspaceChangelogUpdateLink({ update }) {
               )}
             >
               {translatedTag}
-            </Text>
+            </ChangelogUpdateTag>
           ) : null}
           <Text truncate>{update.summary}</Text>
-        </Paragraph>
+        </ChangelogUpdateSummary>
       ) : null}
-    </Anchor>
+    </WorkspaceChangelogUpdateLinkFrame>
   );
 }

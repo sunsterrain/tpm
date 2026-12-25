@@ -1,5 +1,5 @@
 import { useMountEffect } from "../../ui/MountEffectHook.jsx";
-import { messageLkE00_ } from "../PluginOAuthAuthentication.jsx";
+import { tryAgainLaterMessage } from "../PluginOAuthAuthentication.jsx";
 import { useLingui } from "@lingui/react";
 import { useState } from "react";
 import { PluginsOauthDisconnectButton } from "./PluginsOauthDisconnectButton.jsx";
@@ -23,12 +23,12 @@ export function PluginOAuthStatus({ pluginUUID, onAuthenticated }) {
       );
       if (response.status >= 400) {
         const responseData = await response.json();
-        setError(responseData.userMessage || i18n._(messageLkE00_));
+        setError(responseData.userMessage || i18n._(tryAgainLaterMessage));
         setLoading(false);
         return;
       }
       if (!response.ok) {
-        setError(i18n._(messageLkE00_));
+        setError(i18n._(tryAgainLaterMessage));
         setLoading(false);
         return;
       }
@@ -38,7 +38,7 @@ export function PluginOAuthStatus({ pluginUUID, onAuthenticated }) {
         onAuthenticated?.();
       }
     } catch (error) {
-      setError(i18n._(messageLkE00_));
+      setError(i18n._(tryAgainLaterMessage));
       console.error(error);
     }
     setLoading(false);
@@ -58,19 +58,19 @@ export function PluginOAuthStatus({ pluginUUID, onAuthenticated }) {
       );
       if (response.status >= 400) {
         const responseData = await response.json();
-        setError(responseData.userMessage || i18n._(messageLkE00_));
+        setError(responseData.userMessage || i18n._(tryAgainLaterMessage));
         setLoading(false);
         return;
       }
       if (!response.ok) {
-        setError(i18n._(messageLkE00_));
+        setError(i18n._(tryAgainLaterMessage));
         setLoading(false);
         return;
       }
       const responseData = await response.json();
       setAuthenticated(responseData?.authenticated);
     } catch (error) {
-      setError(i18n._(messageLkE00_));
+      setError(i18n._(tryAgainLaterMessage));
       console.error(error);
     }
     setLoading(false);

@@ -16,25 +16,34 @@ import { Stack } from "./components/ui/Stack.jsx";
 import { CenteredRow } from "./components/ui/CenteredRow.jsx";
 import { Column } from "./components/ui/Column.jsx";
 import { Row } from "./components/ui/Row.jsx";
-import { Heading } from "./components/ui/Heading.jsx";
+
 import { Paragraph } from "./components/ui/Paragraph.jsx";
 import { RedBlock } from "./components/common/RedBlock.jsx";
 import { TextLink } from "./components/ui/TextLink.jsx";
 import { ContainerBox } from "./components/ui/ContainerBox.jsx";
 import { IndentedStack } from "./components/common/IndentedStack.jsx";
-import { Box } from "./components/ui/Box.jsx";
+
 import { List } from "./components/ui/List.jsx";
-const messageFWsBTs = {
+import { AccentIconBadge } from "./components/layout/AccentIconBadge.jsx";
+import { CenteredDialogText } from "./components/layout/CenteredDialogText.jsx";
+import { ResponsiveTitleBar } from "./components/layout/ResponsiveTitleBar.jsx";
+import {
+  CloudLoginPrompt,
+  EnableSearchKnowledgeBaseDemoCard,
+  GoToAgentsPageColumn,
+  KnowledgeBaseHeading,
+} from "./FilesElements.jsx";
+const somethingWentWrongMessage = {
   id: "fWsBTs" /* Something went wrong. Please try again. */,
 };
 function Files({ goToAgentPage, onLoginCloudSync }) {
   const [showLoadingSpinner, setShowLoadingSpinner] = useState(true);
-  const [state, setState] = useState(null);
+  const [errorMessage, setErrorMessage] = useState(null);
   const [src, setSrc] = useState(null);
   const { cloudTokenPayload } = useHostedUser();
   const [isOpen, setIsOpen] = useState(false);
   const { allPlugins, installBuiltInPlugins } = useAvailablePlugins();
-  allPlugins.find((allPlugin) => allPlugin.id === SEARCH_KB_PLUGIN_ID);
+  allPlugins.find((plugin) => plugin.id === SEARCH_KB_PLUGIN_ID);
   useEffect(() => {
     if (cloudTokenPayload) {
       loadCloudFiles();
@@ -43,7 +52,7 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
   const loadCloudFiles = async () => {
     try {
       setShowLoadingSpinner(true);
-      setState("");
+      setErrorMessage("");
       const response = await fetch(
         resolveApiOrigin() + "/api/cloud/knowledge/portal",
         {
@@ -55,17 +64,19 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
       );
       if (response.status >= 400) {
         const responseData = await response.json();
-        setState(responseData.userMessage || i18n._(messageFWsBTs));
+        setErrorMessage(
+          responseData.userMessage || i18n._(somethingWentWrongMessage),
+        );
         return;
       }
       if (!response.ok) {
-        setState(i18n._(messageFWsBTs));
+        setErrorMessage(i18n._(somethingWentWrongMessage));
         return;
       }
       const responseData = await response.json();
       setSrc(responseData.url);
     } catch (error) {
-      setState(i18n._(messageFWsBTs));
+      setErrorMessage(i18n._(somethingWentWrongMessage));
       console.error(error);
     } finally {
       setShowLoadingSpinner(false);
@@ -74,20 +85,13 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
   return (
     <ScreenScroller>
       <Column fullWidth fullHeight>
-        <Column
-          align="start"
-          justify="between"
-          gap="2"
-          fullWidth
-          padding="6"
-          responsiveRow
-        >
+        <ResponsiveTitleBar padding="6">
           <div>
-            <Heading scale="xl3" weight="bold" layout="rowStart" gap="2">
+            <KnowledgeBaseHeading>
               <span>
                 <Trans id="yWH3P0" /* Knowledge Base */ />{" "}
               </span>
-            </Heading>
+            </KnowledgeBaseHeading>
             <Stack tone="captionGray" textSize="sm" mt="2">
               <Trans
                 id="qgyLhK" /* Connect data sources to create a knowledge base for your AI agents */
@@ -104,7 +108,7 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
               <Trans id="8AULTO" /* How it works */ />
             </span>
           </ThemedButton>
-        </Column>
+        </ResponsiveTitleBar>
         {cloudTokenPayload ? (
           <>
             {src ? (
@@ -115,7 +119,7 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
             ) : (
               <CenteredRow fullWidth fullHeight>
                 {showLoadingSpinner ? <LoadingSpinner /> : null}
-                {state ? <RedBlock>{state}</RedBlock> : null}
+                {errorMessage ? <RedBlock>{errorMessage}</RedBlock> : null}
               </CenteredRow>
             )}
           </>
@@ -125,7 +129,7 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
               src="/assets/kb-connections-small.png"
               className="w-full max-w-[467px] aspect-[895/467]"
             />
-            <Stack maxWidth="xl" mx="auto" textAlign="center" textSize="sm">
+            <CenteredDialogText>
               <Stack my="4" tone="captionGray" space="2">
                 <div>
                   <Trans
@@ -133,11 +137,11 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
                   />
                 </div>
               </Stack>
-              <Stack my="4" mb="2" textSize="sm" weight="medium">
+              <CloudLoginPrompt>
                 <Trans
                   id="Oal4RA" /* Login to TypingMind Cloud to get started */
                 />
-              </Stack>
+              </CloudLoginPrompt>
               <ThemedButton
                 data-element-id="kb-files-enable-cloud-button"
                 onClick={onLoginCloudSync}
@@ -160,7 +164,7 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
                   <Trans id="BpKSYw" /* Learn more about Knowledge Base */ />
                 </TextLink>
               </Stack>
-            </Stack>
+            </CenteredDialogText>
           </Column>
         )}
       </Column>
@@ -177,15 +181,9 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
           </Stack>
           <Stack textSize="base" space="2">
             <Row gap="2">
-              <Box
-                padding="1.5"
-                rounded="full"
-                tone="white"
-                fill="accent"
-                fitHeight
-              >
+              <AccentIconBadge>
                 <OpenBookIcon className="w-4 h-4" />
-              </Box>
+              </AccentIconBadge>
               <Paragraph scale="lg" weight="semibold">
                 <Trans id="QTYFtz" /* How to enable Knowledge Base */ />
               </Paragraph>
@@ -196,14 +194,7 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
                   id="FPqUH0" /* Toggle the Knowledge Base icon in the chat box to enable or disable the AI from searching... */
                 />
               </p>
-              <Box
-                line="slate"
-                rounded="2xl"
-                mx="auto"
-                overflow="hidden"
-                bordered
-                className="w-[250px] @[400px]:w-[320px] aspect-[756/226]"
-              >
+              <EnableSearchKnowledgeBaseDemoCard>
                 <img
                   src="/assets/enable-search-knowledge-base-guide.png"
                   className="w-full"
@@ -211,20 +202,14 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
                     id: "m3Q4rl" /* Enable search knowledge base demo */,
                   })}
                 />
-              </Box>
+              </EnableSearchKnowledgeBaseDemoCard>
             </IndentedStack>
           </Stack>
           <Stack textSize="base" space="2">
             <Row gap="2">
-              <Box
-                padding="1.5"
-                rounded="full"
-                tone="white"
-                fill="accent"
-                fitHeight
-              >
+              <AccentIconBadge>
                 <ChatbotIcon className="w-4 h-4" />
-              </Box>
+              </AccentIconBadge>
               <Paragraph scale="lg" weight="semibold">
                 <Trans id="QP1jA8" /* How to use with AI Agents */ />
               </Paragraph>
@@ -247,17 +232,7 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
               </List>
             </IndentedStack>
           </Stack>
-          <Column
-            borderTop
-            line="slate"
-            pt="5"
-            extraClassName="sm:pt-7"
-            textAlign="center"
-            align="center"
-            justify="center"
-            gap="2"
-            gapSm="4"
-          >
+          <GoToAgentsPageColumn>
             <ThemedButton
               data-element-id="kb-files-guide-agents-button"
               onClick={goToAgentPage}
@@ -275,7 +250,7 @@ function Files({ goToAgentPage, onLoginCloudSync }) {
               <Trans id="BpKSYw" /* Learn more about Knowledge Base */ />
               {" →"}
             </TextLink>
-          </Column>
+          </GoToAgentsPageColumn>
         </ContainerBox>
       </AppDialog>
     </ScreenScroller>

@@ -5,27 +5,25 @@ const CLOSING_BRACKETS = {
   "[": "]",
   '"': '"',
 };
+function getLastCharacter(list) {
+  for (let index = list.length - 1; index >= 0; index--) {
+    const trimmedLine = list[index].trimEnd();
+    if (trimmedLine) return trimmedLine[trimmedLine.length - 1];
+  }
+  return "";
+}
+
+function getFirstCharacter(items) {
+  for (const item of items) {
+    const trimmedLine = item.trimStart();
+    if (trimmedLine) return trimmedLine[0];
+  }
+  return "";
+}
+
 const isCompleteJson = (pendingLineParts) => {
-  const option =
-    CLOSING_BRACKETS[
-      ((items) => {
-        for (const item of items) {
-          const trimmedLine = item.trimStart();
-          if (trimmedLine) return trimmedLine[0];
-        }
-        return "";
-      })(pendingLineParts)
-    ];
-  return (
-    !option ||
-    ((list) => {
-      for (let index = list.length - 1; index >= 0; index--) {
-        const trimmedLine = list[index].trimEnd();
-        if (trimmedLine) return trimmedLine[trimmedLine.length - 1];
-      }
-      return "";
-    })(pendingLineParts) === option
-  );
+  const option = CLOSING_BRACKETS[getFirstCharacter(pendingLineParts)];
+  return !option || getLastCharacter(pendingLineParts) === option;
 };
 class EventStreamParser extends EventEmitter {
   constructor({ response, signal } = {}) {

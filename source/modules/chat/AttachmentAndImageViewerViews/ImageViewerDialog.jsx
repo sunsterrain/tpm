@@ -2,21 +2,29 @@ import { CloseIcon } from "../../icons/CloseIcon.jsx";
 import { DownloadIcon } from "../../icons/DownloadIcon.jsx";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import { MinusIcon } from "../../icons/MinusIcon.jsx";
-import { Transition, Dialog, DialogPanel } from "@headlessui/react";
+import { Transition, Dialog } from "@headlessui/react";
 import { PlusIcon } from "../../ChatStorage.jsx";
 import { Trans } from "@lingui/react";
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
 import "../../ChatUtilities.jsx";
-import { Stack } from "../../components/ui/Stack.jsx";
+
 import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
 import { Row } from "../../components/ui/Row.jsx";
 import { ScreenReaderText } from "../../components/ui/ScreenReaderText.jsx";
-import { DialogTitleText } from "../../components/ui/DialogTitleText.jsx";
+
+import { FullScreenViewerPanel } from "../../components/layout/FullScreenViewerPanel.jsx";
+import { ViewerDialogHeader } from "../../components/layout/ViewerDialogHeader.jsx";
+import { ViewerDialogTitle } from "../../components/text/ViewerDialogTitle.jsx";
+import {
+  ImageLoadError,
+  ImageStage,
+  ZoomControls,
+} from "./ImageViewerDialogElements.jsx";
 export function ImageViewerDialogView({
   show,
   onClose,
   handleDialogClose,
-  name2,
+  imageName,
   d: translate,
   zoomBy,
   imageStatus,
@@ -26,7 +34,7 @@ export function ImageViewerDialogView({
   view,
   resetView,
   WidthHeightView,
-  setFlag,
+  setIsDownloading,
   handleSrcName,
   src,
   name,
@@ -38,12 +46,12 @@ export function ImageViewerDialogView({
   gestureRef,
   imgRef,
   getDistance,
-  setFlag2,
+  setIsDragging,
   applyView,
   getMidpoint,
   zoomAtPoint,
   handlePointerCancel,
-  isMissing,
+  isImageUnavailable,
   alt,
   setText: $10,
   isAnimating,
@@ -53,40 +61,17 @@ export function ImageViewerDialogView({
   return (
     <Transition appear={true} show={show} afterLeave={onClose}>
       <Dialog onClose={handleDialogClose} className="relative z-[90]">
-        <DialogPanel
+        <FullScreenViewerPanel
           data-element-id="image-viewer-dialog"
           transition={true}
-          className="group fixed inset-0 flex flex-col bg-black/95 text-white backdrop-blur-md transition-opacity duration-200 ease-out data-[closed]:opacity-0 motion-reduce:duration-0"
         >
-          <Row
-            noShrink
-            gap="2"
-            px="3"
-            pb="2"
-            className="pt-[calc(env(safe-area-inset-top)+0.5rem)]"
-            gapSm="3"
-            pxSm="4"
-          >
-            <DialogTitleText
-              scale="sm"
-              weight="medium"
-              truncate
-              px="1"
-              minZero
-              grow
-              title={name2}
-            >
-              {name2}
-            </DialogTitleText>
-            <Row
+          <ViewerDialogHeader>
+            <ViewerDialogTitle title={imageName}>{imageName}</ViewerDialogTitle>
+            <ZoomControls
               role="group"
               aria-label={translate({
                 id: "ACjxWW" /* Zoom */,
               })}
-              noShrink
-              rounded="full"
-              fill="whiteGlass"
-              padding="0.5"
             >
               <button
                 data-element-id="image-viewer-zoom-out-button"
@@ -124,18 +109,18 @@ export function ImageViewerDialogView({
               >
                 <WidthHeightView className={loadingSpinnerClassName} />
               </button>
-            </Row>
+            </ZoomControls>
             <Row noShrink gap="1">
               <button
                 data-element-id="image-viewer-download-button"
                 type="button"
                 onClick={async () => {
-                  setFlag(true);
+                  setIsDownloading(true);
                   await handleSrcName({
                     src,
                     name,
                   });
-                  setFlag(false);
+                  setIsDownloading(false);
                 }}
                 disabled={isDownloading}
                 aria-label={translate({
@@ -162,8 +147,8 @@ export function ImageViewerDialogView({
                 <CloseIcon className={loadingSpinnerClassName} />
               </button>
             </Row>
-          </Row>
-          <Stack
+          </ViewerDialogHeader>
+          <ImageStage
             ref={divRef}
             onPointerDown={(event) => {
               if (event.pointerType === "mouse" && event.button !== 0) return;
@@ -200,7 +185,7 @@ export function ImageViewerDialogView({
                   const amount = stagePoint.x - current.start.x;
                   const deltaY = stagePoint.y - current.start.y;
                   if (current.startView.scale <= 1) return;
-                  setFlag2(true);
+                  setIsDragging(true);
                   applyView({
                     nextView: {
                       ...current.startView,
@@ -238,29 +223,11 @@ export function ImageViewerDialogView({
             }}
             onPointerUp={handlePointerCancel}
             onPointerCancel={handlePointerCancel}
-            layout="row"
-            align="center"
-            justify="center"
-            grow
-            position="relative"
-            padding="2"
-            paddingSm="6"
-            overflow="hidden"
-            minHeightZero
-            duration="200"
-            unselectable
-            className="touch-none pb-[calc(env(safe-area-inset-bottom)+0.5rem)] transition-transform ease-out group-data-[closed]:scale-95 motion-reduce:duration-0"
           >
-            {imageStatus === "error" || isMissing ? (
-              <Stack
-                role="alert"
-                px="6"
-                textAlign="center"
-                textSize="sm"
-                tone="whiteSoft"
-              >
+            {imageStatus === "error" || isImageUnavailable ? (
+              <ImageLoadError role="alert">
                 <Trans id="0QFf90" /* Unable to load this image. */ />
-              </Stack>
+              </ImageLoadError>
             ) : (
               <img
                 ref={imgRef}
@@ -285,7 +252,7 @@ export function ImageViewerDialogView({
                 )}
               />
             )}
-            {imageStatus !== "loading" || isMissing ? null : (
+            {imageStatus !== "loading" || isImageUnavailable ? null : (
               <CenteredRow role="status" position="absolute" edges="all">
                 <LoadingSpinner className="h-6 w-6" />
                 <ScreenReaderText>
@@ -293,8 +260,8 @@ export function ImageViewerDialogView({
                 </ScreenReaderText>
               </CenteredRow>
             )}
-          </Stack>
-        </DialogPanel>
+          </ImageStage>
+        </FullScreenViewerPanel>
       </Dialog>
     </Transition>
   );

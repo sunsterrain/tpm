@@ -1,12 +1,11 @@
 // A field title with a muted caption under it.
-import { FieldLabel } from "../ui/FieldLabel.jsx";
+
 import { MutedCaptionBlock } from "../common/MutedCaptionBlock.jsx";
+import { BlockFieldLabel } from "../fields/BlockFieldLabel.jsx";
 export function FieldTitle({ label, children }) {
   return (
     <div>
-      <FieldLabel layout="block" scale="sm" weight="medium" leading="6">
-        {label}
-      </FieldLabel>
+      <BlockFieldLabel>{label}</BlockFieldLabel>
       <MutedCaptionBlock>{children}</MutedCaptionBlock>
     </div>
   );

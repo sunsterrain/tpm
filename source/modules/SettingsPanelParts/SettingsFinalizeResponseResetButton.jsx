@@ -4,7 +4,8 @@ import { useLingui, Trans } from "@lingui/react";
 import { useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { LinkButton } from "../components/ui/LinkButton.jsx";
-import { TextAreaField } from "../components/ui/TextAreaField.jsx";
+
+import { InsetTextArea } from "../components/fields/InsetTextArea.jsx";
 export function SettingsFinalizeResponseResetButton({
   initialValues,
   onUpdate,
@@ -32,15 +33,9 @@ export function SettingsFinalizeResponseResetButton({
           </LinkButton>
         ) : null}
       </Stack>
-      <TextAreaField
+      <InsetTextArea
         data-element-id="finalize-prompt-settings-input"
         rows={3}
-        variant="insetSelect"
-        rounded="xl"
-        layout="plain"
-        fullWidth
-        text="base"
-        p="3"
         value={prompt}
         onChange={(event) => {
           setPrompt(event.target.value);

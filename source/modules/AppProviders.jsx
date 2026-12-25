@@ -31,17 +31,18 @@ import { ServerHostConfigProvider } from "./state/ServerHostConfigContext.jsx";
 import { SiteLocationProvider } from "./state/SiteLocationContext.jsx";
 const map = new Map([["en", English.messages]]);
 const renderNothing = () => null;
+function storeLocaleMessages({ locale, messages }) {
+  map.set(locale, messages);
+}
+
 const registerLocaleMessages = (locale) => (localeModule) => {
-  (({ locale, messages }) => {
-    map.set(locale, messages);
-  })({
+  storeLocaleMessages({
     locale,
     messages: localeModule.messages,
   });
   return renderNothing;
 };
-import { createLocaleLoaders } from "./AppProvidersParts/localeLoaders.jsx";
-const localeLoaders = createLocaleLoaders();
+import { localeLoaders } from "./AppProvidersParts/localeLoaders.jsx";
 function Component({ locale }) {
   const _Viewr = Object.hasOwn(localeLoaders, locale)
     ? localeLoaders[locale]
@@ -67,8 +68,7 @@ const isStorageQuotaError = (error) => {
     /quota|exceeded the quota|exceed(ed)?.*storage/i.test(message)
   );
 };
-import { createStorageErrorNotice } from "./AppProvidersParts/StorageErrorNotice.jsx";
-const StorageErrorNotice = createStorageErrorNotice();
+import { StorageErrorNotice } from "./AppProvidersParts/StorageErrorNotice.jsx";
 const element = {
   className: Font.default.className,
   style: {
@@ -83,7 +83,7 @@ polyfillFindLastIndex();
 const LazyStaleVersionReloadDialog = dynamic(
   () =>
     import("./state/StaleVersionReloadDialog.jsx").then(
-      (result) => result.StaleVersionReloadDialogApi,
+      (module) => module.StaleVersionReloadDialogApi,
     ),
   {
     ssr: false,
@@ -91,7 +91,7 @@ const LazyStaleVersionReloadDialog = dynamic(
 );
 const LazySaleBanner = dynamic(
   () =>
-    import("./marketing/SaleBanner.jsx").then((result) => result.SaleBannerApi),
+    import("./marketing/SaleBanner.jsx").then((module) => module.SaleBannerApi),
   {
     ssr: false,
   },
@@ -99,14 +99,28 @@ const LazySaleBanner = dynamic(
 let isServiceWorkerSetUp = false;
 const set = new Set();
 const loadingLocales = new Set();
+function activateLocale(locale) {
+  if (i18n.locale === locale) return;
+  const localeMessages = map.get(locale) || null;
+  if (!localeMessages) {
+    if (!loadingLocales.has(locale)) {
+      loadingLocales.add(locale);
+      loadLocale(locale).finally(() => loadingLocales.delete(locale));
+    }
+    return;
+  }
+  i18n.load(locale, localeMessages);
+  i18n.activate(locale, resolveLocaleAlias(locale));
+}
+
 function AppProviders2({ Component: _Viewe, pageProps = {} } = {}) {
   const chatRuntimeContext = pageProps._superjson
     ? superjson.deserialize(pageProps)
     : pageProps;
   const { siteLocale, siteMessages, appLocale } = pageProps;
-  const isMissing = !!siteLocale;
-  const isMissing2 = !isMissing && !!appLocale;
-  const isMissing3 = !isMissing && !isMissing2;
+  const hasSiteLocale = !!siteLocale;
+  const isMissing = !hasSiteLocale && !!appLocale;
+  const isMissing3 = !hasSiteLocale && !isMissing;
   useEffect(() => {
     captureAttributionFromUrl();
   }, []);
@@ -120,42 +134,28 @@ function AppProviders2({ Component: _Viewe, pageProps = {} } = {}) {
     }
     return unsubscribe;
   }, [isMissing3]);
-  if (!isMissing && !isServiceWorkerSetUp) {
+  if (!hasSiteLocale && !isServiceWorkerSetUp) {
     isServiceWorkerSetUp = true;
     i18n.load("en", English.messages);
     if (!i18n.locale) {
       i18n.activate("en");
     }
   }
+  if (hasSiteLocale) {
+    if (!(i18n.locale === siteLocale && set.has(siteLocale))) {
+      set.add(siteLocale);
+      i18n.load(siteLocale, siteMessages);
+      i18n.activate(siteLocale, resolveLocaleAlias(siteLocale));
+    }
+  }
   if (isMissing) {
-    (({ siteLocale, siteMessages }) => {
-      if (!(i18n.locale === siteLocale && set.has(siteLocale))) {
-        set.add(siteLocale);
-        i18n.load(siteLocale, siteMessages);
-        i18n.activate(siteLocale, resolveLocaleAlias(siteLocale));
-      }
-    })({
-      siteLocale,
-      siteMessages,
-    });
+    activateLocale(appLocale);
   }
-  if (isMissing2) {
-    ((locale) => {
-      if (i18n.locale === locale) return;
-      const localeMessages = map.get(locale) || null;
-      if (!localeMessages) {
-        if (!loadingLocales.has(locale)) {
-          loadingLocales.add(locale);
-          loadLocale(locale).finally(() => loadingLocales.delete(locale));
-        }
-        return;
-      }
-      i18n.load(locale, localeMessages);
-      i18n.activate(locale, resolveLocaleAlias(locale));
-    })(appLocale);
-  }
-  const siteI18n = useMemo(() => null, [isMissing, siteLocale, siteMessages]);
-  const appI18n = useMemo(() => null, [isMissing2, appLocale]);
+  const siteI18n = useMemo(
+    () => null,
+    [hasSiteLocale, siteLocale, siteMessages],
+  );
+  const appI18n = useMemo(() => null, [isMissing, appLocale]);
   const loadStoredLocale = async () => {
     const storedLocale = resolveStoredLocale();
     if (storedLocale && storedLocale !== "en") {
@@ -164,9 +164,9 @@ function AppProviders2({ Component: _Viewe, pageProps = {} } = {}) {
   };
   const uRL = useRouter();
   if (uRL.query?.debugMode === "storage") return <StorageDebug />;
-  const isMissing4 = !!chatRuntimeContext?.org;
+  const hasOrg = !!chatRuntimeContext?.org;
   const isMissing5 =
-    !IS_SELF_HOSTED_BUILD && !isMissing4 && isMarketingRoute(uRL.pathname);
+    !IS_SELF_HOSTED_BUILD && !hasOrg && isMarketingRoute(uRL.pathname);
   return uRL.pathname === "/sandbox" ? (
     <_Viewe {...chatRuntimeContext} />
   ) : (
@@ -176,7 +176,7 @@ function AppProviders2({ Component: _Viewe, pageProps = {} } = {}) {
       >
         <SiteLocationProvider siteLocale={siteLocale}>
           <I18nProvider i18n={siteI18n || appI18n || i18n}>
-            {isMissing2 ? <Component locale={appLocale} /> : null}
+            {isMissing ? <Component locale={appLocale} /> : null}
             <AppProvidersView>
               <SessionProvider>
                 <McpConnectorProvider>

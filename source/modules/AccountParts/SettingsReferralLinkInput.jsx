@@ -2,7 +2,7 @@ import { CopyIcon } from "../icons/CopyIcon.jsx";
 import { useEffect, useRef, useState } from "react";
 import {
   AccountView4,
-  ts,
+  trackVercelEvent,
   LabelView,
   MailIcon,
   AccountView3,
@@ -19,17 +19,27 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { Heading } from "../components/ui/Heading.jsx";
+
 import { SemiboldSlateSpan } from "../components/common/SemiboldSlateSpan.jsx";
-import { Box } from "../components/ui/Box.jsx";
-import { Button } from "../components/ui/Button.jsx";
-import { Field } from "../components/ui/Field.jsx";
-import { Label } from "../components/ui/Label.jsx";
-import { List } from "../components/ui/List.jsx";
-import { Paragraph } from "../components/ui/Paragraph.jsx";
+
+import { CapsSectionHeading } from "../components/text/CapsSectionHeading.jsx";
+import {
+  NoReferralsSection,
+  NoReferralsText,
+  RecentReferralList,
+  ReferralDate,
+  ReferralEmptyIcon,
+  ReferralErrorBox,
+  ReferralRewardText,
+  ReferralRuleList,
+  SettingsReferralCopyButton,
+  SettingsReferralLink,
+  TermsSection,
+  YourUniqueLinkLabel,
+} from "./SettingsReferralLinkInputElements.jsx";
 export function SettingsReferralLinkInput() {
   const [isLoading, setIsLoading] = useState(true);
-  const [state, setState] = useState(null);
+  const [errorMessage, setErrorMessage] = useState(null);
   const [referral, setReferral] = useState(null);
   const [isCopied, setIsCopied] = useState(false);
   const inputRef = useRef(null);
@@ -38,12 +48,12 @@ export function SettingsReferralLinkInput() {
     (async () => {
       try {
         setIsLoading(true);
-        setState(null);
+        setErrorMessage(null);
         const response = await fetch("/api/cloud/me");
         if (response.status >= 400) {
           const responseData = await response.json().catch(() => ({}));
           if (!isCancelled) {
-            setState(
+            setErrorMessage(
               handleI18nMessage({
                 i18n,
                 message: responseData.userMessage,
@@ -55,14 +65,14 @@ export function SettingsReferralLinkInput() {
           }
           return;
         }
-        const data = await response.json();
+        const json = await response.json();
         if (!isCancelled) {
-          setReferral(data.referral);
+          setReferral(json.referral);
         }
       } catch (error) {
         console.error(error);
         if (!isCancelled) {
-          setState(
+          setErrorMessage(
             i18n._({
               id: "fWsBTs" /* Something went wrong. Please try again. */,
             }),
@@ -84,26 +94,16 @@ export function SettingsReferralLinkInput() {
         <Trans id="Pwqkdw" /* Loading… */ />
       </div>
     );
-  if (state || !referral)
+  if (errorMessage || !referral)
     return (
       <div>
         <AccountView4 />
-        <Box
-          tone="danger"
-          fill="red"
-          rounded="xl"
-          textSize="sm"
-          px="4"
-          py="3"
-          bordered
-          line="danger"
-          className="dark:border-red-500/20"
-        >
-          {state ||
+        <ReferralErrorBox>
+          {errorMessage ||
             i18n._({
               id: "fWsBTs" /* Something went wrong. Please try again. */,
             })}
-        </Box>
+        </ReferralErrorBox>
       </div>
     );
   const { link, friendsPurchased, totalGBEarned, recentReferrals } = referral;
@@ -127,7 +127,7 @@ export function SettingsReferralLinkInput() {
     try {
       await navigator.clipboard.writeText(link);
       setIsCopied(true);
-      ts("referral-link-copied", {
+      trackVercelEvent("referral-link-copied", {
         source: "settings",
       });
       setTimeout(() => setIsCopied(false), 2e3);
@@ -155,37 +155,19 @@ export function SettingsReferralLinkInput() {
           friendsPurchased={friendsPurchased}
         />
       </ResponsiveGrid>
-      <Label
-        tone="soft"
-        caps
-        layout="block"
-        textSize="xs"
-        weight="semibold"
-        mb="2"
-      >
+      <YourUniqueLinkLabel>
         <Trans id="GLkg7p" /* Your unique link */ />
-      </Label>
+      </YourUniqueLinkLabel>
       <Stack position="relative" mb="3">
-        <Field
+        <SettingsReferralLink
           data-element-id="settings-referral-link-input"
           ref={inputRef}
           type="text"
           readOnly={true}
           value={link}
           onClick={(event) => event.target.select()}
-          layout="filled"
-          fill="slate"
-          tone="strong"
-          rounded="xl"
-          fullWidth
-          text="sm"
-          ps="4"
-          h="12"
-          hint="slateLight"
-          mono
-          className="dark:placeholder:text-slate-400 pe-28 grow truncate"
         />
-        <Button
+        <SettingsReferralCopyButton
           data-element-id="settings-referral-copy-button"
           type="button"
           onClick={handleClick}
@@ -199,15 +181,6 @@ export function SettingsReferralLinkInput() {
                   id: "y1eoq1" /* Copy link */,
                 })
           }
-          hoverFill="suffix"
-          layout="inlineCenter"
-          tone="heading"
-          rounded="lg"
-          transition="colors"
-          padding="narrow"
-          position="absolute"
-          outlineColor="blue"
-          className="end-1.5 top-1.5 bottom-1.5"
         >
           <CopyIcon className="w-4 h-4" />
           <Text ms="2" scale="sm" weight="semibold">
@@ -219,7 +192,7 @@ export function SettingsReferralLinkInput() {
                   id: "he3ygx" /* Copy */,
                 })}
           </Text>
-        </Button>
+        </SettingsReferralCopyButton>
       </Stack>
       <ResponsiveGrid columns={3} gap={2} mb="8">
         <AccountActionButton
@@ -228,7 +201,7 @@ export function SettingsReferralLinkInput() {
           size="medium"
           className="h-11 gap-2"
           onClick={() => {
-            ts("referral-link-shared", {
+            trackVercelEvent("referral-link-shared", {
               channel: "email",
               source: "settings",
             });
@@ -246,7 +219,7 @@ export function SettingsReferralLinkInput() {
           size="medium"
           className="h-11 gap-2"
           onClick={() => {
-            ts("referral-link-shared", {
+            trackVercelEvent("referral-link-shared", {
               channel: "x",
               source: "settings",
             });
@@ -264,7 +237,7 @@ export function SettingsReferralLinkInput() {
           size="medium"
           className="h-11 gap-2"
           onClick={() => {
-            ts("referral-link-shared", {
+            trackVercelEvent("referral-link-shared", {
               channel: "linkedin",
               source: "settings",
             });
@@ -279,92 +252,44 @@ export function SettingsReferralLinkInput() {
       </ResponsiveGrid>
       {recentReferrals && recentReferrals.length ? (
         <div>
-          <Heading
-            level={4}
-            scale="xs"
-            weight="semibold"
-            caps
-            tone="soft"
-            mb="2"
-          >
+          <CapsSectionHeading>
             <Trans id="MVQNt0" /* Recent referrals */ />
-          </Heading>
-          <List
-            divide="glass"
-            line="slateGlass"
-            rounded="2xl"
-            overflow="hidden"
-            bordered
-          >
+          </CapsSectionHeading>
+          <RecentReferralList>
             {recentReferrals.map((recentReferral, index) => (
               <SplitRow as="li" px="4" py="3" fill="page" key={index}>
                 <Row gap="3" minZero>
-                  <Text
-                    tone="positive"
-                    layout="row"
-                    box="8"
-                    scale="xs"
-                    weight="bold"
-                    rounded="full"
-                    justify="center"
-                    shrinkNone
-                    className="bg-green-50 dark:bg-green-500/10"
-                  >
-                    +0.5
-                  </Text>
+                  <ReferralRewardText>+0.5</ReferralRewardText>
                   <Text scale="sm" tone="heading" truncate>
                     {recentReferral.maskedEmail}
                   </Text>
                 </Row>
-                <Text scale="xs" tone="soft" ms="2" shrinkNone>
+                <ReferralDate>
                   {recentReferral.createdAt
                     ? new Date(recentReferral.createdAt).toLocaleDateString()
                     : ""}
-                </Text>
+                </ReferralDate>
               </SplitRow>
             ))}
-          </List>
+          </RecentReferralList>
         </div>
       ) : (
-        <Stack
-          rounded="2xl"
-          bordered
-          dashed
-          className="border-slate-300 dark:border-white/10"
-          px="6"
-          py="8"
-          textAlign="center"
-        >
-          <Stack
-            tone="faint"
-            fill="slateSoft"
-            box="10"
-            layout="row"
-            align="center"
-            justify="center"
-            rounded="xl"
-            mb="3"
-            mx="auto"
-          >
+        <NoReferralsSection>
+          <ReferralEmptyIcon>
             <GiftIcon width="20px" height="20px" />
-          </Stack>
-          <Paragraph
-            tone="bodyLight"
-            scale="sm"
-            maxWidth="sm"
-            className="mx-auto"
-          >
+          </ReferralEmptyIcon>
+          <NoReferralsText>
             <Trans
               id="PWOdIg" /* No referrals yet. Share your link to get started — every friend who buys a license adds 0.... */
             />
-          </Paragraph>
-        </Stack>
+          </NoReferralsText>
+        </NoReferralsSection>
       )}
-      <Stack mt="6" pt="4" borderTop line="slateGlass">
-        <Heading level={4} scale="xs" weight="semibold" caps tone="soft" mb="2">
+      <TermsSection>
+        <CapsSectionHeading>
           <Trans id="4Y5H-g" /* Terms */ />
-        </Heading>
-        <List tone="soft" space="1.5" textSize="xs" ps="5" marker="disc">
+        </CapsSectionHeading>
+        <ReferralRuleList>
           <li>
             <Trans
               id="IhPzAI"
@@ -381,8 +306,8 @@ export function SettingsReferralLinkInput() {
               id="B7Vt1l" /* The 0.5 GB bonus will be removed from your account if your friend requests a refund for th... */
             />
           </li>
-        </List>
-      </Stack>
+        </ReferralRuleList>
+      </TermsSection>
     </div>
   );
 }

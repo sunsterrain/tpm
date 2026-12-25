@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { messageFWsBTs } from "../Plugins.jsx";
+import { somethingWentWrongMessage } from "../Plugins.jsx";
 import { JsonFileIcon } from "../agents/DynamicContextEndpointEditor.jsx";
 import { CloudIcon } from "../icons/ReactIconsLargeSolidPack.jsx";
 import { FeatureUpgradeNotice } from "../account/FeatureUpgradeNotice.jsx";
@@ -14,6 +14,7 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { ActionButton } from "../components/ui/ActionButton.jsx";
+import { BoldCenteredError } from "../components/layout/BoldCenteredError.jsx";
 export function PluginsShareLinkButton({
   plugin,
   onOpenManageSharedLinks,
@@ -21,7 +22,7 @@ export function PluginsShareLinkButton({
   isOrgAdmin,
 }) {
   const [isSharingLink, setIsSharingLink] = useState(false);
-  const [text, setText] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
   const { i18n } = useLingui();
   const chatRuntimeContext = useChatRuntimeContext();
   const [link, setLink] = useState("");
@@ -30,7 +31,7 @@ export function PluginsShareLinkButton({
   const isMissing = !chatRuntimeContext.userCanUse("share");
   const handleClick = async () => {
     setIsSharingLink(true);
-    setText("");
+    setErrorMessage("");
     try {
       const response = await fetch(
         getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
@@ -50,12 +51,14 @@ export function PluginsShareLinkButton({
       );
       if (response.status >= 400) {
         const responseData = await response.json();
-        setText(responseData.userMessage || i18n._(messageFWsBTs));
+        setErrorMessage(
+          responseData.userMessage || i18n._(somethingWentWrongMessage),
+        );
         setIsSharingLink(false);
         return;
       }
       if (!response.ok) {
-        setText(i18n._(messageFWsBTs));
+        setErrorMessage(i18n._(somethingWentWrongMessage));
         setIsSharingLink(false);
         return;
       }
@@ -67,7 +70,7 @@ export function PluginsShareLinkButton({
       setLink(link);
       setDeleteLink(`${link}?delete=${responseData.deleteToken}`);
     } catch (error) {
-      setText(i18n._(messageFWsBTs));
+      setErrorMessage(i18n._(somethingWentWrongMessage));
       console.error(error);
     }
     setIsSharingLink(false);
@@ -142,10 +145,8 @@ export function PluginsShareLinkButton({
           </Stack>
         </div>
       )}
-      {text ? (
-        <Stack textSize="sm" weight="semibold" tone="error" textAlign="center">
-          {text}
-        </Stack>
+      {errorMessage ? (
+        <BoldCenteredError>{errorMessage}</BoldCenteredError>
       ) : null}
     </div>
   );

@@ -11,9 +11,22 @@ import {
 import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useState } from "react";
 import { AccountDialog } from "./AccountDialog.jsx";
-import { Row } from "../components/ui/Row.jsx";
+
 import { Paragraph } from "../components/ui/Paragraph.jsx";
-import { Button } from "../components/ui/Button.jsx";
+
+import { BlueNoticeRow } from "../components/layout/BlueNoticeRow.jsx";
+import {
+  MfaRequiredBannerDismissButton,
+  WillRequireTwoFRow,
+} from "./MfaRequiredBannerElements.jsx";
+function isBannerDismissed(storageKey) {
+  try {
+    return window.localStorage.getItem(storageKey) === "1";
+  } catch (error) {
+    return false;
+  }
+}
+
 export function MfaRequiredBanner({
   requirement,
   orgID,
@@ -30,15 +43,7 @@ export function MfaRequiredBanner({
   });
   const [isDismissed, setIsDismissed] = useState(true);
   useEffect(() => {
-    setIsDismissed(
-      (function (storageKey) {
-        try {
-          return window.localStorage.getItem(storageKey) === "1";
-        } catch (error) {
-          return false;
-        }
-      })(mfaBannerDismissedKey),
-    );
+    setIsDismissed(isBannerDismissed(mfaBannerDismissedKey));
   }, [mfaBannerDismissedKey]);
   const [isMfaEnabled, setIsMfaEnabled] = useState(false);
   const [isAccountDialogOpen, setIsAccountDialogOpen] = useState(false);
@@ -72,21 +77,15 @@ export function MfaRequiredBanner({
             : undefined
         }
       >
-        <Row
+        <BlueNoticeRow
           data-element-id="mfa-required-banner"
           role="status"
-          align="start"
-          gap="2"
-          textSize="sm"
-          px="3"
-          py="2"
-          fill="blue"
           fullWidth={fullWidth}
           rounded={fullWidth ? undefined : "lg"}
           className="text-blue-700 dark:text-blue-400"
         >
           <ShieldIcon aria-hidden="true" className="mt-2 h-4 w-4 shrink-0" />
-          <Row minZero grow wrapItems gapX="3" gapY="1">
+          <WillRequireTwoFRow>
             <Paragraph minZero breakWords py="1.5">
               {workspaceName && formatMfaRequirementDateResult ? (
                 <Trans
@@ -127,19 +126,13 @@ export function MfaRequiredBanner({
             >
               <Trans id="TqD3H5" /* Set up 2FA */ />
             </ThemedButton>
-          </Row>
-          <Button
+          </WillRequireTwoFRow>
+          <MfaRequiredBannerDismissButton
             type="button"
             data-element-id="mfa-required-banner-dismiss-button"
             aria-label={_({
               id: "1QfxQT" /* Dismiss */,
             })}
-            rounded="lg"
-            layout="inlineCenter"
-            box="9"
-            noShrink
-            outlineColor="blue"
-            className="-me-1 hover:bg-blue-100 dark:hover:bg-blue-500/20"
             onClick={() => {
               try {
                 window.localStorage.setItem(mfaBannerDismissedKey, "1");
@@ -150,8 +143,8 @@ export function MfaRequiredBanner({
             }}
           >
             <CloseIcon aria-hidden="true" className="h-4 w-4" />
-          </Button>
-        </Row>
+          </MfaRequiredBannerDismissButton>
+        </BlueNoticeRow>
       </div>
       {accountDialogNode}
     </>

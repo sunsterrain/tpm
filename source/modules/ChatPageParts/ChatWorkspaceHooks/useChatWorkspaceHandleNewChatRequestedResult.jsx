@@ -1,5 +1,5 @@
 import {
-  p$,
+  useSidebarColorHue,
   useResetOpenAIProxyAt,
   useCurrentCompletionEndpoint,
   getOrAssignAbVariant,
@@ -40,16 +40,16 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
   currentTab,
   extensionURLs,
   findCharacterByID,
-  chatWorkspaceViewFlag,
+  isLandingPageOpen,
   getChatController,
   hasValidActiveProvider,
   hostConfig,
   initialChatIdRef,
   isDarkMode,
-  isMissing,
+  isManagedSignedInUser,
   lastOpenedChatID,
   lastVerifiedToken,
-  licenseKey4: licenseKey,
+  licenseKey,
   licensePayload,
   licenseVerified,
   list,
@@ -57,81 +57,81 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
   query,
   ref,
   registerHandler,
-  remindBackupDone2: remindBackupDone,
+  remindBackupDone,
   reopenPreviousChat,
   requiresManagedProvider,
   scheduleSync,
   serverHostConfig,
-  setActivatePlugins2: setActivatePlugins,
+  setActivatePlugins,
   setChatID,
-  setChatUniqeTags2: setChatUniqeTags,
+  setChatUniqeTags,
   setChats,
   setChatsLoaded,
   setCurrentTab,
   setDefaultEdittingIndex,
   setDeletedChatIDs,
-  setEnabledPluginsMap5: setEnabledPluginsMap,
-  setFlag,
-  setFlag13,
-  setFlag14,
-  setFlag15,
-  setFlag19,
-  setFlag2,
-  setFlag20,
-  setFlag22,
-  setFlag23,
-  setFlag24,
-  setFlag3,
+  setEnabledPluginsMap,
+  setIsWorkspaceReady,
+  setIsPluginImportDialogOpen,
+  setIsSkillUploaderOpen,
+  setIsServerLicenseExpired,
+  setAreThirdPartyCookiesBlocked,
+  setOpenBuy,
+  setIsInsecureOrigin,
+  setIsLandingPageOpen,
+  setIsSyncScreenOpen,
+  setIsInitialSyncDone,
+  setOpenLicenseKey,
   setHostConfig,
   setInitialGithubUrl,
-  setIsOpen10: setIsOpen,
-  setIsOpen12,
-  setIsOpen2,
-  setIsOpen8,
-  setIsOpen9,
+  setIsUnsyncedChatsDialogOpen,
+  setIsForkingChat,
+  setIsBackupReminderOpen,
+  setIsImportAgentsDialogOpen,
+  setIsExitIntentDialogOpen,
   setLastOpenedChatID,
   setLastVerifiedToken,
   setLicenseError,
-  setLicenseKey4: setLicenseKey,
+  setLicenseKey,
   setLicensePayload,
   setLicenseVerified,
-  setSentFirstMessage2: setSentFirstMessage,
+  setSentFirstMessage,
   setShouldScrollToMessage,
   setShowFirstMsgTooltip,
   setShowNotification,
-  setState3: setState,
-  setState4,
+  setCharacterFromLink,
+  setForkError,
   setText,
   setThemeMode,
   setUserMemories,
   setViewArchivedChats,
-  chatWorkspaceViewState,
+  characterFromLink,
   syncEventRef,
   syncInitiatedOnDevice,
   unsubscribe,
   user,
-  value9: hasSyncedBefore,
+  hasSyncedBefore,
   viewArchivedChats,
 }) {
-  const [storedSidebarColorHue] = p$(DEFAULT_SIDEBAR_COLOR_HUE);
+  const [storedSidebarColorHue] = useSidebarColorHue(DEFAULT_SIDEBAR_COLOR_HUE);
   const [resetOpenAIProxyAt, setResetOpenAIProxyAt] = useResetOpenAIProxyAt(0);
   const [currentCompletionEndpoint, setCurrentCompletionEndpoint] =
     useCurrentCompletionEndpoint("https://api.openai.com/v1/chat/completions");
-  const [isOpen, setIsOpen13] = useState(false);
-  const isMissing2 =
-    !chatWorkspaceViewFlag &&
+  const [isCloudLoginOpen, setIsCloudLoginOpen] = useState(false);
+  const isLicenseRequired =
+    !isLandingPageOpen &&
     (hostConfig.hosted
       ? hostConfig.requireLicenseKey
       : licenseVerified === false);
   const sidebarColorHue = Number.isInteger(hostConfig?.sidebarColorHue)
     ? hostConfig?.sidebarColorHue
     : storedSidebarColorHue;
-  const recordResult = useChatWorkspaceRecord({
+  const workspaceData = useChatWorkspaceRecord({
     setDeletedMemoryIDs,
     chatStoreRef,
     isDarkMode,
     scheduleSync,
-    setChatUniqeTags2: setChatUniqeTags,
+    setChatUniqeTags,
     setChats,
     setChatsLoaded,
     setUserMemories,
@@ -149,11 +149,11 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
       openBackupReminder();
     }
   }, [licenseVerified, remindBackupDone, hasValidActiveProvider]);
-  const handleNewChatRequestedResult = useChatWorkspaceHandleNewChatRequested({
-    recordResultCallback: recordResult.callback3,
-    recordResultCallback2: recordResult.callback4,
-    recordResultCallback3: recordResult.callback5,
-    callback6: remindBackup,
+  const chatActions = useChatWorkspaceHandleNewChatRequested({
+    recordResultCallback: workspaceData.recordResultCallback,
+    setChatsArchived: workspaceData.setChatsArchived,
+    refreshChats: workspaceData.refreshChats,
+    remindBackup,
     chatControllersRef,
     chatID,
     chatStoreRef,
@@ -166,11 +166,11 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
     setCurrentTab,
     setDefaultEdittingIndex,
     setDeletedChatIDs,
-    setIsOpen12,
+    setIsForkingChat,
     setLastOpenedChatID,
-    setSentFirstMessage2: setSentFirstMessage,
-    setState3: setState,
-    setState4,
+    setSentFirstMessage,
+    setCharacterFromLink,
+    setForkError,
     setText,
     setViewArchivedChats,
   });
@@ -178,66 +178,66 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
     chatWorkspaceMountEffect({
       autoArchiveOldChats,
       autoDeleteArchivedChats,
-      callback10: handleNewChatRequestedResult.callback10,
+      archiveChats: chatActions.archiveChats,
       hasSendFirstMessage,
-      callback17: applyLicenseToken,
-      callback18: refreshLicenseStatus,
+      applyLicenseToken,
+      refreshLicenseStatus,
       interval: interval2,
-      callback20: reloadIfSignedOut,
-      callback21: openChat,
-      recordResultCallback: recordResult.callback5,
-      callback9: handleNewChatRequestedResult.callback9,
+      reloadIfSignedOut,
+      openChat,
+      recordResultCallback: workspaceData.refreshChats,
+      handleDeleteChatsByIDs: chatActions.handleDeleteChatsByIDs,
       chatStoreRef,
       extensionURLs,
       hostConfig,
-      isMissing,
+      isManagedSignedInUser,
       lastOpenedChatID,
-      licenseKey4: licenseKey,
+      licenseKey,
       query,
       reopenPreviousChat,
       resetOpenAIProxyAt,
       scheduleSync,
       serverHostConfig,
-      setActivatePlugins2: setActivatePlugins,
+      setActivatePlugins,
       setChatID,
       setCurrentCompletionEndpoint,
-      setEnabledPluginsMap5: setEnabledPluginsMap,
-      setFlag,
-      setFlag13,
-      setFlag19,
-      setFlag2,
-      setFlag20,
+      setEnabledPluginsMap,
+      setIsWorkspaceReady,
+      setIsPluginImportDialogOpen,
+      setAreThirdPartyCookiesBlocked,
+      setOpenBuy,
+      setIsInsecureOrigin,
       setHostConfig,
       setInitialGithubUrl,
-      setIsOpen10: setIsOpen,
-      setIsOpen8,
+      setIsUnsyncedChatsDialogOpen,
+      setIsImportAgentsDialogOpen,
       setResetOpenAIProxyAt,
       setShowFirstMsgTooltip,
       setShowNotification,
       setThemeMode,
-      value9: hasSyncedBefore,
+      hasSyncedBefore,
     }),
   );
   useEffect(
     () =>
       chatWorkspaceEffect({
         hasSendFirstMessage,
-        recordResultCallback: recordResult.callback5,
+        recordResultCallback: workspaceData.refreshChats,
         ref,
-        recordResultRef: recordResult.ref3,
-        setFlag23,
-        setFlag24,
+        recordResultRef: workspaceData.verifyLicenseKeyRef,
+        setIsSyncScreenOpen,
+        setIsInitialSyncDone,
         syncEventRef,
         syncInitiatedOnDevice,
       }),
-    [recordResult.callback5, syncEventRef, syncInitiatedOnDevice],
+    [workspaceData.refreshChats, syncEventRef, syncInitiatedOnDevice],
   );
   useEffect(() => {
-    if (!hostConfig.loginRequired && query.agent && !chatWorkspaceViewState) {
+    if (!hostConfig.loginRequired && query.agent && !characterFromLink) {
       const { agent, ...rest } = query;
       const characterByID = findCharacterByID(agent);
       if (characterByID) {
-        setState(characterByID);
+        setCharacterFromLink(characterByID);
         list.replace({
           pathname: list.pathname,
           query: {
@@ -248,18 +248,18 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
     }
   }, [
     query,
-    chatWorkspaceViewState,
+    characterFromLink,
     findCharacterByID,
     list,
     hostConfig.loginRequired,
   ]);
   useEffect(() => {
-    Object.entries(recordResult.record).forEach(
+    Object.entries(workspaceData.record).forEach(
       ([key, recordResultRecordEntry]) => {
         document.body.style.setProperty(key, recordResultRecordEntry);
       },
     );
-  }, [recordResult.record]);
+  }, [workspaceData.record]);
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [currentTab]);
@@ -282,7 +282,7 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
               if (licenseVerified || hostConfig?.managed) {
                 unsubscribe();
               } else if (isOwnAppUrl(window.location.origin)) {
-                setIsOpen9(true);
+                setIsExitIntentDialogOpen(true);
               }
             }
           },
@@ -298,17 +298,17 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
         "http://localhost:8151",
       ].includes(window.location.origin)
     ) {
-      setIsOpen2(true);
+      setIsBackupReminderOpen(true);
     }
   };
   useEffect(() => {
     if (hostConfig.managed || hostConfig.hosted) {
-      setFlag14(true);
+      setIsSkillUploaderOpen(true);
       return;
     }
     if (licenseVerified !== null) {
       if (licenseVerified === true) {
-        setFlag14(true);
+        setIsSkillUploaderOpen(true);
         return;
       }
       setTimeout(() => {
@@ -319,16 +319,16 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
           window.location.hash === "#thankyou" ||
           window.__STOP_LANDING_PAGE
         ) {
-          setFlag14(true);
+          setIsSkillUploaderOpen(true);
           return;
         }
         if (window.location.hash === "#show-license") {
-          setFlag14(true);
-          setFlag3(true);
+          setIsSkillUploaderOpen(true);
+          setOpenLicenseKey(true);
         } else {
           const handleTrackVercelEvent = () => {
             const orAssignAbVariant = getOrAssignAbVariant(AB_LANDING_CTA_KEY);
-            setFlag22(true);
+            setIsLandingPageOpen(true);
             trackVercelEvent("show-landing-page", {
               [AB_LANDING_CTA_KEY]: orAssignAbVariant,
             });
@@ -412,7 +412,7 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
             `License verification failed. Current expiration date: ${daysLeft} days. `,
           );
           if (daysLeft < 3) {
-            setFlag15(true);
+            setIsServerLicenseExpired(true);
           }
         }
       }
@@ -428,7 +428,7 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
           serverHostConfig.licenseToken
         )
       ) {
-        setFlag15(true);
+        setIsServerLicenseExpired(true);
       }
     }
   }, [
@@ -437,17 +437,17 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
     setLicensePayload,
     serverHostConfig,
     user,
-    setFlag15,
+    setIsServerLicenseExpired,
   ]);
   const interval2 = useCallback(
     (licenseKey) =>
       interval(
         {
-          callback18: refreshLicenseStatus,
-          setFlag3,
+          refreshLicenseStatus,
+          setOpenLicenseKey,
           setLastVerifiedToken,
           setLicenseError,
-          setLicenseKey4: setLicenseKey,
+          setLicenseKey,
           setLicensePayload,
           setLicenseVerified,
         },
@@ -474,7 +474,7 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
       nowRef.current = Date.now();
       interval2(licenseKey);
     };
-    const setIntervalResult = setInterval(interval, 36e5);
+    const intervalID = setInterval(interval, 36e5);
     const handleVisibilitychange = () => {
       const amount = Date.now() - nowRef.current;
       if (document.visibilityState === "visible" && amount >= 6e5) {
@@ -483,7 +483,7 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
     };
     document.addEventListener("visibilitychange", handleVisibilitychange);
     return () => {
-      clearInterval(setIntervalResult);
+      clearInterval(intervalID);
       document.removeEventListener("visibilitychange", handleVisibilitychange);
     };
   }, [
@@ -493,7 +493,7 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
     serverHostConfig?.requireLicenseKey,
   ]);
   useEffect(() => {
-    recordResult.ref3.current = () => {
+    workspaceData.verifyLicenseKeyRef.current = () => {
       if (!lastVerifiedToken && licenseKey) {
         interval2(licenseKey);
       }
@@ -513,7 +513,7 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
   }, [licensePayload, cloudTokenPayload]);
   useEffect(() => {
     if (requiresManagedProvider && cloudTokenPayload?.user && !user) {
-      setIsOpen13(true);
+      setIsCloudLoginOpen(true);
     }
   }, [requiresManagedProvider, cloudTokenPayload, user]);
   const reloadIfSignedOut = async () => {
@@ -548,14 +548,14 @@ export function useChatWorkspaceHandleNewChatRequestedResult({
     ],
   );
   return {
-    callback15: hasSendFirstMessage,
-    callback16: clearFirstMessageQuery,
-    callback19: interval2,
-    callback21: openChat,
-    handleNewChatRequestedResult,
-    isMissing2,
-    isOpen13: isOpen,
-    recordResult,
-    value18: getChatData,
+    hasSendFirstMessage,
+    clearFirstMessageQuery,
+    interval: interval2,
+    openChat,
+    chatActions,
+    isLicenseRequired,
+    isCloudLoginOpen,
+    recordResult: workspaceData,
+    getChatData,
   };
 }

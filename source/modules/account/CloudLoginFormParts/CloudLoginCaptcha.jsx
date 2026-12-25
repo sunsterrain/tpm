@@ -6,7 +6,8 @@ import { preconnect } from "react-dom";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { ErrorMessage } from "../../components/ui/ErrorMessage.jsx";
 import { Paragraph } from "../../components/ui/Paragraph.jsx";
-import { LinkButton } from "../../components/ui/LinkButton.jsx";
+
+import { CloudLoginCaptchaPopupButton } from "./CloudLoginCaptchaElements.jsx";
 export function CloudLoginCaptcha({
   onVerify,
   onOff,
@@ -14,38 +15,38 @@ export function CloudLoginCaptcha({
   refreshKey = 0,
 }) {
   const { _ } = useLingui();
-  const [state, setState] = useState(null);
+  const [captchaURL, setCaptchaURL] = useState(null);
   const iframeRef = useRef(null);
   const ref = useRef(null);
-  const [text, setText] = useState("loading");
-  const [count, setCount] = useState(0);
+  const [captchaStatus, setCaptchaStatus] = useState("loading");
+  const [height, setHeight] = useState(0);
   useEffect(() => {
-    setState(
+    setCaptchaURL(
       new URL(`${resolveApiOrigin()}/captcha-frame`, window.location.href),
     );
   }, []);
-  if (state) {
-    preconnect(state.origin);
+  if (captchaURL) {
+    preconnect(captchaURL.origin);
     preconnect("https://challenges.cloudflare.com");
   }
   useEffect(() => {
     onVerify("");
-    setCount(0);
-    setText((previousText) =>
+    setHeight(0);
+    setCaptchaStatus((previousText) =>
       previousText === "blocked" ? previousText : "loading",
     );
-    const setTimeoutResult = setTimeout(() => {
-      setText((previousText) =>
+    const timeoutID = setTimeout(() => {
+      setCaptchaStatus((previousText) =>
         previousText === "loading" ? "blocked" : previousText,
       );
     }, 8e3);
-    return () => clearTimeout(setTimeoutResult);
+    return () => clearTimeout(timeoutID);
   }, [onVerify, refreshKey]);
   useEffect(() => {
-    if (!state) return;
+    if (!captchaURL) return;
     const handleMessage = (messageEvent) => {
       if (
-        messageEvent.origin !== state.origin ||
+        messageEvent.origin !== captchaURL.origin ||
         messageEvent.data?.type !== "tm-cloud-login-captcha" ||
         (messageEvent.source !== iframeRef.current?.contentWindow &&
           messageEvent.source !== ref.current)
@@ -53,17 +54,17 @@ export function CloudLoginCaptcha({
         return;
       const { status, token, height } = messageEvent.data;
       if (status === "off") {
-        setText("off");
+        setCaptchaStatus("off");
         onOff();
         return;
       }
       if (status === "ready") {
-        setText((previousText) =>
+        setCaptchaStatus((previousText) =>
           previousText === "blocked" ? previousText : "ready",
         );
       }
       if (status === "error") {
-        setText("error");
+        setCaptchaStatus("error");
         onVerify("");
         onError?.();
       }
@@ -71,11 +72,11 @@ export function CloudLoginCaptcha({
         typeof height == "number" &&
         messageEvent.source === iframeRef.current?.contentWindow
       ) {
-        setCount(height);
+        setHeight(height);
       }
       if (typeof token == "string") {
         if (token) {
-          setText((previousText) =>
+          setCaptchaStatus((previousText) =>
             previousText === "error" ? "ready" : previousText,
           );
         }
@@ -84,9 +85,9 @@ export function CloudLoginCaptcha({
     };
     window.addEventListener("message", handleMessage);
     return () => window.removeEventListener("message", handleMessage);
-  }, [state, onError, onOff, onVerify]);
-  if (!state || text === "off") return null;
-  const matches = count > 4 && text !== "error";
+  }, [captchaURL, onError, onOff, onVerify]);
+  if (!captchaURL || captchaStatus === "off") return null;
+  const matches = height > 4 && captchaStatus !== "error";
   return (
     <Stack fullWidth minZero data-element-id="cloud-login-captcha">
       {matches ? (
@@ -96,36 +97,32 @@ export function CloudLoginCaptcha({
       ) : null}
       <iframe
         ref={iframeRef}
-        src={state.href}
+        src={captchaURL.href}
         title={_({
           id: "yHrk88" /* Verification */,
         })}
         className="block w-full border-0"
         style={{
-          height: count,
+          height,
         }}
         key={refreshKey}
       />
-      {text === "blocked" ? (
-        <LinkButton
+      {captchaStatus === "blocked" ? (
+        <CloudLoginCaptchaPopupButton
           type="button"
           onClick={() => {
             ref.current = window.open(
-              state.href,
+              captchaURL.href,
               "tm-cloud-login-captcha",
               "width=420,height=320",
             );
           }}
           data-element-id="cloud-login-captcha-popup-button"
-          weight="medium"
-          fullWidth
-          scale="sm"
-          align="center"
         >
           <Trans id="sUiYaz" /* Verify in a new window to continue */ />
-        </LinkButton>
+        </CloudLoginCaptchaPopupButton>
       ) : null}
-      {text === "error" ? (
+      {captchaStatus === "error" ? (
         <ErrorMessage role="alert" mt="2">
           <Trans
             id="cPEOrV" /* Verification could not load. Please refresh this page. */

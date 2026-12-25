@@ -52,13 +52,13 @@ export async function createPresignedURLsForMessageAttachments(presignedURLs) {
     const callbackResult = Array.isArray(presignedURL.content)
       ? applyPresignedURLs(presignedURL.content)
       : presignedURL.content;
-    const callbackResult2 = Array.isArray(presignedURL.metaBlobs)
+    const metaBlobs = Array.isArray(presignedURL.metaBlobs)
       ? applyPresignedURLs(presignedURL.metaBlobs)
       : presignedURL.metaBlobs;
     return {
       ...presignedURL,
       content: callbackResult,
-      metaBlobs: callbackResult2,
+      metaBlobs,
     };
   });
 }

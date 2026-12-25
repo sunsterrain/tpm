@@ -26,7 +26,7 @@ import {
   IMPORT_STEP_PREPARING,
   isEmptyImportData,
   IMPORT_STEP_COMPLETED,
-  messageFWsBTs4,
+  somethingWentWrongMessage,
   IMPORT_STEP_ERROR,
   ChatSearchIcon,
   IMPORT_STEP_CONFIRM,
@@ -60,7 +60,7 @@ import { useStoredUserPrompts } from "../state/SyncResponseParser.jsx";
 import { useLingui } from "@lingui/react";
 import { i18n as CoreI18n } from "@lingui/core";
 export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
-  const [items, setItems] = useState([]);
+  const [importedAttachments, setImportedAttachments] = useState([]);
   const { i18n } = useLingui();
   const [storedUserPrompts, setStoredUserPrompts] = useStoredUserPrompts([]);
   const [userCharacters, setUserCharacters] = useUserCharacters(null);
@@ -125,29 +125,27 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
         }
         return restoredBlobIDs.get(localBlobID);
       };
-      for (const [storeKey, idMap] of (allData.userPrompts?.forEach(
-        (userPrompt) => {
-          const newPromptID = "pr-" + uuidv4();
-          map.set(userPrompt.id, newPromptID);
-          userPrompt.id = newPromptID;
-          userPrompt.syncedAt = null;
-          delete userPrompt.deletedAt;
-        },
-      ),
+      allData.userPrompts?.forEach((userPrompt) => {
+        const newPromptID = "pr-" + uuidv4();
+        map.set(userPrompt.id, newPromptID);
+        userPrompt.id = newPromptID;
+        userPrompt.syncedAt = null;
+        delete userPrompt.deletedAt;
+      });
       (allData.userCharacters || []).forEach((userCharacter) => {
         const newAgentID = "a-" + uuidv4();
         agentIDs.set(userCharacter.id, newAgentID);
         userCharacter.id = newAgentID;
         userCharacter.syncedAt = null;
         delete userCharacter.deletedAt;
-      }),
+      });
       allData.folders?.forEach((folder) => {
         const uuidv4Result = uuidv4();
         folderIDs.set(folder.id, uuidv4Result);
         folder.id = uuidv4Result;
         folder.syncedAt = null;
         delete folder.deletedAt;
-      }),
+      });
       allData.installedPlugins?.forEach((installedPlugin) => {
         const uuidv4Result = uuidv4();
         pluginUUIDs.set(installedPlugin.uuid, uuidv4Result);
@@ -170,7 +168,7 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
           );
           delete installedPlugin.skill.sync;
         }
-      }),
+      });
       allData.userCharacters?.forEach((userCharacter) => {
         Object.values(userCharacter.assignedPlugins || {}).forEach(
           (assignedPlugin) => {
@@ -194,7 +192,7 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
             }
           });
         }
-      }),
+      });
       allData.folders?.forEach((folder) => {
         folder.parentID = folderIDs.get(folder.parentID) || folder.parentID;
         if (folder.settings?.assignedAgentID) {
@@ -213,11 +211,11 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
             }
           });
         }
-      }),
-      [
+      });
+      for (const [storeKey, idMap] of [
         ["characterSettings", agentIDs],
         ["promptSettings", map],
-      ])) {
+      ]) {
         if (allData[storeKey]) {
           allData[storeKey] = Object.fromEntries(
             Object.entries(allData[storeKey]).map(([key, entry]) => [
@@ -556,12 +554,12 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
           }),
         );
       }
-      if (items.length > 0) {
+      if (importedAttachments.length > 0) {
         summaryParts.push(
           CoreI18n._({
             id: "d4zItk" /* {0} attachments */,
             values: {
-              0: items.length,
+              0: importedAttachments.length,
             },
           }),
         );
@@ -654,7 +652,7 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
       onImportDone?.();
     } catch (error) {
       console.error(error);
-      alert(i18n._(messageFWsBTs4));
+      alert(i18n._(somethingWentWrongMessage));
     } finally {
       setIsImporting(false);
     }
@@ -706,10 +704,10 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
         });
       }
       const length = allData.chats?.length || 0;
-      const length2 = attachmentPaths.length;
-      const length3 = allData.userPrompts?.length || 0;
-      const length4 = allData.userCharacters?.length || 0;
-      const length5 = allData.folders?.length || 0;
+      const attachmentCount = attachmentPaths.length;
+      const promptCount = allData.userPrompts?.length || 0;
+      const agentCount = allData.userCharacters?.length || 0;
+      const folderCount = allData.folders?.length || 0;
       const filtered = [
         {
           key: "chats",
@@ -725,44 +723,44 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
         {
           key: "attachments",
           icon: PaperclipIcon,
-          count: length2,
+          count: attachmentCount,
           label: CoreI18n._({
             id: "Oz2n3Y" /* Attachments */,
             values: {
-              attachmentCount: length2,
+              attachmentCount,
             },
           }),
         },
         {
           key: "prompts",
           icon: BookmarkBookIcon,
-          count: length3,
+          count: promptCount,
           label: CoreI18n._({
             id: "3EoXV5" /* Prompts */,
             values: {
-              promptCount: length3,
+              promptCount,
             },
           }),
         },
         {
           key: "agents",
           icon: ChatbotIcon,
-          count: length4,
+          count: agentCount,
           label: CoreI18n._({
             id: "I6Udlm" /* AI agents */,
             values: {
-              agentCount: length4,
+              agentCount,
             },
           }),
         },
         {
           key: "folders",
           icon: FolderIcon,
-          count: length5,
+          count: folderCount,
           label: CoreI18n._({
             id: "WIzrtH" /* Folders */,
             values: {
-              folderCount: length5,
+              folderCount,
             },
           }),
         },
@@ -777,7 +775,7 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
     }
   };
   const className = "flex flex-col-reverse gap-2 sm:flex-row sm:justify-end";
-  const className2 = "w-full sm:w-auto";
+  const themedButtonClassName = "w-full sm:w-auto";
   const matches = importStep === IMPORT_STEP_CONFIRM;
   return (
     <ImportDataDialogView
@@ -792,7 +790,7 @@ export function ImportDataDialog({ open, setOpen, data, onImportDone }) {
       data={data}
       showFailedItems={showFailedItems}
       containerClassName={className}
-      themedButtonClassName={className2}
+      themedButtonClassName={themedButtonClassName}
       handleThemedButtonClick={handleThemedButtonClick}
     />
   );

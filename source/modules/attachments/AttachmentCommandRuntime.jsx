@@ -56,27 +56,29 @@ const handleAttachment = async ({ attachment }) => {
     note: "This URL is temporary and will expire.",
   });
 };
+function getUnsupportedReason({ attachment, modelInfo }) {
+  const name = attachment.metadata?.name || attachment.id;
+  if (
+    attachment.type === "tm_text_file" ||
+    Object.values(DOCUMENT_FILE_FORMAT).includes(getFileFormat(attachment))
+  )
+    return null;
+  if (attachment.type !== "tm_image_file") {
+    return `The file "${name}" (${attachment.metadata?.type || "unknown type"}) cannot be read by the current model. Use the "${ATTACHMENT_COMMANDS.GET_URL}" command to get a download URL instead.`;
+  }
+  if (
+    modelInfo?.visionSupported &&
+    isImageMimeTypeSupported({
+      modelInfo,
+      mimeType: attachment.metadata?.type,
+    })
+  )
+    return null;
+  return `The current model cannot read the image "${name}" through a tool. Use the "${ATTACHMENT_COMMANDS.GET_URL}" command to get a download URL instead.`;
+}
+
 const handleAttachmentModelInfo = async ({ attachment, modelInfo }) => {
-  const unsupportedReason = (({ attachment, modelInfo }) => {
-    const name = attachment.metadata?.name || attachment.id;
-    if (
-      attachment.type === "tm_text_file" ||
-      Object.values(DOCUMENT_FILE_FORMAT).includes(getFileFormat(attachment))
-    )
-      return null;
-    if (attachment.type !== "tm_image_file") {
-      return `The file "${name}" (${attachment.metadata?.type || "unknown type"}) cannot be read by the current model. Use the "${ATTACHMENT_COMMANDS.GET_URL}" command to get a download URL instead.`;
-    }
-    if (
-      modelInfo?.visionSupported &&
-      isImageMimeTypeSupported({
-        modelInfo,
-        mimeType: attachment.metadata?.type,
-      })
-    )
-      return null;
-    return `The current model cannot read the image "${name}" through a tool. Use the "${ATTACHMENT_COMMANDS.GET_URL}" command to get a download URL instead.`;
-  })({
+  const unsupportedReason = getUnsupportedReason({
     attachment,
     modelInfo,
   });
@@ -136,7 +138,7 @@ const handleAttachmentParams = async ({
     throw new AttachmentCommandError("includeLineNumbers must be a boolean.");
   const { parseAttachmentTextWithCache } = await import(
     "./AttachmentTextExtraction.jsx"
-  ).then((result) => result.AttachmentTextExtractionApi);
+  ).then((module) => module.AttachmentTextExtractionApi);
   try {
     const { rawText } = await parseAttachmentTextWithCache(attachment, {
       cacheController,

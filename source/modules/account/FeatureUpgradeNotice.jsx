@@ -1,19 +1,10 @@
 import { useLingui, Trans } from "@lingui/react";
-import { Box } from "../components/ui/Box.jsx";
+
+import { FeatureUnavailableNotice } from "./FeatureUpgradeNoticeElements.jsx";
 function FeatureUpgradeNotice({ name }) {
   const { _ } = useLingui();
   return (
-    <Box
-      tone="danger"
-      fill="page"
-      rounded="md"
-      textSize="xs"
-      weight="semibold"
-      px="4"
-      py="2"
-      bordered
-      className="border-red-500"
-    >
+    <FeatureUnavailableNotice>
       <Trans
         id="IIlsZb"
         /* 🔒 {0} is not available for your current plan. Please buy or upgrade your license key to u... */ values={{
@@ -33,7 +24,7 @@ function FeatureUpgradeNotice({ name }) {
         <Trans id="HPC6Gz" /* Buy or Upgrade Here */ />
       </button>
       .
-    </Box>
+    </FeatureUnavailableNotice>
   );
 }
 export { FeatureUpgradeNotice };

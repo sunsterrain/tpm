@@ -18,6 +18,135 @@ import { omitAnimatedGifImage } from "../OpenAIChatCompletionsAdapter.jsx";
 import { summarizeAttachmentSizes } from "../../ChatUtilities.jsx";
 import { metrics } from "@sentry/browser";
 import * as Lodash from "lodash";
+function sortByOutputOrder({ items, outputOrder }) {
+  if (!Array.isArray(outputOrder) || outputOrder.length === 0) return items;
+  const map = new Map();
+  outputOrder.forEach((message, index) => {
+    const responsesOutputItemId = getResponsesOutputItemId(message);
+    if (responsesOutputItemId && !map.has(responsesOutputItemId)) {
+      map.set(responsesOutputItemId, index);
+    }
+  });
+  return [...items].sort(
+    (left, right) => (map.get(left.id) ?? 1 / 0) - (map.get(right.id) ?? 1 / 0),
+  );
+}
+
+function splitProviderToolBlocks(message) {
+  if (
+    !Array.isArray(message.content) ||
+    !message.content.some((part) => part.type === PROVIDER_TOOL_CALL_TYPE)
+  )
+    return [message];
+  const items = [];
+  let content = [];
+  for (const block of message.content) {
+    if (block.type === PROVIDER_TOOL_CALL_TYPE) {
+      if (block.name !== PROVIDER_TOOL_IDS.OPENAI_CODE_EXECUTION) continue;
+      if (content.length > 0) {
+        items.push({
+          ...message,
+          content,
+        });
+        content = [];
+      }
+      items.push(block.originalCall);
+    } else if (block.type !== PROVIDER_TOOL_CALL_RESULT_TYPE) {
+      content.push(block);
+    }
+  }
+  if (content.length > 0) {
+    items.push({
+      ...message,
+      content,
+    });
+  }
+  return items.length > 0 ? items : [message];
+}
+
+function convertMessageToResponsesItems({ message, reasoningSupported }) {
+  if (message.role === "tool") {
+    var text;
+    return [
+      {
+        type: "function_call_output",
+        call_id: message.tool_call_id,
+        output:
+          Array.isArray((text = message.content)) && text.length
+            ? text.map((contentPart) =>
+                responsesContentTypesByRole.tool.includes(contentPart?.type)
+                  ? filterResponsesContentParts({
+                      content: [contentPart],
+                      role: "tool",
+                    })[0]
+                  : {
+                      type: "input_text",
+                      text: JSON.stringify(contentPart),
+                    },
+              )
+            : typeof text == "string"
+              ? text
+              : JSON.stringify(text),
+      },
+    ];
+  }
+  if (message.role !== "assistant") return [message];
+  const { tool_calls, reasoning_summary, otherOutputs, outputOrder, ...rest } =
+    message;
+  const reasoningItems =
+    reasoningSupported && Array.isArray(reasoning_summary)
+      ? reasoning_summary
+      : [];
+  const functionCallItems = Array.isArray(tool_calls)
+    ? tool_calls.map((tool_call) => ({
+        id: tool_call.output_item_id,
+        arguments: tool_call.function.arguments,
+        call_id: tool_call.call_id || tool_call.id,
+        name: tool_call.function.name,
+        type: "function_call",
+      }))
+    : [];
+  const contentMessages =
+    rest.content && (!Array.isArray(rest.content) || rest.content.length > 0)
+      ? splitProviderToolBlocks(rest)
+      : [];
+  return sortByOutputOrder({
+    items: [
+      ...reasoningItems,
+      ...(Array.isArray(otherOutputs) ? otherOutputs : []),
+      ...contentMessages,
+      ...functionCallItems,
+    ].map((message) => ({
+      ...message,
+      id: getResponsesOutputItemId(message),
+    })),
+    outputOrder,
+  });
+}
+
+function pickAllowedResponsesItems(items = []) {
+  return items
+    .map((item) => {
+      const responsesItemAllowedField =
+        responsesItemAllowedFields[item.type] ||
+        (item.role && (!item.type || item.type === "message")
+          ? responsesMessageAllowedFields
+          : []);
+      const message = Lodash.default.pickBy(
+        Lodash.default.pick(item, responsesItemAllowedField),
+        (fieldValue) => fieldValue != null,
+      );
+      if ("content" in message) {
+        message.content = filterResponsesContentParts({
+          content: message.content,
+          role: message.role,
+        });
+      }
+      return message;
+    })
+    .filter((message) => Object.keys(message).length > 0);
+}
+
 export const handleMessagesCacheController = async ({
   messages,
   cacheController,
@@ -29,27 +158,7 @@ export const handleMessagesCacheController = async ({
 }) => {
   const { totalSizeInMB } = summarizeAttachmentSizes(messages);
   const matches = pdfSupported && totalSizeInMB <= 50;
-  return ((items = []) =>
-    items
-      .map((item) => {
-        const responsesItemAllowedField =
-          responsesItemAllowedFields[item.type] ||
-          (item.role && (!item.type || item.type === "message")
-            ? responsesMessageAllowedFields
-            : []);
-        const message = Lodash.default.pickBy(
-          Lodash.default.pick(item, responsesItemAllowedField),
-          (fieldValue) => fieldValue != null,
-        );
-        if ("content" in message) {
-          message.content = filterResponsesContentParts({
-            content: message.content,
-            role: message.role,
-          });
-        }
-        return message;
-      })
-      .filter((message) => Object.keys(message).length > 0))(
+  return pickAllowedResponsesItems(
     (
       await Promise.all(
         messages.map(async (message) => {
@@ -106,11 +215,11 @@ export const handleMessagesCacheController = async ({
                   if (
                     ["tm_text_file", "tm_blob_file"].includes(attachment.type)
                   ) {
-                    const matches2 =
+                    const rawPDF =
                       matches &&
                       attachment.metadata?.fileFormat === "pdf" &&
                       attachment.metadata?.size < 0x3200000;
-                    if (matches2 && attachment.sync?.url)
+                    if (rawPDF && attachment.sync?.url)
                       return {
                         type: "file",
                         file: {
@@ -121,12 +230,12 @@ export const handleMessagesCacheController = async ({
                     const { text, base64 } = await parseAttachmentWithCache(
                       attachment,
                       {
-                        rawPDF: matches2,
+                        rawPDF,
                         cacheController,
                         blobStorageController,
                       },
                     );
-                    if (matches2) {
+                    if (rawPDF) {
                       return {
                         type: "file",
                         file: {
@@ -184,10 +293,10 @@ export const handleMessagesCacheController = async ({
                     type: "input_file",
                   };
                 if (contentPart.type === "refusal") {
-                  const { text, ...rest } = contentPart;
+                  const { text: refusal, ...rest } = contentPart;
                   return {
                     ...rest,
-                    refusal: text,
+                    refusal,
                   };
                 }
                 return contentPart.type === "image_url"
@@ -214,122 +323,7 @@ export const handleMessagesCacheController = async ({
           : item,
       )
       .flatMap((item) =>
-        (({ message, reasoningSupported }) => {
-          if (message.role === "tool") {
-            var text;
-            return [
-              {
-                type: "function_call_output",
-                call_id: message.tool_call_id,
-                output:
-                  Array.isArray((text = message.content)) && text.length
-                    ? text.map((contentPart) =>
-                        responsesContentTypesByRole.tool.includes(
-                          contentPart?.type,
-                        )
-                          ? filterResponsesContentParts({
-                              content: [contentPart],
-                              role: "tool",
-                            })[0]
-                          : {
-                              type: "input_text",
-                              text: JSON.stringify(contentPart),
-                            },
-                      )
-                    : typeof text == "string"
-                      ? text
-                      : JSON.stringify(text),
-              },
-            ];
-          }
-          if (message.role !== "assistant") return [message];
-          const {
-            tool_calls,
-            reasoning_summary,
-            otherOutputs,
-            outputOrder,
-            ...rest
-          } = message;
-          const reasoningItems =
-            reasoningSupported && Array.isArray(reasoning_summary)
-              ? reasoning_summary
-              : [];
-          const functionCallItems = Array.isArray(tool_calls)
-            ? tool_calls.map((tool_call) => ({
-                id: tool_call.output_item_id,
-                arguments: tool_call.function.arguments,
-                call_id: tool_call.call_id || tool_call.id,
-                name: tool_call.function.name,
-                type: "function_call",
-              }))
-            : [];
-          const contentMessages =
-            rest.content &&
-            (!Array.isArray(rest.content) || rest.content.length > 0)
-              ? ((message) => {
-                  if (
-                    !Array.isArray(message.content) ||
-                    !message.content.some(
-                      (part) => part.type === PROVIDER_TOOL_CALL_TYPE,
-                    )
-                  )
-                    return [message];
-                  const items = [];
-                  let content = [];
-                  for (const block of message.content) {
-                    if (block.type === PROVIDER_TOOL_CALL_TYPE) {
-                      if (
-                        block.name !== PROVIDER_TOOL_IDS.OPENAI_CODE_EXECUTION
-                      )
-                        continue;
-                      if (content.length > 0) {
-                        items.push({
-                          ...message,
-                          content,
-                        });
-                        content = [];
-                      }
-                      items.push(block.originalCall);
-                    } else if (block.type !== PROVIDER_TOOL_CALL_RESULT_TYPE) {
-                      content.push(block);
-                    }
-                  }
-                  if (content.length > 0) {
-                    items.push({
-                      ...message,
-                      content,
-                    });
-                  }
-                  return items.length > 0 ? items : [message];
-                })(rest)
-              : [];
-          return (({ items, outputOrder }) => {
-            if (!Array.isArray(outputOrder) || outputOrder.length === 0)
-              return items;
-            const map = new Map();
-            outputOrder.forEach((message, index) => {
-              const responsesOutputItemId = getResponsesOutputItemId(message);
-              if (responsesOutputItemId && !map.has(responsesOutputItemId)) {
-                map.set(responsesOutputItemId, index);
-              }
-            });
-            return [...items].sort(
-              (left, right) =>
-                (map.get(left.id) ?? 1 / 0) - (map.get(right.id) ?? 1 / 0),
-            );
-          })({
-            items: [
-              ...reasoningItems,
-              ...(Array.isArray(otherOutputs) ? otherOutputs : []),
-              ...contentMessages,
-              ...functionCallItems,
-            ].map((message) => ({
-              ...message,
-              id: getResponsesOutputItemId(message),
-            })),
-            outputOrder,
-          });
-        })({
+        convertMessageToResponsesItems({
           message: item,
           reasoningSupported,
         }),
@@ -341,11 +335,11 @@ export const handleMessagesCacheController = async ({
           ? item
           : Lodash.default.omit(item, "id"),
       )
-      .filter(
-        (item, index, list) =>
-          item.type !== "reasoning" ||
-          list[index + 1]?.role !== "user" ||
-          (metrics.count("invalid_reasoning_message", 1), false),
-      ),
+      .filter((item, index, list) => {
+        if (item.type !== "reasoning" || list[index + 1]?.role !== "user")
+          return true;
+        metrics.count("invalid_reasoning_message", 1);
+        return false;
+      }),
   );
 };

@@ -1,53 +1,49 @@
 import { Stack } from "../../components/ui/Stack.jsx";
 import { SplitRow } from "../../components/ui/SplitRow.jsx";
-import { Field } from "../../components/ui/Field.jsx";
+
 import { ConfirmationButton } from "../../ui/ConfirmationButton.jsx";
 import { Trans } from "@lingui/react";
 import { LinkButton } from "../../components/ui/LinkButton.jsx";
 import { v4 as uuidv4 } from "uuid";
 import { PlusIcon } from "../../icons/ReactIconsLargeSolidPack.jsx";
+import { RoomyTextField } from "../../components/fields/RoomyTextField.jsx";
 export function AgentsEditorConversationStarterAddButton({
   _,
   agentEditorStateFlag,
   isUpdating,
-  setState6: setState,
-  agentEditorState,
+  setConversationStarters,
+  conversationStarters,
 }) {
   return (
     <Stack space="4">
-      {agentEditorState.map((item, index) => (
-        <SplitRow gap="2" key={item.id}>
-          <Field
+      {conversationStarters.map((conversationStarter, index) => (
+        <SplitRow gap="2" key={conversationStarter.id}>
+          <RoomyTextField
             data-element-id="agents-editor-conversation-starter-input"
-            data-element-key={item.id}
+            data-element-key={conversationStarter.id}
             type="text"
             placeholder={_({
               id: "Xuxz6A" /* E.g., Hello assistant, what can you help me with? */,
             })}
-            variant="raisedLight"
-            scale="roomy"
-            rounded="md"
-            layout="animated"
-            focusLineDark="blue"
             className="dark:border-gray-500"
-            value={item.text}
+            value={conversationStarter.text}
             onChange={(event) => {
-              setState((previousState) => {
-                const items = [...previousState];
-                items[index].text = event.target.value;
-                return items;
+              setConversationStarters((previousState) => {
+                const previousStateCopy = [...previousState];
+                previousStateCopy[index].text = event.target.value;
+                return previousStateCopy;
               });
             }}
             disabled={agentEditorStateFlag || isUpdating}
           />
           <ConfirmationButton
             data-element-id="agents-editor-conversation-starter-delete-button"
-            data-element-key={item.id}
+            data-element-key={conversationStarter.id}
             onConfirmed={() => {
-              setState((previousState) => {
-                const items = [...previousState];
-                items.splice(index, 1);
-                return items;
+              setConversationStarters((previousState) => {
+                const previousStateCopy = [...previousState];
+                previousStateCopy.splice(index, 1);
+                return previousStateCopy;
               });
             }}
             weight="semibold"
@@ -61,7 +57,7 @@ export function AgentsEditorConversationStarterAddButton({
       <LinkButton
         data-element-id="agents-editor-conversation-starter-add-button"
         onClick={() => {
-          setState((previousState) => [
+          setConversationStarters((previousState) => [
             ...previousState,
             {
               id: uuidv4(),

@@ -1,4 +1,3 @@
-import { AlertCircleIcon } from "../icons/AlertCircleIcon.jsx";
 import { formatTokenCount } from "../ChatPage.jsx";
 import { formatBytes } from "../ChatUtilities.jsx";
 import { AppDialog } from "../Dialog.jsx";
@@ -10,9 +9,12 @@ import { Panel } from "../components/ui/Panel.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Heading } from "../components/ui/Heading.jsx";
-import { Paragraph } from "../components/ui/Paragraph.jsx";
+
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { StatPanel } from "../components/blocks/StatPanel.jsx";
+import { MutedHintIcon } from "../components/icons/MutedHintIcon.jsx";
+import { StatHeadingRow } from "../components/layout/StatHeadingRow.jsx";
+import { StatLabel } from "../components/text/StatLabel.jsx";
 export function ResponseStatsDialog({
   open,
   setOpen,
@@ -40,7 +42,7 @@ export function ResponseStatsDialog({
       data-element-id="multi-response-stats-dialog"
       open={open}
       setOpen={setOpen}
-      wide2={true}
+      extraWide={true}
       position="top"
     >
       <Stack space="4">
@@ -107,23 +109,18 @@ export function ResponseStatsDialog({
               </StatPanel>
               {showCostEstimation && tokenUsage.totalCostUSD > 0 ? (
                 <Panel layout="column" gap="2">
-                  <Paragraph scale="sm" tone="soft" layout="row" gap="1">
+                  <StatLabel>
                     <Trans id="OPndva" /* Estimated cost */ />
-                  </Paragraph>
-                  <Row
+                  </StatLabel>
+                  <StatHeadingRow
                     data-tooltip-id="global"
                     data-tooltip-content={i18n._({
                       id: "8MKAc9" /* Cost are estimated and will not be 100% accurate. Please refer to the billing section of y... */,
                     })}
-                    gap="1"
-                    fitWidth
-                    cursor="default"
-                    weight="semibold"
-                    textSize="base"
                   >
                     <Text tone="strong">{`$${(tokenUsage.totalCostUSD || 0).toFixed(4).toLocaleString()}`}</Text>
-                    <AlertCircleIcon className="sm:inline-block hidden w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400" />
-                  </Row>
+                    <MutedHintIcon />
+                  </StatHeadingRow>
                 </Panel>
               ) : null}
             </ResponsiveGrid>

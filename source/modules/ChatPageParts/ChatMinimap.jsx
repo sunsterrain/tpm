@@ -11,12 +11,34 @@ import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
-import { CenteredRow } from "../components/ui/CenteredRow.jsx";
-import { Field } from "../components/ui/Field.jsx";
-import { IconButton } from "../components/ui/IconButton.jsx";
-import { InlineRow } from "../components/ui/InlineRow.jsx";
+
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { ItalicEmptyNote } from "../components/layout/ItalicEmptyNote.jsx";
+import {
+  ChatMinimapContent,
+  ChatMinimapMessage,
+  ChatMinimapSearchInput,
+  ChatMinimapUserProfileImage,
+  MinimapDate,
+  MinimapOverlay,
+  MinimapPanel,
+  UserProfileRow,
+} from "./ChatMinimapElements.jsx";
+function highlightQuery(excerpt, query) {
+  if (!query) return excerpt || "";
+  const replaced = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  return excerpt
+    .split(RegExp(`(${replaced})`, "gi"))
+    .map((segment, index) =>
+      segment.toLowerCase() === query.toLowerCase() ? (
+        <mark key={index}>{segment}</mark>
+      ) : (
+        <span key={index}>{segment}</span>
+      ),
+    );
+}
+
 export function ChatMinimap({
   chatTitle,
   messages,
@@ -30,7 +52,7 @@ export function ChatMinimap({
   const divRef = useRef(null);
   const onCloseRef = useRef(onClose);
   const [searchValue, setSearchValue] = useState("");
-  const text = useDebouncedState(searchValue, 300, "");
+  const debouncedState = useDebouncedState(searchValue, 300, "");
   useEffect(() => {
     onCloseRef.current = onClose;
   }, [onClose]);
@@ -53,22 +75,23 @@ export function ChatMinimap({
           !message.tool_calls &&
           message.type !== "character-welcome-message" &&
           message.type !== "training-message" &&
-          (!text ||
+          (!debouncedState ||
             getMessageText2(message)
               ?.toLowerCase()
-              .includes(text.toLowerCase())),
+              .includes(debouncedState.toLowerCase())),
       )
       .map((message) => {
         let amount;
         const messageText = getMessageText2(message);
-        if (text) {
+        if (debouncedState) {
           const excerptStart = Math.max(
             0,
-            messageText.toLowerCase().indexOf(text.toLowerCase()) - 20,
+            messageText.toLowerCase().indexOf(debouncedState.toLowerCase()) -
+              20,
           );
           const excerptEnd = Math.max(
             excerptStart + 50,
-            excerptStart + text.length + 20,
+            excerptStart + debouncedState.length + 20,
           );
           amount =
             (excerptStart > 0 ? "... " : "") +
@@ -82,22 +105,10 @@ export function ChatMinimap({
         return {
           ...message,
           content: amount,
-          highlightedContent: ((excerpt, query) => {
-            if (!query) return excerpt || "";
-            const replaced = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-            return excerpt
-              .split(RegExp(`(${replaced})`, "gi"))
-              .map((segment, index) =>
-                segment.toLowerCase() === query.toLowerCase() ? (
-                  <mark key={index}>{segment}</mark>
-                ) : (
-                  <span key={index}>{segment}</span>
-                ),
-              );
-          })(amount, text),
+          highlightedContent: highlightQuery(amount, debouncedState),
         };
       });
-  }, [messages, text]);
+  }, [messages, debouncedState]);
   useEffect(() => {
     const handleMousedown = (event) => {
       if (
@@ -125,29 +136,8 @@ export function ChatMinimap({
     };
   }, []);
   return (
-    <Stack
-      layout="row"
-      align="start"
-      justify="center"
-      position="fixed"
-      layer="40"
-      clickThrough
-      insetTo="sides"
-      className="top-[54px] sm:inset-x-0 sm:top-14 sm:items-start"
-    >
-      <Stack
-        ref={divRef}
-        ringLine="glass"
-        layout="column"
-        tone="strong"
-        fill="popup"
-        padding="2"
-        rounded="xl"
-        overflow="hidden"
-        layer="50"
-        shadow="lg"
-        className="[--anchor-gap:1px] sm:absolute sm:end-2 sm:top-full pointer-events-auto w-[calc(100vw-2rem)] sm:w-80 focus:outline-none max-h-[calc(100vh-100px)]"
-      >
+    <MinimapOverlay>
+      <MinimapPanel ref={divRef}>
         <Stack padding="2">
           <ChatTitleRegeneration
             chatTitle={chatTitle}
@@ -155,12 +145,8 @@ export function ChatMinimap({
           />
         </Stack>
         <Stack px="2" py="1">
-          <Field
+          <ChatMinimapSearchInput
             data-element-id="search-input"
-            variant="outlined"
-            scale="wide"
-            rounded="lg"
-            layout="none"
             type="search"
             placeholder={i18n._({
               id: "BWF1kC" /* Search messages... */,
@@ -178,28 +164,16 @@ export function ChatMinimap({
             autoFocus={true}
           />
         </Stack>
-        <Stack
+        <ChatMinimapContent
           data-element-id="chat-minimap-content"
-          py="1"
-          className="-mb-1"
-          overflow="auto"
-          scrollbar
           style={{
             maxHeight: "400px",
           }}
         >
           {items.length === 0 ? (
-            <Stack
-              textAlign="center"
-              tone="soft"
-              px="4"
-              pb="4"
-              pt="1"
-              extraClassName="italic"
-              textSize="sm"
-            >
+            <ItalicEmptyNote>
               <Trans id="NaaEPI" /* No messages to display. */ />{" "}
-            </Stack>
+            </ItalicEmptyNote>
           ) : (
             items.map((item) => (
               <LazyRenderContainer
@@ -207,21 +181,9 @@ export function ChatMinimap({
                 minHeight={56}
                 key={item.uuid}
               >
-                <IconButton
+                <ChatMinimapMessage
                   data-element-id="chat-minimap-message-button"
                   data-element-key={item.uuid}
-                  variant="toolbar"
-                  hoverTone="strong"
-                  tone="slateBody"
-                  className="dark:text-slate-100"
-                  rounded="tenPx"
-                  extraClassName="gap-x-2"
-                  fullWidth
-                  align="start"
-                  layout="row"
-                  scale="sm"
-                  cursor="pointer"
-                  truncate
                   onClick={() => {
                     onMessageSelected(item.uuid);
                     if (window.matchMedia("(max-width: 640px)").matches) {
@@ -230,18 +192,10 @@ export function ChatMinimap({
                   }}
                   type="button"
                 >
-                  <CenteredRow
-                    rounded="full"
-                    overflow="hidden"
-                    noShrink
-                    box="6"
-                    tone="slateMuted"
-                    fill="slatePlain"
-                  >
+                  <UserProfileRow>
                     {item.role === "user" ? (
                       userProfilePicURL ? (
-                        <img
-                          className="w-6 h-6 user-avatar object-cover error-fallback-slate"
+                        <ChatMinimapUserProfileImage
                           src={userProfilePicURL}
                           alt={i18n._({
                             id: "fVja9T" /* User profile */,
@@ -264,16 +218,12 @@ export function ChatMinimap({
                         }
                       />
                     )}
-                  </CenteredRow>
+                  </UserProfileRow>
                   <Paragraph minZero truncate growToFill>
                     {item.highlightedContent}
                   </Paragraph>
                   {item.updatedAt || item.createdAt ? (
-                    <InlineRow
-                      noShrink
-                      scale="xs"
-                      className="self-stretch"
-                      extraClassName="justify-center"
+                    <MinimapDate
                       data-tooltip-id="global"
                       data-tooltip-content={formatLocalizedDate(
                         new Date(item.updatedAt || item.createdAt),
@@ -284,14 +234,14 @@ export function ChatMinimap({
                         new Date(item.updatedAt || item.createdAt),
                         "HH:mm",
                       )}
-                    </InlineRow>
+                    </MinimapDate>
                   ) : null}
-                </IconButton>
+                </ChatMinimapMessage>
               </LazyRenderContainer>
             ))
           )}
-        </Stack>
-      </Stack>
-    </Stack>
+        </ChatMinimapContent>
+      </MinimapPanel>
+    </MinimapOverlay>
   );
 }

@@ -44,6 +44,11 @@ import { CustomModelManualForm } from "./CustomModelEditorSections/CustomModelMa
 import { runCustomModelEditorPart } from "./CustomModelEditorHooks/runCustomModelEditorPart.jsx";
 import { useCustomModelEditorHandleClick } from "./CustomModelEditorHooks/useCustomModelEditorHandleClick.jsx";
 import { ModelFieldLabel } from "../components/blocks/ModelFieldLabel.jsx";
+import { FieldAffix } from "../components/layout/FieldAffix.jsx";
+import {
+  CustomModelActions,
+  CustomModelRequestNote,
+} from "./CustomModelEditorElements.jsx";
 export function CustomModelEditor({
   onClose,
   customModel,
@@ -68,64 +73,64 @@ export function CustomModelEditor({
         example,
       },
     });
-  const { items, items2: parameterDefinitions } = runCustomModelEditorPart({
+  const { items, parameterDefinitions } = runCustomModelEditorPart({
     _,
   });
   const [locked, setLocked] = useState(false);
   const [isFlag, setIsFlag] = useState(false);
   const {
     handleSaveCustomModel: submitCustomModel,
-    callback14: testOrSaveCustomModel,
-    callback2: setModelTitle,
+    testOrSaveCustomModel,
+    setModelTitle,
     getParameterGroup,
     divRef,
     el: modelTitle,
     enabled,
-    enabled2,
-    enabled22,
-    filtered2,
-    flag2: isAddingModels,
+    capabilitiesAutoCheck,
+    isAutoCheckInitiallyOn,
+    tabList,
+    isAddingModels,
     handleClick,
     isDisabled,
-    isMissing,
+    isExistingModel,
     models,
     modelPricingEntry,
     response,
     selectedOrModels,
     setEnabled,
-    setEnabled2,
-    setFlag2,
+    setCapabilitiesAutoCheck,
+    setIsAddingModels,
     setModels,
     setRecord,
-    setRecord2,
+    setResponse,
     setSelectedOrModels,
     setSrc,
-    setState10: setState,
-    setState11,
-    setState12,
-    setState13,
-    setState14,
-    setState15,
-    setState16,
-    setState17,
-    setState18,
-    setState19,
-    setState2,
-    setState20,
-    setState3,
-    setState4,
-    setState5,
-    setState6,
-    setState7,
-    setState8,
-    setState9,
+    setVisionSupported,
+    setPdfSupported,
+    setExternalImageURLSupported,
+    setSystemMessageSupported,
+    setStreamOutputSupported,
+    setThinkingSupported,
+    setPromptCachingSupported,
+    setProviderTools,
+    setProxyExpiryHours,
+    setId,
+    setEndpoint,
+    setSupportedParameters,
+    setApiType,
+    setUseProxy,
+    setFilteredHeaderRows,
+    setBodyRows,
+    setAuthType,
+    setFiltered,
+    setPluginSupported,
     setText,
-    setText2,
-    setValue2: setValue,
-    setValue3,
-    setValue4,
-    setValue5,
-    setValue6,
+    setSelectedTabID,
+    setCustomModelDescription,
+    setContextLength,
+    setModelID,
+    setJsonText,
+    setOpenRouterAPIKey,
     src,
     visionSupported,
     pdfSupported,
@@ -135,23 +140,23 @@ export function CustomModelEditor({
     thinkingSupported,
     promptCachingSupported,
     providerTools,
-    state18: proxyExpiryHours,
+    proxyExpiryHours,
     id,
     endpoint,
     supportedParameters,
     apiType,
     filteredHeaderRows,
     bodyRows,
-    state7: authType,
+    authType,
     filtered,
     pluginSupported,
     text,
-    id2: selectedTabID,
+    selectedTabID,
     customModelDescription,
     contextLength,
     modelID,
-    value5: jsonText,
-    value6: openRouterAPIKey,
+    jsonText,
+    openRouterAPIKey,
   } = useCustomModelEditorHandleClick({
     _,
     customModel,
@@ -172,26 +177,18 @@ export function CustomModelEditor({
       onAdd,
       onClose,
       selectedOrModels,
-      setFlag2,
+      setIsAddingModels,
       setText,
       showPricingInput,
-      value6: openRouterAPIKey,
+      openRouterAPIKey,
     });
   const renderDiv = ({ id, label }) => (
     <div>
       <ModelFieldLabel>{label}</ModelFieldLabel>
       <Stack position="relative">
-        <Stack
-          layout="row"
-          align="center"
-          position="absolute"
-          edges="row"
-          clickThrough
-          ps="3"
-          insetTo="start"
-        >
+        <FieldAffix ps="3" insetTo="start">
           <Text tone="captionGray">$</Text>
-        </Stack>
+        </FieldAffix>
         <input
           data-element-id="custom-model-pricing-input"
           data-element-key={id}
@@ -211,19 +208,11 @@ export function CustomModelEditor({
           }
           disabled={locked}
         />
-        <Stack
-          layout="row"
-          align="center"
-          position="absolute"
-          edges="row"
-          clickThrough
-          pe="3"
-          insetTo="end"
-        >
+        <FieldAffix pe="3" insetTo="end">
           <Text tone="captionGray" scale="xs">
             <Trans id="Ks7fJG" /* / 1M tokens */ />
           </Text>
-        </Stack>
+        </FieldAffix>
       </Stack>
     </div>
   );
@@ -231,7 +220,7 @@ export function CustomModelEditor({
     component(
       {
         _,
-        enabled2,
+        capabilitiesAutoCheck,
         locked,
         response,
       },
@@ -241,90 +230,90 @@ export function CustomModelEditor({
     <Stack position="relative">
       <CustomModelDocsLink
         _={_}
-        callback2={setModelTitle}
+        setModelTitle={setModelTitle}
         getParameterGroup={getParameterGroup}
-        enabled22={enabled22}
-        flag2={isAddingModels}
+        isAutoCheckInitiallyOn={isAutoCheckInitiallyOn}
+        isAddingModels={isAddingModels}
         isDisabled={isDisabled}
-        isMissing={isMissing}
+        isExistingModel={isExistingModel}
         items={items}
         locked={locked}
         setEnabled={setEnabled}
-        setEnabled2={setEnabled2}
+        setCapabilitiesAutoCheck={setCapabilitiesAutoCheck}
         setModels={setModels}
         setRecord={setRecord}
-        setRecord2={setRecord2}
+        setResponse={setResponse}
         setSelectedOrModels={setSelectedOrModels}
         setSrc={setSrc}
-        setState12={setState12}
-        setState18={setState18}
-        setState19={setState19}
-        setState2={setState2}
-        setState20={setState20}
-        setState3={setState3}
-        setState4={setState4}
-        setState5={setState5}
-        setState6={setState6}
-        setState7={setState7}
-        setState8={setState8}
+        setExternalImageURLSupported={setExternalImageURLSupported}
+        setProxyExpiryHours={setProxyExpiryHours}
+        setId={setId}
+        setEndpoint={setEndpoint}
+        setSupportedParameters={setSupportedParameters}
+        setApiType={setApiType}
+        setUseProxy={setUseProxy}
+        setFilteredHeaderRows={setFilteredHeaderRows}
+        setBodyRows={setBodyRows}
+        setAuthType={setAuthType}
+        setFiltered={setFiltered}
         setText={setText}
-        setText2={setText2}
-        setValue2={setValue}
-        setValue3={setValue3}
-        setValue4={setValue4}
-        setValue5={setValue5}
-        setValue6={setValue6}
+        setSelectedTabID={setSelectedTabID}
+        setCustomModelDescription={setCustomModelDescription}
+        setContextLength={setContextLength}
+        setModelID={setModelID}
+        setJsonText={setJsonText}
+        setOpenRouterAPIKey={setOpenRouterAPIKey}
         id={id}
       />
       <CustomModelManualForm
         Component={Component}
         _={_}
-        callback={formatExample}
-        callback11={submitCustomModel}
-        callback14={testOrSaveCustomModel}
+        formatExample={formatExample}
+        submitCustomModel={submitCustomModel}
+        testOrSaveCustomModel={testOrSaveCustomModel}
         renderDiv={renderDiv}
-        callback2={setModelTitle}
+        setModelTitle={setModelTitle}
         getParameterGroup={getParameterGroup}
         el={modelTitle}
         enabled={enabled}
-        enabled2={enabled2}
-        filtered2={filtered2}
+        capabilitiesAutoCheck={capabilitiesAutoCheck}
+        tabList={tabList}
         isFlag={isFlag}
         handleClick={handleClick}
         isDisabled={isDisabled}
-        items2={parameterDefinitions}
+        parameterDefinitions={parameterDefinitions}
         locked={locked}
         models={models}
         response={response}
         selectedOrModels={selectedOrModels}
         setEnabled={setEnabled}
-        setEnabled2={setEnabled2}
-        setFlag={setIsFlag}
+        setCapabilitiesAutoCheck={setCapabilitiesAutoCheck}
+        setIsFlag={setIsFlag}
         setSelectedOrModels={setSelectedOrModels}
         setSrc={setSrc}
-        setState10={setState}
-        setState11={setState11}
-        setState12={setState12}
-        setState13={setState13}
-        setState14={setState14}
-        setState15={setState15}
-        setState16={setState16}
-        setState17={setState17}
-        setState18={setState18}
-        setState2={setState2}
-        setState20={setState20}
-        setState3={setState3}
-        setState5={setState5}
-        setState6={setState6}
-        setState7={setState7}
-        setState8={setState8}
-        setState9={setState9}
-        setText2={setText2}
-        setValue2={setValue}
-        setValue3={setValue3}
-        setValue4={setValue4}
-        setValue5={setValue5}
-        setValue6={setValue6}
+        setVisionSupported={setVisionSupported}
+        setPdfSupported={setPdfSupported}
+        setExternalImageURLSupported={setExternalImageURLSupported}
+        setSystemMessageSupported={setSystemMessageSupported}
+        setStreamOutputSupported={setStreamOutputSupported}
+        setThinkingSupported={setThinkingSupported}
+        setPromptCachingSupported={setPromptCachingSupported}
+        setProviderTools={setProviderTools}
+        setProxyExpiryHours={setProxyExpiryHours}
+        setEndpoint={setEndpoint}
+        setSupportedParameters={setSupportedParameters}
+        setApiType={setApiType}
+        setFilteredHeaderRows={setFilteredHeaderRows}
+        setBodyRows={setBodyRows}
+        setAuthType={setAuthType}
+        setFiltered={setFiltered}
+        setPluginSupported={setPluginSupported}
+        setSelectedTabID={setSelectedTabID}
+        setCustomModelDescription={setCustomModelDescription}
+        setContextLength={setContextLength}
+        setModelID={setModelID}
+        setJsonText={setJsonText}
+        setOpenRouterAPIKey={setOpenRouterAPIKey}
         showClaudeBedrockOption={showClaudeBedrockOption}
         showDescriptionInput={showDescriptionInput}
         showIconInput={showIconInput}
@@ -338,14 +327,14 @@ export function CustomModelEditor({
         thinkingSupported={thinkingSupported}
         promptCachingSupported={promptCachingSupported}
         providerTools={providerTools}
-        state18={proxyExpiryHours}
+        proxyExpiryHours={proxyExpiryHours}
         id={id}
         endpoint={endpoint}
         supportedParameters={supportedParameters}
         apiType={apiType}
         filteredHeaderRows={filteredHeaderRows}
         bodyRows={bodyRows}
-        state7={authType}
+        authType={authType}
         filtered={filtered}
         pluginSupported={pluginSupported}
         selectedTabID={selectedTabID}
@@ -353,37 +342,17 @@ export function CustomModelEditor({
         customModelDescription={customModelDescription}
         contextLength={contextLength}
         modelID={modelID}
-        value5={jsonText}
-        value6={openRouterAPIKey}
+        jsonText={jsonText}
+        openRouterAPIKey={openRouterAPIKey}
       />
       {showBrowserRequestMessage ? (
-        <Paragraph
-          mt="3"
-          scale="sm"
-          className="text-blue-700 dark:text-blue-300"
-        >
+        <CustomModelRequestNote>
           <Trans
             id="lY4_S_" /* Requests to the endpoint are sent directly from the browser. Make sure your endpoint is co... */
           />
-        </Paragraph>
+        </CustomModelRequestNote>
       ) : null}
-      <Stack
-        ref={divRef}
-        layout="column"
-        line="gray"
-        fill="page"
-        gap="3"
-        position="sticky"
-        mt="4"
-        pb="1"
-        pt="4"
-        px="1"
-        borderTop
-        wrapItems
-        layer="10"
-        insetTo="bottom"
-        className="-mx-1"
-      >
+      <CustomModelActions ref={divRef}>
         {text ? (
           <Paragraph scale="sm" tone="danger">
             {text}
@@ -426,7 +395,7 @@ export function CustomModelEditor({
               {locked || loading || isFlag ? <LoadingSpinner /> : null}
               <span>
                 {id === "input-manually" &&
-                enabled2 &&
+                capabilitiesAutoCheck &&
                 response.status === "completed" ? (
                   <Trans id="NH0rQn" /* Confirm & Proceed */ />
                 ) : (
@@ -436,7 +405,7 @@ export function CustomModelEditor({
             </ThemedButton>
           )}
         </Row>
-      </Stack>
+      </CustomModelActions>
     </Stack>
   );
 }

@@ -5,12 +5,12 @@ import { i18n } from "@lingui/core";
 export function ModelPickerSearchInput({ searchKeyword, onChange }) {
   const searchInputRef = useRef(null);
   useMountEffect(() => {
-    const setTimeoutResult = setTimeout(() => {
+    const timeoutID = setTimeout(() => {
       searchInputRef.current.focus();
     }, 100);
     return () => {
       onChange("");
-      clearTimeout(setTimeoutResult);
+      clearTimeout(timeoutID);
     };
   });
   return (

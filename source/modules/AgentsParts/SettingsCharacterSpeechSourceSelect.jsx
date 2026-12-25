@@ -12,10 +12,12 @@ import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Field } from "../components/ui/Field.jsx";
-import { SelectField } from "../components/ui/SelectField.jsx";
+
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
-import { Box } from "../components/ui/Box.jsx";
+
+import { CompactSelectField } from "../components/fields/CompactSelectField.jsx";
+import { RaisedTextField } from "../components/fields/RaisedTextField.jsx";
+import { TestAudioCard } from "./SettingsCharacterSpeechSourceSelectElements.jsx";
 export function SettingsCharacterSpeechSourceSelect({
   isOrgAdmin,
   speechSettings,
@@ -26,7 +28,7 @@ export function SettingsCharacterSpeechSourceSelect({
   const chatRuntimeContext = useChatRuntimeContext();
   const { speechSource, autoSpeech = false } = speechSettings || {};
   const [showAdvanced, setShowAdvanced] = useState(false);
-  const [content, setContent] = useState(
+  const [inputText, setInputText] = useState(
     _({
       id: "u3pv-W" /* Hello, this is the test audio for the AI assistant. */,
     }),
@@ -36,13 +38,10 @@ export function SettingsCharacterSpeechSourceSelect({
       <Stack weight="semibold" mb="2">
         <Trans id="GPIMoy" /* Speech API: */ />
       </Stack>
-      <SelectField
+      <CompactSelectField
         data-element-id="settings-character-speech-source-select"
         id="model"
         variant="ringGrayDim"
-        scale="selectCompact"
-        rounded="md"
-        layout="borderless"
         value={speechSource}
         onChange={(event) => {
           setSpeechSettings({
@@ -87,14 +86,8 @@ export function SettingsCharacterSpeechSourceSelect({
             <Trans id="E_QGRL" /* Disabled */ />
           </option>
         ) : null}
-      </SelectField>
-      <Box
-        space="4"
-        mt="4"
-        ps="4"
-        sideLine="startThick"
-        className="dark:border-zinc-600"
-      >
+      </CompactSelectField>
+      <TestAudioCard>
         {speechSource === "elevenlabs" ? (
           <ElevenLabsSpeechSettings
             showAdvanced={showAdvanced}
@@ -137,23 +130,19 @@ export function SettingsCharacterSpeechSourceSelect({
             <FieldLabel weight="semibold" fixed>
               <Trans id="oRX7OJ" /* Test audio: */ />
             </FieldLabel>
-            <Field
+            <RaisedTextField
               data-element-id="settings-character-speech-test-input"
               type="text"
               placeholder={_({
                 id: "y8MW1k" /* Example text... */,
               })}
-              variant="raisedLight"
-              scale="field"
-              rounded="md"
-              layout="none"
               className="dark:border-gray-600"
               autoComplete="off"
-              value={content}
-              onChange={(event) => setContent(event.target.value)}
+              value={inputText}
+              onChange={(event) => setInputText(event.target.value)}
             />
             <SpeechPlayer
-              content={content}
+              content={inputText}
               speechSettings={speechSettings}
               isOrgAdmin={isOrgAdmin}
             />
@@ -174,7 +163,7 @@ export function SettingsCharacterSpeechSourceSelect({
             }}
           />
         )}
-      </Box>
+      </TestAudioCard>
     </Stack>
   );
 }

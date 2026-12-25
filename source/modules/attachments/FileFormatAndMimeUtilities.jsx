@@ -214,6 +214,32 @@ const IMAGE_MIME_TYPES = new Set([
 ]);
 const hasCodeExtension = (attachment) =>
   hasCodeExtension2(getFileExtension(attachment.metadata?.name));
+function getMediaFileFormat({ extension, mimeType }) {
+  return mimeType.startsWith("audio/")
+    ? FILE_FORMAT.AUDIO
+    : mimeType.startsWith("video/")
+      ? FILE_FORMAT.VIDEO
+      : mimeType && mimeType !== "application/octet-stream"
+        ? null
+        : AUDIO_EXTENSIONS.has(extension)
+          ? FILE_FORMAT.AUDIO
+          : VIDEO_EXTENSIONS.has(extension)
+            ? FILE_FORMAT.VIDEO
+            : null;
+}
+
+function getTextFileFormat({ extension, mimeType }) {
+  return TABLE_EXTENSIONS.has(extension) || TABLE_MIME_TYPES.has(mimeType)
+    ? FILE_FORMAT.SPREADSHEET
+    : MARKDOWN_EXTENSIONS.has(extension) || MARKDOWN_MIME_TYPES.has(mimeType)
+      ? FILE_FORMAT.MARKDOWN
+      : HTML_EXTENSIONS.has(extension) || HTML_MIME_TYPES.has(mimeType)
+        ? FILE_FORMAT.HTML
+        : hasCodeExtension2(extension)
+          ? FILE_FORMAT.CODE
+          : FILE_FORMAT.TEXT;
+}
+
 const classifyPreviewFormat = (attachment) => {
   const fileFormat = getFileFormat(attachment);
   const { type, name } = attachment.metadata || {};
@@ -223,30 +249,9 @@ const classifyPreviewFormat = (attachment) => {
   };
   return attachment.type === "tm_text_file" ||
     fileFormat === DOCUMENT_FILE_FORMAT.TEXT
-    ? (({ extension, mimeType }) =>
-        TABLE_EXTENSIONS.has(extension) || TABLE_MIME_TYPES.has(mimeType)
-          ? FILE_FORMAT.SPREADSHEET
-          : MARKDOWN_EXTENSIONS.has(extension) ||
-              MARKDOWN_MIME_TYPES.has(mimeType)
-            ? FILE_FORMAT.MARKDOWN
-            : HTML_EXTENSIONS.has(extension) || HTML_MIME_TYPES.has(mimeType)
-              ? FILE_FORMAT.HTML
-              : hasCodeExtension2(extension)
-                ? FILE_FORMAT.CODE
-                : FILE_FORMAT.TEXT)(fileFormatHints)
+    ? getTextFileFormat(fileFormatHints)
     : FILE_FORMAT_BY_DOCUMENT_FORMAT[fileFormat] ||
-        (({ extension, mimeType }) =>
-          mimeType.startsWith("audio/")
-            ? FILE_FORMAT.AUDIO
-            : mimeType.startsWith("video/")
-              ? FILE_FORMAT.VIDEO
-              : mimeType && mimeType !== "application/octet-stream"
-                ? null
-                : AUDIO_EXTENSIONS.has(extension)
-                  ? FILE_FORMAT.AUDIO
-                  : VIDEO_EXTENSIONS.has(extension)
-                    ? FILE_FORMAT.VIDEO
-                    : null)(fileFormatHints) ||
+        getMediaFileFormat(fileFormatHints) ||
         null;
 };
 const getFileTypeLabel = (attachment) => {

@@ -2,8 +2,8 @@ import {
   _,
   chatContentTypesByRole,
   chatContentPartFields,
-  D,
-  C,
+  resolveProviderTools,
+  mergeByName,
   openAIChatParameterDefinitions,
   formatProviderError,
   openAIChatNetworkErrorMessage,
@@ -30,6 +30,134 @@ import * as Lodash from "lodash";
 import { handleMessagesCacheController } from "./handleMessagesCacheController.jsx";
 import { handleMessagesCacheController2 } from "./restoreReasoningDetails.jsx";
 import { handleBodyModelParameters } from "./handleBodyModelParameters.jsx";
+function addExecutedToolCitations({ message, citations }) {
+  if (!message?.executed_tools)
+    return {
+      message,
+      citations,
+    };
+  const options = {
+    ...message,
+  };
+  const mapped = options.executed_tools
+    .flatMap((executed_tool) => executed_tool?.search_results?.results || [])
+    .filter((item) => item?.url)
+    .map((item) => ({
+      title: item.title || item.url,
+      url: item.url,
+    }));
+  delete options.executed_tools;
+  return {
+    message: options,
+    citations:
+      Array.isArray(citations) && citations.length ? citations : mapped,
+  };
+}
+
+function pickContentPartFields({ contentPart, fieldsByType }) {
+  const fieldsByTypeEntry = fieldsByType[contentPart?.type];
+  if (!fieldsByTypeEntry) return null;
+  const pickedContentPart = Lodash.default.pickBy(
+    Lodash.default.pick(contentPart, fieldsByTypeEntry),
+    (fieldValue) => fieldValue != null,
+  );
+  if (contentPart.type === "image_url") {
+    pickedContentPart.image_url = Lodash.default.pickBy(
+      Lodash.default.pick(contentPart.image_url, ["url", "detail"]),
+      (fieldValue) => fieldValue != null,
+    );
+  }
+  if (contentPart.type === "file") {
+    pickedContentPart.file = Lodash.default.pickBy(
+      Lodash.default.pick(contentPart.file, [
+        "file_data",
+        "file_id",
+        "filename",
+      ]),
+      (fieldValue) => fieldValue != null,
+    );
+  }
+  return pickedContentPart;
+}
+
+function pickSupportedContentParts({
+  content,
+  role,
+  extraSupportedContentTypesByRole,
+}) {
+  if (!Array.isArray(content)) return content;
+  const allowedContentTypes = [
+    ...(chatContentTypesByRole[role] || []),
+    ...(extraSupportedContentTypesByRole[role] || []),
+  ];
+  return content
+    .filter((part) => allowedContentTypes.includes(part?.type))
+    .map((contentPart) =>
+      pickContentPartFields({
+        contentPart,
+        fieldsByType: chatContentPartFields,
+      }),
+    )
+    .filter(Boolean);
+}
+
+function pickSupportedMessageFields(
+  sourceMessages = [],
+  {
+    extraSupportedMessageProperties = [],
+    extraSupportedContentTypesByRole = {},
+  } = {},
+) {
+  return sourceMessages.map((sourceMessage) => {
+    let toolCalls;
+    const allowedMessageKeys = [
+      ...(_[sourceMessage.role] || []),
+      ...extraSupportedMessageProperties,
+    ];
+    const message = Lodash.default.pickBy(
+      Lodash.default.pick(sourceMessage, allowedMessageKeys),
+      (fieldValue) => fieldValue != null,
+    );
+    if ("content" in message) {
+      message.content = pickSupportedContentParts({
+        content: message.content,
+        role: message.role,
+        extraSupportedContentTypesByRole,
+      });
+    }
+    if (message.tool_calls) {
+      toolCalls = message.tool_calls;
+      message.tool_calls = Array.isArray(toolCalls)
+        ? toolCalls.map((toolCall) =>
+            Lodash.default.pickBy(
+              {
+                id: toolCall.id,
+                type: toolCall.type,
+                function: toolCall.function
+                  ? Lodash.default.pickBy(
+                      Lodash.default.pick(toolCall.function, [
+                        "name",
+                        "arguments",
+                      ]),
+                      (fieldValue) => fieldValue != null,
+                    )
+                  : undefined,
+              },
+              (fieldValue) => fieldValue != null,
+            ),
+          )
+        : toolCalls;
+    }
+    if (message.function_call) {
+      message.function_call = Lodash.default.pickBy(
+        Lodash.default.pick(message.function_call, ["name", "arguments"]),
+        (fieldValue) => fieldValue != null,
+      );
+    }
+    return message;
+  });
+}
+
 export async function requestOpenAICompletion({
   endpoint,
   model,
@@ -164,7 +292,7 @@ export async function requestOpenAICompletion({
         ? ["reasoning_content"]
         : []),
     ];
-    const options = {
+    const extraSupportedContentTypesByRole = {
       ...(matches ||
       endpoint === "https://ai-gateway.vercel.sh/v1/chat/completions"
         ? {
@@ -188,109 +316,13 @@ export async function requestOpenAICompletion({
           blobStorageController,
         });
     }
-    handleMessagesCacheControllerResult = ((
-      sourceMessages = [],
+    handleMessagesCacheControllerResult = pickSupportedMessageFields(
+      handleMessagesCacheControllerResult,
       {
-        extraSupportedMessageProperties = [],
-        extraSupportedContentTypesByRole = {},
-      } = {},
-    ) =>
-      sourceMessages.map((item) => {
-        let toolCalls;
-        const allowedMessageKeys = [
-          ...(_[item.role] || []),
-          ...extraSupportedMessageProperties,
-        ];
-        const message = Lodash.default.pickBy(
-          Lodash.default.pick(item, allowedMessageKeys),
-          (fieldValue) => fieldValue != null,
-        );
-        if ("content" in message) {
-          message.content = (({
-            content,
-            role,
-            extraSupportedContentTypesByRole,
-          }) => {
-            if (!Array.isArray(content)) return content;
-            const allowedContentTypes = [
-              ...(chatContentTypesByRole[role] || []),
-              ...(extraSupportedContentTypesByRole[role] || []),
-            ];
-            return content
-              .filter((part) => allowedContentTypes.includes(part?.type))
-              .map((contentPart) =>
-                (({ contentPart, fieldsByType }) => {
-                  const fieldsByTypeEntry = fieldsByType[contentPart?.type];
-                  if (!fieldsByTypeEntry) return null;
-                  const pickedContentPart = Lodash.default.pickBy(
-                    Lodash.default.pick(contentPart, fieldsByTypeEntry),
-                    (fieldValue) => fieldValue != null,
-                  );
-                  if (contentPart.type === "image_url") {
-                    pickedContentPart.image_url = Lodash.default.pickBy(
-                      Lodash.default.pick(contentPart.image_url, [
-                        "url",
-                        "detail",
-                      ]),
-                      (fieldValue) => fieldValue != null,
-                    );
-                  }
-                  if (contentPart.type === "file") {
-                    pickedContentPart.file = Lodash.default.pickBy(
-                      Lodash.default.pick(contentPart.file, [
-                        "file_data",
-                        "file_id",
-                        "filename",
-                      ]),
-                      (fieldValue) => fieldValue != null,
-                    );
-                  }
-                  return pickedContentPart;
-                })({
-                  contentPart,
-                  fieldsByType: chatContentPartFields,
-                }),
-              )
-              .filter(Boolean);
-          })({
-            content: message.content,
-            role: message.role,
-            extraSupportedContentTypesByRole,
-          });
-        }
-        if (message.tool_calls) {
-          message.tool_calls = Array.isArray((toolCalls = message.tool_calls))
-            ? toolCalls.map((toolCall) =>
-                Lodash.default.pickBy(
-                  {
-                    id: toolCall.id,
-                    type: toolCall.type,
-                    function: toolCall.function
-                      ? Lodash.default.pickBy(
-                          Lodash.default.pick(toolCall.function, [
-                            "name",
-                            "arguments",
-                          ]),
-                          (fieldValue) => fieldValue != null,
-                        )
-                      : undefined,
-                  },
-                  (fieldValue) => fieldValue != null,
-                ),
-              )
-            : toolCalls;
-        }
-        if (message.function_call) {
-          message.function_call = Lodash.default.pickBy(
-            Lodash.default.pick(message.function_call, ["name", "arguments"]),
-            (fieldValue) => fieldValue != null,
-          );
-        }
-        return message;
-      }))(handleMessagesCacheControllerResult, {
-      extraSupportedMessageProperties,
-      extraSupportedContentTypesByRole: options,
-    });
+        extraSupportedMessageProperties,
+        extraSupportedContentTypesByRole,
+      },
+    );
   } catch (error) {
     console.error(error);
     return {
@@ -318,7 +350,7 @@ export async function requestOpenAICompletion({
       ...(functions?.length || providerTools?.length
         ? {
             tools: [
-              ...D({
+              ...resolveProviderTools({
                 providerTools,
                 providerToolDefinitions,
                 apiType: "openai",
@@ -345,7 +377,7 @@ export async function requestOpenAICompletion({
         maxTokens: parseInt(maxTokens),
         reasoningEffort,
       },
-      parameterDefinitions: C(
+      parameterDefinitions: mergeByName(
         openAIChatParameterDefinitions,
         parameterDefinitions,
       ),
@@ -480,9 +512,9 @@ export async function requestOpenAICompletion({
           "To use Web browser with Xiaomi models, enable the “Web Search” plugin here: https://platform.xiaomimimo.com/console/plugin, then try again. It may take a few minutes to apply. Otherwise, turn off web search for this chat.",
       };
     if (responseData.error && responseData.error.message) {
-      let text = formatProviderError(responseData.error);
-      if (text.match(/The model: `(.*)` does not exist/)) {
-        text += `. You are using ${model} model. Please change the model in the setting and try again. Note that even if you have ChatGPT Plus, you still need to request access to the GPT-4 API in order to use it with your API Key. This is OpenAI's restriction and we can't do anything about it. You can join the waitlist here https://openai.com/waitlist/gpt-4-api.`;
+      let providerError = formatProviderError(responseData.error);
+      if (providerError.match(/The model: `(.*)` does not exist/)) {
+        providerError += `. You are using ${model} model. Please change the model in the setting and try again. Note that even if you have ChatGPT Plus, you still need to request access to the GPT-4 API in order to use it with your API Key. This is OpenAI's restriction and we can't do anything about it. You can join the waitlist here https://openai.com/waitlist/gpt-4-api.`;
       }
       onModelUnavailable();
       const source = modelInfo?.source || model;
@@ -490,7 +522,7 @@ export async function requestOpenAICompletion({
         status: response.status,
         error:
           `Sorry, ${source} has rejected your request. Here is the error message from ${source}: ` +
-          text,
+          providerError,
       };
     }
     if (responseData.userMessage) {
@@ -598,16 +630,15 @@ export async function requestOpenAICompletion({
       const estimateTokenCountMemoizedResult = estimateTokenCountMemoized(
         options.content,
       );
-      const estimateTokenCountMemoizedResult2 = estimateTokenCountMemoized(
+      const promptTokens = estimateTokenCountMemoized(
         contextMessages
           .map((contextMessage) => getMessageText(contextMessage.content))
           .join("\n"),
       );
       usage = {
         completion_tokens: estimateTokenCountMemoizedResult,
-        prompt_tokens: estimateTokenCountMemoizedResult2,
-        total_tokens:
-          estimateTokenCountMemoizedResult + estimateTokenCountMemoizedResult2,
+        prompt_tokens: promptTokens,
+        total_tokens: estimateTokenCountMemoizedResult + promptTokens,
       };
     }
     if (options.citations) {
@@ -643,29 +674,7 @@ export async function requestOpenAICompletion({
     usage.cache_read_input_tokens = cached_tokens;
     usage.prompt_tokens = usage.prompt_tokens - cached_tokens;
   }
-  ({ message, citations } = (function ({ message, citations }) {
-    if (!message?.executed_tools)
-      return {
-        message,
-        citations,
-      };
-    const options = {
-      ...message,
-    };
-    const mapped = options.executed_tools
-      .flatMap((executed_tool) => executed_tool?.search_results?.results || [])
-      .filter((item) => item?.url)
-      .map((item) => ({
-        title: item.title || item.url,
-        url: item.url,
-      }));
-    delete options.executed_tools;
-    return {
-      message: options,
-      citations:
-        Array.isArray(citations) && citations.length ? citations : mapped,
-    };
-  })({
+  ({ message, citations } = addExecutedToolCitations({
     message,
     citations,
   }));

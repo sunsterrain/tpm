@@ -11,13 +11,13 @@ import { decodeJwtOrNull } from "../Toolbox.jsx";
 import { clearAllStorageEntries } from "../ChatUtilities.jsx";
 import { useServerHostConfig } from "../state/ServerHostConfigContext.jsx";
 const HostedUserContext = createContext();
-const messageLkE00_ = {
+const tryAgainLaterMessage = {
   id: "lkE00_" /* Something went wrong. Please try again later. */,
 };
 function HostedUserProvider({ children }) {
   const serverHostConfig = useServerHostConfig();
   const currentUser = serverHostConfig?.currentUser;
-  const [state, setState] = useState(null);
+  const [cloudTokenPayload, setCloudTokenPayload] = useState(null);
   const [user, setUser] = useState(currentUser);
   const [loading, setLoading] = useState(true);
   const [userMessage, setUserMessage] = useState(null);
@@ -51,12 +51,12 @@ function HostedUserProvider({ children }) {
       }
       if (response.status >= 400) {
         const responseData = await response.json();
-        setUserMessage(responseData.userMessage || messageLkE00_);
+        setUserMessage(responseData.userMessage || tryAgainLaterMessage);
         setLoading(false);
         return;
       }
       if (!response.ok) {
-        setUserMessage(messageLkE00_);
+        setUserMessage(tryAgainLaterMessage);
         setLoading(false);
         return;
       }
@@ -64,7 +64,7 @@ function HostedUserProvider({ children }) {
       setUser(responseData);
       return responseData;
     } catch (error) {
-      setUserMessage(messageLkE00_);
+      setUserMessage(tryAgainLaterMessage);
       console.error(error);
     }
     setLoading(false);
@@ -74,14 +74,14 @@ function HostedUserProvider({ children }) {
     const cloudToken = Cookies.get("typingmindcloud_token");
     try {
       const jwtOrNull = decodeJwtOrNull(cloudToken);
-      setState(jwtOrNull);
+      setCloudTokenPayload(jwtOrNull);
     } catch (error) {
       console.error("Failed to decode cloud token", error);
     }
   }, []);
   const logoutCloudSyncOnly = useCallback(() => {
     Cookies.remove("typingmindcloud_token");
-    setState(null);
+    setCloudTokenPayload(null);
   }, []);
   useMountEffect(() => {
     handleTypingmindcloud_token_changed();
@@ -103,7 +103,7 @@ function HostedUserProvider({ children }) {
       loadUser,
       logout,
       setUser,
-      cloudTokenPayload: state,
+      cloudTokenPayload,
       loadCloudSyncTokenFromCookie: handleTypingmindcloud_token_changed,
       logoutCloudSyncOnly,
       clearAllLocalData,
@@ -114,7 +114,7 @@ function HostedUserProvider({ children }) {
       loadUser,
       logout,
       setUser,
-      state,
+      cloudTokenPayload,
       handleTypingmindcloud_token_changed,
       logoutCloudSyncOnly,
       clearAllLocalData,

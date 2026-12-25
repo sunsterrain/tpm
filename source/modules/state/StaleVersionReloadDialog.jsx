@@ -1,6 +1,6 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import { Description } from "@headlessui/react";
+
 import { Trans } from "@lingui/react";
 import { AppDialog } from "../Dialog.jsx";
 import { useServerHostConfig } from "./ServerHostConfigContext.jsx";
@@ -11,10 +11,14 @@ import {
   hasActiveGenerations,
   ChatGenerationEvents__,
 } from "../chat/ChatGenerationEvents.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
+
 import { Column } from "../components/ui/Column.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { DialogTitleText } from "../components/ui/DialogTitleText.jsx";
+import {
+  StaleVersionText,
+  UpdateRequiredSection,
+} from "./StaleVersionReloadDialogElements.jsx";
 const isReleasedVersion = (text) =>
   typeof text == "string" && text !== "" && text !== "DEV";
 const parseVersionNumber = (number) => {
@@ -26,147 +30,142 @@ const parseVersionNumber = (number) => {
 };
 const getForcedReloadKey = (version) => `TM_FORCED_RELOAD_${version}`;
 const setOpen = () => {};
+function checkIsStale({
+  isFirstParty,
+  loadedSHA,
+  loadedBuildTime,
+  serverSHA,
+  serverBuildTime,
+}) {
+  const parseVersionNumberResult = parseVersionNumber(loadedBuildTime);
+  const versionNumber = parseVersionNumber(serverBuildTime);
+  return (
+    !!isFirstParty &&
+    !!isReleasedVersion(loadedSHA) &&
+    !!isReleasedVersion(serverSHA) &&
+    parseVersionNumberResult !== null &&
+    versionNumber !== null &&
+    serverSHA !== loadedSHA &&
+    versionNumber - parseVersionNumberResult > 12096e5
+  );
+}
+
+function getReloadAction({ isStale, hasForcedReloadForSHA }) {
+  if (!isStale) {
+    return "none";
+  }
+  if (hasForcedReloadForSHA) return "banner";
+  return "force-reload";
+}
+
+function markForcedReload(buildSHA) {
+  try {
+    window.sessionStorage.setItem(getForcedReloadKey(buildSHA), "1");
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+function hasForcedReload(buildSHA) {
+  try {
+    return window.sessionStorage.getItem(getForcedReloadKey(buildSHA)) === "1";
+  } catch {
+    return true;
+  }
+}
+
+function useStaleVersionCheck({ isFirstParty, loadedSHA }) {
+  const [vercelGitSHA, setVercelGitSHA] = useState(null);
+  const ref = useRef(false);
+  const isCheckingRef = useRef(false);
+  const interval = useCallback(async () => {
+    if (!ref.current && !isCheckingRef.current) {
+      isCheckingRef.current = true;
+      try {
+        const response = await fetch("/api/version", {
+          cache: "no-store",
+        });
+        if (!response.ok) return;
+        const { vercelGitSHA, buildTime } = await response.json();
+        const isStale = checkIsStale({
+          isFirstParty,
+          loadedSHA,
+          loadedBuildTime: SharedEnvironment.sharedEnv.NEXT_PUBLIC_BUILD_TIME,
+          serverSHA: vercelGitSHA,
+          serverBuildTime: buildTime,
+        });
+        const reloadAction = getReloadAction({
+          isStale,
+          hasForcedReloadForSHA: isStale && hasForcedReload(vercelGitSHA),
+        });
+        if (reloadAction === "none") return;
+        ref.current = true;
+        if (reloadAction === "banner") {
+          emitStaleVersionBanner();
+          return;
+        }
+        setVercelGitSHA(vercelGitSHA);
+      } catch (error) {
+        console.error("Error checking the app version:", error);
+      } finally {
+        isCheckingRef.current = false;
+      }
+    }
+  }, [isFirstParty, loadedSHA]);
+  useEffect(() => {
+    if (!isFirstParty) return;
+    const uRL = new URL(window.location.href);
+    if (uRL.searchParams.has("v")) {
+      uRL.searchParams.delete("v");
+      window.history.replaceState(window.history.state, "", uRL.toString());
+    }
+    interval();
+    let intervalID = null;
+    const handleClearInterval = () => {
+      window.clearInterval(intervalID);
+      intervalID = null;
+    };
+    const startInterval = () => {
+      if (intervalID === null) {
+        intervalID = window.setInterval(interval, 36e5);
+      }
+    };
+    const handleVisibilitychange = () => {
+      if (document.visibilityState === "visible") {
+        interval();
+        startInterval();
+      } else handleClearInterval();
+    };
+    if (document.visibilityState === "visible") {
+      startInterval();
+    }
+    document.addEventListener("visibilitychange", handleVisibilitychange);
+    return () => {
+      handleClearInterval();
+      document.removeEventListener("visibilitychange", handleVisibilitychange);
+    };
+  }, [isFirstParty, interval]);
+  const reloadToLatestVersion = useCallback(() => {
+    if (!vercelGitSHA) return;
+    if (!markForcedReload(vercelGitSHA)) {
+      setVercelGitSHA(null);
+      emitStaleVersionBanner();
+      return;
+    }
+    const uRL = new URL(window.location.href);
+    uRL.searchParams.set("v", vercelGitSHA);
+    window.location.assign(uRL.toString());
+  }, [vercelGitSHA]);
+  return {
+    mustReload: !!vercelGitSHA,
+    reloadToLatestVersion,
+  };
+}
+
 function StaleVersionReloadDialog() {
   const serverHostConfig = useServerHostConfig();
-  const { mustReload, reloadToLatestVersion } = (function ({
-    isFirstParty,
-    loadedSHA,
-  }) {
-    const [state, setState] = useState(null);
-    const ref = useRef(false);
-    const isCheckingRef = useRef(false);
-    const interval = useCallback(async () => {
-      if (!ref.current && !isCheckingRef.current) {
-        isCheckingRef.current = true;
-        try {
-          const response = await fetch("/api/version", {
-            cache: "no-store",
-          });
-          if (!response.ok) return;
-          const { vercelGitSHA, buildTime } = await response.json();
-          const isStale = (function ({
-            isFirstParty,
-            loadedSHA,
-            loadedBuildTime,
-            serverSHA,
-            serverBuildTime,
-          }) {
-            const parseVersionNumberResult =
-              parseVersionNumber(loadedBuildTime);
-            const callback2Result2 = parseVersionNumber(serverBuildTime);
-            return (
-              !!isFirstParty &&
-              !!isReleasedVersion(loadedSHA) &&
-              !!isReleasedVersion(serverSHA) &&
-              parseVersionNumberResult !== null &&
-              callback2Result2 !== null &&
-              serverSHA !== loadedSHA &&
-              callback2Result2 - parseVersionNumberResult > 12096e5
-            );
-          })({
-            isFirstParty,
-            loadedSHA,
-            loadedBuildTime: SharedEnvironment.sharedEnv.NEXT_PUBLIC_BUILD_TIME,
-            serverSHA: vercelGitSHA,
-            serverBuildTime: buildTime,
-          });
-          const reloadAction = (function ({ isStale, hasForcedReloadForSHA }) {
-            if (!isStale) {
-              return "none";
-            }
-            if (hasForcedReloadForSHA) return "banner";
-            return "force-reload";
-          })({
-            isStale,
-            hasForcedReloadForSHA:
-              isStale &&
-              ((buildSHA) => {
-                try {
-                  return (
-                    window.sessionStorage.getItem(
-                      getForcedReloadKey(buildSHA),
-                    ) === "1"
-                  );
-                } catch {
-                  return true;
-                }
-              })(vercelGitSHA),
-          });
-          if (reloadAction === "none") return;
-          ref.current = true;
-          if (reloadAction === "banner") {
-            emitStaleVersionBanner();
-            return;
-          }
-          setState(vercelGitSHA);
-        } catch (error) {
-          console.error("Error checking the app version:", error);
-        } finally {
-          isCheckingRef.current = false;
-        }
-      }
-    }, [isFirstParty, loadedSHA]);
-    useEffect(() => {
-      if (!isFirstParty) return;
-      const uRL = new URL(window.location.href);
-      if (uRL.searchParams.has("v")) {
-        uRL.searchParams.delete("v");
-        window.history.replaceState(window.history.state, "", uRL.toString());
-      }
-      interval();
-      let intervalID = null;
-      const handleClearInterval = () => {
-        window.clearInterval(intervalID);
-        intervalID = null;
-      };
-      const startInterval = () => {
-        if (intervalID === null) {
-          intervalID = window.setInterval(interval, 36e5);
-        }
-      };
-      const handleVisibilitychange = () => {
-        if (document.visibilityState === "visible") {
-          interval();
-          startInterval();
-        } else handleClearInterval();
-      };
-      if (document.visibilityState === "visible") {
-        startInterval();
-      }
-      document.addEventListener("visibilitychange", handleVisibilitychange);
-      return () => {
-        handleClearInterval();
-        document.removeEventListener(
-          "visibilitychange",
-          handleVisibilitychange,
-        );
-      };
-    }, [isFirstParty, interval]);
-    const reloadToLatestVersion = useCallback(() => {
-      if (!state) return;
-      if (
-        !((buildSHA) => {
-          try {
-            window.sessionStorage.setItem(getForcedReloadKey(buildSHA), "1");
-            return true;
-          } catch {
-            return false;
-          }
-        })(state)
-      ) {
-        setState(null);
-        emitStaleVersionBanner();
-        return;
-      }
-      const uRL = new URL(window.location.href);
-      uRL.searchParams.set("v", state);
-      window.location.assign(uRL.toString());
-    }, [state]);
-    return {
-      mustReload: !!state,
-      reloadToLatestVersion,
-    };
-  })({
+  const { mustReload, reloadToLatestVersion } = useStaleVersionCheck({
     isFirstParty: !!serverHostConfig?.firstParty,
     loadedSHA: serverHostConfig?.vercelGitSHA,
   });
@@ -267,18 +266,11 @@ function StaleVersionReloadDialog() {
       showCloseButton={false}
       customZ="z-[400]"
     >
-      <Stack
-        ref={setDialogElement}
-        tabIndex={-1}
-        mb="5"
-        space="0.5"
-        textAlign="center"
-        className="outline-none"
-      >
+      <UpdateRequiredSection ref={setDialogElement} tabIndex={-1}>
         <DialogTitleText as="h2" tone="strong" scale="xl" weight="semibold">
           <Trans id="zBrSTo" /* Update required */ />
         </DialogTitleText>
-        <Description className="space-y-2 text-sm font-normal text-slate-600 dark:text-slate-400">
+        <StaleVersionText>
           <Text block>
             <Trans
               id="dFIPb8" /* This version of TypingMind is out of date. Reload the page to keep using it. */
@@ -293,8 +285,8 @@ function StaleVersionReloadDialog() {
               <Trans id="vBdqsN" /* You won't lose your chats or settings. */ />
             )}
           </Text>
-        </Description>
-      </Stack>
+        </StaleVersionText>
+      </UpdateRequiredSection>
       <Column>
         <ThemedButton
           ref={themedButtonRef}

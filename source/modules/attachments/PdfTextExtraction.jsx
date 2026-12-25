@@ -37,15 +37,15 @@ async function extractPdfText(blob) {
         const currentY = page.getViewport({
           scale,
         });
-        const element = document.createElement("canvas");
-        const context = element.getContext("2d");
-        element.height = currentY.height;
-        element.width = currentY.width;
+        const canvasElement = document.createElement("canvas");
+        const context = canvasElement.getContext("2d");
+        canvasElement.height = currentY.height;
+        canvasElement.width = currentY.width;
         await page.render({
           canvasContext: context,
           viewport: currentY,
         }).promise;
-        thumbnailBase64 = element.toDataURL("image/png");
+        thumbnailBase64 = canvasElement.toDataURL("image/png");
       }
     } catch (error) {
       console.error("Error generating PDF thumbnail:", error);

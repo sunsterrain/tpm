@@ -1,5 +1,5 @@
 import { CloseIcon } from "../../icons/CloseIcon.jsx";
-import { ThemedButton } from "../../ui/ThemedButton.jsx";
+
 import { CheckIcon } from "../../icons/CheckIcon.jsx";
 import {
   TypingMindLogoHeading,
@@ -36,13 +36,26 @@ import { ApiKeyProviders } from "../ApiKeyProviders.jsx";
 import * as Lodash from "lodash";
 import { CorsErrorEnableProxyButton } from "../CorsErrorEnableProxyButton.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
-import { Column } from "../../components/ui/Column.jsx";
+
 import { Row } from "../../components/ui/Row.jsx";
-import { Button } from "../../components/ui/Button.jsx";
-import { IconButton } from "../../components/ui/IconButton.jsx";
+
 import { GrayNote } from "../../components/common/GrayNote.jsx";
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
-import { Box } from "../../components/ui/Box.jsx";
+
+import { BoldCenteredError } from "../../components/layout/BoldCenteredError.jsx";
+import { ContinueChatButton } from "../../components/buttons/ContinueChatButton.jsx";
+import { PrimaryPillButton } from "../../components/buttons/PrimaryPillButton.jsx";
+import {
+  ChatErrorBuyLicenseButton,
+  ChatInitialContextButton,
+  ChatSearchKeywordButton,
+  ChatSpaceMiddlePartSection,
+  ConversationActionsRow,
+  CustomModelMissingNotice,
+  DismissPluginAuthenticationSection,
+  TemporaryChatSection,
+  WelcomeMessageColumn,
+} from "./ConversationBodyElements.jsx";
 export function ConversationBody({
   chatMessagesScrollerRef: divRef,
   isTemporaryChat,
@@ -52,7 +65,7 @@ export function ConversationBody({
   align,
   welcomeMessage,
   showWelcomeMessage,
-  contentWidth3: contentWidth,
+  contentWidth,
   chatFeatures,
   orgForcedCharacter,
   systemCharacters,
@@ -62,7 +75,7 @@ export function ConversationBody({
   setOpenCharacterList,
   messages,
   allowResetCharacter,
-  router: r_2,
+  router,
   clearErrors,
   allPlugins,
   responseModels,
@@ -122,7 +135,7 @@ export function ConversationBody({
   setPinArtifacts,
   isAnonymousUser,
   shareArtifact,
-  composerContainerRef: divRef6,
+  composerContainerRef,
   plugin,
   setPlugin,
   getMainResponse,
@@ -140,7 +153,7 @@ export function ConversationBody({
   errorText,
   isProviderConfigured,
   isLicenseRequired,
-  isMissing,
+  usesManagedKeysOnly,
   modelInfo2: modelInfo,
   agentErrorType,
   os,
@@ -149,15 +162,9 @@ export function ConversationBody({
   count,
 }) {
   return (
-    <Stack
+    <ChatSpaceMiddlePartSection
       ref={divRef}
       data-element-id="chat-space-middle-part"
-      growWide
-      overflow="yAuto"
-      extraClassName="overflow-x-hidden"
-      fullWidth
-      minHeightZero
-      scrollbar
     >
       <Stack
         padding="4"
@@ -166,18 +173,9 @@ export function ConversationBody({
       >
         {isTemporaryChat ? (
           <Stack mx="auto" padding="4" textAlign="center">
-            <Stack
-              tone="white"
-              fill="black"
-              px="4"
-              py="1"
-              rounded="full"
-              weight="medium"
-              fitWidth
-              mx="auto"
-            >
+            <TemporaryChatSection>
               <Trans id="fcu9l_" /* Temporary Chat */ />
-            </Stack>
+            </TemporaryChatSection>
             <Stack mt="2" tone="captionGray" textSize="sm">
               <Trans id="NXJNUg" /* This chat won't appear in your history */ />
             </Stack>
@@ -193,13 +191,7 @@ export function ConversationBody({
                 )}
                 {welcomeMessage && isNewChat && showWelcomeMessage && (
                   <Row maxWidth="full" justify="center" align="none">
-                    <Column
-                      prose="small"
-                      px="10"
-                      mb="10"
-                      extraClassName="org-welcome-message"
-                      textAlign="center"
-                      align="center"
+                    <WelcomeMessageColumn
                       style={{
                         maxWidth: contentWidth,
                       }}
@@ -211,7 +203,7 @@ export function ConversationBody({
                       >
                         {welcomeMessage}
                       </MathRenderer>
-                    </Column>
+                    </WelcomeMessageColumn>
                   </Row>
                 )}
               </>
@@ -255,7 +247,7 @@ export function ConversationBody({
               }
               const uRL = new URL(window.location.href);
               if (uRL.searchParams.has("agent")) {
-                r_2.replace(uRL.pathname);
+                router.replace(uRL.pathname);
               }
             }}
             onChange={() => {
@@ -278,24 +270,15 @@ export function ConversationBody({
         ) : null}
         {initialChatSystemMessage ? (
           <Row px="6" justify="center" align="none">
-            <IconButton
+            <ChatInitialContextButton
               data-element-id="chat-initial-context-button"
               onClick={() => setIsOpen(true)}
-              rounded="md"
-              layout="inlineRow"
-              gap="2"
-              scale="sm"
-              cursor="pointer"
-              tone="grayMuted"
-              fill="grayLight"
-              justify="start"
-              className="hover:bg-gray-200 dark:hover:bg-gray-700"
             >
               <CheckIcon className="text-green-500" />
               <span>
                 <Trans id="BjFC8p" /* Initial Context Applied */ />
               </span>
-            </IconButton>
+            </ChatInitialContextButton>
           </Row>
         ) : null}
         {results.length ? (
@@ -394,7 +377,7 @@ export function ConversationBody({
         />
       </Stack>
       <Stack
-        ref={divRef6}
+        ref={composerContainerRef}
         className="post-message-content"
         position="relative"
         mx="auto"
@@ -404,16 +387,7 @@ export function ConversationBody({
       >
         {plugin ? (
           <Stack px="4">
-            <Stack
-              position="relative"
-              padding="4"
-              textSize="sm"
-              rounded="md"
-              bordered
-              tone="captionGray"
-              line="medium"
-              className="dark:border-gray-700"
-            >
+            <DismissPluginAuthenticationSection>
               <button
                 data-element-id="chat-plugin-auth-dismiss-button"
                 className="absolute end-2 top-2"
@@ -442,7 +416,7 @@ export function ConversationBody({
                 }}
                 plugin={plugin}
               />
-            </Stack>
+            </DismissPluginAuthenticationSection>
           </Stack>
         ) : null}
         {skippedMessagesCount > 0 ? (
@@ -452,14 +426,7 @@ export function ConversationBody({
           />
         ) : null}
         {!loading && t_2.isUsingFallbackModel ? (
-          <Box
-            textSize="xs"
-            textAlign="end"
-            pt="4"
-            tone="warning"
-            pe="4"
-            italic
-          >
+          <CustomModelMissingNotice>
             <div>
               <Trans
                 id="CH5FaG"
@@ -471,17 +438,17 @@ export function ConversationBody({
                 }}
               />
             </div>
-          </Box>
+          </CustomModelMissingNotice>
         ) : null}
         {!loading && messages[messages.length - 1]?.keywords?.length ? (
           <Stack textAlign="center" my="4">
             <Stack textSize="xs" weight="semibold" my="2">
               <Trans id="50DcYA" /* Search on the internet: */ />
             </Stack>
-            <Row align="start" justify="center" wrapItems gap="2" px="4">
+            <ConversationActionsRow>
               {messages[messages.length - 1]?.keywords?.map(
                 (keyword, index) => (
-                  <Button
+                  <ChatSearchKeywordButton
                     data-element-id="chat-search-keyword-button"
                     data-element-key={keyword}
                     onClick={(event) => {
@@ -505,15 +472,6 @@ export function ConversationBody({
                         `width=800,height=600,left=${screenX},top=${screenY}`,
                       );
                     }}
-                    rounded="full"
-                    padding="cozy"
-                    scale="xs"
-                    border
-                    line="medium"
-                    className="hover:bg-gray-50"
-                    layout="rowCenter"
-                    gap="2"
-                    extraClassName="dark:border-gray-500 dark:hover:bg-zinc-700"
                     key={index}
                   >
                     {searchEngine === "google" ? (
@@ -528,10 +486,10 @@ export function ConversationBody({
                       <FallbackSearchIcon className="w-4 h-4" />
                     )}
                     <span>{keyword}</span>
-                  </Button>
+                  </ChatSearchKeywordButton>
                 ),
               )}
-            </Row>
+            </ConversationActionsRow>
           </Stack>
         ) : null}
         {checkIsExampleChat() ? (
@@ -543,24 +501,17 @@ export function ConversationBody({
               />
             </GrayNote>
             <Stack textAlign="center" my="4">
-              <Button
+              <PrimaryPillButton
                 data-element-id="chat-start-new-chat-button"
                 onClick={() => onNewChatRequested()}
                 type="submit"
-                variant="primary"
-                rounded="full"
                 weight="medium"
-                layout="inlineRow"
-                gap="2"
-                focusRing
-                scale="base"
-                padding="md"
               >
                 <span>→</span>
                 <span>
                   <Trans id="vPF04k" /* Start a new chat */ />
                 </span>
-              </Button>
+              </PrimaryPillButton>
             </Stack>
           </Stack>
         ) : null}
@@ -575,7 +526,7 @@ export function ConversationBody({
         !content &&
         getToolCallsFromMessage(messages[messages.length - 1])?.length ? (
           <div className="ps-14 pe-4">
-            <ThemedButton
+            <ContinueChatButton
               data-element-id="chat-continue-button"
               theme="slate"
               size="size10"
@@ -583,19 +534,18 @@ export function ConversationBody({
                 getMainResponse(messages);
               }}
               type="submit"
-              className="inline-flex items-center px-4 py-2 border border-transparent text-base font-semibold rounded-full shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"
               disabled={loading}
             >
               {"→ "}
               <span>
                 <Trans id="xGVfLh" /* Continue */ />
               </span>
-            </ThemedButton>
+            </ContinueChatButton>
           </div>
         ) : null}
         {canContinueResponse ? (
           <div className="ps-14 pe-4">
-            <ThemedButton
+            <ContinueChatButton
               data-element-id="chat-continue-cutoff-button"
               theme="slate"
               size="size10"
@@ -621,59 +571,44 @@ export function ConversationBody({
                 });
               }}
               type="submit"
-              className="inline-flex items-center px-4 py-2 border border-transparent text-base font-semibold rounded-full shadow-sm text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400 gap-2"
               disabled={loading}
             >
               {"→ "}
               <span>
                 <Trans id="xGVfLh" /* Continue */ />
               </span>
-            </ThemedButton>
+            </ContinueChatButton>
           </div>
         ) : null}
         {errorText ? (
           <Stack mt="4">
-            <Stack
-              tone="error"
-              textAlign="center"
-              textSize="sm"
-              px="4"
-              weight="medium"
-            >
+            <BoldCenteredError px="4" weight="medium">
               {errorText}
-            </Stack>
+            </BoldCenteredError>
             {messages.length && isProviderConfigured && !isLicenseRequired ? (
               <Stack textAlign="center" my="4">
-                {!isMissing && modelInfo ? (
+                {!usesManagedKeysOnly && modelInfo ? (
                   <CorsErrorEnableProxyButton
                     modelID={modelInfo?.modelID}
                     modelInfo={t_2}
                   />
                 ) : null}
                 {agentErrorType === "max_execution_reached" ? (
-                  <Button
+                  <PrimaryPillButton
                     data-element-id="chat-error-continue-button"
                     onClick={() => {
                       getMainResponse(messages);
                     }}
                     type="submit"
-                    variant="primary"
-                    rounded="full"
-                    weight="semibold"
-                    layout="inlineRow"
-                    gap="2"
-                    focusRing
-                    scale="base"
-                    padding="md"
                     disabled={loading}
                   >
                     {"→ "}
                     <span>
                       <Trans id="xGVfLh" /* Continue */ />
                     </span>
-                  </Button>
+                  </PrimaryPillButton>
                 ) : agentErrorType === "agent_not_found" ? (
-                  <Button
+                  <PrimaryPillButton
                     data-element-id="chat-error-remove-agent-button"
                     onClick={() => {
                       clearErrors();
@@ -681,13 +616,6 @@ export function ConversationBody({
                     }}
                     type="submit"
                     variant="danger"
-                    rounded="full"
-                    weight="semibold"
-                    layout="inlineRow"
-                    gap="2"
-                    focusRing
-                    scale="base"
-                    padding="md"
                     disabled={loading}
                   >
                     <CloseIcon className="w-4 h-4" />
@@ -699,51 +627,34 @@ export function ConversationBody({
                         }}
                       />
                     </span>
-                  </Button>
+                  </PrimaryPillButton>
                 ) : (
-                  <Button
+                  <PrimaryPillButton
                     data-element-id="chat-error-regenerate-button"
                     onClick={handleRegenerate}
                     type="submit"
-                    variant="primary"
-                    rounded="full"
-                    weight="semibold"
-                    layout="inlineRow"
-                    gap="2"
-                    focusRing
-                    scale="base"
-                    padding="md"
                     disabled={loading}
                   >
                     <RefreshIcon className="w-4 h-4" />
                     <span>
                       <Trans id="6exX-8" /* Regenerate */ />
                     </span>
-                  </Button>
+                  </PrimaryPillButton>
                 )}
               </Stack>
             ) : null}
             {isLicenseRequired ? (
               <Stack textAlign="center" my="4">
-                <Button
+                <ChatErrorBuyLicenseButton
                   data-element-id="chat-error-buy-license-button"
                   onClick={() => setOpenBuy(true)}
                   type="submit"
-                  variant="success"
-                  rounded="full"
-                  weight="semibold"
-                  layout="inlineRow"
-                  gap="2"
-                  focusRing
-                  scale="base"
-                  padding="y2"
-                  className="px-5"
                 >
                   <GiftIcon className="w-4 h-4" />
                   <span>
                     <Trans id="ldcOo7" /* Buy / Upgrade License */ />
                   </span>
-                </Button>
+                </ChatErrorBuyLicenseButton>
               </Stack>
             ) : null}
           </Stack>
@@ -755,6 +666,6 @@ export function ConversationBody({
           paddingBottom: count || "100vh",
         }}
       />
-    </Stack>
+    </ChatSpaceMiddlePartSection>
   );
 }

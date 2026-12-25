@@ -2,32 +2,32 @@ import { v4 as uuidv4 } from "uuid";
 export async function saveCustomModel(
   {
     _,
-    callback2: setModelTitle,
+    setModelTitle,
     getParameterGroup,
-    callback5: hasAWSCredentials,
+    hasAWSCredentials,
     el,
-    enabled22: enabled,
-    isMissing,
+    isAutoCheckInitiallyOn,
+    isExistingModel,
     onAdd,
     onClose,
     onUpdate,
     setEnabled,
-    setEnabled2,
+    setCapabilitiesAutoCheck,
     setRecord,
     setSrc,
     setState,
-    setState12,
-    setState18,
-    setState2,
-    setState20,
-    setState3,
-    setState4,
-    setState5,
-    setState6,
+    setExternalImageURLSupported,
+    setProxyExpiryHours,
+    setEndpoint,
+    setSupportedParameters,
+    setApiType,
+    setUseProxy,
+    setFilteredHeaderRows,
+    setBodyRows,
     setText,
-    setValue2: setValue,
-    setValue3,
-    setValue4,
+    setCustomModelDescription,
+    setContextLength,
+    setModelID,
     id,
     endpoint,
     apiType,
@@ -51,7 +51,7 @@ export async function saveCustomModel(
     modelID &&
     apiType
   ) {
-    if (isMissing) {
+    if (isExistingModel) {
       await onUpdate(customModelTestingOptions);
     } else {
       await onAdd([
@@ -64,26 +64,26 @@ export async function saveCustomModel(
     }
     setState("");
     setModelTitle("");
-    setValue("");
+    setCustomModelDescription("");
     setSrc("");
-    setState2("");
-    setValue4("");
-    setState3("openai");
-    setState20(getParameterGroup("openai"));
-    setValue3(128e3);
-    setState4(false);
-    setState5([]);
-    setState6([]);
-    setState12(true);
+    setEndpoint("");
+    setModelID("");
+    setApiType("openai");
+    setSupportedParameters(getParameterGroup("openai"));
+    setContextLength(128e3);
+    setUseProxy(false);
+    setFilteredHeaderRows([]);
+    setBodyRows([]);
+    setExternalImageURLSupported(true);
     setRecord({
       prompt: "",
       completion: "",
       cache_creation: "",
       cache_read: "",
     });
-    setEnabled2(enabled);
+    setCapabilitiesAutoCheck(isAutoCheckInitiallyOn);
     setEnabled(false);
-    setState18(null);
+    setProxyExpiryHours(null);
     onClose?.();
   } else
     setText(

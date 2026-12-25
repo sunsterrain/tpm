@@ -17,12 +17,12 @@ export const CanvasSelectionToolbar = ({ editorRef, children }) => {
       if (lexicalComposerContext.isComposing()) return;
       const node = $getSelection();
       const selection = window.getSelection();
-      const element = lexicalComposerContext.getRootElement();
+      const rootElement = lexicalComposerContext.getRootElement();
       if (
         selection !== null &&
         (!$isRangeSelection(node) ||
-          element === null ||
-          !element.contains(selection.anchorNode))
+          rootElement === null ||
+          !rootElement.contains(selection.anchorNode))
       ) {
         setIsVisible(false);
         return;
@@ -42,9 +42,11 @@ export const CanvasSelectionToolbar = ({ editorRef, children }) => {
         const rect2 = divRef.current.getBoundingClientRect();
         const selection = window.getSelection();
         if (!selection || selection.rangeCount === 0) return;
-        const list = selection.getRangeAt(0).getClientRects();
-        if (!list.length) return;
-        const listEntry = isBackward ? list[0] : list[list.length - 1];
+        const clientRects = selection.getRangeAt(0).getClientRects();
+        if (!clientRects.length) return;
+        const listEntry = isBackward
+          ? clientRects[0]
+          : clientRects[clientRects.length - 1];
         if (!listEntry) return;
         let amount =
           (isBackward ? listEntry.left : listEntry.right) - rect.left;

@@ -1,5 +1,5 @@
 import { reviewRatings, AwardLeaf, StarRating } from "../ChatPage.jsx";
-import { SpriteImage } from "../i18n/SiteLocaleHook.jsx";
+
 import { useLingui, Trans } from "@lingui/react";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
@@ -7,6 +7,7 @@ import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Box } from "../components/ui/Box.jsx";
+import { ReviewStarSprite } from "./ReviewRatingsElements.jsx";
 export function ReviewRatings() {
   const { i18n, _ } = useLingui();
   return (
@@ -40,10 +41,9 @@ export function ReviewRatings() {
               <AwardLeaf mirrored={true} />
             </CenteredRow>
             <Row gap="1.5">
-              <SpriteImage
+              <ReviewStarSprite
                 src={reviewRating.logo}
                 alt={reviewRating.name}
-                className="block h-5 w-5 shrink-0 object-contain"
               />
               {reviewRating.starsImage ? (
                 <img

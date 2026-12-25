@@ -8,11 +8,15 @@ import {
 import { MathRenderer } from "../MathRenderer.jsx";
 import { formatBytes } from "../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
-import { Stack } from "../components/ui/Stack.jsx";
+
 import { Highlight as SharedHighlight } from "../Highlight.jsx";
-import { Box } from "../components/ui/Box.jsx";
-import { Paragraph } from "../components/ui/Paragraph.jsx";
-import { Preformatted } from "../components/ui/Preformatted.jsx";
+
+import {
+  MarkdownPreview,
+  PlainTextPreview,
+  TextPreviewScrollArea,
+  TruncatedPreviewNote,
+} from "./TextBlobPreviewElements.jsx";
 export function TextBlobPreview({
   blob,
   isMarkdown,
@@ -20,7 +24,7 @@ export function TextBlobPreview({
   onLoad,
   onError,
 }) {
-  const [state, setState] = useState(null);
+  const [blobText, setBlobText] = useState(null);
   const matches = blob.size > 1e6;
   useEffect(() => {
     let isCancelled = false;
@@ -30,7 +34,7 @@ export function TextBlobPreview({
       .then(
         (result) => {
           if (!isCancelled) {
-            setState(result);
+            setBlobText(result);
             onLoad();
           }
         },
@@ -45,39 +49,32 @@ export function TextBlobPreview({
       isCancelled = true;
     };
   }, [blob, onLoad, onError]);
-  if (state === null) return null;
-  const isMissing = !!language && state.length <= 2e5;
-  const length = state.split("\n").length;
-  const text = `${0.6 * String(length).length + 1.5}em`;
+  if (blobText === null) return null;
+  const isMissing = !!language && blobText.length <= 2e5;
+  const length = blobText.split("\n").length;
+  const minWidth = `${0.6 * String(length).length + 1.5}em`;
   return (
-    <Stack minHeightZero grow overflow="auto" fill="page">
+    <TextPreviewScrollArea>
       {matches ? (
-        <Paragraph
-          tone="amberInk"
-          scale="xs"
-          px="4"
-          py="2"
-          sideLine="bottom"
-          className="border-amber-200 bg-amber-50 dark:border-amber-500/30 dark:bg-amber-500/10"
-        >
+        <TruncatedPreviewNote>
           <Trans
             id="isGAU1"
             /* Showing the first {0}. Download the file to see all of it. */ values={{
               0: formatBytes(1e6),
             }}
           />
-        </Paragraph>
+        </TruncatedPreviewNote>
       ) : null}
       {isMarkdown ? (
-        <Box prose="small" padding="4" paddingSm="6" breakWords maxWidth="none">
+        <MarkdownPreview>
           <MathRenderer
             remarkPlugins={REMARK_PLUGINS}
             rehypePlugins={REHYPE_PLUGINS}
             components={MARKDOWN_COMPONENTS}
           >
-            {state}
+            {blobText}
           </MathRenderer>
-        </Box>
+        </MarkdownPreview>
       ) : isMissing ? (
         <SharedHighlight
           language={language}
@@ -85,14 +82,14 @@ export function TextBlobPreview({
           wrapLongLines={true}
           lineNumberStyle={{
             boxSizing: "border-box",
-            minWidth: text,
+            minWidth,
             textIndent: 0,
           }}
           lineProps={{
             style: {
               display: "block",
-              paddingLeft: text,
-              textIndent: `-${text}`,
+              paddingLeft: minWidth,
+              textIndent: `-${minWidth}`,
             },
           }}
           customStyle={{
@@ -103,21 +100,11 @@ export function TextBlobPreview({
             fontSize: "0.75rem",
           }}
         >
-          {state}
+          {blobText}
         </SharedHighlight>
       ) : (
-        <Preformatted
-          tone="ink"
-          wrapText="keepAndWrap"
-          scale="xs"
-          padding="4"
-          leading="5"
-          mono
-          flushMargin
-        >
-          {state}
-        </Preformatted>
+        <PlainTextPreview>{blobText}</PlainTextPreview>
       )}
-    </Stack>
+    </TextPreviewScrollArea>
   );
 }

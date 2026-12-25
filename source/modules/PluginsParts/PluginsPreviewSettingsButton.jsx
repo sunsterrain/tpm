@@ -1,5 +1,3 @@
-import { ThemedBadge } from "../ui/ThemedBadge.jsx";
-import { ChevronRightIcon } from "../icons/ChevronRightIcon.jsx";
 import { useCachedPluginPreviewSettings } from "../Plugins.jsx";
 import { EmbeddedChat } from "../chat/EmbeddedChat.jsx";
 import { McpConnectorCredentialsForm } from "../plugins/McpConnectorSettings.jsx";
@@ -13,18 +11,29 @@ import { useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
-import { Button } from "../components/ui/Button.jsx";
-import { Text } from "../components/ui/Text.jsx";
+
 import { SemiboldSmallText } from "../components/common/SemiboldSmallText.jsx";
 import { CodeOutput } from "../components/common/CodeOutput.jsx";
 import { RedSemiboldText } from "../components/common/RedSemiboldText.jsx";
 import { Box } from "../components/ui/Box.jsx";
-import { Preformatted } from "../components/ui/Preformatted.jsx";
+
+import { CollapsedChevron } from "../components/icons/CollapsedChevron.jsx";
+import { ExpandedChevron } from "../components/icons/ExpandedChevron.jsx";
+import { IndentedFormSection } from "../components/layout/IndentedFormSection.jsx";
+import { OutlinedPanelSection } from "../components/layout/OutlinedPanelSection.jsx";
+import { PreviewSectionButton } from "../components/buttons/PreviewSectionButton.jsx";
+import { SettingCountBadge } from "../components/common/SettingCountBadge.jsx";
+import {
+  PluginErrorDetails,
+  PreviewSettingsHint,
+  PreviewSettingsSection,
+  SettingsRequiredText,
+} from "./PluginsPreviewSettingsButtonElements.jsx";
 export function PluginsPreviewSettingsButton({ plugin }) {
   const { i18n, _ } = useLingui();
   const [cachedPluginPreviewSettings, setCachedPluginPreviewSettings] =
     useCachedPluginPreviewSettings({});
-  const [state, setState] = useState(null);
+  const [calledFunction, setCalledFunction] = useState(null);
   const hasRequiredPluginSettingsResult = hasRequiredPluginSettings(plugin, {
     userPluginSettings: cachedPluginPreviewSettings,
     idField: "uuid",
@@ -40,35 +49,20 @@ export function PluginsPreviewSettingsButton({ plugin }) {
   const length = (plugin.userSettings || []).length;
   return (
     <Column fullHeight gap="4">
-      <Stack rounded="xl" bordered line="slateGlass" padding="2">
+      <OutlinedPanelSection>
         <SplitRow gap="2">
-          <Button
+          <PreviewSectionButton
             data-element-id="plugins-preview-settings-button"
             onClick={() =>
               setAreSettingsOpen((previousState) => !previousState)
             }
-            rounded="md"
-            weight="semibold"
-            layout="row"
-            gap="1.5"
-            scale="base"
-            padding="slim"
-            align="start"
-            tone="strong"
             minWidthNone
           >
-            {areSettingsOpen ? (
-              <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400 rotate-90 rtl:-rotate-90" />
-            ) : (
-              <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400" />
-            )}
+            {areSettingsOpen ? <ExpandedChevron /> : <CollapsedChevron />}
             <span>
               <Trans id="xWsR91" /* Plugin settings */ />
             </span>
-            <ThemedBadge
-              theme="default-light"
-              className="ms-1 dark:bg-white/10 dark:text-white"
-            >
+            <SettingCountBadge theme="default-light">
               {length ? (
                 <Trans
                   id="490KMR"
@@ -81,19 +75,19 @@ export function PluginsPreviewSettingsButton({ plugin }) {
                   id: "EdQY6l" /* None */,
                 })
               )}
-            </ThemedBadge>
+            </SettingCountBadge>
             {hasRequiredPluginSettingsResult ? null : (
               <Box box="2" rounded="full" fill="dot" />
             )}
-          </Button>
+          </PreviewSectionButton>
           {hasRequiredPluginSettingsResult ? null : (
-            <Text noShrink pe="2" scale="sm" weight="semibold" tone="danger">
+            <SettingsRequiredText>
               <Trans id="lbiCCY" /* Settings required */ />
-            </Text>
+            </SettingsRequiredText>
           )}
         </SplitRow>
         {areSettingsOpen ? (
-          <Stack ps="7" pe="2" pt="2" pb="2" space="4">
+          <IndentedFormSection>
             <PluginUserSettingsForm
               userSettings={(plugin.userSettings || []).map((setting) =>
                 PluginSettingTranslations({
@@ -158,118 +152,94 @@ export function PluginsPreviewSettingsButton({ plugin }) {
                 />
               </div>
             ) : null}
-          </Stack>
+          </IndentedFormSection>
         ) : null}
-      </Stack>
+      </OutlinedPanelSection>
       {hasRequiredPluginSettingsResult ? (
-        <Stack rounded="xl" bordered line="slateGlass" padding="2">
-          <Button
+        <OutlinedPanelSection>
+          <PreviewSectionButton
             data-element-id="plugins-preview-debug-button"
             onClick={() =>
               setShowChevronRightIcon((previousFlag) => !previousFlag)
             }
-            rounded="md"
-            weight="semibold"
-            layout="row"
-            gap="1.5"
             fullWidth
-            scale="base"
-            padding="slim"
-            align="start"
-            tone="strong"
           >
-            {showChevronRightIcon ? (
-              <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400 rotate-90 rtl:-rotate-90" />
-            ) : (
-              <ChevronRightIcon className="w-4 h-4 shrink-0 text-slate-500 dark:text-slate-400" />
-            )}
+            {showChevronRightIcon ? <ExpandedChevron /> : <CollapsedChevron />}
             <span>
               <Trans id="a5Zg1q" /* Debug info */ />
             </span>
-          </Button>
+          </PreviewSectionButton>
           {showChevronRightIcon ? (
-            state ? (
-              <Stack ps="7" pe="2" pt="2" pb="2" space="4">
-                {state.functionArguments ? (
+            calledFunction ? (
+              <IndentedFormSection>
+                {calledFunction.functionArguments ? (
                   <Stack space="2">
                     <SemiboldSmallText>
                       <Trans id="lw9tGO" /* Input: */ />
                     </SemiboldSmallText>
                     <CodeOutput>
                       <code>
-                        {JSON.stringify(state.functionArguments, null, 2)}
+                        {JSON.stringify(
+                          calledFunction.functionArguments,
+                          null,
+                          2,
+                        )}
                       </code>
                     </CodeOutput>
                   </Stack>
                 ) : null}
-                {state.error ? (
+                {calledFunction.error ? (
                   <Stack space="2">
                     <RedSemiboldText>
                       <Trans id="4BITzH" /* Error: */ />
                     </RedSemiboldText>
-                    <Preformatted
-                      tone="dangerInk"
-                      fill="red"
-                      wrapText="keepAndWrap"
-                      scale="xs"
-                      rounded="xl"
-                      padding="3"
-                      scroll="auto"
-                      maxHeight="400"
-                    >
+                    <PluginErrorDetails>
                       <code>
-                        {typeof state.error == "string"
-                          ? state.error
-                          : JSON.stringify(state.error, null, 2)}
+                        {typeof calledFunction.error == "string"
+                          ? calledFunction.error
+                          : JSON.stringify(calledFunction.error, null, 2)}
                       </code>
-                    </Preformatted>
+                    </PluginErrorDetails>
                   </Stack>
                 ) : null}
-                {state.toolResponse ? (
+                {calledFunction.toolResponse ? (
                   <Stack space="2">
                     <SemiboldSmallText>
                       <Trans id="xmmt-l" /* Output: */ />
                     </SemiboldSmallText>
                     <CodeOutput>
                       <code>
-                        {typeof state.toolResponse == "string"
-                          ? state.toolResponse
-                          : JSON.stringify(state.toolResponse, null, 2)}
+                        {typeof calledFunction.toolResponse == "string"
+                          ? calledFunction.toolResponse
+                          : JSON.stringify(
+                              calledFunction.toolResponse,
+                              null,
+                              2,
+                            )}
                       </code>
                     </CodeOutput>
                   </Stack>
                 ) : null}
-              </Stack>
+              </IndentedFormSection>
             ) : (
-              <Box tone="soft" textSize="sm" pb="2" pt="2" ps="7" pe="2">
+              <PreviewSettingsHint>
                 <Trans
                   id="PLLAHC" /* Click on a plugin call in the chat message to see debug info. */
                 />
-              </Box>
+              </PreviewSettingsHint>
             )
           ) : null}
-        </Stack>
+        </OutlinedPanelSection>
       ) : null}
       <Box position="relative" growToFill>
         {hasRequiredPluginSettingsResult ? null : (
-          <Stack
-            layout="row"
-            align="center"
-            justify="center"
-            position="absolute"
-            rounded="lg"
-            overflow="hidden"
-            layer="10"
-            edges="all"
-            shadow="sm"
-            className="bg-white/90 dark:bg-black/90"
-          >
+          <PreviewSettingsSection>
             <Box weight="semibold" tone="captionGray">
               <Trans
                 id="Nyr9NK" /* Enter all required settings to start preview. */
               />
             </Box>
-          </Stack>
+          </PreviewSettingsSection>
         )}
         <EmbeddedChat
           plugins={[plugin]}
@@ -277,7 +247,7 @@ export function PluginsPreviewSettingsButton({ plugin }) {
             [plugin.uuid]: variableDefaults,
           }}
           onToolCallDetailsClick={(event) => {
-            setState(event);
+            setCalledFunction(event);
             setShowChevronRightIcon(true);
           }}
         />

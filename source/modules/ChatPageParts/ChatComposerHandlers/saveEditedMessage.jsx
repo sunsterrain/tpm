@@ -14,16 +14,11 @@ export async function saveEditedMessage(
     setEdittingIndex,
     setDraftAttachments,
   },
-  {
-    edittingIndex: edittingIndex2,
-    content,
-    attachmentFiles = [],
-    regenerate = false,
-  },
+  { edittingIndex, content, attachmentFiles = [], regenerate = false },
 ) {
   let replaceFirstTextPartResult;
-  const items = [...messages];
-  const item = items[edittingIndex2];
+  const messagesCopy = [...messages];
+  const item = messagesCopy[edittingIndex];
   if (item.role === "assistant" && Array.isArray(item.content))
     replaceFirstTextPartResult = replaceFirstTextPart(item.content, content);
   else {
@@ -58,13 +53,13 @@ export async function saveEditedMessage(
   }
   if (regenerate && item.role === "user")
     handleRegenerateFromMessage({
-      index: edittingIndex2,
+      index: edittingIndex,
       updatedContent: replaceFirstTextPartResult,
     });
   else {
-    items[edittingIndex2].content = replaceFirstTextPartResult;
-    items[edittingIndex2].updatedAt = new Date();
-    persistMessages(items);
+    messagesCopy[edittingIndex].content = replaceFirstTextPartResult;
+    messagesCopy[edittingIndex].updatedAt = new Date();
+    persistMessages(messagesCopy);
   }
   setEdittingIndex(-1);
   handleMessageContentUpdate("");

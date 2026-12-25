@@ -1,2 +1,2 @@
 export const getPresetPlugins = ({ preset, allPlugins }) =>
-  allPlugins.filter((allPlugin) => preset.pluginUUIDs.includes(allPlugin.uuid));
+  allPlugins.filter((plugin) => preset.pluginUUIDs.includes(plugin.uuid));

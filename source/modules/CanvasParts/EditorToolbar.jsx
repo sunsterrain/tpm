@@ -28,13 +28,22 @@ import { CanvasRewriteActions } from "./CanvasRewriteActions.jsx";
 import { CanvasFormattingToolbar } from "./CanvasFormattingToolbar.jsx";
 import { CanvasCustomPromptForm } from "./CanvasCustomPromptForm.jsx";
 import { Row } from "../components/ui/Row.jsx";
-import { Button } from "../components/ui/Button.jsx";
+
 import { VerticalRule } from "../components/common/VerticalRule.jsx";
-import { Dropdown } from "../components/ui/Dropdown.jsx";
-import { MenuPanel } from "../components/ui/MenuPanel.jsx";
+
 import { MenuTrigger } from "../components/ui/MenuTrigger.jsx";
 import { PopTransition } from "../components/ui/PopTransition.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
+
+import { EditorDropdown } from "../components/menus/EditorDropdown.jsx";
+import {
+  CopyMarkdownMenu,
+  DoneButton,
+  EditorOptionButton,
+  MakeItShorterfieldset,
+  RewriteSection,
+  RichEditorButton,
+  RichEditorSection,
+} from "./EditorToolbarElements.jsx";
 export function EditorToolbar({
   onClose,
   onRewrite,
@@ -98,7 +107,7 @@ export function EditorToolbar({
       : lexicalComposerContext
           .getEditorState()
           .read(() => $convertToMarkdownString(canvasMarkdownTransformers));
-  const [state, setState] = useState(null);
+  const [rewriteTarget, setRewriteTarget] = useState(null);
   const _ = [
     {
       label: i18n._({
@@ -126,8 +135,8 @@ export function EditorToolbar({
     },
   ];
   return (
-    <fieldset disabled={loading} className="sticky top-0 start-0 z-20 min-w-0">
-      {!onRewrite || isRaw || state ? null : (
+    <MakeItShorterfieldset disabled={loading}>
+      {!onRewrite || isRaw || rewriteTarget ? null : (
         <CanvasSelectionToolbar editorRef={editorRef}>
           {loading ? null : (
             <CanvasRewriteActions
@@ -140,7 +149,7 @@ export function EditorToolbar({
                 })
               }
               onEnterCustomPrompt={() =>
-                setState({
+                setRewriteTarget({
                   fullyRewrite: false,
                 })
               }
@@ -174,16 +183,8 @@ export function EditorToolbar({
           )}
         </CanvasSelectionToolbar>
       )}
-      <Stack
-        layout="column"
-        fill="page"
-        justify="center"
-        position="relative"
-        borderBottom
-        line="light"
-        className="min-h-[44px]"
-      >
-        <div className={state ? "invisible" : undefined}>
+      <RewriteSection>
+        <div className={rewriteTarget ? "invisible" : undefined}>
           <CanvasFormattingToolbar
             disabled={loading || isRaw}
             rewriteActions={
@@ -207,7 +208,7 @@ export function EditorToolbar({
                         id: "9oAIYm" /* Enter your prompt */,
                       }),
                       onClick: () =>
-                        setState({
+                        setRewriteTarget({
                           fullyRewrite: true,
                         }),
                     },
@@ -225,7 +226,7 @@ export function EditorToolbar({
                       })
                     }
                     onEnterCustomPrompt={() =>
-                      setState({
+                      setRewriteTarget({
                         fullyRewrite: true,
                       })
                     }
@@ -267,42 +268,20 @@ export function EditorToolbar({
                 <ReplyIcon className="h-4 w-4 -scale-x-100" />
               </LabelActiveView>
             </Row>
-            <Stack
-              layout="row"
-              noShrink
-              rounded="md"
-              overflow="hidden"
-              bordered
-              line="medium"
-              ms="auto"
-              h="9"
-              className="dark:border-gray-500"
-            >
-              <Button
+            <RichEditorSection>
+              <RichEditorButton
                 type="button"
                 onClick={onToggleEditor}
                 disabled={loading}
-                padding="chip"
-                scale="xs"
-                wrap="nowrap"
-                hoverFill="toolbar"
-                weight="semibold"
-                extraClassName="disabled:opacity-50"
               >
                 {isRaw ? (
                   <Trans id="31U9gv" /* Rich Editor */ />
                 ) : (
                   <Trans id="-VGsS5" /* Raw Editor */ />
                 )}
-              </Button>
+              </RichEditorButton>
               <VerticalRule />
-              <Dropdown
-                position="relative"
-                layout="row"
-                align="start"
-                pushEnd
-                layer="10"
-              >
+              <EditorDropdown>
                 <MenuTrigger
                   disabled={loading}
                   aria-label={i18n._({
@@ -315,16 +294,10 @@ export function EditorToolbar({
                   <MoreVerticalIcon className="w-4 h-4" />
                 </MenuTrigger>
                 <PopTransition>
-                  <MenuPanel
+                  <CopyMarkdownMenu
                     modal={false}
                     portal={true}
                     anchor="bottom center"
-                    surface="divided"
-                    rounded="md"
-                    offset="2"
-                    layer="70"
-                    grow="topEnd"
-                    scroll="hidden"
                     className="dark:divide-gray-700"
                   >
                     <div className="inline-flex flex-col">
@@ -414,66 +387,48 @@ export function EditorToolbar({
                         },
                       ].map((item) => (
                         <MenuItem disabled={item.disabled} key={item.label}>
-                          <Button
+                          <EditorOptionButton
                             onClick={item.onClick}
                             disabled={item.disabled}
-                            weight="normal"
-                            gap="2"
-                            fullWidth
-                            scale="sm"
-                            padding="cozy"
-                            align="start"
-                            cursor="pointer"
-                            wrap="nowrap"
-                            disabledCursor
-                            focusRow="gray"
-                            fadedWhenDisabled
                             className={joinClassNames(item.className)}
                             key={item.label}
                           >
                             {item.label}
-                          </Button>
+                          </EditorOptionButton>
                         </MenuItem>
                       ))}
                     </div>
-                  </MenuPanel>
+                  </CopyMarkdownMenu>
                 </PopTransition>
-              </Dropdown>
+              </EditorDropdown>
               <VerticalRule />
               {loading ? (
                 <Row px="2">
                   <LoadingSpinner />
                 </Row>
               ) : (
-                <Button
-                  type="button"
-                  onClick={onClose}
-                  variant="primaryFlat"
-                  weight="semibold"
-                  scale="xs"
-                  padding="narrow"
-                >
+                <DoneButton type="button" onClick={onClose}>
                   <Trans id="DPfwMq" /* Done */ />
-                </Button>
+                </DoneButton>
               )}
-            </Stack>
+            </RichEditorSection>
           </CanvasFormattingToolbar>
         </div>
-        {state ? (
+        {rewriteTarget ? (
           <Row position="absolute" edges="all" py="2">
             <CanvasCustomPromptForm
               onSubmit={(event) => {
                 requestRewrite({
                   prompt: event,
-                  fullyRewrite: state.fullyRewrite,
+                  fullyRewrite: rewriteTarget.fullyRewrite,
                 });
-                setState(null);
+                setRewriteTarget(null);
               }}
-              onCancel={() => setState(null)}
+              onCancel={() => setRewriteTarget(null)}
             />
           </Row>
         ) : null}
-      </Stack>
-    </fieldset>
+      </RewriteSection>
+    </MakeItShorterfieldset>
   );
 }

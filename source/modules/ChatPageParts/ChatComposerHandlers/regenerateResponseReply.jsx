@@ -42,7 +42,7 @@ export function regenerateResponseReply(
       .find((item) => item.uuid === messageUUID)
       ?.responses.find((response) => response.id === responseID)?.messages ||
     [];
-  const items =
+  const historyMessages =
     found.combined && !messages2.some((message) => message.role === "user")
       ? handleMessagesMessageUUID({
           messages: mapped,
@@ -50,22 +50,22 @@ export function regenerateResponseReply(
           finalizePrompt: found.finalizePrompt?.trim() || trimmed,
         })
       : [];
-  if (!items.length) {
+  if (!historyMessages.length) {
     for (const item of mapped) {
       if (item.uuid === messageUUID) {
-        items.push(
+        historyMessages.push(
           ...(item.responses?.find((response) => response.id === responseID)
             ?.messages || []),
         );
         break;
       }
-      items.push(item);
+      historyMessages.push(item);
     }
   }
   generateMultiResponse({
     response: found,
     messageUUID,
-    historyMessages: items,
+    historyMessages,
   });
   return found;
 }

@@ -2,11 +2,13 @@ import { useCallback, useEffect, useState } from "react";
 import "../LocalState.jsx";
 import { getAppStorage } from "../Storage.jsx";
 const useUserMcpConnections = (initialConnections = []) => {
-  const [state, setState] = useState(initialConnections);
+  const [userConnections, setUserConnections] = useState(initialConnections);
   const [isLoaded, setIsLoaded] = useState(false);
   useEffect(() => {
     const handleEvent = async () => {
-      setState((await getAppStorage().get("TM_useUserMCPConnections")) || []);
+      setUserConnections(
+        (await getAppStorage().get("TM_useUserMCPConnections")) || [],
+      );
       setIsLoaded(true);
     };
     handleEvent();
@@ -16,7 +18,7 @@ const useUserMcpConnections = (initialConnections = []) => {
     };
   }, []);
   return [
-    state,
+    userConnections,
     useCallback(async (connectionsOrUpdater) => {
       const storedUserMCPConnections =
         (await getAppStorage().get("TM_useUserMCPConnections")) || [];
@@ -24,7 +26,7 @@ const useUserMcpConnections = (initialConnections = []) => {
         typeof connectionsOrUpdater == "function"
           ? connectionsOrUpdater(storedUserMCPConnections)
           : connectionsOrUpdater;
-      setState(nextConnections);
+      setUserConnections(nextConnections);
       await getAppStorage().set("TM_useUserMCPConnections", nextConnections);
       window.dispatchEvent(new Event("update-user-mcp-connections"));
       window.dispatchEvent(

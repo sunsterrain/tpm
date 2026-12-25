@@ -256,12 +256,9 @@ function formatProviderError(error) {
 }
 import { requestOpenAICompletion } from "./OpenAIChatCompletionsAdapterParts/requestOpenAICompletion.jsx";
 export {
-  omitAnimatedGifImage as g,
-  mergeByName as C,
   _,
   chatContentTypesByRole,
   chatContentPartFields,
-  resolveProviderTools as D,
   openAIChatParameterDefinitions,
   formatProviderError,
   openAIChatNetworkErrorMessage,

@@ -1,6 +1,6 @@
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
-import { WarningTriangleIcon } from "../../icons/WarningTriangleIcon.jsx";
+
 import { useState } from "react";
 import "../MfaProofForm.jsx";
 import { MfaCodeForm } from "../MfaVerificationForm.jsx";
@@ -21,6 +21,7 @@ import { Stack } from "../../components/ui/Stack.jsx";
 import { Column } from "../../components/ui/Column.jsx";
 import { Row } from "../../components/ui/Row.jsx";
 import { WarningAlert } from "../../components/blocks/WarningAlert.jsx";
+import { InlineWarningIcon } from "../../components/icons/InlineWarningIcon.jsx";
 export function MfaProofCancelButton({
   submitLabel,
   submitTheme = "blue",
@@ -42,7 +43,7 @@ export function MfaProofCancelButton({
   const hasAuthenticator2 = hasAuthenticator || allowRecoveryCode;
   const [_, setMethod] = useState(canUsePasskey ? "passkey" : "code");
   const [isAuthenticating, setIsAuthenticating] = useState(false);
-  const [state, setState] = useState(null);
+  const [errorMessage, setErrorMessage] = useState(null);
   const [isErrorDismissed, setIsErrorDismissed] = useState(false);
   const visibleError = isErrorDismissed ? null : error;
   const handleSubmit = async (proof) => {
@@ -50,7 +51,7 @@ export function MfaProofCancelButton({
     await onSubmit(proof);
   };
   const chooseMethod = (nextMethod) => {
-    setState(null);
+    setErrorMessage(null);
     setIsErrorDismissed(true);
     setMethod(nextMethod);
     if (nextMethod === "passkey") {
@@ -61,11 +62,11 @@ export function MfaProofCancelButton({
   };
   const handleClick = async () => {
     setIsAuthenticating(true);
-    setState(null);
+    setErrorMessage(null);
     const { proof, error } = await authenticateWithPasskey();
     setIsAuthenticating(false);
     if (error) {
-      setState(
+      setErrorMessage(
         getMfaErrorMessage({
           json: error,
         }),
@@ -128,7 +129,7 @@ export function MfaProofCancelButton({
       />
     );
   const isDisabled = loading || isAuthenticating;
-  const displayedError = state || visibleError;
+  const displayedError = errorMessage || visibleError;
   return (
     <Column data-element-id={elementID} gap="2">
       {showHelp ? (
@@ -163,10 +164,12 @@ export function MfaProofCancelButton({
           mt="2"
           className={joinClassNames(ERROR_NOTICE_CLASS)}
         >
-          <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
+          <InlineWarningIcon />
           <Stack minZero grow>
             <div>{displayedError}</div>
-            {errorAction && !state ? <Stack mt="2">{errorAction}</Stack> : null}
+            {errorAction && !errorMessage ? (
+              <Stack mt="2">{errorAction}</Stack>
+            ) : null}
           </Stack>
         </Row>
       ) : null}

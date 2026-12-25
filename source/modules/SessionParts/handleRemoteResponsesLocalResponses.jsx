@@ -12,10 +12,10 @@ const mergeResponses = ({
       remoteResponse,
     ]),
   );
-  const set = new Set(deletedResponseIDs);
+  const deletedResponseIDsSet = new Set(deletedResponseIDs);
   let hasChanges2 = false;
   for (const localResponse of localResponses) {
-    if (set.has(localResponse.id)) continue;
+    if (deletedResponseIDsSet.has(localResponse.id)) continue;
     const remoteResponse = remoteResponsesByID[localResponse.id];
     if (remoteResponse) {
       const { hasChanges, resolvedMessages } = mergeMessages({

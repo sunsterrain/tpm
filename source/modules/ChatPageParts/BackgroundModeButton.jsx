@@ -4,7 +4,8 @@ import { useNewBackgroundBadgeClosed } from "../ChatPage.jsx";
 import { i18n } from "@lingui/core";
 import { ScreenReaderText } from "../components/ui/ScreenReaderText.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
-import { Button } from "../components/ui/Button.jsx";
+
+import { ComposerToggleButton } from "../components/buttons/ComposerToggleButton.jsx";
 export function BackgroundModeButton({
   enableBackgroundMode,
   setEnableBackgroundMode,
@@ -13,7 +14,7 @@ export function BackgroundModeButton({
   const [newBackgroundBadgeClosed, setNewBackgroundBadgeClosed] =
     useNewBackgroundBadgeClosed(false);
   return (
-    <Button
+    <ComposerToggleButton
       onClick={() => {
         setEnableBackgroundMode(
           (previousEnableBackgroundMode) => !previousEnableBackgroundMode,
@@ -22,13 +23,6 @@ export function BackgroundModeButton({
         onTrack?.();
       }}
       data-element-id="toggle-thinking-button"
-      layout="inlineCenter"
-      mutedWhenDisabled
-      box="9"
-      rounded="lg"
-      gap="1.5"
-      position="relative"
-      outlineColor="blue"
       variant={enableBackgroundMode ? "tinted" : "menu"}
       data-tooltip-content={
         enableBackgroundMode
@@ -61,6 +55,6 @@ export function BackgroundModeButton({
           className={joinClassNames("w-5 h-5 flex-shrink-0")}
         />
       )}
-    </Button>
+    </ComposerToggleButton>
   );
 }

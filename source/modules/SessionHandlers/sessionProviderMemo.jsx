@@ -1,7 +1,7 @@
 import { migrateUserProfileAPIKeys } from "../ChatUtilities.jsx";
 export function sessionProviderMemo({
   updater,
-  setUserMcpConnections: updater2,
+  setUserMcpConnections,
   setActionButtonsLabel,
   setAutoArchiveOldChats,
   setAutoDeleteArchivedChats,
@@ -309,7 +309,7 @@ export function sessionProviderMemo({
       localStorageKey: "TM_useContentWidth",
     },
     userMCPConnections: {
-      updater: updater2,
+      updater: setUserMcpConnections,
       section: "pluginSettings",
       indexDBStorageKey: "TM_useUserMCPConnections",
     },

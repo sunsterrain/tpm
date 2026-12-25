@@ -17,6 +17,81 @@ import { parameterGroups } from "../../ChatUtilities.jsx";
 import { requestOpenAICompletion } from "../OpenAIChatCompletionsAdapter.jsx";
 import { requestClaudeCompletion } from "../ClaudeRequestAdapter.jsx";
 import { getProviderApiType, CUSTOM_PROVIDER } from "../../ProviderCatalog.jsx";
+function getReasoningEffortParameters({ providerInfo, apiType }) {
+  const reasoningEffortParamPath = providerInfo
+    ? null
+    : reasoningEffortParamPaths[apiType];
+  return reasoningEffortParamPath
+    ? [
+        {
+          name: "reasoningEffort",
+          keyName: reasoningEffortParamPath,
+          type: "enum",
+          options: reasoningEffortLevels,
+        },
+      ]
+    : [];
+}
+
+function isFromSameModel({
+  messageProviderID,
+  messageModelID,
+  currentProviderID,
+  currentModelID,
+}) {
+  return messageProviderID === CUSTOM_PROVIDER.id &&
+    currentProviderID === CUSTOM_PROVIDER.id
+    ? messageModelID === currentModelID
+    : messageProviderID === currentProviderID;
+}
+
+function removeForeignProviderMetadata({ messages, providerID, modelID }) {
+  return providerID || modelID
+    ? messages.map((message) => {
+        if (
+          message?.role !== "assistant" ||
+          !message.provider ||
+          isFromSameModel({
+            messageProviderID: message.provider,
+            messageModelID: message.model,
+            currentProviderID: providerID,
+            currentModelID: modelID,
+          })
+        )
+          return message;
+        const result = {
+          ...message,
+        };
+        for (const reasoningFieldName of reasoningFieldNames)
+          delete result[reasoningFieldName];
+        delete result.otherOutputs;
+        delete result.outputOrder;
+        if (Array.isArray(result.content)) {
+          result.content = result.content
+            .map((contentPart) =>
+              contentPart && typeof contentPart == "object"
+                ? contentPart.type === "thinking"
+                  ? null
+                  : omitKeysDeep(contentPart, signatureFieldNames)
+                : contentPart,
+            )
+            .filter(Boolean);
+        }
+        if (Array.isArray(result.tool_calls)) {
+          result.tool_calls = result.tool_calls.map((tool_call) =>
+            tool_call && typeof tool_call == "object"
+              ? omitKeysDeep(tool_call, signatureFieldNames)
+              : tool_call,
+          );
+        }
+        delete result.otherGeminiOutputs;
+        delete result.geminiOutputOrder;
+        delete result.metaBlobs;
+        return result;
+      })
+    : messages;
+}
+
 export const readOVERRIDEHOSTEDCOMPLETIONENDPOINT = async ({
   model,
   modelInfo,
@@ -53,13 +128,12 @@ export const readOVERRIDEHOSTEDCOMPLETIONENDPOINT = async ({
     modelInfo?.useTypingMindProxy &&
     (modelInfo?.expireTypingMindProxyAt === null ||
       Date.now() < modelInfo?.expireTypingMindProxyAt);
-  const useTypingMindProxy2 =
-    providerInfo?.useTypingMindProxy || useTypingMindProxy;
-  const corsProxyPath2 = useTypingMindProxy2 ? corsProxyPath : storedValue;
+  const proxyEnabled = providerInfo?.useTypingMindProxy || useTypingMindProxy;
+  const corsProxyPath2 = proxyEnabled ? corsProxyPath : storedValue;
   const headers2 = Object.fromEntries(
     [...(providerInfo?.headerRows || []), ...(modelInfo?.headerRows || [])]
       .map((item) => [item.key, item.value])
-      .concat(useTypingMindProxy2 ? [["x-target-endpoint", storedValue]] : []),
+      .concat(proxyEnabled ? [["x-target-endpoint", storedValue]] : []),
   );
   if (
     messages.some(
@@ -172,84 +246,17 @@ export const readOVERRIDEHOSTEDCOMPLETIONENDPOINT = async ({
     model,
     modelInfo,
     runInBackground: options.runInBackground && modelInfo.backgroundSupported,
-    messages: (({ messages, providerID, modelID }) =>
-      providerID || modelID
-        ? messages.map((message) => {
-            if (
-              message?.role !== "assistant" ||
-              !message.provider ||
-              (({
-                messageProviderID,
-                messageModelID,
-                currentProviderID,
-                currentModelID,
-              }) =>
-                messageProviderID === CUSTOM_PROVIDER.id &&
-                currentProviderID === CUSTOM_PROVIDER.id
-                  ? messageModelID === currentModelID
-                  : messageProviderID === currentProviderID)({
-                messageProviderID: message.provider,
-                messageModelID: message.model,
-                currentProviderID: providerID,
-                currentModelID: modelID,
-              })
-            )
-              return message;
-            const result = {
-              ...message,
-            };
-            for (const reasoningFieldName of reasoningFieldNames)
-              delete result[reasoningFieldName];
-            delete result.otherOutputs;
-            delete result.outputOrder;
-            if (Array.isArray(result.content)) {
-              result.content = result.content
-                .map((contentPart) =>
-                  contentPart && typeof contentPart == "object"
-                    ? contentPart.type === "thinking"
-                      ? null
-                      : omitKeysDeep(contentPart, signatureFieldNames)
-                    : contentPart,
-                )
-                .filter(Boolean);
-            }
-            if (Array.isArray(result.tool_calls)) {
-              result.tool_calls = result.tool_calls.map((tool_call) =>
-                tool_call && typeof tool_call == "object"
-                  ? omitKeysDeep(tool_call, signatureFieldNames)
-                  : tool_call,
-              );
-            }
-            delete result.otherGeminiOutputs;
-            delete result.geminiOutputOrder;
-            delete result.metaBlobs;
-            return result;
-          })
-        : messages)({
+    messages: removeForeignProviderMetadata({
       messages: filtered2,
       providerID: providerInfo?.id || CUSTOM_PROVIDER.id,
       modelID: modelInfo?.id,
     }),
     endpoint: corsProxyPath2,
     headers: headers2,
-    proxyEnabled: useTypingMindProxy2,
+    proxyEnabled,
     orgID: modelInfo.connectionParams?.openAIOrgID,
     parameterDefinitions: mergeByName(
-      (({ providerInfo, apiType }) => {
-        const reasoningEffortParamPath = providerInfo
-          ? null
-          : reasoningEffortParamPaths[apiType];
-        return reasoningEffortParamPath
-          ? [
-              {
-                name: "reasoningEffort",
-                keyName: reasoningEffortParamPath,
-                type: "enum",
-                options: reasoningEffortLevels,
-              },
-            ]
-          : [];
-      })({
+      getReasoningEffortParameters({
         providerInfo,
         apiType: _,
       }),

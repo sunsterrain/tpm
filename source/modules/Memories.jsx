@@ -60,7 +60,7 @@ const getMemoryScopeLabel = (scope) =>
 import { MemorySearchInput } from "./MemoriesParts/MemorySearchInput.jsx";
 import { ScreenScroller } from "./components/common/ScreenScroller.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
-import { Column } from "./components/ui/Column.jsx";
+
 import { Row } from "./components/ui/Row.jsx";
 import { Heading } from "./components/ui/Heading.jsx";
 import { Paragraph } from "./components/ui/Paragraph.jsx";
@@ -69,7 +69,20 @@ import { ResponsiveGrid } from "./components/ui/ResponsiveGrid.jsx";
 import { ContainedCardImage } from "./components/common/ContainedCardImage.jsx";
 import { FeatureBlurb } from "./components/blocks/FeatureBlurb.jsx";
 import { Box } from "./components/ui/Box.jsx";
-const useMemorySettings2 = createPersistedState("useMemorySettings");
+import { MemoryExplanationCard } from "./components/layout/MemoryExplanationCard.jsx";
+import { MemoryScopeBadge } from "./components/layout/MemoryScopeBadge.jsx";
+import { ResponsiveInfoCard } from "./components/layout/ResponsiveInfoCard.jsx";
+import { ResponsiveTitleBar } from "./components/layout/ResponsiveTitleBar.jsx";
+import {
+  EnableMemoryCard,
+  GiveYourAiAMemoryColumn,
+  GiveYourAiAMemoryHeading,
+  MemoriesExplanation,
+  MemoriesIntroduction,
+  MemoryBookmarkTile,
+  MemoryColumn,
+} from "./MemoriesElements.jsx";
+const useStoredMemorySettings = createPersistedState("useMemorySettings");
 function Memories() {
   const tabList = useMemo(
     () => [
@@ -90,7 +103,7 @@ function Memories() {
   );
   const [selectedTab, setSelectedTab] = useState(tabList[0]);
   const [isOpen, setIsOpen] = useState(false);
-  const [memorySettings, setMemorySettings] = useMemorySettings2({
+  const [memorySettings, setMemorySettings] = useStoredMemorySettings({
     ...DEFAULT_MEMORY_SETTINGS,
   });
   const { userMemories } = useUserMemories();
@@ -114,17 +127,17 @@ function Memories() {
   };
   return (
     <ScreenScroller>
-      <Column fullWidth className="min-h-full" px="6" pt="6" pb="6">
-        <Column align="start" justify="between" gap="2" fullWidth responsiveRow>
+      <MemoryColumn>
+        <ResponsiveTitleBar>
           <div>
             <Heading scale="xl3" weight="bold">
               <Trans id="v8o-Rn" /* Memory */ />
             </Heading>
-            <Box textSize="sm" mt="2" tone="captionGray" maxWidth="2xl">
+            <MemoriesIntroduction>
               <Trans
                 id="0x5sXY" /* Review the facts and notes AI remembers across your chats. */
               />
-            </Box>
+            </MemoriesIntroduction>
           </div>
           <ThemedButton
             data-element-id="memory-guide-button"
@@ -136,7 +149,7 @@ function Memories() {
               <Trans id="8AULTO" /* How it works */ />
             </span>
           </ThemedButton>
-        </Column>
+        </ResponsiveTitleBar>
         {matches ? null : (
           <TabBar
             data-element-id="memory-tab"
@@ -155,35 +168,18 @@ function Memories() {
           {selectedTab.id === "settings" ? (
             <SettingsMemoryGlobalToggle />
           ) : isMissing ? (
-            <Column
-              fullWidth
-              growWide
-              align="center"
-              justify="center"
-              textAlign="center"
-              px="4"
-              py="10"
-            >
-              <Stack
-                tone="link"
-                fill="blue"
-                layout="row"
-                align="center"
-                justify="center"
-                rounded="3xl"
-                w="20"
-                className="h-20"
-              >
+            <GiveYourAiAMemoryColumn>
+              <MemoryBookmarkTile>
                 <BookmarkRibbonIcon className="w-10 h-10" />
-              </Stack>
-              <Heading level={3} mt="5" scale="xl" weight="semibold">
+              </MemoryBookmarkTile>
+              <GiveYourAiAMemoryHeading>
                 <Trans id="xxjzWm" /* Give your AI a memory */ />
-              </Heading>
-              <Paragraph mt="2" maxWidth="lg" scale="sm" tone="body">
+              </GiveYourAiAMemoryHeading>
+              <MemoriesExplanation>
                 <Trans
                   id="PCtX1b" /* AI models identify relevant facts and notes throughout your conversations and save them to... */
                 />
-              </Paragraph>
+              </MemoriesExplanation>
               <ThemedButton
                 data-element-id="memory-enable-button"
                 mt="5"
@@ -191,42 +187,28 @@ function Memories() {
               >
                 <Trans id="Vhf_iw" /* Enable memory */ />
               </ThemedButton>
-            </Column>
+            </GiveYourAiAMemoryColumn>
           ) : (
             <MemorySearchInput />
           )}
         </Box>
-      </Column>
+      </MemoryColumn>
       <AppDialog
         data-element-id="memory-guide-dialog"
         open={isOpen}
         setOpen={setIsOpen}
         showCloseButton={false}
-        max2={true}
+        fiveXlWide={true}
       >
         <ContainerBox space="6" antialiased spaceAt600="8">
           <Stack textAlign="center" weight="semibold" textSize="2xl">
             <Trans id="WB5-dc" /* How memory works */ />
           </Stack>
-          <Stack
-            rounded="2xl"
-            fill="slateFaint"
-            padding="4"
-            textSize="base"
-            extraClassName="dark:bg-white/5"
-            paddingAt600="5"
-          >
+          <MemoryExplanationCard>
             <Row align="start" gap="3">
-              <Stack
-                mt="0.5"
-                noShrink
-                rounded="full"
-                fill="accent"
-                padding="1.5"
-                extraClassName="text-white"
-              >
+              <MemoryScopeBadge fill="accent">
                 <BookmarkRibbonIcon className="w-4 h-4" />
-              </Stack>
+              </MemoryScopeBadge>
               <Stack minZero space="1.5">
                 <Paragraph scale="lg" weight="semibold">
                   <Trans id="mtJyb2" /* AI remembers useful details */ />
@@ -238,7 +220,7 @@ function Memories() {
                 </Paragraph>
               </Stack>
             </Row>
-          </Stack>
+          </MemoryExplanationCard>
           <Stack space="3" textSize="base" spaceAt600="4">
             <Paragraph scale="lg" weight="semibold">
               <Trans id="lVnbh6" /* Choose where memories are available */ />
@@ -253,15 +235,7 @@ function Memories() {
                 "@600": 4,
               }}
             >
-              <Box
-                line="slate"
-                padding="4"
-                rounded="xl"
-                gapAt380="4"
-                paddingAt600="5"
-                bordered
-                className="@[380px]:grid @[380px]:grid-cols-[minmax(0,1fr)_10rem] @[380px]:items-center @[600px]:block"
-              >
+              <ResponsiveInfoCard>
                 <ContainedCardImage
                   src="/assets/memory/global-memory.svg"
                   alt={""}
@@ -272,16 +246,8 @@ function Memories() {
                     id="XrtzXD" /* Shared across all chats, agents, and projects. */
                   />
                 </FeatureBlurb>
-              </Box>
-              <Box
-                line="slate"
-                padding="4"
-                rounded="xl"
-                gapAt380="4"
-                paddingAt600="5"
-                bordered
-                className="@[380px]:grid @[380px]:grid-cols-[minmax(0,1fr)_10rem] @[380px]:items-center @[600px]:block"
-              >
+              </ResponsiveInfoCard>
+              <ResponsiveInfoCard>
                 <ContainedCardImage
                   src="/assets/memory/agent-memory.svg"
                   alt={""}
@@ -294,16 +260,8 @@ function Memories() {
                     id="5YWVdq" /* Private to each agent for separate work histories. */
                   />
                 </FeatureBlurb>
-              </Box>
-              <Box
-                line="slate"
-                padding="4"
-                rounded="xl"
-                gapAt380="4"
-                paddingAt600="5"
-                bordered
-                className="@[380px]:grid @[380px]:grid-cols-[minmax(0,1fr)_10rem] @[380px]:items-center @[600px]:block"
-              >
+              </ResponsiveInfoCard>
+              <ResponsiveInfoCard>
                 <ContainedCardImage
                   src="/assets/memory/project-memory.svg"
                   alt={""}
@@ -316,28 +274,14 @@ function Memories() {
                     id="K9eg3N" /* Shared by every chat within the same project folder. */
                   />
                 </FeatureBlurb>
-              </Box>
+              </ResponsiveInfoCard>
             </ResponsiveGrid>
           </Stack>
-          <Stack
-            rounded="2xl"
-            fill="slateFaint"
-            padding="4"
-            textSize="base"
-            extraClassName="dark:bg-white/5"
-            paddingAt600="5"
-          >
+          <MemoryExplanationCard>
             <Row align="start" gap="3">
-              <Stack
-                mt="0.5"
-                noShrink
-                rounded="full"
-                className="bg-emerald-600"
-                padding="1.5"
-                extraClassName="text-white"
-              >
+              <MemoryScopeBadge className="bg-emerald-600">
                 <UserFilledIcon className="h-4 w-4" aria-hidden="true" />
-              </Stack>
+              </MemoryScopeBadge>
               <Stack minZero space="1.5">
                 <Paragraph scale="lg" weight="semibold">
                   <Trans id="i2Hs-t" /* You stay in control */ />
@@ -349,15 +293,9 @@ function Memories() {
                 </Paragraph>
               </Stack>
             </Row>
-          </Stack>
+          </MemoryExplanationCard>
           {enableGlobal ? null : (
-            <Box
-              line="slate"
-              textAlign="center"
-              pt="5"
-              borderTop
-              className="@[600px]:pt-6"
-            >
+            <EnableMemoryCard>
               <ThemedButton
                 data-element-id="memory-guide-enable-button"
                 onClick={() => {
@@ -367,7 +305,7 @@ function Memories() {
               >
                 <Trans id="Vhf_iw" /* Enable memory */ />
               </ThemedButton>
-            </Box>
+            </EnableMemoryCard>
           )}
         </ContainerBox>
       </AppDialog>

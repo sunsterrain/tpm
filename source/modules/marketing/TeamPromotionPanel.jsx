@@ -1,4 +1,3 @@
-import { ArrowRightIcon } from "../icons/ArrowRightIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { ConnectedSquaresIcon } from "../icons/ConnectedSquaresIcon.jsx";
 import { SunIcon } from "../icons/SunIcon.jsx";
@@ -85,12 +84,29 @@ const trustedBrandLogos = [
 ];
 import { TeamPromotionPanelView } from "./TeamPromotionPanelParts/TeamPromotionPanelView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { CenteredRow } from "../components/ui/CenteredRow.jsx";
-import { Column } from "../components/ui/Column.jsx";
+
 import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { Box } from "../components/ui/Box.jsx";
-import { Paragraph } from "../components/ui/Paragraph.jsx";
+
+import { SmallArrowRight } from "../components/icons/SmallArrowRight.jsx";
+import {
+  AiCompanyComRow,
+  AiCompanyComSection,
+  IntroducingTypingMindForTeamsColumn,
+  TeamAdTabColumn,
+  TeamAdTabList,
+  TeamBrowserBar,
+  TeamBrowserFrame,
+  TeamDescription,
+  TeamFeatureAccentTile,
+  TeamFeatureCenter,
+  TeamFeatureIconFrame,
+  TeamFeatureLabel,
+  TeamIntroPill,
+  TeamPromotionContent,
+  TeamScreenshots,
+  UnifiedWorkspaceTitle,
+} from "./TeamPromotionPanelElements.jsx";
 const items = [
   {
     icon: UserGroupIcon,
@@ -158,42 +174,24 @@ const items = [
   },
 ];
 function TeamPromotionPanel({ inApp = false }) {
-  const [state, setState] = useState(items[0]);
+  const [activeItem, setActiveItem] = useState(items[0]);
   const { i18n, _ } = useLingui();
   const { localizeHref } = useSiteLocale();
   return (
-    <Stack
+    <TeamPromotionContent
       as="section"
       style={{
         backgroundImage: "url(/assets/marketing/blue-bg.webp)",
         backgroundSize: "cover",
         backgroundPosition: "center",
       }}
-      space="10"
-      position="relative"
-      spaceSm="16"
-      overflow="hidden"
-      antialiased
       className={joinClassNames(inApp ? "sm:min-h-screen py-20" : "py-28")}
     >
-      <Column px="4" pxSm="6" align="center" gap="5" mx="auto">
-        <Stack
-          layout="row"
-          align="center"
-          rounded="xl"
-          textSize="sm"
-          weight="semibold"
-          px="3"
-          py="1.5"
-          fitWidth
-          tone="white"
-          leading="none"
-          nowrap
-          className="bg-gradient-to-br from-blue-500 to-cyan-500"
-        >
+      <IntroducingTypingMindForTeamsColumn>
+        <TeamIntroPill>
           <Trans id="CUhBpp" /* ✨ Introducing TypingMind for Teams */ />
-        </Stack>
-        <h2 className="max-w-4xl text-center text-4xl sm:text-6xl font-semibold">
+        </TeamIntroPill>
+        <UnifiedWorkspaceTitle>
           <Trans
             id="UOJwwX"
             /* Build a unified <0>AI workspace</0> <1> for your team</1> */ components={{
@@ -201,12 +199,8 @@ function TeamPromotionPanel({ inApp = false }) {
               1: <Text inlineBlock />,
             }}
           />
-        </h2>
-        <Paragraph
-          tone="slateBody"
-          scale="base"
-          layout="center"
-          maxWidth="2xl"
+        </UnifiedWorkspaceTitle>
+        <TeamDescription
           className={joinClassNames(
             "mx-auto",
             inApp ? "dark:text-slate-200" : "",
@@ -218,7 +212,7 @@ function TeamPromotionPanel({ inApp = false }) {
               0: <Text inlineBlock />,
             }}
           />
-        </Paragraph>
+        </TeamDescription>
         <ThemedButton
           data-element-id="team-ad-learn-more-link"
           as="a"
@@ -226,11 +220,11 @@ function TeamPromotionPanel({ inApp = false }) {
           href={localizeHref("https://custom.typingmind.com/?ref=typingmind")}
         >
           <Trans id="zwWKhA" /* Learn more */ />
-          <ArrowRightIcon className="h-4 w-4 shrink-0" />
+          <SmallArrowRight />
         </ThemedButton>
-      </Column>
+      </IntroducingTypingMindForTeamsColumn>
       <Stack fullWidth overflow="hidden">
-        <Row
+        <TeamAdTabList
           as="ul"
           data-element-id="team-ad-tab-list"
           style={{
@@ -239,46 +233,19 @@ function TeamPromotionPanel({ inApp = false }) {
             WebkitOverflowScrolling: "touch",
           }}
           role="tablist"
-          mb="8"
-          mbSm="12"
-          overflow="xAuto"
-          gap="2"
-          gapSm="4"
-          gapLg="6"
-          px="4"
-          fullWidth
-          maxWidth="full"
-          className="xl:justify-center"
-          align="none"
         >
           {items.map((item) => {
-            const matches = state.name === item.name;
+            const matches = activeItem.name === item.name;
             return (
-              <Column
+              <TeamAdTabColumn
                 as="li"
                 data-element-id="team-ad-tab"
                 data-element-key={item.image}
-                position="relative"
-                align="center"
-                px="2"
-                py="3"
-                transition="some"
-                className="gap-[1.125rem]"
-                cursor="pointer"
-                extraClassName="min-w-[6rem]"
-                noShrink
-                onClick={() => setState(item)}
+                onClick={() => setActiveItem(item)}
                 key={item.name}
               >
-                <Stack
-                  box="12"
-                  layout="row"
-                  align="center"
-                  justify="center"
-                  bordered
-                  transition="opacity"
+                <TeamFeatureIconFrame
                   opacity={matches ? "none" : "full"}
-                  className="border-white bg-white/40 rounded-[14px] backdrop-blur-xl"
                   style={{
                     boxShadow: "rgba(2, 2, 16, 0.06) 0px 3px 4px 0px",
                   }}
@@ -289,66 +256,32 @@ function TeamPromotionPanel({ inApp = false }) {
                       "h-6 w-6 shrink-0 text-slate-600",
                     )}
                   />
-                </Stack>
-                <Text
-                  scale="xs"
-                  weight="semibold"
-                  nowrap
-                  transition="colors"
+                </TeamFeatureIconFrame>
+                <TeamFeatureLabel
                   tone={matches ? "blackPlain" : "slateMuted"}
                   className={inApp ? "dark:text-slate-100" : ""}
                 >
                   {i18n._(item.label)}
-                </Text>
+                </TeamFeatureLabel>
                 {matches ? (
-                  <Stack
-                    layout="row"
-                    align="center"
-                    justify="center"
-                    position="absolute"
-                    overflow="hidden"
-                    layer="10"
-                    shadow="sm"
-                    className="top-[0.4rem] w-[3.5rem] h-[3.5rem] rounded-[18px] p-[1px] bg-gradient-to-b from-white to-blue-600"
-                  >
-                    <CenteredRow
-                      fill="accent"
-                      fullWidth
-                      fullHeight
-                      extraClassName="rounded-[18px]"
-                    >
+                  <TeamFeatureCenter>
+                    <TeamFeatureAccentTile>
                       <item.icon className="h-[1.6rem] w-[1.6rem] shrink-0 text-white" />
-                    </CenteredRow>
-                  </Stack>
+                    </TeamFeatureAccentTile>
+                  </TeamFeatureCenter>
                 ) : null}
-              </Column>
+              </TeamAdTabColumn>
             );
           })}
-        </Row>
-        <Stack fullWidth px="4" pxSm="6" position="relative">
+        </TeamAdTabList>
+        <AiCompanyComSection>
           <Stack
             position="relative"
             mx="auto"
             className={joinClassNames(inApp ? "sm:w-3/4" : "max-w-[58rem]")}
           >
-            <Box
-              padding="1.5"
-              rounded="xl"
-              paddingMd="2.5"
-              bordered
-              shadow="xl"
-              className="md:rounded-3xl bg-white/30 backdrop-blur border-white"
-            >
-              <Box
-                from="medium"
-                align="center"
-                gap="2.5"
-                px="3.5"
-                py="1.5"
-                borderBottom
-                line="grayFaint"
-                className="bg-gray-50/80 backdrop-blur-xl rounded-t-2xl"
-              >
+            <TeamBrowserFrame>
+              <TeamBrowserBar>
                 <Row gap="1.5">
                   <Text box="2.5" rounded="full" className="bg-[#ff5f57]" />
                   <Text box="2.5" rounded="full" className="bg-[#febc2e]" />
@@ -408,16 +341,7 @@ function TeamPromotionPanel({ inApp = false }) {
                   </svg>
                 </Row>
                 <Row grow justify="center" align="none">
-                  <CenteredRow
-                    gap="1.5"
-                    rounded="md"
-                    textSize="xs"
-                    px="3"
-                    py="0.5"
-                    bordered
-                    tone="captionGray"
-                    className="bg-white/70 backdrop-blur min-w-[220px] border-gray-200/60"
-                  >
+                  <AiCompanyComRow>
                     <svg
                       className="w-2.5 h-2.5 text-gray-400/80 shrink-0"
                       fill="none"
@@ -431,15 +355,10 @@ function TeamPromotionPanel({ inApp = false }) {
                     <span className="text-gray-600 font-normal">
                       ai.company.com
                     </span>
-                  </CenteredRow>
+                  </AiCompanyComRow>
                 </Row>
-              </Box>
-              <Box
-                fullWidth
-                position="relative"
-                rounded="lg"
-                overflow="hidden"
-                className="rounded-b-lg md:rounded-b-2xl md:rounded-t-none md:rounded-2xl"
+              </TeamBrowserBar>
+              <TeamScreenshots
                 style={{
                   aspectRatio: "3160 / 1496",
                 }}
@@ -455,19 +374,21 @@ function TeamPromotionPanel({ inApp = false }) {
                     })}
                     src={`/assets/landing-page/${item.image}`}
                     className={joinClassNames(
-                      item.name === state.name ? "opacity-100" : "opacity-0",
+                      item.name === activeItem.name
+                        ? "opacity-100"
+                        : "opacity-0",
                       "transition-opacity duration-300 absolute inset-0 w-full h-full object-cover",
                     )}
                     key={item.name}
                   />
                 ))}
-              </Box>
-            </Box>
+              </TeamScreenshots>
+            </TeamBrowserFrame>
           </Stack>
-        </Stack>
+        </AiCompanyComSection>
         <TeamPromotionPanelView />
       </Stack>
-    </Stack>
+    </TeamPromotionContent>
   );
 }
 export { trustedBrandLogos };

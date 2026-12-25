@@ -1,8 +1,8 @@
 import { v4 as uuidv4 } from "uuid";
 import { saveBlob } from "../../ChatStorage.jsx";
-export async function prepareTrainingFiles({ _, callback: getAgentData }) {
+export async function prepareTrainingFiles({ _, getAgentData }) {
   const agentData = getAgentData();
-  const items = [];
+  const memoryBlobURLs = [];
   agentData.trainingFiles = await Promise.all(
     (agentData.trainingFiles || []).map(async (trainingFile) => {
       let blob;
@@ -43,7 +43,7 @@ export async function prepareTrainingFiles({ _, callback: getAgentData }) {
         id: localBlobID,
         blob,
       });
-      items.push(memoryBlobURL);
+      memoryBlobURLs.push(memoryBlobURL);
       return {
         ...trainingFile,
         metadata: {
@@ -56,6 +56,6 @@ export async function prepareTrainingFiles({ _, callback: getAgentData }) {
   );
   return {
     payload: agentData,
-    memoryBlobURLs: items,
+    memoryBlobURLs,
   };
 }

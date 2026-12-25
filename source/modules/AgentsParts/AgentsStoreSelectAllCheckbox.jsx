@@ -18,18 +18,25 @@ import { Row } from "../components/ui/Row.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { ActionButton } from "../components/ui/ActionButton.jsx";
 import { LinkButton } from "../components/ui/LinkButton.jsx";
-import { Field } from "../components/ui/Field.jsx";
+
 import { ContainerBox } from "../components/ui/ContainerBox.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { Box } from "../components/ui/Box.jsx";
+import { GrayableTextField } from "../components/fields/GrayableTextField.jsx";
+import { StoreFilterLink } from "../components/buttons/StoreFilterLink.jsx";
+import {
+  StoreAgentCard,
+  StoreAgentCardBody,
+  StoreAgentDescription,
+} from "./AgentsStoreSelectAllCheckboxElements.jsx";
 export function AgentsStoreSelectAllCheckbox({ onSelected, installedIDs }) {
   const { _ } = useLingui();
-  const items = useMemo(() => getBuiltInAgents(), []);
+  const builtInAgents = useMemo(() => getBuiltInAgents(), []);
   const [elevenAPIKey, setElevenAPIKey] = useState("");
   const debouncedValue = useDebouncedValue(elevenAPIKey, 300);
   const handleFilterAgentsBySearch = useMemo(
-    () => filterAgentsBySearch(items, debouncedValue),
-    [debouncedValue, items],
+    () => filterAgentsBySearch(builtInAgents, debouncedValue),
+    [debouncedValue, builtInAgents],
   );
   const agentsByCategory = useMemo(() => {
     const total = handleFilterAgentsBySearch.reduce((accumulator, item) => {
@@ -52,7 +59,9 @@ export function AgentsStoreSelectAllCheckbox({ onSelected, installedIDs }) {
   const [ids, setIds] = useState([]);
   const [showSplitRow, setShowSplitRow] = useState(false);
   const length = ids.length;
-  const filtered = items.filter((item) => !installedIDs.includes(item.id));
+  const filtered = builtInAgents.filter(
+    (builtInAgent) => !installedIDs.includes(builtInAgent.id),
+  );
   const matches = filtered.length > 0;
   return (
     <div>
@@ -137,28 +146,19 @@ export function AgentsStoreSelectAllCheckbox({ onSelected, installedIDs }) {
           <SplitRow gap="2" wrapItems>
             {matches ? (
               <CenteredRow gap="4" nowrap>
-                <LinkButton
+                <StoreFilterLink
                   data-element-id="agents-store-select-multiple-button"
                   onClick={() => setShowSplitRow(true)}
-                  variant="linkAuto"
-                  weight="semibold"
-                  layout="rowCenter"
-                  gap="2"
                 >
                   <ChecklistIcon className="w-4 h-4" />
                   <Trans id="pvt8IL" /* Select multiple agents */ />
-                </LinkButton>
+                </StoreFilterLink>
               </CenteredRow>
             ) : null}
-            <Field
+            <GrayableTextField
               data-element-id="agents-store-search-input"
               type="search"
-              variant="raisedLight"
-              scale="field"
-              rounded="md"
-              layout="none"
               ms="auto"
-              disabledTone="gray"
               className="dark:border-white/20 sm:w-auto"
               placeholder={_({
                 id: "NQ-qi8" /* Search agents... */,
@@ -194,16 +194,9 @@ export function AgentsStoreSelectAllCheckbox({ onSelected, installedIDs }) {
                   gap={4}
                 >
                   {item.data.map((character) => (
-                    <Box
-                      line="slate"
-                      highlight="glass"
-                      rounded="xl"
-                      bordered
-                      group
-                      key={character.id}
-                    >
+                    <StoreAgentCard key={character.id}>
                       <SplitRow overflow="hidden">
-                        <Row padding="4" justify="start" gap="2" fullWidth>
+                        <StoreAgentCardBody>
                           <Stack shrinkNone>
                             <ResolvedImageAndCharacterAvatar
                               character={character}
@@ -214,17 +207,11 @@ export function AgentsStoreSelectAllCheckbox({ onSelected, installedIDs }) {
                             <Row justify="start" gap="1" wrapItems>
                               <Stack weight="semibold">{character.title}</Stack>
                             </Row>
-                            <Stack
-                              weight="normal"
-                              textSize="xs"
-                              tone="captionGray"
-                              lineClamp="2"
-                              mt="1"
-                            >
+                            <StoreAgentDescription>
                               {character.description}
-                            </Stack>
+                            </StoreAgentDescription>
                           </Stack>
-                        </Row>
+                        </StoreAgentCardBody>
                         <Stack padding="4">
                           {installedIDs.includes(character.id) ? (
                             <CenteredRow gap="2" textSize="sm">
@@ -272,7 +259,7 @@ export function AgentsStoreSelectAllCheckbox({ onSelected, installedIDs }) {
                           )}
                         </Stack>
                       </SplitRow>
-                    </Box>
+                    </StoreAgentCard>
                   ))}
                 </ResponsiveGrid>
               </div>

@@ -12,8 +12,9 @@ import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { IndentedColumn } from "../components/common/IndentedColumn.jsx";
 import { BodyText } from "../components/common/BodyText.jsx";
-import { Field } from "../components/ui/Field.jsx";
-import { SelectField } from "../components/ui/SelectField.jsx";
+
+import { InsetSelectField } from "../components/fields/InsetSelectField.jsx";
+import { TallInsetField } from "../components/fields/TallInsetField.jsx";
 export function SettingsDisplayStreamToggle() {
   const [streaming, setStreaming] = useStreaming(true);
   const [enhancedRendering, setEnhancedRendering] = useEnhancedRendering(true);
@@ -81,14 +82,10 @@ export function SettingsDisplayStreamToggle() {
             <BodyText>
               <Trans id="50-Rqx" /* Number of messages to show per page */ />
             </BodyText>
-            <Field
+            <TallInsetField
               data-element-id="settings-display-messages-to-load-input"
               type="number"
               min={1}
-              variant="insetSelect"
-              scale="selectTall"
-              rounded="lg"
-              layout="plain"
               value={customNumberMessagesToLoad}
               onChange={(event) => {
                 setCustomNumberMessagesToLoad(event.target.value);
@@ -117,12 +114,8 @@ export function SettingsDisplayStreamToggle() {
             <BodyText>
               <Trans id="aVHK3q" /* Toolbar position */ />
             </BodyText>
-            <SelectField
+            <InsetSelectField
               data-element-id="settings-display-floating-toolbar-position-select"
-              variant="insetSelect"
-              scale="selectTall"
-              rounded="lg"
-              layout="plain"
               value={floatingToolbarPosition}
               onChange={(event) => {
                 setFloatingToolbarPosition(event.target.value);
@@ -134,7 +127,7 @@ export function SettingsDisplayStreamToggle() {
               <option value="bottom">
                 <Trans id="zsiX7I" /* Bottom */ />
               </option>
-            </SelectField>
+            </InsetSelectField>
           </IndentedColumn>
         ) : null}
       </Stack>

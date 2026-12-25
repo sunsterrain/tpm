@@ -16,13 +16,13 @@ ${code}
     const parts = code.split(/\r\n|[\r\n\u2028\u2029]/);
     const number = error.loc.line - !!functionBody;
     const line = Math.max(1, Math.min(number, parts.length));
-    const amount =
+    const column =
       number > parts.length ? parts[line - 1].length + 1 : error.loc.column + 1;
     return {
       name: "SyntaxError",
       message: error.message.replace(/ \(\d+:\d+\)$/, ""),
       line,
-      column: amount,
+      column,
     };
   }
 }

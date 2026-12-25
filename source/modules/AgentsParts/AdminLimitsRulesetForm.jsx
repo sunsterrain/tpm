@@ -1,7 +1,7 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { StyledTextInput } from "../ui/StyledTextInput.jsx";
-import { messageFWsBTs, UsedByLimitsView } from "../Agents.jsx";
+import { somethingWentWrongMessage, UsedByLimitsView } from "../Agents.jsx";
 import { FormTitle } from "../components/ui/FormTitle.jsx";
 import { MutedText } from "../components/ui/MutedText.jsx";
 import { TextLinkButton } from "../components/ui/TextLinkButton.jsx";
@@ -20,7 +20,11 @@ import {
   LIMIT_RULE_TYPE,
   normalizeRuleNumbers,
 } from "../providers/UsageLimitUtilities.jsx";
-import { DialogTitleText } from "../components/ui/DialogTitleText.jsx";
+
+import {
+  AdminLimitsRulesetFormSection,
+  RulesetFormTitle,
+} from "./AdminLimitsRulesetFormElements.jsx";
 export const AdminLimitsRulesetForm = ({
   group,
   title,
@@ -39,7 +43,7 @@ export const AdminLimitsRulesetForm = ({
   const { i18n, _ } = useLingui();
   const [groupName, setGroupName] = useState(group.name);
   const [rules, setRules] = useState(group.rules || []);
-  const [text, setText] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
   const [isDisabled, setIsDisabled] = useState("");
   const [showUsedByLimits, setShowUsedByLimits] = useState(false);
   const length = usedByLimits.length;
@@ -47,10 +51,10 @@ export const AdminLimitsRulesetForm = ({
     try {
       setIsDisabled("save");
       onSavingChange?.(true);
-      setText("");
+      setErrorMessage("");
       if (!groupName.trim()) return;
       if (rules.length === 0) {
-        setText(
+        setErrorMessage(
           _({
             id: "K94kXQ" /* Add at least one rule. */,
           }),
@@ -81,7 +85,7 @@ export const AdminLimitsRulesetForm = ({
               })
         ).ok
       ) {
-        setText(i18n._(messageFWsBTs));
+        setErrorMessage(i18n._(somethingWentWrongMessage));
         return;
       }
       toast.success(
@@ -91,40 +95,23 @@ export const AdminLimitsRulesetForm = ({
       );
       onSaved?.(savedGroup);
     } catch (error) {
-      setText(i18n._(messageFWsBTs));
+      setErrorMessage(i18n._(somethingWentWrongMessage));
     } finally {
       setIsDisabled("");
       onSavingChange?.(false);
     }
   };
   return (
-    <Stack
+    <AdminLimitsRulesetFormSection
       as="form"
       data-element-id="admin-limits-ruleset-form"
       onSubmit={(event) => {
         event.preventDefault();
         handleSavingChange();
       }}
-      space="6"
-      padding="4"
-      rounded="xl"
-      bordered
-      antialiased
-      line="slateLight"
-      fill="white"
       className={joinClassNames(className)}
     >
-      {title ? (
-        <DialogTitleText
-          as="h3"
-          tone="strong"
-          scale="xl2"
-          weight="semibold"
-          layout="center"
-        >
-          {title}
-        </DialogTitleText>
-      ) : null}
+      {title ? <RulesetFormTitle as="h3">{title}</RulesetFormTitle> : null}
       <FieldLabel layout="column" gap="2">
         <FormTitle as="span">
           <Trans id="nUY_TW" /* Ruleset name */ />
@@ -184,9 +171,9 @@ export const AdminLimitsRulesetForm = ({
         />
       </Stack>
       <WrappingRow align="center" justify="end" gap="2">
-        {text ? (
+        {errorMessage ? (
           <Paragraph role="alert" fullWidth scale="sm" tone="danger">
-            {text}
+            {errorMessage}
           </Paragraph>
         ) : null}
         <ThemedButton
@@ -216,6 +203,6 @@ export const AdminLimitsRulesetForm = ({
           )}
         </ThemedButton>
       </WrappingRow>
-    </Stack>
+    </AdminLimitsRulesetFormSection>
   );
 };

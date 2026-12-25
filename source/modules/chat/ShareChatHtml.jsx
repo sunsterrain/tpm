@@ -14,8 +14,7 @@ function ShareChatHtml({ chatData }) {
     chatData.messages
       .filter((message) => message.type !== "clear-context")
       .map((message) => {
-        let role;
-        role = message.role;
+        const role = message.role;
         return `<b>${role.charAt(0).toUpperCase() + role.slice(1)}</b>: ${message.role === "assistant" ? renderToStaticMarkup(<ReactMarkdown remarkPlugins={[RemarkGfmRemarkGfm]}>{getMessageText(message.content)}</ReactMarkdown>) : getMessageText(message.content) || ""}<br/>`;
       })
       .join("<br/>");

@@ -4,11 +4,11 @@ import { installSkill } from "./installSkill.jsx";
 export const handleItems = async ({ items }) => {
   if (!Array.isArray(items) || items.length === 0) return [];
   const mapped = items.map((item) => item.sourceURL);
-  const handleUrlsResult = await fetchSkillsFromGithub({
+  const skillsFromGithub = await fetchSkillsFromGithub({
     urls: mapped,
   });
   const skillArchive = await readSkillArchive({
-    file: handleUrlsResult,
+    file: skillsFromGithub,
   });
   const map = new Map();
   for (const item of skillArchive) {

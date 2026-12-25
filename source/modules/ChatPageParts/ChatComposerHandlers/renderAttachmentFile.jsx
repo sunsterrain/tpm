@@ -17,7 +17,7 @@ export function renderAttachmentFile(
     textInputRef,
     setDraftAttachments,
     setPendingUploads,
-    showEstimatedCost2: showEstimatedCost,
+    showEstimatedCost,
     draftAttachments,
     pendingUploads,
     uploadProgressByFile,
@@ -46,9 +46,9 @@ export function renderAttachmentFile(
         if (!attachmentFileText && attachmentFile.sync?.url) {
           try {
             setPendingUploads((previousState) => {
-              const set = new Set(previousState);
-              set.add(attachmentFile.id);
-              return set;
+              const previousStateSet = new Set(previousState);
+              previousStateSet.add(attachmentFile.id);
+              return previousStateSet;
             });
             attachmentFileText = await fetchPresignedText(
               attachmentFile.sync.url,
@@ -63,9 +63,9 @@ export function renderAttachmentFile(
             return;
           } finally {
             setPendingUploads((previousState) => {
-              const set = new Set(previousState);
-              set.delete(attachmentFile.id);
-              return set;
+              const previousStateSet = new Set(previousState);
+              previousStateSet.delete(attachmentFile.id);
+              return previousStateSet;
             });
           }
         }

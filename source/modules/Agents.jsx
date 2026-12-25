@@ -162,18 +162,7 @@ function AgentsView3({ className }) {
 }
 function UsedByLimitsView({ usedByLimits }) {
   return (
-    <List
-      space="2"
-      textSize="sm"
-      overflow="auto"
-      scrollbar
-      tone="captionSlate"
-      line="slateLight"
-      ps="4"
-      ms="1.5"
-      sideLine="start"
-      className="max-h-60"
-    >
+    <UsedByLimitsList>
       {usedByLimits.map((usedByLimit) => (
         <Stack as="li" minZero key={usedByLimit.id}>
           <Text weight="semibold" tone="strong">
@@ -184,7 +173,7 @@ function UsedByLimitsView({ usedByLimits }) {
             : null}
         </Stack>
       ))}
-    </List>
+    </UsedByLimitsList>
   );
 }
 const limitTimeUnits = [
@@ -231,19 +220,16 @@ const limitRuleTypeOptions = [
   },
 ];
 import "./AgentsParts/AdminLimitsRuleItem.jsx";
-const messageFWsBTs = {
+const somethingWentWrongMessage = {
   id: "fWsBTs" /* Something went wrong. Please try again. */,
 };
 import "./AgentsParts/AdminLimitsRulesetForm.jsx";
-const messageFWsBTs2 = {
-  id: "fWsBTs" /* Something went wrong. Please try again. */,
-};
 const ADD_NEW_LIMIT_GROUP_OPTION = "ADD_NEW_LIMIT_GROUP_OPTION";
 import "./AgentsParts/AdminLimitsAssignedLimitItem.jsx";
 const useModelToAutoFillCharacter = createPersistedState(
   "useModelToAutoFillCharacter",
 );
-const messageX2knav = {
+const networkTroubleMessage = {
   id: "x2knav" /* Something went wrong. This could be a temporary network connection issue. Please try again... */,
 };
 function pickRandomAvatarUrl() {
@@ -346,7 +332,7 @@ function AgentsStoreDialogView({ open, setOpen, onSelected, installedIDs }) {
       data-element-id="agents-store-dialog"
       open={open}
       setOpen={setOpen}
-      max3={true}
+      sevenXlWide={true}
       showCloseButton={false}
       position="top"
     >
@@ -449,15 +435,13 @@ const useSyncSettingsEnabledMap = createPersistedState(
 );
 createPersistedState("useCustomModels");
 const useMemorySettings = createPersistedState("useMemorySettings");
-const messageFWsBTs3 = {
-  id: "fWsBTs" /* Something went wrong. Please try again. */,
-};
 import { AgentLibrary } from "./AgentsParts/AgentLibrary.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
 import { Text } from "./components/ui/Text.jsx";
 import { SvgIcon } from "./components/ui/SvgIcon.jsx";
 import { joinClassNames } from "./ui/joinClassNames.jsx";
-import { List } from "./components/ui/List.jsx";
+
+import { UsedByLimitsList } from "./AgentsElements.jsx";
 function Agents({ onCharacterSelected, systemCharacters, onShare }) {
   const [showAddCharacter, setShowAddCharacter] = useState(false);
   const [editingCharacter, setEditingCharacter] = useState(null);
@@ -482,9 +466,8 @@ export { AgentsApi };
 export {
   limitRuleTypeOptions,
   limitTimeUnits,
-  messageFWsBTs,
+  somethingWentWrongMessage,
   UsedByLimitsView,
-  messageFWsBTs2,
   resetEmptyExcludeRule,
   ADD_NEW_LIMIT_GROUP_OPTION,
   handleTagsOrgUserGroups,
@@ -492,7 +475,7 @@ export {
   emptyAgentDefaults,
   pickRandomAvatarUrl,
   useModelToAutoFillCharacter,
-  messageX2knav,
+  networkTroubleMessage,
   AgentsView2,
   AgentsView3,
   emptyCreateButtonOptions,
@@ -503,7 +486,6 @@ export {
   useCharacterListLayout,
   useSyncSettingsEnabledMap,
   useMemorySettings,
-  messageFWsBTs3,
   LockFilledIcon,
   FolderSearchIcon,
   AgentsStoreDialogView,

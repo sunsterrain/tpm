@@ -102,7 +102,7 @@ export function SessionProvider({ children }) {
     useSyncInitiatedOnDevice(false);
   const [syncStats, setSyncStats] = useSyncStats(null);
   const [syncLoading, setSyncLoading] = useState(false);
-  const [state, setState] = useState(null);
+  const [syncError, setSyncError] = useState(null);
   const [folderList, setFolderList] = useFolderList([]);
   const [deletedFolderIDs, setDeletedFolderIDs] = useDeletedFolderIDs([]);
   const [deletedChatIDs, setDeletedChatIDs] = useDeletedChatIDs([]);
@@ -416,7 +416,7 @@ export function SessionProvider({ children }) {
     (...args) =>
       sync(
         {
-          callback: setUserPrompts,
+          setUserPrompts,
           scheduleSync,
           handleUploadLocalBlobs,
           setUserCharacters,
@@ -427,7 +427,7 @@ export function SessionProvider({ children }) {
           deletedPromptIDs,
           exampleChats,
           i18n,
-          ref4: appliedRemoteSettingsRef,
+          appliedRemoteSettingsRef,
           eventEmitterRef,
           serverHostConfig,
           setDefaultModelParameters,
@@ -437,15 +437,15 @@ export function SessionProvider({ children }) {
           setDeletedMemoryIDs,
           setDeletedPluginIDs,
           setDeletedPromptIDs,
-          setFlag: setSyncLoading,
+          setSyncLoading,
           setFolderList,
           setProviderSettings,
           setRecord: setSyncDetails,
-          setState,
+          setState: setSyncError,
           setStateUpdateHistory,
           setSyncInitiatedOnDevice,
           setSyncStats,
-          setText3: setSyncStatus,
+          setSyncStatus,
           setUserInstalledModelIDs,
           setUserMemories,
           syncSettingsEnabledMap,
@@ -465,7 +465,7 @@ export function SessionProvider({ children }) {
       setUserCharacters,
       setUserPrompts,
       serverHostConfig,
-      setState,
+      setSyncError,
       setSyncStatus,
       setSyncDetails,
       setSyncInitiatedOnDevice,
@@ -625,7 +625,7 @@ export function SessionProvider({ children }) {
   const sessionContextValue = useMemo(
     () => ({
       syncLoading,
-      syncError: state,
+      syncError,
       syncStats,
       setSyncStats,
       sync: sync3,
@@ -639,7 +639,7 @@ export function SessionProvider({ children }) {
     }),
     [
       syncLoading,
-      state,
+      syncError,
       syncStats,
       setSyncStats,
       sync3,

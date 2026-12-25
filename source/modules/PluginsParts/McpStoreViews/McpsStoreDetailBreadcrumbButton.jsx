@@ -1,17 +1,15 @@
 import { CopyContentButton } from "../../ui/CopyContentButton.jsx";
-import { ChevronRightIcon } from "../../icons/ChevronRightIcon.jsx";
-import { ChevronDownIcon } from "../../icons/ChevronDownIcon.jsx";
-import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
+
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
 import { getPluginIconUrl } from "../../Plugins.jsx";
-import { PlusIcon } from "../../ChatStorage.jsx";
+
 import { Trans } from "@lingui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Column } from "../../components/ui/Column.jsx";
 import { Row } from "../../components/ui/Row.jsx";
-import { SplitRow } from "../../components/ui/SplitRow.jsx";
+
 import { WrappingRow } from "../../components/ui/WrappingRow.jsx";
-import { Button } from "../../components/ui/Button.jsx";
+
 import { LinkButton } from "../../components/ui/LinkButton.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { Heading } from "../../components/ui/Heading.jsx";
@@ -20,7 +18,27 @@ import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 import { TextLink } from "../../components/ui/TextLink.jsx";
 import { GrayBodyBlock } from "../../components/common/GrayBodyBlock.jsx";
 import { Box } from "../../components/ui/Box.jsx";
-import { CodeText } from "../../components/ui/CodeText.jsx";
+
+import { ScrollingPane } from "../../components/layout/ScrollingPane.jsx";
+import { SmallLoadingSpinner } from "../../components/icons/SmallLoadingSpinner.jsx";
+import { SmallPlusIcon } from "../../components/icons/SmallPlusIcon.jsx";
+import { StoreTitleRow } from "../../components/layout/StoreTitleRow.jsx";
+import {
+  CurrentlyOnlyAccSection,
+  CurrentlyOnlyAccText,
+  InstallRow,
+  McpServerIcon,
+  McpServerTitle,
+  McpToolNameTag,
+  McpsStoreDetailShowAllToolsButton,
+  McpsStoreDetailWarningToggle,
+  OauthCallbackText,
+  OnlyUseConnectorsFromDeveloperText,
+  RequiresApprovalCard,
+  WarningCollapsedChevron,
+  WarningExpandedChevron,
+  YourWorkspaceRedirectUrlText,
+} from "./McpsStoreDetailBreadcrumbButtonElements.jsx";
 export function McpsStoreDetailBreadcrumbButton({
   headerLeading,
   setState,
@@ -29,23 +47,17 @@ export function McpsStoreDetailBreadcrumbButton({
   selectedServer,
   handleAddConnections,
   y: isAddingConnection,
-  setFlag,
+  setIsExpanded,
   isExpanded,
   name,
   oauthCallbackURL,
-  callback2: translate,
+  translate,
   length,
   showAllTools,
 }) {
   return (
     <Column fullHeight minHeightZero>
-      <Row
-        gap="2"
-        noShrink
-        textSize="base"
-        pb="4"
-        pt={headerLeading ? "4" : undefined}
-      >
+      <StoreTitleRow pt={headerLeading ? "4" : undefined}>
         <LinkButton
           data-element-id="mcps-store-detail-breadcrumb-button"
           onClick={() => {
@@ -61,24 +73,21 @@ export function McpsStoreDetailBreadcrumbButton({
         <Paragraph tone="strong" weight="semibold">
           {selectedServer.name}
         </Paragraph>
-      </Row>
-      <Stack grow overflow="yAuto" minHeightZero scrollbar mb="8">
-        <SplitRow align="start" gap="4" mb="6" wrapItems>
+      </StoreTitleRow>
+      <ScrollingPane mb="8">
+        <InstallRow>
           <Row align="start" gap="3" grow>
             {getPluginIconUrl(selectedServer) ? (
-              <img
+              <McpServerIcon
                 src={getPluginIconUrl(selectedServer)}
                 alt={selectedServer.name}
-                className="w-12 h-12 rounded-lg object-contain flex-shrink-0"
                 onError={(event) => {
                   event.target.style.display = "none";
                 }}
               />
             ) : null}
             <Stack grow>
-              <Heading level={3} scale="xl" weight="semibold" mb="1">
-                {selectedServer.name}
-              </Heading>
+              <McpServerTitle>{selectedServer.name}</McpServerTitle>
               <Paragraph tone="gray">{selectedServer.oneLiner}</Paragraph>
             </Stack>
           </Row>
@@ -89,14 +98,10 @@ export function McpsStoreDetailBreadcrumbButton({
             theme="slate"
             className="flex-shrink-0"
           >
-            {isAddingConnection ? (
-              <LoadingSpinner className="w-4 h-4 shrink-0" />
-            ) : (
-              <PlusIcon className="w-4 h-4 shrink-0" />
-            )}
+            {isAddingConnection ? <SmallLoadingSpinner /> : <SmallPlusIcon />}
             <Trans id="TKQ7K-" /* Install */ />
           </ThemedButton>
-        </SplitRow>
+        </InstallRow>
         <hr className="my-6" />
         <ResponsiveGrid
           columns={{
@@ -168,10 +173,7 @@ export function McpsStoreDetailBreadcrumbButton({
                     <>
                       <TextLink
                         data-element-id="mcps-store-detail-support-link"
-                        href={
-                          (selectedServer.support.startsWith("mailto:"),
-                          selectedServer.support)
-                        }
+                        href={selectedServer.support}
                         target="_blank"
                         rel="noopener noreferrer"
                         variant="link"
@@ -197,42 +199,21 @@ export function McpsStoreDetailBreadcrumbButton({
                 </WrappingRow>
               </div>
             ) : null}
-            <Paragraph
-              fill="amberSoft"
-              scale="sm"
-              weight="medium"
-              rounded="md"
-              px="3"
-              py="2"
-              border
-              className="border-amber-200 dark:border-amber-700 text-amber-800 dark:text-amber-300"
-            >
+            <OnlyUseConnectorsFromDeveloperText>
               <Trans
                 id="EJnRVT" /* Only use connectors from developers you trust. TypingMind does not control or verify the c... */
               />
-            </Paragraph>
+            </OnlyUseConnectorsFromDeveloperText>
             {selectedServer.approvedClientsOnly ? (
-              <Box
-                fill="redSoft"
-                rounded="md"
-                px="3"
-                py="3"
-                bordered
-                line="danger"
-                className="dark:border-red-700"
-              >
-                <Button
+              <RequiresApprovalCard>
+                <McpsStoreDetailWarningToggle
                   data-element-id="mcps-store-detail-warning-toggle-button"
-                  onClick={() => setFlag(!isExpanded)}
-                  fullWidth
-                  layout="row"
-                  gap="2"
-                  align="start"
+                  onClick={() => setIsExpanded(!isExpanded)}
                 >
                   {isExpanded ? (
-                    <ChevronDownIcon className="w-4 h-4 text-red-600 dark:text-red-400 flex-shrink-0" />
+                    <WarningExpandedChevron />
                   ) : (
-                    <ChevronRightIcon className="w-4 h-4 text-red-600 dark:text-red-400 flex-shrink-0" />
+                    <WarningCollapsedChevron />
                   )}
                   <Text tone="dangerStrong" scale="sm" weight="medium">
                     <Trans
@@ -242,55 +223,28 @@ export function McpsStoreDetailBreadcrumbButton({
                       }}
                     />
                   </Text>
-                </Button>
+                </McpsStoreDetailWarningToggle>
                 {isExpanded ? (
-                  <Stack
-                    mt="3"
-                    pt="3"
-                    borderTop
-                    line="danger"
-                    className="dark:border-red-600"
-                  >
-                    <Paragraph
-                      tone="dangerStrong"
-                      scale="sm"
-                      weight="medium"
-                      mb="3"
-                    >
+                  <CurrentlyOnlyAccSection>
+                    <CurrentlyOnlyAccText>
                       <Trans
                         id="CYx1PA"
                         /* {connectorName} currently only accepts connections from approved sources. You may need to... */ values={{
                           connectorName: name,
                         }}
                       />
-                    </Paragraph>
+                    </CurrentlyOnlyAccText>
                     {oauthCallbackURL ? (
                       <Stack mb="3">
-                        <Paragraph
-                          tone="dangerStrong"
-                          scale="sm"
-                          weight="medium"
-                          mb="1"
-                        >
+                        <YourWorkspaceRedirectUrlText>
                           <Trans
                             id="xYbbJs" /* Your workspace redirect URL: */
                           />
-                        </Paragraph>
+                        </YourWorkspaceRedirectUrlText>
                         <Row gap="2">
-                          <CodeText
-                            fill="whiteGrayDeep"
-                            scale="xs"
-                            rounded="base"
-                            px="2"
-                            py="1"
-                            grow
-                            line="danger"
-                            border
-                            breakAll
-                            className="dark:border-red-600 text-red-900 dark:text-red-100"
-                          >
+                          <OauthCallbackText>
                             {oauthCallbackURL}
-                          </CodeText>
+                          </OauthCallbackText>
                           <CopyContentButton content={oauthCallbackURL} />
                         </Row>
                       </Stack>
@@ -331,10 +285,7 @@ export function McpsStoreDetailBreadcrumbButton({
                             <>
                               <TextLink
                                 data-element-id="mcps-store-detail-warning-support-link"
-                                href={
-                                  (selectedServer.support.startsWith("mailto:"),
-                                  selectedServer.support)
-                                }
+                                href={selectedServer.support}
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 variant="danger"
@@ -365,9 +316,9 @@ export function McpsStoreDetailBreadcrumbButton({
                         </WrappingRow>
                       </Box>
                     ) : null}
-                  </Stack>
+                  </CurrentlyOnlyAccSection>
                 ) : null}
-              </Box>
+              </RequiresApprovalCard>
             ) : null}
           </Stack>
           <Stack space="4">
@@ -405,27 +356,12 @@ export function McpsStoreDetailBreadcrumbButton({
                     ? selectedServer.toolNames
                     : selectedServer.toolNames.slice(0, 20)
                   ).map((toolName) => (
-                    <Text
-                      px="2"
-                      py="1"
-                      fill="grayDim"
-                      rounded="base"
-                      scale="sm"
-                      key={toolName}
-                    >
-                      {toolName}
-                    </Text>
+                    <McpToolNameTag key={toolName}>{toolName}</McpToolNameTag>
                   ))}
                   {selectedServer.toolNames.length > 20 && !showAllTools && (
-                    <Button
+                    <McpsStoreDetailShowAllToolsButton
                       data-element-id="mcps-store-detail-show-all-tools-button"
                       onClick={() => setShowAllTools(true)}
-                      padding="mini"
-                      tone="grayMuted"
-                      hoverTone="accentLight"
-                      scale="sm"
-                      cursor="pointer"
-                      underlineOnHover
                     >
                       <Trans
                         id="EuqigI"
@@ -433,14 +369,14 @@ export function McpsStoreDetailBreadcrumbButton({
                           hiddenToolCount: length - 20,
                         }}
                       />
-                    </Button>
+                    </McpsStoreDetailShowAllToolsButton>
                   )}
                 </WrappingRow>
               </div>
             ) : null}
           </Stack>
         </ResponsiveGrid>
-      </Stack>
+      </ScrollingPane>
     </Column>
   );
 }

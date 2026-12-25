@@ -1,5 +1,5 @@
 import { ChevronLeftIcon } from "../icons/ChevronLeftIcon.jsx";
-import { InfoCircleIcon } from "../icons/InfoCircleIcon.jsx";
+
 import { ChevronRightIcon } from "../icons/ChevronRightIcon.jsx";
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
 import {
@@ -20,13 +20,28 @@ import { FinalizeResponseResetPromptButton } from "./FinalizeResponseResetPrompt
 import { ResponseItem } from "./ResponseItem.jsx";
 import { ResponseDeltaMessageView } from "./ResponseDeltaMessageView.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
-import { IconButton } from "../components/ui/IconButton.jsx";
+
 import { Text } from "../components/ui/Text.jsx";
 import { RedCornerDot } from "../components/common/RedCornerDot.jsx";
-import { Box } from "../components/ui/Box.jsx";
-import { PopoverCard } from "../components/ui/PopoverCard.jsx";
-import { PopoverTrigger } from "../components/ui/PopoverTrigger.jsx";
+
+import { AddResponseCard } from "../components/menus/AddResponseCard.jsx";
+import { AddResponseTrigger } from "../components/buttons/AddResponseTrigger.jsx";
+import { CornerModelIcon } from "../components/text/CornerModelIcon.jsx";
+import { FloatingArrowButton } from "../components/buttons/FloatingArrowButton.jsx";
+import { ResponseIconBadge } from "../components/text/ResponseIconBadge.jsx";
+import {
+  AddModelTile,
+  GroupErrorText,
+  InfoCircleIconSection,
+  MultiResponseInfoIcon,
+  MultiResponseSelectModeButton,
+  MultiResponseTab,
+  ResponseColumns,
+  ResponseScrollControls,
+  ResponseTabList,
+  StickyResponseTabs,
+  UnreadResponseDot,
+} from "./MultiResponseGroupElements.jsx";
 export function MultiResponseGroup({
   getModelInfo,
   lookupPluginByCallParam,
@@ -74,14 +89,12 @@ export function MultiResponseGroup({
   const ref = useRef(null);
   const isAutoScrollingRef = useRef(false);
   const found = items.find((item) => item.id === message.primaryResponseID);
-  const getGenerator2 = useMemo(
+  const generator = useMemo(
     () => (!readOnly && found ? getGenerator(found.id) : null),
     [found, getGenerator, readOnly],
   );
   const [deltaMessage, setDeltaMessage] = useState(null);
-  const [loading, setLoading] = useState(
-    !!getGenerator2 && !getGenerator2.isClosed(),
-  );
+  const [loading, setLoading] = useState(!!generator && !generator.isClosed());
   const finalized = useMemo(() => items.some((item) => item.combined), [items]);
   const primaryResponseIDRef = useRef(message.primaryResponseID);
   useEffect(() => {
@@ -110,7 +123,7 @@ export function MultiResponseGroup({
     };
   }, [items, getGenerator, readOnly]);
   useEffect(() => {
-    if (!getGenerator2 || getGenerator2.isClosed()) {
+    if (!generator || generator.isClosed()) {
       setLoading(false);
       setDeltaMessage(null);
       return;
@@ -124,13 +137,13 @@ export function MultiResponseGroup({
       setLoading(false);
       setDeltaMessage(null);
     };
-    getGenerator2.on("streamTextChunk", handleStreamChunk);
-    getGenerator2.on("closed", handleStreamClosed);
+    generator.on("streamTextChunk", handleStreamChunk);
+    generator.on("closed", handleStreamClosed);
     return () => {
-      getGenerator2.off("streamTextChunk", handleStreamChunk);
-      getGenerator2.off("closed", handleStreamClosed);
+      generator.off("streamTextChunk", handleStreamChunk);
+      generator.off("closed", handleStreamClosed);
     };
-  }, [getGenerator2]);
+  }, [generator]);
   useEffect(() => {
     if (
       !readOnly &&
@@ -181,8 +194,8 @@ export function MultiResponseGroup({
   ) => {
     if (!id) return;
     const tryScroll = (attemptsLeft) => {
-      const element = document.getElementById("response-" + id);
-      if (!(element && element.getClientRects().length > 0)) {
+      const elementById = document.getElementById("response-" + id);
+      if (!(elementById && elementById.getClientRects().length > 0)) {
         if (attemptsLeft > 0) {
           requestAnimationFrame(() => tryScroll(attemptsLeft - 1));
         }
@@ -190,7 +203,7 @@ export function MultiResponseGroup({
       }
       if (divRef.current) {
         isAutoScrollingRef.current = true;
-        const amount = element.offsetLeft - divRef.current.offsetLeft;
+        const amount = elementById.offsetLeft - divRef.current.offsetLeft;
         const NumberResult = Number(
           window
             .getComputedStyle(divRef.current, null)
@@ -211,13 +224,14 @@ export function MultiResponseGroup({
         '[data-element-id="chat-space-middle-part"]',
       );
       if (scrollContainer) {
-        const elements = element.querySelectorAll(
+        const elements = elementById.querySelectorAll(
           '[data-element-id="response-block"][data-message-role="user"]',
         );
         const lastContentElement = elements[elements.length - 1];
         const contentElement =
-          element.querySelector('[data-element-id="multi-response-content"]') ||
-          element;
+          elementById.querySelector(
+            '[data-element-id="multi-response-content"]',
+          ) || elementById;
         const scrollTop = scrollContainer.scrollTop;
         const rect = scrollContainer.getBoundingClientRect();
         const amount =
@@ -246,9 +260,9 @@ export function MultiResponseGroup({
       let id = null;
       let closestDistance = 1 / 0;
       items.forEach((item) => {
-        const element = document.getElementById("response-" + item.id);
-        if (element) {
-          const rect = element.getBoundingClientRect();
+        const elementById = document.getElementById("response-" + item.id);
+        if (elementById) {
+          const rect = elementById.getBoundingClientRect();
           const distance = Math.abs(rect.left + rect.width / 2 - amount);
           if (distance < closestDistance) {
             closestDistance = distance;
@@ -304,17 +318,17 @@ export function MultiResponseGroup({
           maxWidth: contentWidth,
         }}
       >
-        <Button
+        <MultiResponseSelectModeButton
           data-element-id="multi-response-select-mode-button"
           type="button"
           aria-expanded={hasSearchMatchedResponseID}
           onClick={() => {
-            const isMissing = !hasSearchMatchedResponseID;
-            setHasSearchMatchedResponseID(isMissing);
+            const hasNoSearchMatchedResponseID = !hasSearchMatchedResponseID;
+            setHasSearchMatchedResponseID(hasNoSearchMatchedResponseID);
             if (!readOnly) {
-              if (isMissing || found) {
+              if (hasNoSearchMatchedResponseID || found) {
                 if (
-                  isMissing &&
+                  hasNoSearchMatchedResponseID &&
                   message.primaryResponseID &&
                   isLastMessageInThread
                 ) {
@@ -331,12 +345,6 @@ export function MultiResponseGroup({
               }
             }
           }}
-          layout="inlineCenter"
-          gap="2"
-          scale="sm"
-          tone="captionGray"
-          weight="medium"
-          extraClassName="hover:text-gray-700 dark:text-white/80 dark:hover:text-white/100 ps-2"
         >
           {hasSearchMatchedResponseID ? (
             <span>
@@ -356,16 +364,9 @@ export function MultiResponseGroup({
                   key={item.id}
                 >
                   {item.combined ? (
-                    <Text
-                      layout="row"
-                      fill="gray"
-                      box="4"
-                      rounded="full"
-                      position="relative"
-                      justify="center"
-                    >
+                    <ResponseIconBadge box="4">
                       <ArrowRightFromFrameIcon className="w-3 h-3" />
-                    </Text>
+                    </ResponseIconBadge>
                   ) : (
                     <ModelAndProviderIcons
                       model={item.model}
@@ -382,33 +383,18 @@ export function MultiResponseGroup({
           ) : (
             <ChevronRightIcon className="w-4 h-4" />
           )}
-        </Button>
+        </MultiResponseSelectModeButton>
       </Stack>
       {hasSearchMatchedResponseID ? (
         <>
-          <Box
-            position="sticky"
-            mx="auto"
-            insetTo="top"
-            className="z-[5]"
+          <StickyResponseTabs
             style={{
               maxWidth: contentWidth,
             }}
           >
-            <Stack
-              layout="wrap"
-              fill="main"
-              align="center"
-              justify="start"
-              gap="1"
-              px="2"
-              gapSm="2"
-              fitWidth
-              maxWidth="full"
-              className="-ms-2 sm:rounded-b-xl sm:flex-wrap"
-            >
+            <ResponseTabList>
               {items.map((item) => (
-                <IconButton
+                <MultiResponseTab
                   data-element-id="multi-response-tab"
                   data-element-key={item.id}
                   data-tooltip-id="global"
@@ -424,11 +410,6 @@ export function MultiResponseGroup({
                     setId(item.id);
                     scrollToResponse(item.id);
                   }}
-                  layout="rowStart"
-                  gap="2"
-                  transition="colors"
-                  padding="icon"
-                  wrap="nowrap"
                   className={joinClassNames(
                     "sm:p-2 border-b-2",
                     item.id === _
@@ -446,23 +427,16 @@ export function MultiResponseGroup({
                     )}
                   >
                     {item.combined ? (
-                      <Text
-                        layout="row"
-                        fill="gray"
-                        box="7"
-                        rounded="full"
-                        position="relative"
-                        justify="center"
-                      >
+                      <ResponseIconBadge>
                         <ArrowRightFromFrameIcon />
-                        <span className="absolute -bottom-2 -end-2">
+                        <CornerModelIcon>
                           <ModelAndProviderIcons
                             model={item.model}
                             size="extra-small"
                             defaultURL={modelInfoByResponse[item.id]?.iconUrl}
                           />
-                        </span>
-                      </Text>
+                        </CornerModelIcon>
+                      </ResponseIconBadge>
                     ) : (
                       <ModelAndProviderIcons
                         model={item.model}
@@ -471,61 +445,31 @@ export function MultiResponseGroup({
                       />
                     )}
                     {item.error ? <RedCornerDot /> : null}
-                    {expandedResponses[item.id] ? (
-                      <Text
-                        edges="bottomEnd"
-                        box="2"
-                        rounded="full"
-                        position="absolute"
-                        fill="green"
-                        pulse
-                      />
-                    ) : null}
+                    {expandedResponses[item.id] ? <UnreadResponseDot /> : null}
                   </Text>
-                </IconButton>
+                </MultiResponseTab>
               ))}
               {!readOnly && showModelSelection ? (
-                <Stack
-                  line="grayStrong"
-                  layout="row"
-                  align="center"
-                  justify="center"
-                  gap="4"
-                  ps="4"
-                  sideLine="start"
-                >
+                <AddModelTile>
                   {availableModels.length ? (
                     <Popover className="relative">
                       {({ open, close }) => (
                         <>
-                          <PopoverTrigger
+                          <AddResponseTrigger
                             data-element-id="multi-response-add-model-button"
                             data-tooltip-id="global"
                             data-tooltip-content={translate({
                               id: "0eL7n8" /* Add a response from a new model */,
                             })}
-                            layout="rowCenter"
-                            box="7"
-                            tone="grayLight"
-                            rounded="full"
-                            transition="colors"
-                            position="relative"
-                            border
-                            line="gray500"
                             fill={open ? "grayDeep" : undefined}
                             hoverFill={open ? undefined : "gray"}
                           >
                             <PlusIcon />
-                          </PopoverTrigger>
-                          <PopoverCard
+                          </AddResponseTrigger>
+                          <AddResponseCard
                             data-element-id="multi-response-add-model-panel"
                             anchor="bottom"
-                            surface="card"
-                            rounded="2xl"
                             padding="2"
-                            offset="3"
-                            layer="100"
-                            textSize="sm"
                             className="w-[300px]"
                           >
                             <ModelSearchInput
@@ -551,7 +495,7 @@ export function MultiResponseGroup({
                               setModel={() => {}}
                               allModels={availableModels}
                             />
-                          </PopoverCard>
+                          </AddResponseCard>
                         </>
                       )}
                     </Popover>
@@ -560,35 +504,22 @@ export function MultiResponseGroup({
                     <Popover className="relative">
                       {({ close, open }) => (
                         <>
-                          <PopoverTrigger
+                          <AddResponseTrigger
                             data-element-id="multi-response-add-finalize-button"
                             data-tooltip-id="global"
                             data-tooltip-content={translate({
                               id: "sXf8fi" /* Add a finalize response that combine all existing responses */,
                             })}
-                            layout="rowCenter"
-                            box="7"
-                            tone="grayLight"
-                            rounded="full"
-                            transition="colors"
-                            position="relative"
-                            border
-                            line="gray500"
                             fill={open ? "grayDeep" : undefined}
                             hoverFill={open ? undefined : "gray"}
                           >
                             <ArrowRightFromFrameIcon />
-                          </PopoverTrigger>
-                          <PopoverCard
+                          </AddResponseTrigger>
+                          <AddResponseCard
                             data-element-id="multi-response-add-finalize-panel"
                             anchor="bottom"
-                            surface="card"
-                            rounded="2xl"
                             padding="4"
-                            offset="3"
-                            layer="100"
                             width="screen"
-                            textSize="sm"
                             className="sm:w-[360px]"
                           >
                             <FinalizeResponseResetPromptButton
@@ -608,15 +539,15 @@ export function MultiResponseGroup({
                                 setLoading(true);
                               }}
                             />
-                          </PopoverCard>
+                          </AddResponseCard>
                         </>
                       )}
                     </Popover>
                   )}
-                </Stack>
+                </AddModelTile>
               ) : null}
-            </Stack>
-          </Box>
+            </ResponseTabList>
+          </StickyResponseTabs>
           {readOnly || message.primaryResponseID ? null : (
             <div
               className={joinClassNames("z-[5] mx-auto")}
@@ -624,30 +555,21 @@ export function MultiResponseGroup({
                 maxWidth: contentWidth,
               }}
             >
-              <Stack textSize="xs" pt="4" tone="captionGray" px="2">
-                <InfoCircleIcon className="inline w-4 h-4 me-1 text-green-500" />
+              <InfoCircleIconSection>
+                <MultiResponseInfoIcon />
                 <Trans
                   id="HHtxz6"
                   /* Pick a primary response or continue the chat in parallel with {0} models. */ values={{
                     0: items.length,
                   }}
                 />
-              </Stack>
+              </InfoCircleIconSection>
             </div>
           )}
           {items.length > 1 ? (
-            <Box
-              from="smallFlex"
-              align="center"
-              justify="between"
-              position="sticky"
-              mx="auto"
-              clickThrough
-              maxWidth="full"
-              className="-mt-6 top-1/2 z-[5]"
-            >
+            <ResponseScrollControls>
               {matches ? (
-                <Button
+                <FloatingArrowButton
                   data-element-id="multi-response-previous-button"
                   onClick={() => {
                     if (matches) {
@@ -657,25 +579,18 @@ export function MultiResponseGroup({
                       scrollToResponse(item.id);
                     }
                   }}
-                  variant="floating"
-                  layout="rowCenter"
-                  box="10"
-                  rounded="full"
-                  transition="all"
-                  layer="10"
-                  clickable
                   data-tooltip-id="global"
                   data-tooltip-content={translate({
                     id: "mll8XW" /* Previous response */,
                   })}
                 >
                   <ChevronLeftIcon className="w-5 h-5 text-gray-600 dark:text-gray-300" />
-                </Button>
+                </FloatingArrowButton>
               ) : (
                 <div />
               )}
               {matches2 ? (
-                <Button
+                <FloatingArrowButton
                   data-element-id="multi-response-next-button"
                   onClick={() => {
                     if (matches2) {
@@ -685,38 +600,20 @@ export function MultiResponseGroup({
                       scrollToResponse(item.id);
                     }
                   }}
-                  variant="floating"
-                  layout="rowCenter"
-                  box="10"
-                  rounded="full"
-                  transition="all"
-                  layer="10"
-                  clickable
                   data-tooltip-id="global"
                   data-tooltip-content={translate({
                     id: "13MqoW" /* Next response */,
                   })}
                 >
                   <ChevronRightIcon className="w-5 h-5 text-gray-600 dark:text-gray-300" />
-                </Button>
+                </FloatingArrowButton>
               ) : (
                 <div />
               )}
-            </Box>
+            </ResponseScrollControls>
           ) : null}
-          <Stack
+          <ResponseColumns
             ref={divRef}
-            layout="block"
-            className="sm:flex"
-            align="stretch"
-            justify="start"
-            gap="4"
-            py="4"
-            px="2"
-            pxSm="4"
-            pb="20"
-            overflow="xAuto"
-            extraClassName="no-scrollbar"
             style={{
               paddingLeft: `max(calc((100% - ${contentWidth}px)/2), 5px)`,
               paddingRight: `max(calc((100% - ${contentWidth}px)/2), 5px)`,
@@ -790,7 +687,7 @@ export function MultiResponseGroup({
                 key={response.id}
               />
             ))}
-          </Stack>
+          </ResponseColumns>
         </>
       ) : (
         <div>
@@ -807,18 +704,13 @@ export function MultiResponseGroup({
             key={response.id}
           />
           {response.error ? (
-            <Stack
+            <GroupErrorText
               style={{
                 maxWidth: contentWidth,
               }}
-              tone="error"
-              textSize="sm"
-              weight="medium"
-              mt="4"
-              mx="auto"
             >
               {response.error}
-            </Stack>
+            </GroupErrorText>
           ) : null}
         </div>
       )}

@@ -1,14 +1,14 @@
-import { SplitRow } from "../../components/ui/SplitRow.jsx";
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
 import "../../ChatPage.jsx";
 import { ComposerActions } from "../ChatComposerViews/ComposerActions.jsx";
 import { SendControls } from "../ChatComposerViews/SendControls.jsx";
+import { ChatInputActionsRow } from "./ChatInputActionsElements.jsx";
 export function ChatInputActions({
   allowChangeModel,
   allowToShowCostEstimation,
   appendReplyAndSubmit,
   buttonRef,
-  buttonRef2,
+  characterListButtonRef,
   selectModel,
   focusTextInput,
   ensureReadyToSend,
@@ -27,13 +27,13 @@ export function ChatInputActions({
   isVoiceInputButtonOpen,
   handleMessageContentUpdate,
   cancelEditing,
-  handleThemedButtonClick2,
+  stopGenerators,
   handleAttachmentsParsed,
   handleSelected,
   setEnableKB,
   hiddenInputActions,
   inert,
-  isChatFeatureEnabledResult3: isChatFeatureEnabledResult,
+  isChatFeatureEnabledResult,
   hasDraftContent,
   hasOutputSettings,
   shouldShowDraftEditorButton,
@@ -60,7 +60,7 @@ export function ChatInputActions({
   setIsPromptLibraryOpen,
   setIsOpen,
   setOpenEditorClicked,
-  showEstimatedCost2: showEstimatedCost,
+  showEstimatedCost,
   draftAttachments,
   activeThinkingOptions,
   systemCharacters,
@@ -71,11 +71,7 @@ export function ChatInputActions({
   voiceAutoSend,
 }) {
   return (
-    <SplitRow
-      gap="2"
-      fullWidth
-      px="1"
-      py="1"
+    <ChatInputActionsRow
       className={joinClassNames()}
       data-element-id="chat-input-actions"
     >
@@ -95,7 +91,7 @@ export function ChatInputActions({
         allowChangeModel={allowChangeModel}
         fallbackCharacter={fallbackCharacter}
         hiddenInputActions={hiddenInputActions}
-        buttonRef2={buttonRef2}
+        characterListButtonRef={characterListButtonRef}
         setIsCharacterListOpen={setIsCharacterListOpen}
         buttonRef={buttonRef}
         setIsPromptLibraryOpen={setIsPromptLibraryOpen}
@@ -133,13 +129,13 @@ export function ChatInputActions({
         openEditorClicked={openEditorClicked}
         fallbackModel={fallbackModel}
         allowToShowCostEstimation={allowToShowCostEstimation}
-        showEstimatedCost2={showEstimatedCost}
+        showEstimatedCost={showEstimatedCost}
       />
       <SendControls
         loading={loading}
         edittingIndex={edittingIndex}
-        isMissing={hasDraftContent}
-        handleThemedButtonClick={handleThemedButtonClick2}
+        hasDraftContent={hasDraftContent}
+        handleThemedButtonClick={stopGenerators}
         inert={inert}
         attachmentTotals={attachmentTotals}
         cancelWaitingSend={cancelWaitingSend}
@@ -151,11 +147,11 @@ export function ChatInputActions({
         setEnterToSend={setEnterToSend}
         handleMessageContentUpdate={handleMessageContentUpdate}
         textInputRef={textInputRef}
-        callback={saveEditedMessage}
+        submitMessage={saveEditedMessage}
         content={content}
         draftAttachments={draftAttachments}
         on={cancelEditing}
       />
-    </SplitRow>
+    </ChatInputActionsRow>
   );
 }

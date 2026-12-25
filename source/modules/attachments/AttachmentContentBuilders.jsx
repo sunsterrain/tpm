@@ -31,7 +31,7 @@ import { buildFileAttachment } from "./AttachmentContentBuildersParts/buildFileA
 import { buildImageAttachment } from "./AttachmentContentBuildersParts/buildImageAttachment.jsx";
 const fileToAttachment = async (blob, { saveBlob }) => {
   try {
-    let uuidv4Result2;
+    let localBlobID;
     let fileAsDataURL;
     const uuidv4Result = uuidv4();
     if (saveBlob) {
@@ -42,7 +42,7 @@ const fileToAttachment = async (blob, { saveBlob }) => {
         id: uuidv4Result,
         blob: blob2,
       });
-      uuidv4Result2 = uuidv4Result;
+      localBlobID = uuidv4Result;
     } else {
       console.warn(
         "DEPRECATED: Base64 conversion is deprecated, please use saveBlob instead.",
@@ -56,7 +56,7 @@ const fileToAttachment = async (blob, { saveBlob }) => {
       type: blob.type,
       size: blob.size,
       base64: fileAsDataURL,
-      localBlobID: uuidv4Result2,
+      localBlobID,
     };
     if (
       ["image/jpeg", "image/png", "image/gif", "image/webp"].includes(blob.type)
@@ -157,8 +157,8 @@ const fileToAttachment = async (blob, { saveBlob }) => {
         const buffer = await blob.arrayBuffer();
         const readResult = read(buffer);
         let list = "";
-        readResult.SheetNames.forEach((SheetName) => {
-          const sheet = readResult.Sheets[SheetName];
+        readResult.SheetNames.forEach((sheetName) => {
+          const sheet = readResult.Sheets[sheetName];
           const sheetText = utils.sheet_to_txt(sheet);
           list += sheetText;
         });
@@ -299,14 +299,16 @@ function dataUrlToFile(text, metadataName = "") {
     type: partPart,
   });
 }
+function getBase64Text(plainText) {
+  const encoded = new TextEncoder().encode(plainText);
+  let text = "";
+  for (const item of encoded) text += String.fromCharCode(item);
+  return btoa(text);
+}
+
 const textToBase64 = (thoughtSignature, mimeType = "text/plain") => {
   if (!thoughtSignature) throw Error("No text provided for base64 conversion");
-  const base64Text = (function (plainText) {
-    const encoded = new TextEncoder().encode(plainText);
-    let text = "";
-    for (const item of encoded) text += String.fromCharCode(item);
-    return btoa(text);
-  })(thoughtSignature);
+  const base64Text = getBase64Text(thoughtSignature);
   return `data:${mimeType};base64,${base64Text}`;
 };
 const getMimeTypeFromExtension = (filename) =>

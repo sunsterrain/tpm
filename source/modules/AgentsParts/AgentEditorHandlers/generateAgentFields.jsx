@@ -1,22 +1,22 @@
 import { toast } from "react-hot-toast";
 import { tryParseJson, getMessageText } from "../../ChatUtilities.jsx";
-import { messageX2knav } from "../../Agents.jsx";
+import { networkTroubleMessage } from "../../Agents.jsx";
 export async function generateAgentFields(
   {
     _,
     getSimpleCompletion,
     i18n,
     availableModels,
-    setFlag,
-    setState3: setState,
-    setState4,
-    setValue2: setValue,
+    setAgentEditorStateFlag,
+    setCharacterDescription,
+    setInstruction,
+    setWelcomeMessage,
     state,
-    agentEditorState,
+    characterDescription,
     instruction,
     welcomeMessage,
     getModelToAutoFillCharacter,
-    value7: canFillWithAI,
+    canFillWithAI,
   },
   fieldName,
 ) {
@@ -28,14 +28,14 @@ export async function generateAgentFields(
     );
     return;
   }
-  setFlag(true);
+  setAgentEditorStateFlag(true);
   try {
     const modelID = getModelToAutoFillCharacter || availableModels[0]?.id;
-    const items = [
+    const messages = [
       {
         role: "user",
         content: `Only respond in JSON object as plain text without code block syntax around it. Please provide a JSON object for the character "${state}".
-${agentEditorState ? `Here is the description about that character: "${agentEditorState}"` : ""}
+${characterDescription ? `Here is the description about that character: "${characterDescription}"` : ""}
 
 The JSON object contains these fields:
   - id: identifier for the character.
@@ -68,7 +68,7 @@ Only output the JSON object for the new character. Your answer must be a strictl
     ];
     const simpleCompletion = await getSimpleCompletion({
       modelID,
-      messages: items,
+      messages,
     });
     const tryParseJsonResult = tryParseJson(
       getMessageText(simpleCompletion.content),
@@ -78,18 +78,22 @@ Only output the JSON object for the new character. Your answer must be a strictl
       throw Error("Error on auto-filling content");
     }
     if (fieldName === "description") {
-      setState(agentEditorState || tryParseJsonResult.description || "");
+      setCharacterDescription(
+        characterDescription || tryParseJsonResult.description || "",
+      );
     }
     if (fieldName === "system-instruction") {
-      setState4(instruction || tryParseJsonResult.instruction || "");
+      setInstruction(instruction || tryParseJsonResult.instruction || "");
     }
     if (fieldName === "welcome-message") {
-      setValue(welcomeMessage || tryParseJsonResult.welcomeMessage || "");
+      setWelcomeMessage(
+        welcomeMessage || tryParseJsonResult.welcomeMessage || "",
+      );
     }
   } catch (error) {
     console.error(error);
-    toast.error(i18n._(messageX2knav));
+    toast.error(i18n._(networkTroubleMessage));
   } finally {
-    setFlag(false);
+    setAgentEditorStateFlag(false);
   }
 }

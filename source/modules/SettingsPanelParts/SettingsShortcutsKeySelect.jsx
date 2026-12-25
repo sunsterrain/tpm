@@ -7,8 +7,13 @@ import { keyboardShortcuts, isMacOS } from "../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import { Fragment } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
-import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
-import { SelectField } from "../components/ui/SelectField.jsx";
+
+import { TwoColumnSetting } from "../components/layout/TwoColumnSetting.jsx";
+import {
+  KeyboardShortcutsAreNotAvaiablSection,
+  OpenSearchSection,
+  SettingsShortcutsKeySelectFrame,
+} from "./SettingsShortcutsKeySelectElements.jsx";
 export const SettingsShortcutsKeySelect = () => {
   const [keyboardShortcuts2, setKeyboardShortcuts] =
     useKeyboardShortcuts2(keyboardShortcuts);
@@ -27,20 +32,13 @@ export const SettingsShortcutsKeySelect = () => {
   const isMacOSResult = isMacOS();
   return (
     <div>
-      <Stack
-        layout="block"
-        padding="4"
-        textSize="xs"
-        textAlign="center"
-        tone="captionGray"
-        className="md:hidden"
-      >
+      <KeyboardShortcutsAreNotAvaiablSection>
         <Trans
           id="DVMnO1" /* Keyboard shortcuts are not avaiable on mobile */
         />
-      </Stack>
-      <Stack space="4" my="4" hidden className="md:block">
-        <ResponsiveGrid columns={2} gap={2} align="center" justify="start">
+      </KeyboardShortcutsAreNotAvaiablSection>
+      <OpenSearchSection>
+        <TwoColumnSetting>
           {[
             {
               label: <Trans id="s19V4z" /* Open Search */ />,
@@ -97,31 +95,22 @@ export const SettingsShortcutsKeySelect = () => {
               <Stack textSize="sm" weight="semibold">
                 {item.label}
               </Stack>
-              <SelectField
+              <SettingsShortcutsKeySelectFrame
                 data-element-id="settings-shortcuts-key-select"
                 data-element-key={item.field}
-                variant="ringGray"
-                rounded="md"
-                layout="borderless"
-                ps="3"
-                pe="10"
-                w="fit"
-                py="1.5"
-                leading="sm6"
-                scaleSm="sm"
-                className="min-w-[140px]"
                 value={keyboardShortcuts2 ? keyboardShortcuts2[item.field] : ""}
-                onChange={(event) =>
-                  (({ type, value: shortcutKey }) => {
+                onChange={(event) => {
+                  const updateShortcut = ({ type, value: shortcutKey }) => {
                     setKeyboardShortcuts((previousKeyboardShortcuts) => ({
                       ...previousKeyboardShortcuts,
                       [type]: shortcutKey,
                     }));
-                  })({
+                  };
+                  return updateShortcut({
                     type: item.field,
                     value: event.target.value,
-                  })
-                }
+                  });
+                }}
               >
                 <option value={""}>
                   <Trans id="EdQY6l" /* None */ />
@@ -133,11 +122,11 @@ export const SettingsShortcutsKeySelect = () => {
                     {letter}
                   </option>
                 ))}
-              </SelectField>
+              </SettingsShortcutsKeySelectFrame>
             </Fragment>
           ))}
-        </ResponsiveGrid>
-      </Stack>
+        </TwoColumnSetting>
+      </OpenSearchSection>
     </div>
   );
 };

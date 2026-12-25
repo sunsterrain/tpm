@@ -4,27 +4,29 @@ import {
   modelInputClasses,
   defaultApiEndpoints,
 } from "../../Models.jsx";
-import { HelpCircleOutlineIcon } from "../../icons/ReactIconsLargeSolidPack.jsx";
+
 import { v4 as uuidv4 } from "uuid";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
-import { Row } from "../../components/ui/Row.jsx";
+
 import { Text } from "../../components/ui/Text.jsx";
 import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 import { RequiredLabel } from "../../components/common/RequiredLabel.jsx";
 import { ModelFieldLabel } from "../../components/blocks/ModelFieldLabel.jsx";
+import { InlineHelpIcon } from "../../components/icons/InlineHelpIcon.jsx";
+import { MutedHintRow } from "../../components/layout/MutedHintRow.jsx";
 export function ModelApiOptions({
   apiType,
   setState,
-  setState2,
-  setState3,
-  setState4,
+  setFiltered,
+  setApiType,
+  setSupportedParameters,
   getParameterGroup,
   locked,
   showClaudeBedrockOption,
   getExamplePlaceholder,
   endpoint,
-  setState5,
+  setEndpoint,
   authType,
   _,
   filtered,
@@ -43,7 +45,7 @@ export function ModelApiOptions({
             const inputValue = event.target.value;
             if (inputValue === "bedrock-claude") {
               setState("aws-credentials");
-              setState2([
+              setFiltered([
                 {
                   id: uuidv4(),
                   key: "awsAccessKey",
@@ -63,7 +65,7 @@ export function ModelApiOptions({
             }
             if (inputValue === "gemini") {
               setState("api-key-header");
-              setState2([
+              setFiltered([
                 {
                   id: uuidv4(),
                   key: "apiKey",
@@ -71,8 +73,8 @@ export function ModelApiOptions({
                 },
               ]);
             }
-            setState3(inputValue);
-            setState4(getParameterGroup(inputValue));
+            setApiType(inputValue);
+            setSupportedParameters(getParameterGroup(inputValue));
           }}
           disabled={locked}
           required={true}
@@ -103,13 +105,13 @@ export function ModelApiOptions({
             className={modelInputClasses}
             value={endpoint}
             autoComplete="off"
-            onChange={(event) => setState5(event.target.value)}
+            onChange={(event) => setEndpoint(event.target.value)}
             disabled={locked}
             required={true}
           />
           {defaultApiEndpoints[apiType] ? (
-            <Row mt="2" align="start" gap="1.5" textSize="xs" tone="grayMuted">
-              <HelpCircleOutlineIcon className="h-3.5 w-3.5 mt-[1px] flex-shrink-0" />
+            <MutedHintRow>
+              <InlineHelpIcon />
               <p className="break-all">
                 <Trans
                   id="nE7Ohu"
@@ -118,7 +120,7 @@ export function ModelApiOptions({
                   }}
                 />
               </p>
-            </Row>
+            </MutedHintRow>
           ) : null}
         </div>
       ) : null}
@@ -134,7 +136,7 @@ export function ModelApiOptions({
             const inputValue = event.target.value;
             setState(inputValue);
             if (inputValue === "api-key-header") {
-              setState2([
+              setFiltered([
                 {
                   id: uuidv4(),
                   key: "Authorization",
@@ -142,7 +144,7 @@ export function ModelApiOptions({
                 },
               ]);
             } else if (inputValue === "aws-credentials") {
-              setState2([
+              setFiltered([
                 {
                   id: uuidv4(),
                   key: "awsAccessKey",
@@ -200,20 +202,20 @@ export function ModelApiOptions({
               className={modelInputClasses}
               value={filtered[0]?.key || ""}
               onChange={(event) => {
-                const items = [...filtered];
-                if (items[0]) {
-                  items[0] = {
-                    ...items[0],
+                const filteredCopy = [...filtered];
+                if (filteredCopy[0]) {
+                  filteredCopy[0] = {
+                    ...filteredCopy[0],
                     key: event.target.value,
                   };
                 } else {
-                  items[0] = {
+                  filteredCopy[0] = {
                     id: uuidv4(),
                     key: event.target.value,
                     value: "",
                   };
                 }
-                setState2(items);
+                setFiltered(filteredCopy);
               }}
               disabled={locked}
             />
@@ -228,20 +230,20 @@ export function ModelApiOptions({
               className={modelInputClasses}
               value={filtered[0]?.value}
               onChange={(event) => {
-                const items = [...filtered];
-                if (items[0]) {
-                  items[0] = {
-                    ...items[0],
+                const filteredCopy = [...filtered];
+                if (filteredCopy[0]) {
+                  filteredCopy[0] = {
+                    ...filteredCopy[0],
                     value: event,
                   };
                 } else {
-                  items[0] = {
+                  filteredCopy[0] = {
                     id: uuidv4(),
                     key: "Authorization",
                     value: event,
                   };
                 }
-                setState2(items);
+                setFiltered(filteredCopy);
               }}
               disabled={locked}
             />
@@ -263,7 +265,7 @@ export function ModelApiOptions({
                 filtered.find((item) => item.key === "awsAccessKey")?.value
               }
               onChange={(event) => {
-                setState2(
+                setFiltered(
                   filtered.map((item) =>
                     item.key === "awsAccessKey"
                       ? {
@@ -291,7 +293,7 @@ export function ModelApiOptions({
                 filtered.find((item) => item.key === "awsSecretKey")?.value
               }
               onChange={(event) => {
-                setState2(
+                setFiltered(
                   filtered.map((item) =>
                     item.key === "awsSecretKey"
                       ? {
@@ -316,7 +318,7 @@ export function ModelApiOptions({
               className={modelInputClasses}
               value={filtered.find((item) => item.key === "awsRegion")?.value}
               onChange={(event) => {
-                setState2(
+                setFiltered(
                   filtered.map((item) =>
                     item.key === "awsRegion"
                       ? {

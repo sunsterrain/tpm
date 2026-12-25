@@ -5,13 +5,18 @@ import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { Trans } from "@lingui/react";
 import { ComposerTextArea } from "../ChatComposerViews/ComposerTextArea.jsx";
 import { ChatInputActions } from "./ChatInputActions.jsx";
-import { Box } from "../../components/ui/Box.jsx";
+
+import {
+  EnterMessageTip,
+  EnterMessageTipArrow,
+  EnterMessageTipBubble,
+} from "./InputRowElements.jsx";
 export function InputRow({
   allowChangeModel,
   allowToShowCostEstimation,
   appendReplyAndSubmit,
   buttonRef,
-  buttonRef2,
+  characterListButtonRef,
   selectModel,
   focusTextInput,
   ensureReadyToSend,
@@ -42,19 +47,19 @@ export function InputRow({
   fontSize2: fontSize,
   handleMessageContentUpdate,
   cancelEditing,
-  handleThemedButtonClick2,
+  stopGenerators,
   handleAttachmentsParsed,
   handleSelected,
-  setEnabled,
+  setEnabled: setEnableKB,
   hiddenInputActions,
   inert,
   isChatFeatureEnabledResult3: isChatFeatureEnabledResult,
-  isChatFeatureEnabledResult4,
+  isChatFeatureEnabledResult: isChatFeatureEnabledResult4,
   hasDraftContent,
-  hasOutputSettings: isMissing2,
+  hasOutputSettings,
   shouldShowDraftEditorButton,
-  canUseOwnKeys: isMissing6,
-  canToggleThinking: isMissing8,
+  canUseOwnKeys,
+  canToggleThinking,
   isNewChat,
   supportedReasoningEfforts,
   loading,
@@ -83,11 +88,11 @@ export function InputRow({
   setIsInputMultiline,
   setHiddenInputActions,
   setIsOpen,
-  setIsOpen6,
+  setIsPromptPreviewOpen,
   setOpenEditorClicked,
   setSelectedPrompt,
   setDraftAttachments,
-  showEstimatedCost2: showEstimatedCost,
+  showEstimatedCost,
   showFirstMsgTooltip,
   sidebarOpen,
   draftAttachments,
@@ -107,31 +112,14 @@ export function InputRow({
       className={joinClassNames()}
     >
       {showFirstMsgTooltip ? (
-        <Box
-          position="absolute"
-          layer="100"
-          className="up-down-animation -top-14 start-1/3"
-        >
-          <Box
-            position="relative"
-            rounded="xl"
-            px="5"
-            py="3"
-            tone="white"
-            fill="accent"
-            layer="50"
-          >
+        <EnterMessageTip>
+          <EnterMessageTipBubble>
             <Paragraph scale="sm" weight="medium">
               <Trans id="irQm94" /* Enter your message here */ />
             </Paragraph>
-            <Box
-              box="3"
-              position="absolute"
-              fill="accent"
-              className="-bottom-1 left-1/2 -translate-x-1/2 transform rotate-45"
-            />
-          </Box>
-        </Box>
+            <EnterMessageTipArrow />
+          </EnterMessageTipBubble>
+        </EnterMessageTip>
       ) : null}
       <ComposerTextArea
         inert={inert}
@@ -152,14 +140,14 @@ export function InputRow({
         fallbackCharacter={fallbackCharacter}
         chatFeatures={chatFeatures}
         orgForcedCharacter={orgForcedCharacter}
-        hasOutputEffect={isMissing2}
+        hasOutputEffect={hasOutputSettings}
         hiddenInputActions={hiddenInputActions}
         setHiddenInputActions={setHiddenInputActions}
-        showKBToggle={isMissing6}
-        showThinkingToggle={isMissing8}
+        showKBToggle={canUseOwnKeys}
+        showThinkingToggle={canToggleThinking}
         modelInfo={modelInfo}
         enableKB={enableKB}
-        setEnabled={setEnabled}
+        setEnabled={setEnableKB}
         activeThinkingOptions={activeThinkingOptions}
         supportedReasoningEfforts={supportedReasoningEfforts}
         updateThinkingOptions={updateThinkingOptions}
@@ -174,7 +162,7 @@ export function InputRow({
         selectPrompt={selectPrompt}
         setIsPromptLibraryOpen={setIsPromptLibraryOpen}
         setSelectedPrompt={setSelectedPrompt}
-        setIsOpen={setIsOpen6}
+        setIsOpen={setIsPromptPreviewOpen}
         textInputRef={textInputRef}
         setIsInputMultiline={setIsInputMultiline}
         onNotification={onNotification}
@@ -186,14 +174,14 @@ export function InputRow({
         saveEditedMessage={saveEditedMessage}
         content={content}
         enterToSend={enterToSend}
-        isMissing={hasDraftContent}
+        hasDraftContent={hasDraftContent}
         loading={loading}
         handleEditMessage={handleEditMessage}
         messages={messages}
         cancelEditing={cancelEditing}
         isNewChat={isNewChat}
         onNewChatRequested={onNewChatRequested}
-        handleThemedButtonClick2={handleThemedButtonClick2}
+        stopGenerators={stopGenerators}
         acceptAutocomplete={acceptAutocomplete}
         sidebarOpen={sidebarOpen}
         isChatFeatureEnabledResult={isChatFeatureEnabledResult4}
@@ -206,7 +194,7 @@ export function InputRow({
         allowToShowCostEstimation={allowToShowCostEstimation}
         appendReplyAndSubmit={appendReplyAndSubmit}
         buttonRef={buttonRef}
-        buttonRef2={buttonRef2}
+        characterListButtonRef={characterListButtonRef}
         selectModel={selectModel}
         focusTextInput={focusTextInput}
         ensureReadyToSend={ensureReadyToSend}
@@ -225,18 +213,18 @@ export function InputRow({
         isVoiceInputButtonOpen={isVoiceInputButtonOpen}
         handleMessageContentUpdate={handleMessageContentUpdate}
         cancelEditing={cancelEditing}
-        handleThemedButtonClick2={handleThemedButtonClick2}
+        stopGenerators={stopGenerators}
         handleAttachmentsParsed={handleAttachmentsParsed}
         handleSelected={handleSelected}
-        setEnableKB={setEnabled}
+        setEnableKB={setEnableKB}
         hiddenInputActions={hiddenInputActions}
         inert={inert}
-        isChatFeatureEnabledResult3={isChatFeatureEnabledResult}
+        isChatFeatureEnabledResult={isChatFeatureEnabledResult}
         hasDraftContent={hasDraftContent}
-        hasOutputSettings={isMissing2}
+        hasOutputSettings={hasOutputSettings}
         shouldShowDraftEditorButton={shouldShowDraftEditorButton}
-        canUseOwnKeys={isMissing6}
-        canToggleThinking={isMissing8}
+        canUseOwnKeys={canUseOwnKeys}
+        canToggleThinking={canToggleThinking}
         supportedReasoningEfforts={supportedReasoningEfforts}
         loading={loading}
         messages={messages}
@@ -258,7 +246,7 @@ export function InputRow({
         setIsPromptLibraryOpen={setIsPromptLibraryOpen}
         setIsOpen={setIsOpen}
         setOpenEditorClicked={setOpenEditorClicked}
-        showEstimatedCost2={showEstimatedCost}
+        showEstimatedCost={showEstimatedCost}
         draftAttachments={draftAttachments}
         activeThinkingOptions={activeThinkingOptions}
         systemCharacters={systemCharacters}

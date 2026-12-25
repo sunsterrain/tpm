@@ -5,19 +5,16 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { Box } from "../components/ui/Box.jsx";
+
+import { ChangelogSkeletonList } from "./MessageSkeletonElements.jsx";
 export function MessageSkeleton({ visible, className }) {
   const joinClassNamesResult = joinClassNames(
     "rounded-full bg-slate-900/[0.08] dark:bg-white/[0.08]",
     visible ? "animate-skeleton-shimmer" : "",
   );
   return (
-    <Box
+    <ChangelogSkeletonList
       aria-hidden="true"
-      space="0.5"
-      transition="opacity"
-      clickThrough
-      duration="300"
       opacity={visible ? "full" : "none"}
       className={joinClassNames("motion-reduce:transition-none", className)}
     >
@@ -63,6 +60,6 @@ export function MessageSkeleton({ visible, className }) {
           </Row>
         </Stack>
       ))}
-    </Box>
+    </ChangelogSkeletonList>
   );
 }

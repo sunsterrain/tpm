@@ -3,9 +3,10 @@ import "../ChatPage.jsx";
 import { localizeExamplesFolderTitle } from "../chat/ExamplesFolderLocalization.jsx";
 import { AppDialog } from "../Dialog.jsx";
 import { Trans } from "@lingui/react";
-import { Stack } from "../components/ui/Stack.jsx";
+
 import { Column } from "../components/ui/Column.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import { FolderDeleteMessage } from "./FolderDeleteDialogElements.jsx";
 export function FolderDeleteDialog({
   open,
   setOpen,
@@ -70,9 +71,7 @@ export function FolderDeleteDialog({
             }}
           />
         </Text>
-        <Stack textAlign="center" textSize="sm" tone="gray" mb="4">
-          {message}
-        </Stack>
+        <FolderDeleteMessage>{message}</FolderDeleteMessage>
         <ThemedButton
           data-element-id="folder-delete-confirm-button"
           onClick={() => {

@@ -1,6 +1,6 @@
 import { ObjectPathPatcher } from "../ui/ObjectPathPatcher.jsx";
 import { useState } from "react";
-import { messageFWsBTs7 } from "../ChatPage.jsx";
+import { somethingWentWrongMessage } from "../ChatPage.jsx";
 import { ShareOutlineIcon } from "../icons/ReactIconsMediumPack.jsx";
 import {
   getBlobAsDataURL,
@@ -23,17 +23,47 @@ import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { ActionButton } from "../components/ui/ActionButton.jsx";
 import { LinkButton } from "../components/ui/LinkButton.jsx";
-import { Field } from "../components/ui/Field.jsx";
+
 import { Text } from "../components/ui/Text.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { List } from "../components/ui/List.jsx";
+import { BoldErrorMessage } from "../components/layout/BoldErrorMessage.jsx";
+import { RaisedTextField } from "../components/fields/RaisedTextField.jsx";
+import { ShareDoneHeading } from "../components/layout/ShareDoneHeading.jsx";
+function findPluginOfToolCall({ plugins, toolCall }) {
+  if (toolCall?.pluginUUID)
+    return plugins.find((plugin) => plugin.uuid === toolCall.pluginUUID);
+  const name = toolCall?.function?.name;
+  if (name)
+    return plugins.find((plugin) =>
+      Array.isArray(plugin.mcpDetails?.tools)
+        ? plugin.mcpDetails.tools.includes(name)
+        : plugin.id === name ||
+          getPluginFunctions(plugin).some(
+            (pluginFunction) => pluginFunction.openaiSpec?.name === name,
+          ),
+    );
+}
+
+function hidePluginUsageInMessages({ messages, plugins }) {
+  const filteredPlugins = (plugins || []).filter(Boolean);
+  return handleMessagesIsHiddenToolCall({
+    messages,
+    isHiddenToolCall: (toolCall) =>
+      !!findPluginOfToolCall({
+        plugins: filteredPlugins,
+        toolCall,
+      })?.hideUsageInUserConversation,
+  });
+}
+
 export function CloudShare({
   chatData,
   onOpenManageSharedLinks,
   showManageSharedLinks,
 }) {
-  const [state, setState] = useState(null);
+  const [responseData, setResponseData] = useState(null);
   const [isShareLinkCopied, setIsShareLinkCopied] = useState(false);
   const [isDeleteLinkCopied, setIsDeleteLinkCopied] = useState(false);
   const [isSharing, setIsSharing] = useState(false);
@@ -50,35 +80,7 @@ export function CloudShare({
         chatRuntimeContext.serverHostConfig?.orgURL,
       );
       const cloneValueResult = cloneValue(chatData);
-      cloneValueResult.messages = (({ messages, plugins }) => {
-        let filteredPlugins;
-        return handleMessagesIsHiddenToolCall({
-          messages,
-          isHiddenToolCall:
-            ((filteredPlugins = (plugins || []).filter(Boolean)),
-            (toolCall) =>
-              !!(({ plugins, toolCall }) => {
-                if (toolCall?.pluginUUID)
-                  return plugins.find(
-                    (plugin) => plugin.uuid === toolCall.pluginUUID,
-                  );
-                const name = toolCall?.function?.name;
-                if (name)
-                  return plugins.find((plugin) =>
-                    Array.isArray(plugin.mcpDetails?.tools)
-                      ? plugin.mcpDetails.tools.includes(name)
-                      : plugin.id === name ||
-                        getPluginFunctions(plugin).some(
-                          (pluginFunction) =>
-                            pluginFunction.openaiSpec?.name === name,
-                        ),
-                  );
-              })({
-                plugins: filteredPlugins,
-                toolCall,
-              })?.hideUsageInUserConversation),
-        });
-      })({
+      cloneValueResult.messages = hidePluginUsageInMessages({
         messages: cloneValueResult.messages,
         plugins: allPlugins,
       });
@@ -141,17 +143,19 @@ export function CloudShare({
       }
       if (response.status >= 400) {
         const responseData = await response.json();
-        setUserMessage(responseData.userMessage || i18n._(messageFWsBTs7));
+        setUserMessage(
+          responseData.userMessage || i18n._(somethingWentWrongMessage),
+        );
         setIsSharing(false);
         return;
       }
       if (!response.ok) {
-        setUserMessage(i18n._(messageFWsBTs7));
+        setUserMessage(i18n._(somethingWentWrongMessage));
         setIsSharing(false);
         return;
       }
       const responseData = await response.json();
-      setState(responseData);
+      setResponseData(responseData);
       if (hasMissingAttachment) {
         toast(
           CoreI18n._({
@@ -160,7 +164,7 @@ export function CloudShare({
         );
       }
     } catch (error) {
-      setUserMessage(i18n._(messageFWsBTs7));
+      setUserMessage(i18n._(somethingWentWrongMessage));
       console.error(error);
     }
     setIsSharing(false);
@@ -168,11 +172,11 @@ export function CloudShare({
   const apiOrigin = getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL);
   return (
     <div>
-      {state ? (
+      {responseData ? (
         <div className={""}>
-          <Stack my="4" textSize="lg" textAlign="center" weight="bold">
+          <ShareDoneHeading>
             <Trans id="Uautv5" /* 🎉 It's done! */ />
-          </Stack>
+          </ShareDoneHeading>
           {showManageSharedLinks ? (
             <Stack my="4" textAlign="start">
               <Trans
@@ -212,25 +216,23 @@ export function CloudShare({
                   : ""}
               </div>
             </SplitRow>
-            <Field
+            <RaisedTextField
               data-element-id="cloud-share-share-link-input"
               onClick={() => {
                 setIsShareLinkCopied(true);
-                navigator.clipboard?.writeText(apiOrigin + state.shareLink);
+                navigator.clipboard?.writeText(
+                  apiOrigin + responseData.shareLink,
+                );
               }}
-              variant="raisedLight"
-              scale="field"
-              rounded="md"
-              layout="none"
-              value={apiOrigin + state.shareLink}
+              value={apiOrigin + responseData.shareLink}
               readOnly={true}
             />
           </Stack>
           <Stack my="4">
             <SplitRow>
-              <Stack textSize="sm" weight="semibold" my="2" tone="error">
+              <BoldErrorMessage>
                 <Trans id="J5C0cq" /* To delete the link above, go here: */ />
-              </Stack>
+              </BoldErrorMessage>
               <div>
                 {isDeleteLinkCopied
                   ? CoreI18n._({
@@ -239,17 +241,15 @@ export function CloudShare({
                   : ""}
               </div>
             </SplitRow>
-            <Field
+            <RaisedTextField
               data-element-id="cloud-share-delete-link-input"
               onClick={() => {
                 setIsDeleteLinkCopied(true);
-                navigator.clipboard?.writeText(apiOrigin + state.deleteLink);
+                navigator.clipboard?.writeText(
+                  apiOrigin + responseData.deleteLink,
+                );
               }}
-              variant="raisedLight"
-              scale="field"
-              rounded="md"
-              layout="none"
-              value={apiOrigin + state.deleteLink}
+              value={apiOrigin + responseData.deleteLink}
               readOnly={true}
             />
           </Stack>
@@ -301,11 +301,7 @@ export function CloudShare({
               />
             </Stack>
           </List>
-          {userMessage && (
-            <Stack tone="error" textSize="sm" weight="semibold" my="2">
-              {userMessage}
-            </Stack>
-          )}
+          {userMessage && <BoldErrorMessage>{userMessage}</BoldErrorMessage>}
           <CenteredRow>
             <FieldLabel layout="rowStart" gap="2">
               <input

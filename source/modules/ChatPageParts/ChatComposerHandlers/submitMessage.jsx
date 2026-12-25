@@ -54,7 +54,7 @@ export async function submitMessage({
     });
     return;
   }
-  let items = [];
+  let queuedMessages = [];
   let callback36ResultContent = content;
   const mapped = draftAttachments.map((block) =>
     createMessageBlock({
@@ -67,7 +67,7 @@ export async function submitMessage({
   const mapped2 = mapped.map(toAttachmentReference);
   const splitQueuedContentResult = splitQueuedContent(content);
   if (isMessageSplitEnabled && splitQueuedContentResult.queueItems.length) {
-    items = splitQueuedContentResult.queueItems.map((queueItem) => ({
+    queuedMessages = splitQueuedContentResult.queueItems.map((queueItem) => ({
       content: [
         {
           type: "text",
@@ -109,7 +109,7 @@ export async function submitMessage({
     };
   }
   appendReplyAndSubmit(message, {
-    queuedMessages: items,
+    queuedMessages,
     attachments: mapped,
   });
   if (isDraftEditorOpen) {

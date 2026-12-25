@@ -35,12 +35,19 @@ import { i18n as CoreI18n } from "@lingui/core";
 import { ChatBubbleIcon } from "./ChatBubbleIcon.jsx";
 import { ChangelogButton } from "./ChangelogButton.jsx";
 import { WorkspaceProfileButton } from "./WorkspaceProfileButton.jsx";
-import { Button } from "../components/ui/Button.jsx";
+
 import { Row } from "../components/ui/Row.jsx";
 import { CoverImage } from "../components/common/CoverImage.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
-import { Text } from "../components/ui/Text.jsx";
+
+import {
+  NewChatRow,
+  NewChatSection,
+  WorkspaceExpandButton,
+  WorkspaceLogoButtonCompactButton,
+  WorkspaceLogoFrame,
+  WorkspaceTabLabel,
+} from "./WorkspaceBarElements.jsx";
 export function WorkspaceBar({
   onNewChatRequested,
   expandedMode = true,
@@ -91,16 +98,12 @@ export function WorkspaceBar({
   }) => {
     const Icon = (active && activeIcon) || icon;
     return (
-      <Button
+      <WorkspaceExpandButton
         data-element-id={elementID}
         data-tooltip-id="global"
         data-tooltip-content={expandedMode ? undefined : label}
         data-tooltip-place={inlineEndPlace}
         aria-label={expandedMode ? undefined : label}
-        transition="colors"
-        cursor="default"
-        noShrink
-        noOutline
         hidden={hidden}
         className={joinClassNames(
           "items-center",
@@ -125,12 +128,7 @@ export function WorkspaceBar({
           )}
         />
         {expandedMode ? (
-          <Text
-            layout="center"
-            noShrink
-            nowrap
-            fullWidth
-            overflowHidden
+          <WorkspaceTabLabel
             weight={active ? "semibold" : "normal"}
             className={joinClassNames(
               "mx-auto self-stretch leading-4 text-ellipsis md:w-[58px]",
@@ -138,9 +136,9 @@ export function WorkspaceBar({
             )}
           >
             {label}
-          </Text>
+          </WorkspaceTabLabel>
         ) : null}
-      </Button>
+      </WorkspaceExpandButton>
     );
   };
   return (
@@ -171,31 +169,20 @@ export function WorkspaceBar({
           : "hidden md:flex cursor-e-resize md:pt-2 md:pb-0.5 ",
       )}
     >
-      <Row
+      <NewChatRow
         style={{
           msOverflowStyle: "none",
           scrollbarWidth: "none",
         }}
-        justify="start"
-        grow
-        overflow="xAuto"
-        className="fade-right-edge scrollbar-hide sm:block"
       >
-        <Stack
-          layout="row"
-          align="center"
-          justify="start"
-          gap="1"
-          fullWidth
-          fullHeight
-          pe="5"
+        <NewChatSection
           className={joinClassNames(
             "min-w-max md:flex-col sm:pe-0",
             expandedMode ? "md:gap-2" : "",
           )}
         >
           {expandedMode ? null : (
-            <Button
+            <WorkspaceLogoButtonCompactButton
               data-element-id="workspace-logo-button-compact"
               onClick={() => {
                 if (currentTab !== "chat") {
@@ -204,13 +191,6 @@ export function WorkspaceBar({
                   onOpenSidebar?.();
                 }
               }}
-              rounded="tenPx"
-              layout="rowCenter"
-              transition="colors"
-              box="9"
-              cursor="default"
-              noShrink
-              noOutline
               className={joinClassNames(
                 "mb-4",
                 resolvedSidebarTheme === "always-dark"
@@ -219,13 +199,7 @@ export function WorkspaceBar({
               )}
             >
               {currentTab === "chat" ? (
-                <Text
-                  box="7"
-                  rounded="lg"
-                  overflowHidden
-                  shrinkNone
-                  className="group-hover:hidden"
-                >
+                <WorkspaceLogoFrame>
                   {hostConfig.logoURL ? (
                     <CoverImage
                       src={
@@ -239,7 +213,7 @@ export function WorkspaceBar({
                   ) : (
                     <CoverImage src="/logo.png" alt="TypingMind" />
                   )}
-                </Text>
+                </WorkspaceLogoFrame>
               ) : null}
               {currentTab === "chat" ? (
                 <OutdentListIcon
@@ -260,7 +234,7 @@ export function WorkspaceBar({
                   )}
                 />
               )}
-            </Button>
+            </WorkspaceLogoButtonCompactButton>
           )}
           {renderButton({
             icon: PlusIcon,
@@ -387,8 +361,8 @@ export function WorkspaceBar({
             active: currentTab === "settings",
             elementID: "workspace-tab-settings",
           })}
-        </Stack>
-      </Row>
+        </NewChatSection>
+      </NewChatRow>
       <Row noShrink gap="1" className="md:flex-col">
         <ChangelogButton
           showChangelog={showChangelog}

@@ -1,6 +1,6 @@
 import { ConfirmationButton } from "../ui/ConfirmationButton.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import { messageFWsBTs6 } from "../ChatPage.jsx";
+import { somethingWentWrongMessage } from "../ChatPage.jsx";
 import { SmallCloseIcon } from "../icons/ReactIconsFiveGlyphPack.jsx";
 import { AppDialog } from "../Dialog.jsx";
 import { shareTypes, getApiOrigin } from "../ChatUtilities.jsx";
@@ -11,10 +11,10 @@ import { toast } from "react-hot-toast";
 import { i18n as CoreI18n } from "@lingui/core";
 import { useEffect, useMemo, useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
-import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+
 import { Row } from "../components/ui/Row.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
-import { Button } from "../components/ui/Button.jsx";
+
 import { Text } from "../components/ui/Text.jsx";
 import { InlineRow } from "../components/ui/InlineRow.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
@@ -24,16 +24,29 @@ import { RelativePaddedCell } from "../components/common/RelativePaddedCell.jsx"
 import { NarrowTableCell } from "../components/common/NarrowTableCell.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
 import { ChevronDownIcon } from "@heroicons/react/20/solid";
-import { Anchor } from "../components/ui/Anchor.jsx";
-import { Box } from "../components/ui/Box.jsx";
-import { TableCell } from "../components/ui/TableCell.jsx";
-import { TableHeader } from "../components/ui/TableHeader.jsx";
+
+import { CenteredErrorNote } from "../components/layout/CenteredErrorNote.jsx";
+import { CenteredLoadingArea } from "../components/layout/CenteredLoadingArea.jsx";
+import { GrayTableCell } from "../components/common/GrayTableCell.jsx";
+import { LoadingOverlay } from "../components/layout/LoadingOverlay.jsx";
+import { SharedLinksHeaderCell } from "../components/common/SharedLinksHeaderCell.jsx";
+import { TableRowCheckbox } from "../components/fields/TableRowCheckbox.jsx";
+import {
+  ManageSharedLinksClearSelectionButton,
+  ManageSharedLinksItemOpenLink,
+  ManageSharedLinksTypeTab,
+  SelectedLinksRow,
+  SharedLinksLoadingOverlay,
+  SharedLinksTable,
+  SharedLinksTabs,
+  SharedLinksToolbar,
+} from "./ManageSharedLinksElements.jsx";
 export function ManageSharedLinks({ open, setOpen, initialType }) {
   const { i18n } = useLingui();
   const chatRuntimeContext = useChatRuntimeContext();
   const [isDisabled, setIsDisabled] = useState(false);
   const [isBusy, setIsBusy] = useState(false);
-  const [state, setState] = useState(null);
+  const [errorMessage, setErrorMessage] = useState(null);
   const [linksByType, setLinksByType] = useState({
     [shareTypes.CHAT]: [],
     [shareTypes.PLUGIN]: [],
@@ -51,7 +64,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
     const loadSharedLinks = async () => {
       try {
         setIsDisabled(true);
-        setState(null);
+        setErrorMessage(null);
         const response = await fetch(
           getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
             `/api/shared-links?type=${character}`,
@@ -63,13 +76,13 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
           },
         );
         if (!response.ok) throw Error("Error on getting shared links");
-        const data = await response.json();
+        const json = await response.json();
         setLinksByType((previousRecord) => ({
           ...previousRecord,
-          [character]: data,
+          [character]: json,
         }));
       } catch (error) {
-        setState(i18n._(messageFWsBTs6));
+        setErrorMessage(i18n._(somethingWentWrongMessage));
         console.error("Error on getting shared links", error);
       } finally {
         setSelectedIDs({});
@@ -107,7 +120,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
   };
   const _ = async ({ ids, isDeleteAll }) => {
     setIsBusy(true);
-    setState(null);
+    setErrorMessage(null);
     try {
       const response = await fetch(
         getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
@@ -126,13 +139,13 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
         },
       );
       if (!response.ok) {
-        setState(i18n._(messageFWsBTs6));
+        setErrorMessage(i18n._(somethingWentWrongMessage));
         return;
       }
-      const data = await response.json();
+      const json = await response.json();
       setLinksByType((previousRecord) => ({
         ...previousRecord,
-        [character]: data,
+        [character]: json,
       }));
       toast.success(
         CoreI18n._({
@@ -140,7 +153,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
         }),
       );
     } catch (error) {
-      setState(i18n._(messageFWsBTs6));
+      setErrorMessage(i18n._(somethingWentWrongMessage));
       console.error(error);
     } finally {
       setIsBusy(false);
@@ -188,37 +201,10 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
       position="top"
       closeButtonClassName={isBusy ? "opacity-50" : ""}
     >
-      {isBusy && (
-        <Stack
-          edges="topStart"
-          layout="row"
-          align="center"
-          justify="center"
-          fullWidth
-          position="absolute"
-          fullHeight
-          fill="black"
-          layer="10"
-          className="bg-opacity-5"
-        />
-      )}
-      <Row
-        fullWidth
-        mb="4"
-        mt="6"
-        opacity={isBusy ? "muted" : undefined}
-        align="none"
-      >
+      {isBusy && <SharedLinksLoadingOverlay />}
+      <SharedLinksToolbar opacity={isBusy ? "muted" : undefined}>
         <Stack mx="auto" overflow="hidden">
-          <Row
-            align="start"
-            justify="start"
-            gap="2"
-            overflow="auto"
-            nowrap
-            pt="1"
-            pb="3"
-          >
+          <SharedLinksTabs>
             {[
               {
                 label: <Trans id="8Q-lLG" /* Chats */ />,
@@ -237,20 +223,10 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                 value: shareTypes.ARTIFACT,
               },
             ].map((item) => (
-              <Button
+              <ManageSharedLinksTypeTab
                 data-element-id="manage-shared-links-type-tab"
                 data-element-key={item.value}
                 onClick={() => setCharacter(item.value)}
-                rounded="md"
-                layout="inlineRow"
-                gap="2"
-                transition="colors"
-                scale="sm"
-                padding="cozy"
-                border
-                focusOutline="none"
-                w="fit"
-                justify="between"
                 className={joinClassNames(
                   "disabled:pointer-events-none",
                   character === item.value
@@ -263,16 +239,12 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                 <InlineRow justify="center" gap="2">
                   {item.label}
                 </InlineRow>
-              </Button>
+              </ManageSharedLinksTypeTab>
             ))}
-          </Row>
+          </SharedLinksTabs>
         </Stack>
-      </Row>
-      {state && (
-        <Stack textSize="sm" textAlign="center" tone="error" my="4">
-          {state}
-        </Stack>
-      )}
+      </SharedLinksToolbar>
+      {errorMessage && <CenteredErrorNote>{errorMessage}</CenteredErrorNote>}
       {items.length > 0 ? (
         <div className={joinClassNames(isBusy ? "opacity-70" : "")}>
           <SplitRow>
@@ -294,27 +266,18 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                   )}
                 </Row>
               </Row>
-              <Row
-                rounded="full"
-                textSize="sm"
-                px="2"
-                py="1.5"
-                fill="grayMist"
+              <SelectedLinksRow
                 className={joinClassNames(
                   "dark:bg-zinc-700",
                   length > 0 ? "opacity-1" : "opacity-0 pointer-events-none",
                 )}
               >
-                <Box
+                <ManageSharedLinksClearSelectionButton
                   data-element-id="manage-shared-links-clear-selection-button"
-                  rounded="full"
-                  cursor="pointer"
-                  me="1"
-                  className="hover:bg-gray-200 dark:hover:bg-zinc-600"
                   onClick={() => updateRecord(false)}
                 >
                   <SmallCloseIcon className="text-gray-500 dark:text-zinc-100 w-6 h-6" />
-                </Box>
+                </ManageSharedLinksClearSelectionButton>
                 <Paragraph tone="captionGray" className="dark:text-zinc-100">
                   <Trans
                     id="7HsnfO"
@@ -348,7 +311,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                     <Trans id="cnGeoo" /* Delete */ />
                   </ConfirmationButton>
                 )}
-              </Row>
+              </SelectedLinksRow>
             </Row>
             <SplitRow>
               <ConfirmationButton
@@ -367,29 +330,20 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
             </SplitRow>
           </SplitRow>
           <Stack overflow="auto" mt="3">
-            <table className="w-full min-w-[540px] divide-y divide-gray-300 dark:divide-gray-600">
+            <SharedLinksTable>
               <thead>
                 <tr>
                   <RelativePaddedHeaderCell scope="col">
-                    <input
+                    <TableRowCheckbox
                       data-element-id="manage-shared-links-select-all-checkbox"
                       type="checkbox"
-                      className="absolute start-4 top-1/2 -mt-2 h-4 w-4 rounded border-gray-300 text-blue-500 focus:ring-blue-500"
                       checked={length === items.length}
                       onChange={(event) => {
                         updateRecord(event.target.checked);
                       }}
                     />
                   </RelativePaddedHeaderCell>
-                  <TableHeader
-                    scope="col"
-                    tone="grayStrong"
-                    scale="sm"
-                    weight="semibold"
-                    layout="start"
-                    px="3"
-                    className="py-3.5"
-                  >
+                  <SharedLinksHeaderCell scope="col" className="py-3.5">
                     <button
                       data-element-id="manage-shared-links-sort-title-button"
                       type="button"
@@ -412,14 +366,9 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                         />
                       </span>
                     </button>
-                  </TableHeader>
-                  <TableHeader
+                  </SharedLinksHeaderCell>
+                  <SharedLinksHeaderCell
                     scope="col"
-                    tone="grayStrong"
-                    scale="sm"
-                    weight="semibold"
-                    layout="start"
-                    px="3"
                     className="py-3.5 w-[182px]"
                   >
                     <button
@@ -444,7 +393,7 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                         />
                       </span>
                     </button>
-                  </TableHeader>
+                  </SharedLinksHeaderCell>
                   <RelativeHeaderCell scope="col" />
                 </tr>
               </thead>
@@ -463,10 +412,9 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                     key={item.id}
                   >
                     <RelativePaddedCell>
-                      <input
+                      <TableRowCheckbox
                         data-element-id="manage-shared-links-item-checkbox"
                         type="checkbox"
-                        className="absolute start-4 top-1/2 -mt-2 h-4 w-4 rounded border-gray-300 text-blue-500 focus:ring-blue-500"
                         checked={selectedIDs[item.id]}
                         onChange={(event) => {
                           event.stopPropagation();
@@ -474,24 +422,18 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                         }}
                       />
                     </RelativePaddedCell>
-                    <TableCell tone="captionGray" scale="sm" px="3" py="4">
+                    <GrayTableCell>
                       <Paragraph tone="grayStrong" weight="medium">
                         {item.title}
                       </Paragraph>
-                    </TableCell>
-                    <TableCell
-                      tone="captionGray"
-                      scale="sm"
-                      nowrap
-                      px="3"
-                      py="4"
-                    >
+                    </GrayTableCell>
+                    <GrayTableCell nowrap>
                       {new Date(item.createdAt).toLocaleString()}
-                    </TableCell>
+                    </GrayTableCell>
                     <NarrowTableCell>
                       <Row justify="end" spaceX="4">
                         <div>
-                          <Anchor
+                          <ManageSharedLinksItemOpenLink
                             data-element-id="manage-shared-links-item-open-link"
                             href={
                               character === shareTypes.CHAT
@@ -502,28 +444,17 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                                     ? `/artifacts/${item.id}`
                                     : `/plugins/${item.id}`
                             }
-                            layout="row"
-                            tone="accentLight"
-                            weight="semibold"
-                            gap="1"
-                            justify="center"
-                            underlineOnHover
                             target="_blank"
                             onClick={(event) => event.stopPropagation()}
                           >
                             <Trans id="LuXP9q" /* Access */ />
-                          </Anchor>
+                          </ManageSharedLinksItemOpenLink>
                         </div>
                         <Stack position="relative">
                           {id === item.id && (
-                            <CenteredRow
-                              fullWidth
-                              position="absolute"
-                              fullHeight
-                              edges="topStart"
-                            >
+                            <LoadingOverlay>
                               <LoadingSpinner />
-                            </CenteredRow>
+                            </LoadingOverlay>
                           )}
                           <ConfirmationButton
                             data-element-id="manage-shared-links-item-delete-button"
@@ -547,14 +478,14 @@ export function ManageSharedLinks({ open, setOpen, initialType }) {
                   </tr>
                 ))}
               </tbody>
-            </table>
+            </SharedLinksTable>
           </Stack>
         </div>
-      ) : isDisabled || state ? (
-        state ? null : (
-          <Stack pt="8" pb="8" layout="row" align="center" justify="center">
+      ) : isDisabled || errorMessage ? (
+        errorMessage ? null : (
+          <CenteredLoadingArea>
             <LoadingSpinner />
-          </Stack>
+          </CenteredLoadingArea>
         )
       ) : (
         <Stack pb="8" pt="8" textAlign="center">

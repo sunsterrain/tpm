@@ -2,19 +2,19 @@ import { v4 as uuidv4 } from "uuid";
 import { checkEndpointReachability } from "../../providers/EndpointReachabilityCheck.jsx";
 export async function importModelJson({
   _,
-  callback5: hasAWSCredentials,
-  callback6: runModelTest,
+  hasAWSCredentials,
+  runModelTest,
   customModelTestingOptions,
   runTestFromServer,
-  setText2: setText,
+  setSelectedTabID,
   showPricingInput,
   id,
   apiType,
-  value5: jsonText,
+  jsonText,
 }) {
   let modelInfo = customModelTestingOptions;
   if (id === "import-json") {
-    (modelInfo = ((json) => {
+    const parseModelJSON = (json) => {
       if (!json || json.length < 1)
         throw Error(
           _({
@@ -60,7 +60,7 @@ export async function importModelJson({
         parsedJson.headerRows &&
         parsedJson.headerRows.length > 0 &&
         !parsedJson.headerRows.every((headerRow) =>
-          headerKeys.every((item) => item in headerRow),
+          headerKeys.every((headerKey) => headerKey in headerRow),
         )
       )
         throw Error(
@@ -72,7 +72,7 @@ export async function importModelJson({
         parsedJson.bodyRows &&
         parsedJson.bodyRows.length > 0 &&
         !parsedJson.bodyRows.every((bodyRow) =>
-          bodyKeys.every((item) => item in bodyRow),
+          bodyKeys.every((bodyKey) => bodyKey in bodyRow),
         )
       )
         throw Error(
@@ -90,7 +90,8 @@ export async function importModelJson({
           }),
         );
       return parsedJson;
-    })(jsonText)).id = uuidv4();
+    };
+    (modelInfo = parseModelJSON(jsonText)).id = uuidv4();
     modelInfo.skipAPIKey = true;
     if (!showPricingInput) {
       delete modelInfo.pricePerMillionTokens;
@@ -152,7 +153,7 @@ export async function importModelJson({
     endpoint &&
     (await checkEndpointReachability(endpoint)).isCORSBlocked
   ) {
-    setText("advanced");
+    setSelectedTabID("advanced");
     throw Object.assign(
       Error(
         _({

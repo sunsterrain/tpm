@@ -57,11 +57,11 @@ export function useChatComposerRenderAvatar({
   );
   const toolInfoLookup = useCallback(
     (id) =>
-      availablePlugins.find((item) =>
-        Array.isArray(item.mcpDetails?.tools)
-          ? item.mcpDetails.tools.some((tool) => tool === id)
-          : item.id === id ||
-            getPluginFunctions(item).some(
+      availablePlugins.find((availablePlugin) =>
+        Array.isArray(availablePlugin.mcpDetails?.tools)
+          ? availablePlugin.mcpDetails.tools.some((tool) => tool === id)
+          : availablePlugin.id === id ||
+            getPluginFunctions(availablePlugin).some(
               (pluginFunction) => pluginFunction.openaiSpec?.name === id,
             ),
       ),
@@ -70,18 +70,20 @@ export function useChatComposerRenderAvatar({
   const lookupPluginByCallParam = useCallback(
     (toolCall) =>
       toolCall.pluginUUID
-        ? availablePlugins.find((item) => item.uuid === toolCall.pluginUUID)
+        ? availablePlugins.find(
+            (availablePlugin) => availablePlugin.uuid === toolCall.pluginUUID,
+          )
         : toolCall.function
-          ? availablePlugins.find((item) =>
-              Array.isArray(item.mcpDetails?.tools)
-                ? item.mcpDetails.tools.some(
+          ? availablePlugins.find((availablePlugin) =>
+              Array.isArray(availablePlugin.mcpDetails?.tools)
+                ? availablePlugin.mcpDetails.tools.some(
                     (tool) => tool === toolCall.function.name,
                   )
-                : !!getPluginFunctions(item).some(
+                : !!getPluginFunctions(availablePlugin).some(
                     (pluginFunction) =>
                       pluginFunction.openaiSpec?.name ===
                       toolCall.function.name,
-                  ) || item.id === toolCall.function.name,
+                  ) || availablePlugin.id === toolCall.function.name,
             )
           : undefined,
     [availablePlugins],

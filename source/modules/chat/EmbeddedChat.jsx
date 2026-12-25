@@ -9,16 +9,23 @@ import {
   BroomIcon,
 } from "../state/ScreenWakeLockAndIcon.jsx";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { tryParseJson, o_ as ChatUtilities_o_ } from "../ChatUtilities.jsx";
+import { tryParseJson, getPluginResponseData } from "../ChatUtilities.jsx";
 import { v4 as uuidv4 } from "uuid";
 import { ModelSelector } from "../providers/ModelSelector.jsx";
 import { PluginIcon } from "../plugins/PluginIcon.jsx";
 import { DocumentUploadAndTextInput } from "../attachments/DocumentUploadAndTextInput.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Column } from "../components/ui/Column.jsx";
+
 import { Row } from "../components/ui/Row.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
+import { ItalicEmptyNote } from "../components/layout/ItalicEmptyNote.jsx";
+import {
+  EmbeddedErrorBox,
+  EmbeddedMessages,
+  EmbeddedPluginLabel,
+  EnabledPluginsColumn,
+} from "./EmbeddedChatElements.jsx";
 function EmbeddedChat({
   plugins = [],
   pluginsUserSettings = {},
@@ -38,7 +45,7 @@ function EmbeddedChat({
   const { _ } = useLingui();
   const [model, setModel] = useState(defaultModel);
   const [isDisabled, setIsDisabled] = useState(false);
-  const [items, setItems] = useState([]);
+  const [addedMessages, setAddedMessages] = useState([]);
   const [attachmentRegistry, setAttachmentRegistry] = useState(
     initialAttachmentRegistry,
   );
@@ -87,7 +94,7 @@ function EmbeddedChat({
       cleanUpCallbacks.push(() => generator.off(eventName, eventHandler));
     }
     subscribe("messagesAdded", (addedMessages) => {
-      setItems((previousItems) => [...previousItems, ...addedMessages]);
+      setAddedMessages((previousItems) => [...previousItems, ...addedMessages]);
       scrollToBottom();
     });
     subscribe("closed", () => {
@@ -122,17 +129,19 @@ function EmbeddedChat({
   );
   const getToolResultMessage = useCallback(
     (toolCall) =>
-      items.find(
-        (item) => item.role === "tool" && item.tool_call_id === toolCall?.id,
+      addedMessages.find(
+        (addedMessage) =>
+          addedMessage.role === "tool" &&
+          addedMessage.tool_call_id === toolCall?.id,
       ),
-    [items],
+    [addedMessages],
   );
   const handleToolCallClick = useCallback(
     ({ toolCall }) => {
       const toolResultMessage = getToolResultMessage(toolCall);
       onToolCallDetailsClick?.({
         functionArguments: tryParseJson(toolCall.function.arguments),
-        toolResponse: ChatUtilities_o_(toolResultMessage),
+        toolResponse: getPluginResponseData(toolResultMessage),
         error:
           toolResultMessage?.format === "error"
             ? toolResultMessage.content ||
@@ -159,16 +168,12 @@ function EmbeddedChat({
           : undefined,
     [plugins],
   );
-  const found = items
+  const found = addedMessages
     .slice()
     .reverse()
-    .find((item) => item.role === "user");
+    .find((addedMessage) => addedMessage.role === "user");
   const columnNode = (
-    <Column
-      gap="4"
-      padding="4"
-      fullHeight
-      fill="glass"
+    <EnabledPluginsColumn
       line={withBorders ? "slateGlass" : undefined}
       rounded={withBorders ? "xl" : undefined}
       bordered={withBorders}
@@ -185,18 +190,10 @@ function EmbeddedChat({
               </Stack>
               <Row justify="start" gap="4" wrapItems>
                 {plugins.map((plugin) => (
-                  <Stack
-                    textSize="sm"
-                    tone="slateMuted"
-                    layout="inline"
-                    align="center"
-                    justify="start"
-                    gap="2"
-                    key={plugin.uuid}
-                  >
+                  <EmbeddedPluginLabel key={plugin.uuid}>
                     <PluginIcon plugin={plugin} />
                     <span>{plugin.title}</span>
-                  </Stack>
+                  </EmbeddedPluginLabel>
                 ))}
               </Row>
             </Stack>
@@ -219,7 +216,7 @@ function EmbeddedChat({
                   data-element-id="simple-chat-clear-context-button"
                   onClick={() => {
                     setChatID(uuidv4());
-                    setItems([]);
+                    setAddedMessages([]);
                     setErrorMessage("");
                     setIsDisabled(false);
                     generatorRef.current?.stop();
@@ -241,36 +238,20 @@ function EmbeddedChat({
           ) : null}
         </SplitRow>
       ) : null}
-      <Stack
-        ref={divRef}
-        maxWidth="2xl"
-        mx="auto"
-        fullWidth
-        extraClassName="flex-grow"
-        overflow="yAuto"
-        scrollbar
-      >
-        {items.length === 0 ? (
-          <Stack
-            textAlign="center"
-            tone="soft"
-            px="4"
-            pb="4"
-            pt="1"
-            extraClassName="italic"
-            textSize="sm"
-          >
+      <EmbeddedMessages ref={divRef}>
+        {addedMessages.length === 0 ? (
+          <ItalicEmptyNote>
             {emptyPlaceholder ||
               _({
                 id: "lOG7Xw" /* No messages yet. Start the conversation! */,
               })}
-          </Stack>
+          </ItalicEmptyNote>
         ) : null}
-        {items.map((item, index) => (
+        {addedMessages.map((addedMessage, index) => (
           <Stack px="4" rounded="lg" mb="2" key={index}>
             <ConversationMessages
               fontSize="small"
-              message={item}
+              message={addedMessage}
               showActions={false}
               showAvatar={false}
               showThinkingBlock={true}
@@ -281,27 +262,21 @@ function EmbeddedChat({
           </Stack>
         ))}
         {errorMessage ? (
-          <Stack
-            px="4"
-            py="2"
-            className="bg-red-100 text-red-800"
-            rounded="lg"
-            mb="2"
-          >
+          <EmbeddedErrorBox>
             <Paragraph scale="sm">{errorMessage}</Paragraph>
-          </Stack>
+          </EmbeddedErrorBox>
         ) : null}
         {isDisabled ? (
           <Stack px="6" my="4">
             <LoadingSpinner />
           </Stack>
         ) : null}
-      </Stack>
+      </EmbeddedMessages>
       <div>
         <DocumentUploadAndTextInput
           ref={documentUploadAndTextInputRef}
           onSend={(event) => {
-            ((text) => {
+            const submitExternalMessage = (text) => {
               if (isDisabled || !text) return;
               const options =
                 typeof text == "string" || Array.isArray(text)
@@ -316,14 +291,17 @@ function EmbeddedChat({
                   pluginUUIDs: plugins.map((plugin) => plugin.uuid),
                   historyMessages: [
                     ...implicitHistoryMessages,
-                    ...items,
+                    ...addedMessages,
                     options,
                   ],
                   contextVariables: {
                     chatID,
                   },
                 });
-                setItems((previousItems) => [...previousItems, options]);
+                setAddedMessages((previousItems) => [
+                  ...previousItems,
+                  options,
+                ]);
                 scrollToBottom();
                 setIsDisabled(true);
                 setErrorMessage(null);
@@ -333,18 +311,19 @@ function EmbeddedChat({
                     id: "vxdlS2" /* Invalid message format */,
                   }),
                 );
-            })(event);
+            };
+            submitExternalMessage(event);
           }}
           showRegenerate={showRegenerate && !!found}
           onRegenerate={() => {
             if (isDisabled) return;
-            const found = items
+            const found = addedMessages
               .slice()
               .reverse()
-              .find((item) => item.role === "user");
+              .find((addedMessage) => addedMessage.role === "user");
             if (!found) return;
-            const index = items.lastIndexOf(found);
-            const sliced = items.slice(0, index + 1);
+            const index = addedMessages.lastIndexOf(found);
+            const sliced = addedMessages.slice(0, index + 1);
             getGenerator().run({
               model,
               pluginUUIDs: plugins.map((plugin) => plugin.uuid),
@@ -353,7 +332,7 @@ function EmbeddedChat({
                 chatID,
               },
             });
-            setItems(sliced);
+            setAddedMessages(sliced);
             setErrorMessage("");
             setIsDisabled(true);
           }}
@@ -362,7 +341,7 @@ function EmbeddedChat({
           onEscapeWithoutContent={onEscapeWithoutContent}
         />
       </div>
-    </Column>
+    </EnabledPluginsColumn>
   );
   return (
     <AttachmentViewerProvider attachmentRegistry={attachmentRegistry}>

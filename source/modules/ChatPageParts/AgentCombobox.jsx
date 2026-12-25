@@ -1,7 +1,8 @@
+import { joinClassNames } from "../ui/joinClassNames.jsx";
 import { useEffect, useMemo, useRef, useState } from "react";
 import "../ChatPage.jsx";
 import { ResolvedImageAndCharacterAvatar } from "../attachments/ResolvedImageAndCharacterAvatar.jsx";
-import { SearchIcon } from "../icons/ClockSearchAndUtilityIcons.jsx";
+
 import { isChatFeatureEnabled } from "../ChatUtilities.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useDebouncedValue } from "../ui/InteractionHooks.jsx";
@@ -13,13 +14,18 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { CenteredMutedText } from "../components/common/CenteredMutedText.jsx";
-import { ComboboxField } from "../components/ui/ComboboxField.jsx";
+
 import { OptionList } from "../components/ui/OptionList.jsx";
+import { ComboboxInputFrame } from "../components/layout/ComboboxInputFrame.jsx";
+import { ComboboxOptionDescription } from "../components/layout/ComboboxOptionDescription.jsx";
+import { ComboboxOptionTitle } from "../components/layout/ComboboxOptionTitle.jsx";
+import { ComboboxSearchField } from "../components/fields/ComboboxSearchField.jsx";
+import { ComboboxSearchIcon } from "../components/icons/ComboboxSearchIcon.jsx";
 export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
-  const [text, setText] = useState("");
+  const [inputText, setInputText] = useState("");
   const [userCharacters, setUserCharacters] = useUserCharacters(null);
   const comboboxInputRef = useRef();
-  const debouncedValue = useDebouncedValue(text, 10);
+  const debouncedValue = useDebouncedValue(inputText, 10);
   const { chatFeatures } = useChatRuntimeContext().serverHostConfig;
   const items = useMemo(
     () =>
@@ -44,9 +50,11 @@ export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
     () =>
       debouncedValue
         ? allCharacters.filter(
-            (item) =>
-              item.title.toLowerCase().includes(debouncedValue.toLowerCase()) ||
-              (item.description || "")
+            (character) =>
+              character.title
+                .toLowerCase()
+                .includes(debouncedValue.toLowerCase()) ||
+              (character.description || "")
                 .toLowerCase()
                 .includes(debouncedValue.toLowerCase()),
           )
@@ -71,7 +79,7 @@ export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
     [matchingCharacters],
   );
   function resetSearch({ reset } = {}) {
-    setText("");
+    setInputText("");
     if (onEscape) {
       onEscape({
         reset,
@@ -86,7 +94,7 @@ export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
       onChange={(event) => {
         if (event) {
           resetSearch();
-          onSelected(event, text);
+          onSelected(event, inputText);
           setTimeout(() => {
             setUserCharacters((previousUserCharacters) =>
               previousUserCharacters.map((previousUserCharacter) =>
@@ -99,37 +107,18 @@ export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
               ),
             );
           }, 1e3);
-          setText("");
+          setInputText("");
         }
       }}
     >
       {({ activeOption }) => (
         <Column antialiased gap="2">
-          <Stack
-            fullWidth
-            layout="inline"
-            align="center"
-            position="relative"
-            className="h-[44px]"
-          >
-            <ComboboxField
+          <ComboboxInputFrame>
+            <ComboboxSearchField
               data-element-id="agents-combobox-search-input"
-              layout="filled"
-              tone="strong"
-              hint="slate"
-              rounded="xl"
-              fullWidth
-              text="base"
-              font="normal"
-              ps="9"
-              fill="slatePlain"
-              leading="normal"
-              fullHeight
-              p="2"
-              className="dark:bg-slate-950"
               type="search"
               onChange={(event) => {
-                setText(event.target.value);
+                setInputText(event.target.value);
               }}
               placeholder={i18n._({
                 id: "4IdIIf" /* Search AI agents... */,
@@ -138,7 +127,7 @@ export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
                 if (event.key === "Escape") {
                   resetSearch();
                 }
-                if (event.key === "Backspace" && text.length === 0) {
+                if (event.key === "Backspace" && inputText.length === 0) {
                   resetSearch({
                     reset: true,
                   });
@@ -146,11 +135,8 @@ export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
               }}
               ref={comboboxInputRef}
             />
-            <SearchIcon
-              className="dark:text-slate-400 text-slate-600 absolute self-center start-2 h-5 w-5 shrink-0"
-              aria-hidden="true"
-            />
-          </Stack>
+            <ComboboxSearchIcon aria-hidden="true" />
+          </ComboboxInputFrame>
           <Stack scrollbar className="h-48" overflow="auto">
             <OptionList
               data-element-id="agents-combobox-list"
@@ -168,9 +154,7 @@ export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
                     data-element-key={character.id}
                     as="div"
                     className={({ focus }) =>
-                      (function (...args) {
-                        return args.filter(Boolean).join(" ");
-                      })(
+                      joinClassNames(
                         "p-2 cursor-default select-none rounded-xl",
                         focus &&
                           "bg-slate-900/10 transition-colors dark:bg-white/20",
@@ -184,26 +168,12 @@ export function AgentCombobox({ onEscape, onSelected, systemCharacters }) {
                         size="rounded-small"
                         character={character}
                       />
-                      <Stack
-                        tone="strong"
-                        textSize="base"
-                        weight="normal"
-                        extraClassName="leading-normal"
-                        shrinkNone
-                        truncate
-                        fitWidth
-                      >
+                      <ComboboxOptionTitle>
                         {character.title}
-                      </Stack>
-                      <Stack
-                        textSize="xs"
-                        tone="body"
-                        weight="normal"
-                        truncate
-                        fullWidth
-                      >
+                      </ComboboxOptionTitle>
+                      <ComboboxOptionDescription>
                         {character.description}
-                      </Stack>
+                      </ComboboxOptionDescription>
                     </Row>
                   </ComboboxOption>
                 ))}

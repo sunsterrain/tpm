@@ -1,9 +1,10 @@
 import { Row } from "../../components/ui/Row.jsx";
-import { WrappingRow } from "../../components/ui/WrappingRow.jsx";
+
 import { ModelPicker, ConversationActions } from "../../ChatPage.jsx";
 import { isChatFeatureEnabled } from "../../ChatUtilities.jsx";
 import { EnabledPlugins } from "../EnabledPlugins.jsx";
 import { Box } from "../../components/ui/Box.jsx";
+import { ComposerToolbar } from "./ChatComposerStackElements.jsx";
 export function ChatComposerStack({
   allowChangeModel,
   appendReplyAndSubmit,
@@ -29,13 +30,8 @@ export function ChatComposerStack({
   showBuyButton,
 }) {
   return (
-    <WrappingRow
+    <ComposerToolbar
       inert={inert}
-      align="center"
-      justify="between"
-      gapX="4"
-      gapY="1"
-      pb="1"
       opacity={inert ? "half" : undefined}
       grayscale={inert}
     >
@@ -95,6 +91,6 @@ export function ChatComposerStack({
           appendReplyAndSubmit={appendReplyAndSubmit}
         />
       </Box>
-    </WrappingRow>
+    </ComposerToolbar>
   );
 }

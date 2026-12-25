@@ -1,4 +1,3 @@
-import { Column } from "../../components/ui/Column.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { InlineRow } from "../../components/ui/InlineRow.jsx";
 import { Trans } from "@lingui/react";
@@ -6,16 +5,23 @@ import { LandingStatusIcon } from "../LandingStatusIcon.jsx";
 import { SkeletonBar } from "../../components/common/SkeletonBar.jsx";
 import { SkeletonBarFaint } from "../../components/common/SkeletonBarFaint.jsx";
 import { SkeletonBarHalf } from "../../components/common/SkeletonBarHalf.jsx";
+import { DemoPanelColumn } from "../../components/layout/DemoPanelColumn.jsx";
+import {
+  SalesPreviewAvatar,
+  SalesPreviewColumn,
+  SalesSkeletonFaint,
+  SalesSkeletonLine,
+} from "./SalesDataChatPreviewElements.jsx";
 export const SalesDataChatPreview = () => (
-  <Column fullWidth fullHeight padding="6" justify="center" gap="3" mt="5">
+  <DemoPanelColumn mt="5">
     <InlineRow gap="2" scale="xs">
-      <Text box="6" block rounded="full" overflowHidden>
+      <SalesPreviewAvatar>
         <img
           loading="lazy"
           decoding="async"
           src="https://custom.typingmind.com/assets/models/claude.webp"
         />
-      </Text>
+      </SalesPreviewAvatar>
       <Text weight="medium">
         <Trans
           id="mOH1Sj" /* Let me retrieve your sales data in 2025 for you */
@@ -28,12 +34,12 @@ export const SalesDataChatPreview = () => (
         <Trans id="HSYvAO" /* Searching Knowledge Base... */ />
       </span>
     </InlineRow>
-    <Text ps="7" flex extraClassName="flex-col" gap="2" fullWidth>
-      <Text skeleton rounded="full" fill="inkFaint" w="2/3" className="h-2.5" />
+    <SalesPreviewColumn>
+      <SalesSkeletonFaint />
       <SkeletonBar />
       <SkeletonBarFaint />
-      <Text skeleton rounded="full" fill="inkSoft" className="w-3/4 h-2.5" />
+      <SalesSkeletonLine />
       <SkeletonBarHalf />
-    </Text>
-  </Column>
+    </SalesPreviewColumn>
+  </DemoPanelColumn>
 );

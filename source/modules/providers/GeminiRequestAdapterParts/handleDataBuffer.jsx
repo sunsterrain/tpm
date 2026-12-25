@@ -110,18 +110,18 @@ export const handleDataBuffer = ({ data, buffer = {} }) => {
         _reasoning_start: buffer._reasoning_start ?? Date.now(),
         output: (buffer.output || []).map((item, index) => {
           if (index !== output_index) return item;
-          const items = [...(item.summary || [])];
-          const existingPart = items[summary_index] || {
+          const summary = [...(item.summary || [])];
+          const existingPart = summary[summary_index] || {
             type: "summary_text",
             text: "",
           };
-          items[summary_index] = {
+          summary[summary_index] = {
             ...existingPart,
             text: (existingPart.text || "") + (delta || ""),
           };
           return {
             ...item,
-            summary: items,
+            summary,
           };
         }),
       };

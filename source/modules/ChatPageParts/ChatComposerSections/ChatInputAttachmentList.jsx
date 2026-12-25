@@ -1,12 +1,17 @@
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Column } from "../../components/ui/Column.jsx";
-import { WrappingRow } from "../../components/ui/WrappingRow.jsx";
+
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
 import "../../ChatPage.jsx";
 import { renderAttachmentFile } from "../ChatComposerHandlers/renderAttachmentFile.jsx";
 import { InfoCircleIcon } from "../../icons/InfoCircleIcon.jsx";
 import { Trans } from "@lingui/react";
-import { Button } from "../../components/ui/Button.jsx";
+
+import { WrappingAttachmentRow } from "../../components/layout/WrappingAttachmentRow.jsx";
+import {
+  ChatInputQueueDisableButton,
+  MessagesWillBeQueuedSection,
+} from "./ChatInputAttachmentListElements.jsx";
 export function ChatInputAttachmentList({
   allowToShowCostEstimation,
   focusTextInput,
@@ -24,7 +29,7 @@ export function ChatInputAttachmentList({
   setIsMessageSplitEnabled,
   setDraftAttachments,
   setPendingUploads,
-  showEstimatedCost2: showEstimatedCost,
+  showEstimatedCost,
   draftAttachments,
   pendingUploads,
   uploadProgressByFile,
@@ -33,12 +38,8 @@ export function ChatInputAttachmentList({
   return (
     <div inert={inert} className={inert ? "opacity-50" : ""}>
       {draftAttachments.length ? (
-        <WrappingRow
+        <WrappingAttachmentRow
           data-element-id="chat-input-attachment-list"
-          align="center"
-          justify="start"
-          gap="2"
-          mb="2"
           className={joinClassNames()}
         >
           {draftAttachments.map((draftAttachment, index) =>
@@ -56,7 +57,7 @@ export function ChatInputAttachmentList({
                 textInputRef,
                 setDraftAttachments,
                 setPendingUploads,
-                showEstimatedCost2: showEstimatedCost,
+                showEstimatedCost,
                 draftAttachments,
                 pendingUploads,
                 uploadProgressByFile,
@@ -66,23 +67,10 @@ export function ChatInputAttachmentList({
               index,
             ),
           )}
-        </WrappingRow>
+        </WrappingAttachmentRow>
       ) : null}
       {isMessageSplitEnabled && (content || "").indexOf("\n----") > -1 ? (
-        <Stack
-          ringLine="slate"
-          tone="strong"
-          fill="main"
-          layout="inline"
-          justify="start"
-          gap="2"
-          fullWidth
-          padding="3"
-          rounded="xl"
-          mb="2"
-          antialiased
-          className="ring-inset"
-        >
+        <MessagesWillBeQueuedSection>
           <InfoCircleIcon className="w-5 h-5 flex-shrink-0" />
           <Column gap="1">
             <Stack textSize="sm" weight="semibold" leading="5">
@@ -92,16 +80,12 @@ export function ChatInputAttachmentList({
                   0: splitQueuedContent(content).queueItems?.length + 1 || 0,
                 }}
               />{" "}
-              <Button
+              <ChatInputQueueDisableButton
                 data-element-id="chat-input-queue-disable-button"
                 onClick={() => setIsMessageSplitEnabled(false)}
-                weight="semibold"
-                tone="red"
-                underlineOnHover
-                className="dark:text-red-500"
               >
                 (<Trans id="cO9-2L" /* Disable */ />)
-              </Button>
+              </ChatInputQueueDisableButton>
             </Stack>
             <Stack textSize="sm" weight="normal" leading="5">
               <Trans
@@ -109,7 +93,7 @@ export function ChatInputAttachmentList({
               />
             </Stack>
           </Column>
-        </Stack>
+        </MessagesWillBeQueuedSection>
       ) : null}
     </div>
   );

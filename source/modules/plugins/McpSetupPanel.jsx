@@ -205,8 +205,8 @@ function McpSetupPanel({ onDoneClick }) {
         locale: i18n.locale,
       })
     : "";
-  const content = `npx @typingmind/mcp ${_}`;
-  const content2 = `PORT=8080 npx @typingmind/mcp ${_}`;
+  const npxCommand = `npx @typingmind/mcp ${_}`;
+  const npxCommandWithPort = `PORT=8080 npx @typingmind/mcp ${_}`;
   return (
     <McpSetupLearnMoreLink
       savedMCPConnectorDetails={savedMCPConnectorDetails}
@@ -219,24 +219,24 @@ function McpSetupPanel({ onDoneClick }) {
       setSavedMCPConnectorDetails={setSavedMCPConnectorDetails}
       setText={setConnectorType}
       changeServerURL={changeServerURL}
-      setText2={setConnectionStatus}
-      setText3={setErrorMessage}
+      setConnectionStatus={setConnectionStatus}
+      setErrorMessage={setErrorMessage}
       stopPolling={stopPolling}
       onDoneClick={onDoneClick}
       connectorType={connectorType}
-      callback={translate}
+      translate={translate}
       y={selectedConnectorType}
-      setFlag={setSelectedConnectorType}
+      setSelectedConnectorType={setSelectedConnectorType}
       selectConnectorType={selectConnectorType}
       updateText={updateText2}
-      content={content2}
+      content={npxCommandWithPort}
       connectorURL={connectorURL}
-      setText4={setConnectorURL}
+      setConnectorURL={setConnectorURL}
       serverURL={_}
       connectionStatus={connectionStatus}
       handleThemedButtonClick={handleThemedButtonClick}
       errorMessage={errorMessage}
-      content2={content}
+      npxCommand={npxCommand}
       connectorURL2={connectorURL2}
     />
   );

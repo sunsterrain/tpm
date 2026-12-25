@@ -1,9 +1,9 @@
-import { tk, tryParseJson } from "../ChatUtilities.jsx";
+import { migrateUserProfileAPIKeys, tryParseJson } from "../ChatUtilities.jsx";
 import { getLocalStorage } from "../Storage.jsx";
 export const migrateUserProfileHistory = async () => {
   const text = "TM_MIGRATE_USER_PROFILE_PROVIDER_SETTINGS";
   if (getLocalStorage().getItem(text) === "done") return;
-  const { userProfiles, changed } = tk(
+  const { userProfiles, changed } = migrateUserProfileAPIKeys(
     tryParseJson(getLocalStorage().getItem("TM_useUserProfiles")),
   );
   if (changed) {

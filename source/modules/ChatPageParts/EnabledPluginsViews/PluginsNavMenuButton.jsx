@@ -1,7 +1,7 @@
 import { ConfigurableToggleSwitch } from "../../ui/ConfigurableToggleSwitch.jsx";
 import { SettingsGearIcon } from "../../icons/SettingsGearIcon.jsx";
 import { SearchInput } from "../../ui/SearchInput.jsx";
-import { ChevronDownIcon } from "../../icons/ChevronDownIcon.jsx";
+
 import { ModularGridIcon } from "../../icons/ModularGridIcon.jsx";
 import {
   CircleLineIcon,
@@ -22,11 +22,22 @@ import { Column } from "../../components/ui/Column.jsx";
 import { Row } from "../../components/ui/Row.jsx";
 import { MenuSectionToggle } from "../../components/blocks/MenuSectionToggle.jsx";
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
-import { Button } from "../../components/ui/Button.jsx";
+
 import { Dropdown } from "../../components/ui/Dropdown.jsx";
-import { MenuPanel } from "../../components/ui/MenuPanel.jsx";
-import { MenuTrigger } from "../../components/ui/MenuTrigger.jsx";
+
 import { PopTransition } from "../../components/ui/PopTransition.jsx";
+import { HeaderMenuTrigger } from "../../components/buttons/HeaderMenuTrigger.jsx";
+import { MenuChevronDown } from "../../components/icons/MenuChevronDown.jsx";
+import { MenuEmptyNote } from "../../components/layout/MenuEmptyNote.jsx";
+import { MenuLockedNote } from "../../components/layout/MenuLockedNote.jsx";
+import { MenuScrollSection } from "../../components/layout/MenuScrollSection.jsx";
+import {
+  DisableAllPluginsButton,
+  ManagePluginsRow,
+  NewPluginPresetButton,
+  PluginSettingsIconSlot,
+  PluginsNavMenu,
+} from "./PluginsNavMenuButtonElements.jsx";
 export function PluginsNavMenuButton({
   hidePluginsOnMobile,
   preset,
@@ -77,20 +88,11 @@ export function PluginsNavMenuButton({
             onSave={savePreset}
             onDelete={deletePreset}
           />
-          <MenuTrigger
+          <HeaderMenuTrigger
             data-element-id="plugins-nav-menu-button"
             aria-label={i18n._({
               id: "QyQQ0D" /* Plugins and integrations */,
             })}
-            layout="inlineCenter"
-            mutedWhenDisabled
-            slateOutline
-            rounded="lg"
-            transition="colors"
-            padding="iconMd"
-            cursor="default"
-            outlineOffset
-            gapX="1.5"
             variant={open ? "highlighted" : "toolbar"}
           >
             {activatePlugins && filtered?.length > 0 ? (
@@ -113,8 +115,8 @@ export function PluginsNavMenuButton({
                 </InlineRow>
               </>
             )}
-            <ChevronDownIcon className="w-[18px] h-[18px] dark:text-slate-400 text-slate-600" />
-          </MenuTrigger>
+            <MenuChevronDown />
+          </HeaderMenuTrigger>
           <PopTransition
             beforeEnter={() => setEnabledPluginsOnOpen(enabledPluginsMap)}
             afterEnter={() => {
@@ -123,19 +125,11 @@ export function PluginsNavMenuButton({
               }
             }}
           >
-            <MenuPanel
+            <PluginsNavMenu
               data-element-id="plugins-nav-menu"
               modal={false}
               anchor="top start"
-              surface="popup"
-              maxHeight="tall"
-              placement="below"
               width="dialog"
-              rounded="panel"
-              padding="2"
-              anchorGap="4"
-              layer="50"
-              startFromSmall
               height={
                 allPlugins.length > 7 && activatePlugins && allowModifyPlugins
                   ? "modelList"
@@ -152,7 +146,7 @@ export function PluginsNavMenuButton({
             >
               <Column tone="strong" fullHeight gap="2">
                 {activatePlugins && allowModifyPlugins ? (
-                  <Column pb="2" borderBottom line="slate" grow minHeightZero>
+                  <MenuScrollSection>
                     <Row fixedSize mb="2" gap="1">
                       <Stack grow minZero>
                         <SearchInput
@@ -174,7 +168,7 @@ export function PluginsNavMenuButton({
                           type="search"
                         />
                       </Stack>
-                      <Button
+                      <DisableAllPluginsButton
                         type="button"
                         data-element-id="disable-all-plugins-button"
                         aria-label={i18n._({
@@ -185,19 +179,11 @@ export function PluginsNavMenuButton({
                           id: "B4j_x4" /* Disable all plugins */,
                         })}
                         disabled={enabledPluginUUIDs.length === 0}
-                        variant="faint"
-                        layout="rowCenter"
-                        box="9"
-                        rounded="lg"
-                        disabledCursor
-                        fixedSize
-                        disabledFill="hoverClear"
-                        className="disabled:opacity-40 disabled:hover:text-slate-500 dark:disabled:hover:text-slate-400"
                         onClick={disableAllPlugins}
                       >
                         <CircleLineIcon className="w-5 h-5" />
-                      </Button>
-                      <Button
+                      </DisableAllPluginsButton>
+                      <NewPluginPresetButton
                         type="button"
                         data-element-id="new-plugin-preset-button"
                         aria-label={i18n._({
@@ -207,25 +193,15 @@ export function PluginsNavMenuButton({
                         data-tooltip-content={i18n._({
                           id: "dMVx8s" /* New preset */,
                         })}
-                        variant="faint"
-                        layout="rowCenter"
-                        box="9"
-                        rounded="lg"
-                        fixedSize
                         onClick={handleGlobal}
                       >
                         <PanelLayoutIcon className="w-5 h-5" />
-                      </Button>
+                      </NewPluginPresetButton>
                     </Row>
                     {allPlugins.length === 0 ? (
-                      <Stack
-                        textSize="sm"
-                        textAlign="center"
-                        tone="body"
-                        py="2"
-                      >
+                      <MenuEmptyNote>
                         <Trans id="Eo6Lg5" /* No plugins available */ />
-                      </Stack>
+                      </MenuEmptyNote>
                     ) : null}
                     <Stack overflow="yAuto" scrollbar grow>
                       {pluginPresets.length > 0 ? (
@@ -358,75 +334,44 @@ export function PluginsNavMenuButton({
                       {searchKeyword &&
                       plugins.length === 0 &&
                       getPluginPresets.length === 0 ? (
-                        <Stack
-                          textSize="sm"
-                          textAlign="center"
-                          tone="body"
-                          py="4"
-                        >
+                        <MenuEmptyNote py="4">
                           <Trans
                             id="a7C1a-"
                             /* No plugins found for "{searchKeyword}" */ values={{
                               searchKeyword,
                             }}
                           />
-                        </Stack>
+                        </MenuEmptyNote>
                       ) : null}
                     </Stack>
-                  </Column>
+                  </MenuScrollSection>
                 ) : null}
                 <Column antialiased gap="2" fixedSize>
                   {allowModifyPlugins ? null : (
-                    <Stack
-                      padding="2"
-                      textSize="sm"
-                      weight="semibold"
-                      className="text-gray-600 dark:text-slate-400"
-                    >
+                    <MenuLockedNote>
                       <Trans
                         id="bPwU1X" /* Plugins are locked for this chat */
                       />
-                    </Stack>
+                    </MenuLockedNote>
                   )}
                   {activatePlugins && inactive ? (
-                    <Stack
-                      padding="2"
-                      textSize="sm"
-                      weight="semibold"
-                      className="text-gray-600 dark:text-slate-400"
-                    >
+                    <MenuLockedNote>
                       <Trans
                         id="-f7Oe7" /* Plugins are ignored because the selected model(s) does not support plugins. */
                       />
-                    </Stack>
+                    </MenuLockedNote>
                   ) : null}
                   <MenuItem>
-                    <Stack
+                    <ManagePluginsRow
                       data-element-id="manage-plugins-row"
-                      hoverFill="glassPressed"
-                      textSize="field"
-                      layout="row"
-                      align="center"
-                      justify="between"
-                      gap="2"
-                      fullWidth
-                      rounded="tenPx"
-                      px="2"
-                      py="1.5"
-                      cursor="pointer"
-                      className="data-[focus]:bg-slate-900/20 dark:data-[focus]:bg-white/20"
                       onClick={() => {
                         onOpenPluginSettings();
                       }}
                     >
                       <Row gap="1" truncate>
-                        <Text
-                          layout="row"
-                          justify="center"
-                          className="w-[24px] h-[24px]"
-                        >
+                        <PluginSettingsIconSlot>
                           <SettingsGearIcon className="w-5 h-5" />
-                        </Text>
+                        </PluginSettingsIconSlot>
                         <Text truncate>
                           <Trans id="ohUJJM" /* Plugins */ />
                         </Text>
@@ -450,11 +395,11 @@ export function PluginsNavMenuButton({
                           />
                         </span>
                       ) : null}
-                    </Stack>
+                    </ManagePluginsRow>
                   </MenuItem>
                 </Column>
               </Column>
-            </MenuPanel>
+            </PluginsNavMenu>
           </PopTransition>
         </>
       )}

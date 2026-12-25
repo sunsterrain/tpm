@@ -1,4 +1,3 @@
-import { ArrowRightIcon } from "../icons/ArrowRightIcon.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import "../ChatPage.jsx";
 import { AppDialog } from "../Dialog.jsx";
@@ -6,13 +5,18 @@ import { useHostedUser } from "../account/HostedUserProvider.jsx";
 import { useEffect } from "react";
 import { OrganizationLogin } from "./OrganizationLogin.jsx";
 import { DialogHeading } from "../components/ui/DialogHeading.jsx";
-import { Heading } from "../components/ui/Heading.jsx";
+
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { CenteredActions } from "../components/ui/CenteredActions.jsx";
 import { ActionButton } from "../components/ui/ActionButton.jsx";
+import { SmallArrowRight } from "../components/icons/SmallArrowRight.jsx";
+import {
+  AdminAuthHeading,
+  AdminAuthPanel,
+} from "./AdminAuthDialogElements.jsx";
 export function AdminAuthDialog({ hostConfig, open, setOpen, orgActive }) {
   const { user } = useHostedUser();
-  const isMissing = !!hostConfig.orgHadTrial;
+  const hasOrgHadTrial = !!hostConfig.orgHadTrial;
   useEffect(() => {
     if (open) {
       markActivatePrompted();
@@ -88,7 +92,7 @@ export function AdminAuthDialog({ hostConfig, open, setOpen, orgActive }) {
           </div>
         )
       ) : (
-        <div className="antialiased bg-white -m-4 sm:-m-6 p-4 sm:p-6">
+        <AdminAuthPanel>
           <div className="-mx-4 -mt-4 sm:-mx-6 sm:-mt-6">
             <img
               src="/assets/onboarding/trial-required.webp"
@@ -96,18 +100,18 @@ export function AdminAuthDialog({ hostConfig, open, setOpen, orgActive }) {
               className="h-56 w-full object-cover sm:h-[250px]"
             />
           </div>
-          <Heading mt="6" scale="xl" weight="semibold" tone="slateStrong">
-            {isMissing
+          <AdminAuthHeading>
+            {hasOrgHadTrial
               ? "You don't have an active subscription"
               : `Activate ${hostConfig.name} to continue`}
-          </Heading>
-          {isMissing && hostConfig.currentUserCanStartTrial ? (
+          </AdminAuthHeading>
+          {hasOrgHadTrial && hostConfig.currentUserCanStartTrial ? (
             <Paragraph mt="2" scale="sm" tone="captionSlate">
               {"You currently do not have access to "}
               <b>{hostConfig.name}</b>. Choose a plan to continue using your AI
               workspace.
             </Paragraph>
-          ) : isMissing ? (
+          ) : hasOrgHadTrial ? (
             <Paragraph mt="2" scale="sm" tone="captionSlate">
               {"You currently do not have access to "}
               <b>{hostConfig.name}</b>. Ask a workspace admin to choose a plan
@@ -135,8 +139,8 @@ export function AdminAuthDialog({ hostConfig, open, setOpen, orgActive }) {
               fullWidth
               mt="6"
             >
-              {isMissing ? "Choose a plan" : "Start 14-day free trial"}
-              <ArrowRightIcon className="h-4 w-4 shrink-0" />
+              {hasOrgHadTrial ? "Choose a plan" : "Start 14-day free trial"}
+              <SmallArrowRight />
             </ThemedButton>
           ) : (
             <ThemedButton
@@ -148,7 +152,7 @@ export function AdminAuthDialog({ hostConfig, open, setOpen, orgActive }) {
               Got it
             </ThemedButton>
           )}
-        </div>
+        </AdminAuthPanel>
       )}
     </AppDialog>
   );

@@ -12,6 +12,9 @@ import {
 import { Stack } from "../components/ui/Stack.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { InlineRow } from "../components/ui/InlineRow.jsx";
+import { AttachmentClipIcon } from "../components/icons/AttachmentClipIcon.jsx";
+import { AttachmentNameLabel } from "../components/text/AttachmentNameLabel.jsx";
+import { MessageVideo } from "./ImageContentBlockElements.jsx";
 const handleWidthHeight = ({ width, height }) => ({
   ...(width
     ? {
@@ -148,17 +151,17 @@ function ImageContentBlock({
   }
   if (!attachment) {
     return (
-      <Text layout="inlineFlex" alignItems="center" gap="1" tone="grayMuted">
-        <PaperclipIcon className="w-3 h-3 flex-shrink-0" />
+      <AttachmentNameLabel>
+        <AttachmentClipIcon />
         <span>{children || alt || attachmentID}</span>
-      </Text>
+      </AttachmentNameLabel>
     );
   }
   if (renderVideo && classifyPreviewFormat(attachment) === FILE_FORMAT.VIDEO) {
     return (
       <AttachmentBlobUrlHook attachment={attachment}>
         {({ blobURL }) => (
-          <video
+          <MessageVideo
             controls={true}
             playsInline={true}
             preload="metadata"
@@ -166,7 +169,6 @@ function ImageContentBlock({
             aria-label={
               alt || attachment.metadata?.alt || attachment.metadata?.name
             }
-            className="block max-h-[70vh] w-full max-w-[500px] rounded-lg border border-gray-200 bg-black dark:border-gray-600"
           />
         )}
       </AttachmentBlobUrlHook>

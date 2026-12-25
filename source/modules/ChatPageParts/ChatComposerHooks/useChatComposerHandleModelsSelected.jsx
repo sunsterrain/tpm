@@ -10,16 +10,16 @@ export function useChatComposerHandleModelsSelected({
   chatID,
   enableKB,
   getModelInfo,
-  isMissing,
+  needsDefaultModel,
   messages,
   onForkChat,
   onOpenShareChatPopup,
   selectedMultimodelIDs,
   setDefaultModel,
   setEnableKB,
-  setIsOpen2: setIsOpen,
-  setIsOpen3,
-  setIsOpen7,
+  setIsModelSettingsDialogOpen,
+  setIsPinnedMessagesOpen,
+  setIsChatSnapshotViewerDialogOpen,
   setIsTemporaryChat,
   setKBWelcomePopup,
   setRecord,
@@ -66,7 +66,7 @@ export function useChatComposerHandleModelsSelected({
   const handleMessageSelected = useCallback((messageUUID) => {
     _ViewlSRef.current?.scrollToMessageUUID(messageUUID);
   }, []);
-  const getMessages = useMemo(
+  const pinnedChatMessages = useMemo(
     () => messages.filter((message) => message.isPinned),
     [messages],
   );
@@ -75,7 +75,7 @@ export function useChatComposerHandleModelsSelected({
     [createChatTitle, messages],
   );
   const updateIsOpen = useCallback(() => {
-    setIsOpen3(true);
+    setIsPinnedMessagesOpen(true);
   }, []);
   const handleOpenShareChatPopup = useCallback(() => {
     onOpenShareChatPopup?.(chatID);
@@ -100,10 +100,10 @@ export function useChatComposerHandleModelsSelected({
   );
   const handleViewSnapshot = useCallback((snapshotID) => {
     setSnapshotID(snapshotID);
-    setIsOpen7(true);
+    setIsChatSnapshotViewerDialogOpen(true);
   }, []);
   const handleModelSettingsClick = useCallback(() => {
-    setIsOpen(true);
+    setIsModelSettingsDialogOpen(true);
   }, []);
   function setKnowledgeBaseEnabled(enableKB2) {
     if (Cookies.get("typingmindcloud_token")) {
@@ -127,7 +127,7 @@ export function useChatComposerHandleModelsSelected({
         });
         setSelectedMultimodelIDs(filtered);
         selectModel(filtered[0]);
-        if (isMissing) {
+        if (needsDefaultModel) {
           setDefaultModel(filtered.length === 1 ? filtered[0] : filtered);
         }
         setTimeout(() => {
@@ -141,7 +141,7 @@ export function useChatComposerHandleModelsSelected({
       setSelectedMultimodelIDs,
       setDefaultModel,
       setUserInstalledModelIDs,
-      isMissing,
+      needsDefaultModel,
       selectModel,
     ],
   );
@@ -156,7 +156,7 @@ export function useChatComposerHandleModelsSelected({
     setKnowledgeBaseEnabled,
     responseModels,
     forkChat: handleForkChat,
-    pinnedChatMessages: getMessages,
+    pinnedChatMessages,
     openPinnedMessages: updateIsOpen,
     openShareChatPopup: handleOpenShareChatPopup,
     shareArtifact: updateState,

@@ -15,7 +15,13 @@ import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { Box } from "../components/ui/Box.jsx";
-import { Button } from "../components/ui/Button.jsx";
+
+import { DialogButtonRow } from "../components/layout/DialogButtonRow.jsx";
+import {
+  NewChatText,
+  UnsyncedChatsChatItem,
+  UnsyncedChatsList,
+} from "./UnsyncedChatsDialogElements.jsx";
 export function UnsyncedChatsDialog({
   open,
   setOpen,
@@ -24,16 +30,16 @@ export function UnsyncedChatsDialog({
 }) {
   const { syncDetails } = useSession();
   const [, setLastRemindedUnsyncedChats] = useLastRemindedUnsyncedChats2(0);
-  const [items, setItems] = useState([]);
+  const [items, setUnsyncedChats] = useState([]);
   const [showRow, setShowRow] = useState(false);
-  const [text, setText] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
   const [showLoadingSpinner, setShowLoadingSpinner] = useState(false);
   const unsyncedChats = syncDetails?.unsyncedChats;
   const list = useMemo(
     () => (unsyncedChats || []).map(({ chatID }) => chatID),
     [unsyncedChats],
   );
-  const getChatIDSet = useMemo(
+  const chatIDSet = useMemo(
     () =>
       new Set(
         (unsyncedChats || [])
@@ -46,18 +52,18 @@ export function UnsyncedChatsDialog({
     if (!open) return;
     let isCancelled = false;
     setShowRow(true);
-    setText("");
-    setItems([]);
+    setErrorMessage("");
+    setUnsyncedChats([]);
     (async () => {
       try {
         const chats = await chatStorage.getChatsByIDs(list || []);
         if (!isCancelled) {
-          setItems(chats);
+          setUnsyncedChats(chats);
         }
       } catch (error) {
         console.error("Unable to load unsynced chats", error);
         if (!isCancelled) {
-          setText(
+          setErrorMessage(
             i18n._({
               id: "r0lCQR" /* Unable to load chats. Please close this dialog and try again. */,
             }),
@@ -75,13 +81,13 @@ export function UnsyncedChatsDialog({
   }, [list, open]);
   const handleClick = async () => {
     setShowLoadingSpinner(true);
-    setText("");
+    setErrorMessage("");
     try {
       await onExportChats(list);
       setLastRemindedUnsyncedChats(Date.now());
     } catch (error) {
       console.error("Unable to export unsynced chats", error);
-      setText(
+      setErrorMessage(
         i18n._({
           id: "KJ-FME" /* Unable to export these chats. Your local copies have not been changed. */,
         }),
@@ -109,9 +115,9 @@ export function UnsyncedChatsDialog({
           }}
         />
       </Stack>
-      {text ? (
+      {errorMessage ? (
         <Paragraph mt="2" tone="error">
-          {text}
+          {errorMessage}
         </Paragraph>
       ) : null}
       {list?.length ? (
@@ -121,48 +127,36 @@ export function UnsyncedChatsDialog({
               <LoadingSpinner />
             </Row>
           ) : (
-            <Stack
-              data-element-id="unsynced-chats-list"
-              layout="column"
-              overflow="yAuto"
-              className="max-h-[50vh] overflow-x-hidden -mx-2"
-            >
-              {items.map((item) => (
-                <Button
+            <UnsyncedChatsList data-element-id="unsynced-chats-list">
+              {items.map((unsyncedChat) => (
+                <UnsyncedChatsChatItem
                   data-element-id="unsynced-chats-chat-item"
-                  data-element-key={item.chatID || item.id}
-                  rounded="lg"
-                  layout="plainRow"
-                  padding="iconMd"
-                  align="start"
-                  group
-                  spaceX="2"
-                  className="hover:bg-gray-100 dark:hover:bg-gray-600"
+                  data-element-key={unsyncedChat.chatID || unsyncedChat.id}
                   onClick={() => {
-                    onChatSelected(item);
+                    onChatSelected(unsyncedChat);
                     setOpen(false);
                   }}
-                  key={item.chatID || item.id}
+                  key={unsyncedChat.chatID || unsyncedChat.id}
                 >
                   <span>
                     <Box box="9" shrinkNone tone="grayPale">
                       <ModelAndProviderIcons
                         size="medium"
-                        model={item.model}
-                        defaultURL={item.modelInfo?.iconUrl}
+                        model={unsyncedChat.model}
+                        defaultURL={unsyncedChat.modelInfo?.iconUrl}
                       />
                     </Box>
                   </span>
-                  <Text flex column fullWidth minZero>
+                  <NewChatText>
                     <Text weight="semibold" truncate maxWidth="full">
-                      {item.chatTitle || (
+                      {unsyncedChat.chatTitle || (
                         <i>
                           <Trans id="q2-WzE" /* New Chat */ />
                         </i>
                       )}
                     </Text>
                     <Text tone="captionGray" breakWords maxWidth="full">
-                      {getChatIDSet.has(item.chatID || item.id) ? (
+                      {chatIDSet.has(unsyncedChat.chatID || unsyncedChat.id) ? (
                         <Trans
                           id="Rn8CeS" /* This chat exceeds the sync size limit. */
                         />
@@ -172,22 +166,14 @@ export function UnsyncedChatsDialog({
                         />
                       )}
                     </Text>
-                  </Text>
-                </Button>
+                  </NewChatText>
+                </UnsyncedChatsChatItem>
               ))}
-            </Stack>
+            </UnsyncedChatsList>
           )}
         </Stack>
       ) : null}
-      <Row
-        mt="5"
-        mtSm="6"
-        className="flex-col-reverse"
-        responsiveRow
-        extraClassName="sm:justify-end"
-        gap="2"
-        align="none"
-      >
+      <DialogButtonRow mt="5" mtSm="6">
         <ThemedButton
           data-element-id="close-modal-button"
           theme="light-slate"
@@ -211,7 +197,7 @@ export function UnsyncedChatsDialog({
             </span>
           </ThemedButton>
         ) : null}
-      </Row>
+      </DialogButtonRow>
     </AppDialog>
   );
 }

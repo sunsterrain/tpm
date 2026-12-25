@@ -7,121 +7,125 @@ const options = {
   lb: "de-LU",
 };
 const resolveLocaleAlias = (locale) => options[locale] || locale || "en";
+function createCatalogLoader(entries) {
+  return {
+    import: (key) => entries[key].module(),
+  };
+}
+
 async function loadLocale(locale) {
   try {
     console.log("Load locale", locale);
     if (SupportedLocaleCatalog.find((item) => item.locale === locale)) {
-      const catalog = await ((entries) => ({
-        import: (key) => entries[key].module(),
-      }))({
+      const catalog = await createCatalogLoader({
         "locale/ar/messages.js": {
           id: () => 643268,
           module: () =>
             import("./locales/ArabicTranslations.jsx").then(
-              (result) => result.ArabicTranslationsApi,
+              (module) => module.ArabicTranslationsApi,
             ),
         },
         "locale/de/messages.js": {
           id: () => 102035,
           module: () =>
             import("./locales/GermanFormalTranslations.jsx").then(
-              (result) => result.GermanFormalTranslationsApi,
+              (module) => module.GermanFormalTranslationsApi,
             ),
         },
         "locale/dx/messages.js": {
           id: () => 553940,
           module: () =>
             import("./locales/GermanInformalTranslations.jsx").then(
-              (result) => result.GermanInformalTranslationsApi,
+              (module) => module.GermanInformalTranslationsApi,
             ),
         },
         "locale/el/messages.js": {
           id: () => 881375,
           module: () =>
             import("./locales/GreekTranslations.jsx").then(
-              (result) => result.GreekTranslationsApi,
+              (module) => module.GreekTranslationsApi,
             ),
         },
         "locale/en/messages.js": {
           id: () => 559501,
           module: () =>
-            import("./English.jsx").then((result) => result.EnglishApi),
+            import("./English.jsx").then((module) => module.EnglishApi),
         },
         "locale/es/messages.js": {
           id: () => 796725,
           module: () =>
             import("./locales/SpanishTranslations.jsx").then(
-              (result) => result.SpanishTranslationsApi,
+              (module) => module.SpanishTranslationsApi,
             ),
         },
         "locale/fr/messages.js": {
           id: () => 842784,
           module: () =>
             import("./locales/FrenchTranslations.jsx").then(
-              (result) => result.FrenchTranslationsApi,
+              (module) => module.FrenchTranslationsApi,
             ),
         },
         "locale/it/messages.js": {
           id: () => 843841,
           module: () =>
             import("./locales/ItalianTranslations.jsx").then(
-              (result) => result.ItalianTranslationsApi,
+              (module) => module.ItalianTranslationsApi,
             ),
         },
         "locale/ja/messages.js": {
           id: () => 213917,
           module: () =>
             import("./locales/JapaneseTranslations.jsx").then(
-              (result) => result.JapaneseTranslationsApi,
+              (module) => module.JapaneseTranslationsApi,
             ),
         },
         "locale/lb/messages.js": {
           id: () => 799933,
           module: () =>
             import("./locales/LuxembourgishTranslations.jsx").then(
-              (result) => result.LuxembourgishTranslationsApi,
+              (module) => module.LuxembourgishTranslationsApi,
             ),
         },
         "locale/nl/messages.js": {
           id: () => 219226,
           module: () =>
             import("./locales/DutchTranslations.jsx").then(
-              (result) => result.DutchTranslationsApi,
+              (module) => module.DutchTranslationsApi,
             ),
         },
         "locale/pt/messages.js": {
           id: () => 12737,
           module: () =>
             import("./locales/PortugueseTranslations.jsx").then(
-              (result) => result.PortugueseTranslationsApi,
+              (module) => module.PortugueseTranslationsApi,
             ),
         },
         "locale/ru/messages.js": {
           id: () => 535063,
           module: () =>
             import("./locales/RussianTranslations.jsx").then(
-              (result) => result.RussianTranslationsApi,
+              (module) => module.RussianTranslationsApi,
             ),
         },
         "locale/uk/messages.js": {
           id: () => 194048,
           module: () =>
             import("./locales/UkrainianTranslations.jsx").then(
-              (result) => result.UkrainianTranslationsApi,
+              (module) => module.UkrainianTranslationsApi,
             ),
         },
         "locale/vi/messages.js": {
           id: () => 371722,
           module: () =>
             import("./locales/VietnameseTranslations.jsx").then(
-              (result) => result.VietnameseTranslationsApi,
+              (module) => module.VietnameseTranslationsApi,
             ),
         },
         "locale/zh-CN/messages.js": {
           id: () => 294651,
           module: () =>
             import("./locales/SimplifiedChineseTranslations.jsx").then(
-              (result) => result.SimplifiedChineseTranslationsApi,
+              (module) => module.SimplifiedChineseTranslationsApi,
             ),
         },
       }).import(`locale/${locale}/messages.js`);
@@ -332,6 +336,27 @@ const getAttributionParams = () => {
     }) || {}
   );
 };
+function saveLastAttribution(attribution) {
+  writeStorage({
+    key: LAST_UTM_STORAGE_KEY,
+    json: JSON.stringify(attribution),
+  });
+  clearLegacyUtmKeys();
+  try {
+    Object.entries(attribution).forEach(([key, attributionValue]) =>
+      window.localStorage.setItem(key, attributionValue),
+    );
+  } catch {
+    clearLegacyUtmKeys();
+  }
+  if (!readStorage(FIRST_UTM_STORAGE_KEY)) {
+    writeStorage({
+      key: FIRST_UTM_STORAGE_KEY,
+      json: JSON.stringify(attribution),
+    });
+  }
+}
+
 const captureAttributionFromUrl = () => {
   let json;
   if (!isTrackedOrigin()) return null;
@@ -342,34 +367,15 @@ const captureAttributionFromUrl = () => {
     searchParams: uRLSearchParams,
     keys: UTM_KEYS,
   });
-  const callback5Result2 = attributionFromSearchParams({
+  const callback5Result = attributionFromSearchParams({
     searchParams: uRLSearchParams,
     keys: ["ref"],
   });
   if (attributionFromSearchParamsResult) {
-    ((attribution) => {
-      writeStorage({
-        key: LAST_UTM_STORAGE_KEY,
-        json: JSON.stringify(attribution),
-      });
-      clearLegacyUtmKeys();
-      try {
-        Object.entries(attribution).forEach(([key, attributionValue]) =>
-          window.localStorage.setItem(key, attributionValue),
-        );
-      } catch {
-        clearLegacyUtmKeys();
-      }
-      if (!readStorage(FIRST_UTM_STORAGE_KEY)) {
-        writeStorage({
-          key: FIRST_UTM_STORAGE_KEY,
-          json: JSON.stringify(attribution),
-        });
-      }
-    })(attributionFromSearchParamsResult);
+    saveLastAttribution(attributionFromSearchParamsResult);
   }
-  if (callback5Result2) {
-    json = callback5Result2.ref;
+  if (callback5Result) {
+    json = callback5Result.ref;
     writeStorage({
       key: "ref",
       json,
@@ -426,7 +432,7 @@ const captureAttributionFromUrl = () => {
   })();
   const sanitizedAttribution = sanitizeAttribution({
     ...attributionFromSearchParamsResult,
-    ...callback5Result2,
+    ...callback5Result,
   });
   map.set(search, sanitizedAttribution);
   return sanitizedAttribution;

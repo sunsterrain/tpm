@@ -19,8 +19,9 @@ import { MfaProofCancelButton as MfaProofCancelButtonView } from "./MfaProofForm
 import { UserSecurityPasskeyNameForm as UserSecurityPasskeyNameFormView } from "./MfaProofFormParts/UserSecurityPasskeyNameForm.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
-import { Row } from "../components/ui/Row.jsx";
+
 import { WarningAlert } from "../components/blocks/WarningAlert.jsx";
+import { DialogButtonRow } from "../components/layout/DialogButtonRow.jsx";
 const items = [
   "setup_expired",
   "passkey_not_verified",
@@ -40,12 +41,12 @@ function MfaProofForm({
   canUsePasskeyProof = false,
 }) {
   const { _ } = useLingui();
-  const [state, setState] = useState(needsCode ? "code" : "intro");
+  const [proofStep, setProofStep] = useState(needsCode ? "code" : "intro");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [credential, setCredential] = useState(null);
   const [setup, setSetup] = useState(null);
-  const loading2 = loading || state === "name";
+  const loading2 = loading || proofStep === "name";
   useEffect(() => {
     onBusyChange?.(loading2);
   }, [loading2, onBusyChange]);
@@ -97,22 +98,25 @@ function MfaProofForm({
         : await updateState(mfaProof);
     if (options.error) {
       setLoading(false);
-      return options.error.error === "code_required"
-        ? void setState("code")
-        : void setError(
-            getMfaErrorMessage({
-              json: options.error,
-              method: options.method,
-            }),
-          );
+      if (options.error.error === "code_required") {
+        setProofStep("code");
+        return;
+      }
+      setError(
+        getMfaErrorMessage({
+          json: options.error,
+          method: options.method,
+        }),
+      );
+      return;
     }
-    setState("prompt");
+    setProofStep("prompt");
     try {
       const proofCredential = await browserSupportsWebAuthnAutofill({
         optionsJSON: options.setup.options,
       });
       setCredential(proofCredential);
-      setState("name");
+      setProofStep("name");
     } catch (error) {
       console.error(error);
       setError(
@@ -120,7 +124,7 @@ function MfaProofForm({
           json: getPasskeyErrorCode(error),
         }),
       );
-      setState("intro");
+      setProofStep("intro");
     } finally {
       setLoading(false);
     }
@@ -151,7 +155,7 @@ function MfaProofForm({
       if (items.includes(json?.error)) {
         setCredential(null);
         setSetup(null);
-        setState(needsCode ? "code" : "intro");
+        setProofStep(needsCode ? "code" : "intro");
       }
       return;
     }
@@ -164,7 +168,7 @@ function MfaProofForm({
     <div data-element-id="user-security-add-passkey-panel">
       <Stack space="0.5" mb="5">
         <DialogSectionHeading inDialog={inDialog}>
-          {state === "name" ? (
+          {proofStep === "name" ? (
             <Trans id="uc0BGW" /* Name your passkey */ />
           ) : isFirstFactor ? (
             <Trans id="ATqnD6" /* Set up a passkey */ />
@@ -173,16 +177,16 @@ function MfaProofForm({
           )}
         </DialogSectionHeading>
         <MutedText as="p">
-          {state === "name" && isFirstFactor && domain ? (
+          {proofStep === "name" && isFirstFactor && domain ? (
             <Trans
               id="MYXSnN"
               /* Name this passkey to turn on 2FA. It works only at {domain}. To log in in the desktop app... */ values={{
                 domain,
               }}
             />
-          ) : state === "name" ? (
+          ) : proofStep === "name" ? (
             <Trans id="HLyVK-" /* Name this passkey to finish adding it. */ />
-          ) : state === "code" ? (
+          ) : proofStep === "code" ? (
             <Trans
               id="O_6Ru0" /* Confirm it's you before you add a passkey. */
             />
@@ -193,7 +197,7 @@ function MfaProofForm({
           )}
         </MutedText>
       </Stack>
-      {state === "code" ? (
+      {proofStep === "code" ? (
         <MfaProofCancelButtonView
           data-element-id="user-security-add-passkey-code-form"
           submitLabel={_({
@@ -207,7 +211,7 @@ function MfaProofForm({
           error={error}
         />
       ) : null}
-      {state === "intro" || state === "prompt" ? (
+      {proofStep === "intro" || proofStep === "prompt" ? (
         <Column gap="3">
           {error ? (
             <WarningAlert className={joinClassNames(ERROR_NOTICE_CLASS)}>
@@ -216,13 +220,7 @@ function MfaProofForm({
               </Stack>
             </WarningAlert>
           ) : null}
-          <Row
-            className="flex-col-reverse"
-            gap="2"
-            responsiveRow
-            extraClassName="sm:justify-end"
-            align="none"
-          >
+          <DialogButtonRow>
             <ThemedButton
               data-element-id="user-security-add-passkey-cancel-button"
               theme="light-slate"
@@ -243,10 +241,10 @@ function MfaProofForm({
                 <Trans id="xGVfLh" /* Continue */ />
               )}
             </ThemedButton>
-          </Row>
+          </DialogButtonRow>
         </Column>
       ) : null}
-      {state === "name" ? (
+      {proofStep === "name" ? (
         <UserSecurityPasskeyNameFormView
           initialName={detectBrowserName()}
           submitLabel={

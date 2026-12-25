@@ -26,25 +26,19 @@ function PluginOAuthCredentialsForm({
   const { _ } = useLingui();
   const clientID = oauthCredentials?.clientID || "";
   const clientSecret = oauthCredentials?.clientSecret || "";
-  const [clientID2, setClientID2] = useState(clientID);
-  const [clientSecret2, setClientSecret2] = useState(clientSecret);
+  const [clientID2, setClientID] = useState(clientID);
+  const [clientSecret2, setClientSecret] = useState(clientSecret);
   const isMissing =
     !sharedOAuthConnection &&
     (clientID2 !== clientID || clientSecret2 !== clientSecret);
   return (
     <Column gap="4">
       {sharedOAuthConnection ? (
-        <Paragraph
-          tone="heading"
-          fill="mist"
-          scale="sm"
-          rounded="xl"
-          padding="4"
-        >
+        <SharedCredentialsNote>
           <Trans
             id="Uq12gN" /* This plugin is using a shared OAuth connection. You can edit the connection settings in th... */
           />
-        </Paragraph>
+        </SharedCredentialsNote>
       ) : null}
       <Stack space="2">
         {getCallbackURL ? (
@@ -84,7 +78,7 @@ function PluginOAuthCredentialsForm({
             })}
             disabled={disabled}
             value={clientID2}
-            onChange={(event) => setClientID2(event.target.value)}
+            onChange={(event) => setClientID(event.target.value)}
           />
         </Column>
         <Column gap="2">
@@ -101,7 +95,7 @@ function PluginOAuthCredentialsForm({
             })}
             disabled={disabled}
             value={clientSecret2}
-            onChange={setClientSecret2}
+            onChange={setClientSecret}
           />
         </Column>
       </Stack>
@@ -124,8 +118,8 @@ function PluginOAuthCredentialsForm({
           <ThemedButton
             data-element-id="plugins-oauth-credentials-discard-button"
             onClick={() => {
-              setClientID2(clientID);
-              setClientSecret2(clientSecret);
+              setClientID(clientID);
+              setClientSecret(clientSecret);
             }}
             theme="transparent"
             disabled={disabled}
@@ -160,14 +154,7 @@ const options = {
 function NameView({ name }) {
   const option = options[name];
   return (
-    <Text
-      layout="row"
-      box="6"
-      noShrink
-      rounded="full"
-      fill="white"
-      justify="center"
-      className="ring-1 ring-slate-200/70"
+    <FormatIconFrame
       data-tooltip-id="global"
       data-tooltip-content={name}
       aria-label={name}
@@ -176,7 +163,7 @@ function NameView({ name }) {
       <svg aria-hidden="true" className="h-4 w-4" width="16" height="16">
         <use href={`/assets/toolbox/sprite.svg#${option}`} />
       </svg>
-    </Text>
+    </FormatIconFrame>
   );
 }
 const documentFormatFeatures = [
@@ -307,8 +294,12 @@ import { ProseBlock } from "../components/common/ProseBlock.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 import { FieldTitle } from "../components/blocks/FieldTitle.jsx";
 import { Box } from "../components/ui/Box.jsx";
-import { Paragraph } from "../components/ui/Paragraph.jsx";
-import { Text } from "../components/ui/Text.jsx";
+
+import {
+  FormatIconFrame,
+  PluginOverviewText,
+  SharedCredentialsNote,
+} from "./PluginOAuthCredentialsFormElements.jsx";
 function PluginOverview({ plugin }) {
   const matches = plugin.uuid === TOOLBOX_PLUGIN.uuid;
   const remarkPlugins = useMemo(
@@ -344,15 +335,11 @@ function PluginOverview({ plugin }) {
       rounded={matches ? undefined : "xl"}
     >
       {plugin.deprecatedMessage ? (
-        <div
-          className={
-            "prose prose-sm max-w-full bg-yellow-50 border border-yellow-200 text-yellow-900 p-4 rounded-lg mb-6 dark:bg-yellow-900/30 dark:border-yellow-700/50 dark:text-yellow-200 [&_ul]:list-disc [&_ul]:ms-5 [&_ul]:mb-2 [&_p]:mb-2 [&_p:last-child]:mb-0 [&_a]:underline [&_a]:text-yellow-700 dark:[&_a]:text-yellow-400 [&_a:hover]:text-yellow-800 dark:[&_a:hover]:text-yellow-300"
-          }
-        >
+        <PluginOverviewText>
           <MathRenderer remarkPlugins={remarkPlugins} components={components}>
             {plugin.deprecatedMessage}
           </MathRenderer>
-        </div>
+        </PluginOverviewText>
       ) : null}
       {matches ? (
         <PluginOAuthCredentialsFormView />

@@ -1,5 +1,5 @@
 import { StyledTextInput } from "../../ui/StyledTextInput.jsx";
-import { CheckIcon } from "../../icons/CheckIcon.jsx";
+
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
 import { ConfirmationButton } from "../../ui/ConfirmationButton.jsx";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
@@ -19,7 +19,24 @@ import { MonoBlock } from "../../components/common/MonoBlock.jsx";
 import { LinkButton } from "../../components/ui/LinkButton.jsx";
 import { GrayCaptionBlock } from "../../components/common/GrayCaptionBlock.jsx";
 import { Box } from "../../components/ui/Box.jsx";
-import { Label } from "../../components/ui/Label.jsx";
+
+import { CommandSnippetRow } from "../../components/layout/CommandSnippetRow.jsx";
+import { GreenCheckIcon } from "../../components/icons/GreenCheckIcon.jsx";
+import { StatusMessageRow } from "../../components/layout/StatusMessageRow.jsx";
+import {
+  ConnectorChoiceCard,
+  ConnectorChoiceHeader,
+  ConnectorChoiceTag,
+  ConnectorChoiceTags,
+  ConnectorFeatureCheck,
+  ConnectorFeatureList,
+  ConnectorUrlBox,
+  McpLocationRow,
+  McpRemoteConnectorUrlSection,
+  RecommendedConnectorTag,
+  ServerReadyRow,
+  StatusLabel,
+} from "./McpSetupLearnMoreLinkElements.jsx";
 export function McpSetupLearnMoreLink({
   savedMCPConnectorDetails,
   handleConnectorURLAuthToken,
@@ -31,24 +48,24 @@ export function McpSetupLearnMoreLink({
   setSavedMCPConnectorDetails,
   setText,
   changeServerURL,
-  setText2: $10,
-  setText3: setText2,
+  setConnectionStatus,
+  setErrorMessage,
   stopPolling,
   onDoneClick,
   connectorType,
-  callback: translate,
+  translate,
   y: selectedConnectorType,
-  setFlag,
+  setSelectedConnectorType,
   selectConnectorType,
   updateText,
   content,
   connectorURL,
-  setText4: setText3,
+  setConnectorURL,
   serverURL,
   connectionStatus,
   handleThemedButtonClick,
   errorMessage,
-  content2,
+  npxCommand,
   connectorURL2,
 }) {
   return (
@@ -70,14 +87,7 @@ export function McpSetupLearnMoreLink({
         </TextLink>
       </Stack>
       {savedMCPConnectorDetails ? (
-        <Stack
-          space="4"
-          mt="4"
-          borderTop
-          line="light"
-          pt="4"
-          extraClassName="dark:border-slate-700"
-        >
+        <McpRemoteConnectorUrlSection>
           <Stack space="2">
             <FieldLabel weight="semibold" scale="sm">
               {savedMCPConnectorDetails.lastSetupServerMode === "remote" ? (
@@ -93,16 +103,7 @@ export function McpSetupLearnMoreLink({
               <FieldLabel weight="semibold" scale="sm">
                 <Trans id="s6wXWY" /* Last Setup Command */ />
               </FieldLabel>
-              <SplitRow
-                weight="semibold"
-                mono
-                textSize="sm"
-                extraClassName="bg-gray-200 dark:bg-slate-700"
-                padding="2"
-                rounded="md"
-                my="2"
-                gap="2"
-              >
+              <CommandSnippetRow>
                 <Text truncate ps="2">
                   {handleConnectorURLAuthToken({
                     connectorURL: savedMCPConnectorDetails.url,
@@ -115,7 +116,7 @@ export function McpSetupLearnMoreLink({
                     authToken: savedMCPConnectorDetails.token,
                   })}
                 />
-              </SplitRow>
+              </CommandSnippetRow>
             </Stack>
           ) : savedMCPConnectorDetails.lastSetupServerMode === "remote" ? (
             <Stack space="2">
@@ -126,7 +127,7 @@ export function McpSetupLearnMoreLink({
             </Stack>
           ) : null}
           <div className={""}>
-            <FieldLabel weight="semibold" scale="sm" layout="rowStart" gap="2">
+            <StatusLabel>
               <span>
                 <Trans id="uAQUqI" /* Status */ />
               </span>
@@ -145,7 +146,7 @@ export function McpSetupLearnMoreLink({
               >
                 <Trans id="vVs0rW" /* Click to check */ />
               </LinkButton>
-            </FieldLabel>
+            </StatusLabel>
             <Row justify="start" gap="2">
               {isConnecting ? (
                 <LoadingSpinner />
@@ -189,8 +190,8 @@ export function McpSetupLearnMoreLink({
                 setSavedMCPConnectorDetails(undefined);
                 setText("");
                 changeServerURL("");
-                $10("waiting");
-                setText2("");
+                setConnectionStatus("waiting");
+                setErrorMessage("");
                 stopPolling();
               }}
             >
@@ -206,21 +207,15 @@ export function McpSetupLearnMoreLink({
               <Trans id="DPfwMq" /* Done */ />
             </ThemedButton>
           </SplitRow>
-        </Stack>
+        </McpRemoteConnectorUrlSection>
       ) : (
         <div>
-          <Row className="items-baseline" justify="start" gap="2" align="none">
+          <McpLocationRow>
             <Stack weight="semibold" textSize="sm" mb="2">
               <Trans id="Xg-9kK" /* Select where to run MCP servers */ />
             </Stack>
             {connectorType ? (
-              <Stack
-                className="bg-blue-500"
-                px="3"
-                py="1"
-                rounded="lg"
-                extraClassName="text-white"
-              >
+              <RecommendedConnectorTag>
                 {connectorType === "local"
                   ? translate({
                       id: "d5zxa4" /* Local */,
@@ -228,9 +223,9 @@ export function McpSetupLearnMoreLink({
                   : translate({
                       id: "qlAIQ1" /* Remote */,
                     })}
-              </Stack>
+              </RecommendedConnectorTag>
             ) : null}
-          </Row>
+          </McpLocationRow>
           {connectorType === "" ? (
             <Column gap="4">
               {[
@@ -285,12 +280,7 @@ export function McpSetupLearnMoreLink({
                   ],
                 },
               ].map((item) => (
-                <Label
-                  layout="block"
-                  rounded="lg"
-                  bordered
-                  cursor="pointer"
-                  shadow="md"
+                <ConnectorChoiceCard
                   className={
                     item.id === selectedConnectorType
                       ? "border-blue-500 ring-1 ring-blue-500"
@@ -298,52 +288,33 @@ export function McpSetupLearnMoreLink({
                   }
                   key={item.label}
                 >
-                  <SplitRow
-                    borderBottom
-                    line="light"
-                    className="dark:border-zinc-400"
-                    gap="2"
-                    py="3"
-                    px="4"
-                  >
+                  <ConnectorChoiceHeader>
                     <Row justify="start" gap="2">
                       <input
                         data-element-id="mcp-setup-mode-radio-input"
                         data-element-key={item.id}
                         type="radio"
                         checked={item.id === selectedConnectorType}
-                        onChange={() => setFlag(item.id)}
+                        onChange={() => setSelectedConnectorType(item.id)}
                       />
                       <Paragraph weight="bold" nowrap>
                         {item.label}
                       </Paragraph>
                     </Row>
-                    <Row justify="end" justifySm="center" gap="2" wrapItems>
+                    <ConnectorChoiceTags>
                       {item.tags.map((tag) => (
-                        <Text
-                          scale="xs"
-                          weight="semibold"
-                          tone="captionGray"
-                          className="bg-gray-200 dark:bg-slate-700"
-                          rounded="full"
-                          px="2"
-                          py="1"
-                          key={tag}
-                        >
-                          {tag}
-                        </Text>
+                        <ConnectorChoiceTag key={tag}>{tag}</ConnectorChoiceTag>
                       ))}
-                    </Row>
-                  </SplitRow>
-                  <Stack space="2" padding="4" textSize="sm" weight="normal">
+                    </ConnectorChoiceTags>
+                  </ConnectorChoiceHeader>
+                  <ConnectorFeatureList>
                     {item.features.map((feature) => (
                       <div className={""} key={feature}>
-                        <CheckIcon className="w-4 h-4 text-green-500 inline align-middle" />{" "}
-                        {feature}
+                        <ConnectorFeatureCheck /> {feature}
                       </div>
                     ))}
-                  </Stack>
-                </Label>
+                  </ConnectorFeatureList>
+                </ConnectorChoiceCard>
               ))}
               <div>
                 <ThemedButton
@@ -391,21 +362,12 @@ export function McpSetupLearnMoreLink({
                     id="fH9oBd" /* System requirements: NodeJS 18+. Change the "PORT" and "auth-token" to your own value. Mak... */
                   />
                 </Stack>
-                <SplitRow
-                  weight="semibold"
-                  mono
-                  textSize="sm"
-                  extraClassName="bg-gray-200 dark:bg-slate-700"
-                  padding="2"
-                  rounded="md"
-                  my="2"
-                  gap="2"
-                >
+                <CommandSnippetRow>
                   <Text truncate ps="2">
                     {content}
                   </Text>
                   <CopyContentButton content={content} />
-                </SplitRow>
+                </CommandSnippetRow>
               </div>
               <Stack space="1">
                 <FieldLabel weight="semibold" scale="sm">
@@ -418,7 +380,7 @@ export function McpSetupLearnMoreLink({
                       id: "qaFowd" /* http://mcp.yourcompany.com:8080 */,
                     })}
                     value={connectorURL}
-                    onChange={(event) => setText3(event.target.value)}
+                    onChange={(event) => setConnectorURL(event.target.value)}
                   />
                 </div>
               </Stack>
@@ -467,12 +429,12 @@ export function McpSetupLearnMoreLink({
               </SplitRow>
               {connectionStatus === "connected" && (
                 <div>
-                  <Row justify="start" gap="2" mt="4" textSize="sm">
-                    <CheckIcon className="w-4 h-4 text-green-500" />{" "}
+                  <StatusMessageRow>
+                    <GreenCheckIcon />{" "}
                     <span>
                       <Trans id="aW2EC2" /* Connected to remote server! */ />
                     </span>
-                  </Row>
+                  </StatusMessageRow>
                   <Stack mt="4">
                     <ThemedButton
                       data-element-id="mcp-setup-get-started-button"
@@ -488,7 +450,7 @@ export function McpSetupLearnMoreLink({
                 </div>
               )}
               {connectionStatus === "error" && (
-                <Row justify="start" gap="2" mt="4" textSize="sm" tone="error">
+                <StatusMessageRow tone="error">
                   <span>
                     <Trans
                       id="Uhcg5w"
@@ -497,7 +459,7 @@ export function McpSetupLearnMoreLink({
                       }}
                     />
                   </span>
-                </Row>
+                </StatusMessageRow>
               )}
             </Stack>
           ) : connectorType === "local" ? (
@@ -518,62 +480,38 @@ export function McpSetupLearnMoreLink({
               <Stack my="1" tone="captionGray" textSize="xs">
                 <Trans id="JrVd8v" /* System requirements: NodeJS 18+ */ />
               </Stack>
-              <SplitRow
-                weight="semibold"
-                mono
-                textSize="sm"
-                extraClassName="bg-gray-200 dark:bg-slate-700"
-                padding="2"
-                rounded="md"
-                my="2"
-                gap="2"
-              >
+              <CommandSnippetRow>
                 <Text truncate ps="2">
-                  {content2}
+                  {npxCommand}
                 </Text>
-                <CopyContentButton content={content2} />
-              </SplitRow>
+                <CopyContentButton content={npxCommand} />
+              </CommandSnippetRow>
               <GrayCaptionBlock>
                 <Trans
                   id="oBPgv1" /* Make sure to run this on the same device as you are running TypingMind. The connection wil... */
                 />
               </GrayCaptionBlock>
               {connectionStatus === "waiting" ? (
-                <Row justify="start" gap="2" mt="4" textSize="sm">
+                <StatusMessageRow>
                   <LoadingSpinner />{" "}
                   <span className="text-orange-500">
                     <Trans id="dLkENx" /* Waiting for server to start... */ />
                   </span>
-                </Row>
+                </StatusMessageRow>
               ) : null}
               {connectionStatus === "connected" ? (
                 <Stack my="4" space="1">
-                  <Row
-                    justify="start"
-                    gap="2"
-                    textSize="base"
-                    weight="medium"
-                    tone="successLight"
-                  >
-                    <CheckIcon className="w-4 h-4 text-green-500" />{" "}
+                  <ServerReadyRow>
+                    <GreenCheckIcon />{" "}
                     <span>
                       <Trans id="fdmJ32" /* Server ready! */ />
                     </span>
-                  </Row>
-                  <Box
-                    padding="2"
-                    rounded="md"
-                    textSize="xs"
-                    fill="grayMist"
-                    mono
-                    className="dark:bg-slate-700"
-                  >
-                    {connectorURL2}
-                  </Box>
+                  </ServerReadyRow>
+                  <ConnectorUrlBox>{connectorURL2}</ConnectorUrlBox>
                 </Stack>
               ) : null}
               {connectionStatus === "error" ? (
-                <Row justify="start" gap="2" mt="4" textSize="sm" tone="error">
+                <StatusMessageRow tone="error">
                   <span>
                     <Trans
                       id="woJuuO"
@@ -582,7 +520,7 @@ export function McpSetupLearnMoreLink({
                       }}
                     />
                   </span>
-                </Row>
+                </StatusMessageRow>
               ) : null}
               <Stack textSize="sm" weight="semibold" mt="2">
                 <Trans

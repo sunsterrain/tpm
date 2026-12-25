@@ -160,10 +160,10 @@ const estimateSyncEta = (list) => {
     : ((1 - listEntry2.fraction) * amount) / fractionGained / 1e3;
 };
 const useStoredUserPrompts = (initialPrompts = []) => {
-  const [state, setState] = useState(initialPrompts);
+  const [userPrompts, setUserPrompts] = useState(initialPrompts);
   useEffect(() => {
     const updateState = async () => {
-      setState((await getAppStorage().get("TM_useUserPrompts")) || []);
+      setUserPrompts((await getAppStorage().get("TM_useUserPrompts")) || []);
     };
     updateState();
     window.addEventListener("update-user-prompts", updateState);
@@ -172,7 +172,7 @@ const useStoredUserPrompts = (initialPrompts = []) => {
     };
   }, []);
   return [
-    state,
+    userPrompts,
     useCallback(async (promptsOrUpdater) => {
       const storedUserPrompts =
         (await getAppStorage().get("TM_useUserPrompts")) || [];
@@ -180,7 +180,7 @@ const useStoredUserPrompts = (initialPrompts = []) => {
         typeof promptsOrUpdater == "function"
           ? promptsOrUpdater(storedUserPrompts)
           : promptsOrUpdater;
-      setState(nextPrompts);
+      setUserPrompts(nextPrompts);
       await getAppStorage().set("TM_useUserPrompts", nextPrompts);
       {
         const event = new Event("update-user-prompts");

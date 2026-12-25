@@ -32,13 +32,19 @@ import { AttachmentRemoveButton } from "../components/Attachments/AttachmentRemo
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
 import { Box } from "../components/ui/Box.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
-import { Text } from "../components/ui/Text.jsx";
+
+import {
+  AttachmentAndImageViewerAttachmentItem,
+  AttachmentImageFrame,
+  AttachmentImageLoading,
+  AttachmentImageWarning,
+  UploadProgressFrame,
+  UploadProgressStroke,
+} from "./AttachmentAndImageViewerElements.jsx";
 function ProgressNameView({ progress, name, borderRadius = 8 }) {
   const number = Math.min(100, Math.max(0, 100 * progress));
   return (
-    <svg
-      className="pointer-events-none absolute inset-0 z-10 h-full w-full"
+    <UploadProgressFrame
       role="progressbar"
       aria-label={name}
       aria-valuemin={0}
@@ -56,7 +62,7 @@ function ProgressNameView({ progress, name, borderRadius = 8 }) {
         className="stroke-slate-300 dark:stroke-slate-600"
       />
       {number > 0 ? (
-        <rect
+        <UploadProgressStroke
           x="0.75"
           y="0.75"
           width="calc(100% - 1.5px)"
@@ -67,10 +73,9 @@ function ProgressNameView({ progress, name, borderRadius = 8 }) {
           strokeLinecap="round"
           strokeDasharray="100"
           strokeDashoffset={100 - number}
-          className="stroke-blue-500 transition-[stroke-dashoffset] duration-200 ease-out motion-reduce:transition-none dark:stroke-blue-400"
         />
       ) : null}
-    </svg>
+    </UploadProgressFrame>
   );
 }
 const AttachmentRegistryContext = createContext({
@@ -183,10 +188,10 @@ async function handleSrcName({ src, name }) {
 function useViewableImageProps() {
   const { _ } = useLingui();
   const { onViewImage } = useAttachmentViewer();
-  const isMissing = !!onViewImage;
+  const hasOnViewImage = !!onViewImage;
   return {
     getImageProps: ({ src, alt, name, className, enabled = true }) => {
-      if (!isMissing || !enabled || !src)
+      if (!hasOnViewImage || !enabled || !src)
         return {
           className,
         };
@@ -239,7 +244,7 @@ function ImageViewerDialog({
   const { _: translate } = useLingui();
   const { blobURL, loading } = useAttachmentBlobUrl(attachment);
   const blobURL2 = attachment ? blobURL || attachment.metadata?.base64 : src;
-  const isMissing = !loading && !blobURL2;
+  const isImageUnavailable = !loading && !blobURL2;
   const divRef = useRef(null);
   const imgRef = useRef(null);
   const pointersRef = useRef(new Map());
@@ -252,7 +257,7 @@ function ImageViewerDialog({
   const [isDownloading, setIsDownloading] = useState(false);
   const [show, setShow] = useState(true);
   const updateShow = useCallback(() => setShow(false), []);
-  const name2 =
+  const imageName =
     name ||
     alt ||
     translate({
@@ -268,15 +273,15 @@ function ImageViewerDialog({
   }, []);
   const applyView = useCallback(({ nextView, animated }) => {
     const current = divRef.current;
-    const current2 = imgRef.current;
-    if (current && current2) {
+    const img = imgRef.current;
+    if (current && img) {
       setIsAnimating(animated);
       setView(
         clampPan({
           view: nextView,
           imageSize: {
-            width: current2.offsetWidth,
-            height: current2.offsetHeight,
+            width: img.offsetWidth,
+            height: img.offsetHeight,
           },
           stageSize: {
             width: current.clientWidth,
@@ -290,8 +295,8 @@ function ImageViewerDialog({
     setIsAnimating(true);
     setView((view) => {
       const current = divRef.current;
-      const current2 = imgRef.current;
-      return current && current2
+      const img = imgRef.current;
+      return current && img
         ? clampPan({
             view: zoomAtPoint({
               view,
@@ -302,8 +307,8 @@ function ImageViewerDialog({
               },
             }),
             imageSize: {
-              width: current2.offsetWidth,
-              height: current2.offsetHeight,
+              width: img.offsetWidth,
+              height: img.offsetHeight,
             },
             stageSize: {
               width: current.clientWidth,
@@ -352,8 +357,8 @@ function ImageViewerDialog({
       const number = event.ctrlKey ? 0.01 : 0.0015;
       setIsAnimating(false);
       setView((view) => {
-        const current2 = imgRef.current;
-        return current2
+        const img = imgRef.current;
+        return img
           ? clampPan({
               view: zoomAtPoint({
                 view,
@@ -361,8 +366,8 @@ function ImageViewerDialog({
                 point: getStagePoint(event),
               }),
               imageSize: {
-                width: current2.offsetWidth,
-                height: current2.offsetHeight,
+                width: img.offsetWidth,
+                height: img.offsetHeight,
               },
               stageSize: {
                 width: current.clientWidth,
@@ -403,7 +408,7 @@ function ImageViewerDialog({
     setIsDragging(false);
     startGesture();
     if (event.type === "pointerup" && tap && !tap.moved) {
-      (({ event, tap }) => {
+      const handleViewerTap = ({ event, tap }) => {
         const { point } = tap;
         if (!tap.onImage) return updateShow();
         const handleApplyView = () =>
@@ -440,7 +445,8 @@ function ImageViewerDialog({
         } else {
           handleApplyView();
         }
-      })({
+      };
+      handleViewerTap({
         event,
         tap,
       });
@@ -451,7 +457,7 @@ function ImageViewerDialog({
       show={show}
       onClose={onClose}
       handleDialogClose={updateShow}
-      name2={name2}
+      imageName={imageName}
       d={translate}
       zoomBy={zoomBy}
       imageStatus={imageStatus}
@@ -461,7 +467,7 @@ function ImageViewerDialog({
       view={_}
       resetView={resetView}
       WidthHeightView={CollapseDiagonalIcon}
-      setFlag={setIsDownloading}
+      setIsDownloading={setIsDownloading}
       handleSrcName={handleSrcName}
       src={blobURL2}
       name={name}
@@ -473,12 +479,12 @@ function ImageViewerDialog({
       gestureRef={gestureRef}
       imgRef={imgRef}
       getDistance={getDistance}
-      setFlag2={setIsDragging}
+      setIsDragging={setIsDragging}
       applyView={applyView}
       getMidpoint={getMidpoint}
       zoomAtPoint={zoomAtPoint}
       handlePointerCancel={handlePointerCancel}
-      isMissing={isMissing}
+      isImageUnavailable={isImageUnavailable}
       alt={alt}
       setText={setImageStatus}
       isAnimating={isAnimating}
@@ -598,23 +604,11 @@ function AttachmentAndImageViewer({
     const src = blobURL || metadata.base64 || attachmentFile.image_url?.url;
     if (isImageAttachmentResult && previewImage && !error)
       return (
-        <Stack
+        <AttachmentAndImageViewerAttachmentItem
           data-element-id="attachment-item"
           data-element-key={attachmentFile.id || metadata.localBlobID}
-          layout="row"
-          align="center"
-          position="relative"
-          maxWidth="full"
-          isolate
-          className="group/attachment h-[60px]"
         >
-          <Box
-            line="slate"
-            overflow="hidden"
-            bordered
-            fullHeight
-            className="rounded-[8px]"
-          >
+          <AttachmentImageFrame>
             {loading2 && !src ? (
               <Box fill="slate" fullHeight className="w-[60px]" />
             ) : (
@@ -630,21 +624,12 @@ function AttachmentAndImageViewer({
                 })}
               />
             )}
-          </Box>
+          </AttachmentImageFrame>
           {loading ? (
             <>
-              <Stack
-                layout="row"
-                align="center"
-                justify="center"
-                position="absolute"
-                tone="white"
-                layer="10"
-                edges="all"
-                className="rounded-[8px] bg-slate-900/50"
-              >
+              <AttachmentImageLoading>
                 <LoadingSpinner />
-              </Stack>
+              </AttachmentImageLoading>
               {hasProgress ? (
                 <ProgressNameView progress={uploadProgress} name={name} />
               ) : null}
@@ -665,36 +650,29 @@ function AttachmentAndImageViewer({
             </AttachmentRemoveButton>
           ) : null}
           {showError ? (
-            <Text
-              fill="page"
-              edges="bottomEnd"
-              rounded="full"
-              padding="0.5"
-              position="absolute"
-              layer="20"
-              className="text-amber-500"
+            <AttachmentImageWarning
               data-tooltip-id="global"
               data-tooltip-content={translate({
                 id: "YAbrGo" /* This attachment is not synced to the cloud */,
               })}
             >
               <WarningTriangleIcon className="h-4 w-4" />
-            </Text>
+            </AttachmentImageWarning>
           ) : null}
-        </Stack>
+        </AttachmentAndImageViewerAttachmentItem>
       );
-    const isMissing =
+    const thumbnailSrc =
       !error &&
       (isImageAttachmentResult && previewImage
         ? src
         : metadata.thumbnailBase64);
-    const isMissing2 =
+    const isViewable =
       allowPreview &&
       !!onViewAttachment &&
       !loading &&
       !loading2 &&
       !isRenaming;
-    const _10Result =
+    const errorContent =
       attachmentFile.type === ATTACHMENT_REF_TYPE
         ? translate({
             id: "3GIdrp" /* This attachment was deleted. */,
@@ -707,7 +685,7 @@ function AttachmentAndImageViewer({
         attachmentFile={attachmentFile}
         metadata={metadata}
         fullWidth={fullWidth}
-        isMissing={isMissing2}
+        isViewable={isViewable}
         loading={loading}
         hasProgress={hasProgress}
         ProgressNameView={ProgressNameView}
@@ -716,7 +694,7 @@ function AttachmentAndImageViewer({
         _={translate}
         onViewAttachment={onViewAttachment}
         error={error}
-        isMissing2={isMissing}
+        thumbnailSrc={thumbnailSrc}
         isImageAttachmentResult={isImageAttachmentResult}
         isRenaming={isRenaming}
         inputRef={inputRef}
@@ -731,7 +709,7 @@ function AttachmentAndImageViewer({
         blobURL={blobURL}
         showPasteAsText={showPasteAsText}
         onPasteAsText={onPasteAsText}
-        value2={_10Result}
+        errorContent={errorContent}
         fileTypeLabel={fileTypeLabel}
         showEstimatedCost={showEstimatedCost}
         Y10={estimatedCost}

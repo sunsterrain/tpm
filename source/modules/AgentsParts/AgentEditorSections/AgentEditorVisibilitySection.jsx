@@ -1,46 +1,42 @@
 import { Column } from "../../components/ui/Column.jsx";
-import { Paragraph } from "../../components/ui/Paragraph.jsx";
+
 import { Trans } from "@lingui/react";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import { AdminLimitsAssignedLimitItem } from "../AdminLimitsAssignedLimitItem.jsx";
 import { LIMIT_BY } from "../../providers/UsageLimitUtilities.jsx";
 import { AgentsWidgetDirectUrlLink } from "../AgentsWidgetDirectUrlLink.jsx";
 import { AgentsEditorVisibilitySelect } from "./AgentsEditorVisibilitySelect.jsx";
-import { Text } from "../../components/ui/Text.jsx";
+
+import { FormGroupCaption } from "../../components/text/FormGroupCaption.jsx";
+import { VisibilityLoadingText } from "./AgentEditorVisibilitySectionElements.jsx";
 export function AgentEditorVisibilitySection({
   _,
   renderSpan,
   agentEditorRenderers,
   character,
   agentEditorStateFlag,
-  agentEditorStateFlag2,
+  isLoadingLimits,
   instanceBaseURL,
   isOrgAdmin,
   isUpdating,
   limits,
   orgUserGroups,
-  setFlag4: setFlag,
+  setIsLoadingLimits,
   setLimits,
-  setState10: setState,
-  setState8,
-  setState9,
+  setIsExcludedForUserTags,
+  setIsLimitedToTags,
+  setTags,
   showUsageLimits,
   showUserTags,
-  agentEditorState,
-  agentEditorState2,
-  agentEditorState3,
+  isExcludedForUserTags,
+  isLimitedToTags,
+  tags,
 }) {
   return (
     <Column gap="1">
-      <Paragraph
-        px="2"
-        scale="sm"
-        cursor="default"
-        tone="captionGray"
-        weight="semibold"
-      >
+      <FormGroupCaption>
         <Trans id="7FaY4u" /* Usage */ />
-      </Paragraph>
+      </FormGroupCaption>
       {showUserTags
         ? agentEditorRenderers({
             sectionCode: "visibility",
@@ -50,8 +46,8 @@ export function AgentEditorVisibilitySection({
             dataElementId: "ai-characters-visibility",
             indicator: () =>
               renderSpan(
-                agentEditorState2
-                  ? agentEditorState
+                isLimitedToTags
+                  ? isExcludedForUserTags
                     ? _({
                         id: "6q8gY6" /* Except users from specific groups */,
                       })
@@ -66,12 +62,12 @@ export function AgentEditorVisibilitySection({
               <AgentsEditorVisibilitySelect
                 _={_}
                 orgUserGroups={orgUserGroups}
-                setState10={setState}
-                setState8={setState8}
-                setState9={setState9}
-                agentEditorState={agentEditorState}
-                agentEditorState2={agentEditorState2}
-                tags={agentEditorState3}
+                setIsExcludedForUserTags={setIsExcludedForUserTags}
+                setIsLimitedToTags={setIsLimitedToTags}
+                setTags={setTags}
+                isExcludedForUserTags={isExcludedForUserTags}
+                isLimitedToTags={isLimitedToTags}
+                tags={tags}
               />
             ),
           })
@@ -85,15 +81,10 @@ export function AgentEditorVisibilitySection({
             dataElementId: "ai-characters-usage-limits",
             indicator: () => (
               <>
-                {agentEditorStateFlag2 ? (
-                  <Text
-                    tone="grayMuted"
-                    layout="inlineRow"
-                    ms="1"
-                    className="group-open:hidden sm:ms-2"
-                  >
+                {isLoadingLimits ? (
+                  <VisibilityLoadingText>
                     <LoadingSpinner className="h-4 w-4" />
-                  </Text>
+                  </VisibilityLoadingText>
                 ) : null}
                 {limits?.length > 0 ? renderSpan(limits.length) : null}
               </>
@@ -108,10 +99,10 @@ export function AgentEditorVisibilitySection({
                 isNewEntity={!character}
                 disabled={agentEditorStateFlag || isUpdating}
                 onLimitsFetching={() => {
-                  setFlag(true);
+                  setIsLoadingLimits(true);
                 }}
                 onLimitsFetched={(event) => {
-                  setFlag(false);
+                  setIsLoadingLimits(false);
                   if (event && character) {
                     character.appliedLimits = event;
                   }

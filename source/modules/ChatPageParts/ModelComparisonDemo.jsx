@@ -3,13 +3,26 @@ import { useEffect, useState } from "react";
 import { ArrowRightFromFrameIcon } from "../ChatPage.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
 import "../ChatUtilities.jsx";
-import { SpriteImage } from "../i18n/SiteLocaleHook.jsx";
+
 import { Trans } from "@lingui/react";
-import { Column } from "../components/ui/Column.jsx";
+
 import { Text } from "../components/ui/Text.jsx";
 import { InlineRow } from "../components/ui/InlineRow.jsx";
 import { RoundAvatar } from "../components/common/RoundAvatar.jsx";
 import { CoverImage } from "../components/common/CoverImage.jsx";
+import { DemoMessageBubble } from "../components/text/DemoMessageBubble.jsx";
+import { DemoPromptBubble } from "../components/text/DemoPromptBubble.jsx";
+import { DemoTextColumn } from "../components/text/DemoTextColumn.jsx";
+import { FullSizeSprite } from "../components/icons/FullSizeSprite.jsx";
+import { PingRing } from "../components/text/PingRing.jsx";
+import { RoundIconSlot } from "../components/text/RoundIconSlot.jsx";
+import {
+  ComparisonAnswerColumn,
+  ComparisonAvatar,
+  ComparisonDivider,
+  ComparisonModelLogo,
+  InlineRowColumn,
+} from "./ModelComparisonDemoElements.jsx";
 export function ModelComparisonDemo() {
   const items = [
     {
@@ -33,40 +46,27 @@ export function ModelComparisonDemo() {
       bars: ["w-3/4", "w-full", "w-1/3"],
     },
   ];
-  const [count, setCount] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
   useEffect(() => {
-    const setIntervalResult = setInterval(() => {
+    const intervalID = setInterval(() => {
       setIsVisible(false);
       setTimeout(() => {
-        setCount((previousCount) => (previousCount + 1) % items.length);
+        setActiveIndex((previousCount) => (previousCount + 1) % items.length);
         setIsVisible(true);
       }, 150);
     }, 1e3);
-    return () => clearInterval(setIntervalResult);
+    return () => clearInterval(intervalID);
   }, [items.length]);
   return (
-    <Column cursor="default" padding="6" textSize="sm" gap="4" fullHeight>
+    <InlineRowColumn>
       <InlineRow gap="2" scale="sm" tone="captionSlate">
         <RoundAvatar>
-          <SpriteImage
-            src="/assets/ai-characters/realistic-portraits.png"
-            className="block w-full h-full"
-          />
+          <FullSizeSprite src="/assets/ai-characters/realistic-portraits.png" />
         </RoundAvatar>
-        <Text
-          flex
-          leading="none"
-          weight="medium"
-          px="2.5"
-          py="1.5"
-          nowrap
-          extraClassName="bg-blue-600 text-white"
-          rounded="full"
-          scale="xs"
-        >
+        <DemoPromptBubble nowrap>
           <Trans id="38qqRe" /* build an MVP for this idea */ />
-        </Text>
+        </DemoPromptBubble>
       </InlineRow>
       <InlineRow gap="2" scale="xs" tone="captionSlate">
         <Trans id="4naYOx" /* Multi-model response */ />{" "}
@@ -74,19 +74,12 @@ export function ModelComparisonDemo() {
       </InlineRow>
       <InlineRow gap="3">
         {items.map((item, index) => (
-          <Text flex column gap="2" position="relative" key={index}>
+          <ComparisonAnswerColumn key={index}>
             <Text position="relative">
-              <Text
-                box="8"
-                noShrink
-                block
-                rounded="full"
-                position="relative"
-                layer="10"
-                overflowHidden
+              <ComparisonAvatar
                 className={joinClassNames(
                   "transition-transform duration-300",
-                  count === index
+                  activeIndex === index
                     ? "ring-1 ring-green-500 ring-offset-2 scale-125"
                     : "scale-100",
                 )}
@@ -97,77 +90,47 @@ export function ModelComparisonDemo() {
                   src={item.logo}
                   alt={item.model}
                 />
-              </Text>
-              {count === index ? (
-                <Text
-                  layout="inlineFlex"
-                  rounded="full"
-                  position="absolute"
-                  fullWidth
-                  edges="all"
-                  opacity="dim"
-                  ping
-                  fullHeight
-                  className="bg-green-400"
-                />
+              </ComparisonAvatar>
+              {activeIndex === index ? (
+                <PingRing edges="all" className="bg-green-400" />
               ) : null}
             </Text>
-          </Text>
+          </ComparisonAnswerColumn>
         ))}
-        <Text block fill="inkSoft" fullHeight className="w-px" />
-        <Text
-          layout="row"
-          box="8"
-          rounded="full"
-          justify="center"
-          className="ring-1 ring-slate-900/10"
-        >
+        <ComparisonDivider />
+        <RoundIconSlot className="ring-1 ring-slate-900/10">
           <ArrowRightFromFrameIcon className="w-4 h-4 shrink-0" />
-        </Text>
+        </RoundIconSlot>
       </InlineRow>
-      <Text
-        padding="3"
-        fullWidth
-        flex
-        alignItems="start"
-        gap="2"
-        grow
-        extraClassName="flex-grow h-full bg-slate-900/5 rounded-xl"
-      >
-        <Text
-          box="4"
-          rounded="full"
-          extraClassName="overflow-hidden"
-          noShrink
-          block
-        >
+      <DemoMessageBubble>
+        <ComparisonModelLogo>
           <img
             loading="lazy"
             decoding="async"
-            src={items[count].logo}
-            alt={items[count].model}
+            src={items[activeIndex].logo}
+            alt={items[activeIndex].model}
             className={`transition-opacity duration-300 ${isVisible ? "opacity-100" : "opacity-0"}`}
           />
-        </Text>
-        <Text fullWidth layout="start" flex gap="2" column>
+        </ComparisonModelLogo>
+        <DemoTextColumn layout="start">
           <span
             className={`text-xs text-slate-600 font-medium tracking-tight transition-opacity duration-300 ${isVisible ? "opacity-100" : "opacity-0"}`}
           >
-            {items[count].model}
+            {items[activeIndex].model}
           </span>
           <Text
             skeleton
             rounded="full"
             fill="inkFaint"
             opacity={isVisible ? "full" : "none"}
-            className={joinClassNames("h-2", items[count].bars[0])}
+            className={joinClassNames("h-2", items[activeIndex].bars[0])}
           />
           <Text
             skeleton
             rounded="full"
             fill="inkSoft"
             opacity={isVisible ? "full" : "none"}
-            className={joinClassNames("h-2", items[count].bars[1])}
+            className={joinClassNames("h-2", items[activeIndex].bars[1])}
           />
           <Text
             skeleton
@@ -175,11 +138,11 @@ export function ModelComparisonDemo() {
             opacity={isVisible ? "full" : "none"}
             className={joinClassNames(
               "h-2 bg-slate-900/15",
-              items[count].bars[2],
+              items[activeIndex].bars[2],
             )}
           />
-        </Text>
-      </Text>
-    </Column>
+        </DemoTextColumn>
+      </DemoMessageBubble>
+    </InlineRowColumn>
   );
 }

@@ -6,8 +6,14 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { Heading } from "../components/ui/Heading.jsx";
-import { Box } from "../components/ui/Box.jsx";
+
 import { Paragraph } from "../components/ui/Paragraph.jsx";
+import {
+  MarqueeFadeEnd,
+  MarqueeFadeStart,
+  WebSearchDemoCard,
+  WebSearchDemoLogo,
+} from "./WebSearchDemoElements.jsx";
 export function WebSearchDemo() {
   const { _ } = useLingui();
   const items = [
@@ -192,32 +198,15 @@ export function WebSearchDemo() {
     },
   ];
   const renderStack = ({ plugin }) => (
-    <Stack
-      cursor="default"
-      fullWidth
-      maxWidth="xs"
-      padding="4"
-      rounded="2xl"
-      extraClassName="bg-slate-100"
-    >
+    <WebSearchDemoCard>
       <Row gap="3">
-        <Stack
-          box="12"
-          layout="row"
-          align="center"
-          justify="center"
-          noShrink
-          rounded="full"
-          overflow="hidden"
-          fill="white"
-          className="ring-1 ring-slate-200"
-        >
+        <WebSearchDemoLogo>
           <SpriteImage
             src={plugin.imageSrc}
             className="block w-7 h-7"
             alt={plugin.name}
           />
-        </Stack>
+        </WebSearchDemoLogo>
         <Stack textAlign="start">
           <Heading level={3} weight="medium" scale="base">
             {plugin.name}
@@ -227,33 +216,21 @@ export function WebSearchDemo() {
           </Paragraph>
         </Stack>
       </Row>
-    </Stack>
+    </WebSearchDemoCard>
   );
   return (
     <Stack position="relative">
-      <Box
+      <MarqueeFadeStart
         style={{
           background:
             "radial-gradient(circle at 0%, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0.45) 50%, rgba(255, 255, 255, 0.25) 55%, rgba(255, 255, 255, 0.1) 75%)",
         }}
-        position="absolute"
-        fullHeight
-        layer="10"
-        edges="all"
-        insetTo="start"
-        w="20"
       />
-      <Box
+      <MarqueeFadeEnd
         style={{
           background:
             "radial-gradient(circle at 100%, rgba(255, 255, 255, 1), rgba(255, 255, 255, 0.45) 50%, rgba(255, 255, 255, 0.25) 55%, rgba(255, 255, 255, 0.1) 75%)",
         }}
-        position="absolute"
-        fullHeight
-        layer="10"
-        edges="row"
-        insetTo="end"
-        w="20"
       />
       <Marquee pauseOnHover={true} className="bg-white rounded-lg">
         <Row gapX="4">

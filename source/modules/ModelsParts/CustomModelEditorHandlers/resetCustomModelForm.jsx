@@ -4,37 +4,37 @@ import { joinClassNames } from "../../ui/joinClassNames.jsx";
 import "../../ChatUtilities.jsx";
 export function resetCustomModelForm(
   {
-    callback2: setModelTitle,
+    setModelTitle,
     getParameterGroup,
-    enabled22: enabled,
-    flag2: isAddingModels,
+    isAutoCheckInitiallyOn,
+    isAddingModels,
     isDisabled,
     locked,
     setEnabled,
-    setEnabled2,
+    setCapabilitiesAutoCheck,
     setModels,
     setRecord,
-    setRecord2,
+    setResponse,
     setSelectedOrModels,
     setSrc,
-    setState12: setState,
-    setState18,
-    setState19,
-    setState2,
-    setState20,
-    setState3,
-    setState4,
-    setState5,
-    setState6,
-    setState7,
-    setState8,
+    setExternalImageURLSupported,
+    setProxyExpiryHours,
+    setId,
+    setEndpoint,
+    setSupportedParameters,
+    setApiType,
+    setUseProxy,
+    setFilteredHeaderRows,
+    setBodyRows,
+    setAuthType,
+    setFiltered,
     setText,
-    setText2,
-    setValue2: setValue,
-    setValue3,
-    setValue4,
-    setValue5,
-    setValue6,
+    setSelectedTabID,
+    setCustomModelDescription,
+    setContextLength,
+    setModelID,
+    setJsonText,
+    setOpenRouterAPIKey,
     id,
   },
   item,
@@ -45,43 +45,43 @@ export function resetCustomModelForm(
       data-element-key={item.id}
       type="button"
       onClick={() => {
-        setState19(item.id);
-        setText2("authentication");
+        setId(item.id);
+        setSelectedTabID("authentication");
         setModelTitle("");
-        setValue("");
+        setCustomModelDescription("");
         setSrc("");
-        setState2("");
-        setValue4("");
-        setState3("openai");
-        setState20(getParameterGroup("openai"));
-        setValue3(128e3);
-        setState4(false);
-        setState5([]);
-        setState6([]);
-        setState(true);
+        setEndpoint("");
+        setModelID("");
+        setApiType("openai");
+        setSupportedParameters(getParameterGroup("openai"));
+        setContextLength(128e3);
+        setUseProxy(false);
+        setFilteredHeaderRows([]);
+        setBodyRows([]);
+        setExternalImageURLSupported(true);
         setText("");
-        setValue5("");
+        setJsonText("");
         setRecord({
           prompt: "",
           completion: "",
           cache_creation: "",
           cache_read: "",
         });
-        setEnabled2(enabled);
+        setCapabilitiesAutoCheck(isAutoCheckInitiallyOn);
         setEnabled(false);
-        setState18(null);
-        setState7("no-auth");
-        setState8([
+        setProxyExpiryHours(null);
+        setAuthType("no-auth");
+        setFiltered([
           {
             id: uuidv4(),
             key: "Authorization",
             value: "",
           },
         ]);
-        setValue6("");
+        setOpenRouterAPIKey("");
         setModels([]);
         setSelectedOrModels([]);
-        setRecord2({
+        setResponse({
           status: "idle",
           result: null,
         });

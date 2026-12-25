@@ -1,9 +1,10 @@
 import { useEffect } from "react";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
-import { Column } from "../../components/ui/Column.jsx";
+
 import { Trans } from "@lingui/react";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
+import { FullScreenMessage } from "../../components/layout/FullScreenMessage.jsx";
 export function ReloadAfterDelay() {
   useEffect(() => {
     setTimeout(() => {
@@ -11,14 +12,7 @@ export function ReloadAfterDelay() {
     }, 1e4);
   }, []);
   return (
-    <Column
-      align="center"
-      justify="center"
-      gap="6"
-      padding="4"
-      fill="grayFaint"
-      minScreen
-    >
+    <FullScreenMessage gap="6" fill="grayFaint">
       <div className="text-5xl text-gray-900 text-center">
         <Trans id="eNdQmV" /* Sorry... */ />
       </div>
@@ -42,6 +36,6 @@ export function ReloadAfterDelay() {
           id="miBXnR" /* If this takes too long, please try to quit the app completely and reopen again or contact... */
         />
       </Stack>
-    </Column>
+    </FullScreenMessage>
   );
 }

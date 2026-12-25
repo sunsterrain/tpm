@@ -8,18 +8,20 @@ import { Stack } from "../../components/ui/Stack.jsx";
 import { Row } from "../../components/ui/Row.jsx";
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
 import "../../ChatUtilities.jsx";
-import { Box } from "../../components/ui/Box.jsx";
+
 import { Text } from "../../components/ui/Text.jsx";
+import { ToggleDescription } from "../../components/layout/ToggleDescription.jsx";
+import { ModelEditorTitleGroup } from "./componentElements.jsx";
 export function component(
-  { _, enabled2: enabled, locked, response },
-  { key, enabled: enabled3, setEnabled, label, description, checkValue },
+  { _, capabilitiesAutoCheck, locked, response },
+  { key, enabled, setEnabled, label, description, checkValue },
 ) {
-  if (!enabled)
+  if (!capabilitiesAutoCheck)
     return (
       <LabeledToggleSwitch
         data-element-id="custom-model-capability-checkbox"
         data-element-key={key}
-        enabled={enabled3}
+        enabled={enabled}
         setEnabled={setEnabled}
         locked={locked}
         label={label}
@@ -74,13 +76,7 @@ export function component(
   }[status];
   return (
     <Row justify="start" key={key}>
-      <Stack
-        layout="inline"
-        align="center"
-        justify="start"
-        shrinkNone
-        fullWidth
-      >
+      <ModelEditorTitleGroup>
         <Text
           layout="inlineCenter"
           noShrink
@@ -95,12 +91,10 @@ export function component(
         <Stack fullWidth>
           <div className="ms-2">{label}</div>
           {description ? (
-            <Box fullWidth textSize="xs" tone="captionGray" ms="2">
-              {description}
-            </Box>
+            <ToggleDescription>{description}</ToggleDescription>
           ) : null}
         </Stack>
-      </Stack>
+      </ModelEditorTitleGroup>
     </Row>
   );
 }

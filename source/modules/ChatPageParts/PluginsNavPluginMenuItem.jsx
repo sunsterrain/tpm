@@ -7,8 +7,11 @@ import { MenuItem } from "@headlessui/react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
-import { Text } from "../components/ui/Text.jsx";
+
 import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { GrayCountBadge } from "../components/text/GrayCountBadge.jsx";
+import { PluginMenuRow } from "../components/layout/PluginMenuRow.jsx";
+import { PluginErrorDot } from "./PluginsNavPluginMenuItemElements.jsx";
 export function PluginsNavPluginMenuItem({
   plugin,
   enabledPluginsMap,
@@ -22,19 +25,12 @@ export function PluginsNavPluginMenuItem({
   const enabled = enabledPluginsMap[plugin.id]?.enabled || false;
   return (
     <MenuItem>
-      <SplitRow
+      <PluginMenuRow
         data-element-id="plugins-nav-plugin-menu-item"
         data-element-key={plugin.uuid}
         data-tooltip-id={disabled ? "global" : undefined}
         data-tooltip-content={disabled ? disabledReason : undefined}
-        gap="2"
-        fullWidth
-        textSize="base"
         weight="normal"
-        px="2"
-        py="1.5"
-        rounded="tenPx"
-        transition="colors"
         className={joinClassNames(
           "data-[focus]:bg-slate-900/10 dark:data-[focus]:bg-white/20 sm:text-sm",
           disabled
@@ -54,29 +50,14 @@ export function PluginsNavPluginMenuItem({
             {getPluginFunctions(plugin).find(
               (pluginFunction) => pluginFunction.implementationType === "mcp",
             ) ? (
-              <Text
-                tone="grayInk"
-                fill="gray"
-                scale="xs"
-                weight="medium"
-                px="1.5"
-                py="0.5"
-                rounded="full"
-              >
-                MCP
-              </Text>
+              <GrayCountBadge>MCP</GrayCountBadge>
             ) : null}
             {(plugin.isOrgPlugin && plugin.isServerPlugin) ||
             !enabledPluginsMap[plugin.id]?.enabled ||
             hasRequiredPluginSettings(plugin, {
               userPluginSettings,
             }) ? null : (
-              <Text
-                box="2"
-                rounded="full"
-                fill="redStrong"
-                className="dark:bg-red-500"
-              />
+              <PluginErrorDot />
             )}
           </CenteredRow>
           <ConfigurableToggleSwitch
@@ -95,7 +76,7 @@ export function PluginsNavPluginMenuItem({
             }}
           />
         </SplitRow>
-      </SplitRow>
+      </PluginMenuRow>
     </MenuItem>
   );
 }

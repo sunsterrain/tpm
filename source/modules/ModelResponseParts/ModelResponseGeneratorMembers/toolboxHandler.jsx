@@ -19,24 +19,24 @@ export async function toolboxHandler({
   modelInfo,
   targetPluginFunction,
 }) {
-  let params2;
+  let inputParams;
   let handleFunctionNameParamsResult;
   let describeToolboxSessionResult;
   try {
-    params2 = typeof params == "string" ? JSON.parse(params) : params;
-    if (typeof params2?.code != "string" || !params2.code.trim())
+    inputParams = typeof params == "string" ? JSON.parse(params) : params;
+    if (typeof inputParams?.code != "string" || !inputParams.code.trim())
       throw Error("Toolbox requires a non-empty code string.");
     if (
-      params2.session_id !== undefined &&
-      (typeof params2.session_id != "string" || !params2.session_id)
+      inputParams.session_id !== undefined &&
+      (typeof inputParams.session_id != "string" || !inputParams.session_id)
     )
       throw Error("session_id must be a non-empty string.");
     if (!this.pluginRunner?.runPlugin)
       throw Error("Toolbox is unavailable in this environment.");
     if (
-      params2.attachmentIDs !== undefined &&
-      (!Array.isArray(params2.attachmentIDs) ||
-        params2.attachmentIDs.some(
+      inputParams.attachmentIDs !== undefined &&
+      (!Array.isArray(inputParams.attachmentIDs) ||
+        inputParams.attachmentIDs.some(
           (attachmentID) => typeof attachmentID != "string" || !attachmentID,
         ))
     )
@@ -46,7 +46,7 @@ export async function toolboxHandler({
     );
     handleFunctionNameParamsResult = await handleFunctionNameParams({
       functionName: targetPluginFunction.openaiSpec.name,
-      params: params2,
+      params: inputParams,
     });
     const { libraries } = handleFunctionNameParamsResult;
     const estimateExecutionPayloadLengthResult = estimateExecutionPayloadLength(
@@ -57,7 +57,7 @@ export async function toolboxHandler({
     });
     const attachments = await this._resolveAttachmentParamsForPlugin({
       parameters: targetPluginFunction.openaiSpec.parameters,
-      params: params2,
+      params: inputParams,
       inlineContent: true,
       validateInlineContentLength: (attachmentsLength) =>
         assertInlineContentFits({
@@ -83,7 +83,7 @@ export async function toolboxHandler({
         })),
       },
       session: {
-        id: params2.session_id,
+        id: inputParams.session_id,
         runtime: handleFunctionNameParamsResult.language,
       },
       networkAccess: pluginSettingValues?.networkAccess === "Enabled",
@@ -127,7 +127,7 @@ export async function toolboxHandler({
       pluginUUID: TOOLBOX_PLUGIN.uuid,
       pluginResponse: {
         type: "respond_to_ai",
-        inputParams: params2,
+        inputParams,
         ...(files.length
           ? {
               files,
@@ -138,7 +138,7 @@ export async function toolboxHandler({
   } catch (error) {
     let ErrorCodeViewResult = await ErrorCodeView({
       error,
-      code: params2?.code,
+      code: inputParams?.code,
       language: handleFunctionNameParamsResult?.language,
     });
     if (describeToolboxSessionResult) {

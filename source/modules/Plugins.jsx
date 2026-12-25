@@ -165,8 +165,7 @@ function PluginsPermissionCheckboxView({
           data-element-key={item.id}
           checked={(permissions || []).includes(item.id)}
           onChange={() => {
-            let id;
-            id = item.id;
+            const id = item.id;
             if ((permissions || []).includes(id)) {
               setPermissions(
                 (permissions || []).filter((permission) => permission !== id),
@@ -235,30 +234,15 @@ function PluginsView({
   "data-element-id": elementID = "store-add-card-button",
 }) {
   return (
-    <Button
+    <AddPluginButton
       data-element-id={elementID}
       type="button"
       onClick={onClick}
       disabled={disabled}
-      layout="rowCenter"
-      tone="bodyLight"
-      rounded="xl"
-      weight="semibold"
-      gap="3"
-      fullWidth
-      transition="colors"
-      scale="sm"
-      padding="card"
-      align="start"
-      border
-      fadedWhenDisabled
-      blockedWhenDisabled
-      outlineColor="blue"
-      className="min-h-24 border-dashed border-slate-300 enabled:hover:bg-slate-900/10 dark:border-slate-600 dark:enabled:hover:bg-white/20"
     >
       <PlusIcon className="h-6 w-6 shrink-0" aria-hidden="true" />
       <span>{children}</span>
-    </Button>
+    </AddPluginButton>
   );
 }
 function LeadingHiddenView({ title, leading, children, hidden = false }) {
@@ -328,7 +312,7 @@ function SearchExpandButtonView({
       }}
     />
   ) : (
-    <Button
+    <SearchExpandButton
       type="button"
       data-element-id="search-expand-button"
       onClick={() => setIsExpanded(true)}
@@ -336,18 +320,9 @@ function SearchExpandButtonView({
       aria-expanded={false}
       data-tooltip-id="global"
       data-tooltip-content={restEntry}
-      layout="rowCenter"
-      tone="body"
-      hoverFill="glassSoft"
-      rounded="xl"
-      transition="colors"
-      noShrink
-      h="11"
-      w="11"
-      outlineColor="blue"
     >
       <SearchIcon className="h-5 w-5" aria-hidden="true" />
-    </Button>
+    </SearchExpandButton>
   );
 }
 const getPluginIconUrl = (plugin) => {
@@ -377,7 +352,7 @@ const useDeletedPluginIDs = createPersistedState("useDeletedPluginIDs");
 const useUserPluginSettings = createPersistedState("useUserPluginSettings");
 import { PluginManager } from "./PluginsParts/PluginManager.jsx";
 import "./PluginsParts/PluginsShareJsonCopyButton.jsx";
-const messageFWsBTs = {
+const somethingWentWrongMessage = {
   id: "fWsBTs" /* Something went wrong. Please try again. */,
 };
 import { PluginsShareLinkButton } from "./PluginsParts/PluginsShareLinkButton.jsx";
@@ -387,9 +362,15 @@ import { WrappingRow } from "./components/ui/WrappingRow.jsx";
 import { Heading } from "./components/ui/Heading.jsx";
 import { InlineRow } from "./components/ui/InlineRow.jsx";
 import { ActionButton } from "./components/ui/ActionButton.jsx";
-import { Box } from "./components/ui/Box.jsx";
-import { Button } from "./components/ui/Button.jsx";
-import { Field } from "./components/ui/Field.jsx";
+
+import {
+  AddPluginButton,
+  ImportAPluginViaUrlCard,
+  ImportAPluginViaUrlSection,
+  PluginUrlInput,
+  PluginsImportUrlFormColumn,
+  SearchExpandButton,
+} from "./PluginsElements.jsx";
 function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
   const [id, setId] = useState("");
   const [plugin, setPlugin] = useState(null);
@@ -397,19 +378,14 @@ function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
   const [plugin2, setPlugin2] = useState(null);
   const [installedPlugins, setInstalledPlugins] = useInstalledPlugins(null);
   const { allPlugins, chatPlugins } = useAvailablePlugins();
-  const [isOpen2, setIsOpen2] = useState(false);
+  const [isImportUrlOpen, setIsImportUrlOpen] = useState(false);
   const chatRuntimeContext = useChatRuntimeContext();
   const { chatFeatures } = chatRuntimeContext.serverHostConfig || {};
   const showPluginsStore =
     !chatRuntimeContext?.serverHostConfig.managed ||
     chatRuntimeContext?.serverHostConfig.allowUserAPIKey;
   return (
-    <Box
-      px="6"
-      py="6"
-      overflow="yAuto"
-      className="h-screen sm:overflow-hidden sm:flex sm:flex-col"
-    >
+    <ImportAPluginViaUrlCard>
       <PluginImportDialog
         open={!!id}
         setOpen={() => {
@@ -429,7 +405,7 @@ function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
           setPlugin2(createNewPlugin());
         }}
         onImportPlugin={() => {
-          setIsOpen2(true);
+          setIsImportUrlOpen(true);
         }}
         onLoginCloudSync={onLoginCloudSync}
       />
@@ -450,7 +426,7 @@ function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
       </AppDialog>
       <AppDialog
         data-element-id="plugins-create-dialog"
-        max3={true}
+        sevenXlWide={true}
         open={isOpen}
         setOpen={() => {}}
         showCloseButton={false}
@@ -482,21 +458,15 @@ function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
       </AppDialog>
       <AppDialog
         data-element-id="plugins-import-url-dialog"
-        open={isOpen2}
-        setOpen={() => setIsOpen2(false)}
+        open={isImportUrlOpen}
+        setOpen={() => setIsImportUrlOpen(false)}
         showCloseButton={false}
       >
         <div>
-          <Stack
-            my="4"
-            textAlign="center"
-            tone="captionGray"
-            hidden
-            extraClassName="sm:block"
-          >
+          <ImportAPluginViaUrlSection>
             <Trans id="m5Z2VD" /* Import a plugin via URL: */ />
-          </Stack>
-          <Column
+          </ImportAPluginViaUrlSection>
+          <PluginsImportUrlFormColumn
             as="form"
             data-element-id="plugins-import-url-form"
             onSubmit={(event) => {
@@ -507,14 +477,10 @@ function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
                   targetUrlValue,
                 );
               setId(sharedID || legacyID);
-              setIsOpen2(false);
+              setIsImportUrlOpen(false);
             }}
-            my="4"
-            align="center"
-            justify="center"
-            gap="2"
           >
-            <Field
+            <PluginUrlInput
               data-element-id="plugin-url-input"
               type="text"
               name="url"
@@ -525,16 +491,6 @@ function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
               placeholder={i18n._({
                 id: "16o4lC" /* Enter the plugin URL */,
               })}
-              line="gray"
-              rounded="lg"
-              layout="none"
-              padding="x4"
-              fullWidth
-              text="sm"
-              fill="zincDeepDark"
-              py="2"
-              focusLineDark="blue"
-              className="focus:border-blue-500"
             />
             <Stack textAlign="center">
               <ActionButton
@@ -546,10 +502,10 @@ function Plugins({ onOpenManageSharedLinks, onLoginCloudSync }) {
                 <Trans id="xGVfLh" /* Continue */ />
               </ActionButton>
             </Stack>
-          </Column>
+          </PluginsImportUrlFormColumn>
         </div>
       </AppDialog>
-    </Box>
+    </ImportAPluginViaUrlCard>
   );
 }
 const PluginsApi = {
@@ -576,5 +532,5 @@ export {
   useEnabledPluginsMap,
   useDeletedPluginIDs,
   useUserPluginSettings,
-  messageFWsBTs,
+  somethingWentWrongMessage,
 };

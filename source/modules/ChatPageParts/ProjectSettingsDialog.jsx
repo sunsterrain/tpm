@@ -17,7 +17,7 @@ export function ProjectSettingsDialog({
       data-element-id="project-settings-dialog"
       open={currentOpenProjectSettingsPopup !== null}
       setOpen={() => setCurrentOpenProjectSettingsPopup(null)}
-      max2={true}
+      fiveXlWide={true}
       showCloseButton={false}
     >
       {currentOpenProjectSettingsPopup ? (

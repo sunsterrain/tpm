@@ -7,7 +7,12 @@ import { getBlobPresignTokens } from "./SyncBlobPresigning.jsx";
 import { getBlobObjectURL } from "../ChatStorage.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { Box } from "../components/ui/Box.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
+
+import {
+  AttachmentLoadError,
+  UnknownAttachmentCard,
+  UnknownAttachmentSection,
+} from "./AttachmentBlobUrlHookElements.jsx";
 function useAttachmentBlobUrl(attachment) {
   const [blobURL, setBlobURL] = useState(null);
   const [error, setError] = useState(false);
@@ -129,42 +134,13 @@ function AttachmentBlobUrlHook({
   if (error && !passErrorToChildren) {
     return (
       <div>
-        <Stack
-          line="slate"
-          layout="row"
-          align="center"
-          justify="center"
-          gap="2"
-          position="relative"
-          padding="2"
-          bordered
-          fullHeight
-          fitWidth
-          fill="white"
-          className="group/attachment dark:bg-slate-950/90 border-1 rounded-[8px]"
-        >
-          <Stack
-            tone="body"
-            fill="slate"
-            layout="row"
-            align="center"
-            justify="center"
-            rounded="base"
-            shrinkNone
-            squareAspect
-            className="h-[44px]"
-          >
+        <UnknownAttachmentSection>
+          <AttachmentLoadError>
             <WarningTriangleIcon className="w-5 h-5 text-red-500" />
-          </Stack>
+          </AttachmentLoadError>
           <Column>
             <Column align="start" className="max-w-[300px]">
-              <Box
-                tone="strong"
-                textSize="sm"
-                weight="medium"
-                truncate
-                leading="5"
-              >
+              <UnknownAttachmentCard>
                 {attachment.metadata?.name ? (
                   <span>{attachment.metadata?.name}</span>
                 ) : (
@@ -172,13 +148,13 @@ function AttachmentBlobUrlHook({
                     <Trans id="KtqjcQ" /* Unknown Attachment */ />
                   </span>
                 )}
-              </Box>
+              </UnknownAttachmentCard>
               <Box tone="strong" textSize="xs" leading="tight">
                 <Trans id="_p3htb" /* Unable to load attachment. */ />
               </Box>
             </Column>
           </Column>
-        </Stack>
+        </UnknownAttachmentSection>
       </div>
     );
   }

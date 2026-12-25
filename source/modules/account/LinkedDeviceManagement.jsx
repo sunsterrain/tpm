@@ -19,7 +19,7 @@ import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { handleKeyAsNewDevice, capitalize } from "../ChatUtilities.jsx";
 import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
 const useLicenseKey = createPersistedState("useLicenseKey");
-const messageFWsBTs = {
+const somethingWentWrongMessage = {
   id: "fWsBTs" /* Something went wrong. Please try again. */,
 };
 import { UnlinkDeviceButton } from "./LinkedDeviceManagementParts/UnlinkDeviceButton.jsx";
@@ -32,10 +32,8 @@ import { Text } from "../components/ui/Text.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { RedFieldError } from "../components/common/RedFieldError.jsx";
 import { Box } from "../components/ui/Box.jsx";
-const useLicenseKey2 = createPersistedState("useLicenseKey");
-const messageFWsBTs2 = {
-  id: "fWsBTs" /* Something went wrong. Please try again. */,
-};
+import { DeviceKeyRow } from "./LinkedDeviceManagementElements.jsx";
+const useStoredLicenseKey = createPersistedState("useLicenseKey");
 const items = ["standard", "extended"];
 function LinkedDeviceManagement({
   licenseError,
@@ -45,10 +43,10 @@ function LinkedDeviceManagement({
   onActivated,
   onBuyOrUpgrade,
 }) {
-  const [licenseKey2, setLicenseKey] = useLicenseKey2("");
+  const [licenseKey2, setLicenseKey] = useStoredLicenseKey("");
   const [licenseKey, setValue] = useState("");
   const [isDisabled, setIsDisabled] = useState(false);
-  const [text, setText] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
   const [showThemedButton, setShowThemedButton] = useState(true);
   const { i18n } = useLingui();
   const chatRuntimeContext = useChatRuntimeContext();
@@ -61,7 +59,8 @@ function LinkedDeviceManagement({
   const recoverLink =
     chatRuntimeContext.serverHostConfig?.licenseServerConfig?.recoverLink ||
     `${getIndividualAppUrl()}/license-manager`;
-  const isMissing2 = !!chatRuntimeContext.serverHostConfig?.licenseServerConfig;
+  const hasLicenseServerConfig =
+    !!chatRuntimeContext.serverHostConfig?.licenseServerConfig;
   const isMissing3 = !!manageLink && href !== recoverLink;
   const styledTextInputRef = useRef();
   useMountEffect(() => {
@@ -77,7 +76,7 @@ function LinkedDeviceManagement({
     }
   });
   useMountEffect(() => {
-    setText("");
+    setErrorMessage("");
     if (licenseKey2) {
       setShowThemedButton(true);
     } else {
@@ -99,18 +98,18 @@ function LinkedDeviceManagement({
     }
     try {
       setIsDisabled(true);
-      setText("");
+      setErrorMessage("");
       const handleToUpperCase = (licenseKey) =>
         (licenseKey || "").trim().toUpperCase();
       const matches =
         handleToUpperCase(licenseKey) !== handleToUpperCase(licenseKey2);
-      const handleKeyAsNewDeviceResult = await handleKeyAsNewDevice({
+      const keyAsNewDevice = await handleKeyAsNewDevice({
         key: licenseKey,
         asNewDevice: matches,
       });
-      if (handleKeyAsNewDeviceResult.status >= 500) {
-        await handleKeyAsNewDeviceResult.text();
-        setText(
+      if (keyAsNewDevice.status >= 500) {
+        await keyAsNewDevice.text();
+        setErrorMessage(
           CoreI18n._({
             id: "0O2epA" /* Could not connect to License Server. Please try again later. */,
           }),
@@ -118,18 +117,18 @@ function LinkedDeviceManagement({
         setIsDisabled(false);
         return;
       }
-      if (handleKeyAsNewDeviceResult.status >= 400) {
-        const responseData = await handleKeyAsNewDeviceResult.json();
+      if (keyAsNewDevice.status >= 400) {
+        const responseData = await keyAsNewDevice.json();
         if (responseData.deviceUnlinked) {
           if (responseData.userMessage) {
-            setText(
+            setErrorMessage(
               handleI18nMessage({
                 i18n,
                 message: responseData.userMessage,
               }),
             );
           } else {
-            setText(
+            setErrorMessage(
               CoreI18n._({
                 id: "XvQUAU" /* This device is currently linked with an existing license key. Please unlink it first befor... */,
               }),
@@ -142,7 +141,7 @@ function LinkedDeviceManagement({
           return;
         }
         if (responseData.limitReached) {
-          setText(
+          setErrorMessage(
             <Column textAlign="start" gap="2">
               <div>
                 <Trans
@@ -199,21 +198,21 @@ function LinkedDeviceManagement({
           setIsDisabled(false);
           return;
         }
-        setText(
+        setErrorMessage(
           handleI18nMessage({
             i18n,
             message: responseData.userMessage,
-          }) || i18n._(messageFWsBTs2),
+          }) || i18n._(somethingWentWrongMessage),
         );
         setIsDisabled(false);
         return;
       }
-      if (!handleKeyAsNewDeviceResult.ok) {
-        setText(i18n._(messageFWsBTs2));
+      if (!keyAsNewDevice.ok) {
+        setErrorMessage(i18n._(somethingWentWrongMessage));
         setIsDisabled(false);
         return;
       }
-      const responseData = await handleKeyAsNewDeviceResult.json();
+      const responseData = await keyAsNewDevice.json();
       if (responseData.instanceID) {
         await getAppStorage().set("INSTANCE_ID", responseData.instanceID);
       }
@@ -224,7 +223,7 @@ function LinkedDeviceManagement({
       onLicenseKeyActivated?.();
     } catch (error) {
       console.error(error);
-      setText(i18n._(messageFWsBTs2));
+      setErrorMessage(i18n._(somethingWentWrongMessage));
     }
     setIsDisabled(false);
   };
@@ -283,17 +282,7 @@ function LinkedDeviceManagement({
       ) : null}
       <Stack mt="4" className={`${DISABLED_FIELDS_CLASS}`}>
         {showThemedButton ? (
-          <Stack
-            tone="strong"
-            fill="slate"
-            layout="row"
-            align="center"
-            gap="3"
-            rounded="xl"
-            textSize="base"
-            px="4"
-            h="11"
-          >
+          <DeviceKeyRow>
             <Text growToFill truncate>
               ••••••••••••{licenseKey2.slice(-4)}
             </Text>
@@ -309,7 +298,7 @@ function LinkedDeviceManagement({
             >
               <Trans id="D0qSd_" /* Change key */ />
             </TextLinkButton>
-          </Stack>
+          </DeviceKeyRow>
         ) : (
           <StyledTextInput
             data-element-id="settings-license-key-input"
@@ -335,7 +324,7 @@ function LinkedDeviceManagement({
           />
         )}
       </Stack>
-      {showThemedButton && licenseKey2 && !isMissing2 ? (
+      {showThemedButton && licenseKey2 && !hasLicenseServerConfig ? (
         <Paragraph mt="1.5" scale="sm" tone="body">
           <a
             data-element-id="settings-license-replace-key-link"
@@ -348,7 +337,9 @@ function LinkedDeviceManagement({
           </a>
         </Paragraph>
       ) : null}
-      {text ? <RedFieldError role="alert">{text}</RedFieldError> : null}
+      {errorMessage ? (
+        <RedFieldError role="alert">{errorMessage}</RedFieldError>
+      ) : null}
       {licenseKey && licenseKey.startsWith("sk-") ? (
         <Paragraph mt="1.5" scale="sm" tone="danger" role="alert">
           <Trans
@@ -468,5 +459,5 @@ function LinkedDeviceManagement({
     </div>
   );
 }
-export { useLicenseKey, messageFWsBTs };
+export { useLicenseKey, somethingWentWrongMessage };
 export { LinkedDeviceManagement };

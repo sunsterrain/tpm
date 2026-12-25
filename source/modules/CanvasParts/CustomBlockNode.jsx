@@ -34,12 +34,12 @@ export function createCustomBlockNode() {
       this.__ids = ids;
     }
     createDOM(config) {
-      const element = document.createElement("mark");
-      addClassNamesToElement(element, config.theme.mark);
+      const markElement = document.createElement("mark");
+      addClassNamesToElement(markElement, config.theme.mark);
       if (this.__ids.length > 1) {
-        addClassNamesToElement(element, config.theme.markOverlap);
+        addClassNamesToElement(markElement, config.theme.markOverlap);
       }
-      return element;
+      return markElement;
     }
     updateDOM(writable, element, config) {
       const __ids = writable.__ids;

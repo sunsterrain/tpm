@@ -24,12 +24,12 @@ const indexResourcesFromZipBlob = async (prebuiltZip) => {
   if (!prebuiltZip || typeof prebuiltZip.arrayBuffer != "function")
     throw Error("indexResourcesFromZipBlob: expected a Blob.");
   const jSZip = await loadJSZip();
-  const items = await jSZip.loadAsync(await prebuiltZip.arrayBuffer());
+  const async = await jSZip.loadAsync(await prebuiltZip.arrayBuffer());
   const zipEntries = [];
-  items.forEach((item, index) => {
+  async.forEach((relPath, index) => {
     if (!index.dir) {
       zipEntries.push({
-        relPath: item,
+        relPath,
         entry: index,
       });
     }
@@ -160,7 +160,7 @@ const BUILT_IN_PLUGIN_TITLES = {
 const useAvailablePlugins = ({ preloadedInstalledPlugins = null } = {}) => {
   const { i18n } = useLingui();
   const chatRuntimeContext = useChatRuntimeContext();
-  const isMissing = !!chatRuntimeContext?.serverHostConfig?.managed;
+  const hasManaged = !!chatRuntimeContext?.serverHostConfig?.managed;
   const [userMcpConnections] = useUserMcpConnections();
   const [enabledPluginsMap, setEnabledPluginsMap] = useEnabledPluginsMap({});
   const [installedPlugins, setInstalledPlugins, pluginsLoaded] =
@@ -195,7 +195,7 @@ const useAvailablePlugins = ({ preloadedInstalledPlugins = null } = {}) => {
         ...mapServerPlugins(userMcpConnections),
         ...(mcpAsPlugins || []),
         ...chatPlugins,
-        ...(!isMissing ? [TOOLBOX_PLUGIN] : []),
+        ...(!hasManaged ? [TOOLBOX_PLUGIN] : []),
         ...(installedPlugins || []),
       ].map((item) => {
         const option = BUILT_IN_PLUGIN_TITLES[item.id];
@@ -230,7 +230,7 @@ const useAvailablePlugins = ({ preloadedInstalledPlugins = null } = {}) => {
       mcpAsPlugins,
       userMcpConnections,
       enabledProviderTools,
-      isMissing,
+      hasManaged,
       i18n,
     ],
   );
@@ -309,7 +309,6 @@ export {
   readSkillZip,
   readSkillManifest,
   applyManifestOverrides,
-  SIGN_IN_REQUIRED_CODE as k,
   readResponseUserMessage,
   indexResourcesFromZipBlob,
   saveBlobAndGetID,

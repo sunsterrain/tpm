@@ -6,7 +6,7 @@ import {
   useLicenseKey2,
   licensePlans,
   initializePaddle,
-  messageAskSmK,
+  failedToLoadPaddleCheckoutMessage,
   AB_LANDING_CTA_KEY,
   readStoredAbVariant,
   AB_PRICING_TIERS_KEY,
@@ -14,7 +14,6 @@ import {
   pricingLocaleMap,
   paidLicensePlans,
   discountPercentage,
-  BrandLogo,
   ArrowDownIcon,
   customerReviews,
   licensePrice,
@@ -42,7 +41,7 @@ import { captureException } from "@sentry/browser";
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { UpgradeLicenseButton } from "./UpgradeLicenseButton.jsx";
 import "./PricingSaleHeadlinePanel.jsx";
-import { PromotionCountdown } from "./PromotionCountdown.jsx";
+
 import "./PlansRenderBuyButton.jsx";
 import { ReviewRatings } from "./ReviewRatings.jsx";
 import { TestimonialCard } from "./TestimonialCard.jsx";
@@ -53,18 +52,48 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
-import { WrappingRow } from "../components/ui/WrappingRow.jsx";
+
 import { Text } from "../components/ui/Text.jsx";
 import { DialogHeading } from "../components/ui/DialogHeading.jsx";
 import { Heading } from "../components/ui/Heading.jsx";
 import { InlineRow } from "../components/ui/InlineRow.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
-import { LinkButton } from "../components/ui/LinkButton.jsx";
-import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
+
 import { StrongText } from "../components/common/StrongText.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
-import { Anchor } from "../components/ui/Anchor.jsx";
+
 import { Box } from "../components/ui/Box.jsx";
+import { PriceStrikeLine } from "../components/text/PriceStrikeLine.jsx";
+import { SmallArrowRight } from "../components/icons/SmallArrowRight.jsx";
+import {
+  BulkLicenseGrid,
+  BulkLicenseHeading,
+  ContinuouslyUpdatedColumn,
+  ContinuouslyUpdatedHeading,
+  ExploreTeamsSection,
+  ForTeamsColumn,
+  ForTeamsHeading,
+  LicenseDiscountRow,
+  LicenseDiscountText,
+  LovedBy20641HappyCustomersSection,
+  MoreWaysToBuyHeading,
+  OriginalPriceText,
+  PricingBrandLogo,
+  PricingBulkLicenseBuyButton,
+  PricingChangeLicenseKeyButton,
+  PricingCountdown,
+  PricingDarkBackground,
+  PricingFeatureColumns,
+  PricingFeatureGroup,
+  PricingFeatureHeading,
+  PricingFeatureList,
+  PricingLightBackground,
+  SharedLicenseNote,
+  ShowLessRow,
+  ShowLessSection,
+  UpgradeToPremiumSection,
+  WrappingRowBox,
+} from "./LicensePricingElements.jsx";
 export function LicensePricing({
   onChangeLicenseKey,
   licensePayload,
@@ -100,7 +129,7 @@ export function LicensePricing({
         },
       });
     } catch (error) {
-      window.alert(CoreI18n._(messageAskSmK));
+      window.alert(CoreI18n._(failedToLoadPaddleCheckoutMessage));
       console.error("Failed to load Paddle", error);
       captureException(error);
     }
@@ -131,14 +160,14 @@ export function LicensePricing({
         return null;
       }
     })();
-    const decodeURIComponentResult2 =
+    const tmReferralCode =
       decodeURIComponentResult || storedReferralCode || null;
     const storedAbVariant = readStoredAbVariant(AB_LANDING_CTA_KEY);
     const storedAbVariant2 = readStoredAbVariant(AB_PRICING_TIERS_KEY);
     const customData = {
-      ...(decodeURIComponentResult2
+      ...(tmReferralCode
         ? {
-            tmReferralCode: decodeURIComponentResult2,
+            tmReferralCode,
           }
         : {}),
       ...getAttributionParams(),
@@ -182,16 +211,7 @@ export function LicensePricing({
   return (
     <Box tone="strong" antialiased>
       {licenseKey && onChangeLicenseKey && !isBuyingAnother ? (
-        <Stack
-          as="section"
-          textAlign="center"
-          space="2"
-          borderBottom
-          className="border-slate-900/10"
-          pb="12"
-          pt="8"
-          extraClassName="border-dashed dark:border-white/10"
-        >
+        <UpgradeToPremiumSection as="section">
           <Stack space="2" textSize="sm" textAlign="center">
             <Heading scale="xl3" className="sm:text-4xl" weight="semibold">
               {isPaidLicensePlan ? (
@@ -210,16 +230,12 @@ export function LicensePricing({
                   0: <code />,
                 }}
               />
-              <LinkButton
+              <PricingChangeLicenseKeyButton
                 data-element-id="pricing-change-license-key-button"
                 onClick={onChangeLicenseKey}
-                variant="linkSoft"
-                weight="semibold"
-                transition="all"
-                className="inline-block"
               >
                 (<Trans id="o-XJ9D" /* Change */ />)
-              </LinkButton>
+              </PricingChangeLicenseKeyButton>
             </Box>
           </Stack>
           {licensePayload ? (
@@ -254,36 +270,24 @@ export function LicensePricing({
             <Trans id="FfwaxB" /* Buy another license */ />
             <ArrowRightIcon className="w-4 h-4" />
           </ThemedButton>
-        </Stack>
+        </UpgradeToPremiumSection>
       ) : (
         <PricingPlanItem
           showBranding={showBranding}
-          callback={_}
+          translate={_}
           promotion={ActivePromotionHookResult}
           mapped={mapped}
           i18n={i18n}
           activePromotion={activePromotion}
           handleRememberPageLocale={handleRememberPageLocale}
           onChangeLicenseKey={onChangeLicenseKey}
-          value3={isPlansExpanded}
+          isExpanded={isPlansExpanded}
           m={setIsPlansExpanded}
         />
       )}
-      <Stack
-        as="section"
-        mt="12"
-        position="relative"
-        className="-mx-4 sm:-mx-6"
-        overflow="hidden"
-      >
-        <div
-          className="absolute inset-0 bg-[url('/assets/landing-page/hero-bg.webp')] bg-cover bg-center -scale-y-100 dark:hidden"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute inset-0 bg-[url('/assets/marketing/dark-hero-bg.webp')] bg-cover bg-center -scale-y-100 dark:block hidden"
-          aria-hidden="true"
-        />
+      <LovedBy20641HappyCustomersSection as="section">
+        <PricingLightBackground aria-hidden="true" />
+        <PricingDarkBackground aria-hidden="true" />
         <Column position="relative" px="6" gap="8">
           <DialogHeading scale="xl2" className="sm:text-3xl">
             <Trans id="fq0Gc0" /* Loved by 20,641+ happy customers */ />
@@ -292,7 +296,7 @@ export function LicensePricing({
             </Text>
           </DialogHeading>
           <ReviewRatings />
-          <Stack mx="auto" fullWidth minZero className="flow-root">
+          <ShowLessSection>
             <div
               className={joinClassNames(
                 !x && customerReviews.length > 8
@@ -310,13 +314,7 @@ export function LicensePricing({
               </div>
             </div>
             {customerReviews.length > 8 ? (
-              <Row
-                mt="4"
-                position="relative"
-                layer="10"
-                justify="center"
-                align="none"
-              >
+              <ShowLessRow>
                 <ThemedButton
                   data-element-id="pricing-testimonials-toggle-button"
                   theme="transparent"
@@ -336,53 +334,32 @@ export function LicensePricing({
                     )}
                   />
                 </ThemedButton>
-              </Row>
+              </ShowLessRow>
             ) : null}
-          </Stack>
+          </ShowLessSection>
         </Column>
-      </Stack>
+      </LovedBy20641HappyCustomersSection>
       <section>
         <LicenseCostComparison />
       </section>
       <Stack as="section" mt="24" space="8">
-        <Heading
-          className="sm:text-center"
-          layout="start"
-          scale="xl3"
-          extraClassName="sm:text-4xl"
-          weight="semibold"
-        >
+        <MoreWaysToBuyHeading>
           <Trans id="ZR-NTl" /* More ways to buy */ />
-        </Heading>
+        </MoreWaysToBuyHeading>
         <Column gap="4">
-          <ResponsiveGrid
-            columns="[1fr_auto]"
+          <BulkLicenseGrid
             gap={{
               sm: 4,
             }}
-            gapX={3}
-            gapY={3}
-            className="p-4 border border-slate-900/10 dark:border-white/10 rounded-2xl items-center sm:flex sm:flex-row sm:items-center sm:justify-between"
           >
             <div className="contents sm:block sm:space-y-2">
               <Column gap="2">
                 <ApiKeyIcon className="w-5 h-5 text-green-600 dark:text-green-400" />
-                <Heading
-                  level={3}
-                  scale="lg"
-                  className="sm:text-xl"
-                  weight="semibold"
-                  nowrap
-                  extraClassName="sm:whitespace-normal"
-                >
+                <BulkLicenseHeading>
                   <Trans id="HttmMg" /* Bulk license */ />
-                </Heading>
+                </BulkLicenseHeading>
               </Column>
-              <Box
-                tone="bodyLight"
-                textSize="sm"
-                className="col-span-2 row-start-2 sm:col-auto sm:row-auto"
-              >
+              <SharedLicenseNote>
                 <Trans
                   id="9IfllE"
                   /* A shared License Key for up to <0>10 users</0> on 50 different devices. Comes with <1>Prem... */ components={{
@@ -391,50 +368,27 @@ export function LicensePricing({
                     2: <StrongText />,
                   }}
                 />
-              </Box>
+              </SharedLicenseNote>
             </div>
-            <div className="contents sm:flex sm:w-full sm:flex-col sm:gap-2 sm:max-w-[200px] sm:items-end">
-              <WrappingRow
-                className="col-start-2 row-start-1 sm:col-auto sm:row-auto"
-                align="center"
-                justify="end"
-                gapX="1.5"
-                gapY="1"
-              >
-                <Text
-                  tone="white"
-                  scale="fine"
-                  weight="semibold"
-                  noShrink
-                  nowrap
-                  rounded="full"
-                  px="1.5"
-                  py="0.5"
-                  border
-                  className="bg-gradient-to-r from-pink-500 to-pink-600 sm:text-xs border-pink-400"
-                >
+            <WrappingRowBox>
+              <LicenseDiscountRow>
+                <LicenseDiscountText>
                   -{discountPercentage(licensePrice)}
                   {"% "}
                   <Trans id="Bdtwnw" /* off */ />
-                </Text>
+                </LicenseDiscountText>
                 <Text scale="xl3" weight="bold">
                   ${licensePrice.price}
                 </Text>
-                <Text
-                  position="relative"
-                  scale="base"
-                  weight="medium"
-                  tone="bodyLight"
-                >
+                <OriginalPriceText>
                   ${licensePrice.originalPrice}
-                  <span className="w-full h-px bg-slate-500 -rotate-[10deg] absolute inset-x-0 top-1/2 dark:bg-slate-200" />
-                </Text>
-              </WrappingRow>
-              <ThemedButton
+                  <PriceStrikeLine />
+                </OriginalPriceText>
+              </LicenseDiscountRow>
+              <PricingBulkLicenseBuyButton
                 data-element-id="pricing-bulk-license-buy-button"
                 theme="blue"
                 fullWidth
-                className="col-span-2 row-start-3 sm:col-auto sm:row-auto sm:w-fit"
                 onClick={() => {
                   handleRememberPageLocale({
                     name: "Bulk License",
@@ -446,32 +400,17 @@ export function LicensePricing({
                 }}
               >
                 <Trans id="HK09MK" /* Buy Bulk license */ />
-              </ThemedButton>
-              <PromotionCountdown className="sm:mx-0 mx-auto col-span-2 row-start-4 sm:col-auto sm:row-auto text-xs" />
-            </div>
-          </ResponsiveGrid>
-          <Column
-            padding="4"
-            bordered
-            line="glass"
-            rounded="2xl"
-            responsiveRow
-            align="start"
-            extraClassName="sm:items-center"
-            justify="between"
-            gap="4"
-          >
+              </PricingBulkLicenseBuyButton>
+              <PricingCountdown />
+            </WrappingRowBox>
+          </BulkLicenseGrid>
+          <ForTeamsColumn>
             <Stack space="2">
               <UserGroupIcon className="w-5 h-5 text-blue-600 dark:text-blue-400" />
-              <Heading
-                level={3}
-                scale="lg"
-                className="sm:text-xl"
-                weight="semibold"
-              >
+              <ForTeamsHeading>
                 {"TypingMind "}
                 <Trans id="Ank_43" /* for Teams */ />
-              </Heading>
+              </ForTeamsHeading>
               <Box tone="bodyLight" textSize="sm">
                 <Trans
                   id="Ix4ZTb"
@@ -482,14 +421,7 @@ export function LicensePricing({
                 />
               </Box>
             </Stack>
-            <Stack
-              layout="column"
-              align="start"
-              gap="2"
-              fullWidth
-              alignSm="end"
-              className="sm:max-w-[155px]"
-            >
+            <ExploreTeamsSection>
               <ThemedButton
                 data-element-id="pricing-custom-link"
                 as="a"
@@ -500,30 +432,14 @@ export function LicensePricing({
               >
                 <Trans id="DMAOgZ" /* Explore Teams */ />
               </ThemedButton>
-            </Stack>
-          </Column>
+            </ExploreTeamsSection>
+          </ForTeamsColumn>
         </Column>
       </Stack>
-      <Column
-        as="section"
-        mt="24"
-        tone="white"
-        padding="4"
-        paddingSm="10"
-        gap="4"
-        textAlign="center"
-        rounded="3xl"
-        extraClassName="bg-[url('/assets/landing-page/cta-bg.webp')] bg-cover bg-top"
-      >
-        <Heading
-          level={3}
-          layout="center"
-          scale="xl"
-          className="sm:text-2xl"
-          weight="semibold"
-        >
+      <ContinuouslyUpdatedColumn as="section">
+        <ContinuouslyUpdatedHeading>
           <Trans id="h902gP" /* Continuously updated */ />
-        </Heading>
+        </ContinuouslyUpdatedHeading>
         <Paragraph scale="sm" weight="medium">
           <Trans
             id="3-bTLm"
@@ -544,29 +460,17 @@ export function LicensePricing({
         >
           <Trans id="wSbUOV" /* View full changelog → */ />
         </ThemedButton>
-      </Column>
+      </ContinuouslyUpdatedColumn>
       <Column as="section" mt="24" paddingSm="2" gap="8">
         <DialogHeading scale="xl3" className="sm:text-4xl">
           <Trans id="I8g_BK" /* Explore all features */ />
         </DialogHeading>
-        <Box fullWidth gapX="10" className="columns-1 sm:columns-2">
+        <PricingFeatureColumns>
           {pricingSections.map((pricingSection) => (
-            <Stack
-              mb="6"
-              className="break-inside-avoid"
-              cursor="default"
-              textAlign="start"
-              key={pricingSection.title.id}
-            >
-              <Heading
-                level={3}
-                className="pb-1"
-                scale="xs"
-                weight="semibold"
-                tone="soft"
-              >
+            <PricingFeatureGroup key={pricingSection.title.id}>
+              <PricingFeatureHeading>
                 {i18n._(pricingSection.title)}
-              </Heading>
+              </PricingFeatureHeading>
               <ul>
                 {pricingSection.items.map((PricingSectionItem) => (
                   <SplitRow as="li" py="1.5" key={PricingSectionItem.label.id}>
@@ -609,10 +513,9 @@ export function LicensePricing({
                               {logo.text}
                             </span>
                           ) : (
-                            <BrandLogo
+                            <PricingBrandLogo
                               name={logo.sprite}
                               alt={logo.alt}
-                              className="block h-4 w-4 shrink-0 overflow-hidden rounded-full bg-white"
                               key={logo.alt}
                             />
                           ),
@@ -629,28 +532,18 @@ export function LicensePricing({
                   </SplitRow>
                 ))}
               </ul>
-            </Stack>
+            </PricingFeatureGroup>
           ))}
-        </Box>
+        </PricingFeatureColumns>
         <Row justify="center" className="-mt-6" align="none">
-          <Anchor
+          <PricingFeatureList
             data-element-id="pricing-feature-list-link"
             href="https://docs.typingmind.com/feature-list"
             target="_blank"
-            tone="link"
-            layout="row"
-            weight="medium"
-            gap="1"
-            transition="all"
-            align="center"
-            w="fit"
-            justify="center"
-            underlineOnHover
-            className="mx-auto"
           >
             <Trans id="EVqBJV" /* Explore all available features */ />
-            <ArrowRightIcon className="h-4 w-4 shrink-0" />
-          </Anchor>
+            <SmallArrowRight />
+          </PricingFeatureList>
         </Row>
       </Column>
       <Stack mt="24">

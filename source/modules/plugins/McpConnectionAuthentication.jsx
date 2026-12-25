@@ -22,9 +22,15 @@ import { Text } from "../components/ui/Text.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { Box } from "../components/ui/Box.jsx";
-import { Button } from "../components/ui/Button.jsx";
-import { PopoverCard } from "../components/ui/PopoverCard.jsx";
-import { PopoverTrigger } from "../components/ui/PopoverTrigger.jsx";
+
+import { ConnectionStatusRow } from "../components/layout/ConnectionStatusRow.jsx";
+import { IconPopoverTrigger } from "../components/buttons/IconPopoverTrigger.jsx";
+import { SpinningRefreshIcon } from "../components/icons/SpinningRefreshIcon.jsx";
+import {
+  McpAccountPicture,
+  McpConnectionConnectorButton,
+  McpConnectionMoreMenu,
+} from "./McpConnectionAuthenticationElements.jsx";
 function McpConnectionAuthentication({
   connection,
   isConnected,
@@ -44,10 +50,10 @@ function McpConnectionAuthentication({
   const [date, setDate] = useState(new Date());
   useEffect(() => {
     if (!connection.accessExpiredAt) return;
-    const setIntervalResult = setInterval(() => {
+    const intervalID = setInterval(() => {
       setDate(new Date());
     }, 3e4);
-    return () => clearInterval(setIntervalResult);
+    return () => clearInterval(intervalID);
   }, [connection.accessExpiredAt]);
   const expirationInfo = useMemo(() => {
     if (!connection.accessExpiredAt) return null;
@@ -201,14 +207,9 @@ function McpConnectionAuthentication({
                       }}
                       components={{
                         0: (
-                          <Button
+                          <McpConnectionConnectorButton
                             data-element-id="mcp-connection-connector-button"
                             onClick={onViaTextClicked}
-                            tone="link"
-                            weight="medium"
-                            cursor="pointer"
-                            underline
-                            className="hover:text-blue-800 dark:hover:text-blue-200"
                           />
                         ),
                       }}
@@ -245,7 +246,7 @@ function McpConnectionAuthentication({
             >
               {isAuthorizing ? (
                 <>
-                  <RefreshIcon className="w-5 h-5 animate-spin" />
+                  <SpinningRefreshIcon />
                   <Trans id="2FwEm8" /* Authenticating... */ />
                 </>
               ) : (
@@ -265,7 +266,7 @@ function McpConnectionAuthentication({
             >
               {isConnecting ? (
                 <>
-                  <RefreshIcon className="w-5 h-5 animate-spin" />
+                  <SpinningRefreshIcon />
                   <Trans id="J28zul" /* Connecting... */ />
                 </>
               ) : (
@@ -279,10 +280,10 @@ function McpConnectionAuthentication({
         </SplitRow>
       ) : null}
       {isConnected ? (
-        <SplitRow gap="4" fill="mist" padding="4" rounded="xl">
+        <ConnectionStatusRow>
           <Row grow align="start" gap="3">
             {connection.openID?.picture ? (
-              <img
+              <McpAccountPicture
                 src={connection.openID.picture}
                 alt={
                   connection.openID.name ||
@@ -290,7 +291,6 @@ function McpConnectionAuthentication({
                     id: "vERlcd" /* Profile */,
                   })
                 }
-                className="w-12 h-12 rounded-full object-cover border-2 border-green-200 dark:border-green-800"
                 onError={(event) => {
                   event.target.style.display = "none";
                 }}
@@ -424,34 +424,20 @@ function McpConnectionAuthentication({
             <Popover className="relative">
               {({ open, close }) => (
                 <>
-                  <PopoverTrigger
+                  <IconPopoverTrigger
                     data-element-id="mcp-connection-more-button"
                     variant="sidebarStrong"
-                    layout="inlineCenter"
                     mutedText="sidebarStrong"
-                    rounded="lg"
-                    transition="colors"
-                    padding="iconMd"
-                    box="square"
-                    cursor="default"
-                    outlineColor="blue"
                     disabled={disabled}
                     aria-label={_({
                       id: "JcD7qf" /* More actions */,
                     })}
                   >
                     <MoreVerticalIcon className="w-5 h-5" />
-                  </PopoverTrigger>
-                  <PopoverCard
+                  </IconPopoverTrigger>
+                  <McpConnectionMoreMenu
                     data-element-id="mcp-connection-more-menu"
                     anchor="bottom end"
-                    line="slate"
-                    rounded="lg"
-                    padding="y1"
-                    offset="2"
-                    layer="60"
-                    shadow="lg"
-                    className="bg-white dark:bg-slate-800 min-w-[180px]"
                   >
                     <Stack px="1">
                       <ConfirmationButton
@@ -491,12 +477,12 @@ function McpConnectionAuthentication({
                         )}
                       </ConfirmationButton>
                     </Stack>
-                  </PopoverCard>
+                  </McpConnectionMoreMenu>
                 </>
               )}
             </Popover>
           </Row>
-        </SplitRow>
+        </ConnectionStatusRow>
       ) : null}
     </>
   );

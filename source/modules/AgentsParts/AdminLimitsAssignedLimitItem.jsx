@@ -1,7 +1,7 @@
 import { ConfirmationButton } from "../ui/ConfirmationButton.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import {
-  messageFWsBTs2,
+  somethingWentWrongMessage,
   resetEmptyExcludeRule,
   ADD_NEW_LIMIT_GROUP_OPTION,
   handleTagsOrgUserGroups,
@@ -23,9 +23,11 @@ import { ErrorMessage } from "../components/ui/ErrorMessage.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
-import { SelectField } from "../components/ui/SelectField.jsx";
+
 import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { Box } from "../components/ui/Box.jsx";
+import { AssignmentSelect } from "../components/fields/AssignmentSelect.jsx";
+import { AdminLimitsAssignedLimitItemFrame } from "./AdminLimitsAssignedLimitItemElements.jsx";
 export function AdminLimitsAssignedLimitItem({
   limits,
   setLimits,
@@ -42,17 +44,17 @@ export function AdminLimitsAssignedLimitItem({
   const [limitGroups, setLimitGroups] = useState([]);
   const [isLoading, setIsLoading] = useState(false);
   const [isSaved, setIsSaved] = useState(false);
-  const [text, setText] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
   const loadLimits = useCallback(async () => {
     try {
       setIsLoading(true);
-      setText("");
+      setErrorMessage("");
       const response = await fetch("/api/hosted/limit-groups").then(
         (response) => response.json(),
       );
       setLimitGroups(response);
     } catch (error) {
-      setText(messageFWsBTs2);
+      setErrorMessage(somethingWentWrongMessage);
     } finally {
       setIsLoading(false);
     }
@@ -61,7 +63,7 @@ export function AdminLimitsAssignedLimitItem({
     try {
       onLimitsFetching?.();
       setIsSaved(true);
-      setText("");
+      setErrorMessage("");
       const uRLSearchParams = new URLSearchParams({
         entity: entity || "",
         entityID: entityID || "",
@@ -74,7 +76,7 @@ export function AdminLimitsAssignedLimitItem({
       setLimits(mapped);
       onLimitsFetched?.(mapped);
     } catch (error) {
-      setText(messageFWsBTs2);
+      setErrorMessage(somethingWentWrongMessage);
     } finally {
       setIsSaved(false);
     }
@@ -102,8 +104,8 @@ export function AdminLimitsAssignedLimitItem({
   return (
     <>
       <div>
-        {text ? (
-          <ErrorMessage mt="2"> {i18n._(text)}</ErrorMessage>
+        {errorMessage ? (
+          <ErrorMessage mt="2"> {i18n._(errorMessage)}</ErrorMessage>
         ) : isSaved ? (
           <Stack mt="2">
             <LoadingSpinner />
@@ -113,15 +115,9 @@ export function AdminLimitsAssignedLimitItem({
             {limits.length > 0 && (
               <Stack space="4">
                 {limits.map((limit, index) => (
-                  <Box
+                  <AdminLimitsAssignedLimitItemFrame
                     data-element-id="admin-limits-assigned-limit-item"
                     data-element-key={limit.id}
-                    line="grayStrong"
-                    padding="4"
-                    rounded="md"
-                    bordered
-                    fill="white"
-                    className="dark:bg-zinc-700 shadow"
                     key={limit.id}
                   >
                     <div>
@@ -153,13 +149,9 @@ export function AdminLimitsAssignedLimitItem({
                           <Trans id="t_YqKh" /* Remove */ />
                         </ConfirmationButton>
                       </SplitRow>
-                      <SelectField
+                      <AssignmentSelect
                         data-element-id="admin-limits-assigned-limit-ruleset-select"
                         disabled={isLoading || disabled}
-                        variant="raisedLight"
-                        scale="selectLoose"
-                        rounded="md"
-                        layout="animated"
                         value={limit.limitGroupID}
                         onChange={(event) => {
                           const limitGroupID = event.target.value;
@@ -202,18 +194,14 @@ export function AdminLimitsAssignedLimitItem({
                             id: "VuFyIA" /* (Add new ruleset) */,
                           })}
                         </option>
-                      </SelectField>
+                      </AssignmentSelect>
                     </div>
                     <Stack weight="semibold" mb="1" mt="4">
                       <Trans id="LAoKgo" /* Limit target: */ />
                     </Stack>
-                    <SelectField
+                    <AssignmentSelect
                       data-element-id="admin-limits-assigned-limit-target-select"
                       disabled={isLoading || disabled}
-                      variant="raisedLight"
-                      scale="selectLoose"
-                      rounded="md"
-                      layout="animated"
                       value={limit.appliedRule}
                       onChange={(event) => {
                         const appliedRule = event.target.value;
@@ -248,7 +236,7 @@ export function AdminLimitsAssignedLimitItem({
                           id: "sH3H9t" /* All users except users from specific groups */,
                         })}
                       </option>
-                    </SelectField>
+                    </AssignmentSelect>
                     {limit.appliedRule !== "all" && (
                       <>
                         <Stack weight="semibold" mb="1" mt="4">
@@ -300,7 +288,7 @@ export function AdminLimitsAssignedLimitItem({
                         ) : null}
                       </>
                     )}
-                  </Box>
+                  </AdminLimitsAssignedLimitItemFrame>
                 ))}
               </Stack>
             )}

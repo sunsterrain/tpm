@@ -61,14 +61,14 @@ export function useChatComposerPart({
     [persistMessages],
   );
   const startEditingMessage = useCallback(
-    (edittingIndex2) => {
+    (edittingIndex) => {
       if (!isSendWaitingRef.current) {
         persistMessages((items) => {
-          const value6Entry = items[edittingIndex2];
+          const value6Entry = items[edittingIndex];
           if (value6Entry) {
             setTimeout(() => {
               if (!isSendWaitingRef.current) {
-                setEdittingIndex(edittingIndex2);
+                setEdittingIndex(edittingIndex);
                 setDraftAttachments([]);
                 if (
                   value6Entry.role === "system" &&

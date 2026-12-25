@@ -12,9 +12,11 @@ import { isPluginAllowed } from "../ChatUtilities.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useState } from "react";
 import { Text } from "../components/ui/Text.jsx";
-import { Heading } from "../components/ui/Heading.jsx";
+
 import { InlineRow } from "../components/ui/InlineRow.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
+import { GrayCountBadge } from "../components/text/GrayCountBadge.jsx";
+import { PluginTitleHeading } from "../components/text/PluginTitleHeading.jsx";
 export function PluginsDialog({ open, setOpen, plugin }) {
   const [enabledPluginsMap, setEnabledPluginsMap] = useEnabledPluginsMap4({});
   const [showNotAllowed, setShowNotAllowed] = useState(false);
@@ -53,13 +55,7 @@ export function PluginsDialog({ open, setOpen, plugin }) {
               }
             }}
             label={
-              <Heading
-                minZero
-                scale="xl2"
-                weight="semibold"
-                layout="rowStart"
-                gap="2"
-              >
+              <PluginTitleHeading>
                 <InlineRow box="8" noShrink extraClassName="justify-center">
                   <PluginIcon size="medium" plugin={plugin} />
                 </InlineRow>
@@ -70,19 +66,9 @@ export function PluginsDialog({ open, setOpen, plugin }) {
                   (pluginFunction) =>
                     pluginFunction.implementationType === "mcp",
                 ) ? (
-                  <Text
-                    tone="grayInk"
-                    fill="gray"
-                    scale="xs"
-                    weight="medium"
-                    px="1.5"
-                    py="0.5"
-                    rounded="full"
-                  >
-                    MCP
-                  </Text>
+                  <GrayCountBadge>MCP</GrayCountBadge>
                 ) : null}
-              </Heading>
+              </PluginTitleHeading>
             }
             labelOrder="last"
           />

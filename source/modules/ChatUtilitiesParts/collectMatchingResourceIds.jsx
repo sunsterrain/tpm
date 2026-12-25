@@ -20,7 +20,7 @@ export const collectMatchingResourceIds = async (items) => {
     },
     {
       type: "folder",
-      ids: folders.map((item) => item.id),
+      ids: folders.map((folder) => folder.id),
     },
     {
       type: "prompt",

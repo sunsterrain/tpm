@@ -1,6 +1,7 @@
 import { joinClassNames } from "./joinClassNames.jsx";
-import { SearchIcon } from "../icons/ClockSearchAndUtilityIcons.jsx";
-import { Row } from "../components/ui/Row.jsx";
+
+import { SearchBarFrame } from "../components/layout/SearchBarFrame.jsx";
+import { SearchFieldIcon } from "../components/icons/SearchFieldIcon.jsx";
 export function SearchInput({
   containerClassName,
   value: searchText,
@@ -10,17 +11,8 @@ export function SearchInput({
   ...rest
 }) {
   return (
-    <Row
-      position="relative"
-      rounded="xl"
-      antialiased
-      h="11"
-      className={joinClassNames(containerClassName)}
-    >
-      <SearchIcon
-        aria-hidden="true"
-        className="h-5 w-5 absolute start-2.5 top-1/2 -translate-y-1/2 text-slate-600 dark:text-slate-400"
-      />
+    <SearchBarFrame className={joinClassNames(containerClassName)}>
+      <SearchFieldIcon aria-hidden="true" />
       <input
         {...rest}
         placeholder={placeholder}
@@ -29,6 +21,6 @@ export function SearchInput({
         onKeyDown={onKeyDown}
         className="disabled:cursor-default disabled:bg-gray-200 disabled:text-neutral-400 bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-600 text-base dark:placeholder:text-slate-400 ps-10 pe-2 focus:ring-blue-600 focus:ring-2 focus:ring-inset grow w-full h-full border-none rounded-xl"
       />
-    </Row>
+    </SearchBarFrame>
   );
 }

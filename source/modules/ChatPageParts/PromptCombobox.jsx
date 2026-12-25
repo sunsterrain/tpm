@@ -1,8 +1,7 @@
-import { EyeIcon } from "../icons/EyeIcon.jsx";
 import { usePromptSettings } from "../ChatPage.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
 import "../ChatUtilities.jsx";
-import { SearchIcon } from "../icons/ClockSearchAndUtilityIcons.jsx";
+
 import { useDebouncedValue } from "../ui/InteractionHooks.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useHostedUser } from "../account/HostedUserProvider.jsx";
@@ -14,21 +13,30 @@ import { i18n } from "@lingui/core";
 import { useMemo, useRef, useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
-import { Row } from "../components/ui/Row.jsx";
+
 import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
-import { IconButton } from "../components/ui/IconButton.jsx";
-import { Box } from "../components/ui/Box.jsx";
-import { ComboboxField } from "../components/ui/ComboboxField.jsx";
+
 import { OptionList } from "../components/ui/OptionList.jsx";
+import { ComboboxInputFrame } from "../components/layout/ComboboxInputFrame.jsx";
+import { ComboboxOptionDescription } from "../components/layout/ComboboxOptionDescription.jsx";
+import { ComboboxOptionTitle } from "../components/layout/ComboboxOptionTitle.jsx";
+import { ComboboxSearchField } from "../components/fields/ComboboxSearchField.jsx";
+import { ComboboxSearchIcon } from "../components/icons/ComboboxSearchIcon.jsx";
+import { SmallEyeIcon } from "../components/icons/SmallEyeIcon.jsx";
+import {
+  PromptLibraryComboboxPreviewButton,
+  PromptOptionRow,
+  PromptPreviewCard,
+} from "./PromptComboboxElements.jsx";
 export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
   const organizationUsageMetrics = useOrganizationUsageMetrics();
   const [storedUserPrompts, setStoredUserPrompts] = useStoredUserPrompts(null);
   const { user, loading } = useHostedUser();
   const { chatFeatures } = useChatRuntimeContext().serverHostConfig;
   const [promptSettings, setPromptSettings] = usePromptSettings({});
-  const [text, setText] = useState("");
-  const debouncedValue = useDebouncedValue(text, 10);
+  const [inputText, setInputText] = useState("");
+  const debouncedValue = useDebouncedValue(inputText, 10);
   const comboboxInputRef = useRef(null);
   const availablePrompts = useMemo(
     () =>
@@ -52,9 +60,11 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
     () =>
       debouncedValue
         ? availablePrompts.filter(
-            (item) =>
-              item.title.toLowerCase().includes(debouncedValue.toLowerCase()) ||
-              (item.description || "")
+            (availablePrompt) =>
+              availablePrompt.title
+                .toLowerCase()
+                .includes(debouncedValue.toLowerCase()) ||
+              (availablePrompt.description || "")
                 .toLowerCase()
                 .includes(debouncedValue.toLowerCase()),
           )
@@ -68,7 +78,7 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
     ) &&
     ((user && user?.externalUserID === "anonymous") || !user);
   function closeCombobox({ reset } = {}) {
-    setText("");
+    setInputText("");
     if (onEscape) {
       onEscape({
         reset,
@@ -89,11 +99,11 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
             });
           } else {
             setStoredUserPrompts(
-              storedUserPrompts.map((item) => {
-                if (item.id === event.id) {
-                  item.lastUsedAt = Date.now();
+              storedUserPrompts.map((storedUserPrompt) => {
+                if (storedUserPrompt.id === event.id) {
+                  storedUserPrompt.lastUsedAt = Date.now();
                 }
-                return item;
+                return storedUserPrompt;
               }),
             );
           }
@@ -104,7 +114,7 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
             });
           }
           closeCombobox();
-          setText("");
+          setInputText("");
         }
       }}
     >
@@ -128,32 +138,13 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
           </Paragraph>
         ) : (
           <>
-            <Stack
-              fullWidth
-              layout="inline"
-              align="center"
-              position="relative"
-              className="h-[44px]"
-            >
-              <ComboboxField
+            <ComboboxInputFrame>
+              <ComboboxSearchField
                 data-element-id="prompt-library-combobox-search-input"
-                layout="filled"
-                tone="strong"
-                hint="slate"
-                rounded="xl"
-                fullWidth
-                text="base"
-                font="normal"
-                ps="9"
-                fill="slatePlain"
-                leading="normal"
-                fullHeight
-                p="2"
-                className="dark:bg-slate-950"
                 type="search"
                 autoFocus={true}
                 onChange={(event) => {
-                  setText(event.target.value);
+                  setInputText(event.target.value);
                 }}
                 placeholder={i18n._({
                   id: "z-mgCt" /* Search prompts... */,
@@ -162,7 +153,7 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
                   if (event.key === "Escape") {
                     closeCombobox();
                   }
-                  if (event.key === "Backspace" && text.length === 0) {
+                  if (event.key === "Backspace" && inputText.length === 0) {
                     closeCombobox({
                       reset: true,
                     });
@@ -170,11 +161,8 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
                 }}
                 ref={comboboxInputRef}
               />
-              <SearchIcon
-                className="dark:text-slate-400 text-slate-600 absolute self-center start-2 h-5 w-5 shrink-0"
-                aria-hidden="true"
-              />
-            </Stack>
+              <ComboboxSearchIcon aria-hidden="true" />
+            </ComboboxInputFrame>
             <Stack scrollbar className="h-48" overflow="auto">
               <OptionList
                 data-element-id="prompt-library-combobox-list"
@@ -196,7 +184,7 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
                     />
                   </Paragraph>
                 ) : null}
-                {matches ? null : text.length > 0 &&
+                {matches ? null : inputText.length > 0 &&
                   matchingPrompts.length === 0 ? (
                   <div className="text-center text-slate-600 dark:text-slate-400 p-4">
                     <Trans id="KaEIDi" /* No prompts found */ />
@@ -219,40 +207,16 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
                         key={item.id}
                       >
                         <SplitRow group gap="2">
-                          <Row
-                            padding="2"
-                            truncate
-                            justify="start"
-                            textAlign="start"
-                            gap="2"
-                          >
-                            <Stack
-                              tone="strong"
-                              textSize="base"
-                              weight="normal"
-                              extraClassName="leading-normal"
-                              shrinkNone
-                              truncate
-                              fitWidth
-                            >
+                          <PromptOptionRow>
+                            <ComboboxOptionTitle>
                               {item.title}
-                            </Stack>
-                            <Stack
-                              textSize="xs"
-                              tone="body"
-                              weight="normal"
-                              truncate
-                              fullWidth
-                            >
+                            </ComboboxOptionTitle>
+                            <ComboboxOptionDescription>
                               {item.description}
-                            </Stack>
-                          </Row>
-                          <Box
-                            padding="1"
-                            opacity="full"
-                            className="group-hover:opacity-100 sm:opacity-0"
-                          >
-                            <IconButton
+                            </ComboboxOptionDescription>
+                          </PromptOptionRow>
+                          <PromptPreviewCard>
+                            <PromptLibraryComboboxPreviewButton
                               data-element-id="prompt-library-combobox-preview-button"
                               data-element-key={item.id}
                               onClick={(event) => {
@@ -262,22 +226,11 @@ export function PromptCombobox({ onApply, orgPrompts, onEscape, onPreview }) {
                               onPointerDown={(event) => {
                                 event.preventDefault();
                               }}
-                              variant="menu"
-                              mutedWhenDisabled
-                              slateOutline
-                              rounded="lg"
-                              layout="inlineCenter"
-                              gap="1.5"
-                              transition="colors"
-                              scale="xs"
-                              align="center"
-                              antialiased
-                              outlineOffset
                             >
-                              <EyeIcon className="w-4 h-4 shrink-0" />
+                              <SmallEyeIcon />
                               <Trans id="rdUucN" /* Preview */ />
-                            </IconButton>
-                          </Box>
+                            </PromptLibraryComboboxPreviewButton>
+                          </PromptPreviewCard>
                         </SplitRow>
                       </ComboboxOption>
                     ))}

@@ -3,6 +3,7 @@ import { DialogHeading } from "../../components/ui/DialogHeading.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
+import { CenteredDialogText } from "../../components/layout/CenteredDialogText.jsx";
 export function KbWelcomeDialog({ open, setOpen, onGotoKBClicked }) {
   return (
     <AppDialog
@@ -23,7 +24,7 @@ export function KbWelcomeDialog({ open, setOpen, onGotoKBClicked }) {
         src="/assets/search-kb-demo-dark.png"
         className="hidden dark:block w-full aspect-[1623/690]"
       />
-      <Stack maxWidth="xl" mx="auto" textAlign="center" textSize="sm">
+      <CenteredDialogText>
         <Stack my="4" tone="captionGray" space="2">
           <div>
             <Trans
@@ -43,7 +44,7 @@ export function KbWelcomeDialog({ open, setOpen, onGotoKBClicked }) {
             <Trans id="KblLWf" /* Set up Knowledge Base now */ />
           </span>
         </ThemedButton>
-      </Stack>
+      </CenteredDialogText>
     </AppDialog>
   );
 }

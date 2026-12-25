@@ -2,7 +2,7 @@ import { ChevronDownIcon } from "../../icons/ChevronDownIcon.jsx";
 import { TrashIcon } from "../../icons/TrashIcon.jsx";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import { ConfirmationButton } from "../../ui/ConfirmationButton.jsx";
-import { CloseIcon } from "../../icons/CloseIcon.jsx";
+
 import { FillSecondaryfillView } from "../../Account.jsx";
 import "../../ChatUtilities.jsx";
 import { LocalizedFileSizeFormatter } from "../../attachments/LocalizedFileSizeFormatter.jsx";
@@ -16,11 +16,21 @@ import { SlateBodyParagraph } from "../../components/common/SlateBodyParagraph.j
 import { Text } from "../../components/ui/Text.jsx";
 import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { TrailingMutedText } from "../../components/common/TrailingMutedText.jsx";
-import { Button } from "../../components/ui/Button.jsx";
-import { MenuItemButton } from "../../components/ui/MenuItemButton.jsx";
+
 import { Dropdown } from "../../components/ui/Dropdown.jsx";
-import { MenuPanel } from "../../components/ui/MenuPanel.jsx";
-import { MenuTrigger } from "../../components/ui/MenuTrigger.jsx";
+
+import { AnchoredMenuPanel } from "../../components/menus/AnchoredMenuPanel.jsx";
+import { ChipIconButton } from "../../components/buttons/ChipIconButton.jsx";
+import { CompactCloseIcon } from "../../components/icons/CompactCloseIcon.jsx";
+import { DangerMenuItem } from "../../components/buttons/DangerMenuItem.jsx";
+import { DestructiveConfirmButton } from "../../components/buttons/DestructiveConfirmButton.jsx";
+import { MistPanel } from "../../components/layout/MistPanel.jsx";
+import { SmallTrashIcon } from "../../components/icons/SmallTrashIcon.jsx";
+import {
+  CloudFilesBulkActionsMenu,
+  SelectionCount,
+  SelectionToolbar,
+} from "./CloudFilesClearSelectionButtonElements.jsx";
 export function CloudFilesClearSelectionButton({
   matches,
   length,
@@ -35,20 +45,16 @@ export function CloudFilesClearSelectionButton({
   isBusy,
   id,
   y: pendingFileID,
-  handleScheduleSync2,
+  deleteCloudFiles,
   handleScheduleSync3,
   p: busyFileID,
-  matches2,
+  isDeletingEveryFile,
   isDeleting,
-  setFlag,
+  setIsDeleteDialogOpen,
 }) {
   return (
-    <Column
+    <MistPanel
       justify="between"
-      gap="4"
-      padding="4"
-      rounded="xl"
-      fill="mist"
       className="@[600px]:flex-row @[600px]:items-center"
     >
       {matches && length > 0 ? null : matches ? (
@@ -85,28 +91,18 @@ export function CloudFilesClearSelectionButton({
         </Column>
       )}
       {length > 0 ? (
-        <Stack
-          layout="row"
-          align="center"
-          gap="3"
-          me="auto"
-          className="@[600px]:flex-row flex-row-reverse @[600px]:me-0"
-        >
-          <Stack tone="bodyLight" layout="row" align="center" gap="2" nowrap>
-            <Button
+        <SelectionToolbar>
+          <SelectionCount>
+            <ChipIconButton
               data-element-id="cloud-files-clear-selection-button"
               onClick={() => updateSelectedFiles(false)}
-              variant="chip"
-              rounded="full"
-              transition="all"
-              padding="icon"
             >
-              <CloseIcon className="w-4 h-4 shrink-0" />
-            </Button>
+              <CompactCloseIcon />
+            </ChipIconButton>
             <span>
               {length} <Trans id="-6YAwo" /* selected */ />
             </span>
-          </Stack>
+          </SelectionCount>
           {matches ? (
             <>
               <ConfirmationButton
@@ -150,35 +146,23 @@ export function CloudFilesClearSelectionButton({
                     <LoadingSpinner />
                   </TrailingMutedText>
                 ) : (
-                  <TrashIcon className="w-4 h-4 shrink-0" />
+                  <SmallTrashIcon />
                 )}
                 <span>
                   <Trans id="AHveU-" /* Delete permanently */ />
                 </span>
               </ConfirmationButton>
-              <Button
+              <DestructiveConfirmButton
                 data-element-id="cloud-files-bulk-restore-button"
                 onClick={async () => {
                   const filtered = files.filter(
                     (item) => selectedFiles[item.id],
                   );
-                  await handleScheduleSync2(filtered);
+                  await deleteCloudFiles(filtered);
                 }}
                 disabled={length === 0 || isBusy || pendingFileID}
-                rounded="lg"
-                weight="medium"
-                layout="inlineCenter"
                 gap="1.5"
-                transition="colors"
-                scale="sm"
-                padding="cozy"
-                align="center"
-                wrap="nowrap"
-                position="relative"
-                overflowHidden
-                outlineOffset
                 variant="green"
-                greyWhenDisabled="light"
               >
                 {isBusy && !pendingFileID && length > 0 ? (
                   <TrailingMutedText>
@@ -190,7 +174,7 @@ export function CloudFilesClearSelectionButton({
                 <span>
                   <Trans id="yKu_3Y" /* Restore */ />
                 </span>
-              </Button>
+              </DestructiveConfirmButton>
             </>
           ) : (
             <Stack layout="inline" rounded="md" align="stretch">
@@ -216,7 +200,7 @@ export function CloudFilesClearSelectionButton({
                 position="relative"
                 overflowHidden
                 outlineOffset
-                joined={matches2 ? "start" : undefined}
+                joined={isDeletingEveryFile ? "start" : undefined}
                 confirmText={() => (
                   <Text
                     data-tooltip-id="global"
@@ -236,61 +220,29 @@ export function CloudFilesClearSelectionButton({
                     <LoadingSpinner />
                   </TrailingMutedText>
                 ) : (
-                  <TrashIcon className="w-4 h-4 shrink-0" />
+                  <SmallTrashIcon />
                 )}
                 <span>
                   <Trans id="cnGeoo" /* Delete */ />
                 </span>
               </ConfirmationButton>
-              {matches2 ? (
+              {isDeletingEveryFile ? (
                 <Dropdown position="relative">
-                  <MenuTrigger
+                  <CloudFilesBulkActionsMenu
                     data-element-id="cloud-files-bulk-actions-menu-button"
                     disabled={isBusy || isDeleting || busyFileID}
-                    variant="red"
-                    greyWhenDisabled="light"
-                    layout="inlineCenter"
-                    rounded="lg"
-                    weight="medium"
-                    transition="colors"
-                    scale="sm"
-                    padding="chip"
-                    align="center"
-                    outlineOffset
-                    joined="end"
-                    fullHeight
-                    sideLine="start"
-                    className="border-black/40 disabled:border-black/5"
                   >
                     <ChevronDownIcon className="w-4 h-4" />
-                  </MenuTrigger>
-                  <MenuPanel
+                  </CloudFilesBulkActionsMenu>
+                  <AnchoredMenuPanel
                     data-element-id="cloud-files-bulk-actions-menu"
                     anchor="bottom end"
-                    surface="popup"
-                    placement="below"
-                    rounded="panel"
-                    padding="2"
-                    anchorGap="4"
-                    offset="1"
-                    layer="50"
                     width="200"
                   >
                     <MenuItem>
-                      <MenuItemButton
+                      <DangerMenuItem
                         data-element-id="cloud-files-delete-all-menu-item"
-                        onClick={() => setFlag(true)}
-                        variant="menuDanger"
-                        menuFocus
-                        rounded="tenPx"
-                        layout="row"
-                        gap="2"
-                        scale="sm"
-                        padding="slim"
-                        cursor="pointer"
-                        truncate
-                        antialiased
-                        fixedSize
+                        onClick={() => setIsDeleteDialogOpen(true)}
                       >
                         <TrashIcon className="w-4 h-4" />
                         <Trans
@@ -299,15 +251,15 @@ export function CloudFilesClearSelectionButton({
                             totalResult: totalCount,
                           }}
                         />
-                      </MenuItemButton>
+                      </DangerMenuItem>
                     </MenuItem>
-                  </MenuPanel>
+                  </AnchoredMenuPanel>
                 </Dropdown>
               ) : null}
             </Stack>
           )}
-        </Stack>
+        </SelectionToolbar>
       ) : null}
-    </Column>
+    </MistPanel>
   );
 }

@@ -198,7 +198,7 @@ const PX_LG = {
 const PY_LG = {
   4: "lg:py-4",
 };
-const options = {
+const mb = {
   0.5: "mb-0.5",
   1: "mb-1",
   1.5: "mb-1.5",
@@ -774,7 +774,7 @@ const AXES = {
   columnsLg: COLUMNS_LG,
   pxLg: PX_LG,
   pyLg: PY_LG,
-  mb: options,
+  mb,
   gapMd: GAP_MD,
   gapXMd: GAP_X_MD,
   columnsMd: COLUMNS_MD,

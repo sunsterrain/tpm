@@ -38,18 +38,18 @@ const resolveAttachmentParameters = ({
 const annotateAttachmentParameters = (parameters) => {
   const attachmentParameterNames = getAttachmentParameterNames(parameters);
   if (!attachmentParameterNames.length) return parameters;
-  const options = {
+  const properties = {
     ...parameters.properties,
   };
   for (const attachmentParameterName of attachmentParameterNames) {
-    const option = options[attachmentParameterName];
+    const option = properties[attachmentParameterName];
     const joined = [
       option.description,
       "Pass an attachment id from the <CHAT_ATTACHMENTS> list.",
     ]
       .filter(Boolean)
       .join(" ");
-    options[attachmentParameterName] =
+    properties[attachmentParameterName] =
       option.type === "array"
         ? {
             ...option,
@@ -67,7 +67,7 @@ const annotateAttachmentParameters = (parameters) => {
   }
   return {
     ...parameters,
-    properties: options,
+    properties,
   };
 };
 export {

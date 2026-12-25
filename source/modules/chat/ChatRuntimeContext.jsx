@@ -1,8 +1,8 @@
 import { createContext, useContext } from "react";
 const ChatRuntimeContext = createContext();
-function ChatRuntimeContextProvider({ handleExportChatsResult, children }) {
+function ChatRuntimeContextProvider({ licenseContext, children }) {
   return (
-    <ChatRuntimeContext.Provider value={handleExportChatsResult}>
+    <ChatRuntimeContext.Provider value={licenseContext}>
       {children}
     </ChatRuntimeContext.Provider>
   );

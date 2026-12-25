@@ -1,4 +1,4 @@
-import { e7 } from "../ChatUtilities.jsx";
+import { roundTokenUsage } from "../ChatUtilities.jsx";
 import { modelPricing } from "../ProviderCatalog.jsx";
 export const getModelPrice = (usage) => {
   const prompt = usage.modelInfo?.pricePerMillionTokens?.prompt;
@@ -12,7 +12,7 @@ export const getModelPrice = (usage) => {
       typeof cache_creation != "number" ? 0 : cache_creation / 1e3,
     cache_read: typeof cache_read != "number" ? 0 : cache_read / 1e3,
   };
-  let number = 0;
+  let messageTokens = 0;
   let messageCostUSD = 0;
   let enhancedTokens = 0;
   let enhancedCostUSD = 0;
@@ -24,14 +24,14 @@ export const getModelPrice = (usage) => {
     cache_read_input_tokens = 0,
     thinking_tokens = 0,
   } = usage.usage || {};
-  const amount =
+  const totalTokens =
     completion_tokens +
     prompt_tokens +
     cache_creation_input_tokens +
     extended_cache_creation_input_tokens +
     cache_read_input_tokens +
     thinking_tokens;
-  const totalCostUSD = (({
+  const calculateTokenCost = ({
     prompt_tokens,
     completion_tokens,
     cache_creation_input_tokens,
@@ -39,8 +39,8 @@ export const getModelPrice = (usage) => {
     cache_read_input_tokens,
     thinking_tokens,
   }) => {
-    if (modelPricing[usage.model]?.costFunction)
-      return (0, modelPricing[usage.model].costFunction)({
+    if (modelPricing[usage.model]?.costFunction) {
+      return modelPricing[usage.model].costFunction({
         promptTokens: prompt_tokens,
         completionTokens: completion_tokens,
         cacheCreationTokens: cache_creation_input_tokens,
@@ -50,6 +50,7 @@ export const getModelPrice = (usage) => {
         imageCompletionTokens: usage.usage?.image_completion_tokens || 0,
         model: usage.model,
       });
+    }
     const {
       prompt,
       completion,
@@ -64,7 +65,8 @@ export const getModelPrice = (usage) => {
       (extended_cache_creation_input_tokens * extended_cache_creation) / 1e3 +
       (cache_read_input_tokens * cache_read) / 1e3
     );
-  })({
+  };
+  const totalCostUSD = calculateTokenCost({
     prompt_tokens,
     completion_tokens,
     cache_creation_input_tokens,
@@ -75,19 +77,19 @@ export const getModelPrice = (usage) => {
   const reasoning_tokens =
     usage.usage?.completion_tokens_details?.reasoning_tokens || 0;
   if (usage.type === "message") {
-    number += amount;
+    messageTokens += totalTokens;
     messageCostUSD += totalCostUSD;
   } else {
-    enhancedTokens += amount;
+    enhancedTokens += totalTokens;
     enhancedCostUSD += totalCostUSD;
   }
-  return e7({
+  return roundTokenUsage({
     totalCostUSD,
-    totalTokens: amount,
+    totalTokens,
     totalCachedTokens: cache_read_input_tokens,
     enhancedTokens,
     enhancedCostUSD,
-    messageTokens: number,
+    messageTokens,
     messageCostUSD,
     totalReasoningTokens: reasoning_tokens,
   });

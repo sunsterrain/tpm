@@ -3,7 +3,10 @@ import { useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { LinkButton } from "../components/ui/LinkButton.jsx";
-import { Field } from "../components/ui/Field.jsx";
+
+import { BoldErrorMessage } from "../components/layout/BoldErrorMessage.jsx";
+import { RaisedTextField } from "../components/fields/RaisedTextField.jsx";
+import { ShareDoneHeading } from "../components/layout/ShareDoneHeading.jsx";
 function PublicShareLinkPanel({
   link,
   deleteLink,
@@ -16,9 +19,9 @@ function PublicShareLinkPanel({
   return (
     <div>
       <div className={""}>
-        <Stack my="4" textSize="lg" textAlign="center" weight="bold">
+        <ShareDoneHeading>
           <Trans id="Uautv5" /* 🎉 It's done! */ />
-        </Stack>
+        </ShareDoneHeading>
         {showManageSharedLinks ? (
           <Stack my="4" textAlign="start">
             <Trans
@@ -56,25 +59,21 @@ function PublicShareLinkPanel({
                 : ""}
             </div>
           </SplitRow>
-          <Field
+          <RaisedTextField
             data-element-id="share-link-public-link-input"
             onClick={() => {
               setIsLinkCopied(true);
               navigator.clipboard?.writeText(link);
             }}
-            variant="raisedLight"
-            scale="field"
-            rounded="md"
-            layout="none"
             value={link}
             readOnly={true}
           />
         </Stack>
         <Stack my="4">
           <SplitRow>
-            <Stack textSize="sm" weight="semibold" my="2" tone="error">
+            <BoldErrorMessage>
               <Trans id="J5C0cq" /* To delete the link above, go here: */ />
-            </Stack>
+            </BoldErrorMessage>
             <div>
               {isDeleteLinkCopied
                 ? _({
@@ -83,16 +82,12 @@ function PublicShareLinkPanel({
                 : ""}
             </div>
           </SplitRow>
-          <Field
+          <RaisedTextField
             data-element-id="share-link-delete-link-input"
             onClick={() => {
               setIsDeleteLinkCopied(true);
               navigator.clipboard?.writeText(deleteLink);
             }}
-            variant="raisedLight"
-            scale="field"
-            rounded="md"
-            layout="none"
             value={deleteLink}
             readOnly={true}
           />

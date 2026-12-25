@@ -1,12 +1,11 @@
-import { ChevronRightIcon } from "../icons/ChevronRightIcon.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import { CheckIcon } from "../icons/CheckIcon.jsx";
+
 import { CloudFilledIcon } from "../icons/CloudFilledIcon.jsx";
 import {
-  messageWR9573,
-  messageB5sUkO,
+  cloudPlanIsBilledThroughStripeMessage,
+  stripeCloudPlanEndsAtEndMessage,
   resolveI18nLocale,
-  messageFWsBTs2,
+  somethingWentWrongMessage,
   RocketIcon,
 } from "../Account.jsx";
 import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
@@ -19,22 +18,37 @@ import { Column } from "../components/ui/Column.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { InlineRow } from "../components/ui/InlineRow.jsx";
-import { Paragraph } from "../components/ui/Paragraph.jsx";
+
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
-import { Button } from "../components/ui/Button.jsx";
-import { LinkButton } from "../components/ui/LinkButton.jsx";
+
 import { FeatureItem } from "../components/blocks/FeatureItem.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
-import { Box } from "../components/ui/Box.jsx";
-import { Label } from "../components/ui/Label.jsx";
-import { SummaryLine } from "../components/ui/SummaryLine.jsx";
+
+import { RoundIconSlot } from "../components/text/RoundIconSlot.jsx";
+import { SettingsSectionSummaryLine } from "../components/text/SettingsSectionSummaryLine.jsx";
+import { SummaryChevron } from "../components/icons/SummaryChevron.jsx";
+import {
+  CloudStorageBuyButton,
+  CloudStoragePlanCheckbox,
+  CloudStoragePlanItem,
+  CloudStorageShowMoreButton,
+  CloudStorageTitle,
+  CurrentPlanCheck,
+  FairUseBandwidthIncludedUpgraCard,
+  PlanFeatureCheck,
+  RecommendedText,
+  StorageBalanceText,
+  StorageUpgradeDetails,
+  TypingMindCloudColumn,
+} from "./CloudStorageTitleButtonElements.jsx";
 export function CloudStorageTitleButton({ showExpandControl = true }) {
   const { i18n } = useLingui();
-  const [text, setText] = useState("YEARLY");
+  const [storage, setStorage] = useState("YEARLY");
   const [isDisabled, setIsDisabled] = useState(false);
   const [balanceText, setBalanceText] = useState("");
   const [isShowingAll, setIsShowingAll] = useState(false);
-  const [isOpen, setIsOpen] = useState(!showExpandControl);
+  const [isStorageUpgradeDetailsOpen, setIsStorageUpgradeDetailsOpen] =
+    useState(!showExpandControl);
   const [usePaddle, setUsePaddle] = useState(true);
   const handleClick = async () => {
     setIsDisabled(true);
@@ -44,7 +58,7 @@ export function CloudStorageTitleButton({ showExpandControl = true }) {
         resolveApiOrigin() + "/api/cloud/storage/buy-more",
         {
           body: JSON.stringify({
-            storage: text,
+            storage,
             redirect: window.location.href,
             usePaddle,
           }),
@@ -56,55 +70,54 @@ export function CloudStorageTitleButton({ showExpandControl = true }) {
         },
       );
       if (response.status >= 400) {
-        const data = await response.json();
-        setBalanceText(
-          ((responseData) => {
-            if (responseData?.errorCode === "stripe_subscription_renewing")
-              return i18n._(messageWR9573);
-            if (responseData?.errorCode === "stripe_subscription_ending") {
-              const date = responseData.stripeSubscriptionEndsAt
-                ? new Date(responseData.stripeSubscriptionEndsAt)
-                : null;
-              if (!date || Number.isNaN(date.getTime()))
-                return i18n._(messageB5sUkO);
-              const localeDateString = date.toLocaleDateString(
-                resolveI18nLocale(i18n),
-                {
-                  dateStyle: "long",
-                },
-              );
-              return i18n._({
-                id: "KgVhl3" /* Your Stripe Cloud plan ends on {stripeEndDate}. You can buy storage here after that. */,
-                values: {
-                  stripeEndDate: localeDateString,
-                },
-              });
-            }
-            return (
-              handleI18nMessage({
-                i18n,
-                message: responseData?.userMessage,
-              }) || i18n._(messageFWsBTs2)
+        const json = await response.json();
+        const getUpgradeErrorMessage = (responseData) => {
+          if (responseData?.errorCode === "stripe_subscription_renewing")
+            return i18n._(cloudPlanIsBilledThroughStripeMessage);
+          if (responseData?.errorCode === "stripe_subscription_ending") {
+            const date = responseData.stripeSubscriptionEndsAt
+              ? new Date(responseData.stripeSubscriptionEndsAt)
+              : null;
+            if (!date || Number.isNaN(date.getTime()))
+              return i18n._(stripeCloudPlanEndsAtEndMessage);
+            const localeDateString = date.toLocaleDateString(
+              resolveI18nLocale(i18n),
+              {
+                dateStyle: "long",
+              },
             );
-          })(data),
-        );
+            return i18n._({
+              id: "KgVhl3" /* Your Stripe Cloud plan ends on {stripeEndDate}. You can buy storage here after that. */,
+              values: {
+                stripeEndDate: localeDateString,
+              },
+            });
+          }
+          return (
+            handleI18nMessage({
+              i18n,
+              message: responseData?.userMessage,
+            }) || i18n._(somethingWentWrongMessage)
+          );
+        };
+        setBalanceText(getUpgradeErrorMessage(json));
         setIsDisabled(false);
         return;
       }
       if (!response.ok) {
-        setBalanceText(i18n._(messageFWsBTs2));
+        setBalanceText(i18n._(somethingWentWrongMessage));
         setIsDisabled(false);
         return;
       }
       const responseData = await response.json();
       if (!responseData || !responseData.url) {
-        setBalanceText(i18n._(messageFWsBTs2));
+        setBalanceText(i18n._(somethingWentWrongMessage));
         setIsDisabled(false);
         return;
       }
       window.location.href = responseData.url;
     } catch (error) {
-      setBalanceText(i18n._(messageFWsBTs2));
+      setBalanceText(i18n._(somethingWentWrongMessage));
       console.error(error);
     }
     setIsDisabled(false);
@@ -115,18 +128,8 @@ export function CloudStorageTitleButton({ showExpandControl = true }) {
       mx={showExpandControl ? "4" : undefined}
       pb={showExpandControl ? "4" : undefined}
     >
-      <Column
-        align="center"
-        justify="between"
-        gap="4"
-        position="relative"
-        padding="4"
-        rounded="2xl"
-        fullHeight
-        tone="white"
-        className="bg-gradient-to-br from-blue-700 to-blue-600"
-      >
-        <Paragraph
+      <TypingMindCloudColumn>
+        <CloudStorageTitle
           data-element-id="cloud-storage-title-button"
           onClick={() => {
             window.__DEBUG_COUNTER = (window.__DEBUG_COUNTER || 0) + 1;
@@ -134,16 +137,10 @@ export function CloudStorageTitleButton({ showExpandControl = true }) {
               setUsePaddle(false);
             }
           }}
-          antialiased
-          scale="xl"
-          weight="semibold"
-          tracking="tight"
-          layout="rowStart"
-          gap="2"
         >
           <CloudFilledIcon className="w-8 h-8" />
           <span>TypingMind Cloud</span>
-        </Paragraph>
+        </CloudStorageTitle>
         <Column gap="2">
           <FeatureItem>
             <Trans id="2UeFj9" /* Backup & sync data across devices */ />
@@ -155,7 +152,7 @@ export function CloudStorageTitleButton({ showExpandControl = true }) {
             <Trans id="bbwmyn" /* Simple license management via email */ />
           </FeatureItem>
         </Column>
-      </Column>
+      </TypingMindCloudColumn>
       <ResponsiveGrid
         columns={{
           base: 1,
@@ -256,63 +253,41 @@ export function CloudStorageTitleButton({ showExpandControl = true }) {
         ]
           .filter((item) => !!isShowingAll || !item.more)
           .map((item) => (
-            <Label
+            <CloudStoragePlanItem
               data-element-id="cloud-storage-plan-item"
               data-element-key={item.label}
-              layout="column"
-              gap="4"
-              position="relative"
-              padding="4"
-              rounded="xl"
-              bordered
-              ringLine={item.label === text ? "blue" : undefined}
-              line={item.label === text ? "blueStrong" : "slateGlass"}
+              ringLine={item.label === storage ? "blue" : undefined}
+              line={item.label === storage ? "blueStrong" : "slateGlass"}
               fill={item?.isRecommended ? "blueGlassStrong" : "glassStrong"}
-              aria-selected={item.label === text}
+              aria-selected={item.label === storage}
               key={item.label}
             >
               {item?.isRecommended ? (
-                <Text
-                  tone="white"
-                  fill="accent"
-                  px="2"
-                  py="0.5"
-                  rounded="md"
-                  position="absolute"
-                  extraClassName="-translate-x-1/2 left-1/2 -top-2.5"
-                  scale="xs"
-                  weight="medium"
-                >
+                <RecommendedText>
                   <Trans id="WEYdDv" /* Recommended */ />
-                </Text>
+                </RecommendedText>
               ) : null}
-              <Text
-                layout="row"
+              <RoundIconSlot
                 box="5"
-                rounded="full"
                 position="absolute"
-                justify="center"
                 className={joinClassNames(
                   "top-4 start-4 ring-1 ring-inset",
-                  item.label === text
+                  item.label === storage
                     ? "bg-blue-600 ring-blue-700 dark:bg-blue-400 dark:ring-blue-500"
                     : "bg-white ring-slate-400",
                 )}
               >
-                {item.label === text ? (
-                  <CheckIcon className="w-4 h-4 text-white inline align-middle" />
-                ) : null}
-              </Text>
-              <input
+                {item.label === storage ? <PlanFeatureCheck /> : null}
+              </RoundIconSlot>
+              <CloudStoragePlanCheckbox
                 data-element-id="cloud-storage-plan-checkbox"
                 type="radio"
                 name="cloudStorage"
-                checked={item.label === text}
+                checked={item.label === storage}
                 value={item.label}
                 onChange={(event) => {
-                  setText(event.target.value);
+                  setStorage(event.target.value);
                 }}
-                className="absolute top-0 start-0 w-full h-full opacity-0"
               />
               <InlineRow ms="7" extraClassName="justify-between" gap="2">
                 <Text weight="semibold">{item.description}</Text>
@@ -323,47 +298,28 @@ export function CloudStorageTitleButton({ showExpandControl = true }) {
               <Text flex column gap="2">
                 {item.features.map((feature) => (
                   <InlineRow gap="2" key={feature.name}>
-                    <CheckIcon className="dark:text-green-400 w-4 h-4 text-green-600 inline align-middle" />
+                    <CurrentPlanCheck />
                     <Text tone={feature.isHighlighted ? "positive" : "strong"}>
                       {feature.name}
                     </Text>
                   </InlineRow>
                 ))}
               </Text>
-            </Label>
+            </CloudStoragePlanItem>
           ))}
       </ResponsiveGrid>
       <SplitRow className="flex-row" gap="2">
         {isShowingAll ? null : (
-          <LinkButton
+          <CloudStorageShowMoreButton
             data-element-id="cloud-storage-show-more-button"
             onClick={() => setIsShowingAll(true)}
-            variant="linkSoft"
-            layout="rowCenter"
-            gap="1"
-            className="w-fit"
           >
             <Trans id="i5gfd6" /* Need more storage? */ />
-          </LinkButton>
+          </CloudStorageShowMoreButton>
         )}
-        <Button
+        <CloudStorageBuyButton
           data-element-id="cloud-storage-buy-button"
           type="button"
-          rounded="lg"
-          weight="medium"
-          layout="inlineCenter"
-          gap="2"
-          transition="colors"
-          scale="sm"
-          padding="cozy"
-          align="center"
-          wrap="nowrap"
-          position="relative"
-          overflowHidden
-          outlineOffset
-          variant="blue"
-          greyWhenDisabled="light"
-          ms="auto"
           onClick={handleClick}
           disabled={isDisabled}
         >
@@ -371,25 +327,12 @@ export function CloudStorageTitleButton({ showExpandControl = true }) {
           <span>
             <Trans id="IURrEe" /* Upgrade now */ />
           </span>
-        </Button>
+        </CloudStorageBuyButton>
       </SplitRow>
       {balanceText ? (
-        <Box
-          role="alert"
-          tone="danger"
-          textSize="sm"
-          textAlign="center"
-          className="text-balance"
-        >
-          {balanceText}
-        </Box>
+        <StorageBalanceText role="alert">{balanceText}</StorageBalanceText>
       ) : null}
-      <Box
-        textSize="xs"
-        textAlign="start"
-        tone="slateMuted"
-        className="dark:text-slate-300"
-      >
+      <FairUseBandwidthIncludedUpgraCard>
         <Trans
           id="vVFBZQ"
           /* Fair use bandwidth included. Upgrade or cancel anytime. By making a purchase, you agree wi... */ components={{
@@ -411,32 +354,23 @@ export function CloudStorageTitleButton({ showExpandControl = true }) {
             3: <u />,
           }}
         />
-      </Box>
+      </FairUseBandwidthIncludedUpgraCard>
     </Column>
   );
   return showExpandControl ? (
-    <details
+    <StorageUpgradeDetails
       id="buy-more-cloud-storage"
-      open={isOpen}
-      onToggle={(event) => setIsOpen(event.target.open)}
-      className="no-marker group scroll-mt-20 gap-5 bg-slate-50 dark:bg-white/5 flex flex-col rounded-xl w-full"
+      open={isStorageUpgradeDetailsOpen}
+      onToggle={(event) => setIsStorageUpgradeDetailsOpen(event.target.open)}
     >
-      <SummaryLine
-        layout="row"
-        gap="2"
-        px="4"
-        py="4"
-        justify="between"
-        cursor="pointer"
-        className="-mb-4 flex-row"
-      >
+      <SettingsSectionSummaryLine px="4" py="4">
         <Text leading="none" scale="base" weight="medium">
           <Trans id="ZuDIxL" /* Storage Upgrade */ />
         </Text>
-        <ChevronRightIcon className="w-3.5 h-3.5 shrink-0 transition-transform duration-200 group-open:rotate-90 rtl:group-open:-rotate-90" />
-      </SummaryLine>
+        <SummaryChevron />
+      </SettingsSectionSummaryLine>
       {columnNode}
-    </details>
+    </StorageUpgradeDetails>
   ) : (
     columnNode
   );

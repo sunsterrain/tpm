@@ -52,7 +52,7 @@ import "./plugins/InstalledPluginsHook.jsx";
 import "./agents/UserCharactersHook.jsx";
 import "./state/SyncResponseParser.jsx";
 import "fast-json-stable-stringify";
-import { ArchiveIcon } from "./icons/ReactIconsLargeSolidPack.jsx";
+
 import * as Jszip from "jszip";
 import "./attachments/PresignedResourceFetch.jsx";
 import { getBlobPresignTokens } from "./attachments/SyncBlobPresigning.jsx";
@@ -172,23 +172,16 @@ function SettingsArchivedChatsViewButtonView({ onViewArchivedChats }) {
       <Heading level={3} scale="xl" weight="bold">
         <Trans id="-Lpf4M" /* Archived Chats */ />
       </Heading>
-      <ActionButton
+      <SettingsSmallButton
         data-element-id="settings-archived-chats-view-button"
         type="button"
-        transition="colors"
-        padding="mini"
-        disabledCursor
-        className="mt-3"
         onClick={onViewArchivedChats}
       >
-        <ArchiveIcon
-          className="me-2 h-4 w-4 text-white group-hover:text-white"
-          aria-hidden="true"
-        />
+        <ArchivedChatsIcon aria-hidden="true" />
         <span>
           <Trans id="f9_4E5" /* View Archived Chats */ />
         </span>
-      </ActionButton>
+      </SettingsSmallButton>
     </Stack>
   );
 }
@@ -202,13 +195,13 @@ class ZipBatchWriter {
     this.metadata = {};
     this.includeMetadata = writerOptions.includeMetadata !== false;
   }
-  queueFile(path, text, fileOptions = {}) {
-    if (!(typeof text != "string" || path.includes("."))) {
+  queueFile(path, contentProvider, fileOptions = {}) {
+    if (!(typeof contentProvider != "string" || path.includes("."))) {
       path = `${path}.txt`;
     }
     this.pendingFiles.push({
       path,
-      contentProvider: text,
+      contentProvider,
       options: fileOptions,
     });
     return this;
@@ -290,15 +283,15 @@ class ZipBatchWriter {
   }
   async generateZipStreaming(onProgress) {
     const length = this.pendingFiles.length;
-    let number = 0;
+    let processed = 0;
     for (; this.pendingFiles.length > 0; ) {
-      number += await this._processBatch();
+      processed += await this._processBatch();
       if (onProgress) {
         onProgress({
           phase: "processing",
-          processed: number,
+          processed,
           total: length,
-          percentage: Math.round((number / length) * 100),
+          percentage: Math.round((processed / length) * 100),
         });
       }
     }
@@ -365,7 +358,7 @@ class ZipBatchWriter {
     };
   }
 }
-const message_nDSZq = {
+const ownSomethingWentWrongMessage = {
   id: "_nDSZq" /* Something went wrong. Please try again. Open Developer Console to see more details. */,
 };
 const DELETE_ALL_CONFIRM_TEXT = "delete all";
@@ -619,7 +612,7 @@ const KEYBOARD_SHORTCUT_LETTERS = [
   "Z",
 ];
 import "./SettingsPanelParts/SettingsShortcutsKeySelect.jsx";
-const messageFWsBTs = {
+const somethingWentWrongMessage = {
   id: "fWsBTs" /* Something went wrong. Please try again. */,
 };
 const adminTableHeaderClasses =
@@ -631,9 +624,11 @@ import "./SettingsPanelParts/UsageLimitProgress.jsx";
 import { SettingsPanelContent } from "./SettingsPanelParts/SettingsPanelContent.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
 import { Heading } from "./components/ui/Heading.jsx";
-import { ActionButton } from "./components/ui/ActionButton.jsx";
+
 import { StrokePath } from "./components/ui/StrokePath.jsx";
 import { SvgIcon } from "./components/ui/SvgIcon.jsx";
+import { SettingsSmallButton } from "./components/buttons/SettingsSmallButton.jsx";
+import { ArchivedChatsIcon } from "./SettingsPanelElements.jsx";
 function SettingsPanel({
   hostConfig,
   onStartChangeApparanceSettings,
@@ -725,7 +720,7 @@ export {
   usePromptSettings,
   useUserInstalledModelIDs,
   useExportSelections,
-  message_nDSZq,
+  ownSomethingWentWrongMessage,
   exportSectionOptions,
   exportSectionDataGroups,
   ZipBatchWriter,
@@ -735,7 +730,7 @@ export {
   useKeyboardShortcuts2,
   KEYBOARD_SHORTCUT_LETTERS,
   adminTableHeaderClasses,
-  messageFWsBTs,
+  somethingWentWrongMessage,
   DocumentSpeakerIcon,
   SettingsPanelIcon,
 };

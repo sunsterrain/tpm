@@ -13,24 +13,26 @@ import { Trans } from "@lingui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Row } from "../../components/ui/Row.jsx";
 import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
-import { LinkButton } from "../../components/ui/LinkButton.jsx";
+
 import { Text } from "../../components/ui/Text.jsx";
 import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { ModelFieldLabel } from "../../components/blocks/ModelFieldLabel.jsx";
 import { ModelSectionHeading } from "../../components/blocks/ModelSectionHeading.jsx";
 import { Box } from "../../components/ui/Box.jsx";
+import { AddParameterButton } from "../../components/buttons/AddParameterButton.jsx";
+import { HeaderFieldGrid } from "./ModelHeadersElements.jsx";
 export function ModelHeaders({
   filteredHeaderRows,
   _,
   locked,
   setState,
   bodyRows,
-  setState2,
+  setBodyRows,
   showProxyOptions,
   enabled,
   setEnabled,
   eQ: proxyExpiryHours,
-  setState3,
+  setProxyExpiryHours,
 }) {
   return (
     <Stack space="6">
@@ -65,9 +67,9 @@ export function ModelHeaders({
                 disabled={locked}
                 value={headerRow.key}
                 onChange={(event) => {
-                  const items = [...filteredHeaderRows];
-                  items[index].key = event.target.value;
-                  setState(items);
+                  const filteredHeaderRowsCopy = [...filteredHeaderRows];
+                  filteredHeaderRowsCopy[index].key = event.target.value;
+                  setState(filteredHeaderRowsCopy);
                 }}
               />
               <div className="order-last col-span-3 sm:-order-none sm:col-span-1">
@@ -81,9 +83,9 @@ export function ModelHeaders({
                   disabled={locked}
                   value={headerRow.value}
                   onChange={(event) => {
-                    const items = [...filteredHeaderRows];
-                    items[index].value = event;
-                    setState(items);
+                    const filteredHeaderRowsCopy = [...filteredHeaderRows];
+                    filteredHeaderRowsCopy[index].value = event;
+                    setState(filteredHeaderRowsCopy);
                   }}
                 />
               </div>
@@ -101,16 +103,16 @@ export function ModelHeaders({
                 hoverTone="danger"
                 className="flex-shrink-0"
                 onConfirmed={() => {
-                  const items = [...filteredHeaderRows];
-                  items.splice(index, 1);
-                  setState(items);
+                  const filteredHeaderRowsCopy = [...filteredHeaderRows];
+                  filteredHeaderRowsCopy.splice(index, 1);
+                  setState(filteredHeaderRowsCopy);
                 }}
               >
                 <CloseBoldIcon className="h-3.5 w-3.5" />
               </ConfirmationButton>
             </ResponsiveGrid>
           ))}
-          <LinkButton
+          <AddParameterButton
             data-element-id="custom-model-header-add-button"
             type="button"
             onClick={() =>
@@ -123,18 +125,10 @@ export function ModelHeaders({
                 },
               ])
             }
-            variant="linkHover"
-            rounded="md"
-            weight="medium"
-            layout="inlineRow"
-            gap="1.5"
-            transition="colors"
-            scale="sm"
-            className="px-2.5 py-1.5 dark:hover:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-900/20"
           >
             <PlusIcon className="h-3 w-3" />
             <Trans id="IFU7Nm" /* Add header */ />
-          </LinkButton>
+          </AddParameterButton>
         </Stack>
       </section>
       <section>
@@ -151,19 +145,15 @@ export function ModelHeaders({
               align="center"
               key={bodyRow.id}
             >
-              <ResponsiveGrid
-                columns="[120px_1fr]"
-                gap={2}
-                className="col-span-2 sm:col-span-1"
-              >
+              <HeaderFieldGrid>
                 <select
                   data-element-id="custom-model-body-param-type-select"
                   className={modelInputClasses}
                   value={bodyRow.type}
                   onChange={(event) => {
-                    const items = [...bodyRows];
-                    items[index].type = event.target.value;
-                    setState2(items);
+                    const bodyRowsCopy = [...bodyRows];
+                    bodyRowsCopy[index].type = event.target.value;
+                    setBodyRows(bodyRowsCopy);
                   }}
                 >
                   {customParamTypeOptions.map((customParamTypeOption) => (
@@ -187,12 +177,12 @@ export function ModelHeaders({
                   disabled={locked}
                   value={bodyRow.key}
                   onChange={(event) => {
-                    const items = [...bodyRows];
-                    items[index].key = event.target.value;
-                    setState2(items);
+                    const bodyRowsCopy = [...bodyRows];
+                    bodyRowsCopy[index].key = event.target.value;
+                    setBodyRows(bodyRowsCopy);
                   }}
                 />
-              </ResponsiveGrid>
+              </HeaderFieldGrid>
               <input
                 dir="ltr"
                 data-element-id="custom-model-body-param-value-input"
@@ -208,9 +198,9 @@ export function ModelHeaders({
                 disabled={locked}
                 value={bodyRow.value}
                 onChange={(event) => {
-                  const items = [...bodyRows];
-                  items[index].value = event.target.value;
-                  setState2(items);
+                  const bodyRowsCopy = [...bodyRows];
+                  bodyRowsCopy[index].value = event.target.value;
+                  setBodyRows(bodyRowsCopy);
                 }}
               />
               <ConfirmationButton
@@ -227,21 +217,21 @@ export function ModelHeaders({
                 hoverTone="danger"
                 className="flex-shrink-0"
                 onConfirmed={() => {
-                  const items = [...bodyRows];
-                  items.splice(index, 1);
-                  setState2(items);
+                  const bodyRowsCopy = [...bodyRows];
+                  bodyRowsCopy.splice(index, 1);
+                  setBodyRows(bodyRowsCopy);
                 }}
               >
                 <CloseBoldIcon className="h-3.5 w-3.5" />
               </ConfirmationButton>
             </ResponsiveGrid>
           ))}
-          <LinkButton
+          <AddParameterButton
             data-element-id="custom-model-body-param-add-button"
             type="button"
             onClick={() =>
-              setState2((items) => [
-                ...items,
+              setBodyRows((previousBodyRows) => [
+                ...previousBodyRows,
                 {
                   id: uuidv4(),
                   key: "",
@@ -250,18 +240,10 @@ export function ModelHeaders({
                 },
               ])
             }
-            variant="linkHover"
-            rounded="md"
-            weight="medium"
-            layout="inlineRow"
-            gap="1.5"
-            transition="colors"
-            scale="sm"
-            className="px-2.5 py-1.5 dark:hover:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-900/20"
           >
             <PlusIcon className="h-3 w-3" />
             <Trans id="2tuwGz" /* Add parameter */ />
-          </LinkButton>
+          </AddParameterButton>
         </Stack>
       </section>
       {showProxyOptions ? (
@@ -297,7 +279,9 @@ export function ModelHeaders({
                     )}
                     value={proxyExpiryHours === null ? "never" : "custom"}
                     onChange={(event) =>
-                      setState3(event.target.value === "never" ? null : 24)
+                      setProxyExpiryHours(
+                        event.target.value === "never" ? null : 24,
+                      )
                     }
                     disabled={locked}
                   >
@@ -322,7 +306,7 @@ export function ModelHeaders({
                         className={joinClassNames(modelInputClasses, "!w-24")}
                         value={proxyExpiryHours}
                         onChange={(event) =>
-                          setState3(
+                          setProxyExpiryHours(
                             Math.max(
                               1,
                               Math.min(720, Number(event.target.value) || 1),

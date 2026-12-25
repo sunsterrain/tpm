@@ -8,13 +8,14 @@ import { PuzzlePieceIcon } from "../icons/PuzzlePieceIcon.jsx";
 import { HistoryRefreshIcon } from "../icons/HistoryRefreshIcon.jsx";
 import { ArrowUpIcon } from "../icons/ArrowUpIcon.jsx";
 import { ModelsDetailEditButton } from "./ModelDetailsViews/ModelsDetailEditButton.jsx";
-import { WidthHeightView2, AddCircleDashedIcon } from "../Models.jsx";
+import { AddCircleDashedIcon } from "../Models.jsx";
 import { providerToolDefinitions } from "../ChatUtilities.jsx";
 import { modelPricing } from "../ProviderCatalog.jsx";
 import { useLingui } from "@lingui/react";
 import { useState } from "react";
 import { InlineRow } from "../components/ui/InlineRow.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { ModelDetailsBackIcon } from "./ModelDetailsElements.jsx";
 export function ModelDetails({
   onEdit,
   onDelete,
@@ -68,7 +69,7 @@ export function ModelDetails({
       data-tooltip-content={label + (tooltip ? ` (${tooltip})` : "")}
     >
       {id === "input_price" ? (
-        <WidthHeightView2 className="rotate-180 w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
+        <ModelDetailsBackIcon />
       ) : id === "output_price" ? (
         <ArrowUpIcon className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400" />
       ) : id === "cache_read_price" ? (
@@ -143,19 +144,19 @@ export function ModelDetails({
         <LoadingSpinner />
       </CenteredRow>
     );
-  const isMissing =
+  const canSetAsDefault =
     !enforceDefaultModel && !(isDefault && !multiModelsSelected);
   return (
     <ModelsDetailEditButton
       modelInfo={modelInfo}
       isDefault={isDefault}
       onEdit={onEdit}
-      callback={_}
+      translate={_}
       isDuplicating={isDuplicating}
       updateModelSettingLoading={updateModelSettingLoading}
       handleGlobal={handleGlobal}
       onDelete={onDelete}
-      isMissing={isMissing}
+      canSetAsDefault={canSetAsDefault}
       onSetDefault={onSetDefault}
       showAddMultipleModelsAsDefault={showAddMultipleModelsAsDefault}
       multiModelsSelected={multiModelsSelected}
@@ -168,9 +169,9 @@ export function ModelDetails({
       renderPrice={Component}
       capabilities={capabilities}
       filtered={filtered}
-      setFlag={setShowMore}
+      setShowMore={setShowMore}
       showMore={showMore}
-      setFlag2={setIsCopied}
+      setIsCopied={setIsCopied}
       N10={isCopied}
       extraTabs={extraTabs}
     />

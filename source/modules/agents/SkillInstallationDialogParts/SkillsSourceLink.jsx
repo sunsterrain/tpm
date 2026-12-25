@@ -2,20 +2,18 @@ import { useMemo } from "react";
 import "../SkillInstallationDialog.jsx";
 import { GitHubIcon } from "../../icons/ReactIconsLargeSolidPack.jsx";
 import { Text } from "../../components/ui/Text.jsx";
+function isWebURL(url) {
+  try {
+    const protocol = new URL(url).protocol;
+    return protocol === "http:" || protocol === "https:";
+  } catch (error) {
+    return false;
+  }
+}
+
 export function SkillsSourceLink({ sourceURL, className = "" }) {
   const githubRepo = useMemo(() => {
-    if (
-      !sourceURL ||
-      !((url) => {
-        try {
-          const protocol = new URL(url).protocol;
-          return protocol === "http:" || protocol === "https:";
-        } catch (error) {
-          return false;
-        }
-      })(sourceURL)
-    )
-      return null;
+    if (!sourceURL || !isWebURL(sourceURL)) return null;
     const match = String(sourceURL || "").match(
       /^https?:\/\/github\.com\/([^/]+)\/([^/]+?)(?:\.git)?(?:\/|$)/i,
     );

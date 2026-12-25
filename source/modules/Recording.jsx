@@ -18,13 +18,8 @@ const useVoiceLanguage = createPersistedState("useVoiceLanguage");
 const VoiceLanguageSelectView = () => {
   const [voiceLanguage, setVoiceLanguage] = useVoiceLanguage("en-US");
   return (
-    <SelectField
+    <VoiceLanguageSelect
       data-element-id="voice-language-select"
-      variant="ringGrayPlain"
-      scale="selectCompact"
-      rounded="md"
-      noBorder
-      className="focus:ring-2"
       value={voiceLanguage}
       onChange={(event) => setVoiceLanguage(event.target.value)}
     >
@@ -37,14 +32,13 @@ const VoiceLanguageSelectView = () => {
           {speechLocale.label}
         </option>
       ))}
-    </SelectField>
+    </VoiceLanguageSelect>
   );
 };
-import { createSpeechLocales } from "./RecordingParts/speechLocales.jsx";
-const speechLocales = createSpeechLocales();
+import { speechLocales } from "./RecordingParts/speechLocales.jsx";
 const useVoiceLanguage2 = createPersistedState("useVoiceLanguage");
 import { VoiceRecordingIconIndicatorView } from "./RecordingParts/VoiceRecordingIconIndicatorView.jsx";
-const messageFWsBTs = {
+const somethingWentWrongMessage = {
   id: "fWsBTs" /* Something went wrong. Please try again. */,
 };
 const useWhisperPrompt = createPersistedState("useWhisperPrompt");
@@ -55,16 +49,16 @@ const useAzureWhisperAPIKey = createPersistedState("useAzureWhisperAPIKey");
 const useAzureWhisperEndpoint = createPersistedState("useAzureWhisperEndpoint");
 const useAzureWhisperPrompt = createPersistedState("useAzureWhisperPrompt");
 const RecordingView = () => {
-  const [count, setCount] = useState(120);
+  const [secondsLeft, setSecondsLeft] = useState(120);
   useEffect(() => {
-    if (count === 0) return;
-    const setIntervalResult = setInterval(() => {
-      setCount((previousCount) => previousCount - 1);
+    if (secondsLeft === 0) return;
+    const intervalID = setInterval(() => {
+      setSecondsLeft((previousCount) => previousCount - 1);
     }, 1e3);
     return () => {
-      clearInterval(setIntervalResult);
+      clearInterval(intervalID);
     };
-  }, [count]);
+  }, [secondsLeft]);
   return (
     <Paragraph
       style={{
@@ -72,41 +66,41 @@ const RecordingView = () => {
       }}
       layout="center"
     >
-      {parseInt(count / 60)
+      {parseInt(secondsLeft / 60)
         .toString()
         .padStart(2, "0")}
-      :{(count % 60).toString().padStart(2, "0")}
+      :{(secondsLeft % 60).toString().padStart(2, "0")}
     </Paragraph>
   );
 };
 import { WhisperRecorderDownloadLink } from "./RecordingParts/WhisperRecorderDownloadLink.jsx";
-const messageFWsBTs2 = {
-  id: "fWsBTs" /* Something went wrong. Please try again. */,
-};
 const useAzureWhisperAPIKey2 = createPersistedState("useAzureWhisperAPIKey");
 const useAzureWhisperEndpoint2 = createPersistedState(
   "useAzureWhisperEndpoint",
 );
 const useAzureWhisperPrompt2 = createPersistedState("useAzureWhisperPrompt");
 import { SettingsAzureWhisperAdvancedButton } from "./RecordingParts/SettingsAzureWhisperAdvancedButton.jsx";
-const messageFWsBTs3 = {
-  id: "fWsBTs" /* Something went wrong. Please try again. */,
-};
 const useGroqAPIKey2 = createPersistedState("useGroqAPIKey");
 const useGroqWhisperModel2 = createPersistedState("useGroqWhisperModel");
 const useGroqWhisperPrompt2 = createPersistedState("useGroqWhisperPrompt");
 import { SettingsGroqWhisperRegisterLink } from "./RecordingParts/SettingsGroqWhisperRegisterLink.jsx";
-import { SelectField } from "./components/ui/SelectField.jsx";
+
 import { Paragraph } from "./components/ui/Paragraph.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
-import { Column } from "./components/ui/Column.jsx";
+
 import { TrailingLinkButton } from "./components/common/TrailingLinkButton.jsx";
 import { TextLink } from "./components/ui/TextLink.jsx";
 import { HintedField } from "./components/blocks/HintedField.jsx";
+import { CompactSelectField } from "./components/fields/CompactSelectField.jsx";
+import {
+  AudioInputSection,
+  AutoStartRecordingWhenOpenColumn,
+  VoiceLanguageSelect,
+} from "./RecordingElements.jsx";
 const useTranscribeService = createPersistedState("useTranscribeService");
 const useVoiceAutoSend = createPersistedState("useVoiceAutoSend");
 const useAutoStartRecord = createPersistedState("useAutoStartRecord");
-const useWhisperPrompt2 = createPersistedState("useWhisperPrompt");
+const useStoredWhisperPrompt = createPersistedState("useWhisperPrompt");
 function Recording({
   onTextAvailable,
   onCancel,
@@ -122,7 +116,7 @@ function Recording({
   const [autoStartRecord, setAutoStartRecord] = useAutoStartRecord(false);
   const chatRuntimeContext = useChatRuntimeContext();
   const [showAdvanced, setShowAdvanced] = useState(false);
-  const [whisperPrompt, setWhisperPrompt] = useWhisperPrompt2("");
+  const [whisperPrompt, setWhisperPrompt] = useStoredWhisperPrompt("");
   useMountEffect(() => {
     if (
       transcribeService === speechRecognitionProviders.OPENAI_WHISPER &&
@@ -139,20 +133,16 @@ function Recording({
     <Stack space="4">
       <div>
         {showTitle ? (
-          <Stack textSize="xl" weight="bold" textAlign="center" mb="2">
+          <AudioInputSection>
             <Trans id="JGrfzE" /* Audio Input */ />
-          </Stack>
+          </AudioInputSection>
         ) : null}
         <Stack textSize="sm" weight="semibold" my="2">
           <Trans id="MbTAbA" /* Speech-to-Text Provider: */ />
         </Stack>
-        <SelectField
+        <CompactSelectField
           data-element-id="voice-input-engine-select"
           id="model"
-          variant="ringGray"
-          scale="selectCompact"
-          rounded="md"
-          layout="borderless"
           value={transcribeService}
           onChange={(event) => setTranscribeService(event.target.value)}
         >
@@ -174,7 +164,7 @@ function Recording({
           <option value={speechRecognitionProviders.AZURE_WHISPER}>
             <Trans id="pVQ52w" /* Azure Whisper */ />
           </option>
-        </SelectField>
+        </CompactSelectField>
       </div>
       {transcribeService === speechRecognitionProviders.OPENAI_WHISPER && (
         <TrailingLinkButton
@@ -220,7 +210,7 @@ function Recording({
       {transcribeService === speechRecognitionProviders.AZURE_WHISPER && (
         <SettingsAzureWhisperAdvancedButton />
       )}
-      <Column align="start" justify="center" gap="2" my="4">
+      <AutoStartRecordingWhenOpenColumn>
         <LabeledToggleSwitch
           data-element-id="voice-input-auto-start-toggle"
           enabled={autoStartRecord}
@@ -237,7 +227,7 @@ function Recording({
             id: "bE4siw" /* Auto send the message after speaking */,
           })}
         />
-      </Column>
+      </AutoStartRecordingWhenOpenColumn>
       {showRecord ? (
         <>
           {[
@@ -274,15 +264,13 @@ export {
   useAzureWhisperAPIKey,
   useAzureWhisperEndpoint,
   useAzureWhisperPrompt,
-  messageFWsBTs,
+  somethingWentWrongMessage,
   RecordingView,
   useAzureWhisperAPIKey2,
   useAzureWhisperEndpoint2,
   useAzureWhisperPrompt2,
-  messageFWsBTs2,
   useGroqAPIKey2,
   useGroqWhisperModel2,
   useGroqWhisperPrompt2,
-  messageFWsBTs3,
 };
 export { Recording };

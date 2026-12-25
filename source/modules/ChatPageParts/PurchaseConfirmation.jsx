@@ -2,7 +2,7 @@ import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { useMountEffect } from "../ui/MountEffectHook.jsx";
 import {
   sleep,
-  messageUuSE9q,
+  sorrySomethingWentWrongMessage,
   AB_LANDING_CTA_KEY,
   readStoredAbVariant,
   AB_PRICING_TIERS_KEY,
@@ -22,13 +22,17 @@ import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { PaddleThankYouCopyLicenseKeyButton } from "../components/common/PaddleThankYouCopyLicenseKeyButton.jsx";
 import { UnderlineButton } from "../components/common/UnderlineButton.jsx";
 import { ActionButton } from "../components/ui/ActionButton.jsx";
+import {
+  LoadingSection,
+  PurchaseConfirmationColumn,
+} from "./PurchaseConfirmationElements.jsx";
 export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
   const { i18n } = useLingui();
   const [isOpen, setIsOpen] = useState(false);
   const [showConfetti, setShowConfetti] = useState(false);
-  const [text, setText] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
   const [isLicenseNotFound, setIsLicenseNotFound] = useState(false);
-  const [state, setState] = useState(null);
+  const [responseData, setResponseData] = useState(null);
   const [isLoading, setIsLoading] = useState(false);
   const [isLicenseActivated, setIsLicenseActivated] = useState(false);
   const [isLicenseKeyShown, setIsLicenseKeyShown] = useState(false);
@@ -50,7 +54,7 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
   }, []);
   const loadPurchase = async (paddleTransactionID) => {
     setIsLoading(true);
-    setText("");
+    setErrorMessage("");
     setIsLicenseNotFound(false);
     try {
       let response = null;
@@ -78,17 +82,17 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
       }
       if (response.status >= 400) {
         const responseData = await response.json();
-        setText(
+        setErrorMessage(
           handleI18nMessage({
             i18n,
             message: responseData.userMessage,
-          }) || i18n._(messageUuSE9q),
+          }) || i18n._(sorrySomethingWentWrongMessage),
         );
         setIsLoading(false);
         return;
       }
       if (!response.ok) {
-        setText(i18n._(messageUuSE9q));
+        setErrorMessage(i18n._(sorrySomethingWentWrongMessage));
         setIsLoading(false);
         return;
       }
@@ -96,9 +100,9 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
       if (responseData.licenseKey) {
         await activateLicense(responseData.licenseKey);
       }
-      setState(responseData);
+      setResponseData(responseData);
     } catch (error) {
-      setText(i18n._(messageUuSE9q));
+      setErrorMessage(i18n._(sorrySomethingWentWrongMessage));
       console.error(error);
     }
     setIsLoading(false);
@@ -108,20 +112,20 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
       setIsLicenseActivated(true);
       setShowConfetti(true);
     } else
-      setText(
+      setErrorMessage(
         CoreI18n._({
           id: "lYgpBY" /* Sorry, that license key is invalid. */,
         }),
       );
   };
   useEffect(() => {
-    if (state) {
+    if (responseData) {
       trackVercelEvent("license-purchased", {
         [AB_LANDING_CTA_KEY]: readStoredAbVariant(AB_LANDING_CTA_KEY),
         [AB_PRICING_TIERS_KEY]: readStoredAbVariant(AB_PRICING_TIERS_KEY),
       });
     }
-  }, [state]);
+  }, [responseData]);
   return (
     <AppDialog
       data-element-id="paddle-thank-you-dialog"
@@ -147,33 +151,20 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
         )}
         <CenteredActions gap="2">
           {isLoading ? (
-            <Stack
+            <LoadingSection
               role="status"
               aria-label={CoreI18n._({
                 id: "yQE2r9" /* Loading */,
               })}
-              layout="row"
-              align="center"
-              justify="center"
-              className="h-16"
             >
               <LoadingSpinner />
-            </Stack>
-          ) : state?.email ? (
-            <Stack
-              layout="column"
-              align="center"
-              justify="center"
-              gap="2"
-              fullWidth
-              padding="2"
-              rounded="md"
-              fill="gray"
-            >
+            </LoadingSection>
+          ) : responseData?.email ? (
+            <PurchaseConfirmationColumn>
               <Stack weight="medium" textSize="lg">
-                {state?.email}
+                {responseData?.email}
               </Stack>
-            </Stack>
+            </PurchaseConfirmationColumn>
           ) : null}
         </CenteredActions>
       </Stack>
@@ -190,7 +181,7 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
               <Trans id="PnL_Iu" /* Your license is activated */ />
             </Stack>
           </CenteredRow>
-          {isLicenseKeyShown && state?.licenseKey ? (
+          {isLicenseKeyShown && responseData?.licenseKey ? (
             <Stack my="4">
               <Stack my="2">
                 <Trans
@@ -201,9 +192,11 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
                 />
               </Stack>
               <PaddleThankYouCopyLicenseKeyButton
-                onClick={() => navigator.clipboard.writeText(state?.licenseKey)}
+                onClick={() =>
+                  navigator.clipboard.writeText(responseData?.licenseKey)
+                }
               >
-                {state?.licenseKey}
+                {responseData?.licenseKey}
               </PaddleThankYouCopyLicenseKeyButton>
             </Stack>
           ) : (
@@ -235,11 +228,11 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
         </div>
       ) : isLicenseNotFound ? (
         <ThankYouLicenseNotFound onClose={() => setIsOpen(false)} />
-      ) : text ? (
+      ) : errorMessage ? (
         <div role="alert" className="text-center text-red-500">
-          {text}
+          {errorMessage}
         </div>
-      ) : isLoading || !state ? null : (
+      ) : isLoading || !responseData ? null : (
         <div>
           <Stack my="4">
             <Stack my="2">
@@ -251,9 +244,11 @@ export function PurchaseConfirmation({ verifyLicenseKey, onActivated }) {
               />
             </Stack>
             <PaddleThankYouCopyLicenseKeyButton
-              onClick={() => navigator.clipboard.writeText(state?.licenseKey)}
+              onClick={() =>
+                navigator.clipboard.writeText(responseData?.licenseKey)
+              }
             >
-              {state?.licenseKey}
+              {responseData?.licenseKey}
             </PaddleThankYouCopyLicenseKeyButton>
           </Stack>
           <Stack mt="4" textAlign="center">

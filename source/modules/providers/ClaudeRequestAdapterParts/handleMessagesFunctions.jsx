@@ -19,15 +19,14 @@ export const handleMessagesFunctions = async ({
   multimodalFunctionResponseSupported,
   mixedToolsSupported,
 }) => {
-  const handleMessagesCacheControllerResult =
-    await handleMessagesCacheController({
-      messages: messages.filter((message) => message.role !== "system"),
-      cacheController,
-      blobStorageController,
-      pdfSupported,
-      multimodalFunctionResponseSupported,
-    });
-  const list = messages
+  const contents = await handleMessagesCacheController({
+    messages: messages.filter((message) => message.role !== "system"),
+    cacheController,
+    blobStorageController,
+    pdfSupported,
+    multimodalFunctionResponseSupported,
+  });
+  const parts = messages
     .filter((message) => message.role === "system")
     .flatMap((message) =>
       Array.isArray(message.content)
@@ -59,7 +58,7 @@ export const handleMessagesFunctions = async ({
   const items =
     mixedToolsSupported || !providerTools?.length ? [...filtered, ..._] : [];
   return {
-    contents: handleMessagesCacheControllerResult,
+    contents,
     ...(items.length || providerTools?.length
       ? {
           tools: [
@@ -87,9 +86,9 @@ export const handleMessagesFunctions = async ({
           ],
         }
       : {}),
-    systemInstruction: list.length
+    systemInstruction: parts.length
       ? {
-          parts: list,
+          parts,
         }
       : undefined,
   };

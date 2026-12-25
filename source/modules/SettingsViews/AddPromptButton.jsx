@@ -4,8 +4,7 @@ import { ChatbotIcon } from "../icons/ChatbotIcon.jsx";
 import { WarningTriangleIcon } from "../icons/WarningTriangleIcon.jsx";
 import { GridIcon } from "../icons/GridIcon.jsx";
 import { ListLayoutIcon } from "../icons/ListLayoutIcon.jsx";
-import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
-import { TagIcon } from "../icons/TagIcon.jsx";
+
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { PromptLibraryEmptyCreateButton } from "../SettingsParts/PromptLibraryEmptyCreateButton.jsx";
 import { PromptEditor } from "../SettingsParts/PromptEditor.jsx";
@@ -30,11 +29,36 @@ import { Text } from "../components/ui/Text.jsx";
 import { Heading } from "../components/ui/Heading.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { BlueCheckbox } from "../components/common/BlueCheckbox.jsx";
-import { Button } from "../components/ui/Button.jsx";
-import { Box } from "../components/ui/Box.jsx";
-import { Dropdown } from "../components/ui/Dropdown.jsx";
-import { MenuPanel } from "../components/ui/MenuPanel.jsx";
-import { MenuTrigger } from "../components/ui/MenuTrigger.jsx";
+
+import { TagsEmptyNote } from "../components/text/TagsEmptyNote.jsx";
+import {
+  ActivePromptTag,
+  AddPromptRow,
+  NothingFoundForCard,
+  PhoneFilterPanel,
+  PromptCardDescription,
+  PromptCardTitle,
+  PromptFilterRow,
+  PromptLibraryColumn,
+  PromptLibraryLayoutButton,
+  PromptLibraryPromptActionsPanel,
+  PromptLibraryPromptItemColumn,
+  PromptLibraryPromptRowActionsPanel,
+  PromptLibraryPromptTagButton,
+  PromptLibraryTagFilterButton,
+  PromptLibraryTagFilterMenu,
+  PromptLibraryTagFilterMenuItem,
+  PromptLibraryTagFilterRemoveButton,
+  PromptTagDropdown,
+  PromptTagFilter,
+  PromptViewSwitch,
+  SortCharactersSelect,
+  TagFilterChevron,
+  TagFilterIcon,
+  VariableRow,
+  VariableSection,
+  WarningTriangleIconRow,
+} from "./AddPromptButtonElements.jsx";
 export function AddPromptButton({
   promptItem,
   show,
@@ -43,7 +67,7 @@ export function AddPromptButton({
   renderStack,
   setShow,
   canUseCommunityPrompts,
-  setFlag: setOpen,
+  setIsPromptStoreDialogOpen: setOpen,
   value: searchText,
   tagSuggestions,
   setItems,
@@ -59,11 +83,11 @@ export function AddPromptButton({
   setPromptItem,
   i18n,
   WidthHeightView2: WidthHeightView,
-  WidthHeightView3,
+  WidthHeightView: WidthHeightView3,
   renderButton,
-  ew2: toggleFavorite,
+  toggleFavorite,
   getButton,
-  getButton2,
+  renderEditPromptButton,
   renderConfirmationButton,
   eI: renderPromptActions,
   setUserPrompts,
@@ -78,13 +102,7 @@ export function AddPromptButton({
       {promptItem || show ? null : (
         <Stack padding="6" space="4" spaceSm="6">
           <Column gap="10" gapSm="4">
-            <Column
-              align="start"
-              justify="between"
-              gap="4"
-              gapSm="2"
-              responsiveRow
-            >
+            <PromptLibraryColumn>
               <Stack space="2" fullWidth>
                 <Heading scale="xl3" weight="bold">
                   <Trans id="MqJtNb" /* Prompt Library */ />
@@ -96,22 +114,9 @@ export function AddPromptButton({
                 </Paragraph>
               </Stack>
               {showPrompts && allPrompts.length !== 0 ? (
-                <Stack
-                  layout="block"
-                  fullWidth
-                  from="onlyPhone"
-                  className="sm:w-0"
-                >
-                  {renderStack()}
-                </Stack>
+                <PhoneFilterPanel>{renderStack()}</PhoneFilterPanel>
               ) : null}
-              <Row
-                align="end"
-                justify="end"
-                gap="2"
-                fullWidth
-                className="sm:w-fit"
-              >
+              <AddPromptRow>
                 <ThemedButton
                   data-element-id="add-prompt-button"
                   onClick={() => setShow(true)}
@@ -135,85 +140,39 @@ export function AddPromptButton({
                     <Trans id="YYt3fR" /* Browse prompts */ />
                   </ThemedButton>
                 ) : null}
-              </Row>
-            </Column>
+              </AddPromptRow>
+            </PromptLibraryColumn>
             {showPrompts && allPrompts.length !== 0 ? (
               <Stack space="4" spaceSm="6">
-                <Row
-                  className="sm:justify-normal"
-                  justify="end"
-                  gap="2"
-                  gapSm="4"
-                  fullWidth
-                >
+                <PromptFilterRow>
                   <Stack className="sm:block" hidden fullWidth>
                     {renderStack()}
                   </Stack>
-                  <Stack
-                    align="center"
-                    justify="end"
-                    gap="2"
-                    gapSm="4"
+                  <PromptTagFilter
                     from={searchText ? "smallFlex" : undefined}
                     layout={searchText ? undefined : "row"}
-                    className="sm:justify-normal"
                   >
-                    <Dropdown
-                      position="relative"
-                      layout="inline"
-                      align="start"
-                      className="self-stretch"
-                    >
-                      <MenuTrigger
-                        data-element-id="prompt-library-tag-filter-button"
-                        layout="row"
-                        padding="cozy"
-                        rounded="lg"
-                        gap="1.5"
-                        scale="sm"
-                        truncate
-                        border
-                        line="medium"
-                        fullHeight
-                        className="dark:border-gray-700 dark:bg-zinc-800"
-                      >
-                        <TagIcon className="dark:text-gray-400 text-gray-600 h-4 w-4 shrink-0" />
+                    <PromptTagDropdown>
+                      <PromptLibraryTagFilterButton data-element-id="prompt-library-tag-filter-button">
+                        <TagFilterIcon />
                         <Text from="onlyPhone" block>
                           <Trans id="OYHzN1" /* Tags */ />
                         </Text>
                         <Text hidden from="small">
                           <Trans id="ym_yoX" /* Filter by Tags */ />
                         </Text>
-                        <ChevronDownIcon
-                          className="ms-2 -me-1 h-3 w-3 sm:h-4 sm:w-4 shrink-0 dark:text-gray-400 text-gray-700"
-                          aria-hidden="true"
-                        />
-                      </MenuTrigger>
-                      <MenuPanel
+                        <TagFilterChevron aria-hidden="true" />
+                      </PromptLibraryTagFilterButton>
+                      <PromptLibraryTagFilterMenu
                         data-element-id="prompt-library-tag-filter-menu"
-                        placement="start"
-                        rounded="md"
-                        offset="2"
-                        layer="20"
                         width="56"
-                        grow="topStart"
-                        scroll="auto"
-                        quiet
-                        shadow="lg"
-                        className="max-h-[300px] bg-white dark:bg-zinc-800 dark:ring-gray-700 ring-1 ring-gray-200"
                       >
                         <Stack padding="1">
                           {tagSuggestions?.length > 0 ? (
                             tagSuggestions.map((tagSuggestion) => (
-                              <Row
+                              <PromptLibraryTagFilterMenuItem
                                 data-element-id="prompt-library-tag-filter-menu-item"
                                 data-element-key={tagSuggestion.id}
-                                px="3"
-                                py="2"
-                                textSize="sm"
-                                className="dark:hover:bg-white/20 hover:bg-gray-100"
-                                rounded="md"
-                                extraClassName="transition-all"
                                 onClick={() => {
                                   setItems((previousTags) =>
                                     previousTags.some(
@@ -236,24 +195,18 @@ export function AddPromptButton({
                                   )}
                                 />
                                 <span>{tagSuggestion.name}</span>
-                              </Row>
+                              </PromptLibraryTagFilterMenuItem>
                             ))
                           ) : (
-                            <Paragraph
-                              py="2"
-                              scale="sm"
-                              tone="grayMuted"
-                              layout="center"
-                            >
+                            <TagsEmptyNote>
                               <Trans id="JD9x0S" /* No tags */ />
-                            </Paragraph>
+                            </TagsEmptyNote>
                           )}
                         </Stack>
-                      </MenuPanel>
-                    </Dropdown>
-                    <select
+                      </PromptLibraryTagFilterMenu>
+                    </PromptTagDropdown>
+                    <SortCharactersSelect
                       data-element-id="sort-characters"
-                      className="self-stretch flex w-fit rounded-lg py-2 ps-3 pe-7 sm:pe-8 border-gray-300 dark:border-gray-700 dark:bg-zinc-800 text-sm focus:ring-0 focus:border-gray-200 dark:focus:border-zinc-600"
                       value={promptLibrarySortBy}
                       onChange={(event) =>
                         setPromptLibrarySortBy(event.target.value)
@@ -269,17 +222,8 @@ export function AddPromptButton({
                       <option value="createdAt">
                         <Trans id="JwWiPD" /* Last Created */ />
                       </option>
-                    </select>
-                    <Box
-                      hoverFill="grayZinc"
-                      from="smallFlex"
-                      rounded="md"
-                      fitWidth
-                      group
-                      tone="captionGray"
-                      transition="colors"
-                      justifySm="center"
-                    >
+                    </SortCharactersSelect>
+                    <PromptViewSwitch>
                       {[
                         {
                           id: "list",
@@ -290,15 +234,10 @@ export function AddPromptButton({
                           icon: GridIcon,
                         },
                       ].map((item) => (
-                        <Button
+                        <PromptLibraryLayoutButton
                           data-element-id="prompt-library-layout-button"
                           data-element-key={item.id}
                           onClick={() => setPromptListLayout(item.id)}
-                          rounded="md"
-                          padding="slim"
-                          border
-                          line="transparent"
-                          fullHeight
                           className={
                             promptListLayout === item.id
                               ? "bg-gray-200 text-gray-800 group-hover:bg-gray-300 transition-colors dark:bg-zinc-700 dark:group-hover:bg-zinc-600 dark:text-gray-300"
@@ -307,46 +246,30 @@ export function AddPromptButton({
                           key={item.id}
                         >
                           <item.icon className="h-4 w-4 shrink-0" />
-                        </Button>
+                        </PromptLibraryLayoutButton>
                       ))}
-                    </Box>
-                  </Stack>
-                </Row>
+                    </PromptViewSwitch>
+                  </PromptTagFilter>
+                </PromptFilterRow>
                 {selectedTags?.length > 0 ? (
                   <Row gap="2">
-                    {selectedTags.map((item) => (
-                      <Stack
-                        tone="grayLabel"
-                        layout="inline"
-                        align="center"
-                        rounded="md"
-                        textSize="xs"
-                        weight="medium"
-                        gapX="1.5"
-                        px="2"
-                        py="1"
-                        cursor="default"
-                        transition="all"
-                        className="ring-1 ring-inset ring-gray-200 focus-visible:outline-gray-600 dark:ring-gray-600"
-                        key={item.id}
-                      >
-                        <span>{item.name}</span>
-                        <Button
+                    {selectedTags.map((selectedTag) => (
+                      <ActivePromptTag key={selectedTag.id}>
+                        <span>{selectedTag.name}</span>
+                        <PromptLibraryTagFilterRemoveButton
                           data-element-id="prompt-library-tag-filter-remove-button"
-                          data-element-key={item.id}
+                          data-element-key={selectedTag.id}
                           onClick={() => {
                             setItems((previousTags) =>
-                              previousTags.filter((tag) => tag.id !== item.id),
+                              previousTags.filter(
+                                (tag) => tag.id !== selectedTag.id,
+                              ),
                             );
                           }}
-                          hoverTone="black"
-                          transition="colors"
-                          position="relative"
-                          layer="10"
                         >
                           ✕
-                        </Button>
-                      </Stack>
+                        </PromptLibraryTagFilterRemoveButton>
+                      </ActivePromptTag>
                     ))}
                   </Row>
                 ) : null}
@@ -354,19 +277,12 @@ export function AddPromptButton({
             ) : null}
           </Column>
           {hasSystemPromptsForOnlyMembers && !user && (
-            <CenteredRow
-              gap="2"
-              tone="error"
-              rounded="lg"
-              padding="4"
-              extraClassName="bg-red-500/10"
-              fullWidth
-            >
+            <WarningTriangleIconRow>
               <WarningTriangleIcon className="w-5 h-5" />
               <Trans
                 id="m1DS6L" /* Please login to see all available prompts */
               />
-            </CenteredRow>
+            </WarningTriangleIconRow>
           )}
           {showPrompts ? (
             allPrompts.length === 0 ? (
@@ -379,24 +295,18 @@ export function AddPromptButton({
                 />
               </CenteredRow>
             ) : filterPrompts(taggedPrompts, searchText).length === 0 ? (
-              <Box
-                tone="grayBody"
-                line="grayZincStrong"
-                padding="4"
-                rounded="lg"
-                textAlign="center"
-                bordered
-                dashed
-              >
+              <NothingFoundForCard>
                 <Trans
                   id="dk-V_P"
                   /* Nothing found for "{0}" */ values={{
                     0:
                       searchText ||
-                      selectedTags.map((item) => item.name).join(", "),
+                      selectedTags
+                        .map((selectedTag) => selectedTag.name)
+                        .join(", "),
                   }}
                 />
-              </Box>
+              </NothingFoundForCard>
             ) : null
           ) : null}
           {promptItem ? null : (
@@ -430,12 +340,9 @@ export function AddPromptButton({
               )
                 .filter((item) => item?.prompt)
                 .map((prompt) => {
-                  let prompt2;
-                  let length;
-                  length = (
-                    (prompt2 = prompt.prompt).match(TEMPLATE_VARIABLE_REGEX) ||
-                    []
-                  ).length;
+                  const prompt2 = prompt.prompt;
+                  const length = (prompt2.match(TEMPLATE_VARIABLE_REGEX) || [])
+                    .length;
                   const { numVars, numAgents, numQueue } = {
                     numVars: length,
                     numAgents: (prompt2.match(MENTION_REGEX) || []).length,
@@ -443,21 +350,10 @@ export function AddPromptButton({
                       .length,
                   };
                   return (
-                    <Column
+                    <PromptLibraryPromptItemColumn
                       data-element-id="prompt-library-prompt-item"
                       data-element-key={prompt.id}
-                      justify="between"
-                      gap="4"
-                      fullWidth
-                      padding="4"
-                      rounded="xl"
-                      bordered
-                      fullHeight
-                      group
-                      line="grayMid"
-                      transition="all"
                       cursor={prompt.isOrgPrompt ? "default" : "pointer"}
-                      className="hover:shadow-md"
                       onClick={() => {
                         if (!prompt.isOrgPrompt) {
                           setPromptItem(prompt);
@@ -467,39 +363,20 @@ export function AddPromptButton({
                     >
                       <Column gap="3">
                         <SplitRow gap="4">
-                          <Row
-                            gap="4"
-                            minZero
-                            justify="between"
-                            fullWidth
+                          <VariableRow
                             className={
                               promptListLayout === "list"
                                 ? "sm:w-auto sm:justify-start"
                                 : ""
                             }
-                            align="none"
                           >
-                            <Heading
-                              level={3}
-                              truncate
-                              leading="5"
-                              scale="lg"
-                              weight="semibold"
-                            >
+                            <PromptCardTitle>
                               {prompt.titleMsg
                                 ? i18n._(prompt.titleMsg)
                                 : prompt.title}
-                            </Heading>
+                            </PromptCardTitle>
                             {numVars > 0 || numAgents > 0 || numQueue > 0 ? (
-                              <Stack
-                                tone="grayMuted"
-                                layout="row"
-                                align="center"
-                                justify="end"
-                                gapX="2"
-                                nowrap
-                                className="sm:opacity-0 sm:w-0 group-hover:opacity-100 group-hover:w-auto group-[&[data-open=true]]:opacity-100 group-[&[data-open=true]]:w-auto"
-                              >
+                              <VariableSection>
                                 {numVars > 0 ? (
                                   <Row textSize="xs" gapX="1">
                                     <WidthHeightView className="w-3 h-3" />
@@ -528,19 +405,16 @@ export function AddPromptButton({
                                     {numQueue} <Trans id="E3ezcL" /* queue */ />
                                   </Row>
                                 ) : null}
-                              </Stack>
+                              </VariableSection>
                             ) : null}
-                          </Row>
+                          </VariableRow>
                           {promptListLayout === "list" ? (
-                            <Box
+                            <PromptLibraryPromptRowActionsPanel
                               data-element-id="prompt-library-prompt-row-actions-panel"
                               data-element-key={prompt.id}
                               onClick={(event) => {
                                 event.stopPropagation();
                               }}
-                              from="smallFlex"
-                              align="center"
-                              className="sm:w-auto w-0"
                             >
                               {renderButton({
                                 elementId: "prompt-library-favorite-button",
@@ -564,7 +438,7 @@ export function AddPromptButton({
                                   {getButton({
                                     prompt,
                                   })}
-                                  {getButton2({
+                                  {renderEditPromptButton({
                                     prompt,
                                   })}
                                   {renderConfirmationButton({
@@ -577,7 +451,7 @@ export function AddPromptButton({
                                   prompt,
                                 })}
                               </div>
-                            </Box>
+                            </PromptLibraryPromptRowActionsPanel>
                           ) : null}
                         </SplitRow>
                         {prompt.description || prompt.tags?.length > 0 ? (
@@ -590,34 +464,22 @@ export function AddPromptButton({
                             }
                           >
                             {prompt.description ? (
-                              <Paragraph
+                              <PromptCardDescription
                                 style={{
                                   overflowWrap: "anywhere",
                                 }}
-                                scale="sm"
-                                lineClamp="1"
-                                className="first-letter:capitalize text-gray-800 dark:text-gray-300"
                               >
                                 {prompt.descriptionMsg
                                   ? i18n._(prompt.descriptionMsg)
                                   : prompt.description}
-                              </Paragraph>
+                              </PromptCardDescription>
                             ) : null}
                             {prompt.tags?.length ? (
                               <Row gap="1">
                                 {prompt.tags.slice(0, 3).map((tag) => (
-                                  <Button
+                                  <PromptLibraryPromptTagButton
                                     data-element-id="prompt-library-prompt-tag-button"
                                     data-element-key={tag.id}
-                                    layout="inlineRow"
-                                    padding="mini"
-                                    tone="grayLabel"
-                                    rounded="md"
-                                    weight="medium"
-                                    transition="all"
-                                    scale="xs"
-                                    gapX="1.5"
-                                    className="whitespace-normal sm:whitespace-nowrap ring-1 ring-inset ring-gray-200 hover:bg-gray-50 focus-visible:outline-gray-600 dark:hover:bg-gray-600/30 dark:ring-gray-600"
                                     onClick={(event) => {
                                       event.stopPropagation();
                                       setItems([tag]);
@@ -625,7 +487,7 @@ export function AddPromptButton({
                                     key={tag.id}
                                   >
                                     {tag.name}
-                                  </Button>
+                                  </PromptLibraryPromptTagButton>
                                 ))}
                                 {prompt.tags.length > 3 && (
                                   <Text scale="xs" tone="grayMuted">
@@ -637,24 +499,15 @@ export function AddPromptButton({
                           </Row>
                         ) : null}
                       </Column>
-                      <Stack
+                      <PromptLibraryPromptActionsPanel
                         data-element-id="prompt-library-prompt-actions-panel"
                         data-element-key={prompt.id}
                         onClick={(event) => {
                           event.stopPropagation();
                         }}
-                        align="center"
-                        justify="between"
-                        gap="4"
-                        fullWidth
-                        pt="3"
-                        borderTop
-                        layout="row"
-                        line="grayFaint"
                         from={
                           promptListLayout === "list" ? "onlyPhone" : undefined
                         }
-                        className="dark:border-zinc-800"
                       >
                         <Row>
                           {renderButton({
@@ -679,7 +532,7 @@ export function AddPromptButton({
                               {getButton({
                                 prompt,
                               })}
-                              {getButton2({
+                              {renderEditPromptButton({
                                 prompt,
                               })}
                               {renderConfirmationButton({
@@ -691,8 +544,8 @@ export function AddPromptButton({
                         {renderPromptActions({
                           prompt,
                         })}
-                      </Stack>
-                    </Column>
+                      </PromptLibraryPromptActionsPanel>
+                    </PromptLibraryPromptItemColumn>
                   );
                 })}
             </Stack>
@@ -705,7 +558,7 @@ export function AddPromptButton({
           onUpdate={(event) => {
             setUserPrompts((previousPrompts) => {
               const index = previousPrompts.findIndex(
-                (item) => item.id === event.id,
+                (previousPrompt) => previousPrompt.id === event.id,
               );
               if (index === -1) return previousPrompts;
               const updatedPrompts = [...previousPrompts];

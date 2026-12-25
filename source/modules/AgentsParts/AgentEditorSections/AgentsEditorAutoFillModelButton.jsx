@@ -1,9 +1,13 @@
 import { ChevronDownIcon } from "../../agents/DynamicContextEndpointEditor.jsx";
 import * as HeadlessuiReact5 from "@headlessui/react";
-import { Text } from "../../components/ui/Text.jsx";
+
 import "../../Agents.jsx";
 import { CheckIcon } from "@heroicons/react/20/solid";
 import { Box } from "../../components/ui/Box.jsx";
+import {
+  ModelOptionCheck,
+  ModelOptionTitle,
+} from "./AgentsEditorAutoFillModelButtonElements.jsx";
 export function AgentsEditorAutoFillModelButton({ availableModels, modelID }) {
   return (
     <Box position="relative" fitHeight>
@@ -26,25 +30,11 @@ export function AgentsEditorAutoFillModelButton({ availableModels, modelID }) {
             className="text-sm group relative cursor-default select-none py-1.5 ps-6 pe-4 text-gray-900 dark:text-white dark:data-[focus]:bg-gray-700 data-[focus]:bg-gray-100 rounded-md transition-all"
             key={model.id}
           >
-            <Text
-              block
-              truncate
-              weight="normal"
-              className="group-data-[selected]:font-semibold"
-            >
-              {model.title}
-            </Text>
+            <ModelOptionTitle>{model.title}</ModelOptionTitle>
             {model.id === modelID ? (
-              <Text
-                layout="row"
-                tone="accentLight"
-                position="absolute"
-                edges="row"
-                ps="1.5"
-                insetTo="start"
-              >
+              <ModelOptionCheck>
                 <CheckIcon aria-hidden="true" className="h-4 w-4" />
-              </Text>
+              </ModelOptionCheck>
             ) : null}
           </HeadlessuiReact5>
         ))}

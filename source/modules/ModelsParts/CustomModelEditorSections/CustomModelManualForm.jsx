@@ -4,56 +4,57 @@ import { CustomModelEditorStack } from "./CustomModelEditorStack.jsx";
 import { CustomModelIdInput } from "./CustomModelIdInput.jsx";
 import { CustomModelOpenrouterApiKeyInput } from "./CustomModelOpenrouterApiKeyInput.jsx";
 import { Box } from "../../components/ui/Box.jsx";
-import { TextAreaField } from "../../components/ui/TextAreaField.jsx";
+
+import { CustomModelJsonText } from "./CustomModelManualFormElements.jsx";
 export function CustomModelManualForm({
   Component,
   _,
-  callback: formatExample,
-  callback11: submitCustomModel,
-  callback14: testOrSaveCustomModel,
+  formatExample,
+  submitCustomModel,
+  testOrSaveCustomModel,
   renderDiv,
-  callback2: setModelTitle,
+  setModelTitle,
   getParameterGroup,
   el,
   enabled,
-  enabled2,
-  filtered2,
+  capabilitiesAutoCheck,
+  tabList,
   isFlag,
   handleClick,
   isDisabled,
-  items2: parameterDefinitions,
+  parameterDefinitions,
   locked,
   models,
   response,
   selectedOrModels,
   setEnabled,
-  setEnabled2,
-  setFlag,
+  setCapabilitiesAutoCheck,
+  setIsFlag,
   setSelectedOrModels,
   setSrc,
-  setState10: setState,
-  setState11,
-  setState12,
-  setState13,
-  setState14,
-  setState15,
-  setState16,
-  setState17,
-  setState18,
-  setState2,
-  setState20,
-  setState3,
-  setState5,
-  setState6,
-  setState7,
-  setState8,
-  setState9,
-  setText2: setText,
-  setValue2: setValue,
-  setValue3,
-  setValue4,
-  setValue5,
-  setValue6,
+  setVisionSupported,
+  setPdfSupported,
+  setExternalImageURLSupported,
+  setSystemMessageSupported,
+  setStreamOutputSupported,
+  setThinkingSupported,
+  setPromptCachingSupported,
+  setProviderTools,
+  setProxyExpiryHours,
+  setEndpoint,
+  setSupportedParameters,
+  setApiType,
+  setFilteredHeaderRows,
+  setBodyRows,
+  setAuthType,
+  setFiltered,
+  setPluginSupported,
+  setSelectedTabID,
+  setCustomModelDescription,
+  setContextLength,
+  setModelID,
+  setJsonText,
+  setOpenRouterAPIKey,
   showClaudeBedrockOption,
   showDescriptionInput,
   showIconInput,
@@ -67,14 +68,14 @@ export function CustomModelManualForm({
   thinkingSupported,
   promptCachingSupported,
   providerTools,
-  state18: proxyExpiryHours,
+  proxyExpiryHours,
   id,
   endpoint,
   supportedParameters,
   apiType,
   filteredHeaderRows,
   bodyRows,
-  state7: authType,
+  authType,
   filtered,
   pluginSupported,
   selectedTabID,
@@ -82,8 +83,8 @@ export function CustomModelManualForm({
   customModelDescription,
   contextLength,
   modelID,
-  value5: jsonText,
-  value6: openRouterAPIKey,
+  jsonText,
+  openRouterAPIKey,
 }) {
   return (
     <Stack pt="2">
@@ -98,16 +99,16 @@ export function CustomModelManualForm({
         >
           <CustomModelIdInput
             _={_}
-            callback={formatExample}
-            callback2={setModelTitle}
+            formatExample={formatExample}
+            setModelTitle={setModelTitle}
             el={el}
             isFlag={isFlag}
             locked={locked}
-            setFlag={setFlag}
+            setIsFlag={setIsFlag}
             setSrc={setSrc}
-            setValue2={setValue}
-            setValue3={setValue3}
-            setValue4={setValue4}
+            setCustomModelDescription={setCustomModelDescription}
+            setContextLength={setContextLength}
+            setModelID={setModelID}
             showDescriptionInput={showDescriptionInput}
             showIconInput={showIconInput}
             src={src}
@@ -119,9 +120,9 @@ export function CustomModelManualForm({
           <Box line="slateGlassStrong" mt="4" borderBottom>
             <TabBar
               data-element-id="custom-model-section-tab-list"
-              tabList={filtered2}
-              selectedTab={filtered2.find((item) => item.id === selectedTabID)}
-              setSelectedTab={(selectedTab) => setText(selectedTab.id)}
+              tabList={tabList}
+              selectedTab={tabList.find((item) => item.id === selectedTabID)}
+              setSelectedTab={(selectedTab) => setSelectedTabID(selectedTab.id)}
               disabled={locked}
               className="border-none -mb-0.5"
             />
@@ -129,33 +130,33 @@ export function CustomModelManualForm({
           <CustomModelEditorStack
             Component={Component}
             _={_}
-            callback={formatExample}
+            formatExample={formatExample}
             renderDiv={renderDiv}
             getParameterGroup={getParameterGroup}
             enabled={enabled}
-            enabled2={enabled2}
-            items2={parameterDefinitions}
+            capabilitiesAutoCheck={capabilitiesAutoCheck}
+            parameterDefinitions={parameterDefinitions}
             locked={locked}
             response={response}
             setEnabled={setEnabled}
-            setEnabled2={setEnabled2}
-            setState10={setState}
-            setState11={setState11}
-            setState12={setState12}
-            setState13={setState13}
-            setState14={setState14}
-            setState15={setState15}
-            setState16={setState16}
-            setState17={setState17}
-            setState18={setState18}
-            setState2={setState2}
-            setState20={setState20}
-            setState3={setState3}
-            setState5={setState5}
-            setState6={setState6}
-            setState7={setState7}
-            setState8={setState8}
-            setState9={setState9}
+            setCapabilitiesAutoCheck={setCapabilitiesAutoCheck}
+            setVisionSupported={setVisionSupported}
+            setPdfSupported={setPdfSupported}
+            setExternalImageURLSupported={setExternalImageURLSupported}
+            setSystemMessageSupported={setSystemMessageSupported}
+            setStreamOutputSupported={setStreamOutputSupported}
+            setThinkingSupported={setThinkingSupported}
+            setPromptCachingSupported={setPromptCachingSupported}
+            setProviderTools={setProviderTools}
+            setProxyExpiryHours={setProxyExpiryHours}
+            setEndpoint={setEndpoint}
+            setSupportedParameters={setSupportedParameters}
+            setApiType={setApiType}
+            setFilteredHeaderRows={setFilteredHeaderRows}
+            setBodyRows={setBodyRows}
+            setAuthType={setAuthType}
+            setFiltered={setFiltered}
+            setPluginSupported={setPluginSupported}
             showClaudeBedrockOption={showClaudeBedrockOption}
             showProxyOptions={showProxyOptions}
             visionSupported={visionSupported}
@@ -166,13 +167,13 @@ export function CustomModelManualForm({
             thinkingSupported={thinkingSupported}
             promptCachingSupported={promptCachingSupported}
             providerTools={providerTools}
-            state18={proxyExpiryHours}
+            proxyExpiryHours={proxyExpiryHours}
             endpoint={endpoint}
             to={supportedParameters}
             apiType={apiType}
             filteredHeaderRows={filteredHeaderRows}
             bodyRows={bodyRows}
-            state7={authType}
+            authType={authType}
             filtered={filtered}
             pluginSupported={pluginSupported}
             id={selectedTabID}
@@ -189,22 +190,13 @@ export function CustomModelManualForm({
           }}
         >
           <Stack space="4">
-            <TextAreaField
+            <CustomModelJsonText
               dir="ltr"
               data-element-id="custom-model-json-textarea"
               value={jsonText}
-              onChange={(event) => setValue5(event.target.value)}
+              onChange={(event) => setJsonText(event.target.value)}
               name="json-file"
               id="json-file"
-              variant="soft10"
-              layout="filledInset"
-              rounded="xl"
-              fullWidth
-              text="sm"
-              leading="6"
-              block
-              mono
-              className="p-4 placeholder:opacity-50"
               placeholder={_({
                 id: "rcutoA" /* Enter your JSON content here */,
               })}
@@ -221,8 +213,8 @@ export function CustomModelManualForm({
           models={models}
           selectedOrModels={selectedOrModels}
           setSelectedOrModels={setSelectedOrModels}
-          setValue6={setValue6}
-          value6={openRouterAPIKey}
+          setOpenRouterAPIKey={setOpenRouterAPIKey}
+          openRouterAPIKey={openRouterAPIKey}
         />
       ) : null}
     </Stack>

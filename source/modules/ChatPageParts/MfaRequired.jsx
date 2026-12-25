@@ -1,5 +1,5 @@
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import { ShieldIcon } from "../icons/ShieldIcon.jsx";
+
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { useMountEffect } from "../ui/MountEffectHook.jsx";
 import "../ChatPage.jsx";
@@ -14,7 +14,7 @@ import {
 import { MfaMethodChooser } from "../account/MfaMethodChooser.jsx";
 import { AppDialog } from "../Dialog.jsx";
 import { MUTED_TEXT_CLASS } from "../ui/AccountFormStyles.jsx";
-import { MutedText } from "../components/ui/MutedText.jsx";
+
 import { TextLinkButton } from "../components/ui/TextLinkButton.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
 import "../ChatUtilities.jsx";
@@ -31,6 +31,9 @@ import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { DialogTitleText } from "../components/ui/DialogTitleText.jsx";
+import { MfaShieldIcon } from "../components/icons/MfaShieldIcon.jsx";
+import { WrappingDialogTitle } from "../components/text/WrappingDialogTitle.jsx";
+import { TransMutedText } from "./MfaRequiredElements.jsx";
 export function MfaRequired({
   requirement,
   workspaceName,
@@ -39,7 +42,7 @@ export function MfaRequired({
 }) {
   const { _: translate } = useLingui();
   const matches = requirement?.state === "verify_required";
-  const [state, setState] = useState(matches ? "verify" : "intro");
+  const [step, setStep] = useState(matches ? "verify" : "intro");
   const [codes, setCodes] = useState(null);
   const [entryName, setEntryName] = useState(null);
   const [isVerifying, setIsVerifying] = useState(false);
@@ -71,13 +74,13 @@ export function MfaRequired({
     setPasskeysSupported(isPasskeySupported());
     updateFlag();
   });
-  const isMissing = !!json?.totp;
+  const hasTotp = !!json?.totp;
   const canUsePasskey =
     passkeysSupported &&
     (hasAuthenticator || MfaVerificationForm__(json).length > 0);
-  const isMissing2 =
+  const isMissing =
     !!json &&
-    !isMissing &&
+    !hasTotp &&
     (json.passkeys?.items || []).length > 0 &&
     !canUsePasskey;
   const isMissing3 = passkeysSupported && !!json?.passkeys?.canAddHere;
@@ -86,7 +89,7 @@ export function MfaRequired({
     if (codes) {
       setEntryName(name);
       setCodes(codes);
-      setState("codes");
+      setStep("codes");
     } else handleThemedButtonClick();
   };
   const handleThemedButtonClick = () => {
@@ -126,7 +129,7 @@ export function MfaRequired({
     if (typeof json.recoveryCodesRemaining == "number") {
       setIsVerifying(false);
       setRemainingCodes(json.recoveryCodesRemaining);
-      setState("codesLeft");
+      setStep("codesLeft");
       return;
     }
     handleThemedButtonClick();
@@ -136,7 +139,7 @@ export function MfaRequired({
     _ ||
     (canUsePasskey
       ? "passkey"
-      : isMissing || hasAuthenticator
+      : hasTotp || hasAuthenticator
         ? "totp"
         : "recovery_code");
   const message = workspaceName ? (
@@ -175,21 +178,10 @@ export function MfaRequired({
         setOpen={() => {}}
         showCloseButton={false}
       >
-        {state === "intro" ? (
+        {step === "intro" ? (
           <div data-element-id="mfa-required-intro-panel">
-            <ShieldIcon
-              aria-hidden="true"
-              className="mb-3 h-6 w-6 text-slate-500 dark:text-slate-400"
-            />
-            <DialogTitleText
-              as="h2"
-              tone="strong"
-              scale="xl"
-              weight="semibold"
-              breakWords
-            >
-              {message}
-            </DialogTitleText>
+            <MfaShieldIcon aria-hidden="true" />
+            <WrappingDialogTitle as="h2">{message}</WrappingDialogTitle>
             <Paragraph mt="1" className={joinClassNames(MUTED_TEXT_CLASS)}>
               {isMissing3 ? (
                 <Trans
@@ -212,7 +204,7 @@ export function MfaRequired({
               fullWidth
               mt="5"
               disabled={!isMissing4}
-              onClick={() => setState(isMissing3 ? "choose" : "setup")}
+              onClick={() => setStep(isMissing3 ? "choose" : "setup")}
             >
               <Trans id="TqD3H5" /* Set up 2FA */ />
             </ThemedButton>
@@ -221,23 +213,23 @@ export function MfaRequired({
             </Row>
           </div>
         ) : null}
-        {state === "choose" ? (
+        {step === "choose" ? (
           <MfaMethodChooser
             inDialog={true}
             passkeyDomain={json?.passkeys?.domainHere}
             cancelLabel={translate({
               id: "iH8pgl" /* Back */,
             })}
-            onCancel={() => setState("intro")}
+            onCancel={() => setStep("intro")}
             onChoose={(event) =>
-              setState(event === "passkey" ? "firstPasskey" : "setup")
+              setStep(event === "passkey" ? "firstPasskey" : "setup")
             }
           />
         ) : null}
-        {state === "setup" ? (
+        {step === "setup" ? (
           <MfaRecoveryCodesSetupPanel
             inDialog={true}
-            onCancel={() => setState("intro")}
+            onCancel={() => setStep("intro")}
             onConfirmed={({ recoveryCodes, entryName }) =>
               showRecoveryCodes({
                 codes: recoveryCodes,
@@ -246,13 +238,13 @@ export function MfaRequired({
             }
           />
         ) : null}
-        {state === "firstPasskey" ? (
+        {step === "firstPasskey" ? (
           <MfaProofForm
             inDialog={true}
             isFirstFactor={true}
             domain={json?.passkeys?.domainHere}
             needsCode={false}
-            onCancel={() => setState("intro")}
+            onCancel={() => setStep("intro")}
             onAdded={({ recoveryCodes }) =>
               showRecoveryCodes({
                 codes: recoveryCodes,
@@ -261,7 +253,7 @@ export function MfaRequired({
             }
           />
         ) : null}
-        {state === "codes" && codes ? (
+        {step === "codes" && codes ? (
           <MfaRecoveryCodesPanel
             inDialog={true}
             codes={codes}
@@ -269,21 +261,10 @@ export function MfaRequired({
             onDone={handleThemedButtonClick}
           />
         ) : null}
-        {state === "verify" ? (
+        {step === "verify" ? (
           <div data-element-id="mfa-required-verify-panel">
-            <ShieldIcon
-              aria-hidden="true"
-              className="mb-3 h-6 w-6 text-slate-500 dark:text-slate-400"
-            />
-            <DialogTitleText
-              as="h2"
-              tone="strong"
-              scale="xl"
-              weight="semibold"
-              breakWords
-            >
-              {message}
-            </DialogTitleText>
+            <MfaShieldIcon aria-hidden="true" />
+            <WrappingDialogTitle as="h2">{message}</WrappingDialogTitle>
             <Paragraph
               mb="4"
               mt="1"
@@ -310,7 +291,7 @@ export function MfaRequired({
                   id: "xGVfLh" /* Continue */,
                 })}
                 showHelp={false}
-                hasAuthenticator={isMissing || hasAuthenticator}
+                hasAuthenticator={hasTotp || hasAuthenticator}
                 canUsePasskey={canUsePasskey}
                 onMethodChange={setSelectedMethod}
                 fullWidthSubmit={true}
@@ -329,7 +310,7 @@ export function MfaRequired({
                 <LoadingSpinner />
               </CenteredRow>
             )}
-            {isMissing2 ? (
+            {isMissing ? (
               <Paragraph
                 data-element-id="mfa-required-passkey-elsewhere-note"
                 mt="4"
@@ -353,24 +334,21 @@ export function MfaRequired({
               </Paragraph>
             ) : null}
             {isMissing4 && method === "recovery_code" ? (
-              <MutedText
-                as="p"
-                className="mt-4 border-t border-slate-200 pt-4 dark:border-white/10"
-              >
+              <TransMutedText as="p">
                 <Trans
                   id="BQbOTn"
                   /* If you've lost your recovery codes too, ask an admin of {workspaceLabel} to reset your 2FA... */ values={{
                     workspaceLabel,
                   }}
                 />
-              </MutedText>
+              </TransMutedText>
             ) : null}
             <Row mt="4" justify="end" align="none">
               {textLinkButtonNode}
             </Row>
           </div>
         ) : null}
-        {state === "codesLeft" ? (
+        {step === "codesLeft" ? (
           <div data-element-id="mfa-required-codes-left-panel">
             <DialogTitleText as="h2" tone="strong" scale="xl" weight="semibold">
               {remainingCodes === 0 ? (

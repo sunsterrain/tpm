@@ -1,9 +1,9 @@
 import "../icons/ChevronDownIcon.jsx";
-import { TrashIcon } from "../icons/TrashIcon.jsx";
+
 import { ConfirmationButton } from "../ui/ConfirmationButton.jsx";
-import { CloseIcon } from "../icons/CloseIcon.jsx";
+
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import { messageFWsBTs6 } from "../Account.jsx";
+import { somethingWentWrongMessage } from "../Account.jsx";
 import { shareTypes, getApiOrigin } from "../ChatUtilities.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui, Trans } from "@lingui/react";
@@ -12,7 +12,7 @@ import { toast } from "react-hot-toast";
 import { i18n as CoreI18n } from "@lingui/core";
 import { useEffect, useMemo, useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
-import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+
 import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
@@ -29,19 +29,29 @@ import { DividedTableBody } from "../components/common/DividedTableBody.jsx";
 import { RelativePaddedCell } from "../components/common/RelativePaddedCell.jsx";
 import { MutedTableCell } from "../components/common/MutedTableCell.jsx";
 import { NarrowTableCell } from "../components/common/NarrowTableCell.jsx";
-import { TextLink } from "../components/ui/TextLink.jsx";
-import { SortIndicator } from "../components/common/SortIndicator.jsx";
+
 import { BackButton } from "../components/blocks/BackButton.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
-import { Field } from "../components/ui/Field.jsx";
-import { List } from "../components/ui/List.jsx";
-import { TableCell } from "../components/ui/TableCell.jsx";
+
+import { CenteredErrorNote } from "../components/layout/CenteredErrorNote.jsx";
+import { CheckboxField } from "../components/fields/CheckboxField.jsx";
+import { ChipIconButton } from "../components/buttons/ChipIconButton.jsx";
+import { CompactCloseIcon } from "../components/icons/CompactCloseIcon.jsx";
+import { GrayTableCell } from "../components/common/GrayTableCell.jsx";
+import { HeaderSortIndicator } from "../components/common/HeaderSortIndicator.jsx";
+import { LoadingOverlay } from "../components/layout/LoadingOverlay.jsx";
+import { SmallTrashIcon } from "../components/icons/SmallTrashIcon.jsx";
+import { UnderlinedTabButton } from "../components/buttons/UnderlinedTabButton.jsx";
+import {
+  SharedLinksItemOpenLinkText,
+  SharedLinksTypeList,
+} from "./SharedLinksElements.jsx";
 export function SharedLinks({ onBackButtonClicked }) {
   const { i18n } = useLingui();
   const chatRuntimeContext = useChatRuntimeContext();
   const [isDisabled, setIsDisabled] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [state, setState] = useState(null);
+  const [errorMessage, setErrorMessage] = useState(null);
   const [itemsByType, setItemsByType] = useState({
     [shareTypes.CHAT]: [],
     [shareTypes.PLUGIN]: [],
@@ -77,7 +87,7 @@ export function SharedLinks({ onBackButtonClicked }) {
     (async () => {
       try {
         setIsDisabled(true);
-        setState(null);
+        setErrorMessage(null);
         const response = await fetch(
           getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
             `/api/shared-links?type=${chat}`,
@@ -89,13 +99,13 @@ export function SharedLinks({ onBackButtonClicked }) {
           },
         );
         if (!response.ok) throw Error("Error on getting shared links");
-        const data = await response.json();
+        const json = await response.json();
         setItemsByType((previousRecord) => ({
           ...previousRecord,
-          [chat]: data,
+          [chat]: json,
         }));
       } catch (error) {
-        setState(i18n._(messageFWsBTs6));
+        setErrorMessage(i18n._(somethingWentWrongMessage));
         console.error("Error on getting shared links", error);
       } finally {
         setSelectedIDs({});
@@ -130,7 +140,7 @@ export function SharedLinks({ onBackButtonClicked }) {
   };
   const _ = async ({ ids, isDeleteAll }) => {
     setIsLoading(true);
-    setState(null);
+    setErrorMessage(null);
     try {
       const response = await fetch(
         getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
@@ -149,13 +159,13 @@ export function SharedLinks({ onBackButtonClicked }) {
         },
       );
       if (!response.ok) {
-        setState(i18n._(messageFWsBTs6));
+        setErrorMessage(i18n._(somethingWentWrongMessage));
         return;
       }
-      const data = await response.json();
+      const json = await response.json();
       setItemsByType((previousRecord) => ({
         ...previousRecord,
-        [chat]: data,
+        [chat]: json,
       }));
       toast.success(
         CoreI18n._({
@@ -163,7 +173,7 @@ export function SharedLinks({ onBackButtonClicked }) {
         }),
       );
     } catch (error) {
-      setState(i18n._(messageFWsBTs6));
+      setErrorMessage(i18n._(somethingWentWrongMessage));
       console.error(error);
     } finally {
       setIsLoading(false);
@@ -199,7 +209,7 @@ export function SharedLinks({ onBackButtonClicked }) {
       ),
     [sort, itemsByType, chat],
   );
-  const length2 = sortedItems.length;
+  const sortedLinksCount = sortedItems.length;
   return (
     <Column gapY="4" className="min-h-[450px]">
       <Column gapY="4">
@@ -215,29 +225,16 @@ export function SharedLinks({ onBackButtonClicked }) {
           <Trans id="4-XAJf" /* Shared Links */ />
         </Heading>
       </Column>
-      <List
+      <SharedLinksTypeList
         data-element-id="shared-links-type-list"
         role="tablist"
-        line="slateGlassStrong"
-        layout="row"
-        gap="2"
-        fullWidth
-        borderBottom
-        antialiased
         opacity={isLoading ? "muted" : undefined}
-        className="-mt-4"
       >
         {items.map((item) => (
           <Row as="li" justify="end" key={item.id} align="none">
-            <Button
+            <UnderlinedTabButton
               data-element-id="shared-links-type-tab"
               data-element-key={item.id}
-              layout="rowStart"
-              gap="1"
-              padding="wide"
-              cursor="pointer"
-              disabledCursor
-              mutedText="light"
               className={joinClassNames(
                 "py-4 border-b-2",
                 chat === item.id
@@ -250,14 +247,12 @@ export function SharedLinks({ onBackButtonClicked }) {
               <Text scale="sm" weight="semibold">
                 {item.label}
               </Text>
-            </Button>
+            </UnderlinedTabButton>
           </Row>
         ))}
-      </List>
-      {state ? (
-        <Stack textSize="sm" textAlign="center" tone="error" my="4">
-          {state}
-        </Stack>
+      </SharedLinksTypeList>
+      {errorMessage ? (
+        <CenteredErrorNote>{errorMessage}</CenteredErrorNote>
       ) : null}
       {sortedItems.length > 0 ? (
         <Stack
@@ -284,7 +279,7 @@ export function SharedLinks({ onBackButtonClicked }) {
                   <Trans
                     id="_u-62Z"
                     /* {sortedLinksCount} items */ values={{
-                      sortedLinksCount: length2,
+                      sortedLinksCount,
                     }}
                   />
                 </span>
@@ -293,16 +288,12 @@ export function SharedLinks({ onBackButtonClicked }) {
             {length > 0 ? (
               <Row gap="3">
                 <Row gap="2" tone="bodyLight">
-                  <Button
+                  <ChipIconButton
                     data-element-id="shared-links-clear-selection-button"
                     onClick={() => updateRecord(false)}
-                    variant="chip"
-                    rounded="full"
-                    transition="all"
-                    padding="icon"
                   >
-                    <CloseIcon className="w-4 h-4 shrink-0" />
-                  </Button>
+                    <CompactCloseIcon />
+                  </ChipIconButton>
                   <span>
                     {length} <Trans id="-6YAwo" /* selected */ />
                   </span>
@@ -348,7 +339,7 @@ export function SharedLinks({ onBackButtonClicked }) {
                       <LoadingSpinner />
                     </TrailingMutedText>
                   ) : (
-                    <TrashIcon className="w-4 h-4 shrink-0" />
+                    <SmallTrashIcon />
                   )}
                   <Trans id="cnGeoo" /* Delete */ />
                 </ConfirmationButton>
@@ -360,16 +351,10 @@ export function SharedLinks({ onBackButtonClicked }) {
               <thead>
                 <tr>
                   <RelativePaddedHeaderCell scope="col">
-                    <Field
+                    <CheckboxField
                       data-element-id="shared-links-select-all-checkbox"
                       type="checkbox"
                       centered
-                      focusLine="none"
-                      variant="soft"
-                      scale="box"
-                      rounded="lg"
-                      layout="none"
-                      plainLook
                       checked={length === sortedItems.length}
                       onChange={(event) => {
                         updateRecord(event.target.checked);
@@ -385,8 +370,7 @@ export function SharedLinks({ onBackButtonClicked }) {
                       onClick={() => changeSort("title")}
                     >
                       <Trans id="MHrjPM" /* Title */ />
-                      <SortIndicator
-                        className="ms-2 flex-none rounded"
+                      <HeaderSortIndicator
                         active={sort.sortBy === "title" && sort.order}
                         inactiveClassName="invisible"
                         ascending={sort.order === "asc"}
@@ -402,8 +386,7 @@ export function SharedLinks({ onBackButtonClicked }) {
                       onClick={() => changeSort("createdAt")}
                     >
                       <Trans id="4DIWvs" /* Shared At */ />
-                      <SortIndicator
-                        className="ms-2 flex-none rounded"
+                      <HeaderSortIndicator
                         active={sort.sortBy === "createdAt" && sort.order}
                         inactiveClassName="invisible text-gray-500"
                         ascending={sort.order === "asc"}
@@ -428,16 +411,10 @@ export function SharedLinks({ onBackButtonClicked }) {
                     key={item.id}
                   >
                     <RelativePaddedCell>
-                      <Field
+                      <CheckboxField
                         data-element-id="shared-links-item-checkbox"
                         type="checkbox"
                         centered
-                        focusLine="none"
-                        variant="soft"
-                        scale="box"
-                        rounded="lg"
-                        layout="none"
-                        plainLook
                         checked={selectedIDs[item.id]}
                         onChange={(event) => {
                           event.stopPropagation();
@@ -445,18 +422,18 @@ export function SharedLinks({ onBackButtonClicked }) {
                         }}
                       />
                     </RelativePaddedCell>
-                    <TableCell tone="captionGray" scale="sm" px="3" py="4">
+                    <GrayTableCell>
                       <Paragraph scale="sm" tone="strong">
                         {item.title}
                       </Paragraph>
-                    </TableCell>
+                    </GrayTableCell>
                     <MutedTableCell>
                       {new Date(item.createdAt).toLocaleString()}
                     </MutedTableCell>
                     <NarrowTableCell>
                       <Row justify="end" spaceX="4">
                         <div>
-                          <TextLink
+                          <SharedLinksItemOpenLinkText
                             data-element-id="shared-links-item-open-link"
                             href={
                               chat === shareTypes.CHAT
@@ -467,25 +444,17 @@ export function SharedLinks({ onBackButtonClicked }) {
                                     ? `/artifacts/${item.id}`
                                     : `/plugins/${item.id}`
                             }
-                            variant="linkSoft"
-                            weight="semibold"
-                            className="disabled:pointer-events-none disabled:text-gray-400"
                             target="_blank"
                             onClick={(event) => event.stopPropagation()}
                           >
                             <Trans id="LuXP9q" /* Access */ />
-                          </TextLink>
+                          </SharedLinksItemOpenLinkText>
                         </div>
                         <Stack position="relative">
                           {id === item.id && (
-                            <CenteredRow
-                              fullWidth
-                              position="absolute"
-                              fullHeight
-                              edges="topStart"
-                            >
+                            <LoadingOverlay>
                               <LoadingSpinner />
-                            </CenteredRow>
+                            </LoadingOverlay>
                           )}
                           <ConfirmationButton
                             data-element-id="shared-links-item-delete-button"
@@ -511,8 +480,8 @@ export function SharedLinks({ onBackButtonClicked }) {
             </DividedTable>
           </Stack>
         </Stack>
-      ) : isDisabled || state ? (
-        state ? null : (
+      ) : isDisabled || errorMessage ? (
+        errorMessage ? null : (
           <Stack pt="8" pb="8" layout="row" align="center" justify="center">
             <LoadingSpinner />
           </Stack>

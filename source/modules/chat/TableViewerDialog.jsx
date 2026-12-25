@@ -23,59 +23,58 @@ function getCellText(cellElement) {
   element.querySelectorAll("br").forEach((item) => item.replaceWith(" "));
   return element.textContent.replace(/\s+/g, " ").trim();
 }
+function copyTableToClipboard(sourceTable) {
+  const element = sourceTable.cloneNode(true);
+  const direction = getComputedStyle(sourceTable).direction;
+  const text = direction === "rtl" ? "right" : "left";
+  element
+    .querySelectorAll("[data-source-indices], [data-file-index]")
+    .forEach((item) => item.remove());
+  [element, ...element.querySelectorAll("[class]")].forEach((item) =>
+    item.removeAttribute("class"),
+  );
+  element.dir = direction;
+  element.style.borderCollapse = "collapse";
+  Array.from(element.rows).forEach((row) => {
+    Array.from(row.cells).forEach((cell) => {
+      const matches = cell.tagName === "TH";
+      Object.assign(cell.style, matches ? headerCellStyle : options);
+      if (!cell.style.textAlign) {
+        cell.style.textAlign = text;
+      }
+    });
+  });
+  const tableCopy = element;
+  const joined = Array.from(tableCopy.rows, (item) =>
+    Array.from(item.cells, getCellText).join("	"),
+  ).join("\n");
+  return typeof ClipboardItem === "undefined"
+    ? navigator.clipboard.writeText(joined)
+    : navigator.clipboard.write([
+        new ClipboardItem({
+          "text/html": new Blob([tableCopy.outerHTML], {
+            type: "text/html",
+          }),
+          "text/plain": new Blob([joined], {
+            type: "text/plain",
+          }),
+        }),
+      ]);
+}
+
 function useCopyTable() {
   const { _ } = useLingui();
   const [copied, setCopied] = useState(false);
   useEffect(() => {
     if (!copied) return;
-    const setTimeoutResult = setTimeout(() => setCopied(false), 2e3);
-    return () => clearTimeout(setTimeoutResult);
+    const timeoutID = setTimeout(() => setCopied(false), 2e3);
+    return () => clearTimeout(timeoutID);
   }, [copied]);
   return {
     copied,
     copyTable: async (tableElement) => {
       try {
-        await (function (sourceTable) {
-          let direction;
-          const element = sourceTable.cloneNode(true);
-          const text =
-            (direction = getComputedStyle(sourceTable).direction) === "rtl"
-              ? "right"
-              : "left";
-          element
-            .querySelectorAll("[data-source-indices], [data-file-index]")
-            .forEach((item) => item.remove());
-          [element, ...element.querySelectorAll("[class]")].forEach((item) =>
-            item.removeAttribute("class"),
-          );
-          element.dir = direction;
-          element.style.borderCollapse = "collapse";
-          Array.from(element.rows).forEach((row) => {
-            Array.from(row.cells).forEach((cell) => {
-              const matches = cell.tagName === "TH";
-              Object.assign(cell.style, matches ? headerCellStyle : options);
-              if (!cell.style.textAlign) {
-                cell.style.textAlign = text;
-              }
-            });
-          });
-          const tableCopy = element;
-          const joined = Array.from(tableCopy.rows, (item) =>
-            Array.from(item.cells, getCellText).join("	"),
-          ).join("\n");
-          return typeof ClipboardItem === "undefined"
-            ? navigator.clipboard.writeText(joined)
-            : navigator.clipboard.write([
-                new ClipboardItem({
-                  "text/html": new Blob([tableCopy.outerHTML], {
-                    type: "text/html",
-                  }),
-                  "text/plain": new Blob([joined], {
-                    type: "text/plain",
-                  }),
-                }),
-              ]);
-        })(tableElement);
+        await copyTableToClipboard(tableElement);
         setCopied(true);
       } catch (error) {
         console.error("Failed to copy table:", error);
@@ -89,8 +88,11 @@ function useCopyTable() {
   };
 }
 import { TableViewerDialogView } from "./TableViewerDialogParts/TableViewerDialogView.jsx";
-import { Row } from "../components/ui/Row.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
+
+import {
+  TableActionButtons,
+  TableActionsRow,
+} from "./TableViewerDialogElements.jsx";
 const buttonClassName =
   "inline-flex h-7 w-7 items-center justify-center rounded-md text-slate-500 transition-colors hover:bg-slate-200 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 dark:text-slate-400 dark:hover:bg-slate-700 dark:hover:text-white";
 const className2 = "h-3.5 w-3.5";
@@ -110,22 +112,8 @@ function TableViewerDialog({ className, children, ...rest }) {
   );
   return (
     <div data-element-id="table-block-panel" className="group/table">
-      <Row
-        className="h-[1.75em]"
-        align="end"
-        justify="end"
-        pb="1"
-        extraClassName="print:invisible"
-      >
-        <Stack
-          layout="row"
-          align="center"
-          gap="0.5"
-          transition="opacity"
-          clickThrough
-          opacity="none"
-          className="group-hover/table:pointer-events-auto group-hover/table:opacity-100 group-focus-within/table:pointer-events-auto group-focus-within/table:opacity-100 [@media(hover:none)]:pointer-events-auto [@media(hover:none)]:opacity-100"
-        >
+      <TableActionsRow>
+        <TableActionButtons>
           <button
             data-element-id="table-block-copy-button"
             type="button"
@@ -157,8 +145,8 @@ function TableViewerDialog({ className, children, ...rest }) {
           >
             <ExpandDiagonalIcon className={className2} />
           </button>
-        </Stack>
-      </Row>
+        </TableActionButtons>
+      </TableActionsRow>
       <div className="overflow-auto tm-table">
         <table
           ref={tableRef}

@@ -9,7 +9,11 @@ import { ModelSearchInput } from "./ModelSearchInput.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { MutedCaptionBlock } from "../components/common/MutedCaptionBlock.jsx";
-import { TextAreaField } from "../components/ui/TextAreaField.jsx";
+
+import {
+  FinalizeInstructionSection,
+  FinalizePromptTextArea,
+} from "./FinalizeResponseResetPromptButtonElements.jsx";
 export function FinalizeResponseResetPromptButton({
   availableModels,
   onSelected,
@@ -23,44 +27,36 @@ export function FinalizeResponseResetPromptButton({
     serverHostConfig?.metadata?.finalizeResponsePrompt?.trim() ||
     finalizeResponseSettings?.prompt?.trim() ||
     FINALIZE_RESPONSES_PROMPT;
-  const [trimmed2, setTrimmed2] = useState(trimmed);
+  const [finalizePrompt, setFinalizePrompt] = useState(trimmed);
   const [isEditingPrompt, setIsEditingPrompt] = useState(false);
   return (
     <Stack space="3">
       {isEditingPrompt ? (
         <Stack space="2">
-          <Stack textSize="sm" weight="medium" tone="strong" spaceX="1">
+          <FinalizeInstructionSection>
             <span>
               <Trans id="Ha21G-" /* Finalize instruction */ />
             </span>
-            {trimmed2 !== trimmed ? (
+            {finalizePrompt !== trimmed ? (
               <LinkButton
                 data-element-id="finalize-response-reset-prompt-button"
-                onClick={() => setTrimmed2(trimmed)}
+                onClick={() => setFinalizePrompt(trimmed)}
                 weight="normal"
                 scale="xs"
               >
                 (<Trans id="L-rMC9" /* Reset to default */ />)
               </LinkButton>
             ) : null}
-          </Stack>
-          <TextAreaField
+          </FinalizeInstructionSection>
+          <FinalizePromptTextArea
             autoFocus={true}
             data-element-id="finalize-prompt-input"
             rows={3}
-            value={trimmed2}
-            onChange={(event) => setTrimmed2(event.target.value)}
+            value={finalizePrompt}
+            onChange={(event) => setFinalizePrompt(event.target.value)}
             placeholder={_({
               id: "RswDuF" /* E.g., Combine the best parts of each response into one answer. */,
             })}
-            variant="soft15"
-            layout="filled"
-            text="fine"
-            rounded="xl"
-            fullWidth
-            font="normal"
-            leading="normal"
-            p="3"
           />
         </Stack>
       ) : (
@@ -90,7 +86,7 @@ export function FinalizeResponseResetPromptButton({
           onSelected={(event) =>
             onSelected({
               model: event,
-              finalizePrompt: trimmed2,
+              finalizePrompt,
             })
           }
           size="small"

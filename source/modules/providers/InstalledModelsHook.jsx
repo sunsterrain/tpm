@@ -36,7 +36,7 @@ const useInstalledModels = () => {
           : userInstalledModelIDs,
     [managed, managed2, installedModelIDs, userInstalledModelIDs, customModels],
   );
-  const getGetInstalledModelIDSet = useMemo(
+  const getInstalledModelIDSet = useMemo(
     () => new Set(getInstalledModelIDs),
     [getInstalledModelIDs],
   );
@@ -77,7 +77,7 @@ const useInstalledModels = () => {
       [...items, ...customModels]
         .map((item) => ({
           ...item,
-          installed: getGetInstalledModelIDSet.has(item.id),
+          installed: getInstalledModelIDSet.has(item.id),
         }))
         .sort((left, right) =>
           left.installed !== right.installed
@@ -87,11 +87,11 @@ const useInstalledModels = () => {
             : getInstalledModelIDs.indexOf(left.id) -
               getInstalledModelIDs.indexOf(right.id),
         ),
-    [items, customModels, getInstalledModelIDs, getGetInstalledModelIDSet],
+    [items, customModels, getInstalledModelIDs, getInstalledModelIDSet],
   );
   const installedModels = useMemo(
-    () => allModels.filter((model) => getGetInstalledModelIDSet.has(model.id)),
-    [allModels, getGetInstalledModelIDSet],
+    () => allModels.filter((model) => getInstalledModelIDSet.has(model.id)),
+    [allModels, getInstalledModelIDSet],
   );
   const getModelInfo = useCallback(
     (defaultModel) => allModels.find((model) => model.id === defaultModel),

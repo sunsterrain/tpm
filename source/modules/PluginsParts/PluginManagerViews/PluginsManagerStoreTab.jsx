@@ -6,7 +6,7 @@ import { CheckIcon } from "../../icons/CheckIcon.jsx";
 import { ChevronDownIcon } from "../../icons/ChevronDownIcon.jsx";
 import { LabeledCheckbox } from "../../ui/LabeledCheckbox.jsx";
 import { ListLayoutIcon } from "../../icons/ListLayoutIcon.jsx";
-import { MoreVerticalIcon } from "../../icons/MoreVerticalIcon.jsx";
+
 import { SearchInput } from "../../ui/SearchInput.jsx";
 import "../../Plugins.jsx";
 import { SidebarThemedIconButton } from "../../ui/SidebarIconButton.jsx";
@@ -14,21 +14,35 @@ import { joinClassNames } from "../../ui/joinClassNames.jsx";
 import "../../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import { MenuItem, Disclosure, DisclosurePanel } from "@headlessui/react";
+import { MenuItem, Disclosure } from "@headlessui/react";
 import { PluginsListItem } from "../PluginsListItem.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Column } from "../../components/ui/Column.jsx";
 import { Row } from "../../components/ui/Row.jsx";
-import { Button } from "../../components/ui/Button.jsx";
-import { MenuItemButton } from "../../components/ui/MenuItemButton.jsx";
+
 import { Text } from "../../components/ui/Text.jsx";
 import { InlineRow } from "../../components/ui/InlineRow.jsx";
 import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { ListSectionToggle } from "../../components/blocks/ListSectionToggle.jsx";
 import { Box } from "../../components/ui/Box.jsx";
 import { Dropdown } from "../../components/ui/Dropdown.jsx";
-import { MenuPanel } from "../../components/ui/MenuPanel.jsx";
-import { MenuTrigger } from "../../components/ui/MenuTrigger.jsx";
+
+import { BulkActionsTrigger } from "../../components/buttons/BulkActionsTrigger.jsx";
+import { ListActionMenuItem } from "../../components/buttons/ListActionMenuItem.jsx";
+import { MenuDotsIcon } from "../../components/icons/MenuDotsIcon.jsx";
+import { MoreActionsPanel } from "../../components/menus/MoreActionsPanel.jsx";
+import { MoreActionsTrigger } from "../../components/buttons/MoreActionsTrigger.jsx";
+import { PluginDisclosurePanel } from "../../components/layout/PluginDisclosurePanel.jsx";
+import { ScrollingMenuPanel } from "../../components/menus/ScrollingMenuPanel.jsx";
+import { SelectionCountBadge } from "../../components/text/SelectionCountBadge.jsx";
+import { StoreEmptyNote } from "../../components/layout/StoreEmptyNote.jsx";
+import {
+  NoInstalledPluginsSection,
+  PluginsManagerStoreTabFrame,
+  StoreColumn,
+  SureRow,
+  UninstallRow,
+} from "./PluginsManagerStoreTabElements.jsx";
 export function PluginsManagerStoreTab({
   selectedUUID,
   preSelectedPlugin,
@@ -70,51 +84,31 @@ export function PluginsManagerStoreTab({
       )}
     >
       {showPluginsStore ? (
-        <Column
-          borderBottom
-          line="slateLight"
-          className="dark:border-slate-800"
-          pb="2"
-          gap="1"
-        >
+        <StoreColumn>
           <Box tone="soft" textSize="sm" weight="medium">
             <Trans id="mZhteu" /* Store */ />
           </Box>
-          {tabs.map((item) => (
-            <Button
+          {tabs.map((tab) => (
+            <PluginsManagerStoreTabFrame
               data-element-id="plugins-manager-store-tab"
-              data-element-key={item.id}
-              rounded="xl"
-              weight="semibold"
-              layout="row"
-              gap="2"
-              fullWidth
-              transition="all"
-              scale="sm"
-              padding="narrow"
-              truncate
-              position="relative"
-              tone="strong"
-              outlineColor="slate"
-              py="2.5"
-              variant={selectedUUID === item.id ? "highlighted" : undefined}
-              hoverFill={selectedUUID === item.id ? undefined : "glass"}
-              className="dark:focus-visible:outline-white"
-              onClick={() => setSelectedUUID(item.id)}
-              aria-current={selectedUUID === item.id}
+              data-element-key={tab.id}
+              variant={selectedUUID === tab.id ? "highlighted" : undefined}
+              hoverFill={selectedUUID === tab.id ? undefined : "glass"}
+              onClick={() => setSelectedUUID(tab.id)}
+              aria-current={selectedUUID === tab.id}
               role="tab"
-              key={item.id}
+              key={tab.id}
             >
-              {item.icon}
+              {tab.icon}
               <Trans
                 id="J_hVSQ"
                 /* {0} */ values={{
-                  0: item.title,
+                  0: tab.title,
                 }}
               />
-            </Button>
+            </PluginsManagerStoreTabFrame>
           ))}
-        </Column>
+        </StoreColumn>
       ) : null}
       <Column my="2" gap="2" className="sm:flex-shrink-0">
         <Paragraph tone="soft" scale="sm" weight="medium">
@@ -133,45 +127,24 @@ export function PluginsManagerStoreTab({
             />
           </Stack>
           <Dropdown position="relative">
-            <MenuTrigger
-              data-element-id="plugins-manager-options-menu-button"
-              greyWhenDisabled="dark"
-              variant="toolbar"
-              layout="rowCenter"
-              rounded="xl"
-              transition="colors"
-              box="square"
-              h="11"
-            >
-              <MoreVerticalIcon className="w-5 h-5 shrink-0" />
-            </MenuTrigger>
-            <MenuPanel
+            <MoreActionsTrigger data-element-id="plugins-manager-options-menu-button">
+              <MenuDotsIcon />
+            </MoreActionsTrigger>
+            <MoreActionsPanel
               data-element-id="plugins-manager-options-menu"
-              surface="popup"
-              placement="end"
-              rounded="xl"
-              padding="2"
-              offset="1"
-              layer="20"
               className="w-[160px]"
             >
               <MenuItem>
-                <MenuItemButton
+                <ListActionMenuItem
                   data-element-id="plugins-manager-bulk-mode-menu-item"
-                  mutedWhenDisabled
-                  rounded="lg"
-                  layout="rowStart"
-                  gap="2"
-                  scale="base"
                   padding="slim"
-                  disabledFill="hoverClear"
                   onClick={() => setIsBulkActionMode(true)}
                 >
                   <ListLayoutIcon className="w-4 h-4" />
                   <Trans id="knMzjB" /* Bulk action */ />
-                </MenuItemButton>
+                </ListActionMenuItem>
               </MenuItem>
-            </MenuPanel>
+            </MoreActionsPanel>
           </Dropdown>
         </Row>
         {isBulkActionMode ? (
@@ -196,71 +169,30 @@ export function PluginsManagerStoreTab({
               fullWidth
               key="bulk-action-menu"
             >
-              <MenuTrigger
+              <BulkActionsTrigger
                 data-element-id="plugins-manager-bulk-actions-menu-button"
                 disabled={!selectedPluginIDs.size}
-                greyWhenDisabled="dark"
-                layout="inlineRow"
-                tone="strong"
-                rounded="xl"
-                gap="2"
-                fullWidth
-                padding="iconMd"
-                wrap="nowrap"
-                truncate
-                disabledCursor
-                fill="slateMist"
-                group
-                outlineColor="blue"
-                py="2.5"
-                justify="between"
-                className="dark:bg-white/20"
               >
                 <InlineRow gap="2" px="2">
                   <Trans id="knMzjB" /* Bulk action */ />
-                  <Text
-                    layout="row"
-                    fill="slateGlassStrong"
-                    scale="sm"
-                    rounded="full"
-                    px="1.5"
-                    justify="center"
-                    className="min-w-5 group-disabled:text-neutral-200 h-5 dark:group-disabled:text-neutral-400"
-                  >
+                  <SelectionCountBadge>
                     <span>{selectedPluginIDs.size}</span>
-                  </Text>
+                  </SelectionCountBadge>
                 </InlineRow>
                 <Text padding="0.5">
                   <ChevronDownIcon className="w-5 h-5" />
                 </Text>
-              </MenuTrigger>
-              <MenuPanel
+              </BulkActionsTrigger>
+              <ScrollingMenuPanel
                 data-element-id="plugins-manager-bulk-actions-menu"
-                surface="popup"
-                layout="column"
-                rounded="xl"
-                padding="2"
-                placement="floating"
-                offset="1"
-                layer="20"
                 gap="1"
-                scroll="hidden"
-                maxHeight="list"
-                className="custom-scrollbar w-[220px]"
               >
                 <MenuItem>
-                  <MenuItemButton
+                  <ListActionMenuItem
                     data-element-id="plugins-manager-bulk-enable-menu-item"
-                    mutedWhenDisabled
-                    rounded="lg"
-                    layout="rowStart"
-                    gap="2"
-                    scale="base"
-                    padding="md"
-                    disabledFill="hoverClear"
                     onClick={() => {
-                      const filtered = allPlugins.filter((allPlugin) =>
-                        selectedPluginIDs.has(allPlugin.uuid),
+                      const filtered = allPlugins.filter((plugin) =>
+                        selectedPluginIDs.has(plugin.uuid),
                       );
                       setEnabledPluginsMap((previousEnabledPluginsMap) => {
                         const result = {
@@ -279,21 +211,14 @@ export function PluginsManagerStoreTab({
                   >
                     <CheckIcon className="w-4 h-4" />
                     <Trans id="PaQ3df" /* Enable */ />
-                  </MenuItemButton>
+                  </ListActionMenuItem>
                 </MenuItem>
                 <MenuItem>
-                  <MenuItemButton
+                  <ListActionMenuItem
                     data-element-id="plugins-manager-bulk-disable-menu-item"
-                    mutedWhenDisabled
-                    rounded="lg"
-                    layout="rowStart"
-                    gap="2"
-                    scale="base"
-                    padding="md"
-                    disabledFill="hoverClear"
                     onClick={() => {
-                      const filtered = allPlugins.filter((allPlugin) =>
-                        selectedPluginIDs.has(allPlugin.uuid),
+                      const filtered = allPlugins.filter((plugin) =>
+                        selectedPluginIDs.has(plugin.uuid),
                       );
                       setEnabledPluginsMap((previousEnabledPluginsMap) => {
                         const result = {
@@ -312,15 +237,15 @@ export function PluginsManagerStoreTab({
                   >
                     <ProhibitedAndGridIcons className="w-4 h-4" />
                     <Trans id="cO9-2L" /* Disable */ />
-                  </MenuItemButton>
+                  </ListActionMenuItem>
                 </MenuItem>
                 {managed ||
                 isBulkUpdating ||
                 !allPlugins.some(
-                  (allPlugin) =>
-                    selectedPluginIDs.has(allPlugin.uuid) &&
-                    !allPlugin.internalPlugin &&
-                    allPlugin.pluginType !== "PLUGIN_TYPE_PROVIDER_TOOL",
+                  (plugin) =>
+                    selectedPluginIDs.has(plugin.uuid) &&
+                    !plugin.internalPlugin &&
+                    plugin.pluginType !== "PLUGIN_TYPE_PROVIDER_TOOL",
                 ) ? null : (
                   <ConfirmationButton
                     data-element-id="plugins-manager-bulk-uninstall-menu-item"
@@ -328,40 +253,19 @@ export function PluginsManagerStoreTab({
                     onConfirmed={handleConfirmed}
                     fullWidth
                     confirmText={() => (
-                      <InlineRow
-                        gap="2"
-                        px="4"
-                        py="2"
-                        fullWidth
-                        tone="white"
-                        rounded="lg"
-                        fill="redStrong"
-                        align="start"
-                        cursor="pointer"
-                      >
+                      <SureRow>
                         <TrashIcon className="w-4 h-4" />
                         <Trans id="Aqw8Kb" /* Sure? */ />
-                      </InlineRow>
+                      </SureRow>
                     )}
                   >
-                    <InlineRow
-                      tone="danger"
-                      gap="2"
-                      px="4"
-                      py="2"
-                      fullWidth
-                      hoverFill="glassPressed"
-                      rounded="lg"
-                      transition="colors"
-                      align="start"
-                      cursor="pointer"
-                    >
+                    <UninstallRow>
                       <TrashIcon className="w-4 h-4" />
                       <Trans id="fo0VXg" /* Uninstall */ />
-                    </InlineRow>
+                    </UninstallRow>
                   </ConfirmationButton>
                 )}
-              </MenuPanel>
+              </ScrollingMenuPanel>
             </Dropdown>
             <SidebarThemedIconButton
               data-element-id="plugins-manager-exit-bulk-mode-button"
@@ -372,22 +276,17 @@ export function PluginsManagerStoreTab({
           </Row>
         ) : null}
       </Column>
-      <Stack
-        layout="column"
-        gap="1"
-        scrollbar
-        className="sm:overflow-x-hidden sm:flex-1 sm:overflow-y-auto sm:min-h-0"
-      >
+      <NoInstalledPluginsSection>
         {allPlugins.length === 0 ? (
-          <Stack textSize="sm" tone="soft" padding="2" textAlign="center">
+          <StoreEmptyNote>
             <Trans id="u2eIHw" /* No installed plugins */ />
-          </Stack>
+          </StoreEmptyNote>
         ) : filteredPlugins.length === 0 && searchText ? (
-          <Stack textSize="sm" tone="soft" padding="2" textAlign="center">
+          <StoreEmptyNote>
             <Trans id="1bv7rW" /* No items found for */ />
             {' "'}
             {searchText}"
-          </Stack>
+          </StoreEmptyNote>
         ) : null}
         {otherPlugins.length > 0 ? (
           <Disclosure defaultOpen={true}>
@@ -399,7 +298,7 @@ export function PluginsManagerStoreTab({
                   count={otherPlugins.length}
                   open={open}
                 />
-                <DisclosurePanel className="flex flex-col gap-1">
+                <PluginDisclosurePanel>
                   {otherPlugins.map((plugin) => (
                     <PluginsListItem
                       plugin={plugin}
@@ -415,7 +314,7 @@ export function PluginsManagerStoreTab({
                       key={plugin.uuid}
                     />
                   ))}
-                </DisclosurePanel>
+                </PluginDisclosurePanel>
               </>
             )}
           </Disclosure>
@@ -430,7 +329,7 @@ export function PluginsManagerStoreTab({
                   count={mcpPlugins.length}
                   open={open}
                 />
-                <DisclosurePanel className="flex flex-col gap-1">
+                <PluginDisclosurePanel>
                   {mcpPlugins.map((plugin) => (
                     <PluginsListItem
                       plugin={plugin}
@@ -446,7 +345,7 @@ export function PluginsManagerStoreTab({
                       key={plugin.uuid}
                     />
                   ))}
-                </DisclosurePanel>
+                </PluginDisclosurePanel>
               </>
             )}
           </Disclosure>
@@ -461,7 +360,7 @@ export function PluginsManagerStoreTab({
                   count={skillPlugins.length}
                   open={open}
                 />
-                <DisclosurePanel className="flex flex-col gap-1">
+                <PluginDisclosurePanel>
                   {skillPlugins.map((plugin) => (
                     <PluginsListItem
                       plugin={plugin}
@@ -477,7 +376,7 @@ export function PluginsManagerStoreTab({
                       key={plugin.uuid}
                     />
                   ))}
-                </DisclosurePanel>
+                </PluginDisclosurePanel>
               </>
             )}
           </Disclosure>
@@ -492,7 +391,7 @@ export function PluginsManagerStoreTab({
                   count={providerPlugins.length}
                   open={open}
                 />
-                <DisclosurePanel className="flex flex-col gap-1">
+                <PluginDisclosurePanel>
                   {providerPlugins.map((plugin) => (
                     <PluginsListItem
                       plugin={plugin}
@@ -508,12 +407,12 @@ export function PluginsManagerStoreTab({
                       key={plugin.uuid}
                     />
                   ))}
-                </DisclosurePanel>
+                </PluginDisclosurePanel>
               </>
             )}
           </Disclosure>
         ) : null}
-      </Stack>
+      </NoInstalledPluginsSection>
     </Column>
   );
 }

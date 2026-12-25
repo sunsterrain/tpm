@@ -2748,3 +2748,13 @@ Added `scripts/looks.mjs` and `scripts/looks-table.mjs` and applied them across 
 User: from now on, for that command or any command that takes that long, just give me the code and I will run the command and tell you the result, just like the long build command., anyway, keep going.
 
 Rule recorded in HANDOFF section 22. The signed-in comparison was stopped before it gave a result for the final tree. Checks run and not run, and the digest, are in HANDOFF section 22.
+
+## Session 2026-12-25: named pieces, unbundled code, plain names (`bh`)
+
+User: the build and test commands ran fine. so i still see a lot of minified code and components that need to be reversed (five excerpts from `ModelPicker`, given as examples; asked for a complete analysis of all files)
+
+Added `scripts/pieces.mjs`, `scripts/unbundle.mjs`, `scripts/message-names.mjs` and `scripts/plain-names.mjs`, wired into `regenerate.mjs`.
+
+User: post the current codebase and any commands to build it and test it
+
+Packaged as `tpm-rebuild-8.zip`. Results and open items are in HANDOFF section 23.

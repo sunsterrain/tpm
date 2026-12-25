@@ -1,7 +1,9 @@
 import { joinClassNames } from "./joinClassNames.jsx";
 import { Row } from "../components/ui/Row.jsx";
-import { Button } from "../components/ui/Button.jsx";
+
 import { Text } from "../components/ui/Text.jsx";
+import { TabCornerDot } from "../components/text/TabCornerDot.jsx";
+import { UnderlinedTabButton } from "../components/buttons/UnderlinedTabButton.jsx";
 export function TabBar({
   tabList,
   selectedTab,
@@ -46,17 +48,11 @@ export function TabBar({
     >
       {tabList.map((tab) => (
         <Row as="li" justify="end" key={tab.id} align="none">
-          <Button
+          <UnderlinedTabButton
             type="button"
             data-element-id="tab-bar-tab"
             data-element-key={tab.id}
-            layout="rowStart"
-            gap="1"
-            padding="wide"
-            cursor="pointer"
             position="relative"
-            disabledCursor
-            mutedText="light"
             className={joinClassNames(
               "py-4",
               selectedTab?.id === tab.id
@@ -74,14 +70,7 @@ export function TabBar({
             </Text>
             {tab.hasIndicator ? (
               tab.indicatorStatus === "error" ? (
-                <Text
-                  box="2"
-                  rounded="full"
-                  position="absolute"
-                  fill="dot"
-                  edges="end"
-                  className="top-4"
-                >
+                <TabCornerDot fill="dot">
                   <Text
                     rounded="full"
                     position="absolute"
@@ -89,19 +78,12 @@ export function TabBar({
                     edges="all"
                     ping
                   />
-                </Text>
+                </TabCornerDot>
               ) : (
-                <Text
-                  box="2"
-                  rounded="full"
-                  position="absolute"
-                  fill="green"
-                  edges="end"
-                  className="top-4"
-                />
+                <TabCornerDot fill="green" />
               )
             ) : null}
-          </Button>
+          </UnderlinedTabButton>
         </Row>
       ))}
     </Row>

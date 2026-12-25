@@ -14,6 +14,7 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { FieldHeading } from "../components/common/FieldHeading.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { OutlinedFormGroup } from "../components/layout/OutlinedFormGroup.jsx";
 export function PluginsMcpConfigExampleButton({
   details = {},
   setDetails,
@@ -57,7 +58,7 @@ export function PluginsMcpConfigExampleButton({
     } catch (error) {}
   }, [json, parser]);
   return (
-    <Stack space="4" padding="4" rounded="xl" bordered line="slateGlass">
+    <OutlinedFormGroup>
       <Stack space="2">
         <FieldHeading
           label={
@@ -169,6 +170,6 @@ export function PluginsMcpConfigExampleButton({
           </ThemedButton>
         </WrappingRow>
       ) : null}
-    </Stack>
+    </OutlinedFormGroup>
   );
 }

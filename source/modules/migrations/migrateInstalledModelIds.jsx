@@ -1,9 +1,9 @@
-import { rY, tryParseJson } from "../ChatUtilities.jsx";
+import { countUserChats, tryParseJson } from "../ChatUtilities.jsx";
 import { chatStorage } from "../ChatStorage.jsx";
 import { MODEL_CATALOG, builtInModels } from "../ProviderCatalog.jsx";
 import { getLocalStorage } from "../Storage.jsx";
 export const migrateInstalledModelIds = async () => {
-  const existingModelIDs = await rY();
+  const existingModelIDs = await countUserChats();
   const list =
     tryParseJson(getLocalStorage().getItem("TM_useUserInstalledModelIDs")) ||
     [];

@@ -12,7 +12,11 @@ import { i18n } from "@lingui/core";
 import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
-import { Box } from "../components/ui/Box.jsx";
+
+import {
+  GetTheMobileAppCard,
+  TypingmindComMobileRow,
+} from "./MobileAppTipDismissButtonElements.jsx";
 export function MobileAppTipDismissButton({ requestShowTip }) {
   const [show, setShow] = useState(false);
   const [installMobileTipDismissed, setInstallMobileTipDismissed] =
@@ -38,20 +42,7 @@ export function MobileAppTipDismissButton({ requestShowTip }) {
   if (installMobileTipDismissed || managed) return null;
   return (
     <Transition show={show}>
-      <Box
-        toast="slideUp"
-        position="fixed"
-        padding="4"
-        rounded="xl"
-        bordered
-        line="light"
-        fill="white"
-        layer="100"
-        shadow="lg"
-        maxWidth="md"
-        duration="300"
-        className="bottom-10 end-10 data-[leave]:data-[closed]:translate-y-[calc(100%+100px)]"
-      >
+      <GetTheMobileAppCard className="bottom-10 end-10 data-[leave]:data-[closed]:translate-y-[calc(100%+100px)]">
         <div className={""}>
           <SplitRow mb="2">
             <div className="font-semibold text-gray-800">
@@ -84,21 +75,14 @@ export function MobileAppTipDismissButton({ requestShowTip }) {
                   id="VIBRY9" /* Use TypingMind on your phone and sync your chats across devices. Install it by visiting th... */
                 />
               </div>
-              <SplitRow
-                fill="grayMist"
-                rounded="lg"
-                px="4"
-                py="2"
-                gap="2"
-                extraClassName="text-gray-800"
-              >
+              <TypingmindComMobileRow>
                 <span>typingmind.com/mobile</span>
                 <CopyContentButton content="https://www.typingmind.com/mobile" />
-              </SplitRow>
+              </TypingmindComMobileRow>
             </Stack>
           </CenteredRow>
         </div>
-      </Box>
+      </GetTheMobileAppCard>
     </Transition>
   );
 }

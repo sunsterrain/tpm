@@ -8,17 +8,17 @@ export const migrateFolderChatIds = async () => {
   if (chatsInFolder && typeof chatsInFolder == "object") {
     try {
       await Promise.all(
-        Object.keys(chatsInFolder).map(async (item) => {
-          if (Array.isArray(chatsInFolder[item])) {
+        Object.keys(chatsInFolder).map(async (folderID) => {
+          if (Array.isArray(chatsInFolder[folderID])) {
             await chatStorage.bulkUpdateChatFields(
               Object.fromEntries(
-                chatsInFolder[item].map((chatID) => [
+                chatsInFolder[folderID].map((chatID) => [
                   chatID,
                   (chatInfo) =>
                     chatInfo?.folderID
                       ? {}
                       : {
-                          folderID: item,
+                          folderID,
                         },
                 ]),
               ),

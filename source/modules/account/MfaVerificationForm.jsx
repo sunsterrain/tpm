@@ -1,7 +1,6 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import { WarningTriangleIcon } from "../icons/WarningTriangleIcon.jsx";
-import { StyledTextInput } from "../ui/StyledTextInput.jsx";
+
 import { useLingui, Trans } from "@lingui/react";
 import { useEffect, useId, useRef, useState } from "react";
 import { ERROR_NOTICE_CLASS } from "../ui/AccountFormStyles.jsx";
@@ -20,6 +19,8 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { InlineWarningIcon } from "../components/icons/InlineWarningIcon.jsx";
+import { MfaCodeInputStyledText } from "./MfaVerificationFormElements.jsx";
 function normalizeOtpCode(text) {
   return text.replace(/\D/g, "").slice(0, 6);
 }
@@ -41,16 +42,16 @@ function getPasskeyErrorCode(error) {
   };
 }
 async function authenticateWithPasskey() {
-  const handlePathBodyResult = await handlePathBody({
+  const pathBody = await handlePathBody({
     path: "/passkey-options",
   });
-  if (!handlePathBodyResult.ok)
+  if (!pathBody.ok)
     return {
-      error: handlePathBodyResult.json,
+      error: pathBody.json,
     };
   try {
     const startAuthenticationResult = await startAuthentication({
-      optionsJSON: handlePathBodyResult.json.options,
+      optionsJSON: pathBody.json.options,
     });
     return {
       proof: {
@@ -260,7 +261,7 @@ function MfaCodeForm({
   "data-element-id": formElementID,
 }) {
   const { _: translate } = useLingui();
-  const [state, setState] = useState(
+  const [nextMethod, setNextMethod] = useState(
     allowAuthenticator ? "totp" : "recovery_code",
   );
   const canSwitchMethod = allowRecoveryCode && allowAuthenticator;
@@ -269,13 +270,13 @@ function MfaCodeForm({
   const id = useId();
   const helpID = useId();
   const errorID = useId();
-  const matches = state === "recovery_code";
+  const matches = nextMethod === "recovery_code";
   const matches2 = matches
     ? enteredCode.trim().length > 0
     : enteredCode.length === 6;
   useEffect(() => {
     styledTextInputRef.current?.focus();
-  }, [state]);
+  }, [nextMethod]);
   useEffect(() => {
     if (error) {
       styledTextInputRef.current?.focus();
@@ -290,7 +291,7 @@ function MfaCodeForm({
         event.preventDefault();
         if (!(!matches2 || loading || disabled)) {
           onSubmit({
-            method: state,
+            method: nextMethod,
             code: enteredCode.trim(),
           });
         }
@@ -316,7 +317,7 @@ function MfaCodeForm({
           )}
         </MutedText>
       ) : null}
-      <StyledTextInput
+      <MfaCodeInputStyledText
         data-element-id="mfa-code-input"
         ref={styledTextInputRef}
         id={id}
@@ -333,7 +334,6 @@ function MfaCodeForm({
             .join(" ") || undefined
         }
         aria-invalid={!!error || undefined}
-        className="bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-400 px-4 focus:ring-blue-600 focus:ring-2 grow border-none rounded-xl h-11 w-full font-mono text-base tracking-widest"
         value={enteredCode}
         readOnly={loading || disabled}
         onChange={(event) =>
@@ -352,7 +352,7 @@ function MfaCodeForm({
               className={extraMethodAction ? "py-1" : "-my-2.5 py-2.5"}
               onClick={() => {
                 const nextMethod = matches ? "totp" : "recovery_code";
-                setState(nextMethod);
+                setNextMethod(nextMethod);
                 setEnteredCode("");
                 onMethodChange?.(nextMethod);
               }}
@@ -377,7 +377,7 @@ function MfaCodeForm({
             mt="2"
             className={joinClassNames(ERROR_NOTICE_CLASS)}
           >
-            <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
+            <InlineWarningIcon />
             <Stack minZero grow>
               <div>{error}</div>
               {errorAction ? <Stack mt="2">{errorAction}</Stack> : null}

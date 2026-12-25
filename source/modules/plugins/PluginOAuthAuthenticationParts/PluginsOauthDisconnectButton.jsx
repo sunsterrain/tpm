@@ -1,12 +1,14 @@
 import { ArrowRightIcon } from "../../icons/ArrowRightIcon.jsx";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
 import { ConfirmationButton } from "../../ui/ConfirmationButton.jsx";
-import { SidebarIconButton } from "../../ui/SidebarIconButton.jsx";
+
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import { Trans } from "@lingui/react";
 import { Column } from "../../components/ui/Column.jsx";
 import { SplitRow } from "../../components/ui/SplitRow.jsx";
 import { Paragraph } from "../../components/ui/Paragraph.jsx";
+import { StatLabel } from "../../components/text/StatLabel.jsx";
+import { ConnectedAccountIcon } from "./PluginsOauthDisconnectButtonElements.jsx";
 export function PluginsOauthDisconnectButton({
   loading,
   authenticated,
@@ -20,10 +22,10 @@ export function PluginsOauthDisconnectButton({
     <Column gap="2">
       {authenticated ? (
         <SplitRow gap="4" fill="mist" padding="4" rounded="xl">
-          <Paragraph grow layout="row" gap="1" scale="sm" tone="heading">
-            <SidebarIconButton className="w-4 h-4 shrink-0 text-green-600 dark:text-green-400" />
+          <StatLabel grow tone="heading">
+            <ConnectedAccountIcon />
             <Trans id="v6qdxF" /* You are connected. */ />
-          </Paragraph>
+          </StatLabel>
           <ConfirmationButton
             data-element-id="plugins-oauth-disconnect-button"
             onConfirmed={onDisconnect}

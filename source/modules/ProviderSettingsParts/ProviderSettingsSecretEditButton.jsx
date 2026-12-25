@@ -6,9 +6,12 @@ import { maskSecret } from "../ProviderCatalog.jsx";
 import { useLingui } from "@lingui/react";
 import { useEffect, useRef } from "react";
 import { translateApiSettingText } from "./handleI18nText.jsx";
-import { Text } from "../components/ui/Text.jsx";
-import { Field } from "../components/ui/Field.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
+
+import { ProviderSettingField } from "../components/fields/ProviderSettingField.jsx";
+import {
+  MaskedSecretText,
+  SavedSecretRow,
+} from "./ProviderSettingsSecretEditButtonElements.jsx";
 export function ProviderSettingsSecretEditButton({
   provider,
   setting,
@@ -28,19 +31,8 @@ export function ProviderSettingsSecretEditButton({
     }
   }, [autoFocus]);
   return savedValue && !matches ? (
-    <Stack
-      fill="gray"
-      layout="row"
-      align="center"
-      gap="2"
-      rounded="xl"
-      px="3"
-      h="11"
-      className="text-neutral-400 dark:text-neutral-500"
-    >
-      <Text dir="ltr" minZero grow truncate scale="sm" tone="strong">
-        {maskSecret(savedValue)}
-      </Text>
+    <SavedSecretRow>
+      <MaskedSecretText dir="ltr">{maskSecret(savedValue)}</MaskedSecretText>
       {showEditButton ? (
         <button
           data-element-id="provider-settings-secret-edit-button"
@@ -60,25 +52,15 @@ export function ProviderSettingsSecretEditButton({
           <EditPencilIcon className="w-5 h-5" />
         </button>
       ) : null}
-    </Stack>
+    </SavedSecretRow>
   ) : (
-    <Field
+    <ProviderSettingField
       dir="auto"
       data-element-id="provider-settings-secret-input"
       data-element-key={setting.name}
       ref={inputRef}
       id={provider.id + setting.name}
-      fill="slate"
-      tone="strong"
-      rounded="xl"
-      padding="x3"
-      fullWidth
-      text="sm"
-      borderless
-      h="11"
-      hint="slateLight"
       minZero
-      className="placeholder:opacity-70 focus:ring-0 disabled:text-neutral-400 dark:placeholder:text-slate-500"
       value={draftValue ?? ""}
       onChange={(event) => onChange(event.target.value)}
       type="text"

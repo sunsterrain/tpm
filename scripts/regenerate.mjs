@@ -158,6 +158,36 @@ run(
   "warn",
   "source/modules",
 );
+// Elements with a long list of looks get a name: shared ones in components/, one-offs in <File>Elements.jsx
+// (scripts/pieces.mjs, names in scripts/pieces.json).
+step("pieces", "source/modules");
+run(
+  "node_modules/prettier/bin/prettier.cjs",
+  "--write",
+  "--log-level",
+  "warn",
+  "source/modules",
+);
+// What the bundler folded together is taken apart: comma chains, functions called on the spot, lazy module wrappers
+// (scripts/unbundle.mjs, names in scripts/unbundle.json).
+step("unbundle", "source/modules");
+run(
+  "node_modules/prettier/bin/prettier.cjs",
+  "--write",
+  "--log-level",
+  "warn",
+  "source/modules",
+);
+// Values, props and list entries are named after what they hold: the text they show, where they come from, what they are
+// passed to (scripts/plain-names.mjs with scripts/message-names.mjs, hand choices in scripts/plain-names.json).
+run("--max-old-space-size=6500", "scripts/plain-names.mjs", "source/modules");
+run(
+  "node_modules/prettier/bin/prettier.cjs",
+  "--write",
+  "--log-level",
+  "warn",
+  "source/modules",
+);
 step("check-tree", "source/modules");
 step("orphans", "source", "--strict");
 rename("source/modules/index.json", "source/recovery.json");

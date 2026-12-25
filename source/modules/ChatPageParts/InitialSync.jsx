@@ -27,65 +27,80 @@ import { Text } from "../components/ui/Text.jsx";
 import { InlineRow } from "../components/ui/InlineRow.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Box } from "../components/ui/Box.jsx";
-import { DialogTitleText } from "../components/ui/DialogTitleText.jsx";
+
+import { SyncDialogTitle } from "../components/text/SyncDialogTitle.jsx";
+import {
+  FirstSyncProgressBar,
+  SlowSyncNotice,
+  SyncErrorBadge,
+  SyncPercentText,
+  SyncStepCircle,
+} from "./InitialSyncElements.jsx";
+function getStepStatus({ stepIndex, currentPhaseIndex }) {
+  return stepIndex < currentPhaseIndex
+    ? "done"
+    : stepIndex === currentPhaseIndex
+      ? "active"
+      : "pending";
+}
+
+function useInitialSyncProgress({ syncEventRef, enabled }) {
+  const [progress, setProgress] = useState(initialSyncProgress);
+  const [secondsRemaining, setSecondsRemaining] = useState(null);
+  const [isStalled, setIsStalled] = useState(false);
+  useEffect(() => {
+    if (!enabled) return;
+    const current = syncEventRef.current;
+    let items = [];
+    let timer = null;
+    const startStallTimer = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => setIsStalled(true), 3e4);
+    };
+    const handleSyncStarted = () => {
+      items = [];
+      setProgress(initialSyncProgress);
+      setSecondsRemaining(null);
+      setIsStalled(false);
+      startStallTimer();
+    };
+    const handleSyncProgress = (nextProgress) => {
+      if (nextProgress.fraction !== null) {
+        items = appendProgressSample(items, {
+          at: Date.now(),
+          fraction: nextProgress.fraction,
+        });
+      }
+      setProgress(nextProgress);
+      setSecondsRemaining(estimateSyncEta(items));
+      setIsStalled(false);
+      if (nextProgress.phase === SYNC_PHASE.finishing) {
+        clearTimeout(timer);
+      } else {
+        startStallTimer();
+      }
+    };
+    startStallTimer();
+    current.on("syncStarted", handleSyncStarted);
+    current.on("syncProgress", handleSyncProgress);
+    return () => {
+      clearTimeout(timer);
+      current.off("syncStarted", handleSyncStarted);
+      current.off("syncProgress", handleSyncProgress);
+    };
+  }, [enabled, syncEventRef]);
+  return {
+    progress,
+    secondsRemaining,
+    isStalled,
+  };
+}
+
 export function InitialSync({ active, failedHint, footer }) {
   const { i18n } = useLingui();
   const serverHostConfig = useServerHostConfig();
   const { syncEventRef, syncStatus, syncError, scheduleSync } = useSession();
-  const { progress, secondsRemaining, isStalled } = (function ({
-    syncEventRef,
-    enabled,
-  }) {
-    const [state, setState] = useState(initialSyncProgress);
-    const [secondsRemaining, setSecondsRemaining] = useState(null);
-    const [isStalled, setIsStalled] = useState(false);
-    useEffect(() => {
-      if (!enabled) return;
-      const current = syncEventRef.current;
-      let items = [];
-      let timer = null;
-      const startStallTimer = () => {
-        clearTimeout(timer);
-        timer = setTimeout(() => setIsStalled(true), 3e4);
-      };
-      const handleSyncStarted = () => {
-        items = [];
-        setState(initialSyncProgress);
-        setSecondsRemaining(null);
-        setIsStalled(false);
-        startStallTimer();
-      };
-      const handleSyncProgress = (nextProgress) => {
-        if (nextProgress.fraction !== null) {
-          items = appendProgressSample(items, {
-            at: Date.now(),
-            fraction: nextProgress.fraction,
-          });
-        }
-        setState(nextProgress);
-        setSecondsRemaining(estimateSyncEta(items));
-        setIsStalled(false);
-        if (nextProgress.phase === SYNC_PHASE.finishing) {
-          clearTimeout(timer);
-        } else {
-          startStallTimer();
-        }
-      };
-      startStallTimer();
-      current.on("syncStarted", handleSyncStarted);
-      current.on("syncProgress", handleSyncProgress);
-      return () => {
-        clearTimeout(timer);
-        current.off("syncStarted", handleSyncStarted);
-        current.off("syncProgress", handleSyncProgress);
-      };
-    }, [enabled, syncEventRef]);
-    return {
-      progress: state,
-      secondsRemaining,
-      isStalled,
-    };
-  })({
+  const { progress, secondsRemaining, isStalled } = useInitialSyncProgress({
     syncEventRef,
     enabled: active,
   });
@@ -97,26 +112,12 @@ export function InitialSync({ active, failedHint, footer }) {
     <>
       {syncStatus === "error" ? (
         <Column align="center" textAlign="center">
-          <Stack
-            tone="danger"
-            fill="red"
-            box="12"
-            layout="row"
-            align="center"
-            justify="center"
-            rounded="full"
-          >
+          <SyncErrorBadge>
             <AlertCircleIcon width="24px" height="24px" />
-          </Stack>
-          <DialogTitleText
-            as="h2"
-            tone="grayStrong"
-            scale="xl"
-            weight="semibold"
-            mt="5"
-          >
+          </SyncErrorBadge>
+          <SyncDialogTitle as="h2">
             <Trans id="tRRJG0" /* We couldn't sync your data */ />
-          </DialogTitleText>
+          </SyncDialogTitle>
           <Paragraph mt="2" scale="sm" tone="grayLight">
             {syncError}
           </Paragraph>
@@ -149,15 +150,9 @@ export function InitialSync({ active, failedHint, footer }) {
               alt={serverHostConfig.name}
               className="h-12 w-12 rounded-xl object-cover"
             />
-            <DialogTitleText
-              as="h2"
-              tone="grayStrong"
-              scale="xl"
-              weight="semibold"
-              mt="5"
-            >
+            <SyncDialogTitle as="h2">
               <Trans id="5g8jp2" /* Syncing your data */ />
-            </DialogTitleText>
+            </SyncDialogTitle>
             <Paragraph mt="2" scale="sm" tone="grayMuted">
               <Trans
                 id="f3iIx7" /* We're downloading your chats and settings to this device. This only happens the first time... */
@@ -166,19 +161,13 @@ export function InitialSync({ active, failedHint, footer }) {
           </Column>
           <Stack mt="8">
             <SplitRow className="min-h-[30px]" align="end" gap="4">
-              <Text
-                tone="grayStrong"
-                scale="xl3"
-                weight="semibold"
-                leading="none"
-                tabular
-              >
+              <SyncPercentText>
                 {matches2
                   ? i18n.number(progressPercent / 100, {
                       style: "percent",
                     })
                   : null}
-              </Text>
+              </SyncPercentText>
               <Text align="end" scale="sm" tone="grayMuted">
                 {(() => {
                   if (matches)
@@ -189,12 +178,12 @@ export function InitialSync({ active, failedHint, footer }) {
                   if (secondsRemaining < 10)
                     return <Trans id="SA5YVz" /* A few seconds left */ />;
                   if (secondsRemaining < 55) {
-                    const amount = 5 * Math.round(secondsRemaining / 5);
+                    const roundedSeconds = 5 * Math.round(secondsRemaining / 5);
                     return (
                       <Trans
                         id="hJHiET"
                         /* About {roundedSeconds} seconds left */ values={{
-                          roundedSeconds: amount,
+                          roundedSeconds,
                         }}
                       />
                     );
@@ -211,7 +200,7 @@ export function InitialSync({ active, failedHint, footer }) {
                 })()}
               </Text>
             </SplitRow>
-            <Box
+            <FirstSyncProgressBar
               role="progressbar"
               aria-label={CoreI18n._({
                 id: "MJfnS3" /* Sync progress */,
@@ -220,12 +209,6 @@ export function InitialSync({ active, failedHint, footer }) {
               aria-valuemax={100}
               aria-valuenow={matches2 ? progressPercent : undefined}
               data-element-id="first-sync-progress-bar"
-              fill="grayLight"
-              position="relative"
-              rounded="full"
-              mt="3"
-              overflow="hidden"
-              className="h-2"
             >
               {matches2 ? (
                 <Box
@@ -247,21 +230,16 @@ export function InitialSync({ active, failedHint, footer }) {
                   className="indeterminate-progress w-1/3"
                 />
               )}
-            </Box>
+            </FirstSyncProgressBar>
           </Stack>
           <ol data-element-id="first-sync-steps" className="mt-6 space-y-3">
-            {visibleSyncPhases.map((visibleSyncPhase, currentStepIndex) => {
-              const stepStatus = (({ stepIndex, currentPhaseIndex }) =>
-                stepIndex < currentPhaseIndex
-                  ? "done"
-                  : stepIndex === currentPhaseIndex
-                    ? "active"
-                    : "pending")({
+            {visibleSyncPhases.map((syncPhase, currentStepIndex) => {
+              const stepStatus = getStepStatus({
                 stepIndex: currentStepIndex,
                 currentPhaseIndex: index,
               });
               return (
-                <Row as="li" gap="3" textSize="sm" key={visibleSyncPhase}>
+                <Row as="li" gap="3" textSize="sm" key={syncPhase}>
                   <InlineRow noShrink box="5" justify="center">
                     {stepStatus === "done" ? (
                       <CheckCircleFilledIcon
@@ -272,12 +250,7 @@ export function InitialSync({ active, failedHint, footer }) {
                     ) : stepStatus === "active" ? (
                       <LoadingSpinner className="text-blue-600" />
                     ) : (
-                      <Text
-                        line="gray"
-                        block
-                        rounded="full"
-                        className="h-[17px] w-[17px] border-2"
-                      />
+                      <SyncStepCircle />
                     )}
                   </InlineRow>
                   <Text
@@ -287,9 +260,9 @@ export function InitialSync({ active, failedHint, footer }) {
                     }
                     weight={stepStatus === "active" ? "medium" : undefined}
                   >
-                    {visibleSyncPhase === SYNC_PHASE.downloading ? (
+                    {syncPhase === SYNC_PHASE.downloading ? (
                       <Trans id="xY_EFz" /* Download chats */ />
-                    ) : visibleSyncPhase === SYNC_PHASE.saving ? (
+                    ) : syncPhase === SYNC_PHASE.saving ? (
                       <Trans id="zirzVH" /* Save to this device */ />
                     ) : (
                       <Trans id="kjCMjx" /* Connect to your workspace */ />
@@ -325,15 +298,7 @@ export function InitialSync({ active, failedHint, footer }) {
             })}
           </ol>
           {isStalled && !matches ? (
-            <Box
-              tone="amberInk"
-              rounded="xl"
-              textSize="sm"
-              mt="6"
-              px="4"
-              py="3"
-              className="bg-amber-50 dark:bg-amber-500/10"
-            >
+            <SlowSyncNotice>
               <Trans id="6vhi7n" /* This is taking longer than usual. */ />{" "}
               <button
                 data-element-id="first-sync-reload-button"
@@ -343,7 +308,7 @@ export function InitialSync({ active, failedHint, footer }) {
               >
                 <Trans id="U_eBjN" /* Reload the page */ />
               </button>
-            </Box>
+            </SlowSyncNotice>
           ) : null}
         </>
       )}

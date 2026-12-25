@@ -15,6 +15,83 @@ import { useLingui } from "@lingui/react";
 import { useRouter } from "next/router";
 import * as NextHead from "next/head";
 import { buildPageMetadataCss } from "./PageMetadataFunctions/buildPageMetadataCss.jsx";
+function matchesRoutePattern({ route, path }) {
+  const routeSegments = splitRouteSegments(route);
+  const list = splitRouteSegments(path);
+  return (
+    routeSegments.length === list.length &&
+    routeSegments.every(
+      (routeSegment, index) =>
+        routeSegment === list[index] ||
+        DYNAMIC_ROUTE_SEGMENT_PATTERN.test(routeSegment),
+    )
+  );
+}
+
+function getPathWithPageNumber(url) {
+  const { pathname, searchParams } = new URL(
+    url,
+    PublicSiteRouting.FIRST_PARTY_URL,
+  );
+  const NumberResult = Number(searchParams.get("page"));
+  return NumberResult > 1 ? `${pathname}?page=${NumberResult}` : pathname;
+}
+
+function getLocalizedPageLinks({
+  path: path2,
+  canonicalURL: canonicalURL2,
+  siteLocale,
+}) {
+  const canonicalURL =
+    canonicalURL2 ||
+    PublicSiteRouting.FIRST_PARTY_URL + getPathWithPageNumber(path2);
+  const localizedUrl = buildLocalizedUrl(canonicalURL, siteLocale);
+  const path = SiteLocaleAndPathUtilities.removeSiteLocaleFromPath(path2);
+  const items =
+    path &&
+    guidePagePatterns.some((guidePagePattern) =>
+      matchesRoutePattern({
+        route: guidePagePattern,
+        path,
+      }),
+    )
+      ? SiteLocaleAndPathUtilities.INDEXABLE_LOCALES.filter(
+          (item) => item === SiteLocaleAndPathUtilities.DEFAULT_SITE_LOCALE,
+        )
+      : SiteLocaleAndPathUtilities.INDEXABLE_LOCALES;
+  const mapped = items.map((item) => (
+    <link
+      rel="alternate"
+      hrefLang={item}
+      href={buildLocalizedUrl(localizedUrl, item)}
+      key={`alternate-${item}`}
+    />
+  ));
+  return {
+    selfURL: localizedUrl,
+    tags: [
+      <link rel="canonical" href={localizedUrl} key="canonical" />,
+      ...mapped,
+      <link
+        rel="alternate"
+        hrefLang="x-default"
+        href={buildLocalizedUrl(
+          localizedUrl,
+          SiteLocaleAndPathUtilities.DEFAULT_SITE_LOCALE,
+        )}
+        key="alternate-x-default"
+      />,
+      items.includes(siteLocale) ? null : (
+        <meta
+          name="robots"
+          content="noindex, follow"
+          key="site-locale-robots"
+        />
+      ),
+    ],
+  };
+}
+
 export function PageMetadata({
   title,
   showNotification = false,
@@ -30,79 +107,7 @@ export function PageMetadata({
   const siteLocale = useSiteLocale();
   const canonicalLinks =
     siteLocale && !hostConfig
-      ? (({ path: path2, canonicalURL: canonicalURL2, siteLocale }) => {
-          const canonicalURL =
-            canonicalURL2 ||
-            PublicSiteRouting.FIRST_PARTY_URL +
-              ((url) => {
-                const { pathname, searchParams } = new URL(
-                  url,
-                  PublicSiteRouting.FIRST_PARTY_URL,
-                );
-                const NumberResult = Number(searchParams.get("page"));
-                return NumberResult > 1
-                  ? `${pathname}?page=${NumberResult}`
-                  : pathname;
-              })(path2);
-          const localizedUrl = buildLocalizedUrl(canonicalURL, siteLocale);
-          const path =
-            SiteLocaleAndPathUtilities.removeSiteLocaleFromPath(path2);
-          const items =
-            path &&
-            guidePagePatterns.some((guidePagePattern) =>
-              (function ({ route, path }) {
-                const routeSegments = splitRouteSegments(route);
-                const list = splitRouteSegments(path);
-                return (
-                  routeSegments.length === list.length &&
-                  routeSegments.every(
-                    (item, index) =>
-                      item === list[index] ||
-                      DYNAMIC_ROUTE_SEGMENT_PATTERN.test(item),
-                  )
-                );
-              })({
-                route: guidePagePattern,
-                path,
-              }),
-            )
-              ? SiteLocaleAndPathUtilities.INDEXABLE_LOCALES.filter(
-                  (item) =>
-                    item === SiteLocaleAndPathUtilities.DEFAULT_SITE_LOCALE,
-                )
-              : SiteLocaleAndPathUtilities.INDEXABLE_LOCALES;
-          const mapped = items.map((item) => (
-            <link
-              rel="alternate"
-              hrefLang={item}
-              href={buildLocalizedUrl(localizedUrl, item)}
-              key={`alternate-${item}`}
-            />
-          ));
-          return {
-            selfURL: localizedUrl,
-            tags: [
-              <link rel="canonical" href={localizedUrl} key="canonical" />,
-              ...mapped,
-              <link
-                rel="alternate"
-                hrefLang="x-default"
-                href={buildLocalizedUrl(
-                  localizedUrl,
-                  SiteLocaleAndPathUtilities.DEFAULT_SITE_LOCALE,
-                )}
-                key="alternate-x-default"
-              />,
-              items.includes(siteLocale) ? null : (
-                <meta
-                  name="robots"
-                  content="noindex, follow"
-                  key="site-locale-robots"
-                />
-              ),
-            ],
-          };
-        })({
+      ? getLocalizedPageLinks({
           path: router.asPath,
           canonicalURL,
           siteLocale,

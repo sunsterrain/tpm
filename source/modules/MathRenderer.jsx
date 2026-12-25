@@ -1,7 +1,4 @@
-import {
-  ReactIconsSingleGlyph,
-  RawContentPreview,
-} from "./icons/ReactIconsSingleGlyph.jsx";
+import { RawContentPreview } from "./icons/ReactIconsSingleGlyph.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import ReactMarkdown from "react-markdown";
 import { useEffect, useMemo, useState } from "react";
@@ -13,9 +10,62 @@ import { CopyIcon } from "./icons/ReactIconsLargeSolidPack.jsx";
 import "./Highlight.jsx";
 import { MarkdownMathDetector } from "./chat/MarkdownMathDetector.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
-import { Column } from "./components/ui/Column.jsx";
-import { Button } from "./components/ui/Button.jsx";
+
+import { CodeBlockButton } from "./components/buttons/CodeBlockButton.jsx";
+import { PreviewGlyph } from "./components/icons/PreviewGlyph.jsx";
+import { MathBlockColumn, MathBlockToolbar } from "./MathRendererElements.jsx";
 let mathPluginsPromise;
+function useMarkdownProps({ children, remarkPlugins, rehypePlugins }) {
+  const [mathPlugins, setMathPlugins] = useState(null);
+  const mathContent = useMemo(() => {
+    const result = {
+      containsMath: false,
+      options: {
+        children,
+        remarkPlugins,
+      },
+    };
+    result.options.rehypePlugins = rehypePlugins?.map((rehypePlugin) =>
+      rehypePlugin !== MarkdownMathDetector
+        ? rehypePlugin
+        : mathPlugins || [
+            MarkdownMathDetector,
+            {
+              onMath: () => (result.containsMath = true),
+            },
+          ],
+    );
+    return result;
+  }, [children, remarkPlugins, rehypePlugins, mathPlugins]);
+  useEffect(() => {
+    if (!mathContent.containsMath || mathPlugins) return;
+    let isActive = true;
+    if (!mathPluginsPromise) {
+      mathPluginsPromise = Promise.all([
+        import("rehype-katex"),
+        import("./MathStyles.js"),
+      ])
+        .then(([parameters]) => parameters.default)
+        .catch((error) => {
+          mathPluginsPromise = undefined;
+          throw error;
+        });
+    }
+    mathPluginsPromise.then(
+      (result) => {
+        if (isActive) {
+          setMathPlugins(() => result);
+        }
+      },
+      (error) => console.error("Failed to load math renderer", error),
+    );
+    return () => {
+      isActive = false;
+    };
+  });
+  return mathContent.options;
+}
+
 const MathRenderer = (props) => {
   const { _ } = useLingui();
   const components = useMemo(
@@ -47,56 +97,7 @@ const MathRenderer = (props) => {
     remarkPlugins,
     rehypePlugins,
   } = props;
-  const markdownProps = (function ({ children, remarkPlugins, rehypePlugins }) {
-    const [state, setState] = useState(null);
-    const mathContent = useMemo(() => {
-      const result = {
-        containsMath: false,
-        options: {
-          children,
-          remarkPlugins,
-        },
-      };
-      result.options.rehypePlugins = rehypePlugins?.map((rehypePlugin) =>
-        rehypePlugin !== MarkdownMathDetector
-          ? rehypePlugin
-          : state || [
-              MarkdownMathDetector,
-              {
-                onMath: () => (result.containsMath = true),
-              },
-            ],
-      );
-      return result;
-    }, [children, remarkPlugins, rehypePlugins, state]);
-    useEffect(() => {
-      if (!mathContent.containsMath || state) return;
-      let isActive = true;
-      if (!mathPluginsPromise) {
-        mathPluginsPromise = Promise.all([
-          import("rehype-katex"),
-          import("./MathStyles.js"),
-        ])
-          .then(([parameters]) => parameters.default)
-          .catch((error) => {
-            mathPluginsPromise = undefined;
-            throw error;
-          });
-      }
-      mathPluginsPromise.then(
-        (result) => {
-          if (isActive) {
-            setState(() => result);
-          }
-        },
-        (error) => console.error("Failed to load math renderer", error),
-      );
-      return () => {
-        isActive = false;
-      };
-    });
-    return mathContent.options;
-  })({
+  const markdownProps = useMarkdownProps({
     children,
     remarkPlugins,
     rehypePlugins,
@@ -120,35 +121,12 @@ const MathRenderer = (props) => {
   );
   return showNavbar ? (
     <Stack mt="4">
-      <Column
-        align="end"
-        justify="end"
-        gap="2"
-        textAlign="center"
-        mb="2"
-        responsiveRow
-      >
+      <MathBlockColumn>
         {navbarItem}
-        <Stack
-          layout="inline"
-          gap="1"
-          padding="0.5"
-          rounded="md"
-          shadow="sm"
-          ms="auto"
-          isolate
-          className="bg-gray-200 dark:bg-gray-800"
-        >
-          <Button
+        <MathBlockToolbar>
+          <CodeBlockButton
             data-element-id="code-block-preview-button"
             type="button"
-            rounded="md"
-            layout="inlineRow"
-            gap="1.5"
-            scale="xs"
-            padding="slim"
-            position="relative"
-            insetRing
             className={
               isRawShown
                 ? "bg-transparent ring-transparent"
@@ -160,17 +138,10 @@ const MathRenderer = (props) => {
             <span>
               <Trans id="rdUucN" /* Preview */ />
             </span>
-          </Button>
-          <Button
+          </CodeBlockButton>
+          <CodeBlockButton
             data-element-id="code-block-source-button"
             type="button"
-            rounded="md"
-            layout="inlineRow"
-            gap="1.5"
-            scale="xs"
-            padding="slim"
-            position="relative"
-            insetRing
             className={
               isRawShown
                 ? "bg-white dark:bg-gray-700 ring-gray-300 dark:ring-gray-600"
@@ -182,18 +153,11 @@ const MathRenderer = (props) => {
             <span>
               <Trans id="wdxz7K" /* Source */ />
             </span>
-          </Button>
-          <Button
+          </CodeBlockButton>
+          <CodeBlockButton
             data-element-id="code-block-copy-button"
             type="button"
-            rounded="md"
-            layout="inlineRow"
-            gap="1.5"
-            scale="xs"
-            padding="slim"
-            position="relative"
             variant="editor"
-            insetRing
             onClick={() => {
               setIsCopied(true);
               setTimeout(() => setIsCopied(false), 2e3);
@@ -212,19 +176,12 @@ const MathRenderer = (props) => {
             data-tooltip-place="top"
           >
             <CopyIcon className="w-4 h-4" />
-          </Button>
+          </CodeBlockButton>
           {onPinArtifact ? (
-            <Button
+            <CodeBlockButton
               data-element-id="code-block-pin-artifact-button"
               type="button"
-              rounded="md"
-              layout="inlineRow"
-              gap="1.5"
-              scale="xs"
-              padding="slim"
-              position="relative"
               variant="editor"
-              insetRing
               onClick={onPinArtifact}
               data-tooltip-id="global"
               data-tooltip-content={_({
@@ -232,21 +189,14 @@ const MathRenderer = (props) => {
               })}
               data-tooltip-place="top"
             >
-              <ReactIconsSingleGlyph className="w-4 h-4 scale-125" />
-            </Button>
+              <PreviewGlyph />
+            </CodeBlockButton>
           ) : null}
           {onUnpinArtifacts ? (
-            <Button
+            <CodeBlockButton
               data-element-id="code-block-unpin-artifact-button"
               type="button"
-              rounded="md"
-              layout="inlineRow"
-              gap="1.5"
-              scale="xs"
-              padding="slim"
-              position="relative"
               variant="editor"
-              insetRing
               onClick={onUnpinArtifacts}
               data-tooltip-id="global"
               data-tooltip-content={_({
@@ -254,12 +204,12 @@ const MathRenderer = (props) => {
               })}
               data-tooltip-place="top"
             >
-              <ReactIconsSingleGlyph className="w-4 h-4 scale-125" />
-            </Button>
+              <PreviewGlyph />
+            </CodeBlockButton>
           ) : null}
           {navbarTrailingActions}
-        </Stack>
-      </Column>
+        </MathBlockToolbar>
+      </MathBlockColumn>
       <div>
         {isRawShown ? (
           renderRawContentPreview

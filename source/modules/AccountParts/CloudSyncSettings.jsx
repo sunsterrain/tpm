@@ -1,4 +1,3 @@
-import { ChevronRightIcon } from "../icons/ChevronRightIcon.jsx";
 import { StackedDocumentsIcon } from "../icons/StackedDocumentsIcon.jsx";
 import { ModularGridIcon } from "../icons/ModularGridIcon.jsx";
 import { TrashIcon } from "../icons/TrashIcon.jsx";
@@ -23,23 +22,43 @@ import { DateTimeFormatting } from "../i18n/DateTimeFormatting.jsx";
 import { useSession } from "../Session.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { MenuItem } from "@headlessui/react";
-import { Stack } from "../components/ui/Stack.jsx";
+
 import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
-import { WrappingRow } from "../components/ui/WrappingRow.jsx";
+
 import { Text } from "../components/ui/Text.jsx";
 import { ErrorMessage } from "../components/ui/ErrorMessage.jsx";
 import { InlineRow } from "../components/ui/InlineRow.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
-import { Button } from "../components/ui/Button.jsx";
+
 import { LinkButton } from "../components/ui/LinkButton.jsx";
-import { MenuItemButton } from "../components/ui/MenuItemButton.jsx";
+
 import { DividedColumn } from "../components/common/DividedColumn.jsx";
 import { DarkIconBadge } from "../components/common/DarkIconBadge.jsx";
 import { Dropdown } from "../components/ui/Dropdown.jsx";
-import { MenuPanel } from "../components/ui/MenuPanel.jsx";
-import { MenuTrigger } from "../components/ui/MenuTrigger.jsx";
+
+import { AnchoredMenuPanel } from "../components/menus/AnchoredMenuPanel.jsx";
+import { DangerMenuItem } from "../components/buttons/DangerMenuItem.jsx";
+import { ExpandingRowButton } from "../components/buttons/ExpandingRowButton.jsx";
+import { MistPanel } from "../components/layout/MistPanel.jsx";
+import { SmallChevronRight } from "../components/icons/SmallChevronRight.jsx";
+import { SyncMenuButton } from "../components/buttons/SyncMenuButton.jsx";
+import { TinyGroupCaption } from "../components/text/TinyGroupCaption.jsx";
+import {
+  LastSyncText,
+  SettingsCloudSyncButton,
+  SettingsCloudSyncMenu,
+  SettingsCloudSyncPendingButton,
+  SettingsCloudSyncReviewUnsyncedButton,
+  StorageLimitTag,
+  StoredDataColumn,
+  StoredDataText,
+  SyncNowSection,
+  SyncStatusSection,
+  SyncUnavailableColumn,
+  WarningTriangleIconRow,
+} from "./CloudSyncSettingsElements.jsx";
 export function CloudSyncSettings({
   showKBTab,
   handleChangeType,
@@ -71,28 +90,14 @@ export function CloudSyncSettings({
   } = useSession();
   return (
     <Column gap="5">
-      <Column gap="5" padding="4" fill="mist" rounded="xl">
-        <Stack
-          layout="row"
-          gap="4"
-          alignSm="center"
-          justifySm="between"
-          className="flex-row"
-        >
+      <MistPanel gap="5">
+        <SyncStatusSection>
           <Column gap="2">
             <Paragraph leading="none" scale="base" weight="medium">
               <Trans id="moZ0VP" /* Sync Status */ />
             </Paragraph>
             {syncStats ? (
-              <Paragraph
-                flex
-                alignItems="center"
-                className="flex-wrap"
-                gap="1"
-                scale="xs"
-                extraClassName="text-slate-600 dark:text-slate-300"
-                layout="start"
-              >
+              <LastSyncText>
                 <SidebarIconButton className="w-3.5 h-3.5 text-green-600 dark:text-green-400" />
                 <Text hidden className="sm:inline-block">
                   <Trans id="uWx2ZP" /* Last sync */ />:
@@ -109,34 +114,18 @@ export function CloudSyncSettings({
                     )
                   </Text>
                 </span>
-              </Paragraph>
+              </LastSyncText>
             ) : (
               <Paragraph scale="xs" tone="bodyLight" layout="start">
                 <Trans id="JtXkID" /* Last sync: Never */ />
               </Paragraph>
             )}
           </Column>
-          <Stack ms="auto" layout="inline" rounded="md" align="stretch">
-            <Button
+          <SyncNowSection>
+            <SettingsCloudSyncButton
               data-element-id="settings-cloud-sync-button"
               onClick={sync}
               disabled={loading || syncLoading}
-              variant="solid"
-              rounded="lg"
-              weight="semibold"
-              layout="inlineCenter"
-              gap="1.5"
-              transition="colors"
-              scale="sm"
-              padding="narrow"
-              align="center"
-              truncate
-              antialiased
-              outlineOffset
-              h="9"
-              leading="5"
-              joined="start"
-              className="sm:px-3.5"
             >
               <RefreshIcon
                 className={joinClassNames(
@@ -145,87 +134,41 @@ export function CloudSyncSettings({
                 )}
               />
               <Trans id="lb_UU4" /* Sync now */ />
-            </Button>
+            </SettingsCloudSyncButton>
             <Dropdown position="relative">
-              <MenuTrigger
+              <SettingsCloudSyncMenu
                 data-element-id="settings-cloud-sync-menu-button"
                 disabled={loading || syncLoading}
-                variant="solid"
-                layout="inlineCenter"
-                box="9"
-                rounded="lg"
-                weight="semibold"
-                gap="1.5"
-                transition="colors"
-                scale="sm"
-                align="center"
-                antialiased
-                outlineOffset
-                leading="5"
-                joined="end"
-                squareAspect
-                sideLine="start"
-                className="data-[open]:bg-blue-600/75 border-black/40 disabled:border-black/5"
               >
                 <ChevronDownIcon className="w-4 h-4" />
-              </MenuTrigger>
-              <MenuPanel
+              </SettingsCloudSyncMenu>
+              <AnchoredMenuPanel
                 data-element-id="settings-cloud-sync-menu"
                 anchor="bottom end"
-                surface="popup"
-                placement="below"
-                rounded="panel"
-                padding="2"
-                anchorGap="4"
-                offset="1"
-                layer="50"
                 width="200"
               >
                 <MenuItem>
-                  <Button
+                  <SyncMenuButton
                     data-element-id="settings-cloud-sync-resync-menu-item"
                     onClick={reSyncEverything}
-                    menuFocus
-                    fullWidth
-                    rounded="tenPx"
-                    antialiased
-                    fixedSize
-                    scale="sm"
-                    layout="row"
-                    gap="2"
-                    truncate
-                    padding="slim"
-                    cursor="pointer"
-                    extraClassName="hover:bg-slate-900/20 active:bg-slate-900/25 dark:hover:bg-white/20 dark:active:bg-white/25"
                   >
                     <ShuffleIcon aria-hidden="true" className="w-4 h-4" />
                     <Trans id="Mchxz_" /* Resync everything */ />
-                  </Button>
+                  </SyncMenuButton>
                 </MenuItem>
                 <MenuItem>
-                  <MenuItemButton
+                  <DangerMenuItem
                     data-element-id="settings-cloud-sync-clear-menu-item"
                     onClick={() => setShowClearAllWarning(true)}
-                    variant="menuDanger"
-                    menuFocus
-                    rounded="tenPx"
-                    layout="row"
-                    gap="2"
-                    scale="sm"
-                    padding="slim"
-                    cursor="pointer"
-                    truncate
-                    antialiased
-                    fixedSize
                   >
                     <TrashIcon className="w-4 h-4" />
                     <Trans id="k_1j8x" /* Clear all storage */ />
-                  </MenuItemButton>
+                  </DangerMenuItem>
                 </MenuItem>
-              </MenuPanel>
+              </AnchoredMenuPanel>
             </Dropdown>
-          </Stack>
-        </Stack>
+          </SyncNowSection>
+        </SyncStatusSection>
         {syncStats && showSyncStorageStats ? (
           <Column gap="2">
             <Row gap="2" justify={cloudUser?.orgID ? undefined : "between"}>
@@ -266,12 +209,12 @@ export function CloudSyncSettings({
                     if (onSwitchToAccountSettings) {
                       onSwitchToAccountSettings();
                       setTimeout(() => {
-                        const element = document.getElementById(
+                        const elementById = document.getElementById(
                           "buy-more-cloud-storage",
                         );
-                        if (element) {
-                          element.open = true;
-                          element.scrollIntoView({
+                        if (elementById) {
+                          elementById.open = true;
+                          elementById.scrollIntoView({
                             behavior: "smooth",
                             block: "start",
                           });
@@ -306,17 +249,7 @@ export function CloudSyncSettings({
               <ErrorMessage>{syncError}</ErrorMessage>
             ) : null}
             {syncDetails.unsyncedChats?.length ? (
-              <WrappingRow
-                align="center"
-                gapX="3"
-                gapY="2"
-                rounded="xl"
-                bordered
-                line="danger"
-                fill="danger"
-                padding="3"
-                extraClassName="dark:border-red-500/30 dark:bg-red-500/10"
-              >
+              <WarningTriangleIconRow>
                 <WarningTriangleIcon className="w-5 h-5 shrink-0 text-red-500" />
                 <div className="flex-1 min-w-[12rem]">
                   <Paragraph scale="sm" weight="semibold" tone="dangerInk">
@@ -333,7 +266,7 @@ export function CloudSyncSettings({
                     />
                   </p>
                 </div>
-                <Button
+                <SettingsCloudSyncReviewUnsyncedButton
                   data-element-id="settings-cloud-sync-review-unsynced-button"
                   type="button"
                   onClick={() => {
@@ -341,44 +274,29 @@ export function CloudSyncSettings({
                       new CustomEvent("open-unsynced-chats"),
                     );
                   }}
-                  rounded="lg"
-                  weight="semibold"
-                  transition="colors"
-                  scale="xs"
-                  padding="compact"
-                  noShrink
-                  outlineOffset
-                  ring
-                  variant="red"
-                  outlineWidth="2"
                 >
                   <Trans id="5k0NLb" /* Review */ />
-                </Button>
-              </WrappingRow>
+                </SettingsCloudSyncReviewUnsyncedButton>
+              </WarningTriangleIconRow>
             ) : null}
             {!syncLoading && syncError && syncDetails.pendingChangesCount ? (
-              <Button
+              <SettingsCloudSyncPendingButton
                 data-element-id="settings-cloud-sync-pending-button"
                 onClick={() => {
                   sync();
                 }}
-                scale="xs"
-                outlineOffset
-                w="fit"
-                underlineOnHover
-                className="text-orange-600 dark:text-orange-500 focus-visible:outline-orange-600"
               >
                 {"⚠️ "}
                 {syncDetails.pendingChangesCount}{" "}
                 <Trans
                   id="MOzDZS" /* pending changes(s) are not synced yet. Click to sync. */
                 />
-              </Button>
+              </SettingsCloudSyncPendingButton>
             ) : null}
           </Column>
         ) : null}
         {syncDetails.blobUploadStatus?.pending ? (
-          <Column tone="warning" textSize="xs" textAlign="start" gap="2">
+          <SyncUnavailableColumn>
             <span>
               <Trans
                 id="tf7iKV"
@@ -398,29 +316,19 @@ export function CloudSyncSettings({
                 />
               </span>
             ) : null}
-          </Column>
+          </SyncUnavailableColumn>
         ) : null}
-      </Column>
+      </MistPanel>
       {syncStats ? (
-        <Column gap="5" px="4" py="2" fill="mist" rounded="xl">
-          <Paragraph
-            leading="none"
-            className="pt-2"
-            scale="base"
-            weight="medium"
-          >
+        <StoredDataColumn>
+          <StoredDataText>
             <Trans id="e8D3h2" /* Stored Data */ />
-          </Paragraph>
+          </StoredDataText>
           <Column gap="4">
             <div>
-              <Paragraph
-                tone="soft"
-                weight="medium"
-                scale="tiny"
-                tracking="tight"
-              >
+              <TinyGroupCaption>
                 <Trans id="a8bOgs" /* CLOUD DATA */ />
-              </Paragraph>
+              </TinyGroupCaption>
               <DividedColumn>
                 {[
                   {
@@ -467,17 +375,11 @@ export function CloudSyncSettings({
                     !syncError &&
                     limitUsageBytes > 0;
                   return (
-                    <Button
+                    <ExpandingRowButton
                       data-element-id="settings-cloud-sync-data-type-button"
                       data-element-key={item.value}
                       disabled={loading}
                       onClick={() => handleChangeType(item.value)}
-                      variant="ghost"
-                      layout="rowBetween"
-                      gap="2"
-                      transition="all"
-                      padding="slim"
-                      className="-mx-2 hover:rounded-lg"
                       key={item.value}
                     >
                       <InlineRow gap="2">
@@ -499,50 +401,32 @@ export function CloudSyncSettings({
                               {LocalizedFileSizeFormatter(limitUsageBytes)}
                             </span>
                             {cloudUser?.orgID ? null : (
-                              <Text
-                                scale="xs"
-                                fill="slateGlass"
-                                rounded="md"
-                                px="1.5"
-                                py="0.5"
-                                extraClassName="text-slate-600 dark:text-slate-300"
-                              >
+                              <StorageLimitTag>
                                 {syncStats.limitUsageBytes > 0
                                   ? numberFormat.format(
                                       limitUsageBytes /
                                         syncStats.limitUsageBytes,
                                     )
                                   : numberFormat2.format(0)}
-                              </Text>
+                              </StorageLimitTag>
                             )}
                           </>
                         ) : null}
-                        <ChevronRightIcon className="w-3.5 h-3.5 shrink-0" />
+                        <SmallChevronRight />
                       </InlineRow>
-                    </Button>
+                    </ExpandingRowButton>
                   );
                 })}
               </DividedColumn>
             </div>
             <div>
-              <Paragraph
-                tone="soft"
-                weight="medium"
-                scale="tiny"
-                tracking="tight"
-              >
+              <TinyGroupCaption>
                 <Trans id="lM3ekR" /* OTHERS */ />
-              </Paragraph>
+              </TinyGroupCaption>
               <DividedColumn>
-                <Button
+                <ExpandingRowButton
                   data-element-id="settings-cloud-sync-shared-links-button"
                   onClick={() => setShowSharedLinksManagement(true)}
-                  variant="ghost"
-                  layout="rowBetween"
-                  gap="2"
-                  transition="all"
-                  padding="slim"
-                  className="-mx-2 hover:rounded-lg"
                 >
                   <InlineRow gap="2">
                     <DarkIconBadge>
@@ -553,18 +437,12 @@ export function CloudSyncSettings({
                     </span>
                   </InlineRow>
                   <InlineRow tone="bodyLight" gap="2">
-                    <ChevronRightIcon className="w-3.5 h-3.5 shrink-0" />
+                    <SmallChevronRight />
                   </InlineRow>
-                </Button>
-                <Button
+                </ExpandingRowButton>
+                <ExpandingRowButton
                   data-element-id="settings-cloud-sync-recently-deleted-button"
                   onClick={() => setShowRecentlyDeleted(true)}
-                  variant="ghost"
-                  layout="rowBetween"
-                  gap="2"
-                  transition="all"
-                  padding="slim"
-                  className="-mx-2 hover:rounded-lg"
                 >
                   <InlineRow gap="2">
                     <DarkIconBadge>
@@ -575,13 +453,13 @@ export function CloudSyncSettings({
                     </span>
                   </InlineRow>
                   <InlineRow tone="bodyLight" gap="2">
-                    <ChevronRightIcon className="w-3.5 h-3.5 shrink-0" />
+                    <SmallChevronRight />
                   </InlineRow>
-                </Button>
+                </ExpandingRowButton>
               </DividedColumn>
             </div>
           </Column>
-        </Column>
+        </StoredDataColumn>
       ) : null}
     </Column>
   );

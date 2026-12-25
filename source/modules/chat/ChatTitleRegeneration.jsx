@@ -4,8 +4,9 @@ import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { useState } from "react";
 import { RefreshIcon } from "../ChatStorage.jsx";
-import { IconButton } from "../components/ui/IconButton.jsx";
+
 import { Text } from "../components/ui/Text.jsx";
+import { RegenerateTitleButton } from "../components/icons/RegenerateTitleButton.jsx";
 function ChatTitleRegeneration({
   chatTitle,
   onRegenerateTitleClicked,
@@ -40,7 +41,7 @@ function ChatTitleRegeneration({
           </i>
         )}
       </Text>
-      <IconButton
+      <RegenerateTitleButton
         data-element-id="chat-header-regenerate-title-button"
         aria-label={i18n._({
           id: "X6WaFo" /* Regenerate title */,
@@ -52,22 +53,13 @@ function ChatTitleRegeneration({
         onClick={handleClick}
         disabled={isDisabled}
         aria-busy={isDisabled}
-        fadedWhenDisabled
-        blockedWhenDisabled
-        disabledFill="clear"
-        box="square"
-        rounded="lg"
-        extraClassName="hover:bg-slate-900/10 dark:hover:bg-white/10 active:bg-slate-900/15 dark:active:bg-white/15"
-        transition="colors"
-        layout="rowCenter"
-        gap="1.5"
       >
         {isDisabled ? (
           <LoadingSpinner className="w-4 h-4" />
         ) : (
           <RefreshIcon className="w-4 h-4" />
         )}
-      </IconButton>
+      </RegenerateTitleButton>
     </div>
   );
 }

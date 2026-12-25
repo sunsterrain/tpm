@@ -1,13 +1,19 @@
-import { FolderOptionIcon, FolderDepthLines } from "../ChatPage.jsx";
+import { joinClassNames } from "../ui/joinClassNames.jsx";
+import { FolderDepthLines } from "../ChatPage.jsx";
 import { localizeExamplesFolderTitle } from "../chat/ExamplesFolderLocalization.jsx";
 import { AppDialog } from "../Dialog.jsx";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { Column } from "../components/ui/Column.jsx";
-import { IconButton } from "../components/ui/IconButton.jsx";
+
 import { Text } from "../components/ui/Text.jsx";
 import { InlineRow } from "../components/ui/InlineRow.jsx";
-import { Box } from "../components/ui/Box.jsx";
+
+import { FolderChoiceIcon } from "../components/icons/FolderChoiceIcon.jsx";
+import {
+  FolderSelectItem,
+  FolderSelectRootButton,
+} from "./FolderSelectDialogElements.jsx";
 export function FolderSelectDialog({
   open,
   setOpen,
@@ -34,29 +40,23 @@ export function FolderSelectDialog({
         className="max-h-[calc(100vh-400px)]"
         overflow="yAuto"
       >
-        <IconButton
+        <FolderSelectRootButton
           data-element-id="folder-select-root-button"
-          className="hover:bg-gray-300 hover:dark:bg-gray-700 duration-300"
-          rounded="md"
-          align="start"
           onClick={() => updateOpen("ROOT")}
         >
           <InlineRow fullWidth className="space-x-2">
-            <FolderOptionIcon className="w-6 h-6 shrink-0" />
+            <FolderChoiceIcon />
             <Text truncate minZero>
               <Trans id="8uJpao" /* (Root) */ />
             </Text>
           </InlineRow>
-        </IconButton>
+        </FolderSelectRootButton>
         {folders.map((folder) => {
           const isDisabled = excludedFolderIDs.includes(folder.id);
           return (
-            <Box
+            <FolderSelectItem
               data-element-id="folder-select-item"
               data-element-key={folder.id}
-              position="relative"
-              fill="white"
-              className="sticky dark:bg-zinc-950"
               style={{
                 top: `${40 * folder.depth}px`,
               }}
@@ -66,9 +66,7 @@ export function FolderSelectDialog({
               <button
                 data-element-id="folder-select-folder-button"
                 disabled={isDisabled}
-                className={(function (...args) {
-                  return args.filter(Boolean).join(" ");
-                })(
+                className={joinClassNames(
                   "duration-300 py-2 pe-2 rounded-md text-start relative w-full",
                   isDisabled
                     ? "opacity-50 cursor-not-allowed"
@@ -84,7 +82,7 @@ export function FolderSelectDialog({
                 }}
               >
                 <InlineRow fullWidth className="space-x-2">
-                  <FolderOptionIcon className="w-6 h-6 shrink-0" />
+                  <FolderChoiceIcon />
                   <Text truncate minZero>
                     {localizeExamplesFolderTitle(folder) ||
                       i18n._({
@@ -93,7 +91,7 @@ export function FolderSelectDialog({
                   </Text>
                 </InlineRow>
               </button>
-            </Box>
+            </FolderSelectItem>
           );
         })}
       </Column>

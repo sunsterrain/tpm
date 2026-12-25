@@ -4,9 +4,13 @@ import "../MessageContent.jsx";
 import { getMessageText } from "../ChatUtilities.jsx";
 import { Trans } from "@lingui/react";
 import { Text } from "../components/ui/Text.jsx";
-import { Box } from "../components/ui/Box.jsx";
-import { Button } from "../components/ui/Button.jsx";
-import { SummaryLine } from "../components/ui/SummaryLine.jsx";
+
+import { ThinkingSummary } from "../components/text/ThinkingSummary.jsx";
+import {
+  ThinkingBlockCollapseButton,
+  ThinkingSideLine,
+  ThinkingText,
+} from "./ThinkingBlockViewElements.jsx";
 export function ThinkingBlockView({
   durationSeconds,
   content,
@@ -21,18 +25,13 @@ export function ThinkingBlockView({
       data-element-id="thinking-block"
       className="text-slate-900 dark:text-white mb-4 scroll-mt-32"
     >
-      <SummaryLine
+      <ThinkingSummary
         data-element-id="thinking-block-toggle-button"
         onClick={(event) => {
           event.preventDefault();
           setIsOpen((previousIsOpen) => !previousIsOpen);
         }}
-        layout="inlineRow"
-        tone="captionGray"
         scale="sm"
-        gap="1"
-        italic
-        cursor="pointer"
       >
         <Text underlineOnHover layout="rowStart" gap="2">
           {durationSeconds ? (
@@ -55,9 +54,9 @@ export function ThinkingBlockView({
         >
           <ChevronDownIcon className="w-4 h-4" />
         </span>
-      </SummaryLine>
-      <Box tone="body" position="relative" ps="4" italic sideLine="startThick">
-        <Button
+      </ThinkingSummary>
+      <ThinkingText>
+        <ThinkingBlockCollapseButton
           data-element-id="thinking-block-collapse-button"
           type="button"
           tabIndex={-1}
@@ -70,20 +69,11 @@ export function ThinkingBlockView({
               });
             });
           }}
-          cursor="pointer"
-          position="absolute"
-          edges="row"
-          className="group/thinking-border -start-2.5 w-4"
         >
-          <Text
-            position="absolute"
-            edges="row"
-            transition="colors"
-            className="start-2 w-0.5 group-hover/thinking-border:bg-gray-400 dark:group-hover/thinking-border:bg-gray-500"
-          />
-        </Button>
+          <ThinkingSideLine />
+        </ThinkingBlockCollapseButton>
         {renderTextContent(getMessageText(content))}
-      </Box>
+      </ThinkingText>
     </details>
   );
 }

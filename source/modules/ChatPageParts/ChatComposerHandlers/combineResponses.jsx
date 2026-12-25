@@ -60,7 +60,7 @@ export function combineResponses(
     messageUUID,
     getErrorMessage,
   });
-  const handleMessagesMessageUUIDResult = handleMessagesMessageUUID({
+  const historyMessages = handleMessagesMessageUUID({
     messages,
     messageUUID,
     finalizePrompt: trimmed2,
@@ -70,7 +70,7 @@ export function combineResponses(
     agentID: fallbackCharacter?.id,
     pluginUUIDs: pluginsInUse.map((item) => item.uuid),
     generationParams: activeModelParameters,
-    historyMessages: handleMessagesMessageUUIDResult,
+    historyMessages,
     contextVariables: {
       chatID,
     },

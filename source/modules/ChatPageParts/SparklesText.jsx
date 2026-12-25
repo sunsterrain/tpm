@@ -11,13 +11,13 @@ export function SparklesText({
   sparklesCount = 10,
   ...rest
 }) {
-  const [items, setItems] = useState([]);
+  const [sparkles, setSparkles] = useState([]);
   useEffect(() => {
     const createSparkle = () => {
       const left = `${100 * Math.random()}%`;
       const top = `${100 * Math.random()}%`;
       const first = Math.random() > 0.5 ? colors.first : colors.second;
-      const amount = 2 * Math.random();
+      const delay = 2 * Math.random();
       const scale = +Math.random() + 0.3;
       const lifespan = 10 * Math.random() + 5;
       return {
@@ -25,12 +25,12 @@ export function SparklesText({
         x: left,
         y: top,
         color: first,
-        delay: amount,
+        delay,
         scale,
         lifespan,
       };
     };
-    setItems(
+    setSparkles(
       Array.from(
         {
           length: sparklesCount,
@@ -38,8 +38,8 @@ export function SparklesText({
         createSparkle,
       ),
     );
-    const setIntervalResult = setInterval(() => {
-      setItems((previousItems) =>
+    const intervalID = setInterval(() => {
+      setSparkles((previousItems) =>
         previousItems.map((previousItem) =>
           previousItem.lifespan <= 0
             ? createSparkle()
@@ -50,7 +50,7 @@ export function SparklesText({
         ),
       );
     }, 100);
-    return () => clearInterval(setIntervalResult);
+    return () => clearInterval(intervalID);
   }, [colors.first, colors.second, sparklesCount]);
   return (
     <div
@@ -62,8 +62,8 @@ export function SparklesText({
       }}
     >
       <Text position="relative" inlineBlock>
-        {items.map((item) => (
-          <Sparkle {...item} key={item.id} />
+        {sparkles.map((sparkle) => (
+          <Sparkle {...sparkle} key={sparkle.id} />
         ))}
         <strong>{text}</strong>
       </Text>

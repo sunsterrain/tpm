@@ -25,8 +25,8 @@ export const normalizeFolderOrder = (items) => {
       set.add(item.id);
     }
   });
-  return orderedFolders.map((item, index) => ({
-    ...item,
+  return orderedFolders.map((orderedFolder, index) => ({
+    ...orderedFolder,
     order: index,
   }));
 };

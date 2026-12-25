@@ -54,8 +54,7 @@ class AuthenticationRequiredError extends Error {
   }
 }
 class MCPClientError extends Error {}
-import { createMCPClient } from "./ModelResponseParts/MCPClient.jsx";
-const MCPClient = createMCPClient();
+import { MCPClient } from "./ModelResponseParts/MCPClient.jsx";
 const MAX_SERVER_HTTP_ACTION_RESPONSE_BYTES = 0xa00000;
 const readServerResponseTextWithinLimit = async (response) => {
   if (!response.body) return "";
@@ -175,12 +174,12 @@ class PollAbortedError extends Error {
 }
 const wait = (delayMs, element) =>
   new Promise((resolve, reject) => {
-    const setTimeoutResult = setTimeout(() => {
+    const timeoutID = setTimeout(() => {
       element?.removeEventListener("abort", handleReject);
       resolve();
     }, delayMs);
     const handleReject = () => {
-      clearTimeout(setTimeoutResult);
+      clearTimeout(timeoutID);
       reject(new PollAbortedError("Poll aborted during wait"));
     };
     element?.addEventListener("abort", handleReject, {
@@ -343,7 +342,7 @@ class UnsupportedPluginModelError extends Error {}
 const getCreatedFileRefs = (createdFiles) =>
   Array.isArray(createdFiles)
     ? createdFiles
-        .filter((item) => item?.type === ATTACHMENT_REF_TYPE)
+        .filter((createdFile) => createdFile?.type === ATTACHMENT_REF_TYPE)
         .map(({ type, id }) => ({
           type,
           id,
@@ -358,11 +357,9 @@ const parseContentBlocksHTTPResponse = (json) => {
     );
   }
 };
-import { createModelResponseGenerator } from "./ModelResponseParts/ModelResponseGenerator.jsx";
-const ModelResponseGenerator = createModelResponseGenerator();
+import { ModelResponseGenerator } from "./ModelResponseParts/ModelResponseGenerator.jsx";
 const BLOB_CACHE = {};
-import { createRemoteModelResponseGenerator } from "./ModelResponseParts/RemoteModelResponseGenerator.jsx";
-const RemoteModelResponseGenerator = createRemoteModelResponseGenerator();
+import { RemoteModelResponseGenerator } from "./ModelResponseParts/RemoteModelResponseGenerator.jsx";
 function getPluginSandboxCSP(networkAccess) {
   return networkAccess
     ? ""
@@ -412,7 +409,7 @@ function getWrapper() {
   iframe.title = iframe.name;
   iframe.sandbox = "allow-scripts allow-modals";
   iframe.style.display = "none";
-  const set = new Set();
+  const clients = new Set();
   const promise = new Promise((resolve, reject) => {
     resolve2 = resolve;
     reject2 = reject;
@@ -421,17 +418,16 @@ function getWrapper() {
   const result = {
     iframe,
     ready: promise,
-    clients: set,
+    clients,
     destroy() {
       const sandboxErrorResult = sandboxError(
         "Plugin sandbox wrapper was removed or reloaded.",
       );
-      for (const item of (mutationObserver.disconnect(),
-      (iframe.onload = null),
-      (iframe.onerror = null),
-      reject2(sandboxErrorResult),
-      [...set]))
-        item.fail(sandboxErrorResult);
+      mutationObserver.disconnect();
+      iframe.onload = null;
+      iframe.onerror = null;
+      reject2(sandboxErrorResult);
+      for (const item of [...clients]) item.fail(sandboxErrorResult);
       iframe.remove();
       if (sharedWrapper === result) {
         sharedWrapper = null;
@@ -578,18 +574,19 @@ const persistHydratedBlobID = async ({ pluginUUID, localBlobID }) => {
   const items =
     (await getAppStorage().get(INSTALLED_PLUGINS_STORAGE_KEY)) || [];
   let hasChanged = false;
-  const mapped = items.map((item) =>
-    item.uuid !== pluginUUID || item?.skill?.localBlobID === localBlobID
-      ? item
-      : ((hasChanged = true),
-        {
-          ...item,
-          skill: {
-            ...item.skill,
-            localBlobID,
-          },
-        }),
-  );
+  const mapped = items.map((item) => {
+    if (item.uuid !== pluginUUID || item?.skill?.localBlobID === localBlobID) {
+      return item;
+    }
+    hasChanged = true;
+    return {
+      ...item,
+      skill: {
+        ...item.skill,
+        localBlobID,
+      },
+    };
+  });
   if (hasChanged) {
     await getAppStorage().set(INSTALLED_PLUGINS_STORAGE_KEY, mapped);
     window.dispatchEvent(new Event(PLUGINS_UPDATED_EVENT));

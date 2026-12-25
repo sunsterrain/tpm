@@ -2,18 +2,24 @@ import { ShareIcon } from "../../icons/ShareIcon.jsx";
 import { CloseIcon } from "../../icons/CloseIcon.jsx";
 import "../SkillArchiveUploader.jsx";
 import { formatBytes } from "../../ChatUtilities.jsx";
-import { ArchiveDownloadIcon } from "../SkillInstallationDialog.jsx";
+
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import { useRef, useState } from "react";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Column } from "../../components/ui/Column.jsx";
-import { Row } from "../../components/ui/Row.jsx";
+
 import { Text } from "../../components/ui/Text.jsx";
 import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { HiddenInput } from "../../components/common/HiddenInput.jsx";
-import { LinkButton } from "../../components/ui/LinkButton.jsx";
-import { Button } from "../../components/ui/Button.jsx";
+
+import { SkillSelectionLink } from "../../components/buttons/SkillSelectionLink.jsx";
+import {
+  ChangeRow,
+  SkillArchiveIcon,
+  SkillFileName,
+  SkillsZipRemoveButton,
+} from "./SkillsZipFileInputElements.jsx";
 export function SkillsZipFileInput({ file, setFile, disabled }) {
   const { _ } = useLingui();
   const inputRef = useRef(null);
@@ -56,37 +62,23 @@ export function SkillsZipFileInput({ file, setFile, disabled }) {
         onChange={(event) => selectZipFile(event.target.files)}
       />
       {file ? (
-        <Row
-          gap="3"
-          rounded="xl"
-          bordered
-          line="slateGlass"
-          fill="mist"
-          px="3"
-          py="2.5"
-        >
-          <ArchiveDownloadIcon className="w-5 h-5 shrink-0 text-slate-600 dark:text-slate-300" />
+        <ChangeRow>
+          <SkillArchiveIcon />
           <Stack minZero grow>
-            <Paragraph scale="sm" weight="medium" tone="strong" truncate>
-              {file.name}
-            </Paragraph>
+            <SkillFileName>{file.name}</SkillFileName>
             <Paragraph scale="xs" tone="soft">
               {formatBytes(file.size)}
             </Paragraph>
           </Stack>
-          <LinkButton
+          <SkillSelectionLink
             data-element-id="skills-zip-change-button"
             type="button"
             onClick={handleClick}
             disabled={disabled}
-            variant="linkSoft"
-            weight="medium"
-            scale="xs"
-            className="disabled:opacity-50"
           >
             <Trans id="o-XJ9D" /* Change */ />
-          </LinkButton>
-          <Button
+          </SkillSelectionLink>
+          <SkillsZipRemoveButton
             data-element-id="skills-zip-remove-button"
             type="button"
             onClick={() => setFile(null)}
@@ -98,15 +90,10 @@ export function SkillsZipFileInput({ file, setFile, disabled }) {
             data-tooltip-content={_({
               id: "cILfnJ" /* Remove file */,
             })}
-            tone="soft"
-            rounded="md"
-            padding="icon"
-            fadedWhenDisabled
-            className="hover:bg-slate-200 dark:hover:bg-white/10"
           >
             <CloseIcon className="w-4 h-4" />
-          </Button>
-        </Row>
+          </SkillsZipRemoveButton>
+        </ChangeRow>
       ) : (
         <button
           data-element-id="skills-zip-choose-button"

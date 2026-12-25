@@ -32,9 +32,9 @@ const fetchPluginFromGithub = async (githubURL, pluginOverrides) => {
             },
           },
         ).then(async (response) => {
-          const data = await response.json();
-          if (!data.download_url) throw Error(`Failed to fetch ${codeFile}`);
-          return data.download_url;
+          const json = await response.json();
+          if (!json.download_url) throw Error(`Failed to fetch ${codeFile}`);
+          return json.download_url;
         })
       : `https://raw.githubusercontent.com/${repositoryPath}${resolvedBranchPath}/${codeFile}?time=${Date.now()}`;
   const [pluginFunction, overviewMarkdown, code] = await Promise.all([

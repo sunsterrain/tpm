@@ -47,17 +47,17 @@ export async function formatExecutionError({
     typeof code == "string"
   ) {
     try {
-      const handleCodeFunctionBodyResult = await handleCodeFunctionBody({
+      const codeFunctionBody = await handleCodeFunctionBody({
         code,
         functionBody: true,
       });
-      if (handleCodeFunctionBodyResult) {
+      if (codeFunctionBody) {
         items.push(
-          `Additional parser diagnostic: ${handleCodeFunctionBodyResult.message}`,
-          `Submitted code, line ${handleCodeFunctionBodyResult.line}, column ${handleCodeFunctionBodyResult.column}`,
+          `Additional parser diagnostic: ${codeFunctionBody.message}`,
+          `Submitted code, line ${codeFunctionBody.line}, column ${codeFunctionBody.column}`,
           handleCodeLine({
             code,
-            ...handleCodeFunctionBodyResult,
+            ...codeFunctionBody,
           }),
         );
       }

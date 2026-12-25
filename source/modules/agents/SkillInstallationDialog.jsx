@@ -1,12 +1,12 @@
 import { LabeledCheckbox } from "../ui/LabeledCheckbox.jsx";
 import { AlertCircleIcon } from "../icons/AlertCircleIcon.jsx";
-import { SparkleHexagonIcon } from "../icons/SparkleHexagonIcon.jsx";
+
 import { SidebarIconButton } from "../ui/SidebarIconButton.jsx";
 import { StyledTextInput } from "../ui/StyledTextInput.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { Trans, useLingui } from "@lingui/react";
-import { PlusIcon } from "../ChatStorage.jsx";
+
 import "../icons/ReactIconsLargeSolidPack.jsx";
 import { formatBytes } from "../ChatUtilities.jsx";
 function SkillInstallationDialog({
@@ -24,15 +24,7 @@ function SkillInstallationDialog({
   const matches = totalCount > 1;
   const installCurrent = Math.min((completedCount || 0) + 1, installCount);
   return (
-    <Stack
-      layout="columnReverse"
-      line="slateGlass"
-      gap="2"
-      pt="4"
-      borderTop
-      responsiveRow
-      justifySm="end"
-    >
+    <SkillInstallActions>
       <ThemedButton
         data-element-id="add-skill-cancel-button"
         type="button"
@@ -64,7 +56,7 @@ function SkillInstallationDialog({
           {installing ? (
             <LoadingSpinner className="text-white" />
           ) : (
-            <PlusIcon className="w-4 h-4 shrink-0" />
+            <SmallPlusIcon />
           )}
           <Text nowrap>
             {installing ? (
@@ -104,38 +96,19 @@ function SkillInstallationDialog({
           </Text>
         </ThemedButton>
       )}
-    </Stack>
+    </SkillInstallActions>
   );
 }
 function SkillInstallationDialogView({ children }) {
-  return (
-    <Text
-      tone="heading"
-      layout="inlineRow"
-      fill="glassStrong"
-      line="slateGlass"
-      scale="xs"
-      rounded="full"
-      px="2"
-      py="0.5"
-      border
-    >
-      {children}
-    </Text>
-  );
+  return <SkillHeadingPill>{children}</SkillHeadingPill>;
 }
 function SkillUrlInput({ url, setUrl, disabled }) {
   const { _ } = useLingui();
   return (
     <Column gap="1.5">
-      <FieldLabel
-        htmlFor="add-skill-github-url"
-        scale="sm"
-        weight="medium"
-        className="text-slate-800 dark:text-slate-200"
-      >
+      <GitHubRepoOrFolderLabel htmlFor="add-skill-github-url">
         <Trans id="tVCa6I" /* GitHub repo or folder */ />
-      </FieldLabel>
+      </GitHubRepoOrFolderLabel>
       <StyledTextInput
         data-element-id="skills-add-github-url-input"
         id="add-skill-github-url"
@@ -171,11 +144,27 @@ import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { WrappingRow } from "../components/ui/WrappingRow.jsx";
-import { FieldLabel } from "../components/ui/FieldLabel.jsx";
+
 import { GreenCard } from "../components/common/GreenCard.jsx";
-import { LinkButton } from "../components/ui/LinkButton.jsx";
+
 import { StrokePath } from "../components/ui/StrokePath.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
+import { ClampedItemDescription } from "../components/text/ClampedItemDescription.jsx";
+import { SkillSelectionLink } from "../components/buttons/SkillSelectionLink.jsx";
+import { SmallPlusIcon } from "../components/icons/SmallPlusIcon.jsx";
+import { TruncatedTitle } from "../components/text/TruncatedTitle.jsx";
+import { WrappingBaselineRow } from "../components/layout/WrappingBaselineRow.jsx";
+import {
+  GitHubRepoOrFolderLabel,
+  ReadyToInstallRow,
+  SkillHeadingPill,
+  SkillInstallActions,
+  SkillInstallationDialogSidebarIconButton,
+  SkillListIcon,
+  SkillPreviewIcon,
+  SkillSelectionError,
+  SkillsSelectionItem,
+} from "./SkillInstallationDialogElements.jsx";
 function SkillPreview({ preview }) {
   const { catalogueEntry, repackagedBlob, resourceZipSize } = preview;
   const skill = catalogueEntry?.skill || {};
@@ -184,21 +173,14 @@ function SkillPreview({ preview }) {
     : repackagedBlob?.size;
   return (
     <GreenCard>
-      <Row
-        gap="1.5"
-        textSize="xs"
-        weight="semibold"
-        caps
-        className="text-green-700 dark:text-green-400"
-        mb="3"
-      >
+      <ReadyToInstallRow>
         <SidebarIconButton className="w-4 h-4" />
         <Trans id="33bEjA" /* Ready to install */ />
-      </Row>
+      </ReadyToInstallRow>
       <Row gap="3" align="none">
-        <SparkleHexagonIcon className="w-9 h-9 shrink-0 text-slate-600 dark:text-slate-300 mt-0.5" />
+        <SkillPreviewIcon />
         <Stack minZero grow space="1.5">
-          <Row className="items-baseline" gap="2" wrapItems align="none">
+          <WrappingBaselineRow>
             <Text weight="semibold" tone="strong" truncate>
               {catalogueEntry.title}
             </Text>
@@ -207,7 +189,7 @@ function SkillPreview({ preview }) {
                 {skill.name}
               </Text>
             ) : null}
-          </Row>
+          </WrappingBaselineRow>
           {skill.description ? (
             <Paragraph tone="label" scale="sm" breakWords>
               {skill.description}
@@ -250,15 +232,7 @@ function SkillPreviewList({
   return (
     <GreenCard>
       <SplitRow gap="3" mb="3">
-        <Stack
-          caps
-          layout="row"
-          align="center"
-          gap="1.5"
-          textSize="xs"
-          weight="semibold"
-          className="text-green-700 dark:text-green-400"
-        >
+        <SkillInstallationDialogSidebarIconButton>
           <SidebarIconButton className="w-4 h-4" />
           <Trans
             id="cydPNE"
@@ -266,8 +240,8 @@ function SkillPreviewList({
               0: previews.length,
             }}
           />
-        </Stack>
-        <LinkButton
+        </SkillInstallationDialogSidebarIconButton>
+        <SkillSelectionLink
           data-element-id="skills-selection-toggle-all-button"
           type="button"
           onClick={() => {
@@ -278,18 +252,14 @@ function SkillPreviewList({
             }
           }}
           disabled={disabled}
-          variant="linkSoft"
-          weight="medium"
-          scale="xs"
           noShrink
-          className="disabled:opacity-50"
         >
           {matches ? (
             <Trans id="U-R4tW" /* Deselect all */ />
           ) : (
             <Trans id="wgNoIs" /* Select all */ />
           )}
-        </LinkButton>
+        </SkillSelectionLink>
       </SplitRow>
       <Column as="ul" gap="2">
         {previews.map((preview) => {
@@ -303,18 +273,10 @@ function SkillPreviewList({
           const _ = skill.name && completedNames2.has(skill.name);
           const name2 = skill.name && failedName === skill.name;
           return (
-            <Row
+            <SkillsSelectionItem
               as="li"
               data-element-id="skills-selection-item"
               data-element-key={skill.name}
-              rounded="lg"
-              bordered
-              line="slateGlass"
-              fill="white"
-              className="dark:bg-white/[0.04]"
-              padding="3"
-              align="start"
-              gap="3"
               key={skill.name || catalogueEntry.id}
             >
               <CenteredRow pt="0.5" box="6" noShrink>
@@ -343,35 +305,35 @@ function SkillPreviewList({
                     onChange={() => {
                       const name = skill.name;
                       setSelectedNames((previousSelectedNames) => {
-                        const set = new Set(previousSelectedNames);
-                        if (set.has(name)) {
-                          set.delete(name);
+                        const previousSelectedNamesSet = new Set(
+                          previousSelectedNames,
+                        );
+                        if (previousSelectedNamesSet.has(name)) {
+                          previousSelectedNamesSet.delete(name);
                         } else {
-                          set.add(name);
+                          previousSelectedNamesSet.add(name);
                         }
-                        return set;
+                        return previousSelectedNamesSet;
                       });
                     }}
                     disabled={disabled}
                   />
                 )}
               </CenteredRow>
-              <SparkleHexagonIcon className="w-7 h-7 shrink-0 text-slate-600 dark:text-slate-300 mt-0.5" />
+              <SkillListIcon />
               <Stack minZero grow space="1">
-                <Row className="items-baseline" gap="2" wrapItems align="none">
-                  <Text weight="semibold" scale="sm" tone="strong" truncate>
-                    {catalogueEntry.title}
-                  </Text>
+                <WrappingBaselineRow>
+                  <TruncatedTitle>{catalogueEntry.title}</TruncatedTitle>
                   {skill.name ? (
                     <Text scale="xs" tone="soft" mono>
                       {skill.name}
                     </Text>
                   ) : null}
-                </Row>
+                </WrappingBaselineRow>
                 {skill.description ? (
-                  <Paragraph scale="xs" tone="body" breakWords lineClamp="2">
+                  <ClampedItemDescription>
                     {skill.description}
-                  </Paragraph>
+                  </ClampedItemDescription>
                 ) : null}
                 {size ? (
                   <WrappingRow gap="1.5" pt="0.5">
@@ -381,14 +343,14 @@ function SkillPreviewList({
                   </WrappingRow>
                 ) : null}
               </Stack>
-            </Row>
+            </SkillsSelectionItem>
           );
         })}
       </Column>
       {allFilteredMatch ? (
-        <Paragraph mt="3" scale="xs" tone="soft" italic>
+        <SkillSelectionError>
           <Trans id="Ff_C9G" /* Select at least one skill to continue. */ />
-        </Paragraph>
+        </SkillSelectionError>
       ) : null}
     </GreenCard>
   );

@@ -11,19 +11,19 @@ import { Column } from "../components/ui/Column.jsx";
 export const PluginsGithubImportForm = ({ onSuccess }) => {
   const { _ } = useLingui();
   const [githubURL, setGithubURL] = useState("");
-  const [text, setText] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
   const [isDisabled, setIsDisabled] = useState(false);
   const handleSubmit = async (event) => {
     event.preventDefault();
     try {
-      setText("");
+      setErrorMessage("");
       setIsDisabled(true);
       const plugin =
         await PluginImportAndValidation.fetchPluginFromGithub(githubURL);
       onSuccess(plugin);
     } catch (error) {
       console.error(error);
-      setText(
+      setErrorMessage(
         _({
           id: "e6Mc3R" /* Invalid plugin. Please try again. */,
         }),
@@ -65,7 +65,7 @@ export const PluginsGithubImportForm = ({ onSuccess }) => {
           </span>
         </ThemedButton>
       </Column>
-      {text ? <ErrorNotice>{text}</ErrorNotice> : null}
+      {errorMessage ? <ErrorNotice>{errorMessage}</ErrorNotice> : null}
     </Stack>
   );
 };

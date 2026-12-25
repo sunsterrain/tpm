@@ -84,7 +84,7 @@ export async function run({
       });
       return;
     }
-    const isMissing = !!modelInfo.isOrgRemoteModel;
+    const isOrgRemoteModel = !!modelInfo.isOrgRemoteModel;
     const agent = agentID ? await this.getAgentByID(agentID) : null;
     this._rehydrateActivatedSkillsFromHistory(historyMessages);
     if (agentID && !agent) {
@@ -94,7 +94,7 @@ export async function run({
       });
       return;
     }
-    const items = (await this.getPrefillMessages?.()) || [];
+    const prefillMessages = (await this.getPrefillMessages?.()) || [];
     const postMessageReminder = await this.getPostMessageReminder?.();
     this.remainingQueuedMessages = [...(queuedMessages || [])];
     if (this.remainingQueuedMessages.length) {
@@ -105,7 +105,9 @@ export async function run({
         async (pluginUUID) => await this.getPluginByUUID(pluginUUID),
       ),
     );
-    const filtered = requestedPlugins.filter((item) => item?.disabled);
+    const filtered = requestedPlugins.filter(
+      (requestedPlugin) => requestedPlugin?.disabled,
+    );
     if (filtered.length) {
       this._sendEvent("error", {
         code: "plugin_disabled",
@@ -115,12 +117,12 @@ export async function run({
       });
       return;
     }
-    if (requestedPlugins.some((item) => !item)) {
+    if (requestedPlugins.some((requestedPlugin) => !requestedPlugin)) {
       const filtered = pluginUUIDs.filter(
         (pluginUUID) =>
           !requestedPlugins
             .filter(Boolean)
-            .find((item) => item.uuid === pluginUUID),
+            .find((requestedPlugin) => requestedPlugin.uuid === pluginUUID),
       );
       this._sendEvent("error", {
         code: "plugin_not_found",
@@ -145,7 +147,8 @@ export async function run({
         return;
       }
       const allMessages = [...historyMessages, ...newMessages];
-      const { message, text } = getLastHumanMessage(allMessages);
+      const { message, text: lastUserMessage } =
+        getLastHumanMessage(allMessages);
       const inlineCharacterInfo = message?.inlineCharacterInfo;
       const { effectiveAgent, effectiveModelInfo } =
         await resolveEffectiveAgentAndModel({
@@ -159,7 +162,7 @@ export async function run({
       const providerInfo = this.getProviderWithSettingsByID(
         effectiveModelInfo.providerID,
       );
-      if (!!effectiveModelInfo.isOrgRemoteModel !== isMissing)
+      if (!!effectiveModelInfo.isOrgRemoteModel !== isOrgRemoteModel)
         throw Error(
           "Model source mismatch. Client-side models and server-side models cannot be mixed in the same conversation.",
         );
@@ -210,8 +213,10 @@ export async function run({
             })
           : [];
       const found = this._memoryScopes.find(({ scope }) => scope === "agent");
-      const found2 = memoryScopes.find(({ scope }) => scope === "agent");
-      if (found?.entityID !== found2?.entityID) {
+      const matchingMemoryScope = memoryScopes.find(
+        ({ scope }) => scope === "agent",
+      );
+      if (found?.entityID !== matchingMemoryScope?.entityID) {
         this._memoryStore = null;
       }
       this._memoryScopes = memoryScopes;
@@ -228,7 +233,7 @@ export async function run({
         ...this._savedAttachments,
       }).filter((item) => item.source?.kind !== BLOCK_SOURCE.INTERNAL);
       const hasToolboxPlugin = availablePlugins.some(
-        (item) => item?.uuid === TOOLBOX_PLUGIN.uuid,
+        (availablePlugin) => availablePlugin?.uuid === TOOLBOX_PLUGIN.uuid,
       );
       const knowledgeBasePluginUUIDs = [
         SEARCH_KB_PLUGIN.uuid,
@@ -237,7 +242,8 @@ export async function run({
       const plugins = effectiveModelInfo.pluginSupported
         ? [
             ...availablePlugins.filter(
-              (item) => !knowledgeBasePluginUUIDs.includes(item?.uuid),
+              (availablePlugin) =>
+                !knowledgeBasePluginUUIDs.includes(availablePlugin?.uuid),
             ),
             ...(enableKnowledgeBase2
               ? [SEARCH_KB_PLUGIN, READ_KB_DOCUMENT_PLUGIN]
@@ -292,21 +298,22 @@ export async function run({
                   const sliced = extractedOpenaiSpec.name
                     .replace(/[^a-zA-Z0-9_-]/g, "_")
                     .slice(0, 128);
-                  return sliced !== extractedOpenaiSpec.name
-                    ? (fullNameByShortName[sliced] ||
-                        (fullNameByShortName[sliced] =
-                          extractedOpenaiSpec.name),
-                      {
-                        ...extractedOpenaiSpec,
-                        name: sliced,
-                      })
-                    : extractedOpenaiSpec;
+                  if (sliced !== extractedOpenaiSpec.name) {
+                    if (!fullNameByShortName[sliced]) {
+                      fullNameByShortName[sliced] = extractedOpenaiSpec.name;
+                    }
+                    return {
+                      ...extractedOpenaiSpec,
+                      name: sliced,
+                    };
+                  }
+                  return extractedOpenaiSpec;
                 },
               ),
           }),
         ),
       }));
-      const filtered4 = mapped2
+      const functions = mapped2
         .map((item) =>
           item.extractedPluginFunctions
             .map(
@@ -335,15 +342,17 @@ export async function run({
             parameters: annotateAttachmentParameters(item.parameters),
           };
         })
-        .filter(
-          (item, index, list) =>
+        .filter((item, index, list) => {
+          if (
             list.findIndex((candidate) => candidate.name === item.name) ===
-              index ||
-            (console.warn(
-              `Duplicate function name detected: ${item.name}. Ignoring duplicate.`,
-            ),
-            false),
-        );
+            index
+          )
+            return true;
+          console.warn(
+            `Duplicate function name detected: ${item.name}. Ignoring duplicate.`,
+          );
+          return false;
+        });
       const functionNamePluginMap = {};
       for (const item of mapped2) {
         for (const extractedPluginFunction of item.extractedPluginFunctions) {
@@ -397,7 +406,7 @@ export async function run({
               .flat()
           : []),
       ];
-      const getPriorityModelParams =
+      const priorityModelParams =
         (this.getPriorityModelParams &&
           (await this.getPriorityModelParams({
             agent: effectiveAgent,
@@ -412,7 +421,7 @@ export async function run({
         await SystemInstructionBuilderView(await this.getSystemPrompt?.(), {
           contextVariables: {
             ...(contextVariables || {}),
-            lastUserMessage: text,
+            lastUserMessage,
           },
           modelInfo: effectiveModelInfo,
           character:
@@ -440,7 +449,7 @@ export async function run({
         });
       const promptCachingSupported =
         effectiveModelInfo.promptCachingSupported &&
-        getPriorityModelParams.promptCachingEnabled;
+        priorityModelParams.promptCachingEnabled;
       const activeMessages = await this._convertMultiResponseMessages(
         allMessages,
         {
@@ -455,14 +464,15 @@ export async function run({
         this._createPresignedURLsForMessageAttachments,
         (requestMessages) =>
           requestMessages.filter(
-            (item) =>
-              !item.contextClearedAt || item.type === "training-message",
+            (requestMessage) =>
+              !requestMessage.contextClearedAt ||
+              requestMessage.type === "training-message",
           ),
         this._cutOffContextSummaries,
       ]);
       const messages = await el([
         SystemInstructionBuilderViewResult,
-        ...items,
+        ...prefillMessages,
         ...promptMessages,
         ...this._appendOutputInstructions({
           messages: activeMessages,
@@ -572,7 +582,7 @@ export async function run({
           messages,
           customLLMDependencies: this.customLLMDependencies,
           options: {
-            ...getPriorityModelParams,
+            ...priorityModelParams,
             stream: generationParams.streaming,
             contextLengthOverride: effectiveModelInfo.contextLength,
             onStreamTextChunk: (chunk) => {
@@ -591,7 +601,7 @@ export async function run({
               this._sendEvent("streamTextChunk", streamChunk);
             },
             signal: this.abortController.signal,
-            functions: filtered4,
+            functions,
             providerTools: mapped,
             promptCachingEnabled: promptCachingSupported,
             onContextSkipped: (payload) => {

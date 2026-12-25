@@ -94,9 +94,8 @@ export async function persistChatAfterReply(
   if (isMultiModel) {
     if (isMultiModelResponseShown) {
       const activeResponseGenerators = getActiveResponseGenerators();
-      for (const response of (list = structuredClone([...items]))[
-        list.length - 1
-      ].responses) {
+      list = structuredClone([...items]);
+      for (const response of list[list.length - 1].responses) {
         if (activeResponseGenerators[response.id]) {
           [withOutputSettingsResult, ...(queuedMessages || [])].forEach(
             (queuedMessage) => {
@@ -134,7 +133,7 @@ export async function persistChatAfterReply(
     setTimeout(() => {
       const role = messagesSnapshot[messagesSnapshot.length - 1]?.role;
       if (!(role !== "user" && streaming)) {
-        ((position = "end", force) => {
+        const scrollToLastResponse = (position = "end", force) => {
           const elements = document.querySelectorAll(".response-block");
           const element = elements[elements.length - 1];
           scrollChatTo(
@@ -147,7 +146,8 @@ export async function persistChatAfterReply(
             true,
             force,
           );
-        })(
+        };
+        scrollToLastResponse(
           role === "user" ? "end" : "beginning",
           "after_non_streaming_message_" + role,
         );

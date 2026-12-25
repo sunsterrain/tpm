@@ -20,12 +20,12 @@ export async function runUntrustedCode({
     });
     if (executionResult.errorDetails?.name === "SyntaxError") {
       try {
-        const handleCodeFunctionBodyResult = await handleCodeFunctionBody({
+        const codeFunctionBody = await handleCodeFunctionBody({
           code: untrustedCode,
         });
-        if (handleCodeFunctionBodyResult) {
+        if (codeFunctionBody) {
           executionResult.errorDetails = {
-            ...handleCodeFunctionBodyResult,
+            ...codeFunctionBody,
             source: "plugin wrapper",
           };
         }

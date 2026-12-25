@@ -44,10 +44,10 @@ const getSiteLocaleFromPath = (pathWithSuffix) => {
 };
 const removeSiteLocaleFromPath = (pathWithSuffix) => {
   const [pathname, suffix] = splitPathAndSuffix(pathWithSuffix || "/");
-  const list = getSiteLocaleFromPath(pathname);
-  return list === "en"
+  const siteLocaleFromPath = getSiteLocaleFromPath(pathname);
+  return siteLocaleFromPath === "en"
     ? pathname + suffix
-    : (pathname.slice(list.length + 1) || text) + suffix;
+    : (pathname.slice(siteLocaleFromPath.length + 1) || text) + suffix;
 };
 const _ = "siteLocale";
 const SiteLocaleAndPathUtilities = {

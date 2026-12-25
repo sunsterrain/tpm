@@ -1,7 +1,8 @@
 import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
-import { Button } from "../../components/ui/Button.jsx";
+
 import { ActionButton } from "../../components/ui/ActionButton.jsx";
 import { Trans } from "@lingui/react";
+import { SetappContinueWithoutModelsButton } from "./SetappReloadButtonElements.jsx";
 export function SetappReloadButton() {
   return (
     <CenteredRow gap="2" wrapItems>
@@ -28,7 +29,7 @@ export function SetappReloadButton() {
           <Trans id="SkV4Zk" /* Try Reload App */ />
         </span>
       </ActionButton>
-      <Button
+      <SetappContinueWithoutModelsButton
         data-element-id="setapp-continue-without-models-button"
         onClick={(event) => {
           event.currentTarget.disabled = true;
@@ -39,27 +40,13 @@ export function SetappReloadButton() {
           }, 100);
         }}
         type="submit"
-        rounded="md"
-        weight="medium"
-        layout="inlineRow"
-        gap="2"
-        focusRing
-        scale="base"
-        padding="md"
-        border
-        line="transparent"
-        fill="grayFaint"
-        shadow="sm"
-        focusRingColor="blue"
-        disabledTone="gray"
-        className="text-gray-800 hover:bg-gray-100 disabled:bg-gray-300"
       >
         <span>
           <Trans
             id="2DF-3B" /* → Use TypingMind without free Setapp models */
           />
         </span>
-      </Button>
+      </SetappContinueWithoutModelsButton>
     </CenteredRow>
   );
 }

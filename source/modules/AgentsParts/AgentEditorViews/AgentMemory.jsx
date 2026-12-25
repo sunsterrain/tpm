@@ -12,61 +12,61 @@ import { Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Column } from "../../components/ui/Column.jsx";
-import { Row } from "../../components/ui/Row.jsx";
+
 import { SplitRow } from "../../components/ui/SplitRow.jsx";
 import { ErrorMessage } from "../../components/ui/ErrorMessage.jsx";
-import { Paragraph } from "../../components/ui/Paragraph.jsx";
+
 import { AmberNotice } from "../../components/common/AmberNotice.jsx";
 import { GrayCaptionBlock } from "../../components/common/GrayCaptionBlock.jsx";
 import { OrangeNote } from "../../components/common/OrangeNote.jsx";
-import { SelectField } from "../../components/ui/SelectField.jsx";
-import { TextAreaField } from "../../components/ui/TextAreaField.jsx";
+
 import { OneTrainingExampleBlock } from "../../components/common/OneTrainingExampleBlock.jsx";
 import { LinkButton } from "../../components/ui/LinkButton.jsx";
+import { AttachmentChipRow } from "../../components/layout/AttachmentChipRow.jsx";
+import { FormGroupCaption } from "../../components/text/FormGroupCaption.jsx";
+import {
+  AgentsEditorTrainingDataAccessSelect,
+  AgentsEditorTrainingExampleAssistantText,
+  AgentsEditorTrainingExampleUserText,
+} from "./AgentMemoryElements.jsx";
 export function AgentMemory({
   showMemorySection,
   agentEditorRenderers,
   _,
-  enabled6: enabled,
+  memoryEnabled,
   renderSpan,
-  setEnabled6: setEnabled,
+  setMemoryEnabled,
   showMemoryDisabledWarning,
   agentEditorStateValue,
-  agentEditorState,
+  trainingFiles,
   showOrgUserVisibilityLabel,
-  agentEditorState2,
-  enabled2,
+  defaultModel,
+  isEnforceDefaultModel,
   shouldSyncTrainingFiles,
   amount,
   setState,
   tG: addTrainingFiles,
   knowledgeBaseTags,
   showKnowledgeBaseSection,
-  agentEditorState3,
-  setState2,
-  setTags2: setTags,
-  tags2: tags,
+  trainingDataAcessibility,
+  setTrainingDataAcessibility,
+  setTags,
+  tags,
   showDynamicContextSection,
   dynamicContextEndpoints,
   setDynamicContextEndpoints,
   isUpdating,
   isOrgAdmin,
-  agentEditorState4,
-  setState3,
+  trainingExamples,
+  setTrainingExamples,
   agentEditorStateFlag,
   handleTextAreaFieldKeyDown,
 }) {
   return (
     <Column gap="1">
-      <Paragraph
-        px="2"
-        scale="sm"
-        cursor="default"
-        tone="captionGray"
-        weight="semibold"
-      >
+      <FormGroupCaption>
         <Trans id="Ev5qq2" /* Knowledge */ />
-      </Paragraph>
+      </FormGroupCaption>
       {showMemorySection
         ? agentEditorRenderers({
             sectionCode: "memory",
@@ -74,7 +74,7 @@ export function AgentMemory({
               id: "v8o-Rn" /* Memory */,
             }),
             indicator: () => {
-              if (enabled)
+              if (memoryEnabled)
                 return renderSpan(
                   _({
                     id: "Z5HWHd" /* On */,
@@ -92,8 +92,8 @@ export function AgentMemory({
                   description={_({
                     id: "wuBXUn" /* Allow this agent to use its own private memories. */,
                   })}
-                  enabled={enabled}
-                  setEnabled={setEnabled}
+                  enabled={memoryEnabled}
+                  setEnabled={setMemoryEnabled}
                 />
                 {showMemoryDisabledWarning ? (
                   <AmberNotice>
@@ -113,8 +113,8 @@ export function AgentMemory({
               id: "cy9hKy" /* Training files */,
             }),
             indicator: () => {
-              if (agentEditorState?.length > 0)
-                return renderSpan(agentEditorState.length);
+              if (trainingFiles?.length > 0)
+                return renderSpan(trainingFiles.length);
             },
             children: (
               <div>
@@ -130,7 +130,7 @@ export function AgentMemory({
                     />
                   </OrangeNote>
                 ) : null}
-                {agentEditorState2 && enabled2 ? null : (
+                {defaultModel && isEnforceDefaultModel ? null : (
                   <Stack textSize="xs" tone="error" my="2">
                     <Trans
                       id="9MA8Qv" /* To add training files, you must assign a model for this AI agent first. */
@@ -141,10 +141,10 @@ export function AgentMemory({
                   <TrainingDataFileUploader
                     forceUploadFile={shouldSyncTrainingFiles}
                     storeAsMemoryBlob={!shouldSyncTrainingFiles}
-                    disabled={!agentEditorState2 || !enabled2}
+                    disabled={!defaultModel || !isEnforceDefaultModel}
                     onAttachmentsParsed={(event) => {
                       if (
-                        agentEditorState.reduce(
+                        trainingFiles.reduce(
                           (accumulator, item) =>
                             accumulator + item.metadata?.estimatedTokens || 0,
                           0,
@@ -172,7 +172,7 @@ export function AgentMemory({
                       }
                     }}
                   />
-                  {agentEditorState.length > 1 && (
+                  {trainingFiles.length > 1 && (
                     <ConfirmationButton
                       data-element-id="agents-editor-training-files-clear-button"
                       weight="semibold"
@@ -180,16 +180,16 @@ export function AgentMemory({
                       underlineOnHover
                       onConfirmed={() => {
                         setState([]);
-                        addTrainingFiles(agentEditorState);
+                        addTrainingFiles(trainingFiles);
                       }}
                     >
                       <Trans id="yYxB17" /* Clear all */ />
                     </ConfirmationButton>
                   )}
                 </SplitRow>
-                {agentEditorState.length > 0 ? (
-                  <Row justify="start" gap="2" wrapItems mt="2">
-                    {agentEditorState.map((attachmentFile, index) => (
+                {trainingFiles.length > 0 ? (
+                  <AttachmentChipRow>
+                    {trainingFiles.map((attachmentFile, index) => (
                       <AttachmentAndImageViewer
                         attachmentFile={attachmentFile}
                         showDownload={true}
@@ -204,7 +204,7 @@ export function AgentMemory({
                         key={attachmentFile.id}
                       />
                     ))}
-                  </Row>
+                  </AttachmentChipRow>
                 ) : null}
               </div>
             ),
@@ -218,16 +218,16 @@ export function AgentMemory({
             }),
             indicator: () =>
               renderSpan(
-                agentEditorState3 === "NONE"
+                trainingDataAcessibility === "NONE"
                   ? _({
                       id: "oPoLg-" /* No access */,
                     })
-                  : agentEditorState3 === "WITH_TAGS"
+                  : trainingDataAcessibility === "WITH_TAGS"
                     ? _({
                         id: "7M6lLY" /* Access with tags */,
                       })
-                    : agentEditorState3 === "ALL" ||
-                        agentEditorState3 === undefined
+                    : trainingDataAcessibility === "ALL" ||
+                        trainingDataAcessibility === undefined
                       ? _({
                           id: "y24CQi" /* Access all data */,
                         })
@@ -235,20 +235,15 @@ export function AgentMemory({
               ),
             children: (
               <Stack space="5">
-                <SelectField
+                <AgentsEditorTrainingDataAccessSelect
                   data-element-id="agents-editor-training-data-access-select"
-                  scale="selectLoose"
-                  rounded="md"
-                  layout="animated"
-                  focusLine="blueRing"
-                  fill="zincDark"
-                  lineColor="gray300"
-                  bordered
                   value={
-                    agentEditorState3 === undefined ? "ALL" : agentEditorState3
+                    trainingDataAcessibility === undefined
+                      ? "ALL"
+                      : trainingDataAcessibility
                   }
                   onChange={(event) => {
-                    setState2(event.target.value);
+                    setTrainingDataAcessibility(event.target.value);
                     if (
                       event.target.value !==
                       TRAINING_DATA_ACCESSIBILITY.WITH_TAGS
@@ -272,8 +267,9 @@ export function AgentMemory({
                       id="TnJB0v" /* Only allow access to some knowledge base data based on tags */
                     />
                   </option>
-                </SelectField>
-                {agentEditorState3 === TRAINING_DATA_ACCESSIBILITY.WITH_TAGS ? (
+                </AgentsEditorTrainingDataAccessSelect>
+                {trainingDataAcessibility ===
+                TRAINING_DATA_ACCESSIBILITY.WITH_TAGS ? (
                   <Stack space="3">
                     <Stack weight="semibold">
                       <Trans id="eS4XLX" /* Training Data Tags */ />
@@ -357,8 +353,8 @@ export function AgentMemory({
           id: "ZFQJCK" /* Few-shot prompting */,
         }),
         indicator: () => {
-          if (agentEditorState4?.length > 0)
-            return renderSpan(agentEditorState4.length);
+          if (trainingExamples?.length > 0)
+            return renderSpan(trainingExamples.length);
         },
         children: (
           <>
@@ -374,13 +370,13 @@ export function AgentMemory({
                 </OrangeNote>
               ) : null}
             </GrayCaptionBlock>
-            {agentEditorState4.length > 0 ? (
+            {trainingExamples.length > 0 ? (
               <div>
                 <Stack space="4">
-                  {agentEditorState4.map((item, index) => (
+                  {trainingExamples.map((trainingExample, index) => (
                     <OneTrainingExampleBlock
-                      data-element-key={item.id}
-                      key={item.id}
+                      data-element-key={trainingExample.id}
+                      key={trainingExample.id}
                     >
                       <div>
                         <SplitRow gap="2" mb="2">
@@ -389,10 +385,10 @@ export function AgentMemory({
                           </Stack>
                           <ConfirmationButton
                             data-element-id="agents-editor-training-example-delete-button"
-                            data-element-key={item.id}
+                            data-element-key={trainingExample.id}
                             onConfirmed={() => {
-                              setState3((items) =>
-                                items.filter(
+                              setTrainingExamples((previousTrainingExamples) =>
+                                previousTrainingExamples.filter(
                                   (example, exampleIndex) =>
                                     exampleIndex !== index,
                                 ),
@@ -405,25 +401,19 @@ export function AgentMemory({
                             <Trans id="t_YqKh" /* Remove */ />
                           </ConfirmationButton>
                         </SplitRow>
-                        <TextAreaField
+                        <AgentsEditorTrainingExampleUserText
                           data-element-id="agents-editor-training-example-user-textarea"
-                          data-element-key={item.id}
+                          data-element-key={trainingExample.id}
                           disabled={agentEditorStateFlag || isUpdating}
-                          variant="raisedLight"
-                          scale="roomy"
-                          rounded="md"
-                          layout="animated"
-                          focusLineDark="blue"
-                          className="dark:border-gray-500"
                           rows={3}
                           placeholder={_({
                             id: "QOqjv5" /* User message */,
                           })}
                           onKeyDown={handleTextAreaFieldKeyDown}
-                          value={item.userText}
+                          value={trainingExample.userText}
                           onChange={(event) => {
-                            setState3((items) => {
-                              const nextItems = [...items];
+                            setTrainingExamples((previousTrainingExamples) => {
+                              const nextItems = [...previousTrainingExamples];
                               nextItems[index].userText = event.target.value;
                               return nextItems;
                             });
@@ -434,24 +424,19 @@ export function AgentMemory({
                         <Stack weight="semibold" my="2">
                           <Trans id="fyOcj3" /* Assistant Response: */ />
                         </Stack>
-                        <TextAreaField
+                        <AgentsEditorTrainingExampleAssistantText
                           data-element-id="agents-editor-training-example-assistant-textarea"
-                          data-element-key={item.id}
+                          data-element-key={trainingExample.id}
                           disabled={agentEditorStateFlag || isUpdating}
-                          variant="raisedLight"
-                          scale="roomy"
-                          rounded="md"
-                          layout="animated"
-                          className="dark:border-gray-600"
                           rows={3}
                           placeholder={_({
                             id: "4rpXj6" /* Assistant response */,
                           })}
                           onKeyDown={handleTextAreaFieldKeyDown}
-                          value={item.assistantText}
+                          value={trainingExample.assistantText}
                           onChange={(event) => {
-                            setState3((items) => {
-                              const nextItems = [...items];
+                            setTrainingExamples((previousTrainingExamples) => {
+                              const nextItems = [...previousTrainingExamples];
                               nextItems[index].assistantText =
                                 event.target.value;
                               return nextItems;
@@ -468,8 +453,8 @@ export function AgentMemory({
               <LinkButton
                 data-element-id="ai-characters-add-training-examples"
                 onClick={() => {
-                  setState3((items) => [
-                    ...items,
+                  setTrainingExamples((previousTrainingExamples) => [
+                    ...previousTrainingExamples,
                     {
                       id: uuidv4(),
                       userText: "",

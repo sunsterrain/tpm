@@ -1,7 +1,8 @@
 import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { Trans } from "@lingui/react";
-import { WrappingRow } from "../../components/ui/WrappingRow.jsx";
+
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
+import { CloseRow } from "./ThankYouLicenseNotFoundElements.jsx";
 export function ThankYouLicenseNotFound({ onClose }) {
   return (
     <div data-element-id="thank-you-license-link-not-found">
@@ -13,7 +14,7 @@ export function ThankYouLicenseNotFound({ onClose }) {
           id="bHzG7L" /* Find it in the email we sent when you bought your license, or in the License Manager. */
         />
       </Paragraph>
-      <WrappingRow mt="4" align="center" justify="center" gap="2">
+      <CloseRow>
         <ThemedButton
           data-element-id="thank-you-license-link-close-button"
           theme="light-slate"
@@ -28,7 +29,7 @@ export function ThankYouLicenseNotFound({ onClose }) {
         >
           <Trans id="PrITul" /* Open License Manager */ />
         </ThemedButton>
-      </WrappingRow>
+      </CloseRow>
     </div>
   );
 }

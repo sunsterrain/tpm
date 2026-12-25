@@ -1,10 +1,11 @@
 import { AppDialog } from "../../Dialog.jsx";
 import { LicensePricing } from "../LicensePricing.jsx";
 import { useState } from "react";
-import { ContainerBox } from "../../components/ui/ContainerBox.jsx";
+
 import { LandingHero } from "../LandingHero.jsx";
 import { trackVercelEvent } from "../../Account.jsx";
 import { LandingPage } from "../LandingPage.jsx";
+import { BuyLicenseIntro } from "./BuyLicenseDialogElements.jsx";
 export function BuyLicenseDialogView({
   open,
   licensePayload,
@@ -42,9 +43,9 @@ export function DescriptionIntroView({
   ctaText,
   benefits,
 }) {
-  const [isOpen, setIsOpen] = useState(false);
+  const [isBuyLicenseDialogOpen, setIsBuyLicenseDialogOpen] = useState(false);
   return (
-    <ContainerBox position="relative" antialiased textAlign="center" mx="auto">
+    <BuyLicenseIntro>
       <LandingHero
         title={title}
         description={description}
@@ -53,7 +54,7 @@ export function DescriptionIntroView({
         benefits={benefits}
         onBuyLicense={() => {
           trackVercelEvent("landing-get-lifetime-license-clicked");
-          setIsOpen(true);
+          setIsBuyLicenseDialogOpen(true);
         }}
       />
       <LandingPage
@@ -64,7 +65,7 @@ export function DescriptionIntroView({
         setOpen={() => {}}
         onTryNow={() => {}}
         setOpenBuy={() => {
-          setIsOpen(true);
+          setIsBuyLicenseDialogOpen(true);
         }}
         showTryFreeButton={false}
         showFloatingTeamAd={false}
@@ -74,10 +75,10 @@ export function DescriptionIntroView({
         setOpenLicenseKey={() => {
           window.location.href = "/#show-license";
         }}
-        open={isOpen}
-        setOpen={setIsOpen}
+        open={isBuyLicenseDialogOpen}
+        setOpen={setIsBuyLicenseDialogOpen}
         showAlreadyHasLicense={true}
       />
-    </ContainerBox>
+    </BuyLicenseIntro>
   );
 }

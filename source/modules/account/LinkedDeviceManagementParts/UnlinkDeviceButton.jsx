@@ -1,6 +1,9 @@
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
 import { useState } from "react";
-import { useLicenseKey, messageFWsBTs } from "../LinkedDeviceManagement.jsx";
+import {
+  useLicenseKey,
+  somethingWentWrongMessage,
+} from "../LinkedDeviceManagement.jsx";
 import {
   DANGER_LINK_CLASS,
   DANGER_BUTTON_CLASS,
@@ -10,9 +13,10 @@ import { getAppStorage } from "../../Storage.jsx";
 import { getIndividualAppBaseUrl } from "../../state/RuntimeEnvironment.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
-import { Column } from "../../components/ui/Column.jsx";
+
 import { SlateNote } from "../../components/common/SlateNote.jsx";
 import { RedFieldError } from "../../components/common/RedFieldError.jsx";
+import { UnlinkConfirmation } from "./UnlinkDeviceButtonElements.jsx";
 export function UnlinkDeviceButton() {
   const [isConfirming, setIsConfirming] = useState(false);
   const [isDisabled, setIsDisabled] = useState(false);
@@ -42,7 +46,7 @@ export function UnlinkDeviceButton() {
       window.location.reload();
     } catch (error) {
       console.error(error);
-      setShowRedFieldError(i18n._(messageFWsBTs));
+      setShowRedFieldError(i18n._(somethingWentWrongMessage));
     }
     setIsDisabled(false);
   };
@@ -68,7 +72,7 @@ export function UnlinkDeviceButton() {
             {showRedFieldError ? (
               <RedFieldError role="alert">{showRedFieldError}</RedFieldError>
             ) : null}
-            <Column mt="3" responsiveRow justifySm="center" gap="2">
+            <UnlinkConfirmation>
               <NeutralButton
                 data-element-id="unlink-device-cancel-button"
                 type="button"
@@ -87,7 +91,7 @@ export function UnlinkDeviceButton() {
                 {isDisabled ? <LoadingSpinner className="w-4 h-4" /> : null}
                 <Trans id="ghhuly" /* Unlink device */ />
               </button>
-            </Column>
+            </UnlinkConfirmation>
           </Stack>
         ) : null}
       </Stack>

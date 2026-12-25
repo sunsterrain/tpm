@@ -1,3 +1,4 @@
+import { joinClassNames } from "../ui/joinClassNames.jsx";
 import "../MessageContent.jsx";
 import { BlockAllowPreviewView } from "../chat/ImageContentBlock.jsx";
 import { ATTACHMENT_BLOCK_TYPES } from "../state/ApplicationConstants.jsx";
@@ -7,6 +8,7 @@ import {
 } from "../chat/AttachmentReferenceResolver.jsx";
 import { useAttachmentViewer } from "../chat/AttachmentAndImageViewer.jsx";
 import { Column } from "../components/ui/Column.jsx";
+import { UserMessageBlocks } from "./UserMessageViewElements.jsx";
 export function UserMessageView({ content, isEditting, fontSize }) {
   const { attachmentRegistry } = useAttachmentViewer();
   const items = Array.isArray(content)
@@ -25,7 +27,7 @@ export function UserMessageView({ content, isEditting, fontSize }) {
   return (
     <Column align="start" fullWidth className="min-h-8">
       {items.length ? (
-        <Column align="start" justify="start" gap="2" fullWidth mb="2" mt="1">
+        <UserMessageBlocks>
           {items.map((block, index) => (
             <BlockAllowPreviewView
               block={block}
@@ -33,15 +35,13 @@ export function UserMessageView({ content, isEditting, fontSize }) {
               key={block.id || index}
             />
           ))}
-        </Column>
+        </UserMessageBlocks>
       ) : null}
       {text ? (
         <div
           data-element-id="user-message"
           dir="auto"
-          className={(function (...args) {
-            return args.filter(Boolean).join(" ");
-          })(
+          className={joinClassNames(
             "break-words whitespace-pre-wrap space-y-2 w-fit unicode-plaintext",
             "text-white font-normal px-2.5 py-1.5 rounded-[13px] max-w-full overflow-auto highlight-darkblue focus:outline",
             {

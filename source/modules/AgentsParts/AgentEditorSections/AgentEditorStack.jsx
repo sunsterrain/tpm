@@ -1,37 +1,32 @@
 import { Column } from "../../components/ui/Column.jsx";
-import { Paragraph } from "../../components/ui/Paragraph.jsx";
+
 import { Trans } from "@lingui/react";
 import { LabeledToggleSwitch } from "../../ui/LabeledToggleSwitch.jsx";
 import { StartBorderedBlock } from "../../components/common/StartBorderedBlock.jsx";
 import { ModelParametersEditor } from "../../providers/ModelParametersEditor.jsx";
 import { parameterGroups } from "../../ChatUtilities.jsx";
 import { AgentsEditorAssignModelCheckbox } from "./AgentsEditorAssignModelCheckbox.jsx";
+import { FormGroupCaption } from "../../components/text/FormGroupCaption.jsx";
 export function AgentEditorStack({
   _,
   allowSettingModelParameters,
   renderSpan,
   agentEditorRenderers,
-  enabled2: enabled,
-  enabled5,
+  isEnforceDefaultModel,
+  isEnforceModelParameters,
   agentEditorStateItems,
   modelParameters,
-  setEnabled2: setEnabled,
-  setEnabled5,
+  setIsEnforceDefaultModel,
+  setIsEnforceModelParameters,
   setModelParameters,
-  setState11: setState,
-  agentEditorState,
+  setDefaultModel,
+  defaultModel,
 }) {
   return (
     <Column gap="1">
-      <Paragraph
-        px="2"
-        scale="sm"
-        cursor="default"
-        tone="captionGray"
-        weight="semibold"
-      >
+      <FormGroupCaption>
         <Trans id="MjtRXA" /* Base model */ />
-      </Paragraph>
+      </FormGroupCaption>
       {agentEditorRenderers({
         sectionCode: "model-parameters",
         title: allowSettingModelParameters
@@ -42,11 +37,11 @@ export function AgentEditorStack({
               id: "scu3wk" /* Model */,
             }),
         indicator: () => {
-          if (enabled)
+          if (isEnforceDefaultModel)
             return renderSpan(
               agentEditorStateItems?.find(
                 (agentEditorStateItem) =>
-                  agentEditorStateItem?.id === agentEditorState,
+                  agentEditorStateItem?.id === defaultModel,
               )?.title,
             );
         },
@@ -54,14 +49,14 @@ export function AgentEditorStack({
           <>
             <AgentsEditorAssignModelCheckbox
               _={_}
-              enabled2={enabled}
+              isEnforceDefaultModel={isEnforceDefaultModel}
               agentEditorStateItems={agentEditorStateItems}
-              setEnabled2={setEnabled}
-              setEnabled5={setEnabled5}
-              setState11={setState}
-              agentEditorState={agentEditorState}
+              setIsEnforceDefaultModel={setIsEnforceDefaultModel}
+              setIsEnforceModelParameters={setIsEnforceModelParameters}
+              setDefaultModel={setDefaultModel}
+              defaultModel={defaultModel}
             />
-            {enabled && allowSettingModelParameters ? (
+            {isEnforceDefaultModel && allowSettingModelParameters ? (
               <Column gap="2">
                 <div>
                   <LabeledToggleSwitch
@@ -70,11 +65,11 @@ export function AgentEditorStack({
                     label={_({
                       id: "Yokrq5" /* Assign custom model parameters for this AI agent */,
                     })}
-                    enabled={enabled5}
-                    setEnabled={setEnabled5}
+                    enabled={isEnforceModelParameters}
+                    setEnabled={setIsEnforceModelParameters}
                   />
                 </div>
-                {enabled5 ? (
+                {isEnforceModelParameters ? (
                   <StartBorderedBlock>
                     <ModelParametersEditor
                       modelParameters={modelParameters}

@@ -5,9 +5,9 @@ import { getLocalStorage } from "../Storage.jsx";
 export const migrateMessageAnnotations = async () => {
   if (getLocalStorage().getItem("TM_MIGRATE_MESSAGE_ANNOTATIONS") === "done")
     return;
-  const items = await chatStorage.getAllChatIDs();
+  const allChatIDs = await chatStorage.getAllChatIDs();
   const updatedChatIDs = [];
-  for (const item of items) {
+  for (const item of allChatIDs) {
     const chatData = await chatStorage.getChatData(item);
     if (!chatData) continue;
     const messageEntries = listMessageEntries(chatData);

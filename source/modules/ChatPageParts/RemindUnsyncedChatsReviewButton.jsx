@@ -6,8 +6,9 @@ import { useEffect, useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
-import { Button } from "../components/ui/Button.jsx";
-import { ActionButton } from "../components/ui/ActionButton.jsx";
+
+import { MiniActionButton } from "../components/buttons/MiniActionButton.jsx";
+import { RemindUnsyncedChatsDismissButton } from "./RemindUnsyncedChatsReviewButtonElements.jsx";
 export function RemindUnsyncedChatsReviewButton({
   cloudTokenPayload,
   onReview,
@@ -40,34 +41,23 @@ export function RemindUnsyncedChatsReviewButton({
               }}
             />{" "}
           </Paragraph>
-          <ActionButton
+          <MiniActionButton
             data-element-id="remind-unsynced-chats-review-button"
             onClick={onReview}
-            gap="2"
-            transition="colors"
-            scale="xs"
-            padding="mini"
-            cursor="default"
             className="ms-auto flex-shrink-0"
           >
             <span>
               <Trans id="qIFm9t" /* Review Chats */ />
             </span>
-          </ActionButton>
-          <Button
+          </MiniActionButton>
+          <RemindUnsyncedChatsDismissButton
             data-element-id="remind-unsynced-chats-dismiss-button"
             onClick={() => {
               setLastRemindedUnsyncedChats(Date.now());
             }}
-            cursor="default"
-            tone="whiteFaint"
-            className="hover:text-red-500"
-            transition="all"
-            layout="rowCenter"
-            noShrink
           >
             <CloseIcon className="w-4 h-4" />
-          </Button>
+          </RemindUnsyncedChatsDismissButton>
         </WrappingRow>
       </Stack>
     );

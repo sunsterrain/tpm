@@ -13,7 +13,7 @@ export function chatComposerMountEffect({
   cancelWaitingSend,
   chatController,
   content,
-  customModels2: customModels,
+  customModels,
   defaultModel,
   composerAreaRef,
   composerContainerRef,
@@ -40,19 +40,18 @@ export function chatComposerMountEffect({
   setFailedUploads,
 }) {
   const { exec, returnValues } = createSyncExecutor();
-  exec(
-    () =>
-      void (
-        defaultModel &&
-        orgModelSettings &&
-        !orgModelSettings[defaultModel] &&
-        !customModels?.find((customModel) => customModel.id === defaultModel) &&
-        setDefaultModel(orgDefaultModel)
-      ),
-  );
   exec(() => {
-    let current;
-    current = chatUploadsRef.current;
+    if (
+      defaultModel &&
+      orgModelSettings &&
+      !orgModelSettings[defaultModel] &&
+      !customModels?.find((customModel) => customModel.id === defaultModel)
+    ) {
+      setDefaultModel(orgDefaultModel);
+    }
+  });
+  exec(() => {
+    const current = chatUploadsRef.current;
     current.onProgress(setUploadProgressByFile);
     current.onPendingAttachmentsChanged((pendingAttachments) => {
       setPendingUploads(new Set(pendingAttachments));
@@ -122,73 +121,71 @@ export function chatComposerMountEffect({
       composerInputRef.current = false;
     };
   });
-  exec(() =>
-    (function () {
-      const items = [];
-      const subscribe = (eventName, listener) => {
-        chatController.on(eventName, listener);
-        items.push(() => chatController.off(eventName, listener));
-      };
-      subscribe("messagesUpdated", (messages) => {
-        setMessages(messages);
-      });
-      subscribe("attachmentRegistryUpdated", (attachmentRegistry) => {
-        setAttachmentRegistry(attachmentRegistry);
-      });
-      subscribe("loadingStateUpdated", (loading) => {
-        setLoading(loading);
-      });
-      subscribe("titleUpdated", (chatTitle) => {
-        setChatTitle(chatTitle);
-      });
-      subscribe("tokenUsageUpdated", (estimatedCost) => {
-        setEstimatedCost(estimatedCost);
-      });
-      if (preloadChatData?.savedControllerState) {
-        const { activeResponseGenerators = [] } =
-          preloadChatData.savedControllerState;
-        activeResponseGenerators.map((activeResponseGenerator) => {
-          if (
-            chatController
-              .getActiveGenerators()
-              .find(
-                (activeGenerator) =>
-                  activeGenerator.getID() === activeResponseGenerator.id,
-              )
-          )
-            return;
-          const generator = getResponseGenerator({
-            generatorID: activeResponseGenerator.id,
-            metadata: activeResponseGenerator.metadata,
-          });
-          generator.restore(activeResponseGenerator);
-          if (activeResponseGenerator.metadata?.type === "GEN_MAIN_CHAT") {
-            chatController.setMainChatGenerator(generator);
-          } else if (
-            activeResponseGenerator.metadata?.type === "GEN_MULTI_RESPONSE"
-          ) {
-            chatController.setMultiResponseGenerator({
-              generator,
-              responseID: activeResponseGenerator.metadata?.responseID,
-              messageUUID: activeResponseGenerator.metadata?.messageUUID,
-              getErrorMessage,
-            });
-          }
+  exec(() => {
+    const items = [];
+    const subscribe = (eventName, listener) => {
+      chatController.on(eventName, listener);
+      items.push(() => chatController.off(eventName, listener));
+    };
+    subscribe("messagesUpdated", (messages) => {
+      setMessages(messages);
+    });
+    subscribe("attachmentRegistryUpdated", (attachmentRegistry) => {
+      setAttachmentRegistry(attachmentRegistry);
+    });
+    subscribe("loadingStateUpdated", (loading) => {
+      setLoading(loading);
+    });
+    subscribe("titleUpdated", (chatTitle) => {
+      setChatTitle(chatTitle);
+    });
+    subscribe("tokenUsageUpdated", (estimatedCost) => {
+      setEstimatedCost(estimatedCost);
+    });
+    if (preloadChatData?.savedControllerState) {
+      const { activeResponseGenerators = [] } =
+        preloadChatData.savedControllerState;
+      activeResponseGenerators.map((activeResponseGenerator) => {
+        if (
+          chatController
+            .getActiveGenerators()
+            .find(
+              (activeGenerator) =>
+                activeGenerator.getID() === activeResponseGenerator.id,
+            )
+        )
+          return;
+        const generator = getResponseGenerator({
+          generatorID: activeResponseGenerator.id,
+          metadata: activeResponseGenerator.metadata,
         });
-      }
-      chatController.getActiveGenerators().forEach((activeGenerator) => {
-        if (activeGenerator.getMetadata()?.type === "GEN_MAIN_CHAT") {
-          handleSubscribeToGenerator(activeGenerator);
+        generator.restore(activeResponseGenerator);
+        if (activeResponseGenerator.metadata?.type === "GEN_MAIN_CHAT") {
+          chatController.setMainChatGenerator(generator);
+        } else if (
+          activeResponseGenerator.metadata?.type === "GEN_MULTI_RESPONSE"
+        ) {
+          chatController.setMultiResponseGenerator({
+            generator,
+            responseID: activeResponseGenerator.metadata?.responseID,
+            messageUUID: activeResponseGenerator.metadata?.messageUUID,
+            getErrorMessage,
+          });
         }
       });
-      return () => {
-        items.forEach((item) => item());
-        if (chatController.getActiveGenerators().length === 0) {
-          chatController.destroy();
-        }
-      };
-    })(),
-  );
+    }
+    chatController.getActiveGenerators().forEach((activeGenerator) => {
+      if (activeGenerator.getMetadata()?.type === "GEN_MAIN_CHAT") {
+        handleSubscribeToGenerator(activeGenerator);
+      }
+    });
+    return () => {
+      items.forEach((item) => item());
+      if (chatController.getActiveGenerators().length === 0) {
+        chatController.destroy();
+      }
+    };
+  });
   exec(() => {
     let isFirstResize = true;
     const handleResize = (list) => {
@@ -210,55 +207,45 @@ export function chatComposerMountEffect({
         setTimeoutResult = setTimeout(task.bind.apply(task, items), delay);
       };
     };
-    const setTimeoutResult = setTimeout(() => {
+    const timeoutID = setTimeout(() => {
       resizeObserver = new ResizeObserver(debounce(500, handleResize));
       resizeObserver.observe(composerAreaRef.current);
       resizeObserver.observe(composerContainerRef.current);
     }, 1e3);
     return () => {
       resizeObserver?.disconnect();
-      clearTimeout(setTimeoutResult);
+      clearTimeout(timeoutID);
     };
   });
-  exec(
-    () =>
-      void (
-        content?.length &&
-        textInputRef.current?.setSelectionRange(
-          content.length,
-          content.length,
-          "forward",
-        )
-      ),
-  );
-  exec(
-    () =>
-      void (
-        preloadChatData &&
-        !isChatID() &&
-        scrollChatInstantly(null, "preload_chat_data")
-      ),
-  );
-  exec(() =>
-    (function () {
-      const { messageId } = parseChatHash(window.location.href);
-      if (messageId) {
-        const index = messages.findIndex(
-          (message) => message.uuid === messageId,
-        );
-        const message = messages[index];
-        if (message) {
-          _ViewlSRef.current?.scrollToMessageUUID(message.uuid);
-        }
+  exec(() => {
+    if (content?.length) {
+      textInputRef.current?.setSelectionRange(
+        content.length,
+        content.length,
+        "forward",
+      );
+    }
+  });
+  exec(() => {
+    if (preloadChatData && !isChatID()) {
+      scrollChatInstantly(null, "preload_chat_data");
+    }
+  });
+  exec(() => {
+    const { messageId } = parseChatHash(window.location.href);
+    if (messageId) {
+      const index = messages.findIndex((message) => message.uuid === messageId);
+      const message = messages[index];
+      if (message) {
+        _ViewlSRef.current?.scrollToMessageUUID(message.uuid);
       }
-    })(),
-  );
-  exec(
-    () =>
-      void setTimeout(() => {
-        focusTextInput();
-      }, 300),
-  );
+    }
+  });
+  exec(() => {
+    setTimeout(() => {
+      focusTextInput();
+    }, 300);
+  });
   exec(() => () => id.current.forEach((item) => item()));
   return () => {
     returnValues.forEach((returnValue) => returnValue());

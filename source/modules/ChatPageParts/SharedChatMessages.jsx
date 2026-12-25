@@ -10,7 +10,7 @@ export function SharedChatMessages({
   systemCharacters,
   shouldScrollToMessage,
 }) {
-  const [state, setState] = useState(undefined);
+  const [preloadChatData, setPreloadChatData] = useState(undefined);
   const [preloadUserData, setPreloadUserData] = useState(undefined);
   const [userCharacters] = useUserCharacters(null);
   const [installedPlugins] = useInstalledPlugins(null);
@@ -19,7 +19,7 @@ export function SharedChatMessages({
       try {
         const chatData = await userDataStoreRef.current.getChatData(chatID);
         if (!chatData) {
-          setState(null);
+          setPreloadChatData(null);
           return;
         }
         if (chatData.character) {
@@ -31,9 +31,9 @@ export function SharedChatMessages({
             chatData.character = found;
           }
         }
-        setState(chatData);
+        setPreloadChatData(chatData);
       } catch (error) {
-        setState(null);
+        setPreloadChatData(null);
         console.error(error);
       }
     })();
@@ -48,14 +48,14 @@ export function SharedChatMessages({
   }, [userCharacters, installedPlugins]);
   const searchTarget = useMemo(() => {
     const trimmed = history.state?.search?.trim();
-    return state && trimmed && shouldScrollToMessage
-      ? findSearchMatchInChat(state, createSearchRegex(trimmed))
+    return preloadChatData && trimmed && shouldScrollToMessage
+      ? findSearchMatchInChat(preloadChatData, createSearchRegex(trimmed))
       : null;
-  }, [state, shouldScrollToMessage]);
-  return state === undefined || preloadUserData === undefined
+  }, [preloadChatData, shouldScrollToMessage]);
+  return preloadChatData === undefined || preloadUserData === undefined
     ? null
     : children({
-        preloadChatData: state,
+        preloadChatData,
         preloadUserData,
         searchTarget,
       });

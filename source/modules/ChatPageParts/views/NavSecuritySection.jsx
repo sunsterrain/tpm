@@ -1,11 +1,12 @@
 import { useHostedUser } from "../../account/HostedUserProvider.jsx";
 import { useMfaVerificationStatus } from "../handleEnabled.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
-import { Button } from "../../components/ui/Button.jsx";
+
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
 import "../../ChatUtilities.jsx";
 import { ShieldIcon } from "../../icons/ShieldIcon.jsx";
 import { Trans } from "@lingui/react";
+import { NavSecurityButton } from "./NavSecuritySectionElements.jsx";
 export function NavSecuritySection({
   hostConfig,
   onOpen,
@@ -18,28 +19,19 @@ export function NavSecuritySection({
     !hostConfig.allowGuests &&
     !!user2 &&
     user2.externalUserID !== "anonymous";
-  const handleEnabledResult = useMfaVerificationStatus({
+  const mfaVerificationStatus = useMfaVerificationStatus({
     enabled: managed,
   });
   if (
     managed &&
-    (handleEnabledResult?.available || handleEnabledResult?.enabled)
+    (mfaVerificationStatus?.available || mfaVerificationStatus?.enabled)
   ) {
     return (
       <Stack data-element-id="nav-security-section" px="2" pb="2">
-        <Button
+        <NavSecurityButton
           type="button"
           data-element-id="nav-security-button"
           onClick={onOpen}
-          rounded="lg"
-          weight="medium"
-          layout="row"
-          gap="2"
-          fullWidth
-          transition="colors"
-          scale="sm"
-          padding="cozy"
-          cursor="default"
           className={joinClassNames(
             isAlwaysDark
               ? "text-white/80 hover:bg-white/10 hover:text-white active:bg-white/15"
@@ -50,7 +42,7 @@ export function NavSecuritySection({
           <span>
             <Trans id="a3LDKx" /* Security */ />
           </span>
-        </Button>
+        </NavSecurityButton>
       </Stack>
     );
   }

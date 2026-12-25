@@ -20,9 +20,10 @@ import { toast } from "react-hot-toast";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { SkillsZipFileInput } from "./SkillsZipFileInput.jsx";
 import { Column } from "../../components/ui/Column.jsx";
-import { Row } from "../../components/ui/Row.jsx";
+
 import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { TextLink } from "../../components/ui/TextLink.jsx";
+import { BlueNoticeRow } from "../../components/layout/BlueNoticeRow.jsx";
 export function SkillsAddDialog({
   open,
   setOpen,
@@ -154,7 +155,7 @@ export function SkillsAddDialog({
       ref.current();
     }
   }, [open, showRow, signInSessionKey]);
-  const items = useMemo(
+  const filteredPreviews = useMemo(
     () =>
       previews.filter((preview) =>
         selectedNames.has(preview.catalogueEntry?.skill?.name),
@@ -162,8 +163,8 @@ export function SkillsAddDialog({
     [previews, selectedNames],
   );
   const handleInstall = async () => {
-    const filtered = items.filter(
-      (item) => !completedNames.has(item.catalogueEntry?.skill?.name),
+    const filtered = filteredPreviews.filter(
+      (preview) => !completedNames.has(preview.catalogueEntry?.skill?.name),
     );
     if (!filtered.length) return;
     setInstalling(true);
@@ -195,7 +196,7 @@ export function SkillsAddDialog({
             _({
               id: "xFUrXM" /* this skill */,
             });
-          const handleI18nMessageResult =
+          const baseMessage =
             handleI18nMessage({
               i18n,
               message: error?.message,
@@ -209,12 +210,12 @@ export function SkillsAddDialog({
                   id: "927RVk" /* Installed {installedCount} of {0} skill(s). Failed on "{failedTitle}": {baseMessage} */,
                   values: {
                     installedCount,
-                    0: items.length,
+                    0: filteredPreviews.length,
                     failedTitle: title,
-                    baseMessage: handleI18nMessageResult,
+                    baseMessage,
                   },
                 })
-              : handleI18nMessageResult,
+              : baseMessage,
           );
           return;
         }
@@ -256,7 +257,7 @@ export function SkillsAddDialog({
   return (
     <AppDialog
       data-element-id="skills-add-dialog"
-      wide2={true}
+      extraWide={true}
       open={open}
       setOpen={() => {
         if (!installing) {
@@ -324,15 +325,9 @@ export function SkillsAddDialog({
           />
         )}
         {showRow ? (
-          <Row
+          <BlueNoticeRow
             data-element-id="skills-add-sign-in-notice"
-            align="start"
-            gap="2"
             rounded="lg"
-            fill="blue"
-            px="3"
-            py="2"
-            textSize="sm"
             extraClassName="text-blue-700 dark:text-blue-400"
           >
             <InfoCircleIcon className="mt-0.5 h-4 w-4 shrink-0" />
@@ -341,7 +336,7 @@ export function SkillsAddDialog({
                 id="EMlHLP" /* Sign in to TypingMind Cloud to add skills from GitHub. Creating an account is free. */
               />
             </p>
-          </Row>
+          </BlueNoticeRow>
         ) : null}
         {message ? <InlineErrorMessage message={message} /> : null}
         {hasPreviews ? (
@@ -364,7 +359,7 @@ export function SkillsAddDialog({
           canSubmit={canSubmit}
           validating={validating}
           installing={installing}
-          installCount={items.length}
+          installCount={filteredPreviews.length}
           totalCount={previews.length}
           completedCount={completedNames.size}
           onCancel={() => setOpen(false)}

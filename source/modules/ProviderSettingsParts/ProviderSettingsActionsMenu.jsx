@@ -1,10 +1,7 @@
 import { TrashIcon } from "../icons/TrashIcon.jsx";
 import { MoreVerticalIcon } from "../icons/MoreVerticalIcon.jsx";
 import { Fragment, useEffect, useState } from "react";
-import {
-  secretEditButtonClasses,
-  FillSecondaryfillView,
-} from "../ProviderSettings.jsx";
+import { secretEditButtonClasses } from "../ProviderSettings.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
 import "../ChatUtilities.jsx";
 import { MenuButton, MenuItem } from "@headlessui/react";
@@ -12,7 +9,11 @@ import { Trans } from "@lingui/react";
 import { ScreenReaderText } from "../components/ui/ScreenReaderText.jsx";
 import { Button } from "../components/ui/Button.jsx";
 import { Dropdown } from "../components/ui/Dropdown.jsx";
-import { MenuPanel } from "../components/ui/MenuPanel.jsx";
+
+import {
+  ProviderActionsIcon,
+  ProviderSettingsActionsMenuList,
+} from "./ProviderSettingsActionsMenuElements.jsx";
 export function ProviderSettingsActionsMenu({
   disabled = false,
   canTestConnection = false,
@@ -23,10 +24,10 @@ export function ProviderSettingsActionsMenu({
   const [isConfirming, setIsConfirming] = useState(false);
   useEffect(() => {
     if (isConfirming) {
-      const setTimeoutResult = setTimeout(() => {
+      const timeoutID = setTimeout(() => {
         setIsConfirming(false);
       }, 3e3);
-      return () => clearTimeout(setTimeoutResult);
+      return () => clearTimeout(timeoutID);
     }
   }, [isConfirming]);
   if (!canTestConnection && !canClearSettings) return null;
@@ -48,16 +49,10 @@ export function ProviderSettingsActionsMenu({
         </ScreenReaderText>
         <MoreVerticalIcon className="w-5 h-5" />
       </MenuButton>
-      <MenuPanel
+      <ProviderSettingsActionsMenuList
         data-element-id="provider-settings-actions-menu-list"
         anchor="bottom end"
         modal={false}
-        surface="popup"
-        rounded="xl"
-        padding="1"
-        offset="1"
-        layer="20"
-        className="min-w-52"
       >
         {canTestConnection ? (
           <MenuItem as={Fragment}>
@@ -75,7 +70,7 @@ export function ProviderSettingsActionsMenu({
                 focusRow={disabled ? undefined : "glass"}
                 className={joinClassNames(text)}
               >
-                <FillSecondaryfillView className="w-5 h-5 shrink-0 text-slate-500 dark:text-slate-400" />
+                <ProviderActionsIcon />
                 <Trans id="e2zZ3E" /* Test connection */ />
               </Button>
             )}
@@ -117,7 +112,7 @@ export function ProviderSettingsActionsMenu({
             )}
           </MenuItem>
         ) : null}
-      </MenuPanel>
+      </ProviderSettingsActionsMenuList>
     </Dropdown>
   );
 }

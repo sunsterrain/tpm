@@ -1,5 +1,5 @@
 import { calculateTokenCost } from "./calculateTokenCost.jsx";
-import { R } from "../ProviderCatalog.jsx";
+import { MODEL_CATALOG } from "../ProviderCatalog.jsx";
 export function createModelPricing() {
   return {
     "gpt-6.2-astra": {
@@ -919,7 +919,7 @@ export function createModelPricing() {
       cache_read_tooltip: ">200k tokens: $0.4",
       costFunction: calculateTokenCost,
     },
-    ...R.filter((item) => item.cost).reduce((accumulator, item) => {
+    ...MODEL_CATALOG.filter((item) => item.cost).reduce((accumulator, item) => {
       accumulator[item.id] = item.cost;
       return accumulator;
     }, {}),

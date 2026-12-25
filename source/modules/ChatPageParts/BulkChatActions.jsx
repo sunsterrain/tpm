@@ -13,17 +13,21 @@ import { useTextDirection } from "../i18n/TextDirectionHook.jsx";
 import { MenuItem } from "@headlessui/react";
 import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
-import { Stack } from "../components/ui/Stack.jsx";
+
 import { Row } from "../components/ui/Row.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
-import { Button } from "../components/ui/Button.jsx";
+
 import { Text } from "../components/ui/Text.jsx";
 import { MobileOnlyText } from "../components/common/MobileOnlyText.jsx";
-import { Box } from "../components/ui/Box.jsx";
+
 import { Dropdown } from "../components/ui/Dropdown.jsx";
-import { MenuPanel } from "../components/ui/MenuPanel.jsx";
+
 import { MenuTrigger } from "../components/ui/MenuTrigger.jsx";
 import { PopTransition } from "../components/ui/PopTransition.jsx";
+import { CompactMenuButton } from "../components/buttons/CompactMenuButton.jsx";
+import { FloatingColumnFooter } from "../components/layout/FloatingColumnFooter.jsx";
+import { SelectionMenuPanel } from "../components/menus/SelectionMenuPanel.jsx";
+import { BulkSelectionPanel } from "./BulkChatActionsElements.jsx";
 export function BulkChatActions({
   selectedCount,
   contentWidth,
@@ -37,13 +41,8 @@ export function BulkChatActions({
 }) {
   const { inlineStartPlace } = useTextDirection();
   return (
-    <Box px="4" layer="30" transition="all" duration="300">
-      <Stack
-        fullWidth
-        mx="auto"
-        pt="2.5"
-        transition="all"
-        noPrint
+    <FloatingColumnFooter>
+      <BulkSelectionPanel
         style={{
           maxWidth: contentWidth,
         }}
@@ -66,80 +65,54 @@ export function BulkChatActions({
                 <ChevronDownIcon className="w-4 h-4" />
               </MenuTrigger>
               <PopTransition>
-                <MenuPanel
+                <SelectionMenuPanel
                   data-element-id="chat-select-mode-selection-menu"
                   anchor="top start"
-                  ring="glass"
-                  fill="popup"
-                  rounded="xl"
-                  padding="1"
-                  offset="up2"
-                  layer="50"
                   width="48"
-                  quiet
-                  shadow="lg"
                 >
                   <MenuItem>
                     {({ focus }) => (
-                      <Button
+                      <CompactMenuButton
                         data-element-id="chat-select-mode-select-all-menu-item"
                         onClick={onSelectAll}
-                        rounded="md"
-                        layout="row"
                         gap="2"
-                        fullWidth
-                        scale="sm"
-                        padding="slim"
-                        group
                         variant={focus ? "highlighted" : undefined}
                         tone={focus ? undefined : "strong"}
                       >
                         <CheckIcon className="w-4 h-4" />
                         <Trans id="wgNoIs" /* Select all */ />
-                      </Button>
+                      </CompactMenuButton>
                     )}
                   </MenuItem>
                   <MenuItem>
                     {({ focus }) => (
-                      <Button
+                      <CompactMenuButton
                         data-element-id="chat-select-mode-deselect-all-menu-item"
                         onClick={onDeselectAll}
-                        rounded="md"
-                        layout="row"
                         gap="2"
-                        fullWidth
-                        scale="sm"
-                        padding="slim"
-                        group
                         variant={focus ? "highlighted" : undefined}
                         tone={focus ? undefined : "strong"}
                       >
                         <CloseIcon className="w-4 h-4" />
                         <Trans id="U-R4tW" /* Deselect all */ />
-                      </Button>
+                      </CompactMenuButton>
                     )}
                   </MenuItem>
                   <MenuItem>
                     {({ focus }) => (
-                      <Button
+                      <CompactMenuButton
                         data-element-id="chat-select-mode-invert-menu-item"
                         onClick={onInvertSelections}
-                        rounded="md"
-                        layout="row"
                         gap="2"
-                        fullWidth
-                        scale="sm"
-                        padding="slim"
-                        group
                         variant={focus ? "highlighted" : undefined}
                         tone={focus ? undefined : "strong"}
                       >
                         <ShuffleIcon className="w-4 h-4" />
                         <Trans id="IikikE" /* Invert selections */ />
-                      </Button>
+                      </CompactMenuButton>
                     )}
                   </MenuItem>
-                </MenuPanel>
+                </SelectionMenuPanel>
               </PopTransition>
             </Dropdown>
           </Row>
@@ -163,22 +136,14 @@ export function BulkChatActions({
                 <ChevronDownIcon className="w-4 h-4" />
               </MenuTrigger>
               <PopTransition>
-                <MenuPanel
+                <SelectionMenuPanel
                   data-element-id="chat-select-mode-bulk-menu"
                   anchor="top end"
-                  ring="glass"
-                  fill="popup"
-                  rounded="xl"
-                  padding="1"
-                  offset="up2"
-                  layer="50"
                   width="48"
-                  quiet
-                  shadow="lg"
                 >
                   <MenuItem>
                     {({ focus }) => (
-                      <Button
+                      <CompactMenuButton
                         data-element-id="chat-select-mode-include-menu-item"
                         onClick={onIncludeInContext}
                         data-tooltip-id="global"
@@ -186,24 +151,18 @@ export function BulkChatActions({
                           id: "Pp3b0e" /* Include selected messages in the conversation context so the AI can see them in future res... */,
                         })}
                         data-tooltip-place={inlineStartPlace}
-                        rounded="md"
-                        layout="row"
                         gap="2"
-                        fullWidth
-                        scale="sm"
-                        padding="slim"
-                        group
                         variant={focus ? "highlighted" : undefined}
                         tone={focus ? undefined : "strong"}
                       >
                         <EyeIcon className="w-4 h-4" />
                         <Trans id="8W_ZNi" /* Include in context */ />
-                      </Button>
+                      </CompactMenuButton>
                     )}
                   </MenuItem>
                   <MenuItem>
                     {({ focus }) => (
-                      <Button
+                      <CompactMenuButton
                         data-element-id="chat-select-mode-exclude-menu-item"
                         onClick={onExcludeFromContext}
                         data-tooltip-id="global"
@@ -211,19 +170,13 @@ export function BulkChatActions({
                           id: "9vsDNo" /* Exclude selected messages from the conversation context so the AI won't see them in future... */,
                         })}
                         data-tooltip-place={inlineStartPlace}
-                        rounded="md"
-                        layout="row"
                         gap="2"
-                        fullWidth
-                        scale="sm"
-                        padding="slim"
-                        group
                         variant={focus ? "highlighted" : undefined}
                         tone={focus ? undefined : "strong"}
                       >
                         <EyeOffIcon className="w-4 h-4" />
                         <Trans id="9q4vMl" /* Exclude from context */ />
-                      </Button>
+                      </CompactMenuButton>
                     )}
                   </MenuItem>
                   <div className={""}>
@@ -249,7 +202,7 @@ export function BulkChatActions({
                       <Trans id="cnGeoo" /* Delete */ />
                     </ConfirmationButton>
                   </div>
-                </MenuPanel>
+                </SelectionMenuPanel>
               </PopTransition>
             </Dropdown>
             <ThemedButton
@@ -263,7 +216,7 @@ export function BulkChatActions({
             </ThemedButton>
           </Row>
         </SplitRow>
-      </Stack>
-    </Box>
+      </BulkSelectionPanel>
+    </FloatingColumnFooter>
   );
 }

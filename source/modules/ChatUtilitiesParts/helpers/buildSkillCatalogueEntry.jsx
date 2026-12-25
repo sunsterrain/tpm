@@ -12,7 +12,7 @@ export const buildSkillCatalogueEntry = ({
   const name = frontmatter.name;
   const text = nonEmptyString(frontmatter.metadata?.title);
   const nonEmptyStringResult = nonEmptyString(frontmatter.license);
-  const callback2Result2 = nonEmptyString(frontmatter.compatibility);
+  const compatibility = nonEmptyString(frontmatter.compatibility);
   return {
     id: name,
     title: text
@@ -39,9 +39,9 @@ export const buildSkillCatalogueEntry = ({
             license: nonEmptyStringResult,
           }
         : {}),
-      ...(callback2Result2
+      ...(compatibility
         ? {
-            compatibility: callback2Result2,
+            compatibility,
           }
         : {}),
       ...(frontmatter.metadata

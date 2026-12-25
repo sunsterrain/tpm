@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { messageFWsBTs5 } from "../ChatPage.jsx";
+import { somethingWentWrongMessage } from "../ChatPage.jsx";
 import { JsonFileIcon } from "../agents/DynamicContextEndpointEditor.jsx";
 import { CloudIcon } from "../icons/ReactIconsLargeSolidPack.jsx";
 import { PublicShareLinkPanel } from "../chat/PublicShareLinkPanel.jsx";
@@ -16,6 +16,7 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { ActionButton } from "../components/ui/ActionButton.jsx";
+import { BoldCenteredError } from "../components/layout/BoldCenteredError.jsx";
 export function ShareAgent({
   character,
   onOpenManageSharedLinks,
@@ -23,7 +24,7 @@ export function ShareAgent({
   isOrgAdmin,
 }) {
   const [isDisabled, setIsDisabled] = useState(false);
-  const [text, setText] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
   const { i18n } = useLingui();
   const chatRuntimeContext = useChatRuntimeContext();
   const [link, setLink] = useState("");
@@ -38,7 +39,7 @@ export function ShareAgent({
             (builtInPlugin) => builtInPlugin.id === assignedPlugin.id,
           ),
       )
-      .map((item) => allPlugins.find((allPlugin) => allPlugin.id === item.id))
+      .map((item) => allPlugins.find((plugin) => plugin.id === item.id))
       .filter(Boolean);
     const result = {
       ...character,
@@ -50,7 +51,7 @@ export function ShareAgent({
   };
   const handleClick = async () => {
     setIsDisabled(true);
-    setText("");
+    setErrorMessage("");
     try {
       const response = await fetch(
         getApiOrigin(chatRuntimeContext.serverHostConfig?.orgURL) +
@@ -70,12 +71,14 @@ export function ShareAgent({
       );
       if (response.status >= 400) {
         const responseData = await response.json();
-        setText(responseData.userMessage || i18n._(messageFWsBTs5));
+        setErrorMessage(
+          responseData.userMessage || i18n._(somethingWentWrongMessage),
+        );
         setIsDisabled(false);
         return;
       }
       if (!response.ok) {
-        setText(i18n._(messageFWsBTs5));
+        setErrorMessage(i18n._(somethingWentWrongMessage));
         setIsDisabled(false);
         return;
       }
@@ -87,7 +90,7 @@ export function ShareAgent({
       setLink(link);
       setDeleteLink(`${link}?delete=${responseData.deleteToken}`);
     } catch (error) {
-      setText(i18n._(messageFWsBTs5));
+      setErrorMessage(i18n._(somethingWentWrongMessage));
       console.error(error);
     }
     setIsDisabled(false);
@@ -147,37 +150,35 @@ export function ShareAgent({
                 <ActionButton
                   data-element-id="agents-share-download-json-button"
                   disabled={isDisabled}
-                  onClick={() =>
-                    (() => {
-                      const element = window.document.createElement("a");
-                      const {
-                        deletedAt,
-                        syncedAt,
-                        lastUsedAt,
-                        pinned,
-                        type,
-                        userTags,
-                        ...rest
-                      } = buildSharedCharacter();
-                      const json = JSON.stringify(rest);
-                      const md5HashResult = md5Hash(json);
-                      element.setAttribute(
-                        "href",
-                        "data:application/json;charset=utf-8," +
-                          encodeURIComponent(
-                            JSON.stringify({
-                              checksum: md5HashResult,
-                              data: rest,
-                            }),
-                          ),
-                      );
-                      element.setAttribute(
-                        "download",
-                        `${snakeCase(character.title)}.json`,
-                      );
-                      element.click();
-                    })()
-                  }
+                  onClick={() => {
+                    const element = window.document.createElement("a");
+                    const {
+                      deletedAt,
+                      syncedAt,
+                      lastUsedAt,
+                      pinned,
+                      type,
+                      userTags,
+                      ...rest
+                    } = buildSharedCharacter();
+                    const json = JSON.stringify(rest);
+                    const md5HashResult = md5Hash(json);
+                    element.setAttribute(
+                      "href",
+                      "data:application/json;charset=utf-8," +
+                        encodeURIComponent(
+                          JSON.stringify({
+                            checksum: md5HashResult,
+                            data: rest,
+                          }),
+                        ),
+                    );
+                    element.setAttribute(
+                      "download",
+                      `${snakeCase(character.title)}.json`,
+                    );
+                    element.click();
+                  }}
                   gap="space1"
                 >
                   <JsonFileIcon className="h-5 w-5" />
@@ -195,10 +196,8 @@ export function ShareAgent({
           </Stack>
         </div>
       )}
-      {text ? (
-        <Stack textSize="sm" weight="semibold" tone="error" textAlign="center">
-          {text}
-        </Stack>
+      {errorMessage ? (
+        <BoldCenteredError>{errorMessage}</BoldCenteredError>
       ) : null}
     </div>
   );

@@ -1,5 +1,5 @@
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import { messageFWsBTs5 } from "../Account.jsx";
+import { somethingWentWrongMessage } from "../Account.jsx";
 import { AppDialog } from "../Dialog.jsx";
 import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
 import { resolveApiOrigin } from "../ChatUtilities.jsx";
@@ -10,18 +10,24 @@ import { i18n as CoreI18n } from "@lingui/core";
 import { captureException } from "@sentry/browser";
 import { useEffect, useMemo, useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
-import { CenteredActions } from "../components/ui/CenteredActions.jsx";
-import { Column } from "../components/ui/Column.jsx";
-import { DialogHeading } from "../components/ui/DialogHeading.jsx";
+
 import { ErrorMessage } from "../components/ui/ErrorMessage.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
-import { Button } from "../components/ui/Button.jsx";
+
 import { ExclamationTriangleIcon } from "@heroicons/react/24/outline";
-import { Field } from "../components/ui/Field.jsx";
+
+import { DialogFooterButton } from "../components/buttons/DialogFooterButton.jsx";
+import {
+  DeleteAccountWarningBadge,
+  DeleteCloudSyncAccountConfirmButton,
+  DeleteCloudSyncAccountConfirmInput,
+  DeleteCloudSyncAccountDialogHeading,
+  DeleteColumn,
+} from "./DeleteCloudSyncAccountDialogElements.jsx";
 export function DeleteCloudSyncAccountDialog({ open, setOpen, cloudUser }) {
   const { i18n } = useLingui();
   const [isDisabled, setIsDisabled] = useState(false);
-  const [state, setState] = useState(null);
+  const [errorMessage, setErrorMessage] = useState(null);
   const [typedConfirmation, setTypedConfirmation] = useState("");
   const confirmationValue = useMemo(
     () => cloudUser?.email || cloudUser?.externalUserID || "",
@@ -30,13 +36,13 @@ export function DeleteCloudSyncAccountDialog({ open, setOpen, cloudUser }) {
   useEffect(() => {
     if (open) {
       setTypedConfirmation("");
-      setState(null);
+      setErrorMessage(null);
       setIsDisabled(false);
     }
   }, [open]);
   const handleClick = async () => {
     setIsDisabled(true);
-    setState("");
+    setErrorMessage("");
     try {
       const response = await fetch(resolveApiOrigin() + "/api/cloud/account", {
         headers: {
@@ -47,17 +53,17 @@ export function DeleteCloudSyncAccountDialog({ open, setOpen, cloudUser }) {
       });
       if (response.status >= 400) {
         const responseData = await response.json();
-        setState(
+        setErrorMessage(
           handleI18nMessage({
             i18n,
             message: responseData.userMessage,
-          }) || i18n._(messageFWsBTs5),
+          }) || i18n._(somethingWentWrongMessage),
         );
         setIsDisabled(false);
         return;
       }
       if (!response.ok) {
-        setState(i18n._(messageFWsBTs5));
+        setErrorMessage(i18n._(somethingWentWrongMessage));
         setIsDisabled(false);
         return;
       }
@@ -71,7 +77,7 @@ export function DeleteCloudSyncAccountDialog({ open, setOpen, cloudUser }) {
       setIsDisabled(false);
       setOpen(false);
     } catch (error) {
-      setState(i18n._(messageFWsBTs5));
+      setErrorMessage(i18n._(somethingWentWrongMessage));
       setIsDisabled(false);
       console.error(error);
       captureException(error);
@@ -85,27 +91,15 @@ export function DeleteCloudSyncAccountDialog({ open, setOpen, cloudUser }) {
       setOpen={setOpen}
       showCloseButton={false}
     >
-      <CenteredActions
-        mx="auto"
-        className="h-16 w-16"
-        shrinkNone
-        rounded="full"
-        extraClassName="bg-red-100"
-      >
+      <DeleteAccountWarningBadge>
         <ExclamationTriangleIcon
           aria-hidden="true"
           className="h-8 w-8 text-red-600"
         />
-      </CenteredActions>
-      <DialogHeading
-        mt="3"
-        mb="6"
-        scale="lg"
-        weight="bold"
-        className="leading-6 text-red-600"
-      >
+      </DeleteAccountWarningBadge>
+      <DeleteCloudSyncAccountDialogHeading>
         <Trans id="jNPtQ7" /* Delete Cloud Sync account */ />
-      </DialogHeading>
+      </DeleteCloudSyncAccountDialogHeading>
       <Stack space="3" textSize="base" textAlign="center">
         <p>
           <Trans
@@ -130,33 +124,24 @@ export function DeleteCloudSyncAccountDialog({ open, setOpen, cloudUser }) {
             }}
           />
         </p>
-        <Field
+        <DeleteCloudSyncAccountConfirmInput
           data-element-id="delete-cloud-sync-account-confirm-input"
           disabled={isDisabled}
           type="text"
-          variant="ringed"
-          layout="borderless"
-          rounded="md"
-          fullWidth
-          fixedSize
-          leading="sm6"
-          lifted
-          scaleSm="sm"
-          className="max-w-[400px] mx-auto relative placeholder:text-gray-400 focus:ring-inset sm:py-1.5 min-h-[36px] max-h-[500px] dark:bg-zinc-600 dark:ring-gray-500 dark:focus:ring-blue-500"
           value={typedConfirmation}
           onChange={(event) => {
             setTypedConfirmation(event.target.value);
           }}
         />
       </Stack>
-      {state ? (
+      {errorMessage ? (
         <ErrorMessage my="6" layout="center">
           {" "}
-          {state}
+          {errorMessage}
         </ErrorMessage>
       ) : null}
-      <Column align="center" justify="center" gap="2" textAlign="center" mt="8">
-        <Button
+      <DeleteColumn>
+        <DeleteCloudSyncAccountConfirmButton
           data-element-id="delete-cloud-sync-account-confirm-button"
           onClick={handleClick}
           disabled={
@@ -164,17 +149,6 @@ export function DeleteCloudSyncAccountDialog({ open, setOpen, cloudUser }) {
             !confirmationValue ||
             typedConfirmation !== confirmationValue
           }
-          variant="danger"
-          rounded="md"
-          weight="medium"
-          layout="inlineCenter"
-          focusRing
-          transition="colors"
-          scale="sm"
-          padding="md"
-          wrap="nowrap"
-          disabledCursor
-          spaceX="2"
         >
           {isDisabled ? (
             <>
@@ -188,31 +162,16 @@ export function DeleteCloudSyncAccountDialog({ open, setOpen, cloudUser }) {
               <Trans id="GBtlRy" /* Yes, delete account */ />
             </span>
           )}
-        </Button>
-        <Button
+        </DeleteCloudSyncAccountConfirmButton>
+        <DialogFooterButton
           data-element-id="delete-cloud-sync-account-cancel-button"
           onClick={() => setOpen(false)}
           disabled={isDisabled}
-          rounded="md"
-          weight="medium"
-          layout="inlineRow"
-          gap="space1"
-          focusRing
-          transition="colors"
-          scale="sm"
-          padding="md"
-          wrap="nowrap"
-          border
-          disabledCursor
-          tone="grayInk"
-          line="transparent"
-          focusRingColor="blue"
-          disabledFill="gray"
           className="disabled:text-white"
         >
           <Trans id="dEgA5A" /* Cancel */ />
-        </Button>
-      </Column>
+        </DialogFooterButton>
+      </DeleteColumn>
     </AppDialog>
   );
 }

@@ -7,13 +7,13 @@ import { ErrorMessage } from "../components/ui/ErrorMessage.jsx";
 export function TurnstileWidget({ onVerify, refreshKey = 0 }) {
   const divRef = useRef(null);
   const [isScriptLoaded, setIsScriptLoaded] = useState(false);
-  const [text, setText] = useState("");
-  const [state, setState] = useState(null);
+  const [errorKind, setErrorKind] = useState("");
+  const [widgetSize, setWidgetSize] = useState(null);
   useEffect(() => {
     const current = divRef.current;
     if (!current) return;
     const resizeObserver = new ResizeObserver(([entry]) => {
-      setState(entry.contentRect.width < 300 ? "compact" : "flexible");
+      setWidgetSize(entry.contentRect.width < 300 ? "compact" : "flexible");
     });
     resizeObserver.observe(current);
     return () => resizeObserver.disconnect();
@@ -22,23 +22,23 @@ export function TurnstileWidget({ onVerify, refreshKey = 0 }) {
     onVerify("");
     if (
       !isScriptLoaded ||
-      !state ||
+      !widgetSize ||
       !NEXT_PUBLIC_NEWSLETTER_CLOUDFLARE_TURNSTILE_SITE_KEY ||
       !divRef.current
     )
       return;
     const turnstile = window.turnstile;
     if (!turnstile) {
-      setText("load");
+      setErrorKind("load");
       return;
     }
-    setText("");
+    setErrorKind("");
     const widgetID = turnstile.render(divRef.current, {
       sitekey: NEXT_PUBLIC_NEWSLETTER_CLOUDFLARE_TURNSTILE_SITE_KEY,
       action: "newsletter",
-      size: state,
+      size: widgetSize,
       callback: (token) => {
-        setText("");
+        setErrorKind("");
         onVerify(token);
       },
       "expired-callback": () => {
@@ -51,11 +51,11 @@ export function TurnstileWidget({ onVerify, refreshKey = 0 }) {
       },
       "error-callback": () => {
         onVerify("");
-        setText("failed");
+        setErrorKind("failed");
       },
     });
     return () => turnstile.remove(widgetID);
-  }, [onVerify, isScriptLoaded, refreshKey, state]);
+  }, [onVerify, isScriptLoaded, refreshKey, widgetSize]);
   return NEXT_PUBLIC_NEWSLETTER_CLOUDFLARE_TURNSTILE_SITE_KEY ? (
     <Stack fullWidth minZero>
       <NextScript.default
@@ -64,13 +64,13 @@ export function TurnstileWidget({ onVerify, refreshKey = 0 }) {
         onReady={() => setIsScriptLoaded(true)}
         onError={() => {
           onVerify("");
-          setText("load");
+          setErrorKind("load");
         }}
       />
       <div ref={divRef} />
-      {text ? (
+      {errorKind ? (
         <ErrorMessage role="alert" mt="2">
-          {text === "load" ? (
+          {errorKind === "load" ? (
             <Trans
               id="cPEOrV" /* Verification could not load. Please refresh this page. */
             />

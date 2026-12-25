@@ -47,8 +47,8 @@ export function useChatWorkspaceView() {
   const { hasValidActiveProvider } = useProviders();
   const { createGenerator } = useGenerator();
   const { getModelInfo } = useInstalledModels();
-  const [chatWorkspaceViewFlag, setChatWorkspaceViewFlag] = useState(false);
-  const [text, setText] = useState("");
+  const [isWorkspaceReady, setIsWorkspaceReady] = useState(false);
+  const [chatTitle, setChatTitle] = useState("");
   const [lastOpenedChatID, setLastOpenedChatID] = useLastOpenedChatID();
   const [reopenPreviousChat] = useReopenPreviousChat(false);
   const [chatID, setChatID] = useState(initialChatIdRef.current);
@@ -57,13 +57,14 @@ export function useChatWorkspaceView() {
   const [licenseVerified, setLicenseVerified] = useState(
     (!!serverHostConfig.managed && !!serverHostConfig.licenseToken) || null,
   );
-  const [chatWorkspaceViewFlag2, setChatWorkspaceViewFlag2] = useState(false);
-  const [chatWorkspaceViewFlag3, setChatWorkspaceViewFlag3] = useState(false);
-  const [chatWorkspaceViewFlag4, setChatWorkspaceViewFlag4] = useState(false);
-  const [chatWorkspaceViewFlag5, setChatWorkspaceViewFlag5] = useState(false);
+  const [openBuy, setOpenBuy] = useState(false);
+  const [isAppDialogOpen, setOpenLicenseKey] = useState(false);
+  const [isLazySettingsPanelOpen, setIsLazySettingsPanelOpen] = useState(false);
+  const [isManageSharedLinksOpen, setIsManageSharedLinksOpen] = useState(false);
   const [initialType, setInitialType] = useState(null);
-  const [count, setCount] = useState(0);
-  const [chatWorkspaceViewFlag6, setChatWorkspaceViewFlag6] = useState(false);
+  const [sharedLinksKey, setSharedLinksKey] = useState(0);
+  const [isLicenseReminderDialogOpen, setIsLicenseReminderDialogOpen] =
+    useState(false);
   const [lastLicenseReminderAt, setLastLicenseReminderAt] = useState(0);
   const [hostConfig, setHostConfig] = useState(
     serverHostConfig || {
@@ -73,20 +74,22 @@ export function useChatWorkspaceView() {
   const [showNotification, setShowNotification] = useState(false);
   const [licensePayload, setLicensePayload] = useState(null);
   const [licenseError, setLicenseError] = useState(null);
-  const [chatWorkspaceViewFlag7, setChatWorkspaceViewFlag7] = useState(false);
-  const [data, setData] = useState(null);
+  const [isBackupSyncDialogOpen, setOpenBackupSync] = useState(false);
+  const [cloudStorageExceededData, setCloudStorageExceededData] =
+    useState(null);
   const [deletedChatIDs, setDeletedChatIDs] = useDeletedChatIDs([]);
   const [defaultEdittingIndex, setDefaultEdittingIndex] = useState(-1);
   const [lastVerifiedToken, setLastVerifiedToken] = useLastVerifiedToken(null);
-  const [chatWorkspaceViewFlag8, setChatWorkspaceViewFlag8] = useState(false);
-  const [chatWorkspaceViewFlag9, setChatWorkspaceViewFlag9] = useState(false);
+  const [isAdminAuthDialogOpen, setIsAdminAuthDialogOpen] = useState(false);
+  const [isDecryptKeysDialogOpen, setIsDecryptKeysDialogOpen] = useState(false);
   const [globalLoading, setGlobalLoading] = useState({});
   useScreenWakeLock(Object.keys(globalLoading).length > 0);
-  const [chatWorkspaceViewFlag10, setChatWorkspaceViewFlag10] = useState(false);
-  const [chatWorkspaceViewFlag11, setChatWorkspaceViewFlag11] = useState(false);
+  const [isSpeechSettingsDialogOpen, setIsSpeechSettingsDialogOpen] =
+    useState(false);
+  const [isChangelogOpen, setIsChangelogOpen] = useState(false);
   const { scheduleSync, syncEventRef, syncDetails, syncStats } = useSession();
   const unsyncedChats = syncDetails?.unsyncedChats;
-  const chatWorkspaceViewValue = useMemo(
+  const unsyncedReasonByChat = useMemo(
     () =>
       new Map(
         (unsyncedChats || []).map(({ chatID, reason }) => [chatID, reason]),
@@ -97,13 +100,14 @@ export function useChatWorkspaceView() {
   const [, setDeletedMemoryIDs] = useDeletedMemoryIDs([]);
   const ref = useRef({});
   const [hasOpenedInitialChat, setHasOpenedInitialChat] = useState(false);
-  const [chatWorkspaceViewFlag12, setChatWorkspaceViewFlag12] = useState(false);
+  const [isPluginImportDialogOpen, setIsPluginImportDialogOpen] =
+    useState(false);
   const [initialGithubUrl, setInitialGithubUrl] = useState(null);
-  const [chatWorkspaceViewFlag13, setChatWorkspaceViewFlag13] = useState(false);
-  const list = useRouter();
-  const query = list.query;
-  const [chatWorkspaceViewData, setData2] = useState(null);
-  const [chatWorkspaceViewFlag14, setChatWorkspaceViewFlag14] = useState(false);
+  const [isSkillUploaderOpen, setIsSkillUploaderOpen] = useState(false);
+  const router = useRouter();
+  const query = router.query;
+  const [importedData, setImportedData] = useState(null);
+  const [isServerLicenseExpired, setIsServerLicenseExpired] = useState(false);
   const { registerHandler, unsubscribe } = useExitIntent();
   const { isDarkMode, setThemeMode } = useTheme("system");
   const {
@@ -113,43 +117,44 @@ export function useChatWorkspaceView() {
     loadCloudSyncTokenFromCookie,
     logout,
   } = useHostedUser();
-  const chatWorkspaceViewText = cloudTokenPayload?.user
+  const cloudSessionKey = cloudTokenPayload?.user
     ? `${cloudTokenPayload.user.id}:${cloudTokenPayload.iat}`
     : null;
   const [enabledPluginsMap, setEnabledPluginsMap] = useEnabledPluginsMap5({});
   const [activatePlugins, setActivatePlugins] = useActivatePlugins2(true);
-  const [chatWorkspaceViewFlag15, setChatWorkspaceViewFlag15] = useState(false);
+  const [isProfileSettingsOpen, setIsProfileSettingsOpen] = useState(false);
   const [chatsLoaded, setChatsLoaded] = useState(false);
   const [chatUniqeTags, setChatUniqeTags] = useChatUniqeTags2([]);
-  const [chatWorkspaceViewFlag16, setChatWorkspaceViewFlag16] = useState(false);
-  const [chatWorkspaceViewFlag17, setChatWorkspaceViewFlag17] = useState(false);
-  const [chatWorkspaceViewFlag18, setChatWorkspaceViewFlag18] = useState(false);
-  const [isOpen, setIsOpen] = useState(false);
+  const [areThirdPartyCookiesBlocked, setAreThirdPartyCookiesBlocked] =
+    useState(false);
+  const [isInsecureOrigin, setIsInsecureOrigin] = useState(false);
+  const [isSidebarColorDialogOpen, setOpenSidebarColorPopup] = useState(false);
+  const [isPluginsOpen, setIsPluginsOpen] = useState(false);
   const [plugin, setPlugin] = useState(null);
-  const [chatWorkspaceViewFlag19, setChatWorkspaceViewFlag19] = useState(false);
+  const [isLandingPageOpen, setIsLandingPageOpen] = useState(false);
   const [extensionURLs] = useExtensionURLs([]);
-  const [chatWorkspaceViewState, setChatWorkspaceViewState] = useState(null);
-  const chatWorkspaceViewValue2 = useCallback(
-    (nextOpen) => setChatWorkspaceViewState(nextOpen ? "security" : null),
+  const [target, setTarget] = useState(null);
+  const openAccountSecurity = useCallback(
+    (nextOpen) => setTarget(nextOpen ? "security" : null),
     [],
   );
   const [autoArchiveOldChats] = useAutoArchiveOldChats("");
   const [autoDeleteArchivedChats] = useAutoDeleteArchivedChats("");
-  const [isOpen2, setIsOpen2] = useState(false);
+  const [isBackupReminderOpen, setIsBackupReminderOpen] = useState(false);
   const [remindBackupDone] = useRemindBackupDone2(false);
-  const [chatWorkspaceViewFlag20, setChatWorkspaceViewFlag20] = useState(false);
+  const [isSyncScreenOpen, setIsSyncScreenOpen] = useState(false);
   const [shouldScrollToMessage, setShouldScrollToMessage] = useState("");
   const [syncInitiatedOnDevice, setSyncInitiatedOnDevice] =
     useSyncInitiatedOnDevice(false);
   const [hasSyncedBefore] = useState(() => !!syncStats?.lastSyncAt);
   const [isInitialSyncDone, setIsInitialSyncDone] = useState(false);
-  const isMissing = !!(
+  const isManagedSignedInUser = !!(
     serverHostConfig.managed &&
     user &&
     user.externalUserID !== "anonymous"
   );
-  const isOpen3 =
-    isMissing &&
+  const isInitialSyncPending =
+    isManagedSignedInUser &&
     !!cloudTokenPayload?.user &&
     !hasSyncedBefore &&
     !isInitialSyncDone;
@@ -161,13 +166,14 @@ export function useChatWorkspaceView() {
     [hostConfig.systemCharacters],
   );
   const [currentTab, setCurrentTab] = useState("chat");
-  const [isOpen4, setIsOpen4] = useState(false);
-  const [isOpen5, setIsOpen5] = useState(false);
-  const [isOpen6, setIsOpen6] = useState(false);
-  const [isOpen7, setIsOpen7] = useState(false);
+  const [openSupportPopup, setOpenSupportPopup] = useState(false);
+  const [openAPIKeysPopup, setOpenAPIKeysPopup] = useState(false);
+  const [isDataModeDialogOpen, setIsDataModeDialogOpen] = useState(false);
+  const [openCloudLoginPopup, setOpenCloudLoginPopup] = useState(false);
   const [sentFirstMessage, setSentFirstMessage] = useSentFirstMessage2(false);
-  const [isOpen8, setIsOpen8] = useState(false);
-  const [isOpen9, setIsOpen9] = useState(false);
+  const [isImportAgentsDialogOpen, setIsImportAgentsDialogOpen] =
+    useState(false);
+  const [isExitIntentDialogOpen, setIsExitIntentDialogOpen] = useState(false);
   const [currentOpenProjectSettingsPopup, setCurrentOpenProjectSettingsPopup] =
     useState(null);
   const [chatID2, setChatID2] = useState(null);
@@ -178,131 +184,123 @@ export function useChatWorkspaceView() {
       ),
     [userCharacters, getSystemCharacters],
   );
-  const [chatWorkspaceViewState2, setChatWorkspaceViewState2] = useState(
+  const [characterFromLink, setCharacterFromLink] = useState(
     query?.agent ? findCharacterByID(query.agent) : null,
   );
   const [viewArchivedChats, setViewArchivedChats] = useState(false);
   const [showFirstMsgTooltip, setShowFirstMsgTooltip] = useState(false);
-  const [chatWorkspaceViewFlag21, setChatWorkspaceViewFlag21] = useState(false);
-  const [isOpen10, setIsOpen10] = useState(false);
+  const [isWellDoneCardVisible, setIsWellDoneCardVisible] = useState(false);
+  const [isUnsyncedChatsDialogOpen, setIsUnsyncedChatsDialogOpen] =
+    useState(false);
   const [initialChatSystemMessage, setInitialChatSystemMessage] = useState("");
-  const [isOpen11, setIsOpen11] = useState(false);
-  const [isOpen12, setIsOpen12] = useState(false);
-  const [chatWorkspaceViewState3, setChatWorkspaceViewState3] = useState(null);
-  const handleNewChatRequestedResultResult =
-    useChatWorkspaceHandleNewChatRequestedResult({
-      autoArchiveOldChats,
-      autoDeleteArchivedChats,
-      setDeletedMemoryIDs,
-      chatControllersRef,
-      chatID,
-      chatStoreRef,
-      cloudTokenPayload,
-      currentTab,
-      extensionURLs,
-      findCharacterByID,
-      chatWorkspaceViewFlag: chatWorkspaceViewFlag19,
-      getChatController,
-      hasValidActiveProvider,
-      hostConfig,
-      initialChatIdRef,
-      isDarkMode,
-      isMissing,
-      lastOpenedChatID,
-      lastVerifiedToken,
-      licenseKey4: licenseKey,
-      licensePayload,
-      licenseVerified,
-      list,
-      loadUser,
-      query,
-      ref,
-      registerHandler,
-      remindBackupDone2: remindBackupDone,
-      reopenPreviousChat,
-      requiresManagedProvider,
-      scheduleSync,
-      serverHostConfig,
-      setActivatePlugins2: setActivatePlugins,
-      setChatID,
-      setChatUniqeTags2: setChatUniqeTags,
-      setChats,
-      setChatsLoaded,
-      setCurrentTab,
-      setDefaultEdittingIndex,
-      setDeletedChatIDs,
-      setEnabledPluginsMap5: setEnabledPluginsMap,
-      setFlag: setChatWorkspaceViewFlag,
-      setFlag13: setChatWorkspaceViewFlag12,
-      setFlag14: setChatWorkspaceViewFlag13,
-      setFlag15: setChatWorkspaceViewFlag14,
-      setFlag19: setChatWorkspaceViewFlag16,
-      setFlag2: setChatWorkspaceViewFlag2,
-      setFlag20: setChatWorkspaceViewFlag17,
-      setFlag22: setChatWorkspaceViewFlag19,
-      setFlag23: setChatWorkspaceViewFlag20,
-      setFlag24: setIsInitialSyncDone,
-      setFlag3: setChatWorkspaceViewFlag3,
-      setHostConfig,
-      setInitialGithubUrl,
-      setIsOpen10,
-      setIsOpen12,
-      setIsOpen2,
-      setIsOpen8,
-      setIsOpen9,
-      setLastOpenedChatID,
-      setLastVerifiedToken,
-      setLicenseError,
-      setLicenseKey4: setLicenseKey,
-      setLicensePayload,
-      setLicenseVerified,
-      setSentFirstMessage2: setSentFirstMessage,
-      setShouldScrollToMessage,
-      setShowFirstMsgTooltip,
-      setShowNotification,
-      setState3: setChatWorkspaceViewState2,
-      setState4: setChatWorkspaceViewState3,
-      setText,
-      setThemeMode,
-      setUserMemories,
-      setViewArchivedChats,
-      chatWorkspaceViewState: chatWorkspaceViewState2,
-      syncEventRef,
-      syncInitiatedOnDevice,
-      unsubscribe,
-      user,
-      value9: hasSyncedBefore,
-      viewArchivedChats,
-    });
+  const [isKbWelcomeDialogOpen, setKBWelcomePopup] = useState(false);
+  const [isForkingChat, setIsForkingChat] = useState(false);
+  const [forkError, setForkError] = useState(null);
+  const workspaceSession = useChatWorkspaceHandleNewChatRequestedResult({
+    autoArchiveOldChats,
+    autoDeleteArchivedChats,
+    setDeletedMemoryIDs,
+    chatControllersRef,
+    chatID,
+    chatStoreRef,
+    cloudTokenPayload,
+    currentTab,
+    extensionURLs,
+    findCharacterByID,
+    isLandingPageOpen,
+    getChatController,
+    hasValidActiveProvider,
+    hostConfig,
+    initialChatIdRef,
+    isDarkMode,
+    isManagedSignedInUser,
+    lastOpenedChatID,
+    lastVerifiedToken,
+    licenseKey,
+    licensePayload,
+    licenseVerified,
+    list: router,
+    loadUser,
+    query,
+    ref,
+    registerHandler,
+    remindBackupDone,
+    reopenPreviousChat,
+    requiresManagedProvider,
+    scheduleSync,
+    serverHostConfig,
+    setActivatePlugins,
+    setChatID,
+    setChatUniqeTags,
+    setChats,
+    setChatsLoaded,
+    setCurrentTab,
+    setDefaultEdittingIndex,
+    setDeletedChatIDs,
+    setEnabledPluginsMap,
+    setIsWorkspaceReady,
+    setIsPluginImportDialogOpen,
+    setIsSkillUploaderOpen,
+    setIsServerLicenseExpired,
+    setAreThirdPartyCookiesBlocked,
+    setOpenBuy,
+    setIsInsecureOrigin,
+    setIsLandingPageOpen,
+    setIsSyncScreenOpen,
+    setIsInitialSyncDone,
+    setOpenLicenseKey,
+    setHostConfig,
+    setInitialGithubUrl,
+    setIsUnsyncedChatsDialogOpen,
+    setIsForkingChat,
+    setIsBackupReminderOpen,
+    setIsImportAgentsDialogOpen,
+    setIsExitIntentDialogOpen,
+    setLastOpenedChatID,
+    setLastVerifiedToken,
+    setLicenseError,
+    setLicenseKey,
+    setLicensePayload,
+    setLicenseVerified,
+    setSentFirstMessage,
+    setShouldScrollToMessage,
+    setShowFirstMsgTooltip,
+    setShowNotification,
+    setCharacterFromLink,
+    setForkError,
+    setText: setChatTitle,
+    setThemeMode,
+    setUserMemories,
+    setViewArchivedChats,
+    characterFromLink,
+    syncEventRef,
+    syncInitiatedOnDevice,
+    unsubscribe,
+    user,
+    hasSyncedBefore,
+    viewArchivedChats,
+  });
   const part = useChatWorkspacePart({
-    callback11:
-      handleNewChatRequestedResultResult.handleNewChatRequestedResult
-        .callback11,
-    callback21: handleNewChatRequestedResultResult.callback21,
-    recordResultCallback:
-      handleNewChatRequestedResultResult.recordResult.callback3,
-    recordResultCallback2:
-      handleNewChatRequestedResultResult.recordResult.callback4,
+    updateChatFields: workspaceSession.chatActions.updateChatFields,
+    openChat: workspaceSession.openChat,
+    recordResultCallback: workspaceSession.recordResult.recordResultCallback,
+    setChatsArchived: workspaceSession.recordResult.setChatsArchived,
     chatID,
     chatStoreRef,
     chats,
-    flag12: hasOpenedInitialChat,
-    handleNewChatRequested:
-      handleNewChatRequestedResultResult.handleNewChatRequestedResult
-        .handleNewChatRequested,
+    hasOpenedInitialChat,
+    handleNewChatRequested: workspaceSession.chatActions.handleNewChatRequested,
     ref,
     scheduleSync,
-    setFlag12: setHasOpenedInitialChat,
-    setFlag18: setChatWorkspaceViewFlag15,
-    setIsOpen10,
+    setHasOpenedInitialChat,
+    setIsProfileSettingsOpen,
+    setIsUnsyncedChatsDialogOpen,
   });
-  const handleExportChatsResult = useChatWorkspaceHandleExportChats({
-    callback15: handleNewChatRequestedResultResult.callback15,
-    callback16: handleNewChatRequestedResultResult.callback16,
-    recordResultCallback:
-      handleNewChatRequestedResultResult.recordResult.callback3,
-    callback8:
-      handleNewChatRequestedResultResult.handleNewChatRequestedResult.callback8,
+  const workspaceActions = useChatWorkspaceHandleExportChats({
+    hasSendFirstMessage: workspaceSession.hasSendFirstMessage,
+    clearFirstMessageQuery: workspaceSession.clearFirstMessageQuery,
+    recordResultCallback: workspaceSession.recordResult.recordResultCallback,
+    updateCurrentTab: workspaceSession.chatActions.updateCurrentTab,
     chatStoreRef,
     count: lastLicenseReminderAt,
     hostConfig,
@@ -312,16 +310,16 @@ export function useChatWorkspaceView() {
     licenseVerified,
     scheduleSync,
     serverHostConfig,
-    setChatID2,
-    setCount,
-    setCount2: setLastLicenseReminderAt,
-    setFlag10: setChatWorkspaceViewFlag10,
-    setFlag25: setChatWorkspaceViewFlag21,
-    setFlag5: setChatWorkspaceViewFlag5,
-    setFlag6: setChatWorkspaceViewFlag6,
-    setFlag8: setChatWorkspaceViewFlag8,
+    setChatID: setChatID2,
+    setCount: setSharedLinksKey,
+    setLastLicenseReminderAt,
+    setIsSpeechSettingsDialogOpen,
+    setIsWellDoneCardVisible,
+    setIsManageSharedLinksOpen,
+    setIsLicenseReminderDialogOpen,
+    setIsAdminAuthDialogOpen,
     setInitialType,
-    setIsOpen,
+    setIsOpen: setIsPluginsOpen,
     setPlugin,
     decryptPassword,
   });
@@ -334,63 +332,63 @@ export function useChatWorkspaceView() {
     chats,
     chatsLoaded,
     cloudTokenPayload,
-    count,
+    count: sharedLinksKey,
     createGenerator,
     currentOpenProjectSettingsPopup,
     currentTab,
-    data,
-    chatWorkspaceViewData,
+    data: cloudStorageExceededData,
+    importedData,
     defaultEdittingIndex,
     findCharacterByID,
-    chatWorkspaceViewFlag,
-    chatWorkspaceViewFlag2: chatWorkspaceViewFlag10,
-    chatWorkspaceViewFlag3: chatWorkspaceViewFlag11,
-    chatWorkspaceViewFlag4: chatWorkspaceViewFlag12,
-    chatWorkspaceViewFlag5: chatWorkspaceViewFlag13,
-    chatWorkspaceViewFlag6: chatWorkspaceViewFlag14,
-    chatWorkspaceViewFlag7: chatWorkspaceViewFlag15,
-    chatWorkspaceViewFlag8: chatWorkspaceViewFlag16,
-    chatWorkspaceViewFlag9: chatWorkspaceViewFlag2,
-    chatWorkspaceViewFlag10: chatWorkspaceViewFlag17,
-    chatWorkspaceViewFlag11: chatWorkspaceViewFlag18,
-    chatWorkspaceViewFlag12: chatWorkspaceViewFlag19,
-    chatWorkspaceViewFlag13: chatWorkspaceViewFlag20,
-    chatWorkspaceViewFlag14: chatWorkspaceViewFlag21,
-    chatWorkspaceViewFlag15: chatWorkspaceViewFlag3,
-    chatWorkspaceViewFlag16: chatWorkspaceViewFlag4,
-    chatWorkspaceViewFlag17: chatWorkspaceViewFlag5,
-    chatWorkspaceViewFlag18: chatWorkspaceViewFlag6,
-    chatWorkspaceViewFlag19: chatWorkspaceViewFlag7,
-    chatWorkspaceViewFlag20: chatWorkspaceViewFlag8,
-    chatWorkspaceViewFlag21: chatWorkspaceViewFlag9,
+    isWorkspaceReady,
+    isSpeechSettingsDialogOpen,
+    isChangelogOpen,
+    isPluginImportDialogOpen,
+    isSkillUploaderOpen,
+    isServerLicenseExpired,
+    isProfileSettingsOpen,
+    areThirdPartyCookiesBlocked,
+    openBuy,
+    isInsecureOrigin,
+    isSidebarColorDialogOpen,
+    isLandingPageOpen,
+    isSyncScreenOpen,
+    isWellDoneCardVisible,
+    isAppDialogOpen,
+    isLazySettingsPanelOpen,
+    isManageSharedLinksOpen,
+    isLicenseReminderDialogOpen,
+    isBackupSyncDialogOpen,
+    isAdminAuthDialogOpen,
+    isDecryptKeysDialogOpen,
     getChatController,
     getModelInfo,
     globalLoading,
-    handleExportChatsResult,
-    handleNewChatRequestedResultResult,
+    workspaceActions,
+    workspaceSession,
     hasValidActiveProvider,
     hostConfig,
     initialChatSystemMessage,
     initialGithubUrl,
     initialType,
-    isOpen,
-    isOpen10,
-    isOpen11,
-    isOpen12,
-    isOpen2,
-    isOpen3,
-    isOpen4,
-    isOpen5,
-    isOpen6,
-    isOpen7,
-    isOpen8,
-    isOpen9,
+    isOpen: isPluginsOpen,
+    isUnsyncedChatsDialogOpen,
+    isKbWelcomeDialogOpen,
+    isForkingChat,
+    isBackupReminderOpen,
+    isInitialSyncPending,
+    openSupportPopup,
+    openAPIKeysPopup,
+    isDataModeDialogOpen,
+    openCloudLoginPopup,
+    isImportAgentsDialogOpen,
+    isExitIntentDialogOpen,
     lastVerifiedToken,
     licenseError,
-    licenseKey4: licenseKey,
+    licenseKey,
     licensePayload,
     licenseVerified,
-    list,
+    list: router,
     loadCloudSyncTokenFromCookie,
     logout,
     part,
@@ -398,64 +396,64 @@ export function useChatWorkspaceView() {
     ref,
     requiresManagedProvider,
     scheduleSync,
-    sentFirstMessage2: sentFirstMessage,
+    sentFirstMessage,
     serverHostConfig,
     setCharacter,
-    setChatID2,
+    setChatID: setChatID2,
     setCurrentOpenProjectSettingsPopup,
-    setData,
-    setData2,
-    setFlag10: setChatWorkspaceViewFlag10,
-    setFlag11: setChatWorkspaceViewFlag11,
-    setFlag13: setChatWorkspaceViewFlag12,
-    setFlag14: setChatWorkspaceViewFlag13,
-    setFlag18: setChatWorkspaceViewFlag15,
-    setFlag2: setChatWorkspaceViewFlag2,
-    setFlag21: setChatWorkspaceViewFlag18,
-    setFlag22: setChatWorkspaceViewFlag19,
-    setFlag23: setChatWorkspaceViewFlag20,
-    setFlag25: setChatWorkspaceViewFlag21,
-    setFlag3: setChatWorkspaceViewFlag3,
-    setFlag4: setChatWorkspaceViewFlag4,
-    setFlag5: setChatWorkspaceViewFlag5,
-    setFlag6: setChatWorkspaceViewFlag6,
-    setFlag7: setChatWorkspaceViewFlag7,
-    setFlag8: setChatWorkspaceViewFlag8,
-    setFlag9: setChatWorkspaceViewFlag9,
+    setData: setCloudStorageExceededData,
+    setImportedData,
+    setIsSpeechSettingsDialogOpen,
+    setIsChangelogOpen,
+    setIsPluginImportDialogOpen,
+    setIsSkillUploaderOpen,
+    setIsProfileSettingsOpen,
+    setOpenBuy,
+    setOpenSidebarColorPopup,
+    setIsLandingPageOpen,
+    setIsSyncScreenOpen,
+    setIsWellDoneCardVisible,
+    setOpenLicenseKey,
+    setIsLazySettingsPanelOpen,
+    setIsManageSharedLinksOpen,
+    setIsLicenseReminderDialogOpen,
+    setOpenBackupSync,
+    setIsAdminAuthDialogOpen,
+    setIsDecryptKeysDialogOpen,
     setGlobalLoading,
     setInitialChatSystemMessage,
     setInitialGithubUrl,
-    setIsOpen,
-    setIsOpen10,
-    setIsOpen11,
-    setIsOpen12,
-    setIsOpen2,
-    setIsOpen4,
-    setIsOpen5,
-    setIsOpen6,
-    setIsOpen7,
-    setIsOpen8,
-    setIsOpen9,
+    setIsOpen: setIsPluginsOpen,
+    setIsUnsyncedChatsDialogOpen,
+    setKBWelcomePopup,
+    setIsForkingChat,
+    setIsBackupReminderOpen,
+    setOpenSupportPopup,
+    setOpenAPIKeysPopup,
+    setIsDataModeDialogOpen,
+    setOpenCloudLoginPopup,
+    setIsImportAgentsDialogOpen,
+    setIsExitIntentDialogOpen,
     setShowFirstMsgTooltip,
     setShowNotification,
-    setState2: setChatWorkspaceViewState,
-    setState4: setChatWorkspaceViewState3,
+    setTarget,
+    setForkError,
     setSyncInitiatedOnDevice,
-    setText,
-    setText3: setDecryptPassword,
+    setText: setChatTitle,
+    setDecryptPassword,
     setViewArchivedChats,
     shouldScrollToMessage,
     showFirstMsgTooltip,
     showNotification,
-    chatWorkspaceViewState,
-    chatWorkspaceViewState2,
-    chatWorkspaceViewState3,
-    text,
-    chatWorkspaceViewText,
+    target,
+    characterFromLink,
+    forkError,
+    text: chatTitle,
+    cloudSessionKey,
     user,
-    chatWorkspaceViewValue: userCharacters,
-    chatWorkspaceViewValue2: chatWorkspaceViewValue,
-    chatWorkspaceViewValue3: chatWorkspaceViewValue2,
+    userCharacters,
+    unsyncedReasonByChat,
+    openAccountSecurity,
     viewArchivedChats,
   };
 }

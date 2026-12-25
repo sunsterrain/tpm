@@ -1,6 +1,11 @@
 import { useDraggable, useDroppable } from "@dnd-kit/core";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Box } from "../components/ui/Box.jsx";
+
+import {
+  FolderDropLineBottom,
+  FolderDropLineInside,
+  FolderDropLineTop,
+} from "./FolderRenderHeaderElements.jsx";
 export function FolderRenderHeader({ folder, renderHeader, children }) {
   const { attributes, listeners, setNodeRef, isDragging } = useDraggable({
     id: folder.id,
@@ -56,32 +61,11 @@ export function FolderRenderHeader({ folder, renderHeader, children }) {
           listeners,
           attributes,
         })}
-        <Box
-          ref={droppable2.setNodeRef}
-          position="absolute"
-          clickThrough
-          insetTo="top"
-          className="inset-x-0 h-1/4"
-          aria-hidden="true"
-        />
-        <Box
-          ref={droppable3.setNodeRef}
-          position="absolute"
-          clickThrough
-          insetTo="bottom"
-          className="inset-x-0 h-1/4"
-          aria-hidden="true"
-        />
+        <FolderDropLineTop ref={droppable2.setNodeRef} aria-hidden="true" />
+        <FolderDropLineBottom ref={droppable3.setNodeRef} aria-hidden="true" />
       </Stack>
       {children}
-      <Box
-        ref={droppable4.setNodeRef}
-        position="absolute"
-        clickThrough
-        insetTo="bottom"
-        className="inset-x-0 h-3"
-        aria-hidden="true"
-      />
+      <FolderDropLineInside ref={droppable4.setNodeRef} aria-hidden="true" />
       {droppable2.isOver || droppable3.isOver || droppable4.isOver ? (
         <div
           className={`absolute inset-x-0 h-0.5 bg-blue-500 pointer-events-none ${droppable2.isOver ? "top-0" : "bottom-0"}`}

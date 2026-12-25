@@ -59,6 +59,16 @@ const getResponse = async (url, abortController) => {
     headers,
   });
 };
+function isSyncBlobURL(url) {
+  try {
+    return new URL(url, window.location.href).pathname.includes(
+      "/api/sync-v2/blobs/",
+    );
+  } catch {
+    return false;
+  }
+}
+
 const getUrl = async (url, abortController = {}) => {
   abortController.signal?.throwIfAborted();
   const cachedFileBlob = await readCachedFileBlob(url);
@@ -69,17 +79,7 @@ const getUrl = async (url, abortController = {}) => {
   if (String(url).startsWith("data:")) {
     return fetch(url, abortController);
   }
-  if (
-    ((url) => {
-      try {
-        return new URL(url, window.location.href).pathname.includes(
-          "/api/sync-v2/blobs/",
-        );
-      } catch {
-        return false;
-      }
-    })(url)
-  ) {
+  if (isSyncBlobURL(url)) {
     return getResponse(url, abortController);
   }
   return fetchUrl(url, {

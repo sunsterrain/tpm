@@ -8,19 +8,23 @@ import { useEffect, useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Box } from "../components/ui/Box.jsx";
-import { Button } from "../components/ui/Button.jsx";
+
+import {
+  OrgLoginForceReloginHelpButton,
+  SsoLoadingRow,
+} from "./OrgLoginSsoConnectionButtonElements.jsx";
 export function OrgLoginSsoConnectionButton({ hostConfig }) {
   const { _ } = useLingui();
   const [isLoading, setIsLoading] = useState(false);
-  const [state, setState] = useState(null);
-  const [items, setItems] = useState([]);
+  const [errorMessage, setErrorMessage] = useState(null);
+  const [connections, setConnections] = useState([]);
   const [isChecked, setIsChecked] = useState(false);
   useEffect(() => {
     loadConnections();
   }, []);
   const loadConnections = async () => {
     setIsLoading(true);
-    setState("");
+    setErrorMessage("");
     try {
       const response = await fetch("/api/hosted/public-sso-connections", {
         headers: {
@@ -30,19 +34,19 @@ export function OrgLoginSsoConnectionButton({ hostConfig }) {
       });
       if (response.status >= 400) {
         const responseData = await response.json();
-        setState(responseData.userMessage || genericErrorMessage);
+        setErrorMessage(responseData.userMessage || genericErrorMessage);
         setIsLoading(false);
         return;
       }
       if (!response.ok) {
-        setState(genericErrorMessage);
+        setErrorMessage(genericErrorMessage);
         setIsLoading(false);
         return;
       }
       const responseData = await response.json();
-      setItems(responseData.connections);
+      setConnections(responseData.connections);
     } catch (error) {
-      setState(genericErrorMessage);
+      setErrorMessage(genericErrorMessage);
       console.error(error);
     }
     setIsLoading(false);
@@ -51,20 +55,20 @@ export function OrgLoginSsoConnectionButton({ hostConfig }) {
     <div>
       <Box mx="auto" maxWidth="3xl">
         {isLoading ? (
-          <Stack layout="row" align="center" justify="center" padding="4">
+          <SsoLoadingRow>
             <LoadingSpinner />
-          </Stack>
+          </SsoLoadingRow>
         ) : (
           <Stack my="4" space="4">
             <Stack textSize="sm" weight="semibold">
               <Trans id="AYyOBa" /* Select an identity provider */ />
             </Stack>
-            {items?.length > 0 ? (
+            {connections?.length > 0 ? (
               <Stack maxWidth="md" mx="auto" space="4">
-                {items.map((item) => (
+                {connections.map((connection) => (
                   <ThemedButton
                     data-element-id="org-login-sso-connection-button"
-                    data-element-key={item.clientID}
+                    data-element-key={connection.clientID}
                     as="a"
                     fullWidth
                     text="sm"
@@ -72,7 +76,7 @@ export function OrgLoginSsoConnectionButton({ hostConfig }) {
                     theme="outline"
                     href={
                       "/api/hosted/sso-login?clientID=" +
-                      item.clientID +
+                      connection.clientID +
                       "&redirect_uri=" +
                       encodeURIComponent(window.location.pathname) +
                       (isChecked ? "&relogin=true" : "")
@@ -82,9 +86,9 @@ export function OrgLoginSsoConnectionButton({ hostConfig }) {
                         id: "Z3FXyt" /* Loading... */,
                       });
                     }}
-                    key={item.clientID}
+                    key={connection.clientID}
                   >
-                    {item.name}
+                    {connection.name}
                   </ThemedButton>
                 ))}
                 <CenteredRow my="2" gap="1.5">
@@ -98,7 +102,7 @@ export function OrgLoginSsoConnectionButton({ hostConfig }) {
                     labelClassName="text-sm"
                     containerClassName="cursor-pointer"
                   />
-                  <Button
+                  <OrgLoginForceReloginHelpButton
                     data-element-id="org-login-force-relogin-help-button"
                     type="button"
                     aria-label={_({
@@ -109,12 +113,9 @@ export function OrgLoginSsoConnectionButton({ hostConfig }) {
                       id: "Aq7VYs" /* SSO remembers your login. Turn this on to switch to a different account. */,
                     })}
                     data-tooltip-place="top"
-                    tone="faint"
-                    noShrink
-                    className="hover:text-slate-600 dark:hover:text-slate-300"
                   >
                     <InfoCircleIcon className="h-4 w-4" />
-                  </Button>
+                  </OrgLoginForceReloginHelpButton>
                 </CenteredRow>
               </Stack>
             ) : (
@@ -126,9 +127,9 @@ export function OrgLoginSsoConnectionButton({ hostConfig }) {
             )}
           </Stack>
         )}
-        {state ? (
+        {errorMessage ? (
           <Box textAlign="center" tone="error">
-            {state}
+            {errorMessage}
           </Box>
         ) : null}
       </Box>

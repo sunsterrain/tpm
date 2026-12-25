@@ -2,7 +2,7 @@ import { LabeledCheckbox } from "../ui/LabeledCheckbox.jsx";
 import { SearchInput } from "../ui/SearchInput.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { useMemo, useState } from "react";
-import { Stack } from "../components/ui/Stack.jsx";
+
 import { Column } from "../components/ui/Column.jsx";
 import { SmallSlateCaption } from "../components/common/SmallSlateCaption.jsx";
 import { TableHeaderCell } from "../components/common/TableHeaderCell.jsx";
@@ -10,6 +10,12 @@ import { PaddedCell } from "../components/common/PaddedCell.jsx";
 import { MediumBodyText } from "../components/common/MediumBodyText.jsx";
 import { MutedCaptionBlock } from "../components/common/MutedCaptionBlock.jsx";
 import { TableCell } from "../components/ui/TableCell.jsx";
+import { ModelTableCell } from "../components/common/ModelTableCell.jsx";
+import {
+  ModelsOpenrouterModelItemtr,
+  OpenRouterModelTable,
+  OpenRouterTableHead,
+} from "./ModelsOpenrouterSearchInputElements.jsx";
 export function ModelsOpenrouterSearchInput({
   models,
   selectedOrModels,
@@ -50,18 +56,9 @@ export function ModelsOpenrouterSearchInput({
           }}
         />
       </SmallSlateCaption>
-      <Stack
-        fullWidth
-        textSize="sm"
-        className="max-h-[400px]"
-        overflow="auto"
-        scrollbar
-        rounded="xl"
-        bordered
-        extraClassName="border-slate-200 dark:border-white/10"
-      >
+      <OpenRouterModelTable>
         <table className="min-w-full bg-white dark:bg-slate-800">
-          <thead className="bg-slate-100 dark:bg-white/10 text-slate-900 dark:text-white sticky top-0">
+          <OpenRouterTableHead>
             <tr>
               <TableHeaderCell>
                 <LabeledCheckbox
@@ -86,14 +83,13 @@ export function ModelsOpenrouterSearchInput({
                 <Trans id="a7u1N9" /* Price */ />
               </TableHeaderCell>
             </tr>
-          </thead>
+          </OpenRouterTableHead>
           <tbody className="overflow-y-auto">
             {selectedOrModels2.length > 0 ? (
               selectedOrModels2.map((orModel) => (
-                <tr
+                <ModelsOpenrouterModelItemtr
                   data-element-id="models-openrouter-model-item"
                   data-element-key={orModel.modelID}
-                  className="border-b border-slate-200 hover:bg-slate-100 dark:hover:bg-slate-700 dark:border-slate-600"
                   key={orModel.modelID}
                 >
                   <PaddedCell>
@@ -117,10 +113,10 @@ export function ModelsOpenrouterSearchInput({
                     <MediumBodyText>{orModel.title}</MediumBodyText>
                     <MutedCaptionBlock>{orModel.modelID}</MutedCaptionBlock>
                   </PaddedCell>
-                  <TableCell tone="label" scale="sm" px="4" py="2">
+                  <ModelTableCell>
                     <div>{(orModel.contextLength || 0).toLocaleString()}</div>
-                  </TableCell>
-                  <TableCell tone="label" scale="sm" nowrap px="4" py="2">
+                  </ModelTableCell>
+                  <ModelTableCell nowrap>
                     {orModel.pricePerMillionTokens ? (
                       orModel.pricePerMillionTokens.prompt === 0 &&
                       orModel.pricePerMillionTokens.completion === 0 ? (
@@ -142,8 +138,8 @@ export function ModelsOpenrouterSearchInput({
                     ) : (
                       <Trans id="5ELsGs" /* Pricing varied */ />
                     )}
-                  </TableCell>
-                </tr>
+                  </ModelTableCell>
+                </ModelsOpenrouterModelItemtr>
               ))
             ) : query ? (
               <tr>
@@ -165,7 +161,7 @@ export function ModelsOpenrouterSearchInput({
             )}
           </tbody>
         </table>
-      </Stack>
+      </OpenRouterModelTable>
     </Column>
   );
 }

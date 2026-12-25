@@ -1,13 +1,14 @@
-import { Stack } from "../../components/ui/Stack.jsx";
 import { Trans } from "@lingui/react";
 import { Text } from "../../components/ui/Text.jsx";
 import { CapitalizedText } from "../../components/common/CapitalizedText.jsx";
 import { Box } from "../../components/ui/Box.jsx";
+import { AccountMenuSection } from "../../components/layout/AccountMenuSection.jsx";
+import { MyAccountSection } from "./UserSummaryElements.jsx";
 export function UserSummary({ user }) {
   if (user) {
     return (
-      <Stack textSize="sm" textAlign="start" pt="1" pb="1">
-        <Stack layout="block" weight="semibold" mb="0.5" tone="whiteSoft">
+      <AccountMenuSection>
+        <MyAccountSection>
           <span className={""}>
             {user.profile?.firstName && user.profile?.lastName ? (
               `${[user.profile?.firstName, user.profile?.lastName].join(" ")}`
@@ -15,7 +16,7 @@ export function UserSummary({ user }) {
               <Trans id="qhwV2C" /* My Account */ />
             )}
           </span>
-        </Stack>
+        </MyAccountSection>
         <Box textSize="xs" tone="whiteFaint" breakAll>
           {user?.externalUserData?.provider ? (
             <Text scale="sm">
@@ -33,7 +34,7 @@ export function UserSummary({ user }) {
             user.email || user.externalUserID
           )}
         </Box>
-      </Stack>
+      </AccountMenuSection>
     );
   }
   return null;

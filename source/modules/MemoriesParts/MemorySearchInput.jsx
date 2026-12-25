@@ -28,10 +28,27 @@ import { useCallback, useMemo, useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Row } from "../components/ui/Row.jsx";
-import { WrappingRow } from "../components/ui/WrappingRow.jsx";
+
 import { Text } from "../components/ui/Text.jsx";
-import { Box } from "../components/ui/Box.jsx";
-import { Button } from "../components/ui/Button.jsx";
+
+import { MemoryTagChip } from "../components/text/MemoryTagChip.jsx";
+import {
+  MemoriesEmptyMessage,
+  MemoryItem,
+  MemoryItemOpenButton,
+  MemoryItemTitle,
+  MemorySearchRow,
+} from "./MemorySearchInputElements.jsx";
+function getUpdatedLabel(timestamp) {
+  if (!timestamp) return "";
+  const date = new Date(timestamp);
+  return Number.isNaN(date.getTime())
+    ? ""
+    : formatDistanceToNow(date, {
+        addSuffix: true,
+      });
+}
+
 export function MemorySearchInput() {
   const { userMemories, setUserMemories } = useUserMemories();
   const [, setDeletedMemoryIDs] = useDeletedMemoryIDs([]);
@@ -42,19 +59,19 @@ export function MemorySearchInput() {
   const [scopeFilter, setScopeFilter] = useState("all");
   const [searchText, setSearchText] = useState("");
   const [memory, setMemory] = useState(null);
-  const items = useMemo(
+  const systemCharacters = useMemo(
     () => chatRuntimeContext?.serverHostConfig?.systemCharacters || [],
     [chatRuntimeContext?.serverHostConfig?.systemCharacters],
   );
   const agentTitlesByID = useMemo(() => {
     const map = new Map();
-    for (const item of [...(userCharacters || []), ...items]) {
+    for (const item of [...(userCharacters || []), ...systemCharacters]) {
       if (item?.id) {
         map.set(item.id, item.title || item.id);
       }
     }
     return map;
-  }, [userCharacters, items]);
+  }, [userCharacters, systemCharacters]);
   const projectTitlesByID = useMemo(() => {
     const map = new Map();
     for (const folder of folderList || []) {
@@ -119,13 +136,13 @@ export function MemorySearchInput() {
         scope: "global",
         entityID: null,
       },
-      ...agentIDs.map((item) => ({
+      ...agentIDs.map((entityID) => ({
         scope: "agent",
-        entityID: item,
+        entityID,
       })),
-      ...projectIDs.map((item) => ({
+      ...projectIDs.map((entityID) => ({
         scope: "project",
-        entityID: item,
+        entityID,
       })),
     ],
     [agentIDs, projectIDs],
@@ -142,14 +159,14 @@ export function MemorySearchInput() {
               },
             ]
           : scopeFilter === MEMORY_SCOPE_AGENT
-            ? agentIDs.map((item) => ({
+            ? agentIDs.map((entityID) => ({
                 scope: "agent",
-                entityID: item,
+                entityID,
               }))
             : scopeFilter === MEMORY_SCOPE_PROJECT
-              ? projectIDs.map((item) => ({
+              ? projectIDs.map((entityID) => ({
                   scope: "project",
-                  entityID: item,
+                  entityID,
                 }))
               : scopeOptions,
     [scopeFilter, scopeOptions, agentIDs, projectIDs],
@@ -272,20 +289,7 @@ export function MemorySearchInput() {
         />
       </Row>
       {getSorted.length === 0 ? (
-        <Box
-          tone="soft"
-          fullWidth
-          rounded="xl"
-          textSize="sm"
-          textAlign="center"
-          px="4"
-          py="8"
-          dashed
-          sideLine="thick"
-          className="border-slate-300 dark:border-slate-600"
-        >
-          {emptyMessage}
-        </Box>
+        <MemoriesEmptyMessage>{emptyMessage}</MemoriesEmptyMessage>
       ) : (
         <Stack as="ul" space="1">
           {getSorted.map((item) => {
@@ -296,41 +300,21 @@ export function MemorySearchInput() {
                     scope: item.scope,
                     entityID: item.entityID,
                   });
-            const updatedLabel = ((timestamp) => {
-              if (!timestamp) return "";
-              const date = new Date(timestamp);
-              return Number.isNaN(date.getTime())
-                ? ""
-                : formatDistanceToNow(date, {
-                    addSuffix: true,
-                  });
-            })(item.updatedAt);
+            const updatedLabel = getUpdatedLabel(item.updatedAt);
             const memoryScopeStyle =
               memoryScopeStyles[item.scope] || memoryScopeStyles.global;
             const _Viewr = memoryScopeStyle.Icon;
             return (
-              <Row
+              <MemoryItem
                 as="li"
                 data-element-id="memory-item"
                 data-element-key={item.id}
-                gap="3"
-                rounded="xl"
-                px="2"
-                py="2"
-                className="hover:bg-slate-100 dark:hover:bg-white/10"
                 key={item.id}
               >
-                <Button
+                <MemoryItemOpenButton
                   data-element-id="memory-item-open-button"
                   type="button"
                   onClick={() => setMemory(item)}
-                  layout="plainRow"
-                  gap="3"
-                  align="start"
-                  cursor="pointer"
-                  grow
-                  minWidthNone
-                  className="items-start"
                 >
                   <CenteredRow
                     noShrink
@@ -341,28 +325,11 @@ export function MemorySearchInput() {
                     <_Viewr className="h-4 w-4" aria-hidden="true" />
                   </CenteredRow>
                   <Stack minZero>
-                    <Box
-                      weight="semibold"
-                      truncate
-                      tone="slateStrong"
-                      className="dark:text-slate-100"
-                    >
+                    <MemoryItemTitle>
                       {memoryDetailsByID.get(item.id).title}
-                    </Box>
-                    <WrappingRow mt="1" align="center" gapX="2" gapY="1">
-                      <Text
-                        scale="xs"
-                        weight="medium"
-                        truncate
-                        rounded="md"
-                        px="1.5"
-                        py="0.5"
-                        tone="bodyLight"
-                        fill="slate"
-                        maxWidth="full"
-                      >
-                        {callback2Result}
-                      </Text>
+                    </MemoryItemTitle>
+                    <MemorySearchRow>
+                      <MemoryTagChip>{callback2Result}</MemoryTagChip>
                       {updatedLabel ? (
                         <Text scale="xs" tone="soft">
                           <Trans
@@ -373,9 +340,9 @@ export function MemorySearchInput() {
                           />
                         </Text>
                       ) : null}
-                    </WrappingRow>
+                    </MemorySearchRow>
                   </Stack>
-                </Button>
+                </MemoryItemOpenButton>
                 <ConfirmationButton
                   data-element-id="memory-item-delete-button"
                   weight="medium"
@@ -387,7 +354,7 @@ export function MemorySearchInput() {
                 >
                   <Trans id="cnGeoo" /* Delete */ />
                 </ConfirmationButton>
-              </Row>
+              </MemoryItem>
             );
           })}
         </Stack>

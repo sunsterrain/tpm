@@ -51,7 +51,7 @@ export function subscribeToGenerator(
     if (window.document.hidden) {
       if (soundMode) {
         import("../../NotificationSound.jsx")
-          .then((result) => result.NotificationSoundApi)
+          .then((module) => module.NotificationSoundApi)
           .then(({ playDing }) => playDing());
       }
       onNotification?.(true);
@@ -65,7 +65,9 @@ export function subscribeToGenerator(
     if (onMessagesCountChanged) {
       onMessagesCountChanged(currentMessageCount2);
     }
-    if (newMessages.some((item) => isHtmlOrMarkdownToolMessage(item))) {
+    if (
+      newMessages.some((newMessage) => isHtmlOrMarkdownToolMessage(newMessage))
+    ) {
       showNextLatestArtifact();
     }
   });

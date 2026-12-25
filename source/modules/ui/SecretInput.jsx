@@ -25,9 +25,9 @@ export function SecretInput({
 }) {
   const { _ } = useLingui();
   const [showEyeOffIcon, setShowEyeOffIcon] = useState(false);
-  const [state, setState] = useState(null);
+  const [draft, setDraft] = useState(null);
   const isMasked = isMaskedSecret(lastSentValue);
-  const autoFocus = state !== null && state.lastSentValue === lastSentValue;
+  const autoFocus = draft !== null && draft.lastSentValue === lastSentValue;
   const matches = type === "password" && !!lastSentValue && !isMasked;
   return isMasked && !autoFocus ? (
     <Stack
@@ -45,7 +45,7 @@ export function SecretInput({
         type="button"
         className={buttonClassName2}
         onClick={() =>
-          setState({
+          setDraft({
             storedValue: lastSentValue,
             lastSentValue,
           })
@@ -96,20 +96,21 @@ export function SecretInput({
         required={!isMasked && required}
         disabled={disabled}
         value={isMasked ? "" : lastSentValue || ""}
-        onChange={(event) =>
-          ((nextValue) => {
+        onChange={(event) => {
+          const updateSecret = (nextValue) => {
             if (!autoFocus) {
               onChange(nextValue);
               return;
             }
-            const lastSentValue = nextValue || state.storedValue;
-            setState({
-              ...state,
+            const lastSentValue = nextValue || draft.storedValue;
+            setDraft({
+              ...draft,
               lastSentValue,
             });
             onChange(lastSentValue);
-          })(event.target.value)
-        }
+          };
+          return updateSecret(event.target.value);
+        }}
       />
       <Row position="absolute" edges="row" className="end-4" gap="2">
         {matches ? (
@@ -142,8 +143,8 @@ export function SecretInput({
             type="button"
             className={buttonClassName2}
             onClick={() => {
-              setState(null);
-              onChange(state.storedValue);
+              setDraft(null);
+              onChange(draft.storedValue);
             }}
             disabled={disabled}
           >

@@ -1,14 +1,15 @@
 import { Column } from "../../components/ui/Column.jsx";
 import { LabeledToggleSwitch } from "../../ui/LabeledToggleSwitch.jsx";
-import { SelectField } from "../../components/ui/SelectField.jsx";
+
+import { CompactSelectField } from "../../components/fields/CompactSelectField.jsx";
 export function AgentsEditorAssignModelCheckbox({
   _,
-  enabled2: enabled,
+  isEnforceDefaultModel,
   agentEditorStateItems,
-  setEnabled2: setEnabled,
-  setEnabled5,
-  setState11: setState,
-  agentEditorState,
+  setIsEnforceDefaultModel,
+  setIsEnforceModelParameters,
+  setDefaultModel,
+  defaultModel,
 }) {
   return (
     <Column gap="2">
@@ -22,42 +23,39 @@ export function AgentsEditorAssignModelCheckbox({
           description={_({
             id: "4aBfTf" /* Users can't change the model when using this AI agent. */,
           })}
-          enabled={enabled}
+          enabled={isEnforceDefaultModel}
           setEnabled={(enabled) => {
-            setEnabled(enabled);
-            if (enabled) setState(agentEditorStateItems[0].id);
+            setIsEnforceDefaultModel(enabled);
+            if (enabled) setDefaultModel(agentEditorStateItems[0].id);
             else {
-              setState(null);
-              setEnabled5(false);
+              setDefaultModel(null);
+              setIsEnforceModelParameters(false);
             }
           }}
         />
       </div>
-      {enabled ? (
-        <SelectField
+      {isEnforceDefaultModel ? (
+        <CompactSelectField
           data-element-id="agents-editor-model-select"
           variant="ringGrayPlain"
-          scale="selectCompact"
-          rounded="md"
-          layout="borderless"
           className="dark:ring-gray-500 dark:focus:ring-blue-500"
-          value={agentEditorState || ""}
+          value={defaultModel || ""}
           onChange={(event) => {
             const inputValue = event.target.value || null;
-            setState(inputValue);
+            setDefaultModel(inputValue);
             if (!inputValue) {
-              setEnabled(false);
+              setIsEnforceDefaultModel(false);
             }
           }}
         >
           {[
-            ...(agentEditorState !== null &&
+            ...(defaultModel !== null &&
             !agentEditorStateItems
               .map((agentEditorStateItem) => agentEditorStateItem.id)
-              .includes(agentEditorState)
+              .includes(defaultModel)
               ? [
                   {
-                    id: agentEditorState,
+                    id: defaultModel,
                     title:
                       "⚠️ " +
                       _({
@@ -78,7 +76,7 @@ export function AgentsEditorAssignModelCheckbox({
               {item.title}
             </option>
           ))}
-        </SelectField>
+        </CompactSelectField>
       ) : null}
     </Column>
   );

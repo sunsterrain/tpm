@@ -13,11 +13,18 @@ import { localizeExamplesFolderTitle } from "../chat/ExamplesFolderLocalization.
 import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Row } from "../components/ui/Row.jsx";
-import { WrappingRow } from "../components/ui/WrappingRow.jsx";
+
 import { Text } from "../components/ui/Text.jsx";
-import { Heading } from "../components/ui/Heading.jsx";
+
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
-import { Paragraph } from "../components/ui/Paragraph.jsx";
+
+import { MemoryTagChip } from "../components/text/MemoryTagChip.jsx";
+import {
+  MemoryDetailText,
+  MemoryDialogBody,
+  MemoryDialogTitle,
+  MemoryUpdatedRow,
+} from "./MemoryDetailDialogElements.jsx";
 function FolderFilledIcon({
   className = "",
   width = "18px",
@@ -62,8 +69,18 @@ const options = {
       "bg-amber-50 text-amber-600 dark:bg-amber-500/10 dark:text-amber-400",
   },
 };
+function getUpdatedLabel(updatedAt) {
+  if (!updatedAt) return "";
+  const date = new Date(updatedAt);
+  return Number.isNaN(date.getTime())
+    ? ""
+    : formatDistanceToNow(date, {
+        addSuffix: true,
+      });
+}
+
 function MemoryDetailDialog({ memory, open, setOpen }) {
-  const getMemoryTitleAndDescription2 = useMemo(
+  const memoryTitleAndDescription = useMemo(
     () => getMemoryTitleAndDescription(memory),
     [memory],
   );
@@ -72,15 +89,7 @@ function MemoryDetailDialog({ memory, open, setOpen }) {
   const chatRuntimeContext = useChatRuntimeContext();
   const systemCharacters =
     chatRuntimeContext?.serverHostConfig?.systemCharacters || [];
-  const updatedLabel = ((updatedAt) => {
-    if (!updatedAt) return "";
-    const date = new Date(updatedAt);
-    return Number.isNaN(date.getTime())
-      ? ""
-      : formatDistanceToNow(date, {
-          addSuffix: true,
-        });
-  })(memory?.updatedAt);
+  const updatedLabel = getUpdatedLabel(memory?.updatedAt);
   const option = options[memory?.scope] || options.global;
   const _Viewv = option.Icon;
   let text = "";
@@ -125,31 +134,11 @@ function MemoryDetailDialog({ memory, open, setOpen }) {
           <_Viewv className="h-5 w-5" aria-hidden="true" />
         </CenteredRow>
         <Stack minZero grow>
-          <Heading
-            level={3}
-            scale="lg"
-            weight="semibold"
-            className="leading-snug"
-            tone="strong"
-          >
-            {getMemoryTitleAndDescription2.title}
-          </Heading>
-          <WrappingRow mt="2" align="center" gapX="2" gapY="1">
-            {text ? (
-              <Text
-                scale="xs"
-                weight="medium"
-                truncate
-                rounded="md"
-                px="1.5"
-                py="0.5"
-                tone="bodyLight"
-                fill="slate"
-                maxWidth="full"
-              >
-                {text}
-              </Text>
-            ) : null}
+          <MemoryDialogTitle>
+            {memoryTitleAndDescription.title}
+          </MemoryDialogTitle>
+          <MemoryUpdatedRow>
+            {text ? <MemoryTagChip>{text}</MemoryTagChip> : null}
             {updatedLabel ? (
               <Text scale="xs" tone="soft">
                 <Trans
@@ -160,25 +149,12 @@ function MemoryDetailDialog({ memory, open, setOpen }) {
                 />
               </Text>
             ) : null}
-          </WrappingRow>
+          </MemoryUpdatedRow>
         </Stack>
       </Row>
-      <Stack
-        rounded="xl"
-        mt="4"
-        px="4"
-        py="3"
-        overflow="yAuto"
-        scrollbar
-        fill="mist"
-        className="max-h-[50vh]"
-      >
-        {memory ? (
-          <Paragraph tone="ink" scale="sm" leading="relaxed" preLine>
-            {memory.detail}
-          </Paragraph>
-        ) : null}
-      </Stack>
+      <MemoryDialogBody>
+        {memory ? <MemoryDetailText>{memory.detail}</MemoryDetailText> : null}
+      </MemoryDialogBody>
     </AppDialog>
   );
 }

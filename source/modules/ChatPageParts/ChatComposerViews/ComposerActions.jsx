@@ -17,11 +17,16 @@ import { VoiceInputButton } from "../VoiceInputButton.jsx";
 import { ToggleKbButton } from "../ToggleKbButton.jsx";
 import { ThinkingEffortButton } from "../ThinkingEffortButton.jsx";
 import { BackgroundModeButton } from "../BackgroundModeButton.jsx";
-import { Row } from "../../components/ui/Row.jsx";
+
 import { Text } from "../../components/ui/Text.jsx";
 import { ScreenReaderText } from "../../components/ui/ScreenReaderText.jsx";
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
-import { Stack } from "../../components/ui/Stack.jsx";
+
+import { GrowingLabelRow } from "../../components/layout/GrowingLabelRow.jsx";
+import {
+  ComposerAlertDot,
+  OpenAiAgentsSection,
+} from "./ComposerActionsElements.jsx";
 export function ComposerActions({
   inert,
   edittingIndex,
@@ -38,7 +43,7 @@ export function ComposerActions({
   allowChangeModel,
   fallbackCharacter,
   hiddenInputActions,
-  buttonRef2,
+  characterListButtonRef,
   setIsCharacterListOpen,
   buttonRef,
   setIsPromptLibraryOpen,
@@ -67,7 +72,7 @@ export function ComposerActions({
   modelParameters,
   supportedReasoningEfforts,
   handleUpdateThinkingOptions,
-  modelInfo: t_2,
+  modelInfo,
   enableBackgroundMode,
   setEnableBackgroundMode,
   shouldShowDraftEditorButton,
@@ -76,29 +81,16 @@ export function ComposerActions({
   openEditorClicked,
   fallbackModel,
   allowToShowCostEstimation,
-  showEstimatedCost2: showEstimatedCost,
+  showEstimatedCost,
 }) {
   return (
-    <Row
+    <GrowingLabelRow
       inert={inert}
-      justify="start"
-      gap="2"
-      grow
-      minZero
       className={joinClassNames(
         inert ? "opacity-50 grayscale" : "scroll-indicator-gradient",
       )}
     >
-      <Stack
-        layout="row"
-        align="center"
-        justify="start"
-        gap="1"
-        fullWidth
-        overflow="xAuto"
-        pe="6"
-        className="md:w-fit flex-nowrap no-scrollbar sm:pe-0"
-      >
+      <OpenAiAgentsSection>
         {edittingIndex === -1 ? (
           <SearchShortcutButtonView
             className={composerActionButtonClasses.default}
@@ -131,7 +123,7 @@ export function ComposerActions({
         !hiddenInputActions.includes("open-ai-characters") ? (
           <button
             data-element-id="chat-input-agents-button"
-            ref={buttonRef2}
+            ref={characterListButtonRef}
             aria-label={i18n._({
               id: "5QB-9J" /* Open AI agents */,
             })}
@@ -205,16 +197,7 @@ export function ComposerActions({
               <ScreenReaderText>
                 <Trans id="WKm6XW" /* Style & Instructions */ />
               </ScreenReaderText>
-              {hasOutputSettings ? (
-                <Text
-                  box="2"
-                  rounded="full"
-                  position="absolute"
-                  inlineBlock
-                  fill="orange"
-                  className="bottom-[0.9px] -end-[0.8px]"
-                />
-              ) : null}
+              {hasOutputSettings ? <ComposerAlertDot /> : null}
             </Text>
           </button>
         ) : null}
@@ -315,7 +298,7 @@ export function ComposerActions({
           </div>
         ) : null}
         {edittingIndex === -1 &&
-        t_2?.backgroundSupported &&
+        modelInfo?.backgroundSupported &&
         isChatFeatureEnabled("showBackgroundMode", chatFeatures) &&
         !hiddenInputActions.includes("toggle-background-mode") ? (
           <div>
@@ -375,7 +358,7 @@ export function ComposerActions({
             ) : null}
           </button>
         ) : null}
-      </Stack>
+      </OpenAiAgentsSection>
       {content.length && isWideViewport() ? (
         <ContentModelView
           content={content}
@@ -385,9 +368,9 @@ export function ComposerActions({
             allowToShowCostEstimation &&
             showEstimatedCost
           }
-          modelInfo={t_2}
+          modelInfo={modelInfo}
         />
       ) : null}
-    </Row>
+    </GrowingLabelRow>
   );
 }

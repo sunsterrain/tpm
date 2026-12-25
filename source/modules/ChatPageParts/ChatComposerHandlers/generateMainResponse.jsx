@@ -1,4 +1,4 @@
-import { messageX2knav } from "../../ChatPage.jsx";
+import { networkTroubleMessage } from "../../ChatPage.jsx";
 import { i18n as CoreI18n } from "@lingui/core";
 import { captureException } from "@sentry/browser";
 export async function generateMainResponse(
@@ -27,7 +27,7 @@ export async function generateMainResponse(
     activeMemorySettings,
     activeModelParameters,
   },
-  list,
+  historyMessages,
   { queuedMessages = [] } = {},
 ) {
   try {
@@ -41,14 +41,14 @@ export async function generateMainResponse(
     });
     chatController.setMainChatGenerator(responseGenerator);
     subscribeToGenerator(responseGenerator, {
-      currentMessageCount: list.length,
+      currentMessageCount: historyMessages.length,
     });
     responseGenerator.run({
       model: modelInfo.id,
       agentID: fallbackCharacter?.id,
       pluginUUIDs: pluginsInUse.map((item) => item.uuid),
       generationParams: activeModelParameters,
-      historyMessages: list,
+      historyMessages,
       contextVariables: {
         chatID,
       },
@@ -67,7 +67,7 @@ export async function generateMainResponse(
       if (window.navigator.onLine) {
         console.error(error);
         setText(
-          i18n._(messageX2knav) +
+          i18n._(networkTroubleMessage) +
             CoreI18n._({
               id: "bTghXz" /* Technical detail: */,
             }) +

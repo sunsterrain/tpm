@@ -1,7 +1,7 @@
 import { CloudFilledIcon } from "../../icons/CloudFilledIcon.jsx";
-import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
+
 import { useEffect, useState } from "react";
-import { messageFWsBTs } from "../ChatFilesPanel.jsx";
+import { somethingWentWrongMessage } from "../ChatFilesPanel.jsx";
 import { SnapshotErrorTranslations } from "../../i18n/SnapshotErrorTranslations.jsx";
 import { resolveApiOrigin, formatBytes } from "../../ChatUtilities.jsx";
 import { isAnonymousCloudUser } from "../../Toolbox.jsx";
@@ -10,31 +10,39 @@ import Cookies from "js-cookie";
 import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
-import { SplitRow } from "../../components/ui/SplitRow.jsx";
-import { WrappingRow } from "../../components/ui/WrappingRow.jsx";
+
 import { Text } from "../../components/ui/Text.jsx";
 import { ErrorMessage } from "../../components/ui/ErrorMessage.jsx";
 import { Paragraph } from "../../components/ui/Paragraph.jsx";
-import { Button } from "../../components/ui/Button.jsx";
-import { LinkButton } from "../../components/ui/LinkButton.jsx";
+
 import { Box } from "../../components/ui/Box.jsx";
+import { CenteredEmptyState } from "../../components/layout/CenteredEmptyState.jsx";
+import { SnapshotLoadingSpinner } from "../../components/icons/SnapshotLoadingSpinner.jsx";
+import {
+  ChatSnapshotsCloudLoginButton,
+  ChatSnapshotsItem,
+  ChatSnapshotsListFrame,
+  ChatSnapshotsViewButton,
+  SnapshotDetailsRow,
+  SnapshotsLoadingRow,
+} from "./ChatSnapshotsListElements.jsx";
 export function ChatSnapshotsList({
   chatID,
   onRequestCloudLogin,
   onViewSnapshot,
 }) {
   const [isLoading, setIsLoading] = useState(false);
-  const [state, setState] = useState(null);
-  const [items, setItems] = useState([]);
+  const [errorMessage, setErrorMessage] = useState(null);
+  const [snapshots, setSnapshots] = useState([]);
   const { cloudTokenPayload } = useHostedUser();
-  const isMissing = !!cloudTokenPayload;
+  const hasCloudTokenPayload = !!cloudTokenPayload;
   useEffect(() => {
-    if (isMissing && chatID) {
+    if (hasCloudTokenPayload && chatID) {
       (async () => {
         try {
           let fetchResult;
           setIsLoading(true);
-          setState("");
+          setErrorMessage("");
           const cloudToken = Cookies.get("typingmindcloud_token");
           const text = isAnonymousCloudUser() ? "" : resolveApiOrigin();
           try {
@@ -48,11 +56,11 @@ export function ChatSnapshotsList({
               },
             );
           } catch (error) {
-            setItems([]);
+            setSnapshots([]);
             return;
           }
           if (fetchResult.status === 404) {
-            setItems([]);
+            setSnapshots([]);
             return;
           }
           if (fetchResult.status >= 400) {
@@ -61,28 +69,30 @@ export function ChatSnapshotsList({
               responseData.error,
             );
             if (SnapshotErrorTranslationsResult) {
-              setState(i18n._(SnapshotErrorTranslationsResult));
+              setErrorMessage(i18n._(SnapshotErrorTranslationsResult));
               return;
             }
-            setState(responseData.userMessage || i18n._(messageFWsBTs));
+            setErrorMessage(
+              responseData.userMessage || i18n._(somethingWentWrongMessage),
+            );
             return;
           }
           if (!fetchResult.ok) {
-            setState(i18n._(messageFWsBTs));
+            setErrorMessage(i18n._(somethingWentWrongMessage));
             return;
           }
           const responseData = await fetchResult.json();
-          setItems(responseData.snapshots || []);
+          setSnapshots(responseData.snapshots || []);
         } catch (error) {
-          setState(i18n._(messageFWsBTs));
+          setErrorMessage(i18n._(somethingWentWrongMessage));
           console.error(error);
         } finally {
           setIsLoading(false);
         }
       })();
     }
-  }, [chatID, isMissing]);
-  if (!isMissing) {
+  }, [chatID, hasCloudTokenPayload]);
+  if (!hasCloudTokenPayload) {
     return (
       <Stack
         layout="column"
@@ -106,54 +116,34 @@ export function ChatSnapshotsList({
           </Paragraph>
         </Stack>
         {onRequestCloudLogin ? (
-          <Button
+          <ChatSnapshotsCloudLoginButton
             data-element-id="chat-snapshots-cloud-login-button"
             type="button"
             onClick={onRequestCloudLogin}
-            variant="primaryFlat"
-            rounded="lg"
-            weight="medium"
-            transition="colors"
-            scale="sm"
-            padding="md"
           >
             <Trans id="c8Vv2J" /* Login to Cloud Sync */ />
-          </Button>
+          </ChatSnapshotsCloudLoginButton>
         ) : null}
       </Stack>
     );
   }
   if (isLoading) {
     return (
-      <Stack layout="row" align="center" justify="center" py="8">
-        <LoadingSpinner className="w-6 h-6 text-slate-500" />
-      </Stack>
+      <SnapshotsLoadingRow>
+        <SnapshotLoadingSpinner />
+      </SnapshotsLoadingRow>
     );
   }
-  if (state) {
+  if (errorMessage) {
     return (
-      <Stack
-        layout="column"
-        align="center"
-        justify="center"
-        gap="2"
-        py="8"
-        textAlign="center"
-      >
-        <ErrorMessage>{state}</ErrorMessage>
-      </Stack>
+      <CenteredEmptyState>
+        <ErrorMessage>{errorMessage}</ErrorMessage>
+      </CenteredEmptyState>
     );
   }
-  if (items.length === 0) {
+  if (snapshots.length === 0) {
     return (
-      <Stack
-        layout="column"
-        align="center"
-        justify="center"
-        gap="2"
-        py="8"
-        textAlign="center"
-      >
+      <CenteredEmptyState>
         <Paragraph scale="sm" tone="soft">
           <Trans id="GPB6W-" /* No snapshots available for this chat yet. */ />
         </Paragraph>
@@ -162,7 +152,7 @@ export function ChatSnapshotsList({
             id="S1f7ll" /* Snapshots are automatically created when you sync your chats and kept for 30 days. */
           />
         </Paragraph>
-      </Stack>
+      </CenteredEmptyState>
     );
   }
   return (
@@ -171,67 +161,43 @@ export function ChatSnapshotsList({
         <Trans
           id="GsuenF"
           /* {0} snapshots available */ values={{
-            0: items.length,
+            0: snapshots.length,
           }}
         />
       </Box>
-      <Stack
-        data-element-id="chat-snapshots-list"
-        layout="column"
-        overflow="yAuto"
-        className="divide-y divide-slate-900/5 dark:divide-white/5 max-h-[300px]"
-      >
-        {items.map((item) => (
-          <SplitRow
+      <ChatSnapshotsListFrame data-element-id="chat-snapshots-list">
+        {snapshots.map((snapshot) => (
+          <ChatSnapshotsItem
             data-element-id="chat-snapshots-item"
-            data-element-key={item.id}
-            py="2"
-            px="2"
-            gap="4"
-            hoverFill="mist"
-            rounded="lg"
-            extraClassName="transition-colors"
-            key={item.id}
+            data-element-key={snapshot.id}
+            key={snapshot.id}
           >
-            <WrappingRow
-              align="center"
-              gapX="3"
-              gapY="1"
-              minZero
-              grow
-              textSize="sm"
-            >
+            <SnapshotDetailsRow>
               <Text tone="strong" noShrink>
-                {new Date(item.createdAt).toLocaleString()}
+                {new Date(snapshot.createdAt).toLocaleString()}
               </Text>
               <Text tone="faint">•</Text>
               <Text tone="soft">
                 <Trans
                   id="7dDfMK"
                   /* {0} messages */ values={{
-                    0: item.messagesCount || 0,
+                    0: snapshot.messagesCount || 0,
                   }}
                 />
               </Text>
               <Text tone="faint">•</Text>
-              <Text tone="soft">{formatBytes(item.size || 0)}</Text>
-            </WrappingRow>
-            <LinkButton
+              <Text tone="soft">{formatBytes(snapshot.size || 0)}</Text>
+            </SnapshotDetailsRow>
+            <ChatSnapshotsViewButton
               data-element-id="chat-snapshots-view-button"
               type="button"
-              onClick={() => onViewSnapshot?.(item.id)}
-              variant="linkHover"
-              weight="medium"
-              transition="colors"
-              scale="sm"
-              noShrink
-              className="dark:hover:text-blue-300"
+              onClick={() => onViewSnapshot?.(snapshot.id)}
             >
               <Trans id="jpctdh" /* View */ />
-            </LinkButton>
-          </SplitRow>
+            </ChatSnapshotsViewButton>
+          </ChatSnapshotsItem>
         ))}
-      </Stack>
+      </ChatSnapshotsListFrame>
     </Stack>
   );
 }

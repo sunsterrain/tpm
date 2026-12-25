@@ -178,28 +178,27 @@ const SystemInstructionBuilderView = async (
     }
   }
   const { tags } = getTrainingDataQuery(character);
-  if (
-    enableKnowledgeBase &&
-    ((text += [
+  if (enableKnowledgeBase) {
+    text += [
       "\n<KNOWLEDGE_BASE_CONTEXT>",
       await getKnowledgeBaseIndex({
         tags,
       }),
       "</KNOWLEDGE_BASE_CONTEXT>\n",
-    ].join("\n")),
-    !modelInfo.pluginSupported)
-  ) {
-    const lastUserMessage =
-      contextVariables.lastUserMessage?.substring(0, 1e3) || "";
-    text += [
-      "",
-      `<KNOWLEDGE_BASE_QUERY_RESULT query="${lastUserMessage}">`,
-      await getKnowledgeBaseQueryResult({
-        tags,
-        query: lastUserMessage,
-      }),
-      "</KNOWLEDGE_BASE_QUERY_RESULT>\n",
     ].join("\n");
+    if (!modelInfo.pluginSupported) {
+      const lastUserMessage =
+        contextVariables.lastUserMessage?.substring(0, 1e3) || "";
+      text += [
+        "",
+        `<KNOWLEDGE_BASE_QUERY_RESULT query="${lastUserMessage}">`,
+        await getKnowledgeBaseQueryResult({
+          tags,
+          query: lastUserMessage,
+        }),
+        "</KNOWLEDGE_BASE_QUERY_RESULT>\n",
+      ].join("\n");
+    }
   }
   if (memoryScopes?.length) {
     const memoryScopesPrompt = buildMemoryScopesPrompt({

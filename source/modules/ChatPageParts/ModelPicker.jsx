@@ -1,6 +1,6 @@
 import { SettingsGearIcon } from "../icons/SettingsGearIcon.jsx";
 import { MinusIcon } from "../icons/MinusIcon.jsx";
-import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
+
 import { CloseIcon } from "../icons/CloseIcon.jsx";
 import { memo, useMemo, useState } from "react";
 import {
@@ -25,674 +25,527 @@ import { Row } from "../components/ui/Row.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
-import { Button } from "../components/ui/Button.jsx";
-import { IconButton } from "../components/ui/IconButton.jsx";
+
 import { MenuSectionLabel } from "../components/common/MenuSectionLabel.jsx";
 import { DividerBlock } from "../components/common/DividerBlock.jsx";
 import { Dropdown } from "../components/ui/Dropdown.jsx";
-import { MenuPanel } from "../components/ui/MenuPanel.jsx";
-import { MenuTrigger } from "../components/ui/MenuTrigger.jsx";
+
 import { PopTransition } from "../components/ui/PopTransition.jsx";
-export function createModelPicker() {
-  return memo(function ({
-    fallbackModelIcon,
-    allowChangeModel,
-    isNewChat,
-    onModelSettingsClick,
-    onGlobalModelSettingsClick,
-    selectedMultimodelIDs = EMPTY_MODEL_IDS,
-    showMultiModelSelection = false,
-    onModelsSelected,
-  }) {
-    const [dismissedNewModelIDs, setDismissedNewModelIDs] =
-      useDismissedNewModelIDs([]);
-    const [modelPresets, setModelPresets] = useModelPresets([]);
-    const { allModels, setUserInstalledModelIDs } = useInstalledModels();
-    const list = useMemo(
-      () => allModels.filter((allModel) => allModel.installed),
-      [allModels],
-    );
-    const items = useMemo(
-      () =>
-        allModels.filter(
-          (allModel) =>
-            allModel.new &&
-            !allModel.installed &&
-            !dismissedNewModelIDs.includes(allModel.id),
-        ),
-      [allModels, dismissedNewModelIDs],
-    );
-    const [searchKeyword, setSearchKeyword] = useState("");
-    const getModelPresets = useMemo(
-      () => (Array.isArray(modelPresets) ? modelPresets : []),
-      [modelPresets],
-    );
-    const existingPreset = useMemo(() => {
-      const set = new Set(selectedMultimodelIDs);
-      return set.size <= 1
-        ? null
-        : getModelPresets.find((getModelPreset) => {
-            const modelIDs = Array.isArray(getModelPreset?.modelIDs)
-              ? getModelPreset.modelIDs
-              : [];
-            return (
-              modelIDs.length === set.size &&
-              modelIDs.every((modelID) => set.has(modelID))
-            );
-          });
-    }, [getModelPresets, selectedMultimodelIDs]);
-    const handleSave = () => {
-      const array = Array.from(new Set(selectedMultimodelIDs));
-      if (!(array.length <= 1)) {
-        setModelPresets((previousModelPresets) => {
-          const previousModelPresets2 = Array.isArray(previousModelPresets)
-            ? previousModelPresets
+import { GrowingLabelRow } from "../components/layout/GrowingLabelRow.jsx";
+import { HeaderMenuTrigger } from "../components/buttons/HeaderMenuTrigger.jsx";
+import { MenuChevronDown } from "../components/icons/MenuChevronDown.jsx";
+import { MenuChoiceRow } from "../components/layout/MenuChoiceRow.jsx";
+import { MenuEmptyNote } from "../components/layout/MenuEmptyNote.jsx";
+import { MenuScrollSection } from "../components/layout/MenuScrollSection.jsx";
+import { ModelSelectionIconButton } from "../components/icons/ModelSelectionIconButton.jsx";
+import {
+  ModelPickerDismissModelButton,
+  ModelPickerMenu,
+  ModelPickerModelSettingsButton,
+  ModelPickerPresetRemoveButton,
+  ModelSettingsIconSlot,
+  PickerButtonLabel,
+  SelectedModelList,
+  SelectedModelRow,
+  SelectedModelTitle,
+} from "./ModelPickerElements.jsx";
+export const ModelPicker = memo(function ModelPicker({
+  fallbackModelIcon,
+  allowChangeModel,
+  isNewChat,
+  onModelSettingsClick,
+  onGlobalModelSettingsClick,
+  selectedMultimodelIDs = EMPTY_MODEL_IDS,
+  showMultiModelSelection = false,
+  onModelsSelected,
+}) {
+  const [dismissedNewModelIDs, setDismissedNewModelIDs] =
+    useDismissedNewModelIDs([]);
+  const [modelPresets, setModelPresets] = useModelPresets([]);
+  const { allModels, setUserInstalledModelIDs } = useInstalledModels();
+  const installedModels = useMemo(
+    () => allModels.filter((model) => model.installed),
+    [allModels],
+  );
+  const newModels = useMemo(
+    () =>
+      allModels.filter(
+        (model) =>
+          model.new &&
+          !model.installed &&
+          !dismissedNewModelIDs.includes(model.id),
+      ),
+    [allModels, dismissedNewModelIDs],
+  );
+  const [searchKeyword, setSearchKeyword] = useState("");
+  const presetList = useMemo(
+    () => (Array.isArray(modelPresets) ? modelPresets : []),
+    [modelPresets],
+  );
+  const existingPreset = useMemo(() => {
+    const selectedIDs = new Set(selectedMultimodelIDs);
+    return selectedIDs.size <= 1
+      ? null
+      : presetList.find((preset) => {
+          const modelIDs = Array.isArray(preset?.modelIDs)
+            ? preset.modelIDs
             : [];
-          const amount = previousModelPresets2.length + 1;
-          return [
-            ...previousModelPresets2,
-            {
-              id: `preset_${Date.now()}`,
-              name: i18n._({
-                id: "eew1Oi" /* Preset {nextPresetNumber} */,
-                values: {
-                  nextPresetNumber: amount,
-                },
-              }),
-              modelIDs: array,
-            },
-          ];
+          return (
+            modelIDs.length === selectedIDs.size &&
+            modelIDs.every((modelID) => selectedIDs.has(modelID))
+          );
         });
-      }
-    };
-    const handleFilterByTitleSearch = useMemo(
-      () => filterByTitleSearch(list, searchKeyword),
-      [list, searchKeyword],
-    );
-    const getAllModels = useMemo(
-      () =>
-        allModels.filter((allModel) =>
-          selectedMultimodelIDs.includes(allModel.id),
-        ),
-      [allModels, selectedMultimodelIDs],
-    );
-    const _ = (modelInfo, { showNewBadge, showDismiss } = {}) => (
-      <MenuItem key={modelInfo.id}>
-        <Stack
-          data-element-id="model-picker-menu-item"
-          data-element-key={modelInfo.id}
-          onClick={() => {
-            onModelsSelected?.([modelInfo.id]);
-          }}
-          highlight="menuRow"
-          textSize="field"
-          layout="row"
-          align="center"
-          justify="between"
-          gap="2"
-          fullWidth
-          rounded="tenPx"
-          weight="normal"
-          px="2"
-          py="2.5"
-          group
-          cursor="pointer"
-          transition="colors"
-        >
-          <Row justify="start" gap="2" minZero>
-            <Row title={modelInfo.title} justify="start" gap="2" minZero>
-              <ModelAndProviderIcons
-                model={modelInfo.id}
-                defaultURL={modelInfo.iconUrl}
-                size="size6"
-              />
-              <Paragraph title={modelInfo.title} truncate>
-                {modelInfo.title}
-              </Paragraph>
-              {modelInfo.new && showNewBadge ? (
-                <Text scale="xs" weight="semibold" tone="successLight">
-                  <Trans id="p6NueD" /* NEW */ />
-                </Text>
-              ) : null}
-            </Row>
+  }, [presetList, selectedMultimodelIDs]);
+  const handleSave = () => {
+    const uniqueModelIDs = Array.from(new Set(selectedMultimodelIDs));
+    if (!(uniqueModelIDs.length <= 1)) {
+      setModelPresets((previousModelPresets) => {
+        const presets = Array.isArray(previousModelPresets)
+          ? previousModelPresets
+          : [];
+        const nextPresetNumber = presets.length + 1;
+        return [
+          ...presets,
+          {
+            id: `preset_${Date.now()}`,
+            name: i18n._({
+              id: "eew1Oi" /* Preset {nextPresetNumber} */,
+              values: {
+                nextPresetNumber,
+              },
+            }),
+            modelIDs: uniqueModelIDs,
+          },
+        ];
+      });
+    }
+  };
+  const filteredModels = useMemo(
+    () => filterByTitleSearch(installedModels, searchKeyword),
+    [installedModels, searchKeyword],
+  );
+  const selectedModels = useMemo(
+    () => allModels.filter((model) => selectedMultimodelIDs.includes(model.id)),
+    [allModels, selectedMultimodelIDs],
+  );
+  const renderModelItem = (modelInfo, { showNewBadge, showDismiss } = {}) => (
+    <MenuItem key={modelInfo.id}>
+      <MenuChoiceRow
+        data-element-id="model-picker-menu-item"
+        data-element-key={modelInfo.id}
+        onClick={() => {
+          onModelsSelected?.([modelInfo.id]);
+        }}
+      >
+        <Row justify="start" gap="2" minZero>
+          <Row title={modelInfo.title} justify="start" gap="2" minZero>
+            <ModelAndProviderIcons
+              model={modelInfo.id}
+              defaultURL={modelInfo.iconUrl}
+              size="size6"
+            />
+            <Paragraph title={modelInfo.title} truncate>
+              {modelInfo.title}
+            </Paragraph>
+            {modelInfo.new && showNewBadge ? (
+              <Text scale="xs" weight="semibold" tone="successLight">
+                <Trans id="p6NueD" /* NEW */ />
+              </Text>
+            ) : null}
           </Row>
-          <CenteredRow group gap="3">
-            {showDismiss ? (
-              <Row
-                position="relative"
-                data-tooltip-id="global"
-                data-tooltip-content={i18n._({
-                  id: "oGCy-V" /* Dismiss this model */,
-                })}
-                align="none"
-              >
-                <Button
-                  data-element-id="model-picker-dismiss-model-button"
-                  aria-label={i18n._({
-                    id: "LHvIwl" /* Dismiss {0} */,
-                    values: {
-                      0: modelInfo.title,
-                    },
-                  })}
-                  revealIn="modelRow"
-                  variant="menu"
-                  layout="rowCenter"
-                  edges="topEnd"
-                  compactFrom="medium"
-                  rounded="lg"
-                  transition="colors"
-                  padding="iconMd"
-                  box="square"
-                  position="absolute"
-                  outlineColor="blue"
-                  onClick={(event) => {
-                    event.stopPropagation();
-                    if (modelInfo.new) {
-                      setDismissedNewModelIDs((previousDismissedNewModelIDs) =>
-                        Array.from(
-                          new Set([
-                            ...(previousDismissedNewModelIDs || []),
-                            modelInfo.id,
-                          ]),
-                        ),
-                      );
-                    }
-                    if (modelInfo.installed) {
-                      setUserInstalledModelIDs(
-                        (previousUserInstalledModelIDs) =>
-                          previousUserInstalledModelIDs.filter(
-                            (previousUserInstalledModelID) =>
-                              previousUserInstalledModelID !== modelInfo.id,
-                          ),
-                      );
-                    }
-                  }}
-                >
-                  <CloseIcon className="w-4 h-4" />
-                </Button>
-                <div className="[@media(hover:none)]:hidden pointer-fine:group-hover:hidden peer-focus:hidden">
-                  <ModelCapabilityIndicators modelInfo={modelInfo} />
-                </div>
-              </Row>
-            ) : (
-              <ModelCapabilityIndicators modelInfo={modelInfo} />
-            )}
-            {showMultiModelSelection ? (
-              <IconButton
-                data-element-id="model-picker-add-to-selection-button"
+        </Row>
+        <CenteredRow group gap="3">
+          {showDismiss ? (
+            <Row
+              position="relative"
+              data-tooltip-id="global"
+              data-tooltip-content={i18n._({
+                id: "oGCy-V" /* Dismiss this model */,
+              })}
+              align="none"
+            >
+              <ModelPickerDismissModelButton
+                data-element-id="model-picker-dismiss-model-button"
                 aria-label={i18n._({
-                  id: "idM8Hu" /* Add {0} to selection */,
+                  id: "LHvIwl" /* Dismiss {0} */,
                   values: {
                     0: modelInfo.title,
                   },
                 })}
-                data-tooltip-id="global"
-                data-tooltip-content={
-                  selectedMultimodelIDs.length > 1
-                    ? undefined
-                    : i18n._({
-                        id: "PGA9Wi" /* Activate multi-model */,
-                      })
-                }
-                variant="menu"
-                rounded="lg"
-                layout="inlineCenter"
-                transition="colors"
-                box="square"
-                ringLine="slate"
-                compactFrom="medium"
-                outlineColor="blue"
                 onClick={(event) => {
                   event.stopPropagation();
-                  onModelsSelected?.([...selectedMultimodelIDs, modelInfo.id]);
+                  if (modelInfo.new) {
+                    setDismissedNewModelIDs((previousDismissedNewModelIDs) =>
+                      Array.from(
+                        new Set([
+                          ...(previousDismissedNewModelIDs || []),
+                          modelInfo.id,
+                        ]),
+                      ),
+                    );
+                  }
+                  if (modelInfo.installed) {
+                    setUserInstalledModelIDs((previousUserInstalledModelIDs) =>
+                      previousUserInstalledModelIDs.filter(
+                        (previousUserInstalledModelID) =>
+                          previousUserInstalledModelID !== modelInfo.id,
+                      ),
+                    );
+                  }
                 }}
               >
-                <PlusIcon className="w-4 h-4" />
-              </IconButton>
-            ) : null}
-          </CenteredRow>
-        </Stack>
-      </MenuItem>
-    );
-    return (
-      <Dropdown position="fromSmall">
-        {({ open }) => (
-          <>
-            <MenuTrigger
-              data-element-id="model-picker-menu-button"
+                <CloseIcon className="w-4 h-4" />
+              </ModelPickerDismissModelButton>
+              <div className="[@media(hover:none)]:hidden pointer-fine:group-hover:hidden peer-focus:hidden">
+                <ModelCapabilityIndicators modelInfo={modelInfo} />
+              </div>
+            </Row>
+          ) : (
+            <ModelCapabilityIndicators modelInfo={modelInfo} />
+          )}
+          {showMultiModelSelection ? (
+            <ModelSelectionIconButton
+              data-element-id="model-picker-add-to-selection-button"
               aria-label={i18n._({
-                id: "tZk12G" /* Choose model */,
+                id: "idM8Hu" /* Add {0} to selection */,
+                values: {
+                  0: modelInfo.title,
+                },
               })}
+              data-tooltip-id="global"
+              data-tooltip-content={
+                selectedMultimodelIDs.length > 1
+                  ? undefined
+                  : i18n._({
+                      id: "PGA9Wi" /* Activate multi-model */,
+                    })
+              }
               layout="inlineCenter"
-              mutedWhenDisabled
-              slateOutline
-              rounded="lg"
-              transition="colors"
-              padding="iconMd"
-              cursor="default"
-              outlineOffset
-              gapX="1.5"
-              variant={open ? "highlighted" : "toolbar"}
+              onClick={(event) => {
+                event.stopPropagation();
+                onModelsSelected?.([...selectedMultimodelIDs, modelInfo.id]);
+              }}
             >
-              {getAllModels.length <= 1 ? (
-                <>
-                  <ModelAndProviderIcons
-                    size="size6"
-                    model={getAllModels[0]?.id}
-                    defaultURL={getAllModels[0]?.iconUrl || fallbackModelIcon}
-                  />
-                  {getAllModels[0]?.title ? (
-                    <Text
-                      tone="strong"
-                      scale="sm"
-                      truncate
-                      hidden
-                      composerWidth="label"
-                      leading="tight"
-                    >
-                      {getAllModels[0].title}
-                    </Text>
-                  ) : null}
-                  <ChevronDownIcon className="w-[18px] h-[18px] dark:text-slate-400 text-slate-600" />
-                </>
-              ) : (
-                <CenteredRow ps="4" gapX="1.5">
-                  {getAllModels.slice(0, 3).map((getAllModel) => (
-                    <div className="-ms-4" key={getAllModel.id}>
-                      <ModelAndProviderIcons
-                        size="size6"
-                        model={getAllModel.id}
-                        defaultURL={getAllModel.iconUrl || fallbackModelIcon}
-                      />
-                    </div>
-                  ))}
-                  {getAllModels.length > 3 ? (
-                    <Text weight="normal" scale="sm">
-                      +{getAllModels.length - 3}
-                    </Text>
-                  ) : null}
-                  <ChevronDownIcon className="w-[18px] h-[18px] dark:text-slate-400 text-slate-600" />
-                </CenteredRow>
-              )}
-            </MenuTrigger>
-            <PopTransition>
-              <MenuPanel
-                data-element-id="model-picker-menu"
-                modal={false}
-                anchor="top start"
-                surface="popup"
-                placement="belowStart"
-                maxHeight="tall"
-                width="dialog"
-                rounded="xl"
-                padding="2"
-                anchorGap="4"
-                layer="50"
-                flushSides
-                startFromSmall
-                height={
-                  list.length > 7 && allowChangeModel ? "modelList" : undefined
-                }
-                fullHeightAuto={!(list.length > 7 && allowChangeModel)}
-              >
-                <Column tone="strong" fullHeight gap="2">
-                  {getAllModels?.length > 0 ? (
-                    <Column
-                      pt="2"
-                      pb="3"
-                      borderBottom
-                      line="slate"
-                      scrollbar
-                      overflow="yAuto"
-                      extraClassName="max-h-[150px] flex-none"
-                      gap="2.5"
-                    >
-                      {selectedMultimodelIDs.length > 1 ? (
-                        <Stack px="2">
-                          <ModelSettingsPresetNameInput
-                            existingPreset={existingPreset}
-                            onSave={handleSave}
-                            onRename={(event) => {
-                              let id;
-                              let trimmedEvent;
-                              if (existingPreset) {
-                                id = existingPreset.id;
-                                trimmedEvent = event.trim();
-                                if (trimmedEvent) {
-                                  setModelPresets((previousModelPresets) =>
-                                    (Array.isArray(previousModelPresets)
-                                      ? previousModelPresets
-                                      : []
-                                    ).map((previousModelPreset) =>
-                                      previousModelPreset.id === id
-                                        ? {
-                                            ...previousModelPreset,
-                                            name: trimmedEvent,
-                                          }
-                                        : previousModelPreset,
-                                    ),
-                                  );
-                                }
+              <PlusIcon className="w-4 h-4" />
+            </ModelSelectionIconButton>
+          ) : null}
+        </CenteredRow>
+      </MenuChoiceRow>
+    </MenuItem>
+  );
+  return (
+    <Dropdown position="fromSmall">
+      {({ open }) => (
+        <>
+          <HeaderMenuTrigger
+            data-element-id="model-picker-menu-button"
+            aria-label={i18n._({
+              id: "tZk12G" /* Choose model */,
+            })}
+            variant={open ? "highlighted" : "toolbar"}
+          >
+            {selectedModels.length <= 1 ? (
+              <>
+                <ModelAndProviderIcons
+                  size="size6"
+                  model={selectedModels[0]?.id}
+                  defaultURL={selectedModels[0]?.iconUrl || fallbackModelIcon}
+                />
+                {selectedModels[0]?.title ? (
+                  <PickerButtonLabel>
+                    {selectedModels[0].title}
+                  </PickerButtonLabel>
+                ) : null}
+                <MenuChevronDown />
+              </>
+            ) : (
+              <CenteredRow ps="4" gapX="1.5">
+                {selectedModels.slice(0, 3).map((selectedModel) => (
+                  <div className="-ms-4" key={selectedModel.id}>
+                    <ModelAndProviderIcons
+                      size="size6"
+                      model={selectedModel.id}
+                      defaultURL={selectedModel.iconUrl || fallbackModelIcon}
+                    />
+                  </div>
+                ))}
+                {selectedModels.length > 3 ? (
+                  <Text weight="normal" scale="sm">
+                    +{selectedModels.length - 3}
+                  </Text>
+                ) : null}
+                <MenuChevronDown />
+              </CenteredRow>
+            )}
+          </HeaderMenuTrigger>
+          <PopTransition>
+            <ModelPickerMenu
+              data-element-id="model-picker-menu"
+              modal={false}
+              anchor="top start"
+              width="dialog"
+              height={
+                installedModels.length > 7 && allowChangeModel
+                  ? "modelList"
+                  : undefined
+              }
+              fullHeightAuto={!(installedModels.length > 7 && allowChangeModel)}
+            >
+              <Column tone="strong" fullHeight gap="2">
+                {selectedModels?.length > 0 ? (
+                  <SelectedModelList>
+                    {selectedMultimodelIDs.length > 1 ? (
+                      <Stack px="2">
+                        <ModelSettingsPresetNameInput
+                          existingPreset={existingPreset}
+                          onSave={handleSave}
+                          onRename={(event) => {
+                            let id;
+                            let trimmedName;
+                            if (existingPreset) {
+                              id = existingPreset.id;
+                              trimmedName = event.trim();
+                              if (trimmedName) {
+                                setModelPresets((previousModelPresets) =>
+                                  (Array.isArray(previousModelPresets)
+                                    ? previousModelPresets
+                                    : []
+                                  ).map((previousModelPreset) =>
+                                    previousModelPreset.id === id
+                                      ? {
+                                          ...previousModelPreset,
+                                          name: trimmedName,
+                                        }
+                                      : previousModelPreset,
+                                  ),
+                                );
                               }
-                            }}
+                            }
+                          }}
+                        />
+                      </Stack>
+                    ) : null}
+                    {selectedModels.map((modelInfo) => (
+                      <SplitRow gap="2" key={modelInfo.id}>
+                        <SelectedModelRow
+                          title={modelInfo.title}
+                          data-tooltip-id="global"
+                          data-tooltip-content={modelInfo.title}
+                        >
+                          <ModelAndProviderIcons
+                            model={modelInfo.id}
+                            defaultURL={modelInfo.iconUrl}
+                            size="size6"
                           />
-                        </Stack>
-                      ) : null}
-                      {getAllModels.map((modelInfo) => (
-                        <SplitRow gap="2" key={modelInfo.id}>
-                          <Row
-                            title={modelInfo.title}
-                            ps="2"
-                            justify="start"
-                            gap="2"
-                            minZero
-                            cursor="default"
-                            data-tooltip-id="global"
-                            data-tooltip-content={modelInfo.title}
-                          >
-                            <ModelAndProviderIcons
-                              model={modelInfo.id}
-                              defaultURL={modelInfo.iconUrl}
-                              size="size6"
-                            />
-                            <Paragraph
-                              title={modelInfo.title}
-                              scale="base"
-                              truncate
-                              weight="semibold"
-                              leading="tight"
+                          <SelectedModelTitle title={modelInfo.title}>
+                            {modelInfo.title}
+                          </SelectedModelTitle>
+                        </SelectedModelRow>
+                        <Row pe="2" gap="3">
+                          <ModelCapabilityIndicators modelInfo={modelInfo} />
+                          {selectedModels.length > 1 ? (
+                            <ModelSelectionIconButton
+                              data-element-id="model-picker-selected-model-remove-button"
+                              data-element-key={modelInfo.id}
+                              justify="center"
+                              className="items-center"
+                              onClick={() => {
+                                onModelsSelected?.(
+                                  selectedMultimodelIDs.filter(
+                                    (selectedMultimodelID) =>
+                                      selectedMultimodelID !== modelInfo.id,
+                                  ),
+                                );
+                              }}
+                              aria-label={i18n._({
+                                id: "w61W3L" /* Remove {0} */,
+                                values: {
+                                  0: modelInfo.title,
+                                },
+                              })}
                             >
-                              {modelInfo.title}
-                            </Paragraph>
-                          </Row>
-                          <Row pe="2" gap="3">
-                            <ModelCapabilityIndicators modelInfo={modelInfo} />
-                            {getAllModels.length > 1 ? (
-                              <IconButton
-                                data-element-id="model-picker-selected-model-remove-button"
-                                data-element-key={modelInfo.id}
-                                variant="menu"
-                                rounded="lg"
-                                transition="colors"
-                                box="square"
-                                ringLine="slate"
-                                compactFrom="medium"
-                                outlineColor="blue"
-                                justify="center"
-                                className="items-center"
-                                onClick={() => {
-                                  onModelsSelected?.(
-                                    selectedMultimodelIDs.filter(
-                                      (selectedMultimodelID) =>
-                                        selectedMultimodelID !== modelInfo.id,
-                                    ),
-                                  );
-                                }}
-                                aria-label={i18n._({
-                                  id: "w61W3L" /* Remove {0} */,
-                                  values: {
-                                    0: modelInfo.title,
-                                  },
-                                })}
-                              >
-                                <MinusIcon className="w-4 h-4" />
-                              </IconButton>
-                            ) : null}
-                          </Row>
-                        </SplitRow>
-                      ))}
-                    </Column>
-                  ) : null}
-                  {allowChangeModel ? (
-                    <Column
-                      pb="2"
-                      borderBottom
-                      line="slate"
-                      gap="2"
-                      grow
-                      minHeightZero
-                    >
-                      {list?.length > 7 ? (
-                        <div className="flex-none">
-                          <ModelPickerSearchInput
-                            searchKeyword={searchKeyword}
-                            onChange={setSearchKeyword}
-                          />
+                              <MinusIcon className="w-4 h-4" />
+                            </ModelSelectionIconButton>
+                          ) : null}
+                        </Row>
+                      </SplitRow>
+                    ))}
+                  </SelectedModelList>
+                ) : null}
+                {allowChangeModel ? (
+                  <MenuScrollSection gap="2">
+                    {installedModels?.length > 7 ? (
+                      <div className="flex-none">
+                        <ModelPickerSearchInput
+                          searchKeyword={searchKeyword}
+                          onChange={setSearchKeyword}
+                        />
+                      </div>
+                    ) : null}
+                    <Stack overflow="yAuto" scrollbar grow>
+                      {!searchKeyword && presetList.length > 0 ? (
+                        <div>
+                          <MenuSectionLabel>
+                            <Trans id="cE194A" /* Model presets */ />
+                          </MenuSectionLabel>
+                          {presetList.map((preset) => (
+                            <MenuItem key={preset.id}>
+                              {({ close }) => (
+                                <MenuChoiceRow
+                                  data-element-id="model-picker-preset-item"
+                                  data-element-key={preset.id}
+                                  onClick={() => {
+                                    onModelsSelected?.(preset.modelIDs);
+                                    close();
+                                  }}
+                                >
+                                  <GrowingLabelRow textAlign="start">
+                                    <Row fixedSize>
+                                      {(preset.modelIDs || [])
+                                        .map((modelID) =>
+                                          allModels.find(
+                                            (model) => model.id === modelID,
+                                          ),
+                                        )
+                                        .filter(Boolean)
+                                        .slice(0, 8)
+                                        .map((modelInfo, index) => (
+                                          <span
+                                            data-tooltip-id="global"
+                                            data-tooltip-content={
+                                              modelInfo.title
+                                            }
+                                            className={index > 0 ? "-ms-2" : ""}
+                                            key={modelInfo.id}
+                                          >
+                                            <ModelAndProviderIcons
+                                              model={modelInfo.id}
+                                              defaultURL={modelInfo.iconUrl}
+                                              size="size6"
+                                            />
+                                          </span>
+                                        ))}
+                                      {preset.modelIDs?.length > 8 ? (
+                                        <Text scale="xs" tone="body" ms="1">
+                                          +{preset.modelIDs.length - 8}
+                                        </Text>
+                                      ) : null}
+                                    </Row>
+                                    <Text truncate layout="start">
+                                      {preset.name}
+                                    </Text>
+                                  </GrowingLabelRow>
+                                  <ModelPickerPresetRemoveButton
+                                    data-element-id="model-picker-preset-remove-button"
+                                    type="button"
+                                    data-tooltip-id="global"
+                                    data-tooltip-content={i18n._({
+                                      id: "BcUx6b" /* Remove preset */,
+                                    })}
+                                    onClick={(event) => {
+                                      event.stopPropagation();
+                                      const id = preset.id;
+                                      setModelPresets((previousModelPresets) =>
+                                        (Array.isArray(previousModelPresets)
+                                          ? previousModelPresets
+                                          : []
+                                        ).filter(
+                                          (previousModelPreset) =>
+                                            previousModelPreset.id !== id,
+                                        ),
+                                      );
+                                    }}
+                                    aria-label={i18n._({
+                                      id: "BcUx6b" /* Remove preset */,
+                                    })}
+                                  >
+                                    <CloseIcon className="w-4 h-4" />
+                                  </ModelPickerPresetRemoveButton>
+                                </MenuChoiceRow>
+                              )}
+                            </MenuItem>
+                          ))}
+                          <DividerBlock />
                         </div>
                       ) : null}
-                      <Stack overflow="yAuto" scrollbar grow>
-                        {!searchKeyword && getModelPresets.length > 0 ? (
-                          <div>
-                            <MenuSectionLabel>
-                              <Trans id="cE194A" /* Model presets */ />
-                            </MenuSectionLabel>
-                            {getModelPresets.map((getModelPreset) => (
-                              <MenuItem key={getModelPreset.id}>
-                                {({ close }) => (
-                                  <Stack
-                                    data-element-id="model-picker-preset-item"
-                                    data-element-key={getModelPreset.id}
-                                    highlight="menuRow"
-                                    textSize="field"
-                                    layout="row"
-                                    align="center"
-                                    justify="between"
-                                    gap="2"
-                                    fullWidth
-                                    rounded="tenPx"
-                                    weight="normal"
-                                    px="2"
-                                    py="2.5"
-                                    group
-                                    cursor="pointer"
-                                    transition="colors"
-                                    onClick={() => {
-                                      onModelsSelected?.(
-                                        getModelPreset.modelIDs,
-                                      );
-                                      close();
-                                    }}
-                                  >
-                                    <Row
-                                      justify="start"
-                                      gap="2"
-                                      minZero
-                                      textAlign="start"
-                                      grow
-                                    >
-                                      <Row fixedSize>
-                                        {(getModelPreset.modelIDs || [])
-                                          .map((modelID) =>
-                                            allModels.find(
-                                              (allModel) =>
-                                                allModel.id === modelID,
-                                            ),
-                                          )
-                                          .filter(Boolean)
-                                          .slice(0, 8)
-                                          .map((modelInfo, index) => (
-                                            <span
-                                              data-tooltip-id="global"
-                                              data-tooltip-content={
-                                                modelInfo.title
-                                              }
-                                              className={
-                                                index > 0 ? "-ms-2" : ""
-                                              }
-                                              key={modelInfo.id}
-                                            >
-                                              <ModelAndProviderIcons
-                                                model={modelInfo.id}
-                                                defaultURL={modelInfo.iconUrl}
-                                                size="size6"
-                                              />
-                                            </span>
-                                          ))}
-                                        {getModelPreset.modelIDs?.length > 8 ? (
-                                          <Text scale="xs" tone="body" ms="1">
-                                            +
-                                            {getModelPreset.modelIDs.length - 8}
-                                          </Text>
-                                        ) : null}
-                                      </Row>
-                                      <Text truncate layout="start">
-                                        {getModelPreset.name}
-                                      </Text>
-                                    </Row>
-                                    <IconButton
-                                      data-element-id="model-picker-preset-remove-button"
-                                      type="button"
-                                      variant="menu"
-                                      rounded="lg"
-                                      layout="rowCenter"
-                                      transition="colors"
-                                      box="square"
-                                      compactFrom="medium"
-                                      outlineColor="blue"
-                                      data-tooltip-id="global"
-                                      data-tooltip-content={i18n._({
-                                        id: "BcUx6b" /* Remove preset */,
-                                      })}
-                                      onClick={(event) => {
-                                        let id;
-                                        event.stopPropagation();
-                                        id = getModelPreset.id;
-                                        setModelPresets(
-                                          (previousModelPresets) =>
-                                            (Array.isArray(previousModelPresets)
-                                              ? previousModelPresets
-                                              : []
-                                            ).filter(
-                                              (previousModelPreset) =>
-                                                previousModelPreset.id !== id,
-                                            ),
-                                        );
-                                      }}
-                                      aria-label={i18n._({
-                                        id: "BcUx6b" /* Remove preset */,
-                                      })}
-                                    >
-                                      <CloseIcon className="w-4 h-4" />
-                                    </IconButton>
-                                  </Stack>
-                                )}
-                              </MenuItem>
-                            ))}
-                            <DividerBlock />
-                          </div>
-                        ) : null}
-                        {items.length > 0 && !searchKeyword && (
-                          <div>
-                            <MenuSectionLabel>
-                              <Trans id="LxJO-r" /* New Models */ />
-                            </MenuSectionLabel>
-                            {items.map((item) =>
-                              _(item, {
-                                showNewBadge: true,
-                                showDismiss: true,
-                              }),
-                            )}
-                            <DividerBlock />
-                          </div>
-                        )}
-                        {handleFilterByTitleSearch
-                          .filter(
-                            (item) => !selectedMultimodelIDs.includes(item.id),
-                          )
-                          .map((item) => _(item))}
-                        {searchKeyword &&
-                        handleFilterByTitleSearch.length === 0 ? (
-                          <Stack
-                            textSize="sm"
-                            textAlign="center"
-                            tone="body"
-                            py="4"
+                      {newModels.length > 0 && !searchKeyword && (
+                        <div>
+                          <MenuSectionLabel>
+                            <Trans id="LxJO-r" /* New Models */ />
+                          </MenuSectionLabel>
+                          {newModels.map((newModel) =>
+                            renderModelItem(newModel, {
+                              showNewBadge: true,
+                              showDismiss: true,
+                            }),
+                          )}
+                          <DividerBlock />
+                        </div>
+                      )}
+                      {filteredModels
+                        .filter(
+                          (item) => !selectedMultimodelIDs.includes(item.id),
+                        )
+                        .map((item) => renderModelItem(item))}
+                      {searchKeyword && filteredModels.length === 0 ? (
+                        <MenuEmptyNote py="4">
+                          <Trans
+                            id="Yntv37"
+                            /* No models found for "{searchKeyword}" */ values={{
+                              searchKeyword,
+                            }}
+                          />
+                        </MenuEmptyNote>
+                      ) : null}
+                      {installedModels.length === 0 ? (
+                        <MenuItem disabled={true} key="no-models">
+                          <MenuEmptyNote
+                            data-element-id="model-picker-no-models-item"
+                            onClick={() => {}}
                           >
                             <Trans
-                              id="Yntv37"
-                              /* No models found for "{searchKeyword}" */ values={{
-                                searchKeyword,
-                              }}
+                              id="6mBsKp" /* No models available. Navigate to the 'Models' page to enable more. */
                             />
-                          </Stack>
-                        ) : null}
-                        {list.length === 0 ? (
-                          <MenuItem disabled={true} key="no-models">
-                            <Stack
-                              data-element-id="model-picker-no-models-item"
-                              textSize="sm"
-                              textAlign="center"
-                              tone="body"
-                              py="2"
-                              onClick={() => {}}
-                            >
-                              <Trans
-                                id="6mBsKp" /* No models available. Navigate to the 'Models' page to enable more. */
-                              />
-                            </Stack>
-                          </MenuItem>
-                        ) : getAllModels?.length === list?.length ? (
-                          <Stack
-                            textSize="sm"
-                            textAlign="center"
-                            tone="body"
-                            py="2"
-                          >
-                            <Trans id="5oRr4Y" /* End of models list */ />
-                          </Stack>
-                        ) : null}
+                          </MenuEmptyNote>
+                        </MenuItem>
+                      ) : selectedModels?.length === installedModels?.length ? (
+                        <MenuEmptyNote>
+                          <Trans id="5oRr4Y" /* End of models list */ />
+                        </MenuEmptyNote>
+                      ) : null}
+                    </Stack>
+                  </MenuScrollSection>
+                ) : null}
+                <MenuItem>
+                  <ModelPickerModelSettingsButton
+                    data-element-id="model-picker-model-settings-button"
+                    onClick={() => {
+                      if (isNewChat) {
+                        onGlobalModelSettingsClick();
+                      } else {
+                        onModelSettingsClick();
+                      }
+                    }}
+                  >
+                    <ModelSettingsIconSlot>
+                      <SettingsGearIcon className="w-5 h-5" />
+                    </ModelSettingsIconSlot>
+                    {isNewChat ? (
+                      <Stack truncate>
+                        <Trans id="ILNnQb" /* Manage models */ />
                       </Stack>
-                    </Column>
-                  ) : null}
-                  <MenuItem>
-                    <Button
-                      data-element-id="model-picker-model-settings-button"
-                      menuFocus
-                      rounded="tenPx"
-                      layout="row"
-                      gap="2"
-                      fullWidth
-                      scale="base"
-                      padding="chip"
-                      cursor="pointer"
-                      truncate
-                      antialiased
-                      variant="toolbar"
-                      py="2.5"
-                      scaleSm="sm"
-                      fixedSize
-                      onClick={() => {
-                        if (isNewChat) {
-                          onGlobalModelSettingsClick();
-                        } else {
-                          onModelSettingsClick();
-                        }
-                      }}
-                    >
-                      <Text
-                        layout="row"
-                        justify="center"
-                        className="w-[24px] h-[24px]"
-                      >
-                        <SettingsGearIcon className="w-5 h-5" />
-                      </Text>
-                      {isNewChat ? (
-                        <Stack truncate>
-                          <Trans id="ILNnQb" /* Manage models */ />
-                        </Stack>
-                      ) : (
-                        <Stack truncate>
-                          <Trans id="JIuCwL" /* Change chat parameters */ />
-                        </Stack>
-                      )}
-                    </Button>
-                  </MenuItem>
-                </Column>
-              </MenuPanel>
-            </PopTransition>
-          </>
-        )}
-      </Dropdown>
-    );
-  });
-}
+                    ) : (
+                      <Stack truncate>
+                        <Trans id="JIuCwL" /* Change chat parameters */ />
+                      </Stack>
+                    )}
+                  </ModelPickerModelSettingsButton>
+                </MenuItem>
+              </Column>
+            </ModelPickerMenu>
+          </PopTransition>
+        </>
+      )}
+    </Dropdown>
+  );
+});

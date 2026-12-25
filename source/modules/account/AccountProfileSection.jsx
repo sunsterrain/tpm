@@ -2,7 +2,7 @@ import { StyledTextarea } from "../ui/StyledTextarea.jsx";
 import { StyledTextInput } from "../ui/StyledTextInput.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
-import { WarningTriangleIcon } from "../icons/WarningTriangleIcon.jsx";
+
 import { useLingui, Trans } from "@lingui/react";
 import { useHostedUser } from "./HostedUserProvider.jsx";
 import { useEffect, useRef, useState } from "react";
@@ -20,7 +20,8 @@ import { WrappingRow } from "../components/ui/WrappingRow.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
 import { Text } from "../components/ui/Text.jsx";
-const messageE4hqYD = {
+import { InlineWarningIcon } from "../components/icons/InlineWarningIcon.jsx";
+const couldntSaveProfileMessage = {
   id: "E4hqYD" /* Couldn't save your profile. Try again. */,
 };
 const items = ["firstName", "lastName", "aboutMe"];
@@ -32,13 +33,18 @@ const toProfileFormValues = (profile) => ({
 function AccountProfileSection() {
   const { i18n, _: translate } = useLingui();
   const { user, loadUser } = useHostedUser();
-  const [state, setState] = useState(() => toProfileFormValues(user?.profile));
+  const [profileDraft, setProfileDraft] = useState(() =>
+    toProfileFormValues(user?.profile),
+  );
   const [showLoadingSpinner, setShowLoadingSpinner] = useState(false);
   const [userMessage, setUserMessage] = useState(null);
   const [showValidation, setShowValidation] = useState(false);
   const profileFormValues = toProfileFormValues(user?.profile);
-  const _ = items.some((item) => state[item] !== profileFormValues[item]);
-  const isMissing = !!state.firstName.trim() && !!state.lastName.trim();
+  const _ = items.some(
+    (item) => profileDraft[item] !== profileFormValues[item],
+  );
+  const isMissing =
+    !!profileDraft.firstName.trim() && !!profileDraft.lastName.trim();
   const [hasLoadFailed, setHasLoadFailed] = useState(false);
   const [isDisabled, setIsDisabled] = useState(false);
   const updateFlag = async () => {
@@ -65,7 +71,7 @@ function AccountProfileSection() {
     const toProfileFormValuesResult = toProfileFormValues(user?.profile);
     ref.current = toProfileFormValuesResult;
     if (user) {
-      setState((previousState) =>
+      setProfileDraft((previousState) =>
         items.some((item) => previousState[item] !== current[item])
           ? previousState
           : toProfileFormValuesResult,
@@ -73,7 +79,7 @@ function AccountProfileSection() {
     }
   }, [user, user?.profile]);
   const handleChange = (event) => {
-    setState((previousState) => ({
+    setProfileDraft((previousState) => ({
       ...previousState,
       [event.target.name]: event.target.value,
     }));
@@ -96,12 +102,14 @@ function AccountProfileSection() {
           method: "PUT",
           body: JSON.stringify({
             ...(user?.profile || {}),
-            ...state,
+            ...profileDraft,
           }),
         });
         if (response.status >= 400) {
           const responseData = await response.json().catch(() => null);
-          setUserMessage(responseData?.userMessage || i18n._(messageE4hqYD));
+          setUserMessage(
+            responseData?.userMessage || i18n._(couldntSaveProfileMessage),
+          );
           return;
         }
         await loadUser();
@@ -112,7 +120,7 @@ function AccountProfileSection() {
         );
       } catch (error) {
         console.error("Error on saving account information", error);
-        setUserMessage(i18n._(messageE4hqYD));
+        setUserMessage(i18n._(couldntSaveProfileMessage));
       } finally {
         setShowLoadingSpinner(false);
       }
@@ -134,7 +142,7 @@ function AccountProfileSection() {
           mt="3"
           className={joinClassNames(ERROR_NOTICE_CLASS)}
         >
-          <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
+          <InlineWarningIcon />
           <Stack minZero grow>
             <div>
               <Trans id="Soan3g" /* Couldn't load your profile. */ />
@@ -180,17 +188,17 @@ function AccountProfileSection() {
               name="firstName"
               autoComplete="given-name"
               aria-required="true"
-              aria-invalid={showValidation && !state.firstName.trim()}
+              aria-invalid={showValidation && !profileDraft.firstName.trim()}
               aria-describedby={
-                showValidation && !state.firstName.trim()
+                showValidation && !profileDraft.firstName.trim()
                   ? "account-profile-first-name-error"
                   : undefined
               }
-              value={state.firstName}
+              value={profileDraft.firstName}
               onChange={handleChange}
               disabled={isDisabled2}
             />
-            {showValidation && !state.firstName.trim() ? (
+            {showValidation && !profileDraft.firstName.trim() ? (
               <Text
                 id="account-profile-first-name-error"
                 role="alert"
@@ -214,17 +222,17 @@ function AccountProfileSection() {
               name="lastName"
               autoComplete="family-name"
               aria-required="true"
-              aria-invalid={showValidation && !state.lastName.trim()}
+              aria-invalid={showValidation && !profileDraft.lastName.trim()}
               aria-describedby={
-                showValidation && !state.lastName.trim()
+                showValidation && !profileDraft.lastName.trim()
                   ? "account-profile-last-name-error"
                   : undefined
               }
-              value={state.lastName}
+              value={profileDraft.lastName}
               onChange={handleChange}
               disabled={isDisabled2}
             />
-            {showValidation && !state.lastName.trim() ? (
+            {showValidation && !profileDraft.lastName.trim() ? (
               <Text
                 id="account-profile-last-name-error"
                 role="alert"
@@ -248,7 +256,7 @@ function AccountProfileSection() {
             placeholder={translate({
               id: "OkNqiK" /* Product designer, Growth team */,
             })}
-            value={state.aboutMe}
+            value={profileDraft.aboutMe}
             onChange={handleChange}
             disabled={isDisabled2}
           />
@@ -265,7 +273,7 @@ function AccountProfileSection() {
               onClick={() => {
                 setUserMessage(null);
                 setShowValidation(false);
-                setState(profileFormValues);
+                setProfileDraft(profileFormValues);
               }}
             >
               <Trans id="3EbjfR" /* Discard changes */ />

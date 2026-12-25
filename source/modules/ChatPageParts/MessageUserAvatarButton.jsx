@@ -2,14 +2,20 @@ import { UserFilledIcon } from "../icons/UserFilledIcon.jsx";
 import { ImageIcon } from "../ChatPage.jsx";
 import { DEFAULT_FAVICON_URL } from "../state/ApplicationConstants.jsx";
 import { ModelAndProviderIcons } from "../providers/ModelAndProviderIcons.jsx";
-import { SrcView } from "../attachments/ResolvedImageAndCharacterAvatar.jsx";
+
 import { PluginIcon } from "../plugins/PluginIcon.jsx";
 import { ResolvedImageAndCharacterAvatar } from "../attachments/ResolvedImageAndCharacterAvatar.jsx";
 import { useLingui } from "@lingui/react";
 import classNames from "classnames";
-import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+
 import { Button } from "../components/ui/Button.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
+
+import {
+  AvatarCharacterBadge,
+  CharacterAvatar,
+  PluginAvatarTile,
+  UserAvatarImage,
+} from "./MessageUserAvatarButtonElements.jsx";
 export function MessageUserAvatarButton({
   message,
   fallbackCharacter,
@@ -42,8 +48,7 @@ export function MessageUserAvatarButton({
         )}
       >
         {userProfilePicURL ? (
-          <img
-            className="w-8 h-8 user-avatar object-cover error-fallback-gray"
+          <UserAvatarImage
             src={userProfilePicURL}
             alt={_({
               id: "fVja9T" /* User profile */,
@@ -66,20 +71,14 @@ export function MessageUserAvatarButton({
           </>
         )}
         {avatarURL !== undefined ? (
-          <CenteredRow
-            position="absolute"
-            box="5"
-            className="-bottom-1 -end-1"
-            rounded="full"
-            overflow="hidden"
-          >
+          <AvatarCharacterBadge>
             <ResolvedImageAndCharacterAvatar
               size="small"
               character={{
                 avatarURL,
               }}
             />
-          </CenteredRow>
+          </AvatarCharacterBadge>
         ) : null}
       </button>
     );
@@ -93,22 +92,9 @@ export function MessageUserAvatarButton({
     });
     if (message.role === "function")
       return (
-        <Stack
-          fill="grayDeep"
-          box="8"
-          layout="row"
-          align="center"
-          justify="center"
-          rounded="full"
-          overflow="hidden"
-          group
-          tone="captionGray"
-          transition="all"
-          fixedSize
-          className="active:bg-gray-200"
-        >
+        <PluginAvatarTile>
           <PluginIcon size="extra-small" plugin={plugin} />
-        </Stack>
+        </PluginAvatarTile>
       );
     if (!plugin?.hideUsageInUserConversation)
       return (
@@ -164,10 +150,7 @@ export function MessageUserAvatarButton({
           }}
         />
       ) : src ? (
-        <SrcView
-          src={src}
-          className="w-8 h-8 rounded-full flex-none object-cover error-fallback-gray"
-        />
+        <CharacterAvatar src={src} />
       ) : (
         <ModelAndProviderIcons
           size="rounded-medium"

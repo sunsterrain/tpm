@@ -13,48 +13,50 @@ import "lodash";
 import "../ChatComposerHandlers/attachFiles.jsx";
 import "@lingui/react";
 import "next/router";
+function useChatSidePanel({
+  sidebarOpen,
+  sidebarWidth,
+  onCloseDesktopSidebar,
+}) {
+  const [activePanel, setActivePanel] = useState(null);
+  const closePanel = useCallback(() => setActivePanel(null), []);
+  const openPanel = useCallback(
+    (activePanel) => {
+      if (!hasRoomForSidePanel(activePanel, sidebarWidth)) {
+        onCloseDesktopSidebar();
+      }
+      setActivePanel(activePanel);
+    },
+    [onCloseDesktopSidebar, sidebarWidth],
+  );
+  useEffect(() => {
+    const handleResize = () => {
+      if (
+        activePanel &&
+        sidebarOpen &&
+        !hasRoomForSidePanel(activePanel, sidebarWidth)
+      ) {
+        closePanel();
+      }
+    };
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, [activePanel, sidebarOpen, sidebarWidth, closePanel]);
+  return {
+    activePanel,
+    openPanel,
+    closePanel,
+  };
+}
+
 export function useChatComposerClosePanel({
   edittingIndex,
   onCloseDesktopSidebar,
   sidebarOpen,
   sidebarWidth,
 }) {
-  const { activePanel, openPanel, closePanel } = (function ({
-    sidebarOpen,
-    sidebarWidth,
-    onCloseDesktopSidebar,
-  }) {
-    const [activePanel, setActivePanel] = useState(null);
-    const closePanel = useCallback(() => setActivePanel(null), []);
-    const openPanel = useCallback(
-      (activePanel) => {
-        if (!hasRoomForSidePanel(activePanel, sidebarWidth)) {
-          onCloseDesktopSidebar();
-        }
-        setActivePanel(activePanel);
-      },
-      [onCloseDesktopSidebar, sidebarWidth],
-    );
-    useEffect(() => {
-      const handleResize = () => {
-        if (
-          activePanel &&
-          sidebarOpen &&
-          !hasRoomForSidePanel(activePanel, sidebarWidth)
-        ) {
-          closePanel();
-        }
-      };
-      handleResize();
-      window.addEventListener("resize", handleResize);
-      return () => window.removeEventListener("resize", handleResize);
-    }, [activePanel, sidebarOpen, sidebarWidth, closePanel]);
-    return {
-      activePanel,
-      openPanel,
-      closePanel,
-    };
-  })({
+  const { activePanel, openPanel, closePanel } = useChatSidePanel({
     sidebarOpen,
     sidebarWidth,
     onCloseDesktopSidebar,

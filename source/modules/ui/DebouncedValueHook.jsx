@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
 function useDebouncedState(currentValue, delay, initialValue) {
-  const [state, setState] = useState(initialValue);
+  const [debouncedValue, setDebouncedValue] = useState(initialValue);
   useEffect(() => {
-    const setTimeoutResult = setTimeout(() => {
-      setState(currentValue);
+    const timeoutID = setTimeout(() => {
+      setDebouncedValue(currentValue);
     }, delay);
-    return () => clearTimeout(setTimeoutResult);
+    return () => clearTimeout(timeoutID);
   }, [currentValue, delay]);
-  return state;
+  return debouncedValue;
 }
 export { useDebouncedState };

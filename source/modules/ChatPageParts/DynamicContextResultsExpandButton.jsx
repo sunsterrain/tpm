@@ -1,7 +1,6 @@
-import { CheckIcon } from "../icons/CheckIcon.jsx";
 import { DocumentIcon } from "../icons/DocumentIcon.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
-import { CloseIcon } from "../icons/CloseIcon.jsx";
+
 import {
   dynamicContextSourceLabels,
   SearchResultDetails,
@@ -13,13 +12,20 @@ import { i18n as CoreI18n } from "@lingui/core";
 import { useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
-import { Button } from "../components/ui/Button.jsx";
-import { IconButton } from "../components/ui/IconButton.jsx";
+
 import { Text } from "../components/ui/Text.jsx";
+import { FailedMarkIcon } from "../components/icons/FailedMarkIcon.jsx";
+import {
+  ContextSourceTag,
+  ContextSuccessIcon,
+  DynamicContextResultDetailsButton,
+  DynamicContextResultsExpandButtonFrame,
+  UnnamedContextSection,
+} from "./DynamicContextResultsExpandButtonElements.jsx";
 export function DynamicContextResultsExpandButton({ results }) {
   const { i18n } = useLingui();
   const [isExpanded, setIsExpanded] = useState(false);
-  const [result, setResult] = useState(null);
+  const [contextResult, setContextResult] = useState(null);
   const hasMatchingResult = results.some(
     (response) => response.status === "pending",
   );
@@ -29,19 +35,14 @@ export function DynamicContextResultsExpandButton({ results }) {
   return (
     <div>
       <Stack pxAt750="2">
-        <Button
+        <DynamicContextResultsExpandButtonFrame
           data-element-id="dynamic-context-results-expand-button"
           onClick={() => setIsExpanded((previousFlag) => !previousFlag)}
-          layout="rowStart"
-          gap="2"
-          scale="sm"
-          tone="captionGray"
-          underlineOnHover
           className={isExpanded ? "flex w-full" : "inline-flex"}
         >
           {hasMatchingResult2 ? (
             <>
-              <CloseIcon className="text-red-600 dark:text-red-500 h-5 w-5 shrink-0" />
+              <FailedMarkIcon />
               <span>
                 <Trans id="aUncCu" /* Some dynamic context failed */ />
               </span>
@@ -71,9 +72,9 @@ export function DynamicContextResultsExpandButton({ results }) {
               </span>
             </>
           )}
-        </Button>
+        </DynamicContextResultsExpandButtonFrame>
         {isExpanded ? (
-          <Stack ms="1" padding="2" textSize="xs" space="1">
+          <UnnamedContextSection>
             {results.map((contextResult) => {
               const localeString = (
                 contextResult.details?.result?.length || 0
@@ -83,38 +84,21 @@ export function DynamicContextResultsExpandButton({ results }) {
                   {contextResult.status === "pending" ? (
                     <LoadingSpinner />
                   ) : contextResult.status === "done" ? (
-                    <CheckIcon className="text-green-600 dark:text-green-500 h-5 w-5 shrink-0" />
+                    <ContextSuccessIcon />
                   ) : contextResult.status === "error" ? (
-                    <CloseIcon className="text-red-600 dark:text-red-500 h-5 w-5 shrink-0" />
+                    <FailedMarkIcon />
                   ) : null}
-                  <Text
-                    fill="slateGlass"
-                    tone="captionSlate"
-                    scale="xs"
-                    weight="semibold"
-                    rounded="md"
-                    px="1.5"
-                    py="0.5"
-                    cursor="default"
-                    className="dark:text-white/70 capitalize"
-                  >
+                  <ContextSourceTag>
                     {dynamicContextSourceLabels[contextResult.source.type]
                       ? i18n._(
                           dynamicContextSourceLabels[contextResult.source.type],
                         )
                       : contextResult.source.type}
-                  </Text>
-                  <IconButton
+                  </ContextSourceTag>
+                  <DynamicContextResultDetailsButton
                     data-element-id="dynamic-context-result-details-button"
                     data-element-key={contextResult.source.id}
-                    onClick={() => setResult(contextResult)}
-                    rounded="lg"
-                    layout="rowCenter"
-                    gap="2"
-                    padding="icon"
-                    outlineColor="slateMid"
-                    underlineOnHover
-                    className="dark:focus-visible:outline-slate-400 -ms-1"
+                    onClick={() => setContextResult(contextResult)}
                   >
                     <Text weight="medium">
                       {contextResult.source.name ||
@@ -136,20 +120,20 @@ export function DynamicContextResultsExpandButton({ results }) {
                         />
                       </Text>
                     ) : null}
-                  </IconButton>
+                  </DynamicContextResultDetailsButton>
                 </Row>
               );
             })}
-          </Stack>
+          </UnnamedContextSection>
         ) : null}
       </Stack>
       <AppDialog
         data-element-id="dynamic-context-result-dialog"
-        open={!!result}
-        setOpen={() => setResult(null)}
-        wide2={true}
+        open={!!contextResult}
+        setOpen={() => setContextResult(null)}
+        extraWide={true}
       >
-        {result ? <SearchResultDetails result={result} /> : null}
+        {contextResult ? <SearchResultDetails result={contextResult} /> : null}
       </AppDialog>
     </div>
   );

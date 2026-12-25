@@ -3,30 +3,30 @@ import "../ChatPage.jsx";
 import { AppDialog } from "../Dialog.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
+
+import {
+  ContextLengthLimitButtonFrame,
+  ContextLengthLimitSection,
+} from "./ContextLengthLimitButtonElements.jsx";
 export function ContextLengthLimitButton({ skippedMessagesCount, model }) {
   const [isOpen, setIsOpen] = useState(false);
   return (
     <Stack px="4" textAlign="end" mt="6">
-      <Button
+      <ContextLengthLimitButtonFrame
         data-element-id="context-length-limit-button"
         onClick={() => setIsOpen(true)}
-        scale="xs"
-        tone="captionGray"
-        underlineOnHover
-        className="italic text-end"
       >
         <Trans id="OI8spO" /* Context length limit reached */ />
-      </Button>
+      </ContextLengthLimitButtonFrame>
       <AppDialog
         data-element-id="context-length-limit-dialog"
         open={isOpen}
         setOpen={setIsOpen}
       >
-        <Stack textSize="xl" weight="bold" textAlign="center" mb="4">
+        <ContextLengthLimitSection>
           {"🧠 "}
           <Trans id="HQF-Mf" /* Context Length Limit */ />
-        </Stack>
+        </ContextLengthLimitSection>
         <Stack space="2">
           <div>
             <Trans

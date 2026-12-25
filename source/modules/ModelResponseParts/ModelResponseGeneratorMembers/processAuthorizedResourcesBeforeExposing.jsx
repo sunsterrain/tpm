@@ -59,17 +59,17 @@ export async function processAuthorizedResourcesBeforeExposing(resources) {
       const presignedCards =
         await this._createPresignedURLsForAttachments(mapped2);
       previousRunOutput.cards = await Promise.all(
-        presignedCards.map(async (item) => {
-          if (item.type !== "tm_image_file") return item;
-          const { base64 } = await parseAttachmentWithCache(item, {
+        presignedCards.map(async (presignedCard) => {
+          if (presignedCard.type !== "tm_image_file") return presignedCard;
+          const { base64 } = await parseAttachmentWithCache(presignedCard, {
             cacheController: this.cacheController,
             blobStorageController: this.blobStorageController,
           });
           return {
-            ...item,
+            ...presignedCard,
             type: "image",
             image: {
-              ...item.image,
+              ...presignedCard.image,
               url: base64,
             },
           };

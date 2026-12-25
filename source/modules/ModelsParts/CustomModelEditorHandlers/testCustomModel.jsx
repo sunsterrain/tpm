@@ -1,57 +1,59 @@
-import { messageFWsBTs } from "../../Models.jsx";
+import { somethingWentWrongMessage } from "../../Models.jsx";
 export async function testCustomModel({
-  callback7: probeCapabilities,
-  callback9: importModelInfo,
+  probeCapabilities,
+  importModelInfo,
   divRef,
   i18n,
   setLocked,
-  setRecord2: setRecord,
-  setState10: setState,
-  setState11,
-  setState12,
-  setState13,
-  setState14,
-  setState15,
-  setState16,
-  setState17,
-  setState20,
-  setState9,
+  setResponse,
+  setVisionSupported,
+  setPdfSupported,
+  setExternalImageURLSupported,
+  setSystemMessageSupported,
+  setStreamOutputSupported,
+  setThinkingSupported,
+  setPromptCachingSupported,
+  setProviderTools,
+  setSupportedParameters,
+  setPluginSupported,
   setText,
-  setText2,
+  setSelectedTabID,
 }) {
   setLocked(true);
   setText("");
-  setText2("capabilities");
+  setSelectedTabID("capabilities");
   requestAnimationFrame(() => {
     divRef.current?.scrollIntoView({
       block: "center",
       behavior: "smooth",
     });
   });
-  setRecord({
+  setResponse({
     status: "testing",
     result: null,
   });
   try {
     const importedModelInfo = await importModelInfo();
     var probeCapabilitiesResult = await probeCapabilities(importedModelInfo);
-    setState13(!!probeCapabilitiesResult.systemMessageSupported);
-    setState14(!!probeCapabilitiesResult.streamOutputSupported);
-    setState9(!!probeCapabilitiesResult.pluginSupported);
-    setState(!!probeCapabilitiesResult.visionSupported);
-    setState11(!!probeCapabilitiesResult.pdfSupported);
-    setState12(!!probeCapabilitiesResult.externalImageURLSupported);
-    setState15(!!probeCapabilitiesResult.thinkingSupported);
-    setState16(!!probeCapabilitiesResult.promptCachingSupported);
-    setState17(probeCapabilitiesResult.providerTools || []);
-    setState20(probeCapabilitiesResult.supportedParameters || []);
+    setSystemMessageSupported(!!probeCapabilitiesResult.systemMessageSupported);
+    setStreamOutputSupported(!!probeCapabilitiesResult.streamOutputSupported);
+    setPluginSupported(!!probeCapabilitiesResult.pluginSupported);
+    setVisionSupported(!!probeCapabilitiesResult.visionSupported);
+    setPdfSupported(!!probeCapabilitiesResult.pdfSupported);
+    setExternalImageURLSupported(
+      !!probeCapabilitiesResult.externalImageURLSupported,
+    );
+    setThinkingSupported(!!probeCapabilitiesResult.thinkingSupported);
+    setPromptCachingSupported(!!probeCapabilitiesResult.promptCachingSupported);
+    setProviderTools(probeCapabilitiesResult.providerTools || []);
+    setSupportedParameters(probeCapabilitiesResult.supportedParameters || []);
   } catch (error) {
     console.error(error);
-    setRecord({
+    setResponse({
       status: "failed",
       result: null,
     });
-    setText(error.message || i18n._(messageFWsBTs));
+    setText(error.message || i18n._(somethingWentWrongMessage));
   } finally {
     setLocked(false);
   }

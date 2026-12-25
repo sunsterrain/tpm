@@ -6,9 +6,15 @@ import "../ChatUtilities.jsx";
 import { useActivePromotion } from "../marketing/ActivePromotionHook.jsx";
 import { Trans } from "@lingui/react";
 import { useEffect, useRef, useState } from "react";
-import { CenteredActions } from "../components/ui/CenteredActions.jsx";
+
 import { Text } from "../components/ui/Text.jsx";
-import { Box } from "../components/ui/Box.jsx";
+
+import {
+  LandingSaleBanner,
+  SaleBannerGlow,
+  SaleDiscountTag,
+  SaleEndDate,
+} from "./LandingSaleBannerButtonElements.jsx";
 export const LandingSaleBannerButton = ({ onClick }) => {
   const campaign = useActivePromotion();
   const { percentOff, endDate } = campaign || {};
@@ -30,24 +36,10 @@ export const LandingSaleBannerButton = ({ onClick }) => {
   }, []);
   return (
     <>
-      <Box
-        ref={divRef}
-        fullWidth
-        position="absolute"
-        clickThrough
-        opacity="none"
-        insetTo="top"
-        className="h-[1px]"
-      />
-      <CenteredActions
+      <SaleBannerGlow ref={divRef} />
+      <LandingSaleBanner
         data-element-id="landing-sale-banner-button"
         onClick={onClick}
-        gap="2"
-        textSize="sm"
-        weight="bold"
-        px="4"
-        py="2.5"
-        cursor="pointer"
         className={joinClassNames(
           "sticky top-0 text-white z-[100]",
           campaign ? "bg-gradient-to-r from-pink-500 to-red-600" : "bg-red-700",
@@ -65,12 +57,7 @@ export const LandingSaleBannerButton = ({ onClick }) => {
                 percentOff,
               }}
             />
-            <Text
-              hidden
-              weight="semibold"
-              from="smallInline"
-              className="text-white/90"
-            >
+            <SaleEndDate>
               {" "}
               <span aria-hidden="true">·</span>{" "}
               <Trans
@@ -79,7 +66,7 @@ export const LandingSaleBannerButton = ({ onClick }) => {
                   endDate,
                 }}
               />
-            </Text>
+            </SaleEndDate>
           </Text>
         ) : (
           <span>
@@ -87,22 +74,14 @@ export const LandingSaleBannerButton = ({ onClick }) => {
               id="l7IogV"
               /* <0>Limited lifetime deal </0><1> 50% OFF </1> <2>— This Week Only</2> */ components={{
                 0: <span />,
-                1: (
-                  <Text
-                    tone="white"
-                    rounded="lg"
-                    px="1"
-                    py="0.5"
-                    className="mx-1 bg-red-600/90"
-                  />
-                ),
+                1: <SaleDiscountTag />,
                 2: <Text inlineBlock />,
               }}
             />
           </span>
         )}
         <ArrowRightIcon className="w-4 h-4" />
-      </CenteredActions>
+      </LandingSaleBanner>
     </>
   );
 };

@@ -9,9 +9,10 @@ import { filesToAttachments } from "./AttachmentContentBuilders.jsx";
 import "../ChatUtilities.jsx";
 import { useFileUploader } from "../ModelResponse.jsx";
 import { handleI18nMessage } from "../i18n/ApiErrorTranslations.jsx";
-import { Button } from "../components/ui/Button.jsx";
+
 import { HiddenInput } from "../components/common/HiddenInput.jsx";
 import { SvgIcon } from "../components/ui/SvgIcon.jsx";
+import { AdminTrainingDataAddFilesButton } from "./TrainingDataFileUploaderElements.jsx";
 const TrainingDataFileUploader = memo(function ({
   onAttachmentsParsed,
   disabled,
@@ -107,7 +108,7 @@ const TrainingDataFileUploader = memo(function ({
       onAttachmentsParsed(mapped2);
     } catch (error) {
       console.error("Error while reading file: ", error);
-      const handleI18nMessageResult = handleI18nMessage({
+      const errorMessage = handleI18nMessage({
         i18n,
         message: error.message,
       });
@@ -115,7 +116,7 @@ const TrainingDataFileUploader = memo(function ({
         _({
           id: "Uhcg5w" /* Error: {errorMessage} */,
           values: {
-            errorMessage: handleI18nMessageResult,
+            errorMessage,
           },
         }),
       );
@@ -125,22 +126,10 @@ const TrainingDataFileUploader = memo(function ({
   };
   return (
     <>
-      <Button
+      <AdminTrainingDataAddFilesButton
         data-element-id="admin-training-data-add-files-button"
         disabled={disabled || isDisabled}
-        rounded="md"
-        weight="semibold"
-        layout="inlineCenter"
-        gap="1"
-        transition="all"
-        noShrink
-        disabledCursor
-        padding="y1"
-        tone="accentLight"
-        px="1"
-        disabledTone="gray"
         cursor={isDisabled ? "default" : "pointer"}
-        className="hover:text-blue-600"
         onClick={() => inputRef.current?.click()}
       >
         {isDisabled ? (
@@ -151,7 +140,7 @@ const TrainingDataFileUploader = memo(function ({
         <span>
           <Trans id="Vhdpu5" /* Select files */ />
         </span>
-      </Button>
+      </AdminTrainingDataAddFilesButton>
       <HiddenInput
         data-element-id="admin-training-data-file-input"
         ref={inputRef}

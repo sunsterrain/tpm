@@ -1,4 +1,4 @@
-import { C } from "../OpenAIChatCompletionsAdapter.jsx";
+import { mergeByName } from "../OpenAIChatCompletionsAdapter.jsx";
 import * as Lodash from "lodash";
 export const handleBodyModelParameters = ({
   body,
@@ -6,7 +6,7 @@ export const handleBodyModelParameters = ({
   parameterDefinitions,
   parameterTransformers,
 }) => {
-  const items = C(parameterDefinitions);
+  const items = mergeByName(parameterDefinitions);
   Object.entries(modelParameters).forEach(([key, modelParameter]) => {
     const found = items.find((item) => item.name === key);
     if (!found) return;

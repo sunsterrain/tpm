@@ -13,13 +13,15 @@ const useOAuthStateStore = createPersistedState("useOAuthStateStore");
 const usePluginOAuthTokens = createPersistedState("usePluginOAuthTokens");
 const useUserPluginSettings = createPersistedState("useUserPluginSettings");
 import { PluginUserSettingEntriesView } from "./PluginOAuthAuthenticationParts/PluginUserSettingEntriesView.jsx";
-const messageLkE00_ = {
+const tryAgainLaterMessage = {
   id: "lkE00_" /* Something went wrong. Please try again later. */,
 };
 import { PluginOAuthStatus } from "./PluginOAuthAuthenticationParts/PluginOAuthStatus.jsx";
-const useUserPluginSettings2 = createPersistedState("useUserPluginSettings");
+const useStoredUserPluginSettings = createPersistedState(
+  "useUserPluginSettings",
+);
 function PluginOAuthAuthentication({ plugin, onAuthenticated }) {
-  const [userPluginSettings] = useUserPluginSettings2({});
+  const [userPluginSettings] = useStoredUserPluginSettings({});
   const userSettingEntries = userPluginSettings?.[plugin.id] || {};
   if (plugin.authenticationType !== "AUTH_TYPE_OAUTH") {
     return null;
@@ -44,6 +46,6 @@ export {
   useOAuthStateStore,
   usePluginOAuthTokens,
   useUserPluginSettings,
-  messageLkE00_,
+  tryAgainLaterMessage,
 };
 export { PluginOAuthAuthentication };

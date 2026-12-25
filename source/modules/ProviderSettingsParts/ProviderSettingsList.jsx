@@ -1,4 +1,4 @@
-import { messageM_zVUp } from "../ProviderSettings.jsx";
+import { unableToSaveProviderSettingsMessage } from "../ProviderSettings.jsx";
 import {
   getProvidedRequiredSettings,
   normalizeDraftSettings,
@@ -25,7 +25,7 @@ export function ProviderSettingsList({
   const [draftSettingsByProviderID, setDraftSettingsByProviderID] = useState(
     {},
   );
-  const items = useMemo(
+  const filteredProviders = useMemo(
     () =>
       (providers || []).filter((provider) =>
         provider.settingDefinitions?.some(
@@ -89,7 +89,7 @@ export function ProviderSettingsList({
           handleI18nMessage({
             i18n,
             message: error?.message,
-          }) || i18n._(messageM_zVUp),
+          }) || i18n._(unableToSaveProviderSettingsMessage),
       });
       return false;
     } finally {
@@ -180,7 +180,7 @@ export function ProviderSettingsList({
             handleI18nMessage({
               i18n,
               message: error?.message,
-            }) || i18n._(messageM_zVUp),
+            }) || i18n._(unableToSaveProviderSettingsMessage),
         });
       } finally {
         updateRecord({
@@ -192,7 +192,7 @@ export function ProviderSettingsList({
   };
   return (
     <Stack mt="6" space="3">
-      {items.map((provider) => {
+      {filteredProviders.map((provider) => {
         const draftSettings = draftSettingsByProviderID[provider.id] || {};
         const draftSettings2 = normalizeDraftSettings({
           provider,
@@ -216,7 +216,11 @@ export function ProviderSettingsList({
             error={errorsByProviderID[provider.id]}
             showActionsMenu={showActionsMenu}
             onSettingFieldChange={(event, fieldValue) => {
-              (({ providerID, field, value: settingValue }) => {
+              const updateDraftSetting = ({
+                providerID,
+                field,
+                value: settingValue,
+              }) => {
                 updateRecord2({
                   providerID,
                   error: "",
@@ -228,7 +232,8 @@ export function ProviderSettingsList({
                     [field]: settingValue,
                   },
                 }));
-              })({
+              };
+              updateDraftSetting({
                 providerID: provider.id,
                 field: event,
                 value: fieldValue,

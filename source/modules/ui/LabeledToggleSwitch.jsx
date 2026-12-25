@@ -2,9 +2,10 @@ import { Switch } from "@headlessui/react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { joinClassNames } from "./joinClassNames.jsx";
-import { Box } from "../components/ui/Box.jsx";
-import { Label } from "../components/ui/Label.jsx";
-import { Text } from "../components/ui/Text.jsx";
+
+import { ToggleDescription } from "../components/layout/ToggleDescription.jsx";
+import { ToggleKnob } from "../components/text/ToggleKnob.jsx";
+import { SwitchLabel } from "./LabeledToggleSwitchElements.jsx";
 export function LabeledToggleSwitch({
   locked,
   label,
@@ -21,13 +22,7 @@ export function LabeledToggleSwitch({
       data-element-key={elementKey}
       justify="start"
     >
-      <Label
-        layout="inline"
-        align="center"
-        justify="start"
-        fullWidth
-        shrinkNone
-      >
+      <SwitchLabel>
         <Switch
           dir="ltr"
           disabled={locked}
@@ -45,13 +40,10 @@ export function LabeledToggleSwitch({
             "rtl:-scale-x-100 cursor-default relative inline-flex flex-shrink-0 rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-blue-600 focus:ring-offset-2",
           )}
         >
-          <Text
+          <ToggleKnob
             aria-hidden="true"
-            rounded="full"
-            inlineBlock
             fill="white"
             transition="some"
-            clickThrough
             box={small ? "3" : "5"}
             className={joinClassNames(
               "transform shadow ring-0 duration-200 ease-in-out",
@@ -66,12 +58,10 @@ export function LabeledToggleSwitch({
         {label ? (
           <Stack fullWidth>
             <div className="ms-2">{label}</div>
-            <Box fullWidth textSize="xs" tone="captionGray" ms="2">
-              {description}
-            </Box>
+            <ToggleDescription>{description}</ToggleDescription>
           </Stack>
         ) : null}
-      </Label>
+      </SwitchLabel>
     </Row>
   );
 }

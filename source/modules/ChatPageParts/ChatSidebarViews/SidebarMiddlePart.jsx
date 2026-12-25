@@ -16,14 +16,16 @@ import { Trans } from "@lingui/react";
 import { i18n } from "@lingui/core";
 import { MenuItem } from "@headlessui/react";
 import { SetFolderOpenStateSetFolderList } from "../SetFolderOpenStateSetFolderList.jsx";
-import { Stack } from "../../components/ui/Stack.jsx";
+
 import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
 import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
 import { Dropdown } from "../../components/ui/Dropdown.jsx";
-import { MenuPanel } from "../../components/ui/MenuPanel.jsx";
-import { MenuTrigger } from "../../components/ui/MenuTrigger.jsx";
+
 import { PopTransition } from "../../components/ui/PopTransition.jsx";
+import { FolderMenuPanel } from "../../components/menus/FolderMenuPanel.jsx";
+import { FolderMenuTrigger } from "../../components/buttons/FolderMenuTrigger.jsx";
+import { NoResultsSection } from "./SidebarMiddlePartElements.jsx";
 export function SidebarMiddlePart({
   chatsLoaded,
   searchKeyword,
@@ -36,7 +38,7 @@ export function SidebarMiddlePart({
   folderCategoryExpanded,
   setFolderList,
   setNewFolderIDs,
-  folderList4: folderList,
+  folderList,
   setSavedFolderOpenState,
   filteredChats,
   moveChatsToFolder,
@@ -145,7 +147,7 @@ export function SidebarMiddlePart({
                   ) || "")
                 }
               >
-                {visibleFolders.filter((item) => !item.parentID).length}
+                {visibleFolders.filter((folder) => !folder.parentID).length}
               </span>
             </span>
             <CenteredRow className="jsx-7078ffb922cb3c38" px="2" gap="2">
@@ -192,17 +194,11 @@ export function SidebarMiddlePart({
                 })}
               />
               <Dropdown position="relative" layout="inline" align="start">
-                <MenuTrigger
+                <FolderMenuTrigger
                   data-element-id="sidebar-folders-menu-button"
                   aria-label={i18n._({
                     id: "oQ_KtC" /* Folder actions */,
                   })}
-                  layout="rowCenter"
-                  rounded="md"
-                  transition="all"
-                  padding="icon"
-                  box="square"
-                  cursor="default"
                   variant={
                     resolvedSidebarTheme === "always-dark"
                       ? "sidebarDark"
@@ -215,16 +211,12 @@ export function SidebarMiddlePart({
                   onClick={(event) => event.stopPropagation()}
                 >
                   <MoreVerticalIcon className="w-4 h-4" />
-                </MenuTrigger>
+                </FolderMenuTrigger>
                 <PopTransition>
-                  <MenuPanel
+                  <FolderMenuPanel
                     data-element-id="sidebar-folders-menu"
                     modal={false}
                     anchor="bottom end"
-                    surface="popup"
-                    rounded="xl"
-                    padding="2"
-                    layer="70"
                     className="ring-opacity-5"
                   >
                     <MenuItem>
@@ -295,7 +287,7 @@ export function SidebarMiddlePart({
                         <Trans id="qvWGzP" /* Collapse all */ />
                       </button>
                     </MenuItem>
-                  </MenuPanel>
+                  </FolderMenuPanel>
                 </PopTransition>
               </Dropdown>
             </CenteredRow>
@@ -303,13 +295,7 @@ export function SidebarMiddlePart({
         )}
         {filteredChats.length === 0 && asArray(folderList).length === 0 ? (
           searchKeyword ? (
-            <Stack
-              className="jsx-7078ffb922cb3c38"
-              space="1"
-              extraClassName="text-gray-500"
-              textAlign="center"
-              my="2"
-            >
+            <NoResultsSection>
               <Paragraph className="jsx-7078ffb922cb3c38" scale="sm">
                 <Trans id="Ev2r9A" /* No results */ />
               </Paragraph>
@@ -321,7 +307,7 @@ export function SidebarMiddlePart({
                   }}
                 />
               </Paragraph>
-            </Stack>
+            </NoResultsSection>
           ) : (
             <div
               className={
@@ -353,10 +339,10 @@ export function SidebarMiddlePart({
           {folderCategoryExpanded
             ? visibleFolders
                 .filter(
-                  (item) =>
-                    !item.parentID ||
+                  (folder) =>
+                    !folder.parentID ||
                     !visibleFolders.some(
-                      (visibleFolder) => visibleFolder.id === item.parentID,
+                      (visibleFolder) => visibleFolder.id === folder.parentID,
                     ),
                 )
                 .map(renderFolder)

@@ -2,7 +2,7 @@ import {
   useAzureWhisperAPIKey2,
   useAzureWhisperEndpoint2,
   useAzureWhisperPrompt2,
-  messageFWsBTs2,
+  somethingWentWrongMessage,
 } from "../Recording.jsx";
 import { dataUrlToFile } from "../attachments/AttachmentContentBuilders.jsx";
 import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
@@ -14,18 +14,19 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
-import { Field } from "../components/ui/Field.jsx";
+
 import { TextLink } from "../components/ui/TextLink.jsx";
 import { ActionButton } from "../components/ui/ActionButton.jsx";
 import { RedSmallNote } from "../components/common/RedSmallNote.jsx";
 import { GreenSmallBlock } from "../components/common/GreenSmallBlock.jsx";
 import { TrailingLinkButton } from "../components/common/TrailingLinkButton.jsx";
 import { HintedField } from "../components/blocks/HintedField.jsx";
+import { RaisedTextField } from "../components/fields/RaisedTextField.jsx";
 export function SettingsAzureWhisperAdvancedButton() {
   const { i18n } = useLingui();
   const chatRuntimeContext = useChatRuntimeContext();
   const [isDisabled, setIsDisabled] = useState(false);
-  const [state, setState] = useState(null);
+  const [errorMessage, setErrorMessage] = useState(null);
   const [isTestSuccessful, setIsTestSuccessful] = useState(null);
   const [azureWhisperAPIKey, setAzureWhisperAPIKey] =
     useAzureWhisperAPIKey2("");
@@ -38,9 +39,9 @@ export function SettingsAzureWhisperAdvancedButton() {
   const handleSave = async () => {
     setIsDisabled(true);
     setIsTestSuccessful(false);
-    setState("");
+    setErrorMessage("");
     if (!azureWhisperEndpoint) {
-      setState(
+      setErrorMessage(
         CoreI18n._({
           id: "gZgzWU" /* Please enter the endpoint. */,
         }),
@@ -49,7 +50,7 @@ export function SettingsAzureWhisperAdvancedButton() {
       return;
     }
     if (!azureWhisperEndpoint.startsWith("https://")) {
-      setState(
+      setErrorMessage(
         CoreI18n._({
           id: "9pywHz" /* The endpoint is invalid. */,
         }),
@@ -60,7 +61,7 @@ export function SettingsAzureWhisperAdvancedButton() {
     try {
       const { SHORT_AUDIO_BASE64_SAMPLE } = await import(
         "../NotificationSound.jsx"
-      ).then((result) => result.NotificationSoundApi);
+      ).then((module) => module.NotificationSoundApi);
       const formData = new FormData();
       const dataUrlToFileResult = dataUrlToFile(
         SHORT_AUDIO_BASE64_SAMPLE,
@@ -75,19 +76,22 @@ export function SettingsAzureWhisperAdvancedButton() {
         body: formData,
       });
       if (response.status >= 400) {
-        const data = await response.json();
-        setState((data.error && data.error.message) || i18n._(messageFWsBTs2));
+        const json = await response.json();
+        setErrorMessage(
+          (json.error && json.error.message) ||
+            i18n._(somethingWentWrongMessage),
+        );
         setIsDisabled(false);
         return;
       }
       if (!response.ok) {
-        setState(i18n._(messageFWsBTs2));
+        setErrorMessage(i18n._(somethingWentWrongMessage));
         setIsDisabled(false);
         return;
       }
       setIsTestSuccessful(true);
     } catch (error) {
-      setState(i18n._(messageFWsBTs2));
+      setErrorMessage(i18n._(somethingWentWrongMessage));
       console.error(error);
     }
     setIsDisabled(false);
@@ -114,15 +118,12 @@ export function SettingsAzureWhisperAdvancedButton() {
                 :
               </FieldLabel>
               <CenteredRow gap="2">
-                <Field
+                <RaisedTextField
                   data-element-id="settings-azure-whisper-endpoint-input"
                   type="text"
                   disabled={isDisabled}
                   placeholder="https://..."
                   variant="raised"
-                  scale="field"
-                  rounded="md"
-                  layout="none"
                   autoComplete="off"
                   value={azureWhisperEndpoint}
                   onChange={(event) =>
@@ -139,15 +140,12 @@ export function SettingsAzureWhisperAdvancedButton() {
                 :
               </FieldLabel>
               <CenteredRow gap="2">
-                <Field
+                <RaisedTextField
                   data-element-id="settings-azure-whisper-api-key-input"
                   type="password"
                   disabled={isDisabled}
                   placeholder="xxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
                   variant="raised"
-                  scale="field"
-                  rounded="md"
-                  layout="none"
                   autoComplete="off"
                   value={azureWhisperAPIKey}
                   onChange={(event) =>
@@ -183,7 +181,7 @@ export function SettingsAzureWhisperAdvancedButton() {
                 </span>
               </ActionButton>
             </SplitRow>
-            {state ? <RedSmallNote>{state}</RedSmallNote> : null}
+            {errorMessage ? <RedSmallNote>{errorMessage}</RedSmallNote> : null}
             {isTestSuccessful ? (
               <GreenSmallBlock>
                 <Trans

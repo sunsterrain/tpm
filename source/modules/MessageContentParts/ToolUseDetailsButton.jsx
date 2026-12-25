@@ -19,7 +19,9 @@ import { useLingui } from "@lingui/react";
 import { Row } from "../components/ui/Row.jsx";
 import { IconTile } from "../components/common/IconTile.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { Button } from "../components/ui/Button.jsx";
+
+import { ToolCallSummaryRow } from "../components/layout/ToolCallSummaryRow.jsx";
+import { ToolUseErrorButton } from "./ToolUseDetailsButtonElements.jsx";
 export function ToolUseDetailsButton({
   toolCall,
   onToolCallClick,
@@ -147,7 +149,7 @@ export function ToolUseDetailsButton({
       <IconTile>
         <PluginIcon size="extra-small" plugin={plugin} />
       </IconTile>
-      <Row textSize="xs" tone="body" truncate fullWidth justify="start" gap="2">
+      <ToolCallSummaryRow>
         {taskDetails ? (
           <Text weight="semibold" fixedSize>
             {taskDetails.label}
@@ -173,7 +175,7 @@ export function ToolUseDetailsButton({
           </button>
         )}
         {hasError ? (
-          <Button
+          <ToolUseErrorButton
             data-element-id="tool-use-error-button"
             type="button"
             onClick={onToolCallClick}
@@ -184,13 +186,9 @@ export function ToolUseDetailsButton({
             data-tooltip-content={_({
               id: "oegfSO" /* Tool call failed */,
             })}
-            noShrink
-            tone="error"
-            hoverTone="danger"
-            className="dark:text-red-400"
           >
             <AlertCircleIcon className="w-4 h-4" />
-          </Button>
+          </ToolUseErrorButton>
         ) : null}
         {detail ? (
           <Text
@@ -204,7 +202,7 @@ export function ToolUseDetailsButton({
             {detail}
           </Text>
         ) : null}
-      </Row>
+      </ToolCallSummaryRow>
     </Row>
   );
 }

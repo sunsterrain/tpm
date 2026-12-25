@@ -50,8 +50,7 @@ function handleLocaleRenderCount({ locale, renderCount }) {
 }
 const postMessageToIframe = ({ iframe, message, transfer }) =>
   iframe?.contentWindow?.postMessage(message, "*", transfer);
-import { createDocumentPreviewView } from "./DocumentPreviewParts/DocumentPreviewView.jsx";
-const DocumentPreviewView = createDocumentPreviewView();
+import { DocumentPreviewView } from "./DocumentPreviewParts/DocumentPreviewView.jsx";
 function BlobNameView({ blob, name, onLoad }) {
   const [src, setSrc] = useState(null);
   useEffect(() => {
@@ -133,6 +132,31 @@ async function fetchDocumentBlob({ url, signal }) {
   if (!response.ok) throw Error("Failed to load attachment");
   return await response.blob();
 }
+function getLanguage({ attachment, format, isSourceView }) {
+  if (isSourceView) {
+    return HIGHLIGHT_LANGUAGES[format];
+  }
+  if (format === FILE_FORMAT.CODE) {
+    return hasCodeExtension(attachment);
+  }
+  return null;
+}
+
+function getDocumentPreviewURL(props) {
+  if (!map.has(props)) {
+    const list = DocumentPreviewView2(props).then((result) =>
+      URL.createObjectURL(
+        new Blob([result], {
+          type: "text/html",
+        }),
+      ),
+    );
+    list.catch(() => map.delete(props));
+    map.set(props, list);
+  }
+  return map.get(props);
+}
+
 function DocumentPreview({ attachment, onClose }) {
   const { blobURL, error, loading } = useAttachmentBlobUrl(attachment);
   const url = blobURL || attachment.metadata?.base64;
@@ -148,10 +172,10 @@ function DocumentPreview({ attachment, onClose }) {
   const classifyPreviewFormatResult = classifyPreviewFormat(attachment);
   const [isSourceShown, setIsSourceShown] = useState(false);
   const matches = classifyPreviewFormatResult === FILE_FORMAT.PDF;
-  const matches2 = classifyPreviewFormatResult === FILE_FORMAT.PPTX;
+  const isPresentation = classifyPreviewFormatResult === FILE_FORMAT.PPTX;
   const isImageAttachmentResult = isImageAttachment(attachment);
   const fileTypeLabel = getFileTypeLabel(attachment);
-  const el =
+  const documentTitle =
     attachment.metadata?.name ||
     (isImageAttachmentResult
       ? i18n._({
@@ -162,40 +186,24 @@ function DocumentPreview({ attachment, onClose }) {
         }));
   const metadata = attachment.metadata || {};
   const totalPages = pageCount || metadata.numPages;
-  const isMissing = !loading && !error && !!url;
-  const classifyPreviewFormatResult2 = isMissing
-    ? classifyPreviewFormatResult
+  const isFileLoaded = !loading && !error && !!url;
+  const loadedFormat = isFileLoaded ? classifyPreviewFormatResult : null;
+  const rendererFormat = Object.hasOwn(options, loadedFormat)
+    ? loadedFormat
     : null;
-  const classifyPreviewFormatResult3 = Object.hasOwn(
-    options,
-    classifyPreviewFormatResult2,
-  )
-    ? classifyPreviewFormatResult2
-    : null;
-  const matches3 =
+  const isAudioOrVideo =
     classifyPreviewFormatResult === FILE_FORMAT.AUDIO ||
     classifyPreviewFormatResult === FILE_FORMAT.VIDEO;
-  const isMissing2 =
-    !!classifyPreviewFormatResult2 && !isImageAttachmentResult && !matches3;
-  const isMissing3 = !!HIGHLIGHT_LANGUAGES[classifyPreviewFormatResult2];
-  const isSourceView = isMissing3 && isSourceShown;
-  const matches4 =
-    classifyPreviewFormatResult2 === FILE_FORMAT.HTML && !isSourceView;
-  const isSourceView2 =
-    isSourceView || TEXT_PREVIEW_FORMATS.has(classifyPreviewFormatResult2);
-  const isMarkdown =
-    classifyPreviewFormatResult2 === FILE_FORMAT.MARKDOWN && !isSourceView;
-  const language = (function ({ attachment, format, isSourceView }) {
-    if (isSourceView) {
-      return HIGHLIGHT_LANGUAGES[format];
-    }
-    if (format === FILE_FORMAT.CODE) {
-      return hasCodeExtension(attachment);
-    }
-    return null;
-  })({
+  const isDocument =
+    !!loadedFormat && !isImageAttachmentResult && !isAudioOrVideo;
+  const hasSourceView = !!HIGHLIGHT_LANGUAGES[loadedFormat];
+  const isSourceView = hasSourceView && isSourceShown;
+  const isHtmlPreview = loadedFormat === FILE_FORMAT.HTML && !isSourceView;
+  const isTextPreview = isSourceView || TEXT_PREVIEW_FORMATS.has(loadedFormat);
+  const isMarkdown = loadedFormat === FILE_FORMAT.MARKDOWN && !isSourceView;
+  const language = getLanguage({
     attachment,
-    format: classifyPreviewFormatResult2,
+    format: loadedFormat,
     isSourceView,
   });
   const handleDocumentPreviewLoad = useCallback((count) => {
@@ -217,7 +225,7 @@ function DocumentPreview({ attachment, onClose }) {
       objectURL = URL.createObjectURL(blob2);
       const element = document.createElement("a");
       element.href = objectURL;
-      element.download = el;
+      element.download = documentTitle;
       document.body.appendChild(element);
       element.click();
       element.remove();
@@ -232,22 +240,9 @@ function DocumentPreview({ attachment, onClose }) {
     }
   };
   useEffect(() => {
-    if (!classifyPreviewFormatResult3) return;
+    if (!rendererFormat) return;
     let isCancelled = false;
-    (function (props) {
-      if (!map.has(props)) {
-        const list = DocumentPreviewView2(props).then((result) =>
-          URL.createObjectURL(
-            new Blob([result], {
-              type: "text/html",
-            }),
-          ),
-        );
-        list.catch(() => map.delete(props));
-        map.set(props, list);
-      }
-      return map.get(props);
-    })(classifyPreviewFormatResult3).then(
+    getDocumentPreviewURL(rendererFormat).then(
       (result) => {
         if (!isCancelled) {
           setPreview(result);
@@ -263,10 +258,10 @@ function DocumentPreview({ attachment, onClose }) {
     return () => {
       isCancelled = true;
     };
-  }, [classifyPreviewFormatResult3]);
+  }, [rendererFormat]);
   useEffect(() => {
     let objectURL;
-    if (!isMissing2) return;
+    if (!isDocument) return;
     const abortController = new AbortController();
     fetchDocumentBlob({
       url,
@@ -297,44 +292,44 @@ function DocumentPreview({ attachment, onClose }) {
         URL.revokeObjectURL(objectURL);
       }
     };
-  }, [isMissing2, url, matches]);
+  }, [isDocument, url, matches]);
   return (
     <AttachmentViewerPanel
-      title={el}
+      title={documentTitle}
       fileTypeLabel={fileTypeLabel}
       isImageAttachmentResult={isImageAttachmentResult}
       metadata={metadata}
       matches={matches}
       totalPages={totalPages}
-      matches2={matches2}
+      isPresentation={isPresentation}
       pageCount={pageCount}
       pageNumber={pageNumber}
       _ViewxRef={_ViewxRef}
-      isMissing={isMissing3}
+      hasSourceView={hasSourceView}
       loadStatus={loadStatus}
-      setFlag={setIsSourceShown}
+      setIsSourceShown={setIsSourceShown}
       Y10={isSourceShown}
       href={href}
-      isMissing2={isMissing}
+      isFileLoaded={isFileLoaded}
       handleGlobal={handleGlobal}
       value={isGlobalViewerOpen}
       onClose={onClose}
       downloadFailed={downloadFailed}
       loading={loading}
-      matches3={matches3}
+      isAudioOrVideo={isAudioOrVideo}
       src={url}
-      classifyPreviewFormatResult={classifyPreviewFormatResult2}
-      setFlag2={setDownloadFailed}
+      classifyPreviewFormatResult={loadedFormat}
+      setDownloadFailed={setDownloadFailed}
       classifyPreviewFormatResult2={classifyPreviewFormatResult}
       onError={onError}
-      isSourceView={isSourceView2}
+      isSourceView={isTextPreview}
       blob={blob}
       isMarkdown={isMarkdown}
       language={language}
       onLoad={onLoad}
-      matches4={matches4}
+      isHtmlPreview={isHtmlPreview}
       BlobNameView={BlobNameView}
-      classifyPreviewFormatResult3={classifyPreviewFormatResult3}
+      rendererFormat={rendererFormat}
       preview={preview}
       DocumentPreviewView={DocumentPreviewView}
       handleDocumentPreviewLoad={handleDocumentPreviewLoad}

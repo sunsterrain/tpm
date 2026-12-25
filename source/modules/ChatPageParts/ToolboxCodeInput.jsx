@@ -3,12 +3,20 @@ import "../ChatPage.jsx";
 import { ImageContentBlock } from "../chat/ImageContentBlock.jsx";
 import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
-import { SplitRow } from "../components/ui/SplitRow.jsx";
+
 import { Text } from "../components/ui/Text.jsx";
 import { Highlight as SharedHighlight } from "../Highlight.jsx";
-import { Box } from "../components/ui/Box.jsx";
-import { CodeText } from "../components/ui/CodeText.jsx";
-import { Paragraph } from "../components/ui/Paragraph.jsx";
+
+import { ToolboxChipList } from "../components/common/ToolboxChipList.jsx";
+import {
+  FilesSection,
+  ToolboxCodeArea,
+  ToolboxCodeChip,
+  ToolboxCodeHeader,
+  ToolboxSessionDetails,
+  ToolboxSessionValue,
+  ToolboxTaskDescription,
+} from "./ToolboxCodeInputElements.jsx";
 export function ToolboxCodeInput({ input, language }) {
   const packages = language === "python" ? input.packages : input.libraries;
   const items = Array.isArray(packages)
@@ -19,24 +27,24 @@ export function ToolboxCodeInput({ input, language }) {
         (attachmentID) => typeof attachmentID == "string",
       )
     : [];
-  const text = `${String(input.code.split("\n").length).length + 2}ch`;
+  const minWidth = `${String(input.code.split("\n").length).length + 2}ch`;
   const dtClassName = "text-gray-500 dark:text-gray-400";
   return (
     <Stack minZero>
-      <Stack space="3" px="4" py="3" textSize="xs">
+      <FilesSection>
         {typeof input.task_description == "string" &&
         input.task_description.trim() ? (
-          <Paragraph tone="grayStrongSoft" scale="sm" leading="6" breakWords>
+          <ToolboxTaskDescription>
             {input.task_description}
-          </Paragraph>
+          </ToolboxTaskDescription>
         ) : null}
-        <dl className="grid grid-cols-[auto_minmax(0,1fr)] items-start gap-x-4 gap-y-2">
+        <ToolboxSessionDetails>
           {filteredAttachmentIDs.length ? (
             <>
               <dt className={dtClassName}>
                 <Trans id="sER-bs" /* Files */ />
               </dt>
-              <dd className="flex min-w-0 flex-wrap gap-1.5">
+              <ToolboxChipList>
                 {filteredAttachmentIDs.map((attachmentID) => (
                   <ImageContentBlock
                     attachmentID={attachmentID}
@@ -44,7 +52,7 @@ export function ToolboxCodeInput({ input, language }) {
                     key={attachmentID}
                   />
                 ))}
-              </dd>
+              </ToolboxChipList>
             </>
           ) : null}
           {items.length ? (
@@ -56,22 +64,11 @@ export function ToolboxCodeInput({ input, language }) {
                   <Trans id="o2Ucvk" /* Libraries */ />
                 )}
               </dt>
-              <dd className="flex min-w-0 flex-wrap gap-1.5">
+              <ToolboxChipList>
                 {items.map((item) => (
-                  <CodeText
-                    tone="grayBody"
-                    fill="grayLight"
-                    rounded="base"
-                    px="1.5"
-                    py="0.5"
-                    maxWidth="full"
-                    breakAll
-                    key={item}
-                  >
-                    {item}
-                  </CodeText>
+                  <ToolboxCodeChip key={item}>{item}</ToolboxCodeChip>
                 ))}
-              </dd>
+              </ToolboxChipList>
             </>
           ) : null}
           {typeof input.session_id == "string" && input.session_id ? (
@@ -79,44 +76,31 @@ export function ToolboxCodeInput({ input, language }) {
               <dt className={dtClassName}>
                 <Trans id="CqO9qC" /* Session */ />
               </dt>
-              <dd className="min-w-0 break-all font-mono text-gray-700 dark:text-gray-200">
-                {input.session_id}
-              </dd>
+              <ToolboxSessionValue>{input.session_id}</ToolboxSessionValue>
             </>
           ) : null}
-        </dl>
-      </Stack>
-      <SplitRow
-        borderTop
-        line="light"
-        px="4"
-        py="1"
-        extraClassName="dark:border-gray-700"
-      >
+        </ToolboxSessionDetails>
+      </FilesSection>
+      <ToolboxCodeHeader>
         <Text scale="xs" weight="medium" tone="grayMuted">
           {language === "python" ? "Python" : "JavaScript"}
         </Text>
         <CopyContentButton content={input.code} />
-      </SplitRow>
-      <Box
-        overflow="auto"
-        fill="grayFaint"
-        className="max-h-96 dark:bg-gray-900/50"
-        dir="ltr"
-      >
+      </ToolboxCodeHeader>
+      <ToolboxCodeArea dir="ltr">
         <SharedHighlight
           language={language}
           showLineNumbers={true}
           wrapLongLines={true}
           lineNumberStyle={{
-            minWidth: text,
+            minWidth,
             textIndent: 0,
           }}
           lineProps={{
             style: {
               display: "block",
-              paddingLeft: text,
-              textIndent: `-${text}`,
+              paddingLeft: minWidth,
+              textIndent: `-${minWidth}`,
               overflowWrap: "anywhere",
             },
           }}
@@ -131,7 +115,7 @@ export function ToolboxCodeInput({ input, language }) {
         >
           {input.code}
         </SharedHighlight>
-      </Box>
+      </ToolboxCodeArea>
     </Stack>
   );
 }

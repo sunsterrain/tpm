@@ -36,10 +36,11 @@ import {
 import { McpConnectorUpgradeRequiredError } from "./McpConnectorClient.jsx";
 import { ConnectorDialog } from "./McpConnectorDialogParts/ConnectorDialog.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Row } from "../components/ui/Row.jsx";
+
+import { AuthenticatingPleaseWaitRow } from "./McpConnectorDialogElements.jsx";
 function McpConnectorDialog({ connectionID }) {
   const [authURL, setAuthURL] = useState(null);
-  const [isOpen, setIsOpen] = useState(false);
+  const [isConnectorDialogOpen, setIsConnectorDialogOpen] = useState(false);
   const [showRow, setShowRow] = useState(false);
   const {
     mcpConnections,
@@ -61,7 +62,7 @@ function McpConnectorDialog({ connectionID }) {
   const updateFlag = useCallback(
     async (mcpConnection) => {
       if (!mcpConnection.connectorID && !userPreferredConnector) {
-        setIsOpen(true);
+        setIsConnectorDialogOpen(true);
         return;
       }
       try {
@@ -184,7 +185,7 @@ function McpConnectorDialog({ connectionID }) {
       setMCPConnections,
       getClientSideMCPClient,
       userPreferredConnector,
-      setIsOpen,
+      setIsConnectorDialogOpen,
       getMCPOAuthUtils,
     ],
   );
@@ -293,12 +294,12 @@ function McpConnectorDialog({ connectionID }) {
       {found ? (
         <Stack mt="4">
           {showRow ? (
-            <Row justify="end" gap="2" textSize="sm" tone="soft" mb="2">
+            <AuthenticatingPleaseWaitRow>
               <LoadingSpinner />
               <span>
                 <Trans id="7AVlR_" /* Authenticating, please wait... */ />
               </span>
-            </Row>
+            </AuthenticatingPleaseWaitRow>
           ) : null}
           <McpConnectionAuthentication
             connection={found}
@@ -312,7 +313,7 @@ function McpConnectorDialog({ connectionID }) {
             disabled={isConnecting || showRow}
             via={via}
             onViaTextClicked={() => {
-              setIsOpen(true);
+              setIsConnectorDialogOpen(true);
             }}
             onDisconnect={async () => {
               setMCPConnections((previousMCPConnections) =>
@@ -337,8 +338,8 @@ function McpConnectorDialog({ connectionID }) {
         </Stack>
       ) : null}
       <ConnectorDialog
-        open={isOpen}
-        setOpen={setIsOpen}
+        open={isConnectorDialogOpen}
+        setOpen={setIsConnectorDialogOpen}
         onSelect={handleSelect}
         currentConnectorID={found?.connectorID}
       />

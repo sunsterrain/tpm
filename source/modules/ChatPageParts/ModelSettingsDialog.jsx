@@ -20,17 +20,23 @@ import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { DialogHeading } from "../components/ui/DialogHeading.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredActions } from "../components/ui/CenteredActions.jsx";
-import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+
 import { Row } from "../components/ui/Row.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { YellowNoticeColumn } from "../components/common/YellowNoticeColumn.jsx";
-import { FieldLabel } from "../components/ui/FieldLabel.jsx";
-import { Button } from "../components/ui/Button.jsx";
-import { ActionButton } from "../components/ui/ActionButton.jsx";
+
 import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
-import { Box } from "../components/ui/Box.jsx";
-import { TextAreaField } from "../components/ui/TextAreaField.jsx";
+
+import { BlockFieldLabel } from "../components/fields/BlockFieldLabel.jsx";
+import { DialogFooterButton } from "../components/buttons/DialogFooterButton.jsx";
+import { WarningConfirmCard } from "../components/layout/WarningConfirmCard.jsx";
+import {
+  ChatOnlyChangesNote,
+  InitialSystemInstructionSection,
+  NewSystemInstructionTextArea,
+  SaveModelSettingsButton,
+} from "./ModelSettingsDialogElements.jsx";
 export function ModelSettingsDialog({
   open,
   setOpen,
@@ -50,8 +56,8 @@ export function ModelSettingsDialog({
   const model2 = modelInfo?.id;
   const [modelParameters2, setModelParameters] = useState(modelParameters);
   const [model, setModel2] = useState(model2);
-  const [systemMessage2, setSystemMessage2] = useState(systemMessage);
-  const [enabled, setEnabled] = useState(streaming);
+  const [inputText, setInputText] = useState(systemMessage);
+  const [isStreaming, setIsStreaming] = useState(streaming);
   const [_, set_] = useState(null);
   const [isAdvancedOpen, setIsAdvancedOpen] = useState(false);
   const chatRuntimeContext = useChatRuntimeContext();
@@ -64,17 +70,17 @@ export function ModelSettingsDialog({
   useEffect(() => {
     if (model2 !== undefined) {
       setModel2(model2);
-      setSystemMessage2(systemMessage);
+      setInputText(systemMessage);
       setModelParameters(modelParameters);
-      setEnabled(streaming);
+      setIsStreaming(streaming);
     }
   }, [systemMessage, model2, modelParameters, streaming]);
   const handleUpdateModelParameters = () => {
     set_("");
     setModel?.(model);
     onUpdateModelParameters?.(modelParameters2);
-    setStreaming?.(enabled);
-    setSystemMessage?.(systemMessage2);
+    setStreaming?.(isStreaming);
+    setSystemMessage?.(inputText);
   };
   return (
     <AppDialog
@@ -99,33 +105,16 @@ export function ModelSettingsDialog({
                   <Trans id="VdtyvK" /* Model Settings */ />
                 </span>
               </DialogHeading>
-              <CenteredRow
-                mx="auto"
-                px="3"
-                py="1"
-                className="bg-yellow-300"
-                rounded="full"
-                textSize="xs"
-                fitWidth
-                extraClassName="text-yellow-900"
-                mt="2"
-              >
+              <ChatOnlyChangesNote>
                 <Trans
                   id="P-2e0U" /* Changes are saved only for the current chat */
                 />
-              </CenteredRow>
+              </ChatOnlyChangesNote>
             </div>
           ) : null}
           <Stack space="4" mt="4">
             {isMultiModelMode ? (
-              <Box
-                line="yellow"
-                padding="4"
-                rounded="xl"
-                bordered
-                fill="warning"
-                className="dark:bg-yellow-900/30"
-              >
+              <WarningConfirmCard>
                 <Row gap="2">
                   <InfoCircleIcon
                     className="h-5 w-5 text-yellow-500 shrink-0"
@@ -139,19 +128,14 @@ export function ModelSettingsDialog({
                     </p>
                   </YellowNoticeColumn>
                 </Row>
-              </Box>
+              </WarningConfirmCard>
             ) : null}
             {allowChangeModel ? (
               <Stack space="2">
                 <SplitRow>
-                  <FieldLabel
-                    layout="block"
-                    scale="sm"
-                    weight="medium"
-                    leading="6"
-                  >
+                  <BlockFieldLabel>
                     <Trans id="scu3wk" /* Model */ />
-                  </FieldLabel>
+                  </BlockFieldLabel>
                 </SplitRow>
                 <ModelSelector
                   allModels={installedModels}
@@ -164,21 +148,16 @@ export function ModelSettingsDialog({
             {showSystemMessage ? (
               <div>
                 <SplitRow>
-                  <Stack
-                    layout="block"
-                    textSize="sm"
-                    weight="medium"
-                    leading="6"
-                  >
+                  <InitialSystemInstructionSection>
                     <Trans id="MfdckZ" /* Initial System Instruction */ />{" "}
                     <LinkButton
                       data-element-id="model-settings-system-instruction-reset-button"
-                      onClick={() => setSystemMessage2(defaultSystemPrompt)}
+                      onClick={() => setInputText(defaultSystemPrompt)}
                       scale="xs"
                     >
                       (<Trans id="L-rMC9" /* Reset to default */ />)
                     </LinkButton>
-                  </Stack>
+                  </InitialSystemInstructionSection>
                   <TextLink
                     data-element-id="model-settings-system-instruction-help-link"
                     className="text-xs"
@@ -194,22 +173,14 @@ export function ModelSettingsDialog({
                     {" →"}
                   </TextLink>
                 </SplitRow>
-                <TextAreaField
+                <NewSystemInstructionTextArea
                   data-element-id="new-system-instruction"
                   placeholder={i18n._({
                     id: "rHUldn" /* You are a helpful AI assistant. */,
                   })}
-                  variant="ringed"
-                  scale="selectCompact"
-                  layout="borderless"
-                  rounded="md"
-                  fill="zincDeepDark"
-                  mt="2"
-                  disabledTone="gray"
-                  className="dark:ring-gray-500 dark:focus:ring-blue-500"
-                  value={systemMessage2}
+                  value={inputText}
                   rows={3}
-                  onChange={(event) => setSystemMessage2(event.target.value)}
+                  onChange={(event) => setInputText(event.target.value)}
                   onKeyDown={(event) => {
                     if (
                       event.key === "Enter" &&
@@ -230,8 +201,8 @@ export function ModelSettingsDialog({
               description={i18n._({
                 id: "bW1s55" /* Cost estimation will be less accurate when stream response is enabled. */,
               })}
-              enabled={enabled}
-              setEnabled={setEnabled}
+              enabled={isStreaming}
+              setEnabled={setIsStreaming}
             />
             {isChatFeatureEnabledResult ? (
               <div>
@@ -271,49 +242,30 @@ export function ModelSettingsDialog({
             </Stack>
           ) : null}
           <CenteredActions gap="2">
-            <ActionButton
+            <SaveModelSettingsButton
               data-element-id="save-model-settings-button"
               onClick={() => {
                 handleUpdateModelParameters();
                 setOpen(false);
               }}
-              gap="space1"
-              transition="colors"
-              wrap="nowrap"
-              disabledCursor
             >
               <CheckIcon className="w-4 h-4" />
               <span>
                 <Trans id="5zTU9p" /* Apply for current chat */ />
               </span>
-            </ActionButton>
-            <Button
+            </SaveModelSettingsButton>
+            <DialogFooterButton
               data-element-id="model-settings-cancel-button"
               onClick={() => {
                 setModel2(model2);
-                setSystemMessage2(systemMessage);
+                setInputText(systemMessage);
                 setModelParameters(modelParameters);
-                setEnabled(streaming);
+                setIsStreaming(streaming);
                 setOpen(false);
               }}
-              rounded="md"
-              weight="medium"
-              layout="inlineRow"
-              gap="space1"
-              focusRing
-              transition="colors"
-              scale="sm"
-              padding="md"
-              wrap="nowrap"
-              border
-              disabledCursor
-              tone="grayInk"
-              line="transparent"
-              focusRingColor="blue"
-              disabledFill="gray"
             >
               <Trans id="dEgA5A" /* Cancel */ />
-            </Button>
+            </DialogFooterButton>
           </CenteredActions>
         </ResponsiveGrid>
       </ContainerBox>

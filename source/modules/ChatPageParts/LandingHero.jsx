@@ -1,6 +1,5 @@
 import { CheckIcon } from "../icons/CheckIcon.jsx";
-import { ArrowRightIcon } from "../icons/ArrowRightIcon.jsx";
-import { ThemedButton } from "../ui/ThemedButton.jsx";
+
 import {
   landingHeroGradient,
   landingBenefitMessages,
@@ -9,12 +8,30 @@ import {
 import { useLingui, Trans } from "@lingui/react";
 import { ReviewSiteBadges } from "./ReviewSiteBadges.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Column } from "../components/ui/Column.jsx";
-import { Row } from "../components/ui/Row.jsx";
+
 import { Text } from "../components/ui/Text.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
-import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
+
 import { Box } from "../components/ui/Box.jsx";
+import { ResponsiveCenteredRow } from "../components/layout/ResponsiveCenteredRow.jsx";
+import { SlidingArrowRight } from "../components/icons/SlidingArrowRight.jsx";
+import {
+  HeroAnnouncementPill,
+  HeroBackground,
+  HeroBenefitCheck,
+  HeroBenefitGrid,
+  HeroBenefitItem,
+  HeroBenefitText,
+  HeroDescription,
+  HeroDotPattern,
+  HeroGlow,
+  HeroGradientDot,
+  HeroGradientLayer,
+  LandingHeroBuyLicenseButton,
+  LandingHeroTitle,
+  OffToday014DayColumn,
+  TheBest0FrontendForAi0Section,
+} from "./LandingHeroElements.jsx";
 export function LandingHero({
   title,
   description,
@@ -25,62 +42,23 @@ export function LandingHero({
 }) {
   const { i18n, _ } = useLingui();
   return (
-    <Stack
-      as="section"
-      position="relative"
-      pxLg="8"
-      pb="24"
-      pt="28"
-      px="4"
-      pxSm="6"
-      isolate
-      className="sm:pt-36 sm:pb-32"
-    >
-      <Box
-        aria-hidden="true"
-        position="absolute"
-        overflow="hidden"
-        clickThrough
-        insetTo="top"
-        className="inset-x-0 -z-10 h-[760px]"
-      >
-        <div className="absolute inset-0 bg-gradient-to-b from-blue-100/80 via-cyan-50/50 to-white" />
-        <div className="absolute inset-0 bg-[radial-gradient(#cbd5e1_1px,transparent_1px)] [background-size:22px_22px] [mask-image:radial-gradient(ellipse_55%_45%_at_50%_30%,#000_10%,transparent_100%)] [-webkit-mask-image:radial-gradient(ellipse_55%_45%_at_50%_30%,#000_10%,transparent_100%)]" />
-        <Box
-          fullWidth
-          position="absolute"
-          rounded="full"
-          maxWidth="4xl"
-          className="left-1/2 top-48 h-72 -translate-x-1/2 bg-blue-400/20 blur-3xl"
-        />
-      </Box>
+    <TheBest0FrontendForAi0Section as="section">
+      <HeroBackground aria-hidden="true">
+        <HeroGradientLayer />
+        <HeroDotPattern />
+        <HeroGlow />
+      </HeroBackground>
       <Box mx="auto" maxWidth="4xl">
-        <Row
-          mx="auto"
-          fitWidth
-          gap="2"
-          rounded="full"
-          className="bg-white/80"
-          px="3"
-          py="1"
-          textSize="sm"
-          weight="medium"
-          extraClassName="text-slate-700 shadow-sm ring-1 ring-slate-200 backdrop-blur"
-        >
-          <Text
-            box="2"
-            noShrink
-            rounded="full"
-            className="bg-gradient-to-r from-[#3c4cfb] via-[#a272f4] to-[#79c1f9]"
-          />
+        <HeroAnnouncementPill>
+          <HeroGradientDot />
           {intro ||
             _({
               id: "8rNn0K" /* The AI client you actually own */,
             })}
-        </Row>
+        </HeroAnnouncementPill>
         <Stack mt="6">
           {title || (
-            <h1 className="text-[length:clamp(2.25rem,11vw,3rem)] leading-[1.1] sm:text-6xl lg:text-7xl font-bold tracking-tight text-slate-900">
+            <LandingHeroTitle>
               <Trans
                 id="cxx9Mf"
                 /* The best <0>frontend for AI</0> */ components={{
@@ -98,25 +76,20 @@ export function LandingHero({
                   ),
                 }}
               />
-            </h1>
+            </LandingHeroTitle>
           )}
         </Stack>
         <Stack mt="5" mtSm="6">
           {description || (
-            <Paragraph
-              tone="captionSlate"
-              scale="lg"
-              maxWidth="2xl"
-              className="mx-auto sm:text-xl text-balance"
-            >
+            <HeroDescription>
               <Trans
                 id="ppDL3t" /* Advanced chat UI for AI. All models in one place. Private and local. */
               />
-            </Paragraph>
+            </HeroDescription>
           )}
         </Stack>
-        <Column mt="8" mtSm="10" align="center" gap="3">
-          <ThemedButton
+        <OffToday014DayColumn>
+          <LandingHeroBuyLicenseButton
             data-element-id="landing-hero-buy-license-button"
             id="main-buy-license-button"
             onClick={onBuyLicense}
@@ -125,14 +98,13 @@ export function LandingHero({
             }}
             fullWidth
             group
-            className="sm:w-auto !h-14 !px-8 !text-lg !rounded-2xl shadow-lg shadow-blue-600/25"
           >
             {ctaText ||
               _({
                 id: "Wc4YZZ" /* Get a lifetime license */,
               })}
-            <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
-          </ThemedButton>
+            <SlidingArrowRight />
+          </LandingHeroBuyLicenseButton>
           <Paragraph scale="sm" tone="slateMuted">
             <Trans
               id="dgZ_yu"
@@ -141,15 +113,8 @@ export function LandingHero({
               }}
             />
           </Paragraph>
-        </Column>
-        <Column
-          mt="8"
-          responsiveRow
-          align="center"
-          justify="center"
-          gap="2"
-          gapSm="3"
-        >
+        </OffToday014DayColumn>
+        <ResponsiveCenteredRow mt="8" gapSm="3">
           <img
             decoding="async"
             src="/assets/landing-page/user-avatars.webp"
@@ -166,17 +131,15 @@ export function LandingHero({
               }}
             />
           </Paragraph>
-        </Column>
+        </ResponsiveCenteredRow>
       </Box>
-      <ResponsiveGrid
+      <HeroBenefitGrid
         as="ul"
         columns={{
           base: 1,
           sm: 2,
           lg: 4,
         }}
-        gap="px"
-        className="mx-auto mt-14 sm:mt-16 max-w-6xl overflow-hidden rounded-2xl bg-slate-200 ring-1 ring-slate-200 shadow-sm"
       >
         {(
           benefits ||
@@ -184,43 +147,18 @@ export function LandingHero({
             i18n._(landingBenefitMessage),
           )
         ).map((benefit) => (
-          <Row
-            as="li"
-            align="start"
-            gap="3"
-            fill="white"
-            padding="4"
-            paddingSm="5"
-            textAlign="start"
-            key={benefit}
-          >
-            <Text
-              layout="row"
-              box="6"
-              tone="accent"
-              noShrink
-              rounded="full"
-              mt="0.5"
-              justify="center"
-              className="bg-blue-50 ring-1 ring-blue-100"
-            >
+          <HeroBenefitItem as="li" key={benefit}>
+            <HeroBenefitCheck>
               <CheckIcon thick={true} className="h-3.5 w-3.5" />
-            </Text>
-            <Text
-              tone="slateBody"
-              weight="medium"
-              leading="6"
-              className="text-[15px]"
-            >
-              {benefit}
-            </Text>
-          </Row>
+            </HeroBenefitCheck>
+            <HeroBenefitText>{benefit}</HeroBenefitText>
+          </HeroBenefitItem>
         ))}
-      </ResponsiveGrid>
+      </HeroBenefitGrid>
       <Stack mt="14" mtSm="16">
         <ReviewSiteBadges />
       </Stack>
       <GradientBackdrop className="mt-10 sm:mt-14" />
-    </Stack>
+    </TheBest0FrontendForAi0Section>
   );
 }

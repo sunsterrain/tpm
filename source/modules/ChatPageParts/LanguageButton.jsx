@@ -1,4 +1,3 @@
-import { GlobeIcon } from "../icons/GlobeIcon.jsx";
 import { localeNativeNames, getLocaleFlag, LocaleView } from "../ChatPage.jsx";
 import { AppDialog } from "../Dialog.jsx";
 import { isOwnAppUrl } from "../state/RuntimeEnvironment.jsx";
@@ -12,14 +11,16 @@ import { useChatRuntimeContext } from "../chat/ChatRuntimeContext.jsx";
 import { useLingui } from "@lingui/react";
 import { useState } from "react";
 import { LanguageOption } from "./LanguageOption.jsx";
-import { Button } from "../components/ui/Button.jsx";
+
 import { Text } from "../components/ui/Text.jsx";
 import { ContainerBox } from "../components/ui/ContainerBox.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
+import { SmallGlobeIcon } from "../components/icons/SmallGlobeIcon.jsx";
+import { LanguageButtonFrame } from "./LanguageButtonElements.jsx";
 export function LanguageButton({ languages, renderTrigger }) {
   const { _ } = useLingui();
   const [isOpen, setIsOpen] = useState(false);
-  const [state, setState] = useState(null);
+  const [localeCookie, setState] = useState(null);
   const { enabledLanguages } = useChatRuntimeContext().serverHostConfig || {};
   const storedLocale = resolveStoredLocale() || "en";
   const mapped = (languages || enabledLanguages || SupportedLocaleCatalog).map(
@@ -61,35 +62,18 @@ export function LanguageButton({ languages, renderTrigger }) {
           openPopup: () => setIsOpen(true),
         })
       ) : (
-        <Button
+        <LanguageButtonFrame
           onClick={() => {
             setIsOpen(true);
           }}
           type="button"
           data-element-id="language-button"
           aria-haspopup="dialog"
-          rounded="md"
-          weight="medium"
-          layout="rowCenter"
-          gap="1.5"
-          transition="all"
-          scale="sm"
-          padding="mini"
-          cursor="default"
-          outlineOffset
-          ring
-          tone="white"
-          fill="whiteGlassStrong"
-          group
-          outlineColor="white"
-          outlineWidth="2"
-          minWidthNone
-          className="hover:bg-white/40"
         >
           {getLocaleFlag(found?.locale) ? (
             <LocaleView locale={found.locale} size="small" />
           ) : (
-            <GlobeIcon aria-hidden="true" className="h-4 w-4 shrink-0" />
+            <SmallGlobeIcon aria-hidden="true" />
           )}
           <Text lang={found?.locale} truncate>
             {found?.nativeName ||
@@ -98,7 +82,7 @@ export function LanguageButton({ languages, renderTrigger }) {
                 id: "vXIe7J" /* Language */,
               })}
           </Text>
-        </Button>
+        </LanguageButtonFrame>
       )}
       <AppDialog
         data-element-id="language-dialog"
@@ -107,7 +91,7 @@ export function LanguageButton({ languages, renderTrigger }) {
         title={_({
           id: "MHm_fc" /* Select Language */,
         })}
-        wide2={true}
+        extraWide={true}
       >
         <ContainerBox mt="5">
           <ResponsiveGrid
@@ -122,7 +106,7 @@ export function LanguageButton({ languages, renderTrigger }) {
               <LanguageOption
                 language={language}
                 selected={language.locale === storedLocale}
-                switching={language.locale === state}
+                switching={language.locale === localeCookie}
                 onSelect={handleSelect}
                 key={language.locale}
               />

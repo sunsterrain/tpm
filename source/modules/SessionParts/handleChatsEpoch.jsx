@@ -8,6 +8,36 @@ import {
   MAX_DELTA_UPLOADS_BEFORE_FULL,
   buildChatPatch,
 } from "../ChatStorage.jsx";
+function tryBuildChatPatch({ chat, base, epoch, revision }) {
+  if (
+    !(
+      base &&
+      isRevisionDerivedFrom(base.revision, epoch) &&
+      Array.isArray(base.messageHashes) &&
+      Number.isInteger(base.uploadsSinceFull) &&
+      base.uploadsSinceFull < MAX_DELTA_UPLOADS_BEFORE_FULL &&
+      Array.isArray(chat.messages)
+    )
+  )
+    return null;
+  try {
+    const { patch, messageHashes, patchSize, chatSize } = buildChatPatch({
+      chat,
+      baseRevision: base.revision,
+      baseMessageHashes: base.messageHashes,
+      revision,
+    });
+    if (patchSize >= 0.5 * chatSize) return null;
+    return {
+      patch,
+      messageHashes,
+    };
+  } catch (error) {
+    console.error("Failed to build a chat patch", getChatId(chat), error);
+    return null;
+  }
+}
+
 const prepareChatUploads = async ({ chats, epoch, resync }) => {
   const patchesEnabled = isValidSyncEpoch(epoch);
   if (!patchesEnabled) {
@@ -40,40 +70,7 @@ const prepareChatUploads = async ({ chats, epoch, resync }) => {
     const appendRandomHexSuffixResult = appendRandomHexSuffix(epoch);
     const upload =
       count < MAX_PATCHES_PER_EPOCH
-        ? (({ chat, base, epoch, revision }) => {
-            if (
-              !(
-                base &&
-                isRevisionDerivedFrom(base.revision, epoch) &&
-                Array.isArray(base.messageHashes) &&
-                Number.isInteger(base.uploadsSinceFull) &&
-                base.uploadsSinceFull < MAX_DELTA_UPLOADS_BEFORE_FULL &&
-                Array.isArray(chat.messages)
-              )
-            )
-              return null;
-            try {
-              const { patch, messageHashes, patchSize, chatSize } =
-                buildChatPatch({
-                  chat,
-                  baseRevision: base.revision,
-                  baseMessageHashes: base.messageHashes,
-                  revision,
-                });
-              if (patchSize >= 0.5 * chatSize) return null;
-              return {
-                patch,
-                messageHashes,
-              };
-            } catch (error) {
-              console.error(
-                "Failed to build a chat patch",
-                getChatId(chat),
-                error,
-              );
-              return null;
-            }
-          })({
+        ? tryBuildChatPatch({
             chat,
             base: option,
             epoch,

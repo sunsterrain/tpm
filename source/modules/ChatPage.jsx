@@ -264,29 +264,23 @@ const useDontShowStorageLimitPopup = createPersistedState(
   "useDontShowStorageLimitPopup",
 );
 import "./ChatPageParts/CloudStorageLimitDialog.jsx";
-import { createLocalizedLink } from "./ChatPageParts/LocalizedLink.jsx";
-const LocalizedLink = createLocalizedLink();
+import { LocalizedLink } from "./ChatPageParts/LocalizedLink.jsx";
 import "./ChatPageParts/ReviewRatings.jsx";
 import "./ChatPageParts/PromotionCountdown.jsx";
 import "./ChatPageParts/PricingSaleHeadlinePanel.jsx";
-import { createFrequentlyAskedQuestions } from "./ChatPageParts/frequentlyAskedQuestions.jsx";
-const frequentlyAskedQuestions = createFrequentlyAskedQuestions();
+import { frequentlyAskedQuestions } from "./ChatPageParts/frequentlyAskedQuestions.jsx";
 import "./ChatPageParts/ShowTitleView.jsx";
 const useLicenseKey = createPersistedState("useLicenseKey");
 import "./ChatPageParts/UpgradeLicenseButton.jsx";
-import { createReviewAvatarPositions } from "./ChatPageParts/reviewAvatarPositions.jsx";
-const reviewAvatarPositions = createReviewAvatarPositions();
+import { reviewAvatarPositions } from "./ChatPageParts/reviewAvatarPositions.jsx";
 import "./ChatPageParts/TestimonialCard.jsx";
-import { createCustomerReviews } from "./ChatPageParts/customerReviews.jsx";
-const customerReviews = createCustomerReviews();
+import { customerReviews } from "./ChatPageParts/customerReviews.jsx";
 import "./ChatPageParts/CoinsIcon.jsx";
 import "./ChatPageParts/ApiKeyIcon.jsx";
 import "./ChatPageParts/ChatBubbleIcon.jsx";
 const useLicenseKey2 = createPersistedState("useLicenseKey");
-import { createLicensePlans } from "./ChatPageParts/licensePlans.jsx";
-const licensePlans = createLicensePlans();
-import { createPlanFeatures } from "./ChatPageParts/planFeatures.jsx";
-const planFeatures = createPlanFeatures();
+import { licensePlans } from "./ChatPageParts/licensePlans.jsx";
+import { planFeatures } from "./ChatPageParts/planFeatures.jsx";
 import { createPricingSections } from "./ChatPageParts/pricingSections.jsx";
 const pricingSections = createPricingSections();
 import "./ChatPageParts/LicensePricing.jsx";
@@ -358,8 +352,7 @@ const conversationStartActions = messageActions
     icon: CommentAlertIcon,
     dataElementID: "chat-info-button",
   });
-import { createConversationStart } from "./ChatPageParts/ConversationStart.jsx";
-const ConversationStart = createConversationStart();
+import { ConversationStart } from "./ChatPageParts/ConversationStart.jsx";
 import "./ChatPageParts/DynamicContextResultsExpandButton.jsx";
 import "./ChatPageParts/ToggleKbButton.jsx";
 const useCharacterSettings = createPersistedState("useCharacterSettings");
@@ -397,8 +390,7 @@ import "./ChatPageParts/DelayedTransition.jsx";
 import "./ChatPageParts/VoiceInputButton.jsx";
 import { useDropzone } from "react-dropzone";
 class ChatUploadError extends Error {}
-import { createChatUploads } from "./ChatPageParts/ChatUploads.jsx";
-const ChatUploads = createChatUploads();
+import { ChatUploads } from "./ChatPageParts/ChatUploads.jsx";
 const useModelsSettings = createPersistedState("useModelsSettings");
 import "./ChatPageParts/CorsErrorEnableProxyButton.jsx";
 import "./ChatPageParts/ChatTitleMenuContainer.jsx";
@@ -421,16 +413,14 @@ const useKeyboardShortcuts4 = createPersistedState("useKeyboardShortcuts");
 const compactMessageActions = messageActions.filter((messageAction) =>
   ["regenerate", "new-chat", "list-more"].includes(messageAction.id),
 );
-import { createConversationActions } from "./ChatPageParts/ConversationActions.jsx";
-const ConversationActions = createConversationActions();
+import { ConversationActions } from "./ChatPageParts/ConversationActions.jsx";
 const useShowNextMessageContentTokens = createPersistedState(
   "useShowNextMessageContentTokens",
 );
 import "./ChatPageParts/ModelSettingsPresetNameInput.jsx";
 const useDismissedNewModelIDs = createPersistedState("useDismissedNewModelIDs");
 const useModelPresets = createPersistedState("useModelPresets");
-import { createModelPicker } from "./ChatPageParts/ModelPicker.jsx";
-const ModelPicker = createModelPicker();
+import { ModelPicker } from "./ChatPageParts/ModelPicker.jsx";
 import "./ChatPageParts/PluginPresetMenuItem.jsx";
 import "./ChatPageParts/PluginPresetDialog.jsx";
 import "./ChatPageParts/PluginsNavPluginMenuItem.jsx";
@@ -441,14 +431,14 @@ import "./ChatPageParts/EnabledPlugins.jsx";
 const usePromptSettings = createPersistedState("usePromptSettings");
 import "./ChatPageParts/PromptCombobox.jsx";
 const LazyCanvas = dynamic(
-  () => import("./Canvas.jsx").then((result) => result.CanvasApi),
+  () => import("./Canvas.jsx").then((module) => module.CanvasApi),
   {
     loading: DynamicImportReloadButton,
   },
 );
 const LazyDocumentPreview = dynamic(
   () =>
-    import("./DocumentPreview.jsx").then((result) => result.DocumentPreviewApi),
+    import("./DocumentPreview.jsx").then((module) => module.DocumentPreviewApi),
   {
     loading: DynamicImportReloadButton,
   },
@@ -456,7 +446,7 @@ const LazyDocumentPreview = dynamic(
 const LazyArtifactsPanel = dynamic(
   () =>
     import("./chat/ArtifactsPanel.jsx").then(
-      (result) => result.ArtifactsPanelApi,
+      (module) => module.ArtifactsPanelApi,
     ),
   {
     loading: DynamicImportReloadButton,
@@ -465,7 +455,7 @@ const LazyArtifactsPanel = dynamic(
 const LazyChatFilesPanel = dynamic(
   () =>
     import("./chat/ChatFilesPanel.jsx").then(
-      (result) => result.ChatFilesPanelApi,
+      (module) => module.ChatFilesPanelApi,
     ),
   {
     loading: DynamicImportReloadButton,
@@ -597,8 +587,7 @@ const useSavedSidebarWidth = createPersistedState("useSavedSidebarWidth");
 import "./ChatPageParts/Navigation.jsx";
 import "./ChatPageParts/MacAppDialog.jsx";
 import "./ChatPageParts/ChatFolder.jsx";
-import { createSidebarChatItem } from "./ChatPageParts/SidebarChatItem.jsx";
-const SidebarChatItem = createSidebarChatItem();
+import { SidebarChatItem } from "./ChatPageParts/SidebarChatItem.jsx";
 import "./ChatPageParts/SetFolderOpenStateSetFolderList.jsx";
 import "./ChatPageParts/FolderRenderHeader.jsx";
 const c$ = createPersistedState("useChatUniqeTags");
@@ -635,8 +624,7 @@ const useFolderCategoryExpanded = createPersistedState(
   "useFolderCategoryExpanded",
 );
 const useSavedFolderOpenState = createPersistedState("useSavedFolderOpenState");
-import { createChatSidebar } from "./ChatPageParts/ChatSidebar.jsx";
-const ChatSidebar = createChatSidebar();
+import { ChatSidebar } from "./ChatPageParts/ChatSidebar.jsx";
 import "./ChatPageParts/FirstSyncScreen.jsx";
 import "./ChatPageParts/AdminSessionExpiredDialog.jsx";
 import "./ChatPageParts/AdminAuthDialog.jsx";
@@ -680,8 +668,7 @@ const pendingFeeds = new Map();
 import "./ChatPageParts/ChangelogButton.jsx";
 import "./ChatPageParts/LicenseUserUpgradeButton.jsx";
 import "./ChatPageParts/SystemThemeIcon.jsx";
-import { createLocaleFlags } from "./ChatPageParts/localeFlags.jsx";
-const localeFlags = createLocaleFlags();
+import { localeFlags } from "./ChatPageParts/localeFlags.jsx";
 function getLocaleFlag(locale) {
   return localeFlags[locale] || null;
 }
@@ -742,26 +729,21 @@ const useLastRemindedUnsyncedChats2 = createPersistedState(
 import "./ChatPageParts/UnsyncedChatsDialog.jsx";
 import "./ChatPageParts/ModelComparisonDemo.jsx";
 import "./ChatPageParts/MarketingLanguageSwitcher.jsx";
-import { createTeamExamples } from "./ChatPageParts/teamExamples.jsx";
-const teamExamples = createTeamExamples();
-import { createIndustryExamples } from "./ChatPageParts/industryExamples.jsx";
-const industryExamples = createIndustryExamples();
-import { createGuideLinks } from "./ChatPageParts/guideLinks.jsx";
-const guideLinks = createGuideLinks();
+import { teamExamples } from "./ChatPageParts/teamExamples.jsx";
+import { industryExamples } from "./ChatPageParts/industryExamples.jsx";
+import { guideLinks } from "./ChatPageParts/guideLinks.jsx";
 const currentYear = new Date().getFullYear();
 import "./ChatPageParts/PageFooterLink.jsx";
 import "./ChatPageParts/MarketingFooter.jsx";
 import "./ChatPageParts/LandingStatusIcon.jsx";
 import "./ChatPageParts/Marquee.jsx";
 import "./ChatPageParts/ReviewSiteBadges.jsx";
-import { createTestimonials } from "./ChatPageParts/testimonials.jsx";
-const testimonials = createTestimonials();
+import { testimonials } from "./ChatPageParts/testimonials.jsx";
 import "./ChatPageParts/TestimonialsCarousel.jsx";
 import "./ChatPageParts/DeepResearchDemo.jsx";
 import "./ChatPageParts/AlternatingArrows.jsx";
 import "./ChatPageParts/ConnectorSetupDemo.jsx";
-import { createFeatureGroups } from "./ChatPageParts/featureGroups.jsx";
-const featureGroups = createFeatureGroups();
+import { featureGroups } from "./ChatPageParts/featureGroups.jsx";
 import "./ChatPageParts/LandingSaleBannerButton.jsx";
 import "./ChatPageParts/LandingPage.jsx";
 import "./ChatPageParts/OrbitingCircles.jsx";
@@ -783,7 +765,7 @@ const useUserProfiles6 = createPersistedState("useUserProfiles");
 const LazyShareChatHtml = dynamic(
   () =>
     import("./chat/ShareChatHtml.jsx").then(
-      (result) => result.ShareChatHtmlApi,
+      (module) => module.ShareChatHtmlApi,
     ),
   {
     loading: DynamicImportReloadButton,
@@ -794,7 +776,7 @@ import "./ChatPageParts/LandingHero.jsx";
 import "./ChatPageParts/UnsupportedBrowserDialog.jsx";
 import "./ChatPageParts/PurchaseConfirmation.jsx";
 const LazyAgents = dynamic(
-  () => import("./Agents.jsx").then((result) => result.AgentsApi),
+  () => import("./Agents.jsx").then((module) => module.AgentsApi),
   {
     loading: (loadingProps) => (
       <WorkspaceTabSkeleton {...loadingProps} tab="agents" />
@@ -802,7 +784,7 @@ const LazyAgents = dynamic(
   },
 );
 const LazyModels = dynamic(
-  () => import("./Models.jsx").then((result) => result.ModelsApi),
+  () => import("./Models.jsx").then((module) => module.ModelsApi),
   {
     loading: (loadingProps) => (
       <WorkspaceTabSkeleton {...loadingProps} tab="models" />
@@ -810,7 +792,7 @@ const LazyModels = dynamic(
   },
 );
 const LazyPlugins = dynamic(
-  () => import("./Plugins.jsx").then((result) => result.PluginsApi),
+  () => import("./Plugins.jsx").then((module) => module.PluginsApi),
   {
     loading: (loadingProps) => (
       <WorkspaceTabSkeleton {...loadingProps} tab="plugins" />
@@ -818,7 +800,7 @@ const LazyPlugins = dynamic(
   },
 );
 const LazyFiles = dynamic(
-  () => import("./Files.jsx").then((result) => result.FilesApi),
+  () => import("./Files.jsx").then((module) => module.FilesApi),
   {
     loading: (loadingProps) => (
       <WorkspaceTabSkeleton {...loadingProps} tab="files" />
@@ -826,7 +808,7 @@ const LazyFiles = dynamic(
   },
 );
 const LazyMemories = dynamic(
-  () => import("./Memories.jsx").then((result) => result.MemoriesApi),
+  () => import("./Memories.jsx").then((module) => module.MemoriesApi),
   {
     loading: (loadingProps) => (
       <WorkspaceTabSkeleton {...loadingProps} tab="memories" />
@@ -834,7 +816,7 @@ const LazyMemories = dynamic(
   },
 );
 const LazyTeams = dynamic(
-  () => import("./Teams.jsx").then((result) => result.TeamsApi),
+  () => import("./Teams.jsx").then((module) => module.TeamsApi),
   {
     loading: (loadingProps) => (
       <WorkspaceTabSkeleton {...loadingProps} tab="teams" />
@@ -842,7 +824,7 @@ const LazyTeams = dynamic(
   },
 );
 const LazyTestPanel = dynamic(
-  () => import("./TestPanel.jsx").then((result) => result.TestPanelApi),
+  () => import("./TestPanel.jsx").then((module) => module.TestPanelApi),
   {
     loading: (loadingProps) => (
       <WorkspaceTabSkeleton {...loadingProps} tab="test" />
@@ -850,7 +832,7 @@ const LazyTestPanel = dynamic(
   },
 );
 const LazySettingsPanel = dynamic(
-  () => import("./SettingsPanel.jsx").then((result) => result.SettingsPanelApi),
+  () => import("./SettingsPanel.jsx").then((module) => module.SettingsPanelApi),
   {
     loading: (loadingProps) => (
       <WorkspaceTabSkeleton {...loadingProps} tab="settings" />
@@ -858,7 +840,7 @@ const LazySettingsPanel = dynamic(
   },
 );
 const LazySettings = dynamic(
-  () => import("./Settings.jsx").then((result) => result.SettingsApi),
+  () => import("./Settings.jsx").then((module) => module.SettingsApi),
   {
     loading: (loadingProps) => (
       <WorkspaceTabSkeleton {...loadingProps} tab="prompts" />
@@ -1118,7 +1100,7 @@ export {
   useSavedSidebarWidth,
   useKeyboardShortcuts8,
   SidebarChatItem,
-  c$,
+  c$ as useChatUniqueTags,
   useUserProfiles4,
   useDismissedUpgradeOfferPromotionIDs,
   useSentFirstMessage,
@@ -1177,7 +1159,6 @@ export {
   useRemindBackupDone2,
   useSyncInitiatedOnDevice,
   useSentFirstMessage2,
-  p$,
   useResetOpenAIProxyAt,
   useCurrentCompletionEndpoint,
   ChatSidebar,

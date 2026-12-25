@@ -1,4 +1,3 @@
-import { ChevronRightIcon } from "../icons/ChevronRightIcon.jsx";
 import { ConfigurableToggleSwitch } from "../ui/ConfigurableToggleSwitch.jsx";
 import {
   useAutomaticTitle,
@@ -26,6 +25,10 @@ import { SmallSlateCaptionLight } from "../components/common/SmallSlateCaptionLi
 import { NestedNote } from "../components/common/NestedNote.jsx";
 import { DisclosureGroup } from "../components/common/DisclosureGroup.jsx";
 import { Text } from "../components/ui/Text.jsx";
+import {
+  FinalizeMultiModelResponsesSection,
+  SettingsPanelChevron,
+} from "./SettingsPanelViewElements.jsx";
 export function SettingsPanelView() {
   const [automaticTitle, setAutomaticTitle] = useAutomaticTitle(true);
   const [titleGenerationSettings, setTitleGenerationSettings] =
@@ -144,19 +147,9 @@ export function SettingsPanelView() {
           <summary className="cursor-pointer">
             <Row gapX="2">
               <CenteredRow w="10" className="h-6" shrinkNone>
-                <ChevronRightIcon
-                  className="h-4 w-4 text-slate-500 transition-transform group-open:rotate-90 rtl:group-open:-rotate-90 dark:text-slate-400"
-                  width="16px"
-                  height="16px"
-                />
+                <SettingsPanelChevron width="16px" height="16px" />
               </CenteredRow>
-              <Stack
-                layout="column"
-                tone="strong"
-                gap="0.5"
-                fullWidth
-                leading="5"
-              >
+              <FinalizeMultiModelResponsesSection>
                 <Text scale="sm" weight="medium">
                   {i18n._({
                     id: "59gGH5" /* Finalize multi-model responses */,
@@ -167,7 +160,7 @@ export function SettingsPanelView() {
                     id: "AYaPRG" /* The default instruction used when combining all responses of a multi-model chat into a sin... */,
                   })}
                 </Text>
-              </Stack>
+              </FinalizeMultiModelResponsesSection>
             </Row>
           </summary>
           <NestedNote>

@@ -11,12 +11,12 @@ import { Text } from "../components/ui/Text.jsx";
 export function PromotionCountdown({ className, promotion = null }) {
   let handlePadStart;
   const { _ } = useLingui();
-  const [state, setState] = useState(null);
+  const [remainingMs, setRemainingMs] = useState(null);
   const endsAt = promotion?.endsAt;
   const advertisedEndDate = promotion?.advertisedEndDate;
   useEffect(() => {
     const interval = () =>
-      setState(
+      setRemainingMs(
         (endsAt
           ? new Date(
               getPromotionEnd({
@@ -28,11 +28,11 @@ export function PromotionCountdown({ className, promotion = null }) {
         ).getTime() - Date.now(),
       );
     interval();
-    const setIntervalResult = setInterval(interval, 1e3);
-    return () => clearInterval(setIntervalResult);
+    const intervalID = setInterval(interval, 1e3);
+    return () => clearInterval(intervalID);
   }, [endsAt, advertisedEndDate]);
-  if (state === null) return null;
-  const totalSeconds = Math.max(0, Math.floor(state / 1e3));
+  if (remainingMs === null) return null;
+  const totalSeconds = Math.max(0, Math.floor(remainingMs / 1e3));
   const { days, hours, minutes, seconds } = {
     days: Math.floor(totalSeconds / 86400),
     hours: (handlePadStart = (amount) => String(amount).padStart(2, "0"))(

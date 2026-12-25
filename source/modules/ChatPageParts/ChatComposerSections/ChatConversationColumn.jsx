@@ -5,7 +5,12 @@ import "../../ChatPage.jsx";
 import { Trans } from "@lingui/react";
 import { BulkChatActions } from "../BulkChatActions.jsx";
 import { ChatComposerSection } from "./ChatComposerSection.jsx";
-import { Box } from "../../components/ui/Box.jsx";
+
+import { FloatingColumnFooter } from "../../components/layout/FloatingColumnFooter.jsx";
+import {
+  ChooseCharacterPrompt,
+  ChooseCharacterText,
+} from "./ChatConversationColumnElements.jsx";
 export function ChatConversationColumn({
   ActivePromotionHookResult,
   _ViewlSRef,
@@ -18,7 +23,7 @@ export function ChatConversationColumn({
   assistantTitle,
   availableProviderToolIDs,
   buttonRef,
-  buttonRef2,
+  characterListButtonRef,
   selectCharacter,
   selectModel,
   focusTextInput,
@@ -44,8 +49,8 @@ export function ChatConversationColumn({
   chatID,
   chatTitle,
   content,
-  content3,
-  contentWidth3: contentWidth,
+  streamedContent,
+  contentWidth,
   count,
   currentFolder,
   customBrandSection,
@@ -97,7 +102,7 @@ export function ChatConversationColumn({
   handleWebSearchSourcesClick,
   hasUsageLimits,
   cancelEditing,
-  handleThemedButtonClick2,
+  stopGenerators,
   handleAttachmentsParsed,
   handleSelected,
   setEnabled,
@@ -113,7 +118,7 @@ export function ChatConversationColumn({
   hasDraftContent,
   hasOutputSettings,
   shouldShowDraftEditorButton,
-  usesManagedKeysOnly: isMissing5,
+  usesManagedKeysOnly,
   canUseOwnKeys,
   canToggleThinking,
   isNewChat,
@@ -173,7 +178,7 @@ export function ChatConversationColumn({
   setChatTitle,
   setEnableBackgroundMode,
   setEnterToSend,
-  setFlag,
+  setIsAppDialogOpen,
   setIsMessageSplitEnabled,
   setIsVoiceInputOpen,
   setIsHeaderBusy,
@@ -185,9 +190,9 @@ export function ChatConversationColumn({
   setIsInputMultiline,
   setHiddenInputActions,
   setIsOpen,
-  setIsOpen2,
-  setIsOpen4,
-  setIsOpen6,
+  setIsModelSettingsDialogOpen,
+  setIsChatLimitsDialogOpen,
+  setIsPromptPreviewOpen,
   setModel,
   setOpenBuy,
   setOpenCharacterList,
@@ -199,7 +204,7 @@ export function ChatConversationColumn({
   setDraftAttachments,
   setPendingUploads,
   showBuyButton,
-  showEstimatedCost2: showEstimatedCost,
+  showEstimatedCost,
   showFirstMsgTooltip,
   showKnowledgeBaseResults,
   showNavBar,
@@ -231,7 +236,7 @@ export function ChatConversationColumn({
   handleClearContext,
   handleDeleteMessage,
   handleRegenerateMessage,
-  handleExcludeFromContext2,
+  excludeFromContext,
   handleSetMessageThreadIndex,
   handleResetChat,
   handleToolCallClick,
@@ -268,7 +273,7 @@ export function ChatConversationColumn({
         isNewChat={isNewChat}
         persisted={persisted}
         chatTitle={chatTitle}
-        setFlag={setFlag}
+        setIsAppDialogOpen={setIsAppDialogOpen}
         onDeleteChat={onDeleteChat}
         chatID={chatID}
         onOpenShareChatPopup={onOpenShareChatPopup}
@@ -319,7 +324,7 @@ export function ChatConversationColumn({
         align={align}
         welcomeMessage={welcomeMessage}
         showWelcomeMessage={showWelcomeMessage}
-        contentWidth3={contentWidth}
+        contentWidth={contentWidth}
         chatFeatures={chatFeatures}
         orgForcedCharacter={orgForcedCharacter}
         systemCharacters={systemCharacters}
@@ -337,7 +342,7 @@ export function ChatConversationColumn({
         setModel={setModel}
         fallbackModel={fallbackModel}
         initialChatSystemMessage={initialChatSystemMessage}
-        setIsOpen={setIsOpen2}
+        setIsOpen={setIsModelSettingsDialogOpen}
         results={results}
         getWelcomeMessages={getWelcomeMessages}
         renderAvatar={renderAvatar}
@@ -379,7 +384,7 @@ export function ChatConversationColumn({
         handleRegenerateMessage={handleRegenerateMessage}
         handleRegenerateResponseMessage={handleRegenerateResponseMessage}
         handleSetMessageThreadIndex={handleSetMessageThreadIndex}
-        handleExcludeFromContext={handleExcludeFromContext2}
+        handleExcludeFromContext={excludeFromContext}
         handleToolCallClick={handleToolCallClick}
         getToolResultMessage={getToolResultMessage}
         handleShowResponseInfo={handleShowResponseInfo}
@@ -398,7 +403,7 @@ export function ChatConversationColumn({
         checkIsExampleChat={checkIsExampleChat}
         useClientSideModel={useClientSideModel}
         handleCompleted={handleCompleted}
-        content={content3}
+        content={streamedContent}
         canContinueResponse={canContinueResponse}
         ensureReadyToSend={ensureReadyToSend}
         ensureLicensedFeatures={ensureLicensedFeatures}
@@ -407,7 +412,7 @@ export function ChatConversationColumn({
         errorText={errorText}
         isProviderConfigured={isProviderConfigured}
         isLicenseRequired={isLicenseRequired}
-        isMissing={isMissing5}
+        usesManagedKeysOnly={usesManagedKeysOnly}
         modelInfo2={modelInfo2}
         agentErrorType={agentErrorType}
         os={os}
@@ -416,17 +421,11 @@ export function ChatConversationColumn({
         count={count}
       />
       {requireSelectCharacterBeforeChat && !fallbackCharacter && isNewChat ? (
-        <Box fullWidth layer="30" transition="all" duration="300">
-          <Box
-            padding="4"
-            textAlign="center"
-            tone="captionGray"
-            fill="white"
-            className="dark:bg-gray-950"
-          >
+        <ChooseCharacterPrompt>
+          <ChooseCharacterText>
             <Trans id="rSHV7E" /* To get started, select an AI agent */ />
-          </Box>
-        </Box>
+          </ChooseCharacterText>
+        </ChooseCharacterPrompt>
       ) : null}
       {selectMode ? (
         <BulkChatActions
@@ -441,12 +440,8 @@ export function ChatConversationColumn({
           onExit={handleExit}
         />
       ) : null}
-      <Box
+      <FloatingColumnFooter
         ref={composerAreaRef}
-        px="4"
-        layer="30"
-        transition="all"
-        duration="300"
         hidden={
           checkIsExampleChat() ||
           (requireSelectCharacterBeforeChat && !fallbackCharacter && isNewChat)
@@ -459,7 +454,7 @@ export function ChatConversationColumn({
           appendReplyAndSubmit={appendReplyAndSubmit}
           availableProviderToolIDs={availableProviderToolIDs}
           buttonRef={buttonRef}
-          buttonRef2={buttonRef2}
+          characterListButtonRef={characterListButtonRef}
           selectModel={selectModel}
           focusTextInput={focusTextInput}
           ensureReadyToSend={ensureReadyToSend}
@@ -474,7 +469,7 @@ export function ChatConversationColumn({
           character={character}
           chatFeatures={chatFeatures}
           content={content}
-          contentWidth3={contentWidth}
+          contentWidth={contentWidth}
           divRef={divRef}
           characterListRef={characterListRef}
           promptLibraryRef={promptLibraryRef}
@@ -500,14 +495,14 @@ export function ChatConversationColumn({
           handleRegenerate={handleRegenerate}
           hasUsageLimits={hasUsageLimits}
           cancelEditing={cancelEditing}
-          handleThemedButtonClick2={handleThemedButtonClick2}
+          stopGenerators={stopGenerators}
           handleAttachmentsParsed={handleAttachmentsParsed}
           handleSelected={handleSelected}
           setEnabled={setEnabled}
           hiddenInputActions={hiddenInputActions}
           inert={inert}
           isChatFeatureEnabledResult3={isChatFeatureEnabledResult3}
-          isChatFeatureEnabledResult4={isChatFeatureEnabledResult4}
+          isChatFeatureEnabledResult={isChatFeatureEnabledResult4}
           isDragActive={isDragActive}
           hasDraftContent={hasDraftContent}
           hasOutputSettings={hasOutputSettings}
@@ -548,14 +543,14 @@ export function ChatConversationColumn({
           setIsInputMultiline={setIsInputMultiline}
           setHiddenInputActions={setHiddenInputActions}
           setIsOpen={setIsOpen}
-          setIsOpen4={setIsOpen4}
-          setIsOpen6={setIsOpen6}
+          setIsChatLimitsDialogOpen={setIsChatLimitsDialogOpen}
+          setIsPromptPreviewOpen={setIsPromptPreviewOpen}
           setOpenEditorClicked={setOpenEditorClicked}
           setSelectedPrompt={setSelectedPrompt}
           setDraftAttachments={setDraftAttachments}
           setPendingUploads={setPendingUploads}
           showBuyButton={showBuyButton}
-          showEstimatedCost2={showEstimatedCost}
+          showEstimatedCost={showEstimatedCost}
           showFirstMsgTooltip={showFirstMsgTooltip}
           sidebarOpen={sidebarOpen}
           draftAttachments={draftAttachments}
@@ -571,7 +566,7 @@ export function ChatConversationColumn({
           clientSideModel={clientSideModel}
           voiceAutoSend={voiceAutoSend}
         />
-      </Box>
+      </FloatingColumnFooter>
     </Column>
   );
 }

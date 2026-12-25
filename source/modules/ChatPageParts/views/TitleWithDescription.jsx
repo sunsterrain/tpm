@@ -1,27 +1,20 @@
 import { joinClassNames } from "../../ui/joinClassNames.jsx";
-import { Box } from "../../components/ui/Box.jsx";
+
+import {
+  OptionDescriptionText,
+  OptionTitleText,
+} from "./TitleWithDescriptionElements.jsx";
 export const TitleWithDescription = ({ title, description, active }) => (
   <div>
-    <Box
-      tone="black"
-      fullWidth
-      weight="medium"
-      truncate
-      className={joinClassNames(active && "!text-white")}
-    >
+    <OptionTitleText className={joinClassNames(active && "!text-white")}>
       {title}
-    </Box>
+    </OptionTitleText>
     {description && (
-      <Box
-        tone="grayMuted"
-        fullWidth
-        textSize="xs"
-        weight="normal"
-        truncate
+      <OptionDescriptionText
         className={joinClassNames(active && "!text-gray-300")}
       >
         {description}
-      </Box>
+      </OptionDescriptionText>
     )}
   </div>
 );

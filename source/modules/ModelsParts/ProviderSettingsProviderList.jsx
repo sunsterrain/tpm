@@ -12,8 +12,17 @@ import { ProviderSettingsProviderSelectButton } from "../components/Models/Provi
 import { Text } from "../components/ui/Text.jsx";
 import { InlineRow } from "../components/ui/InlineRow.jsx";
 import { SmallFaintSpan } from "../components/common/SmallFaintSpan.jsx";
-import { Button } from "../components/ui/Button.jsx";
-import { Stack } from "../components/ui/Stack.jsx";
+
+import { AnimatedTabTrack } from "../components/layout/AnimatedTabTrack.jsx";
+import { OrangeStatusDot } from "../components/text/OrangeStatusDot.jsx";
+import { ProviderNameColumn } from "../components/text/ProviderNameColumn.jsx";
+import { RoundIconSlot } from "../components/text/RoundIconSlot.jsx";
+import {
+  ProviderDisabledDot,
+  ProviderEnabledDot,
+  ProviderSettingsProviderConfigButton,
+  ProviderSettingsProviderListFrame,
+} from "./ProviderSettingsProviderListElements.jsx";
 export const ProviderSettingsProviderList = ({
   providers,
   selectedProviderID,
@@ -42,24 +51,11 @@ export const ProviderSettingsProviderList = ({
   const found = providers.find((provider) => provider.id === providerID);
   return (
     <>
-      <Stack
-        data-element-id="provider-settings-provider-list"
-        layout="row"
-        gap="2"
-        gapLg="1"
-        pb="2"
-        overflow="xAuto"
-        scrollbar
-        className="flex-row lg:h-full lg:flex-col lg:overflow-x-hidden lg:overflow-y-auto lg:pb-0"
-      >
-        <Row
+      <ProviderSettingsProviderListFrame data-element-id="provider-settings-provider-list">
+        <AnimatedTabTrack
           data-element-id="provider-settings-provider-item"
           data-element-key="all"
           data-provider-item={true}
-          position="relative"
-          rounded="xl"
-          shrinkNone
-          transition="all"
           tone={selectedProviderID === "all" ? "strong" : "label"}
           fill={selectedProviderID === "all" ? "slateGlass" : undefined}
           highlight={selectedProviderID === "all" ? undefined : "glassSoft"}
@@ -69,23 +65,10 @@ export const ProviderSettingsProviderList = ({
               handleSelectProvider("all", event);
             }}
           >
-            <Text
-              layout="row"
-              fill="slateGlass"
-              box="8"
-              rounded="full"
-              justify="center"
-            >
+            <RoundIconSlot fill="slateGlass">
               <AppsIcon className="w-[18px] h-[18px]" />
-            </Text>
-            <Text
-              grow
-              gap="0.5"
-              flex
-              column
-              truncate
-              extraClassName="items-start"
-            >
+            </RoundIconSlot>
+            <ProviderNameColumn>
               <Text scale="sm" weight="medium">
                 <Trans id="f87SjU" /* All models */ />
               </Text>
@@ -94,20 +77,16 @@ export const ProviderSettingsProviderList = ({
                 {" /"} {modelsCountByProviderID.all || 0}{" "}
                 <Trans id="ZsLF7e" /* enabled */ />
               </SmallFaintSpan>
-            </Text>
+            </ProviderNameColumn>
           </ProviderSettingsProviderSelectButton>
-        </Row>
+        </AnimatedTabTrack>
         {providers.map((provider) => {
           const matches = selectedProviderID === provider.id;
           return (
-            <Row
+            <AnimatedTabTrack
               data-element-id="provider-settings-provider-item"
               data-element-key={provider.id}
               data-provider-item={true}
-              position="relative"
-              rounded="xl"
-              shrinkNone
-              transition="all"
               tone={matches ? "strong" : "label"}
               fill={matches ? "slateGlass" : undefined}
               highlight={matches ? undefined : "glassSoft"}
@@ -121,14 +100,7 @@ export const ProviderSettingsProviderList = ({
                     defaultURL={provider.iconURL}
                     size="rounded-medium"
                   />
-                  <Text
-                    grow
-                    gap="0.5"
-                    flex
-                    column
-                    truncate
-                    extraClassName="items-start"
-                  >
+                  <ProviderNameColumn>
                     <Text scale="sm" weight="medium">
                       {provider.title}
                     </Text>
@@ -139,7 +111,7 @@ export const ProviderSettingsProviderList = ({
                         <Trans id="ZsLF7e" /* enabled */ />
                       </>
                     </SmallFaintSpan>
-                  </Text>
+                  </ProviderNameColumn>
                 </InlineRow>
               </ProviderSettingsProviderSelectButton>
               <Row pe="2" py="2" extraClassName="ms-auto">
@@ -162,47 +134,35 @@ export const ProviderSettingsProviderList = ({
                     }
                   >
                     {checkProviderConfigured(provider.id) ? (
-                      <span className="block w-2 h-2 bg-green-600 dark:bg-green-500 rounded-full shrink-0" />
+                      <ProviderEnabledDot />
                     ) : installedModelsCountByProviderID[provider.id] >= 1 ? (
-                      <Text
-                        block
-                        box="2"
-                        fill="orange"
-                        rounded="full"
-                        noShrink
-                      />
+                      <OrangeStatusDot block />
                     ) : (
-                      <span className="block w-2 h-2 bg-gray-400 dark:bg-gray-500 rounded-full shrink-0" />
+                      <ProviderDisabledDot />
                     )}
                   </Text>
                 ) : null}
                 {provider.id !== CUSTOM_PROVIDER.id && showConfig ? (
-                  <Button
+                  <ProviderSettingsProviderConfigButton
                     data-element-id="provider-settings-provider-config-button"
                     type="button"
                     onClick={(event) => {
                       event.stopPropagation();
                       setProviderID(provider.id);
                     }}
-                    h="9"
-                    box="square"
-                    layout="rowCenter"
-                    rounded="lg"
-                    extraClassName="hover:bg-slate-900/10 dark:hover:bg-white/10"
-                    transition="colors"
                     data-tooltip-id="global"
                     data-tooltip-content={_({
                       id: "ywFj2D" /* Configuration */,
                     })}
                   >
                     <SettingsGearIcon className="w-[18px] h-[18px]" />
-                  </Button>
+                  </ProviderSettingsProviderConfigButton>
                 ) : null}
               </Row>
-            </Row>
+            </AnimatedTabTrack>
           );
         })}
-      </Stack>
+      </ProviderSettingsProviderListFrame>
       <ProviderSettingsDialog
         provider={found}
         settings={settingsByProviderID[found?.id]}

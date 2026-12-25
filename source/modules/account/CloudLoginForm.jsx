@@ -32,12 +32,20 @@ import { useQueuedSend } from "./CloudLoginFormParts/handleIsReadyIsBusy.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredActions } from "../components/ui/CenteredActions.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
-import { Field } from "../components/ui/Field.jsx";
-import { Button } from "../components/ui/Button.jsx";
+
 import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { SpacedRule } from "../components/common/SpacedRule.jsx";
 import { Box } from "../components/ui/Box.jsx";
-const messageFWsBTs = {
+import { BoldErrorMessage } from "../components/layout/BoldErrorMessage.jsx";
+import { CompactPrimaryButton } from "../components/buttons/CompactPrimaryButton.jsx";
+import { RaisedTextField } from "../components/fields/RaisedTextField.jsx";
+import {
+  FasterLoginWithPasskeysSection,
+  LoginCancelCodeButton,
+  LoginCodeInput,
+  LoginEmailDisplay,
+} from "./CloudLoginFormElements.jsx";
+const somethingWentWrongMessage = {
   id: "fWsBTs" /* Something went wrong. Please try again. */,
 };
 function CloudLoginForm({
@@ -50,12 +58,12 @@ function CloudLoginForm({
   const { i18n } = useLingui();
   const { notifyTokenChanged } = useCloudToken();
   const [_, setErrorMessage] = useState(null);
-  const [defaultEmail2, setDefaultEmail2] = useState(defaultEmail);
+  const [email, setEmail] = useState(defaultEmail);
   const [isCodeSent, setIsCodeSent] = useState(false);
   const [code, setCode] = useState("");
   const [isDisabled, setIsDisabled] = useState(false);
   const [useAltLogin, setUseAltLogin] = useState(false);
-  const [text, setText] = useState("email");
+  const [loginMethod, setLoginMethod] = useState("email");
   const [isPasskeySuggested, setIsPasskeySuggested] = useState(false);
   const ref = useRef(false);
   const [cfToken, setCfToken] = useState("");
@@ -93,10 +101,10 @@ function CloudLoginForm({
     [],
   );
   useEffect(() => {
-    setDefaultEmail2(defaultEmail);
+    setEmail(defaultEmail);
   }, [defaultEmail]);
   useMountEffect(() => {
-    setDefaultEmail2(defaultEmail);
+    setEmail(defaultEmail);
     setIsCodeSent(false);
     setCode("");
     setErrorMessage(null);
@@ -104,10 +112,10 @@ function CloudLoginForm({
       inputRef.current?.focus();
     }, 300);
   });
-  const el = async () => {
-    if (isReady && defaultEmail2) {
+  const handleLogin = async () => {
+    if (isReady && email) {
       try {
-        setText("email");
+        setLoginMethod("email");
         setIsDisabled(true);
         setErrorMessage("");
         const response = await fetch(resolveApiOrigin() + "/api/login", {
@@ -116,7 +124,7 @@ function CloudLoginForm({
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            email: defaultEmail2,
+            email,
             useAltLogin,
             cfToken,
           }),
@@ -127,14 +135,14 @@ function CloudLoginForm({
             handleI18nMessage({
               i18n,
               message: responseData.userMessage,
-            }) || i18n._(messageFWsBTs),
+            }) || i18n._(somethingWentWrongMessage),
           );
           resetCaptcha();
           setIsDisabled(false);
           return;
         }
         if (!response.ok) {
-          setErrorMessage(i18n._(messageFWsBTs));
+          setErrorMessage(i18n._(somethingWentWrongMessage));
           resetCaptcha();
           setIsDisabled(false);
           return;
@@ -146,7 +154,7 @@ function CloudLoginForm({
         }, 100);
       } catch (error) {
         console.error(error);
-        setErrorMessage(i18n._(messageFWsBTs));
+        setErrorMessage(i18n._(somethingWentWrongMessage));
       }
       resetCaptcha();
       setIsDisabled(false);
@@ -157,13 +165,13 @@ function CloudLoginForm({
     isReady,
     isBusy: isDisabled || isWaitingForCaptcha,
     send: () => {
-      if (defaultEmail2 === defaultEmailRef.current) {
-        el();
+      if (email === defaultEmailRef.current) {
+        handleLogin();
       }
     },
   });
   const handleClick2 = () => {
-    defaultEmailRef.current = defaultEmail2;
+    defaultEmailRef.current = email;
     requestSend();
   };
   const handleError = useCallback(() => {
@@ -182,7 +190,7 @@ function CloudLoginForm({
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          email: defaultEmail2,
+          email,
           code,
           ...(matches
             ? {
@@ -197,13 +205,13 @@ function CloudLoginForm({
           handleI18nMessage({
             i18n,
             message: responseData.userMessage,
-          }) || i18n._(messageFWsBTs),
+          }) || i18n._(somethingWentWrongMessage),
         );
         setIsDisabled(false);
         return;
       }
       if (!response.ok) {
-        setErrorMessage(i18n._(messageFWsBTs));
+        setErrorMessage(i18n._(somethingWentWrongMessage));
         setIsDisabled(false);
         return;
       }
@@ -223,14 +231,14 @@ function CloudLoginForm({
       handleClick();
     } catch (error) {
       console.error(error);
-      setErrorMessage(i18n._(messageFWsBTs));
+      setErrorMessage(i18n._(somethingWentWrongMessage));
     }
     setIsDisabled(false);
   };
   const handleChangeLocale = async () => {
     try {
       let startAuthenticationResult;
-      setText("passkey");
+      setLoginMethod("passkey");
       setIsDisabled(true);
       const response = await fetch(
         resolveApiOrigin() + "/api/cloud/account/passkeys/login",
@@ -251,10 +259,10 @@ function CloudLoginForm({
         setIsDisabled(false);
         return;
       }
-      const data = await response.json();
+      const optionsJSON = await response.json();
       try {
         startAuthenticationResult = await startAuthentication({
-          optionsJSON: data,
+          optionsJSON,
         });
       } catch (error) {
         console.error("passkey login failed", error.name);
@@ -285,7 +293,7 @@ function CloudLoginForm({
           },
           body: JSON.stringify({
             credential: startAuthenticationResult,
-            challenge: data.challenge,
+            challenge: optionsJSON.challenge,
           }),
         },
       );
@@ -349,9 +357,9 @@ function CloudLoginForm({
     <div>
       {isPasskeySuggested ? (
         <div>
-          <Stack textSize="xl" weight="semibold" textAlign="center" my="4">
+          <FasterLoginWithPasskeysSection>
             <Trans id="zCP5Au" /* Faster Login with Passkeys */ />
-          </Stack>
+          </FasterLoginWithPasskeysSection>
           <Stack my="4">
             <KeyVerticalIcon className="w-16 h-16 mx-auto text-green-600" />
           </Stack>
@@ -389,34 +397,16 @@ function CloudLoginForm({
                 id="oVltH4" /* We've sent a code to your email. Please check your inbox (or spam folder) and enter the co... */
               />
             </div>
-            <Stack
-              weight="semibold"
-              textSize="lg"
-              padding="2"
-              textAlign="center"
-              fill="grayMist"
-              my="2"
-              rounded="md"
-              extraClassName="dark:bg-gray-700"
-            >
-              {defaultEmail2}
-            </Stack>
+            <LoginEmailDisplay>{email}</LoginEmailDisplay>
             <Stack my="1" weight="semibold">
               <Trans id="B9mcRt" /* Enter the code here: */ />
             </Stack>
-            <Field
+            <LoginCodeInput
               data-element-id="login-code-input"
               ref={inputRef2}
               type="text"
               disabled={isDisabled}
               placeholder="XXXXXXXX"
-              variant="raisedLight"
-              rounded="md"
-              layout="none"
-              padding="y2"
-              fullWidth
-              px="3"
-              className="text-xl text-center"
               value={code}
               onChange={(event) => setCode(event.target.value)}
               onKeyDown={(event) => {
@@ -446,57 +436,23 @@ function CloudLoginForm({
               />
             </Stack>
           )}
-          {_ && (
-            <Stack
-              textAlign="center"
-              tone="error"
-              textSize="sm"
-              weight="semibold"
-              my="2"
-            >
-              {_}
-            </Stack>
-          )}
+          {_ && <BoldErrorMessage textAlign="center">{_}</BoldErrorMessage>}
           <CenteredRow my="4" gap="2">
-            <Button
+            <CompactPrimaryButton
               data-element-id="login-verify-code-button"
               onClick={handleClick3}
               disabled={isDisabled || !code}
-              variant="primary"
-              rounded="md"
-              weight="medium"
-              layout="rowCenter"
-              gap="2"
-              focusRing
-              transition="colors"
-              scale="sm"
-              padding="cozy"
-              disabledCursor
             >
               {isDisabled ? <LoadingSpinner /> : null}
               <Trans id="hQRttt" /* Submit */ />
-            </Button>
-            <Button
+            </CompactPrimaryButton>
+            <LoginCancelCodeButton
               data-element-id="login-cancel-code-button"
               onClick={() => setIsCodeSent(false)}
               disabled={isDisabled}
-              rounded="md"
-              weight="medium"
-              layout="rowCenter"
-              gap="2"
-              focusRing
-              transition="colors"
-              scale="sm"
-              padding="cozy"
-              border
-              disabledCursor
-              tone="black"
-              line="transparent"
-              disabledFill="gray"
-              className="disabled:text-white"
             >
               <Trans id="dEgA5A" /* Cancel */ />
-            </Button>
+            </LoginCancelCodeButton>
           </CenteredRow>
         </div>
       ) : (
@@ -504,15 +460,17 @@ function CloudLoginForm({
           <Box
             my="4"
             transition="opacity"
-            clickThrough={isDisabled && text === "passkey"}
-            opacity={isDisabled && text === "passkey" ? "none" : undefined}
+            clickThrough={isDisabled && loginMethod === "passkey"}
+            opacity={
+              isDisabled && loginMethod === "passkey" ? "none" : undefined
+            }
           >
             {useAltLogin ? (
-              <Stack tone="warning" textSize="sm" weight="semibold" my="2">
+              <BoldErrorMessage tone="warning">
                 <Trans
                   id="UQfGo_" /* Using alternative email server. Please enter your email and click send login code again. */
                 />
-              </Stack>
+              </BoldErrorMessage>
             ) : null}
             <Stack my="1" weight="semibold">
               {customLabel || (
@@ -521,25 +479,21 @@ function CloudLoginForm({
                 </span>
               )}
             </Stack>
-            <Field
+            <RaisedTextField
               data-element-id="login-email-input"
               ref={inputRef}
               type="email"
               disabled={isDisabled || !allowChangeEmail}
               placeholder="example@gmail.com"
-              variant="raisedLight"
-              scale="field"
-              rounded="md"
-              layout="none"
               disabledTone="gray"
               className="dark:border-zinc-500"
-              value={defaultEmail2}
+              value={email}
               onChange={(event) => {
-                setDefaultEmail2(event.target.value);
+                setEmail(event.target.value);
                 cancelQueuedSend();
               }}
               onKeyDown={(event) => {
-                if (event.key === "Enter" && defaultEmail2) {
+                if (event.key === "Enter" && email) {
                   event.preventDefault();
                   handleClick2();
                 }
@@ -560,39 +514,16 @@ function CloudLoginForm({
                 refreshKey={refreshKey}
               />
             </Stack>
-            {_ && (
-              <Stack
-                textAlign="center"
-                tone="error"
-                textSize="sm"
-                weight="semibold"
-                my="2"
-              >
-                {_}
-              </Stack>
-            )}
-            {isDisabled && text === "passkey" ? null : (
+            {_ && <BoldErrorMessage textAlign="center">{_}</BoldErrorMessage>}
+            {isDisabled && loginMethod === "passkey" ? null : (
               <CenteredRow my="4" gap="2">
-                <Button
+                <CompactPrimaryButton
                   data-element-id="login-send-email-button"
                   onClick={handleClick2}
                   disabled={
-                    isDisabled ||
-                    isQueued ||
-                    isWaitingForCaptcha ||
-                    !defaultEmail2
+                    isDisabled || isQueued || isWaitingForCaptcha || !email
                   }
-                  variant="primary"
-                  rounded="md"
-                  weight="medium"
-                  layout="rowCenter"
-                  gap="2"
                   fullWidth
-                  focusRing
-                  transition="colors"
-                  scale="sm"
-                  padding="cozy"
-                  disabledCursor
                 >
                   {isDisabled || isQueued ? (
                     <LoadingSpinner />
@@ -604,40 +535,32 @@ function CloudLoginForm({
                   ) : (
                     <Trans id="7xHXyX" /* Send Code */ />
                   )}
-                </Button>
+                </CompactPrimaryButton>
               </CenteredRow>
             )}
           </Box>
           {showPasskeyOption ? (
             <Box
               transition="opacity"
-              clickThrough={isDisabled && text === "email"}
-              opacity={isDisabled && text === "email" ? "none" : undefined}
+              clickThrough={isDisabled && loginMethod === "email"}
+              opacity={
+                isDisabled && loginMethod === "email" ? "none" : undefined
+              }
             >
               <SpacedRule />
               <CenteredRow my="4" gap="2">
-                <Button
+                <CompactPrimaryButton
                   data-element-id="login-passkey-button"
                   onClick={() => {
                     cancelQueuedSend();
                     handleChangeLocale();
                   }}
                   disabled={isDisabled}
-                  variant="primary"
-                  rounded="md"
-                  weight="medium"
-                  layout="rowCenter"
-                  gap="2"
                   fullWidth
-                  focusRing
-                  transition="colors"
-                  scale="sm"
-                  padding="cozy"
-                  disabledCursor
                 >
                   {isDisabled ? <LoadingSpinner /> : <KeyVerticalIcon />}
                   <Trans id="91gK4_" /* Login with Passkey */ />
-                </Button>
+                </CompactPrimaryButton>
               </CenteredRow>
             </Box>
           ) : null}

@@ -1,4 +1,5 @@
 import { Tooltip } from "react-tooltip";
+import { FeatureTooltipText } from "./PricingTooltipElements.jsx";
 export const PRICING_TOOLTIP_ID = "pricing-tooltip";
 export function PricingTooltip() {
   return (
@@ -19,14 +20,13 @@ export function FeatureDescription({ features, i18n }) {
   return Array.isArray(features)
     ? features.map((feature, index) =>
         feature.text ? (
-          <span
+          <FeatureTooltipText
             data-tooltip-id={PRICING_TOOLTIP_ID}
             data-tooltip-content={i18n._(feature.tooltip)}
-            className="underline decoration-dotted decoration-slate-400 underline-offset-2 cursor-help"
             key={index}
           >
             {i18n._(feature.text)}
-          </span>
+          </FeatureTooltipText>
         ) : (
           <span key={index}>{i18n._(feature)}</span>
         ),

@@ -31,6 +31,14 @@ import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Box } from "../components/ui/Box.jsx";
+import { DetailsEmptyNote } from "../components/text/DetailsEmptyNote.jsx";
+import { ScrollingPane } from "../components/layout/ScrollingPane.jsx";
+import {
+  SkillFacts,
+  SkillInstructions,
+  SourceRow,
+  ThisPluginHasFunctionSSection,
+} from "./PluginDetailsAndSettingsElements.jsx";
 const useEnabledPluginsMap = createPersistedState("useEnabledPluginsMap");
 const useUserPluginSettings = createPersistedState("useUserPluginSettings");
 const options = {
@@ -77,10 +85,7 @@ function PluginDetailsAndSettings({ plugin }) {
     });
     await mcpConnectorClient.ping();
   };
-  const getPluginFunctions2 = useMemo(
-    () => getPluginFunctions(plugin),
-    [plugin],
-  );
+  const pluginFunctions = useMemo(() => getPluginFunctions(plugin), [plugin]);
   const userMcpConnection = plugin.mcpHttpPlugin
     ? userMcpConnections.find((item) => item.id === plugin.id)
     : null;
@@ -113,24 +118,20 @@ function PluginDetailsAndSettings({ plugin }) {
       ]
         .filter(Boolean)
         .map((item) => {
-          let userSettings;
-          let userPluginSetting;
           return {
             id: item,
             label: i18n._(_[item]),
             hasIndicator:
               item === "Settings" &&
               enabledPluginsMap[plugin.id]?.enabled &&
-              ((userSettings = plugin.userSettings),
-              (userPluginSetting = userPluginSettings?.[plugin.id]),
-              !!userSettings &&
-                userSettings.some((userSetting) => {
-                  if (
-                    userSetting.required &&
-                    !userPluginSetting?.[userSetting.name]
-                  )
-                    return true;
-                })),
+              !!plugin.userSettings &&
+              plugin.userSettings.some((userSetting) => {
+                if (
+                  userSetting.required &&
+                  !userPluginSettings?.[plugin.id]?.[userSetting.name]
+                )
+                  return true;
+              }),
           };
         }),
     [plugin, userMcpConnection, enabledPluginsMap, userPluginSettings, i18n],
@@ -150,7 +151,7 @@ function PluginDetailsAndSettings({ plugin }) {
           indicatorClassname="absolute top-[20px] end-0.5 bg-red-600 dark:bg-red-400 w-2 h-2 rounded-full"
         />
       </Stack>
-      <Stack mt="4" grow overflow="yAuto" minHeightZero scrollbar>
+      <ScrollingPane mt="4">
         {id === "Overview" ? (
           <div>
             {plugin.overviewMarkdown ? (
@@ -216,33 +217,33 @@ function PluginDetailsAndSettings({ plugin }) {
           </>
         ) : null}
         {id === "Functions" ? (
-          <Stack fill="mist" padding="4" rounded="xl" mt="2">
+          <ThisPluginHasFunctionSSection>
             <Stack mb="4" textSize="sm">
               <Trans
                 id="8fB6mm"
                 /* This plugin has {0} function(s) */ values={{
-                  0: getPluginFunctions2.length,
+                  0: pluginFunctions.length,
                 }}
               />
             </Stack>
-            {getPluginFunctions2.map((getPluginFunction) => (
-              <Row mt="2" justify="start" gap="2" key={getPluginFunction.id}>
+            {pluginFunctions.map((pluginFunction) => (
+              <Row mt="2" justify="start" gap="2" key={pluginFunction.id}>
                 {plugin.uuid === TOOLBOX_PLUGIN.uuid &&
-                options[getPluginFunction.id] ? (
+                options[pluginFunction.id] ? (
                   <CenteredRow box="8" noShrink>
-                    <NameView name={options[getPluginFunction.id]} />
+                    <NameView name={options[pluginFunction.id]} />
                   </CenteredRow>
                 ) : (
                   <McpConnectorSettings
-                    type={getPluginFunction.implementationType}
+                    type={pluginFunction.implementationType}
                   />
                 )}
                 <Stack weight="medium" textSize="sm">
-                  {getPluginFunction.name}
+                  {pluginFunction.name}
                 </Stack>
               </Row>
             ))}
-          </Stack>
+          </ThisPluginHasFunctionSSection>
         ) : null}
         {id === "MCP Connector" ? (
           <div>
@@ -300,7 +301,7 @@ function PluginDetailsAndSettings({ plugin }) {
             <PluginOAuthAuthentication plugin={plugin} />
           </Column>
         ) : null}
-      </Stack>
+      </ScrollingPane>
     </Column>
   );
 }
@@ -320,15 +321,15 @@ const components = {
 function PluginSkillInstructions({ plugin }) {
   const body = plugin?.skill?.body;
   return body ? (
-    <Box prose="small" fill="mist" padding="4" rounded="xl" maxWidth="full">
+    <SkillInstructions>
       <MathRenderer remarkPlugins={remarkPlugins} components={components}>
         {body}
       </MathRenderer>
-    </Box>
+    </SkillInstructions>
   ) : (
-    <Paragraph scale="sm" italic tone="soft" padding="4" layout="center">
+    <DetailsEmptyNote>
       <Trans id="TqX6uB" /* This skill has no instructions. */ />
-    </Paragraph>
+    </DetailsEmptyNote>
   );
 }
 function PluginSkillOverview({ plugin }) {
@@ -345,7 +346,7 @@ function PluginSkillOverview({ plugin }) {
         )}
       </Box>
       {skill.compatibility || skill.sourceURL ? (
-        <dl className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2 text-xs text-slate-600 dark:text-slate-400">
+        <SkillFacts>
           {skill.compatibility ? (
             <Row gap="2" className="sm:col-span-2" align="none">
               <dt className="font-semibold">
@@ -355,16 +356,16 @@ function PluginSkillOverview({ plugin }) {
             </Row>
           ) : null}
           {skill.sourceURL ? (
-            <Row gap="2" className="sm:col-span-2" minZero align="none">
+            <SourceRow>
               <dt className="font-semibold shrink-0">
                 <Trans id="wdxz7K" /* Source */ />
               </dt>
               <dd className="min-w-0 flex-1">
                 <SkillsSourceLinkView sourceURL={skill.sourceURL} />
               </dd>
-            </Row>
+            </SourceRow>
           ) : null}
-        </dl>
+        </SkillFacts>
       ) : null}
     </section>
   );

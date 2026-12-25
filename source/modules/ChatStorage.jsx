@@ -284,34 +284,39 @@ const ChatStorageView = (props, searchRegex) =>
       item
     ),
   );
+const getExcerptAroundMatch = (messageText, searchRegex) => {
+  const matchIndex = messageText.search(searchRegex);
+  const excerptStart = Math.max(0, matchIndex - 10);
+  const excerptEnd = Math.min(messageText.length, matchIndex + 100);
+  const prefix = excerptStart > 0 ? "..." : "";
+  const suffix = excerptEnd < messageText.length ? "..." : "";
+  return prefix + messageText.substring(excerptStart, excerptEnd) + suffix;
+};
+function getAttachmentNames(matchedChat) {
+  const filtered = Object.values(matchedChat.attachmentRegistry || {}).filter(
+    (attachmentRegistry) =>
+      attachmentRegistry?.source?.kind !== BLOCK_SOURCE.INTERNAL,
+  );
+  for (const message of matchedChat.messages || []) {
+    for (const message2 of withResponseMessages(message)) {
+      if (Array.isArray(message2?.content)) {
+        filtered.push(...message2.content);
+      }
+    }
+  }
+  return filtered.map((item) => item?.metadata?.name).filter(Boolean);
+}
+
 const getChatSearchMatch = (chat, searchRegex) => {
-  let matchIndex;
-  let excerptStart;
-  let excerptEnd;
-  let text;
-  let suffix;
   const chatTitle = chat.chatTitle || "";
   const matchesPatternResult = matchesPattern(chatTitle, searchRegex);
   const messages = chat.messages || [];
   const callback5Result = handleFindIndex(messages, searchRegex);
   const messageText =
     callback5Result === -1
-      ? ((matchedChat) => {
-          const filtered = Object.values(
-            matchedChat.attachmentRegistry || {},
-          ).filter(
-            (attachmentRegistry) =>
-              attachmentRegistry?.source?.kind !== BLOCK_SOURCE.INTERNAL,
-          );
-          for (const message of matchedChat.messages || []) {
-            for (const message2 of withResponseMessages(message)) {
-              if (Array.isArray(message2?.content)) {
-                filtered.push(...message2.content);
-              }
-            }
-          }
-          return filtered.map((item) => item?.metadata?.name).filter(Boolean);
-        })(chat).find((item) => matchesPattern(item, searchRegex))
+      ? getAttachmentNames(chat).find((item) =>
+          matchesPattern(item, searchRegex),
+        )
       : getMessageText2(messages[callback5Result]);
   return matchesPatternResult || messageText !== undefined
     ? {
@@ -322,21 +327,23 @@ const getChatSearchMatch = (chat, searchRegex) => {
           messageText === undefined
             ? undefined
             : ChatStorageView(
-                ((excerptStart = Math.max(
-                  0,
-                  (matchIndex = messageText.search(searchRegex)) - 10,
-                )),
-                (excerptEnd = Math.min(messageText.length, matchIndex + 100)),
-                (text = excerptStart > 0 ? "..." : ""),
-                (suffix = excerptEnd < messageText.length ? "..." : ""),
-                text +
-                  messageText.substring(excerptStart, excerptEnd) +
-                  suffix),
+                getExcerptAroundMatch(messageText, searchRegex),
                 searchRegex,
               ),
       }
     : null;
 };
+function findMatchingResponse({ message, searchRegex }) {
+  const responses = message.responses || [];
+  const handleMatchesPattern = (found) =>
+    matchesPattern(joinMessageTexts(found?.messages || []), searchRegex);
+  const found = responses.find(
+    (response) => response?.id === message.primaryResponseID,
+  );
+  if (!(found && handleMatchesPattern(found)))
+    return responses.find(handleMatchesPattern);
+}
+
 const findSearchMatchInChat = (chat, searchRegex) => {
   const messages = chat.messages || [];
   const callback5Result = handleFindIndex(messages, searchRegex);
@@ -344,19 +351,7 @@ const findSearchMatchInChat = (chat, searchRegex) => {
     ? null
     : {
         messageIndex: callback5Result,
-        matchedResponseID: (({ message, searchRegex }) => {
-          const responses = message.responses || [];
-          const handleMatchesPattern = (found) =>
-            matchesPattern(
-              joinMessageTexts(found?.messages || []),
-              searchRegex,
-            );
-          const found = responses.find(
-            (response) => response?.id === message.primaryResponseID,
-          );
-          if (!(found && handleMatchesPattern(found)))
-            return responses.find(handleMatchesPattern);
-        })({
+        matchedResponseID: findMatchingResponse({
           message: messages[callback5Result],
           searchRegex,
         })?.id,
@@ -399,7 +394,7 @@ const runNextLockedTask = async (chatID) => {
 const listMessageEntries = (chat, { includeHistory = false } = {}) => {
   if (!chat?.messages?.length) return [];
   const items = [];
-  const listMessageEntries = (messages, parentPath, messages2, history) => {
+  const listMessageEntries = (messages, parentPath, parentArray, history) => {
     for (let index = 0; index < messages.length; index++) {
       const message = messages[index];
       if (!message) continue;
@@ -409,7 +404,7 @@ const listMessageEntries = (chat, { includeHistory = false } = {}) => {
         : undefined;
       items.push({
         message,
-        parentArray: messages2,
+        parentArray,
         path,
         ...(includeHistory && {
           history: history2,
@@ -736,6 +731,18 @@ const getUuid = (entity) =>
 const MAX_CHATS_PER_DELTA_UPLOAD = 50;
 const MAX_PATCHES_PER_EPOCH = 50;
 const MAX_DELTA_UPLOADS_BEFORE_FULL = 50;
+function getKeepMessages({ messageHashes, baseMessageHashes }) {
+  const sharedLength = Math.min(messageHashes.length, baseMessageHashes.length);
+  let count = 0;
+  for (
+    ;
+    count < sharedLength && messageHashes[count] === baseMessageHashes[count];
+
+  )
+    count++;
+  return count;
+}
+
 const buildChatPatch = ({
   chat,
   baseRevision,
@@ -743,22 +750,9 @@ const buildChatPatch = ({
   revision,
 }) => {
   const mapped = chat.messages.map(getJson);
-  const mapped2 = mapped.map(hashString);
-  const keepMessages = (({ messageHashes, baseMessageHashes }) => {
-    const sharedLength = Math.min(
-      messageHashes.length,
-      baseMessageHashes.length,
-    );
-    let count = 0;
-    for (
-      ;
-      count < sharedLength && messageHashes[count] === baseMessageHashes[count];
-
-    )
-      count++;
-    return count;
-  })({
-    messageHashes: mapped2,
+  const messageHashes = mapped.map(hashString);
+  const keepMessages = getKeepMessages({
+    messageHashes,
     baseMessageHashes,
   });
   const length = JSON.stringify({
@@ -778,7 +772,7 @@ const buildChatPatch = ({
         messages: chat.messages.slice(keepMessages),
       },
     },
-    messageHashes: mapped2,
+    messageHashes,
   };
 };
 const hashMessages = (items) => items.map(hashValue);
@@ -808,9 +802,9 @@ const chatStorage = new (class {
       .map((item) => item.replace("CHAT_", ""));
   searchChats = (...args) => searchChats.call(this, ...args);
   getAllChatData = async () => {
-    const items = await this.getAllChatIDs();
+    const allChatIDs = await this.getAllChatIDs();
     return (
-      await getAppStorage().getMany(items.map((item) => "CHAT_" + item))
+      await getAppStorage().getMany(allChatIDs.map((item) => "CHAT_" + item))
     ).filter(Boolean);
   };
   getAllChats = async ({ withArchived = false } = {}) => {
@@ -871,10 +865,13 @@ const chatStorage = new (class {
     );
   };
   setSyncBases = async (syncBases) => {
-    const entries = Object.entries(syncBases);
-    if (entries.length) {
+    const syncBaseEntries = Object.entries(syncBases);
+    if (syncBaseEntries.length) {
       await getAppStorage().setMany(
-        entries.map(([chatID, syncBase]) => [getSyncBaseKey(chatID), syncBase]),
+        syncBaseEntries.map(([chatID, syncBase]) => [
+          getSyncBaseKey(chatID),
+          syncBase,
+        ]),
       );
     }
   };
@@ -978,12 +975,10 @@ const chatStorage = new (class {
   cleanupZombieBlobs = async () => {
     const allBlobIDs = await getAllBlobIDs();
     const set = new Set();
-    for (const item of (await this.scanAllLocalBlobs(
-      async ({ localBlobID }) => {
-        set.add(localBlobID);
-      },
-    ),
-    allBlobIDs)) {
+    await this.scanAllLocalBlobs(async ({ localBlobID }) => {
+      set.add(localBlobID);
+    });
+    for (const item of allBlobIDs) {
       if (!set.has(item)) {
         console.debug("Deleting zombie blob:", item);
         await deleteBlob(item);
@@ -1003,7 +998,7 @@ function resolveElevenModelID(elevenModelID) {
 }
 const handleFetchFnUrl = async ({ fetchFn, url, options, timeout }) => {
   const abortController = new AbortController();
-  const setTimeoutResult = setTimeout(
+  const timeoutID = setTimeout(
     () => abortController.abort("Fetch timed out"),
     timeout,
   );
@@ -1012,11 +1007,11 @@ const handleFetchFnUrl = async ({ fetchFn, url, options, timeout }) => {
     signal: abortController.signal,
   })
     .then((result) => {
-      clearTimeout(setTimeoutResult);
+      clearTimeout(timeoutID);
       return result;
     })
     .catch((error) => {
-      clearTimeout(setTimeoutResult);
+      clearTimeout(timeoutID);
       throw error;
     });
 };
@@ -1038,11 +1033,11 @@ const fetchPublicUrl = ({ url, options, timeout }) =>
 const IS_SELF_HOSTED_BUILD = false;
 const getPluginFunctions = (pluginFunction) => {
   if (!pluginFunction) return [];
-  const isMissing = !pluginFunction.implementationType;
+  const hasNoImplementationType = !pluginFunction.implementationType;
   return [
     ...((pluginFunction.pluginFunctions || []).find(
       (pluginFunction) => pluginFunction.id === "LEGACY_DEFAULT_FUNCTION",
-    ) || isMissing
+    ) || hasNoImplementationType
       ? []
       : [
           {

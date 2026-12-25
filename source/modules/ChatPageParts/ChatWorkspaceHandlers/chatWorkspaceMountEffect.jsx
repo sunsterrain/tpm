@@ -26,48 +26,48 @@ import { decodeJwtOrNull } from "../../Toolbox.jsx";
 export function chatWorkspaceMountEffect({
   autoArchiveOldChats,
   autoDeleteArchivedChats,
-  callback10: archiveChats,
+  archiveChats,
   hasSendFirstMessage,
-  callback17: applyLicenseToken,
-  callback18: refreshLicenseStatus,
+  applyLicenseToken,
+  refreshLicenseStatus,
   interval,
-  callback20: reloadIfSignedOut,
-  callback21: openChat,
+  reloadIfSignedOut,
+  openChat,
   recordResultCallback: refreshChats,
-  callback9: deleteStaleArchivedChats,
+  handleDeleteChatsByIDs: deleteStaleArchivedChats,
   chatStoreRef,
   extensionURLs,
   hostConfig,
-  isMissing,
+  isManagedSignedInUser,
   lastOpenedChatID,
-  licenseKey4: licenseKey,
+  licenseKey,
   query,
   reopenPreviousChat,
   resetOpenAIProxyAt,
   scheduleSync,
   serverHostConfig,
-  setActivatePlugins2: setActivatePlugins,
+  setActivatePlugins,
   setChatID,
   setCurrentCompletionEndpoint,
-  setEnabledPluginsMap5: setEnabledPluginsMap,
-  setFlag,
-  setFlag13,
-  setFlag19,
-  setFlag2,
-  setFlag20,
+  setEnabledPluginsMap,
+  setIsWorkspaceReady,
+  setIsPluginImportDialogOpen,
+  setAreThirdPartyCookiesBlocked,
+  setOpenBuy,
+  setIsInsecureOrigin,
   setHostConfig,
   setInitialGithubUrl,
-  setIsOpen10: setIsOpen,
-  setIsOpen8,
+  setIsUnsyncedChatsDialogOpen,
+  setIsImportAgentsDialogOpen,
   setResetOpenAIProxyAt,
   setShowFirstMsgTooltip,
   setShowNotification,
   setThemeMode,
-  value9: hasSyncedBefore,
+  hasSyncedBefore,
 }) {
   const { exec, returnValues } = createSyncExecutor();
   const options =
-    isMissing && !hasSyncedBefore
+    isManagedSignedInUser && !hasSyncedBefore
       ? {
           debounceMs: 200,
         }
@@ -90,12 +90,12 @@ export function chatWorkspaceMountEffect({
   };
   async function cleanUpOldChats() {
     if (!autoArchiveOldChats && !autoDeleteArchivedChats) return;
-    const items = await chatStoreRef.current.getAllChats({
+    const allChats = await chatStoreRef.current.getAllChats({
       withArchived: true,
     });
     if (autoArchiveOldChats) {
       archiveChats(
-        items
+        allChats
           .filter(
             (item) =>
               !!item.createdAt &&
@@ -111,7 +111,7 @@ export function chatWorkspaceMountEffect({
     }
     if (autoDeleteArchivedChats) {
       deleteStaleArchivedChats(
-        items
+        allChats
           .filter(
             (item) =>
               !!item.archivedAt &&
@@ -122,19 +122,24 @@ export function chatWorkspaceMountEffect({
       );
     }
   }
-  exec(
-    () =>
-      void (
-        serverHostConfig?.defaultDarkTheme &&
-        !getLocalStorage().getItem("TM_useThemeMode") &&
-        setThemeMode("dark")
-      ),
-  );
-  exec(
-    () =>
-      void ((query?.import_character || query?.character) && setIsOpen8(true)),
-  );
-  exec(() => void (query?.import_plugin && setFlag13(true)));
+  exec(() => {
+    if (
+      serverHostConfig?.defaultDarkTheme &&
+      !getLocalStorage().getItem("TM_useThemeMode")
+    ) {
+      setThemeMode("dark");
+    }
+  });
+  exec(() => {
+    if (query?.import_character || query?.character) {
+      setIsImportAgentsDialogOpen(true);
+    }
+  });
+  exec(() => {
+    if (query?.import_plugin) {
+      setIsPluginImportDialogOpen(true);
+    }
+  });
   exec(() => {
     const initialGithubUrl = (() => {
       const uRL = new URL(window.location.href);
@@ -164,97 +169,96 @@ export function chatWorkspaceMountEffect({
       setInitialGithubUrl(initialGithubUrl);
     }
   });
-  exec(
-    () =>
-      void (new URLSearchParams(window.location.search).get("safe_mode")
-        ? console.log("Safe mode enabled. Skip loading extensions.")
-        : extensionURLs?.length &&
-          extensionURLs.forEach((extensionURL) => {
-            const element = document.createElement("script");
-            element.src = extensionURL;
-            element.async = true;
-            element.setAttribute("type", "text/javascript");
-            console.debug("Loading extension", extensionURL);
-            document.body.appendChild(element);
-          })),
-  );
-  exec(
-    () =>
-      void (
-        serverHostConfig?.plugins?.some((plugin) => plugin.turnedOnByDefault) &&
-        (setActivatePlugins(true),
-        setEnabledPluginsMap((previousEnabledPluginsMap = {}) => ({
-          ...previousEnabledPluginsMap,
-          ...Object.fromEntries(
-            serverHostConfig.plugins
-              .filter((plugin) => {
-                const matches =
-                  previousEnabledPluginsMap[plugin.id] === undefined;
-                return plugin.turnedOnByDefault && matches;
-              })
-              .map((plugin) => [
-                plugin.id,
-                {
-                  enabled: true,
-                },
-              ]),
-          ),
-        })))
-      ),
-  );
-  exec(() =>
-    (function () {
-      if (isInIframe()) {
-        if (typeof window.document.hasStorageAccess == "function")
-          window.document.hasStorageAccess().then(
-            function (result) {
-              setFlag19(!result);
-            },
-            function (error) {
-              setFlag19(true);
-            },
-          );
-        else {
-          try {
-            document.cookie = "testcookie=1";
-            const areCookiesEnabled = document.cookie.includes("testcookie=1");
-            document.cookie =
-              "testcookie=1; expires=Thu, 01 Jan 1970 00:00:00 GMT";
-            setFlag19(!areCookiesEnabled);
-          } catch (error) {
-            setFlag19(true);
-          }
+  exec(() => {
+    if (new URLSearchParams(window.location.search).get("safe_mode")) {
+      console.log("Safe mode enabled. Skip loading extensions.");
+    } else {
+      if (extensionURLs?.length) {
+        extensionURLs.forEach((extensionURL) => {
+          const scriptElement = document.createElement("script");
+          scriptElement.src = extensionURL;
+          scriptElement.async = true;
+          scriptElement.setAttribute("type", "text/javascript");
+          console.debug("Loading extension", extensionURL);
+          document.body.appendChild(scriptElement);
+        });
+      }
+    }
+  });
+  exec(() => {
+    if (serverHostConfig?.plugins?.some((plugin) => plugin.turnedOnByDefault)) {
+      setActivatePlugins(true);
+      setEnabledPluginsMap((previousEnabledPluginsMap = {}) => ({
+        ...previousEnabledPluginsMap,
+        ...Object.fromEntries(
+          serverHostConfig.plugins
+            .filter((plugin) => {
+              const matches =
+                previousEnabledPluginsMap[plugin.id] === undefined;
+              return plugin.turnedOnByDefault && matches;
+            })
+            .map((plugin) => [
+              plugin.id,
+              {
+                enabled: true,
+              },
+            ]),
+        ),
+      }));
+    }
+  });
+  exec(() => {
+    if (isInIframe()) {
+      if (typeof window.document.hasStorageAccess == "function")
+        window.document.hasStorageAccess().then(
+          function (result) {
+            setAreThirdPartyCookiesBlocked(!result);
+          },
+          function (error) {
+            setAreThirdPartyCookiesBlocked(true);
+          },
+        );
+      else {
+        try {
+          document.cookie = "testcookie=1";
+          const areCookiesEnabled = document.cookie.includes("testcookie=1");
+          document.cookie =
+            "testcookie=1; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+          setAreThirdPartyCookiesBlocked(!areCookiesEnabled);
+        } catch (error) {
+          setAreThirdPartyCookiesBlocked(true);
         }
       }
-    })(),
-  );
+    }
+  });
   exec(() => {
     const captureAttributionFromUrlResult = captureAttributionFromUrl();
     if (captureAttributionFromUrlResult) {
       trackVercelEvent("marketing-arrival", captureAttributionFromUrlResult);
     }
   });
-  exec(
-    () =>
-      void (
-        window.location.protocol === "http:" &&
-        window.location.hostname !== "localhost" &&
-        window.location.hostname !==
-          SharedEnvironment.sharedEnv.NEXT_PUBLIC_LOCAL_HOSTNAME &&
-        setFlag20(true)
-      ),
-  );
-  exec(() => void (hasSendFirstMessage() && setShowFirstMsgTooltip(true)));
-  exec(
-    () =>
-      void (
-        serverHostConfig?.managed &&
-        serverHostConfig?.licenseToken &&
-        setTimeout(() => {
-          applyLicenseToken(serverHostConfig?.licenseToken);
-        }, 100)
-      ),
-  );
+  exec(() => {
+    if (
+      window.location.protocol === "http:" &&
+      window.location.hostname !== "localhost" &&
+      window.location.hostname !==
+        SharedEnvironment.sharedEnv.NEXT_PUBLIC_LOCAL_HOSTNAME
+    ) {
+      setIsInsecureOrigin(true);
+    }
+  });
+  exec(() => {
+    if (hasSendFirstMessage()) {
+      setShowFirstMsgTooltip(true);
+    }
+  });
+  exec(() => {
+    if (serverHostConfig?.managed && serverHostConfig?.licenseToken) {
+      setTimeout(() => {
+        applyLicenseToken(serverHostConfig?.licenseToken);
+      }, 100);
+    }
+  });
   exec(() => {
     const handleEvent = (event) => {
       if (event.key === "TM_crossTabLastSynced") {
@@ -266,78 +270,78 @@ export function chatWorkspaceMountEffect({
       window.removeEventListener("storage", handleEvent);
     };
   });
-  exec(
-    () =>
-      void (
-        window.location.hash === "#pricing" &&
-        (setFlag2(true), (window.location.hash = ""))
-      ),
-  );
-  exec(
-    () =>
-      void (refreshChats()
-        .then(() => cleanUpOldChats())
-        .then(() => {
-          setFlag(true);
+  exec(() => {
+    if (window.location.hash === "#pricing") {
+      setOpenBuy(true);
+      window.location.hash = "";
+    }
+  });
+  exec(() => {
+    refreshChats()
+      .then(() => cleanUpOldChats())
+      .then(() => {
+        setIsWorkspaceReady(true);
+      })
+      .catch((error) => {
+        captureException(error, {
+          extra: {
+            source: "load-main-app-error",
+          },
+        });
+        console.error("load main app error", error);
+        setIsWorkspaceReady(true);
+      });
+    loadHostConfig();
+    setTimeout(() => {
+      setIsWorkspaceReady(true);
+    }, 2e3);
+  });
+  exec(() => {
+    if (!("serviceWorker" in navigator)) {
+      console.log("Service worker not supported");
+    } else {
+      window.navigator.serviceWorker
+        .register("/sw.js", {
+          scope: ".",
         })
-        .catch((error) => {
-          captureException(error, {
-            extra: {
-              source: "load-main-app-error",
-            },
-          });
-          console.error("load main app error", error);
-          setFlag(true);
-        }),
-      loadHostConfig(),
-      setTimeout(() => {
-        setFlag(true);
-      }, 2e3)),
-  );
-  exec(
-    () =>
-      void (!("serviceWorker" in navigator)
-        ? console.log("Service worker not supported")
-        : window.navigator.serviceWorker
-            .register("/sw.js", {
-              scope: ".",
-            })
-            .then(
-              function (result) {
-                console.log(
-                  "Service Worker registration successful with scope: ",
-                  result.scope,
-                );
-              },
-              function (error) {
-                console.log("Service Worker registration failed: ", error);
-              },
-            )),
-  );
-  exec(
-    () =>
-      void (serverHostConfig?.managed !== true ||
+        .then(
+          function (result) {
+            console.log(
+              "Service Worker registration successful with scope: ",
+              result.scope,
+            );
+          },
+          function (error) {
+            console.log("Service Worker registration failed: ", error);
+          },
+        );
+    }
+  });
+  exec(() => {
+    if (
+      serverHostConfig?.managed !== true ||
       serverHostConfig?.requireLicenseKey
-        ? interval(licenseKey)
-        : refreshLicenseStatus()),
-  );
+    ) {
+      interval(licenseKey);
+    } else {
+      refreshLicenseStatus();
+    }
+  });
   exec(() => scheduleSync(options));
-  exec(() =>
-    (function () {
-      const cloudToken = Cookies.get("typingmindcloud_token");
-      if (cloudToken) {
-        let orgID;
-        try {
-          orgID = decodeJwtOrNull(cloudToken).orgID;
-        } catch (error) {
-          console.error(error);
-        }
-        if (orgID) return;
-        window.__STOP_LANDING_PAGE = true;
-        scheduleSync(options);
+  exec(() => {
+    const cloudToken = Cookies.get("typingmindcloud_token");
+    if (cloudToken) {
+      let orgID;
+      try {
+        orgID = decodeJwtOrNull(cloudToken).orgID;
+      } catch (error) {
+        console.error(error);
       }
-    })(),
-  );
+      if (orgID) return;
+      window.__STOP_LANDING_PAGE = true;
+      scheduleSync(options);
+    }
+  });
   exec(() => {
     const handleEvent = () => {
       if (document.visibilityState === "visible") {
@@ -351,26 +355,28 @@ export function chatWorkspaceMountEffect({
       window.document.removeEventListener("visibilitychange", handleEvent);
     };
   });
-  exec(
-    () =>
-      void (
-        !window.location.hash.startsWith("#chat=") &&
-        reopenPreviousChat &&
-        lastOpenedChatID &&
-        (setChatID(lastOpenedChatID),
-        (window.location.hash = "#chat=" + lastOpenedChatID))
-      ),
-  );
+  exec(() => {
+    if (
+      !window.location.hash.startsWith("#chat=") &&
+      reopenPreviousChat &&
+      lastOpenedChatID
+    ) {
+      setChatID(lastOpenedChatID);
+      window.location.hash = "#chat=" + lastOpenedChatID;
+    }
+  });
   exec(() => {
     const updateIsOpen = async () => {
-      setIsOpen(true);
+      setIsUnsyncedChatsDialogOpen(true);
     };
     window.addEventListener("open-unsynced-chats", updateIsOpen);
     return () => {
       window.removeEventListener("open-unsynced-chats", updateIsOpen);
     };
   });
-  exec(() => void chatStoreRef.current.cleanupZombieBlobs());
+  exec(() => {
+    chatStoreRef.current.cleanupZombieBlobs();
+  });
   exec(() => {
     purgeExpiredClientCache();
   });
@@ -393,25 +399,20 @@ export function chatWorkspaceMountEffect({
       window.removeEventListener("hashchange", handleEvent, false);
     };
   });
-  exec(
-    () =>
-      void (
-        resetOpenAIProxyAt &&
-        Date.now() > resetOpenAIProxyAt &&
-        (setCurrentCompletionEndpoint(OPENAI_COMPLETION_ENDPOINTS[0]),
-        setResetOpenAIProxyAt(0))
-      ),
-  );
-  exec(
-    () =>
-      void (
-        isOwnAppUrl(window.location.origin) &&
-        initializePaddle({
-          environment: getBillingEnvironment(),
-          token: SharedEnvironment.sharedEnv.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN,
-        })
-      ),
-  );
+  exec(() => {
+    if (resetOpenAIProxyAt && Date.now() > resetOpenAIProxyAt) {
+      setCurrentCompletionEndpoint(OPENAI_COMPLETION_ENDPOINTS[0]);
+      setResetOpenAIProxyAt(0);
+    }
+  });
+  exec(() => {
+    if (isOwnAppUrl(window.location.origin)) {
+      initializePaddle({
+        environment: getBillingEnvironment(),
+        token: SharedEnvironment.sharedEnv.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN,
+      });
+    }
+  });
   return () => {
     returnValues.forEach((returnValue) => returnValue());
   };

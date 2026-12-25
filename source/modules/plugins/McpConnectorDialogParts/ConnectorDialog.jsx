@@ -1,9 +1,7 @@
 import { LabeledCheckbox } from "../../ui/LabeledCheckbox.jsx";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
-import { CloudOutlineIcon } from "../../icons/CloudOutlineIcon.jsx";
-import { DisconnectedPlugIcon } from "../../icons/DisconnectedPlugIcon.jsx";
-import { SidebarLayoutIcon } from "../../icons/SidebarLayoutIcon.jsx";
+
 import { ChevronLeftIcon } from "../../icons/ChevronLeftIcon.jsx";
 import "../McpConnectorDialog.jsx";
 import { RefreshIcon } from "../../ChatStorage.jsx";
@@ -26,11 +24,38 @@ import { Row } from "../../components/ui/Row.jsx";
 import { SplitRow } from "../../components/ui/SplitRow.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { DialogHeading } from "../../components/ui/DialogHeading.jsx";
-import { Paragraph } from "../../components/ui/Paragraph.jsx";
-import { Button } from "../../components/ui/Button.jsx";
-import { IconButton } from "../../components/ui/IconButton.jsx";
+
 import { GreenBanner } from "../../components/common/GreenBanner.jsx";
 import { Box } from "../../components/ui/Box.jsx";
+import { ConnectorArrowEnd } from "../../components/layout/ConnectorArrowEnd.jsx";
+import { ConnectorArrowStart } from "../../components/layout/ConnectorArrowStart.jsx";
+import { ConnectorDeviceColumn } from "../../components/layout/ConnectorDeviceColumn.jsx";
+import { ConnectorDeviceLabel } from "../../components/text/ConnectorDeviceLabel.jsx";
+import { ConnectorDeviceTile } from "../../components/layout/ConnectorDeviceTile.jsx";
+import { ConnectorLinkLine } from "../../components/layout/ConnectorLinkLine.jsx";
+import { ConnectorToolButton } from "../../components/icons/ConnectorToolButton.jsx";
+import {
+  CheckingColumn,
+  CloudConnectorIcon,
+  ConnectedTo0PrivateConnectorAText,
+  ConnectorIcon,
+  ConnectorLoginNote,
+  ConnectorOptionRadio,
+  ConnectorTile,
+  DeviceIcon,
+  LoginRequiredCard,
+  LoginRequiredText,
+  McpConnectorItem,
+  McpConnectorLoginBackButton,
+  McpConnectorPrivateSetupLink,
+  OnlineText,
+  PrivateConnectorIcon,
+  PrivateConnectorNote,
+  ServerConnectorLine,
+  ServerIconLarge,
+  SetupRequiredText,
+  YourDeviceRow,
+} from "./ConnectorDialogElements.jsx";
 export function ConnectorDialog({
   open,
   setOpen,
@@ -147,7 +172,7 @@ export function ConnectorDialog({
       position="top"
       open={open}
       setOpen={setOpen2}
-      wide2={true}
+      extraWide={true}
       showCloseButton={false}
     >
       {showMcpSetupPanel ? (
@@ -166,20 +191,15 @@ export function ConnectorDialog({
       ) : isLoading ? (
         <Column align="center">
           <div className="w-full max-w-[350px]">
-            <Button
+            <McpConnectorLoginBackButton
               data-element-id="mcp-connector-login-back-button"
               onClick={() => setIsLoading(false)}
-              layout="row"
-              tone="gray"
-              gap="2"
-              transition="colors"
-              className="mb-4 hover:text-gray-900 dark:hover:text-gray-100"
             >
               <ChevronLeftIcon className="w-4 h-4" />
               <Text scale="sm">
                 <Trans id="iH8pgl" /* Back */ />
               </Text>
-            </Button>
+            </McpConnectorLoginBackButton>
             <CloudLoginForm
               onLoggedIn={async () => {
                 setIsLoading(false);
@@ -202,114 +222,51 @@ export function ConnectorDialog({
             </DialogHeading>
           </CenteredRow>
           <Stack mb="6">
-            <Row align="start" justify="center" gap="3" gapSm="6">
-              <Column align="center" gap="2" grow className="max-w-[120px]">
-                <Stack
-                  line="blueSoft"
-                  fill="blueSoft"
-                  box="14"
-                  layout="row"
-                  align="center"
-                  justify="center"
-                  padding="3"
-                  rounded="lg"
-                  bordered
-                  shrinkNone
-                  className="sm:w-16 sm:h-16"
-                >
-                  <SidebarLayoutIcon className="w-6 h-6 sm:w-8 sm:h-8 text-blue-600 dark:text-blue-400" />
-                </Stack>
-                <Text scale="xs" tone="gray" weight="medium" layout="center">
+            <YourDeviceRow>
+              <ConnectorDeviceColumn>
+                <ConnectorDeviceTile line="blueSoft" fill="blueSoft">
+                  <DeviceIcon />
+                </ConnectorDeviceTile>
+                <ConnectorDeviceLabel>
                   <Trans id="kv2GrU" /* Your Device */ />
-                </Text>
-              </Column>
-              <Stack
-                layout="row"
-                align="center"
-                grow
-                minZero
-                px="2"
-                tone="grayFaint"
-                className="dark:text-gray-500 self-start pt-[28px] sm:pt-[32px]"
-              >
-                <Box
-                  grow
-                  position="relative"
-                  className="h-px bg-gray-300 dark:bg-gray-600"
-                >
-                  <div className="absolute start-0 top-1/2 -translate-y-1/2 w-0 h-0 border-e-[6px] border-e-gray-400 dark:border-e-gray-500 border-t-[4px] border-t-transparent border-b-[4px] border-b-transparent" />
-                  <div className="absolute end-0 top-1/2 -translate-y-1/2 w-0 h-0 border-s-[6px] border-s-gray-400 dark:border-s-gray-500 border-t-[4px] border-t-transparent border-b-[4px] border-b-transparent" />
-                </Box>
-              </Stack>
-              <Column align="center" gap="2" grow className="max-w-[120px]">
-                <Stack
-                  box="14"
-                  layout="row"
-                  align="center"
-                  justify="center"
-                  padding="3"
-                  rounded="lg"
-                  bordered
-                  shrinkNone
-                  className="bg-purple-50 dark:bg-purple-900/20 border-purple-200 dark:border-purple-800 sm:w-16 sm:h-16"
-                >
-                  <DisconnectedPlugIcon className="w-6 h-6 sm:w-8 sm:h-8 text-purple-600 dark:text-purple-400" />
-                </Stack>
-                <Text scale="xs" tone="gray" weight="medium" layout="center">
+                </ConnectorDeviceLabel>
+              </ConnectorDeviceColumn>
+              <ConnectorLinkLine>
+                <ServerConnectorLine>
+                  <ConnectorArrowStart />
+                  <ConnectorArrowEnd />
+                </ServerConnectorLine>
+              </ConnectorLinkLine>
+              <ConnectorDeviceColumn>
+                <ConnectorTile>
+                  <ConnectorIcon />
+                </ConnectorTile>
+                <ConnectorDeviceLabel>
                   <Trans id="wIGJyX" /* MCP Connector */ />
-                </Text>
-              </Column>
-              <Stack
-                layout="row"
-                align="center"
-                grow
-                minZero
-                px="2"
-                tone="grayFaint"
-                className="dark:text-gray-500 self-start pt-[28px] sm:pt-[32px]"
-              >
-                <Box
-                  grow
-                  position="relative"
-                  className="h-px bg-gray-300 dark:bg-gray-600"
-                >
-                  <div className="absolute start-0 top-1/2 -translate-y-1/2 w-0 h-0 border-e-[6px] border-e-gray-400 dark:border-e-gray-500 border-t-[4px] border-t-transparent border-b-[4px] border-b-transparent" />
-                  <div className="absolute end-0 top-1/2 -translate-y-1/2 w-0 h-0 border-s-[6px] border-s-gray-400 dark:border-s-gray-500 border-t-[4px] border-t-transparent border-b-[4px] border-b-transparent" />
-                </Box>
-              </Stack>
-              <Column align="center" gap="2" grow className="max-w-[120px]">
-                <Stack
-                  line="greenSoft"
-                  fill="greenSoft"
-                  box="14"
-                  layout="row"
-                  align="center"
-                  justify="center"
-                  padding="3"
-                  rounded="lg"
-                  bordered
-                  shrinkNone
-                  className="sm:w-16 sm:h-16"
-                >
-                  <CloudOutlineIcon className="w-6 h-6 sm:w-8 sm:h-8 text-green-600 dark:text-green-400" />
-                </Stack>
-                <Text scale="xs" tone="gray" weight="medium" layout="center">
+                </ConnectorDeviceLabel>
+              </ConnectorDeviceColumn>
+              <ConnectorLinkLine>
+                <ServerConnectorLine>
+                  <ConnectorArrowStart />
+                  <ConnectorArrowEnd />
+                </ServerConnectorLine>
+              </ConnectorLinkLine>
+              <ConnectorDeviceColumn>
+                <ConnectorDeviceTile line="greenSoft" fill="greenSoft">
+                  <ServerIconLarge />
+                </ConnectorDeviceTile>
+                <ConnectorDeviceLabel>
                   <Trans id="9NBDhx" /* Remote MCP Servers */ />
-                </Text>
-              </Column>
-            </Row>
+                </ConnectorDeviceLabel>
+              </ConnectorDeviceColumn>
+            </YourDeviceRow>
           </Stack>
           <Stack space="3" mb="6">
             {availableConnectors.map((availableConnector) => (
-              <Button
+              <McpConnectorItem
                 data-element-id="mcp-connector-item"
                 data-element-key={availableConnector.id}
                 onClick={() => setAvailableConnectorID(availableConnector.id)}
-                rounded="lg"
-                fullWidth
-                transition="all"
-                align="start"
-                padding="card"
                 className={joinClassNames(
                   "border-2",
                   availableConnectorID === availableConnector.id
@@ -319,12 +276,7 @@ export function ConnectorDialog({
                 key={availableConnector.id}
               >
                 <Column responsiveRow className="sm:items-start" gap="3">
-                  <CenteredRow
-                    rounded="full"
-                    mt="0.5"
-                    shrinkNone
-                    box="5"
-                    sideLine="thick"
+                  <ConnectorOptionRadio
                     className={
                       availableConnectorID === availableConnector.id
                         ? "border-blue-500 bg-blue-500"
@@ -334,22 +286,15 @@ export function ConnectorDialog({
                     {availableConnectorID === availableConnector.id ? (
                       <Box box="2" rounded="full" fill="white" />
                     ) : null}
-                  </CenteredRow>
-                  <Column
-                    grow
-                    responsiveRow
-                    justifySm="between"
-                    className="sm:items-start"
-                    gap="2"
-                    gapSm="3"
-                  >
+                  </ConnectorOptionRadio>
+                  <CheckingColumn>
                     <Stack grow>
                       <Row gap="2" weight="semibold" tone="grayStrong">
                         {availableConnector.id === "MCP_CONNECTOR_TM_CLOUD" ? (
-                          <CloudIcon className="w-5 h-5 text-blue-600 dark:text-blue-400 flex-shrink-0" />
+                          <CloudConnectorIcon />
                         ) : availableConnector.id ===
                           "MCP_CONNECTOR_PRIVATE" ? (
-                          <DisconnectedPlugIcon className="w-5 h-5 text-purple-600 dark:text-purple-400 flex-shrink-0" />
+                          <PrivateConnectorIcon />
                         ) : null}
                         <span>{availableConnector.name}</span>
                       </Row>
@@ -372,7 +317,7 @@ export function ConnectorDialog({
                         ) : statusByConnectorID[availableConnector.id] ===
                           "ready" ? (
                           <>
-                            <IconButton
+                            <ConnectorToolButton
                               data-element-id="mcp-connector-refresh-button"
                               onClick={(event) =>
                                 recheckConnector(event, availableConnector)
@@ -380,12 +325,6 @@ export function ConnectorDialog({
                               disabled={
                                 checkingByConnectorID[availableConnector.id]
                               }
-                              rounded="md"
-                              focusRing
-                              transition="colors"
-                              padding="icon"
-                              tone="grayFaint"
-                              focusRingColor="gray"
                               className={joinClassNames(
                                 "hover:text-gray-600 dark:hover:text-gray-300",
                                 checkingByConnectorID[availableConnector.id] &&
@@ -403,21 +342,16 @@ export function ConnectorDialog({
                                   ] && "animate-spin",
                                 )}
                               />
-                            </IconButton>
+                            </ConnectorToolButton>
                             <Box box="3" rounded="full" fill="green" />
-                            <Text
-                              scale="xs"
-                              tone="success"
-                              className="dark:text-green-400"
-                              weight="medium"
-                            >
+                            <OnlineText>
                               <Trans id="oXOSPE" /* Online */ />
-                            </Text>
+                            </OnlineText>
                           </>
                         ) : statusByConnectorID[availableConnector.id] ===
                           "not-ready" ? (
                           <>
-                            <IconButton
+                            <ConnectorToolButton
                               data-element-id="mcp-connector-refresh-button"
                               onClick={(event) =>
                                 recheckConnector(event, availableConnector)
@@ -425,12 +359,6 @@ export function ConnectorDialog({
                               disabled={
                                 checkingByConnectorID[availableConnector.id]
                               }
-                              rounded="md"
-                              focusRing
-                              transition="colors"
-                              padding="icon"
-                              tone="grayFaint"
-                              focusRingColor="gray"
                               className={joinClassNames(
                                 "hover:text-gray-600 dark:hover:text-gray-300",
                                 checkingByConnectorID[availableConnector.id] &&
@@ -448,26 +376,22 @@ export function ConnectorDialog({
                                   ] && "animate-spin",
                                 )}
                               />
-                            </IconButton>
+                            </ConnectorToolButton>
                             <Box
                               box="3"
                               rounded="full"
                               className="bg-gray-400"
                             />
-                            <Text
-                              scale="xs"
-                              className="text-yellow-600 dark:text-yellow-400"
-                              weight="medium"
-                            >
+                            <SetupRequiredText>
                               <Trans id="rrvhQC" /* Setup Required */ />
-                            </Text>
+                            </SetupRequiredText>
                           </>
                         ) : null}
                       </Row>
                     ) : null}
-                  </Column>
+                  </CheckingColumn>
                 </Column>
-              </Button>
+              </McpConnectorItem>
             ))}
           </Stack>
           {availableConnectorID === "MCP_CONNECTOR_TM_CLOUD" &&
@@ -475,11 +399,7 @@ export function ConnectorDialog({
           cloudTokenPayload?.user?.email ? (
             <GreenBanner>
               <div>
-                <Paragraph
-                  scale="sm"
-                  weight="medium"
-                  className="text-green-900 dark:text-green-100"
-                >
+                <ConnectedTo0PrivateConnectorAText>
                   <Trans
                     id="jm8fwM"
                     /* Logged in as <0>{cloudUserEmail}</0> */ values={{
@@ -489,16 +409,12 @@ export function ConnectorDialog({
                       0: <span className="font-mono" />,
                     }}
                   />
-                </Paragraph>
-                <Paragraph
-                  scale="xs"
-                  className="text-green-700 dark:text-green-300"
-                  mt="1"
-                >
+                </ConnectedTo0PrivateConnectorAText>
+                <PrivateConnectorNote>
                   <Trans
                     id="yiqGVh" /* Your MCP requests will be routed through TypingMind Cloud. */
                   />
-                </Paragraph>
+                </PrivateConnectorNote>
               </div>
             </GreenBanner>
           ) : availableConnectorID === "MCP_CONNECTOR_PRIVATE" &&
@@ -506,11 +422,7 @@ export function ConnectorDialog({
             savedMCPConnectorDetails?.url ? (
             <GreenBanner>
               <div>
-                <Paragraph
-                  scale="sm"
-                  weight="medium"
-                  className="text-green-900 dark:text-green-100"
-                >
+                <ConnectedTo0PrivateConnectorAText>
                   <Trans
                     id="esxpva"
                     /* Connected to <0>{privateConnectorAddress}</0> */ values={{
@@ -518,46 +430,30 @@ export function ConnectorDialog({
                     }}
                     components={{
                       0: (
-                        <button
+                        <McpConnectorPrivateSetupLink
                           data-element-id="mcp-connector-private-setup-link-button"
                           onClick={(event) => {
                             event.stopPropagation();
                             setShowMcpSetupPanel(true);
                           }}
-                          className="font-mono underline hover:text-green-800 dark:hover:text-green-200 transition-colors"
                         />
                       ),
                     }}
                   />
-                </Paragraph>
-                <Paragraph
-                  scale="xs"
-                  className="text-green-700 dark:text-green-300"
-                  mt="1"
-                >
+                </ConnectedTo0PrivateConnectorAText>
+                <PrivateConnectorNote>
                   <Trans
                     id="Z2tX7W" /* Your MCP requests will be routed through your private connector. */
                   />
-                </Paragraph>
+                </PrivateConnectorNote>
               </div>
             </GreenBanner>
           ) : availableConnectorID &&
             statusByConnectorID[availableConnectorID] === "not-ready" ? (
-            <Box
-              line="yellowSoft"
-              fill="yellowSoft"
-              padding="4"
-              rounded="lg"
-              mb="6"
-              bordered
-            >
+            <LoginRequiredCard>
               <SplitRow gap="4">
                 <Stack grow>
-                  <Paragraph
-                    scale="sm"
-                    weight="medium"
-                    className="text-yellow-900 dark:text-yellow-100"
-                  >
+                  <LoginRequiredText>
                     {availableConnectorID === "MCP_CONNECTOR_TM_CLOUD"
                       ? i18n._({
                           id: "SYIxS6" /* Login Required */,
@@ -565,12 +461,8 @@ export function ConnectorDialog({
                       : i18n._({
                           id: "rrvhQC" /* Setup Required */,
                         })}
-                  </Paragraph>
-                  <Paragraph
-                    scale="xs"
-                    className="text-yellow-700 dark:text-yellow-300"
-                    mt="1"
-                  >
+                  </LoginRequiredText>
+                  <ConnectorLoginNote>
                     {availableConnectorID === "MCP_CONNECTOR_TM_CLOUD"
                       ? i18n._({
                           id: "D1RVvv" /* Please login to use TypingMind Cloud connector. */,
@@ -578,7 +470,7 @@ export function ConnectorDialog({
                       : i18n._({
                           id: "iGmdso" /* Please setup your private MCP connector before connecting. */,
                         })}
-                  </Paragraph>
+                  </ConnectorLoginNote>
                 </Stack>
                 {availableConnectorID === "MCP_CONNECTOR_TM_CLOUD" ? (
                   <ThemedButton
@@ -611,7 +503,7 @@ export function ConnectorDialog({
                   </ThemedButton>
                 ) : null}
               </SplitRow>
-            </Box>
+            </LoginRequiredCard>
           ) : null}
           <Stack mb="6">
             <LabeledCheckbox

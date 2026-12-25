@@ -10,74 +10,70 @@ import { DragOverlay } from "@dnd-kit/core";
 import { ChatFolder } from "./ChatFolder.jsx";
 import { Dragging } from "../Dragging.jsx";
 import { Box } from "../components/ui/Box.jsx";
+function reorderFolders(items, { fromID, toID, position }) {
+  const found = items.find((item) => item.id === fromID);
+  const found2 = items.find((item) => item.id === toID);
+  if (
+    !found ||
+    (!found2 && toID !== "ROOT") ||
+    !["before", "after", "inside"].includes(position) ||
+    (toID === "ROOT" && position !== "inside")
+  )
+    return items;
+  const set = new Set([fromID]);
+  let found3 = found2;
+  for (; found3; ) {
+    if (set.has(found3.id)) return items;
+    set.add(found3.id);
+    found3 = items.find((item) => item.id === found3.parentID);
+  }
+  const filtered = normalizeFolderOrder(items).filter(
+    (item) => item.id !== fromID,
+  );
+  const index = filtered.findIndex((item) => item.id === toID);
+  const length =
+    toID === "ROOT" ? filtered.length : index + Number(position !== "before");
+  filtered.splice(length, 0, {
+    ...found,
+    parentID:
+      toID === "ROOT" ? null : position === "inside" ? toID : found2.parentID,
+  });
+  const folderOrder = normalizeFolderOrder(
+    filtered.map((item, index) => ({
+      ...item,
+      order: index,
+    })),
+  );
+  const map = new Map(items.map((item) => [item.id, item]));
+  const date = new Date();
+  return folderOrder.map((item) => {
+    const updatedFolder = map.get(item.id);
+    return item.order === updatedFolder.order &&
+      (item.parentID || null) === (updatedFolder.parentID || null)
+      ? updatedFolder
+      : {
+          ...item,
+          updatedAt: date,
+          syncedAt: null,
+        };
+  });
+}
+
 export const SetFolderOpenStateSetFolderList = ({
   children,
   setFolderOpenState,
   setFolderList,
   moveChatsToFolder,
 }) => {
-  const [state, setState] = useState(null);
+  const [activeDrag, setActiveDrag] = useState(null);
   const handleDragEnd = useCallback(
     async ({ active, over }) => {
-      setState(null);
+      setActiveDrag(null);
       const current = over?.data.current;
       if (!current?.folderID) return;
       if (active.data.current?.type === "FOLDER") {
         setFolderList((previousFolderList) =>
-          ((items, { fromID, toID, position }) => {
-            const found = items.find((item) => item.id === fromID);
-            const found2 = items.find((item) => item.id === toID);
-            if (
-              !found ||
-              (!found2 && toID !== "ROOT") ||
-              !["before", "after", "inside"].includes(position) ||
-              (toID === "ROOT" && position !== "inside")
-            )
-              return items;
-            const set = new Set([fromID]);
-            let found3 = found2;
-            for (; found3; ) {
-              if (set.has(found3.id)) return items;
-              set.add(found3.id);
-              found3 = items.find((item) => item.id === found3.parentID);
-            }
-            const filtered = normalizeFolderOrder(items).filter(
-              (item) => item.id !== fromID,
-            );
-            const index = filtered.findIndex((item) => item.id === toID);
-            const length =
-              toID === "ROOT"
-                ? filtered.length
-                : index + Number(position !== "before");
-            filtered.splice(length, 0, {
-              ...found,
-              parentID:
-                toID === "ROOT"
-                  ? null
-                  : position === "inside"
-                    ? toID
-                    : found2.parentID,
-            });
-            const folderOrder = normalizeFolderOrder(
-              filtered.map((item, index) => ({
-                ...item,
-                order: index,
-              })),
-            );
-            const map = new Map(items.map((item) => [item.id, item]));
-            const date = new Date();
-            return folderOrder.map((item) => {
-              const updatedFolder = map.get(item.id);
-              return item.order === updatedFolder.order &&
-                (item.parentID || null) === (updatedFolder.parentID || null)
-                ? updatedFolder
-                : {
-                    ...item,
-                    updatedAt: date,
-                    syncedAt: null,
-                  };
-            });
-          })(previousFolderList, {
+          reorderFolders(previousFolderList, {
             fromID: active.id,
             toID: current.folderID,
             position: current.position,
@@ -111,12 +107,12 @@ export const SetFolderOpenStateSetFolderList = ({
     [moveChatsToFolder, setFolderList, setFolderOpenState],
   );
   const handleDragCancel = useCallback(() => {
-    setState(null);
+    setActiveDrag(null);
   }, []);
   const dragPreview = useMemo(() => {
-    if (!state) return null;
-    if (state.data?.current?.type === "FOLDER") {
-      const folder = state.data?.current?.folder;
+    if (!activeDrag) return null;
+    if (activeDrag.data?.current?.type === "FOLDER") {
+      const folder = activeDrag.data?.current?.folder;
       if (folder) {
         return (
           <ChatFolder
@@ -129,7 +125,7 @@ export const SetFolderOpenStateSetFolderList = ({
       }
       return null;
     }
-    const chat = state.data?.current?.chat;
+    const chat = activeDrag.data?.current?.chat;
     if (chat) {
       return (
         <Box opacity="half" unselectable>
@@ -138,15 +134,15 @@ export const SetFolderOpenStateSetFolderList = ({
       );
     }
     return null;
-  }, [state]);
+  }, [activeDrag]);
   return (
     <Dragging
-      onDragStart={({ active }) => setState(active)}
+      onDragStart={({ active }) => setActiveDrag(active)}
       onDragEnd={handleDragEnd}
       onDragCancel={handleDragCancel}
       collisionDetection={folderCollisionDetection}
     >
-      <div className={state ? "pointer-events-none" : undefined}>
+      <div className={activeDrag ? "pointer-events-none" : undefined}>
         {children}
       </div>
       <DragOverlay
@@ -158,8 +154,8 @@ export const SetFolderOpenStateSetFolderList = ({
         <div
           style={{
             paddingLeft:
-              (state?.data.current?.folder?.depth ??
-                state?.data.current?.depth ??
+              (activeDrag?.data.current?.folder?.depth ??
+                activeDrag?.data.current?.depth ??
                 0) * 16,
           }}
         >

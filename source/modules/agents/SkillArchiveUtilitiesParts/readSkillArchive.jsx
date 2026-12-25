@@ -4,17 +4,19 @@ import {
   applyManifestOverrides,
 } from "../SkillArchiveUtilities.jsx";
 import { handleInputZipAllPaths } from "./handleInputZipAllPaths.jsx";
+function getSkillPrefix(items) {
+  if (items.length === 0) return "";
+  const parts = items[0].split("/");
+  if (parts.length < 2) return "";
+  const part = parts[0];
+  return items.every((item) => item === part || item.startsWith(part + "/"))
+    ? part + "/"
+    : "";
+}
+
 const readSkillArchive = async ({ file }) => {
   const { inputZip, allPaths } = await readSkillZip(file);
-  const skillPrefix = ((items) => {
-    if (items.length === 0) return "";
-    const parts = items[0].split("/");
-    if (parts.length < 2) return "";
-    const part = parts[0];
-    return items.every((item) => item === part || item.startsWith(part + "/"))
-      ? part + "/"
-      : "";
-  })(allPaths);
+  const skillPrefix = getSkillPrefix(allPaths);
   const skillManifest = await readSkillManifest(inputZip);
   if (allPaths.includes(`${skillPrefix}SKILL.md`)) {
     const folderName = skillPrefix
@@ -35,21 +37,24 @@ const readSkillArchive = async ({ file }) => {
   const skillFolderPaths = [
     ...new Set(
       allPaths
-        .map((allPath) => allPath.slice(skillPrefix.length))
+        .map((path) => path.slice(skillPrefix.length))
         .filter((item) => item.endsWith("/SKILL.md"))
         .map((item) => item.slice(0, -9)),
     ),
   ];
   const list = "skills/";
-  const skillPaths = allPaths.some((allPath) =>
-    allPath.slice(skillPrefix.length).startsWith(list),
+  const skillPaths = allPaths.some((path) =>
+    path.slice(skillPrefix.length).startsWith(list),
   )
-    ? skillFolderPaths.filter((item) => {
-        if (!item.startsWith(list)) return false;
-        const sliced = item.slice(list.length);
+    ? skillFolderPaths.filter((skillFolderPath) => {
+        if (!skillFolderPath.startsWith(list)) return false;
+        const sliced = skillFolderPath.slice(list.length);
         return sliced.length > 0 && !sliced.includes("/");
       })
-    : skillFolderPaths.filter((item) => item.length > 0 && !item.includes("/"));
+    : skillFolderPaths.filter(
+        (skillFolderPath) =>
+          skillFolderPath.length > 0 && !skillFolderPath.includes("/"),
+      );
   if (skillPaths.length === 0)
     throw Error(
       'No SKILL.md found in the zip. Expected a SKILL.md at the root, inside subfolders under a "skills/" folder, or directly in top-level subfolders.',

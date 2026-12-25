@@ -73,20 +73,34 @@ const getPresignToken = async (url) => {
   pendingTokens[origin] = presignToken;
   return presignToken;
 };
+function appendTrustedParameter(url, paramName, paramValue) {
+  const uRL = new URL(url);
+  if (!isTrustedOrigin(uRL.origin)) {
+    const uRL2 = new URL(
+      `${uRL.pathname}${uRL.search}${uRL.hash}`,
+      window.location.origin,
+    );
+    uRL2.searchParams.append(paramName, paramValue);
+    return uRL2.toString();
+  }
+  uRL.searchParams.append(paramName, paramValue);
+  return uRL.toString();
+}
+
 const getBlobPresignTokens = async (items) => {
   const blobOrigins = [
     ...new Set(items.map((item) => item.url).map((url) => new URL(url).origin)),
   ];
   const presignTokensByOrigin = {};
   await Promise.all(
-    blobOrigins.map(async (item) => {
-      if (options[item] && options[item].expiresAt > new Date())
-        presignTokensByOrigin[item] = options[item].token;
+    blobOrigins.map(async (blobOrigin) => {
+      if (options[blobOrigin] && options[blobOrigin].expiresAt > new Date())
+        presignTokensByOrigin[blobOrigin] = options[blobOrigin].token;
       else {
-        const presignToken = await getPresignToken(item);
+        const presignToken = await getPresignToken(blobOrigin);
         if (presignToken) {
-          presignTokensByOrigin[item] = presignToken;
-          options[item] = {
+          presignTokensByOrigin[blobOrigin] = presignToken;
+          options[blobOrigin] = {
             token: presignToken,
             expiresAt: new Date(Date.now() + 36e5),
           };
@@ -98,24 +112,14 @@ const getBlobPresignTokens = async (items) => {
     .map((item) => {
       const origin = new URL(item.url).origin;
       const presignToken = presignTokensByOrigin[origin];
-      return presignToken
-        ? {
-            blobID: item.blobID,
-            url: ((url, paramName, paramValue) => {
-              const uRL = new URL(url);
-              if (!isTrustedOrigin(uRL.origin)) {
-                const uRL2 = new URL(
-                  `${uRL.pathname}${uRL.search}${uRL.hash}`,
-                  window.location.origin,
-                );
-                uRL2.searchParams.append(paramName, paramValue);
-                return uRL2.toString();
-              }
-              uRL.searchParams.append(paramName, paramValue);
-              return uRL.toString();
-            })(item.url, "presign_token", presignToken),
-          }
-        : (console.warn("No presign token for baseURL", origin), null);
+      if (presignToken) {
+        return {
+          blobID: item.blobID,
+          url: appendTrustedParameter(item.url, "presign_token", presignToken),
+        };
+      }
+      console.warn("No presign token for baseURL", origin);
+      return null;
     })
     .filter(Boolean);
 };

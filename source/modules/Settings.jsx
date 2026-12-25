@@ -101,14 +101,7 @@ const promptEditorExamples = [
       </span>,
       <>
         <Trans id="frYjym" /* Example: */ />
-        <Text
-          mt="2"
-          ps="3"
-          sideLine="startThick"
-          flex
-          extraClassName="flex-col"
-          italic
-        >
+        <ExampleQuote>
           <span>
             <Trans id="6cmFaV" /* Task 1: Complete the report */ />
           </span>
@@ -116,7 +109,7 @@ const promptEditorExamples = [
           <span>
             <Trans id="Bl_oSd" /* Task 2: Schedule a meeting */ />
           </span>
-        </Text>
+        </ExampleQuote>
       </>,
     ],
   },
@@ -136,31 +129,17 @@ const promptEditorExamples = [
       </>,
       <>
         <Trans id="frYjym" /* Example: */ />
-        <Text
-          mt="2"
-          ps="3"
-          sideLine="startThick"
-          flex
-          extraClassName="flex-col"
-          italic
-        >
+        <ExampleQuote>
           <Trans
             id="nsvL1-" /* Hey @[Marketing Expert], can you help create a business plan for this quarter? */
           />
-        </Text>
+        </ExampleQuote>
       </>,
       <>
         <Trans
           id="pj8DgC" /* You can mention multiple agents using queue syntax: */
         />
-        <Text
-          mt="2"
-          ps="3"
-          sideLine="startThick"
-          flex
-          extraClassName="flex-col"
-          italic
-        >
+        <ExampleQuote>
           <span>
             <Trans
               id="vDaD-J" /* @[Research Analyst], what is the recent data on smartphone sales? */
@@ -172,7 +151,7 @@ const promptEditorExamples = [
               id="Kl0972" /* @[Marketing Expert], based on the data, propose a marketing strategy. */
             />
           </span>
-        </Text>
+        </ExampleQuote>
       </>,
     ],
   },
@@ -199,14 +178,7 @@ const promptEditorExamples = [
         </Text>
         <Text ps="3" block>
           <Trans id="frYjym" /* Example: */ />
-          <Text
-            mt="2"
-            ps="3"
-            sideLine="startThick"
-            flex
-            extraClassName="flex-col"
-            italic
-          >
+          <ExampleQuote>
             <Trans
               id="fy8YiF"
               /* I want you to act as an English pronunciation assistant. My first sentence is: <0>{CUSTOM_... */ values={{
@@ -216,7 +188,7 @@ const promptEditorExamples = [
                 0: <Text tone="success" />,
               }}
             />
-          </Text>
+          </ExampleQuote>
         </Text>
       </>,
       <>
@@ -236,14 +208,7 @@ const promptEditorExamples = [
         </Text>
         <Text ps="3" block>
           <Trans id="frYjym" /* Example: */ />
-          <Text
-            mt="2"
-            ps="3"
-            sideLine="startThick"
-            flex
-            extraClassName="flex-col"
-            italic
-          >
+          <ExampleQuote>
             <Trans
               id="CWoc--"
               /* Get all my meetings this week from Google Calendar. Today's date is: <0>{LOCAL_DATE_VARIAB... */ values={{
@@ -253,7 +218,7 @@ const promptEditorExamples = [
                 0: <Text tone="success" />,
               }}
             />
-          </Text>
+          </ExampleQuote>
         </Text>
       </>,
     ],
@@ -356,7 +321,7 @@ function PromptStoreDialogView({ open, setOpen, onSelected }) {
       data-element-id="prompt-store-dialog"
       open={open}
       setOpen={setOpen}
-      max3={true}
+      sevenXlWide={true}
       showCloseButton={false}
       position="top"
     >
@@ -396,8 +361,16 @@ import { Text } from "./components/ui/Text.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
 import { StrokePath } from "./components/ui/StrokePath.jsx";
 import { SvgIcon } from "./components/ui/SvgIcon.jsx";
-import { Button } from "./components/ui/Button.jsx";
-import { Field } from "./components/ui/Field.jsx";
+
+import { DeleteConfirmText } from "./components/text/DeleteConfirmText.jsx";
+import { DeleteIconSlot } from "./components/text/DeleteIconSlot.jsx";
+import { ExampleQuote } from "./components/text/ExampleQuote.jsx";
+import { GrayPillButton } from "./components/buttons/GrayPillButton.jsx";
+import {
+  PromptLibrarySearchInput,
+  PromptSearchIconSlot,
+  PromptUseLabel,
+} from "./SettingsElements.jsx";
 const useDeletedPromptIDs = createPersistedState("useDeletedPromptIDs");
 const usePromptSettings = createPersistedState("usePromptSettings");
 const usePromptLibrarySortBy = createPersistedState("usePromptLibrarySortBy");
@@ -431,10 +404,10 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
   const [showPrompts, setShowPrompts] = useState(false);
   const localePromptStore = getLocalePromptStore(i18n.locale);
   useEffect(() => {
-    const setTimeoutResult = setTimeout(() => {
+    const timeoutID = setTimeout(() => {
       setShowPrompts(true);
     }, 50);
-    return () => clearTimeout(setTimeoutResult);
+    return () => clearTimeout(timeoutID);
   }, []);
   const allPrompts = useMemo(
     () =>
@@ -462,15 +435,15 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
       });
     } else {
       setStoredUserPrompts(
-        userPrompts.map((item) => {
-          if (item.id === promptToToggle.id) {
-            if (item.favoritedAt) {
-              delete item.favoritedAt;
+        userPrompts.map((userPrompt) => {
+          if (userPrompt.id === promptToToggle.id) {
+            if (userPrompt.favoritedAt) {
+              delete userPrompt.favoritedAt;
             } else {
-              item.favoritedAt = new Date();
+              userPrompt.favoritedAt = new Date();
             }
           }
-          return item;
+          return userPrompt;
         }),
       );
     }
@@ -534,19 +507,11 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
           "h-[18px] w-[18px] shrink-0 dark:group-hover/button:text-white transition-all group-disabled/button:text-gray-200 dark:group-disabled/button:text-gray-600 group-disabled/button:select-none",
         )}
       />
-      {text ? (
-        <Text
-          tone="grayQuiet"
-          transition="all"
-          className="group-hover/button:text-black dark:group-hover/button:text-white"
-        >
-          {text}
-        </Text>
-      ) : null}
+      {text ? <PromptUseLabel>{text}</PromptUseLabel> : null}
     </button>
   );
   const Component = ({ prompt }) => (
-    <Button
+    <GrayPillButton
       data-element-id="prompt-library-use-button"
       onClick={() => {
         if (prompt.isOrgPrompt) {
@@ -559,11 +524,11 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
           });
         } else {
           setStoredUserPrompts(
-            userPrompts.map((item) => {
-              if (item.id === prompt.id) {
-                item.lastUsedAt = Date.now();
+            userPrompts.map((userPrompt) => {
+              if (userPrompt.id === prompt.id) {
+                userPrompt.lastUsedAt = Date.now();
               }
-              return item;
+              return userPrompt;
             }),
           );
         }
@@ -578,25 +543,9 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
       style={{
         boxShadow: "rgba(0, 0, 0, 0.10) 0px 1px 1px 0px",
       }}
-      padding="tight"
-      tone="grayQuiet"
-      fill="grayDim"
-      hoverFill="grayStrong"
-      hoverTone="black"
-      rounded="full"
-      weight="medium"
-      transition="all"
-      scale="xs"
-      wrap="nowrap"
-      outlineOffset
-      blockedWhenDisabled
-      ms="auto"
-      outlineColor="blueBright"
-      disabledTone="pale"
-      className="disabled:select-none"
     >
       <Trans id="v5uSXR" /* Use now */ />
-    </Button>
+    </GrayPillButton>
   );
   const getButton = ({ prompt }) =>
     renderButton({
@@ -606,7 +555,7 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
         id: "9UQ730" /* Clone */,
       }),
       onClick: () => {
-        ((promptToCopy) => {
+        const duplicatePrompt = (promptToCopy) => {
           const { title } = promptToCopy;
           const copiedPrompt = {
             ...promptToCopy,
@@ -628,10 +577,11 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
           );
           setStoredUserPrompts([...userPrompts, copiedPrompt]);
           scheduleSync();
-        })(prompt);
+        };
+        duplicatePrompt(prompt);
       },
     });
-  const getButton2 = ({ prompt }) =>
+  const renderEditPromptButton = ({ prompt }) =>
     renderButton({
       elementId: "prompt-library-edit-button",
       icon: EditPencilIcon,
@@ -648,7 +598,7 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
       data-element-key={prompt.id}
       onConfirmed={() => {
         setStoredUserPrompts(
-          userPrompts.filter((item) => item.id !== prompt.id),
+          userPrompts.filter((userPrompt) => userPrompt.id !== prompt.id),
         );
         setDeletedPromptIDs((previousDeletedPromptIDs) => [
           ...previousDeletedPromptIDs,
@@ -659,7 +609,7 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
       tone="error"
       outlineColor="red"
       confirmText={() => (
-        <Text
+        <DeleteConfirmText
           aria-label={sharedI18n._({
             id: "BTpdhg" /* Click to confirm */,
           })}
@@ -667,50 +617,29 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
             id: "BTpdhg" /* Click to confirm */,
           })}
           data-tooltip-id="global"
-          padding="1.5"
-          pull="1.5"
-          scale="sm"
-          weight="medium"
-          block
-          extraClassName="leading-4"
         >
           <Trans id="Aqw8Kb" /* Sure? */ />
-        </Text>
+        </DeleteConfirmText>
       )}
     >
-      <Text
+      <DeleteIconSlot
         data-tooltip-id="global"
         data-tooltip-content={sharedI18n._({
           id: "cnGeoo" /* Delete */,
         })}
-        tone="grayFaint"
-        block
-        padding="1.5"
-        pull="1.5"
-        className="hover:text-red-500 dark:hover:text-red-500"
       >
         <TrashIcon className="h-[18px] w-[18px]" />
-      </Text>
+      </DeleteIconSlot>
     </ConfirmationButton>
   );
   const renderStack = () => (
     <Stack position="relative" fullWidth>
-      <Field
+      <PromptLibrarySearchInput
         data-element-id="prompt-library-search-input"
         type="text"
         placeholder={sharedI18n._({
           id: "9Bfco2" /* Search your prompts */,
         })}
-        text="fine"
-        rounded="lg"
-        padding="y2"
-        fullWidth
-        ps="9"
-        pe="3"
-        fill="zincDeepDark"
-        lineColor="gray300"
-        bordered
-        className="dark:border-gray-700"
         value={searchText}
         onChange={(event) => setSearchText(event.target.value)}
         onKeyDown={(event) => {
@@ -720,18 +649,9 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
           }
         }}
       />
-      <Text
-        layout="row"
-        tone="captionGray"
-        position="absolute"
-        edges="row"
-        ps="3"
-        insetTo="start"
-        justify="center"
-        className="self-center"
-      >
+      <PromptSearchIconSlot>
         <SearchIcon className="w-4 h-4 shrink-0" />
-      </Text>
+      </PromptSearchIconSlot>
     </Stack>
   );
   return (
@@ -743,7 +663,7 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
       renderStack={renderStack}
       setShow={setShow}
       canUseCommunityPrompts={canUseCommunityPrompts}
-      setFlag={setIsPromptStoreDialogOpen}
+      setIsPromptStoreDialogOpen={setIsPromptStoreDialogOpen}
       value={searchText}
       tagSuggestions={tagSuggestions}
       setItems={setSelectedTags}
@@ -759,11 +679,11 @@ function Settings({ usePrompt, orgPrompts, canUseCommunityPrompts }) {
       setPromptItem={setPromptItem}
       i18n={i18n}
       WidthHeightView2={HexagonCircleIcon}
-      WidthHeightView3={WidthHeightView}
+      WidthHeightView={WidthHeightView}
       renderButton={renderButton}
-      ew2={toggleFavorite}
+      toggleFavorite={toggleFavorite}
       getButton={getButton}
-      getButton2={getButton2}
+      renderEditPromptButton={renderEditPromptButton}
       renderConfirmationButton={renderConfirmationButton}
       eI={Component}
       setUserPrompts={setStoredUserPrompts}

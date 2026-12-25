@@ -7,12 +7,12 @@ import { TrashIcon } from "../icons/TrashIcon.jsx";
 import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
 import { LabeledCheckbox } from "../ui/LabeledCheckbox.jsx";
 import { ListLayoutIcon } from "../icons/ListLayoutIcon.jsx";
-import { MoreVerticalIcon } from "../icons/MoreVerticalIcon.jsx";
+
 import { SearchInput } from "../ui/SearchInput.jsx";
 import { ConfirmationButton } from "../ui/ConfirmationButton.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import {
-  messageFWsBTs2,
+  somethingWentWrongMessage,
   SortDescendingIcon,
   ShowCustomParamsIndicatorShowLimitsIndicatorView,
 } from "../Models.jsx";
@@ -35,15 +35,33 @@ import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { InlineRow } from "../components/ui/InlineRow.jsx";
-import { Paragraph } from "../components/ui/Paragraph.jsx";
+
 import { ScreenReaderText } from "../components/ui/ScreenReaderText.jsx";
-import { IconButton } from "../components/ui/IconButton.jsx";
-import { MenuItemButton } from "../components/ui/MenuItemButton.jsx";
+
 import { Dragging as SharedDragging, Handle } from "../Dragging.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
 import { Dropdown } from "../components/ui/Dropdown.jsx";
-import { MenuPanel } from "../components/ui/MenuPanel.jsx";
-import { MenuTrigger } from "../components/ui/MenuTrigger.jsx";
+
+import { BulkActionsTrigger } from "../components/buttons/BulkActionsTrigger.jsx";
+import { CenteredErrorNote } from "../components/layout/CenteredErrorNote.jsx";
+import { ListActionMenuItem } from "../components/buttons/ListActionMenuItem.jsx";
+import { MenuDotsIcon } from "../components/icons/MenuDotsIcon.jsx";
+import { MoreActionsPanel } from "../components/menus/MoreActionsPanel.jsx";
+import { MoreActionsTrigger } from "../components/buttons/MoreActionsTrigger.jsx";
+import { ScrollingMenuPanel } from "../components/menus/ScrollingMenuPanel.jsx";
+import { SelectionCountBadge } from "../components/text/SelectionCountBadge.jsx";
+import {
+  ModelEnabledMark,
+  ModelListItemDetails,
+  ModelListTitle,
+  ModelsListBulkDeleteMenuItem,
+  ModelsListModelItem,
+  ModelsListModelSelect,
+  NewModelTag,
+  ShowingText,
+  SortAZColumn,
+  SortAZSection,
+} from "./ModelListElements.jsx";
 export function ModelList({
   allModels,
   onToggleModelInstalled,
@@ -66,21 +84,19 @@ export function ModelList({
   const [showHandle, setShowHandle] = useState(false);
   const [searchText, setSearchText] = useState("");
   const [showLabeledCheckbox, setShowLabeledCheckbox] = useState(false);
-  const [state, setState] = useState(new Set());
+  const [selectedModelIDs, setSelectedModelIDs] = useState(new Set());
   const [isConfirmingDelete, setIsConfirmingDelete] = useState(false);
   const [ids, setIds] = useState(null);
   const [isDeleting, setIsDeleting] = useState(false);
-  const getAllModelIDs = useMemo(
-    () => allModels.map((allModel) => allModel.id),
+  const allModelIDs = useMemo(
+    () => allModels.map((model) => model.id),
     [showHandle],
   );
-  const filtered = allModels.filter(
-    (allModel) => !allModel.source && !allModel.system,
-  );
+  const filtered = allModels.filter((model) => !model.source && !model.system);
   const items = useMemo(() => {
     if (showLabeledCheckbox) return filterByTitleSearch(filtered, searchText);
     if (showHandle) {
-      const filtered = allModels.filter((allModel) => allModel.installed);
+      const filtered = allModels.filter((model) => model.installed);
       if (ids) {
         filtered.sort(
           (left, right) => ids.indexOf(left.id) - ids.indexOf(right.id),
@@ -91,7 +107,7 @@ export function ModelList({
     return filterByTitleSearch(
       [...allModels].sort(
         (left, right) =>
-          getAllModelIDs.indexOf(left.id) - getAllModelIDs.indexOf(right.id),
+          allModelIDs.indexOf(left.id) - allModelIDs.indexOf(right.id),
       ),
       searchText,
     );
@@ -102,7 +118,7 @@ export function ModelList({
     filtered,
     showHandle,
     ids,
-    getAllModelIDs,
+    allModelIDs,
   ]);
   useEffect(() => {
     let setTimeoutResult;
@@ -115,16 +131,16 @@ export function ModelList({
       };
     }
   }, [isConfirmingDelete]);
-  const size = state.size;
+  const size = selectedModelIDs.size;
   const handleDeleteModels = async () => {
     setIsDeleting(true);
     try {
-      await onDeleteModels([...state]);
-      setState(new Set());
+      await onDeleteModels([...selectedModelIDs]);
+      setSelectedModelIDs(new Set());
       setShowLabeledCheckbox(false);
       setSearchText("");
     } catch (error) {
-      toast.error(i18n._(messageFWsBTs2));
+      toast.error(i18n._(somethingWentWrongMessage));
       console.error("Error while deleting models", error);
     } finally {
       setIsDeleting(false);
@@ -136,15 +152,15 @@ export function ModelList({
     [defaultModel],
   );
   return (
-    <Column fullWidth fullHeight className="max-h-full" gap="4">
+    <SortAZColumn>
       {showHandle ? (
-        <Stack layout="row" align="stretch" justify="end" gap="2">
+        <SortAZSection>
           <ThemedButton
             data-element-id="models-list-sort-by-name-button"
             onClick={() => {
               setIds(
                 allModels
-                  .filter((allModel) => allModel.installed)
+                  .filter((model) => model.installed)
                   .sort((left, right) =>
                     (left.title || "").localeCompare(
                       right.title || "",
@@ -207,7 +223,7 @@ export function ModelList({
           >
             <Trans id="DPfwMq" /* Done */ />
           </ThemedButton>
-        </Stack>
+        </SortAZSection>
       ) : (
         <Stack layout="column" gap="4">
           <CenteredRow gap="1">
@@ -232,77 +248,50 @@ export function ModelList({
               >
                 {({ open }) => (
                   <>
-                    <MenuTrigger
+                    <MoreActionsTrigger
                       data-element-id="models-list-more-actions-menu-button"
-                      greyWhenDisabled="dark"
-                      variant="toolbar"
-                      layout="rowCenter"
-                      rounded="xl"
-                      transition="colors"
-                      box="square"
-                      h="11"
                       fill={open ? "slateGlassStrong" : undefined}
                       disabled={updateModelSettingLoading}
                     >
                       <ScreenReaderText>
                         <Trans id="aR3Jrq" /* Open options */ />
                       </ScreenReaderText>
-                      <MoreVerticalIcon className="w-5 h-5 shrink-0" />
-                    </MenuTrigger>
-                    <MenuPanel
+                      <MenuDotsIcon />
+                    </MoreActionsTrigger>
+                    <MoreActionsPanel
                       data-element-id="models-list-more-actions-menu-items"
                       modal={false}
-                      surface="popup"
-                      placement="end"
-                      rounded="xl"
-                      padding="2"
-                      offset="1"
-                      layer="20"
                     >
                       <MenuItem>
-                        <MenuItemButton
+                        <ListActionMenuItem
                           data-element-id="models-list-reorder-menu-item"
                           onClick={() => {
                             setShowHandle(true);
                             setSearchText("");
                           }}
-                          mutedWhenDisabled
-                          rounded="lg"
-                          layout="rowStart"
-                          gap="2"
-                          scale="base"
-                          padding="md"
-                          disabledFill="hoverClear"
                         >
                           <SortDescendingIcon className="w-5 h-5" />
                           <Text nowrap>
                             <Trans id="toJdZA" /* Reorder */ />
                           </Text>
-                        </MenuItemButton>
+                        </ListActionMenuItem>
                       </MenuItem>
                       <MenuItem>
-                        <MenuItemButton
+                        <ListActionMenuItem
                           data-element-id="models-list-bulk-select-menu-item"
                           onClick={() => {
                             setShowLabeledCheckbox(true);
-                            setState(new Set());
+                            setSelectedModelIDs(new Set());
                           }}
-                          mutedWhenDisabled
-                          rounded="lg"
-                          layout="rowStart"
-                          gap="2"
-                          scale="base"
-                          padding="md"
-                          disabledFill="hoverClear"
                           disabled={!filtered.length}
                         >
                           <ListLayoutIcon className="w-5 h-5" />
                           <Text nowrap>
                             <Trans id="knMzjB" /* Bulk action */ />
                           </Text>
-                        </MenuItemButton>
+                        </ListActionMenuItem>
                       </MenuItem>
-                    </MenuPanel>
+                    </MoreActionsPanel>
                   </>
                 )}
               </Dropdown>
@@ -315,9 +304,9 @@ export function ModelList({
                 checked={size === items.length}
                 onChange={(event) => {
                   if (event.target.checked) {
-                    setState(new Set(items.map((item) => item.id)));
+                    setSelectedModelIDs(new Set(items.map((item) => item.id)));
                   } else {
-                    setState(new Set());
+                    setSelectedModelIDs(new Set());
                   }
                 }}
                 disabled={isDeleting}
@@ -329,64 +318,29 @@ export function ModelList({
                 fullWidth
                 key="bulk-action-menu"
               >
-                <MenuTrigger
+                <BulkActionsTrigger
                   data-element-id="models-list-bulk-action-menu-button"
                   disabled={!size || isDeleting}
-                  greyWhenDisabled="dark"
-                  layout="inlineRow"
-                  tone="strong"
-                  rounded="xl"
-                  gap="2"
-                  fullWidth
-                  padding="iconMd"
-                  wrap="nowrap"
-                  truncate
-                  disabledCursor
-                  fill="slateMist"
-                  group
-                  outlineColor="blue"
-                  py="2.5"
-                  justify="between"
-                  className="dark:bg-white/20"
                 >
                   <InlineRow gap="2" px="2" minZero>
                     <Text truncate>
                       <Trans id="knMzjB" /* Bulk action */ />
                     </Text>
-                    <Text
-                      layout="row"
-                      fill="slateGlassStrong"
-                      scale="sm"
-                      noShrink
-                      rounded="full"
-                      px="1.5"
-                      justify="center"
-                      className="min-w-5 group-disabled:text-neutral-200 h-5 dark:group-disabled:text-neutral-400"
-                    >
+                    <SelectionCountBadge noShrink>
                       <span>{size}</span>
-                    </Text>
+                    </SelectionCountBadge>
                   </InlineRow>
                   <Text padding="0.5">
                     <ChevronDownIcon className="w-5 h-5" />
                   </Text>
-                </MenuTrigger>
-                <MenuPanel
+                </BulkActionsTrigger>
+                <ScrollingMenuPanel
                   data-element-id="models-list-bulk-action-menu-items"
-                  surface="popup"
-                  layout="column"
-                  rounded="xl"
-                  padding="2"
-                  placement="floating"
-                  offset="1"
-                  layer="20"
                   gap="2"
-                  scroll="hidden"
-                  maxHeight="list"
-                  className="custom-scrollbar w-[220px]"
                 >
                   <MenuItem>
                     {({ focus }) => (
-                      <IconButton
+                      <ModelsListBulkDeleteMenuItem
                         data-element-id="models-list-bulk-delete-menu-item"
                         onClickCapture={(event) => {
                           if (isConfirmingDelete) handleDeleteModels();
@@ -395,12 +349,6 @@ export function ModelList({
                             setIsConfirmingDelete(true);
                           }
                         }}
-                        rounded="lg"
-                        layout="row"
-                        gap="2"
-                        transition="colors"
-                        tone="red"
-                        fadedWhenDisabled
                         className={joinClassNames(
                           "hover:bg-red-600 active:bg-red-600/25",
                           focus ? "bg-red-600 text-white" : "text-red-500",
@@ -418,16 +366,16 @@ export function ModelList({
                             <Trans id="cnGeoo" /* Delete */ />
                           )}
                         </span>
-                      </IconButton>
+                      </ModelsListBulkDeleteMenuItem>
                     )}
                   </MenuItem>
-                </MenuPanel>
+                </ScrollingMenuPanel>
               </Dropdown>
               <SidebarThemedIconButton
                 data-element-id="models-list-bulk-action-close-button"
                 onClick={() => {
                   setShowLabeledCheckbox(false);
-                  setState(new Set());
+                  setSelectedModelIDs(new Set());
                 }}
                 icon={CloseIcon}
                 followSidebarTheme={false}
@@ -438,18 +386,18 @@ export function ModelList({
         </Stack>
       )}
       {searchText && items.length === 0 ? (
-        <Stack textSize="sm" my="4" antialiased textAlign="center" tone="body">
+        <CenteredErrorNote antialiased tone="body">
           <Trans id="N89cp7" /* No models found for */ />
           {' "'}
           {searchText}"
-        </Stack>
+        </CenteredErrorNote>
       ) : null}
       {items.length > 0 ? (
-        <Paragraph tone="body" scale="xs" antialiased className="-mb-1">
+        <ShowingText>
           <Trans id="g7jwTg" /* Showing */ /> {items.length}{" "}
           <Trans id="BwJKBw" /* of */ /> {allModels.length}{" "}
           <Trans id="1SZ1vp" /* models */ />
-        </Paragraph>
+        </ShowingText>
       ) : null}
       <SharedDragging
         onDragEnd={({ active, over }) => {
@@ -460,11 +408,7 @@ export function ModelList({
         }}
       >
         <SortableContext items={items} strategy={verticalListSortingStrategy}>
-          <Stack
-            overflow="yAuto"
-            minHeightZero
-            scrollbar
-            growWide
+          <ModelListItemDetails
             space={showHandle ? "2" : undefined}
             className={joinClassNames(className)}
           >
@@ -499,19 +443,13 @@ export function ModelList({
                           : {})}
                       >
                         <LazyRenderContainer minHeight={56}>
-                          <Row
+                          <ModelsListModelItem
                             data-element-id="models-list-model-item"
                             data-element-key={modelInfo.id}
-                            gap="4"
-                            position="relative"
-                            rounded="xl"
-                            px="2"
-                            py="1"
-                            transition="all"
                             className={joinClassNames(
                               itemClassName,
                               showLabeledCheckbox
-                                ? state.has(modelInfo.id)
+                                ? selectedModelIDs.has(modelInfo.id)
                                   ? "bg-slate-900/20 dark:bg-white/20"
                                   : "hover:bg-gray-100 text-gray-900 dark:text-white dark:hover:bg-zinc-900"
                                 : showHandle
@@ -526,22 +464,24 @@ export function ModelList({
                                 data-element-id="models-list-model-checkbox"
                                 id={`checkbox-${modelInfo.id}`}
                                 type="checkbox"
-                                checked={state.has(modelInfo.id)}
+                                checked={selectedModelIDs.has(modelInfo.id)}
                                 containerClassName="relative z-10"
                                 onChange={() => {
-                                  setState((previousState) => {
-                                    const set = new Set(previousState);
+                                  setSelectedModelIDs((previousState) => {
+                                    const previousStateSet = new Set(
+                                      previousState,
+                                    );
                                     if (previousState.has(modelInfo.id)) {
-                                      set.delete(modelInfo.id);
+                                      previousStateSet.delete(modelInfo.id);
                                     } else {
-                                      set.add(modelInfo.id);
+                                      previousStateSet.add(modelInfo.id);
                                     }
-                                    return set;
+                                    return previousStateSet;
                                   });
                                 }}
                               />
                             ) : null}
-                            <Stack
+                            <ModelsListModelSelect
                               data-element-id="models-list-model-select-button"
                               role="button"
                               onClick={() => {
@@ -549,13 +489,6 @@ export function ModelList({
                                   onModelSelected(modelInfo);
                                 }
                               }}
-                              antialiased
-                              py="2"
-                              className="-my-1"
-                              position="relative"
-                              extraClassName="z-10"
-                              minZero
-                              fullWidth
                             >
                               <Row gap="2">
                                 <ModelAndProviderIcons
@@ -570,46 +503,23 @@ export function ModelList({
                                   className={joinClassNames()}
                                 >
                                   <Row align="start" gap="1">
-                                    <Text
-                                      title={modelInfo.title}
-                                      minZero
-                                      breakWords
-                                      lineClamp="2"
-                                      scale="sm"
-                                      weight="semibold"
-                                      tone="strong"
-                                      extraClassName="transition-colors"
-                                    >
+                                    <ModelListTitle title={modelInfo.title}>
                                       {modelInfo.title}
-                                    </Text>
+                                    </ModelListTitle>
                                     {matches ? (
-                                      <Text
-                                        noShrink
-                                        leading="5"
-                                        scale="xs"
-                                        weight="semibold"
-                                        extraClassName="text-green-500"
-                                      >
+                                      <NewModelTag>
                                         <Trans id="p6NueD" /* NEW */ />
-                                      </Text>
+                                      </NewModelTag>
                                     ) : null}
                                     {getDefaultModel.includes(modelInfo.id) ? (
-                                      <InlineRow
-                                        mt="0.5"
-                                        noShrink
-                                        padding="0.5"
-                                        tone="white"
-                                        fill="greenStrong"
-                                        className="dark:bg-green-500"
-                                        rounded="full"
-                                        extraClassName="justify-center"
+                                      <ModelEnabledMark
                                         data-tooltip-id="global"
                                         data-tooltip-content={translate({
                                           id: "OtTlfU" /* Default model */,
                                         })}
                                       >
                                         <CheckIcon className="w-2.5 h-2.5" />
-                                      </InlineRow>
+                                      </ModelEnabledMark>
                                     ) : null}
                                   </Row>
                                   <Row gap="2">
@@ -629,7 +539,7 @@ export function ModelList({
                                   </Row>
                                 </Column>
                               </Row>
-                            </Stack>
+                            </ModelsListModelSelect>
                             <Row
                               position="relative"
                               spaceX="2"
@@ -673,7 +583,7 @@ export function ModelList({
                                 />
                               ) : null}
                             </Row>
-                          </Row>
+                          </ModelsListModelItem>
                         </LazyRenderContainer>
                       </div>
                     )}
@@ -681,9 +591,9 @@ export function ModelList({
                 );
               })}
             </Column>
-          </Stack>
+          </ModelListItemDetails>
         </SortableContext>
       </SharedDragging>
-    </Column>
+    </SortAZColumn>
   );
 }

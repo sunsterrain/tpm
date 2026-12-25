@@ -1,15 +1,15 @@
 import { useEffect, useState } from "react";
 export function AnimatedEllipsis() {
-  const [text, setText] = useState("...");
+  const [dots, setDots] = useState("...");
   useEffect(() => {
-    const setIntervalResult = setInterval(() => {
-      if (text.length === 3) {
-        setText("");
+    const intervalID = setInterval(() => {
+      if (dots.length === 3) {
+        setDots("");
       } else {
-        setText(text + ".");
+        setDots(dots + ".");
       }
     }, 200);
-    return () => clearInterval(setIntervalResult);
-  }, [text]);
-  return <span>{text}</span>;
+    return () => clearInterval(intervalID);
+  }, [dots]);
+  return <span>{dots}</span>;
 }

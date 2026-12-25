@@ -5,19 +5,20 @@ import { Trans } from "@lingui/react";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { Row } from "../../components/ui/Row.jsx";
 import { ActionButton } from "../../components/ui/ActionButton.jsx";
-import { TextAreaField } from "../../components/ui/TextAreaField.jsx";
+
+import { JsonEditorText } from "./JsonEditorTextareaElements.jsx";
 export function JsonEditorTextarea({
   defaultValue,
   onChange,
   jsonObjectOnly = false,
 }) {
-  const [defaultValue2, setDefaultValue2] = useState(defaultValue);
-  const matches = defaultValue2 !== defaultValue;
+  const [inputText, setInputText] = useState(defaultValue);
+  const matches = inputText !== defaultValue;
   const isMissing =
     !jsonObjectOnly ||
     (() => {
       try {
-        const parsed = JSON.parse(defaultValue2);
+        const parsed = JSON.parse(inputText);
         if (typeof parsed != "object" || Array.isArray(parsed)) return false;
         return true;
       } catch (error) {
@@ -36,34 +37,25 @@ export function JsonEditorTextarea({
           <Trans id="TlBnce" /* Content must be a valid JSON object */ />
         </Stack>
       ) : null}
-      <TextAreaField
+      <JsonEditorText
         data-element-id="json-editor-textarea"
         type="text"
         placeholder={'{ "max_tokens": 1000 }'}
-        padding="rowTight"
-        rounded="md"
-        layout="none"
-        fullWidth
-        fill="zincDark"
-        lifted
-        bordered
-        scaleSm="sm"
-        disabledTone="gray"
         className={
           matches
             ? "border-orange-500 dark:border-orange-900/20 focus:ring-orange-500 focus:border-orange-500 "
             : "border-gray-300 dark:border-white/20 focus:ring-blue-500 focus:border-blue-500 "
         }
-        value={defaultValue2}
+        value={inputText}
         autoComplete="off"
-        onChange={(event) => setDefaultValue2(event.target.value)}
+        onChange={(event) => setInputText(event.target.value)}
       />
       {matches ? (
         <Row justify="start" gap="2" my="2">
           <ActionButton
             data-element-id="json-editor-save-button"
             onClick={() => {
-              onChange(defaultValue2);
+              onChange(inputText);
             }}
             type="submit"
             variant="success"
@@ -77,7 +69,7 @@ export function JsonEditorTextarea({
           <ActionButton
             data-element-id="json-editor-discard-button"
             onClick={() => {
-              setDefaultValue2(defaultValue);
+              setInputText(defaultValue);
             }}
             type="submit"
             variant="danger"

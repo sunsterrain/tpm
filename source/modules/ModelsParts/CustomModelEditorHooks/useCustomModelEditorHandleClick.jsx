@@ -1,7 +1,10 @@
 import { useRef, useState } from "react";
 import { v4 as uuidv4 } from "uuid";
 import { parameterGroups } from "../../ChatUtilities.jsx";
-import { messageFWsBTs, mapOpenRouterModel } from "../../Models.jsx";
+import {
+  somethingWentWrongMessage,
+  mapOpenRouterModel,
+} from "../../Models.jsx";
 import "../../providers/GeminiRequestAdapter.jsx";
 import "../CustomModelEditorHandlers/probeModelCapabilities.jsx";
 import "../CustomModelEditorHandlers/importModelJson.jsx";
@@ -22,7 +25,9 @@ export function useCustomModelEditorHandleClick({
   showPricingInput,
   showProxyOptions,
 }) {
-  const [state, setState] = useState(customModel?.id || uuidv4());
+  const [customModelID, setCustomModelID] = useState(
+    customModel?.id || uuidv4(),
+  );
   const [modelTitle, setModelTitle] = useState(customModel?.title || "");
   const [customModelDescription, setCustomModelDescription] = useState(
     customModel?.description || "",
@@ -35,7 +40,7 @@ export function useCustomModelEditorHandleClick({
   const [modelID, setModelID] = useState(customModel?.modelID || "");
   const [apiType, setApiType] = useState(customModel?.apiType || "openai");
   const [useProxy, setUseProxy] = useState(customModel?.useProxy ?? false);
-  const [text, setText] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
   const filtered =
     customModel?.headerRows?.filter(
       (headerRow) => headerRow.isAuthHeader === true,
@@ -58,7 +63,7 @@ export function useCustomModelEditorHandleClick({
         ? "aws-credentials"
         : "api-key-header",
   );
-  const [filtered3, setFiltered3] = useState(
+  const [filtered3, setFiltered] = useState(
     filtered.length > 0
       ? filtered
       : [
@@ -96,7 +101,7 @@ export function useCustomModelEditorHandleClick({
   const [providerTools, setProviderTools] = useState(
     customModel?.providerTools || [],
   );
-  const [enabled, setEnabled] = useState(
+  const [usesTypingMindProxy, setUsesTypingMindProxy] = useState(
     customModel?.useTypingMindProxy ?? false,
   );
   const [proxyExpiryHours, setProxyExpiryHours] = useState(
@@ -125,9 +130,11 @@ export function useCustomModelEditorHandleClick({
   });
   const getParameterGroup = (apiType) =>
     parameterGroups[apiType] || parameterGroups.global;
-  const enabled22 =
+  const isAutoCheckInitiallyOn =
     !customModel || (customModel?.capabilitiesAutoCheck ?? false);
-  const [enabled2, setEnabled2] = useState(enabled22);
+  const [capabilitiesAutoCheck, setCapabilitiesAutoCheck] = useState(
+    isAutoCheckInitiallyOn,
+  );
   const [supportedParameters, setSupportedParameters] = useState(
     customModel?.supportedParameters || getParameterGroup(apiType) || [],
   );
@@ -137,30 +144,30 @@ export function useCustomModelEditorHandleClick({
     result: null,
   });
   const divRef = useRef(null);
-  const isMissing = !!customModel;
+  const isExistingModel = !!customModel;
   const {
-    callback5: hasAWSCredentials,
+    hasAWSCredentials,
     handleProbeModelCapabilities,
     handleImportModelJson,
-    filtered2,
+    tabList,
     customModelTestingOptions,
   } = useCustomModelTesting({
     _,
     getParameterGroup,
     el: modelTitle,
-    enabled,
-    enabled2,
+    enabled: usesTypingMindProxy,
+    capabilitiesAutoCheck,
     error,
     i18n,
     modelPricingEntry,
     runTestFromServer,
-    setRecord2: setResponse,
-    setText,
-    setText2: setSelectedTabID,
+    setResponse,
+    setText: setErrorMessage,
+    setSelectedTabID,
     showPricingInput,
     showProxyOptions,
     src,
-    state,
+    state: customModelID,
     visionSupported,
     pdfSupported,
     externalImageURLSupported,
@@ -169,51 +176,51 @@ export function useCustomModelEditorHandleClick({
     thinkingSupported,
     promptCachingSupported,
     providerTools,
-    state18: proxyExpiryHours,
+    proxyExpiryHours,
     id,
     endpoint,
     supportedParameters,
     apiType,
     filteredHeaderRows,
     bodyRows,
-    state7: authType,
+    authType,
     filtered: filtered3,
     pluginSupported,
     customModelDescription,
     contextLength,
     modelID,
-    value5: jsonText,
+    jsonText,
   });
   const handleSaveCustomModel = (customModelTestingOptions) =>
     saveCustomModel(
       {
         _,
-        callback2: setModelTitle,
+        setModelTitle,
         getParameterGroup,
-        callback5: hasAWSCredentials,
+        hasAWSCredentials,
         el: modelTitle,
-        enabled22,
-        isMissing,
+        isAutoCheckInitiallyOn,
+        isExistingModel,
         onAdd,
         onClose,
         onUpdate,
-        setEnabled,
-        setEnabled2,
+        setEnabled: setUsesTypingMindProxy,
+        setCapabilitiesAutoCheck,
         setRecord: setModelPricingEntry,
         setSrc,
-        setState,
-        setState12: setExternalImageURLSupported,
-        setState18: setProxyExpiryHours,
-        setState2: setEndpoint,
-        setState20: setSupportedParameters,
-        setState3: setApiType,
-        setState4: setUseProxy,
-        setState5: setFilteredHeaderRows,
-        setState6: setBodyRows,
-        setText,
-        setValue2: setCustomModelDescription,
-        setValue3: setContextLength,
-        setValue4: setModelID,
+        setState: setCustomModelID,
+        setExternalImageURLSupported,
+        setProxyExpiryHours,
+        setEndpoint,
+        setSupportedParameters,
+        setApiType,
+        setUseProxy,
+        setFilteredHeaderRows,
+        setBodyRows,
+        setText: setErrorMessage,
+        setCustomModelDescription,
+        setContextLength,
+        setModelID,
         id,
         endpoint,
         apiType,
@@ -223,52 +230,52 @@ export function useCustomModelEditorHandleClick({
     );
   const handleSaveCustomModel2 = async () => {
     setLocked(true);
-    setText("");
+    setErrorMessage("");
     try {
       const customModelTestingOptions = await handleImportModelJson();
       await handleSaveCustomModel(customModelTestingOptions);
     } catch (error) {
       console.error(error);
-      setText(error.message || i18n._(messageFWsBTs));
+      setErrorMessage(error.message || i18n._(somethingWentWrongMessage));
     } finally {
       setLocked(false);
     }
   };
   const handleTestCustomModel = () =>
     testCustomModel({
-      callback7: handleProbeModelCapabilities,
-      callback9: handleImportModelJson,
+      probeCapabilities: handleProbeModelCapabilities,
+      importModelInfo: handleImportModelJson,
       divRef,
       i18n,
       setLocked,
-      setRecord2: setResponse,
-      setState10: setVisionSupported,
-      setState11: setPdfSupported,
-      setState12: setExternalImageURLSupported,
-      setState13: setSystemMessageSupported,
-      setState14: setStreamOutputSupported,
-      setState15: setThinkingSupported,
-      setState16: setPromptCachingSupported,
-      setState17: setProviderTools,
-      setState20: setSupportedParameters,
-      setState9: setPluginSupported,
-      setText,
-      setText2: setSelectedTabID,
+      setResponse,
+      setVisionSupported,
+      setPdfSupported,
+      setExternalImageURLSupported,
+      setSystemMessageSupported,
+      setStreamOutputSupported,
+      setThinkingSupported,
+      setPromptCachingSupported,
+      setProviderTools,
+      setSupportedParameters,
+      setPluginSupported,
+      setText: setErrorMessage,
+      setSelectedTabID,
     });
   const handleSaveCustomModel3 = async () => {
     setLocked(true);
-    setText("");
+    setErrorMessage("");
     try {
       await handleSaveCustomModel(customModelTestingOptions);
     } catch (error) {
       console.error(error);
-      setText(error.message || i18n._(messageFWsBTs));
+      setErrorMessage(error.message || i18n._(somethingWentWrongMessage));
     } finally {
       setLocked(false);
     }
   };
   const testOrSaveCustomModel = async () => {
-    if (id === "input-manually" && enabled2) {
+    if (id === "input-manually" && capabilitiesAutoCheck) {
       if (response.status === "completed") {
         await handleSaveCustomModel3();
       } else {
@@ -280,7 +287,7 @@ export function useCustomModelEditorHandleClick({
   };
   const handleClick = async () => {
     setIsDisabled(true);
-    setText("");
+    setErrorMessage("");
     try {
       const response = await fetch("https://openrouter.ai/api/v1/models/user", {
         method: "GET",
@@ -290,7 +297,7 @@ export function useCustomModelEditorHandleClick({
         },
       });
       if (response.status === 401 || response.status === 403) {
-        setText(
+        setErrorMessage(
           _({
             id: "zEycHG" /* Invalid API key. Please check your API key and try again. */,
           }),
@@ -299,11 +306,13 @@ export function useCustomModelEditorHandleClick({
       }
       if (response.status >= 400) {
         const responseData = await response.json();
-        setText(responseData.userMessage || i18n._(messageFWsBTs));
+        setErrorMessage(
+          responseData.userMessage || i18n._(somethingWentWrongMessage),
+        );
         return;
       }
       if (!response.ok) {
-        setText(i18n._(messageFWsBTs));
+        setErrorMessage(i18n._(somethingWentWrongMessage));
         return;
       }
       const mapped = ((await response.json()).data || []).map(
@@ -312,7 +321,7 @@ export function useCustomModelEditorHandleClick({
       setModels(mapped);
       setSelectedOrModels([]);
     } catch (error) {
-      setText(i18n._(messageFWsBTs));
+      setErrorMessage(i18n._(somethingWentWrongMessage));
       console.error("or test failed", error);
     } finally {
       setIsDisabled(false);
@@ -320,57 +329,57 @@ export function useCustomModelEditorHandleClick({
   };
   return {
     handleSaveCustomModel: handleSaveCustomModel2,
-    callback14: testOrSaveCustomModel,
-    callback2: setModelTitle,
+    testOrSaveCustomModel,
+    setModelTitle,
     getParameterGroup,
     divRef,
     el: modelTitle,
-    enabled,
-    enabled2,
-    enabled22,
-    filtered2,
-    flag2: isAddingModels,
+    enabled: usesTypingMindProxy,
+    capabilitiesAutoCheck,
+    isAutoCheckInitiallyOn,
+    tabList,
+    isAddingModels,
     handleClick,
     isDisabled,
-    isMissing,
+    isExistingModel,
     models,
     modelPricingEntry,
     response,
     selectedOrModels,
-    setEnabled,
-    setEnabled2,
-    setFlag2: setIsAddingModels,
+    setEnabled: setUsesTypingMindProxy,
+    setCapabilitiesAutoCheck,
+    setIsAddingModels,
     setModels,
     setRecord: setModelPricingEntry,
-    setRecord2: setResponse,
+    setResponse,
     setSelectedOrModels,
     setSrc,
-    setState10: setVisionSupported,
-    setState11: setPdfSupported,
-    setState12: setExternalImageURLSupported,
-    setState13: setSystemMessageSupported,
-    setState14: setStreamOutputSupported,
-    setState15: setThinkingSupported,
-    setState16: setPromptCachingSupported,
-    setState17: setProviderTools,
-    setState18: setProxyExpiryHours,
-    setState19: setId,
-    setState2: setEndpoint,
-    setState20: setSupportedParameters,
-    setState3: setApiType,
-    setState4: setUseProxy,
-    setState5: setFilteredHeaderRows,
-    setState6: setBodyRows,
-    setState7: setAuthType,
-    setState8: setFiltered3,
-    setState9: setPluginSupported,
-    setText,
-    setText2: setSelectedTabID,
-    setValue2: setCustomModelDescription,
-    setValue3: setContextLength,
-    setValue4: setModelID,
-    setValue5: setJsonText,
-    setValue6: setOpenRouterAPIKey,
+    setVisionSupported,
+    setPdfSupported,
+    setExternalImageURLSupported,
+    setSystemMessageSupported,
+    setStreamOutputSupported,
+    setThinkingSupported,
+    setPromptCachingSupported,
+    setProviderTools,
+    setProxyExpiryHours,
+    setId,
+    setEndpoint,
+    setSupportedParameters,
+    setApiType,
+    setUseProxy,
+    setFilteredHeaderRows,
+    setBodyRows,
+    setAuthType,
+    setFiltered,
+    setPluginSupported,
+    setText: setErrorMessage,
+    setSelectedTabID,
+    setCustomModelDescription,
+    setContextLength,
+    setModelID,
+    setJsonText,
+    setOpenRouterAPIKey,
     src,
     visionSupported,
     pdfSupported,
@@ -380,22 +389,22 @@ export function useCustomModelEditorHandleClick({
     thinkingSupported,
     promptCachingSupported,
     providerTools,
-    state18: proxyExpiryHours,
+    proxyExpiryHours,
     id,
     endpoint,
     supportedParameters,
     apiType,
     filteredHeaderRows,
     bodyRows,
-    state7: authType,
+    authType,
     filtered: filtered3,
     pluginSupported,
-    text,
-    id2: selectedTabID,
+    text: errorMessage,
+    selectedTabID,
     customModelDescription,
     contextLength,
     modelID,
-    value5: jsonText,
-    value6: openRouterAPIKey,
+    jsonText,
+    openRouterAPIKey,
   };
 }

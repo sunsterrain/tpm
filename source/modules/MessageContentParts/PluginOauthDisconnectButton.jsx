@@ -1,5 +1,8 @@
 import { ConfirmationButton } from "../ui/ConfirmationButton.jsx";
-import { usePluginOAuthTokens, messageLkE00_ } from "../MessageContent.jsx";
+import {
+  usePluginOAuthTokens,
+  tryAgainLaterMessage,
+} from "../MessageContent.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { toast } from "react-hot-toast";
 import { useEffect, useState } from "react";
@@ -23,13 +26,13 @@ export function PluginOauthDisconnectButton({ plugin }) {
           },
         );
         if (!response.ok) {
-          toast.error(i18n._(messageLkE00_));
+          toast.error(i18n._(tryAgainLaterMessage));
           return;
         }
         const responseData = await response.json();
         setIsConnected(responseData?.authenticated);
       } catch (error) {
-        toast.error(i18n._(messageLkE00_));
+        toast.error(i18n._(tryAgainLaterMessage));
         console.error(error);
       } finally {
         setIsDisabled(false);

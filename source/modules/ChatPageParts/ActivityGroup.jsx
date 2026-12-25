@@ -31,15 +31,15 @@ export function ActivityGroup({
     const minutes = Math.floor(number / 60);
     duration = `${minutes}m ${number % 60}s`;
   }
-  const matches2 = group.parts.length === 0;
+  const hasNoParts = group.parts.length === 0;
   const isMissing =
-    !matches2 && group.parts.every((part) => part.renderOnly === "thinking");
+    !hasNoParts && group.parts.every((part) => part.renderOnly === "thinking");
   const part = group.parts.at(-1);
-  const matches3 = part?.renderOnly === "thinking";
+  const isThinking = part?.renderOnly === "thinking";
   const active =
     group.active &&
-    !matches3 &&
-    !matches2 &&
+    !isThinking &&
+    !hasNoParts &&
     part?.renderOnly !== "provider-tools";
   let toolCall = null;
   if (active) {
@@ -56,7 +56,7 @@ export function ActivityGroup({
   const matches4 =
     typeof task_description == "string" && task_description.trim().length > 0;
   const activityTitle = group.active
-    ? matches2 || matches3
+    ? hasNoParts || isThinking
       ? _({
           id: "-VqsyR" /* Thinking… */,
         })

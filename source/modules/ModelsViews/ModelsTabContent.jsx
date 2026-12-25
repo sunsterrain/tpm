@@ -11,25 +11,34 @@ import { v4 as uuidv4 } from "uuid";
 import { i18n } from "@lingui/core";
 import { ProviderSettings } from "../ProviderSettings.jsx";
 import { AppDialog } from "../Dialog.jsx";
-import { ContainerBox } from "../components/ui/ContainerBox.jsx";
+
 import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
-import { Row } from "../components/ui/Row.jsx";
+
 import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { Heading } from "../components/ui/Heading.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
 import { Box } from "../components/ui/Box.jsx";
+import { WideScreenPlaceholder } from "../components/layout/WideScreenPlaceholder.jsx";
+import {
+  ModelSettingsScrollArea,
+  ModelsBackButton,
+  ModelsTabColumn,
+  ModelsTabContentFrame,
+  ModelsTabIntroduction,
+  ParametersRow,
+} from "./ModelsTabContentElements.jsx";
 export function ModelsTabContent({
   isChatFeatureEnabledResult,
-  setFlag: _,
+  setIsAppDialogOpen: _,
   tabList,
   selectedTab,
   setSelectedTab,
   selectedModelID,
   setSelectedModelID,
   managed,
-  getProviders: $10,
+  getProviders,
   selectedProviderID,
   setSelectedProviderID,
   modelsCountByProviderID,
@@ -38,19 +47,19 @@ export function ModelsTabContent({
   checkProviderConfigured,
   handlePatchSettings,
   handleTestSettings,
-  defaultModel2: defaultModel,
+  defaultModel,
   getTotal,
   setUserInstalledModelIDs,
   setCustomModels,
   modelsWithCustomParams,
   setCustomModel,
   customModels,
-  setDefaultModel2: setDefaultModel,
-  modelsSettings2: modelsSettings,
-  setModelsSettings2: setModelsSettings,
+  setDefaultModel,
+  modelsSettings,
+  setModelsSettings,
   allModels,
   enforceDefaultModel,
-  isChatFeatureEnabledResult2,
+  canEditModelParameters,
   ModelInfoView,
   getModelInfo,
   serverHostConfig,
@@ -58,14 +67,7 @@ export function ModelsTabContent({
   customModel,
 }) {
   return (
-    <ContainerBox
-      data-element-id="models-tab-content"
-      pt="6"
-      pb="4"
-      px="4"
-      className="h-[calc(100svh-var(--workspace-height))] sm:h-[100svh]"
-      overflow="auto"
-    >
+    <ModelsTabContentFrame data-element-id="models-tab-content">
       <Column gap="4" className="sm:h-full">
         <Stack space="2">
           <div>
@@ -89,11 +91,11 @@ export function ModelsTabContent({
                 ) : null}
               </div>
             </SplitRow>
-            <Box tone="body" textSize="sm" mt="2" mtSm="0" ps="2">
+            <ModelsTabIntroduction>
               <Trans
                 id="V7tkSw" /* Manage your models and add custom models */
               />
-            </Box>
+            </ModelsTabIntroduction>
           </div>
           <TabBar
             data-element-id="models-tab-list"
@@ -103,21 +105,14 @@ export function ModelsTabContent({
           />
         </Stack>
         {selectedTab?.id === "model-list" ? (
-          <Column
-            growWide
-            className="lg:flex-row"
-            gap="6"
-            minHeightZero
-            fullWidth
-          >
+          <ModelsTabColumn>
             {selectedModelID ? (
-              <ThemedButton
+              <ModelsBackButton
                 data-element-id="models-back-button"
                 theme="transparent"
                 size="size10"
                 fitWidth
                 noShrink
-                className="@[780px]:hidden flex dark:text-white dark:hover:bg-white/20 dark:active:bg-white/25"
                 onClick={() => {
                   setSelectedModelID(null);
                 }}
@@ -126,7 +121,7 @@ export function ModelsTabContent({
                 <span>
                   <Trans id="TRmeuY" /* Back to model list */ />
                 </span>
-              </ThemedButton>
+              </ModelsBackButton>
             ) : null}
             {managed ? null : (
               <aside
@@ -136,7 +131,7 @@ export function ModelsTabContent({
                 )}
               >
                 <ProviderSettingsProviderList
-                  providers={$10}
+                  providers={getProviders}
                   selectedProviderID={selectedProviderID}
                   onSelectProvider={setSelectedProviderID}
                   modelsCountByProviderID={modelsCountByProviderID}
@@ -151,7 +146,7 @@ export function ModelsTabContent({
                 />
               </aside>
             )}
-            <Row gap="6" growWide minHeightZero fullWidth align="none">
+            <ParametersRow>
               <Column
                 fullWidth
                 fullHeight
@@ -321,12 +316,12 @@ export function ModelsTabContent({
                     }
                   }}
                   modelInfo={allModels.find(
-                    (allModel) => allModel.id === selectedModelID,
+                    (model) => model.id === selectedModelID,
                   )}
                   showModelPricing={!managed}
                   enforceDefaultModel={enforceDefaultModel}
                   extraTabs={
-                    isChatFeatureEnabledResult2
+                    canEditModelParameters
                       ? [
                           {
                             id: "parameters",
@@ -347,15 +342,7 @@ export function ModelsTabContent({
                   key={selectedModelID}
                 />
               ) : (
-                <Stack
-                  hidden
-                  className="@[780px]:flex flex-col"
-                  align="center"
-                  justify="center"
-                  gap="2"
-                  fullWidth
-                  mx="auto"
-                >
+                <WideScreenPlaceholder className="@[780px]:flex flex-col">
                   <Box squareAspect w="20" className="dark:opacity-80">
                     <img src="/assets/modellist-icon.webp" />
                   </Box>
@@ -364,10 +351,10 @@ export function ModelsTabContent({
                       id="yJwuqX" /* Select a model to view its settings */
                     />
                   </Paragraph>
-                </Stack>
+                </WideScreenPlaceholder>
               )}
-            </Row>
-          </Column>
+            </ParametersRow>
+          </ModelsTabColumn>
         ) : null}
         {selectedTab?.id !== "api-keys" || managed ? null : (
           <div className="max-w-3xl">
@@ -377,9 +364,9 @@ export function ModelsTabContent({
           </div>
         )}
         {selectedTab?.id === "global-settings" ? (
-          <Box pxSm="4" scrollbar className="sm:h-full sm:overflow-y-auto">
+          <ModelSettingsScrollArea>
             <GlobalModelSettings />
-          </Box>
+          </ModelSettingsScrollArea>
         ) : null}
       </Column>
       <AppDialog
@@ -388,7 +375,7 @@ export function ModelsTabContent({
         open={isAppDialogOpen}
         setOpen={_}
         showCloseButton={false}
-        max2={true}
+        fiveXlWide={true}
       >
         <CustomModelEditor
           onAdd={(event) => {
@@ -411,7 +398,7 @@ export function ModelsTabContent({
         open={customModel !== null}
         setOpen={() => setCustomModel(null)}
         showCloseButton={false}
-        max2={true}
+        fiveXlWide={true}
       >
         {customModel ? (
           <div>
@@ -433,6 +420,6 @@ export function ModelsTabContent({
           </div>
         ) : null}
       </AppDialog>
-    </ContainerBox>
+    </ModelsTabContentFrame>
   );
 }

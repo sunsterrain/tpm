@@ -18,7 +18,7 @@ export const buildSkillPluginFunctions = (filtered) => {
   if (!Array.isArray(filtered) || filtered.length === 0) return null;
   const names = getNames(filtered);
   const list = getNames(filtered.filter(hasSkillResources));
-  const items = [
+  const pluginFunctions = [
     {
       id: "fn_load_skill",
       name: "Load skill",
@@ -43,7 +43,7 @@ export const buildSkillPluginFunctions = (filtered) => {
     },
   ];
   if (list.length > 0) {
-    items.push({
+    pluginFunctions.push({
       id: "fn_read_skill_resource",
       name: "Read skill resource",
       implementationType: "tm_internal",
@@ -82,6 +82,6 @@ export const buildSkillPluginFunctions = (filtered) => {
     internalPlugin: true,
     hideUsageInUserConversation: true,
     userSettings: [],
-    pluginFunctions: items,
+    pluginFunctions,
   };
 };

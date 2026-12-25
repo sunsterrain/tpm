@@ -1,14 +1,15 @@
 import { useMemo, useState } from "react";
 import { Trans } from "@lingui/react";
-import { Stack } from "../components/ui/Stack.jsx";
-import { SelectField } from "../components/ui/SelectField.jsx";
+
 import { Box } from "../components/ui/Box.jsx";
+import { InsetSelectField } from "../components/fields/InsetSelectField.jsx";
+import { SelectHint } from "../components/layout/SelectHint.jsx";
 export function SettingsInternalPromptsSideChatModelSelect({
   modelOptions,
   initialValues,
   onUpdate,
 }) {
-  const [state, setState] = useState(initialValues?.model || "");
+  const [inputText, setInputText] = useState(initialValues?.model || "");
   const modelTitlesByID = useMemo(
     () =>
       Object.fromEntries(
@@ -21,21 +22,17 @@ export function SettingsInternalPromptsSideChatModelSelect({
       <Box tone="strong" textSize="sm" weight="medium">
         <Trans id="GT89Hv" /* Model for side chat (Ask...) */ />
       </Box>
-      <Stack mt="1" tone="soft" textSize="xs" fullWidth>
+      <SelectHint>
         <Trans
           id="jkzfTH" /* The model used when you select text in a chat and click "Ask...". By default, side chats u... */
         />
-      </Stack>
-      <SelectField
+      </SelectHint>
+      <InsetSelectField
         data-element-id="settings-internal-prompts-side-chat-model-select"
-        variant="insetSelect"
-        scale="selectTall"
-        rounded="lg"
-        layout="plain"
         mt="1"
-        value={modelTitlesByID[state] ? state : ""}
+        value={modelTitlesByID[inputText] ? inputText : ""}
         onChange={(event) => {
-          setState(event.target.value);
+          setInputText(event.target.value);
           onUpdate("model", event.target.value);
         }}
       >
@@ -47,7 +44,7 @@ export function SettingsInternalPromptsSideChatModelSelect({
             {modelOption.title}
           </option>
         ))}
-      </SelectField>
+      </InsetSelectField>
     </div>
   );
 }

@@ -12,11 +12,14 @@ import { useResolvedSidebarTheme } from "../state/SidebarThemeHook.jsx";
 import { DEFAULT_SIDEBAR_COLOR_HUE, hueToColor } from "../ChatUtilities.jsx";
 import { useTheme } from "../Theme.jsx";
 import { Trans } from "@lingui/react";
-import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
+
 import { SemiboldBodyText } from "../components/common/SemiboldBodyText.jsx";
-import { SelectField } from "../components/ui/SelectField.jsx";
+
 import { Row } from "../components/ui/Row.jsx";
-import { Button } from "../components/ui/Button.jsx";
+
+import { InsetSelectField } from "../components/fields/InsetSelectField.jsx";
+import { TwoColumnSetting } from "../components/layout/TwoColumnSetting.jsx";
+import { SettingsAppearanceSidebarColorButton } from "./SettingsAppearanceThemeSelectElements.jsx";
 export function SettingsAppearanceThemeSelect({
   isOrg = false,
   onClickChangeSidebarColor,
@@ -33,16 +36,12 @@ export function SettingsAppearanceThemeSelect({
   );
   return (
     <div>
-      <ResponsiveGrid columns={2} gap={2} align="center" justify="start">
+      <TwoColumnSetting>
         <SemiboldBodyText>
           <Trans id="rg8lHb" /* App theme */ />
         </SemiboldBodyText>
-        <SelectField
+        <InsetSelectField
           data-element-id="settings-appearance-theme-select"
-          variant="insetSelect"
-          scale="selectTall"
-          rounded="lg"
-          layout="plain"
           value={themeMode}
           onChange={(event) => {
             setThemeMode(event.target.value);
@@ -57,19 +56,15 @@ export function SettingsAppearanceThemeSelect({
           <option value="system">
             <Trans id="D-NlUC" /* System */ />
           </option>
-        </SelectField>
+        </InsetSelectField>
         {isOrg ? null : (
           <>
             <SemiboldBodyText>
               <Trans id="NZBPIj" /* Sidebar theme */ />
             </SemiboldBodyText>
             <Row gap="3">
-              <SelectField
+              <InsetSelectField
                 data-element-id="settings-appearance-sidebar-theme-select"
-                variant="insetSelect"
-                scale="selectTall"
-                rounded="lg"
-                layout="plain"
                 value={resolvedSidebarTheme}
                 onChange={(event) => {
                   setResolvedSidebarTheme(event.target.value);
@@ -81,10 +76,10 @@ export function SettingsAppearanceThemeSelect({
                 <option value="always-dark">
                   <Trans id="WLnQil" /* Always dark */ />
                 </option>
-              </SelectField>
+              </InsetSelectField>
               {isOrg ? null : (
                 <Row gap="2" noShrink>
-                  <Button
+                  <SettingsAppearanceSidebarColorButton
                     data-element-id="settings-appearance-sidebar-color-button"
                     onClick={() => {
                       onClickChangeSidebarColor();
@@ -95,11 +90,6 @@ export function SettingsAppearanceThemeSelect({
                         level: 20,
                       }),
                     }}
-                    ringLine="gray"
-                    box="10"
-                    rounded="lg"
-                    layout="block"
-                    className="border-0 dark:ring-gray-500 dark:focus:ring-blue-600 focus:ring-2 focus:ring-blue-600"
                   />
                 </Row>
               )}
@@ -109,12 +99,8 @@ export function SettingsAppearanceThemeSelect({
         <SemiboldBodyText>
           <Trans id="qqeojV" /* Sidebar style */ />
         </SemiboldBodyText>
-        <SelectField
+        <InsetSelectField
           data-element-id="settings-appearance-sidebar-density-select"
-          variant="insetSelect"
-          scale="selectTall"
-          rounded="lg"
-          layout="plain"
           value={compactSidebarLine ? "1" : ""}
           onChange={(event) => {
             setCompactSidebarLine(event.target.value === "1");
@@ -126,16 +112,12 @@ export function SettingsAppearanceThemeSelect({
           <option value="1">
             <Trans id="9S4Fiy" /* Compact */ />
           </option>
-        </SelectField>
+        </InsetSelectField>
         <SemiboldBodyText>
           <Trans id="q3il6U" /* Font size */ />
         </SemiboldBodyText>
-        <SelectField
+        <InsetSelectField
           data-element-id="settings-appearance-font-size-select"
-          variant="insetSelect"
-          scale="selectTall"
-          rounded="lg"
-          layout="plain"
           value={fontSize}
           onChange={(event) => {
             setFontSize(event.target.value.toLowerCase());
@@ -156,16 +138,12 @@ export function SettingsAppearanceThemeSelect({
           <option value="2extra">
             <Trans id="tIa0nY" /* Extra Extra Large */ />
           </option>
-        </SelectField>
+        </InsetSelectField>
         <SemiboldBodyText>
           <Trans id="OkoORa" /* Chat content width */ />
         </SemiboldBodyText>
-        <SelectField
+        <InsetSelectField
           data-element-id="settings-appearance-content-width-select"
-          variant="insetSelect"
-          scale="selectTall"
-          rounded="lg"
-          layout="plain"
           value={contentWidth}
           onChange={(event) => {
             setContentWidth(
@@ -182,8 +160,8 @@ export function SettingsAppearanceThemeSelect({
           <option value="9999">
             <Trans id="OwIqiD" /* Full screen */ />
           </option>
-        </SelectField>
-      </ResponsiveGrid>
+        </InsetSelectField>
+      </TwoColumnSetting>
     </div>
   );
 }

@@ -11,16 +11,24 @@ import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
-import { Button } from "../components/ui/Button.jsx";
+
 import { ActionButton } from "../components/ui/ActionButton.jsx";
-import { Box } from "../components/ui/Box.jsx";
+
+import { RecordingActionButton } from "../components/buttons/RecordingActionButton.jsx";
+import { RecordingControlPill } from "../components/layout/RecordingControlPill.jsx";
+import {
+  SorryYourBrowserDeviceDoesNoSection,
+  StartTalkingCard,
+  VoiceLanguageArea,
+  VoiceRecordingTextIndicatorCard,
+} from "./VoiceRecordingIconIndicatorViewElements.jsx";
 export function VoiceRecordingIconIndicatorView({
   startRecordOnMount,
   onCancel,
   onTextAvailable,
 }) {
   const [isListening, setIsListening] = useState(false);
-  const [text, setText] = useState("");
+  const [interimText, setInterimText] = useState("");
   const [index, setIndex] = useState("");
   const [isRecognitionUnavailable, setIsRecognitionUnavailable] =
     useState(false);
@@ -55,7 +63,7 @@ export function VoiceRecordingIconIndicatorView({
             interimText += recognitionEvent.results[resultIndex][0].transcript;
           }
         }
-        setText(interimText);
+        setInterimText(interimText);
         setIndex(index);
       };
       ref.current.onerror = function (errorEvent) {
@@ -83,7 +91,7 @@ export function VoiceRecordingIconIndicatorView({
             previousTextRef.current = previousText;
             return previousText;
           });
-          setText("");
+          setInterimText("");
           ref.current?.start();
         }
       };
@@ -99,7 +107,7 @@ export function VoiceRecordingIconIndicatorView({
   });
   const handleClick = async () => {
     previousTextRef.current = "";
-    setText("");
+    setInterimText("");
     setIndex("");
     setIsListening(true);
     isListeningRef.current = true;
@@ -111,7 +119,9 @@ export function VoiceRecordingIconIndicatorView({
   const updateFlag = (isCancelled) => {
     isListeningRef.current = false;
     const amount =
-      text && !index.includes(text.trim()) ? index + " " + text.trim() : index;
+      interimText && !index.includes(interimText.trim())
+        ? index + " " + interimText.trim()
+        : index;
     setIsListening(false);
     ref.current?.stop();
     if (!isCancelled) {
@@ -121,63 +131,38 @@ export function VoiceRecordingIconIndicatorView({
   return (
     <div>
       <Stack textAlign="center" my="2">
-        <Stack
-          data-element-id="voice-recording-icon-indicator"
-          layout="inline"
-          align="center"
-          justify="center"
-          padding="6"
-          rounded="full"
-          spaceX="2"
-          transition="all"
-          className="bg-gray-300 dark:bg-zinc-600 dark:hover:bg-zinc-500 hover:bg-gray-200"
-        >
+        <RecordingControlPill data-element-id="voice-recording-icon-indicator">
           <MicrophoneIcon
             className={"w-8 h-8 " + (isListening ? "animate-listening" : "")}
           />
-        </Stack>
+        </RecordingControlPill>
         {isListening ? (
-          <Box
-            data-element-id="voice-recording-text-indicator"
-            textSize="base"
-            my="2"
-            nowrap
-            className="animate-listening"
-          >
+          <VoiceRecordingTextIndicatorCard data-element-id="voice-recording-text-indicator">
             <Trans id="95r17U" /* Listening... */ />
-          </Box>
+          </VoiceRecordingTextIndicatorCard>
         ) : null}
       </Stack>
       {isRecognitionUnavailable ? (
-        <Stack my="2" tone="error" weight="semibold" textAlign="center">
+        <SorryYourBrowserDeviceDoesNoSection>
           <Trans
             id="04ofk2" /* Sorry, your browser/device does not support Speech-to-Text API. Please select another Spee... */
           />
-        </Stack>
+        </SorryYourBrowserDeviceDoesNoSection>
       ) : (
         <div>
-          <Stack my="4" px="2" className="max-w-[250px]" mx="auto">
+          <VoiceLanguageArea>
             <VoiceLanguageSelectView />
-          </Stack>
+          </VoiceLanguageArea>
           {isListening ? (
-            <Box
-              line="gray"
-              fill="grayLight"
-              padding="2"
-              rounded="md"
-              textSize="sm"
-              my="4"
-              bordered
-              preLine
-            >
-              {text || index ? (
-                <div>{text || index}</div>
+            <StartTalkingCard>
+              {interimText || index ? (
+                <div>{interimText || index}</div>
               ) : (
                 <div className="italic text-gray-500">
                   <Trans id="hYlkID" /* Start talking... */ />
                 </div>
               )}
-            </Box>
+            </StartTalkingCard>
           ) : null}
           <CenteredRow gap="2">
             {isListening ? (
@@ -198,30 +183,15 @@ export function VoiceRecordingIconIndicatorView({
                     <Trans id="JmZ_-d" /* Finish */ />
                   </span>
                 </ActionButton>
-                <Button
+                <RecordingActionButton
                   data-element-id="cancel-voice-record-button"
-                  rounded="md"
-                  weight="medium"
-                  layout="inlineRow"
-                  gap="2"
-                  focusRing
-                  scale="base"
-                  padding="md"
-                  border
-                  tone="white"
-                  line="transparent"
-                  shadow="sm"
-                  hoverFill="grayDeep"
-                  focusRingColor="gray"
-                  disabledFill="gray"
-                  className="bg-gray-600"
                   onClick={() => updateFlag(true)}
                 >
                   <TrashIcon className="w-4 h-4" />
                   <span>
                     <Trans id="dEgA5A" /* Cancel */ />
                   </span>
-                </Button>
+                </RecordingActionButton>
               </>
             ) : (
               <Stack textAlign="center" my="2">

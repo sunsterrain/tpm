@@ -1,9 +1,6 @@
 import { EditPencilIcon } from "../icons/EditPencilIcon.jsx";
-import { FolderOpenIcon } from "../ChatPage.jsx";
-import {
-  MemoryDetailDialog,
-  FolderFilledIcon,
-} from "../agents/MemoryDetailDialog.jsx";
+
+import { MemoryDetailDialog } from "../agents/MemoryDetailDialog.jsx";
 import { ResolvedImageAndCharacterAvatar } from "../attachments/ResolvedImageAndCharacterAvatar.jsx";
 import { ModelAndProviderIcons } from "../providers/ModelAndProviderIcons.jsx";
 import { PlusIcon } from "../ChatStorage.jsx";
@@ -18,16 +15,28 @@ import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { useMemo, useState } from "react";
 import { Text } from "../components/ui/Text.jsx";
-import { Paragraph } from "../components/ui/Paragraph.jsx";
+
 import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { WrappingRow } from "../components/ui/WrappingRow.jsx";
-import { Button } from "../components/ui/Button.jsx";
-import { MenuItemButton } from "../components/ui/MenuItemButton.jsx";
-import { Box } from "../components/ui/Box.jsx";
-import { PopoverCard } from "../components/ui/PopoverCard.jsx";
-import { PopoverTrigger } from "../components/ui/PopoverTrigger.jsx";
+
+import { ChatTitleMenuItem } from "../components/buttons/ChatTitleMenuItem.jsx";
+import { ChatTitleText } from "../components/text/ChatTitleText.jsx";
+import { ItemsPopoverCard } from "../components/menus/ItemsPopoverCard.jsx";
+import { OverflowCountChip } from "../components/text/OverflowCountChip.jsx";
+import { PopoverEmptyNote } from "../components/text/PopoverEmptyNote.jsx";
+import { PopoverItemButton } from "../components/buttons/PopoverItemButton.jsx";
+import { ProjectItemChip } from "../components/text/ProjectItemChip.jsx";
+import { SmallSectionHeading } from "../components/layout/SmallSectionHeading.jsx";
+import {
+  DetailsText,
+  ProjectFolderIcon,
+  ProjectFolderOpenIcon,
+  ProjectInfoButton,
+  ProjectInfoDivider,
+  ProjectInfoHint,
+} from "./ProjectInfoElements.jsx";
 export function ProjectInfo({
   folder,
   onEditFolderName,
@@ -78,72 +87,29 @@ export function ProjectInfo({
       <Popover className="relative">
         {({ open, close }) => (
           <>
-            <PopoverTrigger
-              data-element-id="project-info-button"
-              variant="toolbarLight"
-              layout="inlineCenter"
-              mutedWhenDisabled
-              slateOutline
-              rounded="lg"
-              transition="colors"
-              padding="iconMd"
-              cursor="default"
-              outlineOffset
-              gapX="1.5"
-            >
+            <ProjectInfoButton data-element-id="project-info-button">
               {open ? (
-                <FolderOpenIcon
-                  className="dark:text-slate-400 text-slate-500 h-5 w-5 flex-shrink-0"
-                  aria-hidden="true"
-                />
+                <ProjectFolderOpenIcon aria-hidden="true" />
               ) : (
-                <FolderFilledIcon
-                  className="dark:text-slate-400 text-slate-500 h-5 w-5 flex-shrink-0"
-                  aria-hidden="true"
-                />
+                <ProjectFolderIcon aria-hidden="true" />
               )}
-              <Text
-                tone="strong"
-                scale="sm"
-                truncate
-                className="max-w-[200px] [unicode-bidi:plaintext]"
-              >
+              <ChatTitleText>
                 {localizeExamplesFolderTitle(folder) ||
                   i18n._({
                     id: "-8C1tw" /* Untitled Project */,
                   })}
-              </Text>
-            </PopoverTrigger>
-            <PopoverCard
+              </ChatTitleText>
+            </ProjectInfoButton>
+            <ItemsPopoverCard
               data-element-id="project-info-panel"
               anchor="bottom start"
-              surface="popup"
-              rounded="xl"
-              padding="2"
               anchorGap="4"
-              layer="60"
-              textSize="sm"
               className="w-[320px]"
             >
               <Column justify="center">
                 {showSettingsAndDetails ? (
-                  <MenuItemButton
+                  <ChatTitleMenuItem
                     data-element-id="project-info-settings-button"
-                    mutedWhenDisabled
-                    slateOutline
-                    menuFocus
-                    rounded="lg"
-                    weight="normal"
-                    layout="row"
-                    scale="sm"
-                    padding="slim"
-                    align="start"
-                    cursor="pointer"
-                    truncate
-                    antialiased
-                    outlineOffset
-                    grow
-                    gapX="2"
                     onClick={() => {
                       close();
                       onEditFolderName?.();
@@ -153,25 +119,10 @@ export function ProjectInfo({
                     <span>
                       <Trans id="jXsah0" /* Project settings */ />
                     </span>
-                  </MenuItemButton>
+                  </ChatTitleMenuItem>
                 ) : null}
-                <MenuItemButton
+                <ChatTitleMenuItem
                   data-element-id="project-info-new-chat-button"
-                  mutedWhenDisabled
-                  slateOutline
-                  menuFocus
-                  rounded="lg"
-                  weight="normal"
-                  layout="row"
-                  scale="sm"
-                  padding="slim"
-                  align="start"
-                  cursor="pointer"
-                  truncate
-                  antialiased
-                  outlineOffset
-                  grow
-                  gapX="2"
                   onClick={() => {
                     close();
                     onNewChatInFolder?.();
@@ -181,27 +132,14 @@ export function ProjectInfo({
                   <span>
                     <Trans id="j7PcTp" /* New chat in folder */ />
                   </span>
-                </MenuItemButton>
+                </ChatTitleMenuItem>
               </Column>
               {showSettingsAndDetails ? (
                 <>
-                  <Text
-                    my="2"
-                    fullWidth
-                    className="h-px"
-                    flex
-                    extraClassName="bg-slate-200 dark:bg-slate-700"
-                  />
-                  <Paragraph
-                    tone="soft"
-                    scale="xs"
-                    weight="medium"
-                    px="2"
-                    tracking="tight"
-                    className="pt-2"
-                  >
+                  <ProjectInfoDivider />
+                  <DetailsText>
                     <Trans id="URmyfc" /* Details */ />
-                  </Paragraph>
+                  </DetailsText>
                   {_ ? (
                     <Column gap="3" padding="2">
                       {systemMessage ? (
@@ -211,18 +149,11 @@ export function ProjectInfo({
                               id="XC1WDF" /* Project context & instructions */
                             />
                           </Text>
-                          <Box
-                            tone="label"
-                            padding="2"
-                            rounded="lg"
-                            textSize="xs"
-                            fill="slateMist"
-                            className="dark:bg-white/15"
-                          >
+                          <ProjectInfoHint>
                             <span className="line-clamp-3">
                               {systemMessage}
                             </span>
-                          </Box>
+                          </ProjectInfoHint>
                         </Column>
                       ) : null}
                       {model ? (
@@ -258,70 +189,38 @@ export function ProjectInfo({
                       ) : null}
                       {files.length > 0 ? (
                         <div>
-                          <Row
-                            gap="1"
-                            textSize="xs"
-                            weight="semibold"
-                            tone="label"
-                            mb="1.5"
-                          >
+                          <SmallSectionHeading>
                             <Text scale="xs" weight="semibold" tone="label">
                               <Trans id="IK1rrU" /* Project documents */ />
                             </Text>
                             <Text tone="faint">({files.length})</Text>
-                          </Row>
+                          </SmallSectionHeading>
                           <WrappingRow gap="1">
                             {files.slice(0, 3).map((file, index) => (
-                              <Text
-                                inlineBlock
-                                px="2"
-                                py="0.5"
-                                rounded="md"
-                                fill="slate"
-                                scale="xs"
-                                tone="body"
-                                truncate
-                                extraClassName="max-w-[285px]"
-                                key={file.id || index}
-                              >
+                              <ProjectItemChip key={file.id || index}>
                                 {file.metadata?.name ||
                                   file.title ||
                                   i18n._({
                                     id: "9RmWt0" /* Unnamed file */,
                                   })}
-                              </Text>
+                              </ProjectItemChip>
                             ))}
                             {files.length > 3 ? (
-                              <Text
-                                layout="inlineFlex"
-                                alignItems="center"
-                                px="1"
-                                py="0.5"
-                                rounded="md"
-                                extraClassName="bg-slate-100 dark:bg-white/10"
-                                scale="xs"
-                                tone="soft"
-                              >
+                              <OverflowCountChip px="1">
                                 +{files.length - 3}
-                              </Text>
+                              </OverflowCountChip>
                             ) : null}
                           </WrappingRow>
                         </div>
                       ) : null}
                       {items.length > 0 ? (
                         <div>
-                          <Row
-                            gap="1"
-                            textSize="xs"
-                            weight="semibold"
-                            tone="label"
-                            mb="1.5"
-                          >
+                          <SmallSectionHeading>
                             <span>
                               <Trans id="QCEzof" /* Memories */ />
                             </span>
                             <Text tone="faint">({items.length})</Text>
-                          </Row>
+                          </SmallSectionHeading>
                           <Stack
                             as="ul"
                             data-element-id="project-info-memory-list"
@@ -335,23 +234,14 @@ export function ProjectInfo({
                                 data-element-key={memory.id}
                                 key={memory.id}
                               >
-                                <Button
+                                <PopoverItemButton
                                   data-element-id="project-info-memory-button"
                                   type="button"
                                   title={metadata.title}
                                   onClick={() => setMemory(memory)}
-                                  layout="block"
-                                  fullWidth
-                                  cursor="pointer"
-                                  truncate
-                                  rounded="md"
-                                  padding="mini"
-                                  align="start"
-                                  scale="xs"
-                                  extraClassName="leading-4 text-slate-700 hover:bg-slate-900/10 dark:text-slate-300 dark:hover:bg-white/10"
                                 >
                                   {metadata.title}
-                                </Button>
+                                </PopoverItemButton>
                               </li>
                             ))}
                           </Stack>
@@ -359,75 +249,44 @@ export function ProjectInfo({
                       ) : null}
                       {dynamicContextEndpoints.length > 0 ? (
                         <div>
-                          <Row
-                            gap="1"
-                            textSize="xs"
-                            weight="semibold"
-                            tone="label"
-                            mb="1.5"
-                          >
+                          <SmallSectionHeading>
                             <Text scale="xs" weight="semibold" tone="label">
                               <Trans id="tonI3H" /* Dynamic context */ />
                             </Text>
                             <Text tone="faint">
                               ({dynamicContextEndpoints.length})
                             </Text>
-                          </Row>
+                          </SmallSectionHeading>
                           <WrappingRow gap="1">
                             {dynamicContextEndpoints
                               .slice(0, 3)
                               .map((dynamicContextEndpoint, index) => (
-                                <Text
-                                  inlineBlock
-                                  px="2"
-                                  py="0.5"
-                                  rounded="md"
-                                  fill="slate"
-                                  scale="xs"
-                                  tone="body"
-                                  truncate
-                                  extraClassName="max-w-[285px]"
+                                <ProjectItemChip
                                   key={dynamicContextEndpoint.id || index}
                                 >
                                   {dynamicContextEndpoint.name ||
                                     i18n._({
                                       id: "mz1DOd" /* Unnamed endpoint */,
                                     })}
-                                </Text>
+                                </ProjectItemChip>
                               ))}
                             {dynamicContextEndpoints.length > 3 ? (
-                              <Text
-                                layout="inlineFlex"
-                                alignItems="center"
-                                px="2"
-                                py="0.5"
-                                rounded="md"
-                                extraClassName="bg-slate-100 dark:bg-white/10"
-                                scale="xs"
-                                tone="soft"
-                              >
+                              <OverflowCountChip px="2">
                                 +{dynamicContextEndpoints.length - 3}
-                              </Text>
+                              </OverflowCountChip>
                             ) : null}
                           </WrappingRow>
                         </div>
                       ) : null}
                     </Column>
                   ) : (
-                    <Paragraph
-                      italic
-                      px="2"
-                      py="6"
-                      scale="sm"
-                      tone="soft"
-                      layout="center"
-                    >
+                    <PopoverEmptyNote>
                       <Trans id="notA-r" /* No project settings configured */ />
-                    </Paragraph>
+                    </PopoverEmptyNote>
                   )}
                 </>
               ) : null}
-            </PopoverCard>
+            </ItemsPopoverCard>
           </>
         )}
       </Popover>

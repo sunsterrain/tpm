@@ -22,6 +22,14 @@ import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 import { Highlight as SharedHighlight } from "../../Highlight.jsx";
 import { Box } from "../../components/ui/Box.jsx";
 import { SummaryLine } from "../../components/ui/SummaryLine.jsx";
+import { DialogIconTile } from "../../components/layout/DialogIconTile.jsx";
+import {
+  ImportDataSkippedChatToggle,
+  ImportItemCount,
+  ImportItemRow,
+  ImportNotice,
+  WarningTriangleIconRow,
+} from "./ImportDataDialogElements.jsx";
 export function ImportDataDialogView({
   open,
   setOpen,
@@ -47,18 +55,9 @@ export function ImportDataDialogView({
       delayMount={true}
     >
       <Row gap="3">
-        <Stack
-          tone="link"
-          fill="blue"
-          box="10"
-          layout="row"
-          align="center"
-          justify="center"
-          rounded="xl"
-          shrinkNone
-        >
+        <DialogIconTile>
           <UploadIcon className="w-5 h-5" aria-hidden="true" />
-        </Stack>
+        </DialogIconTile>
         <Stack minZero>
           <Heading scale="lg" weight="semibold" tone="strong">
             <Trans id="FhMhTR" /* Import Data */ />
@@ -88,14 +87,7 @@ export function ImportDataDialogView({
             className = "text-red-600 dark:text-red-400";
           }
           return (
-            <Stack
-              tone="label"
-              layout="row"
-              align="start"
-              gap="3"
-              textSize="sm"
-              className="sm:text-base"
-            >
+            <ImportNotice>
               {StatusIcon ? (
                 <StatusIcon
                   className={`w-5 h-5 mt-0.5 flex-shrink-0 ${className}`}
@@ -105,7 +97,7 @@ export function ImportDataDialogView({
               <Paragraph minZero breakWords>
                 {statusMessage}
               </Paragraph>
-            </Stack>
+            </ImportNotice>
           );
         })()}
         {matches ? (
@@ -120,49 +112,26 @@ export function ImportDataDialogView({
             {filtered.map((item) => {
               const _Viewt = item.icon;
               return (
-                <Row
-                  as="li"
-                  gap="3"
-                  rounded="xl"
-                  bordered
-                  line="slate"
-                  fill="mist"
-                  padding="3"
-                  minZero
-                  key={item.key}
-                >
+                <ImportItemRow as="li" key={item.key}>
                   <_Viewt
                     className="w-5 h-5 flex-shrink-0 text-slate-500 dark:text-slate-400"
                     aria-hidden="true"
                   />
                   <Stack minZero>
-                    <Box
-                      tone="strong"
-                      textSize="base"
-                      weight="semibold"
-                      tabular
-                    >
+                    <ImportItemCount>
                       {item.count.toLocaleString(i18n.locale)}
-                    </Box>
+                    </ImportItemCount>
                     <Box tone="soft" textSize="xs" truncate>
                       {item.label}
                     </Box>
                   </Stack>
-                </Row>
+                </ImportItemRow>
               );
             })}
           </ResponsiveGrid>
         ) : null}
         {matches ? (
-          <Row
-            role="note"
-            gap="2"
-            rounded="xl"
-            className="bg-amber-50"
-            padding="3"
-            textSize="sm"
-            extraClassName="text-amber-900 dark:bg-amber-500/10 dark:text-amber-200"
-          >
+          <WarningTriangleIconRow role="note">
             <WarningTriangleIcon
               className="w-4 h-4 flex-shrink-0"
               aria-hidden="true"
@@ -172,7 +141,7 @@ export function ImportDataDialogView({
                 id="t6puwr" /* Imported data will be treated as new and may duplicate data you already have. */
               />
             </p>
-          </Row>
+          </WarningTriangleIconRow>
         ) : null}
         {data?.fail?.length > 0 && showFailedItems && (
           <details
@@ -200,18 +169,13 @@ export function ImportDataDialogView({
                   className={""}
                   key={item.id}
                 >
-                  <SummaryLine
-                    data-element-id="import-data-skipped-chat-toggle-button"
-                    cursor="pointer"
-                    underlineOnHover
-                    className="max-w-[300px] mx-auto"
-                  >
+                  <ImportDataSkippedChatToggle data-element-id="import-data-skipped-chat-toggle-button">
                     {item.title ||
                       item.id ||
                       CoreI18n._({
                         id: "e43Ana" /* (Untitled) */,
                       })}
-                  </SummaryLine>
+                  </ImportDataSkippedChatToggle>
                   <LazyRenderContainer minHeight={200} className="mt-1">
                     <div>
                       <SharedHighlight

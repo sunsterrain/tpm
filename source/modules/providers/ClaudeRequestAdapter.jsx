@@ -59,53 +59,49 @@ const claudeParameterDefinitions = [
     transformer: "claudeThinkingBudget",
   },
 ];
+function extractClaudeProviderToolCalls({ content }) {
+  if (!Array.isArray(content)) return null;
+  const mapped = content
+    .filter(
+      (item) =>
+        item?.type === "server_tool_use" &&
+        (item?.name === "web_search" || item?.name === "web_fetch"),
+    )
+    .map((item, index) => {
+      let formatSearchLabelResult;
+      const id = typeof item?.id == "string" ? item.id : undefined;
+      const name = item?.name;
+      if (name === "web_search") {
+        const query =
+          typeof item?.input?.query == "string" ? item.input.query : undefined;
+        formatSearchLabelResult = query ? formatSearchLabel(query) : undefined;
+      } else if (name === "web_fetch") {
+        const url =
+          typeof item?.input?.url == "string" ? item.input.url : undefined;
+        formatSearchLabelResult = url ? formatReadPageLabel(url) : undefined;
+      }
+      return {
+        id: `aws_call_${md5Hash(id || `${index}:${formatSearchLabelResult || ""}`)}`,
+        provider: "anthropic",
+        toolName: name,
+        ...(formatSearchLabelResult
+          ? {
+              description: formatSearchLabelResult,
+            }
+          : {}),
+      };
+    });
+  return mapped.length > 0
+    ? {
+        version: 1,
+        calls: mapped,
+      }
+    : null;
+}
+
 const buildAnthropicWebSearchCalls = (content) => {
   try {
-    return (({ content }) => {
-      if (!Array.isArray(content)) return null;
-      const mapped = content
-        .filter(
-          (item) =>
-            item?.type === "server_tool_use" &&
-            (item?.name === "web_search" || item?.name === "web_fetch"),
-        )
-        .map((item, index) => {
-          let formatSearchLabelResult;
-          const id = typeof item?.id == "string" ? item.id : undefined;
-          const name = item?.name;
-          if (name === "web_search") {
-            const query =
-              typeof item?.input?.query == "string"
-                ? item.input.query
-                : undefined;
-            formatSearchLabelResult = query
-              ? formatSearchLabel(query)
-              : undefined;
-          } else if (name === "web_fetch") {
-            const url =
-              typeof item?.input?.url == "string" ? item.input.url : undefined;
-            formatSearchLabelResult = url
-              ? formatReadPageLabel(url)
-              : undefined;
-          }
-          return {
-            id: `aws_call_${md5Hash(id || `${index}:${formatSearchLabelResult || ""}`)}`,
-            provider: "anthropic",
-            toolName: name,
-            ...(formatSearchLabelResult
-              ? {
-                  description: formatSearchLabelResult,
-                }
-              : {}),
-          };
-        });
-      return mapped.length > 0
-        ? {
-            version: 1,
-            calls: mapped,
-          }
-        : null;
-    })({
+    return extractClaudeProviderToolCalls({
       content,
     });
   } catch (error) {
@@ -436,9 +432,42 @@ const sortToolDefinitions = (functions) =>
         })
     : [];
 import { handleMessagesFunctions } from "./ClaudeRequestAdapterParts/handleMessagesFunctions.jsx";
+function convertGeminiPartToToolBlock({ part, id: callID }) {
+  if (!part) return null;
+  if (part.executableCode)
+    return {
+      type: PROVIDER_TOOL_CALL_TYPE,
+      id: callID,
+      name: PROVIDER_TOOL_IDS.GEMINI_CODE_EXECUTION,
+      input: {
+        code: part.executableCode.code || "",
+      },
+      originalCall: part,
+      ...(part.thoughtSignature
+        ? {
+            thoughtSignature: part.thoughtSignature,
+          }
+        : {}),
+    };
+  if (part.codeExecutionResult) {
+    const matches = part.codeExecutionResult.outcome === "OUTCOME_OK";
+    return {
+      type: PROVIDER_TOOL_CALL_RESULT_TYPE,
+      callID,
+      name: PROVIDER_TOOL_IDS.GEMINI_CODE_EXECUTION,
+      output: {
+        stdout: (matches && part.codeExecutionResult.output) || "",
+        stderr: matches ? "" : part.codeExecutionResult.output || "",
+      },
+      originalResult: part,
+    };
+  }
+  return null;
+}
+
 const parseGeminiCandidates = (parsed) => {
   let finishReason;
-  const items = [];
+  const metaBlobs = [];
   const parts = parsed.candidates?.[0]?.content?.parts || [];
   const toolCalls = [];
   const otherGeminiOutputs = [];
@@ -545,38 +574,7 @@ const parseGeminiCandidates = (parsed) => {
       }
       if (part.executableCode || part.codeExecutionResult) {
         content.push(
-          (({ part, id: callID }) => {
-            if (!part) return null;
-            if (part.executableCode)
-              return {
-                type: PROVIDER_TOOL_CALL_TYPE,
-                id: callID,
-                name: PROVIDER_TOOL_IDS.GEMINI_CODE_EXECUTION,
-                input: {
-                  code: part.executableCode.code || "",
-                },
-                originalCall: part,
-                ...(part.thoughtSignature
-                  ? {
-                      thoughtSignature: part.thoughtSignature,
-                    }
-                  : {}),
-              };
-            if (part.codeExecutionResult) {
-              const matches = part.codeExecutionResult.outcome === "OUTCOME_OK";
-              return {
-                type: PROVIDER_TOOL_CALL_RESULT_TYPE,
-                callID,
-                name: PROVIDER_TOOL_IDS.GEMINI_CODE_EXECUTION,
-                output: {
-                  stdout: (matches && part.codeExecutionResult.output) || "",
-                  stderr: matches ? "" : part.codeExecutionResult.output || "",
-                },
-                originalResult: part,
-              };
-            }
-            return null;
-          })({
+          convertGeminiPartToToolBlock({
             part,
             id,
           }),
@@ -588,25 +586,25 @@ const parseGeminiCandidates = (parsed) => {
         });
       }
     });
-  toolCalls.concat(otherGeminiOutputs).forEach((item) => {
+  toolCalls.concat(otherGeminiOutputs).forEach((toolCall) => {
     if (
-      item.thoughtSignature &&
-      item.thoughtSignature.length > ApplicationConstants
+      toolCall.thoughtSignature &&
+      toolCall.thoughtSignature.length > ApplicationConstants
     ) {
       const uuidv4Result = uuidv4();
-      items.push({
+      metaBlobs.push({
         id: uuidv4Result,
         type: "tm_blob_file",
         internalBlob: true,
         text: "[Gemini thought signature]",
         metadata: {
-          name: `thought-signature-${item.id}.txt`,
-          base64: textToBase64(item.thoughtSignature),
+          name: `thought-signature-${toolCall.id}.txt`,
+          base64: textToBase64(toolCall.thoughtSignature),
           fileFormat: "text",
-          size: item.thoughtSignature.length,
+          size: toolCall.thoughtSignature.length,
         },
       });
-      item.thoughtSignature = {
+      toolCall.thoughtSignature = {
         metaBlobID: uuidv4Result,
       };
     }
@@ -617,7 +615,7 @@ const parseGeminiCandidates = (parsed) => {
       item.metadata?.thoughtSignature.length > ApplicationConstants
     ) {
       const uuidv4Result = uuidv4();
-      items.push({
+      metaBlobs.push({
         id: uuidv4Result,
         type: "tm_blob_file",
         text: "[Gemini thought signature]",
@@ -682,7 +680,7 @@ const parseGeminiCandidates = (parsed) => {
           : finishReason,
     reasoning_content: joined,
     groundingMetadata,
-    metaBlobs: items,
+    metaBlobs,
   };
 };
 export {

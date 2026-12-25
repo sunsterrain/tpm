@@ -2,11 +2,13 @@ import { ConfigurableToggleSwitch } from "../ui/ConfigurableToggleSwitch.jsx";
 import { useLingui } from "@lingui/react";
 import { translateApiSettingText } from "./handleI18nText.jsx";
 import { ProviderSettingsSecretEditButton } from "./ProviderSettingsSecretEditButton.jsx";
-import { FieldLabel } from "../components/ui/FieldLabel.jsx";
+
 import { Paragraph } from "../components/ui/Paragraph.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
-import { Field } from "../components/ui/Field.jsx";
+
+import { ProviderFieldLabel } from "../components/fields/ProviderFieldLabel.jsx";
+import { ProviderSettingField } from "../components/fields/ProviderSettingField.jsx";
 export function ProviderSettingsFieldToggle({
   provider,
   setting,
@@ -16,22 +18,15 @@ export function ProviderSettingsFieldToggle({
   disabled = false,
 }) {
   const { i18n } = useLingui();
-  const amount = provider.id + setting.name;
+  const htmlFor = provider.id + setting.name;
   const matches = draftValue !== undefined;
   const fieldLabelNode = (
-    <FieldLabel
-      htmlFor={amount}
-      tone="strong"
-      scale="sm"
-      weight="semibold"
-      leading="5"
-      className="antialiased"
-    >
+    <ProviderFieldLabel htmlFor={htmlFor}>
       {translateApiSettingText({
         i18n,
         text: setting.label,
       })}
-    </FieldLabel>
+    </ProviderFieldLabel>
   );
   const paragraphNode = setting.description ? (
     <Paragraph scale="xs" leading="5" tone="body">
@@ -80,23 +75,13 @@ export function ProviderSettingsFieldToggle({
     <Stack layout="column">
       {fieldLabelNode}
       {paragraphNode}
-      <Field
+      <ProviderSettingField
         dir="ltr"
         data-element-id="provider-settings-field-input"
         data-element-key={setting.name}
-        id={amount}
-        fill="slate"
-        tone="strong"
-        rounded="xl"
-        padding="x3"
-        fullWidth
-        text="sm"
-        borderless
-        h="11"
-        hint="slateLight"
+        id={htmlFor}
         mt="2"
         disabledCursor="default"
-        className="placeholder:opacity-70 focus:ring-0 disabled:text-neutral-400 dark:placeholder:text-slate-500"
         value={matches ? draftValue : savedValue || ""}
         onChange={(event) => onChange(event.target.value)}
         type="text"

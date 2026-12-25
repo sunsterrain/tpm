@@ -15,8 +15,9 @@ import { useMemo } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { IndentedColumn } from "../components/common/IndentedColumn.jsx";
 import { BodyText } from "../components/common/BodyText.jsx";
-import { Field } from "../components/ui/Field.jsx";
-import { SelectField } from "../components/ui/SelectField.jsx";
+
+import { InsetSelectField } from "../components/fields/InsetSelectField.jsx";
+import { TallInsetField } from "../components/fields/TallInsetField.jsx";
 export function SettingsGeneralSoundNotificationsToggle({
   showSuggestKeywords = true,
 }) {
@@ -108,12 +109,8 @@ export function SettingsGeneralSoundNotificationsToggle({
             <BodyText>
               <Trans id="WAOQ5J" /* Archive chats older than */ />
             </BodyText>
-            <SelectField
+            <InsetSelectField
               data-element-id="settings-general-auto-archive-select"
-              variant="insetSelect"
-              scale="selectTall"
-              rounded="lg"
-              layout="plain"
               value={autoArchiveOldChats}
               onChange={(event) => {
                 setAutoArchiveOldChats(Number(event.target.value));
@@ -146,7 +143,7 @@ export function SettingsGeneralSoundNotificationsToggle({
               <option value={2160}>
                 <Trans id="x1VeBD" /* 3 months */ />
               </option>
-            </SelectField>
+            </InsetSelectField>
           </IndentedColumn>
         ) : null}
         <ConfigurableToggleSwitch
@@ -172,12 +169,8 @@ export function SettingsGeneralSoundNotificationsToggle({
                 id="tN5-68" /* Duration before deleting archived chats */
               />
             </BodyText>
-            <SelectField
+            <InsetSelectField
               data-element-id="settings-general-auto-delete-select"
-              variant="insetSelect"
-              scale="selectTall"
-              rounded="lg"
-              layout="plain"
               value={autoDeleteArchivedChats}
               onChange={(event) => {
                 setAutoDeleteArchivedChats(Number(event.target.value));
@@ -210,7 +203,7 @@ export function SettingsGeneralSoundNotificationsToggle({
               <option value={2160}>
                 <Trans id="x1VeBD" /* 3 months */ />
               </option>
-            </SelectField>
+            </InsetSelectField>
           </IndentedColumn>
         ) : null}
         <ConfigurableToggleSwitch
@@ -234,15 +227,11 @@ export function SettingsGeneralSoundNotificationsToggle({
             <BodyText>
               <Trans id="Lw8BDY" /* Delay per queued message (in seconds) */ />
             </BodyText>
-            <Field
+            <TallInsetField
               data-element-id="settings-general-queue-delay-input"
               type="number"
               min={1}
               max={120}
-              variant="insetSelect"
-              scale="selectTall"
-              rounded="lg"
-              layout="plain"
               value={queueDelaySeconds}
               onChange={(event) => {
                 setQueueDelaySeconds(event.target.value);

@@ -5,18 +5,18 @@ export const migrateSearchKeyToPlugin = async () => {
     const tryParseJsonResult = tryParseJson(
       getLocalStorage().getItem("TM_useCustomSearchAPIKey"),
     );
-    const tryParseJsonResult2 = tryParseJson(
+    const searchEngineID = tryParseJson(
       getLocalStorage().getItem("TM_useCustomSearchEngineID"),
     );
     const storedValue = getLocalStorage().getItem("TM_useUserPluginSettings");
     const tryParseJsonResult3 = tryParseJson(storedValue);
-    if (tryParseJsonResult && tryParseJsonResult2 && tryParseJsonResult3) {
+    if (tryParseJsonResult && searchEngineID && tryParseJsonResult3) {
       getLocalStorage().setItem(
         "TM_useUserPluginSettings",
         JSON.stringify({
           ...tryParseJsonResult3,
           get_web_search_results: {
-            searchEngineID: tryParseJsonResult2,
+            searchEngineID,
             searchEngineAPIKey: tryParseJsonResult,
           },
         }),

@@ -32,7 +32,7 @@ export function ShareChatLink({
   const found = (userProfiles || []).find(
     (userProfile) => userProfile.isCurrent,
   );
-  const [text, setText] = useState("");
+  const [shareMode, setShareMode] = useState("");
   const [chatData, setChatData] = useState(null);
   const { getModelInfo } = useInstalledModels();
   const chatRuntimeContext = useChatRuntimeContext();
@@ -135,17 +135,17 @@ export function ShareChatLink({
       <DialogHeading>
         <Trans id="uD5_Z-" /* Share This Chat */ />
       </DialogHeading>
-      {text === "typingmind" ? (
+      {shareMode === "typingmind" ? (
         <CloudShare
           chatData={chatData}
           showManageSharedLinks={showManageSharedLinks}
           onOpenManageSharedLinks={onOpenManageSharedLinks}
         />
-      ) : text === "text" ? (
+      ) : shareMode === "text" ? (
         <TextShareCopyButton chatData={chatData2} />
-      ) : text === "html" ? (
+      ) : shareMode === "html" ? (
         <LazyShareChatHtml chatData={chatData2} />
-      ) : text === "json-fine-tune" ? (
+      ) : shareMode === "json-fine-tune" ? (
         <ShareFineTuneCopyButton chatData={chatData2} />
       ) : (
         <div>
@@ -164,7 +164,7 @@ export function ShareChatLink({
                 <ActionButton
                   data-element-id="share-chat-secret-link-button"
                   disabled={isDisabled}
-                  onClick={() => setText("typingmind")}
+                  onClick={() => setShareMode("typingmind")}
                   gap="space1"
                 >
                   <CloudIcon className="h-5 w-5" />
@@ -182,7 +182,7 @@ export function ShareChatLink({
                 <ActionButton
                   data-element-id="share-chat-markdown-button"
                   disabled={isDisabled}
-                  onClick={() => setText("text")}
+                  onClick={() => setShareMode("text")}
                   gap="space1"
                 >
                   <DocumentTextIcon className="h-5 w-5" />
@@ -200,7 +200,7 @@ export function ShareChatLink({
                 <ActionButton
                   data-element-id="share-chat-json-button"
                   disabled={isDisabled}
-                  onClick={() => setText("json-fine-tune")}
+                  onClick={() => setShareMode("json-fine-tune")}
                   gap="space1"
                 >
                   <JsonFileIcon className="h-5 w-5" />
@@ -230,7 +230,7 @@ export function ShareChatLink({
                 <ActionButton
                   data-element-id="share-chat-html-button"
                   disabled={isDisabled}
-                  onClick={() => setText("html")}
+                  onClick={() => setShareMode("html")}
                   gap="space1"
                 >
                   <DocumentTextIcon className="h-5 w-5" />

@@ -4,13 +4,13 @@ export const migrateChatList = async () => {
   const storedChats = tryParseJson(getLocalStorage().getItem("TM_useChatList"));
   if (!storedChats || !Array.isArray(storedChats)) return;
   let count = 0;
-  storedChats.forEach((item) => {
-    if (item?.documentText) {
-      delete item.documentText;
+  storedChats.forEach((storedChat) => {
+    if (storedChat?.documentText) {
+      delete storedChat.documentText;
       count++;
     }
-    if (item?.systemMessage) {
-      delete item.systemMessage;
+    if (storedChat?.systemMessage) {
+      delete storedChat.systemMessage;
       count++;
     }
   });

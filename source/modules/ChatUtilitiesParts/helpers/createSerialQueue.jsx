@@ -1,7 +1,7 @@
 export const createSerialQueue = () => {
   let lastPromise;
-  return (runTask) =>
-    (lastPromise = (async (promise) => {
+  return (runTask) => {
+    const runAfterPrevious = async (promise) => {
       if (!promise) return runTask();
       try {
         const promise2 = await promise;
@@ -9,5 +9,7 @@ export const createSerialQueue = () => {
       } catch (error) {
         return runTask(undefined, error);
       }
-    })(lastPromise));
+    };
+    return (lastPromise = runAfterPrevious(lastPromise));
+  };
 };

@@ -24,7 +24,7 @@ export function createResponseGenerator(
     searchKnowledge,
     readKnowledgeDocument,
     mcpConnections,
-    modelsSettings2: modelsSettings,
+    modelsSettings,
     pluginOAuthTokens,
     userPluginSettings,
     activeModelParameters,
@@ -60,12 +60,12 @@ export function createResponseGenerator(
         getAgentByID: (agentID) => findCharacterByID(agentID),
         getAgentByName: (agentName) => findCharacterByTitle(agentName),
         getPluginByUUID: (allPluginUUID) =>
-          allPlugins.find((allPlugin) => allPlugin.uuid === allPluginUUID),
+          allPlugins.find((plugin) => plugin.uuid === allPluginUUID),
         getPluginByFunctionName: (allPluginID) =>
-          allPlugins.find((allPlugin) => allPlugin.id === allPluginID),
+          allPlugins.find((plugin) => plugin.id === allPluginID),
         getPluginSettingValuesByUUID: (allPluginUUID) => {
           const found = allPlugins.find(
-            (allPlugin) => allPlugin.uuid === allPluginUUID,
+            (plugin) => plugin.uuid === allPluginUUID,
           );
           return (found && userPluginSettings[found.id]) || {};
         },
@@ -118,9 +118,7 @@ export function createResponseGenerator(
           const result = {};
           Object.entries(userPluginSettings).forEach(
             ([key, userPluginSetting]) => {
-              const found = allPlugins.find(
-                (allPlugin) => allPlugin.id === key,
-              );
+              const found = allPlugins.find((plugin) => plugin.id === key);
               if (found) {
                 result[found.uuid] = userPluginSetting;
               }

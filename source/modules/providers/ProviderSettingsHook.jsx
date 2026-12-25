@@ -12,6 +12,16 @@ import { createPersistedState } from "../LocalState.jsx";
 import { decryptPayload } from "../ChatUtilities.jsx";
 const useUserProfiles = createPersistedState("useUserProfiles");
 const useProviderSettings = createPersistedState("useProviderSettings");
+function decryptStoredValue(storedValue, encryptionKey) {
+  if (!storedValue.startsWith("encrypted-") || !encryptionKey)
+    return storedValue;
+  try {
+    return decryptPayload(storedValue, encryptionKey);
+  } catch (error) {
+    return null;
+  }
+}
+
 const useProviders = () => {
   const [userProfiles, setUserProfiles] = useUserProfiles([]);
   const [providerSettings, setProviderSettings] = useProviderSettings({});
@@ -90,18 +100,7 @@ const useProviders = () => {
               settingDefinition.name === key &&
               settingDefinition.type === "password",
           )
-            ? [
-                key,
-                ((storedValue, encryptionKey) => {
-                  if (!storedValue.startsWith("encrypted-") || !encryptionKey)
-                    return storedValue;
-                  try {
-                    return decryptPayload(storedValue, encryptionKey);
-                  } catch (error) {
-                    return null;
-                  }
-                })(text, decryptPassword),
-              ]
+            ? [key, decryptStoredValue(text, decryptPassword)]
             : [key, text],
         ),
       );

@@ -14,8 +14,13 @@ import { usePopupStack } from "./state/PopupStackContext.jsx";
 import { DialogView } from "./DialogParts/DialogView.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
 import { joinClassNames } from "./ui/joinClassNames.jsx";
-import { Box } from "./components/ui/Box.jsx";
-import { DialogTitleText } from "./components/ui/DialogTitleText.jsx";
+
+import {
+  DialogBodyText,
+  DialogCenteringFrame,
+  PopUpModalTitleDialog,
+  TransitionChildSection,
+} from "./DialogElements.jsx";
 function DevicesIcon(props) {
   return GenIcon({
     tag: "svg",
@@ -165,11 +170,11 @@ function AppDialog({
   hideOverflow = true,
   children,
   wide,
-  wide2,
+  extraWide,
   wide3,
   max,
-  max2,
-  max3,
+  fiveXlWide,
+  sevenXlWide,
   customZ,
   closeButtonClassName,
   draggable = false,
@@ -180,11 +185,11 @@ function AppDialog({
   const { _: translate } = useLingui();
   const { openingPopupIDs, setOpeningPopupIDs } = usePopupStack();
   const id = useId();
-  const [count, setCount] = useState(0);
+  const [openDialogCount, setOpenDialogCount] = useState(0);
   const dialogPanelRef = useRef(null);
   useEffect(() => {
     if (!open) {
-      setCount(0);
+      setOpenDialogCount(0);
     }
   }, [open]);
   useEffect(() => {
@@ -224,55 +229,31 @@ function AppDialog({
           padding ? " sm:p-6 p-4" : "",
           wide
             ? " sm:max-w-lg"
-            : wide2
+            : extraWide
               ? "sm:max-w-xl"
               : wide3
                 ? "sm:max-w-2xl"
                 : max
                   ? "sm:max-w-3xl"
-                  : max2
+                  : fiveXlWide
                     ? "sm:max-w-5xl"
-                    : max3
+                    : sevenXlWide
                       ? "sm:max-w-7xl"
                       : " sm:max-w-sm",
         )}
       >
         {draggable ? (
-          <Stack
-            edges="topStart"
-            layout="row"
-            align="center"
-            justify="center"
-            fullWidth
-            position="absolute"
-            textAlign="center"
-            fill="grayMist"
-            className="modal-handle h-6 cursor-move dark:bg-zinc-700"
-          >
+          <DialogCenteringFrame>
             <DialogView className="w-5 h-5 text-gray-500" />
-          </Stack>
+          </DialogCenteringFrame>
         ) : null}
         <div>
           {title ? (
-            <DialogTitleText
-              data-element-id="pop-up-modal-title"
-              as="h3"
-              tone="grayStrong"
-              scale="lg"
-              weight="medium"
-              layout="center"
-              leading="6"
-            >
+            <PopUpModalTitleDialog data-element-id="pop-up-modal-title" as="h3">
               {title}
-            </DialogTitleText>
+            </PopUpModalTitleDialog>
           ) : null}
-          <Box
-            textSize="sm"
-            textAlign="start"
-            className="text-gray-800 dark:text-white"
-          >
-            {children}
-          </Box>
+          <DialogBodyText>{children}</DialogBodyText>
         </div>
         {showCloseButton ? (
           <Stack mt="5" mtSm="6" textAlign="end">
@@ -308,14 +289,7 @@ function AppDialog({
             : () => {}
         }
       >
-        <Stack
-          layout="row"
-          justify="center"
-          textAlign="center"
-          pb="20"
-          px="4"
-          paddingSm="0"
-          minScreen
+        <TransitionChildSection
           className={joinClassNames(
             "sm:block",
             position === "top" ? "items-start pt-12" : "items-center pt-4",
@@ -335,7 +309,7 @@ function AppDialog({
                 "fixed inset-0 bg-gray-800 transition-all",
                 transparentBackdrop
                   ? "bg-opacity-0"
-                  : draggable && count
+                  : draggable && openDialogCount
                     ? " bg-opacity-10"
                     : " bg-opacity-75",
               )}
@@ -353,10 +327,10 @@ function AppDialog({
                 nodeRef={dialogPanelRef}
                 handle=".modal-handle"
                 onStart={() => {
-                  setCount((previousCount) => previousCount + 1);
+                  setOpenDialogCount((previousCount) => previousCount + 1);
                 }}
                 onStop={() => {
-                  setCount((previousCount) => previousCount - 1);
+                  setOpenDialogCount((previousCount) => previousCount - 1);
                 }}
               >
                 {_}
@@ -365,7 +339,7 @@ function AppDialog({
               _
             )}
           </FreezeView>
-        </Stack>
+        </TransitionChildSection>
       </Dialog>
     </Transition>
   );

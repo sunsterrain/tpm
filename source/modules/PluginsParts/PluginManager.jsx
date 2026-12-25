@@ -38,7 +38,49 @@ import "./SkillsStoreSelectMultipleButton.jsx";
 import "./McpStore.jsx";
 import "./PluginEditor.jsx";
 import { Column } from "../components/ui/Column.jsx";
-import { Button } from "../components/ui/Button.jsx";
+
+import {
+  PluginManagerColumns,
+  PluginsManagerSkillSignInButton,
+} from "./PluginManagerElements.jsx";
+function showPluginInstallError({ error, loadingToastID, onSignInRequired }) {
+  const userMessage =
+    error?.userMessage ||
+    error?.message ||
+    i18n._({
+      id: "ruPS0I" /* Failed to install. Please try again. */,
+    });
+  if (
+    error?.code !== SIGN_IN_REQUIRED_CODE ||
+    typeof onSignInRequired != "function"
+  )
+    return loadingToastID
+      ? toast.error(userMessage, {
+          id: loadingToastID,
+        })
+      : toast.error(userMessage);
+  const loadingToastID2 = loadingToastID || "skill-install-sign-in-required";
+  toast.error(
+    <Column align="start" gap="3">
+      <div>{userMessage}</div>
+      <PluginsManagerSkillSignInButton
+        data-element-id="plugins-manager-skill-sign-in-button"
+        type="button"
+        onClick={() => {
+          toast.dismiss(loadingToastID2);
+          onSignInRequired();
+        }}
+      >
+        <Trans id="ODLze2" /* Sign in to Cloud Sync */ />
+      </PluginsManagerSkillSignInButton>
+    </Column>,
+    {
+      id: loadingToastID2,
+      duration: 1e4,
+    },
+  );
+}
+
 export function PluginManager({
   onShare,
   preSelectedPlugin,
@@ -65,7 +107,8 @@ export function PluginManager({
   const [isBulkActionMode, setIsBulkActionMode] = useState(false);
   const [selectedPluginIDs, setSelectedPluginIDs] = useState(new Set());
   const [showUpgradeNotice, setShowUpgradeNotice] = useState(false);
-  const [isOpen, setIsOpen] = useState(false);
+  const [isSkillArchiveUploaderOpen, setIsSkillArchiveUploaderOpen] =
+    useState(false);
   const [isBulkUpdating, setIsBulkUpdating] = useState(false);
   const filteredPlugins = useMemo(
     () =>
@@ -83,39 +126,41 @@ export function PluginManager({
   const providerPlugins = useMemo(
     () =>
       filteredPlugins.filter(
-        (item) => item.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL",
+        (plugin) => plugin.pluginType === "PLUGIN_TYPE_PROVIDER_TOOL",
       ),
     [filteredPlugins],
   );
   const mcpPlugins = useMemo(
     () =>
       filteredPlugins.filter(
-        (item) =>
-          item.pluginType === "PLUGIN_TYPE_MCP" ||
-          item.pluginType === "PLUGIN_TYPE_MCP_HTTP",
+        (plugin) =>
+          plugin.pluginType === "PLUGIN_TYPE_MCP" ||
+          plugin.pluginType === "PLUGIN_TYPE_MCP_HTTP",
       ),
     [filteredPlugins],
   );
   const skillPlugins = useMemo(
     () =>
-      filteredPlugins.filter((item) => item.pluginType === PLUGIN_TYPE_SKILL),
+      filteredPlugins.filter(
+        (plugin) => plugin.pluginType === PLUGIN_TYPE_SKILL,
+      ),
     [filteredPlugins],
   );
   const el = useMemo(
     () =>
       filteredPlugins.filter(
-        (item) =>
-          item.pluginType !== "PLUGIN_TYPE_PROVIDER_TOOL" &&
-          item.pluginType !== "PLUGIN_TYPE_MCP" &&
-          item.pluginType !== "PLUGIN_TYPE_MCP_HTTP" &&
-          item.pluginType !== PLUGIN_TYPE_SKILL,
+        (plugin) =>
+          plugin.pluginType !== "PLUGIN_TYPE_PROVIDER_TOOL" &&
+          plugin.pluginType !== "PLUGIN_TYPE_MCP" &&
+          plugin.pluginType !== "PLUGIN_TYPE_MCP_HTTP" &&
+          plugin.pluginType !== PLUGIN_TYPE_SKILL,
       ),
     [filteredPlugins],
   );
   useEffect(() => {
     if (
       preSelectedPlugin &&
-      allPlugins.find((allPlugin) => allPlugin.uuid === preSelectedPlugin.uuid)
+      allPlugins.find((plugin) => plugin.uuid === preSelectedPlugin.uuid)
     ) {
       setSelectedUUID(preSelectedPlugin.uuid);
     }
@@ -183,7 +228,7 @@ export function PluginManager({
       setIsBulkUpdating(false);
     }
   };
-  const found = allPlugins.find((allPlugin) => allPlugin.uuid === selectedUUID);
+  const found = allPlugins.find((plugin) => plugin.uuid === selectedUUID);
   const Component = async (props, installOptions = {}) => {
     const {
       openSettings = false,
@@ -214,50 +259,7 @@ export function PluginManager({
       currentPlugins = await installBuiltInPlugins(props);
     } catch (error) {
       console.error("Failed to install plugin", error);
-      (({ error, loadingToastID, onSignInRequired }) => {
-        const userMessage =
-          error?.userMessage ||
-          error?.message ||
-          i18n._({
-            id: "ruPS0I" /* Failed to install. Please try again. */,
-          });
-        if (
-          error?.code !== SIGN_IN_REQUIRED_CODE ||
-          typeof onSignInRequired != "function"
-        )
-          return loadingToastID
-            ? toast.error(userMessage, {
-                id: loadingToastID,
-              })
-            : toast.error(userMessage);
-        const loadingToastID2 =
-          loadingToastID || "skill-install-sign-in-required";
-        toast.error(
-          <Column align="start" gap="3">
-            <div>{userMessage}</div>
-            <Button
-              data-element-id="plugins-manager-skill-sign-in-button"
-              type="button"
-              onClick={() => {
-                toast.dismiss(loadingToastID2);
-                onSignInRequired();
-              }}
-              rounded="lg"
-              className="bg-white/95"
-              padding="cozy"
-              scale="sm"
-              weight="semibold"
-              extraClassName="text-red-700 hover:bg-white"
-            >
-              <Trans id="ODLze2" /* Sign in to Cloud Sync */ />
-            </Button>
-          </Column>,
-          {
-            id: loadingToastID2,
-            duration: 1e4,
-          },
-        );
-      })({
+      showPluginInstallError({
         error,
         loadingToastID,
         onSignInRequired,
@@ -295,30 +297,30 @@ export function PluginManager({
     }
   };
   const getMCPConnectionByPluginID = (id) =>
-    userMcpConnections.find((item) => item.id === id);
+    userMcpConnections.find((userMcpConnection) => userMcpConnection.id === id);
   const handleToggleSelection = (pluginUUID) => {
     setSelectedPluginIDs((previousState) => {
-      const set = new Set(previousState);
-      if (set.has(pluginUUID)) {
-        set.delete(pluginUUID);
+      const previousStateSet = new Set(previousState);
+      if (previousStateSet.has(pluginUUID)) {
+        previousStateSet.delete(pluginUUID);
       } else {
-        set.add(pluginUUID);
+        previousStateSet.add(pluginUUID);
       }
-      return set;
+      return previousStateSet;
     });
   };
   const filtered = filteredPlugins.filter(
-    (item) => item.pluginType !== "PLUGIN_TYPE_PROVIDER_TOOL",
+    (plugin) => plugin.pluginType !== "PLUGIN_TYPE_PROVIDER_TOOL",
   );
   const handleConfirmed2 = async () => {
     setIsBulkUpdating(true);
     try {
       const array = Array.from(selectedPluginIDs);
       const filtered = allPlugins.filter(
-        (allPlugin) =>
-          array.includes(allPlugin.uuid) &&
-          !allPlugin.internalPlugin &&
-          allPlugin.pluginType !== "PLUGIN_TYPE_PROVIDER_TOOL",
+        (plugin) =>
+          array.includes(plugin.uuid) &&
+          !plugin.internalPlugin &&
+          plugin.pluginType !== "PLUGIN_TYPE_PROVIDER_TOOL",
       );
       const mapped = filtered.map((item) => item.uuid);
       await deleteSkillPluginBlobsForPlugins({
@@ -396,13 +398,7 @@ export function PluginManager({
     },
   ];
   return (
-    <Column
-      align="start"
-      justify="start"
-      gap="6"
-      responsiveRow
-      className="sm:flex-1 sm:min-h-0"
-    >
+    <PluginManagerColumns>
       <PluginsManagerStoreTab
         selectedUUID={selectedUUID}
         preSelectedPlugin={preSelectedPlugin}
@@ -445,7 +441,7 @@ export function PluginManager({
         setSelectedUUID={setSelectedUUID}
         onCreatePlugin={onCreatePlugin}
         onImportPlugin={onImportPlugin}
-        setIsOpen={setIsOpen}
+        setIsOpen={setIsSkillArchiveUploaderOpen}
         onLoginCloudSync={onLoginCloudSync}
         setUserMcpConnections={setUserMcpConnections}
         plugin={found}
@@ -454,7 +450,7 @@ export function PluginManager({
         scheduleSync={scheduleSync}
         enabledPluginsMap={enabledPluginsMap}
         chatRuntimeContext={chatRuntimeContext}
-        setFlag={setShowUpgradeNotice}
+        setShowUpgradeNotice={setShowUpgradeNotice}
         setEnabledPluginsMap={setEnabledPluginsMap}
         chatFeatures={chatFeatures}
         onShare={onShare}
@@ -463,10 +459,10 @@ export function PluginManager({
         value={showUpgradeNotice}
       />
       <SkillArchiveUploader
-        open={isOpen}
-        setOpen={setIsOpen}
+        open={isSkillArchiveUploaderOpen}
+        setOpen={setIsSkillArchiveUploaderOpen}
         onInstalled={(event) => setSelectedUUID(event.uuid)}
       />
-    </Column>
+    </PluginManagerColumns>
   );
 }

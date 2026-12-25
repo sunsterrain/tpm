@@ -1,4 +1,3 @@
-import { ArrowRightIcon } from "../../icons/ArrowRightIcon.jsx";
 import { ThemedButton } from "../../ui/ThemedButton.jsx";
 import {
   FeatureGrid,
@@ -15,10 +14,16 @@ import { DeepResearchDemo } from "../DeepResearchDemo.jsx";
 import { Stack } from "../../components/ui/Stack.jsx";
 import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
 import { Column } from "../../components/ui/Column.jsx";
-import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
+
 import { Text } from "../../components/ui/Text.jsx";
-import { Heading } from "../../components/ui/Heading.jsx";
+
 import { InlineRow } from "../../components/ui/InlineRow.jsx";
+import { SlidingArrowRight } from "../../components/icons/SlidingArrowRight.jsx";
+import {
+  BuiltFor0ProUsers0Grid,
+  BuiltFor0ProUsers0Heading,
+  BuiltFor0ProUsers0Section,
+} from "./LandingTrustpilotReviewLinkElements.jsx";
 export function LandingTrustpilotReviewLink({
   _,
   p: handleThemedButtonClick,
@@ -26,32 +31,20 @@ export function LandingTrustpilotReviewLink({
 }) {
   return (
     <Stack as="section" space="10">
-      <Stack
+      <BuiltFor0ProUsers0Section
         style={{
           background:
             "linear-gradient(180deg, #ffffff 0%, #e6f4ff 20%, #cce7ff 30%, #99d1ff 50%, #66baff 70%, #339cff 90%, #0080ff 100%)",
         }}
-        padding="4"
-        paddingSm="8"
-        className="rounded-[30px]"
-        space="10"
       >
-        <ResponsiveGrid
+        <BuiltFor0ProUsers0Grid
           columns={{
             base: 1,
             "@700": 2,
           }}
-          gap={10}
-          justify="between"
-          className="max-w-6xl"
-          mx="auto"
         >
           <Column gap="4">
-            <Heading
-              layout="start"
-              className="text-5xl sm:text-6xl"
-              weight="semibold"
-            >
+            <BuiltFor0ProUsers0Heading>
               <Trans
                 id="4IY4DM"
                 /* Built for <0>pro users</0> */ components={{
@@ -69,7 +62,7 @@ export function LandingTrustpilotReviewLink({
                   ),
                 }}
               />
-            </Heading>
+            </BuiltFor0ProUsers0Heading>
           </Column>
           <Column cursor="default" textAlign="start" gap="2">
             <Text w="24" block noShrink>
@@ -102,7 +95,7 @@ export function LandingTrustpilotReviewLink({
               </a>
             </InlineRow>
           </Column>
-        </ResponsiveGrid>
+        </BuiltFor0ProUsers0Grid>
         <FeatureGrid className="grid-cols-1 @[600px]:grid-cols-2 @[1000px]:grid-cols-6 auto-rows-[23rem]">
           <FeatureCard
             title={_({
@@ -189,7 +182,7 @@ export function LandingTrustpilotReviewLink({
             <DeepResearchDemo />
           </FeatureCard>
         </FeatureGrid>
-      </Stack>
+      </BuiltFor0ProUsers0Section>
       <CenteredRow mx="auto" fullWidth>
         <ThemedButton
           data-element-id="landing-buy-license-button"
@@ -202,7 +195,7 @@ export function LandingTrustpilotReviewLink({
             _({
               id: "6arQoE" /* Get a lifetime license now */,
             })}
-          <ArrowRightIcon className="group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform h-5 w-5 shrink-0" />
+          <SlidingArrowRight />
         </ThemedButton>
       </CenteredRow>
     </Stack>

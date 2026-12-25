@@ -1,9 +1,9 @@
 export const buildSkillsPrompt = (skillPlugins) => {
   if (!Array.isArray(skillPlugins) || skillPlugins.length === 0) return "";
   const filtered = skillPlugins
-    .map((item) => {
-      const name = item?.skill?.name;
-      const trimmed = String(item?.skill?.description || "")
+    .map((skillPlugin) => {
+      const name = skillPlugin?.skill?.name;
+      const trimmed = String(skillPlugin?.skill?.description || "")
         .replace(/\s+/g, " ")
         .trim();
       return name && trimmed

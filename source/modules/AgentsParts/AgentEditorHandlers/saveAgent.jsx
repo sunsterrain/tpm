@@ -1,5 +1,5 @@
 import { toast } from "react-hot-toast";
-import { isRuleMissingUserTags, messageX2knav } from "../../Agents.jsx";
+import { isRuleMissingUserTags, networkTroubleMessage } from "../../Agents.jsx";
 export async function saveAgent({
   _,
   getTrainingFiles,
@@ -10,12 +10,12 @@ export async function saveAgent({
   onAdd,
   onCancel,
   setState,
-  setState10,
-  setState2,
-  setState3,
-  setState4,
-  setState5,
-  setValue2: setValue,
+  setIsExcludedForUserTags,
+  setAvatarURL,
+  setCharacterDescription,
+  setInstruction,
+  setTrainingExamples,
+  setWelcomeMessage,
   state,
   avatarURL,
   instruction,
@@ -70,16 +70,16 @@ export async function saveAgent({
     });
     handleForEach(memoryBlobURLs);
     setState("");
-    setState2("");
-    setState3("");
-    setState4("");
-    setState5([]);
-    setValue("");
-    setState10(false);
+    setAvatarURL("");
+    setCharacterDescription("");
+    setInstruction("");
+    setTrainingExamples([]);
+    setWelcomeMessage("");
+    setIsExcludedForUserTags(false);
     onCancel();
   } catch (error) {
     console.error("Error adding character:", error);
-    const userMessage = error.userMessage || i18n._(messageX2knav);
+    const userMessage = error.userMessage || i18n._(networkTroubleMessage);
     toast.error(userMessage);
   }
 }

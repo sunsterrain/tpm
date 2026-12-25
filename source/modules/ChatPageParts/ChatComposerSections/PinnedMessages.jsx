@@ -1,19 +1,22 @@
 import { Stack } from "../../components/ui/Stack.jsx";
 import { ConversationMessages } from "../../MessageContent.jsx";
 import { ConfirmationButton } from "../../ui/ConfirmationButton.jsx";
-import { CloseCircleIcon } from "../../icons/ReactIconsMediumPack.jsx";
-import { Box } from "../../components/ui/Box.jsx";
+
+import {
+  ChatPinnedMessageItem,
+  UnpinMessageIcon,
+} from "./PinnedMessagesElements.jsx";
 export function PinnedMessages({
   allPlugins,
   handlePinMessage,
   scrollToMessageIndex,
-  contentWidth3: contentWidth,
+  contentWidth,
   fontSize2: fontSize,
   handleWebSearchSourcesClick,
   lookupPluginByCallParam,
   messages,
   renderAvatar,
-  setIsOpen3: setIsOpen,
+  setIsPinnedMessagesOpen,
   showKnowledgeBaseResults,
   showOpenInCodePen,
 }) {
@@ -26,17 +29,11 @@ export function PinnedMessages({
         }))
         .filter((item) => item.isPinned)
         .map((message) => (
-          <Box
+          <ChatPinnedMessageItem
             data-element-id="chat-pinned-message-item"
             data-element-key={message.uuid}
-            position="relative"
-            rounded="md"
-            my="4"
-            cursor="pointer"
-            fill="grayFaint"
-            className="hover:first:[&>div]:bg-[unset] hover:bg-gray-100 dark:bg-zinc-800 dark:hover:bg-zinc-600"
             onClick={() => {
-              setIsOpen(false);
+              setIsPinnedMessagesOpen(false);
               scrollToMessageIndex(message.index);
             }}
             key={message.index}
@@ -49,9 +46,9 @@ export function PinnedMessages({
               functionInfo={
                 message.function_call || message.role === "function"
                   ? allPlugins.find(
-                      (allPlugin) =>
-                        allPlugin.id === message.function_call?.name ||
-                        allPlugin.id === message.name,
+                      (plugin) =>
+                        plugin.id === message.function_call?.name ||
+                        plugin.id === message.name,
                     )
                   : null
               }
@@ -69,13 +66,9 @@ export function PinnedMessages({
               layer="10"
               className="-top-2 -end-2"
             >
-              <CloseCircleIcon
-                className={
-                  "w-5 h-5 text-gray-400 hover:text-gray-600\n                      dark:text-zinc-100 dark:hover:text-zinc-400\n                    "
-                }
-              />
+              <UnpinMessageIcon />
             </ConfirmationButton>
-          </Box>
+          </ChatPinnedMessageItem>
         ))}
     </Stack>
   );

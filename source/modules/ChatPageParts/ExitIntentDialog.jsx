@@ -8,18 +8,23 @@ import { Trans } from "@lingui/react";
 import { TurnstileWidget } from "./TurnstileWidget.jsx";
 import { DialogHeading } from "../components/ui/DialogHeading.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Button } from "../components/ui/Button.jsx";
-import { Box } from "../components/ui/Box.jsx";
-import { Field } from "../components/ui/Field.jsx";
+
+import {
+  ExitGiftEmoji,
+  ExitIntentEmailInput,
+  ExitIntentSubscribeButton,
+  ExitOfferGradientText,
+  ExitOfferPrivacyNote,
+} from "./ExitIntentDialogElements.jsx";
 export function ExitIntentDialog({ open, setOpen }) {
   const [email, setEmail] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [text, setText] = useState("");
+  const [cfToken, onVerify] = useState("");
   const [refreshKey, setRefreshKey] = useState(0);
   const [isSubmitted, setIsSubmitted] = useState(false);
   const handleSubmit = async (event) => {
     event.preventDefault();
-    if (!isSubmitting && text) {
+    if (!isSubmitting && cfToken) {
       try {
         setIsSubmitting(true);
         const response = await fetch("/api/subsystems/subscribe-newsletter", {
@@ -29,7 +34,7 @@ export function ExitIntentDialog({ open, setOpen }) {
           },
           body: JSON.stringify({
             email,
-            cfToken: text,
+            cfToken,
           }),
         });
         if (!response.ok) {
@@ -72,7 +77,7 @@ export function ExitIntentDialog({ open, setOpen }) {
           },
         );
       } finally {
-        setText("");
+        onVerify("");
         setRefreshKey((previousRefreshKey) => previousRefreshKey + 1);
       }
     }
@@ -84,16 +89,12 @@ export function ExitIntentDialog({ open, setOpen }) {
       setOpen={setOpen}
       showCloseButton={false}
     >
-      <Box textAlign="center" my="4" className="text-6xl animate-wave">
-        🎁
-      </Box>
+      <ExitGiftEmoji>🎁</ExitGiftEmoji>
       <DialogHeading weight="bold">
         <Trans
           id="iEXwEU"
           /* <0>Premium License</0> Giveaway! */ components={{
-            0: (
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-cyan-600 font-extrabold" />
-            ),
+            0: <ExitOfferGradientText />,
           }}
         />
       </DialogHeading>
@@ -110,20 +111,8 @@ export function ExitIntentDialog({ open, setOpen }) {
         onSubmit={handleSubmit}
       >
         <div>
-          <Field
+          <ExitIntentEmailInput
             data-element-id="exit-intent-email-input"
-            rounded="md"
-            layout="none"
-            padding="x4"
-            fullWidth
-            text="base"
-            weight="semibold"
-            py="2"
-            mt="4"
-            lineColor="gray300"
-            bordered
-            focusRing="blue"
-            className="text-center focus:ring-2 focus:ring-offset-2 text-gray-900"
             placeholder={i18n._({
               id: "C3nD_1" /* Enter your email */,
             })}
@@ -136,34 +125,24 @@ export function ExitIntentDialog({ open, setOpen }) {
             required={true}
           />
         </div>
-        <Button
+        <ExitIntentSubscribeButton
           data-element-id="exit-intent-subscribe-button"
-          variant="primaryFlat"
-          rounded="md"
-          weight="semibold"
-          fullWidth
-          focusRing
-          scale="base"
-          padding="md"
-          align="center"
-          focusRingColor="blue"
-          className="mt-4"
           type="submit"
-          disabled={isSubmitting || (isSubmitted && !text)}
+          disabled={isSubmitting || (isSubmitted && !cfToken)}
         >
           {isSubmitting ? (
             <Trans id="GDNcGc" /* Subscribing */ />
           ) : (
             <Trans id="qmm0gd" /* Notify Me */ />
           )}
-        </Button>
+        </ExitIntentSubscribeButton>
         {open && isSubmitted ? (
           <Stack mt="4">
-            <TurnstileWidget onVerify={setText} refreshKey={refreshKey} />
+            <TurnstileWidget onVerify={onVerify} refreshKey={refreshKey} />
           </Stack>
         ) : null}
       </form>
-      <Stack textSize="xs" textAlign="center" my="2" tone="captionGray">
+      <ExitOfferPrivacyNote>
         <Trans
           id="qKRCLC"
           /* We only notify you when <0>new features</0> are added.<1/>No spam. Unsubscribe anytime. */ components={{
@@ -171,7 +150,7 @@ export function ExitIntentDialog({ open, setOpen }) {
             1: <br />,
           }}
         />
-      </Stack>
+      </ExitOfferPrivacyNote>
     </AppDialog>
   );
 }

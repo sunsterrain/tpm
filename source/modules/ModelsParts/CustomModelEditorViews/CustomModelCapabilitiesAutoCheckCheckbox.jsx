@@ -10,42 +10,42 @@ import { Paragraph } from "../../components/ui/Paragraph.jsx";
 import { ResponsiveGrid } from "../../components/ui/ResponsiveGrid.jsx";
 import { ModelSectionHeading } from "../../components/blocks/ModelSectionHeading.jsx";
 export function CustomModelCapabilitiesAutoCheckCheckbox({
-  enabled2,
-  setEnabled2: setEnabled,
+  capabilitiesAutoCheck,
+  setCapabilitiesAutoCheck,
   locked,
   _,
   tD: renderCapabilityCheckbox,
   enabled,
   setState,
   response,
-  enabled3,
-  setState2,
-  enabled4,
-  setState3,
-  enabled5,
-  setState4,
-  enabled6,
-  setState5,
-  enabled7,
-  setState6: e_2,
-  enabled8,
-  setState7: setState6,
-  enabled9,
-  setState8: setState7,
+  streamOutputSupported,
+  setStreamOutputSupported,
+  pluginSupported,
+  setPluginSupported,
+  visionSupported,
+  setVisionSupported,
+  pdfSupported,
+  setPdfSupported,
+  externalImageURLSupported,
+  setExternalImageURLSupported,
+  thinkingSupported,
+  setThinkingSupported,
+  promptCachingSupported,
+  setPromptCachingSupported,
   providerTools,
-  setState9: setState8,
+  setProviderTools,
   Q10: parameterDefinitions,
   getParameterGroup,
   apiType,
   to,
-  setState10: setState9,
+  setSupportedParameters,
 }) {
   return (
     <Stack space="6">
       <LabeledToggleSwitch
         data-element-id="custom-model-capabilities-auto-check-checkbox"
-        enabled={enabled2}
-        setEnabled={(enabled) => setEnabled(enabled)}
+        enabled={capabilitiesAutoCheck}
+        setEnabled={(enabled) => setCapabilitiesAutoCheck(enabled)}
         locked={locked}
         label={_({
           id: "h4bebP" /* Auto check capabilities on save */,
@@ -74,8 +74,8 @@ export function CustomModelCapabilitiesAutoCheckCheckbox({
             })}
             {renderCapabilityCheckbox({
               key: "streamOutputSupported",
-              enabled: enabled3,
-              setEnabled: setState2,
+              enabled: streamOutputSupported,
+              setEnabled: setStreamOutputSupported,
               label: _({
                 id: "BxntUw" /* Support Streaming Output */,
               }),
@@ -86,8 +86,8 @@ export function CustomModelCapabilitiesAutoCheckCheckbox({
             })}
             {renderCapabilityCheckbox({
               key: "pluginSupported",
-              enabled: enabled4,
-              setEnabled: setState3,
+              enabled: pluginSupported,
+              setEnabled: setPluginSupported,
               label: _({
                 id: "tPXGEg" /* Support Plugins */,
               }),
@@ -98,8 +98,8 @@ export function CustomModelCapabilitiesAutoCheckCheckbox({
             })}
             {renderCapabilityCheckbox({
               key: "visionSupported",
-              enabled: enabled5,
-              setEnabled: setState4,
+              enabled: visionSupported,
+              setEnabled: setVisionSupported,
               label: _({
                 id: "UfnV0Z" /* Support Image Input */,
               }),
@@ -110,8 +110,8 @@ export function CustomModelCapabilitiesAutoCheckCheckbox({
             })}
             {renderCapabilityCheckbox({
               key: "pdfSupported",
-              enabled: enabled6,
-              setEnabled: setState5,
+              enabled: pdfSupported,
+              setEnabled: setPdfSupported,
               label: _({
                 id: "dFwe1M" /* Support PDF Input */,
               }),
@@ -122,8 +122,8 @@ export function CustomModelCapabilitiesAutoCheckCheckbox({
             })}
             {renderCapabilityCheckbox({
               key: "externalImageURLSupported",
-              enabled: enabled7,
-              setEnabled: e_2,
+              enabled: externalImageURLSupported,
+              setEnabled: setExternalImageURLSupported,
               label: _({
                 id: "-CTlT4" /* Support External Image URLs */,
               }),
@@ -134,8 +134,8 @@ export function CustomModelCapabilitiesAutoCheckCheckbox({
             })}
             {renderCapabilityCheckbox({
               key: "thinkingSupported",
-              enabled: enabled8,
-              setEnabled: setState6,
+              enabled: thinkingSupported,
+              setEnabled: setThinkingSupported,
               label: _({
                 id: "UNtDNS" /* Support Thinking */,
               }),
@@ -146,8 +146,8 @@ export function CustomModelCapabilitiesAutoCheckCheckbox({
             })}
             {renderCapabilityCheckbox({
               key: "promptCachingSupported",
-              enabled: enabled9,
-              setEnabled: setState7,
+              enabled: promptCachingSupported,
+              setEnabled: setPromptCachingSupported,
               label: _({
                 id: "VRXmOS" /* Support Prompt Caching */,
               }),
@@ -175,12 +175,12 @@ export function CustomModelCapabilitiesAutoCheckCheckbox({
                 key: providerToolDefinition.id,
                 enabled: providerTools.includes(providerToolDefinition.id),
                 setEnabled: () => {
-                  setState8((items) =>
-                    items.includes(providerToolDefinition.id)
-                      ? items.filter(
+                  setProviderTools((previousProviderTools) =>
+                    previousProviderTools.includes(providerToolDefinition.id)
+                      ? previousProviderTools.filter(
                           (item) => item !== providerToolDefinition.id,
                         )
-                      : [...items, providerToolDefinition.id],
+                      : [...previousProviderTools, providerToolDefinition.id],
                   );
                 },
                 label: providerToolDefinition.name,
@@ -207,25 +207,37 @@ export function CustomModelCapabilitiesAutoCheckCheckbox({
             mt="3"
           >
             {parameterDefinitions
-              .filter((item) => getParameterGroup(apiType).includes(item.id))
-              .map((item) => (
-                <Row gap="1" key={item.id}>
+              .filter((parameterDefinition) =>
+                getParameterGroup(apiType).includes(parameterDefinition.id),
+              )
+              .map((parameterDefinition) => (
+                <Row gap="1" key={parameterDefinition.id}>
                   {renderCapabilityCheckbox({
-                    key: item.id,
-                    enabled: to.includes(item.id),
+                    key: parameterDefinition.id,
+                    enabled: to.includes(parameterDefinition.id),
                     setEnabled: () => {
-                      setState9((items) =>
-                        items.includes(item.id)
-                          ? items.filter((id) => id !== item.id)
-                          : [...items, item.id],
+                      setSupportedParameters((previousSupportedParameters) =>
+                        previousSupportedParameters.includes(
+                          parameterDefinition.id,
+                        )
+                          ? previousSupportedParameters.filter(
+                              (id) => id !== parameterDefinition.id,
+                            )
+                          : [
+                              ...previousSupportedParameters,
+                              parameterDefinition.id,
+                            ],
                       );
                     },
-                    label: item.title,
-                    checkValue: response.result?.supportedParameters?.[item.id],
+                    label: parameterDefinition.title,
+                    checkValue:
+                      response.result?.supportedParameters?.[
+                        parameterDefinition.id
+                      ],
                   })}
                   <span
                     data-tooltip-id="global"
-                    data-tooltip-content={item.description}
+                    data-tooltip-content={parameterDefinition.description}
                     data-tooltip-place="top"
                   >
                     <HelpCircleIcon className="text-gray-400" />

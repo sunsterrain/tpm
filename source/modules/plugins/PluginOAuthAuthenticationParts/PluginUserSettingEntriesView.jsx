@@ -113,19 +113,19 @@ export function PluginUserSettingEntriesView({
         }
         return;
       }
-      const data = await response.json();
-      if (!data.access_token) {
+      const json = await response.json();
+      if (!json.access_token) {
         console.error("No access token in response");
         return;
       }
       setPluginOAuthTokens((previousPluginOAuthTokens) => ({
         ...previousPluginOAuthTokens,
         [plugin.uuid]: {
-          accessToken: data.access_token,
-          refreshToken: data.refresh_token,
-          expiresIn: data.expires_in,
+          accessToken: json.access_token,
+          refreshToken: json.refresh_token,
+          expiresIn: json.expires_in,
           createdAtUnixTime: Math.round(Date.now() / 1e3),
-          refreshTokenExpiresIn: data.refresh_token_expires_in,
+          refreshTokenExpiresIn: json.refresh_token_expires_in,
         },
       }));
       setOAuthStateStore((previousOAuthStateStore) => {

@@ -28,11 +28,11 @@ export const createSkillResourceCache = ({ maxBytes }) => {
       promise.then(
         (result) => {
           if (map.get(cacheKey) === options) {
-            for (const item of ((options.size =
+            options.size =
               (result?.textContent?.length || 0) +
-              (result?.base64Content?.length || 0)),
-            (number += options.size),
-            map.keys())) {
+              (result?.base64Content?.length || 0);
+            number += options.size;
+            for (const item of map.keys()) {
               if (number <= maxBytes) break;
               removeEntry(item);
             }

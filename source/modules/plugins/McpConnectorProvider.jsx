@@ -27,7 +27,7 @@ function McpConnectorProvider({ children }) {
     useSavedMCPConnectorDetails();
   const [savedMCPServersJSON, setSavedMCPServersJSON] =
     useSavedMCPServersJSON("");
-  const [items, setItems] = useState([]);
+  const [mcpServers, setMcpServers] = useState([]);
   useMountEffect(() => {
     _();
   });
@@ -80,7 +80,7 @@ function McpConnectorProvider({ children }) {
     });
   const _ = useCallback(async () => {
     if (!savedMCPConnectorDetails) return [];
-    setItems(await getServers());
+    setMcpServers(await getServers());
   }, [getServers, savedMCPConnectorDetails]);
   const getReadyStatus = useCallback(
     async () => await getMcpConnectorClient()?.ping(),
@@ -94,13 +94,16 @@ function McpConnectorProvider({ children }) {
     () =>
       Object.keys(getMcpServers)
         .sort()
-        .map((item) => {
-          const uuid = v5(item, "c06bebc2-234b-4987-9abc-914d9a042cbb");
+        .map((staticServerID) => {
+          const uuid = v5(
+            staticServerID,
+            "c06bebc2-234b-4987-9abc-914d9a042cbb",
+          );
           const options = {
             implementationType: "mcp",
             outputType: "respond_to_ai",
             mcpDetails: {
-              staticServerID: item,
+              staticServerID,
               generated: true,
               connector: savedMCPConnectorDetails
                 ? {
@@ -108,17 +111,17 @@ function McpConnectorProvider({ children }) {
                     authToken: savedMCPConnectorDetails.token,
                   }
                 : null,
-              serverConfig: getMcpServers[item],
+              serverConfig: getMcpServers[staticServerID],
             },
           };
           return {
             id: uuid,
             uuid,
-            title: item,
+            title: staticServerID,
             pluginFunctions: [
               {
                 id: "LEGACY_DEFAULT_FUNCTION",
-                name: item,
+                name: staticServerID,
                 ...options,
               },
             ],
@@ -141,7 +144,7 @@ function McpConnectorProvider({ children }) {
         setSavedMCPServersJSON,
         startServers,
         loadServers: _,
-        mcpServers: items,
+        mcpServers,
         stopServer,
         mcpConnectFetch,
         getReadyStatus,

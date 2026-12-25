@@ -22,9 +22,9 @@ export const handleRemoveItem = async (
     throw Error("Popup blocked. Please allow popups for this site.");
   const now = Date.now();
   return new Promise((resolve, reject) => {
-    const setIntervalResult = setInterval(() => {
+    const intervalID = setInterval(() => {
       if (Date.now() - now > timeout) {
-        clearInterval(setIntervalResult);
+        clearInterval(intervalID);
         localStorage.removeItem(oAuthStorageKey);
         reject(Error("OAuth flow timed out"));
         return;
@@ -33,11 +33,11 @@ export const handleRemoveItem = async (
       if (storedValue) {
         try {
           const parsed = JSON.parse(storedValue);
-          clearInterval(setIntervalResult);
+          clearInterval(intervalID);
           localStorage.removeItem(oAuthStorageKey);
           resolve(parsed);
         } catch (error) {
-          clearInterval(setIntervalResult);
+          clearInterval(intervalID);
           localStorage.removeItem(oAuthStorageKey);
           reject(Error(`Failed to parse callback data: ${error.message}`));
         }

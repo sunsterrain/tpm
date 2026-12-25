@@ -1,4 +1,8 @@
-import { OAuthFlowClient, pendingOAuthCalls, f } from "../OAuthClient.jsx";
+import {
+  OAuthFlowClient,
+  pendingOAuthCalls,
+  OAuthRefreshTokenError,
+} from "../OAuthClient.jsx";
 import {
   MCPConnectionTokenRefreshError,
   MCPClient,
@@ -65,7 +69,7 @@ export const handleClientInfoMcpConnection = async ({
           },
         });
       } catch (error) {
-        if (error instanceof f)
+        if (error instanceof OAuthRefreshTokenError)
           throw new MCPConnectionTokenRefreshError({
             message: error.message,
             connectionName: mcpConnection.name,

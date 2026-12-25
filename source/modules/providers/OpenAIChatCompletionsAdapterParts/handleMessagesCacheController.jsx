@@ -1,4 +1,4 @@
-import { g } from "../OpenAIChatCompletionsAdapter.jsx";
+import { omitAnimatedGifImage } from "../OpenAIChatCompletionsAdapter.jsx";
 import { joinTextParts } from "../../chat/ContextWindowTruncation.jsx";
 import { formatAttachmentDescription } from "../../attachments/AttachmentPromptFormatter.jsx";
 import { parseAttachmentWithCache } from "../../attachments/AttachmentTextExtraction.jsx";
@@ -52,7 +52,7 @@ export const handleMessagesCacheController = async ({
         const filtered = (
           await Promise.all(
             message.content.map(async (attachment) => {
-              const convertedPart = g(attachment);
+              const convertedPart = omitAnimatedGifImage(attachment);
               if (convertedPart) return convertedPart;
               if (attachment.type === "tm_image_file")
                 return await convertLocalAttachment(attachment);
@@ -113,7 +113,7 @@ export const handleMessagesCacheController = async ({
       if (message.role === "assistant") {
         const content = await Promise.all(
           message.content.map(async (attachment) => {
-            const convertedPart = g(attachment);
+            const convertedPart = omitAnimatedGifImage(attachment);
             return (
               convertedPart ||
               (attachment.type === "tm_image_file"

@@ -22,12 +22,20 @@ import { useEffect, useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Column } from "../components/ui/Column.jsx";
-import { Row } from "../components/ui/Row.jsx";
+
 import { Text } from "../components/ui/Text.jsx";
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
-import { Button } from "../components/ui/Button.jsx";
-import { Anchor } from "../components/ui/Anchor.jsx";
-import { Box } from "../components/ui/Box.jsx";
+
+import { RoundIconSlot } from "../components/text/RoundIconSlot.jsx";
+import { SmallPrimaryButton } from "../components/buttons/SmallPrimaryButton.jsx";
+import {
+  ChecklistProgressFill,
+  CompletedText,
+  OnboardingChecklistDocsLink,
+  OnboardingChecklistStepButton,
+  OnboardingWelcome,
+  OnboardingWelcomeRow,
+} from "./OnboardingChecklistElements.jsx";
 export function OnboardingChecklist({
   setOpenAPIKeysPopup,
   setOpenCloudLoginPopup,
@@ -117,15 +125,9 @@ export function OnboardingChecklist({
           )}
         >
           <Column align="center" justify="start" gap="2">
-            <Text
-              layout="row"
-              box="12"
-              rounded="full"
-              fill="green"
-              justify="center"
-            >
+            <RoundIconSlot box="12" fill="green">
               <CheckIcon className="w-8 h-8 text-white" />
-            </Text>
+            </RoundIconSlot>
             <Text scale="base" weight="bold">
               <Trans id="Ooe1lZ" /* Great job! You are now all set! */ />
             </Text>
@@ -141,49 +143,28 @@ export function OnboardingChecklist({
             />
           </div>
           <ResponsiveGrid columns={2} gap={2} mt="4">
-            <Anchor
+            <OnboardingChecklistDocsLink
               data-element-id="onboarding-checklist-docs-link"
               href="https://docs.typingmind.com"
               target="_blank"
               type="submit"
-              layout="row"
-              tone="white"
-              scale="sm"
-              weight="medium"
-              gap="2"
-              rounded="md"
-              px="3"
-              py="1.5"
-              fill="accent"
-              line="transparent"
-              border
-              justify="center"
-              shadow="sm"
-              className="hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:bg-gray-400"
             >
               <span>
                 <Trans id="NgeSlx" /* Learn More */ />
               </span>
               ↗
-            </Anchor>
-            <Button
+            </OnboardingChecklistDocsLink>
+            <SmallPrimaryButton
               data-element-id="onboarding-checklist-dismiss-button"
               onClick={() => setDismissedOnboarding(true)}
               type="submit"
-              variant="primary"
-              rounded="md"
-              weight="medium"
-              layout="rowCenter"
-              gap="2"
-              focusRing
-              scale="sm"
               padding="compact"
               cursor="default"
             >
               <span>
                 <Trans id="JmZ_-d" /* Finish */ />
               </span>
-            </Button>
+            </SmallPrimaryButton>
           </ResponsiveGrid>
         </div>
       </Stack>
@@ -201,15 +182,8 @@ export function OnboardingChecklist({
         )}
       >
         {showSidebarThemedIconButton ? null : (
-          <Stack
-            fullWidth
-            justify="between"
-            align="start"
-            gap="1"
-            layout="inline"
-            className="overflow-visible"
-          >
-            <Row justify="start" gap="2" className="flex-shrink" minZero>
+          <OnboardingWelcome>
+            <OnboardingWelcomeRow>
               <div className="text-3xl flex-shrink-0">👋</div>
               <Stack fullWidth space="1" minZero>
                 <div
@@ -229,7 +203,7 @@ export function OnboardingChecklist({
                   <Trans id="EYsqrj" /* Start your journey here */ />
                 </div>
               </Stack>
-            </Row>
+            </OnboardingWelcomeRow>
             <CenteredRow gapX="0.5" shrinkNone className="overflow-visible">
               <SidebarThemedIconButton
                 data-element-id="onboarding-checklist-minimize-button"
@@ -258,7 +232,7 @@ export function OnboardingChecklist({
                 <CloseIcon className="w-5 h-5 md:w-4 md:h-4" />
               </ConfirmationButton>
             </CenteredRow>
-          </Stack>
+          </OnboardingWelcome>
         )}
         <CenteredRow gap="2">
           <div
@@ -267,21 +241,17 @@ export function OnboardingChecklist({
               _ ? "bg-slate-300 dark:bg-slate-950" : "bg-slate-950",
             )}
           >
-            <Box
+            <ChecklistProgressFill
               style={{
                 width: `${completedPercent}%`,
               }}
-              rounded="full"
-              fill="greenStrong"
-              transition="all"
-              className="h-2 duration-[4000ms]"
             >
               {showCenteredRow ? (
                 <CenteredRow fullWidth className="h-0">
                   <ConfettiExplosion zIndex="1000" />
                 </CenteredRow>
               ) : null}
-            </Box>
+            </ChecklistProgressFill>
           </div>
           {showSidebarThemedIconButton ? (
             <SidebarThemedIconButton
@@ -301,30 +271,14 @@ export function OnboardingChecklist({
         {showSidebarThemedIconButton ? null : (
           <div>
             {items.map((item, index) => (
-              <Button
+              <OnboardingChecklistStepButton
                 data-element-id="onboarding-checklist-step-button"
                 data-element-key={item.id}
-                rounded="full"
-                layout="inline"
-                gap="2"
-                fullWidth
-                align="start"
-                cursor="default"
-                group
-                justify="start"
-                noOutline
-                className="items-start transition"
                 disabled={item.value}
                 onClick={item.action}
                 key={item.id}
               >
-                <Text
-                  layout="inlineRow"
-                  gap="0.5"
-                  justify="start"
-                  column
-                  className="self-stretch pb-0.5"
-                >
+                <CompletedText>
                   <span
                     className={joinClassNames5(
                       "h-[22px] p-1 rounded-full justify-start items-center inline-flex transition-colors",
@@ -363,7 +317,7 @@ export function OnboardingChecklist({
                       )}
                     />
                   )}
-                </Text>
+                </CompletedText>
                 <span
                   className={joinClassNames5(
                     index === items.length - 1 ? "" : "pb-5",
@@ -378,7 +332,7 @@ export function OnboardingChecklist({
                     }}
                   />
                 </span>
-              </Button>
+              </OnboardingChecklistStepButton>
             ))}
           </div>
         )}

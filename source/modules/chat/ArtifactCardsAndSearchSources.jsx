@@ -6,7 +6,7 @@ import { ChevronRightIcon } from "../icons/ChevronRightIcon.jsx";
 import { ModularGridIcon } from "../icons/ModularGridIcon.jsx";
 import { useLingui, Trans } from "@lingui/react";
 import { PluginIcon } from "../plugins/PluginIcon.jsx";
-import { WarningIcon } from "../icons/ReactIconsMediumPack.jsx";
+
 import * as React from "react";
 import { useCallback, useEffect, useRef, useState } from "react";
 import "../icons/OpenInSquareIcon.jsx";
@@ -29,56 +29,23 @@ function ArtifactCardsAndSearchSources({ plugin, version, onClick }) {
     });
   const { versionNumber, versionCount } = version || {};
   return (
-    <Button
+    <ArtifactCard
       data-element-id="artifact-card-button"
       type="button"
       onClick={onClick}
-      layout="row"
-      tone="strong"
-      fill="glass"
-      rounded="xl"
-      gap="3"
-      transition="colors"
-      padding="iconMd"
-      align="start"
-      border
-      outlineOffset
-      ring
-      line="slateLight"
-      maxWidth="full"
-      outlineColor="blueBright"
-      outlineWidth="2"
-      className="w-72 hover:border-slate-300 hover:bg-slate-50 dark:border-white/15 dark:hover:border-white/25 dark:hover:bg-white/10"
     >
-      <Text
-        tone="soft"
-        layout="row"
-        fill="slate"
-        noShrink
-        rounded="lg"
-        overflowHidden
-        h="11"
-        w="11"
-        justify="center"
-      >
+      <ArtifactIconTile>
         {isMissing ? (
           <PluginIcon plugin={plugin} size="regular" />
         ) : (
           <ModularGridIcon className="h-6 w-6" />
         )}
-      </Text>
+      </ArtifactIconTile>
       <Text minZero grow>
-        <Text
-          block
-          truncate
-          scale="sm"
-          weight="medium"
-          leading="5"
-          title={title}
-        >
+        <CardTitle block title={title}>
           {title}
-        </Text>
-        <Text mt="0.5" block truncate scale="xs" leading="5" tone="soft">
+        </CardTitle>
+        <TruncatedCaption mt="0.5" leading="5">
           {versionCount > 1 ? (
             <Trans
               id="_cGBKt"
@@ -89,10 +56,10 @@ function ArtifactCardsAndSearchSources({ plugin, version, onClick }) {
           ) : (
             <Trans id="xKObok" /* View in Artifacts */ />
           )}
-        </Text>
+        </TruncatedCaption>
       </Text>
-      <ChevronRightIcon className="h-4 w-4 shrink-0 text-slate-400 dark:text-slate-500" />
-    </Button>
+      <AttachmentChevron />
+    </ArtifactCard>
   );
 }
 function ResponseTruncatedNotice({ message, reason = "answer" }) {
@@ -206,14 +173,14 @@ function ResponseTruncatedNotice({ message, reason = "answer" }) {
     ];
   }
   return (
-    <Stack className="text-yellow-600" textSize="xs" my="4" textAlign="start">
+    <PossibleWorkaroundsSection>
       {message ? (
         <Box my="2" tone="error">
           {message}
         </Box>
       ) : null}
       <Stack weight="semibold" my="2">
-        <WarningIcon className="inline-block me-1 w-4 h-4" />
+        <InlineAlertIcon />
         {message2}
       </Stack>
       <div>{message3}</div>
@@ -223,7 +190,7 @@ function ResponseTruncatedNotice({ message, reason = "answer" }) {
         </Stack>
         <ul className="list-decimal ps-4">{items}</ul>
       </div>
-    </Stack>
+    </PossibleWorkaroundsSection>
   );
 }
 class ArtifactErrorBoundary extends React.default.Component {
@@ -243,19 +210,11 @@ class ArtifactErrorBoundary extends React.default.Component {
   }
   render() {
     return this.state.hasError ? (
-      <Box
-        padding="4"
-        rounded="md"
-        textSize="sm"
-        weight="semibold"
-        tone="error"
-        line="danger"
-        fill="danger"
-      >
+      <ArtifactAreaError>
         <Trans
           id="8fAjC9" /* Failed to display this area. Please contact support. */
         />
-      </Box>
+      </ArtifactAreaError>
     ) : (
       this.props.children
     );
@@ -274,15 +233,34 @@ import { WebSearchSourcesList as WebSearchSourcesListView } from "./ArtifactCard
 import { Text } from "../components/ui/Text.jsx";
 import { InlineRow } from "../components/ui/InlineRow.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Row } from "../components/ui/Row.jsx";
-import { IconButton } from "../components/ui/IconButton.jsx";
+
 import { IconTile } from "../components/common/IconTile.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
-import { Anchor } from "../components/ui/Anchor.jsx";
+
 import { Box } from "../components/ui/Box.jsx";
-import { Button } from "../components/ui/Button.jsx";
+
 import { CodeText } from "../components/ui/CodeText.jsx";
-import { Preformatted } from "../components/ui/Preformatted.jsx";
+
+import { AttachmentChevron } from "../components/icons/AttachmentChevron.jsx";
+import { CardTitle } from "../components/text/CardTitle.jsx";
+import { InlineAlertIcon } from "../components/icons/InlineAlertIcon.jsx";
+import { ToolCallSummaryRow } from "../components/layout/ToolCallSummaryRow.jsx";
+import { ToolResultText } from "../components/text/ToolResultText.jsx";
+import { TruncatedCaption } from "../components/text/TruncatedCaption.jsx";
+import {
+  ArtifactAreaError,
+  ArtifactCard,
+  ArtifactCardsHeading,
+  ArtifactCardsRow,
+  ArtifactIconTile,
+  PluginsResponseCard,
+  PluginsResponseCardItem,
+  PossibleWorkaroundsSection,
+  ProviderToolCallCopyButton,
+  ProviderToolCallToggle,
+  SourcePopoverCard,
+  ToolCodeText,
+} from "./ArtifactCardsAndSearchSourcesElements.jsx";
 function SearchSourcesPopover({
   containerRef,
   webSearchSources,
@@ -449,17 +427,7 @@ function SearchSourcesPopover({
         onMouseLeave={handleMouseLeave}
       >
         {popoverState.openAbove ? null : <div className="h-2" />}
-        <Box
-          line="zinc"
-          fill="raised"
-          padding="2"
-          rounded="2xl"
-          overflow="yAuto"
-          bordered
-          shadow="lg"
-          maxWidth="sm"
-          className="w-80 max-h-64"
-        >
+        <SourcePopoverCard>
           {popoverState.popupType === "webSearch" ? (
             <WebSearchSourcesListView
               sources={popoverState.sources}
@@ -481,29 +449,29 @@ function SearchSourcesPopover({
               showPasteAsText={false}
             />
           ) : null}
-        </Box>
+        </SourcePopoverCard>
         {popoverState.openAbove ? <div className="h-2" /> : null}
       </Stack>
     );
   }
   return null;
 }
+function resolveStoredCard(card, storedCards) {
+  if (card?.type !== ATTACHMENT_REF_TYPE) return card;
+  const storedCard = storedCards?.[card.id];
+  return storedCard
+    ? {
+        ...storedCard,
+        image: card.image,
+      }
+    : null;
+}
+
 function ArtifactCards({ cards, title }) {
   const { attachmentRegistry } = useAttachmentViewer();
   const { getImageProps } = useViewableImageProps();
   const filtered = cards
-    .map((card) =>
-      ((card, storedCards) => {
-        if (card?.type !== ATTACHMENT_REF_TYPE) return card;
-        const storedCard = storedCards?.[card.id];
-        return storedCard
-          ? {
-              ...storedCard,
-              image: card.image,
-            }
-          : null;
-      })(card, attachmentRegistry),
-    )
+    .map((card) => resolveStoredCard(card, attachmentRegistry))
     .filter(Boolean);
   const getImageProps2 = ({ card, src }) =>
     getImageProps({
@@ -515,21 +483,8 @@ function ArtifactCards({ cards, title }) {
     });
   return (
     <div>
-      {title && (
-        <Stack textSize="sm" tone="captionGray" weight="semibold" mb="2">
-          {title}
-        </Stack>
-      )}
-      <Row
-        align="start"
-        justify="start"
-        gap="2"
-        fullWidth
-        py="2"
-        overflow="auto"
-        maxWidth="full"
-        className="no-scrollbar fade-right-edge ps-[2px]"
-      >
+      {title && <ArtifactCardsHeading>{title}</ArtifactCardsHeading>}
+      <ArtifactCardsRow>
         {filtered.map((card, index) => {
           const imgElement =
             card.type === "image" ? (
@@ -578,16 +533,9 @@ function ArtifactCards({ cards, title }) {
               ? "shrink-0 overflow-hidden"
               : "p-2";
           return IsHttpUrl(card.link) ? (
-            <Anchor
+            <PluginsResponseCard
               data-element-id="plugins-response-card-link"
               data-element-key={card.id || card.link}
-              layout="rowStart"
-              fill="whiteGray"
-              weight="normal"
-              gap="2"
-              rounded="md"
-              transition="all"
-              noUnderline
               className={joinClassNames(
                 "shadow max-w-[300px] hover:bg-gray-50 dark:hover:bg-gray-600 hover:shadow-md",
                 text,
@@ -598,27 +546,21 @@ function ArtifactCards({ cards, title }) {
               key={card.id || index}
             >
               {imgElement}
-            </Anchor>
+            </PluginsResponseCard>
           ) : (
-            <Stack
+            <PluginsResponseCardItem
               data-element-id="plugins-response-card-item"
               data-element-key={
                 card.id || card.image?.url || card.metadata?.name
               }
-              fill="whiteGray"
-              layout="row"
-              align="center"
-              justify="start"
-              gap="2"
-              rounded="md"
               className={joinClassNames("shadow max-w-[450px]", text)}
               key={card.id || index}
             >
               {imgElement}
-            </Stack>
+            </PluginsResponseCardItem>
           );
         })}
-      </Row>
+      </ArtifactCardsRow>
     </div>
   );
 }
@@ -635,6 +577,17 @@ function Component({ status }) {
   }
   return null;
 }
+function getStatus({ content, callID }) {
+  if (!Array.isArray(content) || !callID) return RUNNING_STATUS;
+  const found = content.find(
+    (item) =>
+      item?.type === PROVIDER_TOOL_CALL_RESULT_TYPE && item?.callID === callID,
+  );
+  if (!found) return RUNNING_STATUS;
+  const output = found.output;
+  return output?.stderr ? "error" : "finished";
+}
+
 function ToolCodeBlock({ block, content }) {
   const { _ } = useLingui();
   const [isExpanded, setIsExpanded] = useState(false);
@@ -647,17 +600,7 @@ function ToolCodeBlock({ block, content }) {
           item?.callID === block?.id,
       )
     : null;
-  const status = (({ content, callID }) => {
-    if (!Array.isArray(content) || !callID) return RUNNING_STATUS;
-    const found = content.find(
-      (item) =>
-        item?.type === PROVIDER_TOOL_CALL_RESULT_TYPE &&
-        item?.callID === callID,
-    );
-    if (!found) return RUNNING_STATUS;
-    const output = found.output;
-    return output?.stderr ? "error" : "finished";
-  })({
+  const status = getStatus({
     content,
     callID: block?.id,
   });
@@ -673,19 +616,10 @@ function ToolCodeBlock({ block, content }) {
       mb="2"
       key={block?.id}
     >
-      <IconButton
+      <ProviderToolCallToggle
         data-element-id="provider-tool-call-toggle-button"
         type="button"
         onClick={() => setIsExpanded(!isExpanded)}
-        layout="rowStart"
-        gap="2"
-        fullWidth
-        align="start"
-        className="hover:bg-gray-100 dark:hover:bg-gray-800"
-        rounded="md"
-        padding="icon"
-        extraClassName="-ms-1"
-        transition="colors"
       >
         <ChevronRightIcon
           className={`w-3 h-3 text-gray-400 transition-transform ${isExpanded ? "rotate-90 rtl:-rotate-90" : ""}`}
@@ -693,14 +627,7 @@ function ToolCodeBlock({ block, content }) {
         <IconTile>
           <PluginIcon size="extra-small" plugin={found} />
         </IconTile>
-        <Row
-          textSize="xs"
-          tone="body"
-          truncate
-          fullWidth
-          justify="start"
-          gap="2"
-        >
+        <ToolCallSummaryRow>
           <InlineRow weight="semibold" gap="1">
             {found?.title || <Trans id="tyxkc0" /* Code Execution */ />}
             <Component status={status} />
@@ -717,11 +644,11 @@ function ToolCodeBlock({ block, content }) {
               {text}
             </CodeText>
           )}
-        </Row>
-      </IconButton>
+        </ToolCallSummaryRow>
+      </ProviderToolCallToggle>
       {isExpanded ? (
         <Stack mt="2" ms="5" position="relative">
-          <Button
+          <ProviderToolCallCopyButton
             data-element-id="provider-tool-call-copy-button"
             type="button"
             onClick={(event) => {
@@ -733,47 +660,24 @@ function ToolCodeBlock({ block, content }) {
                 }),
               );
             }}
-            fill="grayDeep"
-            rounded="md"
-            transition="colors"
-            padding="iconLg"
-            position="absolute"
-            edge="top2"
-            className="end-2 hover:bg-gray-300 dark:hover:bg-gray-500"
             data-tooltip-id="global"
             data-tooltip-content={_({
               id: "NmPNJJ" /* Copy code */,
             })}
           >
             <ClipboardIcon className="w-4 h-4 text-gray-600 dark:text-gray-300" />
-          </Button>
-          <Preformatted
-            fill="grayLight"
-            wrapText="keepAndWrap"
-            scale="xs"
-            rounded="md"
-            padding="3"
-            pe="10"
-            scroll="x"
-          >
+          </ProviderToolCallCopyButton>
+          <ToolCodeText>
             <code>{code}</code>
-          </Preformatted>
+          </ToolCodeText>
           {toolCallResult?.output?.stdout ? (
             <Stack mt="2">
               <Box tone="grayMuted" textSize="xs" mb="1">
                 <Trans id="xmmt-l" /* Output: */ />
               </Box>
-              <Preformatted
-                tone="grayLabel"
-                fill="codeGray"
-                wrapText="keepAndWrap"
-                scale="xs"
-                rounded="md"
-                scroll="x"
-                className="p-2"
-              >
+              <ToolResultText tone="grayLabel" fill="codeGray">
                 {toolCallResult.output.stdout}
-              </Preformatted>
+              </ToolResultText>
             </Stack>
           ) : null}
           {toolCallResult?.output?.stderr ? (
@@ -781,17 +685,9 @@ function ToolCodeBlock({ block, content }) {
               <Stack textSize="xs" tone="error" mb="1">
                 <Trans id="4BITzH" /* Error: */ />
               </Stack>
-              <Preformatted
-                tone="dangerSoft"
-                fill="redSoft"
-                wrapText="keepAndWrap"
-                scale="xs"
-                rounded="md"
-                scroll="x"
-                className="p-2"
-              >
+              <ToolResultText tone="dangerSoft" fill="redSoft">
                 {toolCallResult.output.stderr}
-              </Preformatted>
+              </ToolResultText>
             </Stack>
           ) : null}
         </Stack>

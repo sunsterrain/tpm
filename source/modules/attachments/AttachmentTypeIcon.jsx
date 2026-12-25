@@ -19,17 +19,19 @@ const options = {
   [FILE_FORMAT.CODE]: CodeFileIcon,
   [FILE_FORMAT.HTML]: CodeFileIcon,
 };
+function get_Viewi(attachment) {
+  if (isImageAttachment(attachment)) return ImageIcon;
+  const option = options[classifyPreviewFormat(attachment)];
+  return (
+    option ||
+    (items.includes(getFileTypeLabel(attachment))
+      ? ArchiveBoxIcon
+      : DocumentIcon)
+  );
+}
+
 function AttachmentTypeIcon({ attachment, className }) {
-  const _Viewi = (function (attachment) {
-    if (isImageAttachment(attachment)) return ImageIcon;
-    const option = options[classifyPreviewFormat(attachment)];
-    return (
-      option ||
-      (items.includes(getFileTypeLabel(attachment))
-        ? ArchiveBoxIcon
-        : DocumentIcon)
-    );
-  })(attachment);
+  const _Viewi = get_Viewi(attachment);
   return <_Viewi className={className} />;
 }
 export { AttachmentTypeIcon };

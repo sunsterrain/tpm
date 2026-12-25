@@ -1,6 +1,6 @@
 import { useMountEffect } from "../ui/MountEffectHook.jsx";
 import { useRemindBackupDone, useLastReminded } from "../ChatPage.jsx";
-import { WarningTriangleIcon } from "../icons/ReactIconsFiveGlyphPack.jsx";
+
 import {
   ShieldHalfIcon,
   DatabaseIcon,
@@ -12,10 +12,19 @@ import { useState } from "react";
 import { Text } from "../components/ui/Text.jsx";
 import { Heading } from "../components/ui/Heading.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Column } from "../components/ui/Column.jsx";
+
 import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
-import { Button } from "../components/ui/Button.jsx";
+
 import { FieldLabel } from "../components/ui/FieldLabel.jsx";
+import { ResponsiveCenteredRow } from "../components/layout/ResponsiveCenteredRow.jsx";
+import { SmallPrimaryButton } from "../components/buttons/SmallPrimaryButton.jsx";
+import {
+  BackupWarningIcon,
+  KeepYourDataSafeHeading,
+  RemindBackupSyncConfirmSkipButton,
+  RemindBackupSyncSkipButton,
+  SetupBackupSyncColumn,
+} from "./BackupReminderElements.jsx";
 export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
   const [remindBackupDone, setRemindBackupDone] = useRemindBackupDone(false);
   const [lastReminded, setLastReminded] = useLastReminded(0);
@@ -36,20 +45,11 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
       max={true}
       position="top"
     >
-      <Heading
-        scale="xl3"
-        weight="bold"
-        layout="row"
-        gap="2"
-        my="4"
-        align="center"
-        justify="center"
-        tracking="tight"
-      >
+      <KeepYourDataSafeHeading>
         <ShieldHalfIcon className="inline-block text-green-500" />
         <Trans id="y-HKwM" /* Keep your data safe! */ />
-      </Heading>
-      <Column align="center" justify="start" gap="2" responsiveRow>
+      </KeepYourDataSafeHeading>
+      <ResponsiveCenteredRow justify="start">
         <img
           src="/assets/privacy-badge.png"
           alt={i18n._({
@@ -59,7 +59,7 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
         />
         <Stack my="4" space="2">
           <Heading level={3} scale="lg" weight="semibold">
-            <WarningTriangleIcon className="w-5 h-5 text-orange-500 me-2 inline-block" />
+            <BackupWarningIcon />
             <Trans
               id="24snR-" /* All of your chat data is stored locally by default */
             />
@@ -87,16 +87,10 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
             />
           </p>
         </Stack>
-      </Column>
-      <Column
-        align="center"
-        justify="center"
-        gap="2"
-        textAlign="center"
-        wrapItems
-      >
+      </ResponsiveCenteredRow>
+      <SetupBackupSyncColumn>
         <ResponsiveGrid columns={1} gap={2}>
-          <Button
+          <SmallPrimaryButton
             data-element-id="remind-backup-sync-setup-button"
             onClick={() => {
               setOpen(false);
@@ -109,39 +103,28 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
               }, 700);
             }}
             type="submit"
-            variant="primary"
-            rounded="md"
-            weight="medium"
             layout="inlineCenter"
-            gap="2"
-            focusRing
-            scale="sm"
             padding="md"
           >
             <DatabaseIcon className="w-4 h-4" />
             <span>
               <Trans id="ah70YE" /* Setup Backup & Sync */ />
             </span>
-          </Button>
-          <Button
+          </SmallPrimaryButton>
+          <RemindBackupSyncSkipButton
             data-element-id="remind-backup-sync-skip-button"
             onClick={() => {
               setShouldRemind(true);
             }}
             type="submit"
-            layout="inlineCenter"
-            padding="md"
-            gap="2"
-            className="text-orange-600"
-            weight="semibold"
           >
             <span>→</span>
             <span>
               <Trans id="TSjITo" /* Continue without Backup & Sync */ />
             </span>
-          </Button>
+          </RemindBackupSyncSkipButton>
         </ResponsiveGrid>
-      </Column>
+      </SetupBackupSyncColumn>
       {shouldRemind ? (
         <Stack mt="4">
           <div className="text-orange-600 text-xs">
@@ -187,7 +170,7 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
               </FieldLabel>
             </div>
           </Stack>
-          <Button
+          <RemindBackupSyncConfirmSkipButton
             data-element-id="remind-backup-sync-confirm-skip-button"
             disabled={!isChecked}
             onClick={() => {
@@ -200,25 +183,12 @@ export function BackupReminder({ open, setOpen, setOpenBackupSync }) {
               setOpen(false);
             }}
             type="submit"
-            rounded="md"
-            weight="medium"
-            layout="inlineCenter"
-            gap="2"
-            focusRing
-            scale="sm"
-            padding="md"
-            border
-            tone="white"
-            line="transparent"
-            shadow="sm"
-            disabledFill="gray"
-            className="bg-orange-600 hover:bg-orange-700 focus:ring-orange-500"
           >
             <span>{" →"}</span>
             <span>
               <Trans id="7VpPHA" /* Confirm */ />
             </span>
-          </Button>
+          </RemindBackupSyncConfirmSkipButton>
         </Stack>
       ) : null}
     </AppDialog>

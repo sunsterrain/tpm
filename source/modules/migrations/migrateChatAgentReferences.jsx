@@ -4,16 +4,16 @@ import { getLocalStorage } from "../Storage.jsx";
 export const migrateChatAgentReferences = async () => {
   if (getLocalStorage().getItem("TM_MIGRATE_CHAT_REMOVE_AGENT") === "done")
     return;
-  const items = await chatStorage.getAllChatIDs();
+  const allChatIDs = await chatStorage.getAllChatIDs();
   const updatedChatIDs = [];
-  for (const item of items) {
+  for (const item of allChatIDs) {
     const chatData = await chatStorage.getChatData(item);
     if (
       chatData &&
       chatData.character &&
       Object.keys(chatData.character).length > 3
     ) {
-      const options = {
+      const character = {
         id: chatData.character.id,
         title: chatData.character.title,
         avatarURL: chatData.character.avatarURL,
@@ -21,7 +21,7 @@ export const migrateChatAgentReferences = async () => {
       updatedChatIDs.push(chatData.chatID);
       await chatStorage.bulkUpdateChatFields({
         [chatData.chatID]: {
-          character: options,
+          character,
           syncedAt: null,
         },
       });

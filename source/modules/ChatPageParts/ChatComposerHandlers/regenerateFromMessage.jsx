@@ -5,7 +5,7 @@ export function regenerateFromMessage(
   {
     persistMessages,
     partCallback,
-    partCallback2: getMainResponse,
+    getMainResponse,
     loading,
     isMultiModel,
     messages,

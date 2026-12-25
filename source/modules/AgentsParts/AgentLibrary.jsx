@@ -9,7 +9,7 @@ import {
   useCharacterListLayout,
   useSyncSettingsEnabledMap,
   useMemorySettings,
-  messageFWsBTs3,
+  somethingWentWrongMessage,
   AgentsStoreDialogView,
 } from "../Agents.jsx";
 import { AppDialog } from "../Dialog.jsx";
@@ -55,12 +55,23 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
-import { Button } from "../components/ui/Button.jsx";
+
 import { SaveAiCharacterChangesButton } from "../components/common/SaveAiCharacterChangesButton.jsx";
-import { Box } from "../components/ui/Box.jsx";
+
 import { Dropdown } from "../components/ui/Dropdown.jsx";
-import { MenuPanel } from "../components/ui/MenuPanel.jsx";
-import { MenuTrigger } from "../components/ui/MenuTrigger.jsx";
+
+import { WideSolidButton } from "../components/buttons/WideSolidButton.jsx";
+import {
+  AgentsCreateMenu,
+  AgentsHistoryVersionCancelButton,
+  AgentsImportJsonMenuItem,
+  CharacterListHeader,
+  CreateChatacterMenu,
+  LibraryActionLabel,
+  LibraryActionsRow,
+  LibraryToolbarRow,
+  StickyAgentHeaderMobileSection,
+} from "./AgentLibraryElements.jsx";
 export function AgentLibrary({
   onCharacterSelected,
   systemCharacters,
@@ -125,8 +136,8 @@ export function AgentLibrary({
   const [showAgents, setShowAgents] = useState(false);
   const [pinnedCharacterOrder, setPinnedCharacterOrder] =
     usePinnedCharacterOrder(null);
-  const [isOpen, setIsOpen] = useState(false);
-  const getBuilt = useMemo(() => getBuiltInAgents(), []);
+  const [isAgentsStoreDialogOpen, setIsAgentsStoreDialogOpen] = useState(false);
+  const builtInAgents = useMemo(() => getBuiltInAgents(), []);
   const [isDisabled, setIsDisabled] = useState(false);
   const [characterListLayout, setCharacterListLayout] =
     useCharacterListLayout("grid");
@@ -135,7 +146,8 @@ export function AgentLibrary({
   });
   const [syncSettingsEnabledMap] = useSyncSettingsEnabledMap({});
   const { cloudTokenPayload, user } = useHostedUser();
-  const [state, setState] = useState(null);
+  const [matchingCharacterVersion, setMatchingCharacterVersion] =
+    useState(null);
   const [characterVersions, setCharacterVersions] = useState([]);
   const [memorySettings] = useMemorySettings({
     ...DEFAULT_MEMORY_SETTINGS,
@@ -150,11 +162,11 @@ export function AgentLibrary({
     [characterVersions],
   );
   useEffect(() => {
-    const setTimeoutResult = setTimeout(() => {
+    const timeoutID = setTimeout(() => {
       setShowAgents(true);
     }, 50);
     updateKnowledgeBaseTags();
-    return () => clearTimeout(setTimeoutResult);
+    return () => clearTimeout(timeoutID);
   }, []);
   const updateKnowledgeBaseTags = async () => {
     try {
@@ -168,8 +180,8 @@ export function AgentLibrary({
         },
       );
       if (response.status >= 400) {
-        const data = await response.json();
-        console.error(data);
+        const json = await response.json();
+        console.error(json);
         return;
       }
       if (!response.ok) return;
@@ -191,9 +203,9 @@ export function AgentLibrary({
     chatRuntimeContext.userCanUse("premiumCharacters");
   const { allPlugins } = useAvailablePlugins();
   const handleClick = (selectedCategory) => {
-    const element = document.getElementById(selectedCategory);
-    if (element) {
-      element.scrollIntoView({
+    const elementById = document.getElementById(selectedCategory);
+    if (elementById) {
+      elementById.scrollIntoView({
         behavior: "smooth",
         block: "start",
       });
@@ -225,18 +237,22 @@ export function AgentLibrary({
     [debouncedValue, allAgents],
   );
   const handleUpdate = (character) => {
-    const options = {
-      ...userCharacters.find((item) => item.id === character.id),
+    const versionData = {
+      ...userCharacters.find(
+        (userCharacter) => userCharacter.id === character.id,
+      ),
       ...character,
       syncedAt: null,
     };
     setUserCharacters(
-      userCharacters.map((item) => (item.id === character.id ? options : item)),
+      userCharacters.map((userCharacter) =>
+        userCharacter.id === character.id ? versionData : userCharacter,
+      ),
     );
     scheduleSync();
     recordNewCharacterVersion({
-      characterID: options.id,
-      versionData: options,
+      characterID: versionData.id,
+      versionData,
     });
   };
   const userCategories = useMemo(
@@ -336,13 +352,7 @@ export function AgentLibrary({
       aria-label={text || tooltipContent}
     >
       <_Viewa className="h-[18px] w-[18px] shrink-0 text-gray-400 group-hover:text-black dark:group-hover:text-white transition-all group-disabled:text-gray-200 dark:group-disabled:text-gray-600 group-disabled:select-none" />
-      <Text
-        tone="grayQuiet"
-        transition="all"
-        className="group-hover:text-black dark:group-hover:text-white"
-      >
-        {text}
-      </Text>
+      <LibraryActionLabel>{text}</LibraryActionLabel>
     </button>
   );
   const renderDiv = ({ className }) => (
@@ -392,7 +402,7 @@ export function AgentLibrary({
     return uploadedFiles;
   };
   const handleAdd = (character) => {
-    const options = {
+    const versionData = {
       ...character,
       id: "a-" + uuidv4(),
       type: "user",
@@ -401,19 +411,19 @@ export function AgentLibrary({
       lastUsedAt: new Date(),
       syncedAt: null,
     };
-    setUserCharacters([options, ...(userCharacters || [])]);
+    setUserCharacters([versionData, ...(userCharacters || [])]);
     scheduleSync();
     recordNewCharacterVersion({
-      characterID: options.id,
-      versionData: options,
+      characterID: versionData.id,
+      versionData,
     });
   };
   const handleClick2 = () => {
     if (isDisabled) return;
-    const element = document.createElement("input");
-    element.type = "file";
-    element.accept = "application/json";
-    element.onchange = (event) => {
+    const inputElement = document.createElement("input");
+    inputElement.type = "file";
+    inputElement.accept = "application/json";
+    inputElement.onchange = (event) => {
       const file = event.target.files[0];
       const fileReader = new FileReader();
       fileReader.onload = async (event) => {
@@ -448,7 +458,7 @@ export function AgentLibrary({
           );
         } catch (error) {
           console.error("Failed to import AI agent from JSON", error);
-          toast.error(error?.userMessage || i18n._(messageFWsBTs3));
+          toast.error(error?.userMessage || i18n._(somethingWentWrongMessage));
         } finally {
           setIsDisabled(false);
           toast.dismiss(toastID);
@@ -456,55 +466,24 @@ export function AgentLibrary({
       };
       fileReader.readAsText(file);
     };
-    element.click();
+    inputElement.click();
   };
   const renderMenu = () => (
     <Dropdown position="relative" layout="block" joined>
-      <MenuTrigger
+      <CreateChatacterMenu
         data-element-id="create-chatacter"
-        variant="solid"
-        layout="inlineCenter"
-        rounded="xl"
-        gap="2"
-        transition="colors"
-        overflowHidden
-        outlineOffset
-        h="10"
-        joined="end"
-        sideLine="start"
-        className="p-2.5 border-black border-opacity-40"
         disabled={isDisabled}
       >
         <ScreenReaderText>
           <Trans id="aR3Jrq" /* Open options */ />
         </ScreenReaderText>
         <ChevronDownIcon className="w-6 h-6" aria-hidden="true" />
-      </MenuTrigger>
-      <MenuPanel
-        data-element-id="agents-create-menu"
-        modal={false}
-        ring="black"
-        placement="end"
-        fill="popup"
-        rounded="lg"
-        offset="2"
-        layer="20"
-        grow="topEnd"
-        quiet
-        shadow="md"
-        className="-me-1 dark:ring-white/[15%]"
-      >
+      </CreateChatacterMenu>
+      <AgentsCreateMenu data-element-id="agents-create-menu" modal={false}>
         <Stack padding="1">
           <MenuItem>
-            <Button
+            <AgentsImportJsonMenuItem
               data-element-id="agents-import-json-menu-item"
-              layout="row"
-              gap="2"
-              scale="sm"
-              padding="md"
-              wrap="nowrap"
-              tone="strong"
-              className="rounded-[5px] justify-end hover:bg-slate-100 dark:hover:bg-white/20"
               onClick={handleClick2}
               disabled={isDisabled}
             >
@@ -515,10 +494,10 @@ export function AgentLibrary({
               ) : (
                 <Trans id="Owtkdq" /* Import from JSON */ />
               )}
-            </Button>
+            </AgentsImportJsonMenuItem>
           </MenuItem>
         </Stack>
-      </MenuPanel>
+      </AgentsCreateMenu>
     </Dropdown>
   );
   const updateItems = useCallback(
@@ -588,7 +567,7 @@ export function AgentLibrary({
             )}
             historyVersions={historyVersions}
             onSelectHistoryVersion={async (event) => {
-              setState(
+              setMatchingCharacterVersion(
                 characterVersions.find(
                   (characterVersion) => characterVersion.id === event.id,
                 ),
@@ -599,19 +578,7 @@ export function AgentLibrary({
         </Stack>
       ) : (
         <div>
-          <Box
-            data-element-id="character-list-header"
-            fill="main"
-            align="center"
-            justify="between"
-            gap="5"
-            px="6"
-            py="4"
-            hidden
-            layer="10"
-            insetTo="top"
-            className="lg:flex lg:sticky"
-          >
+          <CharacterListHeader data-element-id="character-list-header">
             {renderDiv({
               className: "space-y-1",
             })}
@@ -621,35 +588,19 @@ export function AgentLibrary({
               })}
               {isChatFeatureEnabledResult ? (
                 <Row antialiased rounded="xl" justify="start">
-                  <Button
+                  <WideSolidButton
                     data-element-id="create-chatacter"
                     onClick={() => setShowAddCharacter(true)}
-                    variant="solid"
-                    rounded="xl"
-                    weight="semibold"
-                    layout="inlineCenter"
-                    gap="2"
-                    transition="colors"
-                    scale="sm"
-                    padding="wide"
-                    align="center"
-                    wrap="nowrap"
-                    outlineOffset
-                    h="10"
-                    py="2.5"
-                    scaleSm="base"
-                    leading="normal"
-                    joined="start"
                   >
                     <Trans id="1DAtaq" /* Create AI agent */ />
-                  </Button>
+                  </WideSolidButton>
                   {renderMenu()}
                 </Row>
               ) : null}
               {isChatFeatureEnabledResult2 ? (
                 <ThemedButton
                   data-element-id="agents-browse-button"
-                  onClick={() => setIsOpen(true)}
+                  onClick={() => setIsAgentsStoreDialogOpen(true)}
                   type="button"
                   theme="slate"
                 >
@@ -659,72 +610,36 @@ export function AgentLibrary({
                 </ThemedButton>
               ) : null}
             </Row>
-          </Box>
+          </CharacterListHeader>
           {renderDiv({
             className: "block lg:hidden px-6 pt-4 space-y-1",
           })}
-          <Stack
-            data-element-id="sticky-agent-header-mobile"
-            fill="main"
-            layout="block"
-            space="2"
-            fullWidth
-            position="sticky"
-            pyLg="4"
-            pb="1.5"
-            pt="4"
-            px="6"
-            layer="10"
-            insetTo="top"
-            className="lg:hidden"
-          >
+          <StickyAgentHeaderMobileSection data-element-id="sticky-agent-header-mobile">
             <SplitRow gap="2" wrapItems align="none">
               {renderSearchInput({
                 className: "relative grow w-full",
               })}
               {isChatFeatureEnabledResult || isChatFeatureEnabledResult2 ? (
-                <Row justify="end" gap="2" grow align="none">
+                <LibraryActionsRow>
                   {isChatFeatureEnabledResult ? (
-                    <Row
-                      antialiased
-                      rounded="xl"
-                      justify="start"
-                      fullWidth
-                      className="sm:w-fit"
-                    >
-                      <Button
+                    <LibraryToolbarRow>
+                      <WideSolidButton
                         data-element-id="create-chatacter"
                         onClick={() => setShowAddCharacter(true)}
-                        variant="solid"
-                        rounded="xl"
-                        weight="semibold"
-                        layout="inlineCenter"
-                        gap="2"
                         fullWidth
-                        transition="colors"
-                        scale="sm"
-                        padding="wide"
-                        align="center"
-                        wrap="nowrap"
-                        outlineOffset
-                        h="10"
-                        py="2.5"
-                        scaleSm="base"
-                        leading="normal"
-                        joined="start"
                         className="flex-grow self-stretch"
                       >
                         <span>
                           <Trans id="1DAtaq" /* Create AI agent */ />
                         </span>
-                      </Button>
+                      </WideSolidButton>
                       {renderMenu()}
-                    </Row>
+                    </LibraryToolbarRow>
                   ) : null}
                   {isChatFeatureEnabledResult2 ? (
                     <ThemedButton
                       data-element-id="agents-browse-button"
-                      onClick={() => setIsOpen(true)}
+                      onClick={() => setIsAgentsStoreDialogOpen(true)}
                       type="button"
                       theme="slate"
                     >
@@ -733,7 +648,7 @@ export function AgentLibrary({
                       </Text>
                     </ThemedButton>
                   ) : null}
-                </Row>
+                </LibraryActionsRow>
               ) : null}
             </SplitRow>
             {mustSignIn || !showAgents ? null : (
@@ -743,7 +658,7 @@ export function AgentLibrary({
                 selectedCategory={selectedCategory}
               />
             )}
-          </Stack>
+          </StickyAgentHeaderMobileSection>
           <StaticCategoryNavigation
             mustSignIn={mustSignIn}
             showAgents={showAgents}
@@ -778,12 +693,12 @@ export function AgentLibrary({
       )}
       {isChatFeatureEnabledResult2 ? (
         <AgentsStoreDialogView
-          open={isOpen}
-          setOpen={setIsOpen}
+          open={isAgentsStoreDialogOpen}
+          setOpen={setIsAgentsStoreDialogOpen}
           onSelected={(event) => {
             const mapped = event
               .map((id) => {
-                const found = getBuilt.find(
+                const found = builtInAgents.find(
                   (builtInAgent) => builtInAgent.id === id,
                 );
                 if (
@@ -801,10 +716,10 @@ export function AgentLibrary({
               }));
             setUserCharacters([...(userCharacters || []), ...mapped]);
             scheduleSync();
-            mapped.forEach((item) => {
+            mapped.forEach((versionData) => {
               recordNewCharacterVersion({
-                characterID: item.id,
-                versionData: item,
+                characterID: versionData.id,
+                versionData,
               });
             });
             toast.success(
@@ -822,26 +737,26 @@ export function AgentLibrary({
       ) : null}
       <AppDialog
         data-element-id="agents-history-version-dialog"
-        max2={true}
-        open={!!state}
+        fiveXlWide={true}
+        open={!!matchingCharacterVersion}
         setOpen={() => {
-          setState(null);
+          setMatchingCharacterVersion(null);
         }}
         showCloseButton={false}
       >
         <div className="min-h-screen">
-          {state ? (
+          {matchingCharacterVersion ? (
             <Column gap="4">
               <TrainingExamples
-                character={state.data}
+                character={matchingCharacterVersion.data}
                 showKnowledgeBaseSection={true}
                 allModels={allModels}
               />
               <Row gap="2" justify="center" align="none">
-                {state.id === historyVersions[0]?.id ? (
+                {matchingCharacterVersion.id === historyVersions[0]?.id ? (
                   <SaveAiCharacterChangesButton
                     onClick={() => {
-                      setState(null);
+                      setMatchingCharacterVersion(null);
                     }}
                   >
                     <span>
@@ -852,32 +767,34 @@ export function AgentLibrary({
                   <>
                     <SaveAiCharacterChangesButton
                       onClick={() => {
-                        if (!state || !editingCharacter) return;
+                        if (!matchingCharacterVersion || !editingCharacter)
+                          return;
                         const found = userCharacters.find(
-                          (item) => item.id === editingCharacter.id,
+                          (userCharacter) =>
+                            userCharacter.id === editingCharacter.id,
                         );
                         if (!found) return;
-                        const options = {
+                        const versionData = {
                           ...found,
-                          ...state.data,
+                          ...matchingCharacterVersion.data,
                           syncedAt: null,
                         };
                         setUserCharacters((previousUserCharacters) =>
                           previousUserCharacters.map((previousUserCharacter) =>
                             previousUserCharacter.id === found.id
-                              ? options
+                              ? versionData
                               : previousUserCharacter,
                           ),
                         );
                         scheduleSync();
                         recordNewCharacterVersion({
-                          characterID: options.id,
-                          versionData: options,
-                          revertedFromID: state.id,
+                          characterID: versionData.id,
+                          versionData,
+                          revertedFromID: matchingCharacterVersion.id,
                         });
                         setShowAddCharacter(false);
                         setEditingCharacter(null);
-                        setState(null);
+                        setMatchingCharacterVersion(null);
                         toast.success(
                           CoreI18n._({
                             id: "sRepeD" /* Successfully rolled back to the previous version of the AI agent */,
@@ -889,30 +806,16 @@ export function AgentLibrary({
                         <Trans id="vHfdKp" /* Rollback */ />
                       </span>
                     </SaveAiCharacterChangesButton>
-                    <Button
+                    <AgentsHistoryVersionCancelButton
                       data-element-id="agents-history-version-cancel-button"
                       onClick={() => {
-                        setState(null);
+                        setMatchingCharacterVersion(null);
                       }}
-                      layout="inlineRow"
-                      tone="grayStrong"
-                      rounded="md"
-                      weight="medium"
-                      gap="1"
-                      transition="colors"
-                      scale="sm"
-                      padding="iconMd"
-                      box="square"
-                      wrap="nowrap"
-                      border
-                      blockedWhenDisabled
-                      line="transparent"
-                      className="-me-2 sm:me-0 h-fit sm:h-auto sm:aspect-auto sm:px-4 sm:py-2 sm:bg-gray-200 hover:bg-gray-300 dark:sm:bg-gray-700 dark:hover:bg-gray-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-gray-600 disabled:bg-gray-100 dark:disabled:bg-gray-800 dark:focus-visible:ring-offset-black"
                     >
                       <span>
                         <Trans id="dEgA5A" /* Cancel */ />
                       </span>
-                    </Button>
+                    </AgentsHistoryVersionCancelButton>
                   </>
                 )}
               </Row>

@@ -2,7 +2,7 @@ import {
   tryParseJson,
   jsonByteLength,
   examplesFolderId,
-  e3,
+  SYNC_SECTIONS,
 } from "../ChatUtilities.jsx";
 import { chatStorage } from "../ChatStorage.jsx";
 import { Toolbox } from "../Toolbox.jsx";
@@ -40,9 +40,9 @@ export const buildSyncChangeSet = async ({
     }
     if (skipBigChats) {
       const items = [];
-      for (const item of ((result.ignoredChatIDs = []),
-      (result.failedChatIDs = []),
-      filtered)) {
+      result.ignoredChatIDs = [];
+      result.failedChatIDs = [];
+      for (const item of filtered) {
         const chatID = item.chatID || item.id;
         try {
           if (jsonByteLength(item) > 8388608) {
@@ -141,8 +141,10 @@ export const buildSyncChangeSet = async ({
     result.deletedMemoryIDs = list;
     number += filtered.length + list.length;
   }
-  for (const item of ((result.userSettings = {}),
-  e3.filter((section) => section !== "apiKeys" || !skipAPIKeys))) {
+  result.userSettings = {};
+  for (const item of SYNC_SECTIONS.filter(
+    (section) => section !== "apiKeys" || !skipAPIKeys,
+  )) {
     if (settingsEnabledMap[item]) {
       for (const userSettingKey of Object.keys(userSettings).filter(
         (userSettingKey) => userSettings[userSettingKey].section === item,

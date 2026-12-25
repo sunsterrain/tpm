@@ -9,17 +9,17 @@ export const normalizeUserProfiles = async () => {
   const tryParseJsonResult = tryParseJson(
     getLocalStorage().getItem("TM_useUserProfilePicURL"),
   );
-  const tryParseJsonResult2 = tryParseJson(
+  const information = tryParseJson(
     getLocalStorage().getItem("TM_useUserInformation"),
   );
-  if (tryParseJsonResult || tryParseJsonResult2) {
+  if (tryParseJsonResult || information) {
     getLocalStorage().setItem(
       "TM_useUserProfiles",
       JSON.stringify([
         {
           id: uuidv4(),
           picURL: tryParseJsonResult,
-          information: tryParseJsonResult2,
+          information,
           isCurrent: true,
         },
       ]),

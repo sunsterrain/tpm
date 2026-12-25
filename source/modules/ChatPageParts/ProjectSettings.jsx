@@ -1,12 +1,11 @@
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { ConfirmationButton } from "../ui/ConfirmationButton.jsx";
 import { ConfigurableToggleSwitch } from "../ui/ConfigurableToggleSwitch.jsx";
-import { EditPencilIcon } from "../icons/EditPencilIcon.jsx";
+
 import {
   useSyncSettingsEnabledMap2,
   useMemorySettings2,
   revokeBlobUrls,
-  FolderOpenIcon,
 } from "../ChatPage.jsx";
 import { DynamicContextEndpointEditor } from "../agents/DynamicContextEndpointEditor.jsx";
 import { AttachmentAndImageViewer } from "../chat/AttachmentAndImageViewer.jsx";
@@ -40,8 +39,17 @@ import { ResponsiveGrid } from "../components/ui/ResponsiveGrid.jsx";
 import { AmberNotice } from "../components/common/AmberNotice.jsx";
 import { OrangeSmallNote } from "../components/common/OrangeSmallNote.jsx";
 import { Box } from "../components/ui/Box.jsx";
-import { Field } from "../components/ui/Field.jsx";
-import { TextAreaField } from "../components/ui/TextAreaField.jsx";
+
+import { AttachmentChipRow } from "../components/layout/AttachmentChipRow.jsx";
+import {
+  DynamicContextCard,
+  NewSystemInstructionTextArea,
+  ProjectFieldTitle,
+  ProjectIconEditMark,
+  ProjectSettingsFolderIcon,
+  ProjectSettingsTitle,
+  ProjectSettingsTitleEditButton,
+} from "./ProjectSettingsElements.jsx";
 export function ProjectSettings({
   folder,
   onSaved,
@@ -58,15 +66,15 @@ export function ProjectSettings({
   const assignedAgentID = folder?.settings?.assignedAgentID || null;
   const dynamicContextEndpoints2 =
     folder?.settings?.dynamicContextEndpoints || [];
-  const enabled2 = !!folder?.settings?.memoryEnabled;
-  const [systemMessage2, setSystemMessage2] = useState(systemMessage);
+  const hasMemoryEnabled = !!folder?.settings?.memoryEnabled;
+  const [systemMessage2, setSystemMessage] = useState(systemMessage);
   const [model, setModel] = useState(model2);
   const [files, setFiles] = useState(files2);
   const [selectedAgentID, setSelectedAgentID] = useState(assignedAgentID);
   const [dynamicContextEndpoints, setDynamicContextEndpoints] = useState(
     dynamicContextEndpoints2,
   );
-  const [enabled, setEnabled] = useState(enabled2);
+  const [memoryEnabled, setMemoryEnabled] = useState(hasMemoryEnabled);
   const [folderTitle, setFolderTitle] = useState(folder?.title || "");
   const [isEditingTitle, setIsEditingTitle] = useState(false);
   const [memorySettings] = useMemorySettings2({
@@ -183,7 +191,7 @@ export function ProjectSettings({
           files,
           assignedAgentID: selectedAgentID,
           dynamicContextEndpoints,
-          memoryEnabled: enabled,
+          memoryEnabled,
         },
       });
       revokeBlobUrls(memoryBlobURLs);
@@ -208,14 +216,12 @@ export function ProjectSettings({
     getIds(files) !== getIds(files2) ||
     JSON.stringify(dynamicContextEndpoints) !==
       JSON.stringify(dynamicContextEndpoints2) ||
-    enabled !== enabled2;
+    memoryEnabled !== hasMemoryEnabled;
   if (!folder) return null;
-  const isMissing = !chatRuntimeContext.userCanUse("project");
+  const locked = !chatRuntimeContext.userCanUse("project");
   const renderColumn = ({ title, description }) => (
     <Column gap="1" antialiased>
-      <Paragraph scale="sm" weight="semibold" leading="6" tone="strong">
-        {title}
-      </Paragraph>
+      <ProjectFieldTitle>{title}</ProjectFieldTitle>
       <Paragraph tone="body" scale="xs">
         {description}
       </Paragraph>
@@ -224,16 +230,13 @@ export function ProjectSettings({
   return (
     <Column gapY="4">
       <Row justify="start" gap="2">
-        <FolderOpenIcon
-          className="text-slate-600 dark:text-slate-400 h-8 w-8 flex-shrink-0"
-          aria-hidden="true"
-        />
+        <ProjectSettingsFolderIcon aria-hidden="true" />
         <Stack grow minZero>
           <Box tone="body" textSize="xs">
             <Trans id="e0NrBM" /* Project */ />
           </Box>
           {isEditingTitle ? (
-            <Field
+            <ProjectSettingsTitle
               data-element-id="project-settings-title-input"
               type="text"
               value={folderTitle}
@@ -249,32 +252,17 @@ export function ProjectSettings({
                 }
               }}
               autoFocus={true}
-              tone="strong"
-              rounded="md"
-              fullWidth
-              text="base"
-              weight="semibold"
-              fill="clear"
-              px="2"
-              className="py-0.5 border-b border-blue-500 outline-none"
             />
           ) : (
-            <Row
+            <ProjectSettingsTitleEditButton
               data-element-id="project-settings-title-edit-button"
-              textSize="base"
-              weight="semibold"
-              tone="strong"
-              cursor="pointer"
-              extraClassName="hover:text-blue-600 dark:hover:text-blue-400"
-              group
-              gap="1"
-              onClick={() => !isMissing && setIsEditingTitle(true)}
+              onClick={() => !locked && setIsEditingTitle(true)}
             >
               {folderTitle && folderTitle !== folder.title
                 ? folderTitle
                 : localizeExamplesFolderTitle(folder)}
-              <EditPencilIcon className="w-4 h-4 text-slate-600 dark:text-slate-400 group-hover:text-blue-600 dark:group-hover:text-blue-400" />
-            </Row>
+              <ProjectIconEditMark />
+            </ProjectSettingsTitleEditButton>
           )}
         </Stack>
       </Row>
@@ -283,7 +271,7 @@ export function ProjectSettings({
           id="0_N6LP" /* Every chat within the project will have access to the system instructions and documents as... */
         />
       </Box>
-      {isMissing ? <FeatureUpgradeNotice /> : null}
+      {locked ? <FeatureUpgradeNotice /> : null}
       <ResponsiveGrid
         columns={{
           base: 1,
@@ -300,27 +288,14 @@ export function ProjectSettings({
               id: "g6OdIQ" /* This will be appended to the system instruction for all chats in this project. Note that t... */,
             }),
           })}
-          <TextAreaField
+          <NewSystemInstructionTextArea
             data-element-id="new-system-instruction"
             placeholder={i18n._({
               id: "ktuiaA" /* E.g., Use ReactJS/TailwindCSS for all code output. */,
             })}
-            variant="soft15"
-            layout="filled"
-            dimmedWhenDisabled="dark"
-            text="fine"
-            greyWhenDisabled
-            rounded="xl"
-            fullWidth
-            font="normal"
-            mt="2"
-            leading="normal"
-            block
-            growWide
-            className="p-2.5 min-h-[280px] max-h-[400px]"
             value={systemMessage2}
-            onChange={(event) => setSystemMessage2(event.target.value)}
-            disabled={isMissing}
+            onChange={(event) => setSystemMessage(event.target.value)}
+            disabled={locked}
           />
         </Column>
         <Column gap="4">
@@ -336,7 +311,7 @@ export function ProjectSettings({
               })}
               <ModelSelector
                 size="small"
-                disabled={isMissing}
+                disabled={locked}
                 model={model}
                 setModel={(model) => {
                   setModel(model);
@@ -369,7 +344,7 @@ export function ProjectSettings({
             <AgentSelector
               selectedAgentID={selectedAgentID}
               setSelectedAgentID={setSelectedAgentID}
-              disabled={isMissing}
+              disabled={locked}
               allAgents={[
                 {
                   id: "",
@@ -403,9 +378,9 @@ export function ProjectSettings({
                 label={i18n._({
                   id: "m66F3F" /* Use memory for this project */,
                 })}
-                enabled={enabled}
-                setEnabled={setEnabled}
-                locked={isMissing}
+                enabled={memoryEnabled}
+                setEnabled={setMemoryEnabled}
+                locked={locked}
               />
               {enableProject ? null : (
                 <AmberNotice>
@@ -429,7 +404,7 @@ export function ProjectSettings({
               <TrainingDataFileUploader
                 forceUploadFile={forceUploadFile}
                 storeAsMemoryBlob={!forceUploadFile}
-                disabled={isMissing}
+                disabled={locked}
                 onAttachmentsParsed={(event) => {
                   setFiles((previousState) => [
                     ...previousState,
@@ -442,7 +417,7 @@ export function ProjectSettings({
               />
             </Stack>
             {files.length > 0 ? (
-              <Row justify="start" gap="2" wrapItems mt="2">
+              <AttachmentChipRow>
                 {files.map((attachmentFile, index) => (
                   <AttachmentAndImageViewer
                     attachmentFile={attachmentFile}
@@ -458,22 +433,16 @@ export function ProjectSettings({
                     key={attachmentFile.id}
                   />
                 ))}
-              </Row>
+              </AttachmentChipRow>
             ) : null}
           </Column>
           {showDynamicContextSection ? (
             <div>
-              <Box
-                tone="strong"
-                textSize="sm"
-                weight="semibold"
-                antialiased
-                leading="6"
-              >
+              <DynamicContextCard>
                 <Trans id="tonI3H" /* Dynamic context */ />
-              </Box>
+              </DynamicContextCard>
               <DynamicContextEndpointEditor
-                disabled={isMissing}
+                disabled={locked}
                 dynamicContextEndpoints={dynamicContextEndpoints}
                 setDynamicContextEndpoints={setDynamicContextEndpoints}
                 hasCharacterIDVariable={false}
@@ -491,17 +460,17 @@ export function ProjectSettings({
         {matches ? (
           <ConfirmationButton
             data-element-id="project-settings-discard-button"
-            onConfirmed={() =>
-              void (revokeBlobUrls(files),
-              setFolderTitle(folder?.title || ""),
-              setSystemMessage2(systemMessage),
-              setModel(model2),
-              setFiles(files2),
-              setDynamicContextEndpoints(dynamicContextEndpoints2),
-              setSelectedAgentID(assignedAgentID),
-              setEnabled(enabled2),
-              setIsEditingTitle(false))
-            }
+            onConfirmed={() => {
+              revokeBlobUrls(files);
+              setFolderTitle(folder?.title || "");
+              setSystemMessage(systemMessage);
+              setModel(model2);
+              setFiles(files2);
+              setDynamicContextEndpoints(dynamicContextEndpoints2);
+              setSelectedAgentID(assignedAgentID);
+              setMemoryEnabled(hasMemoryEnabled);
+              setIsEditingTitle(false);
+            }}
             hoverFill="redPressed"
             rounded="xl"
             weight="semibold"

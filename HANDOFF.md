@@ -1,6 +1,6 @@
 # TypingMind reconstruction — engineering handoff
 
-**Checkpoint: 2026-12-25, Linux sandbox (Node 24); earlier macOS (Node 22.23.5). Current tree: `bg` (section 22).** The reviewed candidate `c` was promoted on 2026-12-21 (see section 10). Earlier checkpoint: 2026-12-20, macOS, paused for documentation. This guide supersedes the operational instructions in the [December 17 record](HANDOFF-2026-12-17.md). That record preserves the original investigation, extraction decisions, debugging history and initial test results. Use **this document** for current commands. See the [technology inventory](../TECHNOLOGY-REPORT.md) for the underlying evidence.
+**Checkpoint: 2026-12-25, Linux sandbox (Node 24); earlier macOS (Node 22.23.5). Current tree: `bh` (sections 22 and 23).** The reviewed candidate `c` was promoted on 2026-12-21 (see section 10). Earlier checkpoint: 2026-12-20, macOS, paused for documentation. This guide supersedes the operational instructions in the [December 17 record](HANDOFF-2026-12-17.md). That record preserves the original investigation, extraction decisions, debugging history and initial test results. Use **this document** for current commands. See the [technology inventory](../TECHNOLOGY-REPORT.md) for the underlying evidence.
 
 ## 1. Resume here
 
@@ -11,7 +11,7 @@ The objective is an independent, editable Next.js app, not a wrapper or a decomp
 | State | Location | Evidence |
 |---|---|---|
 | Reference distribution | `../src/` | Static build `FyICPhe88Xy1iSb6TIEv7`. Required for recovery and differential tests, not normal builds. |
-| Active application | `source/` | Tree `bg`: 1542 audit files, 0 audit issues, 0 orphans, digest `d04d9afa7948b18950552af4900e33d6477ed201937e82b287dcd6cc738470f4`. See section 22 for what was checked. |
+| Active application | `source/` | Tree `bh`: 2220 audit files, 0 audit issues, 0 orphans, digest `2ddd547c37bcd26a1c3e7888386ec37841c894956009744ed7ef9be567db6779`. See section 23 for what was checked. |
 | Verified candidate | none pending | Candidate `c` is now the active source. Earlier `pass1` is superseded. |
 | Latest tools | `scripts/` | New role names, auth-header mapping and the extended tidy step are all used by the active source. |
 
@@ -360,3 +360,26 @@ Not verified: live AI providers, real cloud sync, licence activation and payment
 Fixed on the way: scripts did nothing when the project folder name contained a space or `%20` (they now compare with `pathToFileURL`, enforced by `tests/folder-names.test.mjs`), and the appearance check waits for the page to settle.
 
 To name more variables: add `"file": { "currentName": "newName" }` to `names` in `scripts/hand-names.json`. The pass stops if a name would collide.
+
+## 23. Named pieces, unbundled code, plain names (2026-12-25, tree `bh`)
+
+Section 22 describes `bg` (digest `d04d9afa7948b18950552af4900e33d6477ed201937e82b287dcd6cc738470f4`). Its rebuild digest no longer applies: three passes now run after `looks` in `scripts/regenerate.mjs`, each followed by prettier.
+
+| Pass | What it does | Result |
+|---|---|---|
+| `pieces.mjs` | Every element with a long list of looks gets a named component. Repeated designs are shared and take parameters | 881 elements use 325 shared components in `components/{layout,text,icons,fields,buttons,menus,common}`; 1531 one-off components sit in 359 `<File>Elements.jsx` files |
+| `unbundle.mjs` | Takes apart comma chains, functions called on the spot and the bundler's lazy module wrappers | names in `scripts/unbundle.json` |
+| `plain-names.mjs` (calls `message-names.mjs`) | Values, props and list entries are named after what they hold | 1909 values and 836 properties; hand choices in `scripts/plain-names.json` |
+
+Rebuild: `npm run recover -- --input ../src --output ../rebuild-8`. The last line must end in `2ddd547c37bcd26a1c3e7888386ec37841c894956009744ed7ef9be567db6779`. The output folder must not exist yet.
+
+Checked on `bh` (Linux sandbox, Node 24): unit tests 317 of 317, `check-tree` 2220 files and 0 issues, orphans 0, `next build`, `npm test` (2701, 417, 2636), `test-send`, `test-start`. Running the three passes on `bg` gives this digest exactly.
+
+Not run on `bh`: the full rebuild from the original export and `npm run test-account`. The owner runs both. The owner reported on 2026-12-25 that the build and test commands for `bg` ran fine.
+
+Open:
+
+- About 150 bindings are still called `_`, `_Viewa`, `WidthHeightView` or similar (some `_` are Lingui's own idiom and stay), and about 55 components have a made-up name such as `AccountView2`. `plain-names.mjs` leaves 3175 dull but readable names (`item`, `result2`).
+- About 30 files are named after a variable, for example `handleUrls.jsx` and `readOVERRIDESYNCENDPOINT.jsx`.
+- 22 assignments inside expressions, and seven lazy wrappers (six kept because of load-order cycles, plus `DynamicContextManager`).
+- `plain-names.mjs` and `message-names.mjs` have no unit tests yet.

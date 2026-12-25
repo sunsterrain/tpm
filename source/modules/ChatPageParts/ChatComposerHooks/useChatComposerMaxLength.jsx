@@ -19,13 +19,13 @@ export function useChatComposerMaxLength({
   attachmentRegistry,
   charactersByMessageLimits,
   chatFeatures,
-  enabledPluginsMap2: enabledPluginsMap,
+  enabledPluginsMap,
   fallbackCharacter,
   getProviderInfoByID,
   numberOfMessagesToLoad: int,
   usesManagedKeysOnly,
   isNewChat,
-  isOpen,
+  isOpen: showOutputSettings,
   isTemporaryChat,
   messages,
   modelInfo,
@@ -183,11 +183,11 @@ export function useChatComposerMaxLength({
       Object.keys(enabledPluginsMap)
         .filter((pluginKey) => enabledPluginsMap[pluginKey]?.enabled)
         .filter(Boolean)
-        .map((item) => allPlugins.find((allPlugin) => allPlugin.id === item))
+        .map((item) => allPlugins.find((plugin) => plugin.id === item))
         .filter(Boolean),
     [enabledPluginsMap, allPlugins],
   );
-  const getFoundOptions = useMemo(() => {
+  const supportedReasoningEfforts = useMemo(() => {
     const providerInfoByID = getProviderInfoByID(modelInfo?.providerID);
     const providerApiType = getProviderApiType({
       providerInfo: providerInfoByID,
@@ -201,8 +201,8 @@ export function useChatComposerMaxLength({
   }, [getProviderInfoByID, modelInfo]);
   const canToggleThinking =
     thinkingSupported &&
-    (!getFoundOptions ||
-      getFoundOptions.some((getFoundOption) => getFoundOption !== "none"));
+    (!supportedReasoningEfforts ||
+      supportedReasoningEfforts.some((foundOption) => foundOption !== "none"));
   const updateThinkingOptions = useCallback(
     (options) => {
       const reasoningEffort = options?.reasoningEffort || null;
@@ -238,7 +238,7 @@ export function useChatComposerMaxLength({
         .flat()
         .map((item) => item?.function?.name)
         .filter(Boolean)
-        .map((item) => allPlugins.find((allPlugin) => allPlugin.id === item))
+        .map((item) => allPlugins.find((plugin) => plugin.id === item))
         .map((item) =>
           Lodash.default.pick(item, [
             "id",
@@ -259,7 +259,7 @@ export function useChatComposerMaxLength({
       outputStyle,
       outputFormat,
       outputCustomInstructions,
-      showOutputSettings: isOpen,
+      showOutputSettings,
       systemMessage,
       thinkingOptions: activeThinkingOptions,
     }),
@@ -271,14 +271,14 @@ export function useChatComposerMaxLength({
       outputStyle,
       outputFormat,
       outputCustomInstructions,
-      isOpen,
+      showOutputSettings,
       systemMessage,
       activeThinkingOptions,
     ],
   );
   return {
     canToggleThinking,
-    items4: getFoundOptions,
+    supportedReasoningEfforts,
     pluginsInUse: getEnabledPlugins,
     hasCharacterLimit,
     maxLength,

@@ -9,22 +9,27 @@ import { Transition } from "@headlessui/react";
 import { i18n } from "@lingui/core";
 import { useEffect, useRef, useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Box } from "../components/ui/Box.jsx";
+
+import {
+  ChatRightPanelFrame,
+  ChatRightPanelResizeButton,
+  PanelResizeHandle,
+} from "./ChatRightPanelElements.jsx";
 export function ChatRightPanel({ open, children, maxWidth }) {
   const [chatRightPanelWidth, setChatRightPanelWidth] =
     useChatRightPanelWidth(null);
-  const [state, setState] = useState(null);
-  const [count, setCount] = useState(0);
+  const [panelContent, setPanelContent] = useState(null);
+  const [availableWidth, setAvailableWidth] = useState(0);
   const [width, setWidth] = useState(null);
   const [panelElement, setPanelElement] = useState(null);
   const ref = useRef(null);
   if (
     open &&
-    (state?.children !== children ||
-      state?.maxWidth !== maxWidth ||
-      state?.width !== chatRightPanelWidth)
+    (panelContent?.children !== children ||
+      panelContent?.maxWidth !== maxWidth ||
+      panelContent?.width !== chatRightPanelWidth)
   ) {
-    setState({
+    setPanelContent({
       children,
       maxWidth,
       width: chatRightPanelWidth,
@@ -40,18 +45,22 @@ export function ChatRightPanel({ open, children, maxWidth }) {
     const parentElement = panelElement?.parentElement;
     if (!parentElement) return;
     const resizeObserver = new ResizeObserver(() => {
-      setCount(parentElement.getBoundingClientRect().width);
+      setAvailableWidth(parentElement.getBoundingClientRect().width);
     });
-    setCount(parentElement.getBoundingClientRect().width);
+    setAvailableWidth(parentElement.getBoundingClientRect().width);
     resizeObserver.observe(parentElement);
     return () => resizeObserver.disconnect();
   }, [panelElement]);
-  const number = Math.max(0, Math.min(state?.maxWidth ?? 1 / 0, count - 360));
+  const number = Math.max(
+    0,
+    Math.min(panelContent?.maxWidth ?? 1 / 0, availableWidth - 360),
+  );
   const minWidth = Math.min(320, number);
   const clampWidth = (width) =>
     Math.round(Math.max(minWidth, Math.min(number, width)));
-  const width2 = state?.width;
-  const amount = Number.isFinite(width2) && width2 > 0 ? width2 : count / 2;
+  const width2 = panelContent?.width;
+  const amount =
+    Number.isFinite(width2) && width2 > 0 ? width2 : availableWidth / 2;
   const clampWidthResult = clampWidth(width ?? amount);
   const handleLostPointerCapture = (event) => {
     const current = ref.current;
@@ -64,34 +73,26 @@ export function ChatRightPanel({ open, children, maxWidth }) {
     }
   };
   return (
-    <Transition show={open} afterLeave={() => setState(null)}>
-      <Box
+    <Transition show={open} afterLeave={() => setPanelContent(null)}>
+      <ChatRightPanelFrame
         data-element-id="chat-right-panel"
         ref={setPanelElement}
         inert={!open}
         style={{
           "--panel-max-width":
-            state?.maxWidth == null ? "100cqw" : `${state.maxWidth}px`,
-          "--panel-width": count
+            panelContent?.maxWidth == null
+              ? "100cqw"
+              : `${panelContent.maxWidth}px`,
+          "--panel-width": availableWidth
             ? `${clampWidthResult}px`
             : "min(50cqw,var(--panel-max-width))",
         }}
-        fill="page"
-        edges="topEnd"
-        noShrink
-        minZero
-        position="fixed"
-        overflow="hidden"
-        fullHeight
-        layer="70"
-        shadow="lg"
-        duration="300"
         className={joinClassNames(
           "transition-[width,flex-basis,opacity,transform] ease-in-out motion-reduce:duration-0 w-[min(100%,var(--panel-max-width))] lg:relative lg:z-20 lg:block lg:w-0 lg:basis-[var(--panel-width)] data-[closed]:opacity-0 max-lg:data-[closed]:translate-x-full rtl:max-lg:data-[closed]:-translate-x-full lg:data-[closed]:basis-0",
           width !== null ? "!transition-none select-none" : "",
         )}
       >
-        <Box
+        <ChatRightPanelResizeButton
           data-element-id="chat-right-panel-resize-button"
           role="separator"
           aria-label={i18n._({
@@ -102,13 +103,6 @@ export function ChatRightPanel({ open, children, maxWidth }) {
           aria-valuemax={Math.round(number)}
           aria-valuenow={clampWidthResult}
           tabIndex={open ? 0 : -1}
-          position="absolute"
-          hidden
-          cursor="resize"
-          layer="20"
-          edges="row"
-          insetTo="start"
-          className="w-1.5 touch-none lg:block hover:bg-blue-500/50 focus-visible:bg-blue-500/50 focus-visible:outline-none"
           onPointerDown={(event) => {
             if (event.button !== 0) return;
             event.preventDefault();
@@ -149,12 +143,12 @@ export function ChatRightPanel({ open, children, maxWidth }) {
               return;
             }
             if (ref.current) return;
-            const callbackResult2 = event.shiftKey ? 50 : 10;
+            const callbackResult = event.shiftKey ? 50 : 10;
             const text = isRtlDocument() ? "ArrowRight" : "ArrowLeft";
             const shrinkKey = isRtlDocument() ? "ArrowLeft" : "ArrowRight";
-            if (event.key === text) width = clampWidthResult + callbackResult2;
+            if (event.key === text) width = clampWidthResult + callbackResult;
             else if (event.key === shrinkKey)
-              width = clampWidthResult - callbackResult2;
+              width = clampWidthResult - callbackResult;
             else if (event.key === "Home") width = minWidth;
             else {
               if (event.key !== "End") return;
@@ -164,19 +158,11 @@ export function ChatRightPanel({ open, children, maxWidth }) {
             setChatRightPanelWidth(clampWidth(width));
           }}
         />
-        {width !== null ? (
-          <Box
-            position="fixed"
-            cursor="resize"
-            layer="10"
-            edges="all"
-            aria-hidden="true"
-          />
-        ) : null}
+        {width !== null ? <PanelResizeHandle aria-hidden="true" /> : null}
         <Stack fullHeight fullWidth className="lg:w-[var(--panel-width)]">
-          {state?.children}
+          {panelContent?.children}
         </Stack>
-      </Box>
+      </ChatRightPanelFrame>
     </Transition>
   );
 }

@@ -10,9 +10,9 @@ import { captureException } from "@sentry/browser";
 export const migrateBlobStorage = async () => {
   if (getLocalStorage().getItem("TM_MIGRATE_BLOB") !== "done") {
     try {
-      const items = await chatStorage.getAllChatIDs();
+      const allChatIDs = await chatStorage.getAllChatIDs();
       const updatedChatIDs = [];
-      for (const item of items) {
+      for (const item of allChatIDs) {
         const chatData = await chatStorage.getChatData(item);
         if (!chatData) continue;
         const blobsToStore = [];

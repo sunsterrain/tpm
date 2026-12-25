@@ -1,5 +1,29 @@
 import { getTextParts } from "../ContextWindowTruncation.jsx";
 import { handleMessageSlots } from "./handleMessageSlots.jsx";
+function getCharacterLimits({ lengths, totalBudget }) {
+  const ArrayResult = Array(lengths.length);
+  let totalBudget2 = totalBudget;
+  const sorted = lengths
+    .map((length, index) => index)
+    .sort((left, right) => lengths[left] - lengths[right]);
+  sorted.forEach((item, index) => {
+    const fairShare = Math.floor(totalBudget2 / (sorted.length - index));
+    const allottedLength = Math.min(lengths[item], fairShare);
+    ArrayResult[item] = allottedLength;
+    totalBudget2 -= allottedLength;
+  });
+  return ArrayResult;
+}
+
+function getSafeLength({ text, maxCharacters }) {
+  if (text.length <= maxCharacters) return text.length;
+  const cutIndex = Math.max(0, maxCharacters);
+  const lastCharCode = text.charCodeAt(cutIndex - 1);
+  return cutIndex > 0 && lastCharCode >= 55296 && lastCharCode <= 56319
+    ? cutIndex - 1
+    : cutIndex;
+}
+
 export const handleUnitMessagesUnitTokens = ({
   unitMessages,
   unitTokens,
@@ -24,54 +48,33 @@ export const handleUnitMessagesUnitTokens = ({
       ? filtered
       : [];
   });
-  const mapped2 = mapped.flat().map((item) => item.text.length);
-  const total = mapped2.reduce((accumulator, item) => accumulator + item, 0);
+  const lengths = mapped.flat().map((item) => item.text.length);
+  const total = lengths.reduce((accumulator, item) => accumulator + item, 0);
   if (total === 0) return unitMessages;
   const truncateToBudget = (totalBudget) => {
-    const characterLimits = (({ lengths, totalBudget }) => {
-      const ArrayResult = Array(lengths.length);
-      let totalBudget2 = totalBudget;
-      const sorted = lengths
-        .map((length, index) => index)
-        .sort((left, right) => lengths[left] - lengths[right]);
-      sorted.forEach((item, index) => {
-        const fairShare = Math.floor(totalBudget2 / (sorted.length - index));
-        const allottedLength = Math.min(lengths[item], fairShare);
-        ArrayResult[item] = allottedLength;
-        totalBudget2 -= allottedLength;
-      });
-      return ArrayResult;
-    })({
-      lengths: mapped2,
+    const characterLimits = getCharacterLimits({
+      lengths,
       totalBudget,
     });
     let count = 0;
     return unitMessages.map((unitMessage, index) => {
       const slots = mapped[index];
       if (!slots.length) return unitMessage;
-      const mapped3 = slots.map((slot) => {
-        const safeLength = (({ text, maxCharacters }) => {
-          if (text.length <= maxCharacters) return text.length;
-          const cutIndex = Math.max(0, maxCharacters);
-          const lastCharCode = text.charCodeAt(cutIndex - 1);
-          return cutIndex > 0 && lastCharCode >= 55296 && lastCharCode <= 56319
-            ? cutIndex - 1
-            : cutIndex;
-        })({
+      const keptLengths = slots.map((slot) => {
+        const safeLength = getSafeLength({
           text: slot.text,
           maxCharacters: characterLimits[count],
         });
         count++;
         return safeLength;
       });
-      const handleMessageSlotsResult = handleMessageSlots({
+      const messageSlots = handleMessageSlots({
         message: unitMessage,
         slots,
-        keptLengths: mapped3,
+        keptLengths,
       });
-      return countUnitTokens([handleMessageSlotsResult]) <
-        countUnitTokens([unitMessage])
-        ? handleMessageSlotsResult
+      return countUnitTokens([messageSlots]) < countUnitTokens([unitMessage])
+        ? messageSlots
         : unitMessage;
     });
   };
@@ -85,21 +88,19 @@ export const handleUnitMessagesUnitTokens = ({
   let unitTokens2 = unitTokens ?? countUnitTokens(unitMessages2);
   for (let index = 0; index < 8; index++) {
     if (unitTokens2 <= tokenBudget || total2 === 0) return unitMessages2;
-    unitTokens2 = countUnitTokens(
-      (unitMessages2 = truncateToBudget(
-        (total2 = Math.max(
-          0,
-          Math.min(
-            total2 - 1,
-            Math.floor(
-              (amount / Math.max(1, unitTokens2 - countUnitTokensResult)) *
-                total2 *
-                (index < 4 ? 0.95 : 0.8),
-            ),
-          ),
-        )),
-      )),
+    total2 = Math.max(
+      0,
+      Math.min(
+        total2 - 1,
+        Math.floor(
+          (amount / Math.max(1, unitTokens2 - countUnitTokensResult)) *
+            total2 *
+            (index < 4 ? 0.95 : 0.8),
+        ),
+      ),
     );
+    unitMessages2 = truncateToBudget(total2);
+    unitTokens2 = countUnitTokens(unitMessages2);
   }
   return unitTokens2 <= tokenBudget ? unitMessages2 : _;
 };

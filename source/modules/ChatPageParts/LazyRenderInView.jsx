@@ -2,7 +2,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import "../ChatPage.jsx";
 import { useInView } from "react-intersection-observer";
 export function LazyRenderInView({ children, className, style, forceRender }) {
-  const [count, setCount] = useState(0);
+  const [height, setHeight] = useState(0);
   const divRef = useRef(null);
   const { ref: inViewRef, inView } = useInView({
     threshold: 0,
@@ -14,12 +14,12 @@ export function LazyRenderInView({ children, className, style, forceRender }) {
     if (inView && element) {
       resizeObserver = new ResizeObserver((list) => {
         if (list && list.length > 0) {
-          setCount(Math.round(list[0].contentRect.height));
+          setHeight(Math.round(list[0].contentRect.height));
         }
       });
       resizeObserver.observe(element);
       const elementHeight = Math.round(element.offsetHeight);
-      setCount((previousCount) => {
+      setHeight((previousCount) => {
         if (!previousCount) return elementHeight;
       });
     }
@@ -27,15 +27,15 @@ export function LazyRenderInView({ children, className, style, forceRender }) {
       resizeObserver?.disconnect();
     };
   }, [inView, children]);
-  const inView2 = inView || count === 0 || forceRender;
+  const inView2 = inView || height === 0 || forceRender;
   return (
     <div ref={inViewRef} style={style} className={className}>
       {inView2 ? (
         <div
           style={
-            count
+            height
               ? {
-                  height: count,
+                  height,
                 }
               : {}
           }
@@ -46,9 +46,9 @@ export function LazyRenderInView({ children, className, style, forceRender }) {
       ) : (
         <div
           style={
-            count
+            height
               ? {
-                  height: count,
+                  height,
                 }
               : {}
           }

@@ -1,0 +1,617 @@
+{
+  "exports": {
+    "ChatUtilities.jsx": {
+      "e3": "SYNC_SECTIONS",
+      "e7": "roundTokenUsage",
+      "tk": "migrateUserProfileAPIKeys",
+      "o_": "getPluginResponseData",
+      "_3": "assertNoInfiniteLoop",
+      "rY": "countUserChats"
+    },
+    "Account.jsx": {
+      "ts": "trackVercelEvent"
+    },
+    "MessageContent.jsx": {
+      "eb": "isMessageIncomplete"
+    },
+    "ProviderCatalog.jsx": {
+      "R": "MODEL_CATALOG"
+    },
+    "Toolbox.jsx": {
+      "A": "isAnonymousCloudUser"
+    },
+    "plugins/OAuthClient.jsx": {
+      "f": "OAuthRefreshTokenError"
+    },
+    "agents/MemoryCommandRuntime.jsx": {
+      "c": "getMemoryTitleAndDescription",
+      "f": "filterMemoriesByScopes"
+    },
+    "agents/SkillArchiveUtilities.jsx": {
+      "k": "SIGN_IN_REQUIRED_CODE"
+    },
+    "audio/SpeechPlayer.jsx": {
+      "u": "useClampedSpeechVolume"
+    },
+    "providers/OpenAIChatCompletionsAdapter.jsx": {
+      "g": "omitAnimatedGifImage",
+      "C": "mergeByName",
+      "D": "resolveProviderTools"
+    },
+    "ChatPage.jsx": {
+      "c$": "useChatUniqueTags",
+      "p$": "useSidebarColorHue"
+    }
+  },
+  "locals": {
+    "DocumentPreview.jsx": {
+      "el": "documentTitle"
+    },
+    "MessageContent.jsx": {
+      "el": "timestampText"
+    },
+    "AccountParts/CloudSubscription.jsx": {
+      "el": "startCheckout"
+    },
+    "ChatPageParts/OrganizationLogin.jsx": {
+      "el": "isEmailLoginAllowed"
+    },
+    "PluginsParts/PluginManager.jsx": {},
+    "RecordingParts/WhisperRecorderDownloadLink.jsx": {
+      "el": "handleDownload"
+    },
+    "account/CloudLoginForm.jsx": {
+      "el": "handleLogin"
+    },
+    "chat/ChatFilesPanel.jsx": {
+      "el": "panelTabs"
+    },
+    "ChatPageParts/ChatComposer.jsx": {
+      "os": "clearCharacter",
+      "dy": "isTextToSpeechEnabled"
+    },
+    "ChatPageParts/ModelPicker.jsx": {
+      "_": "renderModelItem",
+      "handleFilterByTitleSearch": "filteredModels"
+    }
+  },
+  "functions": {
+    "Account.jsx": [
+      "sendAnalyticsBeacon",
+      "omitKey",
+      "trackVercelAnalyticsEvent"
+    ],
+    "AccountParts/CloudFiles.jsx": [
+      "rememberLoadedPage"
+    ],
+    "AccountParts/CloudStorageTitleButton.jsx": [
+      "getUpgradeErrorMessage"
+    ],
+    "AccountParts/CloudSubscription.jsx": [
+      "formatBillingInterval"
+    ],
+    "AccountParts/CloudSubscriptionViews/CloudSyncPaddleSubscriptionItem.jsx": [
+      "selectPrice",
+      "formatStoragePlanLabel",
+      "formatStoragePlanPrice"
+    ],
+    "AgentsParts/AdminLimitsRuleItem.jsx": [
+      "createRuleForLimitType",
+      "formatTimeUnitLabel",
+      "getFirstUnusedTimeUnit"
+    ],
+    "AgentsParts/AgentLibraryViews/StaticCategoryNavigation.jsx": [
+      "renderAgentList",
+      "cloneCategoryAgent"
+    ],
+    "AppProviders.jsx": [
+      "storeLocaleMessages",
+      "activateLocale"
+    ],
+    "CanvasParts/CanvasFormattingToolbar.jsx": [
+      "applyBlockType"
+    ],
+    "ChatPageParts/AgentCombobox.jsx": [
+      "joinClassNames"
+    ],
+    "ChatPageParts/ChangelogButton.jsx": [
+      "useChangelogUpdates",
+      "getChangelogButtonColors"
+    ],
+    "ChatPageParts/ChatComposerHandlers/getPromptSearchRange.jsx": [
+      "insertPromptIntoDraft"
+    ],
+    "ChatPageParts/ChatComposerHandlers/persistChatAfterReply.jsx": [
+      "scrollToLastResponse"
+    ],
+    "ChatPageParts/ChatComposerHooks/useChatComposerClosePanel.jsx": [
+      "useChatSidePanel"
+    ],
+    "ChatPageParts/ChatComposerSections/ChatSpaceEndPart.jsx": [
+      "hasPromptVariables"
+    ],
+    "ChatPageParts/ChatMinimap.jsx": [
+      "highlightQuery"
+    ],
+    "ChatPageParts/ChatSidebar.jsx": [
+      "renderDraggableChat"
+    ],
+    "ChatPageParts/ChatWorkspaceViews/WorkspaceLayout.jsx": [
+      "joinClassNames",
+      "getOrCreateChatController"
+    ],
+    "ChatPageParts/CloudShare.jsx": [
+      "hidePluginUsageInMessages",
+      "findPluginOfToolCall"
+    ],
+    "ChatPageParts/CloudUserIDHasSentFirstMessageView.jsx": [
+      "shouldShowReferralModal"
+    ],
+    "ChatPageParts/DataModeSelection.jsx": [
+      "formatBytes"
+    ],
+    "ChatPageParts/EnabledPlugins.jsx": [
+      "usePluginPresetSelection",
+      "getNextPresetTitle",
+      "isPresetActive"
+    ],
+    "ChatPageParts/FolderSelectDialog.jsx": [
+      "joinClassNames"
+    ],
+    "ChatPageParts/InitialSync.jsx": [
+      "useInitialSyncProgress"
+    ],
+    "ChatPageParts/LocalizedLink.jsx": [
+      "isFirstPartyHomeURL"
+    ],
+    "ChatPageParts/MfaRequiredBanner.jsx": [
+      "isBannerDismissed"
+    ],
+    "ChatPageParts/OrgLoginGoogleButton.jsx": [
+      "getGoogleSignInErrorMessage"
+    ],
+    "ChatPageParts/PageFooterLink.jsx": [
+      "getFooterItemName"
+    ],
+    "ChatPageParts/PageMetadata.jsx": [
+      "getLocalizedPageLinks",
+      "getPathWithPageNumber",
+      "matchesRoutePattern"
+    ],
+    "ChatPageParts/ProviderFormField.jsx": [
+      "startEditingSecretField",
+      "cancelEditingSecretField"
+    ],
+    "ChatPageParts/ReviewWidget.jsx": [
+      "canAskForReview"
+    ],
+    "ChatPageParts/SelectionPanel.jsx": [
+      "getSelectedText"
+    ],
+    "ChatPageParts/SetFolderOpenStateSetFolderList.jsx": [
+      "reorderFolders"
+    ],
+    "ChatPageParts/views/DroppableArea.jsx": [
+      "joinClassNames"
+    ],
+    "ChatStorage.jsx": [
+      "getAttachmentNames",
+      "findMatchingResponse"
+    ],
+    "ChatUtilities.jsx": [
+      "getOrganizationURL"
+    ],
+    "ChatUtilitiesParts/getModelPrice.jsx": [
+      "calculateTokenCost"
+    ],
+    "ChatUtilitiesParts/helpers/createSerialQueue.jsx": [
+      "runAfterPrevious"
+    ],
+    "CodeBlock.jsx": [
+      "queueMermaidRender"
+    ],
+    "DocumentPreview.jsx": [
+      "getDocumentPreviewURL"
+    ],
+    "LocalState.jsx": [
+      "createStorageStateHook",
+      "parseJSONWithFallback",
+      "useSharedPersistedState",
+      "registerInitialState"
+    ],
+    "Localization.jsx": [
+      "createCatalogLoader",
+      "saveLastAttribution"
+    ],
+    "MessageContent.jsx": [
+      "splitTextAndCodeFences",
+      "isClosingFence"
+    ],
+    "MessageContentParts/ConversationMessages.jsx": [
+      "collectWebSearchSources",
+      "collectFileAttachments",
+      "annotateTextWithCitations"
+    ],
+    "MessageContentParts/UserMessageView.jsx": [
+      "joinClassNames"
+    ],
+    "MessageContentParts/WebsearchCallsBlockView.jsx": [
+      "translateSearchDescription",
+      "getSearchStatusLabel"
+    ],
+    "MessageContentParts/WebsearchSourcesButton.jsx": [
+      "getHostFromText"
+    ],
+    "ModelsParts/CustomModelEditorHandlers/importModelJson.jsx": [
+      "parseModelJSON"
+    ],
+    "PluginsParts/PluginManager.jsx": [
+      "showPluginInstallError"
+    ],
+    "PluginsParts/PluginsActionVariablesDocsLink.jsx": [
+      "isJSONObject"
+    ],
+    "PluginsParts/PluginsListItem.jsx": [
+      "joinClassNames"
+    ],
+    "ProviderSettingsParts/ApiKeysEncryptCheckbox.jsx": [
+      "tryDecryptPayload"
+    ],
+    "ProviderSettingsParts/ProviderSettingsList.jsx": [
+      "updateDraftSetting"
+    ],
+    "SessionParts/handleChatsEpoch.jsx": [
+      "tryBuildChatPatch"
+    ],
+    "Settings.jsx": [
+      "duplicatePrompt"
+    ],
+    "SettingsPanelParts/DataSettingsViews/SettingsDataCalculateButton.jsx": [
+      "parseImportedChats"
+    ],
+    "SettingsPanelParts/SettingsShortcutsKeySelect.jsx": [
+      "updateShortcut"
+    ],
+    "SettingsPanelParts/UsageLimitEntityRow.jsx": [
+      "getEntityLabel"
+    ],
+    "SettingsPanelParts/UsageLimitProgress.jsx": [
+      "useUsageLimitProgress"
+    ],
+    "SettingsPanelParts/UsageLimitRuleRow.jsx": [
+      "formatRulePeriod"
+    ],
+    "Toolbox.jsx": [
+      "truncateToolOutput"
+    ],
+    "ToolboxParts/readOVERRIDESYNCENDPOINT.jsx": [
+      "getUserRolloutBucket"
+    ],
+    "account/AccountSecuritySection.jsx": [
+      "applyRecoveryCodesFromRequest"
+    ],
+    "account/MfaRecoveryCodesPanel.jsx": [
+      "getAccountNameFromTotpURL"
+    ],
+    "agents/MemoryCommandRuntime.jsx": [
+      "buildMemoryIndex",
+      "readMemoryLines",
+      "applyMemoryEdits"
+    ],
+    "agents/SkillInstallationDialogParts/SkillsSourceLink.jsx": [
+      "isWebURL"
+    ],
+    "agents/SkillResourcesTree.jsx": [
+      "buildResourceTree"
+    ],
+    "attachments/DocumentUploadAndTextInput.jsx": [
+      "insertPastedText"
+    ],
+    "attachments/FileFormatAndMimeUtilities.jsx": [
+      "getTextFileFormat",
+      "getMediaFileFormat"
+    ],
+    "attachments/PresignedResourceFetch.jsx": [
+      "isSyncBlobURL"
+    ],
+    "attachments/ResolvedImageAndCharacterAvatar.jsx": [
+      "isTrustedSyncBlobURL",
+      "removePresignParameters"
+    ],
+    "attachments/SyncBlobPresigning.jsx": [
+      "appendTrustedParameter"
+    ],
+    "audio/SpeechPlayer.jsx": [
+      "stripMarkdown"
+    ],
+    "chat/ArtifactCardsAndSearchSources.jsx": [
+      "resolveStoredCard"
+    ],
+    "chat/ArtifactPreviewAndToolbar.jsx": [
+      "useHTMLWithAttachments",
+      "openArtifactInNewWindow"
+    ],
+    "chat/ArtifactsPanel.jsx": [
+      "getHTMLArtifactFromToolMessage"
+    ],
+    "chat/AttachmentAndImageViewer.jsx": [
+      "handleViewerTap"
+    ],
+    "chat/AttachmentReferenceResolver.jsx": [
+      "resolveAttachmentPart"
+    ],
+    "chat/ContextWindowTruncation.jsx": [
+      "estimateTextTokens",
+      "mergeDeltaValue"
+    ],
+    "chat/ContextWindowTruncationParts/handleTextStart.jsx": [
+      "estimateSegmentTokens"
+    ],
+    "chat/EmbeddedChat.jsx": [
+      "submitExternalMessage"
+    ],
+    "chat/TableViewerDialog.jsx": [
+      "copyTableToClipboard"
+    ],
+    "i18n/DateTimeFormatting.jsx": [
+      "formatRelativeOrFullDate"
+    ],
+    "i18n/LocalizedRouteUtilities.jsx": [
+      "localizeCustomSiteURL",
+      "localizeChangelogURL"
+    ],
+    "marketing/PromotionPricingRules.jsx": [
+      "isPromotionRunning"
+    ],
+    "marketing/SaleBanner.jsx": [
+      "isSaleBannerDismissed"
+    ],
+    "providers/ClaudeRequestAdapter.jsx": [
+      "extractClaudeProviderToolCalls",
+      "convertGeminiPartToToolBlock"
+    ],
+    "providers/ClaudeRequestAdapterParts/handleMessagesCacheController.jsx": [
+      "sortByGeminiOutputOrder"
+    ],
+    "providers/ClaudeRequestAdapterParts/requestClaudeCompletion.jsx": [
+      "ensureFirstMessageIsFromUser",
+      "isAnthropicEndpoint"
+    ],
+    "providers/GeminiRequestAdapter.jsx": [
+      "extractGeminiProviderToolCalls"
+    ],
+    "providers/GeminiRequestAdapterParts/handleGroundingMetadataTextContent.jsx": [
+      "getHostname"
+    ],
+    "providers/GeminiRequestAdapterParts/handleMessagesCacheController.jsx": [
+      "pickAllowedResponsesItems",
+      "convertMessageToResponsesItems",
+      "splitProviderToolBlocks",
+      "sortByOutputOrder"
+    ],
+    "providers/GeminiRequestAdapterParts/readOVERRIDEHOSTEDCOMPLETIONENDPOINT.jsx": [
+      "removeForeignProviderMetadata",
+      "isFromSameModel",
+      "getReasoningEffortParameters"
+    ],
+    "providers/ModelAndProviderIcons.jsx": [
+      "joinClassNames"
+    ],
+    "providers/ModelAndProviderIconsParts/OpenAIModelIcon.jsx": [
+      "joinClassNames"
+    ],
+    "providers/OpenAIChatCompletionsAdapterParts/requestOpenAICompletion.jsx": [
+      "pickSupportedMessageFields",
+      "pickSupportedContentParts",
+      "pickContentPartFields",
+      "addExecutedToolCitations"
+    ],
+    "providers/ProviderSettingsHook.jsx": [
+      "decryptStoredValue"
+    ],
+    "providers/ProviderToolMessageConversion.jsx": [
+      "getCodeFromToolCall",
+      "pickClaudeContentBlock",
+      "sanitizeBlockSource"
+    ],
+    "providers/ProviderToolMessageConversionParts/handleMessagesCacheController.jsx": [
+      "pickClaudeMessageFields"
+    ],
+    "state/EventStreamParser.jsx": [
+      "getFirstCharacter",
+      "getLastCharacter"
+    ],
+    "state/PublicNetworkAddressValidation.jsx": [
+      "isPrivateAddress"
+    ],
+    "state/StaleVersionReloadDialog.jsx": [
+      "useStaleVersionCheck",
+      "hasForcedReload",
+      "markForcedReload"
+    ],
+    "ui/ObjectPathPatcher.jsx": [
+      "resolveParentObject"
+    ],
+    "ui/SecretInput.jsx": [
+      "updateSecret"
+    ]
+  },
+  "replace": {
+    "ChatPageParts/ToolCallDetails.jsx": [
+      [
+        "let message;",
+        ""
+      ],
+      [
+        "{(matches\n            ? (message = (\n                <Trans id=\"bj7dDK\" /* No output. See error details below. */ />\n              ))\n            : toolResultMessage ||\n              (message = <Trans id=\"Du-Agp\" /* Waiting for tool output… */ />),\n          message) ? (\n            <ToolCallMessage>{message}</ToolCallMessage>",
+        "{matches || !toolResultMessage ? (<ToolCallMessage>{matches ? (<Trans id=\"bj7dDK\" /* No output. See error details below. */ />) : (<Trans id=\"Du-Agp\" /* Waiting for tool output… */ />)}</ToolCallMessage>"
+      ]
+    ],
+    "plugins/PluginDetailsAndSettings.jsx": [
+      [
+        "let userSettings;",
+        ""
+      ],
+      [
+        "let userPluginSetting;",
+        ""
+      ],
+      [
+        "((userSettings = plugin.userSettings),\n              (userPluginSetting = userPluginSettings?.[plugin.id]),\n              !!userSettings &&\n                userSettings.some(",
+        "(!!plugin.userSettings && plugin.userSettings.some("
+      ],
+      [
+        "!userPluginSetting?.[userSetting.name]",
+        "!userPluginSettings?.[plugin.id]?.[userSetting.name]"
+      ]
+    ],
+    "ChatPageParts/MfaLogin.jsx": [
+      [
+        "if (\n      getNewCodes &&\n      (window.sessionStorage.setItem(MFA_OPEN_SECURITY_SESSION_KEY, \"newCodes\"),\n      window.location.pathname.startsWith(\"/admin\"))\n    ) {",
+        "if (getNewCodes) { window.sessionStorage.setItem(MFA_OPEN_SECURITY_SESSION_KEY, \"newCodes\"); } if (getNewCodes && window.location.pathname.startsWith(\"/admin\")) {"
+      ]
+    ],
+    "ModelResponseParts/RemoteModelResponseGenerator.jsx": [
+      [
+        "if (\n              (decodedEvent.event === \"closed\" &&\n                ((isStreamComplete = true), continuationToken)) ||\n              (decodedEvent.event === \"finished\" && continuationToken)\n            )",
+        "if (decodedEvent.event === \"closed\") { isStreamComplete = true; } if ((decodedEvent.event === \"closed\" || decodedEvent.event === \"finished\") && continuationToken)"
+      ]
+    ],
+    "ChatPageParts/InitialContextErrorDialog.jsx": [
+      [
+        "var base64Text;",
+        ""
+      ],
+      [
+        "let atobResult;",
+        ""
+      ],
+      [
+        "((base64Text = new TextDecoder().decode(payloadBytes)),\n            (atobResult = atob(base64Text.replaceAll(\" \", \"+\"))),\n            Uint8Array.from(atobResult, (match) => match.charCodeAt(0)))",
+        "Uint8Array.from(atob(new TextDecoder().decode(payloadBytes).replaceAll(\" \", \"+\")), (character) => character.charCodeAt(0))"
+      ]
+    ],
+    "chat/ContextWindowTruncation.jsx": [
+      [
+        "for (\n                  (typeof deltaEntry == \"object\" && (\"index\" in deltaEntry)) ||\n                  (console.warn(\n                    'Property \"index\" is missing in array item',\n                    deltaEntry,\n                  ),\n                  (index = Number(key3)));",
+        "if (!(typeof deltaEntry == \"object\" && \"index\" in deltaEntry)) { console.warn('Property \"index\" is missing in array item', deltaEntry); index = Number(key3); } for (;"
+      ]
+    ],
+    "ChatPageParts/handleMessagesIsHiddenToolCall.jsx": [
+      [
+        "let type;",
+        ""
+      ],
+      [
+        "((type = message.pluginResponse?.type),\n        message.format === \"error\" ||\n          !type ||\n          hiddenToolCallStates.includes(type))",
+        "(message.format === \"error\" || !message.pluginResponse?.type || hiddenToolCallStates.includes(message.pluginResponse.type))"
+      ]
+    ],
+    "PluginsParts/SkillsStoreSelectMultipleButton.jsx": [
+      [
+        "let uuid;\n  let uuid2;",
+        ""
+      ],
+      [
+        "let uuid;\n                return (",
+        "return ("
+      ],
+      [
+        "disabled={((uuid = plugin.uuid), state.has(uuid))}",
+        "disabled={state.has(plugin.uuid)}"
+      ],
+      [
+        "((uuid2 = plugin.uuid), state.has(uuid2))",
+        "state.has(plugin.uuid)"
+      ],
+      [
+        "installing={((uuid = plugin.uuid), state.has(uuid))}",
+        "installing={state.has(plugin.uuid)}"
+      ]
+    ],
+    "account/MfaRecoveryCodesPanel.jsx": [
+      [
+        "let secret;",
+        ""
+      ],
+      [
+        "((secret = json2.secret),\n                        secret\n                          .replace(/\\s/g, \"\")\n                          .match(/.{1,4}/g)\n                          ?.join(\" \") || secret)",
+        "json2.secret.replace(/\\s/g, \"\").match(/.{1,4}/g)?.join(\" \") || json2.secret"
+      ]
+    ],
+    "chat/ChatFilesPanelViews/ChatInfoPanel.jsx": [
+      [
+        "let attachmentID;",
+        ""
+      ],
+      [
+        "((attachmentID = event.attachmentID),\n                listMessageEntries(",
+        "(listMessageEntries("
+      ],
+      [
+        "contentPart.id === attachmentID",
+        "contentPart.id === event.attachmentID"
+      ]
+    ],
+    "ChatStorage.jsx": [
+      [
+        "const getChatSearchMatch = (chat, searchRegex) => {\n  let matchIndex;\n  let excerptStart;\n  let excerptEnd;\n  let text;\n  let suffix;",
+        "const getExcerptAroundMatch = (messageText, searchRegex) => {\n  const matchIndex = messageText.search(searchRegex);\n  const excerptStart = Math.max(0, matchIndex - 10);\n  const excerptEnd = Math.min(messageText.length, matchIndex + 100);\n  const prefix = excerptStart > 0 ? \"...\" : \"\";\n  const suffix = excerptEnd < messageText.length ? \"...\" : \"\";\n  return prefix + messageText.substring(excerptStart, excerptEnd) + suffix;\n};\nconst getChatSearchMatch = (chat, searchRegex) => {"
+      ],
+      [
+        "((excerptStart = Math.max(\n                  0,\n                  (matchIndex = messageText.search(searchRegex)) - 10,\n                )),\n                (excerptEnd = Math.min(messageText.length, matchIndex + 100)),\n                (text = excerptStart > 0 ? \"...\" : \"\"),\n                (suffix = excerptEnd < messageText.length ? \"...\" : \"\"),\n                text +\n                  messageText.substring(excerptStart, excerptEnd) +\n                  suffix)",
+        "getExcerptAroundMatch(messageText, searchRegex)"
+      ]
+    ],
+    "ChatPageParts/ChatComposerSections/ChatModelInfoDialog.jsx": [
+      [
+        "let modelInfo;",
+        "const modelInfo = model ? getModelInfo(model) : undefined;"
+      ],
+      [
+        "((modelInfo = getModelInfo(model)),\n          fallbackCharacter",
+        "(fallbackCharacter"
+      ]
+    ],
+    "ChatPageParts/ChatComposerSections/ChatSpaceBackground.jsx": [
+      [
+        "let character2;\n  let modelInfo3;",
+        "const character2 = viewedCharacter ? findCharacterByID(viewedCharacter.id) : undefined; const modelInfo3 = character2?.isEnforceDefaultModel ? getModelInfo(character2?.defaultModel) : null;"
+      ],
+      [
+        "((character2 = findCharacterByID(viewedCharacter.id)),\n            (modelInfo3 = character2?.isEnforceDefaultModel\n              ? getModelInfo(character2?.defaultModel)\n              : null),\n            (",
+        "(("
+      ]
+    ],
+    "ChatPageParts/ChatSidebar.jsx": [
+      [
+        "let length;\n      let end;\n      const value7Entry = handleForEach[draggableContainer] || [];",
+        "const value7Entry = handleForEach[draggableContainer] || []; const length = value7Entry.length; const end = visibleRangeByFolder[draggableContainer]?.end || 19;"
+      ],
+      [
+        "((length = value7Entry.length),\n            (end = visibleRangeByFolder[draggableContainer]?.end || 19) <\n            length - 1",
+        "(end < length - 1"
+      ]
+    ],
+    "ChatPageParts/MessageHistory.jsx": [
+      [
+        "let isMissing;",
+        ""
+      ],
+      [
+        "((isMissing = !!(\n                        message3?.tool_calls?.length || message3?.function_call\n                      )),\n                      loading && hasTextContent(message3) && !isMissing",
+        "(loading && hasTextContent(message3) && !(message3?.tool_calls?.length || message3?.function_call)"
+      ]
+    ],
+    "PluginsParts/McpConnectionForm.jsx": [
+      [
+        "let options;",
+        ""
+      ],
+      [
+        "const connectionInput = {\n      url: url.trim(),\n      userHeaders:\n        ((options = {}),\n        items.forEach((item) => {\n          if (item.key.trim()) {\n            options[item.key.trim()] = item.value.trim();\n          }\n        }),\n        options),",
+        "const userHeaders = {}; items.forEach((item) => { if (item.key.trim()) { userHeaders[item.key.trim()] = item.value.trim(); } }); const connectionInput = { url: url.trim(), userHeaders,"
+      ]
+    ]
+  }
+}

@@ -19,12 +19,17 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
 import { Column } from "../components/ui/Column.jsx";
 import { Row } from "../components/ui/Row.jsx";
-import { FieldLabel } from "../components/ui/FieldLabel.jsx";
+
 import { Text } from "../components/ui/Text.jsx";
 import { Paragraph } from "../components/ui/Paragraph.jsx";
-import { Button } from "../components/ui/Button.jsx";
-import { Anchor } from "../components/ui/Anchor.jsx";
+
 import { Box } from "../components/ui/Box.jsx";
+import { GuideIconLink } from "../components/text/GuideIconLink.jsx";
+import { ProviderCardLabel } from "../components/fields/ProviderCardLabel.jsx";
+import {
+  ProviderOptionalSettings,
+  ProviderSettingsCardAdvancedButton,
+} from "./ProviderSettingsCardEditButtonElements.jsx";
 export function ProviderSettingsCardEditButton({
   provider,
   settings,
@@ -146,13 +151,7 @@ export function ProviderSettingsCardEditButton({
           className={variant === "popup" ? "shrink-0" : "w-full md:w-[190px]"}
         >
           {variant === "popup" ? (
-            <FieldLabel
-              htmlFor={htmlFor}
-              className="min-w-0"
-              truncate
-              scale="sm"
-              weight="semibold"
-            >
+            <ProviderCardLabel htmlFor={htmlFor}>
               {translateApiSettingText({
                 i18n,
                 text: requiredSettings[0]?.label,
@@ -160,34 +159,25 @@ export function ProviderSettingsCardEditButton({
               <Text tone="error" aria-hidden="true">
                 *
               </Text>
-            </FieldLabel>
+            </ProviderCardLabel>
           ) : (
             <>
               <ModelAndProviderIcons
                 size="rounded-medium"
                 defaultURL={provider.iconURL}
               />
-              <FieldLabel
-                htmlFor={htmlFor}
-                className="min-w-0"
-                truncate
-                scale="sm"
-                weight="semibold"
-              >
+              <ProviderCardLabel htmlFor={htmlFor}>
                 {provider.title}
-              </FieldLabel>
+              </ProviderCardLabel>
             </>
           )}
           {provider.guideURL ? (
-            <Anchor
+            <GuideIconLink
               data-element-id="provider-settings-card-guide-link"
               href={provider.guideURL}
               target="_blank"
               rel="noopener noreferrer"
-              tone="faint"
               hoverTone="accent"
-              noShrink
-              transition="colors"
               data-tooltip-id="global"
               data-tooltip-content={translate({
                 id: "R70oN4" /* Learn how to get your API key */,
@@ -197,7 +187,7 @@ export function ProviderSettingsCardEditButton({
               })}
             >
               <ExternalLinkIcon className="w-4 h-4" />
-            </Anchor>
+            </GuideIconLink>
           ) : null}
           {centeredRowNode ? (
             <Box noShrink ms="auto" className="md:hidden">
@@ -212,19 +202,13 @@ export function ProviderSettingsCardEditButton({
       </Column>
       {optionalSettings.length > 0 ? (
         <div className={variant === "popup" ? "" : "md:ps-[198px]"}>
-          <Button
+          <ProviderSettingsCardAdvancedButton
             data-element-id="provider-settings-card-advanced-button"
             type="button"
             disabled={loading}
             onClick={() =>
               setShowChevronDownIcon((previousFlag) => !previousFlag)
             }
-            weight="semibold"
-            layout="row"
-            gap="1.5"
-            scale="xs"
-            tone="link"
-            fadedWhenDisabled
             underlineOnHover={!loading}
           >
             {showChevronDownIcon ? (
@@ -237,16 +221,9 @@ export function ProviderSettingsCardEditButton({
             ) : (
               <Trans id="WwlM8F" /* Show advanced options */ />
             )}
-          </Button>
+          </ProviderSettingsCardAdvancedButton>
           {showChevronDownIcon ? (
-            <Box
-              line="slateGlass"
-              space="4"
-              pt="3"
-              ps="4"
-              ms="1.5"
-              sideLine="start"
-            >
+            <ProviderOptionalSettings>
               {optionalSettings.map((optionalSetting) => (
                 <ProviderSettingsFieldToggle
                   provider={provider}
@@ -260,7 +237,7 @@ export function ProviderSettingsCardEditButton({
                   key={optionalSetting.name}
                 />
               ))}
-            </Box>
+            </ProviderOptionalSettings>
           ) : null}
         </div>
       ) : null}

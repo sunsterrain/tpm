@@ -20,17 +20,23 @@ import { i18n } from "@lingui/core";
 import { Trans } from "@lingui/react";
 import { useMemo, useState } from "react";
 import { Stack } from "../components/ui/Stack.jsx";
-import { Column } from "../components/ui/Column.jsx";
+
 import { Row } from "../components/ui/Row.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
-import { IconButton } from "../components/ui/IconButton.jsx";
+
 import { LinkButton } from "../components/ui/LinkButton.jsx";
 import { Text } from "../components/ui/Text.jsx";
 import { GrayCaption } from "../components/common/GrayCaption.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
-import { Box } from "../components/ui/Box.jsx";
-import { Button } from "../components/ui/Button.jsx";
-import { TextAreaField } from "../components/ui/TextAreaField.jsx";
+
+import {
+  McpServersFormatJsonButton,
+  McpServersItem,
+  McpServersJsonText,
+  McpServersPluginsShortcutButton,
+  NoActiveServersNote,
+  SetupConnectorColumn,
+} from "./McpServersSetupConnectorButtonElements.jsx";
 export function McpServersSetupConnectorButton({
   onSetupConnector,
   onPluginShortcutClick,
@@ -49,25 +55,24 @@ export function McpServersSetupConnectorButton({
     useDraftMCPServersJSON(savedMCPServersJSON);
   const { allPlugins } = useAvailablePlugins();
   const [savedMCPServersJSON2] = useState(savedMCPServersJSON);
-  const [text, setText] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
   const [isDisabled, setIsDisabled] = useState(false);
   const [showSplitRow, setShowSplitRow] = useState(false);
-  const getMcpServerKeySet = useMemo(
+  const mcpServerKeySet = useMemo(
     () =>
       new Set(Object.keys(tryParseJson(savedMCPServersJSON)?.mcpServers || {})),
     [savedMCPServersJSON],
   );
   const _ = useMemo(
-    () =>
-      mcpServers.filter((mcpServer) => getMcpServerKeySet.has(mcpServer.id)),
-    [mcpServers, getMcpServerKeySet],
+    () => mcpServers.filter((mcpServer) => mcpServerKeySet.has(mcpServer.id)),
+    [mcpServers, mcpServerKeySet],
   );
   useMountEffect(() => {
     handleThemedButtonClick();
   });
   const handleThemedButtonClick = async (draftMCPServersJSON) => {
     setIsDisabled(true);
-    setText("");
+    setErrorMessage("");
     try {
       await new Promise((resolve) => setTimeout(resolve, 500));
       await startServers(draftMCPServersJSON);
@@ -75,7 +80,7 @@ export function McpServersSetupConnectorButton({
     } catch (error) {
       console.error(error);
       const { message } = error;
-      setText(
+      setErrorMessage(
         i18n._({
           id: "Ma08jC" /* Unable to connect to MCP servers: {message} */,
           values: {
@@ -95,7 +100,7 @@ export function McpServersSetupConnectorButton({
       return;
     }
     setIsDisabled(true);
-    setText("");
+    setErrorMessage("");
     try {
       JSON.parse(draftMCPServersJSON);
       try {
@@ -112,12 +117,12 @@ export function McpServersSetupConnectorButton({
         setShowSplitRow(false);
       } catch (error) {
         console.error("save server error", error);
-        setText(error.message);
+        setErrorMessage(error.message);
       }
     } catch (error) {
       console.log(error.message);
       const { message } = error;
-      setText(
+      setErrorMessage(
         i18n._({
           id: "-8_yEM" /* Invalid JSON format: {message} */,
           values: {
@@ -132,11 +137,11 @@ export function McpServersSetupConnectorButton({
   const url = savedMCPConnectorDetails?.url;
   const handleClick2 = async () => {
     setShowSplitRow(false);
-    setText("");
+    setErrorMessage("");
     setDraftMCPServersJSON(savedMCPServersJSON);
   };
   return (
-    <Column align="start" justify="start" gap="4" growToFill>
+    <SetupConnectorColumn>
       {showSplitRow ? (
         <SplitRow gap="2" fullWidth>
           <div>
@@ -177,7 +182,7 @@ export function McpServersSetupConnectorButton({
       ) : (
         <SplitRow gap="2" fullWidth>
           <Stack shrinkNone>
-            {text ? (
+            {errorMessage ? (
               <ThemedButton
                 data-element-id="mcp-servers-setup-connector-button"
                 theme="slate"
@@ -229,14 +234,14 @@ export function McpServersSetupConnectorButton({
           <Trans id="rBufMP" /* Use an example server list */ />
         </LinkButton>
       ) : null}
-      {text ? (
+      {errorMessage ? (
         <Stack tone="error" textSize="sm" fullWidth>
-          {text}
+          {errorMessage}
         </Stack>
       ) : null}
       {showSplitRow ? (
         <Stack position="relative" fullWidth fullHeight>
-          <Button
+          <McpServersFormatJsonButton
             data-element-id="mcp-servers-format-json-button"
             data-tooltip-id="global"
             data-tooltip-content={i18n._({
@@ -247,10 +252,10 @@ export function McpServersSetupConnectorButton({
                 const parsed = JSON.parse(draftMCPServersJSON);
                 const json = JSON.stringify(parsed, null, 2);
                 setDraftMCPServersJSON(json);
-                setText("");
+                setErrorMessage("");
               } catch (error) {
                 const { message } = error;
-                setText(
+                setErrorMessage(
                   i18n._({
                     id: "-8_yEM" /* Invalid JSON format: {message} */,
                     values: {
@@ -260,44 +265,22 @@ export function McpServersSetupConnectorButton({
                 );
               }
             }}
-            layout="inlineCenter"
-            focusRing
-            fill="whiteGrayDeep"
-            hoverFill="gray"
-            rounded="md"
-            gap="2"
-            scale="sm"
-            padding="iconMd"
-            position="absolute"
-            ms="2"
-            focusRingColor="blue"
-            edge="top2"
-            className="end-2 text-slate-800 dark:text-white shadow active:bg-slate-200 dark:active:bg-slate-700"
           >
             <MagicWandIcon className="w-4 h-4" />
-          </Button>
-          <TextAreaField
+          </McpServersFormatJsonButton>
+          <McpServersJsonText
             data-element-id="mcp-servers-json-textarea"
             rows={15}
             disabled={isDisabled}
-            layout="filled"
-            fill="slate"
-            rounded="xl"
-            padding="x4"
-            fullWidth
-            text="sm"
-            hint="slateLight"
-            fullHeight
-            mono
             className={joinClassNames(
               "dark:placeholder:text-slate-400 grow py-4 disabled:text-slate-500",
-              text ? "text-red-500" : "text-slate-900 dark:text-white",
+              errorMessage ? "text-red-500" : "text-slate-900 dark:text-white",
             )}
             placeholder={mcpServersConfigExample}
             value={draftMCPServersJSON}
             onChange={(event) => {
               setDraftMCPServersJSON(event.target.value);
-              setText("");
+              setErrorMessage("");
             }}
           />
         </Stack>
@@ -311,21 +294,11 @@ export function McpServersSetupConnectorButton({
         >
           <Stack space="2">
             {_.length === 0 ? (
-              <Box
-                fullWidth
-                padding="4"
-                rounded="lg"
-                textSize="sm"
-                textAlign="center"
-                tone="slateMuted"
-                dashed
-                sideLine="thick"
-                className="border-slate-300 dark:bg-white/10 dark:border-slate-600"
-              >
+              <NoActiveServersNote>
                 <Trans
                   id="lVU8r2" /* No MCP active servers. Click Edit Servers to add one. */
                 />
-              </Box>
+              </NoActiveServersNote>
             ) : (
               <SplitRow gap="2" wrapItems>
                 <Row justify="start" gap="2">
@@ -334,20 +307,15 @@ export function McpServersSetupConnectorButton({
                       id="YRCl6R" /* Active MCP servers will show up in */
                     />
                   </div>
-                  <IconButton
+                  <McpServersPluginsShortcutButton
                     data-element-id="mcp-servers-plugins-shortcut-button"
                     onClick={onPluginShortcutClick}
-                    layout="inlineRow"
-                    justify="start"
-                    gap="2"
-                    rounded="xl"
-                    extraClassName="hover:bg-slate-200 dark:hover:bg-white/10 active:bg-slate-300 dark:active:bg-white/20"
                   >
                     <ModularGridIcon className="text-blue-500" />{" "}
                     <Text weight="medium" scale="sm">
                       <Trans id="ohUJJM" /* Plugins */ />
                     </Text>
-                  </IconButton>
+                  </McpServersPluginsShortcutButton>
                 </Row>
                 {savedMCPConnectorDetails?.url ? (
                   <GrayCaption>
@@ -363,22 +331,12 @@ export function McpServersSetupConnectorButton({
             )}
             {_.map((item) => {
               const found = allPlugins.find(
-                (allPlugin) => allPlugin.uuid === item.id,
+                (plugin) => plugin.uuid === item.id,
               );
               return (
-                <Stack
+                <McpServersItem
                   data-element-id="mcp-servers-item"
                   data-element-key={item.id}
-                  tone="strong"
-                  fill="slate"
-                  layout="row"
-                  align="center"
-                  justify="between"
-                  gap="2"
-                  padding="4"
-                  rounded="lg"
-                  bordered
-                  className="border-slate-300"
                   key={item.id}
                 >
                   <Row justify="start" gap="2">
@@ -417,12 +375,12 @@ export function McpServersSetupConnectorButton({
                       <Trans id="e2tFG2" /* Stop Server */ />
                     </ConfirmationButton>
                   )}
-                </Stack>
+                </McpServersItem>
               );
             })}
           </Stack>
         </Stack>
       )}
-    </Column>
+    </SetupConnectorColumn>
   );
 }

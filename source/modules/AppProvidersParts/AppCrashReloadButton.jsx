@@ -5,17 +5,21 @@ import { i18n } from "@lingui/core";
 import { Stack } from "../components/ui/Stack.jsx";
 import { ActionButton } from "../components/ui/ActionButton.jsx";
 import { Text } from "../components/ui/Text.jsx";
-import { SummaryLine } from "../components/ui/SummaryLine.jsx";
-import { TextAreaField } from "../components/ui/TextAreaField.jsx";
+
+import {
+  AppCrashDataDumpText,
+  AppCrashRecoveryOptionsPanelDetails,
+  AppCrashRecoveryOptionsToggle,
+} from "./AppCrashReloadButtonElements.jsx";
 export function AppCrashReloadButton() {
   const [isConfirmingClear, setIsConfirmingClear] = useState(false);
   const [json, setJson] = useState("");
   const handleClick = async () => {
-    const entries = await getAppStorage().entries();
+    const indexedDbData = await getAppStorage().entries();
     setJson(
       JSON.stringify({
         localStorage: window.localStorage,
-        indexedDbData: entries,
+        indexedDbData,
       }),
     );
   };
@@ -43,22 +47,12 @@ export function AppCrashReloadButton() {
           })}
         </Stack>
       </Stack>
-      <details
-        data-element-id="app-crash-recovery-options-panel"
-        className="space-y-8 text-center p-4 rounded-md border border-gray-200 my-4"
-      >
-        <SummaryLine
-          data-element-id="app-crash-recovery-options-toggle-button"
-          scale="lg"
-          weight="semibold"
-          my="4"
-          cursor="pointer"
-          underlineOnHover
-        >
+      <AppCrashRecoveryOptionsPanelDetails data-element-id="app-crash-recovery-options-panel">
+        <AppCrashRecoveryOptionsToggle data-element-id="app-crash-recovery-options-toggle-button">
           {i18n._({
             id: "fkybqT" /* View Recovery Options */,
           })}
-        </SummaryLine>
+        </AppCrashRecoveryOptionsToggle>
         <div>
           <ActionButton
             data-element-id="app-crash-dump-data-button"
@@ -94,13 +88,8 @@ export function AppCrashReloadButton() {
                 })}
               </Text>
             </Stack>
-            <TextAreaField
+            <AppCrashDataDumpText
               data-element-id="app-crash-data-dump-textarea"
-              rounded="md"
-              fullWidth
-              bordered
-              p="2"
-              className="h-64 border-gray-200"
               value={json}
             />
           </Stack>
@@ -155,7 +144,7 @@ export function AppCrashReloadButton() {
             </Stack>
           ) : null}
         </div>
-      </details>
+      </AppCrashRecoveryOptionsPanelDetails>
     </Stack>
   );
 }

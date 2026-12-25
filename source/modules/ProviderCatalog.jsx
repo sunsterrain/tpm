@@ -221,8 +221,7 @@ const total = MODEL_CATALOG.filter(
   }
   return accumulator;
 }, new Map());
-import { createProviders } from "./ProviderCatalogParts/providers.jsx";
-const providers = createProviders();
+import { providers } from "./ProviderCatalogParts/providers.jsx";
 providers.map(({ useTypingMindProxy, ...rest }) => ({
   ...rest,
   settingDefinitions: (rest.settingDefinitions || []).filter(
@@ -1066,7 +1065,10 @@ const getDefaultProviderSettings = ({
           text == undefined || (typeof text == "string" && text.trim() === "")
         );
       })
-      .map((item) => [item.name, item.defaultValue]),
+      .map((settingDefinition) => [
+        settingDefinition.name,
+        settingDefinition.defaultValue,
+      ]),
   );
   return {
     ...settingsValues,
@@ -1130,7 +1132,7 @@ const resolveProviderEndpoints = ({ providerInfo, settingValues }) => {
       .filter(Boolean),
   };
 };
-export { providerModels, MODEL_CATALOG as R };
+export { providerModels };
 export {
   builtInModels,
   modelPricing,

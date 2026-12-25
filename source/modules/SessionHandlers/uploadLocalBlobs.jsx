@@ -10,7 +10,7 @@ import { captureException } from "@sentry/browser";
 import { SyncUploadError, UnexpectedUploadError } from "../Session.jsx";
 export async function uploadLocalBlobs({ eventEmitterRef, setFolderList }) {
   let uploadError;
-  let number = 0;
+  let total = 0;
   let uploaded = 0;
   let blobLocationDescription = "";
   try {
@@ -52,7 +52,7 @@ export async function uploadLocalBlobs({ eventEmitterRef, setFolderList }) {
             console.warn("Found empty file, skip upload", item.metadata);
             return;
           }
-          number += 1;
+          total += 1;
           const matches = file.size >= maxUploadSize;
           if (isRateLimited || matches) return;
           const { blobURL, error, errorMessage, blobID } = await uploadChatFile(
@@ -197,8 +197,8 @@ export async function uploadLocalBlobs({ eventEmitterRef, setFolderList }) {
     uploadError = error;
   }
   return {
-    pending: number - uploaded,
-    total: number,
+    pending: total - uploaded,
+    total,
     uploaded,
     error: uploadError,
     blobLocationDescription,

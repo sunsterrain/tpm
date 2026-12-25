@@ -103,12 +103,12 @@ export async function uploadChatFile({
         const responseText = xMLHttpRequest.responseText;
         let text = "Upload failed";
         try {
-          const element = new DOMParser().parseFromString(
+          const fromString = new DOMParser().parseFromString(
             responseText,
             "text/xml",
           );
-          const textContent = element.querySelector("Code")?.textContent;
-          const textContent2 = element.querySelector("Message")?.textContent;
+          const textContent = fromString.querySelector("Code")?.textContent;
+          const textContent2 = fromString.querySelector("Message")?.textContent;
           if (textContent && textContent2) {
             switch (textContent) {
               case "EntityTooLarge":

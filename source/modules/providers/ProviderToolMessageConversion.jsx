@@ -36,44 +36,49 @@ const buildClaudeFileContentUrl = ({ endpoint, fileID }) => {
     : text;
 };
 import { handleContentEndpoint } from "./ProviderToolMessageConversionParts/handleContentEndpoint.jsx";
+function getCodeFromToolCall(toolCallBlock) {
+  const name = toolCallBlock?.name;
+  const input = toolCallBlock?.input;
+  if (name === "bash_code_execution") return input?.command || "";
+  if (name === "text_editor_code_execution") {
+    if (input?.file_text) return input.file_text;
+    const command = input?.command || "";
+    const path = input?.path || "";
+    return `${command} ${path}`.trim();
+  }
+  return "";
+}
+
 const convertAnthropicCodeExecutionContent = ({ content }) =>
   Array.isArray(content)
-    ? content.map((item) => {
-        if (item?.type === "server_tool_use" && _.includes(item?.name))
+    ? content.map((originalCall) => {
+        if (
+          originalCall?.type === "server_tool_use" &&
+          _.includes(originalCall?.name)
+        )
           return {
             type: PROVIDER_TOOL_CALL_TYPE,
-            id: item.id,
+            id: originalCall.id,
             name: PROVIDER_TOOL_IDS.ANTHROPIC_CODE_EXECUTION,
             input: {
-              code: ((toolCallBlock) => {
-                const name = toolCallBlock?.name;
-                const input = toolCallBlock?.input;
-                if (name === "bash_code_execution") return input?.command || "";
-                if (name === "text_editor_code_execution") {
-                  if (input?.file_text) return input.file_text;
-                  const command = input?.command || "";
-                  const path = input?.path || "";
-                  return `${command} ${path}`.trim();
-                }
-                return "";
-              })(item),
+              code: getCodeFromToolCall(originalCall),
             },
-            originalCall: item,
+            originalCall,
           };
-        if (items.includes(item?.type)) {
+        if (items.includes(originalCall?.type)) {
           const options = {
-            stdout: item.content?.stdout || "",
-            stderr: item.content?.stderr || "",
+            stdout: originalCall.content?.stdout || "",
+            stderr: originalCall.content?.stderr || "",
           };
           return {
             type: PROVIDER_TOOL_CALL_RESULT_TYPE,
-            callID: item.tool_use_id,
+            callID: originalCall.tool_use_id,
             name: PROVIDER_TOOL_IDS.ANTHROPIC_CODE_EXECUTION,
             output: options,
-            originalResult: item,
+            originalResult: originalCall,
           };
         }
-        return item;
+        return originalCall;
       })
     : content;
 const claudeMessageFields = {
@@ -153,71 +158,70 @@ const CALLER_KEYS = {
   code_execution_20250825: ["type", "tool_id"],
   code_execution_20260120: ["type", "tool_id"],
 };
+function sanitizeBlockSource(blockSource) {
+  if (!blockSource || typeof blockSource != "object") return blockSource;
+  const message = Lodash.default.pickBy(
+    Lodash.default.pick(blockSource, SOURCE_KEYS[blockSource.type] || []),
+    (fieldValue) => fieldValue != null,
+  );
+  if (Array.isArray(message.content)) {
+    message.content = sanitizeClaudeContentBlocks(message.content);
+  }
+  return message;
+}
+
+function pickClaudeContentBlock({ block, role }) {
+  let cache_control;
+  let caller;
+  if (
+    (role === "assistant" && block?.type === "image") ||
+    (block?.type === "text" &&
+      typeof block.text == "string" &&
+      !block.text.trim())
+  )
+    return null;
+  const contentBlockKey = CONTENT_BLOCK_KEYS[block?.type];
+  if (!contentBlockKey) return null;
+  const pickedBlock = Lodash.default.pickBy(
+    Lodash.default.pick(block, contentBlockKey),
+    (fieldValue) => fieldValue != null,
+  );
+  if (pickedBlock.cache_control) {
+    cache_control = pickedBlock.cache_control;
+    pickedBlock.cache_control = cache_control
+      ? Lodash.default.pickBy(
+          Lodash.default.pick(cache_control, ["type", "ttl"]),
+          (fieldValue) => fieldValue != null,
+        )
+      : cache_control;
+  }
+  if (pickedBlock.source) {
+    pickedBlock.source = sanitizeBlockSource(pickedBlock.source);
+  }
+  if (pickedBlock.caller) {
+    caller = pickedBlock.caller;
+    pickedBlock.caller =
+      caller && typeof caller == "object"
+        ? Lodash.default.pickBy(
+            Lodash.default.pick(caller, CALLER_KEYS[caller.type] || []),
+            (fieldValue) => fieldValue != null,
+          )
+        : caller;
+  }
+  if (
+    Array.isArray(pickedBlock.content) &&
+    block.type !== "web_search_tool_result"
+  ) {
+    pickedBlock.content = sanitizeClaudeContentBlocks(pickedBlock.content);
+  }
+  return pickedBlock;
+}
+
 const sanitizeClaudeContentBlocks = (content = [], { role } = {}) =>
   content
-    .map((item) =>
-      (({ block, role }) => {
-        let cache_control;
-        let caller;
-        if (
-          (role === "assistant" && block?.type === "image") ||
-          (block?.type === "text" &&
-            typeof block.text == "string" &&
-            !block.text.trim())
-        )
-          return null;
-        const contentBlockKey = CONTENT_BLOCK_KEYS[block?.type];
-        if (!contentBlockKey) return null;
-        const pickedBlock = Lodash.default.pickBy(
-          Lodash.default.pick(block, contentBlockKey),
-          (fieldValue) => fieldValue != null,
-        );
-        if (pickedBlock.cache_control) {
-          pickedBlock.cache_control = (cache_control =
-            pickedBlock.cache_control)
-            ? Lodash.default.pickBy(
-                Lodash.default.pick(cache_control, ["type", "ttl"]),
-                (fieldValue) => fieldValue != null,
-              )
-            : cache_control;
-        }
-        if (pickedBlock.source) {
-          pickedBlock.source = ((blockSource) => {
-            if (!blockSource || typeof blockSource != "object")
-              return blockSource;
-            const message = Lodash.default.pickBy(
-              Lodash.default.pick(
-                blockSource,
-                SOURCE_KEYS[blockSource.type] || [],
-              ),
-              (fieldValue) => fieldValue != null,
-            );
-            if (Array.isArray(message.content)) {
-              message.content = sanitizeClaudeContentBlocks(message.content);
-            }
-            return message;
-          })(pickedBlock.source);
-        }
-        if (pickedBlock.caller) {
-          pickedBlock.caller =
-            (caller = pickedBlock.caller) && typeof caller == "object"
-              ? Lodash.default.pickBy(
-                  Lodash.default.pick(caller, CALLER_KEYS[caller.type] || []),
-                  (fieldValue) => fieldValue != null,
-                )
-              : caller;
-        }
-        if (
-          Array.isArray(pickedBlock.content) &&
-          block.type !== "web_search_tool_result"
-        ) {
-          pickedBlock.content = sanitizeClaudeContentBlocks(
-            pickedBlock.content,
-          );
-        }
-        return pickedBlock;
-      })({
-        block: item,
+    .map((block) =>
+      pickClaudeContentBlock({
+        block,
         role,
       }),
     )

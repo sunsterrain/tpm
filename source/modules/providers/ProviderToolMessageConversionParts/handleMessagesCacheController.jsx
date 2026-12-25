@@ -6,6 +6,21 @@ import { joinTextParts } from "../../chat/ContextWindowTruncation.jsx";
 import { summarizeAttachmentSizes } from "../../ChatUtilities.jsx";
 import * as Lodash from "lodash";
 import { handleBlockCacheController } from "./handleBlockCacheController.jsx";
+function pickClaudeMessageFields(items = []) {
+  return items.map((item) => {
+    const message = Lodash.default.pickBy(
+      Lodash.default.pick(item, claudeMessageFields[item.role] || []),
+      (fieldValue) => fieldValue != null,
+    );
+    if (Array.isArray(message.content)) {
+      message.content = sanitizeClaudeContentBlocks(message.content, {
+        role: message.role,
+      });
+    }
+    return message;
+  });
+}
+
 export const handleMessagesCacheController = async ({
   messages,
   cacheController,
@@ -17,19 +32,7 @@ export const handleMessagesCacheController = async ({
     summarizeAttachmentSizes(messages);
   const matches =
     pdfSupported && totalSizeInPages <= 100 && totalSizeInMB <= 25;
-  return ((items = []) =>
-    items.map((item) => {
-      const message = Lodash.default.pickBy(
-        Lodash.default.pick(item, claudeMessageFields[item.role] || []),
-        (fieldValue) => fieldValue != null,
-      );
-      if (Array.isArray(message.content)) {
-        message.content = sanitizeClaudeContentBlocks(message.content, {
-          role: message.role,
-        });
-      }
-      return message;
-    }))(
+  return pickClaudeMessageFields(
     await Promise.all(
       messages.map(async (message) => {
         if (Array.isArray(message.content)) {

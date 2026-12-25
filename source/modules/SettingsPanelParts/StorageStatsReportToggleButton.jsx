@@ -10,10 +10,15 @@ import { Stack } from "../components/ui/Stack.jsx";
 import { SplitRow } from "../components/ui/SplitRow.jsx";
 import { UnderlineButton } from "../components/common/UnderlineButton.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
-import { Box } from "../components/ui/Box.jsx";
-import { Button } from "../components/ui/Button.jsx";
+
+import { GaugeEndMark } from "../components/layout/GaugeEndMark.jsx";
+import { StorageGaugeTrack } from "../components/layout/StorageGaugeTrack.jsx";
+import {
+  DebugPagesSection,
+  StorageStatsDebugPagesButton,
+} from "./StorageStatsReportToggleButtonElements.jsx";
 export function StorageStatsReportToggleButton() {
-  const [state, setState] = useState(null);
+  const [storageStats, setStorageStats] = useState(null);
   const [storageEstimate, setStorageEstimate] = useState(null);
   const [showStorageDebug, setShowStorageDebug] = useState(null);
   const [isExpanded, setIsExpanded] = useState(false);
@@ -27,19 +32,19 @@ export function StorageStatsReportToggleButton() {
     })();
   }, []);
   useEffect(() => {
-    let number = 0;
+    let usedSpace = 0;
     for (var key in localStorage) {
       if (localStorage.hasOwnProperty(key)) {
-        number += localStorage.getItem(key)?.length || 0;
+        usedSpace += localStorage.getItem(key)?.length || 0;
         key.substring(0, 5);
       }
     }
-    const amount = 5242880 - number;
-    setState({
-      usagePercentage: ((number / 5242880) * 100).toFixed(2),
-      usedSpace: number,
+    const availableSpace = 5242880 - usedSpace;
+    setStorageStats({
+      usagePercentage: ((usedSpace / 5242880) * 100).toFixed(2),
+      usedSpace,
       totalSpace: 5242880,
-      availableSpace: amount,
+      availableSpace,
     });
   }, []);
   return (
@@ -52,7 +57,7 @@ export function StorageStatsReportToggleButton() {
           id="9jrTB-" /* All of your data is stored locally in your browser. Each browser has a different limit of... */
         />
       </Stack>
-      {state ? (
+      {storageStats ? (
         <Stack my="4" textSize="xs">
           <Stack weight="semibold" textSize="sm">
             <Trans id="0ivkbP" /* Metadata & User Data: */ />{" "}
@@ -67,38 +72,26 @@ export function StorageStatsReportToggleButton() {
           </Stack>
           {showStorageDebug ? <StorageDebug /> : null}
           <div>
-            <Stack
-              my="2"
-              className="h-4"
-              fullWidth
-              extraClassName="bg-green-500"
-              rounded="lg"
-              overflow="hidden"
-              position="relative"
-            >
-              <Box
+            <StorageGaugeTrack>
+              <GaugeEndMark
                 style={{
-                  width: `${(state.usedSpace / state.totalSpace) * 100}%`,
+                  width: `${(storageStats.usedSpace / storageStats.totalSpace) * 100}%`,
                 }}
-                edges="topStart"
-                fullWidth
-                position="absolute"
-                fill="dot"
-                insetTo="bottom"
-                className="h-4"
               />
-            </Stack>
+            </StorageGaugeTrack>
             <SplitRow>
               <div>
                 <Trans id="2iTmdZ" /* Local Storage: */ />{" "}
-                <b>{(state.usedSpace / 1024 / 1024).toFixed(2) + " MB"}</b>
+                <b>
+                  {(storageStats.usedSpace / 1024 / 1024).toFixed(2) + " MB"}
+                </b>
                 {" ("}
-                {state.usagePercentage}%)
+                {storageStats.usagePercentage}%)
               </div>
               <div>
                 <Trans id="ml4bvW" /* Limit: */ />{" "}
                 <b>
-                  {(state.totalSpace / 1024 / 1024).toFixed(2) + " MB"}
+                  {(storageStats.totalSpace / 1024 / 1024).toFixed(2) + " MB"}
                 </b>{" "}
               </div>
             </SplitRow>
@@ -111,27 +104,13 @@ export function StorageStatsReportToggleButton() {
             <Trans id="2tuzFd" /* Local Chat Data: */ />
           </Stack>
           <div>
-            <Stack
-              my="2"
-              className="h-4"
-              fullWidth
-              extraClassName="bg-green-500"
-              rounded="lg"
-              overflow="hidden"
-              position="relative"
-            >
-              <Box
+            <StorageGaugeTrack>
+              <GaugeEndMark
                 style={{
                   width: `${(storageEstimate.usage / storageEstimate.quota) * 100}%`,
                 }}
-                edges="topStart"
-                fullWidth
-                position="absolute"
-                fill="dot"
-                insetTo="bottom"
-                className="h-4"
               />
-            </Stack>
+            </StorageGaugeTrack>
             <SplitRow>
               <div>
                 <Trans id="bV4ePT" /* IndexedDB: */ />{" "}
@@ -170,14 +149,10 @@ export function StorageStatsReportToggleButton() {
           />
         </Stack>
       )}
-      <Stack mt="6" borderTop line="zinc" pt="4">
-        <Button
+      <DebugPagesSection>
+        <StorageStatsDebugPagesButton
           data-element-id="storage-stats-debug-pages-button"
           type="button"
-          layout="row"
-          tone="gray"
-          scale="sm"
-          className="hover:text-gray-900 dark:hover:text-white"
           onClick={() => setIsExpanded((previousFlag) => !previousFlag)}
         >
           <ChevronRightIcon
@@ -186,7 +161,7 @@ export function StorageStatsReportToggleButton() {
             className={`me-1 transition-transform ${isExpanded ? "rotate-90 rtl:-rotate-90" : ""}`}
           />
           <Trans id="7lIehl" /* Debug pages */ />
-        </Button>
+        </StorageStatsDebugPagesButton>
         {isExpanded ? (
           <Stack mt="2" ms="5" textSize="sm">
             <TextLink
@@ -199,7 +174,7 @@ export function StorageStatsReportToggleButton() {
             </TextLink>
           </Stack>
         ) : null}
-      </Stack>
+      </DebugPagesSection>
     </div>
   );
 }

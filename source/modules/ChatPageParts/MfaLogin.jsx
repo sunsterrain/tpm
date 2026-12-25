@@ -1,5 +1,3 @@
-import { WarningTriangleIcon } from "../icons/WarningTriangleIcon.jsx";
-import { ShieldIcon } from "../icons/ShieldIcon.jsx";
 import { LoadingSpinner } from "../icons/LoadingSpinner.jsx";
 import { ThemedButton } from "../ui/ThemedButton.jsx";
 import { useMountEffect } from "../ui/MountEffectHook.jsx";
@@ -35,6 +33,9 @@ import { Button } from "../components/ui/Button.jsx";
 import { LoginMfaSupportEmailLink } from "../components/Login/LoginMfaSupportEmailLink.jsx";
 import { TextLink } from "../components/ui/TextLink.jsx";
 import { WarningAlert } from "../components/blocks/WarningAlert.jsx";
+import { InlineWarningIcon } from "../components/icons/InlineWarningIcon.jsx";
+import { TrustShieldIcon } from "../components/icons/TrustShieldIcon.jsx";
+import { LoginMfaLostAccessHelpMutedText } from "./MfaLoginElements.jsx";
 export function MfaLogin({
   workspaceName,
   adminContactEmail,
@@ -46,7 +47,7 @@ export function MfaLogin({
 }) {
   const { _: translate } = useLingui();
   const [loading, setLoading] = useState(false);
-  const [state, setState] = useState(null);
+  const [errorMessage, setErrorMessage] = useState(null);
   const [isSessionExpired, setIsSessionExpired] = useState(false);
   const [json, setJson] = useState(null);
   const [isDisabled, setIsDisabled] = useState(false);
@@ -55,7 +56,7 @@ export function MfaLogin({
     allowAuthenticator ? "totp" : "recovery_code",
   );
   const allowRecoveryCode = !methods || methods.includes("recovery_code");
-  const [allowAuthenticator2, setAllowAuthenticator2] =
+  const [allowAuthenticator2, setAllowAuthenticator] =
     useState(allowAuthenticator);
   const [_, setHasPasskeySupport] = useState(false);
   const [isPasskeySupportChecked, setIsPasskeySupportChecked] = useState(false);
@@ -87,29 +88,29 @@ export function MfaLogin({
     let startAuthenticationResult;
     setIsDisabled2(true);
     setMfaErrorMessage(null);
-    setState(null);
-    const handlePathBodyResult = await handlePathBody({
+    setErrorMessage(null);
+    const pathBody = await handlePathBody({
       path: "/login/passkey-options",
       body: {},
     });
-    if (!handlePathBodyResult.ok) {
+    if (!pathBody.ok) {
       setIsDisabled2(false);
       setMfaErrorMessage(
         getMfaErrorMessage({
-          json: handlePathBodyResult.json,
+          json: pathBody.json,
         }),
       );
       updateFlag({
-        json: handlePathBodyResult.json,
+        json: pathBody.json,
       });
-      if (handlePathBodyResult.json?.error === "passkey_unavailable_here") {
+      if (pathBody.json?.error === "passkey_unavailable_here") {
         await onRefreshMethods?.();
       }
       return;
     }
     try {
       startAuthenticationResult = await startAuthentication({
-        optionsJSON: handlePathBodyResult.json.options,
+        optionsJSON: pathBody.json.options,
       });
     } catch (error) {
       console.error(error);
@@ -149,10 +150,10 @@ export function MfaLogin({
     onVerified(json);
   };
   const matches = event === "recovery_code" && !isMissing3;
-  const isMissing5 = !!lostAccessHelp;
+  const hasLostAccessHelp = !!lostAccessHelp;
   const handleSubmit = async ({ method, code }) => {
     setLoading(true);
-    setState(null);
+    setErrorMessage(null);
     setMfaErrorMessage(null);
     const { ok, json } = await handlePathBody({
       path: "/login/verify",
@@ -162,7 +163,7 @@ export function MfaLogin({
       },
     });
     if (!ok) {
-      setState(
+      setErrorMessage(
         getMfaErrorMessage({
           json,
           method,
@@ -185,11 +186,10 @@ export function MfaLogin({
   };
   const updateIsDisabled = ({ getNewCodes }) => {
     setIsDisabled(true);
-    if (
-      getNewCodes &&
-      (window.sessionStorage.setItem(MFA_OPEN_SECURITY_SESSION_KEY, "newCodes"),
-      window.location.pathname.startsWith("/admin"))
-    ) {
+    if (getNewCodes) {
+      window.sessionStorage.setItem(MFA_OPEN_SECURITY_SESSION_KEY, "newCodes");
+    }
+    if (getNewCodes && window.location.pathname.startsWith("/admin")) {
       window.location.assign("/");
     } else {
       onVerified(json);
@@ -280,10 +280,7 @@ export function MfaLogin({
   return (
     <Stack data-element-id="login-mfa-panel" my="4">
       <Row mb="4" align="start" gap="3">
-        <ShieldIcon
-          className="mt-0.5 h-5 w-5 shrink-0 text-slate-500 dark:text-slate-400"
-          aria-hidden="true"
-        />
+        <TrustShieldIcon aria-hidden="true" />
         <FormTitle>
           <Trans id="EIU345" /* Two-factor authentication */ />
         </FormTitle>
@@ -291,7 +288,7 @@ export function MfaLogin({
       {isSessionExpired ? (
         <div>
           <WarningAlert className={joinClassNames(WARNING_NOTICE_CLASS)}>
-            <span>{state || mfaErrorMessage}</span>
+            <span>{errorMessage || mfaErrorMessage}</span>
           </WarningAlert>
           <ThemedButton
             data-element-id="login-mfa-start-over-button"
@@ -320,7 +317,7 @@ export function MfaLogin({
                   disabled={isDisabled2}
                   onClick={() => {
                     setMfaErrorMessage(null);
-                    setAllowAuthenticator2(true);
+                    setAllowAuthenticator(true);
                   }}
                 >
                   <Trans id="8wYUzl" /* Use a recovery code instead */ />
@@ -335,7 +332,7 @@ export function MfaLogin({
                 mt="2"
                 className={joinClassNames(ERROR_NOTICE_CLASS)}
               >
-                <WarningTriangleIcon className="mt-0.5 h-4 w-4 shrink-0" />
+                <InlineWarningIcon />
                 <Stack minZero grow>
                   {mfaErrorMessage}
                 </Stack>
@@ -416,8 +413,8 @@ export function MfaLogin({
                     disabled={loading || isDisabled2}
                     onClick={() => {
                       if (isMissing2) {
-                        setState(null);
-                        setAllowAuthenticator2(false);
+                        setErrorMessage(null);
+                        setAllowAuthenticator(false);
                         return;
                       }
                       handleThemedButtonClick();
@@ -430,7 +427,7 @@ export function MfaLogin({
               }
               loading={loading}
               disabled={isDisabled2}
-              error={state || mfaErrorMessage}
+              error={errorMessage || mfaErrorMessage}
               key={allowAuthenticator2 ? "code" : "initial"}
             />
           </>
@@ -441,11 +438,10 @@ export function MfaLogin({
           className="min-h-[9rem]"
         />
       )}
-      {!isSessionExpired && (isMissing5 || matches) ? (
-        <MutedText
+      {!isSessionExpired && (hasLostAccessHelp || matches) ? (
+        <LoginMfaLostAccessHelpMutedText
           as="p"
           data-element-id="login-mfa-lost-access-help"
-          className="mt-4 border-t border-slate-200 pt-4 dark:border-white/10"
         >
           {(() => {
             if (lostAccessHelp === "support")
@@ -469,7 +465,7 @@ export function MfaLogin({
                 />
               );
             const adminContact = adminContactEmail ? (
-              isMissing5 ? (
+              hasLostAccessHelp ? (
                 <TextLink
                   data-element-id="login-mfa-admin-email-link"
                   variant="linkSoft"
@@ -538,7 +534,7 @@ export function MfaLogin({
               />
             );
           })()}
-        </MutedText>
+        </LoginMfaLostAccessHelpMutedText>
       ) : null}
     </Stack>
   );

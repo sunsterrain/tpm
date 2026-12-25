@@ -5,11 +5,11 @@ import {
 import { getAppStorage } from "../../Storage.jsx";
 export async function interval(
   {
-    callback18: refreshLicenseStatus,
-    setFlag3: setFlag,
+    refreshLicenseStatus,
+    setOpenLicenseKey,
     setLastVerifiedToken,
     setLicenseError,
-    setLicenseKey4: setLicenseKey,
+    setLicenseKey,
     setLicensePayload,
     setLicenseVerified,
   },
@@ -21,31 +21,28 @@ export async function interval(
     return;
   }
   try {
-    const handleKeyAsNewDeviceResult = await handleKeyAsNewDevice({
+    const keyAsNewDevice = await handleKeyAsNewDevice({
       key: licenseKey,
     });
-    if (
-      handleKeyAsNewDeviceResult.status >= 500 ||
-      handleKeyAsNewDeviceResult.status === 429
-    ) {
+    if (keyAsNewDevice.status >= 500 || keyAsNewDevice.status === 429) {
       await refreshLicenseStatus();
       return;
     }
-    if (handleKeyAsNewDeviceResult.status >= 400) {
-      const responseData = await handleKeyAsNewDeviceResult.json();
+    if (keyAsNewDevice.status >= 400) {
+      const responseData = await keyAsNewDevice.json();
       setLicenseError(responseData);
       if (responseData.limitReached) {
         setLicenseVerified(false);
         setLicensePayload(null);
         setTimeout(() => {
-          setFlag(true);
+          setOpenLicenseKey(true);
         }, 1e3);
       } else if (responseData.deviceUnlinked) {
         setLicenseVerified(false);
         setLicensePayload(null);
         setLastVerifiedToken("");
         setTimeout(() => {
-          setFlag(true);
+          setOpenLicenseKey(true);
           setLicenseKey("");
           getAppStorage().del("INSTANCE_ID");
         }, 1e3);
@@ -55,12 +52,12 @@ export async function interval(
       }
       return;
     }
-    if (!handleKeyAsNewDeviceResult.ok) {
-      console.error(handleKeyAsNewDeviceResult);
+    if (!keyAsNewDevice.ok) {
+      console.error(keyAsNewDevice);
       await refreshLicenseStatus();
       return;
     }
-    const responseData = await handleKeyAsNewDeviceResult.json();
+    const responseData = await keyAsNewDevice.json();
     try {
       const licensePayload = await verifyLicenseToken(responseData.token);
       if (responseData.instanceID) {

@@ -7,7 +7,7 @@ import { isIndexedDbAvailable } from "./Storage.jsx";
 import { tryParseJson } from "./ChatUtilities.jsx";
 import { LocalizedFileSizeFormatter } from "./attachments/LocalizedFileSizeFormatter.jsx";
 import { Stack } from "./components/ui/Stack.jsx";
-import { SplitRow } from "./components/ui/SplitRow.jsx";
+
 import { WrappingRow } from "./components/ui/WrappingRow.jsx";
 import { Text } from "./components/ui/Text.jsx";
 import { Heading } from "./components/ui/Heading.jsx";
@@ -17,8 +17,19 @@ import { PaddedCellCompact } from "./components/common/PaddedCellCompact.jsx";
 import { Box } from "./components/ui/Box.jsx";
 import { Button } from "./components/ui/Button.jsx";
 import { TableCell } from "./components/ui/TableCell.jsx";
+import {
+  BrowserInfoRow,
+  ErrorLoadingLocalStorageDataCard,
+  StorageDebugLoading,
+  StorageDebugPage,
+  StorageDebugSpinner,
+  StorageKeyLabel,
+  StorageKeyText,
+  Top15LocalStorageItemsCard,
+  Top15LocalStorageItemsRow,
+} from "./StorageDebugElements.jsx";
 const StorageDebug = () => {
-  const [state, setState] = useState(null);
+  const [storageReport, setStorageReport] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [uRL, setURL] = useState(null);
   const [isDisabled, setIsDisabled] = useState(null);
@@ -70,21 +81,21 @@ const StorageDebug = () => {
         localStorageAvailable,
         indexedDBAvailable: isIndexedDbAvailableResult,
       });
-      let items = [];
+      let localItems = [];
       if (localStorageAvailable) {
         Object.keys(localStorage || {}).forEach((key) => {
           const storedValue = localStorage.getItem(key) || "";
           const size = new Blob([storedValue]).size;
           const startsWithPrefix = key.startsWith("CHAT_");
-          const startsWithPrefix2 = key.startsWith("BLOB_");
+          const isBlobKey = key.startsWith("BLOB_");
           const tryParseJsonResult = startsWithPrefix
             ? tryParseJson(storedValue)
             : null;
-          items.push({
+          localItems.push({
             key,
             sizeInBytes: size,
             isChatKey: startsWithPrefix,
-            isBlobKey: startsWithPrefix2,
+            isBlobKey,
             data: tryParseJsonResult,
             label: startsWithPrefix
               ? tryParseJsonResult?.chatTitle ||
@@ -92,7 +103,7 @@ const StorageDebug = () => {
                 i18n._({
                   id: "Ds-arr" /* Untitled chat */,
                 })
-              : startsWithPrefix2
+              : isBlobKey
                 ? i18n._({
                     id: "gsYOOC" /* File Blob Data */,
                   })
@@ -102,19 +113,19 @@ const StorageDebug = () => {
           });
         });
       }
-      items.sort((left, right) => right.sizeInBytes - left.sizeInBytes);
-      items = items.slice(0, 15);
-      const total = items.reduce(
+      localItems.sort((left, right) => right.sizeInBytes - left.sizeInBytes);
+      localItems = localItems.slice(0, 15);
+      const total = localItems.reduce(
         (accumulator, item) => accumulator + item.sizeInBytes,
         0,
       );
-      setState({
-        localItems: items,
+      setStorageReport({
+        localItems,
         totalLocalBytes: total,
       });
     } catch (error) {
       console.error("Error analyzing storage:", error);
-      setState(null);
+      setStorageReport(null);
     } finally {
       setIsLoading(false);
     }
@@ -176,47 +187,26 @@ const StorageDebug = () => {
   }, [loadReport]);
   if (isLoading)
     return (
-      <Stack layout="row" align="center" justify="center" className="h-48">
-        <Box
-          box="8"
-          rounded="full"
-          line="blue"
-          className="animate-spin border-b-2 dark:border-blue-400"
-        />
-      </Stack>
+      <StorageDebugLoading>
+        <StorageDebugSpinner />
+      </StorageDebugLoading>
     );
-  if (!state)
+  if (!storageReport)
     return (
-      <Box
-        tone="dangerInk"
-        padding="2"
-        rounded="base"
-        textSize="sm"
-        className="bg-red-100 dark:bg-red-900/30"
-      >
+      <ErrorLoadingLocalStorageDataCard>
         {i18n._({
           id: "3Smluc" /* Error loading localStorage data */,
         })}
-      </Box>
+      </ErrorLoadingLocalStorageDataCard>
     );
   const LocalizedFileSizeFormatterResult = LocalizedFileSizeFormatter(
-    state.totalLocalBytes,
+    storageReport.totalLocalBytes,
   );
-  const length = state.localItems.length;
+  const length = storageReport.localItems.length;
   return (
-    <Stack maxWidth="4xl" mx="auto" padding="2" space="4">
+    <StorageDebugPage>
       {uRL ? (
-        <Stack
-          layout="wrap"
-          tone="grayLight"
-          fill="grayLight"
-          rounded="base"
-          textSize="xs"
-          gapX="4"
-          gapY="1"
-          px="3"
-          py="2"
-        >
+        <BrowserInfoRow>
           <span>
             <Text tone="faintGray">
               {i18n._({
@@ -262,17 +252,10 @@ const StorageDebug = () => {
               {uRL.indexedDBAvailable ? "✓" : "✗"}
             </Text>
           </span>
-        </Stack>
+        </BrowserInfoRow>
       ) : null}
-      <Box rounded="base" fill="white" shadow="sm" className="dark:bg-gray-900">
-        <SplitRow
-          px="3"
-          py="2"
-          fill="grayFaint"
-          className="dark:bg-gray-800"
-          borderBottom
-          extraClassName="dark:border-gray-700"
-        >
+      <Top15LocalStorageItemsCard>
+        <Top15LocalStorageItemsRow>
           <div>
             <Heading scale="sm" weight="medium" tone="grayBody">
               {i18n._({
@@ -296,7 +279,7 @@ const StorageDebug = () => {
               },
             })}
           </Box>
-        </SplitRow>
+        </Top15LocalStorageItemsRow>
         <Stack overflow="xAuto">
           <table className="w-full text-xs">
             <thead>
@@ -323,7 +306,7 @@ const StorageDebug = () => {
               data-element-id="storage-report-item-list"
               className="divide-y divide-gray-100 dark:divide-gray-700"
             >
-              {state.localItems.map((localItem, index) => (
+              {storageReport.localItems.map((localItem, index) => (
                 <tr
                   data-element-id="storage-report-item"
                   data-element-key={localItem.key}
@@ -334,23 +317,10 @@ const StorageDebug = () => {
                     {index + 1}
                   </TableCell>
                   <PaddedCellCompact>
-                    <Box
-                      tone="grayBody"
-                      weight="medium"
-                      truncate
-                      className="max-w-[220px]"
-                      title={localItem.key}
-                    >
+                    <StorageKeyText title={localItem.key}>
                       {localItem.key}
-                    </Box>
-                    <Box
-                      textSize="fine"
-                      truncate
-                      tone="grayFaint"
-                      className="max-w-[220px]"
-                    >
-                      {localItem.label}
-                    </Box>
+                    </StorageKeyText>
+                    <StorageKeyLabel>{localItem.label}</StorageKeyLabel>
                   </PaddedCellCompact>
                   <TableCell tone="grayLight" px="3" py="2">
                     {LocalizedFileSizeFormatter(localItem.sizeInBytes)}
@@ -395,8 +365,8 @@ const StorageDebug = () => {
             </tbody>
           </table>
         </Stack>
-      </Box>
-    </Stack>
+      </Top15LocalStorageItemsCard>
+    </StorageDebugPage>
   );
 };
 export { StorageDebug };

@@ -3,22 +3,21 @@ export function chatWorkspaceEffect({
   recordResultCallback: refreshChats,
   ref,
   recordResultRef: verifyLicenseKeyRef,
-  setFlag23: setFlag,
-  setFlag24,
+  setIsSyncScreenOpen,
+  setIsInitialSyncDone,
   syncEventRef,
   syncInitiatedOnDevice,
 }) {
-  let current;
-  current = syncEventRef.current;
+  const current = syncEventRef.current;
   const handleSyncStarted = () => {
     if (!(syncInitiatedOnDevice || hasSendFirstMessage())) {
-      setFlag(true);
+      setIsSyncScreenOpen(true);
     }
   };
   const handleSyncCompleted = ({ chatsChanged = true } = {}) => {
     const finishSync = () => {
-      setFlag(false);
-      setFlag24(true);
+      setIsSyncScreenOpen(false);
+      setIsInitialSyncDone(true);
     };
     if (chatsChanged) {
       refreshChats().then(finishSync);

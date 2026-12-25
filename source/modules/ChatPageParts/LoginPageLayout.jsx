@@ -12,7 +12,12 @@ import { OrganizationLogin } from "./OrganizationLogin.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { DialogHeading } from "../components/ui/DialogHeading.jsx";
 import { ProseBlock } from "../components/common/ProseBlock.jsx";
-import { Box } from "../components/ui/Box.jsx";
+
+import {
+  LoginContainer,
+  LoginLogoFrame,
+  LoginMessage,
+} from "./LoginPageLayoutElements.jsx";
 export function LoginPageLayout({ hostConfig }) {
   const loginMessage = hostConfig?.metadata?.loginMessage;
   const matches = loginMessage?.trim()?.length > 0;
@@ -24,25 +29,15 @@ export function LoginPageLayout({ hostConfig }) {
         "sm:bg-neutral-100 sm:dark:bg-neutral-900 h-screen py-8 px-6 overflow-auto",
       )}
     >
-      <Box
-        data-element-id="login-container"
-        fill="glass"
-        fullWidth
-        padding="6"
-        rounded="2xl"
-        paddingSm="8"
-        antialiased
-        maxWidth="md"
-        className="m-auto"
-      >
+      <LoginContainer data-element-id="login-container">
         <Stack textAlign="center" mb="6">
-          <Stack mb="4" layout="inline" align="center" gapX="2" rounded="lg">
+          <LoginLogoFrame>
             <img
               className="w-10 rounded-lg"
               src={hostConfig.logoURL || "/logo.png"}
               alt={hostConfig.name}
             />
-          </Stack>
+          </LoginLogoFrame>
           <DialogHeading>
             {"Login to "}
             {hostConfig.name}
@@ -54,7 +49,7 @@ export function LoginPageLayout({ hostConfig }) {
             window.location.reload();
           }}
         />
-      </Box>
+      </LoginContainer>
       <Tooltip
         id="global"
         style={{
@@ -63,13 +58,8 @@ export function LoginPageLayout({ hostConfig }) {
         }}
       />
       {matches ? (
-        <Stack
+        <LoginMessage
           data-element-id="login-message"
-          layout="grid"
-          pxMd="10"
-          px="2"
-          maxWidth="full"
-          className="place-items-center md:overflow-y-auto"
           style={{
             msOverflowStyle: "none",
             scrollbarWidth: "none",
@@ -85,7 +75,7 @@ export function LoginPageLayout({ hostConfig }) {
               {loginMessage}
             </MathRenderer>
           </ProseBlock>
-        </Stack>
+        </LoginMessage>
       ) : null}
     </div>
   );

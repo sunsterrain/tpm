@@ -6,25 +6,14 @@ import "../ChatUtilities.jsx";
 import { i18n } from "@lingui/core";
 import { OrganizationLogin } from "./OrganizationLogin.jsx";
 import { DialogHeading } from "../components/ui/DialogHeading.jsx";
-import { Button } from "../components/ui/Button.jsx";
+
+import { LoginButtonFrame } from "./LoginButtonElements.jsx";
 export function LoginButton({ hostConfig, onLoggedIn, small }) {
   const [isOpen, setIsOpen] = useState(false);
   return (
     <>
-      <Button
+      <LoginButtonFrame
         data-element-id="login-button"
-        layout="inlineCenter"
-        fill="ink"
-        rounded="lg"
-        gap="2"
-        padding="chip"
-        noShrink
-        position="relative"
-        outlineOffset
-        tone="white"
-        h="9"
-        w="auto"
-        outlineColor="slate"
         className={joinClassNames(
           "hover:bg-slate-900/80 active:bg-slate-900/75 dark:focus-visible:outline-white dark:text-slate-800 dark:hover:bg-slate-200/80 dark:active:bg-slate-200/75 dark:disabled:bg-neutral-700",
           small ? "!text-sm" : "text-base",
@@ -39,7 +28,7 @@ export function LoginButton({ hostConfig, onLoggedIn, small }) {
           : i18n._({
               id: "oiVyaD" /* Member login */,
             })}
-      </Button>
+      </LoginButtonFrame>
       <AppDialog
         data-element-id="org-login-dialog"
         open={isOpen}

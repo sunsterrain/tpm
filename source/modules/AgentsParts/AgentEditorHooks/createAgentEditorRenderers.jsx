@@ -4,15 +4,21 @@ import { Stack } from "../../components/ui/Stack.jsx";
 import { Column } from "../../components/ui/Column.jsx";
 import { Text } from "../../components/ui/Text.jsx";
 import { SpacedDisclosure } from "../../components/common/SpacedDisclosure.jsx";
-import { AgentsView2 } from "../../Agents.jsx";
+
 import { Box } from "../../components/ui/Box.jsx";
-import { SummaryLine } from "../../components/ui/SummaryLine.jsx";
+
+import { CollapsibleSectionSummary } from "../../components/text/CollapsibleSectionSummary.jsx";
+import {
+  EditorSectionCount,
+  InstalledPluginCount,
+  SectionToggleIcon,
+} from "./createAgentEditorRenderersElements.jsx";
 export function createAgentEditorRenderers({
-  setState12: setState,
-  agentEditorState,
+  setAssignedPlugins,
+  assignedPlugins,
 }) {
   const Component = (plugin) => {
-    const agentEditorStateEntry = agentEditorState[plugin.id];
+    const agentEditorStateEntry = assignedPlugins[plugin.id];
     const enabled =
       !!agentEditorStateEntry &&
       (!agentEditorStateEntry.uuid ||
@@ -28,7 +34,7 @@ export function createAgentEditorRenderers({
         }
         enabled={enabled}
         setEnabled={(enabled) => {
-          setState((previousState) => {
+          setAssignedPlugins((previousState) => {
             if (!enabled) {
               const result = {
                 ...previousState,
@@ -56,17 +62,10 @@ export function createAgentEditorRenderers({
   const getStackNode = ({ title, plugins }) =>
     plugins?.length ? (
       <Stack space="2">
-        <Box tone="grayMuted" caps textSize="xs" weight="semibold">
+        <EditorSectionCount>
           {title}
-          <Text
-            ms="1"
-            weight="medium"
-            extraClassName="normal-case tracking-normal"
-            tone="faintGray"
-          >
-            ({plugins.length})
-          </Text>
-        </Box>
+          <InstalledPluginCount>({plugins.length})</InstalledPluginCount>
+        </EditorSectionCount>
         <Stack space="2">{plugins.map(Component)}</Stack>
       </Stack>
     ) : null;
@@ -84,23 +83,12 @@ export function createAgentEditorRenderers({
       data-element-key={sectionCode}
       open={isOpenByDefault}
     >
-      <SummaryLine
+      <CollapsibleSectionSummary
         data-element-id="agents-editor-section-button"
         onClick={() => setTimeout(() => autoFocusedRef?.current?.focus(), 10)}
-        layout="row"
-        hoverFill="grayStrongDim"
         scale="base"
-        weight="bold"
-        gap="1"
-        rounded="md"
-        px="2"
-        py="2"
-        fullWidth
-        transition="all"
-        cursor="default"
-        turnsIcon
       >
-        <AgentsView2 className="h-4 w-4 text-gray-700 dark:text-gray-200 transition-all group-open:rotate-90 rtl:-scale-x-100 rtl:group-open:-rotate-90" />
+        <SectionToggleIcon />
         {title}
         {isRequiredSection ? (
           <Text tone="error" scale="sm">
@@ -108,7 +96,7 @@ export function createAgentEditorRenderers({
           </Text>
         ) : null}
         {indicator ? indicator() : null}
-      </SummaryLine>
+      </CollapsibleSectionSummary>
       <Box ps="7" pe="2">
         <Column pb="5" gap="5">
           {children}

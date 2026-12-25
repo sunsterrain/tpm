@@ -1,5 +1,3 @@
-import { ChevronRightIcon } from "../icons/ChevronRightIcon.jsx";
-import { ChevronDownIcon } from "../icons/ChevronDownIcon.jsx";
 import { Fragment, useEffect, useState } from "react";
 import "../SettingsPanel.jsx";
 import { joinClassNames } from "../ui/joinClassNames.jsx";
@@ -7,15 +5,22 @@ import "../ChatUtilities.jsx";
 import { i18n } from "@lingui/core";
 import { Stack } from "../components/ui/Stack.jsx";
 import { Row } from "../components/ui/Row.jsx";
-import { Heading } from "../components/ui/Heading.jsx";
-import { IconButton } from "../components/ui/IconButton.jsx";
+
+import {
+  NavigationCollapsedChevron,
+  NavigationExpandedChevron,
+  SettingsNavItem,
+  SettingsNavigationHeading,
+} from "./SettingsNavigationElements.jsx";
 export function SettingsNavigation({ sections = [] }) {
-  const [state, setState] = useState(
+  const [activeSection, setActiveSection] = useState(
     sections.filter((section) => !section.type)[0],
   );
   const [isMobile, setIsMobile] = useState(false);
   const [openSections, setOpenSections] = useState({});
-  const found = sections.find((section) => section.id === state?.id) || state;
+  const found =
+    sections.find((section) => section.id === activeSection?.id) ||
+    activeSection;
   useEffect(() => {
     function handleResize() {
       setIsMobile(window.innerWidth < 768);
@@ -41,36 +46,24 @@ export function SettingsNavigation({ sections = [] }) {
       >
         {sections.map((section, index) =>
           section.type === "group-header" ? (
-            <Heading
-              tone="soft"
-              scale="xs"
-              weight="semibold"
-              ps="2"
+            <SettingsNavigationHeading
               mt={index > 0 ? "4" : undefined}
               key={section.label}
             >
               {section.label}
-            </Heading>
+            </SettingsNavigationHeading>
           ) : (
             <Fragment key={section.label}>
-              <IconButton
+              <SettingsNavItem
                 data-element-id="settings-nav-item"
                 data-element-key={section.id}
-                rounded="lg"
-                layout="rowStart"
-                gap="2"
-                fullWidth
-                transition="colors"
-                align="start"
-                cursor="default"
-                tone="strong"
                 className={joinClassNames(
                   "my-1",
                   isMobile && openSections[section.label]
                     ? "bg-slate-900/15 dark:bg-white/20"
                     : isMobile
                       ? "bg-slate-900/5 dark:bg-white/5"
-                      : section.label === state.label
+                      : section.label === activeSection.label
                         ? "dark:bg-white/20 bg-slate-900/15"
                         : "dark:hover:bg-white/10 dark:active:bg-white/20 hover:bg-slate-900/10 active:bg-slate-900/15",
                 )}
@@ -81,14 +74,16 @@ export function SettingsNavigation({ sections = [] }) {
                       [section.label]: !previousRecord[section.label],
                     }));
                   } else {
-                    setState(section);
+                    setActiveSection(section);
                   }
                 }}
                 aria-expanded={
                   isMobile ? openSections[section.label] : undefined
                 }
                 aria-current={
-                  isMobile || section.label !== state.label ? undefined : "page"
+                  isMobile || section.label !== activeSection.label
+                    ? undefined
+                    : "page"
                 }
               >
                 {section.icon ? (
@@ -97,18 +92,12 @@ export function SettingsNavigation({ sections = [] }) {
                 <span>{section.label}</span>
                 {isMobile ? (
                   openSections[section.label] ? (
-                    <ChevronDownIcon
-                      className="w-3.5 h-3.5 -ms-1 text-slate-600 dark:text-slate-400"
-                      aria-hidden="true"
-                    />
+                    <NavigationExpandedChevron aria-hidden="true" />
                   ) : (
-                    <ChevronRightIcon
-                      className="w-3.5 h-3.5 -ms-1 text-slate-600 dark:text-slate-400"
-                      aria-hidden="true"
-                    />
+                    <NavigationCollapsedChevron aria-hidden="true" />
                   )
                 ) : null}
-              </IconButton>
+              </SettingsNavItem>
               {isMobile && openSections[section.label] ? (
                 <Stack
                   data-element-id="settings-section-panel"

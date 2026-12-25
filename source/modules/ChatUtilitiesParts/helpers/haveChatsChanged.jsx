@@ -22,14 +22,14 @@ export function haveChatsChanged(items, allChats) {
       const oldUpdatedAt = map.get(chat.id);
       if (oldUpdatedAt === undefined) return true;
       const timestamp = new Date(oldUpdatedAt).getTime();
-      const timestamp2 = new Date(chat.updatedAt).getTime();
-      if (isNaN(timestamp) || isNaN(timestamp2)) {
+      const time = new Date(chat.updatedAt).getTime();
+      if (isNaN(timestamp) || isNaN(time)) {
         console.warn("Invalid Date format encountered during comparison:", {
           oldUpdatedAt,
           newUpdatedAt: chat.updatedAt,
         });
         if (String(oldUpdatedAt) !== String(chat.updatedAt)) return true;
-      } else if (timestamp !== timestamp2) return true;
+      } else if (timestamp !== time) return true;
     }
   }
   return false;

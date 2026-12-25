@@ -4,8 +4,8 @@ import { captureException } from "@sentry/browser";
 import { resolveApiOrigin } from "../ChatUtilities.jsx";
 import { resourceTypes } from "../ChatUtilitiesParts/data/resourceTypes.jsx";
 export const deleteSyncedBlobsViaCloudStorage = async ({ blobIDs }) => {
-  const list = [...new Set((blobIDs || []).filter(Boolean))];
-  if (!list.length || typeof fetch != "function") return;
+  const ids = [...new Set((blobIDs || []).filter(Boolean))];
+  if (!ids.length || typeof fetch != "function") return;
   const cloudToken =
     Cookies.get("typingmindcloud_token") || Cookies.get("org_token");
   if (!cloudToken) {
@@ -21,7 +21,7 @@ export const deleteSyncedBlobsViaCloudStorage = async ({ blobIDs }) => {
         Authorization: `Bearer ${cloudToken}`,
       },
       body: JSON.stringify({
-        ids: list,
+        ids,
         type: resourceTypes.BLOB,
       }),
     });
@@ -31,7 +31,7 @@ export const deleteSyncedBlobsViaCloudStorage = async ({ blobIDs }) => {
     captureException(error, {
       extra: {
         source: "delete-synced-blobs",
-        blobIDs: list,
+        blobIDs: ids,
       },
     });
   }

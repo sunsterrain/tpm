@@ -31,9 +31,10 @@ import { MultiResponseGroup } from "./MultiResponseGroup.jsx";
 import { AssistantTypingIndicator } from "./AssistantTypingIndicator.jsx";
 import { LazyRenderInView } from "./LazyRenderInView.jsx";
 import { RuleLine } from "../components/common/RuleLine.jsx";
-import { Text } from "../components/ui/Text.jsx";
+
 import { Stack } from "../components/ui/Stack.jsx";
 import { CenteredRow } from "../components/ui/CenteredRow.jsx";
+import { HistoryDateText } from "./MessageHistoryElements.jsx";
 export function createMessageHistory() {
   return forwardRef(function (
     {
@@ -178,18 +179,15 @@ export function createMessageHistory() {
             document.querySelector(
               `[data-activity-message-uuids~="${CSS.escape(messageUUID)}"]`,
             );
-          if (
-            !element ||
-            (element.scrollIntoView(
-              matches
-                ? {}
-                : {
-                    behavior: "smooth",
-                  },
-            ),
-            !element?.children?.[0])
-          )
-            return;
+          if (!element) return;
+          element.scrollIntoView(
+            matches
+              ? {}
+              : {
+                  behavior: "smooth",
+                },
+          );
+          if (!element?.children?.[0]) return;
           const items = ["blink-focus", "bg-gray-50", "dark:bg-white/5"];
           items.forEach((item) => element.children[0].classList.add(item));
           setTimeout(() => {
@@ -244,22 +242,14 @@ export function createMessageHistory() {
             }}
           >
             <RuleLine />
-            <Text
-              antialiased
-              className="min-w-none sm:min-w-[240px]"
-              scale="xs"
-              layout="center"
-              px="2"
-              extraClassName="leading-[18px]"
-              tone="body"
-            >
+            <HistoryDateText>
               {messages[0].createdAt
                 ? formatLocalizedDate(
                     new Date(messages[0].createdAt),
                     "dd MMM yyyy",
                   )
                 : null}
-            </Text>
+            </HistoryDateText>
             <RuleLine />
           </div>
         ) : null}
@@ -322,7 +312,7 @@ export function createMessageHistory() {
             if (index > visibleRange.end || index < visibleRange.start)
               return null;
             const isLastMessageInThread = index === messages.length - 1;
-            const matches2 = message2.type === "tm_multi_responses";
+            const isTmMultiResponses = message2.type === "tm_multi_responses";
             const uuid = message2.uuid;
             const renderMessage = ({
               message,
@@ -343,7 +333,9 @@ export function createMessageHistory() {
               return (
                 <ArtifactErrorBoundary>
                   <ConversationMessages
-                    onlyShowActions={matches2 ? visibleActions : undefined}
+                    onlyShowActions={
+                      isTmMultiResponses ? visibleActions : undefined
+                    }
                     showAvatar={showAvatar}
                     renderOnlyPart={renderOnly}
                     showActions={!isStreaming && !isActivityPart && undefined}
@@ -356,9 +348,9 @@ export function createMessageHistory() {
                     functionInfo={
                       message.function_call || message.role === "function"
                         ? allPlugins.find(
-                            (allPlugin) =>
-                              allPlugin.id === message.function_call?.name ||
-                              allPlugin.id === message.name,
+                            (plugin) =>
+                              plugin.id === message.function_call?.name ||
+                              plugin.id === message.name,
                           )
                         : null
                     }
@@ -367,7 +359,7 @@ export function createMessageHistory() {
                     onDeleteMessage={onDeleteMessage}
                     onEditMessage={onEditMessage}
                     onForkChat={
-                      matches2
+                      isTmMultiResponses
                         ? (messageIndex, scrollOptions) =>
                             onForkChat(messageIndex, {
                               ...scrollOptions,
@@ -405,7 +397,7 @@ export function createMessageHistory() {
                     getToolResultMessage={getToolResultMessage}
                     contentWidth={contentWidth}
                     onRegenerateMessage={
-                      matches2
+                      isTmMultiResponses
                         ? responseID
                           ? (response) =>
                               onRegenerateResponseMessage({
@@ -435,7 +427,6 @@ export function createMessageHistory() {
               );
             };
             const renderDiv = () => {
-              let isMissing;
               return (
                 <div
                   data-element-id={streaming ? "streaming-block" : undefined}
@@ -455,7 +446,7 @@ export function createMessageHistory() {
                   }
                   key={undefined}
                 >
-                  {matches2 ? (
+                  {isTmMultiResponses ? (
                     <MultiResponseGroup
                       searchMatchedResponseID={
                         index === highlightedMessageIndex
@@ -493,26 +484,27 @@ export function createMessageHistory() {
                       isStreaming: streaming,
                     })
                   )}
-                  {streaming && renderOnly === "content"
-                    ? ((isMissing = !!(
-                        message3?.tool_calls?.length || message3?.function_call
-                      )),
-                      loading && hasTextContent(message3) && !isMissing ? (
-                        <Stack
-                          mx="auto"
-                          mt="4"
-                          style={{
-                            maxWidth: contentWidth,
-                          }}
-                        >
-                          <AssistantTypingIndicator
-                            loading={loading}
-                            isAssistantTyping={true}
-                            assistantTitle={assistantTitle}
-                          />
-                        </Stack>
-                      ) : null)
-                    : null}
+                  {streaming && renderOnly === "content" ? (
+                    loading &&
+                    hasTextContent(message3) &&
+                    !(
+                      message3?.tool_calls?.length || message3?.function_call
+                    ) ? (
+                      <Stack
+                        mx="auto"
+                        mt="4"
+                        style={{
+                          maxWidth: contentWidth,
+                        }}
+                      >
+                        <AssistantTypingIndicator
+                          loading={loading}
+                          isAssistantTyping={true}
+                          assistantTitle={assistantTitle}
+                        />
+                      </Stack>
+                    ) : null
+                  ) : null}
                 </div>
               );
             };

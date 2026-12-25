@@ -1,20 +1,14 @@
-import { Stack } from "../../components/ui/Stack.jsx";
 import { Trans } from "@lingui/react";
 import { LinkButton } from "../../components/ui/LinkButton.jsx";
 import { LoadingSpinner } from "../../icons/LoadingSpinner.jsx";
+import {
+  DynamicImportLoading,
+  ImportFailureMessage,
+} from "./DynamicImportReloadButtonElements.jsx";
 export function DynamicImportReloadButton({ error, pastDelay }) {
   if (error) {
     return (
-      <Stack
-        layout="column"
-        align="center"
-        justify="center"
-        gap="2"
-        padding="8"
-        textAlign="center"
-        textSize="sm"
-        tone="grayMuted"
-      >
+      <ImportFailureMessage>
         <Trans id="fWsBTs" /* Something went wrong. Please try again. */ />
         <LinkButton
           data-element-id="dynamic-import-reload-button"
@@ -24,20 +18,14 @@ export function DynamicImportReloadButton({ error, pastDelay }) {
         >
           <Trans id="HpK_8d" /* Reload */ />
         </LinkButton>
-      </Stack>
+      </ImportFailureMessage>
     );
   }
   if (pastDelay) {
     return (
-      <Stack
-        layout="row"
-        align="center"
-        justify="center"
-        padding="8"
-        tone="grayFaint"
-      >
+      <DynamicImportLoading>
         <LoadingSpinner />
-      </Stack>
+      </DynamicImportLoading>
     );
   }
   return null;

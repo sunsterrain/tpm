@@ -1,6 +1,6 @@
-import { CenteredRow } from "../../components/ui/CenteredRow.jsx";
+import { CachingPreviewStage } from "./PromptCachingPreviewElements.jsx";
 export const PromptCachingPreview = () => (
-  <CenteredRow fullWidth fullHeight padding="6" mt="5">
+  <CachingPreviewStage>
     <span className="w-[250px] aspect-[498/160]">
       <img
         loading="lazy"
@@ -8,5 +8,5 @@ export const PromptCachingPreview = () => (
         src="/assets/landing-page/prompt-caching.webp"
       />
     </span>
-  </CenteredRow>
+  </CachingPreviewStage>
 );

@@ -35,6 +35,52 @@ import {
   reserveContextHeadroom,
 } from "../../chat/ContextWindowTruncation.jsx";
 import * as Lodash from "lodash";
+function getContainer({ messages, providerTools }) {
+  if (
+    !providerTools?.includes("PROVIDER_CODE_EXECUTION") ||
+    !Array.isArray(messages)
+  )
+    return null;
+  for (const item of [...messages].reverse()) {
+    if (item?.role !== "assistant") continue;
+    const id = item?.container?.id;
+    const expires_at = item?.container?.expires_at;
+    if (!id || !expires_at) continue;
+    const parsed = Date.parse(expires_at);
+    if (Number.isNaN(parsed) || parsed <= Date.now()) break;
+    return id;
+  }
+  return null;
+}
+
+function isAnthropicEndpoint({ endpoint, headers }) {
+  let parsedUrl;
+  const url = headers?.["x-target-endpoint"] || endpoint;
+  if (!url) return false;
+  try {
+    parsedUrl = new URL(url);
+  } catch (error) {
+    return false;
+  }
+  return parsedUrl.hostname === "api.anthropic.com";
+}
+
+function ensureFirstMessageIsFromUser(allMessages) {
+  const found = allMessages.find((item) => item.role !== "system");
+  if (!found) return allMessages;
+  const filtered = allMessages.filter((item) => item.role === "system");
+  return found.role === "assistant"
+    ? [
+        ...filtered,
+        {
+          role: "user",
+          content: "Hello",
+        },
+        ...allMessages.filter((item) => item.role !== "system"),
+      ]
+    : allMessages;
+}
+
 export async function requestClaudeCompletion({
   endpoint,
   model,
@@ -74,7 +120,6 @@ export async function requestClaudeCompletion({
   blobStorageController,
   customLLMDependencies = {},
 } = {}) {
-  let stop_reason;
   let el;
   let messages2;
   let stream2;
@@ -169,30 +214,17 @@ export async function requestClaudeCompletion({
   };
   try {
     messages2 = await handleMessagesCacheController({
-      messages: ((allMessages) => {
-        const found = allMessages.find((item) => item.role !== "system");
-        if (!found) return allMessages;
-        const filtered = allMessages.filter((item) => item.role === "system");
-        return found.role === "assistant"
-          ? [
-              ...filtered,
-              {
-                role: "user",
-                content: "Hello",
-              },
-              ...allMessages.filter((item) => item.role !== "system"),
-            ]
-          : allMessages;
-      })((filtered || []).filter((item) => item.role !== "system")).map(
-        (item) =>
-          Lodash.default.pick(item, [
-            "role",
-            "content",
-            "function_call",
-            "tool_calls",
-            "tool_call_id",
-            "name",
-          ]),
+      messages: ensureFirstMessageIsFromUser(
+        (filtered || []).filter((item) => item.role !== "system"),
+      ).map((item) =>
+        Lodash.default.pick(item, [
+          "role",
+          "content",
+          "function_call",
+          "tool_calls",
+          "tool_call_id",
+          "name",
+        ]),
       ),
       cacheController,
       blobStorageController,
@@ -208,23 +240,7 @@ export async function requestClaudeCompletion({
     };
   }
   const length = functions?.length || providerTools?.length;
-  const container = (({ messages, providerTools }) => {
-    if (
-      !providerTools?.includes("PROVIDER_CODE_EXECUTION") ||
-      !Array.isArray(messages)
-    )
-      return null;
-    for (const item of [...messages].reverse()) {
-      if (item?.role !== "assistant") continue;
-      const id = item?.container?.id;
-      const expires_at = item?.container?.expires_at;
-      if (!id || !expires_at) continue;
-      const parsed = Date.parse(expires_at);
-      if (Number.isNaN(parsed) || parsed <= Date.now()) break;
-      return id;
-    }
-    return null;
-  })({
+  const container = getContainer({
     messages,
     providerTools,
   });
@@ -268,13 +284,9 @@ export async function requestClaudeCompletion({
       .join(",");
     const int =
       parseInt(maxTokens) ||
-      (({ model, modelInfo }) =>
-        modelInfo?.maxOutputTokens ||
-        findProviderInfo(model) ||
-        ApplicationConstants__)({
-        model,
-        modelInfo,
-      });
+      modelInfo?.maxOutputTokens ||
+      findProviderInfo(model) ||
+      ApplicationConstants__;
     const matches =
       modelInfo?.streamOutputSupported !== false &&
       typeof TextDecoderStream !== "undefined";
@@ -418,17 +430,7 @@ export async function requestClaudeCompletion({
         mode,
       });
       if (
-        (({ endpoint, headers }) => {
-          let parsedUrl;
-          const url = headers?.["x-target-endpoint"] || endpoint;
-          if (!url) return false;
-          try {
-            parsedUrl = new URL(url);
-          } catch (error) {
-            return false;
-          }
-          return parsedUrl.hostname === "api.anthropic.com";
-        })({
+        isAnthropicEndpoint({
           endpoint,
           headers: headers2,
         })
@@ -778,7 +780,7 @@ export async function requestClaudeCompletion({
       );
     const ephemeral_1h_input_tokens =
       message2.usage?.cache_creation?.ephemeral_1h_input_tokens || 0;
-    const amount =
+    const cacheCreationInputTokens =
       (message2.usage?.cache_creation_input_tokens || 0) -
       ephemeral_1h_input_tokens;
     const _ = message2.usage?.cache_read_input_tokens || 0;
@@ -795,31 +797,35 @@ export async function requestClaudeCompletion({
     usage = {
       completion_tokens: output_tokens,
       prompt_tokens: input_tokens,
-      cache_creation_input_tokens: amount,
+      cache_creation_input_tokens: cacheCreationInputTokens,
       extended_cache_creation_input_tokens: ephemeral_1h_input_tokens,
       cache_read_input_tokens: _,
       total_tokens:
-        output_tokens + input_tokens + amount + ephemeral_1h_input_tokens + _,
+        output_tokens +
+        input_tokens +
+        cacheCreationInputTokens +
+        ephemeral_1h_input_tokens +
+        _,
     };
   } else {
-    const data = await el.json();
-    message = data;
+    const json = await el.json();
+    message = json;
     const ephemeral_1h_input_tokens =
-      data.usage?.cache_creation?.ephemeral_1h_input_tokens || 0;
-    const amount =
-      (data.usage?.cache_creation_input_tokens || 0) -
+      json.usage?.cache_creation?.ephemeral_1h_input_tokens || 0;
+    const cacheCreationInputTokens =
+      (json.usage?.cache_creation_input_tokens || 0) -
       ephemeral_1h_input_tokens;
-    const cache_read_input_tokens = data.usage?.cache_read_input_tokens || 0;
+    const cache_read_input_tokens = json.usage?.cache_read_input_tokens || 0;
     usage = {
-      completion_tokens: data.usage?.output_tokens,
-      prompt_tokens: data.usage?.input_tokens,
-      cache_creation_input_tokens: amount,
+      completion_tokens: json.usage?.output_tokens,
+      prompt_tokens: json.usage?.input_tokens,
+      cache_creation_input_tokens: cacheCreationInputTokens,
       cache_read_input_tokens,
       extended_cache_creation_input_tokens: ephemeral_1h_input_tokens,
       total_tokens:
-        data.usage?.output_tokens +
-        data.usage?.input_tokens +
-        amount +
+        json.usage?.output_tokens +
+        json.usage?.input_tokens +
+        cacheCreationInputTokens +
         ephemeral_1h_input_tokens +
         cache_read_input_tokens,
     };
@@ -850,17 +856,17 @@ export async function requestClaudeCompletion({
   if (toolUseBlocks?.length) {
     const filtered = message.content.filter((item) => item.type !== "tool_use");
     message.content = filtered.length ? filtered : "";
-    const filtered3 = toolUseBlocks.filter(
-      (item) => typeof item.input_json_string != "string",
+    const filteredToolUseBlocks = toolUseBlocks.filter(
+      (toolUseBlock) => typeof toolUseBlock.input_json_string != "string",
     );
-    if (filtered3.length) {
-      message.tool_calls = filtered3.map((item, index) => ({
+    if (filteredToolUseBlocks.length) {
+      message.tool_calls = filteredToolUseBlocks.map((toolUseBlock, index) => ({
         index,
-        id: item.id,
+        id: toolUseBlock.id,
         type: "function",
         function: {
-          name: item.name,
-          arguments: JSON.stringify(item.input),
+          name: toolUseBlock.name,
+          arguments: JSON.stringify(toolUseBlock.input),
         },
       }));
     }
@@ -886,14 +892,12 @@ export async function requestClaudeCompletion({
   if (mergeTextContentsWithCitationsResult) {
     message.content = mergeTextContentsWithCitationsResult;
   }
+  const stop_reason = message?.stop_reason;
   return {
     response: {
       ...message,
       usage,
-      finish:
-        (stop_reason = message?.stop_reason) === "max_tokens"
-          ? "length"
-          : stop_reason,
+      finish: stop_reason === "max_tokens" ? "length" : stop_reason,
     },
   };
 }

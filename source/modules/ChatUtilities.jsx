@@ -77,10 +77,13 @@ function isDeepEqual(previousState, mapped) {
     return true;
   }
   const keys = Object.keys(previousState);
-  const keys2 = Object.keys(mapped);
-  if (keys.length !== keys2.length) return false;
+  const mappedKeys = Object.keys(mapped);
+  if (keys.length !== mappedKeys.length) return false;
   for (const key of keys) {
-    if (!keys2.includes(key) || !isDeepEqual(previousState[key], mapped[key]))
+    if (
+      !mappedKeys.includes(key) ||
+      !isDeepEqual(previousState[key], mapped[key])
+    )
       return false;
   }
   return true;
@@ -137,8 +140,7 @@ const SKILLS_PLUGIN = {
     },
   ],
 };
-import { createPublicKeyBytes } from "./ChatUtilitiesParts/publicKeyBytes.jsx";
-const publicKeyBytes = createPublicKeyBytes();
+import { publicKeyBytes } from "./ChatUtilitiesParts/publicKeyBytes.jsx";
 const jose = JoseImport;
 const colorHashColorHash = new ColorHashColorHash({
   lightness: 0.4,
@@ -167,13 +169,12 @@ const tryParseJson = (json) => {
 import { buildSyncChangeSet } from "./ChatUtilitiesParts/buildSyncChangeSet.jsx";
 import "./ChatUtilitiesParts/getModelPrice.jsx";
 const isChatFeatureEnabled = (text, chatFeatures) => {
-  let chatFeature;
   const [featureName, subFeatureName] = text.split(".");
-  return typeof (chatFeature = subFeatureName
+  const chatFeature = subFeatureName
     ? (chatFeatures?.[featureName]?.[subFeatureName] ??
       defaultChatFeatures[featureName]?.[subFeatureName])
-    : (chatFeatures?.[featureName] ?? defaultChatFeatures[featureName])) ==
-    "object"
+    : (chatFeatures?.[featureName] ?? defaultChatFeatures[featureName]);
+  return typeof chatFeature == "object"
     ? Object.keys(chatFeature).some((chatFeatureKey) =>
         isChatFeatureEnabled(`${text}.${chatFeatureKey}`, chatFeatures),
       )
@@ -235,8 +236,7 @@ import { migrateProviderSettings } from "./migrations/migrateProviderSettings.js
 import { migrateUserProfileHistory } from "./migrations/migrateUserProfileHistory.jsx";
 import { migrateMessageAnnotations } from "./migrations/migrateMessageAnnotations.jsx";
 import { removeUnusedOpenRouterImages } from "./migrations/removeUnusedOpenRouterImages.jsx";
-import { createProviderToolDefinitions } from "./ChatUtilitiesParts/providerToolDefinitions.jsx";
-const providerToolDefinitions = createProviderToolDefinitions();
+import { providerToolDefinitions } from "./ChatUtilitiesParts/providerToolDefinitions.jsx";
 Object.fromEntries(
   Lodash.default
     .uniq([
@@ -351,7 +351,7 @@ new Intl.NumberFormat("en-US", {
 import { handleQueryData } from "./ChatUtilitiesParts/handleQueryData.jsx";
 import { uploadChatFile } from "./ChatUtilitiesParts/uploadChatFile.jsx";
 import { collectMatchingResourceIds } from "./ChatUtilitiesParts/collectMatchingResourceIds.jsx";
-import { createCharacterAvatarPaths } from "./ChatUtilitiesParts/characterAvatarPaths.jsx";
+import { characterAvatarPaths } from "./ChatUtilitiesParts/characterAvatarPaths.jsx";
 import "./ChatUtilitiesParts/helpers/getTrainingDataQuery.jsx";
 import "./ChatUtilitiesParts/data/RESOURCE_TYPE_LABEL_MESSAGES.jsx";
 import "./ChatUtilitiesParts/data/DATA_TYPE_LABELS.jsx";
@@ -497,23 +497,14 @@ export {
   latestDate,
   getLastMessageDate,
 } from "./ChatUtilitiesParts/helpers/getLastMessageDate.jsx";
-export {
-  SYNC_SECTIONS as e3,
-  SYNC_SECTIONS,
-} from "./ChatUtilitiesParts/data/SYNC_SECTIONS.jsx";
+export { SYNC_SECTIONS } from "./ChatUtilitiesParts/data/SYNC_SECTIONS.jsx";
 export { estimatePromptCostUSD } from "./ChatUtilitiesParts/helpers/estimatePromptCostUSD.jsx";
-export {
-  roundTokenUsage as e7,
-  roundTokenUsage,
-} from "./ChatUtilitiesParts/helpers/roundTokenUsage.jsx";
+export { roundTokenUsage } from "./ChatUtilitiesParts/helpers/roundTokenUsage.jsx";
 export { accumulateTokenUsage } from "./ChatUtilitiesParts/helpers/accumulateTokenUsage.jsx";
 export { defaultExportSelections } from "./ChatUtilitiesParts/data/defaultExportSelections.jsx";
 export { hasPlanFeature } from "./ChatUtilitiesParts/helpers/hasPlanFeature.jsx";
 export { removeLegacyTokenUsage } from "./ChatUtilitiesParts/helpers/removeLegacyTokenUsage.jsx";
-export {
-  migrateUserProfileAPIKeys as tk,
-  migrateUserProfileAPIKeys,
-} from "./ChatUtilitiesParts/helpers/migrateUserProfileAPIKeys.jsx";
+export { migrateUserProfileAPIKeys } from "./ChatUtilitiesParts/helpers/migrateUserProfileAPIKeys.jsx";
 export { formatBytes } from "./ChatUtilitiesParts/helpers/formatBytes.jsx";
 export { buildFolderTree } from "./ChatUtilitiesParts/helpers/buildFolderTree.jsx";
 export { keyboardShortcuts } from "./ChatUtilitiesParts/data/keyboardShortcuts.jsx";
@@ -544,7 +535,7 @@ export { buildUserProfilePrompt } from "./ChatUtilitiesParts/views/buildUserProf
 export { formatTokenCount } from "./ChatUtilitiesParts/helpers/formatTokenCount.jsx";
 export { handleArgsToolInfo } from "./ChatUtilitiesParts/helpers/handleArgsToolInfo.jsx";
 export { handlePluginFunctionPluginResponse } from "./ChatUtilitiesParts/helpers/handlePluginFunctionPluginResponse.jsx";
-export { getPluginResponseData as o_ } from "./ChatUtilitiesParts/helpers/getPluginResponseData.jsx";
+export { getPluginResponseData } from "./ChatUtilitiesParts/helpers/getPluginResponseData.jsx";
 export { validateUserSettings } from "./ChatUtilitiesParts/helpers/validateUserSettings.jsx";
 export {
   cloneValue,
@@ -572,7 +563,7 @@ export {
 export { chatTitlePrompt } from "./ChatUtilitiesParts/data/chatTitlePrompt.jsx";
 export { REVIEW_SITE_BADGES } from "./ChatUtilitiesParts/data/REVIEW_SITE_BADGES.jsx";
 export { createSyncExecutor } from "./ChatUtilitiesParts/helpers/createSyncExecutor.jsx";
-export { assertNoInfiniteLoop as _3 } from "./ChatUtilitiesParts/helpers/assertNoInfiniteLoop.jsx";
+export { assertNoInfiniteLoop } from "./ChatUtilitiesParts/helpers/assertNoInfiniteLoop.jsx";
 export { getOutputCustomInstructions } from "./ChatUtilitiesParts/helpers/getOutputCustomInstructions.jsx";
 export {
   pickOutputSettings,
@@ -592,17 +583,13 @@ export { decryptPayload } from "./ChatUtilitiesParts/helpers/decryptPayload.jsx"
 export { encryptSecret } from "./ChatUtilitiesParts/helpers/encryptSecret.jsx";
 export { getToolCallsFromMessage } from "./ChatUtilitiesParts/helpers/getToolCallsFromMessage.jsx";
 export { extractPluginInput } from "./ChatUtilitiesParts/helpers/extractPluginInput.jsx";
-export {
-  countUserChats as rY,
-  countUserChats,
-} from "./ChatUtilitiesParts/helpers/countUserChats.jsx";
+export { countUserChats } from "./ChatUtilitiesParts/helpers/countUserChats.jsx";
 export { summarizeAttachmentSizes } from "./ChatUtilitiesParts/helpers/summarizeAttachmentSizes.jsx";
 export { computeTokenExpiryDate } from "./ChatUtilitiesParts/helpers/computeTokenExpiryDate.jsx";
 export { mapServerPlugins } from "./ChatUtilitiesParts/helpers/mapServerPlugins.jsx";
 export { mcpConnectFetch } from "./ChatUtilitiesParts/helpers/mcpConnectFetch.jsx";
 export { defaultModelParameters } from "./ChatUtilitiesParts/data/defaultModelParameters.jsx";
 export { handleMessagesPercentageToCompress } from "./ChatUtilitiesParts/helpers/handleMessagesPercentageToCompress.jsx";
-const characterAvatarPaths = createCharacterAvatarPaths();
 messageActions.map((messageAction) => ({
   id: messageAction.id,
   title: messageAction.label,
@@ -620,11 +607,11 @@ const registerPasskey = async () => {
     },
   );
   if (!response.ok) throw Error("Failed to create passkey. Please try again.");
-  const data = await response.json();
+  const optionsJSON = await response.json();
   try {
     browserSupportsWebAuthnAutofillResult =
       await browserSupportsWebAuthnAutofill({
-        optionsJSON: data,
+        optionsJSON,
       });
   } catch (error) {
     if (error.name === "InvalidStateError")
@@ -743,6 +730,30 @@ const SIDEBAR_NAV_ITEMS = [
 const DEFAULT_HIDDEN_INPUT_ACTIONS = SIDEBAR_NAV_ITEMS.filter(
   (item) => item.defaultUnpinned,
 ).map((item) => item.id);
+function getOrganizationURL(organization, { allowCustomDomain = true } = {}) {
+  let hostname;
+  let text = "https";
+  if (organization) {
+    if (organization.hostname && (allowCustomDomain || IS_SELF_HOSTED_BUILD)) {
+      hostname = organization.hostname;
+      if (hostname.split(":")[0] === "localhost") {
+        text = "http";
+      }
+    } else {
+      const INSTANCE_BASE_HOSTNAME = isDevelopment()
+        ? SharedEnvironment.sharedEnv.INSTANCE_BASE_HOSTNAME ||
+          "typingcloud.local:18151"
+        : getInstanceBaseHostname();
+      hostname = `${organization.subdomain}.${INSTANCE_BASE_HOSTNAME}`;
+    }
+  } else {
+    const uRL = new URL(getIndividualAppUrl());
+    text = uRL.protocol.replace(":", "");
+    hostname = uRL.host;
+  }
+  return `${text}://${hostname}`;
+}
+
 const getOAuthClientMetadata = (orgInfo) => ({
   name: "TypingMind",
   title: "TypingMind - All-in-one AI Workspace",
@@ -750,34 +761,7 @@ const getOAuthClientMetadata = (orgInfo) => ({
   redirectURI: orgInfo
     ? (isDevelopment()
         ? "http://localhost:9571"
-        : ((organization, { allowCustomDomain = true } = {}) => {
-            let hostname;
-            let text = "https";
-            if (organization) {
-              if (
-                organization.hostname &&
-                (allowCustomDomain || IS_SELF_HOSTED_BUILD)
-              ) {
-                if (
-                  (hostname = organization.hostname).split(":")[0] ===
-                  "localhost"
-                ) {
-                  text = "http";
-                }
-              } else {
-                const INSTANCE_BASE_HOSTNAME = isDevelopment()
-                  ? SharedEnvironment.sharedEnv.INSTANCE_BASE_HOSTNAME ||
-                    "typingcloud.local:18151"
-                  : getInstanceBaseHostname();
-                hostname = `${organization.subdomain}.${INSTANCE_BASE_HOSTNAME}`;
-              }
-            } else {
-              const uRL = new URL(getIndividualAppUrl());
-              text = uRL.protocol.replace(":", "");
-              hostname = uRL.host;
-            }
-            return `${text}://${hostname}`;
-          })(orgInfo)) + "/oauth/callback"
+        : getOrganizationURL(orgInfo)) + "/oauth/callback"
     : isDevelopment()
       ? "http://localhost:8151"
       : window.location.origin,

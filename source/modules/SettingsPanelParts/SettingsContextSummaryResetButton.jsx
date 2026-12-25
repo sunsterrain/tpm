@@ -5,7 +5,8 @@ import { useState } from "react";
 import { BlueSummary } from "../components/common/BlueSummary.jsx";
 import { Stack } from "../components/ui/Stack.jsx";
 import { LinkButton } from "../components/ui/LinkButton.jsx";
-import { TextAreaField } from "../components/ui/TextAreaField.jsx";
+
+import { InsetTextArea } from "../components/fields/InsetTextArea.jsx";
 export function SettingsContextSummaryResetButton({ initialValues, onUpdate }) {
   const { _ } = useLingui();
   const [prompt, setPrompt] = useState(
@@ -34,16 +35,10 @@ export function SettingsContextSummaryResetButton({ initialValues, onUpdate }) {
             </LinkButton>
           ) : null}
         </Stack>
-        <TextAreaField
+        <InsetTextArea
           data-element-id="settings-context-summary-prompt-textarea"
           type="text"
-          variant="insetSelect"
-          rounded="xl"
-          layout="plain"
-          fullWidth
-          text="base"
           fullHeight
-          p="3"
           value={prompt}
           onChange={(event) => {
             setPrompt(event.target.value);
