@@ -6,6 +6,7 @@ import assert from "node:assert/strict";
 import { isDeepStrictEqual } from "node:util";
 import { chromium } from "playwright";
 import { createServer } from "http-server";
+import { countCalls, progress, stepCounter } from "./progress.mjs";
 
 const [original, rebuilt = "source/out"] = process.argv.slice(2);
 if (!original) throw Error("Usage: node scripts/message-actions.mjs <original root> [rebuilt root]");
@@ -34,7 +35,8 @@ const stream = (text) =>
     )
     .join("") + "data: [DONE]\n\n";
 
-async function walk(root, browser) {
+async function walk(root, browser, label) {
+  const done = stepCounter(label, countCalls(actions, "record"));
   const server = createServer({ root, cache: -1 });
   await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
   const origin = `http://localhost:${server.server.address().port}`;
@@ -135,6 +137,7 @@ async function walk(root, browser) {
         );
       steps.push([name, plain({ ...screen, sent: requests })]);
       requests = [];
+      done(name);
     };
     // Typing in the instant after "Edit" is clicked can be overwritten by the message being loaded into the box, in
     // the original as well (2 of 10 tries), so let the box settle before and after typing.
@@ -192,6 +195,7 @@ async function walk(root, browser) {
       },
     };
 
+    progress(`${label}: opening the app`);
     await page.goto(origin, { waitUntil: "domcontentloaded" });
     const welcome = page.locator(`#headlessui-portal-root ${part("landing-try-free-button")}`).first();
     await welcome.waitFor();
@@ -307,8 +311,9 @@ function shorten(entry = "undefined", other) {
 const differences = [];
 const browser = await chromium.launch({ args: ["--proxy-server=http://127.0.0.1:1", "--proxy-bypass-list=localhost;127.0.0.1"] });
 try {
-  const before = await walk(original, browser);
-  const after = await walk(rebuilt, browser);
+  const before = await walk(original, browser, "original");
+  const after = await walk(rebuilt, browser, "rebuilt");
+  progress("comparing");
   assert.deepEqual(after.errors, before.errors, "page errors");
   for (const [position, [name, expected]] of before.steps.entries()) {
     assert.ok(expected.conversation.length > 0, `${name}: a conversation is on screen`);

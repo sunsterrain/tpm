@@ -8,6 +8,7 @@ import assert from "node:assert/strict";
 import { pathToFileURL } from "node:url";
 import { chromium } from "playwright";
 import { createServer } from "http-server";
+import { progress } from "./progress.mjs";
 
 const ENDPOINT = "https://mock-openai.invalid/v1/chat/completions";
 const KEY = "sk-mock-not-a-real-key";
@@ -82,14 +83,17 @@ export async function sendMessage(root, browser) {
     page.on("console", (m) => {
       if (m.type() === "error" && /is not a function|TypeError|ReferenceError|App render error/.test(m.text())) errors.push(m.text().slice(0, 300));
     });
+    progress(`${root}: 1 of 3, opening the app`);
     await page.goto(origin);
     const button = page.locator('#headlessui-portal-root [data-element-id="landing-try-free-button"]').first();
     await button.waitFor({ timeout: 20000 });
     await page.waitForLoadState("networkidle");
+    progress(`${root}: 2 of 3, opening the chat`);
     await button.click();
     const input = page.locator('[data-element-id="chat-input-textbox"]:visible').first();
     await input.waitFor({ timeout: 20000 });
     await page.waitForLoadState("networkidle");
+    progress(`${root}: 3 of 3, sending a message and waiting for the reply`);
     await input.fill(PROMPT);
     await input.press("Enter");
     await page.getByText(REPLY).first().waitFor({ timeout: 20000 }).catch(() => {});

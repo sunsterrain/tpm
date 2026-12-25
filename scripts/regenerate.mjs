@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
+import { progress } from "./progress.mjs";
 import { parseArgs } from "node:util";
 import { createHash } from "node:crypto";
 const {
@@ -48,12 +49,14 @@ for (const item of [
   copy(item);
 copy("scripts/adapters", "source/modules");
 fs.mkdirSync(path.join(cwd, "source/styles"));
-const run = (...args) =>
+const run = (...args) => {
+  progress(args.filter((arg) => !arg.startsWith("-")).join(" "));
   execFileSync(process.execPath, args, {
     cwd,
     env: { ...process.env, RECOVERY_STAGE: cwd },
     stdio: "inherit",
   });
+};
 const step = (name, ...args) => run(`scripts/${name}.mjs`, ...args);
 step("prepare");
 run("--max-old-space-size=6500", "scripts/recover.mjs");

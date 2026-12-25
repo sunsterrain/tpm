@@ -6,7 +6,7 @@
     "build": "next build source",
     "start": "node scripts/start.mjs",
     "test": "node scripts/parity.mjs",
-    "test-unit": "node --test tests/*.test.mjs",
+    "test-unit": "node --test --test-reporter=./scripts/unit-progress.mjs tests/*.test.mjs",
     "dev": "next dev source",
     "recover": "node scripts/regenerate.mjs",
     "audit-source": "node scripts/check-tree.mjs source",

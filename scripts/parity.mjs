@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { createServer } from "http-server";
+import { countCalls, progress, stepCounter } from "./progress.mjs";
 import { read } from "./appearance.mjs";
 const browser = await chromium.launch({
   // Service worker requests can bypass Playwright routes. Only loopback goes direct.
@@ -65,7 +66,8 @@ async function appearance(page) {
     return last;
   } finally { await page.clock.resume(); }
 }
-async function inspect(root) {
+async function inspect(root, label) {
+  const done = stepCounter(label, countCalls(inspect, "done"));
   const server = createServer({ root, cache: -1 });
   await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
   const origin = `http://localhost:${server.server.address().port}`;
@@ -97,6 +99,7 @@ async function inspect(root) {
       )
         errors.push(m.text().slice(0, 250));
     });
+    progress(`${label}: opening the app`);
     await page.goto(origin);
     const button = page
       .locator(
@@ -106,7 +109,9 @@ async function inspect(root) {
     await button.waitFor({ timeout: 20000 });
     await page.waitForLoadState("networkidle");
     const landing = await stableControls(page);
+    done("landing page opened, buttons listed");
     const landingLook = await appearance(page);
+    done("landing page styles read");
     await button.click();
     await page
       .locator("#headlessui-portal-root")
@@ -120,7 +125,9 @@ async function inspect(root) {
     await page.waitForLoadState("networkidle");
     const text = await page.locator("body").innerText();
     const controls = await stableControls(page);
+    done("chat opened, text and buttons listed");
     const trialLook = await appearance(page);
+    done("chat styles read");
     await input.fill("Local composer check");
     assert.equal(
       await input.evaluate((el) => el.value ?? el.innerText),
@@ -142,10 +149,12 @@ async function inspect(root) {
     await editor.waitFor({ timeout: 9000 });
     const canvas = await editor.innerText();
     assert.equal(canvas.split("\n").map((l) => l.trim()).filter(Boolean).join("\n"), expectedDraft);
+    done("message typed, rich editor opened");
     await page.reload({ waitUntil: "networkidle" });
     await input.waitFor({ timeout: 12000 });
     const restored = await readDraft();
     assert.equal(restored.replace(/\r/g, ""), expectedDraft, "same-origin reload must restore the draft");
+    done("draft kept after a reload");
     // The app starts observing the composer size one second after mount and ignores the first event.
     // Resizing before that leaves the scroll spacer at its old height, in the original too, so let
     // the observer start before the resize and let its debounced update finish after it.
@@ -167,7 +176,9 @@ async function inspect(root) {
       }
     });
     await page.waitForTimeout(1500);
+    done("switched to a dark phone screen");
     const mobileLook = await appearance(page);
+    done("dark phone styles read");
     const mobile = await input.evaluate((el) => {
       const r = el.getBoundingClientRect();
       const bg = getComputedStyle(document.body).backgroundColor.match(/\d+/g).map(Number);
@@ -187,6 +198,7 @@ async function inspect(root) {
     assert.match(notFound.text, /404/);
     const config = await page.goto(origin + "/config.json");
     const configStatus = config.status();
+    done("missing page, 404 and config opened");
     console.log("Reload, mobile, missing route, 404 and config:", JSON.stringify({ restored, mobile, missingRoute, notFound, configStatus }));
     assert.deepEqual(errors, []);
     console.log(root, landing.length, controls.length, text.length, draft);
@@ -198,8 +210,9 @@ async function inspect(root) {
   }
 }
 try {
-  const original = await inspect("../src");
-  const rebuilt = await inspect("source/out");
+  const original = await inspect("../src", "original");
+  const rebuilt = await inspect("source/out", "rebuilt");
+  progress("comparing");
   // Empty (zero width or height) containers such as portal roots can be appended at a slightly
   // different moment, which only moves them in document order. Visible elements must match in
   // order; zero-size ones must match as a sorted list.

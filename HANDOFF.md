@@ -48,6 +48,8 @@ Open **http://localhost:3000**. In another terminal run `npm run test-start` wit
 
 The comparison tests start their own servers and read `source/out`, so build first.
 
+Every test prints its progress with [progress.mjs](scripts/progress.mjs): a timed line per step, and `still working` after 15 quiet seconds. New test scripts should use it too. `test-unit` uses [unit-progress.mjs](scripts/unit-progress.mjs), which prints a line as each file finishes, names a failure at once and repeats all failures in full at the end. The lines do not change what is compared.
+
 **Startup incident:** the original root command could fail with missing `http-server`. The static server advertised `127.0.0.1`, but the app rejected HTTP on that hostname. [start.mjs](scripts/start.mjs) now binds to loopback, prints localhost and redirects 127.0.0.1 to localhost with a 307. It builds only if `source/out/index.html` is absent. If the UI appears stale, rebuild; do not edit `out` or `.next`. Stop another server on 3000 or set `PORT` for manual use. The production HTTPS rule was not disabled. Fresh Chromium loads of both local addresses reached the welcome screen in the earlier check.
 
 ## 2. What was recovered and why

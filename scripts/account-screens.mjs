@@ -13,6 +13,7 @@ import { basename, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { chromium } from "playwright";
 import { createServer } from "http-server";
+import { progress } from "./progress.mjs";
 import { read } from "./appearance.mjs";
 
 // The page runs on this fixed clock. It has to be ahead of the real date: the app gives the sign-in
@@ -198,9 +199,6 @@ const look = async (page) => {
 };
 
 const STEP_LIMIT = 180000;
-const started = Date.now();
-const clockTime = () => { const s = Math.round((Date.now() - started) / 1000); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; };
-const progress = (text) => console.log(`[${clockTime()}] ${text}`);
 const withinLimit = async (work, what) => {
   let timer;
   const limit = new Promise((_, fail) => { timer = setTimeout(() => fail(new Error(`${what} took longer than ${STEP_LIMIT / 1000} seconds`)), STEP_LIMIT); });

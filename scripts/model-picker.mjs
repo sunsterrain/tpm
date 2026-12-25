@@ -4,6 +4,7 @@
 import assert from "node:assert/strict";
 import { chromium } from "playwright";
 import { createServer } from "http-server";
+import { countCalls, progress, stepCounter } from "./progress.mjs";
 
 const [original, rebuilt = "source/out"] = process.argv.slice(2);
 if (!original) throw Error("Usage: node scripts/model-picker.mjs <original root> [rebuilt root]");
@@ -15,7 +16,8 @@ const customModel = (number) => ({
   apiType: "openai", contextLength: 128000, pluginSupported: false, headerRows: [], bodyRows: [], createdAt: "2026-01-01T00:00:00.000Z",
 });
 
-async function walk(root, browser) {
+async function walk(root, browser, label) {
+  const done = stepCounter(label, countCalls(walk, "record"));
   const server = createServer({ root, cache: -1 });
   await new Promise((ok) => server.listen(0, "127.0.0.1", ok));
   const origin = `http://localhost:${server.server.address().port}`;
@@ -57,8 +59,10 @@ async function walk(root, browser) {
         const saved = Object.fromEntries(keys.map((key) => [key, (localStorage.getItem(key) || "").replace(/preset_\d+/g, "preset_N")]));
         return { menu: markup(menuPart), button: markup(buttonPart), saved };
       }, { keys: SAVED, menuPart: part("model-picker-menu"), buttonPart: part("model-picker-menu-button") })]);
+      done(name);
     };
 
+    progress(`${label}: opening the app`);
     await page.goto(origin, { waitUntil: "domcontentloaded" });
     const welcome = page.locator('#headlessui-portal-root [data-element-id="landing-try-free-button"]').first();
     await welcome.waitFor(); await page.waitForLoadState("networkidle"); await welcome.click();
@@ -105,8 +109,9 @@ async function walk(root, browser) {
 
 const browser = await chromium.launch();
 try {
-  const before = await walk(original, browser);
-  const after = await walk(rebuilt, browser);
+  const before = await walk(original, browser, "original");
+  const after = await walk(rebuilt, browser, "rebuilt");
+  progress("comparing");
   assert.deepEqual(after.steps.map(([name]) => name), before.steps.map(([name]) => name));
   before.steps.forEach(([name, state], index) => assert.deepEqual(after.steps[index][1], state, `Different after: ${name}`));
   assert.deepEqual(after.errors, before.errors, "Page errors differ");

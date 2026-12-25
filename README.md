@@ -85,6 +85,8 @@ npm run test-editors    # plugin and agent editors, screen by screen
 npm run test-account    # signed-in screens, made-up account, about 14 minutes
 ```
 
+The tests print a timed line for each step while they run, such as `[0:27] original: 4 of 22 done, editing cancelled`. If one step takes longer than 15 seconds they print `still working` with the time since the last step. These lines are information only; the result is at the end.
+
 With `npm start` running in another terminal, `npm run test-start` checks startup.
 
 ## Documentation

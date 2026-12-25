@@ -2800,3 +2800,7 @@ Gave the composer one state for its open dialog, added `useModelSettings`, remov
 User: okay from now on you should make all the change first, then you run the tests and stuff. but also, it looks like the test commands take a long time so after making changes, post the code here and I will run the test commands or whatevcer commands you need and send you the results, instead of you running these long test and build commands.
 
 Wrote the last type (user settings), fixed the two test scripts, and updated the documentation. Ran only the quick checks. Packaged as `tpm-rebuild-12.zip`. Next: the owner's results, then HANDOFF section 9.
+
+User: okay so some of the npm run "test" commands take a long time and dont show any progress, make the tests show current progress as they are running isntead of showing nothing until they are done
+
+Added `scripts/progress.mjs` and `scripts/unit-progress.mjs` and used them in every test script and in `recover`. What the tests compare did not change, and `source/` did not change. Started each browser test briefly to see its lines; `test-send` was the only one of the comparison tests that ran to the end. Packaged as `tpm-rebuild-13.zip`. Next: the owner's results, then HANDOFF section 9.

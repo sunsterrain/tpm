@@ -4,6 +4,7 @@
 // Usage: node scripts/editor-screens.mjs [--sweep] [original] [rebuilt]
 import { chromium } from "playwright";
 import { createServer } from "http-server";
+import { progress } from "./progress.mjs";
 
 const sweep = process.argv.includes("--sweep");
 const [original = "../src", rebuilt = "source/out"] = process.argv.slice(2).filter((arg) => !arg.startsWith("--"));
@@ -125,34 +126,38 @@ async function pageText(page) {
   return text;
 }
 
-async function runFlow(app, steps) {
+async function runFlow(app, steps, label) {
+  progress(`${label}: opening the app`);
   const page = await app.newPage();
   const shots = [["start", await pageText(page), ""]];
-  const take = async (label, action) => {
+  let step = 0;
+  const take = async (name, action) => {
     let failed = "";
     await action().catch((error) => (failed = ` NOT DONE: ${error.message.split("\n")[0]}`));
-    shots.push([label + failed, await pageText(page), page.errors.join("; ")]);
+    progress(`${label}: ${step} of ${steps.length}, ${name}`);
+    shots.push([name + failed, await pageText(page), page.errors.join("; ")]);
   };
   const timeout = 4000;
   for (const [kind, id, value] of steps) {
     const found = page.locator(byID(id));
-    const label = `${kind} ${id}`;
-    if (kind === "key") await take(label, () => page.keyboard.press(id));
+    const name = `${kind} ${id}`;
+    step++;
+    if (kind === "key") await take(name, () => page.keyboard.press(id));
     else if (kind === "fillEmpty")
-      await take(label, async () => {
+      await take(name, async () => {
         for (const box of await page.locator("textarea:visible:enabled").all()) if (!(await box.inputValue())) await box.fill(value, { timeout });
       });
-    else if (kind === "fill") await take(label, () => found.first().fill(value, { timeout }));
-    else if (kind === "last") await take(label, () => found.last().click({ timeout }));
+    else if (kind === "fill") await take(name, () => found.first().fill(value, { timeout }));
+    else if (kind === "last") await take(name, () => found.last().click({ timeout }));
     else if (kind === "options")
       for (const option of await found
         .first()
         .locator("option")
         .evaluateAll((all) => all.map((one) => one.value)))
-        await take(`${label} ${option}`, () => found.first().selectOption(option, { timeout }));
+        await take(`${name} ${option}`, () => found.first().selectOption(option, { timeout }));
     else if (kind === "every")
-      for (let index = 0, count = await found.count(); index < count; index++) await take(`${label} ${index}`, () => found.nth(index).click({ timeout }));
-    else await take(label, () => found.first().click({ timeout }));
+      for (let index = 0, count = await found.count(); index < count; index++) await take(`${name} ${index}`, () => found.nth(index).click({ timeout }));
+    else await take(name, () => found.first().click({ timeout }));
   }
   await page.context().close();
   return shots;
@@ -186,8 +191,8 @@ function compare(name, left, right) {
 }
 
 const apps = [await openApp(original), await openApp(rebuilt)];
-const both = async (steps) => [await runFlow(apps[0], steps), await runFlow(apps[1], steps)];
-if (!sweep) for (const [name, steps] of Object.entries(flows)) compare(name, ...(await both(steps)));
+const both = async (name, steps) => [await runFlow(apps[0], steps, `${name}, original`), await runFlow(apps[1], steps, `${name}, rebuilt`)];
+if (!sweep) for (const [name, steps] of Object.entries(flows)) compare(name, ...(await both(name, steps)));
 else {
   const visibleIDs = (page, within) =>
     page.locator(`${within}:visible:enabled`).evaluateAll((all) => [...new Set(all.map((one) => one.dataset.elementId).filter(Boolean))]);
@@ -196,7 +201,8 @@ else {
   await pageText(page);
   const tabs = (await visibleIDs(page, "[data-element-id^=workspace-tab-]")).filter((id) => id !== "workspace-tab-chat");
   const seen = new Set();
-  for (const tab of ["", ...tabs]) {
+  for (const [position, tab] of ["", ...tabs].entries()) {
+    const place = `tab ${position + 1} of ${tabs.length + 1}`;
     if (tab)
       await page
         .locator(byID(tab))
@@ -206,11 +212,13 @@ else {
     await pageText(page);
     const ids = [];
     for (const selector of buttons.split(", ")) ids.push(...(await visibleIDs(page, selector)));
-    for (const id of ids.filter((one) => !seen.has(one) && !one.startsWith("workspace-tab-"))) {
+    const fresh = ids.filter((one) => !seen.has(one) && !one.startsWith("workspace-tab-"));
+    for (const [index, id] of fresh.entries()) {
       seen.add(id);
-      compare(`${tab || "start"} > ${id}`, ...(await both([...(tab ? [["click", tab]] : []), ["click", id]])));
+      const label = `${place}, button ${index + 1} of ${fresh.length}`;
+      compare(`${tab || "start"} > ${id}`, ...(await both(label, [...(tab ? [["click", tab]] : []), ["click", id]])));
     }
-    if (tab && !ids.length) compare(tab, ...(await both([["click", tab]])));
+    if (tab && !ids.length) compare(tab, ...(await both(place, [["click", tab]])));
   }
   console.log(`${seen.size} buttons on ${tabs.length + 1} tabs`);
 }
